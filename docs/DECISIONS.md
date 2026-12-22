@@ -90,3 +90,14 @@ ownerさんの返事はまだありません。第 1 周は設計の「推奨」
 | C1-31 | `wave_dow_state` は `atr_w[asof_i]` が NaN なら `("UNKNOWN", False)` | 「不明は 0 や別の値に置き換えない」に合わせる |
 | C1-32 | `wave_json` は有限でない浮動小数（`len_atr` が計算できない時）を `null` にする | 標準の JSON にするため |
 | C1-33 | `WaveSeries.atr_w` は `atr_override` があっても常に Wilder ATR（`thr` だけが差し替わる）。`len_atr` は `atr_w` を使い、0 か NaN なら NaN | 型の定義の文字どおり。`atr_override` はテスト専用 |
+
+## 6. 段階 2 の実装で決めたこと
+
+| ID | 決めたこと | 理由 |
+|---|---|---|
+| C1-34 | `rsi_wilder` の `valid_from` は足の通し番号 (1 始まり) として扱い、出力は index < `max(n, valid_from − 1)` の間 NaN（既定では index 69 が最初の値） | 計画 §2.3 の文は「index < max(n, valid_from) の間 NaN」だが、§2.12 の `test_rsi_hand` は `rsi14[69] == 100.0`・`[68]` は NaN を指定していて、両立しない。固定されたテストに合わせた（`wilder_atr14` の数え方と同じ）。先読みは無い |
+| C1-35 | 登録簿には `ma_dev` という名前の行が 2 つある（DIR: `f_ma_dev`・`d_ma_dev`、RAW: `x_ma_dev`）。列名は重複しない | 計画 §2.8 の列名 `x_ma_dev` と「RAW の列は `x_<name>`」を両方守るため。`x_rsi14` は名前 `rsi14` |
+| C1-36 | 範囲の申告が無いイベント表（`NOT_APPLIED`）の行は、因子にもスプレッドにも使わない。USD/EUR の行が 0 なら `NO_CALENDAR`。タイムゾーンの無い時刻は `ValueError`。設計 §7.3 の値幅による健全性検査は作らない | 「events は読むが使われない」の控えめな読み方。縮小版 [C1-20] |
+| C1-37 | `otl_side` で上の線より上かつ下の線より下の時は `NEUTRAL`。線が 1 本も無い足（窓は足りる）の `otl_cross`・`otl_slope`・`otl_side` は `NEUTRAL` | 計画の「両方・どちらでもない → NEUTRAL」と同じ扱い |
+| C1-38 | `ev_min_to_next`・`ev_min_since` は、ちょうど発表時刻の足ではどちらも 0。ROUND のプラセボ価格は丸めない。脚の値幅が 0、または確定足の ATR が NaN のフィボは「分離できない」(0) | 計画が指定していない境界の扱い |
+| C1-39 | `levels_asof` の内部キャッシュは作らない（呼ぶ側の `ctx.cache` だけ） | 任意の項目。2,000 行が 60 秒の条件内で、キャッシュの取り違えを避ける |

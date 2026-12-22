@@ -1,0 +1,3214 @@
+[
+ {
+  "columns": [
+   "f_ma_side_x",
+   "d_ma_side_x"
+  ],
+  "formula": "c[k] > sma75[k] / <",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_side_x",
+  "name_ja": "終値と SMA75 の上下",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_slope_x",
+   "d_ma_slope_x"
+  ],
+  "formula": "sma20[k]-sma20[k-5] > 0 / < 0",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_slope_x",
+  "name_ja": "SMA20 の傾き",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_po_x",
+   "d_ma_po_x"
+  ],
+  "formula": "sma20>sma75>ema200 かつ sma20,sma75 が上向き / 逆",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_po_x",
+  "name_ja": "移動平均の整列",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ema200_side_x",
+   "d_ema200_side_x"
+  ],
+  "formula": "c[k] > ema200[k] / <",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ema200_side_x",
+  "name_ja": "終値と EMA200 の上下",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_ma_side_h1",
+   "d_ma_side_h1"
+  ],
+  "formula": "c[k] > sma75_H[jH] / <",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_side_h1",
+  "name_ja": "終値と H1 の SMA75 の上下",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_side_h4",
+   "d_ma_side_h4"
+  ],
+  "formula": "c[k] > sma75_H[jH] / <",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_side_h4",
+  "name_ja": "終値と H4 の SMA75 の上下",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_side_d1",
+   "d_ma_side_d1"
+  ],
+  "formula": "c[k] > sma75_H[jH] / <",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_side_d1",
+  "name_ja": "終値と D1 の SMA75 の上下",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_slope_h1",
+   "d_ma_slope_h1"
+  ],
+  "formula": "sma20_H[jH]-sma20_H[jH-5] > 0 / < 0",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_slope_h1",
+  "name_ja": "H1 の SMA20 の傾き",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_ma_slope_h4",
+   "d_ma_slope_h4"
+  ],
+  "formula": "sma20_H[jH]-sma20_H[jH-5] > 0 / < 0",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_slope_h4",
+  "name_ja": "H4 の SMA20 の傾き",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_slope_d1",
+   "d_ma_slope_d1"
+  ],
+  "formula": "sma20_H[jH]-sma20_H[jH-5] > 0 / < 0",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_slope_d1",
+  "name_ja": "D1 の SMA20 の傾き",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_ma_po_h1",
+   "d_ma_po_h1"
+  ],
+  "formula": "ma_po_x を上位足の jH で",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_po_h1",
+  "name_ja": "H1 の移動平均の整列",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_ma_po_h4",
+   "d_ma_po_h4"
+  ],
+  "formula": "ma_po_x を上位足の jH で",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "ma_po_h4",
+  "name_ja": "H4 の移動平均の整列",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_htf_ma_all",
+   "d_htf_ma_all"
+  ],
+  "formula": "ma_side_h1,h4,d1 が全部 LONG / 全部 SHORT",
+  "group": "TREND",
+  "kind": "DIR",
+  "name": "htf_ma_all",
+  "name_ja": "上位足 3 本の向きがそろう",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_bb_rev",
+   "d_bb_rev"
+  ],
+  "formula": "l<=bb_lo かつ c>bb_lo / h>=bb_up かつ c<bb_up。両方は NEUTRAL",
+  "group": "MEAN_REVERSION",
+  "kind": "DIR",
+  "name": "bb_rev",
+  "name_ja": "BB の外から戻る",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_rsi_extreme",
+   "d_rsi_extreme"
+  ],
+  "formula": "rsi14<=30 / >=70",
+  "group": "MEAN_REVERSION",
+  "kind": "DIR",
+  "name": "rsi_extreme",
+  "name_ja": "RSI の行き過ぎ",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ma_dev",
+   "d_ma_dev"
+  ],
+  "formula": "z=(c-sma20)/atr。z<=-1.5 / z>=1.5",
+  "group": "MEAN_REVERSION",
+  "kind": "DIR",
+  "name": "ma_dev",
+  "name_ja": "SMA20 からの離れ",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "x_ma_dev"
+  ],
+  "formula": "(c-sma20)/atr",
+  "group": "MEAN_REVERSION",
+  "kind": "RAW",
+  "name": "ma_dev",
+  "name_ja": "SMA20 からの離れ (ATR 倍)",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_rsi_side",
+   "d_rsi_side"
+  ],
+  "formula": "rsi14>50 / <50",
+  "group": "MOMENTUM",
+  "kind": "DIR",
+  "name": "rsi_side",
+  "name_ja": "RSI が 50 の上下",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "x_rsi14"
+  ],
+  "formula": "rsi14[k]",
+  "group": "MOMENTUM",
+  "kind": "RAW",
+  "name": "rsi14",
+  "name_ja": "RSI14",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_macd_zero",
+   "d_macd_zero"
+  ],
+  "formula": "macd>0 / <0",
+  "group": "MOMENTUM",
+  "kind": "DIR",
+  "name": "macd_zero",
+  "name_ja": "MACD の符号",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_macd_sig",
+   "d_macd_sig"
+  ],
+  "formula": "macd>signal / <",
+  "group": "MOMENTUM",
+  "kind": "DIR",
+  "name": "macd_sig",
+  "name_ja": "MACD とシグナルの上下",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_macd_hist3",
+   "d_macd_hist3"
+  ],
+  "formula": "hist[k]>hist[k-1]>hist[k-2]>hist[k-3] / 厳密に減少",
+  "group": "MOMENTUM",
+  "kind": "DIR",
+  "name": "macd_hist3",
+  "name_ja": "MACD ヒストグラムが 3 本続けて増減",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_bar_body",
+   "d_bar_body"
+  ],
+  "formula": "c-o>=1.0*atr / o-c>=1.0*atr",
+  "group": "MOMENTUM",
+  "kind": "DIR",
+  "name": "bar_body",
+  "name_ja": "大きい実体",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_bar_pin",
+   "d_bar_pin"
+  ],
+  "formula": "is_pin UP / DOWN。両方は NEUTRAL",
+  "group": "PATTERN",
+  "kind": "DIR",
+  "name": "bar_pin",
+  "name_ja": "ピンバー",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_bar_engulf",
+   "d_bar_engulf"
+  ],
+  "formula": "is_engulf UP / DOWN",
+  "group": "PATTERN",
+  "kind": "DIR",
+  "name": "bar_engulf",
+  "name_ja": "包み足",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_wave_dow_x_s",
+   "d_wave_dow_x_s"
+  ],
+  "formula": "wave_dow_state UP / DOWN / MIXED は NEUTRAL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_dow_x_s",
+  "name_ja": "波のダウ状態 (段 s)",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_wave_dow_x_m",
+   "d_wave_dow_x_m"
+  ],
+  "formula": "wave_dow_state UP / DOWN / MIXED は NEUTRAL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_dow_x_m",
+  "name_ja": "波のダウ状態 (段 m)",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_wave_dow_x_l",
+   "d_wave_dow_x_l"
+  ],
+  "formula": "wave_dow_state UP / DOWN / MIXED は NEUTRAL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_dow_x_l",
+  "name_ja": "波のダウ状態 (段 l)",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_wave_dow_h1_m",
+   "d_wave_dow_h1_m"
+  ],
+  "formula": "H1 の波を jH1 で",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_dow_h1_m",
+  "name_ja": "H1 の波のダウ状態 (段 m)",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_wave_dow_h1_l",
+   "d_wave_dow_h1_l"
+  ],
+  "formula": "H1 の波を jH1 で",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_dow_h1_l",
+  "name_ja": "H1 の波のダウ状態 (段 l)",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_wave_break_x_m",
+   "d_wave_break_x_m"
+  ],
+  "formula": "c>PH / c<PL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_break_x_m",
+  "name_ja": "確定した中の波の高安を終値が超える",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_wave_break_h1_m",
+   "d_wave_break_h1_m"
+  ],
+  "formula": "c>PH_H1 / c<PL_H1",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_break_h1_m",
+  "name_ja": "H1 の中の波の高安を超える",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_wave_leg_x_m",
+   "d_wave_leg_x_m"
+  ],
+  "formula": "impulse かつ up / impulse かつ down",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "wave_leg_x_m",
+  "name_ja": "最後の脚が推進",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_otl_cross",
+   "d_otl_cross"
+  ],
+  "formula": "上の線を上抜け / 下の線を下抜け。両方・なしは NEUTRAL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "otl_cross",
+  "name_ja": "owner の線を終値で抜ける",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_otl_slope",
+   "d_otl_slope"
+  ],
+  "formula": "全部 >0 / 全部 <0。他は NEUTRAL",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "otl_slope",
+  "name_ja": "owner の線の傾き",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_otl_side",
+   "d_otl_side"
+  ],
+  "formula": "c>上の線 / c<下の線",
+  "group": "STRUCTURE",
+  "kind": "DIR",
+  "name": "otl_side",
+  "name_ja": "owner の線の外側にいる",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_otl_exists"
+  ],
+  "formula": "NONE/HIGH/LOW/BOTH",
+  "group": "STRUCTURE",
+  "kind": "CAT",
+  "name": "otl_exists",
+  "name_ja": "owner の線の有無",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_otl_res_dist_atr"
+  ],
+  "formula": "(c-price_last)/atr",
+  "group": "STRUCTURE",
+  "kind": "RAW",
+  "name": "otl_res_dist_atr",
+  "name_ja": "上の線までの距離",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_otl_sup_dist_atr"
+  ],
+  "formula": "(c-price_last)/atr",
+  "group": "STRUCTURE",
+  "kind": "RAW",
+  "name": "otl_sup_dist_atr",
+  "name_ja": "下の線までの距離",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_otl_res_slope"
+  ],
+  "formula": "slope_pip_per_bar",
+  "group": "STRUCTURE",
+  "kind": "RAW",
+  "name": "otl_res_slope",
+  "name_ja": "上の線の傾き",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_otl_sup_slope"
+  ],
+  "formula": "slope_pip_per_bar",
+  "group": "STRUCTURE",
+  "kind": "RAW",
+  "name": "otl_sup_slope",
+  "name_ja": "下の線の傾き",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_vol_rank"
+  ],
+  "formula": "同じ時刻の過去最大 20 本のうち <= atr の割合",
+  "group": "VOLATILITY",
+  "kind": "RAW",
+  "name": "vol_rank",
+  "name_ja": "同時刻で見た ATR の順位",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_vol_regime"
+  ],
+  "formula": "<0.20 LOW, <=0.80 MID, <=0.95 HIGH, 他 EXTREME",
+  "group": "VOLATILITY",
+  "kind": "CAT",
+  "name": "vol_regime",
+  "name_ja": "ボラの区分",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_vol_mid"
+  ],
+  "formula": "vol_regime in {MID, HIGH}",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "vol_mid",
+  "name_ja": "ボラが中〜高",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_atr_ge_5x_spread"
+  ],
+  "formula": "atr/pip >= 5*spread",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "atr_ge_5x_spread",
+  "name_ja": "ATR がスプレッドの 5 倍以上",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_shock_clear"
+  ],
+  "formula": "max(h)-min(l) (H1 3 本) < 3*atr_H1",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "shock_clear",
+  "name_ja": "直近 3 本の H1 が急変でない",
+  "scope": "BAR",
+  "source": "design:§5.5",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_vol_contracting"
+  ],
+  "formula": "rv_ratio < 0.7",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "vol_contracting",
+  "name_ja": "値幅の縮小",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_rv_ratio"
+  ],
+  "formula": "mean(tr 12)/mean(tr 96)",
+  "group": "VOLATILITY",
+  "kind": "RAW",
+  "name": "rv_ratio",
+  "name_ja": "短期と長期の TR の比",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_squeeze"
+  ],
+  "formula": "bb_width <= 直近 300 本の 20% 点",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "squeeze",
+  "name_ja": "BB 幅が小さい",
+  "scope": "BAR",
+  "source": "addendum:§2.4.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_tr_trend"
+  ],
+  "formula": "er20 >= 0.30",
+  "group": "VOLATILITY",
+  "kind": "FLAG",
+  "name": "tr_trend",
+  "name_ja": "効率比が高い",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_er20"
+  ],
+  "formula": "er20[k]",
+  "group": "VOLATILITY",
+  "kind": "RAW",
+  "name": "er20",
+  "name_ja": "効率比",
+  "scope": "BAR",
+  "source": "addendum:§2.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_time_liquid"
+  ],
+  "formula": "LONDON/NY/OVERLAP かつロールオーバーでなくフィックス外",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "time_liquid",
+  "name_ja": "流動性のある時間",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "x_session"
+  ],
+  "formula": "session_label(asof_t)",
+  "group": "TIME",
+  "kind": "CAT",
+  "name": "session",
+  "name_ja": "セッション",
+  "scope": "BAR",
+  "source": "design:付録C",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_fix_window"
+  ],
+  "formula": "fix_window(asof_t)",
+  "group": "TIME",
+  "kind": "CAT",
+  "name": "fix_window",
+  "name_ja": "フィックスの時間帯",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_hour_utc"
+  ],
+  "formula": "0..23",
+  "group": "TIME",
+  "kind": "CAT",
+  "name": "hour_utc",
+  "name_ja": "UTC の時",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_dow_ny"
+  ],
+  "formula": "月=0",
+  "group": "TIME",
+  "kind": "CAT",
+  "name": "dow_ny",
+  "name_ja": "NY の曜日",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_month_end"
+  ],
+  "formula": "is_month_end",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "month_end",
+  "name_ja": "月末の 2 営業日",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_rollover"
+  ],
+  "formula": "is_rollover",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "rollover",
+  "name_ja": "ロールオーバー",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_week_open6h"
+  ],
+  "formula": "week_open_hours(6)",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "week_open6h",
+  "name_ja": "週の最初の 6 時間",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_week_close6h"
+  ],
+  "formula": "week_close_hours(6)",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "week_close6h",
+  "name_ja": "週の最後の 6 時間",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_thin_day"
+  ],
+  "formula": "fixed_thin_day",
+  "group": "TIME",
+  "kind": "FLAG",
+  "name": "thin_day",
+  "name_ja": "薄商いの日",
+  "scope": "BAR",
+  "source": "C1",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_calendar_status"
+  ],
+  "formula": "KNOWN/UNKNOWN",
+  "group": "META",
+  "kind": "CAT",
+  "name": "calendar_status",
+  "name_ja": "カレンダーの状態",
+  "scope": "BAR",
+  "source": "C1",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_ev_clear60"
+  ],
+  "formula": "S・A・HIGH が |ts-asof|<=3600 に無い",
+  "group": "FUNDAMENTAL",
+  "kind": "FLAG",
+  "name": "ev_clear60",
+  "name_ja": "重要イベントの前後 60 分でない",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ev_s_clear"
+  ],
+  "formula": "not event_s_block",
+  "group": "FUNDAMENTAL",
+  "kind": "FLAG",
+  "name": "ev_s_clear",
+  "name_ja": "区分 S の停止時間でない",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_ev_post_clear"
+  ],
+  "formula": "S・A が 0<=asof-ts<3600 に無い",
+  "group": "FUNDAMENTAL",
+  "kind": "FLAG",
+  "name": "ev_post_clear",
+  "name_ja": "発表直後でない",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "x_ev_tier_near"
+  ],
+  "formula": "S>A>B、無ければ NONE",
+  "group": "FUNDAMENTAL",
+  "kind": "CAT",
+  "name": "ev_tier_near",
+  "name_ja": "前後 60 分の最上位の区分",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_ev_min_to_next"
+  ],
+  "formula": "24 時間以内のみ",
+  "group": "FUNDAMENTAL",
+  "kind": "RAW",
+  "name": "ev_min_to_next",
+  "name_ja": "次の S・A までの分",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_ev_min_since"
+  ],
+  "formula": "24 時間以内のみ",
+  "group": "FUNDAMENTAL",
+  "kind": "RAW",
+  "name": "ev_min_since",
+  "name_ja": "直前の S・A からの分",
+  "scope": "BAR",
+  "source": "addendum:§2.5",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "x_spread_model"
+  ],
+  "formula": "spread_pips(asof_t)",
+  "group": "COST",
+  "kind": "RAW",
+  "name": "spread_model",
+  "name_ja": "仮定のスプレッド",
+  "scope": "BAR",
+  "source": "design:§5.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_ROUND_dist_atr",
+  "name_ja": "本物 ROUND 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_ROUND_type",
+  "name_ja": "本物 ROUND 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_ROUND_dist_behind_atr",
+  "name_ja": "本物 ROUND 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_ROUND_dist_ahead_atr",
+  "name_ja": "本物 ROUND 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_ROUND_near_behind",
+  "name_ja": "本物 ROUND 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_ROUND_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_ROUND_near_ahead",
+  "name_ja": "本物 ROUND 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PDHL_dist_atr",
+  "name_ja": "本物 PDHL 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_PDHL_type",
+  "name_ja": "本物 PDHL 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PDHL_dist_behind_atr",
+  "name_ja": "本物 PDHL 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PDHL_dist_ahead_atr",
+  "name_ja": "本物 PDHL 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PDHL_near_behind",
+  "name_ja": "本物 PDHL 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PDHL_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PDHL_near_ahead",
+  "name_ja": "本物 PDHL 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PWHL_dist_atr",
+  "name_ja": "本物 PWHL 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_PWHL_type",
+  "name_ja": "本物 PWHL 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PWHL_dist_behind_atr",
+  "name_ja": "本物 PWHL 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PWHL_dist_ahead_atr",
+  "name_ja": "本物 PWHL 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PWHL_near_behind",
+  "name_ja": "本物 PWHL 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PWHL_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PWHL_near_ahead",
+  "name_ja": "本物 PWHL 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_TRAD_dist_atr",
+  "name_ja": "本物 PP_TRAD 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_PP_TRAD_type",
+  "name_ja": "本物 PP_TRAD 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_TRAD_dist_behind_atr",
+  "name_ja": "本物 PP_TRAD 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_TRAD_dist_ahead_atr",
+  "name_ja": "本物 PP_TRAD 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_TRAD_near_behind",
+  "name_ja": "本物 PP_TRAD 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_TRAD_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_TRAD_near_ahead",
+  "name_ja": "本物 PP_TRAD 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_FIB_dist_atr",
+  "name_ja": "本物 PP_FIB 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_PP_FIB_type",
+  "name_ja": "本物 PP_FIB 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_FIB_dist_behind_atr",
+  "name_ja": "本物 PP_FIB 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_FIB_dist_ahead_atr",
+  "name_ja": "本物 PP_FIB 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_FIB_near_behind",
+  "name_ja": "本物 PP_FIB 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_FIB_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_FIB_near_ahead",
+  "name_ja": "本物 PP_FIB 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_CAM_dist_atr",
+  "name_ja": "本物 PP_CAM 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_PP_CAM_type",
+  "name_ja": "本物 PP_CAM 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_CAM_dist_behind_atr",
+  "name_ja": "本物 PP_CAM 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_PP_CAM_dist_ahead_atr",
+  "name_ja": "本物 PP_CAM 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_CAM_near_behind",
+  "name_ja": "本物 PP_CAM 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_PP_CAM_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_PP_CAM_near_ahead",
+  "name_ja": "本物 PP_CAM 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBR_dist_atr",
+  "name_ja": "本物 FIBR 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_FIBR_type",
+  "name_ja": "本物 FIBR 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBR_dist_behind_atr",
+  "name_ja": "本物 FIBR 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBR_dist_ahead_atr",
+  "name_ja": "本物 FIBR 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBR_near_behind",
+  "name_ja": "本物 FIBR 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBR_near_ahead",
+  "name_ja": "本物 FIBR 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBE_dist_atr",
+  "name_ja": "本物 FIBE 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_FIBE_type",
+  "name_ja": "本物 FIBE 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBE_dist_behind_atr",
+  "name_ja": "本物 FIBE 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_FIBE_dist_ahead_atr",
+  "name_ja": "本物 FIBE 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBE_near_behind",
+  "name_ja": "本物 FIBE 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBE_near_ahead",
+  "name_ja": "本物 FIBE 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_LTF_dist_atr",
+  "name_ja": "本物 SW_LTF 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_SW_LTF_type",
+  "name_ja": "本物 SW_LTF 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_LTF_dist_behind_atr",
+  "name_ja": "本物 SW_LTF 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_LTF_dist_ahead_atr",
+  "name_ja": "本物 SW_LTF 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_SW_LTF_near_behind",
+  "name_ja": "本物 SW_LTF 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_LTF_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_SW_LTF_near_ahead",
+  "name_ja": "本物 SW_LTF 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_HTF_dist_atr",
+  "name_ja": "本物 SW_HTF 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lv_SW_HTF_type",
+  "name_ja": "本物 SW_HTF 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_HTF_dist_behind_atr",
+  "name_ja": "本物 SW_HTF 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_SW_HTF_dist_ahead_atr",
+  "name_ja": "本物 SW_HTF 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_SW_HTF_near_behind",
+  "name_ja": "本物 SW_HTF 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_SW_HTF_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_SW_HTF_near_ahead",
+  "name_ja": "本物 SW_HTF 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_ROUND_dist_atr",
+  "name_ja": "プラセボ ROUND 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_ROUND_type",
+  "name_ja": "プラセボ ROUND 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_ROUND_dist_behind_atr",
+  "name_ja": "プラセボ ROUND 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_ROUND_dist_ahead_atr",
+  "name_ja": "プラセボ ROUND 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_ROUND_near_behind",
+  "name_ja": "プラセボ ROUND 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_ROUND_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_ROUND_near_ahead",
+  "name_ja": "プラセボ ROUND 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PDHL_dist_atr",
+  "name_ja": "プラセボ PDHL 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_PDHL_type",
+  "name_ja": "プラセボ PDHL 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PDHL_dist_behind_atr",
+  "name_ja": "プラセボ PDHL 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PDHL_dist_ahead_atr",
+  "name_ja": "プラセボ PDHL 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PDHL_near_behind",
+  "name_ja": "プラセボ PDHL 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PDHL_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PDHL_near_ahead",
+  "name_ja": "プラセボ PDHL 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PWHL_dist_atr",
+  "name_ja": "プラセボ PWHL 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_PWHL_type",
+  "name_ja": "プラセボ PWHL 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PWHL_dist_behind_atr",
+  "name_ja": "プラセボ PWHL 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PWHL_dist_ahead_atr",
+  "name_ja": "プラセボ PWHL 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PWHL_near_behind",
+  "name_ja": "プラセボ PWHL 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PWHL_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PWHL_near_ahead",
+  "name_ja": "プラセボ PWHL 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_TRAD_dist_atr",
+  "name_ja": "プラセボ PP_TRAD 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_PP_TRAD_type",
+  "name_ja": "プラセボ PP_TRAD 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_TRAD_dist_behind_atr",
+  "name_ja": "プラセボ PP_TRAD 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_TRAD_dist_ahead_atr",
+  "name_ja": "プラセボ PP_TRAD 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_TRAD_near_behind",
+  "name_ja": "プラセボ PP_TRAD 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_TRAD_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_TRAD_near_ahead",
+  "name_ja": "プラセボ PP_TRAD 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_FIB_dist_atr",
+  "name_ja": "プラセボ PP_FIB 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_PP_FIB_type",
+  "name_ja": "プラセボ PP_FIB 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_FIB_dist_behind_atr",
+  "name_ja": "プラセボ PP_FIB 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_FIB_dist_ahead_atr",
+  "name_ja": "プラセボ PP_FIB 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_FIB_near_behind",
+  "name_ja": "プラセボ PP_FIB 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_FIB_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_FIB_near_ahead",
+  "name_ja": "プラセボ PP_FIB 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_CAM_dist_atr",
+  "name_ja": "プラセボ PP_CAM 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_PP_CAM_type",
+  "name_ja": "プラセボ PP_CAM 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_CAM_dist_behind_atr",
+  "name_ja": "プラセボ PP_CAM 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_PP_CAM_dist_ahead_atr",
+  "name_ja": "プラセボ PP_CAM 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_CAM_near_behind",
+  "name_ja": "プラセボ PP_CAM 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_PP_CAM_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_PP_CAM_near_ahead",
+  "name_ja": "プラセボ PP_CAM 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBR_dist_atr",
+  "name_ja": "プラセボ FIBR 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_FIBR_type",
+  "name_ja": "プラセボ FIBR 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBR_dist_behind_atr",
+  "name_ja": "プラセボ FIBR 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBR_dist_ahead_atr",
+  "name_ja": "プラセボ FIBR 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_FIBR_near_behind",
+  "name_ja": "プラセボ FIBR 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBR_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_FIBR_near_ahead",
+  "name_ja": "プラセボ FIBR 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBE_dist_atr",
+  "name_ja": "プラセボ FIBE 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_FIBE_type",
+  "name_ja": "プラセボ FIBE 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBE_dist_behind_atr",
+  "name_ja": "プラセボ FIBE 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_FIBE_dist_ahead_atr",
+  "name_ja": "プラセボ FIBE 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_FIBE_near_behind",
+  "name_ja": "プラセボ FIBE 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_FIBE_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_FIBE_near_ahead",
+  "name_ja": "プラセボ FIBE 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_LTF_dist_atr",
+  "name_ja": "プラセボ SW_LTF 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_SW_LTF_type",
+  "name_ja": "プラセボ SW_LTF 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_LTF_dist_behind_atr",
+  "name_ja": "プラセボ SW_LTF 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_LTF_dist_ahead_atr",
+  "name_ja": "プラセボ SW_LTF 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_SW_LTF_near_behind",
+  "name_ja": "プラセボ SW_LTF 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_LTF_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_SW_LTF_near_ahead",
+  "name_ja": "プラセボ SW_LTF 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_dist_atr"
+  ],
+  "formula": "|c-Lv|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_HTF_dist_atr",
+  "name_ja": "プラセボ SW_HTF 最も近い水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_type"
+  ],
+  "formula": "Lv.level_type",
+  "group": "LEVEL",
+  "kind": "CAT",
+  "name": "lvp_SW_HTF_type",
+  "name_ja": "プラセボ SW_HTF 最も近い水準の型",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_dist_behind_atr"
+  ],
+  "formula": "|c-Lv_b|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_HTF_dist_behind_atr",
+  "name_ja": "プラセボ SW_HTF 背中側の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_dist_ahead_atr"
+  ],
+  "formula": "|c-Lv_a|/atr",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_SW_HTF_dist_ahead_atr",
+  "name_ja": "プラセボ SW_HTF 進行方向の水準までの距離",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_near_behind"
+  ],
+  "formula": "dist_behind_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_SW_HTF_near_behind",
+  "name_ja": "プラセボ SW_HTF 背中を支える水準が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_SW_HTF_near_ahead"
+  ],
+  "formula": "dist_ahead_atr<=0.25",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lvp_SW_HTF_near_ahead",
+  "name_ja": "プラセボ SW_HTF 進行方向の壁が近い",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_any_behind_count"
+  ],
+  "formula": "near_behind の family を出どころに直した種類数",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_any_behind_count",
+  "name_ja": "本物 背中側の近い水準の出どころの数",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_any_ahead_count"
+  ],
+  "formula": "near_ahead の family を出どころに直した種類数",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lv_any_ahead_count",
+  "name_ja": "本物 進行方向の近い水準の出どころの数",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_any_behind_count"
+  ],
+  "formula": "near_behind の family を出どころに直した種類数",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_any_behind_count",
+  "name_ja": "プラセボ 背中側の近い水準の出どころの数",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lvp_any_ahead_count"
+  ],
+  "formula": "near_ahead の family を出どころに直した種類数",
+  "group": "LEVEL",
+  "kind": "RAW",
+  "name": "lvp_any_ahead_count",
+  "name_ja": "プラセボ 進行方向の近い水準の出どころの数",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBR_separable"
+  ],
+  "formula": "1/0/None",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBR_separable",
+  "name_ja": "FIBR のプラセボが分離できた",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "lv_FIBE_separable"
+  ],
+  "formula": "1/0/None",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "lv_FIBE_separable",
+  "name_ja": "FIBE のプラセボが分離できた",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "f_lv_confl"
+  ],
+  "formula": "lv_any_behind_count>=2",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "f_lv_confl",
+  "name_ja": "水準の重なり",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": true,
+  "voter": true
+ },
+ {
+  "columns": [
+   "f_lvp_confl"
+  ],
+  "formula": "lvp_any_behind_count>=2",
+  "group": "LEVEL",
+  "kind": "FLAG",
+  "name": "f_lvp_confl",
+  "name_ja": "プラセボ水準の重なり",
+  "scope": "LEVEL",
+  "source": "addendum:§2.3.2",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_TREND"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_TREND",
+  "name_ja": "グループ TREND の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_MEAN_REVERSION"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_MEAN_REVERSION",
+  "name_ja": "グループ MEAN_REVERSION の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_MOMENTUM"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_MOMENTUM",
+  "name_ja": "グループ MOMENTUM の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_STRUCTURE"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_STRUCTURE",
+  "name_ja": "グループ STRUCTURE の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_PATTERN"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_PATTERN",
+  "name_ja": "グループ PATTERN の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_LEVEL"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_LEVEL",
+  "name_ja": "グループ LEVEL の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_TIME"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_TIME",
+  "name_ja": "グループ TIME の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_VOLATILITY"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_VOLATILITY",
+  "name_ja": "グループ VOLATILITY の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "grp_FUNDAMENTAL"
+  ],
+  "formula": "投票列の平均 >= 0.5",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "grp_FUNDAMENTAL",
+  "name_ja": "グループ FUNDAMENTAL の成立",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "c_groups"
+  ],
+  "formula": "9 グループのうち 1 の数",
+  "group": "META",
+  "kind": "RAW",
+  "name": "c_groups",
+  "name_ja": "成立グループの数",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "c_groups_known"
+  ],
+  "formula": "None でない数",
+  "group": "META",
+  "kind": "RAW",
+  "name": "c_groups_known",
+  "name_ja": "判定できたグループの数",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "c_groups_tech"
+  ],
+  "formula": "8 グループのうち 1 の数",
+  "group": "META",
+  "kind": "RAW",
+  "name": "c_groups_tech",
+  "name_ja": "成立グループの数 (ファンダ以外)",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "c_groups_tech_known"
+  ],
+  "formula": "None でない数",
+  "group": "META",
+  "kind": "RAW",
+  "name": "c_groups_tech_known",
+  "name_ja": "判定できた数 (ファンダ以外)",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "c_groups_placebo"
+  ],
+  "formula": "lvp で数えた c_groups_tech",
+  "group": "META",
+  "kind": "RAW",
+  "name": "c_groups_placebo",
+  "name_ja": "成立グループの数 (プラセボ水準)",
+  "scope": "GROUP",
+  "source": "addendum:§2.4.3",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_family"
+  ],
+  "formula": "Level.family",
+  "group": "META",
+  "kind": "CAT",
+  "name": "t_family",
+  "name_ja": "対象の水準の family",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_level_type"
+  ],
+  "formula": "Level.level_type",
+  "group": "META",
+  "kind": "CAT",
+  "name": "t_level_type",
+  "name_ja": "対象の水準の型",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_origin"
+  ],
+  "formula": "ORIGIN[family]",
+  "group": "META",
+  "kind": "CAT",
+  "name": "t_origin",
+  "name_ja": "対象の水準の出どころ",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_source"
+  ],
+  "formula": "REAL/PLACEBO/RANDOM",
+  "group": "META",
+  "kind": "CAT",
+  "name": "t_source",
+  "name_ja": "本物かプラセボか",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_obj_gen"
+  ],
+  "formula": "gen",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_obj_gen",
+  "name_ja": "対象の世代",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_obj_age_bars"
+  ],
+  "formula": "k-created_k",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_obj_age_bars",
+  "name_ja": "対象の経過本数",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_touch_events"
+  ],
+  "formula": "その世代のタッチ数",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_touch_events",
+  "name_ja": "タッチイベントの数",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_touches3"
+  ],
+  "formula": "t_touch_events>=3",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "t_touches3",
+  "name_ja": "タッチが 3 回以上",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_confirm_kind"
+  ],
+  "formula": "BODY/PIN/ENGULF",
+  "group": "META",
+  "kind": "CAT",
+  "name": "t_confirm_kind",
+  "name_ja": "確認足の種類",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_break_body50"
+  ],
+  "formula": "|c-o|>=0.5*(h-l)",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "t_break_body50",
+  "name_ja": "ブレイク足の実体が半分以上",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_retest_events"
+  ],
+  "formula": "T1 のみ",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_retest_events",
+  "name_ja": "リテストの回数",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_cluster_n"
+  ],
+  "formula": "計画 3.4",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_cluster_n",
+  "name_ja": "同じ足の重複の件数",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_cluster_origins"
+  ],
+  "formula": "計画 3.4",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_cluster_origins",
+  "name_ja": "同じ足の出どころの種類数",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_stop_dist_pips"
+  ],
+  "formula": "|c-stop|/pip",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_stop_dist_pips",
+  "name_ja": "損切りまでの幅 (pips)",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_stop_dist_atr"
+  ],
+  "formula": "|c-stop|/atr",
+  "group": "META",
+  "kind": "RAW",
+  "name": "t_stop_dist_atr",
+  "name_ja": "損切りまでの幅 (ATR 倍)",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ },
+ {
+  "columns": [
+   "t_stop_ge_5x_cost"
+  ],
+  "formula": "dist>=5*往復コスト",
+  "group": "META",
+  "kind": "FLAG",
+  "name": "t_stop_ge_5x_cost",
+  "name_ja": "損切り幅がコストの 5 倍以上",
+  "scope": "TRIGGER",
+  "source": "C1:§3.6",
+  "test": false,
+  "voter": false
+ }
+]
