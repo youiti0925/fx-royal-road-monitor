@@ -31,6 +31,8 @@ fx-monitor-flag-dissent = "fx_monitor.tools.flag_dissent:main"
 fx-monitor-monthly-report = "fx_monitor.tools.monthly_report:main"
 fx-monitor-dashboard = "fx_monitor.tools.dashboard:main"
 fx-monitor-dump-doctrine = "fx_monitor.tools.dump_doctrine:main"
+fx-monitor-research-build = "fx_monitor.tools.research_build:main"
+fx-monitor-research-report = "fx_monitor.tools.research_report:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
