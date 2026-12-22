@@ -81,3 +81,12 @@ ownerさんの返事はまだありません。第 1 周は設計の「推奨」
 | イベント（ファンダ）の因子 | 出典つきの表が無いので全部「不明」。H7 は測定不能（C1-20、C1-29） |
 | D1 の EMA200 | 作らない（C1-24） |
 | 数年分での再現・昇格 | 第 1 周では扱わない。結果は全部「暫定」（C1-16） |
+
+## 5. 段階 1 の実装で決めたこと・分かったこと
+
+| ID | 決めたこと | 理由 |
+|---|---|---|
+| C1-30 | 計画 §1.8 の `test_safety_lint_patterns_absent_in_src`（`src/` 全体で当たり 0）は **未実装**。計画の前提が実態と違うため。代わりではない別名のテスト `test_new_packages_have_no_safety_lint_patterns`（`market`・`structure`・`research` だけを 4 本の正規表現で検査）を置いた | 既存の `src/fx_monitor/live/safety_guard.py` 24〜30 行目が禁止語の一覧そのものを持つため、§0.9 の 1 本目の grep とワークフローの 1 本目は、この段階の前から当たる。既存ファイルは編集できず、除外を足すとテストを弱めることになる。扱い（除外を認めるか等）は指示待ち |
+| C1-31 | `wave_dow_state` は `atr_w[asof_i]` が NaN なら `("UNKNOWN", False)` | 「不明は 0 や別の値に置き換えない」に合わせる |
+| C1-32 | `wave_json` は有限でない浮動小数（`len_atr` が計算できない時）を `null` にする | 標準の JSON にするため |
+| C1-33 | `WaveSeries.atr_w` は `atr_override` があっても常に Wilder ATR（`thr` だけが差し替わる）。`len_atr` は `atr_w` を使い、0 か NaN なら NaN | 型の定義の文字どおり。`atr_override` はテスト専用 |
