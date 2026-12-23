@@ -1,0 +1,80 @@
+{
+ "base_population": 814,
+ "minus_120_read_before": 694,
+ "minus_overlapping_those": 625,
+ "minus_short_history": 608,
+ "minus_stop_not_beyond_close": 608,
+ "originals": 440,
+ "copies": 40,
+ "images": 480,
+ "short_cells": [
+  {
+   "block": 0,
+   "pair": "GBPUSD",
+   "got": 12,
+   "quota": 15
+  },
+  {
+   "block": 0,
+   "pair": "AUDUSD",
+   "got": 14,
+   "quota": 15
+  },
+  {
+   "block": 1,
+   "pair": "GBPUSD",
+   "got": 14,
+   "quota": 15
+  }
+ ],
+ "taken_by_pass": {
+  "pass1": 421,
+  "pass2_overlap": 14,
+  "pass3_overlap": 3,
+  "pass3": 2
+ },
+ "originals_overlapping_another": 33,
+ "by_time_block": {
+  "0": 74,
+  "1": 74,
+  "2": 73,
+  "3": 73,
+  "4": 73,
+  "5": 73
+ },
+ "by_pair": {
+  "AUDUSD": 87,
+  "EURJPY": 89,
+  "EURUSD": 91,
+  "GBPUSD": 84,
+  "USDJPY": 89
+ },
+ "by_tf": {
+  "M15": 358,
+  "H1": 63,
+  "H4": 19
+ },
+ "by_family": {
+  "double_top": 144,
+  "double_bottom": 128,
+  "inverse_head_and_shoulders": 85,
+  "head_and_shoulders": 83
+ },
+ "by_side": {
+  "-1": 227,
+  "1": 213
+ },
+ "by_reader": {
+  "0": 55,
+  "1": 55,
+  "2": 55,
+  "3": 55,
+  "4": 55,
+  "5": 55,
+  "6": 55,
+  "7": 55
+ },
+ "deviations": [
+  "DESIGN.md: 480 originals + 40 copies = 520 pictures. The builder task caps pictures at 480 including copies: 440 originals (cells of 14 or 15) + 40 copies; 8 reader blocks of 55 + 5 = 60; c000..c479. Changed before any picture was rendered or any outcome computed."
+ ]
+}

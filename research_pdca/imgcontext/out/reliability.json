@@ -1,0 +1,131 @@
+{
+ "all": {
+  "pairs": 40,
+  "total_mean_abs_diff": 3.0,
+  "total_spearman": 0.90071698268964,
+  "a": {
+   "mean_abs_diff": 0.875,
+   "within_5": 1.0
+  },
+  "b": {
+   "mean_abs_diff": 0.875,
+   "within_5": 1.0
+  },
+  "c": {
+   "mean_abs_diff": 1.0,
+   "within_5": 1.0
+  },
+  "d": {
+   "mean_abs_diff": 0.5,
+   "within_5": 1.0
+  },
+  "e": {
+   "mean_abs_diff": 1.25,
+   "within_5": 0.975
+  },
+  "items_within_5": 0.9949999999999999
+ },
+ "same_reader": {
+  "pairs": 14,
+  "total_mean_abs_diff": 0.0,
+  "total_spearman": 1.0,
+  "a": {
+   "mean_abs_diff": 0.0,
+   "within_5": 1.0
+  },
+  "b": {
+   "mean_abs_diff": 0.0,
+   "within_5": 1.0
+  },
+  "c": {
+   "mean_abs_diff": 0.0,
+   "within_5": 1.0
+  },
+  "d": {
+   "mean_abs_diff": 0.0,
+   "within_5": 1.0
+  },
+  "e": {
+   "mean_abs_diff": 0.0,
+   "within_5": 1.0
+  },
+  "items_within_5": 1.0
+ },
+ "cross_reader": {
+  "pairs": 26,
+  "total_mean_abs_diff": 4.615384615384615,
+  "total_spearman": 0.839812734195908,
+  "a": {
+   "mean_abs_diff": 1.3461538461538463,
+   "within_5": 1.0
+  },
+  "b": {
+   "mean_abs_diff": 1.3461538461538463,
+   "within_5": 1.0
+  },
+  "c": {
+   "mean_abs_diff": 1.5384615384615385,
+   "within_5": 1.0
+  },
+  "d": {
+   "mean_abs_diff": 0.7692307692307693,
+   "within_5": 1.0
+  },
+  "e": {
+   "mean_abs_diff": 1.9230769230769231,
+   "within_5": 0.9615384615384616
+  },
+  "items_within_5": 0.9923076923076923
+ },
+ "designed_kind_counts": {
+  "same": 24,
+  "cross": 16
+ },
+ "RELIABLE": true,
+ "by_session": {
+  "agent-a307dcbbff36a8052": {
+   "n": 74,
+   "mean": 54.25675675675676,
+   "sd": 11.368137172023392,
+   "first": "c320",
+   "last": "c399"
+  },
+  "agent-a487cb60ab480be28": {
+   "n": 72,
+   "mean": 56.388888888888886,
+   "sd": 10.884224992052548,
+   "first": "c000",
+   "last": "c079"
+  },
+  "agent-a48dc5f2f8bf35667": {
+   "n": 72,
+   "mean": 57.083333333333336,
+   "sd": 9.668811482956825,
+   "first": "c240",
+   "last": "c319"
+  },
+  "agent-aa2ee21739cd671db": {
+   "n": 74,
+   "mean": 55.945945945945944,
+   "sd": 11.547272573532206,
+   "first": "c400",
+   "last": "c479"
+  },
+  "agent-adf43cd80b10a0f59": {
+   "n": 73,
+   "mean": 56.36986301369863,
+   "sd": 10.38362338989605,
+   "first": "c160",
+   "last": "c239"
+  },
+  "agent-afae72dac4182b6f5": {
+   "n": 75,
+   "mean": 54.4,
+   "sd": 11.118526054366274,
+   "first": "c080",
+   "last": "c159"
+  }
+ },
+ "unread_originals": 0,
+ "left_agreement": "not available: readers did not return 'left'"
+}
