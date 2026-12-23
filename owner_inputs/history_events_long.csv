@@ -1,0 +1,205 @@
+ts_utc,currency,impact,name,source,checked_by
+2024-03-07T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240307~a5fa52b82b.en.html,ai_web_20261223
+2024-03-07T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240307~a5fa52b82b.en.html,ai_web_20261223
+2024-03-07T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240307~a5fa52b82b.en.html,ai_web_20261223
+2024-03-08T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-03-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-03-20T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm,ai_web_20261223
+2024-03-20T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm,ai_web_20261223
+2024-03-20T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20240320.htm,ai_web_20261223_time_unverified
+2024-04-05T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-04-10T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-04-11T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html,ai_web_20261223
+2024-04-11T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html,ai_web_20261223
+2024-04-11T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html,ai_web_20261223
+2024-05-01T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm,ai_web_20261223
+2024-05-01T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm,ai_web_20261223
+2024-05-01T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20240501.htm,ai_web_20261223_time_unverified
+2024-05-03T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-05-15T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-06-06T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html,ai_web_20261223
+2024-06-06T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html,ai_web_20261223
+2024-06-06T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html,ai_web_20261223
+2024-06-07T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-06-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-06-12T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm,ai_web_20261223
+2024-06-12T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm,ai_web_20261223
+2024-06-12T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20240612.htm,ai_web_20261223_time_unverified
+2024-07-05T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-07-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-07-18T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240718~b9e0ddd9d5.en.html,ai_web_20261223
+2024-07-18T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240718~b9e0ddd9d5.en.html,ai_web_20261223
+2024-07-18T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240718~b9e0ddd9d5.en.html,ai_web_20261223
+2024-07-31T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm,ai_web_20261223
+2024-07-31T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm,ai_web_20261223
+2024-07-31T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20240731.htm,ai_web_20261223_time_unverified
+2024-08-02T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-08-14T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-09-06T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-09-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-09-12T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html,ai_web_20261223
+2024-09-12T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html,ai_web_20261223
+2024-09-12T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html,ai_web_20261223
+2024-09-18T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm,ai_web_20261223
+2024-09-18T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm,ai_web_20261223
+2024-09-18T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20240918.htm,ai_web_20261223_time_unverified
+2024-10-04T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-10-10T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-10-17T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241017~aa366eaf20.en.html,ai_web_20261223
+2024-10-17T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241017~aa366eaf20.en.html,ai_web_20261223
+2024-10-17T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241017~aa366eaf20.en.html,ai_web_20261223
+2024-11-01T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-11-07T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm,ai_web_20261223
+2024-11-07T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm,ai_web_20261223
+2024-11-07T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20241107.htm,ai_web_20261223_time_unverified
+2024-11-13T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-12-06T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-12-11T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2024/home.htm,ai_web_20261223
+2024-12-12T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241212~2acab6e51e.en.html,ai_web_20261223
+2024-12-12T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241212~2acab6e51e.en.html,ai_web_20261223
+2024-12-12T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241212~2acab6e51e.en.html,ai_web_20261223
+2024-12-18T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm,ai_web_20261223
+2024-12-18T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm,ai_web_20261223
+2024-12-18T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20241218.htm,ai_web_20261223_time_unverified
+2025-01-10T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-01-15T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-01-29T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm,ai_web_20261223
+2025-01-29T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm,ai_web_20261223
+2025-01-29T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm,ai_web_20261223
+2025-01-30T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250130~530b29e622.en.html,ai_web_20261223
+2025-01-30T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250130~530b29e622.en.html,ai_web_20261223
+2025-01-30T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250130~530b29e622.en.html,ai_web_20261223
+2025-02-07T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-02-12T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-03-06T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html,ai_web_20261223
+2025-03-06T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html,ai_web_20261223
+2025-03-06T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html,ai_web_20261223
+2025-03-07T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-03-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-03-19T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm,ai_web_20261223
+2025-03-19T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm,ai_web_20261223
+2025-03-19T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm,ai_web_20261223
+2025-04-04T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-04-10T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-04-17T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250417~42727d0735.en.html,ai_web_20261223
+2025-04-17T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250417~42727d0735.en.html,ai_web_20261223
+2025-04-17T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250417~42727d0735.en.html,ai_web_20261223
+2025-05-02T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-05-07T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm,ai_web_20261223
+2025-05-07T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm,ai_web_20261223
+2025-05-07T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm,ai_web_20261223
+2025-05-13T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-06-05T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html,ai_web_20261223
+2025-06-05T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html,ai_web_20261223
+2025-06-05T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html,ai_web_20261223
+2025-06-06T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-06-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-06-18T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm,ai_web_20261223
+2025-06-18T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm,ai_web_20261223
+2025-06-18T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm,ai_web_20261223
+2025-07-03T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-07-15T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-07-24T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250724~50bc70e13f.en.html,ai_web_20261223
+2025-07-24T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250724~50bc70e13f.en.html,ai_web_20261223
+2025-07-24T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250724~50bc70e13f.en.html,ai_web_20261223
+2025-07-30T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm,ai_web_20261223
+2025-07-30T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm,ai_web_20261223
+2025-07-30T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm,ai_web_20261223
+2025-08-01T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-08-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-09-05T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-09-11T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html,ai_web_20261223
+2025-09-11T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html,ai_web_20261223
+2025-09-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-09-11T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html,ai_web_20261223
+2025-09-17T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm,ai_web_20261223
+2025-09-17T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm,ai_web_20261223
+2025-09-17T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2025-september.htm,ai_web_20261223
+2025-10-24T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-10-29T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm,ai_web_20261223
+2025-10-29T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm,ai_web_20261223
+2025-10-29T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2025-october.htm,ai_web_20261223
+2025-10-30T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251030~cf0540b5c0.en.html,ai_web_20261223
+2025-10-30T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251030~cf0540b5c0.en.html,ai_web_20261223
+2025-10-30T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251030~cf0540b5c0.en.html,ai_web_20261223
+2025-11-20T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-12-10T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm,ai_web_20261223
+2025-12-10T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm,ai_web_20261223
+2025-12-10T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2025-december.htm,ai_web_20261223
+2025-12-16T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-12-18T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251218~58b0e415a6.en.html,ai_web_20261223
+2025-12-18T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251218~58b0e415a6.en.html,ai_web_20261223
+2025-12-18T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2025/home.htm,ai_web_20261223
+2025-12-18T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251218~58b0e415a6.en.html,ai_web_20261223
+2026-01-09T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-01-13T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-01-28T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm,ai_web_20261223
+2026-01-28T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm,ai_web_20261223
+2026-01-28T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-january.htm,ai_web_20261223
+2026-02-05T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html,ai_web_20261223
+2026-02-05T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html,ai_web_20261223
+2026-02-05T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html,ai_web_20261223
+2026-02-11T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-02-13T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-03-06T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-03-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-03-18T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm,ai_web_20261223
+2026-03-18T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm,ai_web_20261223
+2026-03-18T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-march.htm,ai_web_20261223
+2026-03-19T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html,ai_web_20261223
+2026-03-19T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html,ai_web_20261223
+2026-03-19T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html,ai_web_20261223
+2026-04-03T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-04-10T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-04-29T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm,ai_web_20261223
+2026-04-29T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm,ai_web_20261223
+2026-04-29T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-04.htm,ai_web_20261223
+2026-04-30T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html,ai_web_20261223
+2026-04-30T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html,ai_web_20261223
+2026-04-30T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html,ai_web_20261223
+2026-05-08T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-05-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-06-05T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-06-10T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-06-11T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html,ai_web_20261223
+2026-06-11T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html,ai_web_20261223
+2026-06-11T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html,ai_web_20261223
+2026-06-17T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm,ai_web_20261223
+2026-06-17T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm,ai_web_20261223
+2026-06-17T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-june.htm,ai_web_20261223
+2026-07-02T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-07-14T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-07-23T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html,ai_web_20261223
+2026-07-23T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html,ai_web_20261223
+2026-07-23T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html,ai_web_20261223
+2026-07-29T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm,ai_web_20261223
+2026-07-29T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm,ai_web_20261223
+2026-07-29T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-july.htm,ai_web_20261223
+2026-08-07T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-08-12T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-09-04T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-09-10T12:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html,ai_web_20261223
+2026-09-10T12:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html,ai_web_20261223
+2026-09-10T12:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html,ai_web_20261223
+2026-09-11T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-09-16T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm,ai_web_20261223
+2026-09-16T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm,ai_web_20261223
+2026-09-16T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-september.htm,ai_web_20261223
+2026-10-02T12:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-10-14T12:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-10-28T18:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,ai_web_20261223
+2026-10-28T18:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,ai_web_20261223
+2026-10-28T18:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-october.htm,ai_web_20261223
+2026-10-29T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html,ai_web_20261223
+2026-10-29T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html,ai_web_20261223
+2026-10-29T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html,ai_web_20261223
+2026-11-06T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-11-10T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-12-04T13:30:00Z,USD,HIGH,Non-Farm Employment Change,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-12-09T19:00:00Z,USD,HIGH,FOMC Statement,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,ai_web_20261223
+2026-12-09T19:00:00Z,USD,HIGH,Federal Funds Rate,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,ai_web_20261223
+2026-12-09T19:30:00Z,USD,HIGH,FOMC Press Conference,https://www.federalreserve.gov/newsevents/2026-december.htm,ai_web_20261223
+2026-12-10T13:30:00Z,USD,HIGH,CPI m/m,https://www.bls.gov/schedule/2026/home.htm,ai_web_20261223
+2026-12-17T13:15:00Z,EUR,HIGH,Main Refinancing Rate,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html,ai_web_20261223
+2026-12-17T13:15:00Z,EUR,HIGH,Monetary Policy Statement,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html,ai_web_20261223
+2026-12-17T13:45:00Z,EUR,HIGH,ECB Press Conference,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html,ai_web_20261223
