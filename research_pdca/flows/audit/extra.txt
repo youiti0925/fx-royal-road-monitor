@@ -2,3 +2,7 @@ fxcm_m1_old BidOpen equals previous BidClose: 100.0%
 tp8/sl30 fxcm_m1_old cost 0.3 n 533 win 69.4 BE 57.7 mean +1.91 t 4.78 dd 104 worst -30.3 {np.int64(2015): 98, np.int64(2016): 232, np.int64(2017): 170, np.int64(2018): 117, np.int64(2019): 125, np.int64(2020): 115, np.int64(2021): 161} ambiguous 0
 tp8/sl30 fxcm_m1_old cost 0.8 n 533 win 68.1 BE 59.3 mean +1.41 t 3.53 dd 110 worst -30.8  ambiguous 0
 tp8/sl30 fxcm_m1_old cost 1.5 n 533 win 65.9 BE 61.3 mean +0.71 t 1.78 dd 119 worst -31.5  ambiguous 0
+fxcm_m1 BidOpen equals previous BidClose: 100.0%
+tp8/sl30 fxcm_m1 cost 0.3 n 348 win 79.0 BE 67.6 mean +2.68 t 4.59 dd 91 worst -30.3 {np.int64(2022): 290, np.int64(2023): 193, np.int64(2024): 171, np.int64(2025): 201, np.int64(2026): 77} ambiguous 0
+tp8/sl30 fxcm_m1 cost 0.8 n 348 win 79.0 BE 69.8 mean +2.18 t 3.73 dd 101 worst -30.8  ambiguous 0
+tp8/sl30 fxcm_m1 cost 1.5 n 348 win 78.7 BE 72.4 mean +1.48 t 2.53 dd 117 worst -31.5  ambiguous 0
