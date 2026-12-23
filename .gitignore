@@ -51,3 +51,4 @@ research_pdca/confluence/**/out/
 research_pdca/confluence/**/.venv/
 research_pdca/**/*.parquet
 research_pdca/events/cache*/
+research_pdca/materials/drive/
