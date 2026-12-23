@@ -1,0 +1,71 @@
+id,status,where,note
+K01,missing,,No fundamentals column or data source.
+K02,missing,,No event calendar.
+K03,missing,,No news window.
+K04,missing,,No window and no undecided line.
+K05,missing,,No statement or intervention handling.
+K06,missing,,No crisis detector.
+K07,missing,,"D1, H4, H1 only; no weekly."
+K08,missing,,"P and B require H4 and D1 to agree, but R entries are allowed against a D1 uptrend shown as turning (report section 5, charts 16, 17, 19). No count of 0 printed; no weekly."
+K09,missing,,Partial: P pulls back to the prior high or SMA20(H4); B and R use H1/H4 levels. No named higher-timeframe zone for every entry followed by a lower-timeframe pattern.
+K10,missing,,"Uses 1.5R room to a wall, not an ATR x3 distance to D1/W1 levels or round numbers."
+K11,missing,,Study chose no P/B trade in a range by itself; no owner decision.
+K12,missing,,Study required H4 and D1 agreement by itself; no owner decision.
+K13,implemented,research_pdca/trendfirst/code/entries.py:58;research_pdca/trendfirst/code/charts.py:194,"Dow state from confirmed swings on H4 (3 highs and lows) and D1 (2); swings labelled on D1/H4 charts. H1 swings are only marked, with no H1 state used; no weekly layer (see K07)."
+K14,implemented,research_pdca/trendfirst/code/entries.py:80;research_pdca/trendfirst/code/entries.py:83,"Break of last swing low/high tested on close, not wick. No wick-only test case was written."
+K15,missing,,"R entries are taken after the Dow state has broken, so direction does not equal a stated-timeframe Dow direction for all entries."
+K16,missing,,Swing sizes chosen by the AI; no owner decision.
+K17,missing,,No slanted lines.
+K18,missing,,No slanted lines.
+K19,missing,,No slanted lines; no owner decision.
+K20,missing,,Owner line rule not implemented at all.
+K21,missing,,No slanted lines; no owner decision.
+K22,missing,,No slanted lines or necklines (report states they are not used).
+K23,missing,,Swing levels are only clustered; none of the four filters is applied.
+K24,missing,,"Single price lines with 0.1 ATR touch, not zones with a candle sign."
+K25,missing,,No converging-formation check.
+K26,missing,,Not built; no owner decision.
+K27,missing,,Break-retest entries do not check build-up or the three signs.
+K28,missing,,0.3 ATR close break on H1 (entries.py:260) but no next-candle continuation check.
+K29,missing,,No triple confluence.
+K30,missing,,No axis count.
+K31,missing,,No Fibonacci 50-61.8 zone (a 38 percent depth filter only).
+K32,missing,,No Fibonacci leg; no owner decision.
+K33,missing,,No neckline reversal pattern.
+K34,missing,,No double top/bottom test.
+K35,missing,,No head-and-shoulders; no owner decision.
+K36,missing,,"Retest of a broken level exists but not the three steps (held twice, strong break, opposite role)."
+K37,missing,,No band width decision.
+K38,missing,,No setup coverage table.
+K39,missing,,No waveform shape recognition; old app was run for comparison (report section 4) but nothing reused.
+K40,missing,,"Trigger is a close above the previous high, not a defined reversal candle inside a higher-timeframe zone."
+K41,missing,,No confirmation candle types.
+K42,missing,,No 1.0 ATR body test.
+K43,missing,,Retest exists but no 0.3-1.0 ATR depth test and no entry_strategy column.
+K44,missing,,"SMA20(H4) alone can qualify the pullback zone (entries.py:237), so removing it changes the entry set."
+K45,missing,,SMA is used; no market-state statement per indicator and no 'not used' list.
+K46,missing,,Indicator periods chosen by the AI; no owner decision.
+K47,missing,,No eight-item table.
+K48,missing,,No eight-item split-signs rule.
+K49,missing,,No five-axis count.
+K50,missing,,No six-question checklist.
+K51,missing,,No owner decision on combining counts.
+K52,implemented,research_pdca/trendfirst/code/entries.py:204;research_pdca/trendfirst/code/part2.py:18,Stop and target fixed on the signal record at H1 close; 48h and weekend exit added.
+K53,missing,,"Stop is not named per structure per entry method; a max(1 ATR, 15 pips) floor (entries.py:192) can move it off the structure."
+K54,missing,,"Structure price is the input, but the floor at entries.py:192 can turn it into a pure ATR or fixed-pip stop."
+K55,missing,,Buffer 0.3 ATR chosen by the AI; no owner decision.
+K56,missing,,Minimum room is 1.5R (entries.py:16) and a 1R variant is also traded.
+K57,missing,,"Target is the nearest H4/D1 swing, but with no wall it is set at 2R (entries.py:201), an arbitrary distance."
+K58,missing,,Time limit and exits chosen by the AI; no owner decision.
+K59,missing,,No per-trade review table with the owner's questions.
+K60,missing,,No owner approval. Results were computed (11:41-12:00) before the charts existed (12:09); charts print the outcomes.
+K61,missing,,Partial: report section 5 gives pass/fail and defects after results; no per-chart self-check note made before showing.
+K62,missing,,No material file or line is cited anywhere in code or report; no list of AI additions.
+K63,missing,,No registered rule file; code and results were committed together and rules were revised twice after seeing results.
+K64,implemented,docs/research/trend_first.md:3;docs/research/trend_first.md:90,"Pairs, period, data, entry rules and counts stated in Japanese. Some English codes appear beside Japanese names."
+K65,implemented,docs/research/trend_first.md:51;docs/research/trend_first.md:117,Win rate tables carry break-even. The chart README gives win counts without it.
+K66,missing,,Owner's 70 percent target neither quoted nor confirmed.
+K67,missing,,"Analyses the old against-trend entries, but links no cause-and-countermeasure note of the previous study."
+K68,missing,,"Not a time-of-day study, but its 'royal road' is the AI's own definition with no waveform shape recognition and no material behind it."
+K69,missing,,"Limits are listed, but there are no separate checked / not-checked lists."
+K70,missing,,"Pairs, timeframes and 0.3 pips cost stated; no owner confirmation."
