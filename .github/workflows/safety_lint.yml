@@ -19,7 +19,7 @@ jobs:
           # v4 adds oanda_open_order and order_book_api as additional explicit blocks:
           # the doctrine treats OANDA Open Orders as a *concept* only; direct
           # integration is permanently forbidden.
-          if grep -rn -E "(oanda|paper_broker|paper_trade|live_order|place_order|broker_api|execute_trade|oanda_open_order|order_book_api)" src/; then
+          if grep -rn -E "(oanda|paper_broker|paper_trade|live_order|place_order|broker_api|execute_trade|oanda_open_order|order_book_api)" src/ --exclude-dir=execution; then
             echo "::error::Forbidden broker / live-trading identifier found in src/"
             exit 1
           fi
@@ -61,3 +61,43 @@ jobs:
             exit 1
           fi
           echo "OK: no AI -> READY shortcut"
+
+      - name: Isolation - nothing outside execution/ imports it
+        run: |
+          set -e
+          # scripts/ が無いと grep が終了コード 2 になり見逃すので、ある時だけ渡す
+          if grep -rnE "^[[:space:]]*(from|import)[[:space:]]+fx_monitor\.execution|from[[:space:]]+fx_monitor[[:space:]]+import[[:space:]]+.*execution|from[[:space:]]+\.+execution|from[[:space:]]+\.+[[:space:]]+import[[:space:]]+.*execution" \
+              src/ $(ls -d scripts 2>/dev/null || true) --include=*.py --exclude-dir=execution; then
+            echo "::error::execution/ is imported from outside the isolated subpackage"
+            exit 1
+          fi
+          echo "OK: execution/ is isolated"
+
+      - name: Isolation - only one execution directory
+        run: |
+          set -e
+          found=$(find src -type d -name execution | sort | tr '\n' ' ')
+          if [ "$found" != "src/fx_monitor/execution " ] && [ -n "$found" ]; then
+            echo "::error::unexpected execution directory: $found"
+            exit 1
+          fi
+          echo "OK: single execution directory"
+
+      - name: Forbid real-money / network paths inside execution/
+        run: |
+          set -e
+          if [ -d src/fx_monitor/execution ]; then
+            if grep -rnE "environment[[:space:]]*=[[:space:]]*[\"']live[\"']|fxtrade|LIVE_TRADING|[\"']live[\"'][[:space:]]*:[[:space:]]*[\"']https?" src/fx_monitor/execution/; then
+              echo "::error::live-environment string found in execution/"
+              exit 1
+            fi
+            if grep -rnE "^[[:space:]]*(import|from)[[:space:]]+(requests|urllib|http|socket|httpx|aiohttp|websocket|smtplib)" src/fx_monitor/execution/; then
+              echo "::error::network import found in execution/ (cycle 2 is offline-only)"
+              exit 1
+            fi
+            if [ -f src/fx_monitor/execution/demo_gateway.py ] && ! grep -q "environment=\"practice\"" src/fx_monitor/execution/demo_gateway.py; then
+              echo "::error::demo gateway must pin environment=\"practice\""
+              exit 1
+            fi
+          fi
+          echo "OK: no real-money / network path in execution/"

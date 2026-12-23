@@ -54,3 +54,6 @@ notifications or trades. Hard-locked safety flags:
 - Never claim READY or "trigger now" — the system forbids it.
 - If the validation flagged warnings, surface them so the user
   knows the AI may have hallucinated coordinates.
+
+> 追補 (2026-12-22, owner の方針変更): 「発注・ブローカー・通知のコードは永久禁止」は取り下げられた。隔離した src/fx_monitor/execution/ の中だけが例外で、
+> 既定は dry-run・模擬・ネットワークなし。本物のお金の発注経路は無い。この層 (この文書の対象) の決まりは変わらない。詳細: docs/CYCLE2_PLAN.md §4、docs/DECISIONS.md C2-25。

@@ -33,6 +33,7 @@ fx-monitor-dashboard = "fx_monitor.tools.dashboard:main"
 fx-monitor-dump-doctrine = "fx_monitor.tools.dump_doctrine:main"
 fx-monitor-research-build = "fx_monitor.tools.research_build:main"
 fx-monitor-research-report = "fx_monitor.tools.research_report:main"
+fx-monitor-paper-replay = "fx_monitor.execution.cli:main"
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

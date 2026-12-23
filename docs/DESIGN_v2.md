@@ -534,6 +534,9 @@ L9 フォワード   連鎖つき記録、月次バッチ、証拠段階
 - 状態 `SETUP_COMPLETE` はコード（`derive_status`）だけが出す。LLM は状態を上げられない（検査 V3）。`from_ai_to_ready` 等の lint 対象の名前・概念を作らない。
 - 新しいページは透かし「観測専用 / READY通知不可 / 売買未使用」を必ず含み、「READY通知可能」「本番通知ON」「売買可能」を含まない（`tests/test_ai_authored_decision_screen_renderer.py:145-152`）。テスト `test_new_pages_contain_watermark_and_no_forbidden_tokens`。
 
+> 追補 (2026-12-22, owner の方針変更): 「発注・ブローカー・通知のコードは永久禁止」は取り下げられた。隔離した src/fx_monitor/execution/ の中だけが例外で、
+> 既定は dry-run・模擬・ネットワークなし。本物のお金の発注経路は無い。この層 (この文書の対象) の決まりは変わらない。詳細: docs/CYCLE2_PLAN.md §4、docs/DECISIONS.md C2-25。
+
 ---
 
 ## 7. データ層
