@@ -1,0 +1,34 @@
+L8 USDJPY max UTC 2023-12-29T21:58 max trading day 2023-12-29 PASS
+L8 EURUSD max UTC 2023-12-29T21:59 max trading day 2023-12-29 PASS
+L8 GBPUSD max UTC 2023-12-29T21:59 max trading day 2023-12-29 PASS
+L8 AUDUSD max UTC 2023-12-29T21:58 max trading day 2023-12-29 PASS
+L8 EURJPY max UTC 2023-12-29T21:57 max trading day 2023-12-29 PASS
+L8 GBPJPY max UTC 2023-12-29T21:56 max trading day 2023-12-29 PASS
+L8 AUDJPY max UTC 2023-12-29T21:56 max trading day 2023-12-29 PASS
+  note: full build has P&L on trailing no-data weekday(s): 3.689174271097424e-05
+  note: full build has P&L on trailing no-data weekday(s): 0.00011768369193488073
+  note: full build has P&L on trailing no-data weekday(s): 0.00011768369193488073
+L1 0 of 40 cut times differ (7 pairs, 8 rules each) PASS
+L2 0 of 40 cut times differ (7 pairs, 8 rules each) PASS
+compared in total 234055 fills and 3922681 decisions before the cuts
+sensitivity: deliberate one-bar look-ahead caught by truncation at 10 of 10 cuts PASS
+L6 random walk 0: B-ALL weekly t = +1.97 (without financing +2.53)
+L6 random walk 1: B-ALL weekly t = -0.19 (without financing +0.39)
+L6 random walk 2: B-ALL weekly t = +0.27 (without financing +1.05)
+L6 random walk 3: B-ALL weekly t = -0.06 (without financing +0.50)
+L6 random walk 4: B-ALL weekly t = -2.19 (without financing -1.28)
+L6 random walk 5: B-ALL weekly t = +0.05 (without financing +0.63)
+L6 random walk 6: B-ALL weekly t = -1.22 (without financing -0.43)
+L6 random walk 7: B-ALL weekly t = -1.67 (without financing -1.04)
+L6 random walk 8: B-ALL weekly t = +1.06 (without financing +1.43)
+L6 random walk 9: B-ALL weekly t = +1.25 (without financing +1.85)
+L6 t<2 in 10/10 (no financing 9/10) PASS
+L7 planted drift 0.15 sigma/day after 63-day state: B-ALL t = +12.15; rules {'B1': 13.89, 'B2': 6.5, 'B3': 8.8, 'B4': 11.34, 'B5': 4.2, 'B6': -4.37, 'B7': 10.59, 'B8': 6.87} PASS
+L7 planted drift 0.05 sigma/day after 63-day state: B-ALL t = +4.72; rules {'B1': 5.72, 'B2': 2.55, 'B3': 2.92, 'B4': 4.23, 'B5': 2.74, 'B6': -1.14, 'B7': 5.16, 'B8': 2.24} (extra power check, not a gate)
+USDJPY 17 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07
+EURUSD 17 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07
+GBPUSD 18 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07 2023-12-25
+AUDUSD 18 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2018-12-31 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07
+EURJPY 17 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07
+GBPJPY 18 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07 2023-12-25
+AUDJPY 22 weekdays without data: 2015-12-25 2016-01-01 2016-12-26 2017-01-02 2017-12-25 2018-01-01 2018-12-25 2019-01-01 2019-12-25 2020-01-01 2020-12-25 2021-01-01 2022-11-28 2022-11-29 2022-11-30 2022-12-01 2022-12-02 2023-07-03 2023-07-04 2023-07-05 2023-07-06 2023-07-07
