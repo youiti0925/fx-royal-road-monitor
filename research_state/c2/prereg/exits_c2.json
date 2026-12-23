@@ -1,0 +1,301 @@
+{
+ "P_H1": {
+  "exits": [
+   {
+    "exit_id": "X_H20_20",
+    "note_ja": "主軸の出口 (固定 20/20)",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 20.0,
+    "target_mode": "PIPS",
+    "target_val": 20.0,
+    "time_bars": 48
+   },
+   {
+    "exit_id": "X_H30_30",
+    "note_ja": "固定 30/30。期限はトリガの期限 (48 本) との早い方",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 30.0,
+    "target_mode": "PIPS",
+    "target_val": 30.0,
+    "time_bars": 72
+   },
+   {
+    "exit_id": "X_HA10_10",
+    "note_ja": "ATR 倍率",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": 48
+   },
+   {
+    "exit_id": "X_HA15_15",
+    "note_ja": "ATR 倍率",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.5,
+    "target_mode": "ATR",
+    "target_val": 1.5,
+    "time_bars": 48
+   },
+   {
+    "exit_id": "X_HA10_20",
+    "note_ja": "ATR 倍率 (非対称)。期限はトリガの期限 (48 本) との早い方",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 2.0,
+    "time_bars": 72
+   },
+   {
+    "exit_id": "X_HA20_30",
+    "note_ja": "旧アプリの出口",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 2.0,
+    "target_mode": "ATR",
+    "target_val": 3.0,
+    "time_bars": 48
+   },
+   {
+    "exit_id": "X_HRR1",
+    "note_ja": "トリガの構造の損切り",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 1.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_HRR2",
+    "note_ja": "トリガの構造の損切り",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 2.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_HTIME24",
+    "note_ja": "時間切れが主な出口 (24 本)",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 3.0,
+    "target_mode": "ATR",
+    "target_val": 3.0,
+    "time_bars": 24
+   }
+  ],
+  "primary_exit": "X_H20_20",
+  "sens_exits": [
+   "X_H20_20",
+   "X_HRR1"
+  ]
+ },
+ "P_M5": {
+  "exits": [
+   {
+    "exit_id": "X_RR1",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 1.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_RR2",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 2.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_P5_5",
+    "note_ja": "粗い (価格の約 4 刻み)。参考扱い",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 5.0,
+    "target_mode": "PIPS",
+    "target_val": 5.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_P10_10",
+    "note_ja": "主軸の出口",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 10.0,
+    "target_mode": "PIPS",
+    "target_val": 10.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_A05_05",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 0.5,
+    "target_mode": "ATR",
+    "target_val": 0.5,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_A10_10",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_A10_05",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 0.5,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_A20_10",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 2.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_RR1_T6",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 1.0,
+    "time_bars": 6
+   },
+   {
+    "exit_id": "X_RR1_T12",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 1.0,
+    "time_bars": 12
+   },
+   {
+    "exit_id": "X_RR1_T24",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "TRIGGER",
+    "stop_val": null,
+    "target_mode": "RR",
+    "target_val": 1.0,
+    "time_bars": 24
+   },
+   {
+    "exit_id": "X_A10_10_T6",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": 6
+   },
+   {
+    "exit_id": "X_A10_10_T12",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": 12
+   },
+   {
+    "exit_id": "X_A10_10_T24",
+    "note_ja": "行ごとに、損切り幅か利確幅が 5 pips 未満なら評価不能",
+    "status": "COMPUTED",
+    "stop_mode": "ATR",
+    "stop_val": 1.0,
+    "target_mode": "ATR",
+    "target_val": 1.0,
+    "time_bars": 24
+   },
+   {
+    "exit_id": "X_P10_10_T12",
+    "note_ja": "短い保有の比較用",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 10.0,
+    "target_mode": "PIPS",
+    "target_val": 10.0,
+    "time_bars": 12
+   },
+   {
+    "exit_id": "X_P10_10_T24",
+    "note_ja": "短い保有の比較用",
+    "status": "COMPUTED",
+    "stop_mode": "PIPS",
+    "stop_val": 10.0,
+    "target_mode": "PIPS",
+    "target_val": 10.0,
+    "time_bars": 24
+   },
+   {
+    "exit_id": "X_P2_2",
+    "note_ja": "5 pips 未満なので評価不能 (計算しない)",
+    "status": "STATIC_UNEVALUABLE",
+    "stop_mode": "PIPS",
+    "stop_val": 2.0,
+    "target_mode": "PIPS",
+    "target_val": 2.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_P3_3",
+    "note_ja": "5 pips 未満なので評価不能 (計算しない)",
+    "status": "STATIC_UNEVALUABLE",
+    "stop_mode": "PIPS",
+    "stop_val": 3.0,
+    "target_mode": "PIPS",
+    "target_val": 3.0,
+    "time_bars": null
+   },
+   {
+    "exit_id": "X_P6_3",
+    "note_ja": "5 pips 未満なので評価不能 (計算しない)",
+    "status": "STATIC_UNEVALUABLE",
+    "stop_mode": "PIPS",
+    "stop_val": 3.0,
+    "target_mode": "PIPS",
+    "target_val": 6.0,
+    "time_bars": null
+   }
+  ],
+  "primary_exit": "X_P10_10",
+  "sens_exits": [
+   "X_P10_10",
+   "X_RR1",
+   "X_P5_5"
+  ]
+ }
+}
