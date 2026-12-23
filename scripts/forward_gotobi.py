@@ -6,21 +6,33 @@ Rule and pass conditions: research_pdca/forward/PREREG.md
 import calendar, csv, datetime as dt, gzip, io, subprocess
 from pathlib import Path
 
+import jpholiday  # pip install jpholiday
+
 START = dt.date(2026, 12, 25)
 PAIRS = ("USDJPY", "EURJPY", "GBPJPY")
 TP, SL, COST, PIP = 8.0, 30.0, 0.3, 0.01
 LOG = Path(__file__).resolve().parents[1] / "research_pdca/forward/log.csv"
-COLS = ["date", "pair", "entry_bid", "entry_spread_pips", "exit", "net_pips"]
+COLS = ["date", "calendar", "pair", "entry_bid", "entry_spread_pips", "exit", "net_pips"]
 
 
-def is_gotobi(day):
+def bank_closed(d):
+    return d.weekday() >= 5 or jpholiday.is_holiday(d) or (d.month, d.day) in {(12, 31), (1, 1), (1, 2), (1, 3)}
+
+
+def is_gotobi(day, closed=lambda d: d.weekday() >= 5):
+    """Default closed = weekends only (rule A, frozen). closed=bank_closed gives rule B."""
     last = calendar.monthrange(day.year, day.month)[1]
     def eff(n):
         x = day.replace(day=n)
-        while x.weekday() >= 5:
+        while closed(x):
             x -= dt.timedelta(1)
         return x
     return day in {eff(n) for n in (5, 10, 15, 20, 25, min(30, last), last)}
+
+
+def which(d):
+    """'A', 'B', 'AB' or '' : the calendars that trade on this day."""
+    return "A" * is_gotobi(d) + "B" * is_gotobi(d, bank_closed)
 
 
 def fetch(pair, year, week):
@@ -66,7 +78,7 @@ def main():
     today = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
     for pair in PAIRS:
         todo = [d for d in (START + dt.timedelta(i) for i in range((today - START).days + 1))
-                if d.weekday() < 5 and is_gotobi(d) and (d.isoformat(), pair) not in done]
+                if d.weekday() < 5 and which(d) and (d.isoformat(), pair) not in done]
         if not todo:
             continue
         days = {}
@@ -77,18 +89,18 @@ def main():
             r = trade(days.get(d, {}))
             if r is None:
                 print(d, pair, "データ未公開または欠け"); continue
-            rows.append(dict(zip(COLS, [d.isoformat(), pair, f"{r[0]:.3f}", f"{r[1]:.2f}", r[2], f"{r[3]:.2f}"])))
+            rows.append(dict(zip(COLS, [d.isoformat(), which(d), pair, f"{r[0]:.3f}", f"{r[1]:.2f}", r[2], f"{r[3]:.2f}"])))
     rows.sort(key=lambda r: (r["date"], r["pair"]))
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("w", newline="") as f:
         w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(rows)
     print("観測専用 / READY通知不可 / 売買未使用")
-    for pair in PAIRS:
-        v = [float(r["net_pips"]) for r in rows if r["pair"] == pair]
+    for cal, pair in ((c, p) for c in "AB" for p in PAIRS):
+        v = [float(r["net_pips"]) for r in rows if r["pair"] == pair and cal in r["calendar"]]
         if v:
             win = [x for x in v if x > 0]; loss = [-x for x in v if x <= 0]
             be = f"{100*(sum(loss)/len(loss))/(sum(loss)/len(loss)+sum(win)/len(win)):.1f}%" if win and loss else "-"
-            print(pair, f"{len(v)}回 勝率 {100*len(win)/len(v):.1f}% 損益分岐 {be} 合計 {sum(v):+.1f} pips")
+            print("土日だけ考慮 (本判定)" if cal == "A" else "銀行営業日版 (比較用)", pair, f"{len(v)}回 勝率 {100*len(win)/len(v):.1f}% 損益分岐 {be} 合計 {sum(v):+.1f} pips")
 
 
 if __name__ == "__main__":
