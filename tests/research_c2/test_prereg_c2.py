@@ -52,3 +52,10 @@ def test_c1_prereg_untouched():
     directory = ROOT / "research_state/c1/prereg"
     found = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.glob("*.json")}
     assert found == _C1
+
+
+def test_stage2_prereg_files():
+    files = prereg_files()
+    assert len(files) == 7
+    for name in ("params_c2.json", "registry_c2.json"):
+        assert (ROOT / PREREG_DIR / name).read_bytes() == files[name].encode("utf-8"), name

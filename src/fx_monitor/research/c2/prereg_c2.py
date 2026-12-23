@@ -8,7 +8,9 @@ from pathlib import Path
 
 from fx_monitor.research.c2 import stats_c2 as S
 from fx_monitor.research.c2.exits_c2 import exits_json
+from fx_monitor.research.c2.params_c2 import params_json
 from fx_monitor.research.c2.profiles import PROFILES, SWAP_SENS_PIPS_PER_NIGHT, profiles_json
+from fx_monitor.research.c2.registry_c2 import registry_c2_json
 from fx_monitor.research.costs import cost_table_json
 
 PREREG_DIR = "research_state/c2/prereg"
@@ -133,6 +135,8 @@ def prereg_files() -> dict[str, str]:
         "cost_c2.json": cost_json(),
         "analysis_plan_c2.json": analysis_plan_json(),
         "event_coverage_c2.json": _event_coverage_json(),
+        "params_c2.json": params_json(),
+        "registry_c2.json": registry_c2_json(),
     }
 
 

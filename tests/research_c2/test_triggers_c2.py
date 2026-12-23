@@ -3,7 +3,11 @@
 from functools import lru_cache
 
 from fx_monitor.research.c2.profiles import P_H1, P_M5, build_context_c2, build_store_c2
-from fx_monitor.research.c2.triggers_c2 import find_triggers_c2, level_triggers
+from fx_monitor.research.c2.triggers_c2 import (
+    LEVEL_KINDS,
+    find_triggers_c2,
+    level_triggers,
+)
 from fx_monitor.research.triggers import find_triggers
 from tests.helpers.c2 import small_h1_ctx, small_m5_ctx_c2
 from tests.helpers.realdata import real_h1
@@ -23,7 +27,11 @@ def test_m5_equals_c1():
 def test_h1_timeout_48_bars():
     out = _h1_triggers()
     assert out and all(t.timeout_t - t.t_close_k == 48 * 3600 for t in out)
-    assert find_triggers_c2(small_h1_ctx(), P_H1, "H1") == out
+    # 段階 2 で find_triggers_c2 は他の種類も返す。水準の行は同じで、全部の行が 48 本
+    every = find_triggers_c2(small_h1_ctx(), P_H1, "H1")
+    mine = [t for t in every if t.kind in LEVEL_KINDS]
+    assert sorted(mine, key=lambda t: t.id) == sorted(out, key=lambda t: t.id)
+    assert all(t.timeout_t - t.t_close_k == 48 * 3600 for t in every)
 
 
 def test_h1_truncation_invariance():
