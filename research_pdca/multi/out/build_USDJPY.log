@@ -1,0 +1,6 @@
+USDJPY ORB TRAIN 157 0.129 {}
+USDJPY ORB TEST 95 0.062 {}
+USDJPY ORB LATE 92 -0.015 {}
+USDJPY SWEEP TRAIN 227 -0.194 {'target_too_close': 34}
+USDJPY SWEEP TEST 141 -0.001 {'target_too_close': 16}
+USDJPY SWEEP LATE 126 -0.118 {'target_too_close': 17}
