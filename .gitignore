@@ -52,3 +52,6 @@ research_pdca/confluence/**/.venv/
 research_pdca/**/*.parquet
 research_pdca/events/cache*/
 research_pdca/materials/drive/
+research_pdca/textbooks/classics_dl/
+research_pdca/textbooks/papers_precise_rules/
+research_pdca/textbooks/jp_books/
