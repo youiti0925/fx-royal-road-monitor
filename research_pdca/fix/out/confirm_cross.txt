@@ -1,0 +1,8 @@
+EURJPY n=533 win=68.3 BE=62.6 net=+1.09 median=+7.70 t=2.37 maxDD=178pips worst=-30
+  year pips {2015: -24.0, 2016: 165.0, 2017: 62.0, 2018: 100.0, 2019: 76.0, 2020: 60.0, 2021: 143.0} win {2015: 65, 2016: 75, 2017: 68, 2018: 70, 2019: 67, 2020: 66, 2021: 67}
+  cost 0.8 n=533 win=67.4 BE=64.2 net=+0.59 median=+7.20 t=1.29 maxDD=201pips worst=-31
+  cost 1.5 n=533 win=66.8 BE=67.4 net=-0.11 median=+6.50 t=-0.23 maxDD=243pips worst=-32
+GBPJPY n=533 win=73.5 BE=68.6 net=+1.17 median=+7.70 t=2.27 maxDD=170pips worst=-30
+  year pips {2015: 75.0, 2016: 69.0, 2017: 67.0, 2018: 115.0, 2019: 95.0, 2020: 90.0, 2021: 114.0} win {2015: 75, 2016: 78, 2017: 73, 2018: 77, 2019: 72, 2020: 68, 2021: 72}
+  cost 0.8 n=533 win=73.2 BE=70.3 net=+0.67 median=+7.20 t=1.30 maxDD=183pips worst=-31
+  cost 1.5 n=533 win=72.4 BE=72.5 net=-0.03 median=+6.50 t=-0.05 maxDD=255pips worst=-32

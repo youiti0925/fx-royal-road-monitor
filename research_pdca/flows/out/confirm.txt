@@ -1,0 +1,60 @@
+bars 2015-01-04T22:00 .. 2021-12-31T20:02; calendar counts CAL_W 538 ME_T 84 G_X 446 ORD_T 1180
+== C1 test (dropped 0)
+n=84 events=84 win=63.1 BE=51.2 mean=+2.67 median=+4.20 avg_win=10.94 avg_loss=11.49 t=1.72 p=0.089
+worst=-30.3 worst5pct=-30.3 maxDD=82.0 lose_run=4 total=223.9 stopped=6.0% spread_med=0.50 p90=1.34
+cost0.8 mean=+2.17 win=61.9 BE=52.2 | cost1.5 mean=+1.47 win=60.7 BE=54.1
+years(n,total,mean,win) 2015:12,+91.5,+7.62,67 2016:12,+33.3,+2.77,67 2017:12,-1.1,-0.09,67 2018:12,-10.2,-0.85,50 2019:12,+46.7,+3.89,67 2020:12,+12.6,+1.05,67 2021:12,+51.1,+4.26,58
+== C1 control (dropped 4)
+n=1176 events=1176 win=48.0 BE=48.4 mean=-0.11 median=-0.60 avg_win=12.69 avg_loss=11.90 t=-0.22 p=0.83
+worst=-30.3 worst5pct=-30.3 maxDD=545.8 lose_run=8 total=-130.7 stopped=6.9% spread_med=0.40 p90=1.00
+cost0.8 mean=-0.61 win=46.4 BE=48.9 | cost1.5 mean=-1.31 win=44.1 BE=49.4
+years(n,total,mean,win) 2015:169,-333.4,-1.97,42 2016:168,-86.6,-0.52,45 2017:168,+193.5,+1.15,52 2018:167,+39.7,+0.24,48 2019:165,-23.8,-0.14,52 2020:168,+82.3,+0.49,48 2021:171,-2.4,-0.01,50
+== C1 control2 (dropped 5)
+n=441 events=441 win=52.6 BE=46.0 mean=+1.75 median=+0.80 avg_win=14.23 avg_loss=12.10 t=0.95 p=0.34
+worst=-30.3 worst5pct=-30.3 maxDD=334.7 lose_run=6 total=772.1 stopped=8.8% spread_med=0.40 p90=1.00
+cost0.8 mean=+1.25 win=51.5 BE=46.7 | cost1.5 mean=+0.55 win=49.4 BE=47.3
+years(n,total,mean,win) 2015:62,-90.3,-1.46,52 2016:64,+650.8,+10.17,48 2017:65,+130.6,+2.01,52 2018:64,+43.1,+0.67,52 2019:62,+29.5,+0.48,56 2020:62,-20.9,-0.34,55 2021:62,+29.3,+0.47,53
+== C1 twin (dropped 0)
+n=84 events=84 win=63.1 BE=54.5 mean=+2.07 median=+4.20 avg_win=10.94 avg_loss=13.11 t=1.13 p=0.26
+worst=-84.8 worst5pct=-40.4 maxDD=135.6 lose_run=4 total=173.5 stopped=0.0% spread_med=0.50 p90=1.34
+cost0.8 mean=+1.57 win=61.9 BE=55.3 | cost1.5 mean=+0.87 win=60.7 BE=57.1
+years(n,total,mean,win) 2015:12,+96.2,+8.02,67 2016:12,+38.6,+3.22,67 2017:12,-7.0,-0.58,67 2018:12,-64.7,-5.39,50 2019:12,+46.7,+3.89,67 2020:12,+12.6,+1.05,67 2021:12,+51.1,+4.26,58
+== C2 test (dropped 5)
+n=533 events=533 win=55.3 BE=46.8 mean=+2.20 median=+1.70 avg_win=13.63 avg_loss=11.97 t=1.42 p=0.15
+worst=-30.3 worst5pct=-30.3 maxDD=254.9 lose_run=7 total=1173.0 stopped=8.1% spread_med=0.40 p90=1.00
+cost0.8 mean=+1.70 win=53.8 BE=47.2 | cost1.5 mean=+1.00 win=52.0 BE=48.1
+years(n,total,mean,win) 2015:75,+29.5,+0.39,56 2016:76,+724.5,+9.53,54 2017:77,+136.2,+1.77,55 2018:77,+42.6,+0.55,52 2019:76,+70.8,+0.93,58 2020:76,+49.5,+0.65,58 2021:76,+119.9,+1.58,55
+== C2 control (dropped 13)
+n=1274 events=1274 win=47.2 BE=48.5 mean=-0.33 median=-0.90 avg_win=12.48 avg_loss=11.77 t=-0.68 p=0.5
+worst=-30.3 worst5pct=-30.3 maxDD=679.1 lose_run=8 total=-416.1 stopped=6.9% spread_med=0.40 p90=1.00
+cost0.8 mean=-0.83 win=45.5 BE=48.9 | cost1.5 mean=-1.53 win=43.3 BE=49.6
+years(n,total,mean,win) 2015:183,-342.1,-1.87,43 2016:183,-178.7,-0.98,44 2017:180,+133.7,+0.74,50 2018:180,+17.9,+0.10,47 2019:181,-76.7,-0.42,50 2020:183,+114.3,+0.62,49 2021:184,-84.5,-0.46,48
+== C2 twin (dropped 0)
+n=533 events=533 win=55.7 BE=47.1 mean=+2.20 median=+1.70 avg_win=13.56 avg_loss=12.08 t=1.41 p=0.16
+worst=-84.8 worst5pct=-39.9 maxDD=272.4 lose_run=7 total=1175.2 stopped=0.0% spread_med=0.40 p90=1.00
+cost0.8 mean=+1.70 win=54.2 BE=47.6 | cost1.5 mean=+1.00 win=52.2 BE=48.2
+years(n,total,mean,win) 2015:75,-32.8,-0.44,56 2016:76,+739.1,+9.73,55 2017:77,+119.5,+1.55,55 2018:77,+71.8,+0.93,53 2019:76,+85.4,+1.12,58 2020:76,+72.3,+0.95,58 2021:76,+119.9,+1.58,55
+== C2 without ME_T days (diagnostic)
+n=452 events=452 win=54.0 BE=45.9 mean=+2.12 median=+1.20 avg_win=14.19 avg_loss=12.04 t=1.18 p=0.24
+worst=-30.3 worst5pct=-30.3 maxDD=287.4 lose_run=6 total=957.1 stopped=8.4% spread_med=0.40 p90=1.00
+cost0.8 mean=+1.62 win=52.4 BE=46.3 | cost1.5 mean=+0.92 win=50.4 BE=47.0
+years(n,total,mean,win) 2015:63,-62.0,-0.98,54 2016:65,+703.6,+10.82,52 2017:65,+137.3,+2.11,52 2018:66,+60.9,+0.92,53 2019:65,+11.6,+0.18,55 2020:64,+36.9,+0.58,56 2021:64,+68.8,+1.07,55
+== C1 VERDICT FAIL; 70% win goal reached: False
+  1 mean>0 at 0.3 and 0.8: pass
+  2 t positive, Holm-2: FAIL
+  3 above control(s): pass
+  4 positive years >=5/7 (got 5): pass
+  5 win above break-even: pass
+  6 avg_loss <= 1.3 avg_win: pass
+  7 n>=60 (got 84): pass
+  minus control: +2.78 pips, Welch t=1.70
+  minus control2: +0.91 pips, Welch t=0.38
+== C2 VERDICT FAIL; 70% win goal reached: False
+  1 mean>0 at 0.3 and 0.8: pass
+  2 t positive, Holm-2: FAIL
+  3 above control(s): pass
+  4 positive years >=5/7 (got 7): pass
+  5 win above break-even: pass
+  6 avg_loss <= 1.3 avg_win: pass
+  7 n>=400 (got 533): pass
+  minus control: +2.53 pips, Welch t=1.56
