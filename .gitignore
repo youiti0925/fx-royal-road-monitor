@@ -50,3 +50,4 @@ research_pdca/imgcontext/read/
 research_pdca/confluence/**/out/
 research_pdca/confluence/**/.venv/
 research_pdca/**/*.parquet
+research_pdca/events/cache*/
