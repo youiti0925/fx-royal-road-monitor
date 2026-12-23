@@ -1,0 +1,65 @@
+{
+ "population": {
+  "EURUSD_H1": {
+   "before_dedupe": 34,
+   "after_dedupe": 31
+  },
+  "EURUSD_M15": {
+   "before_dedupe": 134,
+   "after_dedupe": 106
+  },
+  "EURUSD_H4": {
+   "before_dedupe": 11,
+   "after_dedupe": 9
+  },
+  "GBPUSD_H1": {
+   "before_dedupe": 34,
+   "after_dedupe": 31
+  },
+  "GBPUSD_M15": {
+   "before_dedupe": 133,
+   "after_dedupe": 114
+  },
+  "GBPUSD_H4": {
+   "before_dedupe": 13,
+   "after_dedupe": 11
+  },
+  "USDJPY_H1": {
+   "before_dedupe": 40,
+   "after_dedupe": 36
+  },
+  "USDJPY_M15": {
+   "before_dedupe": 152,
+   "after_dedupe": 122
+  },
+  "USDJPY_H4": {
+   "before_dedupe": 5,
+   "after_dedupe": 4
+  },
+  "AUDUSD_H1": {
+   "before_dedupe": 36,
+   "after_dedupe": 29
+  },
+  "AUDUSD_M15": {
+   "before_dedupe": 168,
+   "after_dedupe": 142
+  },
+  "AUDUSD_H4": {
+   "before_dedupe": 13,
+   "after_dedupe": 12
+  },
+  "EURJPY_H1": {
+   "before_dedupe": 32,
+   "after_dedupe": 28
+  },
+  "EURJPY_M15": {
+   "before_dedupe": 141,
+   "after_dedupe": 121
+  },
+  "EURJPY_H4": {
+   "before_dedupe": 22,
+   "after_dedupe": 18
+  }
+ },
+ "short_cells": []
+}
