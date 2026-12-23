@@ -1,0 +1,57 @@
+GBPUSD stability done 661 s
+EURUSD stability done 716 s
+USDJPY stability done 717 s
+AUDUSD stability done 720 s
+EURJPY stability done 561 s
+     data                            test det    value     n verdict
+     real       A_median_gap_1st_2nd_w100   A   0.0097 61500        
+     real      A_median_gap_1st_2nd_w1000   A   0.0094 61509        
+     real        A_median_gap_1st_2nd_w30   A   0.0126 57526        
+     real       A_median_gap_1st_2nd_w300   A   0.0094 61509        
+     real             A_median_score_w100   A   0.9306 61500        
+     real            A_median_score_w1000   A   0.9293 61509        
+     real              A_median_score_w30   A   0.9399 57526        
+     real             A_median_score_w300   A   0.9293 61509        
+     real        A_share_bars_ge0.82_w100   A   1.0000 61500        
+     real       A_share_bars_ge0.82_w1000   A   1.0000 61509        
+     real         A_share_bars_ge0.82_w30   A   1.0000 57526        
+     real        A_share_bars_ge0.82_w300   A   1.0000 61509        
+     real                   B1_no_repaint A82   1.0000    50    pass
+     real                   B1_no_repaint   B   1.0000  2500    pass
+     real                   B1_no_repaint   C   1.0000   250    pass
+     real                   B1_no_repaint   E   1.0000   250    pass
+     real         B2_start_offset_jaccard A82   1.0000  5802    pass
+     real         B2_start_offset_jaccard   B   1.0000   402    pass
+     real         B2_start_offset_jaccard   C   1.0000   210    pass
+     real         B2_start_offset_jaccard   E   1.0000    38    pass
+     real                     B3_offset30 A82   0.4473  5835    FAIL
+     real                     B3_offset30   B   0.6891   402    FAIL
+     real                     B3_offset30   C   0.3762   210    FAIL
+     real                     B3_offset30   E   0.4474    38    FAIL
+     real                    B4_M30_or_H2 A82   0.2330  5227    FAIL
+     real                    B4_M30_or_H2   B   0.5763   262    FAIL
+     real                    B4_M30_or_H2   C   0.3897   136    FAIL
+     real                    B4_M30_or_H2   E   0.4762    21    FAIL
+     real               B5_contradictions A82 430.0000  6106    FAIL
+     real               B5_contradictions   B   2.0000   422    FAIL
+     real               B5_contradictions   C   2.0000   216    FAIL
+     real               B5_contradictions   E   0.0000    41    pass
+     real     B6_A_top_changes_6bars_w100   A   0.3789 61500        
+     real    B6_A_top_changes_6bars_w1000   A   0.3599 61509        
+     real      B6_A_top_changes_6bars_w30   A   0.7187 57526        
+     real     B6_A_top_changes_6bars_w300   A   0.3596 61509        
+     real  B6_A_top_changes_next_bar_w100   A   0.1049 61500        
+     real B6_A_top_changes_next_bar_w1000   A   0.0913 61509        
+     real   B6_A_top_changes_next_bar_w30   A   0.2083 57526        
+     real  B6_A_top_changes_next_bar_w300   A   0.0911 61509        
+     real      B6_other_family_same_place A82   0.6548  6106    FAIL
+     real      B6_other_family_same_place   B   0.0427   422    pass
+     real      B6_other_family_same_place   C   0.0370   216    pass
+     real      B6_other_family_same_place   E   0.0000    41    pass
+synthetic            B2_start_offset_kept   B   1.0000   235    pass
+synthetic            B2_start_offset_kept   C   1.0000   145    pass
+synthetic            B2_start_offset_kept   E   1.0000    82    pass
+synthetic                 B4_x2_bars_kept   B   0.8043   235    FAIL
+synthetic                 B4_x2_bars_kept   C   0.0828   145    FAIL
+synthetic                 B4_x2_bars_kept   E   0.0610    82    FAIL
+stability: 1268s
