@@ -142,7 +142,7 @@ class FeatureBuilder:
         adv = side * ((lo if side > 0 else hi)[i:k + 1] - t.entry) / PIP
         fav = side * ((hi if side > 0 else lo)[i:k + 1] - t.entry) / PIP
         exit_move = side * (t.exit_price - t.entry) / PIP
-        if t.exit_reason == "stop":
+        if t.exit_reason in ("stop", "lock"):
             adv[-1], fav[-1] = exit_move, side * (op[k] - t.entry) / PIP
         elif t.exit_reason == "target":
             fav[-1] = exit_move

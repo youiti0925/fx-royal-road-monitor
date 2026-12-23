@@ -55,7 +55,8 @@ def random_pct(mkt, tr, period, cost=COST_PIPS, n=1000):
             i, ts = pool[u]
             deadline = ts + pd.Timedelta(hours=24) if t.method == "SWEEP" else ts.normalize() + pd.Timedelta(hours=16)
             e = mkt.entry_price(i, side)
-            _, px, _ = mkt.run(i, side, e - side * sd, e + side * td, deadline)
+            lock = (t.lock_trigger_r, t.lock_r) if hasattr(t, "lock_r") else None
+            _, px, _ = mkt.run(i, side, e - side * sd, e + side * td, deadline, lock)
             res[u] = (side * (px - e) / PIP - cost) / (sd / PIP)
         draws[:, col] = res[picks]
     means = draws.mean(1)

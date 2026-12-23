@@ -1,7 +1,8 @@
 """1-minute execution on real quotes: long buys ask / sells bid, short sells bid / buys ask.
 
 Both stop and target in one bar -> stop.  Gap through stop fills at the worse open.  Target fills at the
-target price.  Extra cost (markup) is subtracted per round trip, default 0.3 pips.
+target price.  Optional profit lock (trigger_r, lock_r): after a bar's favourable extreme reaches
+entry + trigger_r * R, the stop is at entry + lock_r * R from the NEXT bar on (exit reason "lock").  Extra cost (markup) is subtracted per round trip, default 0.3 pips.
 """
 import numpy as np
 import pandas as pd
@@ -42,7 +43,7 @@ class Market:
             return None, "week_edge"
         return i, None
 
-    def run(self, i, side, stop, target, deadline):
+    def run(self, i, side, stop, target, deadline, lock=None):
         """Enter at bar i's open. Returns (exit_index, exit_price, reason)."""
         deadline = np.datetime64(deadline, "ns")
         j = int(np.searchsorted(self.ts, deadline))
@@ -55,6 +56,20 @@ class Market:
         n = end - i
         ks = int(hs.argmax()) if n and hs.any() else n
         kt = int(ht.argmax()) if n and ht.any() else n
+        if lock is not None:
+            entry = self.entry_price(i, side)
+            risk = side * (entry - stop)
+            trigger, moved = entry + side * lock[0] * risk, entry + side * lock[1] * risk
+            reach = (self.bh[i:end] >= trigger - 1e-9) if side > 0 else (self.al[i:end] <= trigger + 1e-9)
+            kl = int(reach.argmax()) if n and reach.any() else n
+            if kl < n and kl < ks and kl < kt:  # still open after the trigger bar
+                a = i + kl + 1
+                hm = self.bl[a:end] <= moved if side > 0 else self.ah[a:end] >= moved
+                km = kl + 1 + int(hm.argmax()) if len(hm) and hm.any() else n
+                if km < n and km <= kt:
+                    k = i + km
+                    return k, (min(moved, self.bo[k]) if side > 0 else max(moved, self.ao[k])), "lock"
+                ks = n  # the original stop lies beyond the moved one: it cannot be hit first
         if ks < n and ks <= kt:
             k = i + ks
             px = min(stop, self.bo[k]) if side > 0 else max(stop, self.ao[k])
@@ -99,12 +114,13 @@ def simulate(mkt: Market, signals: list, cost: float = COST_PIPS):
         deadline = s["deadline"]
         if "timeout_h" in s:
             deadline = pd.Timestamp(mkt.ts[i]) + pd.Timedelta(hours=s["timeout_h"])
-        k, px, reason = mkt.run(i, side, stop, target, deadline)
+        k, px, reason = mkt.run(i, side, stop, target, deadline, s.get("lock"))
         gross = side * (px - entry) / PIP
         risk_pips = risk / PIP
         rows.append({**s.get("meta", {}), "signal_close": s["signal_close"],
                      "entry_time": pd.Timestamp(mkt.ts[i]), "exit_time": pd.Timestamp(mkt.ts[k]),
                      "i_entry": i, "i_exit": k, "side": side, "entry": entry, "stop": stop, "target": target,
                      "exit_price": px, "exit_reason": reason, "risk_pips": risk_pips,
+                     **({"lock_trigger_r": s["lock"][0], "lock_r": s["lock"][1]} if "lock" in s else {}),
                      "gross_pips": gross, "pips": gross - cost, "R": (gross - cost) / risk_pips})
     return pd.DataFrame(rows), skips

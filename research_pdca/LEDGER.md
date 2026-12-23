@@ -4,7 +4,7 @@ Every countermeasure ever tried (kept or dropped) is appended here with cause, T
 before/after, and the decision.  TRAIN 2022-2023 (causes searched only here), TEST 2024-01..2025-06
 (re-measure), CONFIRM 2025-07.. (locked, not opened).
 
-Countermeasures tried so far: 8 (R1-S1, R1-S2, R1-O1, R1-O2, R2-S1, R2-S2, R2-O1, R2-O2; the combined runs are not counted as new tries)
+Countermeasures tried in total: 11 (R1-S1, R1-S2, R1-O1, R1-O2, R2-S1, R2-S2, R2-O1, R2-O2, R3-S1, R3-S2, R3-O1; the combined runs are not counted as new tries). Kept 5, dropped 6. See FROZEN at the end.
 
 ## Baseline (reproduced unchanged; `python research_pdca/code/run_base.py`)
 
@@ -606,3 +606,369 @@ R2-S1 and R2-S2 are not stacked (the proposal says they are alternatives; a lite
 | quarters with mean R > 0 | 6/8 | 6/8 | 7/8 | 7/8 | 4/6 | 5/6 | 5/6 | 4/6 |
 | year 2024: n, mean R, mean pips | - | - | - | - | 92, +0.128, +1.95 | 73, +0.231, +3.71 | 92, +0.057, +1.11 | 73, +0.101, +1.94 |
 | year 2025: n, mean R, mean pips | - | - | - | - | 29, +0.008, -0.28 | 25, +0.012, +1.26 | 29, +0.047, +2.37 | 25, +0.018, +3.59 |
+
+## Round 3 — Check/Act (analyst note; TRAIN only for causes; CONFIRM never opened)
+
+Decisions on round 2 (rule: keep only if TRAIN improved AND TEST not worse on mean R and on win rate minus break-even, and a mechanism exists):
+
+| id | TRAIN mean R (win% vs break-even) | TEST mean R (win% vs break-even) | decision |
+|---|---|---|---|
+| R2-S1 | +0.060 -> +0.391 (43.5 vs 41.0 -> 58.7 vs 42.4) | +0.093 -> +0.078 (52.5 vs 48.0 -> 58.1 vs 53.9; margin 4.5 -> 4.2), 1.7 trades/month | DROP (TEST slightly worse; R2-S2 is the better alternative) |
+| R2-S2 | +0.060 -> +0.270 (43.5 vs 41.0 -> 52.8 vs 41.2) | +0.093 -> +0.161 (52.5 vs 48.0 -> 59.3 vs 51.0; margin 4.5 -> 8.3), max DD 11.3 -> 8.1 R | KEEP (caveats: 3.3 trades/month on TEST, interval includes zero, 2025 part of TEST -0.287 R on 18 trades) |
+| R2-O1 | +0.062 -> +0.150 (54.4 vs 50.9 -> 58.1 vs 50.0) | +0.100 -> +0.175 (56.2 vs 50.9 -> 60.2 vs 51.0; margin 5.3 -> 9.2), TEST interval [+0.010, +0.329] | KEEP (TEST max losing streak 5 -> 7) |
+| R2-O2 | +0.062 -> +0.132 | +0.100 -> +0.055 (margin 5.3 -> 2.6), max DD 7.5 -> 9.2 R | DROP (worse on TEST) |
+| R2-O1+O2 | +0.062 -> +0.227 | +0.100 -> +0.079, worse than R2-O1 alone (+0.175) | DROP |
+
+Current rules after round 2: SWEEP = baseline + R1-S1 + R2-S2; ORB = baseline + R1-O2 + R2-O1.
+
+Round-3 diagnosis on the current rule sets (TRAIN: SWEEP 108 trades, 52.8% wins vs 41.2% break-even, +0.270 R; ORB 155 trades, 58.1% vs 50.0%,
++0.150 R). Looked at: 52 entry-time features per method (104 tables, 340 bins, about 17 expected to look significant by chance),
+28 two-feature tables, about 58 exit variants (incl. a 12-cell profit-lock grid), 20 entry variants, 43 full-rule variants.
+Scripts: code/analysis_r3/ (a3_features, b3_sweep, c3_orb, d3_candidates, e3_orb_lock), outputs: out/analysis_r3/.
+
+- SWEEP cause 1: fading a break made AGAINST the 20-day trend. Trade in the direction of the D1 SMA20 slope: 46 trades, 39.1% wins,
+  -0.022 R (2022 +0.111, 2023 -0.196), 3 of 8 quarters positive. Trade against the slope: 59 trades, 62.7% wins vs 41.2% break-even,
+  +0.476 R (2022 +0.584, 2023 +0.379), 8 of 8 quarters. Same sign in the unfiltered baseline (-0.028 vs -0.173) and after R1-S1
+  (+0.185 vs -0.139); smooth in the threshold (keep slope x side < -20/-10/0/+10/+20/+40 = +0.637/+0.601/+0.487/+0.418/+0.411/+0.351);
+  same reading from H4 close vs SMA75 (+0.441 vs -0.049) and D1 close vs SMA20 (+0.410 vs +0.083). Permutation p = 0.063 uncorrected
+  (not significant after correction for 52 features). Seen in round 2 already and set aside then.
+- SWEEP cause 2 (weak): the 15:00 signal bar (fill at 16:00, the London fix). 16 trades, 37.5% wins, -0.087 R (2022 -0.094, 2023 -0.083);
+  bars 07-14: 92 trades, +0.332 R. Same sign in baseline (-0.195, n 22) and after R1-S1. Signals later than 15:00 do not work either
+  (with-prev-day signal bars 16-19: 10 trades, +0.022 R). Permutation p = 0.26.
+- SWEEP not the cause: exit (26 variants: +0.052 to +0.247 R against +0.270 as is; every cap, lock, time stop or shorter timeout gives
+  less; a 1.5x wider stop gives 61.1% wins but +0.212 R), entry timing (delays +0.141 to +0.388 on half the trades, limits miss
+  trades that average +0.80 to +1.26 R), cost (median spread 0.2 pips every hour, zero-cost +0.285, cost 0.8 +0.244).
+  No way found to get trades back: every failed-break bar instead of the first (179 trades, +0.161; the 71 added trades average
+  -0.004 R), longer hours (added 15 trades average -0.084 R), stop >= 10 or 8 pips (+0.251 / +0.206).
+  Screened, not proposed: target at least 1R away (79 trades, +0.327 but win rate 48.1%), stop/ATR <= 1.0 (26 trades +0.810; same
+  information as the reward/risk ratio), signal-bar body against the trade (+0.649, n 30, 2023 +0.272), spread tercile (not monotone).
+- ORB: no new entry-time loss cause passed. Signal-bar body > 0.75 of its range (48 trades, -0.005 R) is not smooth (> 0.8: +0.088,
+  > 0.85: +0.112; p = 0.175); Asian range > 40 pips (18 trades, -0.141) is a pip threshold and not smooth (25-30 pips -0.040, 30-40
+  +0.210); flat D1 slope (+0.368 vs +0.027) still has no mechanism; Thursday/Friday (+0.021 / +0.002) flip between years; spread
+  <= 0.2 pips (+0.268 vs +0.077) cannot be a cost effect at 0.1 pip. A 5-minute follow-through check keeps 75 trades at +0.231 R
+  (the 80 others +0.048 if entered late) but total R falls from 23.2 to 17.3, so not proposed.
+- ORB path: 8 of 57 stopped trades had been +0.75R in profit first, 14 had been +0.5R. Locking a small profit once +0.75R is reached
+  lifts the win rate from 58.1% to 63.9% without losing mean R (+0.150 -> +0.166; plateau: trigger 0.75-0.8R with lock 0.1-0.4R gives
+  +0.156 to +0.190; a trigger at 0.5-0.6R costs R: +0.090 to +0.126). Target 1.5R again looks better on TRAIN (+0.227) but was
+  dropped on TEST in round 2 and is not proposed again.
+
+Proposed for round 3 Do: R3-S1 (trade only against the D1 SMA20 slope), R3-S2 (no 15:00 signal bar), R3-O1 (profit lock: after +0.75R
+the stop moves to entry +0.25R). Tried-count unchanged by this note (8).
+
+## Round 3 measurement (operator; `python research_pdca/code/run_r3.py`; CONFIRM not opened)
+
+Countermeasures tried so far: 11 (the 8 above plus R3-S1, R3-S2, R3-O1; the stacked run R3-S1+S2 is not counted).
+Before = current rules (SWEEP baseline + R1-S1 + R2-S2; ORB baseline + R1-O2 + R2-O1). Nothing tuned.
+Decisions are not taken here (Check/Act step); the last column is only the literal reading of the keep rule.
+
+| id | cause statement (short; full text in the round-3 note and task) | TRAIN mean R (win% vs break-even) | TEST mean R (win% vs break-even) | literal reading of keep rule | decision |
+|---|---|---|---|---|---|
+| R3-S1 | Fading a break made against the 20-day trend (trade only against the D1 SMA20 slope) | +0.270 -> +0.487 (52.8 vs 41.2 -> 62.9 vs 41.1) | +0.161 -> +0.078 (59.3 vs 51.0 -> 55.2 vs 51.2; margin 8.3 -> 4.0), 29 trades | fails: TEST worse | pending |
+| R3-S2 | 15:00 signal bar is filled at the London fix, no participation left (window 07:00-14:59) | +0.270 -> +0.332 (-> 55.4 vs 41.4) | +0.161 -> +0.228 (-> 62.5 vs 50.6; margin 8.3 -> 11.9), losing streak 7 -> 8, 2025 part -0.287 -> -0.359 | passes | pending |
+| R3-S1+S2 | both, stacked | +0.270 -> +0.526 (-> 64.2 vs 41.1) | +0.161 -> +0.115 (-> 56.5 vs 50.8; margin 8.3 -> 5.7), 23 trades | fails: TEST worse | pending |
+| R3-O1 | 1R target is near; a trade at +0.75R that returns to the midpoint gives back the full stop (lock +0.25R) | +0.150 -> +0.166 (58.1 vs 50.0 -> 63.9 vs 54.2; margin 8.0 -> 9.7) | +0.175 -> +0.125 (60.2 vs 51.0 -> 65.3 vs 57.9; margin 9.2 -> 7.4) | fails: margin and mean R both fall | pending |
+
+Implementation (literal reading):
+- R3-S1: slope = mean(closes[-20:]) - mean(closes[-23:-3]) over valid daily bid closes strictly before the trading day; short needs slope > 0,
+  long slope < 0, 0 = no trade, under 23 closes = taken (3 TRAIN trades of the current set, 0 TEST). Checked: equals the current trades cut on
+  the feature column d1_sma20_slope, TRAIN and TEST.
+- R3-S2: signal bars 07:00..14:00 for both levels.
+- R3-O1: trigger on the bid high (long) / ask low (short) of any 1-minute bar from the entry bar on, only if that bar hits neither the original
+  stop nor the target; moved stop live from the next bar; exit reason "lock". The random-entry control applies the same lock. Checked against a
+  separate minute-by-minute loop: 0 mismatches (155 TRAIN, 98 TEST).
+- Code changes: methods.py (options), sim.py (optional lock), run_base.py (random control passes the lock), features.py (post_ columns treat
+  "lock" like "stop"). Baseline and round-2 current-rules results reproduced exactly (asserted in run_r3.py).
+- trades_<METHOD>_<PERIOD>.csv now hold the current rules (after round 2); candidates are trades_<METHOD>_R3-*_<PERIOD>.csv.
+- In the R3-O1 tables the older row "exits stop/target/time/week" omits lock exits; use "exits target/stop/lock/time/week".
+
+### SWEEP: R3-S1 vs current rules, cost 0.3 pips unless stated
+
+| statistic | TRAIN before | TRAIN after R3-S1 | TEST before | TEST after R3-S1 |
+|---|---|---|---|---|
+| n | 108 | 62 | 59 | 29 |
+| trades/month | 4.5 | 2.6 | 3.3 | 1.6 |
+| win rate % [Wilson 95] | 52.8 [43.4, 61.9] | 62.9 [50.5, 73.8] | 59.3 [46.6, 70.9] | 55.2 [37.5, 71.6] |
+| break-even win rate % | 41.2 | 41.1 | 51.0 | 51.2 |
+| avg win R / avg loss R | 1.37 / 0.96 | 1.31 / 0.92 | 0.94 / 0.98 | 0.97 / 1.02 |
+| mean R [month boot 95] | +0.270 [-0.036, +0.577] | +0.487 [+0.177, +0.796] | +0.161 [-0.159, +0.426] | +0.078 [-0.413, +0.528] |
+| mean pips [month boot 95] | +5.33 [-0.21, +10.73] | +9.42 [+4.24, +14.27] | +2.60 [-4.30, +8.34] | +1.87 [-7.68, +10.87] |
+| total R | +29.2 | +30.2 | +9.5 | +2.3 |
+| profit factor (pips) / (R) | 1.58 / 1.60 | 2.32 / 2.43 | 1.31 / 1.40 | 1.21 / 1.17 |
+| max losing streak | 5 | 3 | 7 | 6 |
+| worst trade R | -1.02 | -1.02 | -1.02 | -1.02 |
+| max drawdown R | 7.6 | 3.0 | 8.1 | 6.1 |
+| trades < -1.2R | 0 | 0 | 0 | 0 |
+| median stop pips | 19.8 | 20.1 | 19.1 | 18.7 |
+| exits stop/target/time/week | 47/49/1/11 | 20/33/1/8 | 23/31/3/2 | 13/15/0/1 |
+| year 2022: n, mean R, mean pips | 57, +0.374, +7.79 | 31, +0.595, +12.39 | - | - |
+| year 2023: n, mean R, mean pips | 51, +0.153, +2.58 | 31, +0.379, +6.45 | - | - |
+| long: n, win %, mean R | 59, 52.5, +0.201 | 39, 59.0, +0.363 | 30, 53.3, +0.002 | 13, 53.8, +0.038 |
+| short: n, win %, mean R | 49, 53.1, +0.353 | 23, 69.6, +0.697 | 29, 65.5, +0.325 | 16, 56.2, +0.111 |
+| cost 0.0: mean R / mean pips / win % | +0.285 / +5.63 / 52.8 | +0.502 / +9.72 / 62.9 | +0.177 / +2.90 / 59.3 | +0.094 / +2.17 / 55.2 |
+| cost 0.3: mean R / mean pips / win % | +0.270 / +5.33 / 52.8 | +0.487 / +9.42 / 62.9 | +0.161 / +2.60 / 59.3 | +0.078 / +1.87 / 55.2 |
+| cost 0.8: mean R / mean pips / win % | +0.244 / +4.83 / 52.8 | +0.462 / +8.92 / 62.9 | +0.134 / +2.10 / 59.3 | +0.052 / +1.37 / 55.2 |
+| random entries: mean R / percentile of actual | -0.033 / 100 | -0.037 / 100 | -0.048 / 93 | -0.053 / 77 |
+| signals -> skipped | 163 -> {'stop_too_close': 28, 'target_too_close': 27} | 93 -> {'stop_too_close': 17, 'target_too_close': 14} | 97 -> {'target_too_close': 15, 'stop_too_close': 23} | 48 -> {'target_too_close': 6, 'stop_too_close': 13} |
+| quarters with mean R > 0 | 6/8 | 8/8 | 5/6 | 4/6 |
+| exits target/stop/lock/time/week | 49/47/0/1/11 | 33/20/0/1/8 | 31/23/0/3/2 | 15/13/0/0/1 |
+| year 2024: n, mean R, mean pips | - | - | 41, +0.357, +7.10 | 17, +0.327, +7.40 |
+| year 2025: n, mean R, mean pips | - | - | 18, -0.287, -7.65 | 12, -0.274, -5.96 |
+
+### SWEEP: R3-S2 vs current rules, cost 0.3 pips unless stated
+
+| statistic | TRAIN before | TRAIN after R3-S2 | TEST before | TEST after R3-S2 |
+|---|---|---|---|---|
+| n | 108 | 92 | 59 | 48 |
+| trades/month | 4.5 | 3.8 | 3.3 | 2.7 |
+| win rate % [Wilson 95] | 52.8 [43.4, 61.9] | 55.4 [45.3, 65.2] | 59.3 [46.6, 70.9] | 62.5 [48.4, 74.8] |
+| break-even win rate % | 41.2 | 41.4 | 51.0 | 50.6 |
+| avg win R / avg loss R | 1.37 / 0.96 | 1.39 / 0.98 | 0.94 / 0.98 | 0.95 / 0.97 |
+| mean R [month boot 95] | +0.270 [-0.036, +0.577] | +0.332 [+0.004, +0.665] | +0.161 [-0.159, +0.426] | +0.228 [-0.153, +0.550] |
+| mean pips [month boot 95] | +5.33 [-0.21, +10.73] | +6.78 [+0.60, +12.73] | +2.60 [-4.30, +8.34] | +4.13 [-4.56, +11.21] |
+| total R | +29.2 | +30.5 | +9.5 | +10.9 |
+| profit factor (pips) / (R) | 1.58 / 1.60 | 1.78 / 1.76 | 1.31 / 1.40 | 1.57 / 1.63 |
+| max losing streak | 5 | 5 | 7 | 8 |
+| worst trade R | -1.02 | -1.02 | -1.02 | -1.02 |
+| max drawdown R | 7.6 | 5.6 | 8.1 | 8.2 |
+| trades < -1.2R | 0 | 0 | 0 | 0 |
+| median stop pips | 19.8 | 19.3 | 19.1 | 18.6 |
+| exits stop/target/time/week | 47/49/1/11 | 39/43/1/9 | 23/31/3/2 | 17/26/3/2 |
+| year 2022: n, mean R, mean pips | 57, +0.374, +7.79 | 51, +0.430, +9.35 | - | - |
+| year 2023: n, mean R, mean pips | 51, +0.153, +2.58 | 41, +0.211, +3.59 | - | - |
+| long: n, win %, mean R | 59, 52.5, +0.201 | 52, 53.8, +0.236 | 30, 53.3, +0.002 | 24, 58.3, +0.106 |
+| short: n, win %, mean R | 49, 53.1, +0.353 | 40, 57.5, +0.457 | 29, 65.5, +0.325 | 24, 66.7, +0.350 |
+| cost 0.0: mean R / mean pips / win % | +0.285 / +5.63 / 52.8 | +0.347 / +7.08 / 55.4 | +0.177 / +2.90 / 59.3 | +0.244 / +4.43 / 62.5 |
+| cost 0.3: mean R / mean pips / win % | +0.270 / +5.33 / 52.8 | +0.332 / +6.78 / 55.4 | +0.161 / +2.60 / 59.3 | +0.228 / +4.13 / 62.5 |
+| cost 0.8: mean R / mean pips / win % | +0.244 / +4.83 / 52.8 | +0.306 / +6.28 / 55.4 | +0.134 / +2.10 / 59.3 | +0.200 / +3.63 / 62.5 |
+| random entries: mean R / percentile of actual | -0.033 / 100 | -0.028 / 100 | -0.048 / 93 | -0.043 / 96 |
+| signals -> skipped | 163 -> {'stop_too_close': 28, 'target_too_close': 27} | 136 -> {'stop_too_close': 22, 'target_too_close': 22} | 97 -> {'target_too_close': 15, 'stop_too_close': 23} | 84 -> {'target_too_close': 14, 'stop_too_close': 22} |
+| quarters with mean R > 0 | 6/8 | 6/8 | 5/6 | 5/6 |
+| exits target/stop/lock/time/week | 49/47/0/1/11 | 43/39/0/1/9 | 31/23/0/3/2 | 26/17/0/3/2 |
+| year 2024: n, mean R, mean pips | - | - | 41, +0.357, +7.10 | 34, +0.469, +10.22 |
+| year 2025: n, mean R, mean pips | - | - | 18, -0.287, -7.65 | 14, -0.359, -10.66 |
+
+### SWEEP: R3-S1+S2 vs current rules, cost 0.3 pips unless stated
+
+| statistic | TRAIN before | TRAIN after R3-S1+S2 | TEST before | TEST after R3-S1+S2 |
+|---|---|---|---|---|
+| n | 108 | 53 | 59 | 23 |
+| trades/month | 4.5 | 2.2 | 3.3 | 1.3 |
+| win rate % [Wilson 95] | 52.8 [43.4, 61.9] | 64.2 [50.7, 75.7] | 59.3 [46.6, 70.9] | 56.5 [36.8, 74.4] |
+| break-even win rate % | 41.2 | 41.1 | 51.0 | 50.8 |
+| avg win R / avg loss R | 1.37 / 0.96 | 1.35 / 0.94 | 0.94 / 0.98 | 0.99 / 1.02 |
+| mean R [month boot 95] | +0.270 [-0.036, +0.577] | +0.526 [+0.203, +0.877] | +0.161 [-0.159, +0.426] | +0.115 [-0.449, +0.599] |
+| mean pips [month boot 95] | +5.33 [-0.21, +10.73] | +10.62 [+5.17, +16.21] | +2.60 [-4.30, +8.34] | +2.45 [-8.86, +11.96] |
+| total R | +29.2 | +27.9 | +9.5 | +2.6 |
+| profit factor (pips) / (R) | 1.58 / 1.60 | 2.56 / 2.56 | 1.31 / 1.40 | 1.29 / 1.26 |
+| max losing streak | 5 | 3 | 7 | 5 |
+| worst trade R | -1.02 | -1.02 | -1.02 | -1.02 |
+| max drawdown R | 7.6 | 3.1 | 8.1 | 5.1 |
+| trades < -1.2R | 0 | 0 | 0 | 0 |
+| median stop pips | 19.8 | 19.8 | 19.1 | 18.5 |
+| exits stop/target/time/week | 47/49/1/11 | 17/28/1/7 | 23/31/3/2 | 10/12/0/1 |
+| year 2022: n, mean R, mean pips | 57, +0.374, +7.79 | 28, +0.693, +14.99 | - | - |
+| year 2023: n, mean R, mean pips | 51, +0.153, +2.58 | 25, +0.339, +5.73 | - | - |
+| long: n, win %, mean R | 59, 52.5, +0.201 | 34, 58.8, +0.369 | 30, 53.3, +0.002 | 8, 62.5, +0.246 |
+| short: n, win %, mean R | 49, 53.1, +0.353 | 19, 73.7, +0.808 | 29, 65.5, +0.325 | 15, 53.3, +0.045 |
+| cost 0.0: mean R / mean pips / win % | +0.285 / +5.63 / 52.8 | +0.542 / +10.92 / 64.2 | +0.177 / +2.90 / 59.3 | +0.131 / +2.75 / 56.5 |
+| cost 0.3: mean R / mean pips / win % | +0.270 / +5.33 / 52.8 | +0.526 / +10.62 / 64.2 | +0.161 / +2.60 / 59.3 | +0.115 / +2.45 / 56.5 |
+| cost 0.8: mean R / mean pips / win % | +0.244 / +4.83 / 52.8 | +0.501 / +10.12 / 64.2 | +0.134 / +2.10 / 59.3 | +0.087 / +1.95 / 56.5 |
+| random entries: mean R / percentile of actual | -0.033 / 100 | -0.034 / 100 | -0.048 / 93 | -0.047 / 78 |
+| signals -> skipped | 163 -> {'stop_too_close': 28, 'target_too_close': 27} | 79 -> {'stop_too_close': 15, 'target_too_close': 11} | 97 -> {'target_too_close': 15, 'stop_too_close': 23} | 41 -> {'target_too_close': 6, 'stop_too_close': 12} |
+| quarters with mean R > 0 | 6/8 | 7/8 | 5/6 | 4/6 |
+| exits target/stop/lock/time/week | 49/47/0/1/11 | 28/17/0/1/7 | 31/23/0/3/2 | 12/10/0/0/1 |
+| year 2024: n, mean R, mean pips | - | - | 41, +0.357, +7.10 | 15, +0.386, +9.29 |
+| year 2025: n, mean R, mean pips | - | - | 18, -0.287, -7.65 | 8, -0.394, -10.37 |
+
+### SWEEP: round 3 side by side
+
+| statistic | TRAIN current | TRAIN R3-S1 | TRAIN R3-S2 | TRAIN R3-S1+S2 | TEST current | TEST R3-S1 | TEST R3-S2 | TEST R3-S1+S2 |
+|---|---|---|---|---|---|---|---|---|
+| n | 108 | 62 | 92 | 53 | 59 | 29 | 48 | 23 |
+| trades/month | 4.5 | 2.6 | 3.8 | 2.2 | 3.3 | 1.6 | 2.7 | 1.3 |
+| win rate % [Wilson 95] | 52.8 [43.4, 61.9] | 62.9 [50.5, 73.8] | 55.4 [45.3, 65.2] | 64.2 [50.7, 75.7] | 59.3 [46.6, 70.9] | 55.2 [37.5, 71.6] | 62.5 [48.4, 74.8] | 56.5 [36.8, 74.4] |
+| break-even win rate % | 41.2 | 41.1 | 41.4 | 41.1 | 51.0 | 51.2 | 50.6 | 50.8 |
+| avg win R / avg loss R | 1.37 / 0.96 | 1.31 / 0.92 | 1.39 / 0.98 | 1.35 / 0.94 | 0.94 / 0.98 | 0.97 / 1.02 | 0.95 / 0.97 | 0.99 / 1.02 |
+| mean R [month boot 95] | +0.270 [-0.036, +0.577] | +0.487 [+0.177, +0.796] | +0.332 [+0.004, +0.665] | +0.526 [+0.203, +0.877] | +0.161 [-0.159, +0.426] | +0.078 [-0.413, +0.528] | +0.228 [-0.153, +0.550] | +0.115 [-0.449, +0.599] |
+| mean pips [month boot 95] | +5.33 [-0.21, +10.73] | +9.42 [+4.24, +14.27] | +6.78 [+0.60, +12.73] | +10.62 [+5.17, +16.21] | +2.60 [-4.30, +8.34] | +1.87 [-7.68, +10.87] | +4.13 [-4.56, +11.21] | +2.45 [-8.86, +11.96] |
+| total R | +29.2 | +30.2 | +30.5 | +27.9 | +9.5 | +2.3 | +10.9 | +2.6 |
+| profit factor (pips) / (R) | 1.58 / 1.60 | 2.32 / 2.43 | 1.78 / 1.76 | 2.56 / 2.56 | 1.31 / 1.40 | 1.21 / 1.17 | 1.57 / 1.63 | 1.29 / 1.26 |
+| max losing streak | 5 | 3 | 5 | 3 | 7 | 6 | 8 | 5 |
+| worst trade R | -1.02 | -1.02 | -1.02 | -1.02 | -1.02 | -1.02 | -1.02 | -1.02 |
+| max drawdown R | 7.6 | 3.0 | 5.6 | 3.1 | 8.1 | 6.1 | 8.2 | 5.1 |
+| trades < -1.2R | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| median stop pips | 19.8 | 20.1 | 19.3 | 19.8 | 19.1 | 18.7 | 18.6 | 18.5 |
+| exits stop/target/time/week | 47/49/1/11 | 20/33/1/8 | 39/43/1/9 | 17/28/1/7 | 23/31/3/2 | 13/15/0/1 | 17/26/3/2 | 10/12/0/1 |
+| year 2022: n, mean R, mean pips | 57, +0.374, +7.79 | 31, +0.595, +12.39 | 51, +0.430, +9.35 | 28, +0.693, +14.99 | - | - | - | - |
+| year 2023: n, mean R, mean pips | 51, +0.153, +2.58 | 31, +0.379, +6.45 | 41, +0.211, +3.59 | 25, +0.339, +5.73 | - | - | - | - |
+| long: n, win %, mean R | 59, 52.5, +0.201 | 39, 59.0, +0.363 | 52, 53.8, +0.236 | 34, 58.8, +0.369 | 30, 53.3, +0.002 | 13, 53.8, +0.038 | 24, 58.3, +0.106 | 8, 62.5, +0.246 |
+| short: n, win %, mean R | 49, 53.1, +0.353 | 23, 69.6, +0.697 | 40, 57.5, +0.457 | 19, 73.7, +0.808 | 29, 65.5, +0.325 | 16, 56.2, +0.111 | 24, 66.7, +0.350 | 15, 53.3, +0.045 |
+| cost 0.0: mean R / mean pips / win % | +0.285 / +5.63 / 52.8 | +0.502 / +9.72 / 62.9 | +0.347 / +7.08 / 55.4 | +0.542 / +10.92 / 64.2 | +0.177 / +2.90 / 59.3 | +0.094 / +2.17 / 55.2 | +0.244 / +4.43 / 62.5 | +0.131 / +2.75 / 56.5 |
+| cost 0.3: mean R / mean pips / win % | +0.270 / +5.33 / 52.8 | +0.487 / +9.42 / 62.9 | +0.332 / +6.78 / 55.4 | +0.526 / +10.62 / 64.2 | +0.161 / +2.60 / 59.3 | +0.078 / +1.87 / 55.2 | +0.228 / +4.13 / 62.5 | +0.115 / +2.45 / 56.5 |
+| cost 0.8: mean R / mean pips / win % | +0.244 / +4.83 / 52.8 | +0.462 / +8.92 / 62.9 | +0.306 / +6.28 / 55.4 | +0.501 / +10.12 / 64.2 | +0.134 / +2.10 / 59.3 | +0.052 / +1.37 / 55.2 | +0.200 / +3.63 / 62.5 | +0.087 / +1.95 / 56.5 |
+| random entries: mean R / percentile of actual | -0.033 / 100 | -0.037 / 100 | -0.028 / 100 | -0.034 / 100 | -0.048 / 93 | -0.053 / 77 | -0.043 / 96 | -0.047 / 78 |
+| signals -> skipped | 163 -> {'stop_too_close': 28, 'target_too_close': 27} | 93 -> {'stop_too_close': 17, 'target_too_close': 14} | 136 -> {'stop_too_close': 22, 'target_too_close': 22} | 79 -> {'stop_too_close': 15, 'target_too_close': 11} | 97 -> {'target_too_close': 15, 'stop_too_close': 23} | 48 -> {'target_too_close': 6, 'stop_too_close': 13} | 84 -> {'target_too_close': 14, 'stop_too_close': 22} | 41 -> {'target_too_close': 6, 'stop_too_close': 12} |
+| quarters with mean R > 0 | 6/8 | 8/8 | 6/8 | 7/8 | 5/6 | 4/6 | 5/6 | 4/6 |
+| exits target/stop/lock/time/week | 49/47/0/1/11 | 33/20/0/1/8 | 43/39/0/1/9 | 28/17/0/1/7 | 31/23/0/3/2 | 15/13/0/0/1 | 26/17/0/3/2 | 12/10/0/0/1 |
+| year 2024: n, mean R, mean pips | - | - | - | - | 41, +0.357, +7.10 | 17, +0.327, +7.40 | 34, +0.469, +10.22 | 15, +0.386, +9.29 |
+| year 2025: n, mean R, mean pips | - | - | - | - | 18, -0.287, -7.65 | 12, -0.274, -5.96 | 14, -0.359, -10.66 | 8, -0.394, -10.37 |
+
+### ORB: R3-O1 vs current rules, cost 0.3 pips unless stated
+
+| statistic | TRAIN before | TRAIN after R3-O1 | TEST before | TEST after R3-O1 |
+|---|---|---|---|---|
+| n | 155 | 155 | 98 | 98 |
+| trades/month | 6.5 | 6.5 | 5.4 | 5.4 |
+| win rate % [Wilson 95] | 58.1 [50.2, 65.5] | 63.9 [56.1, 71.0] | 60.2 [50.3, 69.3] | 65.3 [55.5, 74.0] |
+| break-even win rate % | 50.0 | 54.2 | 51.0 | 57.9 |
+| avg win R / avg loss R | 0.93 / 0.93 | 0.79 / 0.93 | 0.94 / 0.98 | 0.71 / 0.97 |
+| mean R [month boot 95] | +0.150 [+0.042, +0.256] | +0.166 [+0.038, +0.291] | +0.175 [+0.010, +0.329] | +0.125 [-0.016, +0.264] |
+| mean pips [month boot 95] | +3.24 [+0.47, +6.10] | +3.82 [+0.69, +7.16] | +3.08 [+0.17, +5.78] | +2.06 [-0.57, +4.51] |
+| total R | +23.2 | +25.7 | +17.2 | +12.2 |
+| profit factor (pips) / (R) | 1.35 / 1.38 | 1.48 / 1.49 | 1.40 / 1.45 | 1.30 / 1.37 |
+| max losing streak | 4 | 4 | 7 | 5 |
+| worst trade R | -1.04 | -1.04 | -1.05 | -1.05 |
+| max drawdown R | 6.1 | 6.1 | 7.2 | 5.9 |
+| trades < -1.2R | 0 | 0 | 0 | 0 |
+| median stop pips | 21.0 | 21.0 | 16.1 | 16.1 |
+| exits stop/target/time/week | 57/81/17/0 | 49/70/15/0 | 36/55/7/0 | 31/40/6/0 |
+| year 2022: n, mean R, mean pips | 72, +0.116, +5.22 | 72, +0.182, +6.80 | - | - |
+| year 2023: n, mean R, mean pips | 83, +0.179, +1.51 | 83, +0.152, +1.24 | - | - |
+| long: n, win %, mean R | 78, 59.0, +0.167 | 78, 66.7, +0.171 | 52, 65.4, +0.273 | 52, 69.2, +0.178 |
+| short: n, win %, mean R | 77, 57.1, +0.131 | 77, 61.0, +0.161 | 46, 54.3, +0.065 | 46, 60.9, +0.065 |
+| cost 0.0: mean R / mean pips / win % | +0.166 / +3.54 / 58.1 | +0.182 / +4.12 / 63.9 | +0.196 / +3.38 / 60.2 | +0.145 / +2.36 / 65.3 |
+| cost 0.3: mean R / mean pips / win % | +0.150 / +3.24 / 58.1 | +0.166 / +3.82 / 63.9 | +0.175 / +3.08 / 60.2 | +0.125 / +2.06 / 65.3 |
+| cost 0.8: mean R / mean pips / win % | +0.123 / +2.74 / 57.4 | +0.139 / +3.32 / 63.9 | +0.141 / +2.58 / 59.2 | +0.091 / +1.56 / 65.3 |
+| random entries: mean R / percentile of actual | -0.032 / 99 | -0.032 / 100 | -0.053 / 99 | -0.049 / 97 |
+| signals -> skipped | 155 -> {} | 155 -> {} | 98 -> {} | 98 -> {} |
+| quarters with mean R > 0 | 6/8 | 6/8 | 5/6 | 6/6 |
+| exits target/stop/lock/time/week | 81/57/0/17/0 | 70/49/21/15/0 | 55/36/0/7/0 | 40/31/21/6/0 |
+| year 2024: n, mean R, mean pips | - | - | 73, +0.231, +3.71 | 73, +0.150, +2.63 |
+| year 2025: n, mean R, mean pips | - | - | 25, +0.012, +1.26 | 25, +0.052, +0.41 |
+
+## Round 3 — Check/Act (judge; decisions from the round-3 tables only; CONFIRM never opened)
+
+Rule (same as rounds 1-2): keep only if TRAIN improved AND TEST is not worse on mean R and on win rate minus break-even, and a mechanism exists. Cost 0.3 pips.
+
+| id | TRAIN mean R (win% vs break-even) | TEST mean R (win% vs break-even), n | decision |
+|---|---|---|---|
+| R3-S1 (trade only against the 20-day slope) | +0.270 (52.8 vs 41.2) -> +0.487 (62.9 vs 41.1) | +0.161 (59.3 vs 51.0), n 59 -> +0.078 (55.2 vs 51.2), n 29 | DROPPED: TEST mean R and margin both fall. Second large TRAIN-only gain that did not carry (like R2-S1). |
+| R3-S2 (no signal from the 15:00 bar) | +0.270 (52.8 vs 41.2) -> +0.332 (55.4 vs 41.4) | +0.161 (59.3 vs 51.0), n 59 -> +0.228 (62.5 vs 50.6), n 48 | KEPT: better in both. Caveats: evidence is weak (16 TRAIN and 11 TEST trades removed, TRAIN permutation p = 0.26); TEST losing streak 7 -> 8, max drawdown 8.1 -> 8.2 R, 2025 part -0.287 -> -0.359 R. |
+| R3-S1+S2 (stack, not a new try) | -> +0.526 (64.2 vs 41.1) | -> +0.115 (56.5 vs 50.8), n 23 | DROPPED with R3-S1. |
+| R3-O1 (lock +0.25R after +0.75R) | +0.150 (58.1 vs 50.0) -> +0.166 (63.9 vs 54.2) | +0.175 (60.2 vs 51.0) -> +0.125 (65.3 vs 57.9), n 98 | DROPPED: TEST mean R falls and the margin over break-even falls 9.2 -> 7.4 points; the higher raw win rate is bought with smaller wins (avg win 0.94 -> 0.71 R). |
+
+Totals: 11 countermeasures tried over 3 rounds; kept 5 (R1-S1, R2-S2, R3-S2 for SWEEP; R1-O2, R2-O1 for ORB); dropped 6 (R1-S2, R1-O1, R2-S1, R2-O2, R3-S1, R3-O1).
+
+## FROZEN
+
+Frozen by the judge after round 3. No further change to these texts is allowed before or during Confirm. Common execution model for both (unchanged from the task): EURUSD, 1 pip = 0.0001; H1 signal bars built from 1-minute BID quotes on UTC hour boundaries; trading day ends 17:00 New York (zoneinfo); a "valid" trading day is a weekday day with at least 720 minutes of quotes; market entry at the open quote of the first 1-minute bar after the signal bar closes (long at ask, short at bid); long stop/target on bid, short on ask, minute by minute; stop and target in the same minute = stop; a gap through the stop fills at the worse open; extra cost 0.3 pips per round trip; no entry in the first/last 2 hours of the trading week; flat by the last bar of the week.
+
+### SWEEP (frozen) = baseline + R1-S1 + R2-S2 + R3-S2
+
+1. Reference levels: the high and the low of the previous valid trading day. Previous-day direction (pdir) = sign of (close of the previous valid trading day minus close of the valid trading day before it); +1 up, -1 down.
+2. Signal window: H1 bars starting 07:00, 08:00, ..., 14:00 UTC (07:00-14:59). The 15:00 bar gives no signal.
+3. Event, per level: the FIRST H1 bar in the window whose high exceeds the previous-day high by >= 1.2 pips and whose close is back below that high (mirror: low at least 1.2 pips below the previous-day low and close back above it). Only this first event per level per day is considered; if it is rejected or skipped by any rule below, the level is used up for the day.
+4. Side: against the break (short after a failed high break, long after a failed low break).
+5. Direction/time rule: if pdir is 0 or undefined, no trade. If the trade side equals pdir (long with pdir +1, short with pdir -1) it may be taken from any signal bar in the window. If the trade side is opposite to pdir it is taken only if the signal bar starts at 12:00, 13:00 or 14:00 UTC.
+6. Stop = signal bar's extreme (high for a short, low for a long) + 2.0 pips beyond it. R = distance from the fill to the stop.
+7. Skip if fill-to-stop distance is under 12.0 pips.
+8. Target = midpoint of the previous day's range. Skip if the midpoint is not on the profit side of the fill by at least 0.5R.
+9. Exit: stop, target, 24 hours after entry, or the last bar of the week, whichever comes first.
+
+Measured (cost 0.3), TRAIN | TEST: n 92 | 48; trades/month 3.8 | 2.7; win rate 55.4% [45.3, 65.2] | 62.5% [48.4, 74.8]; break-even 41.4% | 50.6%; mean R +0.332 [+0.004, +0.665] | +0.228 [-0.153, +0.550]; mean pips +6.78 | +4.13; max drawdown 5.6 | 8.2 R; max losing streak 5 | 8; cost 0.8: +0.306 | +0.200 R; random-entry percentile 100 | 96; 2024 +0.469 R (n 34), 2025 H1 -0.359 R (n 14).
+
+### ORB (frozen) = baseline + R1-O2 + R2-O1
+
+1. Range: high and low of 00:00-06:59 UTC (bid). Midpoint = (high + low) / 2.
+2. No trade if the UTC calendar date of the signal bar is a Monday.
+3. Signal window: H1 bars starting 07:00, 08:00, 09:00, 10:00 UTC. Signal = the first H1 close beyond the range (above the high -> long, below the low -> short). If the first close beyond the range comes later than the 10:00 bar, no trade that day. One trade per day.
+4. Take the trade only if the break direction equals the previous-day direction (pdir as defined for SWEEP); pdir 0 or undefined: no trade.
+5. Stop = range midpoint. R = distance from the fill to the stop. Target = 1R from the fill. The stop is never moved.
+6. Exit: stop, target, or 16:00 UTC if still open.
+
+Measured (cost 0.3), TRAIN | TEST: n 155 | 98; trades/month 6.5 | 5.4; win rate 58.1% [50.2, 65.5] | 60.2% [50.3, 69.3]; break-even 50.0% | 51.0%; mean R +0.150 [+0.042, +0.256] | +0.175 [+0.010, +0.329]; mean pips +3.24 | +3.08; max drawdown 6.1 | 7.2 R; max losing streak 4 | 7; cost 0.8: +0.123 | +0.141 R; random-entry percentile 99 | 99; 2024 +0.231 R (n 73), 2025 H1 +0.012 R (n 25).
+
+### Which method may be confirmed
+
+Gate: frozen rule positive in mean R on BOTH TRAIN and TEST, n_TEST >= 60, win rate above its break-even in both.
+
+- ORB: PASSES (TEST n 98, +0.175 R, 60.2% vs 51.0%; TRAIN +0.150 R, 58.1% vs 50.0%). May be confirmed once, with the text above, by setting PDCA_OPEN_CONFIRM=1 in the Confirm phase only.
+- SWEEP: DOES NOT PASS, on sample size only (TEST n 48 < 60; it would also fail without R3-S2, n 59). Mean R and win-rate margin are positive in both periods, but the TEST interval includes zero, the 2025 half-year is negative in every version, and 3 of the 6 SWEEP countermeasures tried (R1-S2, R2-S1, R3-S1) had large TRAIN gains that did not carry to TEST. It is NOT discarded: it stays frozen as written and is to be tracked forward (paper) until it has at least 60 out-of-sample trades; CONFIRM must not be spent on it now.
+
+Honest caveats for the report: both rules were selected using TEST for keep/drop (5 kept of 11), so TEST numbers are optimistic to some degree; CONFIRM is the only untouched data. Both run below the 8 trades/month guide (ORB about 5-6, SWEEP about 3). ORB's 2025 H1 is about flat (+0.012 R, n 25).
+
+## CONFIRM OPENED (2026-12-23, ORB only, one shot)
+
+- Rules hash (sha256 of the FROZEN section as it stood + methods.py, sim.py, data.py, run_base.py): 2cc6cb7387b5874c1123f06188d752a59599945f3c65b0e69d44d41133f74c30
+- methods.py sha256: 1cfeabbc2f12f33ec86b6c22970626bb9873f56a21bb20d9236c2fbe11578666 ; run_confirm.py sha256: f539cdaa56b280f13bce23b4422a89f9879cea42e4af085ad3b4aee45858add0
+- Run: PDCA_OPEN_CONFIRM=1 python research_pdca/code/run_confirm.py ; ORB baseline and ORB FROZEN (last_signal_hour=10, skip_monday=True). SWEEP not evaluated.
+- Before opening, TRAIN and TEST were rerun with the lock closed and reproduced the saved trades exactly.
+- No rule changes of any kind after this point.
+
+### CONFIRM result (verbatim from out/confirm_tables.md)
+
+#### ORB baseline (cost 0.3 pips unless stated)
+
+| statistic | TRAIN | TEST | CONFIRM |
+|---|---|---|---|
+| n | 204 | 132 | 106 |
+| trades/month | 8.5 | 7.3 | 5.9 |
+| win rate % [Wilson 95] | 52.9 [46.1, 59.7] | 54.5 [46.0, 62.8] | 56.6 [47.1, 65.6] |
+| break-even win rate % | 51.1 | 51.0 | 48.4 |
+| avg win R / avg loss R | 0.88 / 0.92 | 0.92 / 0.96 | 0.93 / 0.87 |
+| mean R [month boot 95] | +0.034 [-0.055, +0.126] | +0.067 [-0.051, +0.174] | +0.149 [+0.025, +0.262] |
+| mean pips [month boot 95] | +0.75 [-1.76, +3.53] | +1.02 [-1.53, +3.40] | +2.63 [+0.76, +4.63] |
+| total R | +6.9 | +8.8 | +15.7 |
+| profit factor (pips) / (R) | 1.07 / 1.08 | 1.12 / 1.15 | 1.39 / 1.39 |
+| max losing streak | 5 | 6 | 3 |
+| worst trade R | -1.05 | -1.05 | -1.04 |
+| max drawdown R | 10.8 | 8.5 | 3.9 |
+| trades < -1.2R | 0 | 0 | 0 |
+| median stop pips | 21.4 | 15.9 | 16.9 |
+| exits stop/target/time/week | 83/91/30/0 | 54/66/12/0 | 37/55/14/0 |
+| year 2022: n, mean R, mean pips | 96, +0.033, +2.48 | - | - |
+| year 2023: n, mean R, mean pips | 108, +0.034, -0.78 | - | - |
+| long: n, win %, mean R | 104, 52.9, +0.020 | 71, 62.0, +0.183 | 44, 59.1, +0.188 |
+| short: n, win %, mean R | 100, 53.0, +0.048 | 61, 45.9, -0.068 | 62, 54.8, +0.120 |
+| cost 0.0: mean R / mean pips / win % | +0.049 / +1.05 / 52.9 | +0.088 / +1.32 / 54.5 | +0.168 / +2.93 / 56.6 |
+| cost 0.3: mean R / mean pips / win % | +0.034 / +0.75 / 52.9 | +0.067 / +1.02 / 54.5 | +0.149 / +2.63 / 56.6 |
+| cost 0.8: mean R / mean pips / win % | +0.008 / +0.25 / 52.5 | +0.032 / +0.52 / 53.8 | +0.117 / +2.13 / 56.6 |
+| random entries: mean R / percentile of actual | -0.035 / 85 | -0.047 / 93 | -0.030 / 97 |
+| signals -> skipped | 204 -> {} | 132 -> {} | 106 -> {} |
+| year 2024: n, mean R, mean pips | - | 100, +0.087, +1.42 | - |
+| year 2025: n, mean R, mean pips | - | 32, +0.005, -0.21 | 44, +0.239, +2.93 |
+| year 2026: n, mean R, mean pips | - | - | 62, +0.085, +2.42 |
+
+#### ORB final (cost 0.3 pips unless stated)
+
+| statistic | TRAIN | TEST | CONFIRM |
+|---|---|---|---|
+| n | 155 | 98 | 76 |
+| trades/month | 6.5 | 5.4 | 4.2 |
+| win rate % [Wilson 95] | 58.1 [50.2, 65.5] | 60.2 [50.3, 69.3] | 53.9 [42.8, 64.7] |
+| break-even win rate % | 50.0 | 51.0 | 49.3 |
+| avg win R / avg loss R | 0.93 / 0.93 | 0.94 / 0.98 | 0.94 / 0.92 |
+| mean R [month boot 95] | +0.150 [+0.042, +0.256] | +0.175 [+0.010, +0.329] | +0.086 [-0.124, +0.268] |
+| mean pips [month boot 95] | +3.24 [+0.47, +6.10] | +3.08 [+0.17, +5.78] | +2.23 [-1.23, +5.26] |
+| total R | +23.2 | +17.2 | +6.5 |
+| profit factor (pips) / (R) | 1.35 / 1.38 | 1.40 / 1.45 | 1.31 / 1.20 |
+| max losing streak | 4 | 7 | 3 |
+| worst trade R | -1.04 | -1.05 | -1.04 |
+| max drawdown R | 6.1 | 7.2 | 4.7 |
+| trades < -1.2R | 0 | 0 | 0 |
+| median stop pips | 21.0 | 16.1 | 17.0 |
+| exits stop/target/time/week | 57/81/17/0 | 36/55/7/0 | 31/38/7/0 |
+| year 2022: n, mean R, mean pips | 72, +0.116, +5.22 | - | - |
+| year 2023: n, mean R, mean pips | 83, +0.179, +1.51 | - | - |
+| long: n, win %, mean R | 78, 59.0, +0.167 | 52, 65.4, +0.273 | 29, 55.2, +0.124 |
+| short: n, win %, mean R | 77, 57.1, +0.131 | 46, 54.3, +0.065 | 47, 53.2, +0.063 |
+| cost 0.0: mean R / mean pips / win % | +0.166 / +3.54 / 58.1 | +0.196 / +3.38 / 60.2 | +0.106 / +2.53 / 53.9 |
+| cost 0.3: mean R / mean pips / win % | +0.150 / +3.24 / 58.1 | +0.175 / +3.08 / 60.2 | +0.086 / +2.23 / 53.9 |
+| cost 0.8: mean R / mean pips / win % | +0.123 / +2.74 / 57.4 | +0.141 / +2.58 / 59.2 | +0.053 / +1.73 / 53.9 |
+| random entries: mean R / percentile of actual | -0.032 / 99 | -0.053 / 99 | -0.027 / 86 |
+| signals -> skipped | 155 -> {} | 98 -> {} | 76 -> {} |
+| year 2024: n, mean R, mean pips | - | 73, +0.231, +3.71 | - |
+| year 2025: n, mean R, mean pips | - | 25, +0.012, +1.26 | 32, +0.111, +1.16 |
+| year 2026: n, mean R, mean pips | - | - | 44, +0.068, +3.01 |
+
+CONFIRM coverage: 2025-07-01 to 2026-12-18, 302 valid days; missing weeks: 2025-07-14, 2025-07-21, 2026-05-04, 2026-05-11, 2026-05-18, 2026-05-25, 2026-06-01, 2026-06-08, 2026-06-15, 2026-06-22, 2026-06-29, 2026-07-06, 2026-07-13, 2026-07-20, 2026-07-27, 2026-08-03; weeks under 3000 min: none
