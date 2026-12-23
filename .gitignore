@@ -42,3 +42,7 @@ Thumbs.db
 
 # Notebook checkpoints
 .ipynb_checkpoints/
+research_pdca/**/*.pkl
+research_pdca/**/*.npy
+research_pdca/**/*.npz
+__pycache__/
