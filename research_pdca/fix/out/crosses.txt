@@ -1,0 +1,6 @@
+GBPJPY gotobi n=348 win=53.2 BE=43.9 net=+3.79 median=+1.55 t=2.44 maxDD=209pips worst=-102
+GBPJPY other  n=822 win=45.9 BE=51.0 net=-2.11 median=-1.85 t=-1.90 maxDD=2107pips worst=-242
+GBPJPY years {2022: 201.0, 2023: 130.0, 2024: 404.0, 2025: 593.0, 2026: -9.0}
+AUDJPY gotobi n=348 win=49.4 BE=47.3 net=+0.74 median=-0.35 t=0.60 maxDD=278pips worst=-73
+AUDJPY other  n=822 win=43.4 BE=52.4 net=-3.04 median=-3.00 t=-3.73 maxDD=2569pips worst=-132
+AUDJPY years {2022: -28.0, 2023: -52.0, 2024: 163.0, 2025: 157.0, 2026: 17.0}

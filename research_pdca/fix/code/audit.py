@@ -2,7 +2,7 @@
 import glob, calendar, datetime as dt
 from pathlib import Path
 import numpy as np, pandas as pd
-R = Path(__file__).resolve().parents[3]
+R = Path("/home/user/fx-royal-road-monitor")
 def load(p, dirs):
     d = pd.concat(pd.read_csv(f) for k in dirs for f in glob.glob(str(R/f"data/ohlc/{k}/{p}_m1_*.csv.gz")))
     d.index = pd.to_datetime(d.DateTime, format="%m/%d/%Y %H:%M:%S.%f") + pd.Timedelta(hours=9)
