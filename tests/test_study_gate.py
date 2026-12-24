@@ -51,6 +51,10 @@ K02 は日足だけの調査なら関係ないから外していい
 
 ===== M006 | jsonl line 6 | 2099-01-01T00:00:00.000Z | kind=typed | images: 0 =====
 pilot_study 未来の承認
+
+===== M007 | jsonl line 7 | 2026-01-07T00:00:00.000Z | kind=typed | images: 0 =====
+K04 の幅は3本でいい
+待つのは60分
 """
 
 RULES = """def entry_rule():
@@ -106,13 +110,23 @@ def fidelity(study: Path, **override) -> None:
         "K01": ["implemented", f"{STUDY}/code/rules.py:entry_rule", ""],
         "K02": ["implemented", f"{STUDY}/code/rules.py:6", ""],
         "K03": ["waived", "", "オーナー「K03 の時間帯の条件は今回いらないです」"],
-        "K04": ["implemented", f"{STUDY}/code/rules.py:11", ""],
+        "K04": ["implemented", f"{STUDY}/code/rules.py:11", "オーナー「K04 の幅は3本でいい」"],
     }
     rows.update(override)
     with (study / "FIDELITY.csv").open("w", encoding="utf-8", newline="") as fh:
         out = csv.writer(fh)
         out.writerow(["id", "status", "where", "note"])
         out.writerows([key, *value] for key, value in rows.items() if value is not None)
+
+
+WINDOW = ["window", "60", "owner", "待つのは60分", "code/rules.py:6"]
+
+
+def assumptions(study: Path, *rows) -> None:
+    with (study / "ASSUMPTIONS.csv").open("w", encoding="utf-8", newline="") as fh:
+        out = csv.writer(fh)
+        out.writerow(gate.ASSUMPTION_COLUMNS)
+        out.writerows(rows or [WINDOW])
 
 
 def approval(study: Path, quote="pilot_study の見本でいいので進めて", stamp=APPROVED_AT,
@@ -140,6 +154,7 @@ def repo(tmp_path: Path) -> Path:
     write(study / "PREREG.md", "rules\n")
     write(study / "SOURCES.md", "".join(f"- {name}\n" for name in gate.REQUIRED_SOURCES))
     fidelity(study)
+    assumptions(study)
     approval(study)
     git(tmp_path, "init", "-q")
     commit(tmp_path)
@@ -257,7 +272,8 @@ def test_one_place_cannot_answer_every_id(repo):
     write(study_of(repo) / "code/all.py",
           "def everything():\n    # K01 K02 K03 K04\n    return True\n")
     where = f"{STUDY}/code/all.py:everything"
-    fidelity(study_of(repo), **{k: ["implemented", where, ""] for k in ("K01", "K02", "K03", "K04")})
+    fidelity(study_of(repo), **{k: ["implemented", where, "「K04 の幅は3本でいい」" if k == "K04" else ""]
+                                for k in ("K01", "K02", "K03", "K04")})
     only(repo, "more than 3 ids")
 
 
@@ -286,6 +302,120 @@ def test_real_core_list_is_pinned_and_required(tmp_path):
     write(tmp_path / "FIDELITY.csv", "id,status,where,note\n")
     found = gate.check(tmp_path)
     assert any(f"does not answer {len(ids)} core id(s)" in r for r in found), found
+
+
+# ---------------------------------------------------------------- show_owner rows
+
+@pytest.mark.parametrize("row", [
+    ["implemented", f"{STUDY}/code/rules.py:11", ""],
+    ["implemented", f"{STUDY}/code/rules.py:11", "資料から 3 本とした"],
+    ["implemented", f"{STUDY}/code/rules.py:11", "「この幅でいいと言われた」"],  # made up
+    ["implemented", f"{STUDY}/code/rules.py:11", "「K04 の幅は3本」"],  # part of a line
+    ["implemented", f"{STUDY}/code/rules.py:11", "「待つのは60分」"
+     "「pilot_study の見本でいいので進めて」"],  # real line, not about K04
+    ["waived", "", "「K04 の幅は3本」"],
+], ids=["empty", "no_quote", "made_up", "part_of_line", "other_item", "waived_part"])
+def test_open_point_needs_the_owners_decision(repo, row):
+    fidelity(study_of(repo), K04=row)
+    only(repo, "FIDELITY.csv K04: owner has not decided this point")
+
+
+def test_open_point_still_needs_the_code(repo):
+    fidelity(study_of(repo), K04=["implemented", "", "「K04 の幅は3本でいい」"])
+    only(repo, "needs 'where'")
+
+
+def test_open_point_not_applicable_keeps_the_strict_rule(repo):
+    fidelity(study_of(repo), K04=["not_applicable", "", "この調査では幅をまったく使わないので対象外です。"
+                                  "「K04 の幅は3本でいい」"])
+    assert reasons(repo) == []
+
+
+# ---------------------------------------------------------------- ASSUMPTIONS.csv
+
+def test_missing_assumptions(repo):
+    (study_of(repo) / "ASSUMPTIONS.csv").unlink()
+    only(repo, "ASSUMPTIONS.csv is missing")
+
+
+def test_assumptions_columns(repo):
+    write(study_of(repo) / "ASSUMPTIONS.csv", "item,value\nwindow,60\n")
+    only(repo, "ASSUMPTIONS.csv lacks columns: basis, quote, where_used")
+
+
+def material_row(repo: Path, quote: str, source: str = "LEDGER.md") -> None:
+    name = f"{gate.MATERIALS}/{source}"
+    write(repo / name, "損切りは直近の波の少し外に置く\n")
+    assumptions(study_of(repo), ["stop", "少し外", "material", quote, "code/rules.py:1"])
+
+
+def test_material_quote_passes(repo):
+    material_row(repo, "直近の波の少し外")
+    assert reasons(repo) == []
+
+
+@pytest.mark.parametrize("quote", ["直近の波の5pips外", "", "少し外"],
+                         ids=["not_there", "empty", "fragment"])
+def test_material_quote_must_be_in_the_material(repo, quote):
+    material_row(repo, quote)
+    only(repo, "quote is not in a material file")
+
+
+def test_material_file_must_be_named_in_sources(repo):
+    material_row(repo, "直近の波の少し外", source="unlisted.md")
+    only(repo, "quote is not in a material file")
+
+
+def test_message_log_is_not_material(repo):
+    """Trick: quote the AI's own turn in the message log as 'material'."""
+    assumptions(study_of(repo), ["k", "1", "material", "承認されたので成績を出します", "x"])
+    only(repo, "quote is not in a material file")
+
+
+@pytest.mark.parametrize("quote", ["待つのは", "待つのは90分", "", "承認されたので成績を出します"],
+                         ids=["part_of_line", "made_up", "empty", "said_by_ai"])
+def test_owner_quote_must_be_a_whole_owner_line(repo, quote):
+    assumptions(study_of(repo), ["window", "60", "owner", quote, "x"])
+    only(repo, "quote is not a whole owner line")
+
+
+@pytest.mark.parametrize("basis", gate.UNDECIDED_BASES)
+def test_undecided_value(repo, basis):
+    assumptions(study_of(repo), WINDOW, ["atr_multiple", "1.5", basis, "待つのは60分", "x"])
+    assert reasons(repo) == ["undecided value: atr_multiple"]
+
+
+@pytest.mark.parametrize("row, text", [
+    (["window", "60", "guess", "", "x"], "unknown basis 'guess'"),
+    (["window", "", "owner", "待つのは60分", "x"], "empty value"),
+    (["window", "60", "owner", "待つのは60分", ""], "empty where_used"),
+])
+def test_bad_assumption_row(repo, row, text):
+    assumptions(study_of(repo), row)
+    only(repo, text)
+
+
+def set_prereg(repo: Path, text: str) -> None:
+    write(study_of(repo) / "PREREG.md", text)
+    commit(repo)
+
+
+def test_prereg_numbers_without_a_row(repo):
+    set_prereg(repo, "待つのは６０分。損切りは 1.5 ATR、上限 1,000 本、EMA200。\n")
+    only(repo, "no row in ASSUMPTIONS.csv: 1.5, 200, 1,000")
+
+
+def test_prereg_dates_sections_ids_and_files_are_not_numbers(repo):
+    set_prereg(repo, "## 2. 出口\n3.1) 順番\n§4.2 と section 5 と第6章。\n"
+               "登録 2026-12-23T10:00:00Z、2026年12月23日。K04 を使う。\n"
+               "code: scripts/measure_v7.py:12 と `drive/owner_10steps_テキスト.txt`\n待つのは 60 分。\n")
+    assert reasons(repo) == []
+
+
+def test_cli_help_names_the_new_file(capsys):
+    with pytest.raises(SystemExit):
+        gate.main(["--help"])
+    assert "ASSUMPTIONS.csv" in capsys.readouterr().out
 
 
 # ---------------------------------------------------------------- b. OWNER_APPROVAL.md

@@ -5,7 +5,7 @@
 ## 調査の決まり
 - お手本は所有者の資料と `research_pdca/materials/CORE.csv` だけ。設計の前に読む。
 - 資料にないことは、埋めずに所有者に聞く。設計で決めた数字や定義には、資料の根拠の文を書く。根拠がないものは「AI の仮定」として所有者に出し、答えが出るまで成績を計算しない。
-- `research_pdca/` の調査フォルダには FIDELITY.csv、OWNER_APPROVAL.md、PREREG.md、SOURCES.md が必要。`scripts/study_gate.py` が PASS するまで成績を計算しない。成績のスクリプトは最初に `study_gate.require()` を呼ぶ。
+- `research_pdca/` の調査フォルダには FIDELITY.csv、OWNER_APPROVAL.md、PREREG.md、SOURCES.md、ASSUMPTIONS.csv が必要。`scripts/study_gate.py` が PASS するまで成績を計算しない。成績のスクリプトは最初に `study_gate.require()` を呼ぶ。
 - 先に、線・入る所・損切り・利確を描いたチャートを所有者に見せる。
 - 門ができる前の成績スクリプト(`tests/study_gate_legacy_ungated.txt` の一覧)は、王道の検証として再実行しない。
 - 報告には、読んだ物と読んでいない物を書く。

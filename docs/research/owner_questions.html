@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>所有者への質問 20問</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#1c2330;--sub:#566074;--line:#cfd5df;--acc:#1f4fa3;--accfg:#fff;--quote:#eef2f9;--tag:#9a3412;--ok:#17633a}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--card:#1c212b;--fg:#e8ebf1;--sub:#a6afc0;--line:#3a4252;--acc:#7fb0ff;--accfg:#0d1320;--quote:#252c3a;--tag:#ffb37a;--ok:#7ddba3}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;font-size:16px;overflow-wrap:anywhere;word-break:break-word}
+main{max-width:640px;margin:auto;padding:12px 12px 150px}
+h1{font-size:20px;margin:6px 0}h2{font-size:17px;margin:22px 0 8px;padding-top:8px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:0 0 4px}h4{font-size:13px;margin:10px 0 2px;color:var(--sub)}
+.num{display:inline-block;background:var(--acc);color:var(--accfg);border-radius:6px;padding:0 7px;margin-right:6px;font-size:14px}
+.intro{font-size:14px;color:var(--sub);padding-left:18px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.card.done{border-color:var(--ok)}
+.ref{font-size:12px;color:var(--sub);margin:0}.tag{color:var(--tag);font-weight:700;margin-right:6px}
+ul{margin:4px 0;padding-left:18px}.own li{background:var(--quote);border-radius:6px;padding:4px 8px;margin:4px 0 4px -18px;list-style:none;font-size:14px}
+.src{display:block;font-size:11px;color:var(--sub)}.gap{font-size:14px;margin:6px 0}
+details{font-size:14px;margin:6px 0}summary{cursor:pointer;color:var(--sub);padding:8px 0;min-height:40px}
+.chs{display:grid;gap:8px;margin-top:8px}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.ch{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:12px 10px;min-height:52px;width:100%}
+.ch b{flex:none;width:26px;height:26px;line-height:24px;text-align:center;border:1px solid var(--line);border-radius:50%}
+.ch span{flex:1;min-width:0}
+.ch[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.ch[aria-pressed=true] b{border-color:var(--accfg)}
+.memo{display:block;font-size:12px;color:var(--sub);margin-top:10px}
+input[type=text],textarea{display:block;width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{height:200px;font-size:13px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.bar div{max-width:640px;margin:auto;display:flex;gap:8px;align-items:center}
+#count{flex:1;min-width:0;font-size:13px;color:var(--sub)}
+#copy{flex:none;background:var(--acc);border-color:var(--acc);color:var(--accfg);font-weight:700;padding:12px 14px;min-height:48px}
+#reset{padding:10px 12px;font-size:13px;margin-top:8px}
+.small{font-size:13px;color:var(--sub)}
+</style></head><body><main>
+<h1>所有者への質問(20問)</h1>
+<ul class=intro><li>資料に書いていない所と、資料の中で食い違う所だけを聞きます。AI は埋めません。</li><li>答えは A・B・C をタップするだけです。全部で20問。先に Q1〜Q9 だけでも進められます。</li><li>「外の教科書」はお手本ではなく、参考の候補です。決めるのは所有者だけです。</li><li>答えはこの端末に自動で残ります。最後に下の「答えをコピー」を押して、チャットに貼ってください。</li></ul>
+<h2>先に必要な質問(Q1〜Q9)</h2><section class=card id="Q1"><h3><span class=num>Q1</span>フィボナッチは、どの波に引きますか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K32 / LEDGER S5</p>
+<h4>資料の言葉</h4><ul class=own><li>「直近トレンドのフィボリトレースメントを引き、価格が 50-61.8% プライムゾーン に到達したか確認。」<span class=src>docs/doctrine_v7.md 292行</span></li><li>「上位足のフィボゾーン到達 → 下位足にズームしてダブルトップ等のネック割れを発火点に使う」<span class=src>同 209行</span></li><li>「上位足 H4 上昇トレンド継続中。直近上昇波の フィボ 61.8% リトレースメント = 1.0985」<span class=src>同 例 fs6(LEDGER S5 の訂正に引用)</span></li></ul><p class=gap>「上位足に引く」とは読めます。どの波が「直近」か、4時間足と日足が違う時どちらかは書いてありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>迷晴れFX: 今の値段を挟んでいる、直近の確定した高値と安値の1本の波(担当者の言い換え。原文は「高値Ｃと安値Ｄの片波支配下」)。</li><li>ringoinvestrade(匿名の個人): 転換した直後は「直近の最安値(高値)からフィボナッチを当てる」(第1波だけ)。</li><li>FXメガバンクも迷晴れFXも、波の大きさの選び方は「正解はない」と書いています。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q1" data-l="A" aria-pressed=false><b>A</b><span>4時間足の、今の値段を挟んでいる直近の1本の波</span></button><button type=button class=ch data-q="Q1" data-l="B" aria-pressed=false><b>B</b><span>日足の、今の値段を挟んでいる直近の1本の波</span></button><button type=button class=ch data-q="Q1" data-l="C" aria-pressed=false><b>C</b><span>向きが変わった直後の、最初の波(第1波)だけ</span></button><button type=button class=ch data-q="Q1" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q1" autocomplete=off></label></section><section class=card id="Q2"><h3><span class=num>Q2</span>3つの根拠は、どれくらい近ければ「重なった」としますか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K37 / LEDGER S4</p>
+<h4>資料の言葉</h4><ul class=own><li>「(a)フィボ50-61.8%ゾーン到達 (b)下位足の反転パターン完成 (c)レジサポ転換ライン との3軸が同一価格帯で重なるか確認。」<span class=src>docs/doctrine_v7.md 332行</span></li></ul><p class=gap>「同一価格帯」の幅の数字はありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>「同じ水準」「重なっている」の幅は、読んだどの教材も数字で書いていません。</li><li>FXメガバンクのゾーンの手本は日足で20〜42pips(担当者の計算)。100pips以上は広すぎ、とあります。</li><li>3つが同時に揃った値段つきの実例は、読んだ全教材で0件です。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q2" data-l="A" aria-pressed=false><b>A</b><span>転換ラインとネックラインが、両方ともフィボ50〜61.8%の帯の中にある時だけ</span></button><button type=button class=ch data-q="Q2" data-l="B" aria-pressed=false><b>B</b><span>帯の少し外でもよい(どこまでかはチャートの例で決める)</span></button><button type=button class=ch data-q="Q2" data-l="C" aria-pressed=false><b>C</b><span>幅を自分で言う(メモ欄に pips を書く)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q2" autocomplete=off></label></section><section class=card id="Q3"><h3><span class=num>Q3</span>日足がレンジで、4時間足が一方向の時、どうしますか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K11 / LEDGER C2</p>
+<h4>資料の言葉</h4><ul class=own><li>「上位足がレンジ → トレード見送り(MTF整合不能)」<span class=src>docs/doctrine_v7.md 208行</span></li><li>「h4とd1のトレンド方向を確認。両方向が一致(またはd1がレンジで h4が一方向)のとき以降の手順を進める。」<span class=src>同 264行</span></li><li>「上位足と下位足のトレンド方向は完全に一致しているか?」<span class=src>同 233行(チェックリスト。「全て YES でない場合は WAIT/HOLD に倒す」228行)</span></li></ul><p class=gap>資料の中で3通りに書かれていて、食い違っています。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンクの通し例では、日足がレンジでも4時間足が上昇なら買っています。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q3" data-l="A" aria-pressed=false><b>A</b><span>見送る</span></button><button type=button class=ch data-q="Q3" data-l="B" aria-pressed=false><b>B</b><span>4時間足の向きに進める</span></button><button type=button class=ch data-q="Q3" data-l="C" aria-pressed=false><b>C</b><span>進めるが、別のグループとして分けて記録する</span></button><button type=button class=ch data-q="Q3" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q3" autocomplete=off></label></section><section class=card id="Q4"><h3><span class=num>Q4</span>「反転パターン」には、どの形を数えますか。</h3>
+<p class=ref><span class=tag>先に必要</span>LEDGER C24</p>
+<h4>資料の言葉</h4><ul class=own><li>「下位足の反転パターン(ダブルトップ/ボトム、トリプル、三尊、逆三尊)」<span class=src>docs/doctrine_v7.md 104行(トリプル根拠の軸)</span></li><li>「M5/M15上で形成中の反転形(ダブルトップ/ボトム、トリプルトップ/ボトム、H&amp;S/逆三尊、フラッグ、トライアングル等)を認定。」<span class=src>同 284行</span></li><li>「強い推進波の後の小幅レンジ。継続パターン。」<span class=src>同 384行(用語集のフラッグ)</span></li><li>「5. セットアップを探す  - ダブルトップ - ダブルボトム - 三尊 - 逆三尊 - 上昇フラッグ - 下降フラッグ …」<span class=src>所有者の10段階 テキスト.txt 60行〜</span></li></ul><p class=gap>フラッグとトライアングルが、ある所では反転形、別の所では継続パターンです。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: 直前のトレンドと逆向きにできた時だけ反転パターン。下降中にできた三尊の形は無意味。</li><li>Bulkowski(米国株の日足の実測。FXにはそのまま使えない): トリプルトップはダブルより下位(36種中24位)。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q4" data-l="A" aria-pressed=false><b>A</b><span>ダブル・トリプル・三尊・逆三尊の4つだけ</span></button><button type=button class=ch data-q="Q4" data-l="B" aria-pressed=false><b>B</b><span>4つに加えて、フラッグ・トライアングル・ウェッジも数える</span></button><button type=button class=ch data-q="Q4" data-l="C" aria-pressed=false><b>C</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q4" autocomplete=off></label></section><section class=card id="Q5"><h3><span class=num>Q5</span>入るのは、ネックを抜けた時ですか。戻ってからですか。</h3>
+<p class=ref><span class=tag>先に必要</span>LEDGER C11</p>
+<h4>資料の言葉</h4><ul class=own><li>「ブレイク後、ネックラインまで戻って反発したか(レジサポ転換成立)。深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。第2波が抜けっぱなし追従より高勝率。」<span class=src>docs/doctrine_v7.md 320行</span></li><li>「ネックライン回帰時、または確認足のクローズ近辺。具体的な数値を提示。entry_strategy を &#x27;breakout&#x27; / &#x27;retest&#x27; のどちらかで明示。」<span class=src>同 340行</span></li><li>「entry: 1.0998(ネックリテスト反発確認後)」<span class=src>同 例 fs6(トリプル根拠の例)</span></li><li>「entry: 1.1003(実体ブレイク後)」<span class=src>同 例 fs8(ブレイクの例)</span></li></ul><p class=gap>両方の入り方が書いてあり、トリプル根拠の時にどちらかは決まっていません。資料の例 fs6 は戻りの後です。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: ネック抜けの瞬間、または戻ってから再び進む第2波。</li><li>Bulkowski(米国株の日足。FXにはそのまま使えない): 戻りが起きた型は成績が悪く、資料と逆の結果。ただし線を割らずに反発した浅い戻りは強い。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q5" data-l="A" aria-pressed=false><b>A</b><span>ネックを実体で抜けた足の、次の足で入る</span></button><button type=button class=ch data-q="Q5" data-l="B" aria-pressed=false><b>B</b><span>ネックまで戻って反発してから入る(戻らなければ見送る)</span></button><button type=button class=ch data-q="Q5" data-l="C" aria-pressed=false><b>C</b><span>両方を、別々のグループとして記録する</span></button><button type=button class=ch data-q="Q5" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q5" autocomplete=off></label></section><section class=card id="Q6"><h3><span class=num>Q6</span>損切りの「少し外側」は、どこですか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K55 / LEDGER S7, C5</p>
+<h4>資料の言葉</h4><ul class=own><li>「&quot;stop_placement&quot;: &quot;直近押し安値(または戻り高値)の少し外側&quot;」<span class=src>docs/doctrine_v7.md 216行</span></li><li>「&quot;stop_placement&quot;: &quot;右肩の山(または谷)の少し外側&quot;」<span class=src>同 217行</span></li><li>「&quot;stop_placement&quot;: &quot;ラインの明確な外側 (ATR×0.5以上の距離)&quot;」<span class=src>同 218行(トレンドラインだけ数字あり)</span></li><li>「&quot;stop_placement&quot;: &quot;78.6% を実体で抜けた外側 (それ以上戻すとトレンド失効)&quot;」<span class=src>同 220行。例 fs6 は「stop: 1.0975(78.6% 外側)」</span></li></ul><p class=gap>「少し」の数字がありません。トリプル根拠の時にどの置き方を使うかも決まっていません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: 売りは直近の高値の上、買いは直近の安値の下(幅の数字なし)。</li><li>Bulkowski: 三尊は低い方の肩の外。</li><li>ringoinvestrade(匿名の個人): 「逆指値は直近安値(高値)の30pips外」。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q6" data-l="A" aria-pressed=false><b>A</b><span>反転パターンの安値(高値)の外。幅はトレンドラインと同じ ATR×0.5 を借りる</span></button><button type=button class=ch data-q="Q6" data-l="B" aria-pressed=false><b>B</b><span>反転パターンの安値(高値)の外。幅は自分で言う(メモ欄に pips)</span></button><button type=button class=ch data-q="Q6" data-l="C" aria-pressed=false><b>C</b><span>フィボ78.6%を実体で抜けた所(資料の例 fs6 と同じ)</span></button><button type=button class=ch data-q="Q6" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q6" autocomplete=off></label></section><section class=card id="Q7"><h3><span class=num>Q7</span>利確の目標が2つあって違う時、どちらにしますか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K58 / LEDGER S25</p>
+<h4>資料の言葉</h4><ul class=own><li>「波形のメジャード・ムーブ、または直近の主要S/R(反対側のサポート/レジスタンスライン到達点)。RR2.0以上を満たすこと。」<span class=src>docs/doctrine_v7.md 348行</span></li><li>「target: 1.1050(直近高値)」<span class=src>同 例 fs6</span></li></ul><p class=gap>「または」とあるだけで、2つが違う時にどちらかは書いてありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: 損切り幅の2倍以上、または次の水平線。</li><li>ringoinvestrade(匿名の個人): エクステンションの100%と161.8%。手前に上位足の線があればその手前。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q7" data-l="A" aria-pressed=false><b>A</b><span>近い方</span></button><button type=button class=ch data-q="Q7" data-l="B" aria-pressed=false><b>B</b><span>いつも直近の主要な線(反対側の高値・安値)</span></button><button type=button class=ch data-q="Q7" data-l="C" aria-pressed=false><b>C</b><span>いつも型の高さ分(メジャード・ムーブ)</span></button><button type=button class=ch data-q="Q7" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q7" autocomplete=off></label></section><section class=card id="Q8"><h3><span class=num>Q8</span>どの通貨ペアで確かめますか。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K70 / LEDGER S21</p>
+<h4>資料の言葉</h4><ul class=own><li>「5分でもいいのでは」<span class=src>owner_messages.txt M065(通貨の指定はどこにもありません)</span></li></ul><p class=gap>所有者の言葉に通貨の指定はありません。「EUR/USD の5分足」は AI が書いた範囲です。資料の例には EUR/USD と USD/JPY の両方が出ます。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>値段つきの実例(ringoinvestrade 15件)はすべてドル円です。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q8" data-l="A" aria-pressed=false><b>A</b><span>ドル円</span></button><button type=button class=ch data-q="Q8" data-l="B" aria-pressed=false><b>B</b><span>ユーロドル</span></button><button type=button class=ch data-q="Q8" data-l="C" aria-pressed=false><b>C</b><span>ドル円とユーロドルの両方</span></button><button type=button class=ch data-q="Q8" data-l="D" aria-pressed=false><b>D</b><span>別の通貨(メモ欄に書く)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q8" autocomplete=off></label></section><section class=card id="Q9"><h3><span class=num>Q9</span>どの時間足で入りますか(上位足は日足と4時間足を見ます)。</h3>
+<p class=ref><span class=tag>先に必要</span>CORE K70 / LEDGER S21, C3</p>
+<h4>資料の言葉</h4><ul class=own><li>「5分でもいいのでは」<span class=src>owner_messages.txt M065</span></li><li>「あとから1分でもいいし」<span class=src>同 M066</span></li><li>「上位足(H1/H4)の方向と下位足(M5/M15)の反転パターンが整合しているか。」<span class=src>docs/doctrine_v7.md 328行</span></li><li>「2. 上位足から環境認識する  - 週足 / 日足 / 4時間足 / 1時間足」<span class=src>所有者の10段階 テキスト.txt 26行〜</span></li></ul><p class=gap>「5分でもいい」は決定の言葉ではなく、何への返事かも未確認です。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンクの通し例: 日足 → 4時間足 → 15分足。</li><li>『見える化ダウ理論』(見本ページだけ読んだ): 4時間=環境、1時間=売買、15分=入口。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q9" data-l="A" aria-pressed=false><b>A</b><span>5分足</span></button><button type=button class=ch data-q="Q9" data-l="B" aria-pressed=false><b>B</b><span>15分足</span></button><button type=button class=ch data-q="Q9" data-l="C" aria-pressed=false><b>C</b><span>5分足と15分足の両方(別々に記録)</span></button><button type=button class=ch data-q="Q9" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q9" autocomplete=off></label></section><h2>その次の質問(Q10〜Q20)</h2><section class=card id="Q10"><h3><span class=num>Q10</span>リスクリワードが2.0に届かない時は、必ず見送りですか。</h3>
+<p class=ref>LEDGER C4</p>
+<h4>資料の言葉</h4><ul class=own><li>「(target - entry) / (entry - stop) を計算。2.0未満なら final_status を HOLD に強制降格(WAIT_TRIGGER 不可)。」<span class=src>docs/doctrine_v7.md 352行</span></li><li>「RR 1:2以上」<span class=src>所有者の10段階 テキスト.txt 9番</span></li></ul><p class=gap>資料は2.0とはっきり書いています。外の実例と合わないので、確認だけします。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>値段つきの実例の第1目標は、大半が1.0〜1.4でした。2.0を当てると、その大半が見送りになります。</li><li>FXメガバンク: 利確は損切り幅の2倍以上。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q10" data-l="A" aria-pressed=false><b>A</b><span>2.0未満は必ず見送る(資料のまま)</span></button><button type=button class=ch data-q="Q10" data-l="B" aria-pressed=false><b>B</b><span>2.0未満も入るが、別のグループとして記録する</span></button><button type=button class=ch data-q="Q10" data-l="C" aria-pressed=false><b>C</b><span>別の数字にする(メモ欄に書く)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q10" autocomplete=off></label></section><section class=card id="Q11"><h3><span class=num>Q11</span>フィボ38.2%で止まった時も、フィボの根拠に数えますか。</h3>
+<p class=ref>LEDGER S28, C20</p>
+<h4>資料の言葉</h4><ul class=own><li>「フィボナッチ 50-61.8% プライムゾーン」<span class=src>docs/doctrine_v7.md 103行(軸の定義)</span></li><li>「{&quot;level&quot;: &quot;38.2%&quot;, &quot;risk&quot;: &quot;中&quot;, &quot;strategy&quot;: &quot;1/3ロットの分割買い推奨(全力買いは厳禁)&quot;}」<span class=src>同 122行</span></li></ul><p class=gap>軸は50〜61.8%ですが、38.2%で小さく買うことも書いてあります。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンクの字幕: 「38.2%はロットを1/3か1/2に」。</li><li>ringoinvestrade(匿名の個人)の帯は38.2〜61.8%。</li><li>Bulkowski(米国株の日足): 50〜61%で止まるのは全体の約2割(担当者の計算)。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q11" data-l="A" aria-pressed=false><b>A</b><span>数えない(50〜61.8%だけ)</span></button><button type=button class=ch data-q="Q11" data-l="B" aria-pressed=false><b>B</b><span>数えないが、38.2%の場面も別に記録しておく</span></button><button type=button class=ch data-q="Q11" data-l="C" aria-pressed=false><b>C</b><span>数える(別のグループとして記録)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q11" autocomplete=off></label></section><section class=card id="Q12"><h3><span class=num>Q12</span>日足と4時間足の向きが逆の時、どうしますか。</h3>
+<p class=ref>CORE K12 / LEDGER S10, C3</p>
+<h4>資料の言葉</h4><ul class=own><li>「上位足の方向」<span class=src>所有者の10段階 テキスト.txt 28行</span></li><li>「上位足に逆らわない」<span class=src>同 30行</span></li><li>「h4とd1のトレンド方向を確認。両方向が一致(…)のとき以降の手順を進める。」<span class=src>docs/doctrine_v7.md 264行</span></li></ul><p class=gap>どの時間足が決めるかは書いてありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: 上位足と下位足の2層だけ。</li><li>『見える化ダウ理論』(見本ページだけ): 4時間足=環境。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q12" data-l="A" aria-pressed=false><b>A</b><span>見送る(そろった時だけ入る)</span></button><button type=button class=ch data-q="Q12" data-l="B" aria-pressed=false><b>B</b><span>4時間足の向きで決める</span></button><button type=button class=ch data-q="Q12" data-l="C" aria-pressed=false><b>C</b><span>日足の向きで決める</span></button><button type=button class=ch data-q="Q12" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q12" autocomplete=off></label></section><section class=card id="Q13"><h3><span class=num>Q13</span>山と谷(スイング)は、左右何本で決めますか。</h3>
+<p class=ref>CORE K16 / LEDGER C12</p>
+<h4>資料の言葉</h4><ul class=own><li>「スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義。」<span class=src>docs/doctrine_v7.md 436行</span></li></ul><p class=gap>どの時間足でどれを使うかは書いてありません。旧アプリは左右3本でした。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンク: 左右4〜5本。同じ動画で「高値安値の決め方に統一のルールは存在しない」。</li><li>迷晴れFX: 一段下の足の21本移動平均の山谷(別の方式)。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q13" data-l="A" aria-pressed=false><b>A</b><span>チャートの例を見て決める(同じチャートに2本・5本・10本を描いて並べます)</span></button><button type=button class=ch data-q="Q13" data-l="B" aria-pressed=false><b>B</b><span>左右5本</span></button><button type=button class=ch data-q="Q13" data-l="C" aria-pressed=false><b>C</b><span>左右2本</span></button><button type=button class=ch data-q="Q13" data-l="D" aria-pressed=false><b>D</b><span>左右10本</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q13" autocomplete=off></label></section><section class=card id="Q14"><h3><span class=num>Q14</span>線を「抜けた」は、どう判定しますか。</h3>
+<p class=ref>CORE K26 / LEDGER C22, S15</p>
+<h4>資料の言葉</h4><ul class=own><li>「ネックラインを実体クローズで抜けたか + ビルドアップ前提があるか + 次足の方向継続(フェイク除外)。実体抜けの幅は ATR×0.3 以上を目安。」<span class=src>docs/doctrine_v7.md 316行</span></li><li>「少なくともどっちかのラインブレイクしたらどっちが強いか判断できるから」<span class=src>owner_messages.txt M030(実体かヒゲかは言っていません)</span></li></ul><p class=gap>資料は「目安」で、所有者の言葉には判定のしかたがありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>Bulkowski: 終値で抜けて初めて型が成立。ヒゲだけは無効。</li><li>FXメガバンク: 実体かヒゲかは言わない(「抜けた時点」)。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q14" data-l="A" aria-pressed=false><b>A</b><span>終値(実体)で抜けたら</span></button><button type=button class=ch data-q="Q14" data-l="B" aria-pressed=false><b>B</b><span>終値で ATR×0.3 以上抜けて、次の足も同じ向き(資料の目安のまま)</span></button><button type=button class=ch data-q="Q14" data-l="C" aria-pressed=false><b>C</b><span>ヒゲが抜けただけでもよい</span></button><button type=button class=ch data-q="Q14" data-l="D" aria-pressed=false><b>D</b><span>チャートの例を見て決める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q14" autocomplete=off></label></section><section class=card id="Q15"><h3><span class=num>Q15</span>三尊のネックラインは、斜めでも認めますか。</h3>
+<p class=ref>CORE K35 / LEDGER C8, C9</p>
+<h4>資料の言葉</h4><ul class=own><li>「中央の高値(ヘッド)が左右の高値(ショルダー)より高い、3山の反転候補形。ネックラインは2つの押し安値を結ぶ。」<span class=src>docs/doctrine_v7.md 376行</span></li><li>「反転形(ダブルトップ等)の押し安値・戻り高値を結ぶ水平または緩斜の線。」<span class=src>同 392行</span></li></ul><p class=gap>「緩斜」がどこまでか、頭の高さや肩のそろい方の数字はありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>Bulkowski: 三尊のネックは両脇の谷を結ぶ線で、斜めもよい。下向きに傾く時は線でなく「右の脇の安値」を終値で割ること。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q15" data-l="A" aria-pressed=false><b>A</b><span>チャートの例を見て決める(見つけた三尊を並べて見せます)</span></button><button type=button class=ch data-q="Q15" data-l="B" aria-pressed=false><b>B</b><span>水平に近いものだけ</span></button><button type=button class=ch data-q="Q15" data-l="C" aria-pressed=false><b>C</b><span>斜めも認める</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q15" autocomplete=off></label></section><section class=card id="Q16"><h3><span class=num>Q16</span>根拠の数え方が3通りあります。どれで決めますか。</h3>
+<p class=ref>CORE K51 / LEDGER C28, S24</p>
+<h4>資料の言葉</h4><ul class=own><li>「3軸=スナイパーエントリー、2軸=候補、1軸以下=見送り。」<span class=src>docs/doctrine_v7.md 332行</span></li><li>「(1)ダウ理論 (2)ライン分析 (3)MA(グランビル) (4)オシレーター (5)プライスアクション の5軸でも別途カウント。トリプル根拠と組み合わせて最終判断。」<span class=src>同 336行</span></li><li>「上位足方向 / ダウ構造 / サポレジ / チャートパターン / ローソク足反応 / インジケーター / ファンダメンタルズ / リスク位置 が同じ方向に揃っているか確認する。」<span class=src>所有者の10段階 テキスト.txt 8番</span></li><li>「迷うなら入らない。サインが割れているならHOLD候補。」<span class=src>同</span></li></ul><p class=gap>どう組み合わせるかは書いてありません。所有者の10段階には「フィボ」「トリプル」の言葉がありません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>FXメガバンクの字幕: レジサポ転換とフィボが重なる=ダブルの根拠、反転パターンを足してトリプルの根拠。</li><li>3つが同時に揃った値段つきの実例は0件です。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q16" data-l="A" aria-pressed=false><b>A</b><span>トリプル(3軸)で決める。ほかの2つは横に並べて記録するだけ</span></button><button type=button class=ch data-q="Q16" data-l="B" aria-pressed=false><b>B</b><span>所有者の10段階の8項目で決める。トリプルは記録するだけ</span></button><button type=button class=ch data-q="Q16" data-l="C" aria-pressed=false><b>C</b><span>3通りとも満たした時だけ入る</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q16" autocomplete=off></label></section><section class=card id="Q17"><h3><span class=num>Q17</span>重要な指標発表の前後、何分入らないことにしますか。</h3>
+<p class=ref>CORE K04 / LEDGER C1</p>
+<h4>資料の言葉</h4><ul class=own><li>「重要指標発表前60分 / 後60分 = 強制 HOLD」<span class=src>docs/doctrine_v7.md 47行</span></li><li>「発表前後30分は新規エントリー不可、既存ポジは様子見が原則。」<span class=src>同 428行</span></li></ul><p class=gap>資料の中で60分と30分が食い違っています。旧アプリは2〜12時間でした(FOMC・日銀は前後6時間、CPI・雇用統計は前後2時間)。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>docs/research/textbooks.md には、この点の記述はありません。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q17" data-l="A" aria-pressed=false><b>A</b><span>前後60分</span></button><button type=button class=ch data-q="Q17" data-l="B" aria-pressed=false><b>B</b><span>前後30分</span></button><button type=button class=ch data-q="Q17" data-l="C" aria-pressed=false><b>C</b><span>旧アプリと同じ(指標ごとに2〜12時間)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q17" autocomplete=off></label></section><section class=card id="Q18"><h3><span class=num>Q18</span>斜めの線の「タッチ」は、どれくらい近ければ数えますか。</h3>
+<p class=ref>CORE K19 / LEDGER S1</p>
+<h4>資料の言葉</h4><ul class=own><li>「タッチも完全に触れてなくてもある程度近くてもいいかなと思う」<span class=src>owner_messages.txt M039</span></li><li>「これはイメージてね」<span class=src>同</span></li></ul><p class=gap>「ある程度」の数字はありません。前に使った 1.5pips や ATR×0.4、ATR×0.6 は AI が決めた数字です。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>docs/research/textbooks.md には、斜め線のタッチの幅の記述はありません。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q18" data-l="A" aria-pressed=false><b>A</b><span>チャートの例を見て決める(近さを変えた線を並べて見せます)</span></button><button type=button class=ch data-q="Q18" data-l="B" aria-pressed=false><b>B</b><span>幅を自分で言う(メモ欄に pips)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q18" autocomplete=off></label></section><section class=card id="Q19"><h3><span class=num>Q19</span>「間違った線」と指した線は、何が間違いでしたか。</h3>
+<p class=ref>CORE K21 / LEDGER C7</p>
+<h4>資料の言葉</h4><ul class=own><li>「間違った線もありそう」<span class=src>owner_messages.txt M037</span></li><li>「これって注釈した」<span class=src>同(画像の1本に黄色い矢印)</span></li></ul><p class=gap>理由は書かれていません。「ローソク足の実体を横切っているから」は読んだ担当者の推測です。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>docs/research/textbooks.md には、この点の記述はありません。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q19" data-l="A" aria-pressed=false><b>A</b><span>ローソク足の実体を横切っているから。そういう線は捨てる</span></button><button type=button class=ch data-q="Q19" data-l="B" aria-pressed=false><b>B</b><span>実体を横切っているが、捨てずに印を付けるだけでよい</span></button><button type=button class=ch data-q="Q19" data-l="C" aria-pressed=false><b>C</b><span>別の理由(メモ欄に書く)</span></button><button type=button class=ch data-q="Q19" data-l="D" aria-pressed=false><b>D</b><span>その時の画像をもう一度見て答える</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q19" autocomplete=off></label></section><section class=card id="Q20"><h3><span class=num>Q20</span>「損益分岐70%」は、どういう意味ですか。</h3>
+<p class=ref>CORE K66 / LEDGER S13</p>
+<h4>資料の言葉</h4><ul class=own><li>「損益分岐70%になるまでやり続けろ」<span class=src>owner_messages.txt M133</span></li><li>「損益分岐70だからな」<span class=src>同 M136</span></li><li>「目標は勝率が高い方法を見つけて」<span class=src>同 M051</span></li><li>「地味にお金を増やす方法だね」<span class=src>同 M051</span></li></ul><p class=gap>「勝率70%」と読んだのは AI で、確認していません。</p>
+<details><summary>外の教科書(お手本ではない。候補だけ)</summary><ul class=ext><li>docs/research/textbooks.md には、この点の記述はありません。</li></ul></details>
+<div class=chs><button type=button class=ch data-q="Q20" data-l="A" aria-pressed=false><b>A</b><span>勝率70%(10回のうち7回勝つ)</span></button><button type=button class=ch data-q="Q20" data-l="B" aria-pressed=false><b>B</b><span>勝率70%で、しかも全体の損益がプラス</span></button><button type=button class=ch data-q="Q20" data-l="C" aria-pressed=false><b>C</b><span>別の意味(メモ欄に書く)</span></button></div>
+<label class=memo>メモ(書かなくてもよい)<input type=text data-memo="Q20" autocomplete=off></label></section>
+<h2>今回は聞かない所(あとで聞きます)</h2><ul class=small><li>インジケーターの設定(移動平均の種類と期間、ボリンジャー、MACD)と、補助か必須か — CORE K46 / LEDGER S6, S27, C27</li><li>持っている間の扱い(半分利確、損切りの移動、時間切れ) — CORE K58 / LEDGER S12</li><li>2軸の時のロットの小ささ、1回のリスク — CORE K58 / LEDGER S8, C20</li><li>楽天でのスプレッドなどの実際のコスト(「楽天かな」) — CORE K70 / LEDGER S22</li><li>「傾きが多い方」と「最小になる方」が違う時にどちらの線を残すか — CORE K19 / LEDGER S2</li><li>「売り圧力強くなってきてる」の測り方 — CORE K26 / LEDGER S14</li><li>線の重要度4条件は必須か、強さの目安か — LEDGER C25。キリ番が近い時 — C26</li><li>クライシスモードと介入(ATR×3 の測り方、終わり方、急騰の後、ドル円以外の水準) — LEDGER S3, S9, S17, S29, C23</li><li>ピンバーのヒゲの長さ — LEDGER S16。サイクル(MSA の意味) — S11。時間帯 — S20(所有者「時間帯は最後だよ」)</li><li>ファンダメンタルズで見方をどう直すか — LEDGER S26</li></ul>
+<h2>読んだ物と読んでいない物</h2><ul class=small><li>読んだ物: CORE.csv の show_owner 17行、LEDGER.md の食い違い C1〜C28 と空白 S1〜S30 の一覧、docs/doctrine_v7.md の引用した行、owner_messages.txt の引用した所、所有者の10段階(テキスト.txt)、docs/research/textbooks.md。</li><li>読んでいない物: 元のスライド2つ(元の教材は未読)、LEDGER.md の本文全部(一覧だけ読んだ)、外の教科書そのもの(textbooks.md のまとめだけ)。</li><li>CORE K60(線・入る所・損切り・利確を描いたチャートを見せて承認をもらう)は質問ではありません。この答えで描いたチャートを、あとで見せます。</li><li>この質問の答えが出るまで、成績は計算しません。</li></ul>
+<h2>答えのまとめ</h2><p class=small>コピーのボタンが効かない時は、下の文字を長押しで全部選んでコピーしてください。</p>
+<textarea id=out readonly aria-label="答えのまとめ"></textarea>
+<button type=button id=reset>答えを全部消す</button>
+</main>
+<div class=bar><div><span id=count></span><button type=button id=copy>答えをコピー</button></div></div>
+<script>
+(function(){
+var Q=[{"id": "Q1", "short": "フィボを引く波", "ch": ["4時間足の、今の値段を挟んでいる直近の1本の波", "日足の、今の値段を挟んでいる直近の1本の波", "向きが変わった直後の、最初の波(第1波)だけ", "チャートの例を見て決める"]}, {"id": "Q2", "short": "3つの根拠の近さ", "ch": ["転換ラインとネックラインが、両方ともフィボ50〜61.8%の帯の中にある時だけ", "帯の少し外でもよい(どこまでかはチャートの例で決める)", "幅を自分で言う(メモ欄に pips を書く)"]}, {"id": "Q3", "short": "日足レンジ・4時間足は一方向", "ch": ["見送る", "4時間足の向きに進める", "進めるが、別のグループとして分けて記録する", "チャートの例を見て決める"]}, {"id": "Q4", "short": "反転パターンに数える形", "ch": ["ダブル・トリプル・三尊・逆三尊の4つだけ", "4つに加えて、フラッグ・トライアングル・ウェッジも数える", "チャートの例を見て決める"]}, {"id": "Q5", "short": "入るのは抜けか戻りか", "ch": ["ネックを実体で抜けた足の、次の足で入る", "ネックまで戻って反発してから入る(戻らなければ見送る)", "両方を、別々のグループとして記録する", "チャートの例を見て決める"]}, {"id": "Q6", "short": "損切りの位置", "ch": ["反転パターンの安値(高値)の外。幅はトレンドラインと同じ ATR×0.5 を借りる", "反転パターンの安値(高値)の外。幅は自分で言う(メモ欄に pips)", "フィボ78.6%を実体で抜けた所(資料の例 fs6 と同じ)", "チャートの例を見て決める"]}, {"id": "Q7", "short": "利確の目標", "ch": ["近い方", "いつも直近の主要な線(反対側の高値・安値)", "いつも型の高さ分(メジャード・ムーブ)", "チャートの例を見て決める"]}, {"id": "Q8", "short": "通貨ペア", "ch": ["ドル円", "ユーロドル", "ドル円とユーロドルの両方", "別の通貨(メモ欄に書く)"]}, {"id": "Q9", "short": "時間足", "ch": ["5分足", "15分足", "5分足と15分足の両方(別々に記録)", "チャートの例を見て決める"]}, {"id": "Q10", "short": "RR2.0未満", "ch": ["2.0未満は必ず見送る(資料のまま)", "2.0未満も入るが、別のグループとして記録する", "別の数字にする(メモ欄に書く)"]}, {"id": "Q11", "short": "38.2%の扱い", "ch": ["数えない(50〜61.8%だけ)", "数えないが、38.2%の場面も別に記録しておく", "数える(別のグループとして記録)"]}, {"id": "Q12", "short": "上位足どうしの食い違い", "ch": ["見送る(そろった時だけ入る)", "4時間足の向きで決める", "日足の向きで決める", "チャートの例を見て決める"]}, {"id": "Q13", "short": "山と谷の大きさ", "ch": ["チャートの例を見て決める(同じチャートに2本・5本・10本を描いて並べます)", "左右5本", "左右2本", "左右10本"]}, {"id": "Q14", "short": "「抜けた」の判定", "ch": ["終値(実体)で抜けたら", "終値で ATR×0.3 以上抜けて、次の足も同じ向き(資料の目安のまま)", "ヒゲが抜けただけでもよい", "チャートの例を見て決める"]}, {"id": "Q15", "short": "三尊のネック", "ch": ["チャートの例を見て決める(見つけた三尊を並べて見せます)", "水平に近いものだけ", "斜めも認める"]}, {"id": "Q16", "short": "根拠の数え方", "ch": ["トリプル(3軸)で決める。ほかの2つは横に並べて記録するだけ", "所有者の10段階の8項目で決める。トリプルは記録するだけ", "3通りとも満たした時だけ入る"]}, {"id": "Q17", "short": "指標発表の前後", "ch": ["前後60分", "前後30分", "旧アプリと同じ(指標ごとに2〜12時間)"]}, {"id": "Q18", "short": "斜め線のタッチの近さ", "ch": ["チャートの例を見て決める(近さを変えた線を並べて見せます)", "幅を自分で言う(メモ欄に pips)"]}, {"id": "Q19", "short": "実体を横切る線", "ch": ["ローソク足の実体を横切っているから。そういう線は捨てる", "実体を横切っているが、捨てずに印を付けるだけでよい", "別の理由(メモ欄に書く)", "その時の画像をもう一度見て答える"]}, {"id": "Q20", "short": "「損益分岐70%」の意味", "ch": ["勝率70%(10回のうち7回勝つ)", "勝率70%で、しかも全体の損益がプラス", "別の意味(メモ欄に書く)"]}],KEY="owner_questions_v1",st={a:{},m:{}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.a&&s.m)st=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function text(){
+  var L="ABCD",out=["王道の質問への答え(owner_questions)"],miss=[];
+  Q.forEach(function(q){
+    var a=st.a[q.id],m=(st.m[q.id]||"").trim();
+    if(a){out.push(q.id+" "+q.short+": "+a+" "+q.ch[L.indexOf(a)]+(m?" / メモ: "+m:""));}
+    else{miss.push(q.id);if(m)out.push(q.id+" "+q.short+": (未選択) / メモ: "+m);}
+  });
+  out.push(miss.length?"まだ答えていない: "+miss.join(", "):"全部答えた");
+  return out.join("\n");
+}
+function render(){
+  var n=0;
+  Q.forEach(function(q){
+    var a=st.a[q.id];if(a)n++;
+    document.getElementById(q.id).classList.toggle("done",!!a);
+  });
+  [].forEach.call(document.querySelectorAll(".ch"),function(b){
+    b.setAttribute("aria-pressed",st.a[b.dataset.q]===b.dataset.l?"true":"false");
+  });
+  document.getElementById("count").textContent="答えた数 "+n+" / "+Q.length;
+  document.getElementById("out").value=text();
+}
+document.addEventListener("click",function(ev){
+  var b=ev.target.closest&&ev.target.closest(".ch");if(!b)return;
+  if(st.a[b.dataset.q]===b.dataset.l)delete st.a[b.dataset.q];else st.a[b.dataset.q]=b.dataset.l;
+  save();render();
+});
+[].forEach.call(document.querySelectorAll("input[data-memo]"),function(i){
+  i.value=st.m[i.dataset.memo]||"";
+  i.addEventListener("input",function(){st.m[i.dataset.memo]=i.value;save();document.getElementById("out").value=text();});
+});
+var cp=document.getElementById("copy");
+function done(ok){cp.textContent=ok?"コピーしました":"下の文字を選んでコピー";setTimeout(function(){cp.textContent="答えをコピー";},2500);}
+function fallback(){var t=document.getElementById("out");t.focus();t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}if(!ok)t.scrollIntoView();done(ok);}
+cp.addEventListener("click",function(){
+  var t=text();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},fallback);}else fallback();
+});
+document.getElementById("reset").addEventListener("click",function(){
+  if(!confirm("答えを全部消しますか。"))return;
+  st={a:{},m:{}};save();
+  [].forEach.call(document.querySelectorAll("input[data-memo]"),function(i){i.value="";});
+  render();
+});
+render();
+})();
+</script></body></html>

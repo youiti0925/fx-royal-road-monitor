@@ -6,7 +6,7 @@ CLI:     python scripts/study_gate.py <study_dir>     PASS (exit 0) / FAIL (exit
          python scripts/study_gate.py --pin-core      record the hash of CORE.csv in CORE.lock
 Library: ``require(study_dir)`` -- call it first in every outcome script.
 
-A study directory needs four files:
+A study directory needs five files:
 
 FIDELITY.csv       columns id,status,where,note -- one row per id in CORE.csv.
                    status: implemented / not_applicable / waived / missing
@@ -20,6 +20,20 @@ FIDELITY.csv       columns id,status,where,note -- one row per id in CORE.csv.
                        message that holds those words must name the id ("K07").
                    not_applicable: the same as waived, plus a reason of 20
                        characters or more. The AI may not decide this alone.
+                   Rows whose CORE.csv kind is show_owner (points the material
+                   leaves open): implemented and waived also need the owner's
+                   decision inside 「」, as whole owner lines, from a message that
+                   names the id. Otherwise "owner has not decided this point".
+ASSUMPTIONS.csv    columns item,value,basis,quote,where_used -- one row for every
+                   number, threshold, definition or time limit the rules use.
+                   basis: material (quote is literally, 6 characters or more, in a
+                       material file named in SOURCES.md; owner_messages* files do
+                       not count here)
+                   owner (quote is one or more whole owner lines)
+                   textbook_candidate / ai_assumption: always FAIL
+                       ("undecided value") until the owner decides.
+                   Every number in PREREG.md (dates, section and list numbers,
+                   core ids and file names aside) must be in some row's value.
 OWNER_APPROVAL.md  chart files shown, then the owner's approval::
 
                        - charts/sample_01.png
@@ -33,7 +47,7 @@ OWNER_APPROVAL.md  chart files shown, then the owner's approval::
                    trusted. The study folder name is 4 or more of a-z, 0-9, _.
 PREREG.md          the rules, committed before any result file exists. Every file
                    in the study directory counts as a result unless it is code,
-                   one of these four files, DESIGN.md/README.md, or under cache/
+                   one of these five files, DESIGN.md/README.md, or under cache/
                    data/ charts/. A result older than PREREG.md or than the
                    owner's approval fails.
 SOURCES.md         "- research_pdca/materials/..." for each material file read;
@@ -56,6 +70,7 @@ import time
 import unicodedata
 import zlib
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -66,7 +81,11 @@ MESSAGES = f"{MATERIALS}/owner_messages.txt"
 REQUIRED_SOURCES = (CORE_CSV, f"{MATERIALS}/LEDGER.md", MESSAGES,
                     f"{MATERIALS}/drive/owner_10steps_テキスト.txt")
 STATUSES = ("implemented", "not_applicable", "waived", "missing")
-GATE_FILES = ("FIDELITY.csv", "OWNER_APPROVAL.md", "PREREG.md", "SOURCES.md")
+GATE_FILES = ("FIDELITY.csv", "OWNER_APPROVAL.md", "PREREG.md", "SOURCES.md",
+              "ASSUMPTIONS.csv")
+ASSUMPTION_COLUMNS = ("item", "value", "basis", "quote", "where_used")
+UNDECIDED_BASES = ("textbook_candidate", "ai_assumption")
+BASES = ("material", "owner", *UNDECIDED_BASES)
 CODE_SUFFIXES = {".py", ".pine", ".js", ".ts", ".tsx", ".mq4", ".mq5", ".c", ".rs", ".go",
                  ".sql", ".sh"}
 NOT_RESULT_NAMES = {*GATE_FILES, "DESIGN.md", "README.md"}
@@ -99,6 +118,10 @@ REVIEW = """A script cannot check the following. A reviewer who did not build th
    (another folder, a notebook, a terminal)?
 7. The outcome script: does it call require() on its own study before any outcome is computed,
    with no try/except around it and no changed gate settings?
+8. ASSUMPTIONS.csv: is every number, threshold, definition and time limit of the code there
+   (the script only looks at digits in PREREG.md)? Open each quote: does it really give that
+   value for that item? Is a "material" quote the owner's material itself and not an AI summary
+   (LEDGER.md and CORE.csv hold AI-written text)? Is an "owner" quote about this item?
 Final check: show the owner the charts and the quoted approval again and ask "is this what you
 approved?". Only the owner's answer closes the review."""
 
@@ -492,7 +515,7 @@ def _check_where(key: str, where: str, study: Path, repo: Path, prereg: str,
     return None
 
 
-def _check_waiver(key: str, note: str, messages: list) -> str | None:
+def _check_waiver(key: str, note: str, messages: list, whole_only: bool = False) -> str | None:
     quotes = [q.strip() for q in re.findall(r"「([^」]+)」", note) if q.strip()]
     if not quotes:
         return "needs the owner's words inside 「」 in 'note'"
@@ -500,7 +523,8 @@ def _check_waiver(key: str, note: str, messages: list) -> str | None:
         lines = [q.strip() for q in quote.splitlines() if q.strip()]
         holders = [m for _, m in messages
                    if _whole_lines(lines, m)
-                   or (len(quote) >= MIN_PARTIAL_QUOTE and quote in "\n".join(m))]
+                   or (not whole_only and len(quote) >= MIN_PARTIAL_QUOTE
+                       and quote in "\n".join(m))]
         if not holders:
             return f"waiver quote is not in the owner's messages: {quote}"
         if not any(_names("\n".join(m), key) for m in holders):
@@ -536,6 +560,9 @@ def _check_fidelity(study: Path, repo: Path, core: dict[str, str], messages: lis
             problem = f"unknown status '{status}'"
         elif status == "missing":
             problem = "status is missing (not implemented)"
+        elif status in ("implemented", "waived") and core[key] == "show_owner" \
+                and (undecided := _check_waiver(key, note, messages, whole_only=True)):
+            problem = f"owner has not decided this point: {undecided}"
         elif status == "implemented":
             problem = _check_where(key, where, study, repo, prereg, used)
         elif status == "not_applicable":
@@ -602,7 +629,108 @@ def _check_results(study: Path, times: _Times, registered: float, approved_at: f
         reasons.append(f"result file {rel} {bad[rel]}")
 
 
+# ---------------------------------------------------------------- e. assumptions
+
+_DATES = (r"\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z| ?UTC)?)?"
+          r"|\d{4}年\d{1,2}月(?:\d{1,2}日)?|\d{1,2}月\d{1,2}日")
+_SECTIONS = (r"(?m)^[ \t]*(?:#+[ \t]*|[-*][ \t]+)?\d+(?:\.\d+)*[.)](?=\s)"
+             r"|§\s*\d+(?:\.\d+)*|\b[Ss]ection\s+\d+(?:\.\d+)*|第\s*\d+\s*[章節項]")
+_EXT = r"\.(?:py|pine|js|ts|md|csv|txt|png|json|parquet|sh|sql|mq4|mq5)(?::\d+)?"
+_FILES = rf"`[^`\s]*{_EXT}`|[A-Za-z0-9_./\-]*[A-Za-z0-9_]{_EXT}(?![A-Za-z0-9])"
+_NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+
+
+def _numbers(text: str) -> dict[Decimal, str]:
+    """value -> as written, for every number in text (full-width digits count too)."""
+    found: dict[Decimal, str] = {}
+    for token in re.findall(_NUMBER, unicodedata.normalize("NFKC", text)):
+        found.setdefault(Decimal(token.replace(",", "")), token)
+    return found
+
+
+def _prereg_numbers(text: str, core_ids) -> dict[Decimal, str]:
+    text = unicodedata.normalize("NFKC", text)
+    for pattern in (_FILES, _DATES, _SECTIONS):
+        text = re.sub(pattern, " ", text)
+    for key in core_ids:
+        text = re.sub(rf"(?<![A-Za-z0-9_]){re.escape(key)}(?![A-Za-z0-9_])", " ", text)
+    return _numbers(text)
+
+
+def _material_texts(study: Path, repo: Path) -> list[str]:
+    """Text of the material files named in SOURCES.md, without the message logs
+    (they hold the AI's words too; the owner's words are quoted with basis owner)."""
+    path = study / "SOURCES.md"
+    if not path.is_file():
+        return []
+    return [unicodedata.normalize("NFC", _read(file))
+            for _, file in _named_material(path, repo)
+            if file.is_file() and not file.name.startswith("owner_messages")]
+
+
+def _check_assumptions(study: Path, repo: Path, core: dict[str, str], messages: list,
+                       reasons: list[str]) -> None:
+    path = study / "ASSUMPTIONS.csv"
+    if not path.is_file():
+        reasons.append("ASSUMPTIONS.csv is missing: the values the rules use are not listed")
+        return
+    reader = csv.DictReader(_read(path).splitlines(keepends=True))
+    lacking = set(ASSUMPTION_COLUMNS) - set(reader.fieldnames or [])
+    if lacking:
+        reasons.append(f"ASSUMPTIONS.csv lacks columns: {', '.join(sorted(lacking))}")
+        return
+    materials = _material_texts(study, repo)
+    listed: set[Decimal] = set()
+    for number, row in enumerate(reader, start=1):
+        item, value, basis, quote, where_used = ((row.get(c) or "").strip()
+                                                 for c in ASSUMPTION_COLUMNS)
+        listed.update(_numbers(value))
+        name = item or f"(row {number})"
+        blank = [c for c, v in (("item", item), ("value", value), ("where_used", where_used))
+                 if not v]
+        if blank:
+            reasons.append(f"ASSUMPTIONS.csv {name}: empty {', '.join(blank)}")
+        if quote.startswith("「") and quote.endswith("」"):
+            quote = quote[1:-1].strip()
+        if basis in UNDECIDED_BASES:
+            reasons.append(f"undecided value: {name}")
+        elif basis not in BASES:
+            reasons.append(f"ASSUMPTIONS.csv {name}: unknown basis '{basis}'")
+        elif basis == "material":
+            text = unicodedata.normalize("NFC", quote)
+            if len(text) < MIN_PARTIAL_QUOTE or not any(text in m for m in materials):
+                reasons.append(f"ASSUMPTIONS.csv {name}: quote is not in a material file named "
+                               f"in SOURCES.md ({MIN_PARTIAL_QUOTE} characters or more): {quote}")
+        else:
+            lines = [q.strip() for q in quote.splitlines() if q.strip()]
+            if not lines or not any(_whole_lines(lines, m) for _, m in messages):
+                reasons.append(f"ASSUMPTIONS.csv {name}: quote is not a whole owner line in the "
+                               f"messages file: {quote}")
+    prereg = study / "PREREG.md"
+    if prereg.is_file():
+        found = _prereg_numbers(_read(prereg), core)
+        unlisted = [found[n] for n in sorted(found) if n not in listed]
+        if unlisted:
+            reasons.append("PREREG.md numbers with no row in ASSUMPTIONS.csv: "
+                           + ", ".join(unlisted))
+
+
 # ---------------------------------------------------------------- d. sources
+
+def _named_material(path: Path, repo: Path) -> list[tuple[str, Path]]:
+    """(name, file) for every material file that SOURCES.md lists."""
+    found = []
+    for line in _read(path).splitlines():
+        item = re.match(r"^\s*[-*]\s+(?:`([^`]+)`|(\S+))", line)
+        if not item:
+            continue
+        name = item.group(1) or item.group(2)
+        file = repo / name
+        if (file.resolve().is_relative_to((repo / MATERIALS).resolve())
+                or file.resolve() == (repo / "docs/doctrine_v7.md").resolve()):
+            found.append((name, file))
+    return found
+
 
 def _check_sources(study: Path, repo: Path, reasons: list[str]) -> None:
     path = study / "SOURCES.md"
@@ -610,16 +738,7 @@ def _check_sources(study: Path, repo: Path, reasons: list[str]) -> None:
         reasons.append("SOURCES.md is missing: the material files read are not named")
         return
     named: set[str] = set()
-    for line in _read(path).splitlines():
-        item = re.match(r"^\s*[-*]\s+(?:`([^`]+)`|(\S+))", line)
-        if not item:
-            continue
-        name = item.group(1) or item.group(2)
-        file = repo / name
-        material = (file.resolve().is_relative_to((repo / MATERIALS).resolve())
-                    or file.resolve() == (repo / "docs/doctrine_v7.md").resolve())
-        if not material:
-            continue
+    for name, file in _named_material(path, repo):
         if file.is_file():
             named.add(file.resolve().relative_to(repo.resolve()).as_posix())
         else:
@@ -691,6 +810,7 @@ def check(study_dir, messages=None, repo=None) -> list[str]:
     if registered is not None:
         _check_results(study, times, registered, approved_at, reasons)
     _check_sources(study, repo, reasons)
+    _check_assumptions(study, repo, core, owner, reasons)
     return reasons
 
 
@@ -724,7 +844,8 @@ def require(study_dir) -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Study gate (PASS/FAIL).")
+    parser = argparse.ArgumentParser(description=__doc__, epilog=REVIEW,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("study_dir", nargs="?")
     parser.add_argument("--audit", action="store_true",
                         help="list outcome scripts that never call require()")
