@@ -747,3 +747,11 @@ Bの方がわかりやすいけど
 
 ===== M170 | typed reply to the question "8 番が型に見えない理由は何ですか?(23 番が押し間違いなら、それも教えてください)" (pictures round2/shape_08.png which he had marked ×, and shape_23.png marked ○) | 2026-12-24T12:36:20.000Z | kind=typed | images: 0 =====
 丸でいいよ
+
+===== M171 | typed messages, in order, after the AI reported "全部の決まりを通る場面は 3 年半で 3 回" and then asked "「もっと細かく」は、足を下げて小さい波で何度も入る、という意味で合っていますか?" (the last message repeats the AI's own sentence back as the answer) | 2026-12-24T13:24:21.000Z | kind=typed | images: 0 =====
+何いってるのかわからない
+たぶんそれだけしか入れないんなら普通に間違ってるんだよ
+考えたらわかるだろ
+全然まだわかってないね
+それはそうともっと細かくやるのってどうなったの？
+同じ見方(波・フィボ・型・転換ライン)を、足を 1 段ずつ下げてやる。 たとえば「1 時間足で波を見て、1 分足で入る」。小さい波で何度も入って、すぐ抜ける。
