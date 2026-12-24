@@ -758,3 +758,6 @@ Bの方がわかりやすいけど
 
 ===== M172 | typed reply after the AI wrote "足を下げた版を作ります" | 2026-12-24T13:24:53.000Z | kind=typed | images: 0 =====
 手法ね 細かいのも面白いと思っているだけ
+
+===== M173 | typed, right after M172 | 2026-12-24T13:25:08.000Z | kind=typed | images: 0 =====
+二パターンあると思って
