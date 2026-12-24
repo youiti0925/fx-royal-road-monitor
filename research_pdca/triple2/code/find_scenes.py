@@ -1,0 +1,562 @@
+"""triple2: 時間を前へ進めて、5分足の「判断の足」ごとに場面を測る。
+
+出すのは判断の足までに分かる物だけ。成績・その後の値動きは計算も保存もしない。
+使い方: python find_scenes.py [--until 2023-01-01] [--out path]
+"""
+import argparse
+import json
+from collections import Counter
+
+import numpy as np
+import pandas as pd
+
+from common import (STUDY, Params, dow_states, load_bars, mirror, pivot_flags,
+                    push_pivot)
+
+NAMES = {("long", "double"): "ダブルボトム", ("short", "double"): "ダブルトップ",
+         ("long", "triple"): "トリプルボトム", ("short", "triple"): "トリプルトップ",
+         ("long", "hs"): "逆三尊", ("short", "hs"): "三尊"}
+JA = {"up": "上昇", "down": "下降", "range": "レンジ", "unknown": "不明"}
+FLIPSTATE = {"up": "down", "down": "up", "range": "range", "unknown": "unknown"}
+
+
+class Side:
+    """買いはそのまま、売りは符号を反対にした足。"""
+
+    def __init__(self, bars, sign, P, states):
+        self.sign, self.P = sign, P
+        self.side = "long" if sign > 0 else "short"
+        self.b = bars if sign > 0 else {k: mirror(v) for k, v in bars.items()}
+        for k in ("M5", "H4", "D", "W"):
+            d = self.b[k]
+            for col in ("o", "h", "l", "c", "atr"):
+                setattr(self, f"{k}_{col}", d[col].values)
+        self.state = {k: (s if sign > 0 else np.array([FLIPSTATE[x] for x in s])) for k, (s, _) in states.items()}
+        # ダウの並びは反対側では山と谷を入れ替える
+        self.snap = {}
+        for k, (_, snaps) in states.items():
+            if sign > 0:
+                self.snap[k] = snaps
+            else:
+                cache = {}
+                out = []
+                for s in snaps:
+                    if id(s) not in cache:
+                        cache[id(s)] = tuple(("L" if t == "H" else "H", i, -p) for t, i, p in s)
+                    out.append(cache[id(s)])
+                self.snap[k] = out
+        self.flip_cache = {}
+        self.pivh, self.pivl = pivot_flags(self.M5_h, self.M5_l, P.k_m5)
+        self.buh, self.bul = pivot_flags(self.M5_h, self.M5_l, P.bu_k)
+
+    def price(self, x):
+        return self.sign * x
+
+    # CORE K36 K23: レジサポ転換ライン(2度抑えられる → 力強く突破 → 今は反対側から支える)
+    def flip_zones(self, j):  # CORE K24
+        if j in self.flip_cache:
+            return self.flip_cache[j]
+        P = self.P
+        h, o, c, atr = self.H4_h, self.H4_o, self.H4_c, self.H4_atr
+        first = max(0, j - P.flip_back + 1)
+        piv = [p for p in self.snap["H4"][j] if p[1] >= first]
+        highs = [p for p in piv if p[0] == "H"]
+        brk = c[:j] + 0  # 次の足がある突破だけ
+        ok_next = (c[1:j + 1] > o[1:j + 1]) & (c[1:j + 1] > brk)
+        zones = []
+        for x, a in enumerate(highs):
+            for b in highs[x + 1:]:
+                ref = atr[min(b[1] + P.k_htf, j)]
+                if not np.isfinite(ref) or abs(a[2] - b[2]) > P.flip_same * ref:
+                    continue
+                zlo, zhi = min(a[2], b[2]), max(a[2], b[2])
+                if (c[a[1]:b[1] + 1] > zhi).any():
+                    continue
+                s = b[1] + 1
+                if s >= j:
+                    continue
+                cand = np.nonzero((c[s:j] >= zhi + P.flip_brk * atr[s:j]) & ok_next[s:j])[0]
+                if not len(cand):
+                    continue
+                m = s + int(cand[0])
+                if (c[m + 1:j + 1] < zlo).any():
+                    continue
+                seg = c[a[1]:j + 1]
+                sgn = np.where(seg > zhi, 1, np.where(seg < zlo, -1, 0))
+                sgn = sgn[sgn != 0]
+                breaks = int((np.diff(sgn) != 0).sum())
+                touches = sum(1 for p in piv if zlo <= p[2] <= zhi)
+                zones.append(dict(lo=zlo, hi=zhi, a=a[1], b=b[1], m=m, breaks=breaks, touches=touches))
+        self.flip_cache[j] = zones
+        return zones
+
+    # CORE K10: 日足・週足の主要な線(確定した山と谷で終値でまだ越えていない物)とキリ番
+    def walls(self, jd, jw, entry):
+        out = []
+        for tf, j, label in (("D", jd, "日足"), ("W", jw, "週足")):
+            if j < 0:
+                continue
+            c = getattr(self, f"{tf}_c")
+            for kind, i, price in self.snap[tf][j]:
+                if price <= entry:
+                    continue
+                later = c[i + 1:j + 1]
+                if kind == "H" and (later > price).any():
+                    continue
+                if kind == "L" and (later < price).any():
+                    continue
+                out.append((price - entry, price, label + ("の高値" if (kind == "H") == (self.sign > 0) else "の安値")))
+        step = self.P.round_step
+        rn = (np.floor(entry / step) + 1) * step
+        out.append((rn - entry, rn, "キリ番"))
+        return min(out)
+
+
+class Walker:
+    def __init__(self, S, idx, funnel, rows, stream):
+        self.S, self.ix, self.funnel, self.rows, self.stream = S, idx, funnel, rows, stream
+
+    def run(self):
+        S, P, ix, F = self.S, self.S.P, self.ix, self.funnel
+        h, l, o, c, atr = S.M5_h, S.M5_l, S.M5_o, S.M5_c, S.M5_atr
+        h4_c, h4_h = S.H4_c, S.H4_h
+        n = len(c)
+        seq = []            # 5分足の山谷
+        pending = None      # まだ抜けていない型
+        broken = []         # 抜けた型
+        wave_key = None     # (start, end5)
+        dead_start = None   # 78.6% を越えて終わった波の始点
+        fib_at = None       # 帯に着いた5分足
+        deep = None         # 端の後の一番深い値
+        since = 0
+        k = P.k_m5
+        for t in range(n):
+            # 5分足の山谷(t-k が今確定)
+            new_low = False
+            q = t - k
+            if q >= 0:
+                if S.pivh[q]:
+                    push_pivot(seq, "H", q, h[q])
+                if S.pivl[q]:
+                    new_low = push_pivot(seq, "L", q, l[q])
+                if len(seq) > 40:
+                    del seq[:-20]
+            jh4, jd, jw = ix["H4"][t], ix["D"][t], ix["W"][t]
+            if jh4 < 0 or jd < 0 or not np.isfinite(atr[t]):
+                continue
+            s4, sd = S.state["H4"][jh4], S.state["D"][jd]  # CORE K08 K15
+            gate = None
+            if s4 == "unknown" or sd == "unknown":
+                gate = 1
+            elif s4 != "up":
+                gate = 2 if s4 == "range" else 9      # 9: 反対側の向き(相手の側で数える)
+            elif sd == "down":
+                gate = 3
+            if self.stream == "main" and S.sign > 0:
+                if gate != 1:
+                    F["a2"] += 1
+                if gate not in (1, 2):
+                    F["a3"] += 1
+            wave = None
+            if gate is None:
+                wave, dead_start = self.wave(t, jh4, dead_start)
+                if self.stream == "main" and F is not None:
+                    F["a4"] += 1
+                    F["a5"] += wave is not None
+            key = (wave["start4"], wave["end5"]) if wave else None
+            if key != wave_key:
+                wave_key, pending, fib_at = key, None, None
+                if wave:
+                    seg = l[wave["end5"] + 1:t + 1]
+                    hit = np.nonzero(seg <= wave["l50"])[0]
+                    fib_at = wave["end5"] + 1 + int(hit[0]) if len(hit) else None
+                    deep = float(seg.min()) if len(seg) else None
+            elif wave and t > wave["end5"]:
+                deep = l[t] if deep is None else min(deep, l[t])
+                if fib_at is None and l[t] <= wave["l50"]:
+                    fib_at = t
+            # 型を探す場所(P03): フィボの帯か転換ラインに着いた後
+            start_from = None
+            if wave:
+                if self.stream == "q2":
+                    start_from = wave["end5"] + 1
+                else:
+                    cands = [fib_at] if fib_at is not None else []
+                    zones = [z for z in S.flip_zones(jh4) if z["hi"] < wave["end"]]
+                    if zones and deep is not None:
+                        top = max(z["hi"] for z in zones)
+                        if deep <= top:
+                            seg = l[wave["end5"] + 1:t + 1]
+                            cands.append(wave["end5"] + 1 + int(np.argmax(seg <= top)))
+                    start_from = min(cands) if cands else None  # CORE K09
+                    if start_from is not None:
+                        F["a6"] += 1
+
+            # ---- 型を作る(CORE K33 K38)
+            if pending is not None and l[t] < pending["low"]:
+                pending = None
+            if new_low and start_from is not None:
+                pat = self.make_pattern(seq, t, atr[t], start_from)  # CORE K33
+                if pat is not None:
+                    pending = pat
+                    # 確定の前に抜けていた型は、その時には知りようがないので捨てる
+                    for m in range(pat["pts"][-1] + 1, t):
+                        if c[m] >= self.neck(pat, m) + P.brk_atr * atr[m]:
+                            if m == t - 1:
+                                pat["brk"] = m
+                                broken.append(pat)
+                            elif self.stream == "main":
+                                F["late"] += 1
+                            pending = None
+                            break
+            # CORE K28: 終値でネックラインをATRの0.3倍以上越える
+            if pending is not None and t > pending["pts"][-1] and c[t] >= self.neck(pending, t) + P.brk_atr * atr[t]:
+                pending["brk"] = t
+                broken.append(pending)
+                pending = None
+            if self.stream == "main" and wave and (pending is not None or broken):
+                F["a7"] += 1
+
+            # ---- 判断の足
+            keep = []
+            for pat in broken:
+                m = pat["brk"]
+                if t == m:
+                    keep.append(pat)
+                    continue
+                if t == m + 1:
+                    if not (c[t] > o[t] and c[t] > c[m]):   # N04 N05: 続かない抜けはフェイク
+                        continue
+                    if gate is None and wave:
+                        self.emit("A", pat, t, wave, deep, fib_at, start_from)
+                    if self.stream == "main":
+                        keep.append(pat)
+                    continue
+                # 入り方B(CORE K43)
+                if t - m > P.retest_wait or c[t] < self.neck(pat, t):
+                    continue
+                if l[t] <= self.neck(pat, t):
+                    if not pat.get("touching"):
+                        pat["n_touch"] = pat.get("n_touch", 0) + 1
+                        pat["touching"] = True
+                        pat["touch_from"] = t
+                    if pat["n_touch"] > P.retest_max:
+                        continue
+                else:
+                    pat["touching"] = False
+                if pat.get("n_touch"):
+                    tf = pat["touch_from"]
+                    low_i = tf + int(np.argmin(l[tf:t + 1]))
+                    depth = h[m:low_i + 1].max() - l[low_i]
+                    kind = self.candle(t)
+                    if self.stream == "main":
+                        ok_c = (kind["pin"] or kind["engulf"] or kind["mid"]) and c[t] > self.neck(pat, t)
+                        F["b_touch"] += 1
+                        F["b_candle"] += bool(ok_c)
+                        F["b_depth"] += bool(ok_c and P.dep_lo * atr[t] <= depth <= P.dep_hi * atr[t])
+                        d_atr = depth / atr[t]
+                        F["b_min"] = min(F.get("b_min") or d_atr, d_atr)
+                    if (kind["pin"] or kind["engulf"] or kind["mid"]) and c[t] > self.neck(pat, t) \
+                            and P.dep_lo * atr[t] <= depth <= P.dep_hi * atr[t]:
+                        if gate is None and wave:
+                            self.emit("B", pat, t, wave, deep, fib_at, start_from,
+                                      depth=depth / atr[t], n_touch=pat["n_touch"])
+                        continue
+                keep.append(pat)
+            broken = keep
+
+    # CORE K31 K32: フィボは流れの始点から直近の端まで(4時間足)
+    def wave(self, t, j, dead_start):
+        S, P, ix = self.S, self.S.P, self.ix
+        lows = [p for p in S.snap["H4"][j] if p[0] == "L"]
+        if not lows:
+            return None, dead_start
+        x = len(lows) - 1
+        while x > 0 and lows[x - 1][2] < lows[x][2]:     # B03: 谷が切り上がる並びの最初
+            x -= 1
+        _, i0, start = lows[x]
+        # 端は始点より後: 始点の4時間足の中では、安値より後の5分足の高値だけを見る
+        x0, x1 = ix["lo5"][S.side][i0], ix["last5_of_h4"][i0] + 1
+        if x1 > x0 + 1:
+            end5 = x0 + 1 + int(np.argmax(S.M5_h[x0 + 1:x1]))
+            end, e4 = S.M5_h[end5], i0
+        else:
+            end5, end, e4 = x0, start, i0
+        if j > i0:
+            n4 = i0 + 1 + int(np.argmax(S.H4_h[i0 + 1:j + 1]))
+            if S.H4_h[n4] > end:
+                end, e4, end5 = S.H4_h[n4], n4, ix["hi5"][S.side][n4]
+        a = ix["last5_of_h4"][j] + 1
+        if a <= t:
+            seg = S.M5_h[a:t + 1]
+            if seg.max() > end:
+                end5 = a + int(np.argmax(seg))
+                end, e4 = S.M5_h[end5], j + 1
+        if end <= start:
+            return None, dead_start
+        rng = end - start
+        w = dict(start4=i0, end4=e4, end5=int(end5), start=start, end=end,
+                 l382=end - .382 * rng, l50=end - P.fib_lo * rng, l618=end - P.fib_hi * rng,
+                 l786=end - P.fib_end * rng)
+        if i0 == dead_start:
+            return None, dead_start
+        if (S.H4_c[e4 + 1:j + 1] < w["l786"]).any():     # B09 B10
+            return None, i0
+        return w, dead_start
+
+    def neck(self, pat, i):
+        x0, y0, slope = pat["line"]
+        return y0 + slope * (i - x0)
+
+    # CORE K34 K35: ダブル・トリプル・三尊(P04-P13)
+    def make_pattern(self, seq, t, a, start_from):  # CORE K38
+        P = self.S.P
+        if not seq or seq[-1][0] != "L":
+            if len(seq) < 2 or seq[-2][0] != "L":
+                return None
+            seq = seq[:-1]
+        if len(seq) >= 5:
+            l1, h1, l2, h2, l3 = seq[-5:]
+            if l1[1] >= start_from:
+                v = [l1[2], l2[2], l3[2]]
+                slope = (h2[2] - h1[2]) / (h2[1] - h1[1])
+                line = (h1[1], h1[2], slope)
+                kind = None
+                if max(v) - min(v) <= P.tri_atr * a:
+                    kind, low = "triple", min(v)
+                elif min(v[0], v[2]) - v[1] > P.hs_atr * a:
+                    kind, low = "hs", v[1]
+                if kind:
+                    stop_edge = min(v) if kind == "triple" else v[2]       # R01 R02
+                    return dict(kind=kind, pts=[l1[1], l2[1], l3[1]], necks=[h1[1], h2[1]],
+                                line=line, low=low, edge=stop_edge)
+        if len(seq) >= 3:
+            l1, h1, l2 = seq[-3:]
+            if l1[1] >= start_from and abs(l1[2] - l2[2]) <= P.dbl_atr * a:
+                low = min(l1[2], l2[2])
+                return dict(kind="double", pts=[l1[1], l2[1]], necks=[h1[1]],
+                            line=(h1[1], h1[2], 0.0), low=low, edge=low)
+        return None
+
+    # CORE K41: ローソク足(C01-C04)
+    def candle(self, t):
+        S, P = self.S, self.S.P
+        o, h, l, c, a = S.M5_o[t], S.M5_h[t], S.M5_l[t], S.M5_c[t], S.M5_atr[t]
+        po, pc = S.M5_o[t - 1], S.M5_c[t - 1]
+        body = abs(c - o)
+        up, dn = h - max(o, c), min(o, c) - l
+        return dict(body_atr=body / a,
+                    pin=bool(dn >= P.pin * body and dn > up and h > l),
+                    engulf=bool(c > o and min(o, c) <= min(po, pc) and max(o, c) >= max(po, pc) and body > abs(pc - po)),
+                    mid=bool(c > o and body >= P.conf_atr * a),
+                    big=bool(body >= P.bigbar * a),
+                    harami=bool(max(o, c) <= max(po, pc) and min(o, c) >= min(po, pc)),
+                    long_counter_wick=bool(up > body))
+
+    def emit(self, entry_kind, pat, t, wave, deep, fib_at, start_from, depth=None, n_touch=None):
+        S, P, ix = self.S, self.S.P, self.ix
+        T = ix["T"]
+        sign = S.sign
+        c, atr = S.M5_c, S.M5_atr
+        m = pat["brk"]
+        a = atr[t]
+        jh4, jd, jw, jh1 = ix["H4"][t], ix["D"][t], ix["W"][t], ix["H1"][t]
+        neck = self.neck(pat, m)
+        entry = c[t]
+        stop = pat["edge"] - P.stop_atr * atr[m + 1]                   # CORE K53 K54: A・Bで同じ場所  # CORE K55
+        target = wave["end"]                                          # CORE K57: R06  # CORE K52
+        rr = (target - entry) / (entry - stop) if entry > stop else float("nan")
+
+        def gap_band(lo, hi):
+            return max(0.0, wave["l618"] - hi, lo - wave["l50"])
+        neck_gap = gap_band(neck, neck)
+        fib_ok = fib_at is not None
+        zones = [z for z in S.flip_zones(jh4) if z["hi"] < wave["end"]]
+        arrived = [z for z in zones if deep is not None and deep <= z["hi"]]
+        pool = zones if self.stream == "q2" else arrived
+
+        def zgap(z):
+            return max(0.0, z["lo"] - neck, neck - z["hi"])
+        z = min(pool, key=lambda z: (gap_band(z["lo"], z["hi"]), zgap(z), -z["m"])) if pool else None
+        z_arr = z is not None and z in arrived
+        flip_gap = gap_band(z["lo"], z["hi"]) if z else None
+        nb = fib_ok and neck_gap == 0                                  # 型 × フィボ
+        cb = fib_ok and z_arr and flip_gap == 0                        # 転換 × フィボ
+        nz = next((y for y in sorted(arrived, key=lambda y: -y["m"]) if zgap(y) == 0), None)  # 型 × 転換
+        # CORE K29 K30: 3つの根拠(幅0 = V02)
+        if nb and cb:  # CORE K37
+            count, combo = 3, "型+フィボ+転換"
+        elif nb:
+            count, combo = 2, "型+フィボ"
+        elif nz is not None:
+            count, combo = 2, "型+転換"
+            z, flip_gap = nz, gap_band(nz["lo"], nz["hi"])
+        elif cb:
+            count, combo = 2, "フィボ+転換(型は帯の外)"
+        else:
+            count, combo = 1, "1つ"
+        cd = self.candle(t)
+        conf_ok = cd["body_atr"] >= P.conf_atr and not cd["long_counter_wick"]   # CORE K42: N06 N08  # CORE K40
+        # CORE K27: ビルドアップ(N09)。損切りの蓄積は測れない(N10)
+        bl = [i for i in range(max(0, m - 120), m - P.bu_k + 1) if S.bul[i]][-2:]
+        buildup = len(bl) == 2 and S.M5_l[bl[1]] > S.M5_l[bl[0]]
+        real_close = sign * entry
+        nbar = P.crisis_min // 5
+        rng = S.M5_h[t - nbar + 1:t + 1] - S.M5_l[t - nbar + 1:t + 1]
+        crisis = bool((rng >= P.crisis_atr * atr[t - nbar + 1:t + 1]).any())          # CORE K06
+        interv = bool(sign > 0 and real_close > P.interv)                            # CORE K05
+        wdist, wprice, wlabel = S.walls(jd, jw, entry)                               # CORE K10
+        wall = bool(wdist <= P.wall_atr * a)
+        skip = []
+        if count < 2 or combo.startswith("フィボ+転換"):
+            skip.append("根拠が足りない")
+        if entry_kind == "A" and not conf_ok:
+            skip.append("確認足の条件に届かない")
+        if crisis:
+            skip.append("急変の後")
+        if interv:
+            skip.append("158円より上の買い")
+        if wall:
+            skip.append("上位足の壁が近い")
+        if not (rr >= P.rr_min):                                                     # CORE K56
+            skip.append("リスクリワードが2.0未満")
+        iso = lambda i: str(pd.Timestamp(T[i]))
+        t4 = ix["H4t"]
+        pips = lambda x: round(x / P.pip, 1)
+        row = dict(
+            stream=self.stream, entry_kind=entry_kind, side=S.side,
+            decision_i=t, decision_open_utc=iso(t),
+            decision_close_utc=str(pd.Timestamp(T[t]) + pd.Timedelta("5min")),
+            pattern=NAMES[(S.side, pat["kind"])], pattern_kind=pat["kind"],
+            pattern_id=f"{S.side}-{pat['kind']}-{pat['pts'][-1]}",
+            points=json.dumps([[int(i), round(float(sign * S.M5_l[i]), 3)] for i in pat["pts"]]),
+            neck_points=json.dumps([[int(i), round(float(sign * S.M5_h[i]), 3)] for i in pat["necks"]]),
+            neck_x0=int(pat["line"][0]), neck_y0=sign * pat["line"][1], neck_slope=sign * pat["line"][2],
+            break_i=m, break_utc=iso(m), neck_at_break=sign * neck,
+            break_width_atr=round((c[m] - neck) / atr[m], 2),
+            atr5_pips=pips(a), atr4_pips=pips(S.H4_atr[jh4]),
+            dow_w=JA[self.dow("W", jw)], dow_d=JA[self.dow("D", jd)],
+            dow_h4=JA[self.dow("H4", jh4)], dow_h1=JA[self.dow("H1", jh1)],
+            h4_j=int(jh4), h1_j=int(jh1), d_j=int(jd), w_j=int(jw),
+            fib_start_h4=wave["start4"], fib_start_utc=str(pd.Timestamp(t4[wave["start4"]])),
+            fib_start=sign * wave["start"], fib_end_h4=wave["end4"], fib_end_i=wave["end5"],
+            fib_end_utc=iso(wave["end5"]), fib_end=sign * wave["end"],
+            fib_382=sign * wave["l382"], fib_50=sign * wave["l50"], fib_618=sign * wave["l618"],
+            fib_786=sign * wave["l786"],
+            retrace_pct=None if deep is None else round(100 * (wave["end"] - deep) / (wave["end"] - wave["start"]), 1),
+            fib_arrived_i=fib_at, search_from_i=start_from,
+            flip_a_h4=z["a"] if z else None, flip_b_h4=z["b"] if z else None, flip_break_h4=z["m"] if z else None,
+            flip_lo=min(sign * z["lo"], sign * z["hi"]) if z else None,
+            flip_hi=max(sign * z["lo"], sign * z["hi"]) if z else None,
+            flip_touches=z["touches"] if z else None, flip_breaks=z["breaks"] if z else None,
+            flip_round_pips=pips(abs((z["lo"] + z["hi"]) / 2 - round((z["lo"] + z["hi"]) / 2))) if z else None,
+            flip_arrived=bool(z is not None and z in arrived),
+            neck_gap_pips=pips(neck_gap), neck_gap_atr=round(neck_gap / a, 2),
+            flip_gap_pips=None if z is None else pips(flip_gap),
+            flip_gap_atr=None if z is None else round(flip_gap / a, 2),
+            reason_fib=fib_ok, reason_pattern=True, reason_flip=z_arr, reason_count=count, combo=combo,
+            buildup=bool(buildup), stop_pile="未確認",
+            candle_body_atr=round(cd["body_atr"], 2), candle_pin=cd["pin"], candle_engulf=cd["engulf"],
+            candle_mid=cd["mid"], candle_big=cd["big"], candle_harami=cd["harami"],
+            candle_long_counter_wick=cd["long_counter_wick"], confirm_ok=bool(conf_ok),
+            retest_depth_atr=None if depth is None else round(depth, 2), retest_count=n_touch,
+            entry=sign * entry, stop=sign * stop, stop_edge=sign * pat["edge"], target=sign * target,
+            rr=None if not np.isfinite(rr) else round(rr, 2),
+            crisis=crisis, intervention=interv, wall=wall, wall_price=sign * wprice,
+            wall_label=wlabel, wall_pips=pips(wdist),
+            skip="・".join(skip), enter=not skip,
+            fundamentals="未収集", officials="未収集(円の通貨)", events="表なし",  # CORE K01
+        )
+        for key, v in row.items():
+            if isinstance(v, (float, np.floating)):
+                row[key] = round(float(v), 3)
+        self.rows.append(row)
+
+    def dow(self, tf, j):
+        """表示用の向き(実際の値段の向き)。"""
+        if j < 0:
+            return "unknown"
+        s = str(self.S.state[tf][j])
+        return s if self.S.sign > 0 else FLIPSTATE[s]
+
+
+def build_index(bars):
+    m5 = bars["M5"]
+    T = m5.t.values
+    close = m5.end.values
+    ix = {"T": T, "H4t": bars["H4"].t.values}
+    for tf in ("H1", "H4", "D", "W"):
+        ix[tf] = np.searchsorted(bars[tf].end.values, close, side="right") - 1
+    h4 = bars["H4"]
+    a = np.searchsorted(T, h4.t.values, side="left")
+    b = np.searchsorted(close, h4.end.values, side="right")
+    h, l = m5.h.values, m5.l.values
+    ix["last5_of_h4"] = b - 1
+    ix["hi5"] = {"long": np.array([x + int(np.argmax(h[x:y])) if y > x else x for x, y in zip(a, b)]),
+                 "short": np.array([x + int(np.argmin(l[x:y])) if y > x else x for x, y in zip(a, b)])}
+    ix["lo5"] = {"long": np.array([x + int(np.argmin(l[x:y])) if y > x else x for x, y in zip(a, b)]),
+                 "short": np.array([x + int(np.argmax(h[x:y])) if y > x else x for x, y in zip(a, b)])}
+    return ix
+
+
+def prepare(P, until=None):  # CORE K07
+    bars = load_bars(P)
+    if until:
+        bars = {k: v[v.end <= pd.Timestamp(until)].reset_index(drop=True) for k, v in bars.items()}
+    states = {tf: dow_states(bars[tf], P.k_htf) for tf in ("H1", "H4", "D", "W")}
+    return bars, states, build_index(bars)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--until", help="この時刻より後のデータを捨てて走らせる(先読みの確かめ用)")
+    ap.add_argument("--out", default=str(STUDY / "scenes.csv"))
+    args = ap.parse_args()
+    P = Params()
+    bars, states, ix = prepare(P, args.until)
+    funnel, rows = Counter(), []
+    funnel["a1"] = len(bars["M5"])
+    sides = [Side(bars, s, P, states) for s in (1, -1)]
+    for S in sides:
+        for stream in ("main", "q2"):
+            Walker(S, ix, funnel, rows, stream).run()
+    df = pd.DataFrame(rows).sort_values(["stream", "decision_i", "side", "entry_kind", "pattern_id"])
+    df = df.drop_duplicates(["stream", "decision_i", "side", "entry_kind"], keep="last").reset_index(drop=True)
+    df.insert(0, "scene_id", [f"S{i:05d}" for i in range(len(df))])
+    df.to_csv(args.out, index=False)
+
+    steps = [("a1", "全部の5分足(判断の足の候補)"), ("a2", "ATR・日足・4時間足の向きが分かる"),
+             ("a3", "4時間足が上昇か下降(レンジを除く)"), ("a4", "日足が同じ向きかレンジ"),
+             ("a5", "フィボの波が引ける(78.6%を越えていない)"), ("a6", "帯か転換ラインに着いた後(P03)"),
+             ("a7", "型ができている(抜ける前・抜けた後の追跡中)")]
+    lines = ["段(順にしぼる), 足の数"]
+    lines += [f"{name}, {funnel[k]}" for k, name in steps]
+    for kind, label in (("A", "入り方A(抜けの次の足で向きが続いた)"), ("B", "入り方B(戻って反発の足)")):
+        d = df[(df.stream == "main") & (df.entry_kind == kind)]
+        lines.append(f"{label}の判断の足, {len(d)}")
+        if kind == "A":
+            d = d[d.confirm_ok]
+            lines.append(f"  確認足の条件を満たす, {len(d)}")
+        for name, mask in (("根拠2つ以上(型+フィボ / 型+転換 / 3つ)", lambda d: ~d.skip.str.contains("根拠が足りない")),
+                           ("急変の後でない", lambda d: ~d.crisis), ("158円より上の買いでない", lambda d: ~d.intervention),
+                           ("上位足の壁が近くない", lambda d: ~d.wall), ("リスクリワード2.0以上", lambda d: d.enter)):
+            d = d[mask(d)]
+            lines.append(f"  {name}, {len(d)}")
+        lines.append(f"    うち根拠3つ, {int((d.reason_count == 3).sum())}")
+        lines.append(f"    うち根拠2つ, {int((d.reason_count == 2).sum())}")
+    lines.append(f"入り方Bの内訳: 抜けた後、ネックラインに届いた(戻りを追っている)足, {funnel['b_touch']}")
+    lines.append(f"  反発の足の形があり、終値がネックラインの先, {funnel['b_candle']}")
+    lines.append(f"  戻りの深さがATRの{P.dep_lo}〜{P.dep_hi}倍(E04 E06), {funnel['b_depth']}")
+    lines.append(f"  届いた足の戻りの深さの一番小さい値(ATRの倍数), {funnel['b_min']:.2f}")
+    lines.append(f"確定の前にもう抜けていて捨てた型, {funnel['late']}")
+    q = df[df.stream == "q2"]
+    lines.append(f"Q2の組: 型ができた場面(場所をしぼらない・抜けの次の足), {len(q[q.entry_kind == 'A'])}")
+    lines.append(f"  うち転換ラインがある, {int(q[q.entry_kind == 'A'].flip_lo.notna().sum())}")
+    text = "\n".join(lines)
+    print(text)
+    if not args.until:
+        (STUDY / "funnel.txt").write_text(text + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
