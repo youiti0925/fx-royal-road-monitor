@@ -730,3 +730,6 @@ Q2 帯のどこまで外でよいか: 数案を並べた絵で決める
 
 ===== M165 | typed reply to the question "ページの 1 枚目(根拠 3 つの場面)の線は、あなたの見方と合っていますか?" (docs/research/triple_charts2/index.html, first chart = sample3_01, USDJPY 2023-05-04 01:55 JST, inverse head and shoulders, a "skip" scene) | 2026-12-24T09:50:34.000Z | kind=typed | images: 0 =====
 合っている
+
+===== M166 | typed reply to the question "1 枚目(案イ)の色分けは、あなたの見方と合っていますか? 合わないなら、どこが違いますか?" (picture research_pdca/triple2_draft/choices/q2_s4_A.png: USDJPY 4-hour, 2025-04 to 2025-06, option イ = same direction until the last pullback low / rally high is broken by a close, swings 5 bars each side) | 2026-12-24T11:45:50.000Z | kind=typed | images: 0 =====
+あってる
