@@ -721,3 +721,9 @@ Q6 損切りの少し外側: チャートの例を見て決める
 
 ===== M163 | typed reply to the question "この 3 枚の図は、あなたが学んだ見方と合っていますか?" (3 figures from fx-megabank.com: fibonacci/05, chart-pattern/02, multi-time/13) | 2026-12-24T07:30:57.000Z | kind=typed | images: 0 =====
 合っている
+
+===== M164 | question-tool answer (not typed; chosen from options the AI offered) | 2026-12-24T08:42:15.000Z | kind=choice | images: 0 =====
+Q1 フィボは「流れの始点から、直近の端(最高値・最安値)まで」に引く: それで決める
+Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍
+Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める
+Q2 帯のどこまで外でよいか: 数案を並べた絵で決める
