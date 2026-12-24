@@ -718,3 +718,6 @@ Q8・Q9 通貨ペアと時間足: ドル円、5分足
 Q1 フィボを引く波: チャートの例を見て決める
 Q3 日足がレンジで4時間足が一方向: チャートの例を見て決める
 Q6 損切りの少し外側: チャートの例を見て決める
+
+===== M163 | typed reply to the question "この 3 枚の図は、あなたが学んだ見方と合っていますか?" (3 figures from fx-megabank.com: fibonacci/05, chart-pattern/02, multi-time/13) | 2026-12-24T07:30:57.000Z | kind=typed | images: 0 =====
+合っている
