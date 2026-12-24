@@ -727,3 +727,6 @@ Q1 フィボは「流れの始点から、直近の端(最高値・最安値)ま
 Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍
 Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める
 Q2 帯のどこまで外でよいか: 数案を並べた絵で決める
+
+===== M165 | typed reply to the question "ページの 1 枚目(根拠 3 つの場面)の線は、あなたの見方と合っていますか?" (docs/research/triple_charts2/index.html, first chart = sample3_01, USDJPY 2023-05-04 01:55 JST, inverse head and shoulders, a "skip" scene) | 2026-12-24T09:50:34.000Z | kind=typed | images: 0 =====
+合っている
