@@ -737,3 +737,6 @@ Q2 帯のどこまで外でよいか: 数案を並べた絵で決める
 ===== M167 | typed reply to the question "フィボを当てる波は、A と B のどちらですか?" (picture research_pdca/triple2_draft/choices/q1_s1_simple.png: A = last leg only 133.02→137.77, B = whole rise from the bottom 129.64→137.77, USDJPY 4-hour 2023-05-04) | 2026-12-24T11:58:50.000Z | kind=typed | images: 0 =====
 どっちもありだと思うのはおかしいの
 Bの方がわかりやすいけど
+
+===== M168 | typed reply to the question "B を主にして、A は別に記録する、でよいですか?" (B = Fibonacci on the whole rise from the bottom; A = on the last leg only; see M167) | 2026-12-24T11:59:33.000Z | kind=typed | images: 0 =====
+うん
