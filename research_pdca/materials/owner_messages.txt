@@ -744,3 +744,6 @@ Bの方がわかりやすいけど
 ===== M169 | pasted answers copied from the page docs/research/round2/index.html (波 = pictures research_pdca/triple2_draft/round2/wave_1..8.png "大きい波はここでいい?"; 型 = shape_01..24.png "…に見える?"; ○ = これでいい / 型に見える, × = 違う / 見えない) | 2026-12-24T12:28:15.000Z | kind=typed | images: 0 =====
 波: 1○ 2○ 3○ 4○ 5○ 6× 7○ 8○
 型: 1○ 2○ 3○ 4○ 5○ 6○ 7○ 8× 9○ 10○ 11○ 12○ 13○ 14○ 15○ 16○ 17○ 18○ 19○ 20○ 21○ 22○ 23○ 24○
+
+===== M170 | typed reply to the question "8 番が型に見えない理由は何ですか?(23 番が押し間違いなら、それも教えてください)" (pictures round2/shape_08.png which he had marked ×, and shape_23.png marked ○) | 2026-12-24T12:36:20.000Z | kind=typed | images: 0 =====
+丸でいいよ
