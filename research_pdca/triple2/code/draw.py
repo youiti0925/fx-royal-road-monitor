@@ -19,13 +19,13 @@ from matplotlib.patches import Rectangle
 import numpy as np
 import pandas as pd
 
-from common import STUDY, Params, dow_states, load_bars
+from common import OUT as ROUND3, Params, dow_states, load_bars
 
 font_manager.fontManager.addfont("/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf")
 plt.rcParams["font.family"] = "IPAGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = STUDY / "charts"
+OUT = ROUND3 / "old_charts"
 P = Params()
 BARS = load_bars(P)
 WIDTH = 6.0            # 絵の横幅(インチ)。275dpi で 1650 ピクセル(M05)
@@ -507,7 +507,7 @@ def q2_sets(df):
 
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
-    df = pd.read_csv(STUDY / "scenes.csv")
+    df = pd.read_csv(ROUND3 / "scenes.csv")
     df["skip"] = df["skip"].fillna("")
     OUT.mkdir(exist_ok=True)
     chosen = []
@@ -515,7 +515,7 @@ def main():
         chosen += samples(df)
     if what in ("q2", "all"):
         chosen += q2_sets(df)
-    path = STUDY / "charts" / f"index_{what}.csv"
+    path = OUT / f"index_{what}.csv"
     pd.DataFrame(chosen, columns=["file", "scene_id"]).to_csv(path, index=False)
     print(len(chosen), "枚")
 

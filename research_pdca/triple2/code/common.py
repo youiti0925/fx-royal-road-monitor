@@ -14,6 +14,8 @@ import pandas as pd
 STUDY = Path(__file__).resolve().parents[1]
 REPO = STUDY.parents[1]
 DATA = REPO / "data/ohlc/fxcm_m1"
+# 出力は下書きのフォルダへ(triple2/ に置くと門が「結果のファイル」と見る)
+OUT = REPO / "research_pdca/triple2_draft/round3"
 CACHE = Path(os.environ.get("TRIPLE2_CACHE", "/tmp/claude-0/s/297670254253/scratchpad/triple2_cache"))
 TFS = ("M5", "H1", "H4", "D", "W")
 
@@ -28,7 +30,9 @@ class Params:
         self.start, self.end = re.findall(r"\d{4}-\d\d-\d\d", self.rows["D05"]["value"])
         self.pip = g("D09", r"([\d.]+)円")
         self.atr_n = int(g("T01", r"(\d+)"))
-        self.k_htf = int(g("S01", r"左右(\d+)本"))
+        self.k_h4 = int(g("S01", r"左右(\d+)本"))      # 所有者 M166
+        self.k_htf = int(g("S01b", r"左右(\d+)本"))    # 日足・週足・1時間足(未決)
+        self.lookback = int(g("B14", r"(\d+)本"))      # 大きい波の始点を探す本数(未決)
         self.k_m5 = int(g("S02", r"左右(\d+)本"))
         self.wave_n = int(g("W02", r"山(\d+)つ"))
         self.wall_atr = g("H06", r"ATR(\d+(?:\.\d+)?)倍")
@@ -64,6 +68,36 @@ class Params:
         self.bars_h4 = int(g("M03", r"4時間足(\d+)本"))
         self.bars_m5 = int(g("M03", r"5分足(\d+)本"))
         assert self.wave_n == 2 and self.flip_n == 2 and self.bu_n == 2, "コードは2つの場合だけ"
+        # ---- 未決の値の「別の案」(sensitivity.py が1つずつ切り替える。既定は ASSUMPTIONS.csv の仮の値)
+        self.gap_pips = 0.0            # V02: 帯からどこまで外でよいか
+        self.end_closed_only = False   # B04 X07: 端は確定した4時間足だけ
+        self.wave_body = False         # B05: 始点と端に実体を使う
+        self.touch_close = False       # B08: 帯に着いたかを終値で見る
+        self.dead_wick = False         # B10: 78.6%をヒゲで見る
+        self.arrive_expire = False     # X09: 帯より戻ったら「着いた」を取り消す
+        self.search_anywhere = False   # P03: 型を場所でしぼらない
+        self.cont_loose = False        # N05: 次の足はネックの先で閉じればよい
+        self.need_confirm = True       # N07
+        self.wick_rule = True          # N08
+        self.touch_atr = 0.0           # E03: ネックにどこまで近ければ戻ったとするか
+        self.depth_from_neck = False   # E06
+        self.rev_any = False           # E07: 反発の足は入る向きの色なら何でもよい
+        self.other_tf_stop = False     # D04: 週足か1時間足が逆なら見送る
+        self.d_opposite_ok = False     # H05
+        self.d_push = False            # 日足の向きを4時間足と同じ決め方にする
+        self.flip_tf = "H4"            # L02
+        self.interv_block = True
+        self.wall_h4atr = False        # H07
+        self.wall_round = True         # H08
+        self.target_swing = False      # R06: 利確は直近の4時間足の山
+        self.stop_h4atr = False        # T04
+        self.edge_second = False       # R02
+        self.cost_pips = 0.0           # R09
+        self.need_buildup = False      # N11
+        self.same_price = False        # V03: 3つはネックと転換ラインも同じ値段
+        self.keep_late = False         # X19
+        self.utc_bars = False          # D07
+        self.atr_simple = False        # T02
 
     def _get(self, item, pat):
         m = re.search(pat, self.rows[item]["value"])
@@ -85,7 +119,7 @@ def _to_utc(local_shifted):
 
 def build_year(year, P):
     """1年分の1分足(bid)を5分・1時間・4時間・日足にまとめる(D06-D08)。期間の外は読まない。"""
-    cache = CACHE / f"bars_{year}.pkl"
+    cache = CACHE / (f"bars_{year}_utc.pkl" if P.utc_bars else f"bars_{year}.pkl")
     if cache.exists():
         return pd.read_pickle(cache)
     df = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=[0, 1, 2, 3, 4])
@@ -94,6 +128,8 @@ def build_year(year, P):
     df = df[(df.t >= P.start) & (df.t < P.end)].sort_values("t")
     local = df.t.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta(hours=7)
     out = {}
+    if P.utc_bars:     # D07 の別案: 世界標準時の0時で区切る
+        local = df.t
     out["M5"] = _agg(df, df.t.dt.floor("5min"))
     out["H1"] = _agg(df, df.t.dt.floor("1h"))
     out["H4"] = _agg(df, local.dt.floor("4h"))     # D07: NY17時から4時間ごと
@@ -118,23 +154,25 @@ def load_bars(P):  # CORE K70
     dur = {"M5": "5min", "H1": "1h", "H4": "4h", "D": "1D", "W": "5D"}
     for tf, d in bars.items():
         start = d.index
-        if tf in ("M5", "H1"):
+        if tf in ("M5", "H1") or P.utc_bars:
             t, end = start, start + pd.Timedelta(dur[tf])
         else:
             t, end = _to_utc(start), _to_utc(start + pd.Timedelta(dur[tf]))
         d = d.reset_index(drop=True)
         d.insert(0, "t", t.values)
         d["end"] = end.values
-        d["atr"] = atr(d, P.atr_n)
+        d["atr"] = atr(d, P.atr_n, P.atr_simple)
         bars[tf] = d
     return bars
 
 
-def atr(d, n):
-    """ワイルダーのATR(T01, T02)。"""
+def atr(d, n, simple=False):
+    """ワイルダーのATR(T01, T02)。simple は別案(単純平均)。"""
     h, l, c = d.h.values, d.l.values, d.c.values
     pc = np.r_[c[:1], c[:-1]]
     tr = np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc)))
+    if simple:
+        return pd.Series(tr).rolling(n).mean().values
     out = np.full(len(d), np.nan)
     if len(d) >= n:
         out[n - 1] = tr[:n].mean()
@@ -217,6 +255,43 @@ def dow_states(d, k):
         states.append(override or base)
         snaps.append(snap)
     return np.array(states), snaps
+
+
+# 所有者が決めた4時間足の向き(M166「あってる」、絵 q2_s4_A.png の案イ)
+def push_states(d, k):
+    """押し安値(戻り高値)を終値で割るまで同じ向き。山と谷は左右 k 本。
+    戻り値: 向き、山谷の並び、今の向きの一番端の足、その端より前の直近の谷(山)の足(小さい波の始点)。
+    draw_choices.py の push_states と同じ進め方。足 i の値は足 i までで決まる。"""
+    h, l, c = d.h.values, d.l.values, d.c.values
+    snaps = dow_states(d, k)[1]
+    st, ext = "unknown", -1
+    out, exts, subs = [], np.full(len(d), -1), np.full(len(d), -1)
+    for i in range(len(d)):
+        highs = [p[1] for p in snaps[i] if p[0] == "H"]
+        lows = [p[1] for p in snaps[i] if p[0] == "L"]
+        if st == "unknown":
+            up = highs and c[i] > h[highs[-1]]
+            dn = lows and c[i] < l[lows[-1]]
+            if up or dn:
+                st, ext = ("up" if up else "down"), i
+        elif st == "up":
+            if h[i] > h[ext]:
+                ext = i
+            p = next((x for x in reversed(lows) if x < ext), None)
+            if p is not None and c[i] < l[p]:
+                st, ext = "down", ext + int(np.argmin(l[ext:i + 1]))
+        else:
+            if l[i] < l[ext]:
+                ext = i
+            p = next((x for x in reversed(highs) if x < ext), None)
+            if p is not None and c[i] > h[p]:
+                st, ext = "up", ext + int(np.argmax(h[ext:i + 1]))
+        out.append(st)
+        if st != "unknown":
+            exts[i] = ext
+            p = next((x for x in reversed(lows if st == "up" else highs) if x < ext), None)
+            subs[i] = -1 if p is None else p
+    return np.array(out), snaps, exts, subs
 
 
 def _last_stepped(seq, kind, sign):
