@@ -733,3 +733,7 @@ Q2 帯のどこまで外でよいか: 数案を並べた絵で決める
 
 ===== M166 | typed reply to the question "1 枚目(案イ)の色分けは、あなたの見方と合っていますか? 合わないなら、どこが違いますか?" (picture research_pdca/triple2_draft/choices/q2_s4_A.png: USDJPY 4-hour, 2025-04 to 2025-06, option イ = same direction until the last pullback low / rally high is broken by a close, swings 5 bars each side) | 2026-12-24T11:45:50.000Z | kind=typed | images: 0 =====
 あってる
+
+===== M167 | typed reply to the question "フィボを当てる波は、A と B のどちらですか?" (picture research_pdca/triple2_draft/choices/q1_s1_simple.png: A = last leg only 133.02→137.77, B = whole rise from the bottom 129.64→137.77, USDJPY 4-hour 2023-05-04) | 2026-12-24T11:58:50.000Z | kind=typed | images: 0 =====
+どっちもありだと思うのはおかしいの
+Bの方がわかりやすいけど
