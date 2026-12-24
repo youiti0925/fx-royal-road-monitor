@@ -1,20 +1,20 @@
 id,status,where,note
-K01,missing,research_pdca/triple2/code/find_scenes.py:483,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 全部の場面に「ファンダメンタルズ: 未収集」と書く列を作る。データの出どころと使い方は未決(OPEN O14)。未収集を「問題なし」とは扱わない。
+K01,missing,research_pdca/triple2/code/find_scenes.py:516,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 全部の場面に「ファンダメンタルズ: 未収集」と書く列を作る。データの出どころと使い方は未決(OPEN O14)。未収集を「問題なし」とは扱わない。
 K02,missing,,コードはまだない。発表の表の出どころが未決(OPEN O13)。リポジトリの表はAIの下書き。表がない期間は「表なし」と印を付ける予定。
 K03,missing,,コードはまだない。予定: events.py で前後60分は入らない。幅は K04 が決まるまで仮(ASSUMPTIONS F04)。
 K04,missing,,所有者は未回答(Q17)。見本と報告に「発表の前後: 所有者未決、60分を使用」と書く予定。
-K05,missing,research_pdca/triple2/code/find_scenes.py:420,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 158円を超えたら買わない(ASSUMPTIONS F06)。要人発言のデータは未収集と書く(F08、OPEN O14)。
-K06,missing,research_pdca/triple2/code/find_scenes.py:419,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。急変の測り方と終わり方が資料になく未決(ASSUMPTIONS F09〜F11、OPEN O15)。
-K07,missing,research_pdca/triple2/code/find_scenes.py:517,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: dow.py で週足・日足・4時間足・1時間足の向きを全部記録(不明も記録)。向きを決めるのは日足と4時間足(ASSUMPTIONS D03、D04)。
-K08,missing,research_pdca/triple2/code/find_scenes.py:151,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 4時間足の向きと逆の型は見つけない(ASSUMPTIONS H01、P02)。逆向きの入りの数を出して0を確かめる。
-K09,missing,research_pdca/triple2/code/find_scenes.py:192,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 型を探すのは、4時間足のフィボの帯か転換ラインに着いた後だけ(ASSUMPTIONS P03)。
-K10,missing,research_pdca/triple2/code/find_scenes.py:95,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 進む先のATR3倍以内に日足・週足の線があれば入らない。どの足のATRか、どの線かは未決(ASSUMPTIONS H07〜H09、OPEN O12)。
+K05,missing,research_pdca/triple2/code/find_scenes.py:451,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 158円を超えたら買わない(ASSUMPTIONS F06)。要人発言のデータは未収集と書く(F08、OPEN O14)。
+K06,missing,research_pdca/triple2/code/find_scenes.py:450,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。急変の測り方と終わり方が資料になく未決(ASSUMPTIONS F09〜F11、OPEN O15)。
+K07,missing,research_pdca/triple2/code/find_scenes.py:550,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: dow.py で週足・日足・4時間足・1時間足の向きを全部記録(不明も記録)。向きを決めるのは日足と4時間足(ASSUMPTIONS D03、D04)。
+K08,missing,research_pdca/triple2/code/find_scenes.py:153,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 4時間足の向きと逆の型は見つけない(ASSUMPTIONS H01、P02)。逆向きの入りの数を出して0を確かめる。
+K09,missing,research_pdca/triple2/code/find_scenes.py:196,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 型を探すのは、4時間足のフィボの帯か転換ラインに着いた後だけ(ASSUMPTIONS P03)。
+K10,missing,research_pdca/triple2/code/find_scenes.py:97,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 進む先のATR3倍以内に日足・週足の線があれば入らない。どの足のATRか、どの線かは未決(ASSUMPTIONS H07〜H09、OPEN O12)。
 K11,missing,,所有者は決めた(M164: 日足がレンジで4時間足だけ一方向の時は4時間足の向きに進める)。ただし門は、K11 の番号を書いた所有者のメッセージを求める。M164 に番号はない。コードもまだない。
 K12,missing,,半分だけ決定。上位足は日足と4時間足(質問Q9の見出し)。日足と4時間足が逆の時(Q12)は未回答。仮に見送り(ASSUMPTIONS H05、OPEN O02)。
-K13,missing,research_pdca/triple2/code/common.py:214,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: swings.py と dow.py。山谷に HH・HL・LH・LL の印を付けて見本に描く。
-K14,missing,research_pdca/triple2/code/common.py:214,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: dow.py で終値を使う。ヒゲだけ越えた例を試験に入れる(ASSUMPTIONS W03〜W06)。
-K15,missing,research_pdca/triple2/code/find_scenes.py:151,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入りごとに「ダウの向き」の列。入る向きと違う数を出して0を確かめる。
-K16,missing,research_pdca/triple2/code/common.py:185,コードあり(点検前・仮の値を使う)。次は設計の時の文: 所有者は未回答(Q13)。仮に左右5本(ASSUMPTIONS S01、S02)。2本・5本・10本を同じチャートに描いて見せる(OPEN O01)。
+K13,missing,research_pdca/triple2/code/common.py:223,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: swings.py と dow.py。山谷に HH・HL・LH・LL の印を付けて見本に描く。
+K14,missing,research_pdca/triple2/code/common.py:223,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: dow.py で終値を使う。ヒゲだけ越えた例を試験に入れる(ASSUMPTIONS W03〜W06)。
+K15,missing,research_pdca/triple2/code/find_scenes.py:153,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入りごとに「ダウの向き」の列。入る向きと違う数を出して0を確かめる。
+K16,missing,research_pdca/triple2/code/common.py:194,コードあり(点検前・仮の値を使う)。次は設計の時の文: 所有者は未回答(Q13)。仮に左右5本(ASSUMPTIONS S01、S02)。2本・5本・10本を同じチャートに描いて見せる(OPEN O01)。
 K17,missing,,コードはまだない。予定: lines.py。所有者の線の決まり(20本以上・端を除きタッチ2回)。フラッグなどの形の線と、収束の判定に使う(ASSUMPTIONS P15)。
 K18,missing,,コードはまだない。予定: lines.py。傾きが大きい方・始点が端の方だけ残す(ASSUMPTIONS P16)。捨てた線は薄く描く。
 K19,missing,,所有者は未回答(Q18)。タッチの近さの数字は決めていない(ASSUMPTIONS P17、OPEN O10)。
@@ -25,23 +25,23 @@ K23,missing,research_pdca/triple2/code/find_scenes.py:56,コードあり(点検�
 K24,missing,research_pdca/triple2/code/find_scenes.py:56,"コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: フィボも転換ラインも(下, 上)の帯で持つ。入るのは帯に着いた後の確認足の後だけ。"
 K25,missing,,コードはまだない。予定: 2本の線が収束している間は入らない(ASSUMPTIONS P18)。収束の判定は未決(P19)。所有者の画像の場面を試験に入れる。
 K26,missing,,所有者は未回答(Q14)。収束の線の抜けの判定は決めていない(ASSUMPTIONS P19、OPEN O10)。
-K27,missing,research_pdca/triple2/code/find_scenes.py:415,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 抜けの入りごとに3サインの答えを記録。ビルドアップなしは別の組。数え方は未決(ASSUMPTIONS N09、N10、OPEN O11)。
-K28,missing,research_pdca/triple2/code/find_scenes.py:216,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py の抜けの判定。終値、ATRの0.3倍、次の足が続く(ASSUMPTIONS N01〜N05)。
-K29,missing,research_pdca/triple2/code/find_scenes.py:400,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: fib.py・patterns.py・flipline.py に分け、見本に3つを別々の印で描く。
-K30,missing,research_pdca/triple2/code/find_scenes.py:400,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入りごとに根拠の数(0〜3)と3つの はい・いいえ。1以下は入らない。表は数ごとに分ける(ASSUMPTIONS V04)。
-K31,missing,research_pdca/triple2/code/find_scenes.py:268,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: fib.py。始点と端の順で帯を計算。見本に波と帯を描く(ASSUMPTIONS B06、B07)。
-K32,missing,research_pdca/triple2/code/find_scenes.py:268,コードあり(点検前・仮の値を使う)。次は設計の時の文: 波は所有者が決めた(M164: 流れの始点から直近の端まで)。ただし門は K32 の番号を書いた所有者のメッセージを求める。「流れの始点」のプログラムでの決め方は未決(ASSUMPTIONS B03、OPEN O04)。
-K33,missing,research_pdca/triple2/code/find_scenes.py:202,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py。型の点と、後のネックラインの実体抜けの両方がある時だけ根拠にする。
-K34,missing,research_pdca/triple2/code/find_scenes.py:315,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py で5分足ATRの0.5倍(ASSUMPTIONS P04)。
-K35,missing,research_pdca/triple2/code/find_scenes.py:315,コードあり(点検前・仮の値を使う)。次は設計の時の文: 所有者は未回答(Q15)。頭・肩・ネックの傾きに数字を置いていない(ASSUMPTIONS P08〜P12、OPEN O09)。見つけた三尊を並べて見せる。
+K27,missing,research_pdca/triple2/code/find_scenes.py:446,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 抜けの入りごとに3サインの答えを記録。ビルドアップなしは別の組。数え方は未決(ASSUMPTIONS N09、N10、OPEN O11)。
+K28,missing,research_pdca/triple2/code/find_scenes.py:220,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py の抜けの判定。終値、ATRの0.3倍、次の足が続く(ASSUMPTIONS N01〜N05)。
+K29,missing,research_pdca/triple2/code/find_scenes.py:428,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: fib.py・patterns.py・flipline.py に分け、見本に3つを別々の印で描く。
+K30,missing,research_pdca/triple2/code/find_scenes.py:428,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入りごとに根拠の数(0〜3)と3つの はい・いいえ。1以下は入らない。表は数ごとに分ける(ASSUMPTIONS V04)。
+K31,missing,research_pdca/triple2/code/find_scenes.py:288,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: fib.py。始点と端の順で帯を計算。見本に波と帯を描く(ASSUMPTIONS B06、B07)。
+K32,missing,research_pdca/triple2/code/find_scenes.py:288,コードあり(点検前・仮の値を使う)。次は設計の時の文: 波は所有者が決めた(M164: 流れの始点から直近の端まで)。ただし門は K32 の番号を書いた所有者のメッセージを求める。「流れの始点」のプログラムでの決め方は未決(ASSUMPTIONS B03、OPEN O04)。
+K33,missing,research_pdca/triple2/code/find_scenes.py:206,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py。型の点と、後のネックラインの実体抜けの両方がある時だけ根拠にする。
+K34,missing,research_pdca/triple2/code/find_scenes.py:337,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: patterns.py で5分足ATRの0.5倍(ASSUMPTIONS P04)。
+K35,missing,research_pdca/triple2/code/find_scenes.py:337,コードあり(点検前・仮の値を使う)。次は設計の時の文: 所有者は未回答(Q15)。頭・肩・ネックの傾きに数字を置いていない(ASSUMPTIONS P08〜P12、OPEN O09)。見つけた三尊を並べて見せる。
 K36,missing,research_pdca/triple2/code/find_scenes.py:56,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: flipline.py。前の役・突破・後の反対の役の3つを要る。数え方は未決(ASSUMPTIONS L02〜L08、OPEN O18)。
-K37,missing,research_pdca/triple2/code/find_scenes.py:400,コードあり(点検前・仮の値を使う)。次は設計の時の文: 半分だけ決定(M162: 帯の少し外でもよい。M164: どこまでかは絵で決める)。幅は未決。見本では幅0で数え、外れた距離を書く(ASSUMPTIONS V02、OPEN O08)。
-K38,missing,research_pdca/triple2/code/find_scenes.py:315,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定の表は DESIGN 5b。ダブル・トリプル・三尊・逆三尊は作る。フラッグ・トライアングル・ウェッジは形が未定義で、絵で決まるまで作らない。ブレイク後の戻り(第2波)は入り方Bとして作る。
+K37,missing,research_pdca/triple2/code/find_scenes.py:428,コードあり(点検前・仮の値を使う)。次は設計の時の文: 半分だけ決定(M162: 帯の少し外でもよい。M164: どこまでかは絵で決める)。幅は未決。見本では幅0で数え、外れた距離を書く(ASSUMPTIONS V02、OPEN O08)。
+K38,missing,research_pdca/triple2/code/find_scenes.py:337,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定の表は DESIGN 5b。ダブル・トリプル・三尊・逆三尊は作る。フラッグ・トライアングル・ウェッジは形が未定義で、絵で決まるまで作らない。ブレイク後の戻り(第2波)は入り方Bとして作る。
 K39,missing,,やっていない。前のアプリの波形認識は読んでいない。止めた triple も使わない。型の点を1つずつ描いた見本で確かめてもらう予定。
-K40,missing,research_pdca/triple2/code/find_scenes.py:412,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py。入りごとに確認の足の時刻・種類と、その足がいた帯を記録。ない入りは0。
-K41,missing,research_pdca/triple2/code/find_scenes.py:345,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: candles.py。ピンバー・包み足・はらみ足・大陽線/大陰線。ピンバーのヒゲの比は未決(ASSUMPTIONS C01〜C04、OPEN O17)。
-K42,missing,research_pdca/triple2/code/find_scenes.py:412,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py で実体が5分足ATRの1.0倍以上(ASSUMPTIONS N06)。必須かどうかは確認中(N07、OPEN O11)。
-K43,missing,research_pdca/triple2/code/find_scenes.py:241,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py。入り方A(抜け)とB(戻り)を列で分ける。戻りの深さをATRで記録(ASSUMPTIONS E03〜E10)。
+K40,missing,research_pdca/triple2/code/find_scenes.py:440,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py。入りごとに確認の足の時刻・種類と、その足がいた帯を記録。ない入りは0。
+K41,missing,research_pdca/triple2/code/find_scenes.py:367,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: candles.py。ピンバー・包み足・はらみ足・大陽線/大陰線。ピンバーのヒゲの比は未決(ASSUMPTIONS C01〜C04、OPEN O17)。
+K42,missing,research_pdca/triple2/code/find_scenes.py:440,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py で実体が5分足ATRの1.0倍以上(ASSUMPTIONS N06)。必須かどうかは確認中(N07、OPEN O11)。
+K43,missing,research_pdca/triple2/code/find_scenes.py:258,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: entry.py。入り方A(抜け)とB(戻り)を列で分ける。戻りの深さをATRで記録(ASSUMPTIONS E03〜E10)。
 K44,missing,research_pdca/triple2/code/draw.py:351,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: インジケーターは計算も使用もしない(ASSUMPTIONS J01)。入りも向きもインジケーターなしで決まる。
 K45,missing,,インジケーターは使わない、と書く予定。使う時は相場の状態の条件を先に置く。
 K46,missing,,所有者は未決(設定は資料にない)。この調査では使わないので設定を置いていない(OPEN O22)。
@@ -50,12 +50,12 @@ K48,missing,,コードはまだない。予定: 8項目に不一致が1つでも
 K49,missing,,コードはまだない。予定: 5軸の数を横に記録。MAとオシレーターは未計算なので数は最大3。トリプルの数と混ぜない(ASSUMPTIONS J06)。
 K50,missing,research_pdca/triple2/code/draw.py:351,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 6つの質問の列。4番は未計算と記録。2番の決め方は未決(ASSUMPTIONS J07、J08、OPEN O22)。
 K51,missing,,所有者は未回答(Q16)。3通りの数を横に並べて、1つの点数にしない(ASSUMPTIONS J05)。
-K52,missing,research_pdca/triple2/code/find_scenes.py:374,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入る値段・損切り・利確を判断の足の時刻で記録。後で動かさない(ASSUMPTIONS R10)。
-K53,missing,research_pdca/triple2/code/find_scenes.py:373,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: risk.py。型の端の外に置く。所有者の決定(M164)。フィボ78.6%の外や押し安値の外は、この調査では使わない。
-K54,missing,research_pdca/triple2/code/find_scenes.py:373,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 損切りは型の端の値段を入力にする。ATRだけの損切りは作らない。
-K55,missing,research_pdca/triple2/code/find_scenes.py:373,コードあり(点検前・仮の値を使う)。次は設計の時の文: 型の損切りの幅は所有者が決めた(M164: ATRの0.5倍)。ただし門は K55 の番号を書いた所有者のメッセージを求める。その行は中に「少し」のかぎ括弧があり、門の読み方では引用できない。どの足のATRかも未決(ASSUMPTIONS T04、OPEN O07)。
-K56,missing,research_pdca/triple2/code/find_scenes.py:436,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: risk.py で2.0未満は入らない(ASSUMPTIONS R08)。所有者への確認 Q10 は未回答(OPEN O24)。
-K57,missing,research_pdca/triple2/code/find_scenes.py:374,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 利確は直近の主要な線。距離を合わせるために動かさない。「主要」の決め方は未決(ASSUMPTIONS R06、OPEN O23)。
+K52,missing,research_pdca/triple2/code/find_scenes.py:396,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 入る値段・損切り・利確を判断の足の時刻で記録。後で動かさない(ASSUMPTIONS R10)。
+K53,missing,research_pdca/triple2/code/find_scenes.py:395,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: risk.py。型の端の外に置く。所有者の決定(M164)。フィボ78.6%の外や押し安値の外は、この調査では使わない。
+K54,missing,research_pdca/triple2/code/find_scenes.py:395,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 損切りは型の端の値段を入力にする。ATRだけの損切りは作らない。
+K55,missing,research_pdca/triple2/code/find_scenes.py:395,コードあり(点検前・仮の値を使う)。次は設計の時の文: 型の損切りの幅は所有者が決めた(M164: ATRの0.5倍)。ただし門は K55 の番号を書いた所有者のメッセージを求める。その行は中に「少し」のかぎ括弧があり、門の読み方では引用できない。どの足のATRかも未決(ASSUMPTIONS T04、OPEN O07)。
+K56,missing,research_pdca/triple2/code/find_scenes.py:467,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: risk.py で2.0未満は入らない(ASSUMPTIONS R08)。所有者への確認 Q10 は未回答(OPEN O24)。
+K57,missing,research_pdca/triple2/code/find_scenes.py:396,コードあり(点検前・仮の値を使う)。次は設計の時の文: コードはまだない。予定: 利確は直近の主要な線。距離を合わせるために動かさない。「主要」の決め方は未決(ASSUMPTIONS R06、OPEN O23)。
 K58,missing,,利確の選び方は所有者が決めた(M162: 直近の主要な線)。持っている間の扱いとロットは未回答(ASSUMPTIONS R11〜R13、OPEN O21)。門は K58 の番号を書いた所有者のメッセージを求める。
 K59,missing,,成績の後の作業。成績はまだ計算しない。
 K60,missing,research_pdca/triple2/code/draw.py:402,コードあり(点検前・仮の値を使う)。次は設計の時の文: まだ見本を見せていない。承認もない。見本の中身は CHART_SPEC.md。
@@ -68,4 +68,4 @@ K66,missing,,所有者は未回答(Q20)。「損益分岐70%」は書かれた�
 K67,missing,,前の調査(triple)の原因と対策の書き付けへのリンクがまだない。DESIGN の最初に、止めた理由を書いた。
 K68,missing,,この調査は王道(トリプル根拠)。時間帯の方法ではない。時間帯ではしぼらない(ASSUMPTIONS Z01)。
 K69,missing,,SOURCES.md に読んだ物と読んでいない物を分けて書いた。報告も「確かめた」「確かめていない」を分ける予定。
-K70,missing,research_pdca/triple2/code/common.py:142,コードあり(点検前・仮の値を使う)。次は設計の時の文: 通貨と足は所有者が決めた(M162: ドル円、5分足)。楽天での実際のコストは未回答。門は K70 の番号を書いた所有者のメッセージを求める。
+K70,missing,research_pdca/triple2/code/common.py:151,コードあり(点検前・仮の値を使う)。次は設計の時の文: 通貨と足は所有者が決めた(M162: ドル円、5分足)。楽天での実際のコストは未回答。門は K70 の番号を書いた所有者のメッセージを求める。

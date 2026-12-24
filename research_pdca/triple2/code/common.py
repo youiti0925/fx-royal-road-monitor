@@ -15,7 +15,7 @@ STUDY = Path(__file__).resolve().parents[1]
 REPO = STUDY.parents[1]
 DATA = REPO / "data/ohlc/fxcm_m1"
 # 出力は下書きのフォルダへ(triple2/ に置くと門が「結果のファイル」と見る)
-OUT = REPO / "research_pdca/triple2_draft/round3"
+OUT = REPO / "research_pdca/triple2_draft/round4"
 CACHE = Path(os.environ.get("TRIPLE2_CACHE", "/tmp/claude-0/s/297670254253/scratchpad/triple2_cache"))
 TFS = ("M5", "H1", "H4", "D", "W")
 
@@ -89,7 +89,7 @@ class Params:
         self.interv_block = True
         self.wall_h4atr = False        # H07
         self.wall_round = True         # H08
-        self.target_swing = False      # R06: 利確は直近の4時間足の山
+        self.target_mode = "near"      # R05 R06: near=損切り幅より先の手前の4時間足の山谷 / far=波の端 / nearest=条件なし
         self.stop_h4atr = False        # T04
         self.edge_second = False       # R02
         self.cost_pips = 0.0           # R09
@@ -98,6 +98,15 @@ class Params:
         self.keep_late = False         # X19
         self.utc_bars = False          # D07
         self.atr_simple = False        # T02
+        # ---- 決まりを1つずつ外す切り替え(rules_off.py)。既定はどれも今の動きのまま
+        for k in ("d_unknown_ok", "no_dead", "dead_revive", "keep_pending", "pts_before_ok", "multi_pending",
+                  "no_die", "no_cont", "failed_ok_b", "conf_either", "wick_only", "pair_ok", "depth_either",
+                  "depth_off", "keep_after_fail", "flip_nonext", "flip_no_arrive", "flip_mid_ok",
+                  "flip_broken_ok", "flip_any_price", "keep_dups", "fib_any"):
+            setattr(self, k, False)
+        self.crisis_block = True       # F09
+        self.wall_block = True         # H06
+        self.min_count = 2             # V04
 
     def _get(self, item, pat):
         m = re.search(pat, self.rows[item]["value"])
