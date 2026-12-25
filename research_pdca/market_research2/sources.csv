@@ -1,0 +1,45 @@
+url,type,what_was_read,claim,evidence_level
+https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/1999-016.pdf,paper (Neely-Weller 2001),PDFを取り、該当行を検索して読んだ(全文ではない),為替30分足(1996年)の機械的な売買規則は、現実的な費用と時間帯を入れると超過利益なし,test with data
+https://typeset.io/pdf/do-technical-trading-rules-generate-profits-conclusions-from-szpwvhg0l0.pdf,paper (Curcio et al. 1997),PDFを取り、該当行を検索して読んだ(全文ではない),為替1時間足(1989年・1994年)の支持抵抗ブレイク規則は平均して利益なし。買値売値の差を入れるとほぼ消える,test with data
+https://research.dial.uclouvain.be/bitstreams/b4472704-16de-4786-8a0d-5a575d0b4e11/download,paper (Ben Omrane-Van Oppens),本文は取れず(接続切れ/503)。要旨は下のideasで読んだ,—,claim only
+https://ideas.repec.org/p/cor/louvco/2004035.html,paper abstract (Ben Omrane-Van Oppens),要旨,ユーロドル日中足の12の型。利益が有意なのは2つだけで、費用を賄えない,test with data
+https://www.newyorkfed.org/medialibrary/media/research/epr/00v06n2/0007osle.pdf,paper (Osler 2000),PDFを取り、該当行を検索して読んだ(全文ではない),為替業者の支持抵抗線で反発した率60.8%、でたらめな線56.2%(1996-98年、1分足、15分後)。売買の損益ではない,test with data
+https://www.newyorkfed.org/research/staff_reports/sr4.html,paper page (Chang-Osler 1995),取得ツール(小さいAIが抜き出し)で読んだ,日足の三尊規則を1973-94年で試験(このページに結果の数字は無い),test with data
+https://ideas.repec.org/a/ecj/econjl/v109y1999i458p636-61.html,paper abstract (Chang-Osler 1999),取得ツール(小さいAIが抜き出し)で読んだ,為替日足の三尊は利益が出るが、もっと単純な規則に負ける,test with data
+https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr42.pdf,"paper (Osler 1998, US stocks)",要旨と冒頭,米国株の三尊で売買する人は儲かっていない,test with data
+https://www.biz.uiowa.edu/faculty/gsavin/papers/HSrevision_paw_10%2019%2006.pdf,"paper (Savin et al., US stocks)",PDFを取り、該当行を検索して読んだ(全文ではない),米国株の三尊には予測力があるが、それだけで売買すると利益の裏付けはほぼ無い,test with data
+https://swlb1.aeaweb.org/conference/2009/retrieve.php?pdfid=301,paper (Breedon-Ranaldo draft),PDFを取り、該当行を検索して読んだ(全文ではない),通貨は自国の取引時間に下がりやすい(1997-2007)。費用込みで多くの組は利益なし、ユーロドルだけ利益(Sharpe 1.3と0.9),test with data
+https://www.wu.ac.at/fileadmin/wu/d/ri/isk/VSFX_2022/Paper/Session_III_1a_Krohn__foreign_Exchange_Fixings_Returns_Around_The_Clock_0712.pdf,paper (Krohn et al.),PDFを取り、該当行を検索して読んだ(全文ではない),仲値の前にドル高、後に戻る(1999-2019)。客の費用を引くと反転狙いはマイナス,test with data
+https://arxiv.org/pdf/2301.13204,paper (Sugimoto),PDFを取り、該当行を検索して読んだ(全文ではない),ゴトー日のドル円は9:55まで上がりやすい。3時に買い9:55に決済(スプレッド引き後): 185回 勝率60% PF1.46。移動平均の条件を足すと65回 勝率68% PF2.62(条件は選んだ後の数字。小さい標本),test with data
+https://arxiv.org/abs/2301.13204,abstract,取得ツール(小さいAIが抜き出し)で読んだ,要旨には費用の記述なし,claim only
+https://riunet.upv.es/handle/10251/195083,paper page (Tsinaslanidis et al. 2022),本文は取れず(ボット確認の画面。越えていない)。検索の要約だけ,フィボの帯の反発は、ほかの帯と統計上違わない(米独の株・日足),test with data
+https://www.mql5.com/en/blogs/post/776239,blog test (Krueger),取得ツール(小さいAIが抜き出し)で読んだ,"ダブルボトム/トップ26,795件(株価指数)。0.5戻しの入り勝率35.5%(偶然34.8%)。フィボ拡張は偶然以下",test with data
+https://backtrex.com/en/backtests/double-top-double-bottom-aud-usd,site backtest,取得ツール(小さいAIが抜き出し)で読んだ,豪ドル4時間足10年、ネック抜け、SL50/TP100pips: 183回、勝率35.0%、PF1.00(手数料片道0.02%),test with data
+https://backtrex.com/en/backtests/connors-rsi-2-eur-usd,site backtest,取得ツール(小さいAIが抜き出し)で読んだ,ユーロドル日足10年の逆張り(損切りほぼ無し): 75回、勝率54.7%、平均勝ち0.41%/負け0.62%、PF0.78,test with data
+https://note.com/hyakuman_ea_lab/n/nf7a5f53f861b,blog EA test,取得ツール(小さいAIが抜き出し)で読んだ,ドル円・ユーロドルの三尊EA(1h/4h、スプレッド込み)。勝率46.9〜76.9%。最良は13回だけ。著者は不採用,test with data
+https://www.mql5.com/en/blogs/post/784406,blog test (gold),取得ツール(小さいAIが抜き出し)で読んだ,"でたらめな入り56,724回: 利確0.5Rで勝率65.0%だが-0.043R。利確を近づけるほど勝率は上がり成績は悪化",test with data
+https://www.mql5.com/en/blogs/post/785405,blog test (gold),取得ツール(小さいAIが抜き出し)で読んだ,半分利確+建値: 勝率39.1→49.6%、平均-0.031→-0.032R,test with data
+https://www.mql5.com/en/blogs/post/784138,blog test (gold),取得ツール(小さいAIが抜き出し)で読んだ,建値移動は全負けを減らすが平均はほぼ変わらない,test with data
+https://www.mql5.com/en/blogs/post/785045,blog test (FX/CFD),取得ツール(小さいAIが抜き出し)で読んだ,時刻で入る16の規則(ドル円仲値前など)は費用後に基準を満たすもの0,test with data
+https://www.mql5.com/en/blogs/post/785120,blog test (6 FX pairs),取得ツール(小さいAIが抜き出し)で読んだ,"ロンドンブレイク約2,150回。未使用期間は1回約+1pip(手数料抜き)",test with data
+https://www.investing.com/analysis/should-we-stop-using-fibonacci-retracements-195401,article on Grimes test,取得ツール(小さいAIが抜き出し)で読んだ,戻りは平均約65%で、でたらめなデータも同じ。フィボ比率への集まりなし,test with data
+https://www.matsui.co.jp/fx/market/ai-report/202611/iframe/contents_01.html,broker aggregate (2026-11),取得ツール(小さいAIが抜き出し)で読んだ,分割決済する客もしない客も勝率69%。負け/勝ちの大きさ1.24倍と1.58倍。月末プラス81.2%と59.0%。人数の記載なし,record
+https://www.moneyshow.com/articles/currency-43567,broker aggregate (FXCM 2015),取得ツール(小さいAIが抜き出し)で読んだ,ユーロドル勝率59%、平均勝ち18pips・負け32pips,record
+https://mayohare-fx.com/weekly598/,practitioner weekly record,取得ツール(小さいAIが抜き出し)で読んだ,1週間で4回(ドル円2・ユーロドル1・ユーロ円1)。全部半分ずつ利確。pipsと勝率の記載なし。本人の記録で第三者の確認なし,record
+https://fx-works.jp/syuhou/5386/,method listing,取得ツール(小さいAIが抜き出し)で読んだ,4通貨、1h/4hの箱の線の2回目タッチ(15分足)。SL25/TP20pips、勝率70%、月約10回。検証の記録なし,claim only
+https://fx-works.jp/syuhou/6432/,method listing,取得ツール(小さいAIが抜き出し)で読んだ,5分足の15本平均線の反発。勝率70%、R1.5、月200回超。本人はデモ中,claim only
+https://zai.diamond.jp/articles/-/115418,interview (2011),取得ツール(小さいAIが抜き出し)で読んだ,6通貨を5分足で監視し1分足で入る。勝率・回数の記載なし,claim only
+https://zai.diamond.jp/articles/-/495700,column,取得ツール(小さいAIが抜き出し)で読んだ,浅い押しで勢いが止まったら入り、伸びなければ即損切り。数字なし,claim only
+https://www.tradingwithrayner.com/multiple-timeframe-analysis/,education,取得ツール(小さいAIが抜き出し)で読んだ,下の足の首の線抜けで入り、首の上に損切り。型の高さを利確に。回数の記載なし,claim only
+https://coconala.com/users/150911,seller profile,取得ツール(小さいAIが抜き出し)で読んだ,MSA=ビー(ローソクの型)で入る手法。略の意味・周期の語なし,claim only
+https://ftmo.oanda.com/?p=4287,prop firm story,取得ツール(小さいAIが抜き出し)で読んだ,数字なし,claim only
+https://www.nasdaq.com/articles/why-do-many-forex-traders-lose-money-here-number-1-mistake-2016-12-07,article,取れず(503),—,claim only
+https://cse.hkust.edu.hk/~rossiter/independent_studies_projects/fibonacci_trading/fibonacci_trading.pdf,student paper,取れず(403),—,claim only
+https://hub.hku.hk/bitstream/10722/229640/1/Content.pdf?accept=1,paper PDF,取れず(403),—,claim only
+https://econpapers.repec.org/RePEc:eee:inecon:v:102:y:2016:i:c:p:188-208,paper (Hsu-Taylor-Wang 2016),検索結果の要約だけ(ページは開いていない),日足2万超の規則に超過利益あり(30通貨45年)。日中の型の手法ではない,test with data
+https://dspace.mit.edu/handle/1721.1/114876,paper (Kaminski-Lo),検索結果の要約だけ(ページは開いていない),でたらめな値動きでは損切りは期待値を下げる。勢いがある時は上げうる,test with data
+https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr150.html,paper page (Osler),取得ツール(小さいAIが抜き出し)で読んだ(題と主題のみ),損切り注文の集まりが急な動きを生む,test with data
+https://ftmo.oanda.com/?p=3649,prop firm story,検索結果の要約だけ(ページは開いていない),同じ人の記事群: 週1〜2回、勝率51.5%/34.0%(RR 2.6/2.5)などの例。どのページの数字かは未確認,claim only
+https://www.matsui.co.jp/fx/study/article/analysis/cycle-theory/index.html,broker education,検索結果の要約だけ(ページは開いていない),周期の目安: 4時間足60〜80本、日足35〜45本。約80%という記述(根拠データなし),claim only
+https://quantifiedstrategies.substack.com/p/low-risk-pullback-strategy,site backtest (US index ETF),取得ツールで読んだ(決まりの部分は有料で見えない),米国株指数(SPY)の押し目: 403回、勝率76%、PF2.3。費用と損切りの記載なし。FXではない,claim only
+https://x.com/fkuroyukix/status/1805158348054225366,X post,検索結果の要約だけ(投稿は開いていない),上の足の向きを見て、5分足・1分足で3点以上効いた斜め線の抜けを狙う。二番底があればなお良い,claim only
