@@ -1,0 +1,9 @@
+﻿所有者に確認中(ほかの通貨を見てよいか),test,method,pair,decision_utc,rows_up_to_decision,decision_scene_present,same
+,1,big,USDJPY,2023-07-24 10:30:00,7,True,True
+,2,big,EURJPY,2023-08-24 23:00:00,7,True,True
+,3,big,GBPUSD,2023-05-25 11:30:00,8,True,True
+,4,msa,EURUSD,2023-06-15 05:35:00,18,True,True
+,5,msa,AUDUSD,2024-03-08 17:05:00,15,True,True
+,6,small,USDJPY,2023-12-19 19:35:00,14,True,True
+,7,small,EURUSD,2023-02-07 07:25:00,7,True,True
+,8,small,GBPUSD,2024-04-15 12:00:00,15,True,True
