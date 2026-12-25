@@ -50,7 +50,7 @@ from types import SimpleNamespace
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "code_round7"))
-os.environ.setdefault("TRIPLE2_CACHE", "/tmp/claude-0/s/297670254253/scratchpad/round16_cache")
+# 一時フォルダの場所は common.CACHE が決める(TRIPLE2_CACHE で変えられる)
 
 import numpy as np
 import pandas as pd

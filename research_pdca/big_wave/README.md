@@ -4,7 +4,7 @@
 
 ## 中身
 - `DESIGN.md` 作り / `ASSUMPTIONS.csv` 決めた値と根拠 / `FIDELITY.csv` 資料の70項目との照らし合わせ / `SOURCES.md` 読んだ物
-- `code/` 場面を作るコード(16回目のコードの写し。変えたのは出力先と、行の後ろの番号コメントだけ)
+- `code/` 場面を作るコード(16回目のコードの写し。変えたのは出力先、値の読み先、一時フォルダ、行の後ろの番号コメントだけ)
 - 下書きと質問: `../triple2_draft/big_wave_papers/`(PREREG_draft.md、questions.md、questions_tail.md、sensitivity.py・.csv、question_pictures.py、review.md)
 - 所有者向けの絵: `../../docs/research/big_wave/questions.html`
 
@@ -14,7 +14,8 @@
     python research_pdca/big_wave/code/repro.py
 
 元の1分足から作り直し、`triple2_draft/round16/scenes_L0.csv` と同じ(11場面・14回)かを比べる。出力は `triple2_draft/big_wave_papers/repro/`。
-値は `research_pdca/triple2/ASSUMPTIONS.csv` も読む(読むだけ)。`plain16.py` は16回目の絵の描き手の写しで、repro.py は呼ばない(先に run16.py report が要る)。
+値はこのフォルダの `ASSUMPTIONS.csv` だけから読む(2026-12-25 に直した。期間・ATR・4時間足と日足の山谷・250本・78.6% の6つ。`find_scenes.py` の単体実行は使えなくなった)。`plain16.py` は16回目の絵の描き手の写しで、repro.py は呼ばない(先に run16.py report が要る)。
+一時フォルダは `TRIPLE2_CACHE`、無ければ OS の一時フォルダ(2026-12-25 に直した。直した後も 11場面・14回は1バイトまで同じ)。
 
 ## 点検(2026-12-25、作った本人とは別の点検役)
 結果は `../triple2_draft/big_wave_papers/review.md`。値の一覧は 61 → 72 行、資料の項目の「実装」は 14 → 13、質問は 11 → 12 問。下の門の出力は点検の後の物。

@@ -5,7 +5,7 @@ triple2 共通: 仮の値の読み込み、足のまとめ、ATR、山と谷、�
 どの関数も、足 i の値は足 i までのデータだけで決まる(後は読まない)。
 成績(勝ち負け・その後の値動き)は計算しない。
 """
-import csv
+import csv, hashlib, tempfile
 import os
 import re
 from pathlib import Path
@@ -14,11 +14,11 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[3]
-STUDY = REPO / "research_pdca/triple2"    # ASSUMPTIONS.csv は読むだけ
+STUDY = REPO / "research_pdca/big_wave"    # ASSUMPTIONS.csv は読むだけ
 DATA = REPO / "data/ohlc/fxcm_m1"
 # 出力は下書きのフォルダへ(triple2/ に置くと門が「結果のファイル」と見る)
 OUT = REPO / "research_pdca/triple2_draft/round7"
-CACHE = Path(os.environ.get("TRIPLE2_CACHE", "/tmp/claude-0/s/297670254253/scratchpad/round7_cache"))
+CACHE = Path(os.environ.get("TRIPLE2_CACHE") or Path(tempfile.gettempdir()) / ("big_wave_cache_" + hashlib.sha1(str(REPO).encode() + (STUDY / "ASSUMPTIONS.csv").read_bytes()).hexdigest()[:10]))
 TFS = ("M5", "H1", "H4", "D", "W")
 
 
@@ -29,47 +29,47 @@ class Params:
         with open(STUDY / "ASSUMPTIONS.csv", encoding="utf-8-sig") as f:
             self.rows = {r["item"].split()[0]: r for r in csv.DictReader(f)}
         g = self._get
-        self.start, self.end = re.findall(r"\d{4}-\d\d-\d\d", self.rows["D05"]["value"])
-        self.pip = g("D09", r"([\d.]+)円")
-        self.atr_n = int(g("T01", r"(\d+)"))
-        self.k_h4 = int(g("S01", r"左右(\d+)本"))      # 所有者 M166
-        self.k_htf = int(g("S01b", r"左右(\d+)本"))    # 日足・週足・1時間足(未決)
-        self.lookback = int(g("B14", r"(\d+)本"))      # 大きい波の始点を探す本数(未決)
-        self.k_m5 = int(g("S02", r"左右(\d+)本"))
-        self.wave_n = int(g("W02", r"山(\d+)つ"))
-        self.wall_atr = g("H06", r"ATR(\d+(?:\.\d+)?)倍")
-        self.round_step = g("H08", r"(\d+)円ごと")
-        self.interv = g("F06", r"([\d.]+)円")
-        self.crisis_atr = g("F09", r"([\d.]+)倍")
-        self.crisis_min = int(g("F11", r"(\d+)分"))
-        self.fib_lo, self.fib_hi = (x / 100 for x in map(float, re.findall(r"([\d.]+)%", self.rows["B06"]["value"])))
-        self.fib_end = g("B09", r"([\d.]+)%") / 100
-        self.dbl_atr = g("P04", r"ATRの([\d.]+)倍")
-        self.tri_atr = g("P07", r"ATRの([\d.]+)倍")
-        self.hs_atr = g("P12", r"ATRの([\d.]+)倍")
-        self.brk_atr = g("N02", r"ATRの([\d.]+)倍")
-        self.conf_atr = g("N06", r"ATRの([\d.]+)倍")
-        self.bu_k = int(g("N09", r"左右(\d+)本"))
-        self.bu_n = int(g("N09", r"本\)が(\d+)つ"))
-        self.dep_lo, self.dep_hi = map(float, re.search(r"([\d.]+)倍から([\d.]+)倍", self.rows["E04"]["value"]).groups())
-        self.retest_max = int(g("E05", r"(\d+)回目まで"))
-        self.retest_wait = int(g("E09", r"(\d+)本"))
-        self.pin = g("C01", r"実体の([\d.]+)倍")
-        self.bigbar = g("C04", r"ATRの([\d.]+)倍")
-        self.flip_n = int(g("L03", r"山が(\d+)つ"))
-        self.flip_same = g("L04", r"ATRの([\d.]+)倍")
-        self.flip_brk = g("L06", r"ATRの([\d.]+)倍")
-        self.flip_back = int(g("L08", r"(\d+)本"))
-        self.flip_breaks = int(g("L09", r"(\d+)回"))
-        self.stop_atr = g("R01", r"ATRの([\d.]+)倍")
-        self.rr_min = g("R08", r"([\d.]+)")
-        self.n_sample = int(g("M01", r"等間隔に(\d+)枚"))
-        self.n_q2 = int(g("M02", r"小さい方から(\d+)場面"))
-        self.n_noflip = int(g("M02", r"別の組で(\d+)枚"))
-        self.n_skip = int(g("M04", r"(\d+)枚足す"))
-        self.bars_h4 = int(g("M03", r"4時間足(\d+)本"))
-        self.bars_m5 = int(g("M03", r"5分足(\d+)本"))
-        assert self.wave_n == 2 and self.flip_n == 2 and self.bu_n == 2, "コードは2つの場合だけ"
+        self.start, self.end = re.findall(r"\d{4}-\d\d-\d\d", self.rows["D02"]["value"])
+        # この版で使う値だけを big_wave/ASSUMPTIONS.csv から読む(find_scenes.py の走査は使わない)
+        self.atr_n = int(g("D08", r"(\d+)"))
+        self.k_h4 = int(g("W01", r"左右(\d+)本"))      # 所有者 M166
+        self.k_htf = int(g("W03", r"左右(\d+)本"))    # 日足(AIの仮定)
+        self.lookback = int(g("W09", r"(\d+)本"))      # 大きい波の始点を探す本数(AIの仮定)
+
+        # (下の空き行は、ASSUMPTIONS.csv の「どこ」が指す行番号を保つため)
+
+
+
+
+
+
+        self.fib_end = g("W11", r"([\d.]+)%") / 100
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         # ---- 未決の値の「別の案」(sensitivity.py が1つずつ切り替える。既定は ASSUMPTIONS.csv の仮の値)
         self.gap_pips = 0.0            # V02: 帯からどこまで外でよいか
         self.end_closed_only = False   # B04 X07: 端は確定した4時間足だけ
