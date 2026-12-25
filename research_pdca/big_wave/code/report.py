@@ -15,8 +15,11 @@ HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+import selfcheck
 import study_gate
 import values as V
+
+CHARTS = STUDY.parent / "triple2_draft/round29"          # 今の見本の絵(charts/)と、見た記録(selfcheck.csv)
 
 
 def reason(row):
@@ -28,10 +31,12 @@ def reason(row):
     return "。".join(parts)
 
 
-def header(table):  # CORE K64
+def header(table):  # CORE K64, K68
     """CORE K64: 通貨の組・足・期間・件数・数えた入りごとの理由を、普通の日本語で出す。"""
     cost = "費用は入れていない"
     out = ["■ 何を見たか",
+           # CORE K68: 王道(波の形)の調査が先。時間帯の手法はこの調査では使わないことを、何を見たかの先頭に出す
+           "調査の種類: 王道(4時間足の波 → 15分足の二番底・三尊のネック抜け)。時間帯を選んで入る手法は使っていない",
            f"通貨の組: {V.ROWS['D01']}", "足: 大きい波は4時間足、入るのは15分足", f"期間: {V.ROWS['D02']}",
            f"値段: {V.ROWS['D03']} / {cost}",
            f"件数: {table['scene'].nunique()} 場面、入る回数 {len(table)}", "", "■ 入る理由(1回ずつ)"]
@@ -51,10 +56,12 @@ def checked_lists(table, fidelity=STUDY / "FIDELITY.csv"):  # CORE K69
         "■ 確かめていない・分からない物",
         f"- 資料の項目でできていない物 {len(missing)} 個: {' '.join(missing)}(FIDELITY.csv)",
         f"- ファンダ: 未収集 {int((table['ファンダ'] == '未収集').sum())}/{n}(記録の表)",
-        f"- 指標の予定表が無い入り: {int((table['予定表'] == '表なし').sum())}/{n}(data/calendar/ff_weekly.json)",
+        f"- 指標の予定表が無い入り: {int((table['予定表'] == '表なし').sum())}/{n}(big_wave/data/calendar.csv)",
+        f"- 要人発言は予定表に無い入り: {int((table['指標_表に無い物'] != '').sum())}/{n}(記録の表)",
         f"- 要人発言: 未収集 {int((table['要人発言'] == '未収集').sum())}/{n}(記録の表)",
         f"- 抜けた先の損切りの溜まり: 測れない {int((table['損切りの溜まり'] == '測れない').sum())}/{n}(記録の表)",
         "- 元のスライド2つ(.pptx)は未読(SOURCES.md)",
+        f"- AI が見た記録の無い絵: {len(selfcheck.unchecked(CHARTS / 'charts', CHARTS / 'selfcheck.csv'))} 件(code/selfcheck.py)",
         "■ 確かめた物",
         f"- コードがある資料の項目 {len(done)} 個: {' '.join(done)}(FIDELITY.csv)",
         f"- 場面の作り直し: {table['scene'].nunique()} 場面・{n} 回(code/repro.py)"])

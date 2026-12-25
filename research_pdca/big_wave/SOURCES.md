@@ -26,3 +26,7 @@
 - 読んだ: CORE.csv の全部の行(出どころの列も)、docs/doctrine_v7.md の急な値動き・フィボ・トリプル根拠・線のふるい・確認の足などの節(全文ではない)、owner_decisions.md、round11/material_map.md、big_wave_papers の questions.md・review.md・PREREG_draft.md、scripts/study_gate.py
 - 読んでいない: ドライブのスライドの書き起こし2つ(materials/drive/ の Masterclass 2 本)と設計報告、前のアプリ(test_rr)、所有者の参考画像、元のスライド2つ(.pptx)
 
+## 27〜29回目の追加(2026-12-25、予定表と残り10項目)
+- 読んだ: CORE.csv の K01・K02・K22・K39・K59・K61・K62・K63・K67・K68 の行、scripts/study_gate.py、round26 の counts.md と classification.csv(該当行)、round11 の oldapp.md・oldapp.py、前のアプリ(test_rr)は呼んだ関数の名前だけ(中身は読んでいない)、round29 の絵22枚
+- 予定表の元(資料ではなく公開ページ。URL は data/calendar.csv の1行ごと): federalreserve.gov、boj.or.jp、ecb.europa.eu、bankofengland.co.uk、dol.gov にある BLS の公表文、bea.gov、ALFRED(公表日の候補)、OMB の2022年の予定表。www.bls.gov は取得を断られたので開いていない
+- 読んでいない: 元のスライド2つ、ドライブの資料、所有者の参考画像、前の調査の成績

@@ -18,7 +18,11 @@ import candles as C
 import indicators as I
 from common import mirror, pivot_flags
 
-CAL = F.HERE.parents[2] / "data/calendar/ff_weekly.json"
+CAL = F.HERE.parent / "data/calendar.csv"            # code/event_calendar_build.py が公開ページから作る
+CAL_FROM, CAL_TO = pd.Timestamp("2022-01-01"), pd.Timestamp("2025-07-01")
+CAL_TYPES = ("FOMC", "BOJ", "ECB", "BOE", "CPI", "PCE", "NFP", "GDP")
+CAL_GAPS = "要人発言"                                   # 予定表に無い種類。「何も無い」とは数えない
+USD_JPY = ("FOMC", "BOJ", "CPI", "PCE", "NFP", "GDP")
 OVERLAP = V.num("N11", r"ATR×([\d.]+)")
 WALL = V.num("N12", r"ATR×([\d.]+)")
 CRISIS = V.num("N13", r"ATR×([\d.]+)")
@@ -41,7 +45,7 @@ class Book:
         self.side = {s: {k: (bars[k] if s > 0 else mirror(bars[k])) for k in self.ends} for s in (1, -1)}
         self.ind = {s: I.table(self.side[s]["M15"]) for s in (1, -1)}
         self.states = D.states(self)
-        self.events = json.loads(CAL.read_text(encoding="utf-8"))["events"] if CAL.exists() else []
+        self.events = pd.read_csv(CAL, encoding="utf-8-sig", keep_default_na=False).to_dict("records") if CAL.exists() else []
 
     def closed(self, tf, T):
         return int(np.searchsorted(self.ends[tf], T, side="right"))
@@ -52,14 +56,27 @@ class Book:
 
 
 def calendar(book, T):
-    """予定表がこの時刻を含むかと、前後の大きな発表(円・ドル)。含まない時は「表なし」(安全とは数えない)。"""
-    times = [pd.Timestamp(e["starts_at_utc"]).tz_convert(None) for e in book.events]
+    """判断の時の前後24時間の発表・会合と、前後 N15 分の円・ドルの発表(K03 用)。予定は前から決まっている物なので後ろも見る。
+    表が無い・期間の外は「表なし」。要人発言は表に無いので、いつも穴として残す(安全とは数えない)。
+    時刻を確かめていない回は、日付(米東部)が前後24時間にかかれば「時刻未確認」として載せる。"""
     t = pd.Timestamp(T)
-    if not times or not (min(times) <= t <= max(times)):
-        return dict(covered=False, near=None, first=str(min(times).date()) if times else "", last=str(max(times).date()) if times else "")
-    near = [e["title"] for e, x in zip(book.events, times) if e["impact"] == "HIGH" and e["currency"] in ("USD", "JPY")
-            and abs((x - t).total_seconds()) <= EVENT_MIN * 60]
-    return dict(covered=True, near=near, first=str(min(times).date()), last=str(max(times).date()))
+    have = {e["event"] for e in book.events}
+    if not (set(CAL_TYPES) <= have and CAL_FROM <= t < CAL_TO):
+        return dict(covered=False, near=None, before=None, after=None, gaps="全部")
+    day = pd.Timedelta("24h")
+    before, after, near = [], [], []
+    for e in book.events:
+        if not e["time_utc"]:
+            start = pd.Timestamp(e["date_utc"], tz="America/New_York").tz_convert("UTC").tz_localize(None)
+            if start <= t + day and start + day >= t - day:
+                before.append(f"{e['event']} {e['date_utc']}(時刻未確認)")
+            continue
+        x = pd.Timestamp(f"{e['date_utc']} {e['time_utc']}")
+        if abs(x - t) <= day:
+            (before if x <= t else after).append(f"{e['event']} {x:%m-%d %H:%M}")
+            if e["event"] in USD_JPY and abs((x - t).total_seconds()) <= EVENT_MIN * 60:
+                near.append(e["event"])
+    return dict(covered=True, near=near, before=before, after=after, gaps=CAL_GAPS)
 
 
 def crisis(m15, i):
@@ -198,7 +215,10 @@ def load():
 
 def flat(x):
     """表に書く形(列)。絵に使う細かい中身は落とす。"""
-    out = {"ファンダ": x["fundamentals"], "予定表": "あり" if x["calendar"]["covered"] else "表なし"}
+    cal = x["calendar"]
+    out = {"ファンダ": x["fundamentals"], "予定表": "あり" if cal["covered"] else "表なし",
+           "指標_前24時間": "; ".join(cal["before"] or []), "指標_後24時間": "; ".join(cal["after"] or []),
+           "指標_表に無い物": cal["gaps"]}
     out.update({f"向き_{k}": D.JA[v] for k, v in x["dirs"].items()})
     for role, name in (("support", "入る側"), ("resistance", "反対側")):
         s = x["lines"][role]

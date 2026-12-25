@@ -26,6 +26,10 @@
 - 数字は `ASSUMPTIONS.csv` から読む(`code/values.py`)。全部「切」で 11 場面・14 回は前と 1 バイトまで同じ。
 - 門の理由は 118 → 131 行。未実装は 57 → 44。AI の仮定の行が 26 増えた。下の出力は追加の前の物。
 
+## 2026-12-25 追加: 予定表と残り10項目(29回目)
+- `code/event_calendar_build.py` → `data/calendar.csv`(入りの前後24時間を記録)、`code/selfcheck.py`(絵を見た記録)、`code/oldapp_check.py`。表と絵は `../triple2_draft/round29/`。
+- 実装になったのは K61・K68 の2つ。未実装は 44 → 42。下の出力は前の物。
+
 ## 門の出力
 `python scripts/study_gate.py research_pdca/big_wave`
 
