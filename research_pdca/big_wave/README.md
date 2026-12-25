@@ -20,6 +20,12 @@
 ## 点検(2026-12-25、作った本人とは別の点検役)
 結果は `../triple2_draft/big_wave_papers/review.md`。値の一覧は 61 → 72 行、資料の項目の「実装」は 14 → 13、質問は 11 → 12 問。下の門の出力は点検の後の物。
 
+## 2026-12-25 追加: 資料の未実装 57 項目(26回目)
+- 記録: `code/record.py`(向き・線・形・8項目など)、切り替え: `code/switches.py`(全部「切」)、絵: `code/charts.py`、報告: `code/report.py`、切って作り直し: `code/truncate.py`。
+- 表と絵は `../triple2_draft/round26/`。
+- 数字は `ASSUMPTIONS.csv` から読む(`code/values.py`)。全部「切」で 11 場面・14 回は前と 1 バイトまで同じ。
+- 門の理由は 118 → 131 行。未実装は 57 → 44。AI の仮定の行が 26 増えた。下の出力は追加の前の物。
+
 ## 門の出力
 `python scripts/study_gate.py research_pdca/big_wave`
 

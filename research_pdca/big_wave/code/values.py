@@ -1,0 +1,28 @@
+"""決まりの数字は、全部この調査の ASSUMPTIONS.csv の value の文から読む。コードに直接書かない。"""
+import csv
+import re
+from pathlib import Path
+
+PATH = Path(__file__).resolve().parents[1] / "ASSUMPTIONS.csv"
+with open(PATH, encoding="utf-8-sig") as f:
+    ROWS = {r["item"].split()[0]: r["value"] for r in csv.DictReader(f)}
+
+
+def nums(item, pattern):
+    """value の文から pattern の組を全部取り出す。読めなければ止まる。"""
+    found = re.search(pattern, ROWS[item])
+    if not found:
+        raise ValueError(f"{item}: 値が読めない: {ROWS[item]}")
+    return tuple(float(x.replace(",", "")) for x in found.groups())
+
+
+def num(item, pattern=r"([\d.]+)"):
+    return nums(item, pattern)[0]
+
+
+def whole(item, pattern=r"(\d+)"):
+    return int(num(item, pattern))
+
+
+def pct(item, pattern):
+    return tuple(round(x / 100, 6) for x in nums(item, pattern))

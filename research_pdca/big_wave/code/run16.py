@@ -15,11 +15,11 @@ YEARS = ("2022", "2023", "2024", "2025")
 LADDERS = ("L0", "L1", "L3")
 NAME = {"L0": "4時間足の波→15分足で入る(中くらい=1時間足)", "L1": "1時間足の波→5分足(中くらい=15分足)", "L3": "15分足の波→1分足(中くらい=5分足)"}
 NS = (20, 27, 36, 48)
-BASE_N = 27
+BASE_N = F.V.whole("E03", r"(\d+) 本以上")
 
 
 def switch(n, w2):
-    F.SW.update(F1="close", F2="near", F4=True, G1=12, H1=False, H2A=False, H2B=True, H4=False, RE=False,
+    F.SW.update(F1="close", F2="near", F4=True, G1=F.V.whole("P04", r"(\d+)本"), H1=False, H2A=False, H2B=True, H4=False, RE=False,
                 R1=True, R2=True, R3=True, W1=n, W2=bool(w2))
 
 
@@ -38,7 +38,7 @@ def events(name, n, w2):
 
 def chosen(ev):
     """round15 A の「3つ全部」と同じ順(急な1本の波を外す → 損切りは右肩の外 → 帯 → 押しごとに型ごと最初の1回 → 利確が損切りの2倍以上)。"""
-    ev = ev[~(ev.same_bar | (ev.one_bar > 0.5))].copy()
+    ev = ev[~(ev.same_bar | (ev.one_bar > F.V.num("W12", r"波の ([\d.]+)")))].copy()
     ev["stop13"] = ev.stop
     ev["stop"] = ev.stop3
     ev["rr1"] = ((ev.g1 - ev.entry) / (ev.entry - ev.stop)).round(3)
@@ -46,11 +46,11 @@ def chosen(ev):
     ev["stop_pips"] = ((ev.entry - ev.stop).abs() * 100).round(1)
     assert (((ev.entry - ev.stop) > 0) == (ev.side == "long")).all()
     full = F.pick(ev, "Z3")
-    d = full[full.rr1 >= 2].sort_values(["i", "side", "kind"]).reset_index(drop=True)   # K56 利確が損切りの2倍以上
+    d = full[full.rr1 >= F.V.num("X02", r"([\d.]+) 倍")].sort_values(["i", "side", "kind"]).reset_index(drop=True)   # K56 利確が損切りの2倍以上
     d.insert(0, "scene", d.groupby(["side", "end_i"], sort=False).ngroup() + 1)
     d["target_pips"] = ((d.g1 - d.entry).abs() * 100).round(1)
     d["bars_from_extreme"] = d.i - d.low_i
-    d["edge_only"] = d.retrace <= 0.382 + 0.1 * (0.786 - 0.382)
+    d["edge_only"] = d.retrace <= F.ZONES["Z3"][0] + F.V.num("C06", r"帯の幅の([\d.]+)") * (F.ZONES["Z3"][1] - F.ZONES["Z3"][0])
     return d
 
 

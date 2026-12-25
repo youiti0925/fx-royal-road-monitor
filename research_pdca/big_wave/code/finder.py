@@ -55,34 +55,34 @@ sys.path.insert(0, str(HERE.parent / "code_round7"))
 import numpy as np
 import pandas as pd
 
-from common import CACHE, DATA, Params, _last_stepped, atr, load_bars, mirror, pivot_flags, push_pivot
+from common import CACHE, DATA, Params, _last_stepped, atr, load_bars, mirror, pivot_flags, push_pivot; import values as V  # 数字は ASSUMPTIONS.csv から
 from find_scenes import build_index
 
 OUT = HERE.parents[1] / "triple2_draft/big_wave_papers/repro"   # big_wave: 出力先だけ変えた
 # 段: (波を見る足, 入る足, 上の足, 絵の中くらいの足)
 LADDERS = {"L0": ("H4", "M15", "D", "H1"), "L1": ("H1", "M5", "H4", "M15"), "L2": ("H1", "M1", "H4", "M15"),
            "L3": ("M15", "M1", "H1", "M5"), "L4": ("M30", "M5", "H4", "M15")}
-ZONES = {"Z1": (0.50, 0.618), "Z2": (0.382, 0.618), "Z3": (0.382, 0.786)}
+ZONES = {"Z1": (0.50, 0.618), "Z2": (0.382, 0.618), "Z3": V.pct("Z01", r"([\d.]+)% から ([\d.]+)%")}
 FLIP = {"up": "down", "down": "up", "range": "range", "unknown": "unknown"}
-BRK = 0.3        # 首を抜けた幅(資料 K28)
-NEAR = 0.3       # 首へ戻ったとする近さ(今回の指示)
-SAME = 0.5       # 二番底が「同じ高さ」(名前を付けるだけ。資料 K34)
-STOP = 0.5       # 損切り(所有者 M164)
-WAIT, TOUCH = 24, 2
+BRK = V.num("E01", r"ATR×([\d.]+)")        # 首を抜けた幅(資料 K28)
+NEAR = V.num("E10", r"ATR×([\d.]+)")       # 首へ戻ったとする近さ(今回の指示)
+SAME = V.num("P06", r"ATR×([\d.]+)")       # 二番底が「同じ高さ」(名前を付けるだけ。資料 K34)
+STOP = V.num("S01", r"ATR×([\d.]+)")       # 損切り(所有者 M164)
+WAIT, TOUCH = V.whole("E07", r"(\d+) 本まで"), V.whole("E11", r"(\d+)回まで")
 NEED_NECK = True    # 戻ってからの足は首の外で閉じることも要る(9回目)
 NECK = "new"        # "new" = 9回目の首 / "old" = 8回目の首(比べる用)
 SW = {"F1": False, "F2": False, "F4": False, "G1": False, "H1": False, "H2A": False, "H2B": False, "H4": False, "RE": False,
       "R1": False, "R2": False, "R3": False, "W1": 0, "W2": False}     # F1 は False / "close" / "neck"。G1 は False / 最短の本数(8, 12, 24)
-G1_K, G1_GAP, G1_MAX = 3, 6, 136   # 左右3本の谷、2つの谷は6本以上離れる、長くて136本(先生の図 12〜136本)
-AWAY = 0.3          # F1: 離れたとする幅(資料 K43 の戻りの深さの下の値を使うのは指示)
+G1_K, G1_GAP, G1_MAX = V.whole("P02", r"左右(\d+)本"), V.whole("P03"), V.whole("P05")   # 左右3本の谷、2つの谷は6本以上離れる、長くて136本(先生の図 12〜136本)
+AWAY = V.num("E09", r"ATR×([\d.]+)")          # F1: 離れたとする幅(資料 K43 の戻りの深さの下の値を使うのは指示)
 SPIKE_BAR = 3.0     # F3: 急な1本(資料 K06 の ATR×3)
-EXTEND = (500, 1000, 2000)
-MID_K = 3                  # H1: 中くらいの足の山谷は左右3本
+EXTEND = tuple(int(x) for x in V.nums("W10", r"(\d+)・(\d+)・(\d+)本"))
+MID_K = V.whole("P09", r"左右(\d+)本")                  # H1: 中くらいの足の山谷は左右3本
 H2_K, H2_BOUNCE = 5, 1.0   # H2A
-R1_FRAC = 1 / 3
-R2_RANGE, R2_BEYOND = 2.0, 1.0
-R3_WAIT = np.timedelta64(6, "h")
-WEEK_GAP = np.timedelta64(24, "h")   # H4: 足の間が24時間を超えたら週末(AIの仮定)
+R1_FRAC = 1 / V.num("P10", r"1/(\d+)")
+R2_RANGE, R2_BEYOND = V.num("E04", r"ATR×([\d.]+)"), V.num("E05", r"ATR×([\d.]+)")
+R3_WAIT = np.timedelta64(V.whole("E06", r"(\d+)時間以内"), "h")
+WEEK_GAP = np.timedelta64(V.whole("E06", r"(\d+)時間超"), "h")   # H4: 足の間が24時間を超えたら週末(AIの仮定)
 OPEN_BARS = 12             # H4
 
 
@@ -92,7 +92,7 @@ def start_index(low, e, lookback, extend):
     first = max(0, e - n + 1)
     i0 = first + int(np.argmin(low[first:e + 1]))
     if extend:
-        margin = 10 if extend == "near" else 1      # "near" は参考(点検で数えた「端から240本以上」と同じ幅)。全部入りには使わない
+        margin = V.whole("W10", r"(\d+)本以内") if extend == "near" else 1      # "near" は参考(点検で数えた「端から240本以上」と同じ幅)。全部入りには使わない
         for w in EXTEND:
             if i0 - first >= margin or first == 0:
                 break
@@ -310,7 +310,7 @@ def walk(P, ctx, tf, k, sign, necked, rejected):
     hi3, lo3 = pivot_flags(h, l, G1_K)
     sh3, sl3 = np.nonzero(hi3)[0], np.nonzero(lo3)[0]
     times = T.t.values
-    gap = np.r_[False, np.diff(times) > np.timedelta64(3, "h")]
+    gap = np.r_[False, np.diff(times) > np.timedelta64(V.whole("C03"), "h")]
     adj = gap | np.r_[gap[1:], False]                        # 週末・休みのすきまの隣の足
     cm = c - BRK * a
 
@@ -367,7 +367,7 @@ def walk(P, ctx, tf, k, sign, necked, rejected):
             for x, y in zip(tests[:-1], tests[1:]):
                 if h[x:y + 1].max() - min(l[x], l[y]) < H2_BOUNCE * a[t]:
                     return None
-        if SW["H2B"] and l[p1] - l[L] > (leg_high(e5, t) - l[L]) / 3:
+        if SW["H2B"] and l[p1] - l[L] > (leg_high(e5, t) - l[L]) / V.num("P08", r"(\d+) 分の 1"):
             return None
         if SW["R1"] and h[nb] - l[p2] < R1_FRAC * (h[nb] - l[A]):    # 右肩がネックのすぐそばのこぶ
             rejected.append((side, e5, t, "r1"))
@@ -444,7 +444,7 @@ def walk(P, ctx, tf, k, sign, necked, rejected):
         daily_bad = dstate[jd] == "down"   # K11 日足がはっきり逆の時だけ見送る(レンジ・不明は進む)
         ret = (end - l[L]) / (end - start)
         waves[(side, i0)] = waves.get((side, i0), False) or not daily_bad    # 波 = 始点ごとに1つ
-        if .382 <= ret <= .786:                                             # 押し = 波の端ごとに1つ
+        if ZONES["Z3"][0] <= ret <= ZONES["Z3"][1]:                          # 押し = 波の端ごとに1つ
             zs = pulls.setdefault((side, e5), set())                        # 空のまま = 日足が逆の時だけ
             if not daily_bad:
                 zs.update(z for z, (x, y) in ZONES.items() if x <= ret <= y)

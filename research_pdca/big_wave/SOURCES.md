@@ -21,3 +21,8 @@
 - research_pdca/cycle_research、entry_research の SYNTHESIS 以外
 - code_round16 の確かめ用コード(check16.py、check_cut16_checker.py、check_pictures16_checker.py)
 - round16 の絵の残り(この書類作りでは開いていない)
+
+## 26回目(2026-12-25、項目の記録と切り替えを足した時)に読んだ物
+- 読んだ: CORE.csv の全部の行(出どころの列も)、docs/doctrine_v7.md の急な値動き・フィボ・トリプル根拠・線のふるい・確認の足などの節(全文ではない)、owner_decisions.md、round11/material_map.md、big_wave_papers の questions.md・review.md・PREREG_draft.md、scripts/study_gate.py
+- 読んでいない: ドライブのスライドの書き起こし2つ(materials/drive/ の Masterclass 2 本)と設計報告、前のアプリ(test_rr)、所有者の参考画像、元のスライド2つ(.pptx)
+
