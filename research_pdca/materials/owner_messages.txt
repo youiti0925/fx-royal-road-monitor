@@ -817,3 +817,6 @@ PDCAちゃんとまわして
 
 ===== M188 | typed | 2026-12-25T15:23:33.000Z | kind=typed | images: 0 =====
 Msaは？
+
+===== M189 | typed | 2026-12-25T15:26:17.000Z | kind=typed | images: 0 =====
+ちゃんとYouTubeとかしらべたの？
