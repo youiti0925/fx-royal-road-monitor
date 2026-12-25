@@ -1,0 +1,9 @@
+ladder,row,decision_utc,side,kind,m1_rows_kept,last_m1_utc,rows_until_then,rebuilt,same_rows,same_x2c_x3_values,old_visits,x3_ok
+L0,13,2025-05-02 08:30:00,short,A,1193898,2025-05-02 08:29:00,14,14,True,True,0,False
+L0,9,2024-05-03 11:15:00,long,A,859313,2024-05-03 11:14:00,10,10,True,True,1,False
+L1,18,2025-04-07 19:25:00,short,A,1167761,2025-04-07 19:24:00,19,19,True,True,1,True
+L1,7,2023-05-15 13:50:00,short,B,506655,2023-05-15 13:49:00,8,8,True,True,1,True
+L1,9,2023-09-13 08:00:00,short,B,623675,2023-09-13 07:59:00,10,10,True,True,1,True
+L3,12,2022-08-15 14:14:00,long,A,228784,2022-08-15 14:13:00,13,13,True,True,1,True
+L3,68,2024-05-16 01:50:00,long,A,871602,2024-05-16 01:49:00,69,69,True,True,1,True
+L3,95,2025-06-06 14:39:00,short,B,1229941,2025-06-06 14:38:00,96,96,True,True,1,True
