@@ -58,3 +58,4 @@
 - 頼まれたことの一覧と状態: `docs/research/owner_requests_status.md`、決定の記録: `research_pdca/materials/owner_decisions.md`。
 - 入る回数の目標(M200、2026-12-26):「小さいのは一日数回あってもいいけど、大きいのは週3回ないとね」。回数を報告する時は、必ずこの目標と並べて書く。
 - その後(M202):大きい波は、約 10 日持つ物なら「週一回でもいいね」。今の大きい波の目標は週 1 回。小さい波は 1 日数回。
+- 元のスライド(2026-12-26 追記): `FX_Technical_Analysis_Masterclass.pptx` は所有者が会話に貼ってくれて、20 枚を絵として全部読んだ。書き写しは `research_pdca/materials/drive/masterclass_technical/READING.md`(リポジトリには入れていない)。`FX_Trading_Masterclass_Roadmap.pptx` はまだ未読。

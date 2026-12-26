@@ -873,3 +873,6 @@ YouTube含め言ったよね
 
 ===== M205 | typed | 2026-12-26T15:32:57.802Z | kind=typed | images: 0 =====
 Pdca諦めるなよ
+
+===== M206 | file attached, no words | 2026-12-26T15:43:45.856Z | kind=upload | images: 20 slides =====
+(FX_Technical_Analysis_Masterclass.pptx を貼った。本文の言葉なし)
