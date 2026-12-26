@@ -70,6 +70,26 @@ def line_rows(after_break, **over):
     return x, x.run()
 
 
+class HeadIsLowest(unittest.TestCase):
+    """本物の足で: 2つの首の間に頭より先の所がある三尊が、直した後は0件(直す前は0件ではない)。"""
+
+    def test_real_bars(self):
+        mk = D.Market()
+        L = mk.bars("M15")
+
+        def wrong(headmin):
+            d = S.find(mk, "H4", "M15", dict(headmin=headmin), methods=("reversal",))
+            d = d[d.pattern == "IHS"]
+            self.assertGreater(len(d), 100)
+            n = 0
+            for r in d.itertuples():
+                low = L.l if r.side == "long" else -L.h
+                n += low[int(r.p_N):int(r.p_N2) + 1].min() < low[int(r.p_Hd)]
+            return n
+        self.assertGreater(wrong(0), 0)
+        self.assertEqual(wrong(1), 0)
+
+
 PIN = (100.8, 100.92, 100.0, 100.9)  # 長い下ひげの陽線
 
 
@@ -98,6 +118,12 @@ class LineReturn(unittest.TestCase):
     def test_second_touch_is_separate(self):
         x, rows = line_rows(path([101.2, 104.0, 100.8]) + [PIN] + path([100.9, 103.0, 100.8]) + [PIN])
         self.assertEqual([r["etype"] for r in rows], ["touch1", "touch2"])
+
+    def test_two_touches_enough_k36(self):
+        base = path([95, 100, 97, 100, 97, 99.5]) + [(99.5, 100.9, 99.4, 100.8), (100.8, 101.3, 100.7, 101.2)]
+        x = S.Lines(FakeMarket(bars(base + path([101.2, 104.0, 100.8]) + [PIN])), "H4", "M15", 1, PARAMS, NoNews(), "ltf")
+        r = x.run()
+        self.assertEqual([(q["touches"], q["strong_line"]) for q in r], [(2, 0)])
 
     def test_three_touches_needed(self):
         x, rows = line_rows(path([101.2, 104.0, 100.8]) + [PIN], ltouch=4)
@@ -141,8 +167,8 @@ class Repairs(unittest.TestCase):
         x.L, x.H = L, L
         got = {}
         x.row = lambda method, etype, pattern, e, stop_ref, *a: got.update(stop=stop_ref - x.p["buf"] * L.a[e])
-        x.ispl = np.zeros(6, bool)
-        x.shape_row("cont", "break", 5, dict(pattern="TRI", pts=dict(R=1), stop_ref=0.8, height=None, bottom=0.8,
+        x.shape_records = lambda *a: {}
+        x.shape_row("cont", "break", 5, dict(pattern="TRI", prior="below", pts=dict(R=1), stop_ref=0.8, height=None, bottom=0.8,
                                              line=lambda i: 1.0), 0, 1, 4)
         self.assertAlmostEqual(got["stop"], 0.7)
 
@@ -151,6 +177,48 @@ class Repairs(unittest.TestCase):
         x.L = bars([(1, 2, 1, 1.5), (1.5, 2, 1.4, 1.8), (1.8, 1.9, 1.0, 1.2)])
         self.assertTrue(x.cont(0))
         self.assertFalse(x.cont(1))
+
+
+class ShapeRepairs(unittest.TestCase):
+    def shapes(self, lows, **over):
+        x = S.Shapes.__new__(S.Shapes)
+        x.p = dict(S.P, **over)
+        x.L = bars([(l + 0.5, l + 1, l, l + 0.5) for l in lows])
+        return x
+
+    def test_last_bottom_confirmed_2_2(self):
+        x = self.shapes([5, 4, 3, 4, 5, 6])
+        self.assertTrue(x.confirmed(2, 3))       # 入る足 4 = 谷の2本後
+        self.assertFalse(x.confirmed(2, 2))      # 入る足 3 では右が1本だけ
+        self.assertFalse(self.shapes([5, 2, 3, 4, 5, 6]).confirmed(2, 3))   # 左に低い足がある
+
+    def test_prior_move(self):
+        x = self.shapes([1, 2, 3, 4, 10, 9, 10])
+        self.assertEqual(x.prior(5, 11, 9), "below")   # 型の下 9 から高さ2 より下(7未満)から来た
+        y = self.shapes([20, 18, 15, 12, 10, 9, 10])
+        self.assertEqual(y.prior(5, 11, 9), "above")
+
+    def test_opposite_move_goes_to_own_class_and_low_uses_entry_bar(self):
+        x = self.shapes([5, 4, 3, 2, 3, 4])
+        x.s, x.H = 1, x.L
+        got = {}
+        x.row = lambda method, etype, pattern, e, stop_ref, top, low, *a: got.update(method=method, low=low) or {}
+        x.shape_records = lambda *a: {}
+        hit = dict(pattern="FLAG", prior="above", pts=dict(R=1), stop_ref=0.0, height=None, bottom=2.0, line=lambda i: 1.0)
+        x.shape_row("cont", "break", 3, hit, 0, 1, 2)
+        self.assertEqual(got, dict(method="cont_pull", low=3))
+        x.shape_row("cont", "break", 3, dict(hit, prior="below"), 0, 1, 2)
+        self.assertEqual(got["method"], "cont")
+
+    def test_continuation_has_no_reward_rule(self):
+        d = pd.DataFrame([dict(side="long", time="2023-01-02 10:00:00", entry=1.0, stop=0.9, opp="a", pull_over=0, rr_top=0.5,
+                               news=0, fall=0, band=0, method="cont", ladder="H4>M15")])
+
+        class C:
+            def get(self, *a):
+                return d
+        self.assertEqual(len(T.pick(C(), "USDJPY", ("H4>M15",), "cont")), 1)
+        self.assertNotIn("cont", T.MAIN)
 
 
 class Rules(unittest.TestCase):

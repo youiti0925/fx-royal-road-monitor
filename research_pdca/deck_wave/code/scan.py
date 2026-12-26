@@ -18,8 +18,17 @@ P = dict(
     margin=0.3,    # 抜けとみなす終値の幅 ATR倍(CORE K28)
     nextbar=1,     # 抜けの次の足が続く(CORE K28)
     gap=1,         # 左の底は、押しが始まる高値の上の足より何本後か(AI)
-    atlow=0,       # 型に押しの一番安い所が入ることを求める(資料に無い。初めは切)
-    rswing=0,      # 右肩(後の底)も左右 kp 本の谷であることを求める(資料に無い。初めは切)
+    atlow=0,       # 型に押しの一番安い所が入ることを求める(文には無い。絵(スライド5・7・17)はそう描いてある。切り替え)
+    rpiv=2,        # 右肩(後の底)は左右 rpiv 本の確定した谷(doctrine 288行と micro(2-2))。0 は求めない(直す前)
+    cont_split=1,  # 型の前の動きが入る向きでない旗・三角は別の組(スライド7)。0 は分けない(直す前)
+    prior_k=1.0,   # 型の前の動き: 型の高さの何倍ぶん外から来たかで向きを決める(AI)
+    lowfix=1,      # 押しの底は判断の足まで見る。0 は抜けの足まで(直す前)
+    first=1,       # 最初の抜けだけ数える(AI)
+    neckmax=1,     # 首は型の中で一番高い所(AI)
+    headmin=1,     # 逆三尊の頭は、2つの首の間で一番安い所(スライド7・8の絵: 頭が一番先)。0 は求めない(直す前)
+    leftlow=1,     # 左の底は首までで一番安い所(AI)
+    rwait=1.0,     # 戻りを待つ長さ 型の幅の何倍(AI)
+    finder="both", # 反転の型: 逆三尊を先に見て、同じ足は1件(AI)。"db" は二番底だけ(隠れる数を数える用)
     ext=1.0,       # 首の線を型の幅の何倍まで伸ばすか(AI)
     heads=6,       # 逆三尊の頭の候補にする直近の谷の数(AI。atlow=0 の時だけ)
     buf=0.5,       # 損切りを型の外に出す幅 ATR倍(所有者 M164)
@@ -32,7 +41,7 @@ P = dict(
     wave_limit=0.786,  # M176 の例外をやめる戻り(doctrine。読みは AI)
     # (3) 水平の線
     lk=5,          # 線の山 左右の本数(AI。M166 の5本を使った)
-    ltouch=3,      # 線に触れた回数(CORE K23)
+    ltouch=2,      # 線に触れた回数(CORE K36。3回以上は「強い」と記録。K23)
     ltol=0.5,      # 同じ高さとみなす幅 線の足の ATR倍(AI)
     lboth=0,       # 触れた回数に、線で下げ止まった谷も数える(AI。初めは山だけ)
     look=100,      # 線の山を探す本数(AI)
@@ -96,7 +105,7 @@ class Ctx:
         when = pd.Timestamp(end)
         pip = D.pip_size(mk.pair)
         spread = mk.spread_at(end) / pip
-        r = dict(pair=mk.pair, ladder=self.name, side="long" if s > 0 else "short", method=method, etype=etype,
+        r = dict(pair=mk.pair, top_time=str(pd.Timestamp(self.Lb.t[top_i])), ladder=self.name, side="long" if s > 0 else "short", method=method, etype=etype,
                  pattern=pattern, time=str(when), i=int(e), break_i=int(break_i), top_i=int(top_i), low_i=int(low_i),
                  entry=val(entry), stop=val(stop), line=val(level), target=val(peak), target_near=val(near),
                  target_height=val(th), rr_top=rr(peak), rr_near=rr(near), rr_height=rr(th),
@@ -113,9 +122,11 @@ class Ctx:
                  fall=fall(F.FALL_BARS, F.FALL_HBARS), fall_entry_only=fall(F.FALL_BARS, 0),
                  fall_n1=fall(1, F.FALL_HBARS), fall_n16=fall(16, F.FALL_HBARS),
                  fall_both_ways=fall(F.FALL_BARS, F.FALL_HBARS, True),
-                 band=int(F.in_band(mk.pair, s, s * entry)))
+                 band=int(F.in_band(mk.pair, s, s * entry)),
+                 statement_not_collected=int(mk.pair.endswith("JPY")))  # CORE K05: 要人発言は集めていない
         r.update(self.records(e, top_i, low_i, peak, level, break_i, height, etype))
         r.update(more)
+        r["daily_against"] = int(r["dir_D"] == ("下" if s > 0 else "上"))  # M170: 記録だけ
         return r
 
     def records(self, e, top_i, low_i, peak, level, break_i, height, etype):
@@ -222,10 +233,30 @@ class Shapes(Ctx):
         L, m = self.L, self.p["margin"]
         return L.c[t] > line(t) + m * L.a[t] and L.c[t - 1] <= line(t - 1) + m * L.a[t - 1]
 
+    def confirmed(self, R, t):
+        """後の底 R が、入る足(抜けの足+1)までに確定した左右 rpiv 本の谷か。doctrine 284〜288行。"""
+        L, k = self.L, self.p["rpiv"]
+        e = t + (1 if self.p["nextbar"] else 0)
+        if not k:
+            return True
+        if R - k < 0 or R + k > e:
+            return False
+        return bool((L.l[R] < L.l[R - k:R]).all() and (L.l[R] <= L.l[R + 1:R + k + 1]).all())
+
+    def prior(self, x1, hi, lo):
+        """型の最初の点より前: 型の高さ×prior_k だけ下から来たら below、上から来たら above(買いの向き)。"""
+        L, k = self.L, self.p["prior_k"]
+        a0 = max(0, x1 - 4000)
+        d = k * (hi - lo)
+        up = np.nonzero(L.h[a0:x1] > hi + d)[0]
+        dn = np.nonzero(L.l[a0:x1] < lo - d)[0]
+        u, v = (up[-1] if len(up) else -1), (dn[-1] if len(dn) else -1)
+        return "below" if v > u else "above" if u > v else "none"
+
     def broke_before(self, first, t, line):
         L, m = self.L, self.p["margin"]
         u = np.arange(first + 1, t)
-        if not len(u):
+        if not len(u) or not self.p["first"]:
             return False
         over = L.c[u] > line(u) + m * L.a[u]
         if self.p["nextbar"]:
@@ -245,15 +276,15 @@ class Shapes(Ctx):
                 continue
             level = L.h[N]
             R = N + 1 + int(np.argmin(L.l[N + 1:t]))
-            if L.l[t] < L.l[R] or (p["rswing"] and not (self.ispl[R] and R + kp <= t)):
+            if L.l[t] < L.l[R] or not self.confirmed(R, t):
                 continue
             line = lambda i, v=level: v + 0 * i
             pl = self.pl[np.searchsorted(self.pl, top, side="right"):np.searchsorted(self.pl, N)]
             for A in pl[::-1]:
                 A = int(A)
-                if L.h[A + 1:t].max() > level:  # 首は型の中で一番高い所(抜けの足の前まで)
+                if p["neckmax"] and L.h[A + 1:t].max() > level:  # 首は型の中で一番高い所(抜けの足の前まで)
                     break
-                if L.l[A] > L.l[A:N + 1].min() or abs(L.l[A] - L.l[R]) > p["tol"] * L.a[R]:
+                if (p["leftlow"] and L.l[A] > L.l[A:N + 1].min()) or abs(L.l[A] - L.l[R]) > p["tol"] * L.a[R]:
                     continue
                 bottom = min(L.l[A], L.l[R])
                 if p["atlow"] and bottom > L.l[low]:
@@ -279,20 +310,22 @@ class Shapes(Ctx):
             if N2 + 1 >= t:
                 continue
             R = N2 + 1 + int(np.argmin(L.l[N2 + 1:t]))  # 右肩 = 首2の後の一番安い所
-            if L.l[t] < L.l[R] or (p["rswing"] and not (self.ispl[R] and R + kp <= t)):
+            if L.l[t] < L.l[R] or not self.confirmed(R, t):
                 continue
             for Hd in heads:
                 Hd = int(Hd)
-                if not (Hd < N2 and self.ispl[Hd]) or L.h[Hd:t].max() > L.h[N2]:
+                if not (Hd < N2 and self.ispl[Hd]) or (p["neckmax"] and L.h[Hd:t].max() > L.h[N2]):
                     continue
-                if not L.l[Hd] < L.l[R] - p["head"] * L.a[R] or L.l[Hd] > L.l[Hd:N2 + 1].min():
+                if not L.l[Hd] < L.l[R] - p["head"] * L.a[R] or (p["leftlow"] and L.l[Hd] > L.l[Hd:N2 + 1].min()):
                     continue
                 for A in lows[:np.searchsorted(lows, Hd)][::-1][:10]:
                     A = int(A)
                     N1 = A + int(np.argmax(L.h[A:Hd + 1]))
                     if not (A < N1 < Hd) or not self.isph[N1]:
                         continue
-                    if L.l[A] > L.l[A:N1 + 1].min() or not L.l[Hd] < L.l[A] - p["head"] * L.a[A]:
+                    if p["headmin"] and L.l[Hd] > L.l[N1:N2 + 1].min():
+                        continue
+                    if (p["leftlow"] and L.l[A] > L.l[A:N1 + 1].min()) or not L.l[Hd] < L.l[A] - p["head"] * L.a[A]:
                         continue
                     if min(L.h[N1], L.h[N2]) <= max(L.l[A], L.l[R]):
                         continue
@@ -348,7 +381,8 @@ class Shapes(Ctx):
            (L.c[y1:t + 1] < under(np.arange(y1, t + 1)) - p["margin"] * L.a[y1:t + 1]).any():
             return None
         floor = min(under(t), L.l[y2:t + 1].min())
-        return dict(pattern=kind, line=line, pts=dict(A=x1, N=x2, B1=y1, R=y2), bottom=L.l[y1:t + 1].min(),
+        prior = self.prior(x1, max(L.h[x1], L.h[x2]), min(L.l[y1], L.l[y2]))
+        return dict(pattern=kind, prior=prior, line=line, pts=dict(A=x1, N=x2, B1=y1, R=y2), bottom=L.l[y1:t + 1].min(),
                     stop_ref=floor, height=None, width=y2 - x1)
 
     def shape_row(self, method, etype, e, hit, top, low, t_break):
@@ -357,16 +391,37 @@ class Shapes(Ctx):
         stop0 = hit["stop_ref"] - self.p["buf"] * L.a[e]
         if (L.l[pts["R"] + 1:e + 1] <= stop0).any():
             return None
+        if self.p["lowfix"] and e > top:  # 判断の足で押しの底が動いたら、その底を使う
+            low = top + 1 + int(np.argmin(L.l[top + 1:e + 1]))
+        if method == "reversal" and self.p["atlow"] and hit["bottom"] > L.l[low]:
+            return None
+        if method == "cont" and self.p["cont_split"] and hit["prior"] != "below":
+            method = "cont_pull"  # 押しの終わりの旗・三角(所有者 M162 Q4)。継続には足さない
         more = dict(height=hit["height"] if hit["height"] is not None else np.nan)
         if hit["pattern"] == "IHS":
             more["shoulder_ratio"] = round((pts["Hd"] - pts["A"]) / (pts["R"] - pts["Hd"]), 3)
         r = self.row(method, etype, hit["pattern"], e, hit["stop_ref"], top, low, hit["line"](t_break), t_break, more)
         if r:
-            r["r_not_swing"] = int(not self.ispl[pts["R"]] or pts["R"] + self.p["kp"] > t_break) if method == "reversal" else 0
             r["bottom_above_low"] = int(hit["bottom"] > L.l[low])
+            r.update(self.shape_records(hit, top, low, t_break))
             for k, v in pts.items():
                 r["p_" + k] = int(v)
         return r
+
+    def shape_records(self, hit, top, low, t):
+        """形の記録(M170: 記録だけで、落とさない)。"""
+        L, pts = self.L, hit["pts"]
+        pull = L.h[top] - L.l[low]
+        out = dict(prior=hit.get("prior", ""))
+        height = hit["height"]
+        if height is None:
+            height = L.h[pts["A"]:pts["R"] + 1].max() - hit["bottom"]
+        out["shape_over_pull"] = round(float(height / pull), 3) if pull > 0 else np.nan
+        if hit["pattern"] == "IHS" and height > 0:
+            out["break_over_neck2"] = int(L.c[t] > L.h[pts["N2"]])
+            out["neck_slope_over_head"] = round(float((L.h[pts["N2"]] - L.h[pts["N"]]) / height), 3)
+            out["rs_over_head"] = round(float((hit["line"](pts["R"]) - L.l[pts["R"]]) / height), 3)
+        return out
 
     def run(self, method):
         """抜けで入る行と、後で首の近くに戻って入る行(スライド8の①②)。"""
@@ -375,6 +430,8 @@ class Shapes(Ctx):
         step = 1 if p["nextbar"] else 0
         rows, breaks = [], []
         finders = (self.inverse_hs, self.double_bottoms) if method == "reversal" else (self.continuation,)
+        if method == "reversal" and p["finder"] == "db":
+            finders = (self.double_bottoms,)
         for t in range(max(first, 1), len(L.c) - step):
             top, low = int(self.top[t]), int(self.low[t])
             e = t + step
@@ -400,7 +457,7 @@ class Shapes(Ctx):
             line = hit["line"]
             stop0 = hit["stop_ref"] - p["buf"] * L.a[e]
             left = False
-            limit = t + int(max(p["ext"] * hit["width"], 1))
+            limit = t + int(max(p["rwait"] * hit["width"], 1))
             for u in range(t + 1, min(limit + 1, len(L.c))):
                 lv, a = line(u), L.a[u]
                 if L.l[u] <= stop0 or L.c[u] < lv - p["margin"] * a or L.h[u] > L.h[top] or not self.ok[self.j[u]]:
@@ -520,6 +577,7 @@ class Lines(Ctx):
                         more = dict(touches=u0["touches"], prior_breaks=u0["prior_breaks"], round_atr=u0["round_atr"],
                                     line_break=str(pd.Timestamp(H.end[i])), line_first=str(pd.Timestamp(H.t[u0["first"]])),
                                     height=np.nan)
+                        more["strong_line"] = int(u0["touches"] >= 3)  # CORE K23
                         r = self.row(f"line_{self.frame}", f"touch{touch_no}", "LINE", u, min(L.l[low], lv), ep_top_i, low,
                                      lv, start, more)
                         if r:
@@ -531,7 +589,7 @@ class Lines(Ctx):
         return rows
 
 
-METHODS = ("reversal", "cont", "line_htf", "line_ltf")
+METHODS = ("reversal", "cont", "line_htf", "line_ltf")  # 探し方。cont の行のうち前が逆の動きの物は method="cont_pull"
 
 
 def find(mk, htf, ltf, params=None, methods=METHODS):

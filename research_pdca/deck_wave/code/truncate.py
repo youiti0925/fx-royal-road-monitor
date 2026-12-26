@@ -14,7 +14,7 @@ import tables as T
 
 SEED = 20261228
 WANT = (("H4>M15", "reversal", "break"), ("H4>M15", "reversal", "return"), ("H1>M5", "reversal", "break"),
-        ("H4>M15", "cont", "break"), ("H1>M5", "cont", None), ("H4>M15", "line_htf", "touch1"),
+        ("H4>M15", "cont", "break"), ("H1>M5", "cont", None), ("H4>M15", "cont_pull", None), ("H4>M15", "line_htf", "touch1"),
         ("M15>M5", "line_htf", None), ("H1>M15", "line_ltf", None))
 
 
@@ -57,11 +57,13 @@ def main(folder):
             d = d[d.etype == etype]
         if not len(d):
             d = allrows[(allrows.method == method) & (allrows.pull_over == 0)]
+        search = "cont" if method == "cont_pull" else method  # 旗・三角は cont の探し方で出る
         r = d.sort_values("time").iloc[int(rng.integers(len(d)))]
         cut = pd.Timestamp(r.time)
         ref = allrows[allrows.method == method]
         for kind, mk in (("切る", D.Market(cut=cut)), ("後ろを作り物に", D.Market(m1=scramble(full, cut, rng)))):
-            got = S.find(mk, htf, ltf, methods=(method,))
+            got = S.find(mk, htf, ltf, methods=(search,))
+            got = got[got.method == method] if len(got) else got
             ok, n = same(ref, got, cut)
             present = bool(len(got)) and bool(((got.time == r.time) & (got.side == r.side) & (got.etype == r.etype)).any())
             out.append(dict(ladder=lad, method=method, etype=r.etype, side=r.side, time=r.time, test=kind,
