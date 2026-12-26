@@ -1,0 +1,20 @@
+﻿id,owner_words,context,code_does,file_line,verdict,action
+M078-a,トレンドの逆にならなければね、,所有者が自分から(周期・MSAの話),4時間足が『逆でない』(山2つ谷2つの式)+3日で日足ATR1本分の進み。日足は見ない,"research_pdca/cycle_research/msa_build4/code/core.py:86-109,197,206,213",different(向きの式と日足。どの足かは所有者の言葉に無い),直し1・2
+M078-b,ある一定の周期は絶対あるからそこを一つ狙えればっていう話ねMSAとかのね,同上,周期の長さは測らない・使わない。流れの中の押しで入る,research_pdca/cycle_research/msa_build4/code/core.py:141-210,未確認(MSAの意味は所有者未確認),直していない
+M059,Msaとか簡単なよくある考えもあるから全部理解して,所有者が自分から,MSAを『流れの中の押し』と調べて決めた,research_pdca/cycle_research/msa_build4/code/core.py:1,未確認(意味は所有者未確認),直していない
+M166,あってる,4時間足の絵 q2_s4_A.png(開いて確認。押し安値・戻り高値を終値で割るまで同じ向き、左右5本),直近の山2つと谷2つの切り上げ・切り下げ。割れでは変わらない,"research_pdca/cycle_research/msa_build4/code/core.py:104-109,206",different,直し1(絵の5回の切り替わりと一致を確認)
+M162-Q9,Q8・Q9 通貨ペアと時間足: ドル円、5分足(質問の表では上位足は日足と4時間足),選択肢。三重根拠の手法の時の答え,5分足。上は1時間足と4時間足。日足は向きに使わない(ATRだけ),"research_pdca/cycle_research/msa_build4/code/core.py:122,197",different(K08の資料の決まりでも必要),直し2
+M164-Q3,Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める,選択肢,4時間足が逆でなければ通す(日足は見ない),research_pdca/cycle_research/msa_build4/code/core.py:206,different(直し1・2の後は same),直し1・2
+M162-Q5,Q5 入る時: 両方を別々に記録(ネックを抜けた次の足 / 戻って反発してから),選択肢。三重根拠の手法の時の答え。MSAに当てるのはAIの読み,抜けた足そのもので入る。戻りの入りは無い,research_pdca/cycle_research/msa_build4/code/core.py:191-203,different(MSAにも当たるなら),直し4(次の足)+戻りは別の表
+M162-Q7,Q7 利確の目標が2つで違う時: 直近の主要な線(反対側の直近の高値・安値),選択肢,利確=波の山(谷),research_pdca/cycle_research/msa_build4/code/core.py:203,same,
+M164-Q6,Q6 損切りは型の端の少し外。「少し」は: ATRの0.5倍,選択肢。三重根拠の型の話,"押しの底のATR(5分,14本)×0.5外。どのATRかはAI","research_pdca/cycle_research/msa_build4/code/core.py:19,203",same(ATRの足はAI),
+M176,買いを探す,大きい波の版の絵 q_buy.png への答え,1時間の谷を割った押しは外す,research_pdca/cycle_research/msa_build4/code/core.py:207,not applicable(大きい版への答え。MSAに当たるかは未確認),
+"M162-Q2,Q4 / M164-Q1 / M165,M167-M170",(帯・フィボ・型の答え),三重根拠の手法,MSAはフィボも型も使わない,,not applicable,
+M163,合っている,先生の図3枚(利確は損切り幅の2倍、ほか),2倍以上だけ,research_pdca/cycle_research/msa_build4/code/core.py:21,not applicable(図は三尊・フィボの話。2倍は資料K56で実装),
+M171-M173,二パターンあると思って,大きい版と細かい版の話,MSAは別の手法として数える,,not applicable,
+"M056,M065,M081",すぐ入ってすぐ抜ける / 5分でもいい / 人が張り付かないとできないから、そこを自動化,所有者が自分から,5分足で決める。自動で探す,research_pdca/cycle_research/msa_build4/code/core.py:119,same,
+M181,自分で調べろよ,MSAは聞かずに調べて作れ,調べて作り、札を付けた,research_pdca/cycle_research/msa_build4/code/core.py:1,same,
+"M200,M202",大きいのは週3回ないとね / じゃあそれなら週一回でもいいね,回数の目標(大きい波)。MSAの目標は言っていない,-,,not applicable,
+資料K14(所有者の答えではない),押し安値(LHL)/戻り高値(LLH)を実体で割らない限り現トレンド継続 / ヒゲのみの抜けは崩れと見なさない,CORE.csv,押しの底(ヒゲ)が1時間の谷を越えたら外す,research_pdca/cycle_research/msa_build4/code/core.py:207,different,直し3
+資料K28(所有者の答えではない),ATR×0.3 以上で抜け、次足の方向継続,CORE.csv。小さい山の線をネックと同じ扱いにするのはAIの読み,終値が少しでも越えたら入る,research_pdca/cycle_research/msa_build4/code/core.py:191,different,直し4
+資料K15(所有者の答えではない),ダウ理論は分類だけでなく売買根拠として使えているか,CORE.csv,残した版は1時間足のダウを条件から外し、4時間足は『逆でない』だけ,"research_pdca/cycle_research/msa_build4/code/core.py:206,213",different,直し1(4時間足の向き=入る向き)
