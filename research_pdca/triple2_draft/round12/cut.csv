@@ -1,0 +1,13 @@
+ladder,time,side,kind,m1_bars,rows,same_rows,scenes,same_scenes
+L0,2022-07-27 09:15:00,short,A,209985,84,True,4,True
+L0,2023-07-13 05:15:00,long,B,560524,224,True,11,True
+L0,2024-01-12 01:45:00,short,B,744258,309,True,17,True
+L0,2025-03-28 06:45:00,short,A,1158411,528,True,24,True
+L1,2022-05-10 04:40:00,short,B,129995,158,True,13,True
+L1,2023-04-04 00:50:00,long,B,464391,592,True,38,True
+L1,2023-11-22 11:10:00,short,A,695487,917,True,63,True
+L1,2025-03-20 02:55:00,long,A,1149634,1502,True,88,True
+L3,2022-06-17 02:22:00,short,A,169777,908,True,52,True
+L3,2023-04-24 00:32:00,long,A,484363,2720,True,154,True
+L3,2024-04-04 04:00:00,short,B,828806,4675,True,256,True
+L3,2025-03-05 08:15:00,long,A,1134207,6575,True,358,True

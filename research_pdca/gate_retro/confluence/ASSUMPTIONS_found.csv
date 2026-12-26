@@ -1,0 +1,133 @@
+item,value,class,material_quote,where_used
+ATR period,14,material,"""Average True Range (14期間)"" (doctrine_v7.md:440)",research_pdca/confluence/trackA/feats.py:12; research_pdca/confluence/trackB/tb.py:89
+Dow trend state: last two swing highs and last two lows both rise (+1) or fall (-1),2 highs / 2 lows,material,"""上昇=HH(高値更新)とHL(押し安値切り上げ)の連続。下降=LH...とLL"" (CORE K13)",research_pdca/confluence/trackA/feats.py:104
+Trend ends when a close breaks the last confirmed swing low/high,"close, not wick",material,"""押し安値(LHL)/戻り高値(LLH)を実体で割らない限り現トレンド継続"" / ""ヒゲのみの抜けは崩れと見なさない"" (CORE K14)",research_pdca/confluence/trackA/feats.py:110
+Engulfing candle definition (H1),opposite-colour previous body fully covered,material,"""前足を完全に飲み込む実体の足"" (doctrine_v7.md:452)",research_pdca/confluence/trackA/feats.py:320
+Stop distance (Track A unit U = 1R),0.25 x ATR14(D1),contradicts,"""損切りは『自分の想定した相場の根拠が完全に崩れる位置』に置く"" (doctrine_v7.md:213); CORE K54 ""A stop that is only an ATR multiple or a fixed distance ... [is] not the method""",research_pdca/confluence/DESIGN.md:52; research_pdca/confluence/trackA/labels.py:65; research_pdca/confluence/trackA/feats.py:155
+Target:stop S10,1.0 : 1.0,contradicts,"""RR 1:2以上"" (10 steps, step 9); ""**rr_minimum:** 2.0 ... 2.0未満なら final_status を HOLD に強制降格"" (CORE K56, doctrine_v7)",research_pdca/confluence/DESIGN.md:53; research_pdca/confluence/trackA/labels.py:7
+Target:stop S15,1.5 : 1.0,contradicts,"""RR 1:2以上"" (10 steps, step 9); ""**rr_minimum:** 2.0 ... 2.0未満なら final_status を HOLD に強制降格"" (CORE K56, doctrine_v7)",research_pdca/confluence/trackA/labels.py:7; research_pdca/confluence/trackA/wf.py:10
+Target:stop S07,0.7 : 1.0,contradicts,"""RR 1:2以上"" (10 steps, step 9); ""**rr_minimum:** 2.0 ... 2.0未満なら final_status を HOLD に強制降格"" (CORE K56, doctrine_v7)",research_pdca/confluence/trackA/labels.py:7
+Target placement,fixed ATR multiple of entry,contradicts,"CORE K57 ""波形のメジャード・ムーブ、または直近の主要S/R...到達点""",research_pdca/confluence/trackA/labels.py:16
+Entry trigger,every 30-minute clock slot when model score is above a cut,contradicts,"""線でなくゾーンで待つ"" / ""ゾーン到達 + ローソク足の反転兆し確認後にエントリー"" (doctrine_v7.md, CORE K24); ""上位足の根拠ゾーンで下位足の反転が出ているか"" (K40)",research_pdca/confluence/DESIGN.md:49; research_pdca/confluence/trackA/cload.py:116
+Counter-trend entries,allowed (no higher-timeframe block),contradicts,"""上位足が上昇トレンド → 下位足では『買い』のみを狙う"" (CORE K08)",research_pdca/confluence/trackA/wf.py:356
+Trend timeframes,"H1, H4, D1 (no weekly)",contradicts,"""週足 / 日足 / 4時間足 / 1時間足"" (10 steps step 2); ""全層のトレンド方向を必ず判定...スキップは禁止"" (CORE K07)",research_pdca/confluence/trackA/feats.py:166
+Swing size H1/H4 (zigzag reversal),2.0 x ATR,contradicts,"""スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義"" (doctrine_v7.md:436)",research_pdca/confluence/trackA/feats.py:166; research_pdca/confluence/DESIGN.md:83
+Swing size D1 (zigzag reversal),1.5 x ATR,contradicts,"""micro(2-2)、swing(5-5)、major(10-10)"" (doctrine_v7.md:436)",research_pdca/confluence/trackA/feats.py:166
+Economic events / news window,"none (no event features, no 60-minute block)",contradicts,"""60分以内の高インパクト指標...WAIT_EVENT_CLEAR"" (CORE K02/K03)",research_pdca/confluence/DESIGN.md:86
+Indicators decide direction,"RSI, SMA, Bollinger are free model votes",contradicts,"""インジケーターは単独で使わず、構造・ライン・ローソク足の補助として扱う"" (CORE K44)",research_pdca/confluence/trackA/feats.py:279; research_pdca/confluence/trackA/feats.py:294
+RSI reading,"RSI-50 used the same in every market state; no 70/30, no range condition",contradicts,"""RSI 70/30を全相場で同じように使うのは危険"" (10 steps step 7)",research_pdca/confluence/trackA/feats.py:296
+Time-of-day / gotobi features used before the royal road is done,"slot, gotobi, fix clocks, block x currency",contradicts,"""時間帯は最後だよ"" (owner_messages M153; CORE K68)",research_pdca/confluence/trackA/feats.py:369
+B5 stop,2.5 x ATR(D1),contradicts,"""損切りは『自分の想定した相場の根拠が完全に崩れる位置』に置く"" (doctrine_v7.md:213); CORE K54 ""A stop that is only an ATR multiple or a fixed distance ... [is] not the method""",research_pdca/confluence/trackB/tb.py:250
+B8 stop,3 x ATR(H4) trailing from best close,contradicts,"CORE K52 ""損切りを感情で動かさない / not moved afterwards""; ""損切りは『自分の想定した相場の根拠が完全に崩れる位置』に置く"" (doctrine_v7.md:213); CORE K54 ""A stop that is only an ATR multiple or a fixed distance ... [is] not the method""",research_pdca/confluence/trackB/tb.py:320
+B1 B2 B3 B4 B6 B7 stop and target,none (exit on signal or time),contradicts,"""9. 先に損切りと利確を決める"" (10 steps; CORE K52)",research_pdca/confluence/trackB/tb.py:336
+B6 counter-trend reversal entry,fade a 5-day move,contradicts,"""上位足に逆らわない"" (10 steps step 2; CORE K08)",research_pdca/confluence/trackB/tb.py:263
+B-rules entry reason,"momentum / channel break / rank, no line, no pattern, no confirmation",contradicts,"""『抜けたから買う/売る』の単純思考は禁止。3サイン揃いを必ず確認"" (CORE K27)",research_pdca/confluence/trackB/tb.py:233
+Pairs traded,USDJPY EURUSD GBPUSD AUDUSD EURJPY GBPJPY AUDJPY,filled_by_ai,CORE K70: pair not fixed by the material,research_pdca/confluence/trackA/cload.py:10
+Cost per round trip (Track A headline / stress),0.3 / 0.8 / 1.5 pips,filled_by_ai,"CORE K70: broker cost not fixed; owner said only ""楽天かな""",research_pdca/confluence/DESIGN.md:56; research_pdca/confluence/trackA/report.py:14
+Cost used for labels,0.3 pip,filled_by_ai,,research_pdca/confluence/trackA/wf.py:281
+Cost used for threshold selection and score,0.8 pip,filled_by_ai,,research_pdca/confluence/trackA/wf.py:282
+Data periods,2015-23 development; rows from 2015-07-01; test years 2018-23; lock 2024-01-01,filled_by_ai,,research_pdca/confluence/trackA/cload.py:12; research_pdca/confluence/trackA/cload.py:110; research_pdca/confluence/trackA/wf.py:326
+First model year (inner predictions),2016,filled_by_ai,,research_pdca/confluence/trackA/wf.py:295
+Decision window and step,"00:00-16:00 UTC every 30 min, 33 slots, Mon-Fri",filled_by_ai,LEDGER S20: no owner session rule,research_pdca/confluence/trackA/cload.py:116; research_pdca/confluence/DESIGN.md:49
+Holiday skip,24 Dec - 1 Jan,filled_by_ai,,research_pdca/confluence/trackA/cload.py:114
+Minimum M1 bars before decision,20 of previous 30,filled_by_ai,,research_pdca/confluence/trackA/labels.py:68
+Entry delay and drop limit,"first M1 open at t+1 min, dropped after t+5",filled_by_ai,,research_pdca/confluence/trackA/labels.py:43
+Extra late-entry variant,+1 minute,filled_by_ai,,research_pdca/confluence/trackA/labels.py:77
+Time exit,8 h (480 min) or 16:30 New York,filled_by_ai,LEDGER S12: time stop not in material,research_pdca/confluence/trackA/labels.py:46
+Gap rule at time exit,60 minutes,filled_by_ai,,research_pdca/confluence/trackA/labels.py:31
+Same-minute stop and target; stop fill at worse; target never better,stop first,filled_by_ai,,research_pdca/confluence/trackA/labels.py:21
+Bar timeframes used for features,M15 H1 H4 D1,filled_by_ai,LEDGER S: traded timeframe not fixed (K70),research_pdca/confluence/trackA/feats.py:151
+Day boundary and minimum bars for D1,17:00 New York; >= 720 M1 bars,filled_by_ai,,research_pdca/confluence/trackA/cload.py:155
+Crossed quote repair,"ask = max(ask, bid)",filled_by_ai,,research_pdca/confluence/trackA/cload.py:77
+Weekend removal,Fri 17:00 - Sun 17:00 NY,filled_by_ai,,research_pdca/confluence/trackA/cload.py:87
+ATR / RSI smoothing,Wilder,filled_by_ai,,research_pdca/confluence/trackA/feats.py:12
+Trend state reset value after break,0 (range) until a new pivot,filled_by_ai,,research_pdca/confluence/trackA/feats.py:65
+Swings kept per side,last 6,filled_by_ai,,research_pdca/confluence/trackA/feats.py:54
+Feature clip,+-10,filled_by_ai,,research_pdca/confluence/trackA/feats.py:499
+Previous day / week levels and today/week open as levels,"prev day HLC, prev week HL, opens",filled_by_ai,"material names 直近高値/安値 only, not these",research_pdca/confluence/trackA/feats.py:194
+Round number grid (50 pip part and 100 pip),50 and 100 pips,filled_by_ai,"material gives examples ""1.10000, 160.00 等"" (doctrine_v7.md:164), no grid",research_pdca/confluence/trackA/feats.py:226
+"Round number ""near"" distance",5 pips,filled_by_ai,LEDGER S18: no tolerance given,research_pdca/confluence/trackA/feats.py:231
+Asia range hours,00:00-07:00 UTC,filled_by_ai,,research_pdca/confluence/trackA/feats.py:238
+London first-hour range,08:00-09:00 London,filled_by_ai,,research_pdca/confluence/trackA/feats.py:239
+SMA periods M15/H1/H4,20 and 75,filled_by_ai,LEDGER S6: MA period not in material (CORE K46),research_pdca/confluence/trackA/feats.py:282
+SMA periods D1,20 and 100,filled_by_ai,LEDGER S6,research_pdca/confluence/trackA/feats.py:282
+SMA slope lookback,5 bars,filled_by_ai,,research_pdca/confluence/trackA/feats.py:288
+RSI period (Track A),14,filled_by_ai,LEDGER S6,research_pdca/confluence/trackA/feats.py:22
+Bollinger period,"20 (z-score, no sigma bands)",filled_by_ai,LEDGER S6,research_pdca/confluence/trackA/feats.py:299
+Bollinger width percentile window,"500 H1 bars, min 100",filled_by_ai,squeeze threshold not in material (S6),research_pdca/confluence/trackA/feats.py:304
+Return horizons,"5,15,30 min; 1,2,4,8 h",filled_by_ai,,research_pdca/confluence/trackA/feats.py:326
+Return horizons (days),"1,3,5,10,20,60",filled_by_ai,,research_pdca/confluence/trackA/feats.py:330
+ATR percentile window,"250 days, min 60",filled_by_ai,,research_pdca/confluence/trackA/feats.py:336
+Realised volatility window,"60 min, min 20 bars",filled_by_ai,,research_pdca/confluence/trackA/feats.py:340
+Same-slot baseline,"previous 20 days, min 10",filled_by_ai,,research_pdca/confluence/trackA/feats.py:133
+Spread window,median of last 15 min,filled_by_ai,,research_pdca/confluence/trackA/feats.py:349
+Stale price limit,5 minutes,filled_by_ai,,research_pdca/confluence/trackA/feats.py:355
+Currency strength windows,"30 min, 2 h, 1 d, 5 d",filled_by_ai,material lists 通貨強弱 with no window,research_pdca/confluence/trackA/feats.py:434
+Lead/lag windows,"15 min, 1 h",filled_by_ai,,research_pdca/confluence/trackA/feats.py:440
+Gotobi days,"5,10,15,20,25,30,last; weekend to previous weekday",filled_by_ai,,research_pdca/confluence/trackA/cload.py:124
+Clock reference times,"Tokyo 09:55, ECB 14:15 Frankfurt, London 16:00",filled_by_ai,,research_pdca/confluence/trackA/feats.py:375; research_pdca/confluence/trackA/feats.py:379; research_pdca/confluence/trackA/feats.py:380
+Clock block size,"4 hours, 4 blocks",filled_by_ai,,research_pdca/confluence/trackA/feats.py:395
+Models and number of cells,logistic + LightGBM x 3 shapes = 6,filled_by_ai,material has no machine learning; CORE K51 combination left to owner,research_pdca/confluence/DESIGN.md:91
+Logistic C grid,"0.0003, 0.003, 0.03",filled_by_ai,,research_pdca/confluence/trackA/wf.py:12
+Winsor limits,0.5% / 99.5%,filled_by_ai,,research_pdca/confluence/trackA/wf.py:159
+Winsor subsample size,"200,000 rows",filled_by_ai,,research_pdca/confluence/trackA/wf.py:151
+Logistic solver limits,"30 iterations, step cap 2, tol 1e-3",filled_by_ai,,research_pdca/confluence/trackA/wf.py:190; research_pdca/confluence/trackA/wf.py:203
+GBM tree counts,"100, 300",filled_by_ai,,research_pdca/confluence/trackA/wf.py:13
+GBM learning rate / leaves / min rows per leaf,0.03 / 15 / 2000,filled_by_ai,,research_pdca/confluence/trackA/wf.py:221
+GBM feature fraction / bagging / L2,0.5 / 0.5 / 50,filled_by_ai,,research_pdca/confluence/trackA/wf.py:222
+Random seed,20261223,filled_by_ai,review showed S10 net changes +0.36 to +2.23 pips by seed (FREEZE.md),research_pdca/confluence/trackA/cload.py:13
+Purge gap,5 trading days,filled_by_ai,,research_pdca/confluence/trackA/wf.py:21
+Latest possible exit for purge,t + 5 + 480 + 60 min,filled_by_ai,,research_pdca/confluence/trackA/wf.py:26
+Overlap sample weight,1 / overlapping same-pair slots,filled_by_ai,,research_pdca/confluence/trackA/wf.py:96
+Inner years for selection and calibration,Y-2 and Y-1,filled_by_ai,,research_pdca/confluence/trackA/wf.py:327
+Score (points) formula,edge = p - (1+0.8/U)/(1+T),filled_by_ai,"material scores by axis counts 3/5/8 (CORE K30,K49,K47), none used",research_pdca/confluence/trackA/wf.py:356
+Score cut candidates,"top 10, 5, 2, 1, 0.5%",filled_by_ai,,research_pdca/confluence/trackA/wf.py:11
+Minimum inner trades to trade a year,"100 per year, mean > 0",filled_by_ai,,research_pdca/confluence/trackA/wf.py:352
+Max open positions / same currency same side / per pair,3 / 2 / 1,filled_by_ai,material gives no position limit,research_pdca/confluence/trackA/wf.py:55
+Report top fraction,top 5%,filled_by_ai,,research_pdca/confluence/trackA/wf.py:360
+Gate t threshold Track A,3.0 (from 2.87),filled_by_ai,,research_pdca/confluence/trackA/report.py:275
+Gate years positive Track A,5 of 6,filled_by_ai,,research_pdca/confluence/trackA/report.py:276
+Gate sample size Track A,"600 trades, 300 days",filled_by_ai,,research_pdca/confluence/trackA/report.py:277
+Gate win rate above break-even,3 points,filled_by_ai,,research_pdca/confluence/trackA/report.py:278
+Gate vs time-only control,t >= 2 and beats 20 shuffles,filled_by_ai,,research_pdca/confluence/trackA/report.py:280
+Gate pair breadth,"4 of 7 pairs, none over 50% of total",filled_by_ai,,research_pdca/confluence/trackA/report.py:281
+Gate robustness,drop 5 best days; drop gotobi 09:30-12:00 JST yen trades; +1 min,filled_by_ai,,research_pdca/confluence/trackA/report.py:292
+Owner target as tested,"win >= 70% and BE+5, net>0 at 0.8, n >= 200",filled_by_ai,"owner said ""損益分岐70%になるまで""; meaning unconfirmed (CORE K66). BE+5 and n>=200 are AI",research_pdca/confluence/trackA/report.py:304
+Bucket edges and minimum,45/50/55/60/65/70%; 100 rows on 50 days,filled_by_ai,,research_pdca/confluence/trackA/report.py:150; research_pdca/confluence/trackA/report.py:156
+Bootstrap repeats / interval,2000 / 95%,filled_by_ai,,research_pdca/confluence/trackA/report.py:132
+Shuffle repeats Track A,20,filled_by_ai,,research_pdca/confluence/DESIGN.md:115
+Leak test sizes and tolerance,"40 cuts, 1e-6; 10 cuts; 2000 rows; 60-day rebuild",filled_by_ai,,research_pdca/confluence/trackA/leak.py:23; research_pdca/confluence/trackA/lead.py:8; research_pdca/confluence/trackA/leak.py:93
+Leak L3 pass rule,keep half of AUC-0.5 if AUC > 0.51,filled_by_ai,,research_pdca/confluence/trackA/report.py:367
+Planted edge size,"0.001 U per minute (about +0.15R); 10 random walks, pass 9",filled_by_ai,,research_pdca/confluence/DESIGN.md:207; research_pdca/confluence/trackA/report.py:345
+B signal and execution time,"17:00 NY signal, 20:00 NY fill; H4 close + 5 min",filled_by_ai,,research_pdca/confluence/trackB/tb.py:109; research_pdca/confluence/trackB/tb.py:314
+B H4 minimum bars,120 minutes,filled_by_ai,,research_pdca/confluence/trackB/tb.py:124
+B1 momentum lookback,"63 days, weekly (Friday)",filled_by_ai,,research_pdca/confluence/trackB/tb.py:336
+B2 momentum lookback,"252 days, weekly",filled_by_ai,,research_pdca/confluence/trackB/tb.py:336
+B3 breakout entry / exit,20 / 10 days,filled_by_ai,,research_pdca/confluence/trackB/tb.py:337
+B4 breakout entry / exit,55 / 20 days,filled_by_ai,,research_pdca/confluence/trackB/tb.py:337
+B5 trend filter,SMA100,filled_by_ai,,research_pdca/confluence/trackB/tb.py:121
+B5 RSI period and entry levels,RSI(3) < 20 / > 80,filled_by_ai,material mentions RSI 70/30 only as range counter-trend,research_pdca/confluence/trackB/tb.py:94; research_pdca/confluence/trackB/tb.py:250
+B5 exit,RSI crosses 50 or 10 days,filled_by_ai,,research_pdca/confluence/trackB/tb.py:247
+B6 trigger,5-day return > 1.5 x (60-day sd x sqrt5),filled_by_ai,,research_pdca/confluence/trackB/tb.py:261; research_pdca/confluence/trackB/tb.py:258
+B6 holding time,3 days,filled_by_ai,,research_pdca/confluence/trackB/tb.py:267
+B7 strength window and ranking,"63 days, rank difference / 4",filled_by_ai,,research_pdca/confluence/trackB/tb.py:278; research_pdca/confluence/trackB/tb.py:291
+B8 breakout window,30 H4 bars,filled_by_ai,,research_pdca/confluence/trackB/tb.py:125
+B8 trend filter,D1 close vs SMA50,filled_by_ai,,research_pdca/confluence/trackB/tb.py:309
+B8 ATR period (H4),14,filled_by_ai,14 matches doctrine_v7.md:440; counted under ATR period row for Track A,research_pdca/confluence/trackB/tb.py:125
+Position size,"0.5% of equity daily vol, max 3x per pair",filled_by_ai,material sizes by fib level / axis count (CORE K58: risk per trade not given),research_pdca/confluence/trackB/tb.py:119
+Volatility estimator,"EWMA half-life 33, min 60",filled_by_ai,,research_pdca/confluence/trackB/tb.py:116
+Resize band,20%,filled_by_ai,,research_pdca/confluence/trackB/tb.py:166
+B-ALL combination,"each rule 10% yearly vol, 252-day window, max 3x, equal average",filled_by_ai,,research_pdca/confluence/trackB/tb.py:423
+Rule history required,64..253 days by rule,filled_by_ai,,research_pdca/confluence/trackB/tb.py:345
+Extra cost per side,0.15 / 0.4 / 0.75 pip,filled_by_ai,,research_pdca/confluence/trackB/tb.py:402
+Financing broker margin,1.0% (stress 2.0%) a year,filled_by_ai,,research_pdca/confluence/trackB/tb.py:370; research_pdca/confluence/trackB/tb.py:401
+Interest rates,annual means from FRED,filled_by_ai,"outside source, not owner material",research_pdca/confluence/trackB/rates.csv:1
+B scored period and warm-up,2018-23; 2016-17 warm-up,filled_by_ai,,research_pdca/confluence/trackB/run.py:6
+Newey-West lags,4,filled_by_ai,,research_pdca/confluence/trackB/tb.py:456
+SHUF-B control,500 shifts of 26-260 weeks,filled_by_ai,,research_pdca/confluence/trackB/run.py:176
+GB2 weekly t,2.24,filled_by_ai,,research_pdca/confluence/trackB/run.py:236
+GB3 positive years,4 of 6,filled_by_ai,,research_pdca/confluence/trackB/run.py:237
+GB4 percentile,95th,filled_by_ai,,research_pdca/confluence/trackB/run.py:238
+GB5 share limit and best weeks removed,50%; 5 weeks,filled_by_ai,,research_pdca/confluence/trackB/run.py:239; research_pdca/confluence/trackB/run.py:215
+GB6 minimum positions,300,filled_by_ai,,research_pdca/confluence/trackB/run.py:241
+B synthetic test drifts,"0.15 and 0.05 sigma per day, 63-day state; 10 random walks",filled_by_ai,,research_pdca/confluence/trackB/leak.py:87

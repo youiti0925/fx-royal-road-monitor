@@ -1,0 +1,71 @@
+id,status,where,note
+K01,missing,,No fundamentals column; not even marked 'not collected'.
+K02,missing,,No danger-event calendar.
+K03,missing,,No 60-minute release filter.
+K04,missing,,Release window width not stated or raised with the owner.
+K05,missing,,No intervention / yen-long check.
+K06,missing,,No crisis detector.
+K07,missing,,No W1/D1/H4/H1 direction per candidate; the reader saw one merged larger chart only.
+K08,missing,,Entries against the larger trend were taken (report shows them as a group).
+K09,missing,,Pattern was not searched only at a higher-timeframe zone; no zone named or drawn.
+K10,missing,,"'Room' was only scored/measured, never used to block entries within ATR x3 of a D1/W1 level."
+K11,missing,,Ranging higher timeframe not handled; no owner decision.
+K12,missing,,Disagreeing higher timeframes not handled; no owner decision.
+K13,missing,,No Dow classification; swing points were used only as levels and were not labelled.
+K14,missing,,No Dow structure-break test.
+K15,missing,,Dow direction not used as the reason for the side.
+K16,missing,,Swing size (5-5 used for levels) never shown to the owner.
+K17,missing,,No slanted trendline by the owner rule.
+K18,missing,,No line selection rule; no lines built.
+K19,missing,,Touch tolerance never decided; no lines built.
+K20,missing,,The owner's line rule is not built at all.
+K21,missing,,"Body-crossing lines: no lines, no owner decision."
+K22,missing,,"Only the pattern neckline is drawn; no trendline, support/resistance or horizontal lines."
+K23,missing,,No four-filter horizontal lines.
+K24,missing,,No zones; no reversal candle required in a zone.
+K25,missing,,No converging-formation exclusion.
+K26,missing,,Channel-break definition not stated.
+K27,missing,,No three-sign breakout check.
+K28,missing,,"Break margin is 0.1 ATR, not 0.3 ATR, and no next-candle continuation check."
+K29,missing,,"Triple confluence not tested: only the pattern axis; no Fibonacci, no flip line."
+K30,missing,,No axis count.
+K31,missing,,No Fibonacci zone.
+K32,missing,,Fibonacci leg never chosen or shown.
+K33,implemented,research_pdca/wave2/code/events.py:85;research_pdca/imgfilter/make_part2.py:35,"Double top/bottom and head-and-shoulders only (no triple); entry requires a body close beyond the neckline, then a retest. Charts do not mark the breaking candle."
+K34,missing,,"Double top/bottom equality is 0.25 of pattern height, not 0.5 ATR; deviation not put to the owner."
+K35,missing,,"Head-and-shoulders numbers (head 0.15, slope 0.5) never shown to the owner."
+K36,missing,,No support/resistance flip line.
+K37,missing,,Overlap price band not defined.
+K38,missing,,"No coverage table; flags, triangles, wedge, break-and-return etc. not included."
+K39,missing,,Recognition not proven on charts the owner saw; old app method not checked in this study.
+K40,missing,,No confirmation candle inside a higher-timeframe zone.
+K41,missing,,No confirmation-candle types.
+K42,missing,,No ATR x1.0 confirmation-body test.
+K43,missing,,"Retest entry exists but touch tolerance is 0.2 ATR, depth 0.3-1.0 ATR and return count are not tested or recorded."
+K44,implemented,research_pdca/wave2/code/det_geo.py:85,Entry set and direction come from the pattern family; no indicator selects or directs an entry. The 20-bar SMA slope is only a comparison number.
+K45,missing,,Study does not answer per indicator; the SMA slope comparison number has no market-state condition.
+K46,missing,,SMA period 20 never put to the owner or marked as an AI choice.
+K47,missing,,No eight-item table (the five reader scores are different items).
+K48,missing,,No 'split signs means no entry' rule.
+K49,missing,,No five-axis count.
+K50,missing,,No six checklist answers.
+K51,missing,,Three lists never put to the owner.
+K52,implemented,research_pdca/imgcontext/make.py:209;research_pdca/imgcontext/score.py:113;research_pdca/code/sim.py:104,"Stop fixed from data up to the decision bar and not moved; target is the 1.0R/1.5R rule fixed before entry (computed from the fill, so it can differ slightly from the drawn T)."
+K53,implemented,research_pdca/wave2/code/events.py:101,Only the pattern method: stop 0.3 ATR beyond the last pattern extreme (second peak / right shoulder). Other entry methods' stops are not built; the structure is not named per entry.
+K54,implemented,research_pdca/wave2/code/events.py:101,Stop is anchored to a structure price plus a buffer; stop width was not tuned.
+K55,missing,,Stop buffer 0.3 ATR not marked as an AI choice for the owner.
+K56,missing,,No RR 2.0 minimum: targets are 1.0R (primary) and 1.5R.
+K57,missing,,"Target is a distance multiple, not a chart objective."
+K58,missing,,"Target choice, trade management and lot size never put to the owner."
+K59,missing,,No per-trade review table with the owner's questions; only 12 pictures looked at.
+K60,missing,,No sample charts shown to the owner and no approval before results.
+K61,missing,,No per-chart self-check note before showing; charts were never shown.
+K62,missing,,Material not read or cited line by line; no list of AI additions.
+K63,missing,,"DESIGN.md says it was fixed first, but it has no content hash, the result run prints none, and it was committed together with the results."
+K64,missing,,Header gives period and count but not pair names; entry reason is the unexplained 'detector B retest'.
+K65,implemented,docs/research/image_context.md:31;docs/research/image_context.md:45,Tables with a win rate carry a break-even column.
+K66,missing,,Owner's 70% phrase not quoted or asked about.
+K67,implemented,research_pdca/imgcontext/DESIGN.md:16,"Thin: cause is a hypothesis (no larger-chart context, from the previous study's best-scored loser) and the countermeasure is the two-panel image."
+K68,implemented,research_pdca/imgcontext/DESIGN.md:15,Weak: not a time-of-day study; it calls itself royal-road context but lacks most royal-road elements.
+K69,missing,,No 'checked / not checked' lists against the material; omissions such as fundamentals and higher timeframes are not stated.
+K70,missing,,"0.3 pips cost stated but the owner never confirmed pairs, timeframe or cost."

@@ -1,0 +1,17 @@
+﻿switch,big_all_ai_off,small_all_ai_off,big_if_this_back,small_if_this_back
+depth_either,9,15,3,4
+keep_after_fail,9,15,4,8
+keep_late,9,15,6,9
+retest_wait,9,15,7,12
+pair_ok,9,15,7,13
+crisis_min,9,15,8,12
+multi_pending,9,15,8,13
+dead_revive,9,15,9,15
+flip_nonext,9,15,9,15
+cont_loose,9,15,9,15
+keep_pending,9,15,9,15
+pts_before_ok,9,15,9,15
+flip_no_arrive,9,15,9,13
+flip_brk,9,15,9,15
+flip_any_price,9,15,9,15
+hs_atr,9,15,11,12

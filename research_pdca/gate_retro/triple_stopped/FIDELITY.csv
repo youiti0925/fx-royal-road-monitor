@@ -1,0 +1,71 @@
+id,status,where,note
+K01,missing,,Only a fixed 'not checked' string for speeches/central bank/outside-list releases; no fundamental direction recorded.
+K02,missing,,"events.csv covers central banks, NFP, US CPI only; no GDP/PCE/speeches; no coverage count printed."
+K03,implemented,research_pdca/triple/code/engine.py:317;research_pdca/triple/code/engine.py:485,"60 min window, AI-applied to all pairs; event list has no GDP/PCE/speeches; count not printed. gates() is coded but no script ever ran it; no output, count or chart exists."
+K04,missing,,Window width chosen by AI; no owner decision and no report line.
+K05,missing,,"Only USDJPY buy at 158+ is blocked; no statement data, no other yen pairs, no listing."
+K06,implemented,research_pdca/triple/code/engine.py:322;research_pdca/triple/code/engine.py:486,"Crisis = one H1 bar >= 3xATR(H1) in 24h, blocks both sides; definition is an AI choice, not printed as owner undecided. gates() is coded but no script ever ran it; no output, count or chart exists."
+K07,implemented,research_pdca/triple/code/engine.py:337;research_pdca/triple/code/engine.py:338,W1/D1/H4/H1 state recorded per candidate.
+K08,implemented,research_pdca/triple/code/engine.py:419;research_pdca/triple/code/engine.py:478;research_pdca/triple/code/engine.py:479,"H4 and D1 aligned; W1 UNKNOWN passes; H1 not gated (AI choice). gates() is coded but no script ever ran it; no output, count or chart exists."
+K09,implemented,research_pdca/triple/code/engine.py:432;research_pdca/triple/code/engine.py:458,Pattern searched only after the H4 fib zone is reached; H1 middle layer not part of the flow; zone never drawn.
+K10,implemented,research_pdca/triple/code/engine.py:301;research_pdca/triple/code/engine.py:484,"3x ATR(H1) wall; ATR timeframe and round-number step are AI choices. gates() is coded but no script ever ran it; no output, count or chart exists."
+K11,missing,,AI made range=skip (variant R2); owner never chose; no separate group reported.
+K12,missing,,Owner never asked; no separate group.
+K13,implemented,research_pdca/triple/code/data.py:160,Dow classifier from 5-5 pivots; swings never drawn.
+K14,implemented,research_pdca/triple/code/data.py:190,Close-based break; the required wick-only test case does not exist.
+K15,implemented,research_pdca/triple/code/engine.py:419,Entry side equals H4 Dow state (sell side mirrored).
+K16,missing,,5-5 swing on all timeframes chosen by AI; owner never saw swing charts.
+K17,implemented,research_pdca/triple/code/engine.py:377;research_pdca/triple/code/engine.py:388,"Owner 20-bar / 2-touch rule, H1 240 bars (AI window); tag only, never drawn or used."
+K18,implemented,research_pdca/triple/code/engine.py:388,Steepest line kept; rejected lines not shown.
+K19,missing,,Touch tolerance 0.25 ATR chosen by AI; no owner decision.
+K20,missing,,No comparison of lines under the owner rule versus the final rule.
+K21,missing,,Body-crossing rule added by AI; owner never decided; lines not marked.
+K22,missing,,Trendline is a tag only; nothing is drawn or used.
+K23,missing,,3 touches and <3 breaks applied to the H1 flip line only; round number not a filter or answer; wall/target lines carry no four filters.
+K24,implemented,research_pdca/triple/code/engine.py:480;research_pdca/triple/code/engine.py:481,"50-61.8 zone plus breakout and next-bar sign; no sample charts. gates() is coded but no script ever ran it; no output, count or chart exists."
+K25,missing,,No converging-formation check.
+K26,missing,,Not addressed.
+K27,missing,,"Build-up is a tag, not a gate; stops beyond the line not checked."
+K28,implemented,research_pdca/triple/code/engine.py:160;research_pdca/triple/code/engine.py:271,0.3 ATR close beyond neckline and next bar stays beyond.
+K29,implemented,research_pdca/triple/code/engine.py:59;research_pdca/triple/code/engine.py:97;research_pdca/triple/code/engine.py:228,"Three axes coded, but never completed as a test: 3 of 5 pairs scanned, no result, no chart, AI-chosen widths."
+K30,missing,,No 0-3 axis count column; only a no-flip-line variant (R7).
+K31,implemented,research_pdca/triple/code/engine.py:89;research_pdca/triple/code/engine.py:480,Fib band from H4 leg low to high; never drawn.
+K32,missing,,Fib leg rule chosen by AI; owner never saw it.
+K33,implemented,research_pdca/triple/code/engine.py:97;research_pdca/triple/code/engine.py:160,DB/TB/inverse H&S (mirrored for sells) with neckline close; never drawn.
+K34,implemented,research_pdca/triple/code/engine.py:129,0.5 ATR tolerance.
+K35,missing,,H&S numbers chosen by AI; owner never saw examples.
+K36,implemented,research_pdca/triple/code/engine.py:203;research_pdca/triple/code/engine.py:228,"Earlier ceiling, 0.3 ATR close break, later reaction within the band; never drawn."
+K37,missing,,Same-price-band width chosen by AI; no owner decision.
+K38,missing,,"No coverage table of the owner's setups (flags, triangles, wedge, break-and-return, second wave)."
+K39,missing,,Recognition never shown on any chart; old app not checked.
+K40,missing,,No reversal candle inside the zone is identified or named; only a break/continuation bar.
+K41,missing,,"Pin bar, engulfing, inside bar not implemented."
+K42,implemented,research_pdca/triple/code/engine.py:275;research_pdca/triple/code/engine.py:481,"Body >= 1.0 ATR and wick <= body, on break or next bar. gates() is coded but no script ever ran it; no output, count or chart exists."
+K43,missing,,"Retest deliberately not run; no entry_strategy column, no retest depth."
+K44,implemented,research_pdca/triple/code/engine.py:472,No indicator in any gate; moving average is a tag only.
+K45,implemented,research_pdca/triple/code/engine.py:472,RSI/Bollinger/MACD not used at all; only an SMA slope tag.
+K46,missing,,Moving-average period chosen by AI; no owner decision.
+K47,missing,,No eight-item table.
+K48,missing,,No split-sign hold rule over the eight items.
+K49,missing,,Five-axis count not computed.
+K50,missing,,Six checklist answers not recorded.
+K51,missing,,Three counts not reported side by side; owner not asked.
+K52,implemented,research_pdca/triple/code/engine.py:278;research_pdca/triple/code/engine.py:296;research_pdca/triple/code/engine.py:345,Stop and target computed at T0; no outcome code exists that reads them.
+K53,missing,,"Stop is min(78.6%, pattern low) - 0.1 ATR for every entry; not by entry method (inverse H&S uses the head, not the right shoulder)."
+K54,implemented,research_pdca/triple/code/engine.py:278,Stop is beyond a structure price (78.6% or pattern low) plus 0.1 ATR.
+K55,missing,,Buffer chosen by AI; no charts shown.
+K56,implemented,research_pdca/triple/code/engine.py:483,"RR >= 2 (R6 set drops it as diagnostic). gates() is coded but no script ever ran it; no output, count or chart exists."
+K57,implemented,research_pdca/triple/code/engine.py:296,Nearest of H4 wave end / D1-W1 line / H1 line; measured move only recorded; never drawn.
+K58,missing,,"No owner decision on target choice, trade management or lot."
+K59,missing,,No review table (study stopped before results).
+K60,missing,,No sample chart was ever produced or shown; no owner approval.
+K61,missing,,"No chart images, so no self-check."
+K62,missing,,Cites doctrine_v7 quotes without line numbers; owner 10-step text and other material not read; no CORE answer sheet.
+K63,missing,,"DESIGN.md is untracked in git, no commit or hash registration."
+K64,missing,,No report in plain Japanese with number of cases and entry reasons was produced.
+K65,missing,,No win rate and no break-even figure produced.
+K66,missing,,Owner target never asked or quoted.
+K67,missing,,No cause-and-countermeasure note of the previous study linked.
+K68,implemented,research_pdca/triple/DESIGN.md:1,Study is a royal-road (triple confluence) study.
+K69,missing,,DESIGN lists untestable items but there is no report with checked / not checked lists.
+K70,missing,,DESIGN states pairs/timeframes/bid-ask cost; no owner confirmation and no report header.

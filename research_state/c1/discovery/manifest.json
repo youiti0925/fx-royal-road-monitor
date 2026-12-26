@@ -1,0 +1,110 @@
+{
+ "calendar_status": "NOT_APPLIED",
+ "cost_tags": [
+  "x1",
+  "zero",
+  "x2"
+ ],
+ "exits": [
+  "X_RR1",
+  "X_RR2",
+  "X_P5_5",
+  "X_P10_10",
+  "X_A05_05",
+  "X_A10_10",
+  "X_A10_05",
+  "X_A20_10",
+  "X_RR1_T6",
+  "X_RR1_T12",
+  "X_RR1_T24",
+  "X_A10_10_T6",
+  "X_A10_10_T12",
+  "X_A10_10_T24",
+  "X_P10_10_T12",
+  "X_P10_10_T24"
+ ],
+ "files": {
+  "baseline.csv": {
+   "bytes": 4766,
+   "rows": 24,
+   "sha256": "4d0d0edbc9eae3cae923ca022a2177f3adbe41a0352838fc3d933b4609a45d76"
+  },
+  "outcomes.csv.gz": {
+   "bytes": 7669472,
+   "rows": 911724,
+   "sha256": "4f589b6eb08c47e069fbb0ead7ddf651176692aaaf8b152a92973d13363ad33e"
+  },
+  "triggers.csv.gz": {
+   "bytes": 6786791,
+   "rows": 41442,
+   "sha256": "fc178e324f78f70824f365e49dc5182391362ca35e222b5f17d19a47f6c7456d"
+  }
+ },
+ "inputs": {
+  "history_events.csv": "8679b86cde8bb77b0be1ccb92b3c3d5c6a52943476c6f1d3ff46c45e90754ea1",
+  "yf_eurusd_h1_730d_20261222.csv": "579b1af95258bb07483d21ca6e25c6383854c776cabbc27ab542290fd19602fe",
+  "yf_eurusd_m5_60d_20261222.csv": "ae2b928281cf10a28f0e6ad6ee1952458a9386f5bd9186f2a71a6a14a9d805e8"
+ },
+ "n_h1": 16859,
+ "n_m5": 12204,
+ "n_outcomes": 911724,
+ "n_triggers": 41442,
+ "params": {
+  "BASELINE_EXCLUDE_RADIUS": 3,
+  "BASELINE_MAX_DAYS": 28,
+  "BASELINE_SEED0": 20261222,
+  "BASELINE_SEEDS": 200,
+  "CONFIRM_WAIT_BARS": 12,
+  "ENTRY_MAX_DELAY_S": 300,
+  "FAIL_ATR": 1.0,
+  "FAMILY_RANK": [
+   "PDHL",
+   "PWHL",
+   "SW_HTF",
+   "SW_LTF",
+   "ROUND",
+   "PP_TRAD",
+   "PP_FIB",
+   "PP_CAM",
+   "FIBR",
+   "FIBE"
+  ],
+  "MAX_GAP_S": 1800,
+  "MAX_RETEST_EVENTS": 2,
+  "MIN_EVAL_PIPS": 5.0,
+  "REJECT_WAIT_BARS": 3,
+  "RETEST_WAIT_BARS": 36,
+  "STOP_BUF_ATR": 0.5,
+  "THR_ATR": 0.3,
+  "TIMEOUT_BARS": {
+   "M15": 48,
+   "M5": 96
+  },
+  "TOL_ATR": 0.3,
+  "TOL_MIN_PIPS": 0.6,
+  "TOUCH_GAP_BARS": 3,
+  "TRIGGER_TFS": [
+   "M5",
+   "M15"
+  ]
+ },
+ "quality": {
+  "h1": {
+   "median_range_pips": 9.270000000001222,
+   "n": 16859,
+   "n_gaps_gt_30min": 153,
+   "share_h_eq_l": 0.0074144373924906574,
+   "share_wickless": 0.07455958241888605,
+   "tick_pips_median": 1.2199999999995548
+  },
+  "m5": {
+   "median_range_pips": 1.260000000000705,
+   "n": 12204,
+   "n_gaps_gt_30min": 8,
+   "share_h_eq_l": 0.11274991805965258,
+   "share_wickless": 0.6133235004916421,
+   "tick_pips_median": 1.2400000000001299
+  }
+ },
+ "split": "DISCOVERY"
+}

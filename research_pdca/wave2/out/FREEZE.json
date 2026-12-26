@@ -1,0 +1,88 @@
+{
+ "created": "2026-12-23T12:56:02Z",
+ "parameters": {
+  "det_geo": {
+   "w_min": 10,
+   "w_max": 150,
+   "k_h": 2.5,
+   "k_eq": 0.25,
+   "sym_lo": 0.3333333333333333,
+   "sym_hi": 3.0,
+   "k_tr": 1.5,
+   "q_min": 0.5,
+   "head_min": 0.15,
+   "slope_max": 0.5,
+   "tri_res": 0.25,
+   "tri_out": 0.1,
+   "tri_conv": 0.6,
+   "tri_apex": 2.0,
+   "tri_flat": 0.15,
+   "loose_atr": 0.6
+  },
+  "pip": {
+   "windows": [
+    40,
+    60,
+    90,
+    135,
+    200
+   ],
+   "min_score": 0.4,
+   "snap": 2
+  },
+  "old": {
+   "scales": [
+    30,
+    100,
+    300,
+    1000
+   ],
+   "thresholds": [
+    0.7,
+    0.82
+   ]
+  },
+  "cost_pips": 0.3,
+  "placebo_n": 5,
+  "seed": 20261223,
+  "splits": {
+   "TRAIN": [
+    "2022-01-01 00:00:00",
+    "2024-01-01 00:00:00"
+   ],
+   "TEST": [
+    "2024-01-01 00:00:00",
+    "2025-07-01 00:00:00"
+   ],
+   "LATE": [
+    "2025-07-01 00:00:00",
+    "2100-01-01 00:00:00"
+   ]
+  }
+ },
+ "thresholds_source": "design defaults; owner labels not yet available; no threshold chosen from P&L",
+ "primary_hypothesis": {
+  "det": "E",
+  "tf": "H1",
+  "level": "1",
+  "entry": "E2",
+  "fam": "reversal4",
+  "target": "wave"
+ },
+ "configurations_tried": 2478,
+ "code_sha256": {
+  "w2data.py": "8a43ae721f9566a9d31208a8ed7c6d74f33f4accdaeca42c0c1f78bb6c2abba5",
+  "skeleton.py": "d553abb204d60ff1961e0c9d2c3f046d68ec06202c1ee98a0a9c70963ed5123f",
+  "events.py": "4463cb6e2b42cc08e1d408e6471e17f11457ee2c3d31bdf826014d84899fc01b",
+  "old_port.py": "33f2b90f4dd7ec54ee40466fa4177b75c7e5f9d7f57907b4397f5b23c07f6d42",
+  "templates_old.py": "cb48d804d89fcc7d198c6c4b389ce7238e2add20b65677c08ec3d7164d189cda",
+  "cwave.py": "d615a1374bb051891c9445615257991ea44927753c7f496b0d638525a3f09723",
+  "cwave.c": "5aac5b8b08b94bb36a72b72743431048a614e6c9c6a2f9c5ac89e6957015a4e2",
+  "det_geo.py": "0da4b2a09b7f88934816fa47f95037983e2049d7648b887f6f76f3dce9b182c7",
+  "det_pip.py": "350dc54cff4d94b280c33bb2ef9eb4c59a422bbf17b7e4046a52d480f37d50c9",
+  "templates_pip.py": "25f807ed45149382b7a1a9e1f76fb82758f125c32f32b99842668166573172d6",
+  "ensemble.py": "d328950397fc3b40336966068545b7687bdbd2258b3ff779f50b92a7358c154d",
+  "trade.py": "daed52cb553f40c349f1e0118345e97bd9f449747bd033b65885b404e2ce713e",
+  "trade_util.py": "b717a9ecad73cc682e34181d8ba348890cc9cb1311bdc4078cc453a6eac1d329"
+ }
+}

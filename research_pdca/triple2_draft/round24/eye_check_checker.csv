@@ -1,0 +1,75 @@
+﻿group_name,scene,verdict,reason,blind_order,pictures
+MSA A,msa_A01,あやしい,1時間足の上げは本物で、前の谷より上で止まった。ただ陽線1本だけで、損切りが5銭と狭い。利確23銭,32,cycle_research/msa_build2/pics/A01.png
+MSA A,msa_A02,あやしい,1時間足は上げた後の横ばい。5分足も上下に行ったり来たりの中で、下げている途中の小さい足で買い。損切り5銭は狭い。利確18銭,33,cycle_research/msa_build2/pics/A02.png
+MSA A,msa_A03,おかしい,3円の急落の直後なのに、古い山谷のせいで「上げの流れ」として買い。利確が271銭先(損切り8銭の36倍)でありえない,30,cycle_research/msa_build2/pics/A03.png
+MSA A,msa_A04,あやしい,1時間足は大きく下げた後の横ばいで、上げの流れが弱い。5分足は下げている途中の小さい陽線1本で買い。まだ向きが変わっていない。損切り15銭・利確60銭,2,cycle_research/msa_build2/pics/A04.png
+MSA A,msa_A05,あやしい,5分足は高値も安値も下がる下げ。戻りが前の山の手前で止まり、大きめの陰線が出た所で売り。ただ1時間足は横ばい気味で、戻りが深い。損切り12銭・利確34銭,67,cycle_research/msa_build2/pics/A05.png
+MSA A,msa_A06,おかしい,1時間足は下げた後の横ばいで、上げの流れが無い。5分足も行ったり来たりで、前の谷の近くまで下げた所の小さい足で買い。損切り8銭,54,cycle_research/msa_build2/pics/A06.png
+MSA A,msa_A07,あやしい,1時間足の上げは本物だが上で止まりかけ。5分足は下げの後の陽線1本で買い。前の谷より上なのは良い。損切り13銭・利確28銭,26,cycle_research/msa_build2/pics/A07.png
+MSA A,msa_A08,あやしい,1時間足は下げだが、5分足は横ばいの中で強く戻している最中。小さい陰線1本で売り。向きが変わったとは言えない。損切り13銭・利確40銭,15,cycle_research/msa_build2/pics/A08.png
+MSA A,msa_A09,おかしい,急落の後でまだ少しずつ下げている途中。大きな発表の直前。損切り5銭、利確は39銭先(8.6倍),56,cycle_research/msa_build2/pics/A09.png
+MSA A,msa_A10,あやしい,1時間足の下げは本物。ただ戻りがまだ少しずつ上がっている途中で、小さい陰線1本で売り。向きが変わったとは言えない。損切り10銭・利確56銭,9,cycle_research/msa_build2/pics/A10.png
+MSA A,msa_A11,あやしい,1時間足は上げで、5分足の押しは半分ほどで止まり前の谷より上。数本横ばいしてから買い。ただ損切り6銭は狭い。利確26銭,74,cycle_research/msa_build2/pics/A11.png
+MSA A,msa_A12,おかしい,朝の取引が薄い時間(スプレッドが広がる時間)の横ばい。損切りが3銭しかない。利確14銭,29,cycle_research/msa_build2/pics/A12.png
+MSA B,msa_B01,あやしい,上げの流れだが、大きな発表の時間の乱高下の中。足1本が20銭動く所で損切り6銭は狭い。利確18銭,51,cycle_research/msa_build2/pics/B01.png
+MSA B,msa_B02,あやしい,5分足は平均の線に沿ってきれいに上げていて、線まで押した所で買い。形は良いが損切りが4銭で、スプレッドで切られる。利確16銭,64,cycle_research/msa_build2/pics/B02.png
+MSA B,msa_B03,おかしい,指標の時間の乱高下の直後。平均の線に戻った所で売るが損切りが2銭で、スプレッドで切られる,18,cycle_research/msa_build2/pics/B03.png
+MSA B,msa_B04,あやしい,5分足は平均の線に沿ってきれいに上げていて、線まで押した所で買い。形は良いが損切りが4銭で、スプレッドで切られる。利確19銭,55,cycle_research/msa_build2/pics/B04.png
+MSA B,msa_B05,おかしい,1時間足は直近が下げていて、5分足も下げた後の小さい戻り。平均の線の所で買うが損切り4銭,42,cycle_research/msa_build2/pics/B05.png
+MSA B,msa_B06,あやしい,1時間足も5分足も下げで、平均の線まで戻った所で売り。考え方は合うが、足1本が20〜30銭動く所で損切り7銭は狭い。利確24銭,39,cycle_research/msa_build2/pics/B06.png
+MSA B,msa_B07,おかしい,1時間足の最後は大きく下げていて、5分足も下げた後。平均の線の所で買うが損切りが2銭しかなく、普通のスプレッドで切られる,6,cycle_research/msa_build2/pics/B07.png
+MSA B,msa_B08,おかしい,1時間足は急落と急騰の後で向きが無い。5分足の急落の戻りを平均の線で売るが損切り3銭,60,cycle_research/msa_build2/pics/B08.png
+MSA B,msa_B09,あやしい,上げの流れは本物だが、急に跳ねた長いひげの直後。利確はそのひげの先(88銭)で、損切りは9銭。足1本が30銭動く所で9銭は狭い,8,cycle_research/msa_build2/pics/B09.png
+MSA B,msa_B10,あやしい,下げの流れは本物だが、指標で2円落ちた直後の戻り。足1本が30〜50銭動く所で損切り18銭は狭い。利確74銭,45,cycle_research/msa_build2/pics/B10.png
+MSA B,msa_B11,あやしい,1時間足は上げだが荒い。5分足は上げ→下げ→上げと行き来した後の平均の線で買い。損切り6銭は狭い。利確18銭,46,cycle_research/msa_build2/pics/B11.png
+MSA B,msa_B12,おかしい,1時間足は急落の後の戻りで向きがはっきりしない。5分足は行ったり来たり。損切り4銭,40,cycle_research/msa_build2/pics/B12.png
+23回目(ドル円),r23_001,あやしい,下げの流れはあるが、戻りが強く上がっている一番上で、5分足数本の小さい谷割れで売り。損切り9pips・利確36pips,65,triple2_draft/round23/pictures/001_big.webp;triple2_draft/round23/pictures/001_mid.webp;triple2_draft/round23/pictures/001_entry.webp
+23回目(ドル円),r23_002,まとも,強い上げの流れの押し。帯の中で一番下→戻り→上がった安値→山越えがそろった。損切り33pips。利確166pipsは急なひげの先で遠い,27,triple2_draft/round23/pictures/002_big.webp;triple2_draft/round23/pictures/002_mid.webp;triple2_draft/round23/pictures/002_entry.webp
+23回目(ドル円),r23_003,まとも,階段のような上げの流れ。押しは浅い(帯の上)が、一番下→戻り→上がった安値→山越えが20本ほどかけて出来ている。損切り12pips・利確31pips,28,triple2_draft/round23/pictures/003_big.webp;triple2_draft/round23/pictures/003_mid.webp;triple2_draft/round23/pictures/003_entry.webp
+23回目(ドル円),r23_004,あやしい,下げは始まったばかりで、その前は強い上げ。急に跳ねた直後の5分足数本の小さい形で売り。損切り23pips・利確77pips,20,triple2_draft/round23/pictures/004_big.webp;triple2_draft/round23/pictures/004_mid.webp;triple2_draft/round23/pictures/004_entry.webp
+23回目(ドル円),r23_005,まとも,上げの流れは本物。押しは浅い(帯の上の端)が、そこで何度か止まってから小さい山を越えた。損切り15pips・利確37pips,17,triple2_draft/round23/pictures/005_big.webp;triple2_draft/round23/pictures/005_mid.webp;triple2_draft/round23/pictures/005_entry.webp
+23回目(ドル円),r23_006,まとも,強い上げの流れの押し。帯の中で一番下→戻り→上がった安値→山越えが15本ほどかけて出来た。損切り33pips・利確86pips,59,triple2_draft/round23/pictures/006_big.webp;triple2_draft/round23/pictures/006_mid.webp;triple2_draft/round23/pictures/006_entry.webp
+23回目(ドル円),r23_007,まとも,強い上げの流れの中の押し。帯の中で一番下→戻り→上がった安値→山越えの順がそろっている。損切り42pips・利確96pips。入る足が大きく、入る値は少し高い,7,triple2_draft/round23/pictures/007_big.webp;triple2_draft/round23/pictures/007_mid.webp;triple2_draft/round23/pictures/007_entry.webp
+23回目(ドル円),r23_008,あやしい,下げの流れは本物だが、戻りがまだ強く上がっている一番上で、5分足数本の小さい形で売り。利確210pipsは遠い。損切り30pips,22,triple2_draft/round23/pictures/008_big.webp;triple2_draft/round23/pictures/008_mid.webp;triple2_draft/round23/pictures/008_entry.webp
+23回目(ドル円),r23_009,まとも,上げの流れは本物(安値が上がり続けている)。押しは帯の上の端で止まり、底を作って小さい山を越えた。脚が急な数本なのが気になる。損切り22pips・利確68pips,4,triple2_draft/round23/pictures/009_big.webp;triple2_draft/round23/pictures/009_mid.webp;triple2_draft/round23/pictures/009_entry.webp
+23回目(ドル円),r23_010,まとも,下げの流れがきれい(高値も安値も下がる)。戻りが帯の真ん中で止まり、横ばい→下がった高値→谷割れ。損切り29pips・利確89pips,23,triple2_draft/round23/pictures/010_big.webp;triple2_draft/round23/pictures/010_mid.webp;triple2_draft/round23/pictures/010_entry.webp
+23回目(ドル円),r23_011,おかしい,大きい図は急落の後の上げ下げで横ばい。上げの流れではない。急に下げた直後の5分足数本の小さい山越えで買い。損切り17pips・利確102pipsは遠い,68,triple2_draft/round23/pictures/011_big.webp;triple2_draft/round23/pictures/011_mid.webp;triple2_draft/round23/pictures/011_entry.webp
+23回目(ドル円),r23_012,あやしい,上げの流れはきれいで押しも帯の上の端。ただ入りの形が急落直後の5分足数本だけで、まだ下げ止まりが見えない。損切り27pips・利確84pips,73,triple2_draft/round23/pictures/012_big.webp;triple2_draft/round23/pictures/012_mid.webp;triple2_draft/round23/pictures/012_entry.webp
+23回目(ドル円),r23_013,あやしい,上げの流れはきれいで押しも帯の中。ただ15分足はまだ下げ続けていて、底から数本の小さい山越えで買い。損切り27pips・利確119pipsは遠い,53,triple2_draft/round23/pictures/013_big.webp;triple2_draft/round23/pictures/013_mid.webp;triple2_draft/round23/pictures/013_entry.webp
+23回目(ドル円),r23_014,まとも,上げの流れがきれいで脚も長い。押しが帯の真ん中まで来て、一番下→戻り→上がった安値→山越えがそろった。損切り47pips・利確103pips,14,triple2_draft/round23/pictures/014_big.webp;triple2_draft/round23/pictures/014_mid.webp;triple2_draft/round23/pictures/014_entry.webp
+23回目(ドル円),r23_015,まとも,上げの脚ははっきり。押しは帯の上の端に触れただけで浅いが、底を2回試して小さい山を越えた。損切り35pips・利確80pips,1,triple2_draft/round23/pictures/015_big.webp;triple2_draft/round23/pictures/015_mid.webp;triple2_draft/round23/pictures/015_entry.webp
+23回目(ドル円),r23_016,まとも,何日も続く下げの流れ。戻りが帯の端で止まり、横ばいの後に大きめの足で谷を割った。損切り22pips・利確56pips,58,triple2_draft/round23/pictures/016_big.webp;triple2_draft/round23/pictures/016_mid.webp;triple2_draft/round23/pictures/016_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_19,まとも,急落の後に高値と安値が上がってきた所の押し。帯の上の端で底を固めて小さい山を越えた。損切り9pips・利確25pips,35,triple2_draft/round24/pictures/AUDUSD_19_big.webp;triple2_draft/round24/pictures/AUDUSD_19_mid.webp;triple2_draft/round24/pictures/AUDUSD_19_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_20,あやしい,その前は横ばいで、上げは脚1本だけ。押しは帯の上の端。入りの形はあるが小さい。損切り14pips・利確35pips,16,triple2_draft/round24/pictures/AUDUSD_20_big.webp;triple2_draft/round24/pictures/AUDUSD_20_mid.webp;triple2_draft/round24/pictures/AUDUSD_20_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_21,まとも,横ばいを下に抜けた下げ。戻りが帯の中で丸く止まり、下がった高値を作ってから谷を割った。損切り13pips・利確37pips,38,triple2_draft/round24/pictures/AUDUSD_21_big.webp;triple2_draft/round24/pictures/AUDUSD_21_mid.webp;triple2_draft/round24/pictures/AUDUSD_21_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_22,あやしい,横ばいを上に抜けた脚1本で、流れはまだ若い。押しは帯の上の端で底を固めて山を越えた。損切り8pips・利確31pips,57,triple2_draft/round24/pictures/AUDUSD_22_big.webp;triple2_draft/round24/pictures/AUDUSD_22_mid.webp;triple2_draft/round24/pictures/AUDUSD_22_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_23,あやしい,急騰の後に下げ続けている流れ。入りの形はあるが、金曜の夜で損切り6pipsは狭い。利確24pips,52,triple2_draft/round24/pictures/AUDUSD_23_big.webp;triple2_draft/round24/pictures/AUDUSD_23_mid.webp;triple2_draft/round24/pictures/AUDUSD_23_entry.webp
+24回目 豪ドル米ドル,r24_AUDUSD_24,あやしい,横ばいを上に抜けた急な脚1本で、流れはまだ若い。入りの形はあるが損切り7pipsは狭い。利確30pips,70,triple2_draft/round24/pictures/AUDUSD_24_big.webp;triple2_draft/round24/pictures/AUDUSD_24_mid.webp;triple2_draft/round24/pictures/AUDUSD_24_entry.webp
+24回目 ユーロ円,r24_EURJPY_01,まとも,下げの流れがあり、戻りが帯の中で止まって横ばい→高値が下がる→谷割れ。損切り18pips。利確106pipsは少し遠い,21,triple2_draft/round24/pictures/EURJPY_01_big.webp;triple2_draft/round24/pictures/EURJPY_01_mid.webp;triple2_draft/round24/pictures/EURJPY_01_entry.webp
+24回目 ユーロ円,r24_EURJPY_02,まとも,荒いが上げの流れ。押しが帯の中で何度か止まり、一番下→戻り→上がった安値→山越え。損切り23pips・利確58pips,50,triple2_draft/round24/pictures/EURJPY_02_big.webp;triple2_draft/round24/pictures/EURJPY_02_mid.webp;triple2_draft/round24/pictures/EURJPY_02_entry.webp
+24回目 ユーロ円,r24_EURJPY_03,あやしい,その前は下げで、上げは戻りの途中とも見える。入る所は急落の後に長く底を固めてから山を越えていて形は良い。損切り23pips・利確61pips,37,triple2_draft/round24/pictures/EURJPY_03_big.webp;triple2_draft/round24/pictures/EURJPY_03_mid.webp;triple2_draft/round24/pictures/EURJPY_03_entry.webp
+24回目 ユーロ円,r24_EURJPY_04,おかしい,下げは大きい足1〜2本で出来た急落で、流れとは言えない。戻りがまだ強く上がっている一番上で、5分足数本の小さい形で売り。利確142pipsは遠い,3,triple2_draft/round24/pictures/EURJPY_04_big.webp;triple2_draft/round24/pictures/EURJPY_04_mid.webp;triple2_draft/round24/pictures/EURJPY_04_entry.webp
+24回目 ユーロ円,r24_EURJPY_05,まとも,下げの流れは本物。戻りが帯の中で止まり、高値が下がってから小さい谷を割った。ただ荒い相場で損切り127pips・利確321pipsと大きく、すぐ抜ける型ではない,12,triple2_draft/round24/pictures/EURJPY_05_big.webp;triple2_draft/round24/pictures/EURJPY_05_mid.webp;triple2_draft/round24/pictures/EURJPY_05_entry.webp
+24回目 ユーロ円,r24_EURJPY_06,まとも,何日も続く下げの流れ。戻りが帯の端で止まり、一番上→戻りの谷→下がった高値→谷割れが15分足でそろった。損切り26pips・利確96pips,71,triple2_draft/round24/pictures/EURJPY_06_big.webp;triple2_draft/round24/pictures/EURJPY_06_mid.webp;triple2_draft/round24/pictures/EURJPY_06_entry.webp
+24回目 ユーロドル,r24_EURUSD_07,まとも,上げの流れの中の押し。帯の上の端で長く横ばいして底を固め、小さい山を越えた。損切り7pipsは少し狭い。利確43pips,47,triple2_draft/round24/pictures/EURUSD_07_big.webp;triple2_draft/round24/pictures/EURUSD_07_mid.webp;triple2_draft/round24/pictures/EURUSD_07_entry.webp
+24回目 ユーロドル,r24_EURUSD_08,あやしい,大きい図は上げ下げが入り交じった横ばいで、下げの流れとは言えない。戻りは帯の端に触れただけ。入る所は小さい谷割れで形はある。損切り11pips・利確25pips,5,triple2_draft/round24/pictures/EURUSD_08_big.webp;triple2_draft/round24/pictures/EURUSD_08_mid.webp;triple2_draft/round24/pictures/EURUSD_08_entry.webp
+24回目 ユーロドル,r24_EURUSD_09,あやしい,大きい図は急落と急騰が続いた横ばいで、上げの流れではない。入る所は底固めの後の山越えで形は良い。損切り21pips・利確43pips,19,triple2_draft/round24/pictures/EURUSD_09_big.webp;triple2_draft/round24/pictures/EURUSD_09_mid.webp;triple2_draft/round24/pictures/EURUSD_09_entry.webp
+24回目 ユーロドル,r24_EURUSD_10,あやしい,大きい図は上げ下げの横ばいで、下げの流れではない。入る所は帯の中で山を2つ作ってからの谷割れで形は良い。損切り9pips・利確19pips,49,triple2_draft/round24/pictures/EURUSD_10_big.webp;triple2_draft/round24/pictures/EURUSD_10_mid.webp;triple2_draft/round24/pictures/EURUSD_10_entry.webp
+24回目 ユーロドル,r24_EURUSD_11,あやしい,大きい図はひげの多い横ばいで、下げの流れではない。戻りはゆっくり上げ続けた後の小さい谷割れ。損切り10pips・利確33pips,61,triple2_draft/round24/pictures/EURUSD_11_big.webp;triple2_draft/round24/pictures/EURUSD_11_mid.webp;triple2_draft/round24/pictures/EURUSD_11_entry.webp
+24回目 ユーロドル,r24_EURUSD_12,あやしい,上げ始めて間もない。押しが浅く帯に届いていない。形はあるが損切り7pips・利確17pipsと小さい,31,triple2_draft/round24/pictures/EURUSD_12_big.webp;triple2_draft/round24/pictures/EURUSD_12_mid.webp;triple2_draft/round24/pictures/EURUSD_12_entry.webp
+24回目 ポンドドル,r24_GBPUSD_13,まとも,何日も続く下げの流れ。戻りが帯の端で長く横ばいしてから小さい谷を割った。損切り10pips・利確43pips,63,triple2_draft/round24/pictures/GBPUSD_13_big.webp;triple2_draft/round24/pictures/GBPUSD_13_mid.webp;triple2_draft/round24/pictures/GBPUSD_13_entry.webp
+24回目 ポンドドル,r24_GBPUSD_14,あやしい,上げの脚は強く、押しも帯の上の端。ただ入りの形が下げた直後の5分足数本だけで小さい。損切り18pips・利確73pips,44,triple2_draft/round24/pictures/GBPUSD_14_big.webp;triple2_draft/round24/pictures/GBPUSD_14_mid.webp;triple2_draft/round24/pictures/GBPUSD_14_entry.webp
+24回目 ポンドドル,r24_GBPUSD_15,あやしい,大きい図は長いひげの多い上げ下げで、下げの流れがきれいではない。戻りは帯の下の端に触れただけ。小さい谷割れの形はある。損切り22pips・利確46pips,10,triple2_draft/round24/pictures/GBPUSD_15_big.webp;triple2_draft/round24/pictures/GBPUSD_15_mid.webp;triple2_draft/round24/pictures/GBPUSD_15_entry.webp
+24回目 ポンドドル,r24_GBPUSD_16,まとも,何日も続く下げの流れ。戻りが帯の中で数時間止まり、高値が下がってから小さい谷を割った。損切り17pips・利確35pips,36,triple2_draft/round24/pictures/GBPUSD_16_big.webp;triple2_draft/round24/pictures/GBPUSD_16_mid.webp;triple2_draft/round24/pictures/GBPUSD_16_entry.webp
+24回目 ポンドドル,r24_GBPUSD_17,あやしい,下げの流れは本物。ただ戻りが2日かけてまだ上げ続けている所で、5分足数本の小さい谷割れで売り。損切り16pips・利確58pips,66,triple2_draft/round24/pictures/GBPUSD_17_big.webp;triple2_draft/round24/pictures/GBPUSD_17_mid.webp;triple2_draft/round24/pictures/GBPUSD_17_entry.webp
+24回目 ポンドドル,r24_GBPUSD_18,あやしい,その前に大きく下げていて、上げは戻りの途中とも見える。入りの形はそろっている。損切り12pips・利確41pips,72,triple2_draft/round24/pictures/GBPUSD_18_big.webp;triple2_draft/round24/pictures/GBPUSD_18_mid.webp;triple2_draft/round24/pictures/GBPUSD_18_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_003,あやしい,大きい図は上げ下げの横ばい。急に跳ねたひげの直後に、5分足数本の小さい形で売り。損切り15pips・利確37pips,43,triple2_draft/round22/pictures/C3_S1_003_big.webp;triple2_draft/round22/pictures/C3_S1_003_mid.webp;triple2_draft/round22/pictures/C3_S1_003_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_007,あやしい,上げの流れは本物で押しも帯の中。ただ15分足はまだ下げ続けていて、入りの形は底の5分足数本だけ。損切り32pips・利確165pipsは遠い,34,triple2_draft/round22/pictures/C3_S1_007_big.webp;triple2_draft/round22/pictures/C3_S1_007_mid.webp;triple2_draft/round22/pictures/C3_S1_007_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_011,まとも,上げの脚が2本続いた後の押し。帯の上の端を2回試して、戻り→上がった安値→山越え。損切り23pips・利確57pips,48,triple2_draft/round22/pictures/C3_S1_011_big.webp;triple2_draft/round22/pictures/C3_S1_011_mid.webp;triple2_draft/round22/pictures/C3_S1_011_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_015,あやしい,下げの流れは本物だが、戻りがまだ強く上がっている一番上で、5分足数本の小さい形で売り。利確210pipsは遠い。損切り30pips,25,triple2_draft/round22/pictures/C3_S1_015_big.webp;triple2_draft/round22/pictures/C3_S1_015_mid.webp;triple2_draft/round22/pictures/C3_S1_015_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_019,あやしい,横ばいから上に抜けたばかりで流れがまだ若い。押しは帯に触れただけで、急に下げた直後の数本の小さい形で買い。損切り31pips・利確73pips,13,triple2_draft/round22/pictures/C3_S1_019_big.webp;triple2_draft/round22/pictures/C3_S1_019_mid.webp;triple2_draft/round22/pictures/C3_S1_019_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_023,あやしい,上げの流れは本物で押しも帯の上の端。ただ入りの形(一番下・戻り・上がった安値)が5分足数本でとても小さい。損切り17pips・利確73pips,11,triple2_draft/round22/pictures/C3_S1_023_big.webp;triple2_draft/round22/pictures/C3_S1_023_mid.webp;triple2_draft/round22/pictures/C3_S1_023_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_031,おかしい,その前は横ばいで、上げは発表で跳ねた1〜2本。押しはまだ下げ続けていて、入りの形も数本だけ。損切り27pips・利確120pipsは遠い,69,triple2_draft/round22/pictures/C3_S1_031_big.webp;triple2_draft/round22/pictures/C3_S1_031_mid.webp;triple2_draft/round22/pictures/C3_S1_031_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_035,おかしい,大きい図は急落の後の上げ下げで横ばい。上げの流れではない。入りの形も急に下げた直後の5分足数本だけ。損切り17pips・利確102pipsは遠い,24,triple2_draft/round22/pictures/C3_S1_035_big.webp;triple2_draft/round22/pictures/C3_S1_035_mid.webp;triple2_draft/round22/pictures/C3_S1_035_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_039,あやしい,上げの流れはきれいで押しも帯の上の端。ただ入りの形が急落直後の5分足数本だけで、まだ下げ止まりが見えない。損切り26pips・利確85pips,41,triple2_draft/round22/pictures/C3_S1_039_big.webp;triple2_draft/round22/pictures/C3_S1_039_mid.webp;triple2_draft/round22/pictures/C3_S1_039_entry.webp
+物差し(22回目 C3 S1),r22_C3_S1_043,あやしい,下げの流れは本物で戻りも帯の中。ただ入りの形(一番上・戻りの谷・下がった高値)が5分足数本で小さい。損切り30pips・利確78pips,62,triple2_draft/round22/pictures/C3_S1_043_big.webp;triple2_draft/round22/pictures/C3_S1_043_mid.webp;triple2_draft/round22/pictures/C3_S1_043_entry.webp

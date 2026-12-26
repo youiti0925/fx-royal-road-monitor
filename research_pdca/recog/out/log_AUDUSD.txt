@@ -1,0 +1,2 @@
+AUDUSD recognised+simulated 28017 {} 87s
+AUDUSD done 219s

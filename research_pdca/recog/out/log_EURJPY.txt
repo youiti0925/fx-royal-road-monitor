@@ -1,0 +1,2 @@
+EURJPY recognised+simulated 28090 {} 28s
+EURJPY done 67s

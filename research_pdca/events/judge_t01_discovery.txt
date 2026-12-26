@@ -1,0 +1,27 @@
+T01 discovery phase. code sha256 e92de76ef960702da601097d9bf596563f4ce57cebbce1b92dcc400d3b94be65
+data end 2020-12-31 19:01:00+00:00. FOMC events in phase 47, traded 46, skipped {'no_atr': 1}
+L1  win 63.0% (break-even 36.9%) mean +12.65 median +12.70
+L2  win 63.0% (break-even 36.9%) mean +12.65 median +12.70
+L3  win 58.7% (break-even 34.8%) mean +11.65 median +11.70
+V70 win 71.7% (break-even 46.4%) mean +11.20 median +13.84   (display only, never gated)
+L3 minus 1.5 pips swap allowance (not measured, report only): mean +10.15
+t 2.65 (one-sided p 0.0055); placebo mean -2.28, placebo difference +14.93, t 2.95, p 0.0025 (n 46, 0 events without placebo)
+coin flip p 0.0025 (mean of flips -1.09)
+primary EURUSD L1 +15.81; per pair L1: EURUSD +15.81, GBPUSD +16.16, AUDUSD +5.99
+entry +5 min L1 +12.63 (n 46)
+by year (n, win, mean L1): 2015: 7 57% +19.7; 2016: 8 62% +2.8; 2017: 8 50% +19.1; 2018: 8 62% +3.8; 2019: 8 50% +1.5; 2020: 7 100% +32.4
+years positive 6 of 6; without best year (2020) +9.11; without best 3 events +7.04
+worst event L2 -35.1; worst pair trade L2 -114.1; mean stop 88 pips; pair stop-outs 6; events beyond -(stop+10): 0
+max drawdown L1 78, total L1 582
+entry spread pips median 0.30 mean 0.30 max 0.60; fills in a stress window 0; fills on a bar with crossed raw quotes 20
+descriptive: sign test p 0.0519 (29 wins of 46); 5%-winsorised mean +10.89 t 2.72; events vs 220 distinct placebo days (mean -2.96): Welch t 2.80 p 0.0032
+
+ok   1 events >= 40 (and clusters >= 30)
+ok   2 mean > 0 at L1, L2, L3 and on EURUSD alone
+ok   3 max(placebo-difference p, coin p) <= 0.10/15 and placebo-difference t >= 2.0
+ok   4 positive in >= 4 of 6 years, without best year > 0, without best 3 events > 0
+ok   5 placebo difference > 0 with t >= 1.65, coin p <= 0.05
+ok   6 no event worse than -(stop+10) at L2, drawdown <= total
+ok   7 entry 5 min later still > 0
+VERDICT discovery: PASS
+"70% win rate" label allowed in this phase: no (win 63.0% < 70)

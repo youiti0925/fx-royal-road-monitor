@@ -1,0 +1,26 @@
+2015-21 n=532 win=59.6 BE=45.6 net=+3.04 median=+1.90 t=2.93 maxDD=184pips worst=-104
+2022-26 n=348 win=55.2 BE=43.9 net=+3.83 median=+1.80 t=2.96 maxDD=249pips worst=-78
+ALL n=880 win=57.8 BE=45.2 net=+3.35 median=+1.90 t=4.14 maxDD=249pips worst=-104
+other days n=2096 win=50.3 BE=49.1 net=+0.34 median=+0.10 t=0.72 maxDD=1232pips worst=-189
+without best 10 and worst 10: n=860 win=58.0 BE=45.6 net=+2.87 median=+1.90 t=5.24 maxDD=249pips worst=-47
+years: {2015: 41, 2016: 516, 2017: 340, 2018: 81, 2019: 182, 2020: 365, 2021: 94, 2022: 500, 2023: 73, 2024: 339, 2025: 533, 2026: -114}
+cost 0.3 n=880 win=57.8 BE=45.2 net=+3.35 median=+1.90 t=4.14 maxDD=249pips worst=-104
+cost 0.8 n=880 win=55.2 BE=44.5 net=+2.85 median=+1.40 t=3.52 maxDD=266pips worst=-105
+cost 1.5 n=880 win=52.5 BE=44.4 net=+2.15 median=+0.70 t=2.66 maxDD=293pips worst=-105
+--- by day kind
+5-25 n=687 win=56.8 BE=46.5 net=+2.77 median=+1.40 t=2.86 maxDD=297pips worst=-104
+month end n=193 win=61.7 BE=40.2 net=+5.43 median=+4.00 t=4.18 maxDD=100pips worst=-77
+--- timing neighbours (information only)
+09:50 11:55 n=880 win=54.5 BE=45.2 net=+2.57 median=+1.55 t=3.28 maxDD=259pips worst=-101
+10:00 11:55 n=880 win=51.9 BE=46.1 net=+1.49 median=+0.65 t=1.98 maxDD=314pips worst=-96
+10:05 11:55 n=880 win=50.2 BE=47.0 net=+0.79 median=+0.00 t=1.17 maxDD=341pips worst=-89
+09:55 10:55 n=881 win=56.9 BE=45.5 net=+2.43 median=+1.60 t=4.65 maxDD=274pips worst=-106
+09:55 12:55 n=881 win=55.2 BE=43.0 net=+4.03 median=+1.70 t=3.62 maxDD=400pips worst=-158
+09:55 14:55 n=881 win=56.5 BE=46.3 net=+4.14 median=+2.90 t=3.56 maxDD=628pips worst=-180
+08:55 09:55 n=879 win=41.9 BE=50.8 net=-2.21 median=-2.60 t=-3.84 maxDD=2171pips worst=-67
+--- stops (information only)
+15 n=880 win=52.7 BE=40.3 net=+3.15 median=+0.65 t=4.19 maxDD=157pips worst=-15
+20 n=880 win=55.8 BE=42.9 net=+3.37 median=+1.40 t=4.39 maxDD=187pips worst=-20
+30 n=880 win=57.0 BE=44.3 net=+3.36 median=+1.60 t=4.27 maxDD=218pips worst=-30
+50 n=880 win=57.8 BE=45.1 net=+3.38 median=+1.90 t=4.22 maxDD=249pips worst=-50
+--- EURJPY 2022-26 n=348 win=57.5 BE=44.7 net=+4.58 median=+3.35 t=3.43 maxDD=135pips worst=-78

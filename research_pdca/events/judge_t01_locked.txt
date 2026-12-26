@@ -1,0 +1,27 @@
+T01 locked phase. code sha256 e92de76ef960702da601097d9bf596563f4ce57cebbce1b92dcc400d3b94be65
+data end 2026-12-18 21:59:00+00:00. FOMC events in phase 48, traded 43, skipped {'no_data': 1, 'no_atr': 4}
+L1  win 55.8% (break-even 45.2%) mean +5.40 median +3.60
+L2  win 55.8% (break-even 45.2%) mean +5.40 median +3.60
+L3  win 53.5% (break-even 44.9%) mean +4.40 median +2.60
+V70 win 60.5% (break-even 51.4%) mean +4.20 median +8.90   (display only, never gated)
+L3 minus 1.5 pips swap allowance (not measured, report only): mean +2.90
+t 1.04 (one-sided p 0.1521); placebo mean -0.76, placebo difference +6.16, t 0.93, p 0.1778 (n 43, 0 events without placebo)
+coin flip p 0.0745 (mean of flips -1.92)
+primary EURUSD L1 +1.23; per pair L1: EURUSD +1.23, GBPUSD +7.81, AUDUSD +7.15
+entry +5 min L1 +4.81 (n 43)
+by year (n, win, mean L1): 2021: 8 38% -9.9; 2022: 8 88% +17.6; 2023: 8 75% +20.5; 2024: 7 57% +25.1; 2025: 6 33% -14.9; 2026: 6 33% -13.4
+years positive 3 of 6; without best year (2024) +1.58; without best 3 events +0.07
+worst event L2 -56.8; worst pair trade L2 -89.8; mean stop 77 pips; pair stop-outs 7; events beyond -(stop+10): 0
+max drawdown L1 189, total L1 232
+entry spread pips median 0.23 mean 0.25 max 0.43; fills in a stress window 0; fills on a bar with crossed raw quotes 8
+descriptive: sign test p 0.2712 (24 wins of 43); 5%-winsorised mean +4.73 t 0.98; events vs 186 distinct placebo days (mean +0.77): Welch t 0.76 p 0.2237
+
+ok   1 traded events >= 40
+ok   2 mean > 0 at L1, L2 and L3
+ok   3 mean L1 >= 4.22 pips
+FAIL 4 placebo-difference one-sided p <= 0.05 (Holm, one carried rule)
+FAIL 5 placebo difference > 0 with t >= 1.65
+FAIL 6 mean L1 positive in >= 4 of the 6 calendar years 2021-2026
+ok   7 no event worse than -(stop+10) at L2, drawdown <= total
+VERDICT locked: FAIL
+"70% win rate" label allowed in this phase: no (win 55.8% < 70)

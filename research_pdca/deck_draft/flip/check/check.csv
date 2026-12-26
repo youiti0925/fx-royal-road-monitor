@@ -1,0 +1,7 @@
+﻿type,ladder,entries,csv_rows,csv_same,dir_wrong,dup_time_side,stop_touched_m1,recent_extreme_before_target,of_which_rr_to_it_under2,break_or_intact_fail,touch1_within3bars_of_break,arc_under_1atr,arc_median,rise_between_touches_under_1atr,closes_above_line_in_50_bars_before,entry_dow_agrees,fix_recent_extreme,fix_plus_entry_dow,bandwidth_wider_than_5bars_ago
+a,big,42,42,1,1,0,0,40,25,0.0,17.0,3.0,2.22,3.0,21.0,36,17/17/週0.10/日0.02,12/12/週0.07/日0.01,
+b,big,508,508,1,5,0,0,484,259,,,,,,,362,249/249/週1.41/日0.28,152/152/週0.86/日0.17,
+c,big,361,361,1,3,0,0,356,307,,,,,,,361,54/54/週0.31/日0.06,54/54/週0.31/日0.06,329.0
+a,small,115,115,1,0,0,0,109,85,0.0,43.0,10.0,2.28,8.0,67.0,94,30/30/週0.17/日0.03,25/25/週0.14/日0.03,
+b,small,1404,1404,1,5,0,0,1348,837,,,,,,,1111,567/567/週3.20/日0.65,427/427/週2.41/日0.49,
+c,small,1008,1008,1,2,0,0,990,877,,,,,,,1008,131/131/週0.74/日0.15,131/131/週0.74/日0.15,932.0

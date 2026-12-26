@@ -1,0 +1,11 @@
+﻿version,target,抜け,戻り,合計,足の組の合計
+base,far,149,119,268,358
+base,near,93,79,172,218
+off,far,149,187,336,447
+off,near,93,132,225,288
+color,far,149,119,268,358
+color,near,93,79,172,218
+valid,far,241,169,410,539
+valid,near,162,116,278,349
+buildup,far,149,76,225,304
+buildup,near,93,51,144,183

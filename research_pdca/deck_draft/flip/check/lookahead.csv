@@ -1,0 +1,7 @@
+type,ladder,decision,rows,same
+a,big,2024-12-13 07:15:00,39,True
+b,big,2024-02-16 06:15:00,311,True
+c,big,2023-05-17 05:15:00,157,True
+a,small,2023-11-08 20:50:00,64,True
+b,small,2022-03-31 09:40:00,83,True
+c,small,2024-11-01 05:45:00,819,True

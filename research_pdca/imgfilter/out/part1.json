@@ -1,0 +1,93 @@
+{
+ "kept_true": 50,
+ "rejected_false": 41,
+ "rejected_hard_neg": 19,
+ "missing": 0,
+ "pass": true,
+ "rejection_by_origin": {
+  "N1": [
+   3,
+   4
+  ],
+  "N2": [
+   4,
+   4
+  ],
+  "N3": [
+   4,
+   4
+  ],
+  "N4": [
+   4,
+   4
+  ],
+  "N5": [
+   1,
+   4
+  ],
+  "N6": [
+   3,
+   4
+  ],
+  "random_walk": [
+   11,
+   13
+  ],
+  "shuffled": [
+   11,
+   13
+  ]
+ },
+ "keep_by_family_noise": {
+  "double_bottom@0.5": [
+   4,
+   4
+  ],
+  "double_bottom@1.0": [
+   4,
+   4
+  ],
+  "double_bottom@1.5": [
+   4,
+   4
+  ],
+  "double_top@0.5": [
+   4,
+   4
+  ],
+  "double_top@1.0": [
+   5,
+   5
+  ],
+  "double_top@1.5": [
+   4,
+   4
+  ],
+  "head_and_shoulders@0.5": [
+   4,
+   4
+  ],
+  "head_and_shoulders@1.0": [
+   5,
+   5
+  ],
+  "head_and_shoulders@1.5": [
+   4,
+   4
+  ],
+  "inverse_head_and_shoulders@0.5": [
+   4,
+   4
+  ],
+  "inverse_head_and_shoulders@1.0": [
+   4,
+   4
+  ],
+  "inverse_head_and_shoulders@1.5": [
+   4,
+   4
+  ]
+ },
+ "auc_score": 0.997,
+ "auc_quality": 0.8716
+}

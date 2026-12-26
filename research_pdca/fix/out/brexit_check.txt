@@ -1,0 +1,4 @@
+time only | that day 430.9 | all n=532 win=59.6 BE=45.6 net=+3.04 median=+1.90 t=2.93 maxDD=184pips worst=-104 
+   without it n=531 win=59.5 BE=48.6 net=+2.24 median=+1.90 t=3.40 maxDD=184pips worst=-104
+tp8 sl30 | that day 7.7 | all n=532 win=69.0 BE=57.6 net=+1.85 median=+7.70 t=4.62 maxDD=104pips worst=-30 
+   without it n=531 win=68.9 BE=57.6 net=+1.84 median=+7.70 t=4.59 maxDD=104pips worst=-30

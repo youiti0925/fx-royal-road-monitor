@@ -30,6 +30,10 @@ out/
 logs/
 *.log
 
+# v2 runtime data (corpus, archives, progress, prompts, dashboard)
+data/
+docs/live_dashboard/
+
 # Editor / OS
 .idea/
 .vscode/
@@ -38,3 +42,24 @@ Thumbs.db
 
 # Notebook checkpoints
 .ipynb_checkpoints/
+research_pdca/**/*.pkl
+research_pdca/**/*.npy
+research_pdca/**/*.npz
+__pycache__/
+research_pdca/imgcontext/read/
+research_pdca/confluence/**/out/
+research_pdca/confluence/**/.venv/
+research_pdca/**/*.parquet
+research_pdca/events/cache*/
+research_pdca/materials/drive/
+research_pdca/textbooks/classics_dl/
+research_pdca/textbooks/papers_precise_rules/
+research_pdca/textbooks/jp_books/
+research_pdca/materials/owner_messages_compaction_summaries.txt
+research_pdca/materials/owner_messages_context.txt
+research_pdca/materials/owner_messages_raw_all.txt
+research_pdca/textbooks/megabank_captions/
+research_pdca/triple/cache/
+research_pdca/triple/out/
+research_pdca/textbooks/figures/
+research_pdca/triple2_draft/charts/*.png

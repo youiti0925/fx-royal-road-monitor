@@ -1,0 +1,110 @@
+item,value,class,material_quote,where_used
+Pairs tested,"EURUSD, GBPUSD, USDJPY, AUDUSD, EURJPY",filled_by_ai,CORE K70 (show_owner): pairs not fixed in material; owner must confirm,research_pdca/trendfirst/code/lib.py:20
+Test period and three sub-periods,2022-01-01..2027-01-01; splits at 2024-01-01 and 2025-07-01,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:21-22; research_pdca/trendfirst/code/charts.py:429
+Entry (trigger) timeframe,H1 signals,filled_by_ai,CORE K70: owner only said 「5分でもいいのでは」; timeframe not fixed,research_pdca/trendfirst/code/entries.py:217-253
+Price side for bars and signals,bid OHLC,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:41
+H4 bar boundary,4h buckets on UTC midnight,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:96-97
+D1 day boundary,17:00 New York,filled_by_ai,Not in owner material (only AI design docs in LEDGER),research_pdca/code/data.py:90-93; research_pdca/trendfirst/code/lib.py:101
+D1 valid day,weekday and >=720 one-minute rows,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:100
+ATR period,14 (Wilder),material,docs/doctrine_v7.md L440: 「Average True Range (14期間)」,src/fx_monitor/structure/waves.py:26
+ATR warm-up bars,15,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:24
+Swing definition H4,"ATR zigzag, reversal 3.0 ATR",contradicts,"docs/doctrine_v7.md L436: 「micro(2-2)、swing(5-5)、major(10-10) の3段階」 (bar-count fractals, not ATR); CORE K16: owner decides",research_pdca/trendfirst/code/lib.py:25; research_pdca/trendfirst/code/entries.py:123; src/fx_monitor/structure/waves.py:24
+Swing definition D1,"ATR zigzag, reversal 1.5 ATR",contradicts,docs/doctrine_v7.md L436: 「micro(2-2)、swing(5-5)、major(10-10) の3段階」; CORE K16,research_pdca/trendfirst/code/lib.py:25; research_pdca/trendfirst/code/entries.py:124; src/fx_monitor/structure/waves.py:24
+Zigzag threshold floor,(2 x 0.1 + 0.6) = 0.8 pips,filled_by_ai,No value found in material,"src/fx_monitor/structure/waves.py:27-28,172"
+Data-gap limit for zigzag (lib),100 hours,filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:24
+Data-gap limit for segmenting swings,80 hours,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:8,119"
+Gap offset used to assign H4/D1 segments,4 h / 30 h,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:123-124
+H1 swing fractal width FR,"5 bars each side, known 5 bars later",filled_by_ai,"docs/doctrine_v7.md L436 lists 2-2, 5-5, 10-10; CORE K16: which size is used is not stated, owner decides","research_pdca/trendfirst/code/entries.py:10,91-102"
+H1 swing minimum amplitude,1.0 ATR(H1),filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:11,98,101"
+H1 swing amplitude look-back,from i-2*FR-2 (12 bars back) to i+FR,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:95-101
+Dow state: rise/fall definition,HH and HL = up; LH and LL = down,material,docs/doctrine_v7.md L400: 「上昇=HH(高値更新)とHL(押し安値切り上げ)の連続。下降=LH…とLL…の連続」,research_pdca/trendfirst/code/entries.py:72-75
+H4 number of consecutive highs and lows for a trend,3 highs and 3 lows,filled_by_ai,K13/docs/doctrine_v7.md L400 say 「連続」 with no count,"research_pdca/trendfirst/code/entries.py:123 (strict3), 44"
+D1 number of highs and lows for a trend,2 highs and 2 lows,filled_by_ai,K13/docs/doctrine_v7.md L400 give no count,"research_pdca/trendfirst/code/entries.py:124, 44"
+Trend broken by candle close beyond last swing,"close only, no margin",material,docs/doctrine_v7.md L396: 「直近の押し安値(HL)を実体で割った状態…ヒゲのみの抜けは崩れと見なさない」,research_pdca/trendfirst/code/entries.py:77-84
+Higher-timeframe layers used for direction,"H4 and D1 only (no weekly, H1 direction not used)",contradicts,"CORE K07: 週足 / 日足 / 4時間足 / 1時間足, 「全層のトレンド方向を必ず判定…スキップは禁止」",research_pdca/trendfirst/code/entries.py:134-138
+Trend gate when H4 and D1 disagree or one is mixed,no P/B entry,filled_by_ai,CORE K11/K12 (show_owner): contradictory or unstated; owner must decide,research_pdca/trendfirst/code/entries.py:138
+Trend gate extra condition: close vs midpoint of H4 range,close on trend side of the high-low midpoint,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:137-138
+Look-back for that midpoint,150 H4 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:130
+R entries allowed against a D1 that is not clearly old-trend,"blocked only if D1 state equals old trend; otherwise allowed, including against a D1 uptrend shown as turning",contradicts,CORE K08: 「上位足に逆らわない」 / 「上位足が上昇トレンド → 下位足では『買い』のみ」,research_pdca/trendfirst/code/entries.py:337
+Trade direction equals Dow direction (R),R trades opposite to the trend right after an H4 break,contradicts,CORE K15: entry direction must equal the Dow direction of the stated timeframe; docs/doctrine_v7.md L396-400: 「崩れた瞬間にダウ転換と判定」 gives no D1 exception,research_pdca/trendfirst/code/entries.py:293-348
+P: pullback minimum depth (fraction of H4 leg),>=0.38 of leg,contradicts,docs/doctrine_v7.md L103: 「フィボナッチ 50-61.8% プライムゾーン」; docs/doctrine_v7.md L122: 38.2% only as 1/3-lot split buy; no upper limit in code although 78.6% 「その先 = トレンド失効」,"research_pdca/trendfirst/code/entries.py:17,185"
+P: alternative pullback depth,>=1.0 ATR(H4) (either condition suffices),contradicts,docs/doctrine_v7.md L103/292: zone is 「50-61.8%」; an OR with 1 ATR admits shallower pullbacks,"research_pdca/trendfirst/code/entries.py:18,185"
+P: no maximum pullback depth,only must stay above higher low (100%),contradicts,docs/doctrine_v7.md L125: 「78.6% 最終ライン. その先 = トレンド失効」,research_pdca/trendfirst/code/entries.py:237
+P: pullback zone = prior swing high (role reversal),low <= previous H4 high,material,CORE K09/K36: 上位足のサポート/レジスタンス; レジサポ転換,research_pdca/trendfirst/code/entries.py:237
+P: pullback zone = SMA20(H4) alone,low <= SMA20(H4) is enough,contradicts,CORE K44: 「インジケーターは単独で使わず、構造・ライン・ローソク足の補助」,research_pdca/trendfirst/code/entries.py:237
+SMA period used in rules,20 (H4 closes),filled_by_ai,CORE K46 (show_owner): MA type and period not in material,research_pdca/trendfirst/code/entries.py:40; research_pdca/trendfirst/code/lib.py:106
+P: entry trigger candle,H1 close above previous bar high (any body size),contradicts,docs/doctrine_v7.md L324: 「ブレイク方向への中型実体足(ATR×1.0以上)が出現したか」,research_pdca/trendfirst/code/entries.py:224
+P: minimum age of H4 leg,10 H1 bars (2*FR) since H4 swing low,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:230
+P: minimum bars between leg top and entry,more than 5 H1 bars (FR),filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:233
+P: entry must be below the leg top,close < top high,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:233
+P: H1 higher low required after pullback bottom,one confirmed H1 swing low above the bottom (by any amount),filled_by_ai,CORE K40 asks for a lower-TF reversal sign but gives no such definition,research_pdca/trendfirst/code/entries.py:239-241
+P: one entry per H4 leg top,1,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:233,246"
+P: first bar scanned,H1 bar 12,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:218
+B: break size beyond H1 swing,close > level + 0.3 ATR(H1),material,docs/doctrine_v7.md L316: 「実体抜けの幅は ATR×0.3 以上を目安」,"research_pdca/trendfirst/code/entries.py:12,260"
+B: break needs next candle to continue,not checked,contradicts,docs/doctrine_v7.md L316: 「次足の方向継続(フェイク除外)」,research_pdca/trendfirst/code/entries.py:260-274
+B: build-up before the break required,not checked,contradicts,CORE K27: 「①ビルドアップ: ブレイク直前に安値切り上げ/高値切り下げ」 three signs required,research_pdca/trendfirst/code/entries.py:251-290
+B: search window for break after swing,240 H1 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:259
+B: retest window after break,2 to 12 H1 bars,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:267,273"
+B: retest touch tolerance,within 0.1 ATR(H1) of level,filled_by_ai,CORE K19/K55: how near is not stated; docs/doctrine_v7.md L320 gives depth ATR×0.3〜1.0 (different measure),"research_pdca/trendfirst/code/entries.py:13,271"
+B: retest depth ATR x0.3-1.0,not checked,contradicts,docs/doctrine_v7.md L320: 「深さ ATR×0.3〜1.0」,research_pdca/trendfirst/code/entries.py:267-289
+B: number of retests,only the first,contradicts,docs/doctrine_v7.md L320: 「戻り回数は1〜2回が理想」,research_pdca/trendfirst/code/entries.py:289
+B: retest cancelled if close falls back,close < level - 0.3 ATR(H1),filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:269
+B: retest candle confirmation,"close beyond level, any body size",contradicts,docs/doctrine_v7.md L324: 「中型実体足(ATR×1.0以上)」,research_pdca/trendfirst/code/entries.py:273
+B: pullback depth filter,same 0.38 leg or 1.0 ATR(H4),contradicts,docs/doctrine_v7.md L103 「50-61.8%」; retest depth in material is ATR×0.3〜1.0 (docs/doctrine_v7.md L320),research_pdca/trendfirst/code/entries.py:280
+R: H4 break margin,close > 0.5 ATR(H4) beyond the higher low,contradicts,docs/doctrine_v7.md L396: body close through the HL is the break (no margin); line breaks use 「ATR×0.3 以上」 (docs/doctrine_v7.md L316),"research_pdca/trendfirst/code/entries.py:20,310"
+R: hold requirement after break,2 further H4 closes beyond,contradicts,docs/doctrine_v7.md L400: 「崩れた瞬間にダウ転換と判定」; docs/doctrine_v7.md L316 asks only 次足,research_pdca/trendfirst/code/entries.py:313
+R: prior trend size,2 highs and 2 lows rising (report says 3 legs),filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:306,316"
+R: prior trend end must be a D1 extreme,within the last 60 D1 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:320-322
+R: tolerance to that D1 extreme,0.5 ATR(D1),filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:323
+R: minimum history,20 D1 bars / 20 H4 bars,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:302,323"
+R: retest wait window,120 H1 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:326
+R: retest touch tolerance,0.1 ATR(H1),filled_by_ai,CORE K19/K55: not stated,research_pdca/trendfirst/code/entries.py:333
+R: failed-retest candle,"H1 close below level and below own open, any body size",contradicts,docs/doctrine_v7.md L324: 「中型実体足(ATR×1.0以上)」,research_pdca/trendfirst/code/entries.py:333
+R: break considered failed,H4 close back through level after the 2 hold bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:329
+R: only first break and first retest per level,1,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:310-312,335"
+Stop placed beyond real structure,pullback low / retest low / broken level,material,docs/doctrine_v7.md L216-219: 直近押し安値の少し外側; 水平線を実体で抜けた位置の外側,"research_pdca/trendfirst/code/entries.py:244,282-286,341-345"
+Stop buffer,0.3 ATR(H1),filled_by_ai,CORE K55 (show_owner): 「少し外側」 distance not stated,"research_pdca/trendfirst/code/entries.py:14,244,286,342"
+R stop look-back high,last 6 H1 bars (t-FR..t) since window start,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:341
+Stop minimum distance in ATR,at least 1.0 ATR(H1),contradicts,CORE K54: stop that is only an ATR multiple or fixed distance is not the method (K53: beyond structure),research_pdca/trendfirst/code/entries.py:192
+Stop minimum distance in pips,at least 15 pips,contradicts,CORE K54: 「fixed distance…not the method」,"research_pdca/trendfirst/code/entries.py:15,192"
+Minimum reward:risk to accept an entry,1.5,contradicts,docs/doctrine_v7.md L222: 「rr_minimum: 2.0」; docs/doctrine_v7.md L352: 「2.0未満なら…HOLD に強制降格」,"research_pdca/trendfirst/code/entries.py:16,207"
+Minimum RR at actual fill for WALL target,1.3,contradicts,docs/doctrine_v7.md L352: 「2.0未満なら final_status を HOLD に強制降格」,research_pdca/trendfirst/code/part2.py:18
+Comparison target,1R,contradicts,docs/doctrine_v7.md L222: 「rr_minimum: 2.0」,"research_pdca/trendfirst/code/part2.py:15,20"
+Target when there is no wall,2 x risk,contradicts,"CORE K57: target is a real chart objective, not an arbitrary distance",research_pdca/trendfirst/code/entries.py:201
+Target = nearest opposite level,H4/D1 swing or leg extreme,material,docs/doctrine_v7.md L348: 「直近の主要S/R(反対側の…ライン到達点)」,research_pdca/trendfirst/code/entries.py:157-199
+Measured-move target not considered; nearest wall always wins,nearest wall only,filled_by_ai,CORE K58 (show_owner): which wins is not stated,research_pdca/trendfirst/code/entries.py:197-199
+Target offset before wall,0.1 ATR(H1),filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:199
+Leg extreme counted as a wall,H1 extreme of current leg (P and B),filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:195-196,285-286"
+Wall look-back H4,600 H4 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:161
+Wall look-back D1,250 D1 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/code/entries.py:162
+Which levels count as walls,"every single swing high (buys) / low (sells); no 4 filters, no role reversal",contradicts,"CORE K23: 4 filters, 「3点以上=強、2点以下=弱」; K36 レジサポ転換",research_pdca/trendfirst/code/entries.py:157-163
+Round numbers and ATR x3 hidden-wall rule,not used,contradicts,docs/doctrine_v7.md L31: 「D1/W1 の主要ライン(レジサポ・キリ番)が直上/直下 ATR×3 以内なら強制 HOLD」,research_pdca/trendfirst/code/entries.py:157-207
+Over-extension filter,> 2.0 ATR(H4) from SMA20(H4),filled_by_ai,docs/doctrine_v7.md L468: グランビル④ is described without a distance,"research_pdca/trendfirst/code/entries.py:19,178-180"
+Friday cut-off,no entry from Friday 12:00 UTC,filled_by_ai,No value found in material,"research_pdca/trendfirst/code/entries.py:145; research_pdca/trendfirst/code/part2.py:46,66"
+News release window,no filter (0 minutes),contradicts,docs/doctrine_v7.md L44: 「60分以内の高インパクト指標」 → WAIT_EVENT_CLEAR,(absent) research_pdca/trendfirst/code/entries.py:187-212
+Entry fill,"open of first 1-minute bar at/after signal close (ask buy, bid sell)",filled_by_ai,No value found in material,"research_pdca/code/sim.py:30-35,84-85"
+Maximum entry delay,60 minutes,filled_by_ai,No value found in material,"research_pdca/code/sim.py:13,34"
+Week-edge no-entry zone,first and last 2 hours of the week,filled_by_ai,No value found in material,research_pdca/code/sim.py:39-43
+Entry deadline,signal close + 96 h,filled_by_ai,No value found in material,research_pdca/trendfirst/code/part2.py:19
+Holding time limit,48 h,filled_by_ai,CORE K58 (show_owner): time limit not in material,"research_pdca/trendfirst/code/part2.py:19,86"
+Weekend exit,close at last bar of the week,filled_by_ai,CORE K58: trade management not in material,"research_pdca/code/sim.py:50-51,81-82"
+Stop and target in same minute,counted as stop,filled_by_ai,No value found in material,"research_pdca/code/sim.py:3,73"
+Extra cost per trade,0.3 pips on top of bid/ask,filled_by_ai,CORE K70: owner broker cost not fixed,research_pdca/code/sim.py:12; research_pdca/trendfirst/code/part2.py:87
+Stress cost,0.8 pips (R8),filled_by_ai,No value found in material,research_pdca/trendfirst/code/part2.py:25
+Stop and target fixed before entry and not moved,fixed,material,CORE K52: 「先に損切りと利確を決める / 損切りを感情で動かさない」,research_pdca/trendfirst/code/part2.py:18-20
+Break-even win rate shown beside win rate,avg loss / (avg win + avg loss),material,CORE K65: owner 「損益分岐って？」,research_pdca/trendfirst/code/part2.py:130-135
+Random baseline draws,500,filled_by_ai,No value found in material,research_pdca/trendfirst/code/part2.py:7
+Random baseline matching,same period and UTC hour; trend-matched: same gate direction (R: post-break window),filled_by_ai,No value found in material,research_pdca/trendfirst/code/part2.py:49-71
+Month-block bootstrap,"2000 resamples, 95% interval",filled_by_ai,No value found in material,research_pdca/trendfirst/code/lib.py:117-128; research_pdca/code/run_base.py:28-34
+Wilson interval z,1.96,filled_by_ai,No value found in material,research_pdca/code/run_base.py:19
+Random seed (bootstrap/baselines),20261223,filled_by_ai,No value found in material,research_pdca/code/run_base.py:16
+R without D1 gate (R0 variant),D1 check switched off,contradicts,CORE K08: 「上位足に逆らわない」,research_pdca/trendfirst/code/part2.py:95-100
+Look-ahead test cut points,"2024-06-28 12:00, 2026-02-27 12:00, compare up to cut-1 day",filled_by_ai,No value found in material,research_pdca/trendfirst/code/causality.py:24-26
+Part1: H1 trend definition,2+2 swings of 6 ATR zigzag,filled_by_ai,CORE K16: swing size not stated,"research_pdca/trendfirst/code/lib.py:25,105"
+Part1: H4/D1 tagging definition,"2+2 swings (H4 3 ATR, D1 1.5 ATR) with close-break rule",filled_by_ai,docs/doctrine_v7.md L436 gives fractal scales only; K16,research_pdca/trendfirst/code/lib.py:53-81; research_pdca/trendfirst/code/part1.py:19-21
+Part1 audit: MA trend definition,close and SMA20 both above/below SMA75,filled_by_ai,CORE K46: MA periods not in material,research_pdca/trendfirst/audit/p1.py:19-20
+Part1 audit: net-move trend definition,last 30 H4 bars / 20 D1 bars,filled_by_ai,No value found in material,research_pdca/trendfirst/audit/p1.py:21
+Chart: levels drawn,"swing highs/lows within 3 ATR(H4), merged within 0.25 ATR(H4)",filled_by_ai,No value found in material,research_pdca/trendfirst/code/charts.py:119-139
+Chart: panel lengths,"D1 160, H4 150, H1 120 before + 40 after",filled_by_ai,No value found in material,"research_pdca/trendfirst/code/charts.py:231,235,242-243"
+Chart: H1 moving averages,SMA20 and SMA75,filled_by_ai,CORE K46: periods not in material,research_pdca/trendfirst/code/charts.py:248
+Chart: sample selection,"30 charts, up to 14 entries per type, rest rejected candidates, seed 20261223",filled_by_ai,No value found in material,"research_pdca/trendfirst/code/charts.py:19,373-387"

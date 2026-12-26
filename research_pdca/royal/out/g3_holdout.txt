@@ -1,0 +1,21 @@
+ALL n=2554 win=48.1 BE=51.1 meanR=-0.053 [-0.091,-0.012] maxDD=154.1
+G3 yes n=671 win=49.3 BE=50.8 meanR=-0.026 [-0.109,+0.063] maxDD=41.2
+    LATE n=169 win=49.7 BE=48.9 meanR=+0.014 [-0.143,+0.182] maxDD=8.0
+    TEST n=192 win=51.0 BE=52.9 meanR=-0.032 [-0.183,+0.149] maxDD=14.6
+    TRAIN n=310 win=48.1 BE=50.5 meanR=-0.043 [-0.170,+0.088] maxDD=28.0
+    AUDJPY n=78 win=48.7 BE=46.7 meanR=+0.032 [-0.190,+0.245] maxDD=8.7
+    EURGBP n=134 win=50.0 BE=52.4 meanR=-0.044 [-0.175,+0.091] maxDD=8.8
+    GBPJPY n=122 win=53.3 BE=49.7 meanR=+0.061 [-0.118,+0.239] maxDD=10.5
+    NZDUSD n=87 win=48.3 BE=48.8 meanR=-0.010 [-0.210,+0.198] maxDD=13.5
+    USDCAD n=111 win=44.1 BE=52.4 meanR=-0.154 [-0.335,+0.027] maxDD=24.5
+    USDCHF n=139 win=50.4 BE=51.8 meanR=-0.024 [-0.184,+0.134] maxDD=15.1
+G3 no n=1883 win=47.6 BE=51.2 meanR=-0.063 [-0.104,-0.019] maxDD=132.4
+    LATE n=468 win=42.9 BE=51.1 meanR=-0.142 [-0.248,-0.022] maxDD=77.1
+    TEST n=550 win=48.5 BE=52.3 meanR=-0.067 [-0.149,+0.025] maxDD=49.5
+    TRAIN n=865 win=49.6 BE=50.6 meanR=-0.017 [-0.059,+0.023] maxDD=30.2
+    AUDJPY n=268 win=50.4 BE=52.5 meanR=-0.033 [-0.142,+0.077] maxDD=21.6
+    EURGBP n=343 win=45.8 BE=50.5 meanR=-0.088 [-0.187,+0.011] maxDD=43.8
+    GBPJPY n=312 win=47.8 BE=50.4 meanR=-0.045 [-0.160,+0.069] maxDD=24.5
+    NZDUSD n=271 win=47.2 BE=51.9 meanR=-0.078 [-0.186,+0.027] maxDD=23.1
+    USDCAD n=339 win=49.6 BE=51.3 meanR=-0.033 [-0.124,+0.054] maxDD=22.1
+    USDCHF n=350 win=45.7 BE=50.7 meanR=-0.094 [-0.190,-0.003] maxDD=38.2
