@@ -21,7 +21,7 @@ K19,missing,,同上
 K20,missing,,同上
 K21,missing,,同上。実体を横切る線かの印も無い
 K22,missing,,一部: 水平線と型の首の線だけ
-K23,implemented,research_pdca/deck_wave/code/scan.py:setups,(3)の線だけ。上の足で引ける・3回以上は条件。キリ番(round_atr)と抜かれた回数(prior_breaks)は記録だけで、落とさない(点か必須かは所有者が未決)
+K23,implemented,research_pdca/deck_wave/code/scan.py:setups,(3)の線だけ。上の足で引ける事だけ条件。触れた回数は2回から数え、3回以上は「強い」と記録(K36 の「2度抑えられる」。3回だけなら大4h 週1.01回)。キリ番(round_atr)と抜かれた回数(prior_breaks)は記録だけで、落とさない(点か必須かは所有者が未決)
 K24,missing,,一部: (3)だけ帯+反転の足。抜けで入る型は帯を待たない
 K25,missing,,2本の線が狭まる中かは見ていない
 K26,missing,,所有者が未決。作っていない
@@ -33,8 +33,8 @@ K31,missing,,"フィボは記録だけ(fib_big, fib_last)"
 K32,missing,,フィボを引く波は M164・M168(大きい波が主)。記録だけ
 K33,missing,,一部: 二番天井・底と三尊・逆三尊は作った。トリプルトップ・ボトムは作っていない
 K34,implemented,research_pdca/deck_wave/code/scan.py:double_bottoms,0.5ATR。どの足の ATR かは資料に無い(入る足を使った)
-K35,missing,,一部: M170 で形の制限は足していない。右肩の山谷を求めないので、前に見せた絵より広い形も数える
-K36,implemented,research_pdca/deck_wave/code/scan.py:setups,山3回以上→終値で抜け→離れる→戻って反発。絵に3つの時点を描いた
+K35,missing,,一部: M170 で形の制限は足していない。右肩は左右2本で確定した谷、頭は2つの首の間で一番先の所
+K36,implemented,research_pdca/deck_wave/code/scan.py:setups,山2回以上→終値で抜け→離れる→戻って反発。絵に3つの時点を描いた
 K37,missing,,重なりの幅は所有者が未決
 K38,missing,,一部: ウェッジ・対称三角・第2波(型として)は作っていない
 K39,missing,,形の認識を所有者が見て確かめていない
