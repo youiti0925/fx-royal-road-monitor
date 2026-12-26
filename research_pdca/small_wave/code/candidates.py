@@ -166,6 +166,22 @@ def valid_breaks(D, idx, t, down=False, extra=False):
     return idx[(k * D.c[n] > k * past) & (k * D.c[n] > k * D.o[n])]
 
 
+def crossed(D, t, line_t, line_before):
+    """抜けの足は、線を「越えた」足だけ(A134)。margin = 前の終値が、線の先 ATR×A17 より外に出ていない。
+    inside = 前の終値が線の内側(数える読み)。off = 55回目より前の作り(外にいた足でも数える)。"""  # K28
+    mode = V.text("A134")
+    assert mode in ("margin", "inside", "off")
+    if mode == "off":
+        return True
+    past = line_before + (V.num("A17") * D.a[t - 1] if mode == "margin" else 0.0)
+    return bool(D.c[t - 1] <= past)
+
+
+def neck_between(D, first, last):
+    """2つの底の間の本当の一番高い足(A135)。"""  # K33
+    return first + 1 + int(np.argmax(D.h[first + 1:last]))
+
+
 def any_broke(D, i, t, level):
     return bool(len(valid_breaks(D, i + np.nonzero(D.c[i:t] > level + V.num("A17") * D.a[i:t])[0], t)))
 
@@ -184,10 +200,13 @@ def higher_low(D, t, wave):
     if m is None:
         return None
     nb = L + 1 + int(np.argmax(D.h[L + 1:m]))
-    level = D.h[nb]
-    if not broke(D, t, level) or any_broke(D, m + k, t, level):
-        return None
     low3 = nb + 1 + int(np.argmin(D.l[nb + 1:t + 1]))
+    while V.on("A135") and neck_between(D, L, low3) != nb:         # 首は、2つの底の間の一番高い所(後の底が動けば取り直す)
+        nb = neck_between(D, L, low3)
+        low3 = nb + 1 + int(np.argmin(D.l[nb + 1:t + 1]))
+    level = D.h[nb]
+    if not broke(D, t, level) or not crossed(D, t, level, level) or any_broke(D, nb + 1 if V.on("A136") else m + k, t, level):
+        return None
     if not D.l[low3] > D.l[L]:
         return None
     return dict(level=level, a1=nb, low3_i=low3)
@@ -200,8 +219,16 @@ def double_bottom(D, t, wave):
     if x < 0 or sh[x] <= e5 or sh[x] + V.whole("A19") > t:
         return None
     m = int(sh[x])
+    if V.on("A135"):                                               # 手前に同じ高さの底がある時(二番底)は、2つの底の間の一番高い所
+        while True:
+            run_ = D.sl[np.searchsorted(D.sl, e5, side="right"):np.searchsorted(D.sl, m)]
+            first = run_[np.abs(D.l[run_] - D.l[L]) <= V.num("A22") * D.a[t]]
+            nb = neck_between(D, int(first[-1]), L) if len(first) else m
+            if nb == m:
+                break
+            m = nb
     level = D.h[m]
-    if not broke(D, t, level) or any_broke(D, L + 1, t, level):
+    if not broke(D, t, level) or not crossed(D, t, level, level) or any_broke(D, m + 1 if V.on("A136") else L + 1, t, level):
         return None
     return dict(level=level, a1=m, low3_i=-1)
 
@@ -290,9 +317,11 @@ def hs_breaks(P, ts):
         h, c, a = D.h, D.c, D.a
         m = (h[n2] - h[n1]) / (n2 - n1)
         line = h[n1] + m * (t - n1)
-        if not (c[t] >= line + brk * a[t] and lo_len <= t - p1 <= hi_len):
+        if not (c[t] >= line + brk * a[t] and lo_len <= t - p1 <= hi_len) or not crossed(D, t, line, h[n1] + m * (t - 1 - n1)):
             continue
-        k = np.arange(p2 + 1, t)
+        if V.on("A137") and (c[p2 + 1:t + 1] < D.l[p2]).any():     # 右肩を終値で割った形は終わり
+            continue
+        k = np.arange(n2 + 1 if V.on("A136") else p2 + 1, t)
         if len(k) and len(valid_breaks(D, k[c[k] >= h[n1] + m * (k - n1) + brk * a[k]], t)):
             continue
         row = make_row(P, s, t, r, p2, line, "HS", low3_i=p2, a1=n1, etype="抜け", hs_p1=p1, hs_n1=n1, hs_n2=n2, hs_p2=p2)
@@ -365,6 +394,10 @@ def retests(P, brk):
                 if j > t0 and D.c[j] < line(j) - back * D.a[j] and continued(D, j, down=True):
                     break
             elif D.c[u] < lv - back * a:
+                break
+            if b["form"] == "SH" and V.on("A138") and D.c[u] < other(u) - V.num("A17") * a:     # 旗の反対側へ終値で出たら終わり
+                break
+            if b["form"] == "HS" and V.on("A137") and D.c[u] < D.l[ref]:                        # 右肩を終値で割ったら終わり
                 break
             rec = recs.get(u)
             if rec is not None and (rec.i0, rec.e5) != (b["start_p"], e5):

@@ -35,6 +35,13 @@ PIVOT = V.whole("P02", r"左右(\d+)本")
 FIX = ("alt", "line")                         # P07・P12: 三尊の直し。() にすると前の作り
 K28_ALL = V.on("N50")                         # 次の足が続かなかった抜けは、抜けと数えない(off で前の作り)
 K28_EXTRA = K28_ALL and V.on("N53")           # 旗の反対の線の割れにも同じ数え方
+CROSS = V.ROWS["N60"]                         # 抜けの足は線を越えた足だけ(margin / inside / off)
+assert CROSS in ("margin", "inside", "off")
+NECK_REAL = V.on("N61")                       # 二番底・3回の首は、2つの底の間の本当の一番高い足
+NECK_FROM = V.on("N62")                       # 斜めの首も、線ができた所(首の2つ目の点)から前の抜けを見る
+SHOULDER = V.on("N63")                        # 三尊の右肩を終値で割ったら終わり
+BACK_NECK = V.on("N64")                       # 戻りで首の内側へ終値で戻ったら終わり
+BACK_OTHER = V.on("N65")                      # 旗などの戻り待ちで反対側の線の外へ出たら終わり
 GAP = V.whole("P03")
 MINLEN = V.whole("P04", r"(\d+)本")
 MAXLEN = V.whole("P05")
@@ -260,6 +267,8 @@ def find_shape(h, l, a, sh, sl, t, A, s0, fix):
         return None
     top = lambda x: int(x[np.argmax(h[x])])
     nb = top(highs)
+    if form == "double" and NECK_REAL:
+        nb = p1 + 1 + int(np.argmax(h[p1 + 1:p2]))
     flat = lambda x: h[nb] + 0.0 * x
     if form == "double" or "alt" not in fix:
         return flat, nb, p2, p1, form, nb
@@ -323,6 +332,8 @@ def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
                 sb = brk["q"] if brk["form"] == "hs" else brk["anchor"]
                 if l[sb + 1:t + 1].min() <= l[sb] - STOP * a[t]:
                     brk = None
+                elif SHOULDER and brk["form"] == "hs" and c[t] < l[sb]:
+                    brk = None
             if brk is None:
                 found = find_shape(h, l, a, sh, sl, t, L, w.e5, fix)
                 if found is None:
@@ -331,7 +342,11 @@ def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
                 neck = line(t)
                 if not (c[t] >= neck + BRK * a[t] and MINLEN <= t - p1 <= MAXLEN):   # CORE K33: 首を終値で抜けた足だけ
                     continue
-                b0 = (q if form == "hs" and "line" in fix else nb) + 1                # 斜めの首は、右の肩ができた後の抜けから見る
+                if CROSS != "off" and not c[t - 1] < line(t - 1) + (BRK * a[t - 1] if CROSS == "margin" else 0.0):   # 線を越えた足だけ
+                    continue
+                if SHOULDER and form == "hs" and (c[q + 1:t + 1] < l[q]).any():
+                    continue
+                b0 = (q if form == "hs" and "line" in fix and not NECK_FROM else nb) + 1
                 over = b0 + np.nonzero(cm[b0:t] - line(np.arange(b0, t)) >= 0)[0]
                 if len(valid_breaks(X.o, c, over, on=K28_ALL)):      # 最初の抜けだけ(E02)
                     continue
@@ -345,6 +360,9 @@ def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
                     brk["done"] = True
                     continue
                 neck = brk["line"](t)
+                if BACK_NECK and c[t] < neck - BRK * a[t]:    # 首の内側へ戻った戻りは終わり
+                    brk["done"] = True
+                    continue
                 if not brk["away"]:
                     brk["away"] = bool(h[t] >= c[brk["m"]] + AWAY * a[t])
                     continue
@@ -393,7 +411,7 @@ def shape_rows(P, bars, ctx):  # CORE K38
                                      wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
                                      i=t, time=str(pd.Timestamp(ends[t])), g1=X.rv(w.end), g2=X.rv(w.end)))
             hit = S.detect(h, l, c, a, sh, sl, t, w.e5, MINLEN, MAXLEN, early_until=L,
-                           valid=lambda idx, down=False: valid_breaks(X.o, c, idx, down, on=K28_EXTRA if down else K28_ALL))
+                           valid=lambda idx, down=False: valid_breaks(X.o, c, idx, down, on=K28_EXTRA if down else K28_ALL), cross=CROSS)
             if not hit:
                 continue
             s_, b_, c1, c2, low = hit["s"], hit["b"], hit["c1"], hit["c2"], hit["low_bar"]
@@ -409,7 +427,7 @@ def shape_rows(P, bars, ctx):  # CORE K38
                 shape=hit["shape"], s=s_, b=b_, c1=c1, c2=c2, tu=hit["tu"], tl=hit["tl"],
                 up0=X.rv(h[s_]), up1=X.rv(neck), lo0=X.rv(l[c1]), lo1=X.rv(l[c1] + sdn * (t - c1))))
             if wait is None or (wait["done"] and wait["row"]["s"] != s_):
-                wait = dict(row=rows[-1], m=t, low=low, s=s_, su=su, n=0, on=False, away=False, done=False)
+                wait = dict(row=rows[-1], m=t, low=low, s=s_, su=su, c1=c1, sdn=sdn, n=0, on=False, away=False, done=False)
     return pd.DataFrame(rows)
 
 
@@ -422,6 +440,9 @@ def shape_return(X, w, t):
         w["done"] = True
         return None
     line = h[w["s"]] + w["su"] * (t - w["s"])
+    if (BACK_NECK and c[t] < line - BRK * a[t]) or (BACK_OTHER and c[t] < l[w["c1"]] + w["sdn"] * (t - w["c1"]) - BRK * a[t]):
+        w["done"] = True
+        return None
     if not w["away"]:
         w["away"] = bool(h[t] >= c[w["m"]] + AWAY * a[t])
         return None

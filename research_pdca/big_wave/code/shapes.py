@@ -38,7 +38,7 @@ def classify(du, dl, ratio):  # CORE K38
     return None
 
 
-def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None, valid=lambda idx, down=False: idx):
+def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None, valid=lambda idx, down=False: idx, cross="off"):
     H = sh[np.searchsorted(sh, e5):np.searchsorted(sh, t - K, side="right")]
     Lw = sl[np.searchsorted(sl, e5 + 1):np.searchsorted(sl, t - K, side="right")]
     at = a[t]
@@ -78,6 +78,8 @@ def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None, valid=la
             continue
         kind = classify((U(x1) - U(s)) / at, (D(x1) - D(s)) / at, w1 / w0)
         if kind is None or not c[t] >= U(t) + BRK * at:
+            continue
+        if cross != "off" and not c[t - 1] < U(t - 1) + (BRK * a[t - 1] if cross == "margin" else 0.0):   # 線を越えた足だけ
             continue
         low = s + int(np.argmin(l[s:t + 1]))
         return dict(shape=kind, s=s, b=b, c1=c1, c2=c2, low_bar=low,

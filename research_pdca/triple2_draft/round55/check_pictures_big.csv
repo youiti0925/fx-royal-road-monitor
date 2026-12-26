@@ -1,0 +1,6 @@
+﻿chart,decision_utc,candles,last_minute_utc,later_bar,labels,label_overlaps,上の足,形,番号,side,kind
+b01.png,2023-03-14 05:25:00,101,2023-03-14 05:24:00,False,3,0,D,旗など,1,long,T
+b02.png,2024-01-15 21:55:00,97,2024-01-15 21:54:00,False,3,0,D,旗など,2,short,T
+b03.png,2024-12-09 18:50:00,179,2024-12-09 18:49:00,False,3,0,D,旗など,3,short,S
+b04.png,2025-05-01 11:20:00,123,2025-05-01 11:19:00,False,3,0,D,旗など,4,short,S
+b05.png,2025-06-06 00:10:00,318,2025-06-06 00:09:00,False,3,0,H4,旗など,5,long,T

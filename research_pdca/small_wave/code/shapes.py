@@ -39,6 +39,7 @@ class Detector:
         self.minw, self.maxw = V.num("A26"), V.num("A27")
         self.gap, self.minlen, self.maxlen = V.whole("A28"), V.whole("A29"), V.whole("A30")
         self.npts = V.whole("A31")
+        self.cross = V.text("A134")
 
     def __call__(self, h, l, c, a, sh, sl, t, e5, wave_height, valid=lambda idx, down=False: idx):
         """t の足で上の線を抜けた形(dict)。無ければ None。始まりの点が早い(大きい)形を先に見る。"""
@@ -78,6 +79,8 @@ class Detector:
                 continue
             kind = classify((U(x1) - U(s)) / at, (D(x1) - D(s)) / at, w1 / w0)
             if kind is None or not c[t] >= U(t) + BRK * at:
+                continue
+            if self.cross != "off" and not c[t - 1] <= U(t - 1) + (BRK * a[t - 1] if self.cross == "margin" else 0.0):   # 線を越えた足だけ
                 continue
             return dict(shape=kind, s=s, b=b, c1=c1, c2=c2, low_bar=s + int(np.argmin(l[s:t + 1])))
         return None

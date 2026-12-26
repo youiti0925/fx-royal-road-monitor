@@ -26,7 +26,7 @@ K24,implemented,research_pdca/small_wave/code/rules.py:reversal_bar,"帯に着�
 K25,missing,,一部だけ: 1時間足と15分足で線が狭まる間は入らない(rules.py converging)。所有者の絵の場面(line896_2)を試験にしていない。大きい波の同じ見分け方では、その場面を見分けられなかった
 K26,missing,,所有者未決: 抜けの判定と「売り圧力が強くなる」の測り方
 K27,missing,,3サインのうち「ため」と上の足の向きだけ。抜けの先の損切りの溜まりは無い。「ため」は全部の形で安値(売りは高値)の切り上げを見るように直した(前は二番底以外は自動で合格。抜けは一覧で224→149回)。資料の「+エネルギー蓄積」は値幅の縮み(build_squeeze)として列に出すだけ。戻りの入りでは止めずに列に出す
-K28,missing,research_pdca/small_wave/code/candidates.py:continued;research_pdca/small_wave/code/candidates.py:broke,52回目: 続かなかった抜けが後の抜けを消していた。candidates.py:valid_breaks で直した(A128・A129・A133)。戻りの入りにも次の足を求めるか(A122)は所有者に未確認(53回目に直した。別の点検役が確かめるまで missing)
+K28,missing,research_pdca/small_wave/code/candidates.py:continued;research_pdca/small_wave/code/candidates.py:broke;research_pdca/small_wave/code/candidates.py:crossed,52回目: 続かなかった抜けが後の抜けを消していた。candidates.py:valid_breaks で直した(A128・A129・A133)。戻りの入りにも次の足を求めるか(A122)は所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(A134)。別の点検役が確かめるまで missing
 K29,implemented,research_pdca/small_wave/code/run.py:record,資料どおりの3つ(50〜61.8%・反転の形(二番底・三回・三尊)・役目が逆の線)がそろうかを triple_as_written 列に出し、表を分ける。旗・三角(M162)はこの名前に数えない。入る条件は2つ以上のまま(K30)
 K30,implemented,research_pdca/small_wave/code/rules.py:judge,3つの根拠が2つ未満は入らない。数ごとに報告で分ける
 K31,missing,,一部だけ: 戻しの割合は始まり→端の向きで計算し、帯に無ければ入らない。根拠Aは50%以上(structure.py walk)。波と帯を描いた絵が無い
