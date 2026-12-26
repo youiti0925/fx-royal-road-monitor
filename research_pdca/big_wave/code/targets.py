@@ -7,7 +7,7 @@ import pandas as pd
 
 import lines as L
 import values as V
-from common import pivot_flags
+from common import DIGITS as F_DIGITS, pivot_flags
 
 K_OTHER = V.whole("N35", r"左右(\d+)本")
 K_ENTRY = V.whole("P02", r"左右(\d+)本")
@@ -32,7 +32,7 @@ def find(book, r, reading=DEFAULT):  # CORE K57
         return wave
     if reading == "figwave":
         i = figure_wave(book, r)
-        return wave if i is None else (float(round(s * book.side[s]["H4"].h.values[i], 3)), "H4", i)
+        return wave if i is None else (float(round(s * book.side[s]["H4"].h.values[i], F_DIGITS)), "H4", i)
     tf = {"dnear": "D", "h1near": "H1", "enear": "E"}.get(reading, "H4")
     k = {"D": book.P.k_htf, "H4": book.P.k_h4, "H1": K_OTHER, "E": K_ENTRY}[tf]
     d = book.side[s][tf]
@@ -52,7 +52,7 @@ def find(book, r, reading=DEFAULT):  # CORE K57
         newer = [int(i) for i in ids if h[i] > entry]
         if not newer or lo + newer[-1] < int(r.wave_end_h4):
             return wave
-        return (round(float(s * h[newer[-1]]), 3), tf, lo + newer[-1])
+        return (round(float(s * h[newer[-1]]), F_DIGITS), tf, lo + newer[-1])
     if reading == "h4strong":
         prices = d.h.values[:n]
         cand = [c for c in cand if L.four_filters(d.iloc[max(0, n - L.PERIOD - 1):n], [], c[0])["strong"]]
@@ -62,7 +62,7 @@ def find(book, r, reading=DEFAULT):  # CORE K57
     if not cand:
         return wave
     price, tf_, i = min(cand)
-    return (round(float(s * price), 3), tf_, int(i))
+    return (round(float(s * price), F_DIGITS), tf_, int(i))
 
 
 def figure_wave(book, r):

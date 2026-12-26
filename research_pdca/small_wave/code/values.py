@@ -47,3 +47,4 @@ def on(key):
 def assert_no_override():
     """成績の報告では、数字の差し替えを許さない。"""
     assert not os.environ.get("SW_OVERRIDE"), "SW_OVERRIDE を付けたまま報告は出せない"
+    assert not os.environ.get("SW_PAIR"), "SW_PAIR(ほかの通貨を数えるだけの切り替え)を付けたまま報告は出せない"

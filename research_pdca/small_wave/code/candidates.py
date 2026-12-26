@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
+import data
 import shapes
 import structure as S
 import values as V
@@ -21,7 +22,7 @@ def ladders():
 
 
 def px(v):
-    return round(float(v), 3)
+    return round(float(v), data.DIGITS)
 
 
 class Side:
@@ -102,6 +103,15 @@ def stop_of(D, ref, t):
     return D.l[ref] - V.num("A18") * D.a[t]
 
 
+def stop_traded(D, ref, t, stop):
+    """形の端の足より後、判断の足 t までに、損切りの値段に触れたか。
+    A128 の時は抜けを待つ時間が長くなるので、その時々の ATR で置いた損切りに触れた足があっても終わり。"""  # K53
+    low = D.l[ref + 1:t + 1]
+    if (low <= stop).any():
+        return True
+    return bool(V.on("A128") and (low <= D.l[ref] - V.num("A18") * D.a[ref + 1:t + 1]).any())
+
+
 def stop_price(D, ref, t, extra):
     """損切りの値段。旗・三角・くさびは、形の端の外に加えて、反対側の線(支えの線)の外 ATR×A18 よりも内側に置かない(A123)。
     資料「ラインの明確な外側 (ATR×0.5以上の距離)」。旗などの線をトレンドラインと読むのは AI。戻り値: (値段, 何の外か)。"""  # K53
@@ -133,7 +143,7 @@ def make_row(P, s, t, wave, ref, level, form, **extra):
     return dict(stop_name=outside or stop_name(form, s), side="long" if s > 0 else "short", s=s, ladder=P.name, form=form, i=int(t), time=str(pd.Timestamp(D.tend[t])),
                 start_p=int(wave.i0), start_i=int(wave.s0), end_i=int(wave.e5), low_i=int(wave.low), ref_i=int(ref),
                 retrace=round(float(wave.ret), 4), wave_start=rv(wave.start), wave_end=rv(wave.end), entry=rv(entry),
-                stop=rv(stop), level=rv(level), dead0=bool((D.l[ref + 1:t + 1] <= stop).any()), **extra)
+                stop=rv(stop), level=rv(level), dead0=stop_traded(D, ref, t, stop), **extra)
 
 
 # ---------------------------------------------------------------- 抜け(1点の首の線・旗や三角)
@@ -142,8 +152,22 @@ def broke(D, t, level):
     return bool(D.c[t] > level + V.num("A17") * D.a[t])
 
 
+def valid_breaks(D, idx, t, down=False, extra=False):
+    """終値が線を越えた足 idx のうち、抜けと数える足。K28(A128): 次の足が同じ向きに続いた物だけ。次の足は判断の足 t まで。
+    A128 off(前の作り)は全部。extra は抜けの線以外の所(戻りの失敗・旗の反対の線。A133 off なら前の作り)。"""  # K28
+    if not V.on("A128") or (extra and not V.on("A133")):
+        return idx
+    idx = np.asarray(idx, int)
+    idx = idx[(idx + 1 <= t) & (idx + 1 < len(D.c))]
+    if not len(idx):
+        return idx
+    k, n = (-1 if down else 1), idx + 1                        # continued() と同じ条件をまとめて見る
+    past = D.c[idx] if V.text("A97") == "beyond" else D.o[n]
+    return idx[(k * D.c[n] > k * past) & (k * D.c[n] > k * D.o[n])]
+
+
 def any_broke(D, i, t, level):
-    return bool((D.c[i:t] > level + V.num("A17") * D.a[i:t]).any())
+    return bool(len(valid_breaks(D, i + np.nonzero(D.c[i:t] > level + V.num("A17") * D.a[i:t])[0], t)))
 
 
 def higher_low(D, t, wave):
@@ -195,7 +219,8 @@ def breaks(P, ts):
                 row = make_row(P, s, t, r, r.low, x["level"], form, low3_i=x["low3_i"], a1=x["a1"], etype="抜け")
                 if row:
                     rows.append(row)
-        hit = detect(D.h, D.l, D.c, D.a, *piv[s], t, r.e5, r.end - r.start)
+        hit = detect(D.h, D.l, D.c, D.a, *piv[s], t, r.e5, r.end - r.start,
+                     valid=lambda idx, down=False: valid_breaks(D, idx, t, down, extra=down))
         if hit:
             line = D.h[hit["s"]] + (D.h[hit["b"]] - D.h[hit["s"]]) / (hit["b"] - hit["s"]) * (t - hit["s"])
             row = make_row(P, s, t, r, hit["low_bar"], line, "SH", low3_i=-1, a1=-1, shape=hit["shape"], etype="抜け",
@@ -268,7 +293,7 @@ def hs_breaks(P, ts):
         if not (c[t] >= line + brk * a[t] and lo_len <= t - p1 <= hi_len):
             continue
         k = np.arange(p2 + 1, t)
-        if len(k) and (c[k] >= h[n1] + m * (k - n1) + brk * a[k]).any():
+        if len(k) and len(valid_breaks(D, k[c[k] >= h[n1] + m * (k - n1) + brk * a[k]], t)):
             continue
         row = make_row(P, s, t, r, p2, line, "HS", low3_i=p2, a1=n1, etype="抜け", hs_p1=p1, hs_n1=n1, hs_n2=n2, hs_p2=p2)
         if row:
@@ -277,13 +302,14 @@ def hs_breaks(P, ts):
 
 
 # ---------------------------------------------------------------- 入り方2つ
-def continued(D, t):
-    """抜けの足 t の次の足が、入る向きの色で、抜けた足の終値より先で閉じたか(資料「次足の方向継続(フェイク除外)」)。"""  # K28
+def continued(D, t, down=False):
+    """抜けの足 t の次の足が、抜けた向きの色で、抜けた足の終値より先で閉じたか(資料「次足の方向継続(フェイク除外)」)。down = 下への抜け。"""  # K28
     n = t + 1
     if n >= len(D.c):
         return False
+    k = -1 if down else 1
     past = D.c[t] if V.text("A97") == "beyond" else D.o[n]      # color: 向きの色ならよい
-    return bool(D.c[n] > past and D.c[n] > D.o[n])
+    return bool(k * D.c[n] > k * past and k * D.c[n] > k * D.o[n])
 
 
 def next_bar(P, r):
@@ -298,7 +324,7 @@ def next_bar(P, r):
     if not entry > stop:
         return None
     rv = lambda v: px(s * v)
-    dead = bool(r["dead0"] or (D.l[r["ref_i"] + 1:n + 1] <= stop).any())
+    dead = bool(r["dead0"] or stop_traded(D, r["ref_i"], n, stop))
     return dict(r, i=n, time=str(pd.Timestamp(D.tend[n])), entry=rv(entry), stop=rv(stop), dead0=dead,
                 stop_name=outside or stop_name(r["form"], s))
 
@@ -332,7 +358,13 @@ def retests(P, brk):
         left = False
         for u in range(t0 + 1, len(D.c)):
             lv, a = line(u), D.a[u]
-            if not alive(u) or D.h[u] > top or D.c[u] < lv - back * a:
+            if not alive(u) or D.h[u] > top:
+                break
+            if V.on("A128") and V.on("A133"):          # 線の向こうへ戻ったのも、次の足が続いて初めて抜け
+                j = u - 1
+                if j > t0 and D.c[j] < line(j) - back * D.a[j] and continued(D, j, down=True):
+                    break
+            elif D.c[u] < lv - back * a:
                 break
             rec = recs.get(u)
             if rec is not None and (rec.i0, rec.e5) != (b["start_p"], e5):

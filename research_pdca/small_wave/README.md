@@ -36,3 +36,8 @@ PREREG.md と OWNER_APPROVAL.md は作っていないので、門(`scripts/study
 - 前の回の数と比べる: `SW_OVERRIDE` に {"A122":"off","A123":"off"}。
 - 線: 作る物 = 斜めの支え・抑え、役目が逆の水平の帯、首、旗・三角の線。作らない物 = チャネル線。
 - `triple2_draft/round49/PREREG_draft.md` の指紋は、今のコードと値より前の物。登録する時は作り直す。`data/vary.csv` も前の物。
+
+## 53回目の直し
+- 続かなかった抜けは数えず、後の抜けを見る(A128・A129・A133)。逆側・割れたままの線は数えない(A130)。8項目の形は根拠Bに合わせる(A131)。絵の下の段は理由に数えた線だけ。
+- 前の回の数と比べる: `SW_OVERRIDE` に {"A128":"off","A129":"close","A130":"off","A131":"off","A133":"off"}。
+- 回数: `../triple2_draft/round53/counts.csv`。`charts/` の絵は53回目より前の物(今の絵は `../triple2_draft/round53/charts/`)。抜けを待つ本数の上限は未決(A132)。

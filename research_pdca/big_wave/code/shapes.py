@@ -38,7 +38,7 @@ def classify(du, dl, ratio):  # CORE K38
     return None
 
 
-def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None):
+def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None, valid=lambda idx, down=False: idx):
     H = sh[np.searchsorted(sh, e5):np.searchsorted(sh, t - K, side="right")]
     Lw = sl[np.searchsorted(sl, e5 + 1):np.searchsorted(sl, t - K, side="right")]
     at = a[t]
@@ -65,12 +65,12 @@ def detect(h, l, c, a, sh, sl, t, e5, minlen, maxlen, early_until=None):
         if len(tu) < POINTS or len(tl) < POINTS:
             continue
         xs = np.arange(s, t)
-        over = np.nonzero(c[s:t] > U(xs) + BRK * a[s:t])[0] + s
+        over = np.asarray(valid(np.nonzero(c[s:t] > U(xs) + BRK * a[s:t])[0] + s), int)
         if len(over):
             if early_until is None or over.max() >= early_until or c[t - 1] > U(t - 1):
                 continue
         ys = np.arange(c1, t + 1)
-        if (c[c1:t + 1] < D(ys) - BRK * a[c1:t + 1]).any() or not U(t) > D(t):
+        if len(valid(c1 + np.nonzero(c[c1:t + 1] < D(ys) - BRK * a[c1:t + 1])[0], True)) or not U(t) > D(t):
             continue
         x1 = max(b, c2)
         w0, w1 = U(s) - D(s), U(x1) - D(x1)

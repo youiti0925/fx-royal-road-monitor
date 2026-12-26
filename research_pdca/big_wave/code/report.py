@@ -227,6 +227,8 @@ def show_all(got):
 
 def results():
     study_gate.require(STUDY)                      # 門が通らなければここで止まる。これより前に何も読まない
+    import os
+    assert not (os.environ.get("BW_OVERRIDE") or os.environ.get("BW_PAIR")), "数え比べ用の切り替えを付けたまま成績は出せない"
     arith.check_fingerprints(STUDY, (STUDY / "PREREG.md").read_text(encoding="utf-8-sig"))
     import run
     judge = run.Q.load()

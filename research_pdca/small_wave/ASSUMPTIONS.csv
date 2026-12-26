@@ -137,9 +137,15 @@ B20 利確÷損切りの帯の区切り,"2,4,8",ai_assumption,,code/report.py:pa
 B21 小さい損切りとして分ける幅(pips),5,ai_assumption,,code/report.py:parts,report,,,,,,,記録・報告だけ(入りは変わらない)
 B23 偶然の入りを動かす範囲(本物の後の日数),30,ai_assumption,,code/arith.py:Random,arith,前は「同じ暦の月」。前へ動かすと、向きが先の値動きを知っている事になり、偶然の側が得をした(作り物で確かめた),,,,,,記録・報告だけ(入りは変わらない)
 B22 主の表の行の数,14,ai_assumption,,code/report.py:main,report,足の組 7 × 入り方 2(抜け・戻り),,,,,,記録・報告だけ(入りは変わらない)
-A122 戻りの入りにも、抜けた次の足の続きが要る,on,material,次足の方向継続(フェイク除外),candidates.py:retests,entry,K28。off で49回目の形。続きの決め方は A97,,,,,,
+A122 戻りの入りにも、抜けた次の足の続きが要る,on,ai_assumption,次足の方向継続(フェイク除外),candidates.py:retests,entry,K28。off で49回目の形。続きの決め方は A97 / 53回目: material ではない。資料の戻りの例(doctrine 636行)は次の足に触れない。戻りに当てるかは所有者に未確認,,,,,,
 A123 旗・三角・くさびの損切りは反対側の線の外(幅はA18)にも置く,on,ai_assumption,,candidates.py:stop_price,exit,K53。資料の「ラインの明確な外側 (ATR×0.5以上の距離)」はトレンドライン。旗などの線をそれと読むのは AI。off で49回目の形,,,,,,入りが変わる(所有者の答えが要る)
 A124 8項目の賛成・反対・不明の決め方(記録だけ),上の足=週足・日足・4時間足のどれか逆なら反対;支えと抑え=壁が近ければ反対、転換線があれば賛成;ローソク足=反転か確認の足で賛成、逆の長いひげで反対;指標=移動平均とMACDの和の向き;ファンダ=不明,ai_assumption,,rules.py:eight_items,filter,K47。入る・見送るには使わない,,,,,,記録・報告だけ(入りは変わらない)
 A125 はらみ足と長いひげの決め方(記録だけ),はらみ足=実体が前の足の実体の内側;長いひげ=ひげが実体より長い,ai_assumption,,rules.py:candle_kinds,candle,K41。入る・見送るには使わない,,,,,,記録・報告だけ(入りは変わらない)
 A126 資料どおりのトリプル根拠の帯(記録と分けた表),"0.5,0.618",material,フィボナッチ 50-61.8% プライムゾーン,run.py:record,band,K29 K31。入る・見送るには使わない,,,,,,
 A127 入る足の山谷の分類に使う本数(記録と絵だけ),3000,ai_assumption,,code/run.py:record code/charts.py:direction_picture,candle,K13。入る・見送るには使わない,,,,,,記録・報告だけ(入りは変わらない)
+A128 次の足が続かなかった抜けは、抜けと数えない(その線の後の抜けを見る),on,ai_assumption,次足の方向継続(フェイク除外),code/candidates.py:valid_breaks,entry,K28。off で52回目までの作り。損切りに触れた形は終わり(その時々のATRでも見る),,,,,,入りが変わる(所有者の答えが要る)
+A129 二番底の間の首抜け(Bc)の数え方(valid=K28の抜け / close=終値だけ),valid,ai_assumption,,code/rules.py:neck_broken_before,shape,46回目の Bc は終値だけ。K28 と揃えるのは AI,,,,,,入りが変わる(所有者の答えが要る)
+A130 逆側・割れたままの線と止まった値段は、根拠の線に数えない,on,ai_assumption,,code/rules.py:counted_lines,line,52回目の点検。割れた=終値でA17以上+次の足(A128)。off で前の作り,,,,,,入りが変わる(所有者の答えが要る)
+A131 8項目の「チャートの形」は、根拠Bの形がある時だけ賛成(無ければ不明),on,ai_assumption,,code/rules.py:eight_items,filter,K47。記録だけ,,,,,,記録・報告だけ(入りは変わらない)
+A132 形ができてから抜けを待つ本数の上限,none,ai_assumption,,code/candidates.py,entry,上限は置いていない(未決)。分布は53回目の報告,,,,,,入りが変わる(所有者の答えが要る)
+A133 戻りの失敗と旗の反対の線の割れにも、K28の数え方(次の足)を当てる,on,ai_assumption,,code/candidates.py:retests code/shapes.py,entry,A128 と揃えるのは AI。off でこの2か所だけ前の作り,,,,,,入りが変わる(所有者の答えが要る)

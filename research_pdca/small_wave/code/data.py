@@ -20,7 +20,11 @@ DATA = REPO / "data/ohlc/fxcm_m1"
 LIMIT = pd.Timestamp("2025-07-01")          # これより後はこの調査では開かない
 FIRST = pd.Timestamp("2022-01-01")
 CUT = os.environ.get("SW_CUT") or None
-PIP = 0.01                                  # ドル円の 1pip
+PAIR = os.environ.get("SW_PAIR") or "USDJPY"        # ほかの通貨は回数を数えるだけ(所有者に確認中)。report.py は付けると止まる
+assert PAIR in ("USDJPY", "EURJPY", "EURUSD", "GBPUSD", "AUDUSD")
+JPY = PAIR.endswith("JPY")
+PIP = 0.01 if JPY else 0.0001               # 1pip
+DIGITS = 3 if JPY else 5                    # 行に書く値段の桁
 TFS = ("M1", "M5", "M15", "M30", "H1", "H4", "D", "W")
 
 
@@ -36,7 +40,7 @@ def cache_dir(*extra):
     """足・候補のキャッシュ。期間・区切り・ATR・コード・値が違えば別の場所。"""
     start, end = period()
     key = hashlib.sha1("|".join([str(start), str(end), V.text("A05"), V.text("A07"), V.text("A08"), str(REPO),
-                                 (HERE / "data.py").read_text(encoding="utf-8"), *extra]).encode()).hexdigest()[:12]
+                                 (HERE / "data.py").read_text(encoding="utf-8"), PAIR, *extra]).encode()).hexdigest()[:12]
     base = Path(os.environ.get("SW_CACHE") or Path(tempfile.gettempdir()) / "small_wave_cache")
     d = base / key
     d.mkdir(parents=True, exist_ok=True)
@@ -47,7 +51,7 @@ def _read(columns):
     start, end = period()
     parts = []
     for year in range(start.year, end.year + 1):
-        path = DATA / f"USDJPY_m1_{year}.csv.gz"
+        path = DATA / f"{PAIR}_m1_{year}.csv.gz"
         d = pd.read_csv(path, usecols=["DateTime", *columns])[["DateTime", *columns]]
         d["t"] = pd.to_datetime(d.pop("DateTime"), format="%m/%d/%Y %H:%M:%S.%f")
         parts.append(d[(d.t >= start) & (d.t < end)].sort_values("t"))

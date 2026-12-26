@@ -40,7 +40,7 @@ class Detector:
         self.gap, self.minlen, self.maxlen = V.whole("A28"), V.whole("A29"), V.whole("A30")
         self.npts = V.whole("A31")
 
-    def __call__(self, h, l, c, a, sh, sl, t, e5, wave_height):
+    def __call__(self, h, l, c, a, sh, sl, t, e5, wave_height, valid=lambda idx, down=False: idx):
         """t の足で上の線を抜けた形(dict)。無ければ None。始まりの点が早い(大きい)形を先に見る。"""
         K, TOL, BRK, npts = self.k, self.tol, self.brk, self.npts
         H = sh[np.searchsorted(sh, e5):np.searchsorted(sh, t - K, side="right")]
@@ -67,10 +67,10 @@ class Detector:
             if npts > 2 and ((np.abs(h[hs] - U(hs)) <= TOL * a[hs]).sum() < npts or (np.abs(l[ls] - D(ls)) <= TOL * a[ls]).sum() < npts):
                 continue
             xs = np.arange(s, t)
-            if (c[s:t] > U(xs) + BRK * a[s:t]).any():                    # 最初の抜けだけ
+            if len(valid(s + np.nonzero(c[s:t] > U(xs) + BRK * a[s:t])[0])):      # 最初の抜けだけ(抜けの数え方は valid)
                 continue
             ys = np.arange(c1, t + 1)
-            if (c[c1:t + 1] < D(ys) - BRK * a[c1:t + 1]).any() or not U(t) > D(t):
+            if len(valid(c1 + np.nonzero(c[c1:t + 1] < D(ys) - BRK * a[c1:t + 1])[0], True)) or not U(t) > D(t):
                 continue
             x1 = max(b, c2)
             w0, w1 = U(s) - D(s), U(x1) - D(x1)

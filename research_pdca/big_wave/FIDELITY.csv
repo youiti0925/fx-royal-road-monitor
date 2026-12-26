@@ -20,13 +20,13 @@ K18,implemented,research_pdca/big_wave/code/lines.py:select,傾きが一番急�
 K19,missing,,タッチの近さと線の優先は所有者が未決
 K20,implemented,research_pdca/big_wave/code/lines.py:slanted,所有者の決まりだけの本数と残した本数を記録
 K21,missing,,実体を横切る線の扱いは所有者が未決
-K22,implemented,research_pdca/big_wave/code/charts.py:line_picture,斜めの線・水平の線・転換の線を、この調査のコードから描いた(13回分。charts/eNN_5_lines.png)。引く線・引かない線(チャネル線)の一覧は report.py header
+K22,missing,research_pdca/big_wave/code/charts.py:line_picture,52回目: 利確の所の線・逆側の線を支えに使っていた。record.py:good_lines で直した(N51)。絵(charts.py:line_picture)は数えた線だけを描く形にまだ直していない
 K23,missing,,4つの答えは入りごとに書くが、線を採るかは「3回以上止まった」だけ。切り替え K23(4つ全部を必須。切)を入れると版1は17→13回、版2は13→8回。強弱か必須かは所有者が未決
 K24,implemented,research_pdca/big_wave/code/rules.py:higher_zone,帯に来た後、反転の足(k40)と形の抜けで入る。帯は絵に描いた。線にぴったりでは入らない
 K25,missing,,せばまる形の中では入らない決まり(rules.py k25)はあるが、所有者の絵 line896_2.jpeg の場面(上へ向かってせばまる形)を読み取って試すと、見分けられない(code/check_rules.py owner_scene)。抑えの線を一番高い足から20本以上先に引く決まりのため。絵に日付が無いので本物の足では試せない
 K26,missing,,チャネル線の抜けの決め方は所有者が未決
 K27,missing,,3つのしるしのうち「ため」だけ(rules.py k27_buildup、戻りの入りには当てない)。上の足と同じ向きは M176 とぶつかる。損切りのたまりは測れない
-K28,implemented,research_pdca/big_wave/code/rules.py:continues,終値で ATR×0.3 以上抜けた足と次の足の続きを、抜けの入りにも戻りの入りにも当てる(run.py --no-k28 で前の作り)
+K28,missing,research_pdca/big_wave/code/rules.py:continues,52回目: 続かなかった抜けが後の抜けを消していた。finder.py・shapes.py で直した(N50・N53)。戻りにも次の足を求めるかは所有者に未確認(53回目に直した。別の点検役が確かめるまで missing)
 K29,implemented,research_pdca/big_wave/code/record.py:one;research_pdca/big_wave/code/charts.py:wave_picture,資料どおりの3つ(50〜61.8%・反転の形(二番底・三尊)・役目が逆の線)がそろうかを列に出し、絵に A・B・C の印。旗・三角はこの名前に数えない。今の入りでは 0 回。入る条件は2つ以上のまま(K30)
 K30,missing,,根拠2つ以上で残す(rules.py k30)が、50〜61.8% より深い戻りも根拠Aに数える(N47、AI)。資料の帯だけで数えると版1の13回中4回は根拠1つ。どこまで外でよいかは所有者が未決(M162)
 K31,missing,,50〜61.8% は入りごとに記録(点)。資料の帯だけで数える切り替え K31(切)を入れると版1は17→14回、版2は13→11回
@@ -41,7 +41,7 @@ K39,missing,,形の点を1つずつ付けた絵はできた(charts/eNN_2_shape.p
 K40,implemented,research_pdca/big_wave/code/rules.py:k40,帯の中の反転の足が無い形は外す。足の種類と時刻を表と報告に出すようにした。探す足(N22)は AI
 K41,implemented,research_pdca/big_wave/code/candles.py:kinds,ピンバー・包み足・はらみ足・大陽線/大陰線・長いひげ。絵③の題に、合図になった足の名前を書いた。ピンバーのひげの比(N20)は「AI が選んだ値(所有者は未決)」の一覧に出す
 K42,missing,,確認の足(実体 ATR×1.0 以上)は記録だけ。切り替え K42(切)を入れると版1は17→7回、版2は13→6回
-K43,implemented,research_pdca/big_wave/code/record.py:flat,入り方(抜け・戻り)、戻りの深さ(3通り)、回数を全部の入りに記録。資料は「理想」と書くので落とさない
+K43,missing,research_pdca/big_wave/code/record.py:flat,52回目: 戻りの深さを kind B でしか測っていなかった。kind T でも記録するように直した(N52)(53回目に直した。別の点検役が確かめるまで missing)
 K44,missing,,ぶつかり: K49 を資料の字のまま数えると指標の票が決め手になる入りがある。指標を全部切ると版1は17→12回、版2は13→12回(切り替え K44、切)。所有者に聞く
 K45,implemented,research_pdca/big_wave/code/indicators.py:read,相場の状態で読み分ける(RSI の逆張りはレンジだけ)。K49 の数えに使う。設定は AI(K46)
 K46,missing,,指標の設定は所有者が未決(今は AI の値)

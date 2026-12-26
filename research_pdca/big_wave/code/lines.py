@@ -18,6 +18,30 @@ ROUND_STEP, ROUND_NEAR = V.num("N09", r"(\d+)円ごと"), V.num("N09", r"ATR×([
 FLIP_BREAK = V.num("N10", r"ATR×([\d.]+)")
 
 
+def goes_on(o, c, j, down=False):  # CORE K28
+    """足 j の次の足が、抜けた向きの色で、足 j の終値より先で閉じたか。次の足が無ければ False。"""
+    k = -1 if down else 1
+    return bool(j + 1 < len(c) and k * c[j + 1] > k * c[j] and k * c[j + 1] > k * o[j + 1])
+
+
+def valid_breaks(o, c, idx, down=False, on=True):  # CORE K28
+    """終値が線を越えた足 idx のうち、抜けと数える足(次の足が続いた物だけ)。on=False は全部(前の作り)。"""
+    return [int(j) for j in idx if goes_on(o, c, int(j), down)] if on else idx
+
+
+def broken_now(d, level, start, width, need_next):  # CORE K28, K23
+    """支えの線(level: 値段か配列)が今も割れたままか。終値で ATR×width 以上下へ抜けたら割れた、上へ抜け直したら戻った。
+    need_next の時は、次の足が続いた抜けだけ。d は判断の時までに閉じた足だけ。"""
+    o, c, a = d.o.values, d.c.values, d.atr.values
+    y = np.broadcast_to(level, len(c))
+    state = 0
+    for j in range(start, len(c)):
+        for k, out in ((-1, c[j] < y[j] - width * a[j]), (1, c[j] > y[j] + width * a[j])):
+            if out and (not need_next or goes_on(o, c, j, down=k < 0)):
+                state = k
+    return state == -1
+
+
 def swings(d):
     """右に K 本そろった山と谷の足の番号。"""
     hi, lo = pivot_flags(d.h.values, d.l.values, K)

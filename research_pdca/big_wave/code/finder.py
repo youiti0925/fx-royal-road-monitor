@@ -19,7 +19,8 @@ import pandas as pd
 
 import shapes as S
 import values as V
-from common import Params, dow_states, load_bars, mirror, pivot_flags
+from lines import goes_on, valid_breaks
+from common import DIGITS, PAIR, Params, dow_states, load_bars, mirror, pivot_flags
 
 FLIP = {"up": "down", "down": "up", "range": "range", "unknown": "unknown"}
 ZONE = V.pct("Z01", r"([\d.]+)% から ([\d.]+)%")
@@ -32,6 +33,8 @@ NEAR = V.num("E10", r"ATR×([\d.]+)")
 AWAY = V.num("E09", r"ATR×([\d.]+)")
 PIVOT = V.whole("P02", r"左右(\d+)本")
 FIX = ("alt", "line")                         # P07・P12: 三尊の直し。() にすると前の作り
+K28_ALL = V.on("N50")                         # 次の足が続かなかった抜けは、抜けと数えない(off で前の作り)
+K28_EXTRA = K28_ALL and V.on("N53")           # 旗の反対の線の割れにも同じ数え方
 GAP = V.whole("P03")
 MINLEN = V.whole("P04", r"(\d+)本")
 MAXLEN = V.whole("P05")
@@ -199,7 +202,7 @@ class _Side:
         return SimpleNamespace(i0=i0, e4=e4, e5=e5, start=start, end=end, j=int(j), jd=int(jd))
 
     def rv(self, v):
-        return round(float(self.sign * v), 3)
+        return round(float(self.sign * v), DIGITS)
 
     def one_bar(self, w, t):
         """4時間足1本が作った、波の一番大きい割合(記録だけ)。"""
@@ -314,6 +317,8 @@ def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
                     g1=X.rv(w.end), g2=X.rv(min(cands) if cands else w.end), returns=int(brk["n"]),
                     hours=round(float((ends[t] - bars["E"].t.values[L]) / np.timedelta64(1, "h")), 2)))
 
+            if K28_ALL and brk is not None and t == brk["m"] + 1 and not goes_on(X.o, c, brk["m"]):
+                brk = None                                   # K28: 次の足が続かなかったので、まだ抜けていない
             if brk is not None:                              # 直し2: 損切りの値段に触れた形は終わり
                 sb = brk["q"] if brk["form"] == "hs" else brk["anchor"]
                 if l[sb + 1:t + 1].min() <= l[sb] - STOP * a[t]:
@@ -327,7 +332,11 @@ def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
                 if not (c[t] >= neck + BRK * a[t] and MINLEN <= t - p1 <= MAXLEN):   # CORE K33: 首を終値で抜けた足だけ
                     continue
                 b0 = (q if form == "hs" and "line" in fix else nb) + 1                # 斜めの首は、右の肩ができた後の抜けから見る
-                if np.nanmax(np.r_[cm[b0:t] - line(np.arange(b0, t)), -np.inf]) >= 0:  # 最初の抜けだけ(E02)
+                over = b0 + np.nonzero(cm[b0:t] - line(np.arange(b0, t)) >= 0)[0]
+                if len(valid_breaks(X.o, c, over, on=K28_ALL)):      # 最初の抜けだけ(E02)
+                    continue
+                sb = q if form == "hs" else L                        # 抜けを待つ間に、損切りの値段に触れた形は終わり
+                if K28_ALL and (l[sb + 1:t + 1] <= l[sb] - STOP * a[sb + 1:t + 1]).any():
                     continue
                 brk = dict(m=t, line=line, n1=n1, nb=nb, q=q, p1=p1, form=form, anchor=L, n=0, on=False, done=False, away=False)
                 record("A", neck, nb, q)
@@ -375,13 +384,16 @@ def shape_rows(P, bars, ctx):  # CORE K38
             ret = (w.end - l[L]) / (w.end - w.start)
             if X.daily[w.jd] == "down" or t <= L or not 0 < ret <= 1:
                 continue
+            if K28_ALL and wait is not None and t == wait["m"] + 1 and not goes_on(X.o, c, wait["m"]):
+                wait = None                                  # K28: まだ抜けていない
             if wait is not None:                             # 抜けた上の線まで戻って反発(所有者 M162 の Q5 を旗などにも)
                 again = shape_return(X, wait, t)
                 if again:
                     rows.append(dict(again, retrace=round(float(ret), 4), one_bar=X.one_bar(w, t), same_bar=bool(w.i0 >= w.e4),
                                      wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
                                      i=t, time=str(pd.Timestamp(ends[t])), g1=X.rv(w.end), g2=X.rv(w.end)))
-            hit = S.detect(h, l, c, a, sh, sl, t, w.e5, MINLEN, MAXLEN, early_until=L)
+            hit = S.detect(h, l, c, a, sh, sl, t, w.e5, MINLEN, MAXLEN, early_until=L,
+                           valid=lambda idx, down=False: valid_breaks(X.o, c, idx, down, on=K28_EXTRA if down else K28_ALL))
             if not hit:
                 continue
             s_, b_, c1, c2, low = hit["s"], hit["b"], hit["c1"], hit["c2"], hit["low_bar"]

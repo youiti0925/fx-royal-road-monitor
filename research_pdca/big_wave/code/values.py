@@ -1,11 +1,22 @@
 """決まりの数字は、全部この調査の ASSUMPTIONS.csv の value の文から読む。コードに直接書かない。"""
 import csv
+import json
+import os
 import re
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parents[1] / "ASSUMPTIONS.csv"
 with open(PATH, encoding="utf-8-sig") as f:
     ROWS = {r["item"].split()[0]: r["value"] for r in csv.DictReader(f)}
+# 数を比べるためだけの差し替え(json {id: 文字列})。成績の報告では使えない(report.py)
+_override = json.loads(os.environ.get("BW_OVERRIDE") or "{}")
+assert set(_override) <= set(ROWS), set(_override) - set(ROWS)
+ROWS.update(_override)
+
+
+def on(item):
+    assert ROWS[item] in ("on", "off"), (item, ROWS[item])
+    return ROWS[item] == "on"
 
 
 def nums(item, pattern):

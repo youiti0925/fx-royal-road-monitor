@@ -13,6 +13,9 @@ import values as V
 
 REPO = Path(__file__).resolve().parents[3]
 DATA = REPO / "data/ohlc/fxcm_m1"
+PAIR = os.environ.get("BW_PAIR") or "USDJPY"      # ほかの通貨は回数を数えるだけ(所有者に確認中)
+assert PAIR in ("USDJPY", "EURJPY", "EURUSD", "GBPUSD", "AUDUSD")
+DIGITS = 3 if PAIR.endswith("JPY") else 5
 
 
 class Params:
@@ -30,7 +33,7 @@ class Params:
 
 def cache_dir():
     """足のキャッシュ。値・読み方のコードが変われば別の場所になる。"""
-    key = hashlib.sha1(V.PATH.read_bytes() + Path(__file__).read_bytes() + str(REPO).encode()).hexdigest()[:10]
+    key = hashlib.sha1(V.PATH.read_bytes() + Path(__file__).read_bytes() + str(REPO).encode() + PAIR.encode()).hexdigest()[:10]
     return Path(os.environ.get("TRIPLE2_CACHE") or Path(tempfile.gettempdir()) / f"big_wave_{key}")
 
 
@@ -59,7 +62,7 @@ def _frame(P, g, freq):
 
 def read_m1(year, P):
     """1年分の1分足(bid と ask の終値)。読んですぐ期間で切る。"""
-    df = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=["DateTime", "BidOpen", "BidHigh", "BidLow", "BidClose"])
+    df = pd.read_csv(DATA / f"{PAIR}_m1_{year}.csv.gz", usecols=["DateTime", "BidOpen", "BidHigh", "BidLow", "BidClose"])
     df = df[["DateTime", "BidOpen", "BidHigh", "BidLow", "BidClose"]]
     df.columns = ["t", "o", "h", "l", "c"]
     df["t"] = pd.to_datetime(df["t"], format="%m/%d/%Y %H:%M:%S.%f")

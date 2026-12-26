@@ -1,5 +1,5 @@
 """決まりを変えなければ、前の版(round46/pool_after.csv、328件)と同じ物が出るかを比べる(ファイルを読むだけ。前の回のコードは import しない)。
-    SW_OVERRIDE='{"A92":"auto","A40":"FOMC,CPI,PCE,NFP,GDP,BOJ","A122":"off","A123":"off"}' python run.py --out <フォルダ> && python repro.py <フォルダ>
+    SW_OVERRIDE='{"A92":"auto","A40":"FOMC,CPI,PCE,NFP,GDP,BOJ","A122":"off","A123":"off","A128":"off","A129":"close","A130":"off","A131":"off","A133":"off"}' python run.py --out <フォルダ> && python repro.py <フォルダ>
 A92(ため)と A40(指標の表)を前の値に戻し、一覧の作り方も前の版(抜けと戻りを混ぜて1時間あけ)を真似ると、同じになるはず。"""
 import sys
 from pathlib import Path

@@ -31,9 +31,12 @@ BAND_LO, BAND_HI = V.nums("N16", r"(\d+) から (\d+)")
 ZONE_AXIS = V.pct("N17", r"(\d+)% から ([\d.]+)%")
 BUILD_K = V.whole("N25", r"左右(\d+)本")
 RR_MIN = V.num("X02", r"([\d.]+) 倍")
-ROUND_STEP = V.num("N44", r"(\d+)円ごと")
+ROUND_STEP = V.num("N44", r"([\d.]+)円ごと")
 CRISIS_BIG = (("H4", V.whole("N45", r"4時間足は直近(\d+)本")), ("D", V.whole("N45", r"日足は直近(\d+)本")))
 CONV_BARS = V.whole("N46", r"直近(\d+)本")
+SIFT = V.on("N51")                          # 逆側・割れたまま・利確の線は、支えの線に数えない
+DEPTH_ALL = V.on("N52")                     # 戻りの深さを旗・三角の戻りにも記録
+BREAK = V.num("E01", r"ATR×([\d.]+)")
 
 
 class Book:
@@ -92,7 +95,7 @@ def crisis(m15, i):
 
 def wall_ahead(book, T, sign, entry, atr):
     """すぐ先の日足・週足の線(確定した山谷で、終値でまだ越えていない物)とキリ番までの距離(入る足の ATR の倍数)。"""
-    found = [((np.floor(entry / ROUND_STEP) + 1) * ROUND_STEP, "キリ番")]
+    found = [((np.floor(entry / ROUND_STEP) + 1) * ROUND_STEP, "キリ番")] if ROUND_STEP > 0 else [(np.inf, "無し")]
     for tf, name in (("D", "日足の線"), ("W", "週足の線")):
         n = book.closed(tf, T)
         if not n:
@@ -170,7 +173,7 @@ def near_levels(book, r):
     tail_l = part.l.min() if len(part) else np.inf
     up = [h[i] for i in piv_hi if h[i] > r.entry and h[i] >= tail_h and not (h[i + 1:] > h[i]).any()]
     dn = [l[i] for i in piv_lo if l[i] < r.entry and l[i] <= tail_l and not (l[i + 1:] < l[i]).any()]
-    return (round(float(min(up)), 3) if up else None), (round(float(max(dn)), 3) if dn else None)
+    return (round(float(min(up)), F.DIGITS) if up else None), (round(float(max(dn)), F.DIGITS) if dn else None)
 
 
 def big_fall(book, sign, T):
@@ -190,6 +193,34 @@ def strict_filters(book, sign, T, h4, x):  # CORE K23
     daily = [sign * p for _, _, p in book.states["D"][1][dn - 1]] if dn else []
     flips = sum(ok(L.four_filters(h4, daily, (z["lo"] + z["hi"]) / 2)) for z in x["flips"])
     return dict(flips_ok=int(flips), levels_ok=[n for n, f in x["horizontal"].items() if ok(f)])
+
+
+def good_lines(h4, entry, target, slant, flips, horizontal, neck, stop):  # CORE K22, K23, K28
+    """支えの線として数える物(買いの向き)。入る値段の逆側・割れたまま(終値で ATR×E01 以上)・利確の値段そのものは数えない。
+    戻り値: (斜めの支えを数えるか, 数える転換の帯, 数える水平の線の名前)。"""
+    a, n = float(h4.atr.values[-1]), len(h4)
+    need = F.K28_ALL
+    near_goal = lambda v: abs(v - target) <= L.SAME * a
+    broken = lambda level, start: L.broken_now(h4, level, start, BREAK, need)
+    line = slant["support"]["final"]
+    slant_ok = False
+    if line is not None:
+        y = L.at(line, np.arange(n))
+        slant_ok = bool(y[-1] <= entry and not near_goal(y[-1]) and not broken(y, line["b"]))
+    flips = [z for z in flips if z["lo"] <= entry and not (z["lo"] - L.SAME * a <= target <= z["hi"] + L.SAME * a)
+             and not broken(z["lo"], z["m"] + 1)]
+    hs, ls = L.swings(h4)
+    first = max(0, n - L.PERIOD)
+    prices = np.r_[h4.h.values[hs[hs >= first]], h4.l.values[ls[ls >= first]]]
+    level = []
+    for name, p in (("ネック", neck), ("損切り", stop)):              # 利確の所の線は、支えに数えない
+        near = prices[np.abs(prices - p) <= L.SAME * a]
+        if not horizontal[name]["strong"]:
+            continue
+        m = float(np.median(near))
+        if m <= entry and not near_goal(m) and not broken(m, first):
+            level.append(name)
+    return slant_ok, flips, level
 
 
 def one(book, r):
@@ -215,7 +246,7 @@ def one(book, r):
     points = [int(p) for p in (r.test1_i, r.low_i, r.low2_i) if p >= 0]
     rev = C.reversal_in_zone(m15, points, zone_lo, zone_hi)
     depth, depths = None, {}
-    if r.kind == "B":                                         # K43: 測り方は資料に無いので3通りとも記録(どれでも落とさない)
+    if r.kind in (RETURNS if DEPTH_ALL else ("B",)):          # K43: 測り方は資料に無いので3通りとも記録(どれでも落とさない)
         back = brk + 1 + int(np.argmin(m15.l.values[brk + 1:i + 1]))
         depth = float((m15.h.values[brk:back + 1].max() - m15.l.values[back]) / atr)
         depths = {"抜けた後の端から": depth, "抜けた足の終値から": float((m15.c.values[brk] - m15.l.values[back]) / atr),
@@ -227,6 +258,11 @@ def one(book, r):
     n4 = len(h4) - 1
     below = [s for s in (sl["support"]["final"],) if s is not None and L.at(s, n4) <= entry]
     horizontal = {name: L.four_filters(h4, daily_prices, p) for name, p in (("ネック", neck), ("損切り", stop), ("利確", target))}
+    if SIFT:
+        slant_ok, flips, level_ok = good_lines(h4, entry, target, sl, flips, horizontal, neck, stop)
+        axis_c = bool(flips)
+    else:
+        slant_ok, level_ok = None, None
     conv = inside_converging(h4, sl, entry)
     for tf in ("H1", "E"):                                   # K25: 1時間足・15分足でも見る(N40)
         v = book.view(sign, tf, T).iloc[-CONV_BARS:].reset_index(drop=True)
@@ -249,10 +285,11 @@ def one(book, r):
         entry_strategy="retest" if r.kind in RETURNS else "breakout", retest_depth_atr=depth,
         retest_depths=depths, buildup=buildup(m15, brk), stop_pile="測れない", converging=conv, big_fall=big_fall(book, sign, T),
         wall_dist=wall_dist, wall_price=sign * wall_price, wall_name=wall_name,
-        crisis=any_crisis, crisis_fall=down, band=bool(sign > 0 and BAND_LO <= r.entry <= BAND_HI),
+        crisis=any_crisis, crisis_fall=down, band=bool(F.PAIR == "USDJPY" and sign > 0 and BAND_LO <= r.entry <= BAND_HI),
         officials="未収集", ind=I.read(book.ind[sign], i, favour["H4"] != 0),
-        line_below=bool(below or flips or horizontal["損切り"]["strong"]),
-        drawable=bool(sl["support"]["final"] is not None or flips or strong),
+        line_below=bool(slant_ok or flips or "損切り" in level_ok) if SIFT else bool(below or flips or horizontal["損切り"]["strong"]),
+        drawable=bool(slant_ok or flips or level_ok) if SIFT else bool(sl["support"]["final"] is not None or flips or strong),
+        slant_ok=slant_ok, level_ok=level_ok,          # 数えた線(絵に描くのはこれだけ)
         m15_favour=1 if m15dir == "up" else (-1 if m15dir == "down" else 0),
         returns=int(r.returns), first_i=first, rr=float((target - entry) / (entry - stop)),
         measured=float(sign * (neck + (neck - low))), nearest_line=float(r.g2),
@@ -261,8 +298,12 @@ def one(book, r):
     x["k23"] = strict_filters(book, sign, T, h4, x)
     ok = lambda f: f["higher"] and f["strong"] and f["round"] and not f["worn"]     # CORE K23 の切り替えで使う値
     good = [z for z in flips if ok(L.four_filters(h4, daily_prices, (z["lo"] + z["hi"]) / 2))]
-    x["k23_all"] = dict(axis_c=bool(good), line_below=bool(below or good or ok(horizontal["損切り"])),
-                        drawable=bool(sl["support"]["final"] is not None or good or any(ok(f) for f in horizontal.values())))
+    if SIFT:
+        x["k23_all"] = dict(axis_c=bool(good), line_below=bool(slant_ok or good or ("損切り" in level_ok and ok(horizontal["損切り"]))),
+                            drawable=bool(slant_ok or good or any(ok(horizontal[n]) for n in level_ok)))
+    else:
+        x["k23_all"] = dict(axis_c=bool(good), line_below=bool(below or good or ok(horizontal["損切り"])),
+                            drawable=bool(sl["support"]["final"] is not None or good or any(ok(f) for f in horizontal.values())))
     x["flip_filters"] = [L.four_filters(h4, daily_prices, (z["lo"] + z["hi"]) / 2) for z in flips]     # 使った転換の線の4つの答え
     x["wall_filters"] = L.four_filters(h4, daily_prices, wall_price)                                  # 手前の壁の4つの答え
     x["eight"] = eight_items(x)                               # CORE K47

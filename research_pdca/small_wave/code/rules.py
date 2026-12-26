@@ -57,7 +57,7 @@ class Ctx:
     def intervention(self, s, entry_real):
         """円を売る側(買い)は A42 円の帯で入らない。"""  # K05
         lo, hi = V.nums("A42")
-        return bool(s > 0 and lo <= entry_real <= hi)
+        return bool(data.PAIR == "USDJPY" and s > 0 and lo <= entry_real <= hi)      # 158〜162円はドル円の値段
 
     def crisis(self, entry_tf, T):
         """直近の足の値幅が ATR×A43 以上。"""  # K06
@@ -76,7 +76,7 @@ class Ctx:
     def wall_price(self, s, T, entry):
         """日足・週足のまだ越えていない山谷と、キリ番(A50 円ごと)のうち一番近い物(買いの向きの値段)。"""  # K10
         step = V.num("A50")
-        found = [(np.floor(entry / step) + 1) * step]
+        found = [(np.floor(entry / step) + 1) * step] if step > 0 else [np.inf]           # A50 = 0: キリ番を見ない(円でない通貨)
         for tf in ("D", "W"):
             n = self.closed(tf, T)
             if not n:
@@ -100,7 +100,7 @@ class Ctx:
             h, l, c, a = (d[k].values for k in ("h", "l", "c", "atr"))
             hs, ls = S.pivots(h, l, V.whole("A55"))
             sup = slanted(h, l, a, hs, ls, "support")
-            x = self.line_cache[key] = dict(h=h, l=l, c=c, a=a, hs=hs, ls=ls, sup=sup,
+            x = self.line_cache[key] = dict(o=d["o"].values, h=h, l=l, c=c, a=a, hs=hs, ls=ls, sup=sup,
                                             prices=np.r_[h[hs], l[ls]], atr=a[-1])
         return x
 
@@ -257,7 +257,7 @@ def eight_items(x, D, t):
         eight_higher=-1 if -1 in higher else (1 if 1 in higher else 0),
         eight_dow=x["dir_h4"],
         eight_level=-1 if x["wall_atr"] <= V.num("A49") else (1 if x["axis_c"] else 0),
-        eight_shape=1,
+        eight_shape=1 if (x["axis_b"] or not V.on("A131")) else 0,             # A131: 根拠B の形が無ければ「不明」
         eight_candle=1 if (x["rev_i"] is not None or x["confirm"]) else (-1 if "upper_wick" in candle_kinds(D, t) else 0),
         eight_indicator=int(np.sign(ind)),
         eight_fund=0,
@@ -361,7 +361,10 @@ def neck_broken_before(D, r):
         return False
     x = np.arange(first, last + 1)
     x = x[x != neck]
-    return bool((D.c[x] > D.h[neck] + V.num("A17") * D.a[x]).any())
+    over = x[D.c[x] > D.h[neck] + V.num("A17") * D.a[x]]
+    if V.text("A129") == "valid":                       # K28 と同じ抜けの数え方
+        over = C.valid_breaks(D, over, r["i"])
+    return bool(len(over))
 
 
 def hs_shaped(P, r):
@@ -371,21 +374,57 @@ def hs_shaped(P, r):
     return bool(w and w.low == r["low_i"] and C.hs_points(P.D[s], w, t) is not None)
 
 
-def line_support(ctx, D, r, T):
-    """時間足ごとに(レジサポ転換がこの形の所にあるか、根拠の線があるか)。"""  # K23 K29 K36
+def broken_now(x, level, start):
+    """線(level: 値段か配列。買いの向きの支え)が、今も割れたままか。終値で ATR×A17 以上下へ抜けたら割れた、上へ抜け直したら戻った。
+    どちらの抜けも、A128 の時は次の足が同じ向きに続いた物だけ(K28)。x の足は判断の時までに閉じた足だけ。"""  # K28 K23
+    o, c, a = x["o"], x["c"], x["a"]
+    n = len(c)
+    y, m = np.broadcast_to(level, n), V.num("A17") * a
+    last = {}
+    for k, out in ((-1, c < y - m), (1, c > y + m)):
+        if V.on("A128"):                                       # 次の足が同じ向きに続いた抜けだけ
+            past = c[:-1] if V.text("A97") == "beyond" else o[1:]
+            out = out[:-1] & (k * c[1:] > k * past) & (k * c[1:] > k * o[1:])
+        got = np.nonzero(out[start:])[0]
+        last[k] = got[-1] if len(got) else -1
+    return bool(last[-1] > last[1])
+
+
+def counted_lines(ctx, D, r, T):
+    """根拠の線に数える物の一覧(絵と共通)。(時間足, 種類, 中身)。種類: flip(役目が逆の帯) / slant(斜めの支え) / level(3回以上止まった値段)。
+    A130 on: 入る値段の逆側にある物と、割れたままの物は数えない。"""  # K22 K23 K29 K36
     s, t = r["s"], r["i"]
     a, entry = D.a[t], D.c[t]
     lev = s * r["level"]
     ref = min(D.l[r["low_i"]], D.l[r["ref_i"]])
     band = V.num("A61")
-    flip = line = False
+    sift = V.on("A130")
+    out = []
     for tf in V.words("A64"):
-        hit = any(lo <= lev + band * a and hi >= ref - band * a for lo, hi in ctx.flips(s, tf, T))
-        flip = flip or hit
         x = ctx.lines(s, tf, T)
-        strong = (np.abs(x["prices"] - s * r["stop"]) <= V.num("A63") * x["atr"]).sum() >= V.whole("A62")
-        line = line or hit or bool(x["sup"] and x["sup"][1] <= entry) or bool(strong)
-    return flip, line
+        flip_all = flip_moments(x["h"], x["l"], x["c"], x["a"], x["hs"]) if sift else [dict(lo=lo, hi=hi) for lo, hi in ctx.flips(s, tf, T)]
+        for z in flip_all:
+            if z["lo"] <= lev + band * a and z["hi"] >= ref - band * a:
+                if sift and (z["lo"] > entry or broken_now(x, z["lo"], z["m"] + 1)):
+                    continue
+                out.append((tf, "flip", z))
+        if x["sup"] and x["sup"][1] <= entry:
+            ln = steepest(slanted_all(x["h"], x["l"], x["a"], x["hs"], x["ls"], "support"))
+            y = ln["ya"] + ln["slope"] * (np.arange(len(x["c"])) - ln["a"])
+            if not (sift and broken_now(x, y, ln["b"])):
+                out.append((tf, "slant", ln))
+        near = np.abs(x["prices"] - s * r["stop"]) <= V.num("A63") * x["atr"]
+        if near.sum() >= V.whole("A62"):
+            level = float(np.median(x["prices"][near]))
+            if not (sift and (level > entry or broken_now(x, level, 0))):
+                out.append((tf, "level", dict(level=level, touches=int(near.sum()), near=V.num("A63") * float(x["atr"]), stop=s * r["stop"])))
+    return out
+
+
+def line_support(ctx, D, r, T):
+    """(レジサポ転換がこの形の所にあるか、根拠の線があるか)。"""  # K23 K29 K36
+    got = counted_lines(ctx, D, r, T)
+    return any(k == "flip" for _, k, _ in got), bool(got)
 
 
 def five_axes(ctx, P, r, T, line_ok, price_action):

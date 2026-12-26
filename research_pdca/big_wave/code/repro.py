@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 os.environ["TRIPLE2_CACHE"] = tempfile.mkdtemp(prefix="big_wave_repro_")
+os.environ["BW_OVERRIDE"] = '{"N50":"off","N51":"off","N52":"off","N53":"off"}'    # 53回目の直しは切って比べる
 
 import pandas as pd
 

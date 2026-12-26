@@ -24,8 +24,8 @@ import rules
 import values as V
 
 # 候補の作り方を変える数字(これが同じなら候補は使い回せる)
-GEN = {"line": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A20 A23 A24 A25 A26 A27 A28 A29 A30 A31 A33 A34 A36 A37 A38 A39 A97 A122 A123".split(),
-       "hs": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A21 A33 A34 A36 A37 A38 A39 A44 A45 A46 A97 A122 A123".split()}
+GEN = {"line": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A20 A23 A24 A25 A26 A27 A28 A29 A30 A31 A33 A34 A36 A37 A38 A39 A97 A122 A123 A128 A133".split(),
+       "hs": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A21 A33 A34 A36 A37 A38 A39 A44 A45 A46 A97 A122 A123 A128 A133".split()}
 TARGETS = ("near", "far")
 CODE = ("candidates.py", "structure.py", "shapes.py", "data.py")
 COLS = ("target", "ladder", "side", "etype", "form", "shape_name", "time", "entry", "stop", "goal", "goal_name", "goal_time", "level", "wave_start",
@@ -48,7 +48,7 @@ def rule_id():
 def gen_key(name, family):
     code = "".join((HERE / f).read_text(encoding="utf-8") for f in CODE)
     val = "|".join(f"{k}={V.text(k)}" for k in GEN[family])
-    return hashlib.sha1((name + family + val + code).encode()).hexdigest()[:12]
+    return hashlib.sha1((name + family + val + code + data.PAIR).encode()).hexdigest()[:12]
 
 
 def candidates_of(bars, name, pairs):

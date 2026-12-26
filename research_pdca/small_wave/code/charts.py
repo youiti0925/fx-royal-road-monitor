@@ -2,7 +2,7 @@
     python charts.py [--pool ../data/pool.csv] [--n 8]
 入りは「波の端」の版の一覧から、決まった種で引く(良い例を選ばない)。1つの入りに2枚:
   eNN_a.png: 左上=波の足(波・戻り帯・根拠A)、右上=入る足(形=根拠B・首・抜けた足・反転の足・入る所・損切り・利確)、
-             下=線を見る足(斜めの線の端とタッチ・落とした線はうすく・役目が逆の線の3つの時点=根拠C)
+             下=理由に数えた線だけ(足ごと。斜めの支え・役目が逆の帯=根拠C・3回以上止まった値段)
   eNN_b.png: 週足・日足・4時間足・1時間足の山と谷(HH・HL・LH・LL)と分類
 点検(コード): どの枠も、判断の時までに閉じた足だけで描く。charts/check_pictures.csv に残す。"""
 import argparse
@@ -161,7 +161,7 @@ def entry_panel(ax, view, P, r, near):  # K29 K33 K53
     elif r["form"] == "SH":
         a, b, c1, c2 = (r[k] for k in ("s_i", "b_i", "c1_i", "c2_i"))
         pts = [(a, top(a), "線の点"), (b, top(b), ""), (c1, real(c1), "反対の線の点"), (c2, real(c2), "")]
-        lines = [(a, top(a), b, top(b), "抜けた線"), (c1, real(c1), c2, real(c2), "反対の線")]
+        lines = [(a, top(a), b, top(b), "抜けた線(理由に数えた線)" if V.on("A100") else "抜けた線"), (c1, real(c1), c2, real(c2), "反対の線(形の線)")]
     else:
         L, a1 = r["low_i"], r["a1"]
         if r["form"] == "C3":
@@ -209,63 +209,60 @@ def entry_panel(ax, view, P, r, near):  # K29 K33 K53
                  + " / ".join(note) + f"\n反転の足={rev_name}", fontsize=11)
 
 
-def line_tf(ctx, D, r, T):
-    """絵に出す足: 役目が逆の線が形の所にある足。無ければ残した斜めの線がある足。無ければ最初の足。"""
-    s, t = r["s"], r["i"]
-    band = V.num("A61")
-    lev, ref, a = s * r["level"], min(D.l[r["low_i"]], D.l[r["ref_i"]]), D.a[t]
-    for tf in V.words("A64"):
-        x = ctx.lines(s, tf, T)
-        for z in rules.flip_moments(x["h"], x["l"], x["c"], x["a"], x["hs"]):
-            if z["lo"] <= lev + band * a and z["hi"] >= ref - band * a:
-                return tf, z
-    for tf in V.words("A64"):
-        if ctx.lines(s, tf, T)["sup"]:
-            return tf, None
-    return V.words("A64")[0], None
+KINDS = dict(flip="役目が逆の帯(根拠C)", slant="斜めの支えの線", level="3回以上止まった値段")
 
 
-def lines_panel(ax, view, ctx, P, r, T):  # K17 K18 K22 K36
-    """線を見る足: 所有者の決まりの斜めの線(端の2点とタッチに印)、落とした線はうすく、役目が逆の線の帯と3つの時点。"""
+def line_axis(ax, view, ctx, P, r, T, tf, items):
+    """1つの足の枠。理由に数えた物だけを描く。"""  # K22
     s, D = r["s"], P.D[r["s"]]
-    tf, flip = line_tf(ctx, D, r, T)
     x = ctx.lines(s, tf, T)
-    full = view.tf(tf, forming=False)
     n = len(x["h"])
-    d = full.iloc[-n:].reset_index(drop=True)
+    d = view.tf(tf, forming=False).iloc[-n:].reset_index(drop=True)
     candles(ax, d)
     real_lo = d.l.values if s > 0 else d.h.values
-    real_hi = d.h.values if s > 0 else d.l.values
     words = []
-    for role, col in (("support", BLUE), ("resistance", PURPLE)):
-        cands = rules.slanted_all(x["h"], x["l"], x["a"], x["hs"], x["ls"], role)
-        best = rules.steepest(cands)
-        name = "支え" if (role == "support") == (s > 0) else "抑え"
-        for ln in cands:
-            y = lambda i: s * (ln["ya"] + ln["slope"] * (i - ln["a"]))
-            top = n - 1 if ln is best else ln["b"]
-            ax.plot([ln["a"], top], [y(ln["a"]), y(top)], color=col, lw=2.2 if ln is best else 0.8, alpha=1 if ln is best else 0.3, zorder=5 if ln is best else 3)
-        if best is not None:
-            price = real_lo if role == "support" else real_hi
-            for i, label in ((best["a"], "端"), (best["b"], "端"), *((j, "触") for j in best["touches"])):
-                mark(ax, i, price[i], label, col, dy=-12 if (role == "support") == (s > 0) else 12, size=8)
-            o, c = x["o"] if "o" in x else None, x["c"]
-            body_o = (d.o.values if s > 0 else -d.o.values)
-            yy = best["ya"] + best["slope"] * (np.arange(n) - best["a"])
-            cross = bool(((np.minimum(body_o, c) < yy) & (yy < np.maximum(body_o, c)))[best["a"] + 1:].any())
-            words.append(f"{name}: {len(cands)}本中1本(タッチ{len(best['touches'])}、実体を{'横切る' if cross else '横切らない'})")
+    for _, kind, z in items:
+        if kind == "flip":
+            if "a" not in z:                       # A130 off の時は帯だけ
+                z = next(q for q in rules.flip_moments(x["h"], x["l"], x["c"], x["a"], x["hs"]) if (q["lo"], q["hi"]) == (z["lo"], z["hi"]))
+            band = sorted((s * z["lo"], s * z["hi"]))
+            mid = sum(band) / 2
+            ax.fill_between([z["a"], n - 1], *band, color=ORANGE, alpha=0.45, lw=0, zorder=4)
+            for key, label in (("a", "①"), ("b", "①"), ("m", "②"), ("r", "③")):
+                mark(ax, z[key], mid, "C " + label, ORANGE, dy=18 * s if key != "r" else -18 * s, size=9)
+            words.append(f"橙の帯={KINDS[kind]} {band[0]:.3f}〜{band[1]:.3f}")
+        elif kind == "slant":
+            y = lambda i: s * (z["ya"] + z["slope"] * (i - z["a"]))
+            ax.plot([z["a"], n - 1], [y(z["a"]), y(n - 1)], color=BLUE, lw=2.2, zorder=5)
+            for i, label in ((z["a"], "端"), (z["b"], "端"), *((k, "触") for k in z["touches"])):
+                mark(ax, i, real_lo[i], label, BLUE, dy=-12 * s, size=8)
+            words.append(f"青={KINDS[kind] if s > 0 else '斜めの抑えの線'}(今の値段 {y(n - 1):.3f})")
         else:
-            words.append(f"{name}: 無し")
-    if flip:
-        band = sorted((s * flip["lo"], s * flip["hi"]))
-        mid = sum(band) / 2
-        ax.fill_between([flip["a"], n - 1], *band, color=ORANGE, alpha=0.45, lw=0, zorder=4)
-        for key, label in (("a", "①"), ("b", "①"), ("m", "②"), ("r", "③")):
-            mark(ax, flip[key], mid, "C " + label, ORANGE, dy=18 * s if key != "r" else -18 * s, size=9)
+            price = s * z["level"]
+            ax.plot([0, n - 1], [price, price], color=PURPLE, lw=2.2, zorder=5)
+            for idx, col in ((x["hs"], "h"), (x["ls"], "l")):        # 止まった山と谷(買いの向きの配列で選ぶ)
+                for i in idx[np.abs(x[col][idx] - z["stop"]) <= z["near"]]:
+                    ax.plot([i], [s * x[col][i]], "o", color=PURPLE, ms=6, mec="white", zorder=6)
+            words.append(f"紫={KINDS[kind]} {price:.3f}({z['touches']}回)")
     ax.axhline(r["entry"], color=BLACK, lw=1, ls=":")
     ax.annotate("入る値段", (0, r["entry"]), fontsize=9)
-    ax.set_title(f"線を見る足({TFJA[tf]}、直近{n}本) " + " / ".join(words) + ("" if flip else " / 役目が逆の線(根拠C): 無し") + ("\n橙=根拠C の帯(①2回抑え → ②強い突破 → ③逆の役目)" if flip else ""), fontsize=12)
+    ax.set_title(f"{TFJA[tf]}(直近{n}本)\n" + " / ".join(words), fontsize=10)
     ax.margins(x=0.02, y=0.10)
+
+
+def lines_row(fig, spec, view, ctx, P, r, T):  # K17 K22 K36
+    """理由に数えた線と値段を、足ごとに描く。数えていない線は描かない。"""
+    got = rules.counted_lines(ctx, P.D[r["s"]], r, T)
+    tfs = [tf for tf in V.words("A64") if any(t == tf for t, _, _ in got)]
+    if not tfs:
+        ax = fig.add_subplot(spec)
+        ax.axis("off")
+        ax.text(0.5, 0.5, "線を見る足に、理由に数えた線は無い" + ("\n(数えたのは、右上の「抜けた線」= 旗・三角の線だけ)" if r["form"] == "SH" and V.on("A100") else ""),
+                ha="center", va="center", fontsize=14)
+        return
+    sub = spec.subgridspec(1, len(tfs))
+    for k, tf in enumerate(tfs):
+        line_axis(fig.add_subplot(sub[0, k]), view, ctx, P, r, T, tf, [q for q in got if q[0] == tf])
 
 
 def axes_words(ctx, P, r, T):
@@ -285,7 +282,7 @@ def entry_picture(view, ctx, P, r, T, path, title):  # K29 K57
     near = C.near_line(P, r)
     wave_panel(fig.add_subplot(g[0, 0]), view, P, r, near)
     entry_panel(fig.add_subplot(g[0, 1]), view, P, r, near)
-    lines_panel(fig.add_subplot(g[1, :]), view, ctx, P, r, T)
+    lines_row(fig, g[1, :], view, ctx, P, r, T)
     fig.suptitle(title + "\n" + axes_words(ctx, P, r, T), fontsize=14)
     fig.tight_layout()
     fig.savefig(path)
@@ -296,14 +293,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pool", default=str(data.STUDY / "data/pool.csv"))
     ap.add_argument("--n", type=int, default=8)
+    ap.add_argument("--out", default=str(CHARTS))
     a = ap.parse_args()
+    charts = Path(a.out)
     pool = pd.read_csv(a.pool, encoding="utf-8-sig")
     pool = pool[pool.target == "far"].reset_index(drop=True)
     picks = sorted(random.Random(SEED).sample(range(len(pool)), min(a.n, len(pool))))
     bars = data.load_bars()
     ctx, pairs, got = rules.Ctx(bars), {}, {}
-    CHARTS.mkdir(exist_ok=True)
-    for old in CHARTS.glob("e*.png"):
+    charts.mkdir(parents=True, exist_ok=True)
+    for old in charts.glob("e*.png"):
         old.unlink()
     log = []
     flags = [i for i in range(len(pool)) if pool.form.iat[i] == "SH" and i not in picks]     # 旗・三角の絵が必ず1枚あるように、別に1つ引く
@@ -320,12 +319,12 @@ def main():
         view = View(bars, P.entry, T)
         title = (f"{n}番(一覧の{k + 1}/{len(pool)}番目) {row.ladder} {TFJA[P.wave]}の波→{TFJA[P.entry]} {'買い' if r['s'] > 0 else '売り'} "
                  f"判断の時 {r['time'][:16]}(世界標準時)")
-        entry_picture(view, ctx, P, r, T, CHARTS / f"e{n:02d}_a.png", title)
-        direction_picture(view, P, r, CHARTS / f"e{n:02d}_b.png", title)
+        entry_picture(view, ctx, P, r, T, charts / f"e{n:02d}_a.png", title)
+        direction_picture(view, P, r, charts / f"e{n:02d}_b.png", title)
         log.append(dict(no=n, pool_index=int(k + 1), pool_size=len(pool), ladder=row.ladder, side=r["side"], etype=r["etype"], form=r["form"], decision_utc=r["time"],
                         last_bar_closed_utc=str(view.e.end.iloc[-1]), later_bar=bool(view.e.end.values[-1] > T)))
         print(n, row.ladder, r["time"], r["form"], r["etype"], flush=True)
-    pd.DataFrame(log).to_csv(CHARTS / "check_pictures.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(log).to_csv(charts / "check_pictures.csv", index=False, encoding="utf-8-sig")
 
 
 if __name__ == "__main__":

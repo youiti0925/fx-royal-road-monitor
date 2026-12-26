@@ -124,7 +124,7 @@ def line_stop(book, d):  # CORE K53
             s = 1 if r["side"] == "long" else -1
             first, brk = int(r["tl"].split(";")[0]), int(r["brk_i"])
             line = s * (r["lo0"] + (r["lo1"] - r["lo0"]) * (r["i"] - first) / (brk - first))
-            r["stop3"] = round(float(s * min(s * r["stop3"], line - F.STOP * book.side[s]["E"].atr.iat[int(r["i"])])), 3)
+            r["stop3"] = round(float(s * min(s * r["stop3"], line - F.STOP * book.side[s]["E"].atr.iat[int(r["i"])])), F.DIGITS)
     return pd.DataFrame(rows, columns=d.columns)
 
 
@@ -144,8 +144,8 @@ def next_bar(book, ev):  # CORE K28
             if m15.l.iat[n] < s * r["low"]:
                 continue
             level = s * r["stop3"] + F.STOP * m15.atr.iat[r["i"]]
-            r.update(i=n, time=str(pd.Timestamp(book.ends["E"][n])), entry=round(float(s * m15.c.iat[n]), 3),
-                     stop3=round(float(s * (level - F.STOP * m15.atr.iat[n])), 3),
+            r.update(i=n, time=str(pd.Timestamp(book.ends["E"][n])), entry=round(float(s * m15.c.iat[n]), F.DIGITS),
+                     stop3=round(float(s * (level - F.STOP * m15.atr.iat[n])), F.DIGITS),
                      hours=round(float((book.ends["E"][n] - m15.t.values[int(r["low_i"])]) / np.timedelta64(1, "h")), 2))
         rows.append(r)
     return pd.DataFrame(rows, columns=ev.columns)
