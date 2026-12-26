@@ -1,199 +1,54 @@
-"""round16: round15 A の写し。足したのは2つ(どれも切り替え。両方 off なら round15 A の「3つ全部」と同じ行)。
- W1 (SW["W1"]=N, 0 は off) 押し・戻りの端の足から入る足まで N 本(入る足の時間足)以上。早い入りは数えず、同じ押しで次の抜けを探し続ける:
-    早い抜けの後、値段が一度ネックの内側に戻ってからの抜けは「次の抜け」と数える(AIの読み)。早い抜けの戻りの入りも N 本以上なら使う。
- W2 (SW["W2"]) 戻ってからの入りは、入る値段がネックから ATR×1(入る足、1本前)以内。
- W3(帯の端)は行を作る所ではなく run16.py で分ける。
----- ここから round15 の説明 ----
-round15 A: round14 の写し。足したのは R1〜R3(どれも切り替え。全部 off なら round14 と同じ行)。
- R1 右肩(二番底の2回目)は、ネックから「ネック〜一番安い所」の高さの3分の1以上離れる。満たさない足では形にしない。
- R2 抜けた足の値幅が ATR×2 以下、かつ終値がネックから ATR×1 以内の時だけ「抜けてすぐ」。外れたら戻ってからの入りを待つ。
-    ATR は抜けた足の1本前(AIの仮定: 抜けた足が自分で物差しを広げないように)。
- R3 週の始まりから6時間以内に閉じた足の抜けは、抜けと数えない(戻りの入りも作らない)。週末をまたぐ形は外さない。
----- ここから round14 の説明 ----
-round14: round13 の写し。足したのは(どれも切り替え。全部 off なら round13 の全部入りと同じ行):
- H1 中くらいの足が向きを変えてから(調べて決めた: entry_research/SYNTHESIS.md)。中くらいの足(左右3本)で、
-    端より後に端より高い安値(確定)があり、判断の足で、最後に確定した中くらいの足の終値が、
-    押しの最後の下げの中の一番新しい確定した高値より上。高値が無ければ通さない("alt" は端の後の戻りの高値を使う。比べる用)。
-    通らない抜けは数えず、同じ押しで次の形を探し続ける。
- H2A 本物の肩・試し(AIの案): 試しの谷とネックは左右5本。隣り合う試しの間で、低い方の試しから ATR×1.0 以上戻る。
- H2B (AIの案): 左の試しが、押しの最後の下げの端側3分の1(値段)に入る。
- H3 損切り(所有者の決定 Q6): 三尊は右肩の少し外、二番底は低い方の試しの少し外。run.chosen で切り替える。
- H4 週末: 最初の試しから入る足まで週末をまたがない。週の始まりから入る足で12本以内は入らない。
- RE (AIの案): H1 で数えなかった抜けの後は、その足より後の一番安い所を中心に、同じ13回目の形を新しく探す(同じ押しの中)。
-    端を中心にした形だけだと、中くらいの足が向きを変えた後には形がほとんど作れないため。
- H5 帯の端に触れただけ(端が38.2の線から帯の幅の1割以内)は印を付けるだけ(run.chosen の edge_only)。
-売りは上下が逆。どの値も判断の足までで決まる。成績なし。
+"""候補の行を作る。4時間足の大きい波 → 15分足の形(二番底・三尊、旗・三角・くさび)。
+ここは候補を作るだけで、資料の決まりで残すのは rules.py。
+どの値も判断の足(15分足)が閉じた時までで決まる。その後の値動きは見ない。成績は計算しない。
+買いの向きで書く。売りは値段の符号を反対にした足に同じ決まりを当てる(W15)。
 
-round13: round12 の写し。変えたのは(どれも切り替え):
- G1 止まって進む形(先生の大きさ): 入る足で左右3本の谷が2回(6本以上離れる)。2回目が1回目から ATR×0.5 以内(二番底)、
-    または一番安い足を、それより高い2つの谷がはさむ(三尊)。首 = 最初と最後の谷の間の一番高い山。
-    最初の谷から抜けの足まで G1 本以上 136 本以下。首を ATR×0.3 超えて閉じた最初の足だけ。
- G2 急な1本の波は使わない(ふるいは run.chosen。ここでは割合 one_bar を記録するだけ)。押し・戻りの端の見送りは無し。
- G3 大きい波の始まりが窓の左端から10本以内なら 500・1000・2000 本に広げる(SW["F2"]="near")。
- G1・G3 off、F2=True なら round12 の全部入り(③を除く前)の行と同じ。
-
-round12: round10 の写し。変えたのは SW の4つだけ(どれも切り替え。全部 off なら round10 と同じ行)。
- F1 戻ってから = 抜けた足より後に、一度ネックから離れてから(抜けた足の終値より ATR×0.3 先まで)戻った時だけ。
-    "neck" は別の読み(ネックから ATR×0.3 離れればよい)。比べる用。
- F2 大きい波の始まりが探す窓(250本)の一番左の足なら、窓を 500・1000・2000 本に広げる。
- F3 急な1本: 押しの端・抜けた足・入る足の値幅が 1本前の ATR の3倍以上、または波の端の足のひげが ATR の2倍超なら見送る(ふるいは run.chosen)。
- F4 1本が山でも谷でもある時は、1分足で先に付いた方を先に並べる。
-元の説明(round10): round9 の写し。変えたのは足を差し替えられるようにしたことだけ(細かい版)。
-walk / pick は round9 のまま。中の名前 "H4" は「波を見る足」、"D" は「上の足」と読む。
-どの値も判断の足までで決まる。利確や損切りに届いたかは計算しない。成績なし。
-"""
-import os
-import sys
-from pathlib import Path
+直し(33回目の点検で確かめた物):
+ 1) 波の端は、始まりから判断の足までの本当の一番端(true_end)。
+ 2) 損切りの値段に一度触れた二番底・三尊の形は終わり(walk の中と rules.dead)。"""
 from types import SimpleNamespace
-
-sys.dont_write_bytecode = True
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "code_round7"))
-# 一時フォルダの場所は common.CACHE が決める(TRIPLE2_CACHE で変えられる)
 
 import numpy as np
 import pandas as pd
 
-from common import CACHE, DATA, Params, _last_stepped, atr, load_bars, mirror, pivot_flags, push_pivot; import values as V  # 数字は ASSUMPTIONS.csv から
-from find_scenes import build_index
+import shapes as S
+import values as V
+from common import Params, dow_states, load_bars, mirror, pivot_flags
 
-OUT = HERE.parents[1] / "triple2_draft/big_wave_papers/repro"   # big_wave: 出力先だけ変えた
-# 段: (波を見る足, 入る足, 上の足, 絵の中くらいの足)
-LADDERS = {"L0": ("H4", "M15", "D", "H1"), "L1": ("H1", "M5", "H4", "M15"), "L2": ("H1", "M1", "H4", "M15"),
-           "L3": ("M15", "M1", "H1", "M5"), "L4": ("M30", "M5", "H4", "M15")}
-ZONES = {"Z1": (0.50, 0.618), "Z2": (0.382, 0.618), "Z3": V.pct("Z01", r"([\d.]+)% から ([\d.]+)%")}
 FLIP = {"up": "down", "down": "up", "range": "range", "unknown": "unknown"}
-BRK = V.num("E01", r"ATR×([\d.]+)")        # 首を抜けた幅(資料 K28)
-NEAR = V.num("E10", r"ATR×([\d.]+)")       # 首へ戻ったとする近さ(今回の指示)
-SAME = V.num("P06", r"ATR×([\d.]+)")       # 二番底が「同じ高さ」(名前を付けるだけ。資料 K34)
-STOP = V.num("S01", r"ATR×([\d.]+)")       # 損切り(所有者 M164)
-WAIT, TOUCH = V.whole("E07", r"(\d+) 本まで"), V.whole("E11", r"(\d+)回まで")
-NEED_NECK = True    # 戻ってからの足は首の外で閉じることも要る(9回目)
-NECK = "new"        # "new" = 9回目の首 / "old" = 8回目の首(比べる用)
-SW = {"F1": False, "F2": False, "F4": False, "G1": False, "H1": False, "H2A": False, "H2B": False, "H4": False, "RE": False,
-      "R1": False, "R2": False, "R3": False, "W1": 0, "W2": False}     # F1 は False / "close" / "neck"。G1 は False / 最短の本数(8, 12, 24)
-G1_K, G1_GAP, G1_MAX = V.whole("P02", r"左右(\d+)本"), V.whole("P03"), V.whole("P05")   # 左右3本の谷、2つの谷は6本以上離れる、長くて136本(先生の図 12〜136本)
-AWAY = V.num("E09", r"ATR×([\d.]+)")          # F1: 離れたとする幅(資料 K43 の戻りの深さの下の値を使うのは指示)
-SPIKE_BAR = 3.0     # F3: 急な1本(資料 K06 の ATR×3)
+ZONE = V.pct("Z01", r"([\d.]+)% から ([\d.]+)%")
+BRK = V.num("E01", r"ATR×([\d.]+)")
+SAME = V.num("P06", r"ATR×([\d.]+)")
+STOP = V.num("S01", r"ATR×([\d.]+)")          # K55: 型の端の「少し外」の幅(所有者 M164)
+WAIT = V.whole("E07", r"(\d+) 本まで")
+TOUCH = V.whole("E11", r"(\d+)回まで")
+NEAR = V.num("E10", r"ATR×([\d.]+)")
+AWAY = V.num("E09", r"ATR×([\d.]+)")
+PIVOT = V.whole("P02", r"左右(\d+)本")
+GAP = V.whole("P03")
+MINLEN = V.whole("P04", r"(\d+)本")
+MAXLEN = V.whole("P05")
 EXTEND = tuple(int(x) for x in V.nums("W10", r"(\d+)・(\d+)・(\d+)本"))
-MID_K = V.whole("P09", r"左右(\d+)本")                  # H1: 中くらいの足の山谷は左右3本
-H2_K, H2_BOUNCE = 5, 1.0   # H2A
-R1_FRAC = 1 / V.num("P10", r"1/(\d+)")
-R2_RANGE, R2_BEYOND = V.num("E04", r"ATR×([\d.]+)"), V.num("E05", r"ATR×([\d.]+)")
-R3_WAIT = np.timedelta64(V.whole("E06", r"(\d+)時間以内"), "h")
-WEEK_GAP = np.timedelta64(V.whole("E06", r"(\d+)時間超"), "h")   # H4: 足の間が24時間を超えたら週末(AIの仮定)
-OPEN_BARS = 12             # H4
-
-
-def start_index(low, e, lookback, extend):
-    """大きい波の始まり(買いの向き)。戻り値: 足の番号, 使った窓の本数。"""
-    n = lookback
-    first = max(0, e - n + 1)
-    i0 = first + int(np.argmin(low[first:e + 1]))
-    if extend:
-        margin = V.whole("W10", r"(\d+)本以内") if extend == "near" else 1      # "near" は参考(点検で数えた「端から240本以上」と同じ幅)。全部入りには使わない
-        for w in EXTEND:
-            if i0 - first >= margin or first == 0:
-                break
-            n, first = w, max(0, e - w + 1)
-            i0 = first + int(np.argmin(low[first:e + 1]))
-    return i0, n
-
-
-def held_end(S, ix):
-    """code_round7/find_scenes.held_end の写し。違いは始まりを start_index で取る所だけ(F2 off なら同じ)。"""
-    P = S.P
-    h4, l4, c4 = S.H4_h, S.H4_l, S.H4_c
-    out = np.full(len(c4), -1)
-    e = -1
-    for j in range(len(c4)):
-        up = S.state["H4"][j] == "up"
-        x = int(ix["ext"][j])
-        if P.keep_redraw and up:
-            e = x
-        elif e < 0:
-            e = x if up else -1
-        else:
-            k = e + 1 + int(np.argmax(h4[e + 1:j + 1])) if j > e else e
-            if h4[k] > h4[e]:
-                e = k
-        if e >= 0:
-            start = l4[start_index(l4, e, P.lookback, SW["F2"])[0]]
-            if (c4[e + 1:j + 1] < h4[e] - P.fib_end * (h4[e] - start)).any():
-                e = x if (up and x != e) else -1
-        out[j] = e
-    return out
+MARGIN = V.whole("W10", r"(\d+)本以内")
+HOLE = np.timedelta64(V.whole("C03"), "h")
 
 
 def low_first(d, m1, k):
-    """F4: 山でも谷でもある足のうち、1分足で安値が先に付いた足の番号。同じ1分足なら陽線=安値が先(AI の仮定)。"""
+    """C04: 山でも谷でもある足のうち、1分足で安値が先に付いた足の番号。同じ1分足なら陽線は安値が先。"""
     hi, lo = pivot_flags(d.h.values, d.l.values, k)
     t1 = m1.t.values
-    out, info = set(), dict(both=0, low_first=0, tie=0)
+    out = set()
     for j in np.nonzero(hi & lo)[0]:
         a, b = np.searchsorted(t1, [d.t.values[j], d.end.values[j]])
         part = m1.iloc[a:b]
-        assert len(part) and abs(part.h.max() - d.h.iloc[j]) < 1e-9 and abs(part.l.min() - d.l.iloc[j]) < 1e-9, d.t.iloc[j]
         ih, il = int(np.argmax(part.h.values)), int(np.argmin(part.l.values))
-        info["both"] += 1
-        if ih == il:
-            info["tie"] += 1
         if il < ih or (il == ih and part.c.iloc[il] >= part.o.iloc[il]):
             out.add(int(j))
-            info["low_first"] += 1
-    return out, info
-
-
-def dow_states(d, k, lowfirst=frozenset()):
-    """common.dow_states の写し。違いは lowfirst の足だけ谷を先に並べる所。"""
-    h, l, c = d.h.values, d.l.values, d.c.values
-    hi, lo = pivot_flags(h, l, k)
-    seq, states, snaps = [], [], []
-    override = None
-    snap = ()
-    for i in range(len(d)):
-        j = i - k
-        changed = False
-        if j >= 0:
-            todo = [("H", hi, h), ("L", lo, l)]
-            if j in lowfirst:
-                todo.reverse()
-            for kind, flag, price in todo:
-                if flag[j]:
-                    changed |= push_pivot(seq, kind, j, price[j])
-        if changed:
-            snap = tuple(seq[-200:])
-        highs = [p[2] for p in seq[-6:] if p[0] == "H"][-2:]
-        lows = [p[2] for p in seq[-6:] if p[0] == "L"][-2:]
-        if len(highs) < 2 or len(lows) < 2:
-            base = "unknown"
-        elif highs[1] > highs[0] and lows[1] > lows[0]:
-            base = "up"
-        elif highs[1] < highs[0] and lows[1] < lows[0]:
-            base = "down"
-        else:
-            base = "range"
-        if override == base:
-            override = None
-        cur = override or base
-        if cur == "up" and i > 0:
-            level = _last_stepped(seq, "L", +1)
-            if level is not None and c[i] < level <= c[i - 1]:
-                override = "down"
-        elif cur == "down" and i > 0:
-            level = _last_stepped(seq, "H", -1)
-            if level is not None and c[i] > level >= c[i - 1]:
-                override = "up"
-        if override == base:
-            override = None
-        states.append(override or base)
-        snaps.append(snap)
-    return np.array(states), snaps
+    return out
 
 
 def push_states(d, k, lowfirst=frozenset()):
-    """common.push_states の写し(向きと端だけ返す)。"""
+    """所有者 M166: 押し安値(戻り高値)を終値で割るまで同じ向き。戻り値: 向き、今の向きの一番端の足。"""
     h, l, c = d.h.values, d.l.values, d.c.values
     snaps = dow_states(d, k, lowfirst)[1]
     st, ext = "unknown", -1
@@ -210,7 +65,7 @@ def push_states(d, k, lowfirst=frozenset()):
             if h[i] > h[ext]:
                 ext = i
             p = next((x for x in reversed(lows) if x < ext), None)
-            if p is not None and c[i] < l[p]:   # K14 押し安値を終値で割るまで同じ向き
+            if p is not None and c[i] < l[p]:   # CORE K14: 終値で割るまで同じ向き
                 st, ext = "down", ext + int(np.argmin(l[ext:i + 1]))
         else:
             if l[i] < l[ext]:
@@ -224,411 +79,279 @@ def push_states(d, k, lowfirst=frozenset()):
     return np.array(out), exts
 
 
-def params():
-    P = Params()
-    assert (P.start, P.end) == ("2022-01-01", "2025-07-01")
-    P.keep_redraw = False
-    return P
+def context(P, bars):
+    """4時間足の向き(M166)と日足の向き。"""
+    st, ext = push_states(bars["H4"], P.k_h4, low_first(bars["H4"], bars["M1"], P.k_h4))
+    daily = dow_states(bars["D"], P.k_htf, low_first(bars["D"], bars["M1"], P.k_htf))[0]
+    return st, ext, daily
 
 
-def _frame(P, g, freq):
-    d = pd.DataFrame({"o": g["o"].first(), "h": g["h"].max(), "l": g["l"].min(), "c": g["c"].last()})
-    t = d.index
-    d = d.reset_index(drop=True)
-    d.insert(0, "t", t.values)
-    d["end"] = (t + pd.Timedelta(freq)).values
-    d["atr"] = atr(d, P.atr_n, P.atr_simple)
-    return d
-
-
-def m1_year(year, P):
-    """1年分の1分足(読み方と期間は common.build_year と同じ)。"""
-    cache = CACHE / f"m1_{year}.pkl"
-    if cache.exists():
-        return pd.read_pickle(cache)
-    df = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=[0, 1, 2, 3, 4])
-    df.columns = ["t", "o", "h", "l", "c"]
-    df["t"] = pd.to_datetime(df["t"], format="%m/%d/%Y %H:%M:%S.%f")
-    df = df[(df.t >= P.start) & (df.t < P.end)].sort_values("t").reset_index(drop=True)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    df.to_pickle(cache)
-    return df
-
-
-def all_bars(P):
-    """M1/M5/M15/M30/H1/H4/D/W。作り直しは1回だけ(キャッシュ)。"""
-    cache = CACHE / "all.pkl"
-    CACHE.mkdir(parents=True, exist_ok=True)
-    if cache.exists():
-        return pd.read_pickle(cache)
-    b = load_bars(P)
-    for tf, freq in (("M15", "15min"), ("M30", "30min")):
-        b[tf] = _frame(P, b["M5"].groupby(b["M5"].t.dt.floor(freq), sort=True), freq)
-    m1 = pd.concat([m1_year(y, P) for y in range(int(P.start[:4]), int(P.end[:4]) + 1)])
-    b["M1"] = _frame(P, m1.groupby("t", sort=True), "1min")
-    pd.to_pickle(b, cache)
-    return b
-
-
-def context(P, bars, ladder, until=None):
-    wave, entry, upper, _ = LADDERS[ladder]
-    if until is not None:
-        bars = {k: v[v.end <= pd.Timestamp(until)].reset_index(drop=True) for k, v in bars.items()}
-    # walk の中の名前に合わせて差し替える。H1 と W は索引を作るのに要るだけで、判断には使わない。
-    b = {entry: bars[entry], "H4": bars[wave], "D": bars[upper], "H1": bars["H1"], "W": bars["W"], "MID": bars[LADDERS[ladder][3]]}
-    lw = low_first(b["H4"], bars["M1"], P.k_h4)[0] if SW["F4"] else frozenset()
-    ld = low_first(b["D"], bars["M1"], P.k_htf)[0] if SW["F4"] else frozenset()
-    st, ext = push_states(b["H4"], P.k_h4, lw)          # 所有者 M166
-    daily = dow_states(b["D"], P.k_htf, ld)[0]
-    return b, st, ext, daily
-
-
-def last_index(flags):
-    """位置 i まで(i を含む)で最後に True だった位置。無ければ -1。"""
-    out = np.where(flags, np.arange(len(flags)), -1)
-    return np.maximum.accumulate(out)
-
-
-def walk(P, ctx, tf, k, sign, necked, rejected):
-    bars, st4, ext, daily = ctx
-    T = bars[tf]
-    b = {key: (bars[key] if sign > 0 else mirror(bars[key])) for key in (tf, "H4")}
-    d, h4 = b[tf], b["H4"]
-    o, h, l, c, a = (d[x].values for x in ("o", "h", "l", "c", "atr"))
-    H4h, H4l, H4c = h4.h.values, h4.l.values, h4.c.values
-    state = st4 if sign > 0 else np.array([FLIP[x] for x in st4])
-    dstate = daily if sign > 0 else np.array([FLIP[x] for x in daily])
-    ix = build_index({"M5": T, "H1": bars["H1"], "H4": bars["H4"], "D": bars["D"], "W": bars["W"]})
+def build_index(bars, ext):
+    """15分足の番号から、その時までに閉じた上の足の番号を引く表。"""
+    m15, h4 = bars["M15"], bars["H4"]
+    T, close = m15.t.values, m15.end.values
+    ix = {tf: np.searchsorted(bars[tf].end.values, close, side="right") - 1 for tf in ("H4", "D")}
+    a = np.searchsorted(T, h4.t.values, side="left")
+    b = np.searchsorted(close, h4.end.values, side="right")
+    h, l = m15.h.values, m15.l.values
+    ix["last_of_h4"] = b - 1
+    ix["hi_bar"] = {"long": np.array([x + int(np.argmax(h[x:y])) if y > x else x for x, y in zip(a, b)]),
+                    "short": np.array([x + int(np.argmin(l[x:y])) if y > x else x for x, y in zip(a, b)])}
     ix["ext"] = ext
-    side = "long" if sign > 0 else "short"
-    S = SimpleNamespace(P=P, H4_h=H4h, H4_l=H4l, H4_c=H4c, state={"H4": state})
-    held = held_end(S, ix)                                   # 4時間足の終値が78.6%を越えるまで波を保つ
-    hi5, last5 = ix["hi5"][side], ix["last5_of_h4"]
-    pivh, pivl = pivot_flags(h, l, k)
-    lasth, lastl = last_index(pivh), last_index(pivl)
-    piv4 = np.nonzero(pivot_flags(H4h, H4l, P.k_h4)[0])[0]
-    hi3, lo3 = pivot_flags(h, l, G1_K)
-    sh3, sl3 = np.nonzero(hi3)[0], np.nonzero(lo3)[0]
-    times = T.t.values
-    gap = np.r_[False, np.diff(times) > np.timedelta64(V.whole("C03"), "h")]
-    adj = gap | np.r_[gap[1:], False]                        # 週末・休みのすきまの隣の足
-    cm = c - BRK * a
+    return ix
 
-    def old_neck(t):
-        # 8回目の首: 底の後に山谷の谷ができていれば、底とその谷の間の一番高い所。まだなら底の手前の最後の戻り高値
-        q = int(lastl[t - k]) if t - k >= 0 else -1
-        if q > L:
-            nb = L + 1 + int(np.argmax(h[L + 1:q + 1]))
-            return h[nb], nb, q
-        nb = int(lasth[max(min(L - 1, t - k), 0)])
-        return None if nb <= e5 else (h[nb], nb, -1)
 
-    def new_neck(t):
-        # 9回目の首(買いの向きの座標。売りは上下が逆)。どれも判断の足 t までの値で決まる。
-        # 底を2回以上試した(底の後の確定した谷が、底から ATR×0.5 以内)時は、底と最後の試しの間の一番高い所
-        tests = [i for i in np.nonzero(pivl[L + 1:max(t - k + 1, L + 1)])[0] + L + 1 if l[i] - l[L] <= SAME * a[L]]
-        if tests:
-            q = int(tests[-1])
-            nb = L + 1 + int(np.argmax(h[L + 1:q]))
-            return h[nb], nb, q
-        # それ以外は、底を付ける前の最後の確定した山(波の端より後)
-        for i in range(max(t - k + 1, e5 + 1), L):                # まだ山になるかもしれない足がある間は待つ
-            if h[i] > h[i - k:i].max() and h[i] >= h[i + 1:t + 1].max():
-                return None
-        j0 = min(L - 1, t - k)
-        nb = int(lasth[j0]) if j0 >= 0 else -1
-        return None if nb <= e5 else (h[nb], nb, -1)
+def start_index(low, e, lookback):
+    """大きい波の始まり(W09/W10): 端から前の lookback 本の一番安い足。左端に近ければ窓を広げる。"""
+    n = lookback
+    first = max(0, e - n + 1)
+    i0 = first + int(np.argmin(low[first:e + 1]))
+    for w in EXTEND:
+        if i0 - first >= MARGIN or first == 0:
+            break
+        n, first = w, max(0, e - w + 1)
+        i0 = first + int(np.argmin(low[first:e + 1]))
+    return i0, n
 
-    def shape13(t, A, s0):   # K38 見分けるのは二番底(天井)・3回・三尊(逆三尊)だけ。旗・三角・ウェッジは見ない。大きい波の向きを決めてから使う
-        # A = 形の中心の一番安い足(13回目は端 L)。s0 = この足より後の谷だけを使う(13回目は大きい波の端 e5)
-        # G1(買いの向き)。判断の足 t までに確定した左右3本の山谷だけ。戻り値: (首の値, 首の足, 最後の谷, 最初の谷, 形) か None
-        K, sl, sh = (H2_K, sl5, sh5) if SW["H2A"] else (G1_K, sl3, sh3)
-        if t - K < A:                                            # 一番安い足がまだ谷と言えない
-            return None
-        if SW["H2A"] and not lo_5[A]:
-            return None
-        lows = sl[np.searchsorted(sl, s0 + 1):np.searchsorted(sl, t - K, side="right")]
-        near = sorted({int(i) for i in lows if l[i] - l[A] <= SAME * a[A]} | {A})   # K34 同じ高さ = 一番安い足から ATR×SAME 以内(間の山がネック)
-        if near[-1] - near[0] >= G1_GAP:
-            p1, p2, form = near[0], near[-1], "double"           # 二番底(3回以上もここ)
+
+def held_end(P, H4h, H4l, H4c, state, ext):
+    """4時間足ごとの、続いている波の端(W06・W14)。終値が W11 の線を超えるまで持ち続ける。"""
+    out = np.full(len(H4c), -1)
+    e = -1
+    for j in range(len(H4c)):
+        up = state[j] == "up"
+        x = int(ext[j])
+        if e < 0:
+            e = x if up else -1
         else:
-            left = [int(i) for i in lows if i < A and l[i] - l[A] > SAME * a[A]]
-            right = [int(i) for i in lows if i > A and l[i] - l[A] > SAME * a[A]]
-            if not (left and right) or right[-1] - left[-1] < G1_GAP:
-                return None
-            p1, p2, form = left[-1], right[-1], "hs"             # 三尊の形: A の直前の谷と、A の後の一番新しい谷
-        highs = sh[np.searchsorted(sh, p1 + 1):np.searchsorted(sh, p2)]
-        highs = highs[highs <= t - K]
-        if not len(highs):
+            k = e + 1 + int(np.argmax(H4h[e + 1:j + 1])) if j > e else e
+            if H4h[k] > H4h[e]:
+                e = k
+        if e >= 0:
+            start = H4l[start_index(H4l, e, P.lookback)[0]]
+            if (H4c[e + 1:j + 1] < H4h[e] - P.fib_end * (H4h[e] - start)).any():
+                e = x if (up and x != e) else -1
+        out[j] = e
+    return out
+
+
+def true_end(P, H4h, H4l, H4c, hi_bar, h, last_of_h4, j, t, i0):
+    """直し1: 端 = 始まりから判断の足 t までの一番高い所(閉じた4時間足 j まで + できかけの15分足)。
+    端が動いたら始まりを取り直す。端の後に4時間足の終値が W11 の線を超えていたら、波は終わり(None)。"""
+    s = last_of_h4[j] + 1
+    tail = h[s:t + 1].max() if s <= t else -np.inf
+    for _ in range(20):
+        k = i0 + int(np.argmax(H4h[i0:j + 1]))
+        e4, end, e5 = k, H4h[k], int(hi_bar[k])
+        if tail > end:
+            e4, end, e5 = j + 1, tail, s + int(np.argmax(h[s:t + 1]))
+        n0, window = start_index(H4l, min(e4, j), P.lookback)
+        if n0 == i0:
+            break
+        i0 = n0
+    else:
+        raise AssertionError("始まりが決まらない")
+    start = H4l[i0]
+    if (H4c[e4 + 1:j + 1] < end - P.fib_end * (end - start)).any():
+        return None
+    return i0, e4, e5, start, end
+
+
+class _Side:
+    """片方の向き(sign=+1 買い / -1 売り)の足と、波。"""
+
+    def __init__(self, P, bars, ctx, ix, sign):
+        st, _, daily = ctx
+        self.P, self.sign, self.ix = P, sign, ix
+        self.side = "long" if sign > 0 else "short"
+        self.m15 = bars["M15"] if sign > 0 else mirror(bars["M15"])
+        h4 = bars["H4"] if sign > 0 else mirror(bars["H4"])
+        self.o, self.h, self.l, self.c, self.a = (self.m15[x].values for x in ("o", "h", "l", "c", "atr"))
+        self.H4h, self.H4l, self.H4c = h4.h.values, h4.l.values, h4.c.values
+        self.state = st if sign > 0 else np.array([FLIP[x] for x in st])
+        self.daily = daily if sign > 0 else np.array([FLIP[x] for x in daily])
+        self.held = held_end(P, self.H4h, self.H4l, self.H4c, self.state, ix["ext"])
+        self.hi_bar, self.last = ix["hi_bar"][self.side], ix["last_of_h4"]
+        times = bars["M15"].t.values
+        gap = np.r_[False, np.diff(times) > HOLE]
+        self.adj = gap | np.r_[gap[1:], False]                    # 値段の穴の隣の足(記録だけ)
+
+    def wave(self, t):
+        """判断の足 t の時の大きい波。無ければ None。"""
+        j, jd = self.ix["H4"][t], self.ix["D"][t]
+        if j < 0 or jd < 0 or not np.isfinite(self.a[t]) or self.held[j] < 0:
             return None
-        nb = int(highs[np.argmax(h[highs])])
-        if SW["H2A"]:                                            # 試しと試しの間で、はっきり戻ったか
-            tests = [p1, p2] if form == "double" else [p1, A, p2]
-            for x, y in zip(tests[:-1], tests[1:]):
-                if h[x:y + 1].max() - min(l[x], l[y]) < H2_BOUNCE * a[t]:
-                    return None
-        if SW["H2B"] and l[p1] - l[L] > (leg_high(e5, t) - l[L]) / V.num("P08", r"(\d+) 分の 1"):
+        e4 = int(self.held[j])
+        i0 = start_index(self.H4l, e4, self.P.lookback)[0]        # CORE K32: 波の始まりから端まで全部
+        fixed = true_end(self.P, self.H4h, self.H4l, self.H4c, self.hi_bar, self.h, self.last, j, t, i0)
+        if fixed is None:
             return None
-        if SW["R1"] and h[nb] - l[p2] < R1_FRAC * (h[nb] - l[A]):    # 右肩がネックのすぐそばのこぶ
-            rejected.append((side, e5, t, "r1"))
-            return None
-        return h[nb], nb, p2, p1, form
-
-    mid = LADDERS_BY_WAVE_ENTRY[tf]
-    Mr = bars["MID"]
-    M = Mr if sign > 0 else mirror(Mr)
-    mh, ml, mc = M.h.values, M.l.values, M.c.values
-    mt, mend = Mr.t.values, Mr.end.values
-    mhi, mlo = pivot_flags(mh, ml, MID_K)
-    msh, msl = np.nonzero(mhi)[0], np.nonzero(mlo)[0]
-    hi_5, lo_5 = pivot_flags(h, l, H2_K)
-    sh5, sl5 = np.nonzero(hi_5)[0], np.nonzero(lo_5)[0]
-    wopen = last_index(np.r_[False, np.diff(times) > WEEK_GAP])      # 直近の週の最初の足
-    tend = T.end.values
-
-    def mid_turn(t, e5):
-        """判断の足 t の終わりまでに閉じた中くらいの足だけを使う。"""
-        n = int(np.searchsorted(mend, tend[t], side="right"))        # 閉じた中くらいの足は [0, n)
-        mL = int(np.searchsorted(mt, times[L], side="right")) - 1    # 端を含む中くらいの足
-        mw = int(np.searchsorted(mt, times[e5], side="right")) - 1   # 大きい波の端を含む中くらいの足
-        last_ok = n - 1 - MID_K                                      # 右に3本そろった山谷だけ
-        last_of = lambda s_, lo_, hi_: int(s_[x - 1]) if (x := int(np.searchsorted(s_, hi_))) and s_[x - 1] > lo_ else -1
-        hh = last_of(msh, mw, min(mL, last_ok + 1))                  # 押しの最後の下げの中の一番新しい高値
-        hl = -1
-        x = int(np.searchsorted(msl, last_ok, side="right"))
-        while x and msl[x - 1] > mL:                                 # 端の後の、端より高い安値の一番新しい物
-            x -= 1
-            if ml[msl[x]] > l[L]:
-                hl = int(msl[x])
-                break
-        alt = hh
-        if alt < 0 and hl >= 0:                                      # "alt": 端の後、切り上げた安値の前の高値
-            alt = last_of(msh, mL, min(hl, last_ok + 1))
-        ok = lambda j: bool(hl >= 0 and j >= 0 and mc[n - 1] > mh[j])
-        return SimpleNamespace(turned=ok(hh), turned_alt=ok(alt), hl=hl, hh=hh, alt=alt, mL=mL, n=n)
-
-    def leg_high(e5, t):
-        """H2B: 押しの最後の下げの始まり(中くらいの足の高値)。無ければ大きい波の端。"""
-        m = mid_turn(t, e5)
-        return mh[m.hh] if m.hh >= 0 else h[e5]
-
-    def weekend_bad(p1, t):
-        w = int(wopen[t])
-        return w >= 0 and (p1 < w or t - w < OPEN_BARS)
-
-    events, waves, pulls = [], {}, {}
-    key, L, brk, origin = None, -1, None, None
-    te = -1                                                  # W1: 早すぎて数えなかった一番新しい抜けの足
-    for t in range(1, len(d)):
-        j, jd = ix["H4"][t], ix["D"][t]
-        if j < 0 or jd < 0 or not np.isfinite(a[t]) or held[j] < 0:
-            key, brk = None, None
-            continue
-        e4 = int(held[j])
-        i0, window = start_index(H4l, e4, P.lookback, SW["F2"])
-        start, end, e5 = H4l[i0], H4h[e4], int(hi5[e4])   # K32 フィボは大きい波の始まりから端まで全部
-        s = last5[j] + 1                                     # できかけの4時間足が端を越えたら端を更新
-        if s <= t and h[s:t + 1].max() > end:
-            e5 = s + int(np.argmax(h[s:t + 1]))
-            end, e4 = h[e5], j + 1
+        i0, e4, e5, start, end = fixed
         if end <= start or e5 >= t:
-            key, brk = None, None
-            continue
-        newkey = (i0, e5)
-        if newkey != key:
-            key, L, brk, origin = newkey, e5 + 1 + int(np.argmin(l[e5 + 1:t + 1])), None, None
-            te = -1
-        elif l[t] < l[L]:
-            L, brk, origin = t, None, None
-            te = -1
-        daily_bad = dstate[jd] == "down"   # K11 日足がはっきり逆の時だけ見送る(レンジ・不明は進む)
-        ret = (end - l[L]) / (end - start)
-        waves[(side, i0)] = waves.get((side, i0), False) or not daily_bad    # 波 = 始点ごとに1つ
-        if ZONES["Z3"][0] <= ret <= ZONES["Z3"][1]:                          # 押し = 波の端ごとに1つ
-            zs = pulls.setdefault((side, e5), set())                        # 空のまま = 日足が逆の時だけ
-            if not daily_bad:
-                zs.update(z for z, (x, y) in ZONES.items() if x <= ret <= y)
-        if t <= L:
-            continue
+            return None
+        return SimpleNamespace(i0=i0, e4=e4, e5=e5, start=start, end=end, j=int(j), jd=int(jd))
 
-        def record(kind, neck, nb, q):
-            entry, stop = c[t], l[L] - STOP * a[t]   # K52 入る値段・損切り・利確は判断の足で記録し、後で動かさない
-            # G2: 上にある4時間足の山で、その後まだ越えていない一番近い物
-            tail = h[s:t + 1].max() if s <= t else -np.inf
-            g2, g2src = end, "波の端(ほかに無い)"
-            cands = [H4h[i] for i in piv4[piv4 <= j - P.k_h4]
-                     if H4h[i] > entry and H4h[i] >= tail and not (H4h[i + 1:j + 1] > H4h[i]).any()]
-            if cands:
-                g2, g2src = min(cands), "4時間足の山"
-            # G2 用: 大きい波の長さのうち、波の足1本が作った一番大きい割合(判断の足までの値)
-            wl, wh = H4l[i0:min(e4, j) + 1], H4h[i0:min(e4, j) + 1]
-            part = np.minimum(wh, end) - np.maximum(wl, start)
-            if e4 > j:                                       # できかけの波の足
-                part = np.r_[part, min(h[s:t + 1].max(), end) - max(l[s:t + 1].min(), start)]
-            one_bar = float(part.max() / (end - start))
-            shape = "1回で反転"
-            tol = SAME * a[t]
-            lows = [i for i in np.nonzero(pivl[e5 + 1:t - k + 1])[0] + e5 + 1 if i != L]
-            near = [i for i in lows if l[i] - l[L] <= tol]
-            if len(near) >= 2:
-                shape = "3回(トリプル)"
-            elif near or q >= 0:
-                shape = "2回(ダブル)"
-                if not near and any(i < L and l[i] - l[L] > tol for i in lows):
-                    shape = "三尊の形"
-            form, t1 = (brk["form"], brk["p1"]) if brk and "form" in brk else ("", -1)
-            pts = [L, nb] + ([q] if q >= 0 else []) + ([t1] if t1 >= 0 else [])
-            rv = lambda x: round(float(sign * x), 3)
-            rr = lambda x: round(float((x - entry) / (entry - stop)), 3)
-            big = lambda x: bool(h[x] - l[x] >= SPIKE_BAR * a[x - 1])     # 1本前の ATR(AI の仮定)
-            m = brk["m"] if brk else t
-            p2 = brk.get("q", -1) if brk else -1
-            # H3: 三尊は右肩、二番底は試しの中で一番低い所(=端)の少し外
-            an = brk.get("anchor", L) if brk else L
-            stop3 = (l[p2] if form == "hs" else l[an]) - STOP * a[t]   # K53 K54 K55 三尊は右肩、二番底は端の外。幅 ATR×STOP
-            mm = mid_turn(t, e5)
-            mpx = lambda j, x: rv(x[j]) if j >= 0 else np.nan
-            mtm = lambda j: str(pd.Timestamp(mt[j])) if j >= 0 else ""
-            events.append(dict(
-                stop3=rv(stop3), anchor_i=an, mid=mid, mid_turned=mm.turned, mid_turned_alt=mm.turned_alt,
-                mid_high_time=mtm(mm.hh), mid_high=mpx(mm.hh, mh), mid_alt_time=mtm(mm.alt), mid_alt=mpx(mm.alt, mh),
-                mid_hl_time=mtm(mm.hl), mid_hl=mpx(mm.hl, ml), mid_ext_time=mtm(mm.mL),
-                weekend_bad=bool(t1 >= 0 and weekend_bad(t1, t)),
-                tf=tf, k=k, side=side, kind=kind, i=t, time=str(pd.Timestamp(T.end.values[t])),
-                retrace=round(float(ret), 4), daily_bad=bool(daily_bad), gap_bad=bool(adj[pts].any()),
-                after_gap=bool(gap[t]), wave_start_h4=i0, wave_end_h4=e4, end_i=e5, low_i=L,
-                neck_i=nb, low2_i=q, below_neck=bool(c[t] <= neck), shape=shape, wave_start=rv(start), wave_end=rv(end), low=rv(l[L]),
-                neck=rv(neck), entry=rv(entry), stop=rv(stop), g1=rv(end), g2=rv(g2), g2src=g2src,
-                rr1=rr(end), rr2=rr(g2), stop_pips=round(float((entry - stop) * 100), 1),
-                hours=round(float((T.end.values[t] - times[L]) / np.timedelta64(1, "h")), 2),
-                h4_j=int(j), d_j=int(jd), brk_i=m, sp_low=big(L), sp_brk=big(m), sp_entry=big(t), window=window,
-                start_edge=bool(i0 == max(0, e4 - window + 1) and e4 - window + 1 > 0),
-                start_near_edge=bool(i0 - max(0, e4 - window + 1) < 10 and e4 - window + 1 > 0),
-                one_bar=round(one_bar, 4), same_bar=bool(i0 >= e4), low_range_atr=round(float((h[L] - l[L]) / a[L - 1]), 3),
-                form=form, test1_i=t1, span=int((brk["m"] if brk else t) - t1) if t1 >= 0 else -1,
-                right_i=p2 if form == "hs" or p2 >= 0 else -1,
-                right_gap_frac=round(float((neck - l[p2]) / (neck - l[an])), 4) if p2 >= 0 else np.nan,
-                beyond_atr=round(float((entry - neck) / a[t - 1]), 4),
-                brkbar_atr=round(float((h[m] - l[m]) / a[m - 1]), 4),
-                brk_beyond_atr=round(float((c[m] - neck) / a[m - 1]), 4),
-                brk_hours_after_open=(round(float((tend[m] - times[wopen[m]]) / np.timedelta64(1, "h")), 3) if wopen[m] >= 0 else np.nan),
-                entry_hours_after_open=(round(float((tend[t] - times[wopen[t]]) / np.timedelta64(1, "h")), 3) if wopen[t] >= 0 else np.nan)))
+    def rv(self, v):
+        return round(float(self.sign * v), 3)
 
-        fired = False
-        if SW["G1"] and (brk is None or brk.get("early")):
-            cands = [(L, e5)]
-            if SW["RE"] and origin is not None and origin < t:
-                A = origin + 1 + int(np.argmin(l[origin + 1:t + 1]))
-                if A != L:
-                    cands.append((A, origin))
-            for A, s0 in cands:
-                found = shape13(t, A, s0)
+    def one_bar(self, w, t):
+        """4時間足1本が作った、波の一番大きい割合(記録だけ)。"""
+        wl, wh = self.H4l[w.i0:min(w.e4, w.j) + 1], self.H4h[w.i0:min(w.e4, w.j) + 1]
+        part = np.minimum(wh, w.end) - np.maximum(wl, w.start)
+        s = self.last[w.j] + 1
+        if w.e4 > w.j:
+            part = np.r_[part, min(self.h[s:t + 1].max(), w.end) - max(self.l[s:t + 1].min(), w.start)]
+        return round(float(part.max() / (w.end - w.start)), 4)
+
+
+def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
+    """二番底(天井)・3回・三尊(逆三尊)。首を終値で抜けた足(kind A)と、戻って反発した足(kind B)。"""
+    ix = build_index(bars, ctx[1])
+    ends = bars["M15"].end.values
+    events = []
+    for sign in (1, -1):
+        X = _Side(P, bars, ctx, ix, sign)
+        h, l, c, a = X.h, X.l, X.c, X.a
+        hi, lo = pivot_flags(h, l, PIVOT)
+        sh, sl = np.nonzero(hi)[0], np.nonzero(lo)[0]
+        piv4 = np.nonzero(pivot_flags(X.H4h, X.H4l, P.k_h4)[0])[0]
+        cm = c - BRK * a
+
+        def shape(t, A, s0):
+            """形の中心 A(押しの一番深い足)。t までに確定した山谷だけ。戻り値: (首の値, 首の足, 最後の谷, 最初の谷, 形)。"""
+            if t - PIVOT < A:
+                return None
+            lows = sl[np.searchsorted(sl, s0 + 1):np.searchsorted(sl, t - PIVOT, side="right")]
+            near = sorted({int(i) for i in lows if l[i] - l[A] <= SAME * a[A]} | {A})     # CORE K34: 同じ高さ = ATR×SAME 以内
+            if near[-1] - near[0] >= GAP:
+                p1, p2, form = near[0], near[-1], "double"
+            else:
+                left = [int(i) for i in lows if i < A and l[i] - l[A] > SAME * a[A]]
+                right = [int(i) for i in lows if i > A and l[i] - l[A] > SAME * a[A]]
+                if not (left and right) or right[-1] - left[-1] < GAP:
+                    return None
+                p1, p2, form = left[-1], right[-1], "hs"
+            highs = sh[np.searchsorted(sh, p1 + 1):np.searchsorted(sh, p2)]
+            highs = highs[highs <= t - PIVOT]
+            if not len(highs):
+                return None
+            nb = int(highs[np.argmax(h[highs])])
+            return h[nb], nb, p2, p1, form
+
+        key, L, brk = None, -1, None
+        for t in range(1, len(h)):
+            w = X.wave(t)
+            if w is None:
+                key, brk = None, None
+                continue
+            if (w.i0, w.e5) != key:
+                key, L, brk = (w.i0, w.e5), w.e5 + 1 + int(np.argmin(l[w.e5 + 1:t + 1])), None
+            elif l[t] < l[L]:
+                L, brk = t, None
+            ret = (w.end - l[L]) / (w.end - w.start)
+            if t <= L:
+                continue
+
+            def record(kind, neck, nb, q):  # CORE K52, K53, K54
+                """入る値段・損切り・利確を判断の足で記録する。
+                損切りは型の端の外(三尊は右肩、二番底は端)。幅は ATR×STOP(K55 の決定 M164)。"""
+                entry, stop = c[t], l[L] - STOP * a[t]
+                stop3 = (l[brk["q"]] if brk["form"] == "hs" else l[brk["anchor"]]) - STOP * a[t]
+                s = X.last[w.j] + 1
+                tail = h[s:t + 1].max() if s <= t else -np.inf
+                cands = [X.H4h[i] for i in piv4[piv4 <= w.j - P.k_h4]
+                         if X.H4h[i] > entry and X.H4h[i] >= tail and not (X.H4h[i + 1:w.j + 1] > X.H4h[i]).any()]
+                events.append(dict(
+                    kind=kind, side=X.side, i=t, time=str(pd.Timestamp(ends[t])), end_i=w.e5, low_i=L, low2_i=q, neck_i=nb,
+                    brk_i=brk["m"], test1_i=brk["p1"], right_i=brk["q"], anchor_i=brk["anchor"], form=brk["form"],
+                    retrace=round(float(ret), 4), daily_bad=bool(X.daily[w.jd] == "down"),   # CORE K11: 日足がはっきり逆の時だけ
+                    gap_bad=bool(X.adj[[L, nb, q]].any()), same_bar=bool(w.i0 >= w.e4), one_bar=X.one_bar(w, t),
+                    wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
+                    low=X.rv(l[L]), neck=X.rv(neck), entry=X.rv(entry), stop=X.rv(stop), stop3=X.rv(stop3),
+                    g1=X.rv(w.end), g2=X.rv(min(cands) if cands else w.end), returns=int(brk["n"]),
+                    hours=round(float((ends[t] - bars["M15"].t.values[L]) / np.timedelta64(1, "h")), 2)))
+
+            if brk is not None:                              # 直し2: 損切りの値段に触れた形は終わり
+                sb = brk["q"] if brk["form"] == "hs" else brk["anchor"]
+                if l[sb + 1:t + 1].min() <= l[sb] - STOP * a[t]:
+                    brk = None
+            if brk is None:
+                found = shape(t, L, w.e5)
                 if found is None:
                     continue
                 neck, nb, q, p1, form = found
-                necked.add((side, e5))
-                if not (c[t] >= neck + BRK * a[t] and SW["G1"] <= t - p1 <= G1_MAX):   # K33 首を終値で抜けた足だけ
+                if not (c[t] >= neck + BRK * a[t] and MINLEN <= t - p1 <= MAXLEN):   # CORE K33: 首を終値で抜けた足だけ
                     continue
-                j0 = nb + 1
-                if te >= nb:                                             # W1: 早い抜けの後は、一度内側に戻ってからの抜け
-                    back = np.nonzero(c[te + 1:t] <= neck)[0]
-                    if not len(back):
-                        continue
-                    j0 = te + 1 + int(back[0])
-                if np.nanmax(np.r_[cm[j0:t], -np.inf]) >= neck:          # 首の後にもう抜けていた(最初の抜けではない)
+                if np.nanmax(np.r_[cm[nb + 1:t], -np.inf]) >= neck:                  # 最初の抜けだけ(E02)
                     continue
-                if SW["H1"]:
-                    mm = mid_turn(t, e5)
-                    if not (mm.turned_alt if SW["H1"] == "alt" else mm.turned):
-                        rejected.append((side, e5, t, "nohigh" if mm.hh < 0 else "nohl" if mm.hl < 0 else "nobreak"))
-                        origin = t                                  # この抜けは数えず、次の形を探し続ける
-                        break
-                if SW["H4"] and weekend_bad(p1, t):
+                brk = dict(m=t, neck=neck, nb=nb, q=q, p1=p1, form=form, anchor=L, n=0, on=False, done=False, away=False)
+                record("A", neck, nb, q)
+            elif not brk["done"]:                            # 戻って反発してから
+                if t - brk["m"] > WAIT:
+                    brk["done"] = True
                     continue
-                if SW["R3"] and wopen[t] >= 0 and tend[t] - times[wopen[t]] <= R3_WAIT:
-                    rejected.append((side, e5, t, "r3"))
+                neck = brk["neck"]
+                if not brk["away"]:
+                    brk["away"] = bool(h[t] >= c[brk["m"]] + AWAY * a[t])
                     continue
-                brk = dict(m=t, neck=neck, nb=nb, q=q, p1=p1, form=form, anchor=A, n=0, on=False, done=False, late=False, away=not SW["F1"])
-                big_bar = h[t] - l[t] > R2_RANGE * a[t - 1]
-                far = c[t] - neck > R2_BEYOND * a[t - 1]
-                if SW["R2"] and (big_bar or far):
-                    rejected.append((side, e5, t, "r2_both" if big_bar and far else "r2_range" if big_bar else "r2_far"))
-                elif SW["W1"] and t - L < SW["W1"]:
-                    rejected.append((side, e5, t, "w1"))
-                    brk["early"], te = True, t
+                if l[t] <= neck + NEAR * a[t]:
+                    if not brk["on"]:
+                        brk["n"] += 1
+                        brk["on"] = True
                 else:
-                    record("A", neck, nb, q)
-                fired = True
-                break
-        if fired:
-            continue
-        if brk is None and SW["G1"]:
-            continue
-        elif brk is None:
-            found = old_neck(t) if NECK == "old" else new_neck(t)
-            if found is None:
-                continue
-            neck, nb, q = found
-            necked.add((side, e5))
-            if c[t] >= neck + BRK * a[t]:
-                late = t - 1 > L and np.nanmax(cm[L + 1:t]) >= neck    # 首が分かる前に抜けていた
-                brk = dict(m=t, neck=neck, nb=nb, q=q, n=0, on=False, done=False, late=bool(late), away=not SW["F1"])
-                record("late" if late else "A", neck, nb, q)     # late は数えるだけ(場面にしない)
-        elif not brk["done"] and not brk["late"]:
-            if t - brk["m"] > WAIT:
-                brk["done"] = True
-                if brk.get("early"):
-                    brk = None
-                continue
-            neck = brk["neck"]
-            if not brk["away"]:                    # F1: まだ離れていない。離れた足は「戻り」に数えない
-                ref = c[brk["m"]] if SW["F1"] == "close" else neck
-                brk["away"] = bool(h[t] >= ref + AWAY * a[t])
-                continue
-            if l[t] <= neck + NEAR * a[t]:
-                if not brk["on"]:
-                    brk["n"] += 1
-                    brk["on"] = True
-            else:
-                brk["on"] = False
-            if brk["n"] > TOUCH:
-                brk["done"] = True
-                if brk.get("early"):
-                    brk = None
-            elif brk["n"] and c[t] > h[t - 1] and (not NEED_NECK or c[t] > neck):
-                if SW["H4"] and weekend_bad(brk["p1"], t):
-                    continue
-                if SW["W2"] and c[t] - neck > a[t - 1]:
-                    rejected.append((side, e5, t, "w2"))
-                    continue
-                if SW["W1"] and t - L < SW["W1"]:
-                    rejected.append((side, e5, t, "w1"))
-                    brk["early"], te = True, max(te, brk["m"])
-                    continue
-                brk["done"] = True
-                record("B", neck, brk["nb"], brk["q"])
-    return events, waves, pulls
+                    brk["on"] = False
+                if brk["n"] > TOUCH:
+                    brk["done"] = True
+                elif brk["n"] and c[t] > h[t - 1] and c[t] > neck:
+                    brk["done"] = True
+                    record("B", neck, brk["nb"], brk["q"])
+    return pd.DataFrame(events).sort_values(["i", "side", "kind"]).reset_index(drop=True)
 
 
-LADDERS_BY_WAVE_ENTRY = {v[1]: v[3] for k, v in LADDERS.items() if k in ("L0", "L1", "L3")}   # 入る足 -> 中くらいの足
-
-
-def run(P, ctx, tf, k, necked=None, rejected=None):
-    ev, waves, pulls = [], {}, {}
-    necked = set() if necked is None else necked      # ネックが分かった押し(段ごとの数の表に使う)
-    rejected = [] if rejected is None else rejected   # H1 で数えなかった抜け
+def shape_rows(P, bars, ctx):  # CORE K38
+    """旗・三角・くさび(線を終値で抜けた足、kind S)。線は3点以上(shapes.py)。"""
+    ix = build_index(bars, ctx[1])
+    ends = bars["M15"].end.values
+    rows = []
     for sign in (1, -1):
-        e, w, p = walk(P, ctx, tf, k, sign, necked, rejected)
-        ev += e
-        waves.update(w)
-        pulls.update(p)
-    df = pd.DataFrame(ev).sort_values(["i", "side", "kind"]).reset_index(drop=True)
-    return df, waves, pulls
+        X = _Side(P, bars, ctx, ix, sign)
+        h, l, c, a = X.h, X.l, X.c, X.a
+        sh, sl = S.pivots(h, l)
+        key, L = None, -1
+        for t in range(1, len(h)):
+            w = X.wave(t)
+            if w is None:
+                key = None
+                continue
+            if (w.i0, w.e5) != key:
+                key, L = (w.i0, w.e5), w.e5 + 1 + int(np.argmin(l[w.e5 + 1:t + 1]))
+            elif l[t] < l[L]:
+                L = t
+            ret = (w.end - l[L]) / (w.end - w.start)
+            if X.daily[w.jd] == "down" or t <= L or not 0 < ret <= 1:
+                continue
+            hit = S.detect(h, l, c, a, sh, sl, t, w.e5, MINLEN, MAXLEN, early_until=L)
+            if not hit:
+                continue
+            s_, b_, c1, c2, low = hit["s"], hit["b"], hit["c1"], hit["c2"], hit["low_bar"]
+            su, sdn = (h[b_] - h[s_]) / (b_ - s_), (l[c2] - l[c1]) / (c2 - c1)
+            neck = h[s_] + su * (t - s_)
+            rows.append(dict(
+                kind="S", side=X.side, i=t, time=str(pd.Timestamp(ends[t])), end_i=w.e5, low_i=low, low2_i=c2, neck_i=b_,
+                brk_i=t, test1_i=c1, form="", retrace=round(float(ret), 4), daily_bad=False,
+                gap_bad=bool(X.adj[[L, s_, b_, c1, c2]].any()), same_bar=bool(w.i0 >= w.e4), one_bar=X.one_bar(w, t),
+                wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
+                low=X.rv(l[low]), neck=X.rv(neck), entry=X.rv(c[t]), stop=X.rv(l[low] - STOP * a[t]),
+                stop3=X.rv(l[low] - STOP * a[t]), g1=X.rv(w.end), g2=X.rv(w.end), returns=0,
+                shape=hit["shape"], s=s_, b=b_, c1=c1, c2=c2, tu=hit["tu"], tl=hit["tl"],
+                up0=X.rv(h[s_]), up1=X.rv(neck), lo0=X.rv(l[c1]), lo1=X.rv(l[c1] + sdn * (t - c1))))
+    return pd.DataFrame(rows)
 
 
-def pick(ev, zone, kinds=("A", "B")):
-    """場面の決め方: 日足が逆でない・すきまの隣でない・帯の中 → 1つの押しに付き型ごとに最初の1回。"""
-    lo, hi = ZONES[zone]
-    d = ev[~ev.daily_bad & ~ev.gap_bad & (ev.retrace >= lo) & (ev.retrace <= hi) & ev.kind.isin(kinds)]   # K09 K24 K44 帯の中の形だけ。指標は使わない
-    d = d.sort_values(["i", "side", "kind"]).drop_duplicates(["side", "end_i", "kind"])
-    return d.drop_duplicates(["i", "side"]).reset_index(drop=True)
+def load(end=None):
+    """1分足から足を作り、向きと候補の行を作る。end を渡すと、その時刻より前の1分足だけで作る。"""
+    P = Params(end)
+    bars = load_bars(P)
+    ctx = context(P, bars)
+    rows = pd.concat([pattern_rows(P, bars, ctx), shape_rows(P, bars, ctx)], ignore_index=True)
+    return P, bars, ctx, rows

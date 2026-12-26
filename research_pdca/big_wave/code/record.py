@@ -1,6 +1,5 @@
 """入る所の候補1つごとに、資料の項目を記録する。全部、判断の時(入る足が閉じた時)までに閉じた足だけで作る。
-入る・見送るは、ここでは決めない(切り替えは switches.py)。使い方: python record.py --out <フォルダ>"""
-import argparse
+入る・見送るは、ここでは決めない(rules.py)。成績は計算しない。"""
 import json
 import sys
 from pathlib import Path
@@ -10,15 +9,14 @@ import pandas as pd
 
 sys.dont_write_bytecode = True
 import finder as F
-import run16 as R
 import values as V
 import directions as D
 import lines as L
 import candles as C
 import indicators as I
-from common import mirror, pivot_flags
+from common import dow_states, mirror, pivot_flags
 
-CAL = F.HERE.parent / "data/calendar.csv"            # code/event_calendar_build.py が公開ページから作る
+CAL = Path(__file__).resolve().parents[1] / "data/calendar.csv"            # code/event_calendar_build.py が公開ページから作る
 CAL_FROM, CAL_TO = pd.Timestamp("2022-01-01"), pd.Timestamp("2025-07-01")
 CAL_TYPES = ("FOMC", "BOJ", "ECB", "BOE", "CPI", "PCE", "NFP", "GDP")
 CAL_GAPS = "要人発言"                                   # 予定表に無い種類。「何も無い」とは数えない
@@ -32,7 +30,9 @@ BAND_LO, BAND_HI = V.nums("N16", r"(\d+) から (\d+)")
 ZONE_AXIS = V.pct("N17", r"(\d+)% から ([\d.]+)%")
 BUILD_K = V.whole("N25", r"左右(\d+)本")
 RR_MIN = V.num("X02", r"([\d.]+) 倍")
-ROUND_STEP = V.num("N09", r"(\d+)円ごと")
+ROUND_STEP = V.num("N44", r"(\d+)円ごと")
+CRISIS_BIG = (("H4", V.whole("N45", r"4時間足は直近(\d+)本")), ("D", V.whole("N45", r"日足は直近(\d+)本")))
+CONV_BARS = V.whole("N46", r"直近(\d+)本")
 
 
 class Book:
@@ -40,12 +40,13 @@ class Book:
 
     def __init__(self, P, bars):
         self.P, self.bars = P, bars
-        _, self.st4, _, self.daily = F.context(P, bars, "L0")
+        self.st4, _, self.daily = F.context(P, bars)
         self.ends = {k: bars[k].end.values for k in ("M15", "H1", "H4", "D", "W")}
         self.side = {s: {k: (bars[k] if s > 0 else mirror(bars[k])) for k in self.ends} for s in (1, -1)}
         self.ind = {s: I.table(self.side[s]["M15"]) for s in (1, -1)}
         self.states = D.states(self)
         self.events = pd.read_csv(CAL, encoding="utf-8-sig", keep_default_na=False).to_dict("records") if CAL.exists() else []
+        self.m15dir = {s: dow_states(self.side[s]["M15"], D.K_OTHER)[0] for s in (1, -1)}
 
     def closed(self, tf, T):
         return int(np.searchsorted(self.ends[tf], T, side="right"))
@@ -136,17 +137,57 @@ def eight_items(x):  # CORE K47
         損切りの置き方=1 if x["rr"] >= RR_MIN else -1)
 
 
-def five_axes(x):
-    """5軸(ダウ・線・移動平均・オシレーター・値動き)のうち賛成の数。3軸の数とは混ぜない。"""
-    return int(sum((x["eight"]["ダウ"] == 1, x["eight"]["支えと抑え"] == 1, x["ind"]["ma"] == 1,
-                    x["ind"]["osc"] == 1, x["eight"]["ローソク足"] == 1)))
+def five_axes(x, indicators=True):  # CORE K49
+    """5軸(ダウ・線・移動平均・オシレーター・値動き)のうち賛成の数。3軸の数とは混ぜない。
+    indicators=False は指標の票を全部無しにした時の数(K44 の確かめ用)。"""
+    ind = (x["ind"]["ma"] == 1) + (x["ind"]["osc"] == 1) if indicators else 0
+    return int((x["eight"]["ダウ"] == 1) + bool(x["line_below"]) + ind + (x["eight"]["ローソク足"] == 1))
 
 
-def six_questions(x):
-    """6つの質問の はい/いいえ(決め方は AI の仮定 N37)。4番(指標)は記録だけ。"""
-    return dict(q1_trend=x["favour"]["H4"] == 1, q2_line=x["line_below"], q3_agree=x["eight"]["上の足"] == 1,
+def six_questions(x):  # CORE K50
+    """6つの質問の はい/いいえ。どれで見送るかは rules.py(3番と4番は記録だけ)。"""
+    return dict(q1_trend=x["dirs"]["H4"] in ("up", "down"), q2_line=x["drawable"],
+                q3_agree=x["favour"]["H4"] == 1 and x["m15_favour"] == 1,
                 q4_indicator=x["ind"]["ma"] == 1 or x["ind"]["bb"] == 1, q5_action=x["eight"]["ローソク足"] == 1,
-                q6_stop=True)                              # 損切りの場所(右肩・底の外)は必ず決まる
+                q6_stop=True)                              # 損切りの場所(型の端の外)は必ず決まる
+
+
+def near_levels(book, r):
+    """手前の4時間足の山と谷(実際の値段)。確定していて、その後まだ越えていない物のうち、入る値段に一番近い物。"""
+    T = np.datetime64(pd.Timestamp(r.time))
+    j = book.closed("H4", T) - 1
+    h4 = book.bars["H4"]
+    h, l = h4.h.values[:j + 1], h4.l.values[:j + 1]
+    hi_f, lo_f = pivot_flags(h, l, book.P.k_h4)
+    piv_hi, piv_lo = np.nonzero(hi_f)[0], np.nonzero(lo_f)[0]
+    piv_hi = piv_hi[piv_hi <= j - book.P.k_h4]
+    piv_lo = piv_lo[piv_lo <= j - book.P.k_h4]
+    s = int(np.searchsorted(book.bars["M15"].t.values, h4.end.values[j]))
+    part = book.bars["M15"].iloc[s:int(r.i) + 1]
+    tail_h = part.h.max() if len(part) else -np.inf
+    tail_l = part.l.min() if len(part) else np.inf
+    up = [h[i] for i in piv_hi if h[i] > r.entry and h[i] >= tail_h and not (h[i + 1:] > h[i]).any()]
+    dn = [l[i] for i in piv_lo if l[i] < r.entry and l[i] <= tail_l and not (l[i + 1:] < l[i]).any()]
+    return (round(float(min(up)), 3) if up else None), (round(float(max(dn)), 3) if dn else None)
+
+
+def big_fall(book, sign, T):
+    """大きい足(4時間足・日足)の、入る向きと逆の急な値動き(N45)。"""
+    out = False
+    for tf, n in CRISIS_BIG:
+        v = book.view(sign, tf, T).iloc[-(n + 1):]
+        rng = (v.h.values[1:] - v.l.values[1:]) >= CRISIS * v.atr.values[:-1]
+        out |= bool((rng & (v.c.values[1:] < v.o.values[1:])).any())
+    return out
+
+
+def strict_filters(book, sign, T, h4, x):  # CORE K23
+    """K23 の4つを全部通る線が有るか(記録だけ。点。ふるい落とさない)。"""
+    ok = lambda f: f["higher"] and f["strong"] and f["round"] and not f["worn"]
+    dn = book.closed("D", T)
+    daily = [sign * p for _, _, p in book.states["D"][1][dn - 1]] if dn else []
+    flips = sum(ok(L.four_filters(h4, daily, (z["lo"] + z["hi"]) / 2)) for z in x["flips"])
+    return dict(flips_ok=int(flips), levels_ok=[n for n, f in x["horizontal"].items() if ok(f)])
 
 
 def one(book, r):
@@ -166,9 +207,9 @@ def one(book, r):
     daily_prices = [sign * p for _, _, p in book.states["D"][1][dn - 1]] if dn else []
     flips = [z for z in L.flip_lines(h4) if z["hi"] >= low - OVERLAP * atr and z["lo"] <= neck + OVERLAP * atr]
     deep = float(r.retrace)
-    axis_a = ZONE_AXIS[0] <= deep <= ZONE_AXIS[1]
+    axis_a = ZONE_AXIS[0] <= deep <= ZONE_AXIS[1]            # CORE K31: 50〜61.8%(記録)
     axis_c = bool(flips)
-    zone_lo, zone_hi = end - F.ZONES["Z3"][1] * (end - start), end - F.ZONES["Z3"][0] * (end - start)
+    zone_lo, zone_hi = end - F.ZONE[1] * (end - start), end - F.ZONE[0] * (end - start)
     points = [int(p) for p in (r.test1_i, r.low_i, r.low2_i) if p >= 0]
     rev = C.reversal_in_zone(m15, points, zone_lo, zone_hi)
     depth = None
@@ -182,35 +223,38 @@ def one(book, r):
     n4 = len(h4) - 1
     below = [s for s in (sl["support"]["final"],) if s is not None and L.at(s, n4) <= entry]
     horizontal = {name: L.four_filters(h4, daily_prices, p) for name, p in (("ネック", neck), ("損切り", stop), ("利確", target))}
+    conv = inside_converging(h4, sl, entry)
+    for tf in ("H1", "M15"):                                   # K25: 1時間足・15分足でも見る(N40)
+        v = book.view(sign, tf, T).iloc[-CONV_BARS:].reset_index(drop=True)
+        conv |= inside_converging(v, L.slanted(v), entry)
+    strong = any(h["strong"] for h in horizontal.values())
+    m15dir = book.m15dir[sign][i]
+    first = int(r.s if r.kind == "S" else r.test1_i)
     x = dict(
         fundamentals="未収集", calendar=cal, favour=favour, dirs=real,
         swings={tf: D.labelled_swings(book, tf, T) for tf in ("W", "D", "H4", "H1")},
         lines=sl, horizontal=horizontal, flips=flips, axis_a=axis_a, axis_b=True, axis_c=axis_c,
         axis_count=int(axis_a) + 1 + int(axis_c),
-        zone=(zone_lo, zone_hi), zone_name=f"4時間足の波の戻り帯(深さ {100 * deep:.0f}%)", in_zone=bool(F.ZONES["Z3"][0] <= deep <= F.ZONES["Z3"][1]),
+        zone=(zone_lo, zone_hi), zone_name=f"4時間足の波の戻り帯(深さ {100 * deep:.0f}%)", in_zone=bool(F.ZONE[0] <= deep <= F.ZONE[1]),
         reversal=None if rev is None else (rev[0], C.names(rev[1], sign)), candle=C.names(now, sign),
         confirm=C.confirm_candle(m15, i), against_wick="upper_wick" in now,
         entry_strategy="retest" if r.kind == "B" else "breakout", retest_depth_atr=depth,
-        buildup=buildup(m15, brk), stop_pile="測れない", converging=inside_converging(h4, sl, entry),
+        buildup=buildup(m15, brk), stop_pile="測れない", converging=conv, big_fall=big_fall(book, sign, T),
         wall_dist=wall_dist, wall_price=sign * wall_price, wall_name=wall_name,
         crisis=any_crisis, crisis_fall=down, band=bool(sign > 0 and BAND_LO <= r.entry <= BAND_HI),
         officials="未収集", ind=I.read(book.ind[sign], i, favour["H4"] != 0),
-        line_below=bool(below or flips or horizontal["損切り"]["strong"]), rr=float((target - entry) / (entry - stop)),
-        measured=float(sign * (neck + (neck - low))), nearest_line=float(r.g2), stop_name="右肩の外" if r.form == "hs" else "底(天井)の外",
+        line_below=bool(below or flips or horizontal["損切り"]["strong"]),
+        drawable=bool(sl["support"]["final"] is not None or flips or strong),
+        m15_favour=1 if m15dir == "up" else (-1 if m15dir == "down" else 0),
+        returns=int(r.returns), first_i=first, rr=float((target - entry) / (entry - stop)),
+        measured=float(sign * (neck + (neck - low))), nearest_line=float(r.g2),
+        stop_name="右肩の外" if r.form == "hs" else ("形の一番端の外" if r.kind == "S" else "底(天井)の外"),
         target_name="大きい波の端")
-    x["eight"] = eight_items(x)
+    x["k23"] = strict_filters(book, sign, T, h4, x)
+    x["eight"] = eight_items(x)                               # CORE K47
     x["five"] = five_axes(x)
     x["six"] = six_questions(x)
     return x
-
-
-def load():
-    """今の作り(切り替えなし)の候補の行と、選ばれた行。"""
-    P = F.params()
-    F.OUT.mkdir(parents=True, exist_ok=True)
-    R.events("L0", R.BASE_N, 1)
-    ev = pd.read_pickle(R.path("L0", R.BASE_N, 1))
-    return Book(P, F.all_bars(P)), ev, R.chosen(ev)
 
 
 def flat(x):
@@ -237,22 +281,8 @@ def flat(x):
                 "オシレーターに使った物": x["ind"]["osc_used"]})
     out.update({f"8_{k}": v for k, v in x["eight"].items()})
     out.update({"5軸の数": x["five"], **{f"6_{k}": v for k, v in x["six"].items()}})
+    out.update({"点_K23_4つ全部通る水平線": " ".join(x["k23"]["levels_ok"]) or "なし", "点_K23_4つ全部通る転換線の数": x["k23"]["flips_ok"],
+                "点_K31_50〜61.8%": x["axis_a"], "点_K48_反対の項目": " ".join(k for k, v in x["eight"].items() if v == -1) or "なし",
+                "戻りの回数": x["returns"]})
     out.update({"形の値幅分の値段": round(x["measured"], 3), "手前の線": x["nearest_line"], "損切りの外にある物": x["stop_name"], "利確の場所": x["target_name"]})
     return out
-
-
-def table(book, d):
-    rows = []
-    for r in d.itertuples():
-        rows.append(dict(scene=r.scene, side=r.side, kind=r.kind, time=r.time, **flat(one(book, r))))
-    return pd.DataFrame(rows)
-
-
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
-    a = ap.parse_args()
-    book, _, d = load()
-    t = table(book, d)
-    t.to_csv(Path(a.out) / "records.csv", index=False, encoding="utf-8-sig")
-    print(t.T.to_string(max_cols=15))

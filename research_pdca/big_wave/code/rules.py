@@ -1,0 +1,173 @@
+"""資料の決まりで候補を残す。1つの決まりに1つの関数。数字は ASSUMPTIONS.csv から。成績は計算しない。
+
+版は切り替え1つ(sell_h4):
+  False = 売りも買いと同じ扱い
+  True  = 売りは4時間足の向きが下の時だけ(所有者は未回答。K08・K15)
+indicators=False は、指標の票を全部無しにした時の数を出す(K44 の確かめ用。版ではない)。"""
+import numpy as np
+import pandas as pd
+
+import finder as F
+import record as Rc
+import values as V
+
+ORD = {"A": 0, "B": 1, "S": 2}
+AXES_MIN = V.whole("N26", r"(\d+)軸以上")
+FIVE_MIN = V.whole("N27", r"(\d+)軸以上")
+AXIS_A_FROM = V.pct("N47", r"([\d.]+)% 以上")[0]
+WALL = Rc.WALL
+RR_MIN = V.num("X02", r"([\d.]+) 倍")
+
+
+def k03(r, x, ind):  # CORE K03, K04
+    """指標の発表の前後 N15 分は入らない。幅は資料の中でぶつかる(60分と30分)。所有者は未決で、N15 分を使う。"""
+    return not (x["calendar"]["covered"] and x["calendar"]["near"])
+
+
+def k05(r, x, ind):  # CORE K05
+    """158〜162円では円売り(ドル円の買い)をしない。要人発言は未収集(記録に「未収集」と出す)。"""
+    return not x["band"]
+
+
+def k06(r, x, ind):  # CORE K06
+    """急な値動き(ATR×N13 以上)の最中は入らない。どの足の何本を見るかは AI の仮定(N14・N45)。"""
+    return not (x["crisis"] or x["big_fall"])
+
+
+def k10(r, x, ind):  # CORE K10
+    """すぐ先 ATR×N12 以内に日足・週足の線かキリ番があれば入らない。ATR は15分足。"""
+    return x["wall_dist"] > WALL
+
+
+def k25(r, x, ind):  # CORE K25
+    """2本の線が狭まる中では入らない(4時間足・1時間足・15分足)。"""
+    return not x["converging"]
+
+
+def k27_buildup(r, x, ind):
+    """抜けの3つのしるしのうち「ため」だけ(戻りの入りには当てない)。他の2つは入れていないので K27 は未実装と書く。"""
+    return r.kind == "B" or x["buildup"]
+
+
+def axis_count(r, x):
+    """3つの根拠の数。反転の形(B)は候補なら必ず1。A は戻りの深さが N47 以上、C は転換の線。"""
+    return int(r.retrace >= AXIS_A_FROM) + 1 + int(x["axis_c"])
+
+
+def k30(r, x, ind):  # CORE K30
+    return axis_count(r, x) >= AXES_MIN
+
+
+def k40(r, x, ind):  # CORE K40
+    """戻り帯の中で反転の足(ピンバー・包み足・大陽線/大陰線)が出た形だけ。帯に着いただけでは入らない。"""
+    return x["reversal"] is not None
+
+
+def k49(r, x, ind):  # CORE K49
+    """5軸が2つ以下なら見送り、3〜4は候補(資料の字のまま。移動平均とオシレーターも数える)。
+    指標の票で3つ目になる入りがあるので K44 とぶつかる(README と FIDELITY に書く)。"""
+    return Rc.five_axes(x, ind) >= FIVE_MIN
+
+
+def k50(r, x, ind):  # CORE K50
+    """6つの質問の1・2・5・6番。3番(上と下の足が同じ向き)は所有者の答え M176 とぶつかるので記録だけ、4番(指標)も記録だけ。"""
+    six = Rc.six_questions(x)
+    return all(six[q] for q in ("q1_trend", "q2_line", "q5_action", "q6_stop"))
+
+
+def sell_h4(r, x, ind):
+    return r.side == "long" or x["favour"]["H4"] == 1
+
+
+RULES = {"K03": k03, "K05": k05, "K06": k06, "K10": k10, "K25": k25, "K27": k27_buildup,
+         "K30": k30, "K40": k40, "K49": k49, "K50": k50}
+
+
+def next_bar(book, ev):  # CORE K28
+    """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じた物だけ。
+    抜けてすぐの入りは、次の足の終値に移る(判断の足がその足になる。損切りの ATR もその足)。
+    戻りの入り(kind B)には当てていない。"""
+    rows = []
+    for r in ev.to_dict("records"):
+        s = 1 if r["side"] == "long" else -1
+        m15 = book.side[s]["M15"]
+        m = int(r["brk_i"])
+        n = m + 1
+        if n >= len(m15) or not (m15.c.iat[n] > m15.c.iat[m] and m15.c.iat[n] > m15.o.iat[n]):
+            continue
+        if r["i"] < n:
+            if m15.l.iat[n] < s * r["low"]:
+                continue
+            level = s * r["stop3"] + F.STOP * m15.atr.iat[r["i"]]
+            r.update(i=n, time=str(pd.Timestamp(book.ends["M15"][n])), entry=round(float(s * m15.c.iat[n]), 3),
+                     stop3=round(float(s * (level - F.STOP * m15.atr.iat[n])), 3),
+                     hours=round(float((book.ends["M15"][n] - m15.t.values[int(r["low_i"])]) / np.timedelta64(1, "h")), 2))
+        rows.append(r)
+    return pd.DataFrame(rows, columns=ev.columns)
+
+
+def higher_zone(d):  # CORE K09, K24
+    """上の足(4時間足の波)の戻り帯 Z01 まで押した(戻した)形だけ。下の足の形だけでは理由にしない。
+    日足がはっきり逆の行(K11)と、始まりと端が同じ4時間足の波(W13)も外す。"""
+    lo, hi = F.ZONE
+    return d[~d.daily_bad.astype(bool) & (d.retrace >= lo) & (d.retrace <= hi) & ~d.same_bar.astype(bool)]
+
+
+def dead(book, r):
+    """直し2: 損切りを取る足より後、判断の足までに、損切りの値段に触れた形は終わり。"""
+    m15 = book.bars["M15"]
+    sb = int(r.right_i) if r.form == "hs" else int(r.low_i if r.kind == "S" else r.anchor_i)
+    i = int(r.i)
+    if sb >= i:
+        return False
+    if r.side == "long":
+        return bool(m15.l.values[sb + 1:i + 1].min() <= r.stop3 + 1e-9)
+    return bool(m15.h.values[sb + 1:i + 1].max() >= r.stop3 - 1e-9)
+
+
+def rr_filter(d):  # CORE K56
+    """利確(大きい波の端)が損切りの X02 倍以上。"""
+    d = d.assign(rr=((d.g1 - d.entry) / (d.entry - d.stop)).round(3))
+    return d[d.rr >= RR_MIN].sort_values(["i", "side"]).reset_index(drop=True)
+
+
+class Judge:
+    def __init__(self, P, bars, rows):
+        self.book, self.rows, self.cache = Rc.Book(P, bars), rows, {}
+
+    def record(self, r):
+        key = (r.kind, r.side, r.i, r.end_i, r.brk_i, r.entry, r.stop3, r.neck, r.wave_end, r.wave_start)
+        if key not in self.cache:
+            self.cache[key] = Rc.one(self.book, r)
+        return self.cache[key]
+
+    def choose(self, sell4h=False, indicators=True, drop=()):
+        """残った入り。drop は、その決まりを外して数える時だけ使う。"""
+        d = self.rows
+        moved = next_bar(self.book, d[d.kind != "B"].reset_index(drop=True))
+        d = pd.concat([d[d.kind == "B"], moved], ignore_index=True)
+        d = d.astype({k: int for k in ("i", "brk_i", "end_i", "low_i")})
+        d = higher_zone(d)
+        d = d[[not dead(self.book, r) for r in d.itertuples()]]
+        todo = [f for k, f in RULES.items() if k not in drop] + ([sell_h4] if sell4h else [])
+        for rule in todo:
+            if len(d):
+                d = d[np.array([rule(r, self.record(r), indicators) for r in d.itertuples()], bool)]
+        # 同じ足で重なれば 抜けてすぐ → 戻り → 旗・三角 の順。1つの押しに型ごと1回(C01・C02)
+        d = d.assign(o=d.kind.map(ORD)).sort_values(["i", "side", "o"]).drop_duplicates(["side", "end_i", "kind"])
+        d = d.drop_duplicates(["i", "side"]).drop(columns="o").assign(stop=lambda z: z.stop3)
+        near = [Rc.near_levels(self.book, r) for r in d.itertuples()]
+        d = d.assign(near_high=[a for a, _ in near], near_low=[b for _, b in near])
+        d = rr_filter(d)
+        d["stop_pips"] = ((d.entry - d.stop).abs() * 100).round(1)
+        d["target_pips"] = ((d.g1 - d.entry).abs() * 100).round(1)
+        return d
+
+
+def scenes(d):
+    return d.sort_values(["i", "side"]).drop_duplicates(["side", "end_i"])
+
+
+def load(end=None):
+    P, bars, _, rows = F.load(end)
+    return Judge(P, bars, rows)

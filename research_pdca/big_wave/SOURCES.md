@@ -30,3 +30,7 @@
 - 読んだ: CORE.csv の K01・K02・K22・K39・K59・K61・K62・K63・K67・K68 の行、scripts/study_gate.py、round26 の counts.md と classification.csv(該当行)、round11 の oldapp.md・oldapp.py、前のアプリ(test_rr)は呼んだ関数の名前だけ(中身は読んでいない)、round29 の絵22枚
 - 予定表の元(資料ではなく公開ページ。URL は data/calendar.csv の1行ごと): federalreserve.gov、boj.or.jp、ecb.europa.eu、bankofengland.co.uk、dol.gov にある BLS の公表文、bea.gov、ALFRED(公表日の候補)、OMB の2022年の予定表。www.bls.gov は取得を断られたので開いていない
 - 読んでいない: 元のスライド2つ、ドライブの資料、所有者の参考画像、前の調査の成績
+
+## 35回目(2026-12-26、直しとコードを移した時)に読んだ物・読んでいない物
+- 読んだ: CORE.csv の全部の行、round33 の summary.md・conditions.csv・options.csv・entries.csv、code_round33 の lib33・build33・rules33・shapes33・steps33・records33・cond33、scripts/study_gate.py 全部、big_wave のコードと書類、owner_messages.txt の M164・M168〜M176、docs/doctrine_v7.md の30〜80行と急な値動きの言葉の検索、owner_decisions.md の始め
+- 読んでいない: 元のスライド2つ、ドライブの設計報告と書き起こし2つ、LEDGER.md、34回目の中身、33回目の絵、成績のある調査の結果

@@ -1,0 +1,48 @@
+"""2つの版の入りを1分足から作る。成績は計算しない。
+使い方: python run.py --out <フォルダ> [--sell-h4]   (付けなければ 2版とも数え、entries_<版>.csv を書く)"""
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.dont_write_bytecode = True
+import record as Rc
+import rules as Q
+
+VERSIONS = {"sell_as_buy": False, "sell_h4": True}
+
+
+def table(judge, d):
+    rows = []
+    for n, r in enumerate(d.itertuples(), 1):
+        x = judge.record(r)
+        rows.append(dict(entry_no=n, **{k: getattr(r, k) for k in (
+            "side", "time", "kind", "entry", "stop", "g1", "rr", "stop_pips", "target_pips", "neck", "low", "retrace", "form",
+            "wave_start", "wave_end", "end_i", "low_i", "one_bar", "gap_bad")},
+            根拠の数=Q.axis_count(r, x), 根拠の数_50から61の帯だけ=int(x["axis_a"]) + 1 + int(x["axis_c"]),
+            指標なしの5軸=Rc.five_axes(x, False), **Rc.flat(x)))
+    return pd.DataFrame(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--sell-h4", action="store_true")
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    judge = Q.load()
+    for name, sell4h in VERSIONS.items():
+        if a.sell_h4 and not sell4h:
+            continue
+        d = judge.choose(sell4h)
+        off = judge.choose(sell4h, indicators=False)
+        keys = lambda t: set(zip(t.side, t.time))
+        print(f"{name}: scenes {len(Q.scenes(d))} entries {len(d)} / 指標を全部切ると scenes {len(Q.scenes(off))} entries {len(off)}"
+              f" (消える {len(keys(d) - keys(off))}, 増える {len(keys(off) - keys(d))})")
+        table(judge, d).to_csv(out / f"entries_{name}.csv", index=False, encoding="utf-8-sig")
+
+
+if __name__ == "__main__":
+    main()

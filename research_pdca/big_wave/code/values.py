@@ -26,3 +26,8 @@ def whole(item, pattern=r"(\d+)"):
 
 def pct(item, pattern):
     return tuple(round(x / 100, 6) for x in nums(item, pattern))
+
+
+def dates(item):
+    first, last = re.findall(r"\d{4}-\d\d-\d\d", ROWS[item])
+    return first, last

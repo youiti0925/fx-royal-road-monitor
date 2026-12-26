@@ -1,192 +1,43 @@
-"""round7: code_round6 の写し。変えたのは出力とキャッシュの場所だけ。
-
-triple2 共通: 仮の値の読み込み、足のまとめ、ATR、山と谷、ダウ。
-
-どの関数も、足 i の値は足 i までのデータだけで決まる(後は読まない)。
-成績(勝ち負け・その後の値動き)は計算しない。
-"""
-import csv, hashlib, tempfile
+"""足・ATR・山と谷・ダウ。数字は全部この調査の ASSUMPTIONS.csv から読む(values.py)。
+どの値も、足 i の値は足 i までのデータだけで決まる。成績は計算しない。
+データは data/ohlc/fxcm_m1 の USDJPY だけ。読む時に D02 の期間で切る。"""
+import hashlib
 import os
-import re
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+import values as V
+
 REPO = Path(__file__).resolve().parents[3]
-STUDY = REPO / "research_pdca/big_wave"    # ASSUMPTIONS.csv は読むだけ
 DATA = REPO / "data/ohlc/fxcm_m1"
-# 出力は下書きのフォルダへ(triple2/ に置くと門が「結果のファイル」と見る)
-OUT = REPO / "research_pdca/triple2_draft/round7"
-CACHE = Path(os.environ.get("TRIPLE2_CACHE") or Path(tempfile.gettempdir()) / ("big_wave_cache_" + hashlib.sha1(str(REPO).encode() + (STUDY / "ASSUMPTIONS.csv").read_bytes()).hexdigest()[:10]))
-TFS = ("M5", "H1", "H4", "D", "W")
 
 
 class Params:
-    """数字は ASSUMPTIONS.csv の value から読む。コードに直接書かない。"""
-
-    def __init__(self):
-        with open(STUDY / "ASSUMPTIONS.csv", encoding="utf-8-sig") as f:
-            self.rows = {r["item"].split()[0]: r for r in csv.DictReader(f)}
-        g = self._get
-        self.start, self.end = re.findall(r"\d{4}-\d\d-\d\d", self.rows["D02"]["value"])
-        # この版で使う値だけを big_wave/ASSUMPTIONS.csv から読む(find_scenes.py の走査は使わない)
-        self.atr_n = int(g("D08", r"(\d+)"))
-        self.k_h4 = int(g("W01", r"左右(\d+)本"))      # 所有者 M166
-        self.k_htf = int(g("W03", r"左右(\d+)本"))    # 日足(AIの仮定)
-        self.lookback = int(g("W09", r"(\d+)本"))      # 大きい波の始点を探す本数(AIの仮定)
-
-        # (下の空き行は、ASSUMPTIONS.csv の「どこ」が指す行番号を保つため)
+    def __init__(self, end=None):
+        self.start, self.end = V.dates("D02")
+        if end:
+            self.end = end
+        self.atr_n = V.whole("D08")
+        self.k_h4 = V.whole("W01", r"左右(\d+)本")
+        self.k_htf = V.whole("W03", r"左右(\d+)本")
+        self.lookback = V.whole("W09", r"(\d+)本")
+        self.fib_end = V.num("W11", r"([\d.]+)%") / 100
 
 
+def cache_dir():
+    """足のキャッシュ。値・読み方のコードが変われば別の場所になる。"""
+    key = hashlib.sha1(V.PATH.read_bytes() + Path(__file__).read_bytes() + str(REPO).encode()).hexdigest()[:10]
+    return Path(os.environ.get("TRIPLE2_CACHE") or Path(tempfile.gettempdir()) / f"big_wave_{key}")
 
 
-
-
-        self.fib_end = g("W11", r"([\d.]+)%") / 100
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        # ---- 未決の値の「別の案」(sensitivity.py が1つずつ切り替える。既定は ASSUMPTIONS.csv の仮の値)
-        self.gap_pips = 0.0            # V02: 帯からどこまで外でよいか
-        self.end_closed_only = False   # B04 X07: 端は確定した4時間足だけ
-        self.wave_body = False         # B05: 始点と端に実体を使う
-        self.touch_close = False       # B08: 帯に着いたかを終値で見る
-        self.dead_wick = False         # B10: 78.6%をヒゲで見る
-        self.arrive_expire = False     # X09: 帯より戻ったら「着いた」を取り消す
-        self.search_anywhere = False   # P03: 型を場所でしぼらない
-        self.cont_loose = False        # N05: 次の足はネックの先で閉じればよい
-        self.need_confirm = True       # N07
-        self.wick_rule = True          # N08
-        self.touch_atr = 0.0           # E03: ネックにどこまで近ければ戻ったとするか
-        self.depth_from_neck = False   # E06
-        self.rev_any = False           # E07: 反発の足は入る向きの色なら何でもよい
-        self.other_tf_stop = False     # D04: 週足か1時間足が逆なら見送る
-        self.d_opposite_ok = False     # H05
-        self.d_push = False            # 日足の向きを4時間足と同じ決め方にする
-        self.flip_tf = "H4"            # L02
-        self.interv_block = True
-        self.wall_h4atr = False        # H07
-        self.wall_round = True         # H08
-        self.target_mode = "near"      # R05 R06: near=損切り幅より先の手前の4時間足の山谷 / far=波の端 / nearest=条件なし
-        self.stop_h4atr = False        # T04
-        self.edge_second = False       # R02
-        self.cost_pips = 0.0           # R09
-        self.need_buildup = False      # N11
-        self.same_price = False        # V03: 3つはネックと転換ラインも同じ値段
-        self.keep_late = False         # X19
-        self.utc_bars = False          # D07
-        self.atr_simple = False        # T02
-        # ---- 決まりを1つずつ外す切り替え(rules_off.py)。既定はどれも今の動きのまま
-        for k in ("d_unknown_ok", "no_dead", "dead_revive", "keep_pending", "pts_before_ok", "multi_pending",
-                  "no_die", "no_cont", "failed_ok_b", "conf_either", "wick_only", "pair_ok", "depth_either",
-                  "depth_off", "keep_after_fail", "flip_nonext", "flip_no_arrive", "flip_mid_ok",
-                  "flip_broken_ok", "flip_any_price", "keep_dups", "fib_any"):
-            setattr(self, k, False)
-        self.crisis_block = True       # F09
-        self.wall_block = True         # H06
-        self.min_count = 2             # V04
-        # ---- round6(所有者「買いを探す」): 直前の安値(高値)を割っても、その波で探すのをやめない向き。
-        self.keep_sides = ()           # () = 前のまま / ("long",) = 買いだけ / ("long","short") = 両方
-        self.keep_redraw = False       # 別の読み(比べる用): 4時間足が元の向きに戻ったら波を引き直す
-
-    def _get(self, item, pat):
-        m = re.search(pat, self.rows[item]["value"])
-        if not m:
-            raise ValueError(f"{item}: 値が読めない: {self.rows[item]['value']}")
-        return float(m.group(1))
-
-
-# ---------------------------------------------------------------- 足
-def _agg(m1, key):
-    g = m1.groupby(key, sort=True)
-    return pd.DataFrame({"o": g["o"].first(), "h": g["h"].max(), "l": g["l"].min(), "c": g["c"].last()})
-
-
-def _to_utc(local_shifted):
-    t = pd.DatetimeIndex(local_shifted) - pd.Timedelta(hours=7)
-    return t.tz_localize("America/New_York", ambiguous=True, nonexistent="shift_forward").tz_convert("UTC").tz_localize(None)
-
-
-def build_year(year, P):
-    """1年分の1分足(bid)を5分・1時間・4時間・日足にまとめる(D06-D08)。期間の外は読まない。"""
-    cache = CACHE / (f"bars_{year}_utc.pkl" if P.utc_bars else f"bars_{year}.pkl")
-    if cache.exists():
-        return pd.read_pickle(cache)
-    df = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=[0, 1, 2, 3, 4])
-    df.columns = ["t", "o", "h", "l", "c"]
-    df["t"] = pd.to_datetime(df["t"], format="%m/%d/%Y %H:%M:%S.%f")
-    df = df[(df.t >= P.start) & (df.t < P.end)].sort_values("t")
-    local = df.t.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta(hours=7)
-    out = {}
-    if P.utc_bars:     # D07 の別案: 世界標準時の0時で区切る
-        local = df.t
-    out["M5"] = _agg(df, df.t.dt.floor("5min"))
-    out["H1"] = _agg(df, df.t.dt.floor("1h"))
-    out["H4"] = _agg(df, local.dt.floor("4h"))     # D07: NY17時から4時間ごと
-    out["D"] = _agg(df, local.dt.floor("1D"))      # D07: NY17時区切り
-    CACHE.mkdir(parents=True, exist_ok=True)
-    pd.to_pickle(out, cache)
-    return out
-
-
-def load_bars(P):  # CORE K70
-    """全期間の足。t=足の始まり(表示用UTC)、end=足が確定する時刻(UTC)。"""
-    years = range(int(P.start[:4]), int(P.end[:4]) + 1)
-    parts = [build_year(y, P) for y in years]
-    bars = {}
-    for tf in ("M5", "H1", "H4", "D"):
-        d = pd.concat([p[tf] for p in parts])
-        d = d.groupby(level=0).agg({"o": "first", "h": "max", "l": "min", "c": "last"})
-        bars[tf] = d
-    d = bars["D"]
-    wk = d.index - pd.to_timedelta(d.index.weekday, unit="D")
-    bars["W"] = d.groupby(wk).agg({"o": "first", "h": "max", "l": "min", "c": "last"})
-    dur = {"M5": "5min", "H1": "1h", "H4": "4h", "D": "1D", "W": "5D"}
-    for tf, d in bars.items():
-        start = d.index
-        if tf in ("M5", "H1") or P.utc_bars:
-            t, end = start, start + pd.Timedelta(dur[tf])
-        else:
-            t, end = _to_utc(start), _to_utc(start + pd.Timedelta(dur[tf]))
-        d = d.reset_index(drop=True)
-        d.insert(0, "t", t.values)
-        d["end"] = end.values
-        d["atr"] = atr(d, P.atr_n, P.atr_simple)
-        bars[tf] = d
-    return bars
-
-
-def atr(d, n, simple=False):
-    """ワイルダーのATR(T01, T02)。simple は別案(単純平均)。"""
+def atr(d, n):
+    """ワイルダーの ATR。"""
     h, l, c = d.h.values, d.l.values, d.c.values
     pc = np.r_[c[:1], c[:-1]]
     tr = np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc)))
-    if simple:
-        return pd.Series(tr).rolling(n).mean().values
     out = np.full(len(d), np.nan)
     if len(d) >= n:
         out[n - 1] = tr[:n].mean()
@@ -195,10 +46,69 @@ def atr(d, n, simple=False):
     return out
 
 
-# ---------------------------------------------------------------- 山と谷、ダウ
+def _frame(P, g, freq):
+    d = pd.DataFrame({"o": g["o"].first(), "h": g["h"].max(), "l": g["l"].min(), "c": g["c"].last()})
+    t = d.index
+    d = d.reset_index(drop=True)
+    d.insert(0, "t", t.values)
+    d["end"] = (t + pd.Timedelta(freq)).values
+    d["atr"] = atr(d, P.atr_n)
+    return d
+
+
+def read_m1(year, P):
+    """1年分の1分足(bid と ask の終値)。読んですぐ期間で切る。"""
+    df = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=["DateTime", "BidOpen", "BidHigh", "BidLow", "BidClose"])
+    df = df[["DateTime", "BidOpen", "BidHigh", "BidLow", "BidClose"]]
+    df.columns = ["t", "o", "h", "l", "c"]
+    df["t"] = pd.to_datetime(df["t"], format="%m/%d/%Y %H:%M:%S.%f")
+    return df[(df.t >= P.start) & (df.t < P.end)].sort_values("t").reset_index(drop=True)
+
+
+def _to_utc(local_shifted):
+    t = pd.DatetimeIndex(local_shifted) - pd.Timedelta(hours=7)
+    return t.tz_localize("America/New_York", ambiguous=True, nonexistent="shift_forward").tz_convert("UTC").tz_localize(None)
+
+
+def load_bars(P):  # CORE K70
+    """M1/M5/M15/H1/H4/D/W。t = 足の始まり(世界標準時)、end = 足が確定する時刻。
+    日足と4時間足はニューヨーク17時で区切る。通貨の組は D01、値段は D03。"""
+    cache = cache_dir() / f"bars_{str(P.end).replace(' ', '_').replace(':', '')}.pkl"
+    if cache.exists():
+        return pd.read_pickle(cache)
+    m1 = pd.concat([read_m1(y, P) for y in range(int(str(P.start)[:4]), int(str(P.end)[:4]) + 1)])
+    assert len(m1) and m1.t.min() >= pd.Timestamp(P.start) and m1.t.max() < pd.Timestamp(P.end) <= pd.Timestamp("2025-07-01")
+    local = m1.t.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta(hours=7)
+    agg = lambda key: m1.groupby(key, sort=True).agg(o=("o", "first"), h=("h", "max"), l=("l", "min"), c=("c", "last"))
+    raw = {"M5": agg(m1.t.dt.floor("5min")), "H1": agg(m1.t.dt.floor("1h")),
+           "H4": agg(local.dt.floor("4h")), "D": agg(local.dt.floor("1D"))}
+    d = raw["D"]
+    raw["W"] = d.groupby(d.index - pd.to_timedelta(d.index.weekday, unit="D")).agg({"o": "first", "h": "max", "l": "min", "c": "last"})
+    dur = {"M5": "5min", "H1": "1h", "H4": "4h", "D": "1D", "W": "5D"}
+    bars = {}
+    for tf, d in raw.items():
+        start = d.index
+        if tf in ("M5", "H1"):
+            t, end = start, start + pd.Timedelta(dur[tf])
+        else:
+            t, end = _to_utc(start), _to_utc(start + pd.Timedelta(dur[tf]))
+        d = d.reset_index(drop=True)
+        d.insert(0, "t", t.values)
+        d["end"] = end.values
+        d["atr"] = atr(d, P.atr_n)
+        bars[tf] = d
+    bars["M15"] = _frame(P, bars["M5"].groupby(bars["M5"].t.dt.floor("15min"), sort=True), "15min")
+    bars["M1"] = _frame(P, m1.groupby("t", sort=True), "1min")
+    for x in bars.values():
+        for col in ("o", "h", "l", "c", "atr"):
+            x[col] = x[col].astype(float)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    pd.to_pickle(bars, cache)
+    return bars
+
+
 def pivot_flags(h, l, k):  # CORE K16
-    """戻り値 (hi, lo): 位置 c が山(谷)なら True。使えるのは c+k の足が確定してから(S06)。
-    同じ高さは先の足(S03)。ヒゲの先(S04)。"""
+    """(山, 谷): 位置 c が左右 k 本の端なら True。使えるのは c+k の足が確定してから。同じ高さは先の足。ヒゲの先。"""
     n = len(h)
     hi = np.ones(n, bool)
     lo = np.ones(n, bool)
@@ -213,7 +123,7 @@ def pivot_flags(h, l, k):  # CORE K16
 
 
 def push_pivot(seq, kind, idx, price):
-    """S05: 山と谷を交互にする。同じ種類が続いたら端のものを残す。変わったら True。"""
+    """山と谷を交互にする。同じ種類が続いたら端の物を残す。変わったら True。"""
     if seq and seq[-1][0] == kind:
         better = price > seq[-1][2] if kind == "H" else price < seq[-1][2]
         if not better:
@@ -224,9 +134,17 @@ def push_pivot(seq, kind, idx, price):
     return True
 
 
-# CORE K13 K14: ダウ理論。山と谷の並びと、押し安値の終値割れ。
-def dow_states(d, k):
-    """足ごとの向き(up/down/range/unknown)と、その時点の山谷の並び。"""
+def _last_stepped(seq, kind, sign):
+    prices = [p[2] for p in seq[-24:] if p[0] == kind]
+    for n in range(len(prices) - 1, 0, -1):
+        if sign * (prices[n] - prices[n - 1]) > 0:
+            return prices[n]
+    return None
+
+
+def dow_states(d, k, lowfirst=frozenset()):  # CORE K13
+    """足ごとの向き(up/down/range/unknown)と、その時点の山谷の並び。押し安値(戻り高値)の終値割れで反対。
+    lowfirst: 山でも谷でもある足のうち、1分足で安値が先に付いた足(谷を先に並べる)。"""
     h, l, c = d.h.values, d.l.values, d.c.values
     hi, lo = pivot_flags(h, l, k)
     seq, states, snaps = [], [], []
@@ -236,17 +154,19 @@ def dow_states(d, k):
         j = i - k
         changed = False
         if j >= 0:
-            if hi[j]:
-                changed |= push_pivot(seq, "H", j, h[j])
-            if lo[j]:
-                changed |= push_pivot(seq, "L", j, l[j])
+            todo = [("H", hi, h), ("L", lo, l)]
+            if j in lowfirst:
+                todo.reverse()
+            for kind, flag, price in todo:
+                if flag[j]:
+                    changed |= push_pivot(seq, kind, j, price[j])
         if changed:
             snap = tuple(seq[-200:])
         highs = [p[2] for p in seq[-6:] if p[0] == "H"][-2:]
         lows = [p[2] for p in seq[-6:] if p[0] == "L"][-2:]
         if len(highs) < 2 or len(lows) < 2:
             base = "unknown"
-        elif highs[1] > highs[0] and lows[1] > lows[0]:          # W01
+        elif highs[1] > highs[0] and lows[1] > lows[0]:
             base = "up"
         elif highs[1] < highs[0] and lows[1] < lows[0]:
             base = "down"
@@ -255,7 +175,6 @@ def dow_states(d, k):
         if override == base:
             override = None
         cur = override or base
-        # W03-W07: 直近の切り上げた谷(切り下げた山)を終値で越えたら反対の向き
         if cur == "up" and i > 0:
             level = _last_stepped(seq, "L", +1)
             if level is not None and c[i] < level <= c[i - 1]:
@@ -269,51 +188,6 @@ def dow_states(d, k):
         states.append(override or base)
         snaps.append(snap)
     return np.array(states), snaps
-
-
-# 所有者が決めた4時間足の向き(M166「あってる」、絵 q2_s4_A.png の案イ)
-def push_states(d, k):
-    """押し安値(戻り高値)を終値で割るまで同じ向き。山と谷は左右 k 本。
-    戻り値: 向き、山谷の並び、今の向きの一番端の足、その端より前の直近の谷(山)の足(小さい波の始点)。
-    draw_choices.py の push_states と同じ進め方。足 i の値は足 i までで決まる。"""
-    h, l, c = d.h.values, d.l.values, d.c.values
-    snaps = dow_states(d, k)[1]
-    st, ext = "unknown", -1
-    out, exts, subs = [], np.full(len(d), -1), np.full(len(d), -1)
-    for i in range(len(d)):
-        highs = [p[1] for p in snaps[i] if p[0] == "H"]
-        lows = [p[1] for p in snaps[i] if p[0] == "L"]
-        if st == "unknown":
-            up = highs and c[i] > h[highs[-1]]
-            dn = lows and c[i] < l[lows[-1]]
-            if up or dn:
-                st, ext = ("up" if up else "down"), i
-        elif st == "up":
-            if h[i] > h[ext]:
-                ext = i
-            p = next((x for x in reversed(lows) if x < ext), None)
-            if p is not None and c[i] < l[p]:
-                st, ext = "down", ext + int(np.argmin(l[ext:i + 1]))
-        else:
-            if l[i] < l[ext]:
-                ext = i
-            p = next((x for x in reversed(highs) if x < ext), None)
-            if p is not None and c[i] > h[p]:
-                st, ext = "up", ext + int(np.argmax(h[ext:i + 1]))
-        out.append(st)
-        if st != "unknown":
-            exts[i] = ext
-            p = next((x for x in reversed(lows if st == "up" else highs) if x < ext), None)
-            subs[i] = -1 if p is None else p
-    return np.array(out), snaps, exts, subs
-
-
-def _last_stepped(seq, kind, sign):
-    prices = [p[2] for p in seq[-24:] if p[0] == kind]
-    for n in range(len(prices) - 1, 0, -1):
-        if sign * (prices[n] - prices[n - 1]) > 0:
-            return prices[n]
-    return None
 
 
 def mirror(d):
