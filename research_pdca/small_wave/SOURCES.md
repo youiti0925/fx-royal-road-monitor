@@ -1,0 +1,22 @@
+# 読んだ物・読んでいない物(small_wave を作った回)
+
+## 読んだ(材料のファイル)
+- research_pdca/materials/CORE.csv (全部の行)
+- research_pdca/materials/owner_messages.txt (一部: M150〜M202 と、引いた言葉の行。全部は読んでいない)
+- research_pdca/materials/drive/owner_10steps_テキスト.txt (全部)
+- research_pdca/materials/owner_decisions.md (全部)
+- docs/doctrine_v7.md (一部: フィボ・確認の質問の行と、引いた言葉の行)
+
+## 読んだ(コードと書類。材料ではない)
+- scripts/study_gate.py(全部)、CLAUDE.md、docs/LESSONS.md
+- research_pdca/big_wave の FIDELITY・ASSUMPTIONS(一部)・README・code/report.py・common.py(一部)
+- research_pdca/triple2_draft: code_round44(lib44・gen44・cond44・sel44)、code_round46 の全部、code_round41(lib41・tab41 の前半)、code_round36/lib36、
+  code_round32(s32・rules32)、code_round34/s34(一部)、code_round28/shapes28、使われた古い部品の必要な関数、round37/decisions.md
+- docs/research/round45 のページの文字(前の方)と round45/picks.csv(先頭の行)
+
+## 読んでいない
+- LEDGER.md (research_pdca/materials の中。開いていない。門はこの名前が無いと通らないが、読んでいないので書かない)
+- 元のスライド2つ(drive の Masterclass 2本の文字ファイルは中身が無い)
+- 設計報告の PDF と その文字ファイル、所有者の参考画像
+- 見本の絵そのもの(round45 の絵は開いて見ていない)、round46 の絵
+- 2025-07-01 より後の値段(fxcm_m1_holdout・fxcm_m1_old は開いていない)

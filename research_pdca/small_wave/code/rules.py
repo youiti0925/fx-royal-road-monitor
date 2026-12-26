@@ -1,0 +1,362 @@
+"""候補の行に決まりを掛ける。どの値も判断の足まで。勝ち負けや、利確・損切りに届いたかは計算しない。
+行は「買いの向き」の値(s 倍)で見る。決まりは軽い物から順に見て、落ちた所で止める(順番は結果を変えない)。"""
+import numpy as np
+import pandas as pd
+
+import candidates as C
+import data
+import structure as S
+import values as V
+
+EPS = 1e-9
+
+
+def direction_table(bars, tf):
+    """(足が確定する時刻, 向き +1/-1/0)。向きは押し安値・戻り高値を終値で割るまで同じ。"""
+    d = bars[tf].reset_index(drop=True)
+    lf = S.low_first(d, bars["M1"], V.whole("A12"))
+    v = S.push_states(d, V.whole("A12"), lf)[0]
+    return d.end.values, np.array([{"up": 1, "down": -1}.get(x, 0) for x in v])
+
+
+class Ctx:
+    def __init__(self, bars):
+        self.bars = bars
+        self.ev = data.calendar()
+        k = V.whole("A48")
+        self.dow = {tf: S.dow_states(bars[tf], k) for tf in ("D", "W")}
+        self.h4_end, self.h4_dir = direction_table(bars, V.text("A96"))          # 向きを見る上の足
+        self.ind, self.line_cache = {}, {}
+
+    def closed(self, tf, T):
+        return int(np.searchsorted(self.bars[tf].end.values, T, side="right"))
+
+    # ---- 向き
+    def h4_direction(self, s, T):
+        """上の足(A96 = 4時間足)の向き(押し安値を終値で割るまで同じ。M166)。+1 = 入る向きと同じ。"""  # K15
+        n = self.closed(V.text("A96"), T)
+        return int(self.h4_dir[n - 1]) * s if n else 0
+
+    def higher(self, s, tf, T):
+        """週足・日足のダウの向き。"""  # K07
+        n = self.closed(tf, T)
+        st = self.dow[tf][0][n - 1] if n else "unknown"
+        return s * {"up": 1, "down": -1}.get(st, 0)
+
+    # ---- 指標・介入・急変
+    def near_release(self, T):
+        """指標の発表の前後 A41 分。"""  # K02 K03
+        return bool((np.abs((self.ev - T) / np.timedelta64(1, "m")) <= V.num("A41")).any())
+
+    def intervention(self, s, entry_real):
+        """円を売る側(買い)は A42 円の帯で入らない。"""  # K05
+        lo, hi = V.nums("A42")
+        return bool(s > 0 and lo <= entry_real <= hi)
+
+    def crisis(self, entry_tf, T):
+        """直近の足の値幅が ATR×A43 以上。"""  # K06
+        mult = V.num("A43")
+
+        def sharp(tf, k):
+            n = self.closed(tf, T)
+            d = self.bars[tf]
+            rng = d.h.values[n - k:n] - d.l.values[n - k:n]
+            return bool((rng >= mult * d.atr.values[n - k - 1:n - 1]).any())
+
+        counts = [int(x) for x in V.nums("A52")]
+        return any(sharp(tf, k) for tf, k in zip((entry_tf, "H1", "H4"), counts))
+
+    # ---- すぐ先の大きな線
+    def wall_price(self, s, T, entry):
+        """日足・週足のまだ越えていない山谷と、キリ番(A50 円ごと)のうち一番近い物(買いの向きの値段)。"""  # K10
+        step = V.num("A50")
+        found = [(np.floor(entry / step) + 1) * step]
+        for tf in ("D", "W"):
+            n = self.closed(tf, T)
+            if not n:
+                continue
+            close = s * self.bars[tf].c.values[:n]
+            for kind, i, price in self.dow[tf][1][n - 1]:
+                p = s * price
+                later = close[i + 1:]
+                if p > entry and not ((later > p).any() if (kind == "H") == (s > 0) else (later < p).any()):
+                    found.append(p)
+        return min(found)
+
+    # ---- 線(斜め線・水平線・レジサポ転換)
+    def lines(self, s, tf, T):
+        n = self.closed(tf, T)
+        key = (s, tf, n)
+        x = self.line_cache.get(key)
+        if x is None:
+            d = self.bars[tf].iloc[max(0, n - V.whole("A54")):n]
+            d = d if s > 0 else S.mirror(d)
+            h, l, c, a = (d[k].values for k in ("h", "l", "c", "atr"))
+            hs, ls = S.pivots(h, l, V.whole("A55"))
+            sup = slanted(h, l, a, hs, ls, "support")
+            x = self.line_cache[key] = dict(h=h, l=l, c=c, a=a, hs=hs, ls=ls, sup=sup,
+                                            prices=np.r_[h[hs], l[ls]], atr=a[-1])
+        return x
+
+    def converging(self, s, T):
+        """支えと抑えの線が狭まって、値段がその間。"""  # K25
+        for tf in V.words("A53"):
+            x = self.lines(s, tf, T)
+            if "conv" not in x:
+                res = slanted(x["h"], x["l"], x["a"], x["hs"], x["ls"], "resistance")
+                sup = x["sup"]
+                x["conv"] = bool(sup and res and sup[0] > res[0] and sup[1] < x["c"][-1] < res[1])
+            if x["conv"]:
+                return True
+        return False
+
+    def flips(self, s, tf, T):  # K36
+        x = self.lines(s, tf, T)
+        if "flip" not in x:
+            x["flip"] = flips(x["h"], x["l"], x["c"], x["a"], x["hs"])
+        return x["flip"]
+
+    def indicators(self, tf):
+        if tf not in self.ind:
+            c = self.bars[tf].c
+            fast, slow, sig = (int(v) for v in V.nums("A72"))
+            ma = c.rolling(V.whole("A71")).mean()
+            macd = c.ewm(span=fast, adjust=False).mean() - c.ewm(span=slow, adjust=False).mean()
+            hist = macd - macd.ewm(span=sig, adjust=False).mean()
+            self.ind[tf] = (np.sign(ma.diff().values), np.sign(macd.values), np.sign(hist.diff().values))
+        return self.ind[tf]
+
+
+def slanted(h, l, a, hs, ls, role):
+    """所有者の斜め線: 期間の一番端から、A56 本以上離れた山谷へ引き、間のタッチが A57 回以上。一番急な1本。"""  # K17 K18 K22
+    n = len(h)
+    price = l if role == "support" else h
+    piv = ls if role == "support" else hs
+    anchor = int(np.argmin(price) if role == "support" else np.argmax(price))
+    tol, out = V.num("A58") * a[n - 1], []
+    for b in piv[piv >= anchor + V.whole("A56")]:
+        slope = (price[b] - price[anchor]) / (b - anchor)
+        tj = piv[(piv > anchor) & (piv != b)]
+        if (np.abs(price[tj] - (price[anchor] + slope * (tj - anchor))) <= tol).sum() >= V.whole("A57"):
+            out.append((slope, -int(b), anchor, price[anchor]))
+    if not out:
+        return None
+    slope, _, at, y = max(out, key=lambda x: (abs(x[0]), x[1]))
+    return slope, y + slope * (n - 1 - at)          # 傾き、今の足での値
+
+
+# K36
+def flips(h, l, c, atr, hs):
+    """天井が床に変わった線: 2回抑え → ATR×A60 抜け → 戻って触れて上で閉じる。帯の一覧。"""  # K36
+    n = len(h)
+    same, brk, band = V.num("A59"), V.num("A60"), V.num("A61")
+    out = []
+    for x, a in enumerate(hs):
+        for b in hs[x + 1:]:
+            if not abs(h[a] - h[b]) <= same * atr[min(b + V.whole("A55"), n - 1)]:
+                continue
+            zlo, zhi = min(h[a], h[b]), max(h[a], h[b])
+            if (c[a:b + 1] > zhi).any():
+                continue
+            over = np.nonzero(c[b + 1:n] >= zhi + brk * atr[b + 1:n])[0]
+            if not len(over):
+                continue
+            m = b + 1 + int(over[0])
+            if (c[m + 1:n] < zlo).any():
+                continue
+            tail = slice(m + 1, n)
+            if ((l[tail] <= zhi + band * atr[tail]) & (l[tail] >= zlo - band * atr[tail]) & (c[tail] > zhi)).any():
+                out.append((zlo, zhi))
+    return out
+
+
+def candle_kind(D, i):
+    """反転の足: ピンバー(下ひげが実体の A65 倍以上) / 包み足 / 実体 ATR×A66 以上の大きい足。"""  # K41
+    o, h, l, c, a = D.o, D.h, D.l, D.c, D.a
+    po, pc = o[i - 1], c[i - 1]
+    body, up, down = abs(c[i] - o[i]), h[i] - max(o[i], c[i]), min(o[i], c[i]) - l[i]
+    if down >= V.num("A65") * body and down > up:
+        return "pin"
+    if c[i] > o[i] and pc < po and min(o[i], c[i]) <= min(po, pc) and max(o[i], c[i]) >= max(po, pc) and body > abs(pc - po):
+        return "engulf"
+    if c[i] > o[i] and body >= V.num("A66") * a[i]:
+        return "big"
+    return None
+
+
+def reversal_bar(D, r):
+    """形の端の近くの足のうち、帯の中にある反転の足(帯に着くだけでは入らない)。"""  # K24 K40
+    lo, hi = V.num("A33"), V.num("A34")
+    s = r["s"]
+    end, start = s * r["wave_end"], s * r["wave_start"]
+    x, y = end - hi * (end - start), end - lo * (end - start)
+    L = r["low_i"]
+    pts = [r["ref_i"], r["ref_i"] + 1, L, L + 1] + ([r["low3_i"], r["low3_i"] + 1] if r["low3_i"] >= 0 else [])
+    for i in pts:
+        if i <= r["i"] and x <= D.l[i] <= y:
+            kind = candle_kind(D, i)
+            if kind:
+                return i, kind
+    return None
+
+
+def confirm_bar(D, t):
+    """判断の足が、実体 ATR×A67 以上で、反対向きのひげが実体より長くない。"""  # K42
+    body = D.c[t] - D.o[t]
+    long_wick = V.on("A68") and (D.h[t] - max(D.o[t], D.c[t])) > abs(body)
+    return bool(body >= V.num("A67") * D.a[t] and not long_wick)
+
+
+def buildup(D, t):
+    """抜けの前に、小さい谷2つが切り上がっている。"""  # K27
+    w = V.whole("A69")
+    lo = S.pivot_flags(D.h[max(0, t - w):t], D.l[max(0, t - w):t], V.whole("A70"))[1]
+    q = np.nonzero(lo)[0][-2:] + max(0, t - w)
+    return bool(len(q) == 2 and D.l[q[1]] > D.l[q[0]])
+
+
+def second_bottom(D, r):
+    """C2 の手前の底(頭と同じ高さ ATR×A22 以内)。無ければ None。"""  # K34
+    L = r["low_i"]
+    x = [int(i) for i in D.sl if r["end_i"] < i < r["a1"] and abs(D.l[i] - D.l[L]) <= V.num("A22") * D.a[r["i"]]]
+    return x[-1] if x else None
+
+
+def axis_b(D, r):
+    """根拠B(反転の形)。旗・三角・くさび(所有者 M162)と三尊はあり。二番底・三回の底は底の高さがそろう時だけ。"""  # K33 K38
+    if r["form"] in ("SH", "HS"):
+        return True
+    if r["form"] == "C3":
+        return bool(abs(D.l[r["low3_i"]] - D.l[r["low_i"]]) <= V.num("A22") * D.a[r["i"]])
+    return second_bottom(D, r) is not None
+
+
+def neck_broken_before(D, r):
+    """46回目の Bc: 2つの底の間で、終値が首を一度 ATR×A17 抜けていた形は使わない。"""  # K33
+    if r["form"] == "C3":
+        first, last = r["low_i"], r["low3_i"]
+    else:
+        first, last = second_bottom(D, r), r["low_i"]
+        if first is None:
+            return False
+    neck = r["a1"]
+    if not D.h[first:last + 1].max() > D.h[neck] + EPS:
+        return False
+    x = np.arange(first, last + 1)
+    x = x[x != neck]
+    return bool((D.c[x] > D.h[neck] + V.num("A17") * D.a[x]).any())
+
+
+def hs_shaped(P, r):
+    """三尊の形ができている時は、1点の首の線(C2・C3)の抜けでは入らない(44回目の直し)。"""  # K33
+    s, t = r["s"], r["i"] - 1 if r["etype"] == "抜け" else r["break_i"]
+    w = P.recs[s].get(t)
+    return bool(w and w.low == r["low_i"] and C.hs_points(P.D[s], w, t) is not None)
+
+
+def line_support(ctx, D, r, T):
+    """時間足ごとに(レジサポ転換がこの形の所にあるか、根拠の線があるか)。"""  # K23 K29 K36
+    s, t = r["s"], r["i"]
+    a, entry = D.a[t], D.c[t]
+    lev = s * r["level"]
+    ref = min(D.l[r["low_i"]], D.l[r["ref_i"]])
+    band = V.num("A61")
+    flip = line = False
+    for tf in V.words("A64"):
+        hit = any(lo <= lev + band * a and hi >= ref - band * a for lo, hi in ctx.flips(s, tf, T))
+        flip = flip or hit
+        x = ctx.lines(s, tf, T)
+        strong = (np.abs(x["prices"] - s * r["stop"]) <= V.num("A63") * x["atr"]).sum() >= V.whole("A62")
+        line = line or hit or bool(x["sup"] and x["sup"][1] <= entry) or bool(strong)
+    return flip, line
+
+
+def five_axes(ctx, P, r, T, line_ok, price_action):
+    """5軸: 波の向き(ダウ)・線・移動平均・MACD・値動き。割り当ては AI の仮定。"""  # K49
+    s, t = r["s"], r["i"]
+    ms, zero, chg = ctx.indicators(P.entry)
+    ma = int(s * ms[t])
+    osc = int(s * zero[t]) if zero[t] == chg[t] else 0
+    dow = int(P.wave_dir(s, T) == 1)
+    use_ind = V.on("A73")
+    five = dow + int(line_ok) + int(use_ind and ma == 1) + int(use_ind and osc == 1) + int(price_action)
+    return five, dow, ma, osc
+
+
+def judge(ctx, P, r, explain=False):
+    """決まりを順に見る。落ちた決まりの名前(全部通れば None)。explain=True なら、通った行の記録も返す。"""  # K08 K30 K56
+    s, t = r["s"], r["i"]
+    D = P.D[s]
+    entry, stop = s * r["entry"], s * r["stop"]
+    end, start = s * r["wave_end"], s * r["wave_start"]
+    lo, hi = V.num("A33"), V.num("A34")
+    info = {}
+
+    def out(name):
+        return (name, None) if explain else name
+
+    if V.on("A86") and r["dead0"]:
+        return out("dead")
+    if not (entry - stop > 0 and (end - entry) / (entry - stop) >= V.num("A87") - EPS):
+        return out("rr")
+    brk_ret = r.get("brk_retrace", r["retrace"])
+    if not (lo <= r["retrace"] <= hi and lo <= brk_ret <= hi):
+        return out("depth")
+    if V.text("A35") != "off":
+        frac = float((end - D.l[r["low_i"] if r["form"] == "HS" else r["ref_i"]]) / (end - start))
+        if not (lo - EPS <= frac <= float(V.text("A35")) + EPS):
+            return out("pattern_band")
+    T = np.datetime64(pd.Timestamp(r["time"]))
+    h4 = ctx.h4_direction(s, T)
+    mode = V.text("A47")
+    dirok = h4 == 1 if mode == "same" else (h4 != -1 if mode == "not_opposite" else True)
+    if not dirok:
+        return out("h4")
+    if V.text("A84") != "off" and r["etype"] == "戻り":
+        no, d_lo, d_hi = V.nums("A84")
+        if not (r["ret_no"] <= no and d_lo <= r["depth_atr"] <= d_hi):
+            return out("retest_limits")
+    if ctx.near_release(T):
+        return out("k03")
+    if ctx.intervention(s, s * entry):
+        return out("k05")
+    if ctx.crisis(P.entry, T):
+        return out("k06")
+    dw = {tf: ctx.higher(s, tf, T) for tf in ("W", "D")}
+    if V.on("A88") and (dw["W"] == -1 or dw["D"] == -1):
+        return out("k08")
+    if ctx.wall_price(s, T, D.c[t]) - D.c[t] <= V.num("A49") * D.a[t]:
+        return out("k10")
+    if V.on("A89") and ctx.converging(s, T):
+        return out("k25")
+    if V.on("A90") and r["form"] in ("C2", "C3") and hs_shaped(P, r):
+        return out("hs_shaped")
+    if V.on("A91") and r["form"] in ("C2", "C3") and neck_broken_before(D, r):
+        return out("neck_broken")
+    rev = reversal_bar(D, r)
+    confirm = confirm_bar(D, t)
+    if V.on("A85") and rev is None:
+        return out("k40")
+    if r["etype"] == "抜け" and V.on("A92") and not (r["form"] in ("SH", "C3", "HS") or buildup(D, t)):
+        return out("k27")
+    flip, line = line_support(ctx, D, r, T)
+    line = line or (V.on("A100") and r["form"] == "SH")                                       # 旗・三角はその線を根拠の線と数える
+    a_ax = bool(r["retrace"] >= V.num("A76"))
+    b_ax = axis_b(D, r)
+    axes = int(a_ax) + int(b_ax) + int(flip)
+    if axes < V.whole("A75"):
+        return out("k30")
+    wall_free = not (ctx.wall_price(s, T, D.c[t]) - D.c[t] <= V.num("A49") * D.a[t])
+    five, dow, ma, osc = five_axes(ctx, P, r, T, line and wall_free, rev is not None or confirm)
+    if five < V.whole("A74"):
+        return out("k49")
+    if V.on("A93") and not line:
+        return out("no_line")
+    if not (rev is not None or confirm or flip):
+        return out("no_price_action")
+    if not explain:
+        return None
+    info.update(axes=axes, axis_a=a_ax, axis_b=b_ax, axis_c=bool(flip), five=five, line=line, dow_wave=dow, ma=ma, osc=osc,
+                confirm=confirm, rev_i=None if rev is None else int(rev[0]), rev_kind="" if rev is None else rev[1],
+                dir_h4=h4, dir_w=dw["W"], dir_d=dw["D"])
+    return None, info
