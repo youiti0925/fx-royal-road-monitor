@@ -74,7 +74,7 @@ if __name__ == "__main__":
     import tab39 as T
     import draw39 as D
     assert all(d.t.max() < until for d in T.BARS.values()) and T.BARS["M1"].t.max() == kept
-    d = T.scenes("noext", (name,), "z38", "swing")
+    d = T.scenes("noext", (name,), "z38", "wave")
     d.to_csv(tmp / "new.csv", index=False, encoding="utf-8-sig")
     got = pd.read_csv(tmp / "new.csv", encoding="utf-8-sig")
     old = full[pd.to_datetime(full.time) <= until].reset_index(drop=True)
