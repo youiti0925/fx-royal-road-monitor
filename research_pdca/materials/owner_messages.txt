@@ -876,3 +876,6 @@ Pdca諦めるなよ
 
 ===== M206 | file attached, no words | 2026-12-26T15:43:45.856Z | kind=upload | images: 20 slides =====
 (FX_Technical_Analysis_Masterclass.pptx を貼った。本文の言葉なし)
+
+===== M207 | file attached, no words | 2026-12-26T15:45:17.003Z | kind=upload | images: 16 slides =====
+(FX_Trading_Masterclass_Roadmap.pptx を貼った。本文の言葉なし)
