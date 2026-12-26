@@ -36,7 +36,7 @@ class Bars:
     """判断の時までの足だけを渡す。右端は、できかけの足(1分足から作った入る足で作る)。"""
 
     def __init__(self, book):
-        self.bars = book.bars
+        self.book, self.bars = book, book.bars
 
     def upto(self, i, tf):
         base = self.bars["E"]
@@ -370,11 +370,11 @@ def direction_picture(view, r, x, name):  # CORE K13
 
 
 def line_picture(view, r, x, name):  # CORE K22
-    """4時間足の線: 所有者の決まりの斜めの線(点=端の2点とタッチ)、落とした線(うすく)、転換の線の3つの時点、3回以上止まった損切りの線。"""
+    """4時間足の線。根拠に数えた物だけを描く(record.good_lines が残した物): 斜めの支え(点=端の2点とタッチ)、
+    役目が逆の線(数えた物ぜんぶと3つの時点)、何回も止まった水平の線(ネック・損切りの所)。数えていない線・利確の所の線は描かない。"""
+    assert Rc.SIFT, "数えた線の一覧は N51 on の時だけ"
     s = 1 if r.side == "long" else -1
     full = view.upto(int(r.i), "H4")
-    flips = x["flips"]
-    use = max(flips, key=lambda z: z["r"]) if flips else None
     first = max(0, len(full) - L.PERIOD - 1)
     d = full.iloc[first:].reset_index(drop=True)
     last = len(d) - 1
@@ -383,35 +383,34 @@ def line_picture(view, r, x, name):  # CORE K22
     ax.set_ylim(lo - (hi - lo) * 0.18, hi + (hi - lo) * 0.18)
     ax.set_xlim(-len(d) * 0.05, last + len(d) * 0.20)
     keep_xy, marks = [], []
-    for role, col, word in (("support", BLUE, "下の線" if s > 0 else "上の線"), ("resistance", PURPLE, "上の線" if s > 0 else "下の線")):
-        side = x["lines"][role]
-        for ln in side["all"]:
-            best = ln is side["final"]
-            xa, xe = ln["a"] - first, last if best else ln["b"] - first
-            ya, ye = s * ln["ya"], s * L.at(ln, xe + first)
-            ax.plot([xa, xe], [ya, ye], color=col, lw=3.5 if best else 1.2, alpha=1 if best else 0.35, zorder=5 if best else 3)
-            if best:
-                ids = [ln["a"], ln["b"], *ln["touches"]]
-                hl = "l" if (role == "support") == (s > 0) else "h"
-                ax.plot([i - first for i in ids], [full[hl].iat[i] for i in ids], "o", color=col, ms=9, mec="white", mew=1.5, zorder=6)
-                keep_xy.append(([xa, xe], [ya, ye]))
-                marks.append((word, ((xa + xe) / 2, (ya + ye) / 2), col))
-    if use:
-        band = sorted((s * use["lo"], s * use["hi"]))
+    if x["slant_ok"]:
+        ln = x["lines"]["support"]["final"]
+        col, word = BLUE, "下の線" if s > 0 else "上の線"
+        xa, xe = ln["a"] - first, last
+        ya, ye = s * ln["ya"], s * L.at(ln, xe + first)
+        ax.plot([xa, xe], [ya, ye], color=col, lw=3.5, zorder=5)
+        ids = [ln["a"], ln["b"], *ln["touches"]]
+        hl = "l" if s > 0 else "h"
+        ax.plot([i - first for i in ids], [full[hl].iat[i] for i in ids], "o", color=col, ms=9, mec="white", mew=1.5, zorder=6)
+        keep_xy.append(([xa, xe], [ya, ye]))
+        marks.append((word, ((xa + xe) / 2, (ya + ye) / 2), col))
+    for n, z in enumerate(sorted(x["flips"], key=lambda z: -z["r"])):
+        band = sorted((s * z["lo"], s * z["hi"]))
         mid = sum(band) / 2
-        x0 = max(0, use["a"] - first)
+        x0 = max(0, z["a"] - first)
         ax.fill_between([x0, last], *band, color=ORANGE, alpha=0.45, lw=0, zorder=4)
         ax.plot([x0, last], [mid, mid], color=ORANGE, lw=3, zorder=4)
         keep_xy.append(([x0, last], [mid, mid]))
-        for i in (use["a"], use["b"], use["m"], use["r"]):            # 2回抑え・突破・役目が逆の4つの足
+        for i in (z["a"], z["b"], z["m"], z["r"]):            # 2回抑え・突破・役目が逆の4つの足
             ax.plot([i - first], [mid], "s", color=ORANGE, ms=9, mec="white", mew=1.2, zorder=7)
-        marks.append(("C 役目が逆の線", (use["r"] - first, mid), ORANGE))     # CORE K29
-    if not use and any(h["strong"] for h in x["horizontal"].values()):        # 転換の線が無い時は、3回以上止まった値段の線を使っている
-        key = next(k for k in ("損切り", "ネック", "利確") if x["horizontal"][k]["strong"])
-        v = {"損切り": r.stop, "ネック": r.neck, "利確": r.g1}[key]
+        if not n:                                             # 字は一番新しい1本にだけ付ける
+            marks.append(("C 役目が逆の線", (z["r"] - first, mid), ORANGE))     # CORE K29
+    h4 = view.book.view(s, "H4", np.datetime64(pd.Timestamp(r.time)))
+    for key in x["level_ok"]:
+        v = s * Rc.level_price(h4, s * {"損切り": r.stop, "ネック": r.neck}[key])
         ax.plot([0, last], [v, v], color=BLACK, lw=3, zorder=5)
         keep_xy.append(([0, last], [v, v]))
-        marks.append((f"{x['horizontal'][key]['touches']}回止まった", (last * 0.5, v), BLACK))
+        marks.append((f"{x['horizontal'][key]['touches']}回止まった", (last * (0.35 if key == "ネック" else 0.6), v), BLACK))
     assert keep_xy, "使った線が無い"
     ax.plot([last], [r.entry], "o", color=BLACK, ms=13, mec="white", mew=2, zorder=8)
     fig.canvas.draw()

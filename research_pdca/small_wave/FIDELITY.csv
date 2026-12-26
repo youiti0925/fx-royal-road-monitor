@@ -20,13 +20,13 @@ K18,implemented,research_pdca/small_wave/code/rules.py:steepest,一番急な1本
 K19,missing,,所有者未決: 線に触れた幅(今はATR×0.3、AI)
 K20,implemented,research_pdca/small_wave/code/rules.py:line_counts;research_pdca/small_wave/code/report.py:record_lists,所有者の決まりだけの本数と残した本数を入りごとに記録。落ちるのは K18 で選ばれなかった線だけ
 K21,missing,,所有者未決: 実体を横切る線を捨てるか(今は捨てていない)
-K22,missing,research_pdca/small_wave/code/charts.py:lines_panel,52回目: 理由に数えた水平線を絵に描いていなかった。charts.py:lines_row は rules.counted_lines が数えた物だけを描くように直した(53回目に直した。別の点検役が確かめるまで missing)
+K22,missing,research_pdca/small_wave/code/charts.py:lines_row,52回目: 理由に数えた水平線を絵に描いていなかった。charts.py:lines_row は rules.counted_lines が数えた物だけを描くように直した(53回目に直した。別の点検役が確かめるまで missing) / 57回目: 「どこ」が指していた lines_panel はもう無いので lines_row に直した。状態は変えていない
 K23,missing,,水平線の4つの検査のうち「3回以上」だけ。上の足で引けるか・節目・割れた回数は答えを持たない
 K24,implemented,research_pdca/small_wave/code/rules.py:reversal_bar,"帯に着くだけでは入らず、帯の中の反転の足が要る。帯は幅を持つ値(下,上)で、絵に描く"
 K25,missing,,一部だけ: 1時間足と15分足で線が狭まる間は入らない(rules.py converging)。所有者の絵の場面(line896_2)を試験にしていない。大きい波の同じ見分け方では、その場面を見分けられなかった
 K26,missing,,所有者未決: 抜けの判定と「売り圧力が強くなる」の測り方
 K27,missing,,3サインのうち「ため」と上の足の向きだけ。抜けの先の損切りの溜まりは無い。「ため」は全部の形で安値(売りは高値)の切り上げを見るように直した(前は二番底以外は自動で合格。抜けは一覧で224→149回)。資料の「+エネルギー蓄積」は値幅の縮み(build_squeeze)として列に出すだけ。戻りの入りでは止めずに列に出す
-K28,missing,research_pdca/small_wave/code/candidates.py:continued;research_pdca/small_wave/code/candidates.py:broke;research_pdca/small_wave/code/candidates.py:crossed,52回目: 続かなかった抜けが後の抜けを消していた。candidates.py:valid_breaks で直した(A128・A129・A133)。戻りの入りにも次の足を求めるか(A122)は所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(A134)。別の点検役が確かめるまで missing
+K28,missing,research_pdca/small_wave/code/candidates.py:continued;research_pdca/small_wave/code/candidates.py:broke;research_pdca/small_wave/code/candidates.py:crossed,52回目: 続かなかった抜けが後の抜けを消していた。candidates.py:valid_breaks で直した(A128・A129・A133)。戻りの入りにも次の足を求めるか(A122)は所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(A134)。別の点検役が確かめるまで missing / 57回目: 日足・週足の壁を「抜けた」と数えるのも終値で ATR×0.3 以上+次の足(rules.py:wall_broken)に直した。別の点検役が確かめるまで missing
 K29,implemented,research_pdca/small_wave/code/run.py:record,資料どおりの3つ(50〜61.8%・反転の形(二番底・三回・三尊)・役目が逆の線)がそろうかを triple_as_written 列に出し、表を分ける。旗・三角(M162)はこの名前に数えない。入る条件は2つ以上のまま(K30)
 K30,implemented,research_pdca/small_wave/code/rules.py:judge,3つの根拠が2つ未満は入らない。数ごとに報告で分ける
 K31,missing,,一部だけ: 戻しの割合は始まり→端の向きで計算し、帯に無ければ入らない。根拠Aは50%以上(structure.py walk)。波と帯を描いた絵が無い
@@ -45,7 +45,7 @@ K43,implemented,research_pdca/small_wave/code/candidates.py:retests;research_pdc
 K44,missing,,移動平均とMACDが5軸の数に入り、3に届くかの決め手になる時がある。指標を切っても残るかを列 no_ind_ok に出す(波の端の版 153/334、近い線の版 111/225)
 K45,missing,,MACDを正負と勢いの向きだけで読む。相場の状態で分けていない
 K46,missing,,所有者未決: 指標の設定(MA20、MACD 12・26・9、AI)
-K47,missing,research_pdca/small_wave/code/rules.py:eight_items,52回目: チャートの形が根拠Bが無くても賛成だった。A131 で直した。損切りの置き方は通った入りでは必ず賛成(損切りの項目は利確÷損切りを見ているだけ)(53回目に直した。別の点検役が確かめるまで missing)
+K47,missing,research_pdca/small_wave/code/rules.py:eight_items,52回目: チャートの形が根拠Bが無くても賛成だった。A131 で直した。損切りの置き方は通った入りでは必ず賛成(損切りの項目は利確÷損切りを見ているだけ)(53回目に直した。別の点検役が確かめるまで missing) / 57回目: 壁の距離を丸める前の値で判定するように直した(run.py:record)。別の点検役が確かめるまで missing
 K48,missing,,「反対があれば入らない」は作っていない
 K49,implemented,research_pdca/small_wave/code/rules.py:five_axes,5軸の数が3未満は入らない。列 five。3つの根拠とは別に出す。5つへの割り当てはAI
 K50,missing,,6つの質問を入りごとの列にしていない。上位足と下位足の「完全一致」は4時間足だけ

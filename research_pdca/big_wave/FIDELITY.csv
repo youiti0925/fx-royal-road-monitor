@@ -20,13 +20,13 @@ K18,implemented,research_pdca/big_wave/code/lines.py:select,傾きが一番急�
 K19,missing,,タッチの近さと線の優先は所有者が未決
 K20,implemented,research_pdca/big_wave/code/lines.py:slanted,所有者の決まりだけの本数と残した本数を記録
 K21,missing,,実体を横切る線の扱いは所有者が未決
-K22,missing,research_pdca/big_wave/code/charts.py:line_picture,52回目: 利確の所の線・逆側の線を支えに使っていた。record.py:good_lines で直した(N51)。絵(charts.py:line_picture)は数えた線だけを描く形にまだ直していない
+K22,missing,research_pdca/big_wave/code/charts.py:line_picture,52回目: 利確の所の線・逆側の線を支えに使っていた。record.py:good_lines で直した(N51)。絵(charts.py:line_picture)は数えた線だけを描く形にまだ直していない / 57回目: 絵は数えた斜めの支え・転換の線ぜんぶ・止まった水平の線だけを描くように直した。別の点検役が確かめるまで missing
 K23,missing,,4つの答えは入りごとに書くが、線を採るかは「3回以上止まった」だけ。切り替え K23(4つ全部を必須。切)を入れると版1は17→13回、版2は13→8回。強弱か必須かは所有者が未決
 K24,implemented,research_pdca/big_wave/code/rules.py:higher_zone,帯に来た後、反転の足(k40)と形の抜けで入る。帯は絵に描いた。線にぴったりでは入らない
 K25,missing,,せばまる形の中では入らない決まり(rules.py k25)はあるが、所有者の絵 line896_2.jpeg の場面(上へ向かってせばまる形)を読み取って試すと、見分けられない(code/check_rules.py owner_scene)。抑えの線を一番高い足から20本以上先に引く決まりのため。絵に日付が無いので本物の足では試せない
 K26,missing,,チャネル線の抜けの決め方は所有者が未決
 K27,missing,,3つのしるしのうち「ため」だけ(rules.py k27_buildup、戻りの入りには当てない)。上の足と同じ向きは M176 とぶつかる。損切りのたまりは測れない
-K28,missing,research_pdca/big_wave/code/rules.py:continues;research_pdca/big_wave/code/finder.py:pattern_rows,52回目: 続かなかった抜けが後の抜けを消していた。finder.py・shapes.py で直した(N50・N53)。戻りにも次の足を求めるかは所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(N60)。別の点検役が確かめるまで missing
+K28,missing,research_pdca/big_wave/code/rules.py:continues;research_pdca/big_wave/code/finder.py:pattern_rows,52回目: 続かなかった抜けが後の抜けを消していた。finder.py・shapes.py で直した(N50・N53)。戻りにも次の足を求めるかは所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(N60)。別の点検役が確かめるまで missing / 57回目: 日足・週足の壁(record.py:wall_broken)も首の抜けと同じ数え方に直した。別の点検役が確かめるまで missing
 K29,implemented,research_pdca/big_wave/code/record.py:one;research_pdca/big_wave/code/charts.py:wave_picture,資料どおりの3つ(50〜61.8%・反転の形(二番底・三尊)・役目が逆の線)がそろうかを列に出し、絵に A・B・C の印。旗・三角はこの名前に数えない。今の入りでは 0 回。入る条件は2つ以上のまま(K30)
 K30,missing,,根拠2つ以上で残す(rules.py k30)が、50〜61.8% より深い戻りも根拠Aに数える(N47、AI)。資料の帯だけで数えると版1の13回中4回は根拠1つ。どこまで外でよいかは所有者が未決(M162)
 K31,missing,,50〜61.8% は入りごとに記録(点)。資料の帯だけで数える切り替え K31(切)を入れると版1は17→14回、版2は13→11回

@@ -122,7 +122,7 @@ def record(bars, ctx, name, rows, pairs, spread):
         n = int(h1[0].searchsorted(T, side="right"))
         x["dir_h1"] = int(h1[1][n - 1]) * s if n else 0                                           # K07
         D, wall = P.D[s], ctx.wall_price(s, T, P.D[s].c[t])
-        x["wall_atr"] = round(float((wall - D.c[t]) / D.a[t]), 2)
+        x["wall_atr"] = float((wall - D.c[t]) / D.a[t])                 # 丸めるのは8項目の判定の後(K47)
         x["h1_against"] = x["dir_h1"] == -1                                                       # 列だけ。止めない
         for col, tf in (("week_name", "W"), ("day_name", "D")):                                    # 「レンジ」と「不明」を分ける
             k = ctx.closed(tf, T)
@@ -170,6 +170,7 @@ def record(bars, ctx, name, rows, pairs, spread):
         x["rev_candle"] = rules.candle_names(D, x["rev_i"], s) if x["rev_i"] is not None else ""  # K41
         x["lines_count"], x["lines_lost"] = rules.line_counts(ctx, s, T)                          # K20
         x.update(rules.eight_items(x, D, t))                                                      # K47
+        x["wall_atr"] = round(x["wall_atr"], 2)
         out.append(x)
     return pd.DataFrame(out).reindex(columns=list(COLS))
 

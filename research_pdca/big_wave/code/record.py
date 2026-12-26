@@ -93,6 +93,16 @@ def crisis(m15, i):
     return bool(rng.any()), bool(down.any())
 
 
+def wall_broken(o, c, atr, i, level, up):  # CORE K28
+    """日足・週足の壁(足 i の山谷)を、その後もう抜けたか。首の抜けと同じ: 終値で ATR×E01 以上先へ、次の足も同じ向き。
+    N50 off は前の作り(終値が少しでも越えたら抜けた)。足は判断の時までに閉じた物だけ(買いの向き)。"""
+    k = 1 if up else -1
+    j = np.arange(i + 1, len(c))
+    if not F.K28_ALL:
+        return bool((k * (c[j] - level) > 0).any())
+    return bool(len(L.valid_breaks(o, c, j[k * (c[j] - level) > F.BRK * atr[j]], down=not up)))
+
+
 def wall_ahead(book, T, sign, entry, atr):
     """すぐ先の日足・週足の線(確定した山谷で、終値でまだ越えていない物)とキリ番までの距離(入る足の ATR の倍数)。"""
     found = [((np.floor(entry / ROUND_STEP) + 1) * ROUND_STEP, "キリ番")] if ROUND_STEP > 0 else [(np.inf, "無し")]
@@ -100,12 +110,11 @@ def wall_ahead(book, T, sign, entry, atr):
         n = book.closed(tf, T)
         if not n:
             continue
-        close = book.side[sign][tf].c.values[:n]
+        d = book.side[sign][tf]
+        o, close, a = d.o.values[:n], d.c.values[:n], d.atr.values[:n]
         for kind, i, price in book.states[tf][1][n - 1]:
             p = sign * price
-            high_role = (kind == "H") == (sign > 0)
-            later = close[i + 1:]
-            if p > entry and not ((later > p).any() if high_role else (later < p).any()):
+            if p > entry and not wall_broken(o, close, a, i, p, (kind == "H") == (sign > 0)):
                 found.append((p, name))
     price, name = min(found)
     return float((price - entry) / atr), float(price), name
@@ -195,6 +204,15 @@ def strict_filters(book, sign, T, h4, x):  # CORE K23
     return dict(flips_ok=int(flips), levels_ok=[n for n, f in x["horizontal"].items() if ok(f)])
 
 
+def level_price(h4, p):  # CORE K22
+    """値段 p の所で何回も止まった水平の線の値段(近い山と谷の真ん中の値)。"""
+    a, n = float(h4.atr.values[-1]), len(h4)
+    hs, ls = L.swings(h4)
+    first = max(0, n - L.PERIOD)
+    prices = np.r_[h4.h.values[hs[hs >= first]], h4.l.values[ls[ls >= first]]]
+    return float(np.median(prices[np.abs(prices - p) <= L.SAME * a]))
+
+
 def good_lines(h4, entry, target, slant, flips, horizontal, neck, stop):  # CORE K22, K23, K28
     """支えの線として数える物(買いの向き)。入る値段の逆側・割れたまま(終値で ATR×E01 以上)・利確の値段そのものは数えない。
     戻り値: (斜めの支えを数えるか, 数える転換の帯, 数える水平の線の名前)。"""
@@ -209,15 +227,12 @@ def good_lines(h4, entry, target, slant, flips, horizontal, neck, stop):  # CORE
         slant_ok = bool(y[-1] <= entry and not near_goal(y[-1]) and not broken(y, line["b"]))
     flips = [z for z in flips if z["lo"] <= entry and not (z["lo"] - L.SAME * a <= target <= z["hi"] + L.SAME * a)
              and not broken(z["lo"], z["m"] + 1)]
-    hs, ls = L.swings(h4)
     first = max(0, n - L.PERIOD)
-    prices = np.r_[h4.h.values[hs[hs >= first]], h4.l.values[ls[ls >= first]]]
     level = []
     for name, p in (("ネック", neck), ("損切り", stop)):              # 利確の所の線は、支えに数えない
-        near = prices[np.abs(prices - p) <= L.SAME * a]
         if not horizontal[name]["strong"]:
             continue
-        m = float(np.median(near))
+        m = level_price(h4, p)
         if m <= entry and not near_goal(m) and not broken(m, first):
             level.append(name)
     return slant_ok, flips, level

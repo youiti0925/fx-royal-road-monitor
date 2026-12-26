@@ -1,5 +1,7 @@
 """候補の行に決まりを掛ける。どの値も判断の足まで。勝ち負けや、利確・損切りに届いたかは計算しない。
 行は「買いの向き」の値(s 倍)で見る。決まりは軽い物から順に見て、落ちた所で止める(順番は結果を変えない)。"""
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 
@@ -17,6 +19,17 @@ def direction_table(bars, tf):
     lf = S.low_first(d, bars["M1"], V.whole("A12"))
     v = S.push_states(d, V.whole("A12"), lf)[0]
     return d.end.values, np.array([{"up": 1, "down": -1}.get(x, 0) for x in v])
+
+
+def wall_broken(x, atr, i, level, up):
+    """日足・週足の壁(足 i の山谷)を、その後もう抜けたか。首の抜けと同じ K28: 終値で ATR×A17 以上先へ、次の足も同じ向き。
+    A128 off は前の作り(終値が少しでも越えたら抜けた)。x.o・x.c は判断の時までに閉じた足だけ(買いの向き)。"""  # K28
+    k = 1 if up else -1
+    j = np.arange(i + 1, len(x.c))
+    if not V.on("A128"):
+        return bool((k * (x.c[j] - level) > 0).any())
+    past = j[k * (x.c[j] - level) > V.num("A17") * atr[j]]
+    return bool(len(C.valid_breaks(x, past, len(x.c) - 1, down=not up)))
 
 
 class Ctx:
@@ -81,11 +94,12 @@ class Ctx:
             n = self.closed(tf, T)
             if not n:
                 continue
-            close = s * self.bars[tf].c.values[:n]
+            d = self.bars[tf]
+            x = SimpleNamespace(o=s * d.o.values[:n], c=s * d.c.values[:n])
+            a = d.atr.values[:n]
             for kind, i, price in self.dow[tf][1][n - 1]:
                 p = s * price
-                later = close[i + 1:]
-                if p > entry and not ((later > p).any() if (kind == "H") == (s > 0) else (later < p).any()):
+                if p > entry and not wall_broken(x, a, i, p, (kind == "H") == (s > 0)):
                     found.append(p)
         return min(found)
 
