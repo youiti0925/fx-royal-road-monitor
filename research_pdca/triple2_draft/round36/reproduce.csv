@@ -1,0 +1,4 @@
+﻿what,expected,got,same_rows,independent,dup_same_bar
+34回目 5分・15分足(4時間足同じ向き),27,27,True,17.0,3.0
+34回目 1分足(4時間足同じ向き),74,74,True,44.0,3.0
+33回目の大きい版の波の始まりと端が同じ,23,23,True,,
