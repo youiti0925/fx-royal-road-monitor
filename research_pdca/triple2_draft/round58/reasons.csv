@@ -1,0 +1,333 @@
+﻿study,reason,id,kind,category,group,step,action,effect
+small_wave,PREREG.md is missing or empty: rules are not registered,,,d,,6,全部決まった後に PREREG.md を書いて登録(コミット),
+small_wave,OWNER_APPROVAL.md is missing: the owner has not approved sample charts,,,c,approve,7,最終の絵を見せ、調査の名前(small_wave / big_wave)を含む所有者の言葉を記録,
+small_wave,FIDELITY.csv K01: status is missing (not implemented),K01,must,d,,2,公開データで金利などの列を作る(読み方は所有者に確かめる)。作らないなら所有者が K01 を外すと言う必要,
+small_wave,FIDELITY.csv K02: status is missing (not implemented),K02,must,d,,2,要人発言・臨時会合を公式ページから表に足し、足りない期間を旗で示す,
+small_wave,FIDELITY.csv K04: status is missing (not implemented),K04,show_owner,c,Q11,owner,指標の前後は60分か30分か,
+small_wave,FIDELITY.csv K08: status is missing (not implemented),K08,forbid,c,Q5,owner,禁止の項目。上の足を決めて(K12)、逆の入りを0にする,
+small_wave,FIDELITY.csv K11: owner has not decided this point: needs the owner's words inside 「」 in 'note',K11,show_owner,c,Q5,owner,M164 で答え済み。言葉に番号が無いので、番号入りでもう一度,
+small_wave,FIDELITY.csv K12: status is missing (not implemented),K12,show_owner,c,Q5,owner,どれが上の足か、食い違う時どれに従うか,
+small_wave,FIDELITY.csv K16: status is missing (not implemented),K16,show_owner,c,Q3,owner,山谷の大きさ(足ごと)を絵で決める,
+small_wave,FIDELITY.csv K17: status is missing (not implemented),K17,threshold,d,,2,旗の線を根拠に数えるのをやめる(A100)か、所有者の線の決まりを当てる,
+small_wave,FIDELITY.csv K19: status is missing (not implemented),K19,show_owner,c,Q9,owner,線に触れた幅・優先,
+small_wave,FIDELITY.csv K21: status is missing (not implemented),K21,show_owner,c,Q9,owner,実体を横切る線を捨てるか,
+small_wave,FIDELITY.csv K22: status is missing (not implemented),K22,must,d,,2,数えた線だけを描く。別の点検役が確かめる(直し中),
+small_wave,FIDELITY.csv K23: status is missing (not implemented),K23,threshold,d,,2,4つの答えを線ごとに出し、成績付けか足切りかを書く,
+small_wave,FIDELITY.csv K25: status is missing (not implemented),K25,forbid,d,,2,所有者の絵の場面を試験にする。大は今の作りで見分けられない。絵に日付が無い,
+small_wave,FIDELITY.csv K26: status is missing (not implemented),K26,show_owner,c,Q9,owner,チャネル線の抜けと「売りが強くなる」の測り方,
+small_wave,FIDELITY.csv K27: status is missing (not implemented),K27,forbid,e,Q7,owner,3つ目の「線の先の損切りのたまり」は注文の資料が無い。代わりの測り方を認めるか、外すか,
+small_wave,FIDELITY.csv K28: status is missing (not implemented),K28,threshold,d,,2,壁の抜けの丸めを直し、別の点検役が確かめる,
+small_wave,FIDELITY.csv K31: status is missing (not implemented),K31,threshold,d,,2,小: 波と帯を描いた絵。大: 資料の帯に直す(版1 17→14 前の版)か Q4 の答え,
+small_wave,FIDELITY.csv K32: status is missing (not implemented),K32,show_owner,c,Q3,owner,どの波にフィボを引くか(大は M168 で答え済み、番号が無い),
+small_wave,FIDELITY.csv K35: status is missing (not implemented),K35,show_owner,c,Q6,owner,三尊の形の数字。24枚の○は左右5本の古い絵,
+small_wave,FIDELITY.csv K37: status is missing (not implemented),K37,show_owner,c,Q9,owner,3つの根拠が重なる幅,
+small_wave,FIDELITY.csv K39: status is missing (not implemented),K39,must,d,,5,形の点を付けた最終の絵と、前のアプリとの比べを作る,
+small_wave,FIDELITY.csv K42: status is missing (not implemented),K42,threshold,d,,2,確認の足(実体ATR×1.0)を必須にする。大 版1 17→7、版2 13→6(前の版)。小は未計測,
+small_wave,FIDELITY.csv K44: status is missing (not implemented),K44,forbid,c,Q12,owner,指標が決め手にならないようにする(K49 の5軸とぶつかる),
+small_wave,FIDELITY.csv K45: status is missing (not implemented),K45,forbid,d,,2,使わない指標は「使わない」と書き、MACD は相場の状態で読む,
+small_wave,FIDELITY.csv K46: status is missing (not implemented),K46,show_owner,c,Q12,owner,指標の設定,
+small_wave,FIDELITY.csv K47: status is missing (not implemented),K47,must,d,,2,丸めの小さい間違いを直し、点検役が確かめる,
+small_wave,FIDELITY.csv K48: status is missing (not implemented),K48,forbid,d,,2,反対が1つでもあれば入らない。大 版1 17→12(前の版)。小は指標だけが反対になれる,
+small_wave,FIDELITY.csv K50: status is missing (not implemented),K50,must,d,Q5,owner,6つの質問の列を作る。3番(上と下が同じ向き)は大で M176 とぶつかる,
+small_wave,FIDELITY.csv K51: status is missing (not implemented),K51,show_owner,c,Q12,owner,3つの一覧の合わせ方,
+small_wave,FIDELITY.csv K55: owner has not decided this point: waiver quote is not in the owner's messages: Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し,K55,show_owner,c,Q2,owner,M164 で答え済み。番号が無いので、番号入りでもう一度(どの足の ATR かも),
+small_wave,FIDELITY.csv K58: status is missing (not implemented),K58,show_owner,c,Q2,owner,利確の優先・持っている間・ロットと危険,
+small_wave,FIDELITY.csv K59: status is missing (not implemented),K59,must,d,,5,振り返りの表を結果から自動で埋めるコード。結果の前は中身が空(点検役が認めるか不明),
+small_wave,FIDELITY.csv K60: status is missing (not implemented),K60,show_owner,c,,7,承認の言葉に K60 と調査の名前を入れる,
+small_wave,FIDELITY.csv K61: status is missing (not implemented),K61,must,d,,5,最終の絵を1枚ずつ大きく見て書く,
+small_wave,FIDELITY.csv K62: status is missing (not implemented),K62,must,d,,5,元のスライド2つと残りの資料を読み、AI の足した物の一覧を出し直す,
+small_wave,FIDELITY.csv K63: status is missing (not implemented),K63,must,d,,6,PREREG.md を登録して指紋を出す,
+small_wave,FIDELITY.csv K66: status is missing (not implemented),K66,show_owner,c,Q13,owner,「損益分岐70%」の意味,
+small_wave,FIDELITY.csv K70: status is missing (not implemented),K70,show_owner,c,Q13,owner,通貨・足・楽天の費用の確認,
+small_wave,"undecided value: A02 期間(始め,終わりの前)",A02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A03 足の組(波>入る足),A03,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A04 値段のデータ,A04,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A05 日足・4時間足の区切り,A05,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): utc→-4
+small_wave,undecided value: A06 これより前の抜けは使わない,A06,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 2022-01-01→+0 / 2022-04-01→-47
+small_wave,undecided value: A08 ATRのならし方,A08,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): simple→-15
+small_wave,undecided value: A12 波の足と4時間足の山谷(左右の本数),A12,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 3→-18 / 7→-7
+small_wave,undecided value: A13 売りは上下を逆にして買いと同じ決まり,A13,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A14 波の始まりを探す本数,A14,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 120→+40 / 500→-84
+small_wave,undecided value: A15 波を終わりとみなす戻り,A15,assumption,a,,1,material にする: docs/doctrine_v7.md:220「78.6% を実体で抜けた外側 (それ以上戻すとトレンド失効)」。大の W11 と同じ引用。波の終わりと読むのは AI という前の点検の指摘が残る,変化なし
+small_wave,undecided value: A16 候補を持つ押しの深さ,A16,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): 0.382,0.618→+0 / 0.382,1.0→+0"
+small_wave,undecided value: A19 形の山と谷(左右の本数),A19,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 2→+46 / 5→-40
+small_wave,undecided value: A20 旗・三角の線の山と谷(左右の本数),A20,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 2→+45 / 5→-47
+small_wave,undecided value: A21 三尊の頭と同じ高さとみなす幅(ATR倍),A21,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.3→+8 / 0.7→-11
+small_wave,undecided value: A23 形の線からはみ出してよい幅(ATR倍),A23,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.3→-50 / 0.7→+34
+small_wave,undecided value: A24 線を水平とみなす幅(ATR倍),A24,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.3→+6 / 0.7→-8
+small_wave,undecided value: A25 平行(旗)とみなす幅の比,A25,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): 0.8,1.2→-4 / 0.6,1.4→-1"
+small_wave,undecided value: A26 形の始まりの幅の下限(ATR倍),A26,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,vary.csv(328回の版): 0.5→328(±0)、1.5→327。無しは未計測
+small_wave,undecided value: A27 形の始まりの幅の上限(波の高さの割合),A27,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,round56: 上限(A27・A30・A46・P05)を外すと 小の波の端 321→356、近い線 200→220、大 版1 12→13、版2 9→10
+small_wave,undecided value: A28 同じ線の2点の間(本),A28,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 4→+0 / 10→-1
+small_wave,undecided value: A29 形の長さの下限(本),A29,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,vary.csv: 4・12本でも±0
+small_wave,undecided value: A30 形の長さの上限(本),A30,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,round56: 上限(A27・A30・A46・P05)を外すと 小の波の端 321→356、近い線 200→220、大 版1 12→13、版2 9→10
+small_wave,undecided value: A31 旗・三角の線の点の数,A31,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 2→+152 / 4→-85
+small_wave,undecided value: A33 押しの帯の浅い側,A33,assumption,c,Q4,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.3→+47 / 0.5→-137
+small_wave,undecided value: A35 形の端も帯の中(深い側。offで見ない),A35,assumption,c,Q4,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→+57 / 0.786→+0
+small_wave,undecided value: A36 戻りの前に線から離れる幅(ATR倍),A36,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.0→-15 / 0.5→-14
+small_wave,undecided value: A37 線に戻ったとみなす幅(ATR倍),A37,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.1→-24 / 0.5→+0
+small_wave,undecided value: A38 線の向こうへ戻ったら失敗(終値、ATR倍),A38,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.1→-17 / 0.5→+18
+small_wave,undecided value: A39 戻りの反発の足(close=前の終値より先),A39,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): high→-20
+small_wave,undecided value: A41 指標の前後の幅(分),A41,assumption,a,,1,material にする: docs/doctrine_v7.md:44「60分以内の高インパクト指標」。幅そのものは K04 で所有者がまだ決める(同じ資料の428行は30分),変化なし
+small_wave,undecided value: A44 三尊の点の間(本),A44,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,vary.csv: 4本-6、10本+9。無しは未計測
+small_wave,undecided value: A45 三尊の長さの下限(本),A45,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,vary.csv: 8本±0、24本-3
+small_wave,undecided value: A46 三尊の長さの上限(本),A46,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,round56: 上限(A27・A30・A46・P05)を外すと 小の波の端 321→356、近い線 200→220、大 版1 12→13、版2 9→10
+small_wave,undecided value: A47 4時間足の向きの条件(same=同じ時だけ),A47,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): not_opposite→+2 / off→+161
+small_wave,undecided value: A48 日足・週足の山谷(左右の本数),A48,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 3→-80 / 7→-57
+small_wave,undecided value: A50 キリ番の間隔(円),A50,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 1→-32 / 5→-3
+small_wave,"undecided value: A52 急な値動きを見る本数(入る足,1時間,4時間)",A52,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): 2,3,2→+13 / 8,12,6→-27"
+small_wave,undecided value: A53 収束を見る足,A53,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): H1→+0 / H1,M15,H4→-3"
+small_wave,undecided value: A54 線を引く期間(本),A54,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 120→-42 / 500→+18
+small_wave,undecided value: A55 線の山と谷(左右の本数),A55,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 2→+27 / 5→-55
+small_wave,undecided value: A58 斜め線に触れたとみなす幅(ATR倍),A58,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.1→+4 / 0.5→-1
+small_wave,undecided value: A59 転換線の2回の天井の差(ATR倍),A59,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.25→-39 / 1.0→+49
+small_wave,undecided value: A60 転換線の力強い突破(ATR倍),A60,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.5→-1 / 1.5→-7
+small_wave,undecided value: A61 転換線の帯の幅(ATR倍),A61,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.25→-10 / 1.0→+11
+small_wave,undecided value: A63 水平線の回数を数える幅(ATR倍),A63,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0.25→-25 / 1.0→+10
+small_wave,undecided value: A64 線と転換を見る足,A64,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): H1→-80 / H1,H4,M15,D→+10"
+small_wave,undecided value: A65 ピンバーのひげ(実体の何倍),A65,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 1.5→+14 / 3→-15
+small_wave,undecided value: A68 反対のひげが実体より長い足は確認にしない,A68,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→+0
+small_wave,undecided value: A69 ためを探す本数,A69,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 60→+0 / 240→+0
+small_wave,undecided value: A70 ための山谷(左右の本数),A70,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 1→+4 / 3→+0
+small_wave,undecided value: A71 移動平均の本数,A71,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 10→+10 / 50→-35
+small_wave,undecided value: A72 MACD,A72,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): 8,17,9→+1 / 24,52,18→+0"
+small_wave,undecided value: A73 指標(移動平均・MACD)を5軸の数に入れる,A73,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→-169
+small_wave,undecided value: A77 同じ組・同じ向き・同じ入り方を1つにする時間(0以下で切),A77,assumption,b,,1,同じ組の「1時間に1回」を消す(A82 は残る),vary.csv: -1(切)で +1
+small_wave,undecided value: A79 形の順(C3=底のあと高い底 C2=底の手前の高値 SH=旗三角 HS=三尊),A79,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): SH,C3,C2,HS→+0 / HS,C3,C2,SH→+0"
+small_wave,undecided value: A80 1つの押しで形ごとに1回,A80,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→+68
+small_wave,undecided value: A81 首の線1本につき抜け1回・戻り1回,A81,assumption,b,,1,「首の線1本につき1回」を消す,round56: 変化なし(321/200)
+small_wave,undecided value: A82 組をまたいで同じ向き・同じ入り方を1つにする時間,A82,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): 0→+97 / 4→-69
+small_wave,undecided value: A83 同じ時刻の時に残す組の順,A83,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,"undecided value: A84 戻りの回数と深さで絞る(off / 回数,深さ下,深さ上)",A84,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,"vary.csv(328回の版): 2,0.3,1.0→-96"
+small_wave,undecided value: A86 入る前に損切りの値段に届いた形は使わない,A86,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→+3
+small_wave,undecided value: A89 線が狭まる形の中は見送る,A89,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): off→+1
+small_wave,undecided value: A90 三尊の形がある時は1点の線で入らない,A90,assumption,b,,1,「三尊がある時は1点の線で入らない」を消す,vary.csv: off で +17
+small_wave,undecided value: A91 首が一度抜けていた二番底は使わない(Bc),A91,assumption,b,,1,「首が一度抜けていた二番底は使わない」を消す,vary.csv: off で +5
+small_wave,undecided value: A92 抜けの入りの「ため」(lows=小さい谷2つの切り上げ、全部の形に要る / lows+squeeze / auto=前の決まり / off),A92,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A94 反転の足を探す足,A94,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A96 向きを見る上の足(禁止は日足・週足),A96,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): H1→-57 / D→-50
+small_wave,undecided value: A97 抜けの次の足の条件(beyond=抜けた足の終値より先で閉じる),A97,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,vary.csv(328回の版): color→+0
+small_wave,undecided value: A100 旗・三角・くさびは、その線を根拠の線と数える,A100,assumption,b,,1,旗・三角の線を根拠の線に数えるのをやめる(K17 の直しにもなる),round56: 小の波の端 321→314、近い線 200→194(減る)
+small_wave,undecided value: B01 比べる相手を引く回数,B01,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B02 くじの種,B02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,"undecided value: B03 にせの線のずらし(ATR倍の下,上)",B03,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B04 にせの線が抜けるのを待つ本数(入る足),B04,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B05 上乗せする費用(pips),B05,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B06 95%区間のz,B06,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B07 同じ1分足で両方届いたら,B07,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B08 持ち時間の期限,B08,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,"undecided value: A101 指標の表がおおう期間(始め,終わりの前)",A101,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A102 時刻の無い CPI の時刻(ニューヨーク),A102,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A103 指標が続けて無くてよい日数,A103,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A104 「直近の主要な線」の読み(近い線),A104,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,"undecided value: A105 値幅の縮みを見る本数(抜けの直前,その前)",A105,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A106 線を伸ばす長さ,A106,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A107 戻りを待つのをやめる時,A107,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A108 入る時に要る足,A108,assumption,b,,1,何も落とさない決まりを消す,変化なし(行の note: 今は落とす回が無い)
+small_wave,undecided value: A109 5軸の中身,A109,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A110 日足・週足の向き,A110,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A111 底と次の底の間(本),A111,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A112 旗・三角が何個も見える時,A112,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A113 ピンバー・包み足の決め方,A113,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A114 底の数え方(名前だけ),A114,assumption,b,,1,「三回の底」の名前付けを消す,入りの数は変わらない
+small_wave,undecided value: A116 波の足の向きの決め方,A116,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A117 波の端と始まりの探し方,A117,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A118 入ると決める値段と、遠い線,A118,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A119 損切りの ATR を測る足,A119,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A120 週足・日足が不明かレンジの時,A120,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A121 最後の一区間の波(記録だけ),A121,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B09 幅を出す引き直しの回数,B09,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B10 端を外した平均で外す割合(上下それぞれ),B10,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B11 合否を言うのに要る別々の波の数,B11,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B12 間違って合格にしてよい割合(片側、主の表全体で),B12,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B13 主の利確の線(near=近い線 / far=波の端),B13,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B15 持ち越しの金利,B15,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B16 入る値段,B16,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B17 偶然の入りの時刻をそろえる分,B17,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B18 1つのかたまり(同じ波),B18,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B19 合否に使う費用(pips の上乗せ),B19,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B20 利確÷損切りの帯の区切り,B20,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B21 小さい損切りとして分ける幅(pips),B21,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B23 偶然の入りを動かす範囲(本物の後の日数),B23,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: B22 主の表の行の数,B22,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A122 戻りの入りにも、抜けた次の足の続きが要る,A122,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A123 旗・三角・くさびの損切りは反対側の線の外(幅はA18)にも置く,A123,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A124 8項目の賛成・反対・不明の決め方(記録だけ),A124,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A125 はらみ足と長いひげの決め方(記録だけ),A125,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A127 入る足の山谷の分類に使う本数(記録と絵だけ),A127,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A128 次の足が続かなかった抜けは、抜けと数えない(その線の後の抜けを見る),A128,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A129 二番底の間の首抜け(Bc)の数え方(valid=K28の抜け / close=終値だけ),A129,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A130 逆側・割れたままの線と止まった値段は、根拠の線に数えない,A130,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A131 8項目の「チャートの形」は、根拠Bの形がある時だけ賛成(無ければ不明),A131,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A132 形ができてから抜けを待つ本数の上限,A132,assumption,b,,1,「上限は無し」の行と切り替えを消す(数が無い),変化なし
+small_wave,undecided value: A133 戻りの失敗と旗の反対の線の割れにも、K28の数え方(次の足)を当てる,A133,assumption,b,,1,使っていない切り替えを消す(今も off),変化なし
+small_wave,undecided value: A134 抜けの足は線を越えた足だけ(margin=前の終値が線の先ATR×A17より外にいない / inside=前の終値が線の内側 / off),A134,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A135 二番底の首は2つの底の間の本当の一番端の足,A135,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A136 前の抜けは首の線ができた所から見る,A136,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A137 三尊の右肩を終値で割ったら形は終わり,A137,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+small_wave,undecided value: A138 旗の反対側の線の外へ終値で出たら、戻りを待つのもやめる(幅はA17),A138,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,PREREG.md is missing or empty: rules are not registered,,,d,,6,全部決まった後に PREREG.md を書いて登録(コミット),
+big_wave,OWNER_APPROVAL.md is missing: the owner has not approved sample charts,,,c,approve,7,最終の絵を見せ、調査の名前(small_wave / big_wave)を含む所有者の言葉を記録,
+big_wave,FIDELITY.csv K01: status is missing (not implemented),K01,must,d,,2,公開データで金利などの列を作る(読み方は所有者に確かめる)。作らないなら所有者が K01 を外すと言う必要,
+big_wave,FIDELITY.csv K02: status is missing (not implemented),K02,must,d,,2,要人発言・臨時会合を公式ページから表に足し、足りない期間を旗で示す,
+big_wave,FIDELITY.csv K04: status is missing (not implemented),K04,show_owner,c,Q11,owner,指標の前後は60分か30分か,
+big_wave,FIDELITY.csv K08: status is missing (not implemented),K08,forbid,c,Q5,owner,禁止の項目。上の足を決めて(K12)、逆の入りを0にする,
+big_wave,"FIDELITY.csv K11: owner has not decided this point: the owner's message that holds the quote does not name K11, so it is not shown to be about this item: Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める",K11,show_owner,c,Q5,owner,M164 で答え済み。言葉に番号が無いので、番号入りでもう一度,
+big_wave,FIDELITY.csv K12: status is missing (not implemented),K12,show_owner,c,Q5,owner,どれが上の足か、食い違う時どれに従うか,
+big_wave,FIDELITY.csv K15: status is missing (not implemented),K15,must,c,Q5,owner,ダウの向きと同じだけに入る(M176「買いを探す」とぶつかる),
+big_wave,FIDELITY.csv K16: status is missing (not implemented),K16,show_owner,c,Q3,owner,山谷の大きさ(足ごと)を絵で決める,
+big_wave,FIDELITY.csv K19: status is missing (not implemented),K19,show_owner,c,Q9,owner,線に触れた幅・優先,
+big_wave,FIDELITY.csv K21: status is missing (not implemented),K21,show_owner,c,Q9,owner,実体を横切る線を捨てるか,
+big_wave,FIDELITY.csv K22: status is missing (not implemented),K22,must,d,,2,数えた線だけを描く。別の点検役が確かめる(直し中),
+big_wave,FIDELITY.csv K23: status is missing (not implemented),K23,threshold,d,,2,4つの答えを線ごとに出し、成績付けか足切りかを書く,
+big_wave,FIDELITY.csv K25: status is missing (not implemented),K25,forbid,d,,2,所有者の絵の場面を試験にする。大は今の作りで見分けられない。絵に日付が無い,
+big_wave,FIDELITY.csv K26: status is missing (not implemented),K26,show_owner,c,Q9,owner,チャネル線の抜けと「売りが強くなる」の測り方,
+big_wave,FIDELITY.csv K27: status is missing (not implemented),K27,forbid,e,Q7,owner,3つ目の「線の先の損切りのたまり」は注文の資料が無い。代わりの測り方を認めるか、外すか,
+big_wave,FIDELITY.csv K28: status is missing (not implemented),K28,threshold,d,,2,壁の抜けの丸めを直し、別の点検役が確かめる,
+big_wave,FIDELITY.csv K30: status is missing (not implemented),K30,threshold,d,Q4,owner,根拠Aを 50〜61.8% だけで数える(N47 を消す)。版1の13回中4回が根拠1つになる(前の版)。深い所も良いなら所有者の言葉が要る,
+big_wave,FIDELITY.csv K31: status is missing (not implemented),K31,threshold,d,,2,小: 波と帯を描いた絵。大: 資料の帯に直す(版1 17→14 前の版)か Q4 の答え,
+big_wave,"FIDELITY.csv K32: owner has not decided this point: the owner's message that holds the quote does not name K32, so it is not shown to be about this item: うん",K32,show_owner,c,Q3,owner,どの波にフィボを引くか(大は M168 で答え済み、番号が無い),
+big_wave,FIDELITY.csv K35: status is missing (not implemented),K35,show_owner,c,Q6,owner,三尊の形の数字。24枚の○は左右5本の古い絵,
+big_wave,FIDELITY.csv K37: status is missing (not implemented),K37,show_owner,c,Q9,owner,3つの根拠が重なる幅,
+big_wave,FIDELITY.csv K39: status is missing (not implemented),K39,must,d,,5,形の点を付けた最終の絵と、前のアプリとの比べを作る,
+big_wave,FIDELITY.csv K42: status is missing (not implemented),K42,threshold,d,,2,確認の足(実体ATR×1.0)を必須にする。大 版1 17→7、版2 13→6(前の版)。小は未計測,
+big_wave,FIDELITY.csv K43: status is missing (not implemented),K43,threshold,d,,2,作ってある。56回目の点検は大 K43 は可。印を付ける,
+big_wave,FIDELITY.csv K44: status is missing (not implemented),K44,forbid,c,Q12,owner,指標が決め手にならないようにする(K49 の5軸とぶつかる),
+big_wave,FIDELITY.csv K46: status is missing (not implemented),K46,show_owner,c,Q12,owner,指標の設定,
+big_wave,FIDELITY.csv K48: status is missing (not implemented),K48,forbid,d,,2,反対が1つでもあれば入らない。大 版1 17→12(前の版)。小は指標だけが反対になれる,
+big_wave,FIDELITY.csv K50: status is missing (not implemented),K50,must,d,Q5,owner,6つの質問の列を作る。3番(上と下が同じ向き)は大で M176 とぶつかる,
+big_wave,FIDELITY.csv K51: status is missing (not implemented),K51,show_owner,c,Q12,owner,3つの一覧の合わせ方,
+big_wave,FIDELITY.csv K55: owner has not decided this point: needs the owner's words inside 「」 in 'note',K55,show_owner,c,Q2,owner,M164 で答え済み。番号が無いので、番号入りでもう一度(どの足の ATR かも),
+big_wave,FIDELITY.csv K58: status is missing (not implemented),K58,show_owner,c,Q2,owner,利確の優先・持っている間・ロットと危険,
+big_wave,FIDELITY.csv K59: status is missing (not implemented),K59,must,d,,5,振り返りの表を結果から自動で埋めるコード。結果の前は中身が空(点検役が認めるか不明),
+big_wave,FIDELITY.csv K60: status is missing (not implemented),K60,show_owner,c,,7,承認の言葉に K60 と調査の名前を入れる,
+big_wave,FIDELITY.csv K61: status is missing (not implemented),K61,must,d,,5,最終の絵を1枚ずつ大きく見て書く,
+big_wave,FIDELITY.csv K62: status is missing (not implemented),K62,must,d,,5,元のスライド2つと残りの資料を読み、AI の足した物の一覧を出し直す,
+big_wave,FIDELITY.csv K63: status is missing (not implemented),K63,must,d,,6,PREREG.md を登録して指紋を出す,
+big_wave,FIDELITY.csv K66: status is missing (not implemented),K66,show_owner,c,Q13,owner,「損益分岐70%」の意味,
+big_wave,FIDELITY.csv K70: status is missing (not implemented),K70,show_owner,c,Q13,owner,通貨・足・楽天の費用の確認,
+big_wave,undecided value: D02 期間,D02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: D03 値段のデータ,D03,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: D04 日足・4時間足の区切り,D04,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,世界標準時の0時にすると 11→8 場面
+big_wave,undecided value: D05 5分・15分・1時間足の区切り,D05,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: D06 判断の時,D06,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: D09 ATR のならし方,D09,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,単純平均にすると 11→7 場面
+big_wave,undecided value: D10 ATR を測る足,D10,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: D11 データの時計,D11,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: W03 日足の山と谷(向きの決め方),W03,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,2本で9、3本で9、7本で12場面(入れ替わりあり)
+big_wave,undecided value: W05 日足の向きが不明の時,W05,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明だけ見送ると 11→10 場面(1番が消える)。レンジも見送ると 8 場面
+big_wave,undecided value: W07 波を持ち続ける(売り),W07,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,やめると 約11→6 場面
+big_wave,undecided value: W09 始まりの探し方,W09,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,120本で13、180本で13、350本で12、500本で9場面
+big_wave,undecided value: W10 窓を広げる,W10,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,5本は同じ。20・30本で10場面
+big_wave,undecided value: W11b 78.6% の使い方,W11b,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: W13 始まりと端が同じ4時間足の波,W13,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,どちらでも同じ(使うにしても11場面・同じ線)
+big_wave,undecided value: W14 波の始め方,W14,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: W15 売りは買いの鏡,W15,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: Z01 戻りの帯,Z01,assumption,c,Q4,owner,所有者の答え(whole line)を basis=owner で引く,50-61.8% で 11→6、38.2-61.8% で 8 場面
+big_wave,undecided value: Z02 帯の測り方,Z02,assumption,c,Q4,owner,所有者の答え(whole line)を basis=owner で引く,入る値段も帯の中の入りだけにすると 11→8 場面(除くだけの数え。点検で数えた)
+big_wave,undecided value: P02 入る足の谷(山),P02,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,2本で11(2場面入れ替わり)、4本で9、5本で9場面
+big_wave,undecided value: P03 2回の試しの間,P03,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,前の版(11場面): 3・4本は場面同じ。無しは未計測
+big_wave,undecided value: P04 型の長さ(最短),P04,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い,前の版(11場面): 0〜16本はどちらでも同じ
+big_wave,undecided value: P05 型の長さ(最長),P05,assumption,b,,1,形の大きさ・長さの制限を消す。所有者が○を付けた24枚にも長さ・幅の制限は無い(抜けを待つ上限も無くなる),round56: 上限(A27・A30・A46・P05)を外すと 小の波の端 321→356、近い線 200→220、大 版1 12→13、版2 9→10
+big_wave,undecided value: P07 ネック,P07,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: P11 形の中心,P11,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: P12 三尊の肩,P12,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,未計測
+big_wave,undecided value: E02 最初の抜けだけ,E02,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,2回目以降も数えると場面同じ、入る回数 14→15
+big_wave,undecided value: E07 戻りを待つ本数,E07,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,36本はどちらでも同じ。12本で10、48本以上で12場面
+big_wave,undecided value: E09 一度離れる,E09,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,0.15はどちらでも同じ。1.0で9場面
+big_wave,undecided value: E10 戻ったとする近さ,E10,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,0〜1.0 で場面は同じ(入る回数13〜14)
+big_wave,undecided value: E11 戻りの回数,E11,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,どちらでも同じ: 2〜5回。1回で入る回数13
+big_wave,undecided value: E12 戻りの入りの確認の足,E12,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,高値越えを要らなくすると13、ネックの外を要らなくすると12場面
+big_wave,undecided value: E14b 利確÷損切りに費用を入れるか,E14b,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: S02 損切りの ATR の足,S02,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,5分足の ATR にしても場面は同じ。損切りの線だけ少し変わる
+big_wave,undecided value: C01 1つの押しに1回,C01,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: C02 同じ足で2つ,C02,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: C03 値段の穴(記録だけ),C03,assumption,b,,1,記録だけの穴の印を消す,変化なし
+big_wave,undecided value: C04 山でも谷でもある足の順,C04,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,どちらでも同じ: 見ない場合も11場面・同じ線
+big_wave,undecided value: C05 山谷の同じ高さと並び,C05,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: R01 勝ち負けの決め方,R01,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: R02 持つ期限,R02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: R05 1回目だけの表,R05,assumption,b,,1,AI が足した「1回目だけの表」を消す,変化なし
+big_wave,undecided value: N01 線を引く期間,N01,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N02 線の点にする4時間足の山谷,N02,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N05 線に触れたとする幅,N05,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N06 水平の線で同じ値段とする幅,N06,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N09 水平の線のキリ番(記録だけ),N09,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N10 レジサポ転換の線,N10,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N11 3つの根拠が同じ価格帯とする幅,N11,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N51 すぐ先の壁に数える線,N51,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N14 急な値動きを見る範囲,N14,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N50 避ける発表の種類,N50,assumption,a,,1,"資料の一覧に直す(ECB・英中銀も避ける): K02 の文「FOMC, BOJ/ECB/BOE, CPI, PCE, NFP, GDP」(CORE.csv。AI がまとめた必須一覧)",不明(小の逆の試しは +2)
+big_wave,undecided value: N19 逆の長いひげ,N19,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N20 ピンバー,N20,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N22 反転の足を探す所,N22,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N54 包み足の比べ方,N54,assumption,c,Q10,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N24 次の足の続き,N24,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N25 抜ける前のため,N25,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N52 ためを見る入り,N52,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N28 移動平均,N28,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N29 ボリンジャー,N29,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N30 絞りと帯歩き,N30,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N31b MACD のならし(シグナル線),N31b,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N32 RSI の本数,N32,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N34 相場の状態,N34,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N35 週足と1時間足の向き,N35,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N36 8項目の賛成・反対の決め方,N36,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N37 6つの質問の決め方,N37,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N40 収束の形,N40,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N41 手前の線(記録だけ),N41,assumption,b,,1,記録だけの列を消す,変化なし
+big_wave,undecided value: N42 予定表を記録する幅,N42,assumption,b,,1,記録だけの列を消す,変化なし
+big_wave,undecided value: SH1 旗・三角の山と谷,SH1,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH2 線からのはみ出しと接触の幅,SH2,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH3 線が横ばいとみなす動き,SH3,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH4 平行とみなす幅の比,SH4,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH5 線の両端の離れ,SH5,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH6 線の点の数,SH6,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: SH7 見ない形,SH7,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N44 手前の壁のキリ番(K10),N44,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N45 大きい足の急な値動きを見る範囲,N45,assumption,c,Q11,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N46 収束を見る1時間足と15分足の範囲,N46,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N47 根拠Aと数える深さ,N47,assumption,c,Q4,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: W17 端が動いた時,W17,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: P14 終わった形(直し),P14,assumption,c,Q2,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: V01 売りの版(切り替え),V01,assumption,c,Q5,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N48 5軸の中身,N48,assumption,c,Q12,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N49 旗・三角の抜け,N49,assumption,b,,1,古い行を直して消す(戻りは E15 で作ってある。抜けの幅は E01),変化なし(コードの確かめが要る)
+big_wave,undecided value: T01 偶然の入りを作る回数,T01,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: T02 偶然の入りを引く範囲,T02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: T03 にせの線,T03,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: T04 くじの種,T04,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: T05 見ていないデータ,T05,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: T06 実際の費用,T06,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: X01b 利確を近い山にする時の見つけ方(切り替え。既定は切),X01b,assumption,b,,1,使っていない切り替えを消す(既定は切),変化なし
+big_wave,undecided value: E15 旗・三角・くさびの戻り,E15,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: E16 抜けと戻りが同じ足,E16,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N55 最後の上げだけの深さ,N55,assumption,c,Q3,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: P16 ネックに使う2点と傾き,P16,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: C06 首の線ごとの回数,C06,assumption,c,Q8,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: C07 反対向きを持たない,C07,assumption,b,,1,「同じ日の反対向きには入らない」を消す,round56: 大 版1 12→12
+big_wave,undecided value: LL01 最後の波の版の波,LL01,assumption,b,,1,最後の波の版をこの調査の外へ出す(M168 の記録は N55 の列で残る),大の表の数は変わらない(別の表)
+big_wave,undecided value: LL02 最後の波の版の決まり,LL02,assumption,b,,1,同上,同上
+big_wave,undecided value: LL03 最後の波の版の利確,LL03,assumption,b,,1,同上,同上
+big_wave,undecided value: H01 幅を出す引き直しの回数,H01,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H02 端を外した平均で外す割合(上下それぞれ),H02,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H03 95%区間のz,H03,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H04 間違って合格にしてよい割合(片側),H04,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H05 引き直しの誤差の下限(元の誤差の何倍),H05,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H06 偶然の入りの時刻をそろえる分,H06,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H07 偶然の入りを動かす範囲(本物の後の日数),H07,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H08 にせの線の戻りで離れる・触れる・戻る幅(ATR倍),H08,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H09 入る値段(成績の計算),H09,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H10 1つのかたまりの決め方,H10,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: H11 指標の表で続けて無くてよい日数,H11,assumption,c,Q1,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N50 次の足が続かなかった抜けは、抜けと数えない(後の抜けを見る),N50,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N51 逆側・割れたまま・利確の値段の線は、支えの線に数えない,N51,assumption,c,Q9,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N52 戻りの深さを旗・三角の戻りにも記録する,N52,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N53 旗の反対の線の割れにも、K28の数え方を当てる,N53,assumption,b,,1,使っていない切り替え・繰り返しの行を消す,変化なし
+big_wave,undecided value: N54 形ができてから抜けを待つ本数の上限,N54,assumption,b,,1,使っていない切り替え・繰り返しの行を消す,変化なし
+big_wave,undecided value: N60 抜けの足は線を越えた足だけ(margin / inside / off),N60,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N61 二番底・3回の首は2つの底の間の本当の一番端の足,N61,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N62 斜めの首も、首の2つ目の点の後から前の抜けを見る,N62,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N63 三尊の右肩を終値で割ったら形は終わり,N63,assumption,c,Q6,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N64 戻りで首の線の内側へ終値でE01以上戻ったら終わり,N64,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
+big_wave,undecided value: N65 旗の戻り待ちで反対側の線の外へ終値でE01以上出たら終わり,N65,assumption,c,Q7,owner,所有者の答え(whole line)を basis=owner で引く,不明
