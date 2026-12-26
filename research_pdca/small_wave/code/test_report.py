@@ -50,7 +50,8 @@ def world(seed=7, n=30000, drift=0.0):
             rows.append(dict(ladder="S1", side="long" if s > 0 else "short", etype="抜け" if w % 2 else "戻り", time=str(pd.Timestamp(bars["M5"].end[i])), entry=e, stop=e - s * 0.2,
                              goal=e + s * 0.6, wave_start=100.0 + w, wave_end=200.0 + w, level=e - s * 0.02, i=i, rr=3.0 + w % 3 * 3, stop_pips=20.0 - w % 2 * 17, shape_name="二番底",
                              axes=2, h1_against=bool(w % 3 == 0), no_ind_ok=bool(w % 2), ret_ideal=None if w % 2 else bool(w % 4), wall_before_goal=False, ret_no=1,
-                             axis_a=True, axis_b=True, axis_c=False, retrace=0.5, lastleg_retrace=None, week_name="レンジ", day_name="不明", goal_name="波の端", rev_time="2023-01-02 00:00:00", rev_kind="pin"))
+                             axis_a=True, axis_b=True, axis_c=False, retrace=0.5, triple_as_written=False, day_range=bool(w % 2), higher_split=False,
+                             eight_against=w % 2, fundamentals="未収集", lines_lost=w % 2, lines_count="H1支え2→1", lastleg_retrace=None, week_name="レンジ", day_name="不明", goal_name="波の端", rev_time="2023-01-02 00:00:00", rev_kind="pin"))
     return q, bars, ctx, pd.DataFrame(rows)
 
 

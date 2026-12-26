@@ -15,7 +15,7 @@ from common import pivot_flags
 
 ORD = {"A": 0, "S": 1, "B": 2, "T": 3}
 # 33回目の形(15分足・波の端・同じ足は1つ)に戻す切り替え。load(entry="M15") と合わせると 22回・15回が出る
-OLD = dict(target="wave", both=False, k53=False, limits=())
+OLD = dict(target="wave", both=False, k53=False, limits=(), k28=False)
 LIMITS = ("neckline", "direction")          # C06・C07: 1つの首の線で抜け1回と戻り1回まで / 同じ日の買いと売りの両方はしない
 AXES_MIN = V.whole("N26", r"(\d+)軸以上")
 FIVE_MIN = V.whole("N27", r"(\d+)軸以上")
@@ -88,8 +88,9 @@ RULES = {"K03": k03, "K05": k05, "K06": k06, "K10": k10, "K25": k25, "K27": k27_
          "K30": k30, "K40": k40, "K49": k49, "K50": k50}
 
 
-def continues(book, r):
-    """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じたか。"""
+def continues(book, r):  # CORE K28
+    """抜けた次の足が、入る向きの色で、抜けた足の終値より先で閉じたか(資料「次足の方向継続(フェイク除外)」)。
+    戻ってから入る形にも当てる(choose の k28)。"""
     m15 = book.side[1 if r.side == "long" else -1]["E"]
     m = int(r.brk_i)
     return m + 1 < len(m15) and bool(m15.c.iat[m + 1] > m15.c.iat[m] and m15.c.iat[m + 1] > m15.o.iat[m + 1])
@@ -97,7 +98,6 @@ def continues(book, r):
 
 # 資料の字のままだが、入りが変わる決まり。今は全部切ってある(どれも版にはしない)。回数は run.py --switches で出す。
 SWITCHES = {
-    "K28_戻りの入りにも次の足": lambda book, r, x: r.kind not in Rc.RETURNS or continues(book, r),
     "K23_線の4つの答えを全部必要": lambda book, r, x: True,          # choose が記録を置き換える
     "K44_指標を根拠に数えない": lambda book, r, x: True,             # choose が指標の票を切る
     "形の端が帯の中(38.2〜78.6%)": lambda book, r, x: F.ZONE[0] <= pattern_retrace(r) <= F.ZONE[1],
@@ -129,9 +129,9 @@ def line_stop(book, d):  # CORE K53
 
 
 def next_bar(book, ev):  # CORE K28
-    """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じた物だけ。
+    """抜けた次の足が、入る向きの色で、抜けた足の終値より先で閉じた物だけ。
     抜けてすぐの入りは、次の足の終値に移る(判断の足がその足になる。損切りの ATR もその足)。
-    戻りの入り(kind B)には当てていない。"""
+    戻りの入り(kind B・T)は choose が continues で同じ条件を当てる。"""
     rows = []
     for r in ev.to_dict("records"):
         s = 1 if r["side"] == "long" else -1
@@ -250,14 +250,18 @@ class Judge:
             self.cache[key] = Rc.one(self.book, r)
         return self.cache[key]
 
-    def choose(self, sell4h=False, indicators=True, drop=(), switches=(), target=G.DEFAULT, both=True, k53=True, shape_ret=None, limits=LIMITS):
+    def choose(self, sell4h=False, indicators=True, drop=(), switches=(), target=G.DEFAULT, both=True, k53=True, shape_ret=None, limits=LIMITS, k28=True):
         """残った入り。limits は回数の上限(one_line・one_direction)。数える時だけ外す。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。
         target: 利確の線の読み(targets.py)。both: 抜けと戻りを別々に残す。shape_ret: 旗などの戻りも数える(指定しなければ both と同じ)。
-        k53: 旗・三角・くさびの損切りを、反対側の線から ATR×0.5 以上外にする(資料。docs/doctrine_v7.md のトレンドラインベース)。"""
+        k53: 旗・三角・くさびの損切りを、反対側の線から ATR×0.5 以上外にする(資料。docs/doctrine_v7.md のトレンドラインベース)。
+        k28: 戻ってから入る形も、抜けた次の足が続いた物だけにする。False で前の作り。"""
         d = self.rows if (both if shape_ret is None else shape_ret) else self.rows[self.rows.kind != "T"]
         back = d.kind.isin(Rc.RETURNS)
         moved = next_bar(self.book, d[~back].reset_index(drop=True))
-        d = pd.concat([d[back], moved], ignore_index=True)
+        returns = d[back]
+        if k28 and len(returns):
+            returns = returns[[continues(self.book, r) for r in returns.itertuples()]]
+        d = pd.concat([returns, moved], ignore_index=True)
         d = d.astype({k: int for k in ("i", "brk_i", "end_i", "low_i", "wave_end_h4")})
         d = higher_zone(d)
         if k53 or "K53_線の外" in switches:

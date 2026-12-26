@@ -102,14 +102,35 @@ def stop_of(D, ref, t):
     return D.l[ref] - V.num("A18") * D.a[t]
 
 
+def stop_price(D, ref, t, extra):
+    """損切りの値段。旗・三角・くさびは、形の端の外に加えて、反対側の線(支えの線)の外 ATR×A18 よりも内側に置かない(A123)。
+    資料「ラインの明確な外側 (ATR×0.5以上の距離)」。旗などの線をトレンドラインと読むのは AI。戻り値: (値段, 何の外か)。"""  # K53
+    stop = stop_of(D, ref, t)
+    if "c1_i" in extra and V.on("A123"):
+        c1, c2 = extra["c1_i"], extra["c2_i"]
+        line = D.l[c1] + (D.l[c2] - D.l[c1]) / (c2 - c1) * (t - c1)
+        x = line - V.num("A18") * D.a[t]
+        if x < stop:
+            return x, "反対側の線の外"
+    return stop, "形の中の一番端の外" if "c1_i" in extra else None
+
+
+def stop_name(form, sign):
+    """損切りがどの構造の外か。"""  # K53
+    if form == "HS":
+        return "右肩の外"
+    return "押しの底(谷)の外" if sign > 0 else "戻りの天井(山)の外"
+
+
 def make_row(P, s, t, wave, ref, level, form, **extra):
     """入り1件。利確は波の端(直近の高値・安値)。損切りの値段に先に届いた形には dead0 の印。"""  # K52 K57
     D = P.D[s]
-    entry, stop = D.c[t], stop_of(D, ref, t)
+    entry = D.c[t]
+    stop, outside = stop_price(D, ref, t, extra)
     if not entry > stop:
         return None
     rv = lambda v: px(s * v)
-    return dict(side="long" if s > 0 else "short", s=s, ladder=P.name, form=form, i=int(t), time=str(pd.Timestamp(D.tend[t])),
+    return dict(stop_name=outside or stop_name(form, s), side="long" if s > 0 else "short", s=s, ladder=P.name, form=form, i=int(t), time=str(pd.Timestamp(D.tend[t])),
                 start_p=int(wave.i0), start_i=int(wave.s0), end_i=int(wave.e5), low_i=int(wave.low), ref_i=int(ref),
                 retrace=round(float(wave.ret), 4), wave_start=rv(wave.start), wave_end=rv(wave.end), entry=rv(entry),
                 stop=rv(stop), level=rv(level), dead0=bool((D.l[ref + 1:t + 1] <= stop).any()), **extra)
@@ -256,20 +277,30 @@ def hs_breaks(P, ts):
 
 
 # ---------------------------------------------------------------- 入り方2つ
+def continued(D, t):
+    """抜けの足 t の次の足が、入る向きの色で、抜けた足の終値より先で閉じたか(資料「次足の方向継続(フェイク除外)」)。"""  # K28
+    n = t + 1
+    if n >= len(D.c):
+        return False
+    past = D.c[t] if V.text("A97") == "beyond" else D.o[n]      # color: 向きの色ならよい
+    return bool(D.c[n] > past and D.c[n] > D.o[n])
+
+
 def next_bar(P, r):
     """抜けた次の足が入る向きの色で、抜けた足の終値より先で閉じたら、その足の終わりで入る(K28)。"""  # K28
     s = r["s"]
     D = P.D[s]
     t, n = r["i"], r["i"] + 1
-    past = D.c[t] if V.text("A97") == "beyond" else D.o[n]      # color: 向きの色ならよい
-    if n >= len(D.c) or not (D.c[n] > past and D.c[n] > D.o[n]):
+    if not continued(D, t):
         return None
-    entry, stop = D.c[n], stop_of(D, r["ref_i"], n)
+    entry = D.c[n]
+    stop, outside = stop_price(D, r["ref_i"], n, r)
     if not entry > stop:
         return None
     rv = lambda v: px(s * v)
     dead = bool(r["dead0"] or (D.l[r["ref_i"] + 1:n + 1] <= stop).any())
-    return dict(r, i=n, time=str(pd.Timestamp(D.tend[n])), entry=rv(entry), stop=rv(stop), dead0=dead)
+    return dict(r, i=n, time=str(pd.Timestamp(D.tend[n])), entry=rv(entry), stop=rv(stop), dead0=dead,
+                stop_name=outside or stop_name(r["form"], s))
 
 
 def retests(P, brk):
@@ -281,6 +312,8 @@ def retests(P, brk):
         s = b["s"]
         D, recs = P.D[s], P.recs[s]
         t0, ref, e5 = b["i"], b["ref_i"], b["end_i"]
+        if V.on("A122") and not continued(D, t0):          # K28: 次の足が続かなかった抜けは、戻りの入りにも使わない
+            continue
         start, end = s * b["wave_start"], s * b["wave_end"]
         line_form = b["form"] in ("SH", "HS")
         if line_form:

@@ -9,7 +9,7 @@ JA = {"up": "上", "down": "下", "range": "レンジ", "unknown": "不明"}
 def states(book):
     """4つの足の向きと山谷を先に作る。足 i の値は足 i までで決まる。4時間足の向きは所有者の決め方(M166)。"""
     P, bars = book.P, book.bars
-    out = {tf: dow_states(bars[tf], P.k_htf if tf == "D" else (P.k_h4 if tf == "H4" else K_OTHER)) for tf in ("W", "D", "H4", "H1")}
+    out = {tf: dow_states(bars[tf], P.k_htf if tf == "D" else (P.k_h4 if tf == "H4" else K_OTHER)) for tf in ("W", "D", "H4", "H1", "E")}
     out["H4"] = (book.st4, out["H4"][1])
     out["D"] = (book.daily, out["D"][1])
     return out
@@ -25,6 +25,21 @@ def directions(book, T, sign):  # CORE K07
         real[tf] = s
         favour[tf] = 0 if s not in ("up", "down") else (1 if (s == "up") == (sign > 0) else -1)
     return real, favour
+
+
+def dow_class(book):  # CORE K13
+    """4つの足の、山2つ・谷2つによる分類(上・下・レンジ・不明)。足 i の値は足 i まで。記録と絵に使う。
+    入る向きを決めるのは今までどおり(4時間足は押し安値の式。所有者 M166。こちらにはレンジが無い)。"""
+    P, bars = book.P, book.bars
+    return {tf: dow_states(bars[tf], P.k_htf if tf == "D" else (P.k_h4 if tf == "H4" else K_OTHER))[0] for tf in ("W", "D", "H4", "H1", "E")}
+
+
+def classify(book, T):  # CORE K13
+    out = {}
+    for tf in ("W", "D", "H4", "H1", "E"):            # E = 入る足
+        n = book.closed(tf, T)
+        out[tf] = str(book.dow[tf][n - 1]) if n else "unknown"
+    return out
 
 
 def labelled_swings(book, tf, T, last=8):  # CORE K13

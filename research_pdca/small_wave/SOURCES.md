@@ -25,3 +25,13 @@
 - 設計報告の PDF と その文字ファイル、所有者の参考画像
 - 見本の絵そのもの(round45 の絵は開いて見ていない)、round46 の絵
 - 2025-07-01 より後の値段(fxcm_m1_holdout・fxcm_m1_old は開いていない)
+
+## 51回目(資料の項目で作れる物を作った回)に読んだ物・読んでいない物
+- research_pdca/materials/LEDGER.md (全部。5376行。AI が書いた整理が混じる。元の教材ではない)
+- research_pdca/materials/owner_messages.txt (全部。M001〜M202)
+- research_pdca/materials/CORE.csv (全部の行)
+- research_pdca/materials/owner_decisions.md (全部)
+- 読んだ(資料ではない): 両方の FIDELITY・ASSUMPTIONS、triple2_draft の round48/review.md と round49/PREREG_draft.md、両方の調査のコード(主な所)、scripts/study_gate.py
+- 見た絵: この調査の charts/ の18枚
+- 読んでいない: 元のスライド2つ(.pptx)、設計報告の PDF、所有者の参考画像・見本画像、2025-07-01 より後の値段
+- 上の「LEDGER.md は読んでいない」は前の回の話

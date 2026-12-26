@@ -26,7 +26,13 @@ class Ctx:
         k = V.whole("A48")
         self.dow = {tf: S.dow_states(bars[tf], k) for tf in ("D", "W")}
         self.h4_end, self.h4_dir = direction_table(bars, V.text("A96"))          # 向きを見る上の足
-        self.ind, self.line_cache = {}, {}
+        self.ind, self.line_cache, self.dow_cache = {}, {}, {}
+
+    def dow_names(self, tf):
+        """ダウの分類(山2つ・谷2つで 上・下・レンジ・不明)。左右の本数は波の足と同じ A12。"""  # K13
+        if tf not in self.dow_cache:
+            self.dow_cache[tf] = S.dow_states(self.bars[tf], V.whole("A12"))[0]
+        return self.dow_cache[tf]
 
     def closed(self, tf, T):
         return int(np.searchsorted(self.bars[tf].end.values, T, side="right"))
@@ -127,8 +133,8 @@ class Ctx:
         return self.ind[tf]
 
 
-def slanted(h, l, a, hs, ls, role):
-    """所有者の斜め線: 期間の一番端から、A56 本以上離れた山谷へ引き、間のタッチが A57 回以上。一番急な1本。"""  # K17 K18 K22
+def slanted_all(h, l, a, hs, ls, role):
+    """所有者の斜め線の決まりに当てはまる線の全部: 期間の一番端から、A56 本以上離れた山谷へ引き、端の2点を数えないタッチが A57 回以上。"""  # K17
     n = len(h)
     price = l if role == "support" else h
     piv = ls if role == "support" else hs
@@ -137,17 +143,45 @@ def slanted(h, l, a, hs, ls, role):
     for b in piv[piv >= anchor + V.whole("A56")]:
         slope = (price[b] - price[anchor]) / (b - anchor)
         tj = piv[(piv > anchor) & (piv != b)]
-        if (np.abs(price[tj] - (price[anchor] + slope * (tj - anchor))) <= tol).sum() >= V.whole("A57"):
-            out.append((slope, -int(b), anchor, price[anchor]))
-    if not out:
-        return None
-    slope, _, at, y = max(out, key=lambda x: (abs(x[0]), x[1]))
-    return slope, y + slope * (n - 1 - at)          # 傾き、今の足での値
+        touch = tj[np.abs(price[tj] - (price[anchor] + slope * (tj - anchor))) <= tol]
+        if len(touch) >= V.whole("A57"):
+            out.append(dict(slope=slope, a=anchor, b=int(b), ya=price[anchor], touches=[int(j) for j in touch]))
+    return out
+
+
+def steepest(cands):
+    """同じ期間に何本も引ける時は、一番急な1本(同じ傾きなら2点目が早い物)。"""  # K18
+    return max(cands, key=lambda x: (abs(x["slope"]), -x["b"])) if cands else None
+
+
+def slanted(h, l, a, hs, ls, role):
+    """残す1本の (傾き, 今の足での値)。無ければ None。"""  # K22
+    x = steepest(slanted_all(h, l, a, hs, ls, role))
+    return None if x is None else (x["slope"], x["ya"] + x["slope"] * (len(h) - 1 - x["a"]))
+
+
+def line_counts(ctx, s, T):
+    """線を見る足(A64)ごとに、所有者の決まりだけの本数 → 残した本数。落とした本数の合計も返す(落とすのは K18 の一番急な1本以外だけ)。"""  # K20
+    text, lost = [], 0
+    for tf in V.words("A64"):
+        x = ctx.lines(s, tf, T)
+        for role in ("support", "resistance"):
+            n = len(slanted_all(x["h"], x["l"], x["a"], x["hs"], x["ls"], role))
+            kept = int(n > 0)
+            lost += n - kept
+            name = "支え" if (role == "support") == (s > 0) else "抑え"
+            text.append(f"{tf}{name}{n}→{kept}")
+    return " ".join(text), lost
 
 
 # K36
 def flips(h, l, c, atr, hs):
     """天井が床に変わった線: 2回抑え → ATR×A60 抜け → 戻って触れて上で閉じる。帯の一覧。"""  # K36
+    return [(x["lo"], x["hi"]) for x in flip_moments(h, l, c, atr, hs)]
+
+
+def flip_moments(h, l, c, atr, hs):
+    """帯と、3つの時点の足の番号(a・b=2回抑えた山、m=突破した足、r=役目が逆になって反発した最初の足)。"""  # K36
     n = len(h)
     same, brk, band = V.num("A59"), V.num("A60"), V.num("A61")
     out = []
@@ -165,8 +199,9 @@ def flips(h, l, c, atr, hs):
             if (c[m + 1:n] < zlo).any():
                 continue
             tail = slice(m + 1, n)
-            if ((l[tail] <= zhi + band * atr[tail]) & (l[tail] >= zlo - band * atr[tail]) & (c[tail] > zhi)).any():
-                out.append((zlo, zhi))
+            react = np.nonzero((l[tail] <= zhi + band * atr[tail]) & (l[tail] >= zlo - band * atr[tail]) & (c[tail] > zhi))[0]
+            if len(react):
+                out.append(dict(lo=zlo, hi=zhi, a=int(a), b=int(b), m=int(m), r=int(m + 1 + react[0])))
     return out
 
 
@@ -182,6 +217,53 @@ def candle_kind(D, i):
     if c[i] > o[i] and body >= V.num("A66") * a[i]:
         return "big"
     return None
+
+
+CANDLES = dict(pin="ピンバー", engulf="包み足", harami="はらみ足", big_up="大陽線", big_down="大陰線", lower_wick="長い下ひげ", upper_wick="長い上ひげ")
+
+
+def candle_kinds(D, i):
+    """足 i の形を全部(足 i と i-1 だけで決まる)。買いの向きの配列。big_wave/code/candles.py の kinds と同じ決め方。"""  # K41
+    o, h, l, c, a = (x[i] for x in (D.o, D.h, D.l, D.c, D.a))
+    po, pc = D.o[i - 1], D.c[i - 1]
+    body, up, down = abs(c - o), h - max(o, c), min(o, c) - l
+    found = []
+    if down >= V.num("A65") * body and down > up:
+        found.append("pin")
+    if c > o and pc < po and min(o, c) <= min(po, pc) and max(o, c) >= max(po, pc) and body > abs(pc - po):
+        found.append("engulf")
+    if max(o, c) <= max(po, pc) and min(o, c) >= min(po, pc):
+        found.append("harami")
+    if body >= V.num("A66") * a:
+        found.append("big_up" if c > o else "big_down")
+    if down > body:
+        found.append("lower_wick")
+    if up > body:
+        found.append("upper_wick")
+    return found
+
+
+def candle_names(D, i, sign):
+    """実際の値段の向きの名前(売りは陽線と陰線、上ひげと下ひげが入れ替わる)。"""  # K41
+    swap = dict(big_up="big_down", big_down="big_up", lower_wick="upper_wick", upper_wick="lower_wick")
+    return "・".join(CANDLES[k if sign > 0 else swap.get(k, k)] for k in candle_kinds(D, i)) or "特になし"
+
+
+def eight_items(x, D, t):
+    """入る前の8項目を 賛成(+1)・反対(-1)・不明(0) で記録する。決め方は AI(A124。big_wave の N36 と同じ形)。見送りには使わない(K48)。"""  # K47
+    higher = [x["dir_w"], x["dir_d"], x["dir_h4"]]
+    ind = x["ma"] + x["osc"]
+    out = dict(
+        eight_higher=-1 if -1 in higher else (1 if 1 in higher else 0),
+        eight_dow=x["dir_h4"],
+        eight_level=-1 if x["wall_atr"] <= V.num("A49") else (1 if x["axis_c"] else 0),
+        eight_shape=1,
+        eight_candle=1 if (x["rev_i"] is not None or x["confirm"]) else (-1 if "upper_wick" in candle_kinds(D, t) else 0),
+        eight_indicator=int(np.sign(ind)),
+        eight_fund=0,
+        eight_stop=1 if x["rr"] >= V.num("A87") - EPS else -1)
+    out["eight_against"] = sum(v == -1 for v in out.values())
+    return out
 
 
 def reversal_bar(D, r):
@@ -335,6 +417,7 @@ def judge(ctx, P, r, explain=False):
     if not (entry - stop > 0 and (end - entry) / (entry - stop) >= V.num("A87") - EPS):
         return out("rr")
     brk_ret = r.get("brk_retrace", r["retrace"])
+    # K09: 波の足(上の足)の戻り帯に来た形だけ(下の足の形だけでは理由にしない)
     if not (lo <= r["retrace"] <= hi and lo <= brk_ret <= hi):
         return out("depth")
     if V.text("A35") != "off":

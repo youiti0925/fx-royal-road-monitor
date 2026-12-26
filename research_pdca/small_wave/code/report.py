@@ -106,10 +106,14 @@ def parts(d, c, rng):
         比の帯=np.select([d.rr < mid, d.rr < hi], [f"{lo:g}〜{mid:g}倍", f"{mid:g}〜{hi:g}倍"], f"{hi:g}倍以上"),
         損切りの幅=np.where(d.stop_pips < small, f"{small:g}pips未満", f"{small:g}pips以上"), 年=d.time.astype(str).str[:4],
         一時間足=np.where(d.h1_against, "逆", "逆でない"), 指標を切っても残る=np.where(d.no_ind_ok, "残る", "残らない"), 向き=d.side.map({"long": "買い", "short": "売り"}),
+        資料どおりのトリプル=np.where(d.triple_as_written, "3つそろう", "そろわない"),                 # K29: 帯50〜61.8%・二番底/三回/三尊・役目が逆の線
+        日足レンジ=np.where(d.day_range, "レンジ", "レンジでない"),                                    # K11
+        上の足の食い違い=np.where(d.higher_split, "食い違う", "食い違わない"),                         # K12
         戻りの回数と深さ=d.ret_ideal.map({True: "1〜2回で深さも中", False: "外"}), 利確の手前の壁=np.where(d.wall_before_goal, "ある", "無い"))
     out = ["  参考の分け方(差+1pips、全部の入り)。ここから良い所を選ばない"]
     for col, title in (("比の帯", "利確÷損切り"), ("向き", "向き"), ("shape_name", "形"), ("axes", "根拠の数"), ("一時間足", "1時間足の向き"), ("指標を切っても残る", "指標を切ると"),
-                       ("戻りの回数と深さ", "戻りの回数と深さ"), ("損切りの幅", "損切りの幅"), ("利確の手前の壁", "利確の手前の大きな線"), ("年", "年")):
+                       ("戻りの回数と深さ", "戻りの回数と深さ"),
+                       ("資料どおりのトリプル", "資料どおりのトリプル根拠"), ("日足レンジ", "日足がレンジ"), ("上の足の食い違い", "上の足の食い違い"), ("損切りの幅", "損切りの幅"), ("利確の手前の壁", "利確の手前の大きな線"), ("年", "年")):
         for key, g in x[keep].groupby(col):
             k = g.index.values
             out.append("  " + arith.line(f"{title}={key}", arith.summary(r[k], c["real"].hit.values[k], c["waves"][k], c["weeks"][k], rng, boot=2000, trim=V.num("B10"))))
@@ -156,6 +160,19 @@ def release_counts(ctx, t):
             f"■ 急な値動き(ATRの{V.text('A43')}倍)の最中の入り: {sharp}(決め方は AI の仮定、所有者は未決)",
             f"■ すぐ先の大きな線(日足・週足の山谷と節目)までがATRの{V.text('A44')}倍以内の入り: {int((t.wall_atr <= V.num('A44')).sum())}。測ったATRは入る足(1分・5分・15分)の物。1分足の3倍は数pipsしかない",
             f"■ 1時間足の向きと逆の入り: {int(t.h1_against.sum())}/{len(t)}(止めていない。どれが上の足かは所有者が未決)"]
+
+
+def record_lists(t):
+    """入りの記録から出す行(成績は使わない)。分けて出す組、8項目の反対、集めていない物、線が落ちた場面。"""  # K20 K48
+    n = len(t)
+    on = lambda c: int(t[c].astype(bool).sum())
+    lost = t[t.lines_lost > 0]
+    return [f"■ 資料どおりのトリプル根拠(帯50〜61.8%・二番底/三回/三尊・役目が逆の線)の入り: {on('triple_as_written')}/{n}。ほかは別の組",
+            f"■ 日足がレンジの入り(別の組): {on('day_range')}/{n}。週足・日足・4時間足・1時間足が食い違う入り(別の組): {on('higher_split')}/{n}(どれが上の足かは所有者が未決)",
+            f"■ 8項目に反対が1つでもある入り: {int((t.eight_against > 0).sum())}/{n}(見送っていない。所有者が未決)",
+            f"■ ファンダ: 未収集 {int((t.fundamentals == '未収集').sum())}/{n}",
+            f"■ 所有者の線の決まりに当てはまるのに落とした線がある場面: {len(lost)}/{n}(落とすのは「一番急な1本」以外だけ)"] \
+        + [f"- {r.time[:16]} {r.ladder}: {r.lines_count}" for r in lost.itertuples()]
 
 
 def cut_test():
@@ -240,6 +257,7 @@ def main():
     tables = {k: {n: tables[k][n] for n in V.words("A83")} for k in tables}
     pooled = {k: choose.pool(tables[k]) for k in tables}
     print("\n".join(checked_lists() + coverage() + header(tables, pooled) + release_counts(ctx, pooled[target])))
+    print("\n".join(record_lists(pooled[target])))
     rng = np.random.default_rng(V.whole("B02"))
     got = analyse(rng, Market(m1_quotes(), bars, ctx), tables, pooled, V.whole("B01"))
     print("\n".join(show_all(got, target, rng)))

@@ -46,6 +46,7 @@ class Book:
         self.side = {s: {k: (bars[k] if s > 0 else mirror(bars[k])) for k in self.ends} for s in (1, -1)}
         self.ind = {s: I.table(self.side[s]["E"]) for s in (1, -1)}
         self.states = D.states(self)
+        self.dow = D.dow_class(self)
         self.events = pd.read_csv(CAL, encoding="utf-8-sig", keep_default_na=False).to_dict("records") if CAL.exists() else []
         self.m15dir = {s: dow_states(self.side[s]["E"], D.K_OTHER)[0] for s in (1, -1)}
 
@@ -235,7 +236,10 @@ def one(book, r):
     first = int(r.s if r.kind in SHAPES else r.test1_i)
     x = dict(
         fundamentals="未収集", calendar=cal, favour=favour, dirs=real,
-        swings={tf: D.labelled_swings(book, tf, T) for tf in ("W", "D", "H4", "H1")},
+        swings={tf: D.labelled_swings(book, tf, T) for tf in ("W", "D", "H4", "H1", "E")},
+        dow=D.classify(book, T),                                             # CORE K13
+        # CORE K29: 資料どおりのトリプル根拠(帯 50〜61.8%・反転の形(二番底・三尊だけ)・役目が逆の線)。記録と分けた表だけ
+        b_pattern=r.kind not in SHAPES, triple_as_written=bool(axis_a and r.kind not in SHAPES and axis_c),
         lines=sl, horizontal=horizontal, flips=flips, axis_a=axis_a, axis_b=True, axis_c=axis_c,
         axis_count=int(axis_a) + 1 + int(axis_c),
         zone=(zone_lo, zone_hi), zone_name=f"4時間足の波の戻り帯(深さ {100 * deep:.0f}%)", in_zone=bool(F.ZONE[0] <= deep <= F.ZONE[1]),
@@ -283,6 +287,11 @@ def flat(x):
            "指標_前24時間": "; ".join(cal["before"] or []), "指標_後24時間": "; ".join(cal["after"] or []),
            "指標_表に無い物": cal["gaps"]}
     out.update({f"向き_{k}": D.JA[v] for k, v in x["dirs"].items()})
+    out.update({f"ダウ分類_{k}": D.JA[v] for k, v in x["dow"].items()})     # CORE K13
+    higher = [x["favour"][t] for t in ("W", "D", "H4", "H1")]
+    out["上の足が食い違う"] = 1 in higher and -1 in higher                   # CORE K12: 分けて出す組
+    out["日足がレンジ"] = x["dirs"]["D"] == "range"                          # CORE K11: 分けて出す組
+    out.update({"反転の形が資料の形": x["b_pattern"], "資料どおりのトリプル": x["triple_as_written"]})     # CORE K29
     for role, name in (("support", "入る側"), ("resistance", "反対側")):
         s = x["lines"][role]
         out[f"斜めの線_{name}_決まりだけの本数"] = s["by_owner_rule"]
@@ -297,6 +306,7 @@ def flat(x):
     out["発表の幅の中"] = " ".join(cal["near"] or [])
     out.update({"帯": x["zone_name"], "軸A": x["axis_a"], "軸B": x["axis_b"], "軸C_転換の線": x["axis_c"], "軸の数": x["axis_count"],
                 "反転の足": "" if x["reversal"] is None else x["reversal"][1], "反転の足が閉じた時": x["reversal_time"], "判断の足の形": x["candle"], "確認の足": x["confirm"],
+                # CORE K43: 抜け・戻りの入り方と、戻りの深さ(3通り)・回数は記録。深さと回数で落とさない(資料は「理想」)
                 "入り方": x["entry_strategy"], "戻りの深さATR": "" if x["retest_depth_atr"] is None else round(x["retest_depth_atr"], 2),
                 **{f"戻りの深さ_{k}": round(x["retest_depths"][k], 2) if x["retest_depths"] else "" for k in ("抜けた後の端から", "抜けた足の終値から", "ネックの内側へ")},
                 "ため": x["buildup"], "損切りの溜まり": x["stop_pile"], "収束の中": x["converging"],

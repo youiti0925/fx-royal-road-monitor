@@ -173,6 +173,9 @@ def wave_picture(view, r, x, name):  # CORE K09
     xg = ig - first
     assert abs((d.h if long else d.l).iloc[xg] - r.g1) < 0.002, "利確の山が合わない"
     ax.axhspan(*zone, color=BAND, alpha=0.30, lw=0, zorder=1)
+    # CORE K31: 始まりから端(上げは安値→高値、下げは高値→安値)の 50〜61.8% の帯 = 根拠A
+    prime = sorted(r.wave_end - k * (r.wave_end - r.wave_start) for k in Rc.ZONE_AXIS)
+    ax.axhspan(*prime, color=ORANGE, alpha=0.40, lw=0, zorder=1.5)
     ax.plot([x0, x1], [r.wave_start, r.wave_end], color=BLUE, lw=6, zorder=5, solid_capstyle="round")
     ax.plot([x0, x1], [r.wave_start, r.wave_end], "o", color=BLUE, ms=12, zorder=6)
     ax.plot([last], [r.entry], "o", color=BLACK, ms=13, mec="white", mew=2, zorder=7)
@@ -189,6 +192,7 @@ def wave_picture(view, r, x, name):  # CORE K09
     place(fig, ax, "始まり", (x0, r.wave_start), BLUE, taken, keep, boxes)
     place(fig, ax, "端", (x1, r.wave_end), BLUE, taken, keep, boxes)
     place(fig, ax, "利確の線", ((xl + last) / 2, r.g1), GREEN, taken, keep, boxes, size=20)
+    place(fig, ax, "A 50〜61.8%", (last * 0.55, (prime[0] + prime[1]) / 2), "#8a4b00", taken, keep, boxes, size=18)   # CORE K29
     return fig, [(ax, d, keep, [r.g1])]
 
 
@@ -236,7 +240,7 @@ def shape_picture(view, r, x, name):  # CORE K39
         xs = [i - first for i, _, _ in pts] + ([b] if b < last else []) + [last]
         ys = [v for _, v, _ in pts] + ([d.c.iat[b]] if b < last else []) + [r.entry]
         assert xs == sorted(xs) and abs(d.c.iat[last] - r.entry) < 0.002
-        fig, ax = frame("② " + ({"double": "二番底", "hs": "逆三尊"} if up > 0 else {"double": "二番天井", "hs": "三尊"})[r.form], d)
+        fig, ax = frame("② B " + ({"double": "二番底", "hs": "逆三尊"} if up > 0 else {"double": "二番天井", "hs": "三尊"})[r.form], d)
         ax.plot(xs, ys, color=BLUE, lw=4.5, zorder=5, solid_capstyle="round", solid_joinstyle="round")
         ax.plot([i - first for i, _, k in pts if k == "test"], [v for _, v, k in pts if k == "test"], "o", color=BLUE, ms=12, mec="white", mew=2, zorder=6)
         right = last + len(d) * 0.42
@@ -332,17 +336,20 @@ def entry_picture(view, r, x, name):  # CORE K60
 
 def direction_picture(view, r, x, name):  # CORE K13
     """週足・日足・4時間足・1時間足の向きと、使った山と谷(HH 高値更新・HL 安値切り上げ・LH 高値切り下げ・LL 安値更新)。"""
-    fig, grid = plt.subplots(2, 2, figsize=(12, 12), dpi=DPI)
+    fig, grid = plt.subplots(2, 3, figsize=(18, 12), dpi=DPI)
+    grid.flat[5].axis("off")
     fig.subplots_adjust(left=0.015, right=0.985, top=0.885, bottom=0.015, hspace=0.12, wspace=0.03)
-    fig.suptitle("④ 4つの足の向き", fontsize=30, y=0.985)
+    fig.suptitle("④ 足ごとの向き", fontsize=30, y=0.985)
     out = []
-    for ax, (tf, ja) in zip(grid.flat, (("W", "週足"), ("D", "日足"), ("H4", "4時間足"), ("H1", "1時間足"))):
+    for ax, (tf, ja) in zip(grid.flat, (("W", "週足"), ("D", "日足"), ("H4", "4時間足"), ("H1", "1時間足"), ("E", "入る足"))):
         d, sw = view.upto(int(r.i), tf), x["swings"][tf]
         first = max(0, min((sw[0][0] if sw else len(d)) - 4, len(d) - 30))
         d = d.iloc[first:].reset_index(drop=True)
         candles(ax, d)
-        fav = x["favour"][tf]
-        ax.set_title(f"{ja}: {D.JA[x['dirs'][tf]]}" + {1: "(同じ向き)", -1: "(逆向き)", 0: ""}[fav], fontsize=24, color={1: GREEN, -1: RED, 0: GREY}[fav], pad=6)
+        fav = x["favour"].get(tf, 0)
+        head = D.JA[x["dirs"][tf]] + {1: "(同じ向き)", -1: "(逆向き)", 0: ""}[fav] + " / " if tf in x["dirs"] else ""
+        ax.set_title(f"{ja}: {head}山谷の形 {D.JA[x['dow'][tf]]}",   # CORE K13
+                     fontsize=21, color={1: GREEN, -1: RED, 0: GREY}[fav], pad=6)
         last, lo, hi = len(d) - 1, d.l.min(), d.h.max()
         ax.set_ylim(lo - (hi - lo) * 0.16, hi + (hi - lo) * 0.16)
         ax.set_xlim(-max(2, len(d) * 0.05), last + max(3, len(d) * 0.13))
@@ -398,7 +405,7 @@ def line_picture(view, r, x, name):  # CORE K22
         keep_xy.append(([x0, last], [mid, mid]))
         for i in (use["a"], use["b"], use["m"], use["r"]):            # 2回抑え・突破・役目が逆の4つの足
             ax.plot([i - first], [mid], "s", color=ORANGE, ms=9, mec="white", mew=1.2, zorder=7)
-        marks.append(("役目が逆の線", (use["r"] - first, mid), ORANGE))
+        marks.append(("C 役目が逆の線", (use["r"] - first, mid), ORANGE))     # CORE K29
     if not use and any(h["strong"] for h in x["horizontal"].values()):        # 転換の線が無い時は、3回以上止まった値段の線を使っている
         key = next(k for k in ("損切り", "ネック", "利確") if x["horizontal"][k]["strong"])
         v = {"損切り": r.stop, "ネック": r.neck, "利確": r.g1}[key]
@@ -415,7 +422,7 @@ def line_picture(view, r, x, name):  # CORE K22
     return fig, [(ax, d, keep, [])]
 
 
-KINDS = (("1_wave", wave_picture), ("2_shape", shape_picture), ("3_entry", entry_picture), ("5_lines", line_picture))
+KINDS = (("1_wave", wave_picture), ("2_shape", shape_picture), ("3_entry", entry_picture), ("4_dirs", direction_picture), ("5_lines", line_picture))
 SEED, MOST = 20261226, 40
 
 

@@ -24,15 +24,18 @@ import rules
 import values as V
 
 # 候補の作り方を変える数字(これが同じなら候補は使い回せる)
-GEN = {"line": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A20 A23 A24 A25 A26 A27 A28 A29 A30 A31 A33 A34 A36 A37 A38 A39 A97".split(),
-       "hs": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A21 A33 A34 A36 A37 A38 A39 A44 A45 A46 A97".split()}
+GEN = {"line": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A20 A23 A24 A25 A26 A27 A28 A29 A30 A31 A33 A34 A36 A37 A38 A39 A97 A122 A123".split(),
+       "hs": "A03 A06 A07 A08 A12 A14 A15 A16 A17 A18 A19 A21 A33 A34 A36 A37 A38 A39 A44 A45 A46 A97 A122 A123".split()}
 TARGETS = ("near", "far")
 CODE = ("candidates.py", "structure.py", "shapes.py", "data.py")
 COLS = ("target", "ladder", "side", "etype", "form", "shape_name", "time", "entry", "stop", "goal", "goal_name", "goal_time", "level", "wave_start",
         "wave_end", "retrace", "brk_retrace", "lastleg_start", "lastleg_retrace",
         "ret_no", "depth_atr", "i", "low_i", "ref_i", "axes", "axis_a", "axis_b", "axis_c", "five", "dow_wave", "ma", "osc",
         "confirm", "rev_i", "rev_kind", "rev_time", "dir_w", "dir_d", "dir_h4", "dir_h1", "h1_against", "week_name", "day_name", "wall_atr",
-        "wall_before_goal", "goal_passed", "no_ind_ok", "ret_ideal", "build_lows", "build_squeeze", "rr", "stop_pips", "stop_pips_m5", "target_pips", "spread_pips")
+        "wall_before_goal", "goal_passed", "no_ind_ok", "ret_ideal", "build_lows", "build_squeeze", "rr", "stop_pips", "stop_pips_m5", "target_pips", "spread_pips",
+        "stop_name", "entry_strategy", "zone_name", "fundamentals", "in_prime", "b_pattern", "triple_as_written", "day_range", "higher_split",
+        "dow_w", "dow_d", "dow_h4", "dow_h1", "dow_wave_name", "dow_entry_name", "candle", "rev_candle", "lines_lost", "lines_count",
+        "eight_higher", "eight_dow", "eight_level", "eight_shape", "eight_candle", "eight_indicator", "eight_fund", "eight_stop", "eight_against")
 STATE = {"up": "上", "down": "下", "range": "レンジ", "unknown": "不明"}
 
 
@@ -109,6 +112,7 @@ def record(bars, ctx, name, rows, pairs, spread):
         pairs[name] = C.Pair(bars, name)
     P = pairs[name]
     h1 = rules.direction_table(bars, "H1")                  # 1時間足の向き(記録だけ。決まりには使わない)
+    dow = {tf: ctx.dow_names(tf) for tf in ("H4", "H1", P.wave)}
     out = []
     for r in rows:
         why, info = rules.judge(ctx, P, r, explain=True)
@@ -134,7 +138,9 @@ def record(bars, ctx, name, rows, pairs, spread):
         x["rev_time"] = str(pd.Timestamp(D.tend[x["rev_i"]])) if x["rev_i"] is not None else ""
         x["lastleg_start"], x["lastleg_retrace"] = C.last_leg(P, x)
         m5 = bars["M5"].atr.values[ctx.closed("M5", T) - 1]
-        x["stop_pips_m5"] = round(float(D.c[t] - D.l[x["ref_i"]] + V.num("A18") * m5) / data.PIP, 1)
+        # 構造の値段 = 損切り + ATR×A18。そこから M5 の ATR で置き直した時の幅
+        base = x["s"] * x["stop"] + V.num("A18") * D.a[t] if x["stop_name"] == "反対側の線の外" else D.l[x["ref_i"]]
+        x["stop_pips_m5"] = round(float(D.c[t] - base + V.num("A18") * m5) / data.PIP, 1)
         x.setdefault("brk_retrace", None)
         if x["brk_retrace"] is None:
             x["brk_retrace"] = x["retrace"]
@@ -143,6 +149,27 @@ def record(bars, ctx, name, rows, pairs, spread):
         x["stop_pips"] = round((x["entry"] - x["stop"]) * s / data.PIP, 1)
         x["target_pips"] = round((x["goal"] - x["entry"]) * s / data.PIP, 1)
         x["spread_pips"] = round(float(spread[1][spread[0].searchsorted(pd.Timestamp(x["time"]).to_datetime64()) - 1]), 2)
+        lo, hi = V.nums("A33"), V.num("A34")
+        x["entry_strategy"] = "retest" if x["etype"] == "戻り" else "breakout"                     # K43
+        x["zone_name"] = f"{P.wave}足の波の戻り帯({100 * V.num('A33'):g}〜{100 * V.num('A34'):g}%)"   # K09
+        x["fundamentals"] = "未収集"                                                              # K01: 元データが無い
+        pl, ph = V.nums("A126")
+        x["in_prime"] = bool(pl - rules.EPS <= x["retrace"] <= ph + rules.EPS)                    # K31: 資料の帯だけ(記録)
+        x["b_pattern"] = bool(x["form"] != "SH" and x["axis_b"])                                  # K29: 資料の反転の形(二番底・三回・三尊)だけ
+        x["triple_as_written"] = bool(x["in_prime"] and x["b_pattern"] and x["axis_c"])           # K29
+        x["day_range"] = x["day_name"] == STATE["range"]                                          # K11: 日足がレンジの組
+        dirs = [x["dir_w"], x["dir_d"], x["dir_h4"], x["dir_h1"]]
+        x["higher_split"] = 1 in dirs and -1 in dirs                                              # K12: 上の足どうしが食い違う組
+        x["dow_w"], x["dow_d"] = x["week_name"], x["day_name"]
+        for col, tf in (("dow_h4", "H4"), ("dow_h1", "H1"), ("dow_wave_name", P.wave)):           # K13: HH/HL式の分類(記録)
+            k = ctx.closed(tf, T)
+            x[col] = STATE[dow[tf][k - 1]] if k else "不明"
+        k = ctx.closed(P.entry, T)                                                                # K13: 入る足の分類(直近3000本)
+        x["dow_entry_name"] = STATE[rules.S.dow_states(ctx.bars[P.entry].iloc[max(0, k - 3000):k], V.whole("A12"))[0][-1]] if k else "不明"
+        x["candle"] = rules.candle_names(D, t, s)                                                 # K41
+        x["rev_candle"] = rules.candle_names(D, x["rev_i"], s) if x["rev_i"] is not None else ""  # K41
+        x["lines_count"], x["lines_lost"] = rules.line_counts(ctx, s, T)                          # K20
+        x.update(rules.eight_items(x, D, t))                                                      # K47
         out.append(x)
     return pd.DataFrame(out).reindex(columns=list(COLS))
 

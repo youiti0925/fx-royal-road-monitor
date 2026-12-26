@@ -13,6 +13,8 @@ PREREG.md と OWNER_APPROVAL.md は作っていないので、門(`scripts/study
 | `python test_arith.py`・`python test_report.py` | 作り物の足での試験 |
 | `python noise_test.py run --out <フォルダ>`・`table` | でたらめな値動きで決まり全部を通す試験(80個で1時間くらい) |
 | `python freeze.py` | 登録に貼る指紋の行 |
+| `python charts.py` | 点検用の見本の絵 `charts/eNN_a.png`(波・入る所・線)と `eNN_b.png`(各足の山谷)。見た記録は `charts/selfcheck.csv` |
+| `python selfcheck.py ../charts ../charts/selfcheck.csv` | 全部の絵に見た記録があるか |
 | `python report.py` | 成績。門・指紋・主の利確の線・指標の表の期間のどれかがだめなら止まる |
 
 `data/` は git に入らない設定。残すなら `git add -f`。
@@ -27,3 +29,10 @@ PREREG.md と OWNER_APPROVAL.md は作っていないので、門(`scripts/study
 つまり、承認だけでは足りない。2〜4 が残っている。
 
 前の調査の原因と対策: `../triple2_draft/causes/causes.md`
+
+## 51回目の直し
+- 戻りの入りも「次の足が続いた抜け」だけ(K28、`A122`。off で前の作り)。
+- 旗・三角の損切りは反対側の線の外にも置く(K53、`A123`。off で前の作り)。
+- 前の回の数と比べる: `SW_OVERRIDE` に {"A122":"off","A123":"off"}。
+- 線: 作る物 = 斜めの支え・抑え、役目が逆の水平の帯、首、旗・三角の線。作らない物 = チャネル線。
+- `triple2_draft/round49/PREREG_draft.md` の指紋は、今のコードと値より前の物。登録する時は作り直す。`data/vary.csv` も前の物。

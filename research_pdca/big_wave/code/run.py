@@ -33,11 +33,12 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--switches", action="store_true")
     ap.add_argument("--sell-h4", action="store_true")
+    ap.add_argument("--no-k28", action="store_true", help="戻りの入りに次の足の続きを求めない(前の作り)")
     a = ap.parse_args()
     if a.switches:
         judge = Q.load()
         for k in ((),) + tuple((k,) for k in Q.SWITCHES) + (("K53_線の外",),):
-            got = [judge.choose(s, switches=k) for s in VERSIONS.values()]
+            got = [judge.choose(s, switches=k, k28=not a.no_k28) for s in VERSIONS.values()]
             print(k[0] if k else "今の版", " / ".join(f"場面 {len(Q.scenes(d))} 回数 {len(d)}" for d in got))
         return
     if not a.out:
@@ -48,8 +49,8 @@ def main():
     for name, sell4h in VERSIONS.items():
         if a.sell_h4 and not sell4h:
             continue
-        d = judge.choose(sell4h)
-        off = judge.choose(sell4h, indicators=False)
+        d = judge.choose(sell4h, k28=not a.no_k28)
+        off = judge.choose(sell4h, indicators=False, k28=not a.no_k28)
         keys = lambda t: set(zip(t.side, t.time))
         print(f"{name}: 機会 {len(set(Q.opportunities(d)))} scenes {len(Q.scenes(d))} entries {len(d)} / 指標を全部切ると scenes {len(Q.scenes(off))} entries {len(off)}"
               f" (消える {len(keys(d) - keys(off))}, 増える {len(keys(off) - keys(d))})")

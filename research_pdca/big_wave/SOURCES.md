@@ -43,3 +43,12 @@
 ## 43回目(2026-12-26、三尊の直し・回数の上限・最後の波の版・所有者向けのページ)に読んだ物・読んでいない物
 - 読んだ: owner_messages.txt の M150〜M202、owner_decisions.md の後ろの90行、docs/doctrine_v7.md の 360〜400行と引いた言葉の行、round38/summary.md、round42 の counts.csv・owner24_found.csv とコード(finder42・lib42・base42・count42・run42)、round40 のコード(gen40・cond40・tab40)、big_wave のコードと書類、scripts/study_gate.py の前半、docs/research/round2/index.html のボタンの作り
 - 読んでいない: CORE.csv(この回は開いていない。FIDELITY の番号は前の回のまま)、LEDGER.md、所有者の10段階の手順、元のスライド2つ(未読)、ドライブの資料、所有者の参考画像、round41
+
+## 51回目(資料の項目で作れる物を作った回)に読んだ物・読んでいない物
+- research_pdca/materials/LEDGER.md (全部。5376行。AI が書いた整理が混じる。元の教材ではない)
+- research_pdca/materials/owner_messages.txt (全部。M001〜M202)
+- research_pdca/materials/CORE.csv (全部の行)
+- research_pdca/materials/owner_decisions.md (全部)
+- 見た絵: この調査の charts/ の65枚(小さく縮めた一覧で)
+- 読んでいない: 元のスライド2つ(.pptx)、設計報告の PDF、所有者の参考画像・見本画像、2025-07-01 より後の値段
+- 上の「LEDGER.md は一部だけ」は前の回の話

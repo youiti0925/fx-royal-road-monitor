@@ -21,8 +21,8 @@
 
 ## 注意
 - `scripts/study_gate.py --audit` は一部のコードを「成績のスクリプトかもしれない」と出す(損切りの幅の列名 pips や、報告の言葉に反応する)。成績は計算していない。
-- 点検用の絵 `charts/e*.png` は今の版で作り直した(判断の時までの足だけ。字の重なり無し)。**目の確かめはしていない**ので、`charts/selfcheck.csv`(前の版の記録)とは合わず、selfcheck.py は通らない。
-- 目で見たのは所有者向けの絵 `charts/owner/`(16枚)だけ。
+- 点検用の絵 `charts/e*.png`(65枚)は今の版で作り直し、作った本人が一覧で見て `charts/selfcheck.csv` に記録した(51回目)。
+- 51回目: 戻りの入りにも「次の足が続いた抜け」を当てる(K28)。`python run.py --no-k28` で前の作り。
 - `../triple2_draft/big_wave_papers/sensitivity.py` は消した前の版のコードを使うので、今は動かない。
 - `charts/` と `data/` は .gitignore の対象(残すなら `git add -f`)。予定表 data/calendar.csv は code/event_calendar_build.py で作る。
 
