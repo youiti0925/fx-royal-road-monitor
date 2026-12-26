@@ -1,5 +1,6 @@
 """所有者に ○× を聞く10枚のページを作る(docs/research/round60/)。判断の足より後は描かない。勝ち負けは計算しない。
 使い方: python make.py          ページと絵と key.csv を作る
+        python make.py small    小さい波(15分足→1分足)の10枚(docs/research/round61/)。check も付けられる
         python make.py check    1枚ずつ、判断の時で1分足を切って作り直し、同じ絵になるかを見る"""
 import io
 import sys
@@ -22,6 +23,10 @@ import tables as T
 SEED = 60
 OUT = D.REPO / "docs/research/round60"
 HTF, LTF = "H4", "M15"
+SMALL = "small" in sys.argv[1:]
+KEY, NAME, OLD = HERE / "key.csv", "大きい波", dict(headmin=0)
+if SMALL:  # 頭の直しの後に作ったので、直す前の一覧からは引かない
+    HTF, LTF, OUT, KEY, NAME, OLD = "M15", "M1", D.REPO / "docs/research/round61", HERE / "key_small.csv", "小さい波", {}
 STRATA = (("A", 3, "三尊・逆三尊: 抜けの終値が2つ目の首の点を越えた"), ("B", 2, "三尊・逆三尊: 越えていない"),
           ("C", 2, "二番底・二番天井"), ("D", 2, "押しの終わりの旗・三角"), ("E", 1, "抜けた線に戻る"))
 plt.rcParams["font.family"] = "IPAPGothic"
@@ -254,7 +259,7 @@ footer{font-size:15px;text-align:center;background:#1c1c1c;color:#fff;font-weigh
 <script>
 (function(){
 var N=@N@,a={};
-function text(){var t=[];for(var i=1;i<=N;i++)t.push(i+(a[i]==='o'?'\\u25cb':a[i]==='x'?'\\u00d7':'-'));return '大きい波: '+t.join(' ');}
+function text(){var t=[];for(var i=1;i<=N;i++)t.push(i+(a[i]==='o'?'\\u25cb':a[i]==='x'?'\\u00d7':'-'));return '@NAME@: '+t.join(' ');}
 var out=document.getElementById('out'),msg=document.getElementById('msg');
 function paint(){
   document.querySelectorAll('button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',a[b.dataset.k]===b.dataset.v?'true':'false');});
@@ -285,7 +290,7 @@ def main():
     d = rows(mk)
     OUT.mkdir(parents=True, exist_ok=True)
     cards, key = [], []
-    for n, (stratum, r) in enumerate(choose(rows(mk, dict(headmin=0)), d), 1):
+    for n, (stratum, r) in enumerate(choose(rows(mk, OLD) if OLD else d, d), 1):
         up, low = pictures(mk, r)
         (OUT / f"card{n:02d}_a.png").write_bytes(up)
         (OUT / f"card{n:02d}_b.png").write_bytes(low)
@@ -294,13 +299,13 @@ def main():
                         method=r.method, pattern=r.pattern, etype=r.etype, entry=r.entry, stop=r.stop, target=r.target,
                         rr=r.rr_top, stop_pips=r.stop_pips, daily_against=r.daily_against, opp=r.opp,
                         pool_size=len(pool(d, stratum))))
-    (OUT / "index.html").write_text(PAGE.replace("@CARDS@", "\n".join(cards)).replace("@N@", str(len(cards))), encoding="utf-8")
-    pd.DataFrame(key).to_csv(HERE / "key.csv", index=False, encoding="utf-8-sig")
+    (OUT / "index.html").write_text(PAGE.replace("@CARDS@", "\n".join(cards)).replace("@N@", str(len(cards))).replace("@NAME@", NAME), encoding="utf-8")
+    pd.DataFrame(key).to_csv(KEY, index=False, encoding="utf-8-sig")
     print(pd.DataFrame(key).to_string())
 
 
 def check():
-    key = pd.read_csv(HERE / "key.csv", encoding="utf-8-sig")
+    key = pd.read_csv(KEY, encoding="utf-8-sig")
     ok = []
     for k in key.itertuples():
         mk = D.Market(cut=pd.Timestamp(k.time))
@@ -316,4 +321,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check() if sys.argv[1:] == ["check"] else main()
+    check() if "check" in sys.argv[1:] else main()
