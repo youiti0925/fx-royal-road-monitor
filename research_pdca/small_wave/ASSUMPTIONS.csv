@@ -3,102 +3,137 @@ A01 通貨ペア,USDJPY,owner,Q8・Q9 通貨ペアと時間足: ドル円、5分
 "A02 期間(始め,終わりの前)","2022-01-01,2025-07-01",ai_assumption,,code/data.py:period,data,作業の指示で与えた期間。楽天ではない,,,,,
 A03 足の組(波>入る足),S1:H1>M5;S6:H1>M15;S4:H1>M1;S2:M30>M5;P15:M15>M5;S3:M15>M1;P05:M5>M1,ai_assumption,M171 同じ見方(波・フィボ・型・転換ライン)を、足を 1 段ずつ下げてやる(例の文は AI が書いた),code/candidates.py:ladders,data,7組を選んだのはAI。所有者の答えは「5分足」(M162)と「足を下げる」(M171/172),,,,,
 A04 値段のデータ,FXCM 1分足 bid(時刻はUTCとみなす),ai_assumption,楽天かな(M139),code/data.py:build_bars,data,楽天のデータではない,,,,,
-A05 日足・4時間足の区切り,ny17,ai_assumption,,code/data.py:build_bars,data,,utc,324,,,4
-A06 これより前の抜けは使わない,2022-01-07,ai_assumption,,code/candidates.py:generate,data,,2022-01-01,328,2022-04-01,281,47
+A05 日足・4時間足の区切り,ny17,ai_assumption,,code/data.py:build_bars,data,,,,,,
+A06 これより前の抜けは使わない,2022-01-07,ai_assumption,,code/candidates.py:generate,data,,,,,,
 A07 ATRの本数,14,material,Average True Range (14期間),code/data.py:atr,data,,,,,,
-A08 ATRのならし方,wilder,ai_assumption,,code/data.py:atr,data,,simple,313,,,15
-A12 波の足と4時間足の山谷(左右の本数),5,ai_assumption,M166 あってる(4時間足の絵への答え),code/structure.py:push_states code/rules.py:Ctx,wave,下の足の組の波へ持ち込んだのはAI,3,310,7,321,18
+A08 ATRのならし方,wilder,ai_assumption,,code/data.py:atr,data,,,,,,
+A12 波の足と4時間足の山谷(左右の本数),5,ai_assumption,M166 あってる(4時間足の絵への答え),code/structure.py:push_states code/rules.py:Ctx,wave,下の足の組の波へ持ち込んだのはAI,,,,,
 A13 売りは上下を逆にして買いと同じ決まり,mirror,ai_assumption,,code/structure.py:mirror,wave,,,,,,
-A14 波の始まりを探す本数,250,ai_assumption,,code/structure.py:start_index,wave,所有者は「流れの始点から」(M164)。本数は決めていない,120,368,500,244,84
-A15 波を終わりとみなす戻り,0.786,ai_assumption,最終ライン. その先 = トレンド失効,code/structure.py:held_end,wave,資料は損切り・フィボの段の話。波の終わりと読むのはAI,0.7,347,1.0,299,29
-A16 候補を持つ押しの深さ,"0.382,0.786",ai_assumption,,code/candidates.py:Pair,wave,戻りの数え方(波が変わったら打ち切る)に使う,"0.382,0.618",328,"0.382,1.0",328,0
+A14 波の始まりを探す本数,250,ai_assumption,,code/structure.py:start_index,wave,所有者は「流れの始点から」(M164)。本数は決めていない,,,,,
+A15 波を終わりとみなす戻り,0.786,ai_assumption,最終ライン. その先 = トレンド失効,code/structure.py:held_end,wave,資料は損切り・フィボの段の話。波の終わりと読むのはAI,,,,,
+A16 候補を持つ押しの深さ,"0.382,0.786",ai_assumption,,code/candidates.py:Pair,wave,戻りの数え方(波が変わったら打ち切る)に使う,,,,,
 A17 抜けとみなす幅(ATR倍),0.3,material,実体抜けの幅は ATR×0.3 以上を目安。,code/candidates.py:broke code/shapes.py:Detector,entry,,,,,,
-A18 損切りの少し外(ATR倍),0.5,owner,Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍,code/candidates.py:stop_of,exit,どの足のATRかはAI(入る足の判断の足),,,,,
-A19 形の山と谷(左右の本数),3,ai_assumption,,code/candidates.py:Side,shape,,2,374,5,288,46
-A20 旗・三角の線の山と谷(左右の本数),3,ai_assumption,,code/shapes.py:swing_pivots,shape,,2,373,5,281,47
-A21 三尊の頭と同じ高さとみなす幅(ATR倍),0.5,ai_assumption,2山の安値差はATRの0.5倍以内が目安。,code/candidates.py:hs_points,shape,資料の文は二番底の話,0.3,336,0.7,317,11
+A18 損切りの少し外(ATR倍),0.5,owner,Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍,code/candidates.py:stop_of,exit,所有者が決めたのは「0.5倍」だけ。どの足の ATR かは A119,,,,,
+A19 形の山と谷(左右の本数),3,ai_assumption,,code/candidates.py:Side,shape,,,,,,
+A20 旗・三角の線の山と谷(左右の本数),3,ai_assumption,,code/shapes.py:swing_pivots,shape,,,,,,
+A21 三尊の頭と同じ高さとみなす幅(ATR倍),0.5,ai_assumption,2山の安値差はATRの0.5倍以内が目安。,code/candidates.py:hs_points,shape,資料の文は二番底の話,,,,,
 A22 二番底の2つの底の差(ATR倍),0.5,material,2山の安値差はATRの0.5倍以内が目安。,code/rules.py:second_bottom,shape,,,,,,
-A23 形の線からはみ出してよい幅(ATR倍),0.5,ai_assumption,,code/shapes.py:Detector,shape,,0.3,278,0.7,362,50
-A24 線を水平とみなす幅(ATR倍),0.5,ai_assumption,,code/shapes.py:classify,shape,,0.3,334,0.7,320,8
-A25 平行(旗)とみなす幅の比,"0.7,1.3",ai_assumption,,code/shapes.py:classify,shape,,"0.8,1.2",324,"0.6,1.4",327,4
-A26 形の始まりの幅の下限(ATR倍),1.0,ai_assumption,,code/shapes.py:Detector,shape,,0.5,328,1.5,327,1
-A27 形の始まりの幅の上限(波の高さの割合),0.5,ai_assumption,,code/shapes.py:Detector,shape,,0.33,328,0.75,328,0
-A28 同じ線の2点の間(本),6,ai_assumption,,code/shapes.py:Detector,shape,,4,328,10,327,1
-A29 形の長さの下限(本),6,ai_assumption,,code/shapes.py:Detector,shape,,4,328,12,328,0
-A30 形の長さの上限(本),136,ai_assumption,,code/shapes.py:Detector,shape,,96,326,200,328,2
-A31 旗・三角の線の点の数,3,ai_assumption,,code/shapes.py:Detector,shape,,2,480,4,243,152
-A33 押しの帯の浅い側,0.382,ai_assumption,M162 帯の少し外でもよい,code/rules.py:judge code/rules.py:reversal_bar,band,「少し」がどこまでかは所有者が未回答,0.3,375,0.5,191,137
-A34 押しの帯の深い側,0.618,material,50-61.8% プライムゾーン,code/rules.py:judge,band,,0.786,401,,,73
-A35 形の端も帯の中(深い側。offで見ない),0.618,ai_assumption,,code/rules.py:judge,band,,off,385,0.786,328,57
-A36 戻りの前に線から離れる幅(ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,0.0,313,0.5,314,15
-A37 線に戻ったとみなす幅(ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,0.1,304,0.5,328,24
-A38 線の向こうへ戻ったら失敗(終値、ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,0.1,311,0.5,346,18
-A39 戻りの反発の足(close=前の終値より先),close,ai_assumption,,code/candidates.py:retests,entry,,high,308,,,20
-A40 避ける指標,"FOMC,CPI,PCE,NFP,GDP,BOJ",ai_assumption,FOMC / BOJ / ECB / BOE / CPI / NFP / 要人発言,code/data.py:calendar,filter,要人発言・臨時会合・PMIは表に無い,"FOMC,CPI,NFP,BOJ",330,,,2
-A41 指標の前後の幅(分),60,ai_assumption,60分以内の高インパクト指標,code/rules.py:near_release,filter,資料の中で60分・30分が食い違う(K04),30,331,120,319,9
-A42 円を買わない…ではなく買いを止める帯(円),"158,162",material,USD/JPY 158-162帯,code/rules.py:intervention,filter,,,,,,
-A43 急な値動き(ATR倍),3,ai_assumption,,code/rules.py:crisis,filter,資料に測り方が無い,2,227,4,352,101
-A44 三尊の点の間(本),6,ai_assumption,,code/candidates.py:hs_points,shape,,4,322,10,337,9
-A45 三尊の長さの下限(本),12,ai_assumption,,code/candidates.py:hs_breaks,shape,,8,328,24,325,3
-A46 三尊の長さの上限(本),136,ai_assumption,,code/candidates.py:hs_breaks,shape,,96,313,200,335,15
-A47 4時間足の向きの条件(same=同じ時だけ),same,ai_assumption,M166 あってる / CORE K50 全て YES でない場合は WAIT,code/rules.py:judge,filter,下の足の組の「上の足」を4時間足にしたのはAI,not_opposite,330,off,489,161
-A48 日足・週足の山谷(左右の本数),5,ai_assumption,,code/rules.py:Ctx,filter,,3,248,7,271,80
+A23 形の線からはみ出してよい幅(ATR倍),0.5,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A24 線を水平とみなす幅(ATR倍),0.5,ai_assumption,,code/shapes.py:classify,shape,,,,,,
+A25 平行(旗)とみなす幅の比,"0.7,1.3",ai_assumption,,code/shapes.py:classify,shape,,,,,,
+A26 形の始まりの幅の下限(ATR倍),1.0,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A27 形の始まりの幅の上限(波の高さの割合),0.5,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A28 同じ線の2点の間(本),6,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A29 形の長さの下限(本),6,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A30 形の長さの上限(本),136,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A31 旗・三角の線の点の数,3,ai_assumption,,code/shapes.py:Detector,shape,,,,,,
+A33 押しの帯の浅い側,0.382,ai_assumption,M162 帯の少し外でもよい,code/rules.py:judge code/rules.py:reversal_bar,band,「少し」がどこまでかは所有者が未回答,,,,,
+A34 押しの帯の深い側,0.618,material,50-61.8% プライムゾーン,code/rules.py:judge,band,,,,,,
+A35 形の端も帯の中(深い側。offで見ない),0.618,ai_assumption,,code/rules.py:judge,band,,,,,,
+A36 戻りの前に線から離れる幅(ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,,,,,
+A37 線に戻ったとみなす幅(ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,,,,,
+A38 線の向こうへ戻ったら失敗(終値、ATR倍),0.3,ai_assumption,,code/candidates.py:retests,entry,,,,,,
+A39 戻りの反発の足(close=前の終値より先),close,ai_assumption,,code/candidates.py:retests,entry,,,,,,
+A40 避ける指標,"FOMC,CPI,PCE,NFP,GDP,BOJ,ECB,BOE",ai_assumption,FOMC / BOJ / ECB / BOE / CPI / NFP / 要人発言,code/data.py:calendar,filter,49回目に ECB・英中銀を足した。要人発言・臨時会合・PMI は表に無い,,,,,
+A41 指標の前後の幅(分),60,ai_assumption,60分以内の高インパクト指標,code/rules.py:near_release,filter,資料の中で60分・30分が食い違う(K04),,,,,
+A42 買いを止める帯(円),"158, 162",material,USD/JPY 158-162帯,code/rules.py:intervention,filter,,,,,,
+A43 急な値動き(ATR倍),3,ai_assumption,,code/rules.py:crisis,filter,資料に測り方が無い,,,,,
+A44 三尊の点の間(本),6,ai_assumption,,code/candidates.py:hs_points,shape,,,,,,
+A45 三尊の長さの下限(本),12,ai_assumption,,code/candidates.py:hs_breaks,shape,,,,,,
+A46 三尊の長さの上限(本),136,ai_assumption,,code/candidates.py:hs_breaks,shape,,,,,,
+A47 4時間足の向きの条件(same=同じ時だけ),same,ai_assumption,M166 あってる / CORE K50 全て YES でない場合は WAIT,code/rules.py:judge,filter,下の足の組の「上の足」を4時間足にしたのはAI,,,,,
+A48 日足・週足の山谷(左右の本数),5,ai_assumption,,code/rules.py:Ctx,filter,,,,,,
 A49 すぐ先の壁(ATR倍),3,material,直上/直下 ATR×3 以内なら強制 HOLD,code/rules.py:judge,filter,どの足のATRかは資料に無い(入る足を使うのはAI),,,,,
-A50 キリ番の間隔(円),10,ai_assumption,,code/rules.py:wall_price,filter,,1,296,5,325,32
-"A52 急な値動きを見る本数(入る足,1時間,4時間)","4,6,3",ai_assumption,,code/rules.py:crisis,filter,,"2,3,2",341,"8,12,6",301,27
-A53 収束を見る足,"H1,M15",ai_assumption,,code/rules.py:converging,filter,,H1,328,"H1,M15,H4",325,3
-A54 線を引く期間(本),250,ai_assumption,,code/rules.py:lines,line,,120,286,500,346,42
-A55 線の山と谷(左右の本数),3,ai_assumption,,code/rules.py:lines,line,,2,355,5,273,55
+A50 キリ番の間隔(円),10,ai_assumption,,code/rules.py:wall_price,filter,,,,,,
+"A52 急な値動きを見る本数(入る足,1時間,4時間)","4,6,3",ai_assumption,,code/rules.py:crisis,filter,,,,,,
+A53 収束を見る足,"H1,M15",ai_assumption,,code/rules.py:converging,filter,,,,,,
+A54 線を引く期間(本),250,ai_assumption,,code/rules.py:lines,line,,,,,,
+A55 線の山と谷(左右の本数),3,ai_assumption,,code/rules.py:lines,line,,,,,,
 A56 斜め線の2点の間(本),20,owner,期間のというか  最小値がろうそくの本数20以上離れていてタッチ数が2回(期間の最初と最後は無視それは絶対タッチしてるから)だったらどうだろ,code/rules.py:slanted,line,,,,,,
 A57 斜め線のタッチの回数,2,owner,期間のというか  最小値がろうそくの本数20以上離れていてタッチ数が2回(期間の最初と最後は無視それは絶対タッチしてるから)だったらどうだろ,code/rules.py:slanted,line,,,,,,
-A58 斜め線に触れたとみなす幅(ATR倍),0.3,ai_assumption,タッチも完全に触れてなくてもある程度近くてもいいかなと思う(M039),code/rules.py:slanted,line,,0.1,332,0.5,327,4
-A59 転換線の2回の天井の差(ATR倍),0.5,ai_assumption,,code/rules.py:flips,line,,0.25,289,1.0,377,49
-A60 転換線の力強い突破(ATR倍),1.0,ai_assumption,,code/rules.py:flips,line,,0.5,327,1.5,321,7
-A61 転換線の帯の幅(ATR倍),0.5,ai_assumption,,code/rules.py:flips code/rules.py:line_support,line,3つの根拠が重なる幅(K37)もこれ,0.25,318,1.0,339,11
+A58 斜め線に触れたとみなす幅(ATR倍),0.3,ai_assumption,タッチも完全に触れてなくてもある程度近くてもいいかなと思う(M039),code/rules.py:slanted,line,,,,,,
+A59 転換線の2回の天井の差(ATR倍),0.5,ai_assumption,,code/rules.py:flips,line,,,,,,
+A60 転換線の力強い突破(ATR倍),1.0,ai_assumption,,code/rules.py:flips,line,,,,,,
+A61 転換線の帯の幅(ATR倍),0.5,ai_assumption,,code/rules.py:flips code/rules.py:line_support,line,3つの根拠が重なる幅(K37)もこれ,,,,,
 A62 強い水平線の回数,3,material,3点以上=強、2点以下=弱,code/rules.py:line_support,line,,,,,,
-A63 水平線の回数を数える幅(ATR倍),0.5,ai_assumption,,code/rules.py:line_support,line,,0.25,303,1.0,338,25
-A64 線と転換を見る足,"H1,H4,M15",ai_assumption,,code/rules.py:line_support,line,,H1,248,"H1,H4,M15,D",338,80
-A65 ピンバーのひげ(実体の何倍),2,ai_assumption,片側のヒゲが実体より明確に長い足。,code/rules.py:candle_kind,candle,,1.5,342,3,313,15
+A63 水平線の回数を数える幅(ATR倍),0.5,ai_assumption,,code/rules.py:line_support,line,,,,,,
+A64 線と転換を見る足,"H1,H4,M15",ai_assumption,,code/rules.py:line_support,line,,,,,,
+A65 ピンバーのひげ(実体の何倍),2,ai_assumption,片側のヒゲが実体より明確に長い足。,code/rules.py:candle_kind,candle,,,,,,
 A66 大きい足(ATR倍),2.0,material,ATR×2 以上の中型〜大型実体足,code/rules.py:candle_kind,candle,,,,,,
 A67 確認の足の実体(ATR倍),1.0,material,ATR×1.0以上,code/rules.py:confirm_bar,candle,,,,,,
-A68 反対のひげが実体より長い足は確認にしない,on,ai_assumption,逆方向の長ヒゲは確認足とは扱わない。,code/rules.py:confirm_bar,candle,「長い」の測り方はAI,off,328,,,0
-A69 ためを探す本数,120,ai_assumption,,code/rules.py:buildup,filter,,60,328,240,328,0
-A70 ための山谷(左右の本数),2,ai_assumption,,code/rules.py:buildup,filter,,1,332,3,328,4
-A71 移動平均の本数,20,ai_assumption,,code/rules.py:indicators,indicator,,10,338,50,293,35
-A72 MACD,"12,26,9",ai_assumption,,code/rules.py:indicators,indicator,,"8,17,9",329,"24,52,18",328,1
-A73 指標(移動平均・MACD)を5軸の数に入れる,on,ai_assumption,インジケーターは単独で使わず、構造・ライン・ローソク足の補助として扱う。,code/rules.py:judge,indicator,数に入れると入りが増える=決め手になる時がある(K44),off,159,,,169
+A68 反対のひげが実体より長い足は確認にしない,on,ai_assumption,逆方向の長ヒゲは確認足とは扱わない。,code/rules.py:confirm_bar,candle,「長い」の測り方はAI,,,,,
+A69 ためを探す本数,120,ai_assumption,,code/rules.py:buildup,filter,,,,,,
+A70 ための山谷(左右の本数),2,ai_assumption,,code/rules.py:buildup,filter,,,,,,
+A71 移動平均の本数,20,ai_assumption,,code/rules.py:indicators,indicator,,,,,,
+A72 MACD,"12,26,9",ai_assumption,,code/rules.py:indicators,indicator,,,,,,
+A73 指標(移動平均・MACD)を5軸の数に入れる,on,ai_assumption,インジケーターは単独で使わず、構造・ライン・ローソク足の補助として扱う。,code/rules.py:judge,indicator,数に入れると入りが増える=決め手になる時がある(K44),off,164,,,170
 A74 5軸の下限,3,material,`見送り`: 2軸以下,code/rules.py:judge,filter,,,,,,
 A75 根拠(3つの内)の下限,2,material,`2軸`: ダブル根拠 = 候補,code/rules.py:judge,filter,,,,,,
 A76 根拠A(フィボ)の戻り,0.5,material,50-61.8% プライムゾーン,code/rules.py:judge,band,,,,,,
-A77 同じ組・同じ向きを1つにする時間(0以下で切),1,ai_assumption,,code/choose.py:select,count,,-1,329,4,319,9
-A78 同じ足で抜けと戻りがある時に残す順,"抜け,戻り",ai_assumption,,code/choose.py:select,count,,"戻り,抜け",328,,,0
-A79 形の順(C3=三回の底 C2=二番底 SH=旗三角 HS=三尊),"C3,C2,SH,HS",ai_assumption,,code/choose.py:select,count,,"SH,C3,C2,HS",328,"HS,C3,C2,SH",328,0
-A80 1つの押しで形ごとに1回,on,ai_assumption,,code/choose.py:select,count,,off,396,,,68
-A81 首の線1本につき抜け1回・戻り1回,on,ai_assumption,,code/choose.py:select,count,前の回の依頼の指示(所有者の言葉ではない),off,328,,,0
-A82 組をまたいで同じ向きを1つにする時間,1,ai_assumption,,code/choose.py:pool,count,,0,425,4,259,97
+A77 同じ組・同じ向き・同じ入り方を1つにする時間(0以下で切),1,ai_assumption,,code/choose.py:select,count,,,,,,
+A78 抜けと戻りの数え方,別々に記録(片方を捨てない),owner,Q5 入る時: 両方を別々に記録,code/choose.py:select code/choose.py:pool,count,49回目まで、同じ足・1時間以内なら片方を捨てていた,,,,,
+A79 形の順(C3=底のあと高い底 C2=底の手前の高値 SH=旗三角 HS=三尊),"C3,C2,SH,HS",ai_assumption,,code/choose.py:select,count,名前は rules.shape_name が付ける。C3 は「三回の底」ではない,,,,,
+A80 1つの押しで形ごとに1回,on,ai_assumption,,code/choose.py:select,count,,,,,,
+A81 首の線1本につき抜け1回・戻り1回,on,ai_assumption,,code/choose.py:select,count,前の回の依頼の指示(所有者の言葉ではない),,,,,
+A82 組をまたいで同じ向き・同じ入り方を1つにする時間,1,ai_assumption,,code/choose.py:pool,count,,,,,,
 A83 同じ時刻の時に残す組の順,"S1,S6,S4,S2,P15,S3,P05",ai_assumption,,code/choose.py:pool,count,前は並べ替えが不安定で決まっていなかった,,,,,
-"A84 戻りの回数と深さで絞る(off / 回数,深さ下,深さ上)",off,ai_assumption,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,code/rules.py:judge,entry,資料の数は使っていない(K43),"2,0.3,1.0",232,,,96
+"A84 戻りの回数と深さで絞る(off / 回数,深さ下,深さ上)",off,ai_assumption,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,code/rules.py:judge,entry,資料の数は使っていない(K43),,,,,
 A85 帯の中の反転の足を必須,on,material,ゾーン到達 + ローソク足の反転兆し確認後にエントリー,code/rules.py:judge,candle,,,,,,
-A86 入る前に損切りの値段に届いた形は使わない,on,ai_assumption,,code/rules.py:judge,exit,,off,331,,,3
+A86 入る前に損切りの値段に届いた形は使わない,on,ai_assumption,,code/rules.py:judge,exit,,,,,,
 A87 利確÷損切りの下限,2.0,material,RR 1:2以上,code/rules.py:judge,exit,,,,,,
-A88 週足・日足がはっきり逆なら見送る,on,material,上位足に逆らわない,code/rules.py:judge,filter,,,,,,
-A89 線が狭まる形の中は見送る,on,ai_assumption,少なくともどっちかのラインブレイクしたらどっちが強いか判断できるから,code/rules.py:judge,filter,禁止は所有者の意図(K25)。収束の測り方はAI,off,329,,,1
-A90 三尊の形がある時は1点の線で入らない,on,ai_assumption,ネックラインは2つの押し安値を結ぶ。,code/rules.py:hs_shaped,shape,,off,345,,,17
-A91 首が一度抜けていた二番底は使わない(Bc),on,ai_assumption,実体クローズでブレイクされて初めて成立とみなす。,code/rules.py:neck_broken_before,shape,,off,333,,,5
-A92 抜けの入りは「ため」が要る(旗・三角・三回・三尊はあり扱い),on,material,3サイン揃いを必ず確認。,code/rules.py:judge,filter,3サインのうち溜まった損切りは測れない,,,,,
+A88 週足・日足がはっきり逆なら見送る,on,material,上位足に逆らわない,code/rules.py:judge,filter,不明とレンジを通すのは A120,,,,,
+A89 線が狭まる形の中は見送る,on,ai_assumption,少なくともどっちかのラインブレイクしたらどっちが強いか判断できるから,code/rules.py:judge,filter,禁止は所有者の意図(K25)。収束の測り方はAI,,,,,
+A90 三尊の形がある時は1点の線で入らない,on,ai_assumption,ネックラインは2つの押し安値を結ぶ。,code/rules.py:hs_shaped,shape,,,,,,
+A91 首が一度抜けていた二番底は使わない(Bc),on,ai_assumption,実体クローズでブレイクされて初めて成立とみなす。,code/rules.py:neck_broken_before,shape,,,,,,
+A92 抜けの入りの「ため」(lows=小さい谷2つの切り上げ、全部の形に要る / lows+squeeze / auto=前の決まり / off),lows,ai_assumption,3サイン揃いを必ず確認。,code/rules.py:buildup_ok,filter,資料の言葉は「安値切り上げ/高値切り下げ + エネルギー蓄積」。縮み(A105)は測り方が資料に無いので列に出すだけ。溜まった損切りは測れない。戻りの入りにはかけず、列に出す,auto,409,off,422,88
 A93 根拠の線が引けなければ見送る,on,material,反発を裏付けるライン(水平線・トレンドライン)は引けるか?,code/rules.py:judge,filter,,,,,,
 A94 反転の足を探す足,損切りの基準の足と次、押しの底と次、三回目の底と次,ai_assumption,,code/rules.py:reversal_bar,candle,コードに固定,,,,,
-A95 向きの決め方,押し安値(戻り高値)を終値で割るまで同じ,owner,あってる,code/structure.py:push_states,wave,4時間足の絵への答え(M166)。コードに固定,,,,,
-A96 向きを見る上の足(禁止は日足・週足),H4,ai_assumption,,code/rules.py:h4_direction,filter,K12は所有者が決める,H1,271,D,278,57
-A97 抜けの次の足の条件(beyond=抜けた足の終値より先で閉じる),beyond,ai_assumption,次足の方向継続(フェイク除外),code/candidates.py:next_bar,entry,次の足は入る向きの色も必要,color,328,,,0
-A98 波の端と始まり,端=始まりから判断の時までの一番端、始まり=A14本の中の一番安い足,owner,Q1 フィボは「流れの始点から、直近の端(最高値・最安値)まで」に引く: それで決める,code/structure.py:Wave,wave,端と始まりの定義は所有者。探す本数はA14,,,,,
-A99 入る値段と利確の場所,判断の足の終値(bid)で入り、利確は波の端,owner,Q7 利確の目標: 直近の主要な線,code/candidates.py:make_row,exit,「直近の主要な線」を波の端と読むのはAI,,,,,
-A100 旗・三角・くさびは、その線を根拠の線と数える,on,ai_assumption,,code/rules.py:judge,line,,off,319,,,9
-B01 比べる相手を引く回数,200,ai_assumption,,code/report.py,report,,,,,,
-B02 くじの種,20260505,ai_assumption,,code/report.py,report,,,,,,
-"B03 にせの線のずらし(ATR倍の下,上)","1,3",ai_assumption,,code/arith.py:fake_line_entry,report,,,,,,
-B04 にせの線が抜けるのを待つ本数,96,ai_assumption,,code/arith.py:fake_line_entry,report,,,,,,
-B05 上乗せする費用(pips),"0,1",ai_assumption,楽天かな(M139),code/arith.py:resolve,report,,,,,,
-B06 95%区間のz,1.96,ai_assumption,,code/arith.py:wilson,report,,,,,,
-B07 同じ1分足で両方届いたら,loss,ai_assumption,,code/arith.py:resolve,report,,,,,,
-B08 持ち時間の期限,none,ai_assumption,,code/arith.py:resolve,report,期間の終わりまで届かなければ未決着,,,,,
+A95 4時間足の向きの決め方,押し安値(戻り高値)を終値で割るまで同じ,owner,あってる,code/structure.py:push_states,wave,4時間足の絵1枚への答え(M166)。波の足に使うのは A116。コードに固定,,,,,
+A96 向きを見る上の足(禁止は日足・週足),H4,ai_assumption,,code/rules.py:h4_direction,filter,K12は所有者が決める,,,,,
+A97 抜けの次の足の条件(beyond=抜けた足の終値より先で閉じる),beyond,ai_assumption,次足の方向継続(フェイク除外),code/candidates.py:next_bar,entry,次の足は入る向きの色も必要,,,,,
+A98 フィボを引く波,流れの始点から、直近の端(最高値・最安値)まで,owner,Q1 フィボは「流れの始点から、直近の端(最高値・最安値)まで」に引く: それで決める,code/structure.py:Wave,wave,始点と端の探し方は A14 と A117,,,,,
+A99 利確の場所,直近の主要な線,owner,Q7 利確の目標: 直近の主要な線,code/candidates.py:make_row,exit,近い線(A104)と波の端(A118)の2つの版を両方出す。どちらが主かは B13(所有者が絵で決める),,,,,
+A100 旗・三角・くさびは、その線を根拠の線と数える,on,ai_assumption,,code/rules.py:judge,line,,,,,,
+B01 比べる相手を引く回数,200,ai_assumption,,code/report.py:controls,report,本物1組につき。偶然の入りもにせの線も,,,,,
+B02 くじの種,20260505,ai_assumption,,code/report.py:main,report,,,,,,
+"B03 にせの線のずらし(ATR倍の下,上)","1,3",ai_assumption,,code/arith.py:fake_line_bar,report,偶然の入り(4時間足の向きも同じ)の場所で、本物の線と同じ近さからずらして引き、その後の足だけで探す。引くのは1回だけ(引き直すと先を知って選ぶ事になる),,,,,
+B04 にせの線が抜けるのを待つ本数(入る足),96,ai_assumption,,code/arith.py:fake_line_bar,report,,,,,,
+B05 上乗せする費用(pips),"0,1",ai_assumption,楽天かな(M139),code/arith.py:settle,report,,,,,,
+B06 95%区間のz,1.96,ai_assumption,,code/arith.py:wilson_waves,report,,,,,,
+B07 同じ1分足で両方届いたら,loss,ai_assumption,,code/arith.py:settle,report,始値がもう利確の先なら勝ち。コードに固定,,,,,
+B08 持ち時間の期限,none,ai_assumption,,code/arith.py:settle,report,無し。期間の終わりまで届かなければ、最後の値段で閉じたとして数える(数は別に出す)。コードに固定,,,,,
+"A101 指標の表がおおう期間(始め,終わりの前)","2022-01-01,2025-07-01",ai_assumption,,code/data.py:calendar,filter,表は 2025-06-27 の発表まで。この外を調べると止まる,,,,,
+A102 時刻の無い CPI の時刻(ニューヨーク),08:30,ai_assumption,,code/data.py:calendar,filter,2022-02-10、2022-03-10、2022-04-12 の3日。前は黙って捨てていた,,,,,
+A103 指標が続けて無くてよい日数,"FOMC:70,CPI:45,PCE:45,NFP:45,GDP:45,BOJ:70,ECB:70,BOE:70",ai_assumption,,code/data.py:calendar,filter,今の表の一番長い間は 63日(日銀)と 42日(月ごとの物)。超えたら止まる,,,,,
+A104 「直近の主要な線」の読み(近い線),波の足で左右 A12 本の、時間が一番新しい反対側の山(谷)で、入る値段より先の物。波の端より後に無ければ波の端,ai_assumption,Q7 利確の目標: 直近の主要な線,code/candidates.py:near_line,exit,AI の仮定。所有者は絵で選んでいない。コードに固定,,,,,
+"A105 値幅の縮みを見る本数(抜けの直前,その前)","6,12",ai_assumption,エネルギー蓄積,code/rules.py:buildup,filter,列に出すだけ。決まりには使わない,,,,,
+A106 線を伸ばす長さ,形の長さより先へは伸ばさない,ai_assumption,,code/shapes.py:Detector code/candidates.py:retests,shape,コードに固定,,,,,
+A107 戻りを待つのをやめる時,波の端を超えたら終わり。待つ本数に上限は無い,ai_assumption,,code/candidates.py:retests,entry,コードに固定。判断の足までの反転の足は最大 960 本前の時がある,,,,,
+A108 入る時に要る足,反転の足・確認の足・レジサポ転換のどれか1つ,ai_assumption,,code/rules.py:judge,candle,A85 が on なら反転の足が必ずあるので、今は落とす回が無い。コードに固定,,,,,
+A109 5軸の中身,ダウ=波の足の向き、線=根拠の線があり手前に壁が無い、移動平均=傾き、オシレーター=MACDの正負と勢い、値動き=反転の足か確認の足,ai_assumption,(1)ダウ理論 (2)ライン分析 (3)MA(グランビル) (4)オシレーター (5)プライスアクション,code/rules.py:five_axes,filter,5つの名前は資料。割り当ては AI。コードに固定,,,,,
+A110 日足・週足の向き,山2つ・谷2つが両方上がれば上、両方下がれば下、ほかはレンジ。段の値段を終値で割れば反対。見る山谷は 200・24・6 個まで,ai_assumption,崩れた瞬間にダウ転換と判定,code/structure.py:dow_states,filter,コードに固定,,,,,
+A111 底と次の底の間(本),2,ai_assumption,,code/candidates.py:higher_low,shape,この本数以上。コードに固定,,,,,
+A112 旗・三角が何個も見える時,始まりが早い(大きい)形を1つだけ使う,ai_assumption,,code/shapes.py:Detector,shape,コードに固定,,,,,
+A113 ピンバー・包み足の決め方,ピンバー=入る向きと反対のひげが長い方。包み足=実体が前の足の実体を包み、前より大きい,ai_assumption,,code/rules.py:candle_kind,candle,コードに固定,,,,,
+A114 底の数え方(名前だけ),押しの底と同じ高さ(ATR×A22)で、間に山がはさまる谷を数え、3つ以上で三回の底,ai_assumption,ダブルトップ/ボトムの3山版。3度の試行で抜けられない,code/rules.py:shape_name,shape,名前を付けるだけで、入りの数は変わらない。首は最後の高値のまま。コードに固定,,,,,
+A116 波の足の向きの決め方,A95 と同じ式,ai_assumption,,code/structure.py:push_states,wave,4時間足の答えを、5分〜1時間足に広げたのは AI,,,,,
+A117 波の端と始まりの探し方,端=始まりから判断の時までの一番端、始まり=A14本の中の一番安い足,ai_assumption,,code/structure.py:Wave,wave,コードに固定,,,,,
+A118 入ると決める値段と、遠い線,判断の足の終値(bid)で決める。遠い線=波の端,ai_assumption,Q7 利確の目標: 直近の主要な線,code/candidates.py:make_row,exit,コードに固定,,,,,
+A119 損切りの ATR を測る足,入る足の、判断の足,ai_assumption,,code/candidates.py:stop_of,exit,M164 の質問の説明は「5分足の平均値幅の半分」。5分足で測った時の幅は列 stop_pips_m5,,,,,
+A120 週足・日足が不明かレンジの時,通す,ai_assumption,Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める,code/rules.py:judge,filter,日足のレンジは所有者の答え(M164)どおり。週足と「不明」も通すのは AI,,,,,
+A121 最後の一区間の波(記録だけ),波の端の前に決まった最後の谷から端まで,ai_assumption,,code/candidates.py:last_leg,wave,所有者 M167・M168 で「A は別に記録」。始まりの決め方は AI,,,,,
+B09 幅を出す引き直しの回数,20000,ai_assumption,,code/arith.py:mean_waves,report,,,,,,
+B10 端を外した平均で外す割合(上下それぞれ),0.05,ai_assumption,,code/arith.py:summary,report,,,,,,
+B11 合否を言うのに要る別々の波の数,30,ai_assumption,,code/report.py:verdict,report,これより少ない行は「回数が足りない」。合格にしない,,,,,
+B12 間違って合格にしてよい割合(片側、主の表全体で),0.025,ai_assumption,,code/report.py:verdict,report,14行を同時に見る補正(ホルム)をかける,,,,,
+B13 主の利確の線(near=近い線 / far=波の端),未決,ai_assumption,Q7 利確の目標: 直近の主要な線,code/report.py:main,report,所有者が絵で決める。未決の間は report.py が止まる,,,,,
+"B14 戻りの回数と深さで分ける表(回数,深さ下,深さ上)","2,0.3,1.0",material,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,code/run.py:record,report,ふるいには使わない,,,,,
+B15 持ち越しの金利,成績に入れていない,ai_assumption,,code/arith.py:swap_breakeven_pips,report,泊まった晩の数と、1晩何pipsで合計がゼロになるかを出す,,,,,
+B16 入る値段,判断の時より後の最初の1分足の始値(買いは売値、売りは買値)。その始値がもう損切りか利確の先なら入らない,ai_assumption,,code/arith.py:settle,report,週末の飛びもこれで数える。コードに固定,,,,,
+B17 偶然の入りの時刻をそろえる分,15,ai_assumption,,code/arith.py:Random,report,本物の最初の入りと、15分の中の同じ分にする,,,,,
+B18 1つのかたまり(同じ波),同じ向きで、波の始まりか端の値段が同じ入り。足の組が違っても同じかたまり,ai_assumption,,code/arith.py:wave_ids,report,週ごとのかたまりでも引き直し、広い方の幅を使う。コードに固定,,,,,
+B19 合否に使う費用(pips の上乗せ),1,ai_assumption,,code/report.py:verdict,report,記録の売値と買値の差に足す,,,,,
+B20 利確÷損切りの帯の区切り,"2,4,8",ai_assumption,,code/report.py:parts,report,,,,,,
+B21 小さい損切りとして分ける幅(pips),5,ai_assumption,,code/report.py:parts,report,,,,,,
+B23 偶然の入りを動かす範囲(本物の後の日数),30,ai_assumption,,code/arith.py:Random,arith,前は「同じ暦の月」。前へ動かすと、向きが先の値動きを知っている事になり、偶然の側が得をした(作り物で確かめた),,,,,
+B22 主の表の行の数,14,ai_assumption,,code/report.py:main,report,足の組 7 × 入り方 2(抜け・戻り),,,,,

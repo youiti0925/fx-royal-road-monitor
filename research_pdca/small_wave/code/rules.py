@@ -207,12 +207,47 @@ def confirm_bar(D, t):
     return bool(body >= V.num("A67") * D.a[t] and not long_wick)
 
 
-def buildup(D, t):
-    """抜けの前に、小さい谷2つが切り上がっている。"""  # K27
+def buildup(D, b):
+    """抜けの足 b の直前(b より前の足だけ)の「ため」。戻り値: (小さい谷2つが切り上がっている, 値幅が縮んでいる)。
+    資料「ブレイク直前に安値切り上げ/高値切り下げ + エネルギー蓄積」。縮みの測り方(A105)は AI の仮定。"""  # K27
     w = V.whole("A69")
-    lo = S.pivot_flags(D.h[max(0, t - w):t], D.l[max(0, t - w):t], V.whole("A70"))[1]
-    q = np.nonzero(lo)[0][-2:] + max(0, t - w)
-    return bool(len(q) == 2 and D.l[q[1]] > D.l[q[0]])
+    a = max(0, b - w)
+    lo = S.pivot_flags(D.h[a:b], D.l[a:b], V.whole("A70"))[1]
+    q = np.nonzero(lo)[0][-2:] + a
+    near, before = (int(x) for x in V.nums("A105"))
+    rng = D.h[max(0, b - near - before):b] - D.l[max(0, b - near - before):b]
+    return bool(len(q) == 2 and D.l[q[1]] > D.l[q[0]]), bool(len(rng) == near + before and rng[-near:].mean() < rng[:-near].mean())
+
+
+def buildup_ok(D, r):
+    """抜けの入りに「ため」があるか。形の種類で自動の合格はしない(A92=lows)。auto は前の回の決まり(数を比べるためだけ)。"""  # K27
+    mode = V.text("A92")
+    if mode == "off" or r["etype"] != "抜け":
+        return True
+    if mode == "auto":
+        return r["form"] in ("SH", "C3", "HS") or buildup(D, r["i"])[0]
+    lows, squeeze = buildup(D, r["i"] - 1)                       # 入るのは抜けた次の足。抜けた足は i-1
+    return lows and (squeeze or mode == "lows")
+
+
+def shape_name(D, r):
+    """形の名前。底の数は、押しの底と同じ高さ(ATR×A22 以内)で、間に山がはさまる谷の数。3つ以上で初めて「三回の底」。"""  # K38
+    up = r["s"] > 0
+    if r["form"] == "HS":
+        return "逆三尊" if up else "三尊"
+    if r["form"] == "SH":
+        return {"flag": "旗", "tri_flat": "三角(片側が平ら)", "tri_sym": "三角(両側)", "wedge": "くさび"}[r["shape"]]
+    L, t = r["low_i"], r["i"]
+    tol = V.num("A22") * D.a[t]
+    pts = {int(i) for i in D.sl if r["end_i"] < i <= t - V.whole("A19") and abs(D.l[i] - D.l[L]) <= tol} | {L}
+    n, last = 0, None
+    for i in sorted(pts):
+        if last is None or ((D.sh > last) & (D.sh < i)).any():
+            n, last = n + 1, i
+    word = "底" if up else "天井"
+    if not axis_b(D, r):
+        return f"{word}が1つ" if r["form"] == "C2" else f"{word}と高さの違う2つ目"
+    return f"三回の{word}" if n >= 3 else f"二番{word}"
 
 
 def second_bottom(D, r):
@@ -223,7 +258,7 @@ def second_bottom(D, r):
 
 
 def axis_b(D, r):
-    """根拠B(反転の形)。旗・三角・くさび(所有者 M162)と三尊はあり。二番底・三回の底は底の高さがそろう時だけ。"""  # K33 K38
+    """根拠B(反転の形)。旗・三角・くさび(所有者 M162)と三尊はあり。底の形(C2・C3)は底の高さがそろう時だけ。"""  # K33 K38
     if r["form"] in ("SH", "HS"):
         return True
     if r["form"] == "C3":
@@ -337,7 +372,7 @@ def judge(ctx, P, r, explain=False):
     confirm = confirm_bar(D, t)
     if V.on("A85") and rev is None:
         return out("k40")
-    if r["etype"] == "抜け" and V.on("A92") and not (r["form"] in ("SH", "C3", "HS") or buildup(D, t)):
+    if not buildup_ok(D, r):
         return out("k27")
     flip, line = line_support(ctx, D, r, T)
     line = line or (V.on("A100") and r["form"] == "SH")                                       # 旗・三角はその線を根拠の線と数える

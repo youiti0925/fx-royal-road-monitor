@@ -6,20 +6,22 @@ PREREG.md と OWNER_APPROVAL.md は作っていないので、門(`scripts/study
 ## 動かし方(`code/` で)
 | 命令 | 出る物 |
 |---|---|
-| `python run.py --jobs 4` | `data/entries_by_ladder.csv`・`pool.csv`・`funnel.csv`(約1分) |
-| `python repro.py` | 前の回の328件と同じかの確かめ |
-| `python vary.py run --jobs 4` の後 `python vary.py table` | AI の仮定を1つずつ変えた回数(約3時間) |
-| `python truncate.py` | 打ち切り試験8件(約1〜2分) |
+| `python run.py --jobs 4` | `data/entries_by_ladder.csv`・`pool.csv`・`counts.csv`・`funnel.csv`(2分くらい)。列 target が near=近い線の版、far=波の端の版 |
+| `python repro.py <フォルダ>` | 前の決まりに戻すと前の回の328件と同じかの確かめ(中の説明のとおり) |
+| `python vary.py run --jobs 4` の後 `python vary.py table` | AI の仮定を1つずつ変えた回数(約3時間)。**今の `data/vary.csv` は49回目の直しの前の物**(元の数 328)。回していない。ASSUMPTIONS.csv の回数の列は、A73 と A92 だけ今の数(波の端の版のまとめ、元 334) |
+| `python truncate.py` | 打ち切り試験7件(足の組ごとに1件、約2分) |
 | `python test_arith.py`・`python test_report.py` | 作り物の足での試験 |
-| `python report.py` | 成績。門を通るまで何もしない |
+| `python noise_test.py run --out <フォルダ>`・`table` | でたらめな値動きで決まり全部を通す試験(80個で1時間くらい) |
+| `python freeze.py` | 登録に貼る指紋の行 |
+| `python report.py` | 成績。門・指紋・主の利確の線・指標の表の期間のどれかがだめなら止まる |
 
 `data/` は git に入らない設定。残すなら `git add -f`。
 
 ## 所有者が○×を付けて承認した後にすること
 1. 所有者の言葉を `OWNER_APPROVAL.md` に書く。round45 のページは前の並べ方の一覧なので、斜めの支え線を含む絵とあわせて確かめる。
-2. 未決の値に答えをもらい、`ASSUMPTIONS.csv` の basis を owner にする。
-3. `triple2_draft/round47/PREREG_draft.md` を直して `PREREG.md` にする。
-4. `FIDELITY.csv` の missing を片づける。`LEDGER.md` を読んで `SOURCES.md` に書く。
+2. **利確の線は近い方か遠い方か**(ASSUMPTIONS の B13)を絵で答えてもらう。ほかの未決の値にも答えをもらい、`ASSUMPTIONS.csv` の basis を owner にする。
+3. `triple2_draft/round49/PREREG_draft.md` を直して `PREREG.md` にする。
+4. 絵を描き直す(波・帯・線・形・入る所・損切り・利確2つ)。`FIDELITY.csv` の missing を片づける。`LEDGER.md` を読んで `SOURCES.md` に書く。
 5. 門が PASS したら `python report.py` を1回。
 
 つまり、承認だけでは足りない。2〜4 が残っている。

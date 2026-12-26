@@ -1,48 +1,48 @@
 ﻿id,status,where,note
 K01,missing,,ファンダは集めていない。入りごとの列も無い(報告に「集めていない」と出すだけ)
-K02,missing,,表(data/calendar.csv)に要人発言・臨時の会合・PMI が無い。表の外の期間の数も出さない
-K03,implemented,research_pdca/small_wave/code/rules.py:near_release,表にある指標(FOMC・CPI・PCE・雇用統計・GDP・日銀)の前後60分は入らない。中の数と幅は報告に出す。ECB・英中銀・要人発言は見ていない(K02)。幅は所有者が未決(K04)
+K02,missing,,予定表(data/calendar.csv)に要人発言・臨時の会合・PMI が無い。表が期間をおおっていなければ report.py は止まる(前は「中の入り0」と出ていた)
+K03,implemented,research_pdca/small_wave/code/rules.py:near_release,表の指標(FOMC・日銀・ECB・英中銀・CPI・PCE・雇用統計・GDP)の前後60分は入らない。中の数と幅を報告に出す。時刻の無いCPI 3回は、ほかのCPIと同じ米東部8:30とみなす(AI)。表が期間をおおわなければ止まる。要人発言は無い(K02)。幅は所有者が未決(K04)
 K04,missing,,所有者未決: 幅は60分か30分か(今は60分)
 K05,implemented,research_pdca/small_wave/code/rules.py:intervention,158〜162円の買いを止める。帯の中の入りは報告に出す(0のはず)。要人発言は「集めていない」と出す
 K06,implemented,research_pdca/small_wave/code/rules.py:crisis,直近の足の値幅がATRの3倍以上なら入らない(買い売り両方)。決め方はAI、所有者は未決。急落の後の最初の戻りという形では見ていない
-K07,implemented,research_pdca/small_wave/code/run.py:record;research_pdca/small_wave/code/rules.py:higher,週足・日足・4時間足・1時間足の向きを入りごとに記録(0=不明)。1時間足と週足は記録と見送りの読み方がAI
-K08,implemented,research_pdca/small_wave/code/rules.py:judge,日足・週足がはっきり逆、または4時間足が同じでない時は入らない。1時間足の逆は止めていない(どれが上の足かは K12 で所有者が未決)
+K07,implemented,research_pdca/small_wave/code/run.py:record;research_pdca/small_wave/code/rules.py:higher,週足・日足・4時間足・1時間足の向きを入りごとに記録。週足・日足は「レンジ」と「不明」を分けた(week_name・day_name)。1時間足の読み方はAI
+K08,missing,,一部だけ: 日足・週足がはっきり逆、4時間足が同じでない時は入らない。1時間足が逆の入りは止めていない(波の端の版 120/334、近い線の版 89/225)。数は報告に出す。どれが上の足かは K12 で所有者が未決
 K09,missing,,上の足の「帯や線に着いた」を名前を付けて描く作りは無い。帯は波の足(5分〜1時間)の物
-K10,implemented,research_pdca/small_wave/code/rules.py:wall_price,日足・週足のまだ越えていない山谷と10円の節目がATRの3倍以内なら入らない。距離は wall_atr 列。測るATRは入る足(AI)。役目が逆になった線は数えない
+K10,implemented,research_pdca/small_wave/code/rules.py:wall_price,日足・週足のまだ越えていない山谷と10円の節目がATRの3倍以内なら入らない。距離は wall_atr 列。測ったATRの足(入る足。AI)と数を報告に出す。1分足のATRの3倍は数pipsしかない。役目が逆になった線は数えない
 K11,missing,,所有者は M164 で「4時間足の向きに進める」と答えた。今の作りはそのとおり(日足・週足が逆でなければ進む)。答えの文に K11 の番号が無いので門は未決と出す。日足レンジの入りを別の組にはしていない
 K12,missing,,所有者未決: どの足が上の足か。今は4時間足・日足・週足。分けた集計は無い
 K13,missing,,日足・週足はHH/HL式、波の足と4時間足は押し安値の式(レンジが無い)。山谷に名前を付けた絵は無い
 K14,implemented,research_pdca/small_wave/code/structure.py:push_states,終値で割るまで同じ向き。ひげだけでは変わらない試験は test_arith.py。波の足と4時間足に使う。日足・週足は別の式(dow_states)
 K15,implemented,research_pdca/small_wave/code/rules.py:h4_direction,入る向きは4時間足の向き(押し安値・戻り高値の式)と同じ。dir_h4 列は全部 +1。どの足のダウかを4時間足にしたのはAI
 K16,missing,,所有者未決: ダウの山谷の大きさ(今は5本)
-K17,implemented,research_pdca/small_wave/code/rules.py:slanted,始点は期間の一番安い(高い)足、2点は20本以上、間のタッチ2回以上
-K18,implemented,research_pdca/small_wave/code/rules.py:slanted,残った線の中で一番急な1本。始点は一番端だけ。落とした線を薄く描く絵は無い
+K17,missing,,一部だけ: 始点は期間の一番安い(高い)足、2点は20本以上、間のタッチ2回以上はコードにある(rules.py slanted)。2点目より後のタッチも数えている。端とタッチの印を付けた見本の絵が無い
+K18,missing,,一部だけ: 一番急な1本を残す決まりはコードにある(rules.py slanted)。落とした線を薄く描いた絵が無い
 K19,missing,,所有者未決: 線に触れた幅(今はATR×0.3、AI)
 K20,missing,,所有者の線の決まりだけの本数と、最後の本数の比べは作っていない
 K21,missing,,所有者未決: 実体を横切る線を捨てるか(今は捨てていない)
 K22,missing,,斜め線と首は使うが、見本の絵に斜めの支え線・抑え線を描いていない。チャネル線は無い
 K23,missing,,水平線の4つの検査のうち「3回以上」だけ。上の足で引けるか・節目・割れた回数は答えを持たない
-K24,implemented,research_pdca/small_wave/code/rules.py:reversal_bar,帯(38.2〜61.8%)に着くだけでは入らず、帯の中の反転の足が要る。水平の線は帯で持たない。帯を描いた絵は無い
-K25,implemented,research_pdca/small_wave/code/rules.py:converging,1時間足と15分足で線が狭まる間は入らない。所有者の絵の場面を試験にはしていない。測り方はAI
+K24,missing,,一部だけ: 帯に着くだけでは入らず、帯の中の反転の足が要る(rules.py reversal_bar)。帯を描いた絵が無い。水平の線は帯で持たない
+K25,missing,,一部だけ: 1時間足と15分足で線が狭まる間は入らない(rules.py converging)。所有者の絵の場面(line896_2)を試験にしていない。大きい波の同じ見分け方では、その場面を見分けられなかった
 K26,missing,,所有者未決: 抜けの判定と「売り圧力が強くなる」の測り方
-K27,missing,,3サインのうち「ため」と上の足の向きだけ。抜けの先の損切りの溜まりは無い。三回の底・旗三角・三尊は「ため」ありと自動で扱う
+K27,missing,,3サインのうち「ため」と上の足の向きだけ。抜けの先の損切りの溜まりは無い。「ため」は全部の形で安値(売りは高値)の切り上げを見るように直した(前は二番底以外は自動で合格。抜けは一覧で224→149回)。資料の「+エネルギー蓄積」は値幅の縮み(build_squeeze)として列に出すだけ。戻りの入りでは止めずに列に出す
 K28,missing,,次の足で入る方は見る。戻りの入りは、抜けの次の足が続いたかを見ていない
 K29,missing,,根拠は2つ以上で通す(3つそろいだけではない)。旗・三角も根拠B(M162)。3つの根拠の印を描いた絵が無い
 K30,implemented,research_pdca/small_wave/code/rules.py:judge,3つの根拠が2つ未満は入らない。数ごとに報告で分ける
-K31,implemented,research_pdca/small_wave/code/structure.py:walk,戻しの割合は始まり→端の向きで計算し、帯に無ければ入らない。根拠Aは50%以上。帯の線を描いた絵は無い
-K32,missing,,所有者未決: 小さい版で「直近の流れ」をどの足のどこにするか(今は波の足250本の一番端から)。M164 は「流れの始点から端まで」、M167・M168 は「直近の一区間の割合は別に記録」。別の記録は作っていない
-K33,implemented,research_pdca/small_wave/code/candidates.py:breaks;research_pdca/small_wave/code/candidates.py:hs_breaks,首(線)を終値でATR×0.3抜けた形だけ。候補だけでは入らない
+K31,missing,,一部だけ: 戻しの割合は始まり→端の向きで計算し、帯に無ければ入らない。根拠Aは50%以上(structure.py walk)。波と帯を描いた絵が無い
+K32,missing,,所有者未決: 小さい版で「直近の流れ」をどの足のどこにするか(今は波の足250本の一番端から)。M168 の「最後の一区間だけの割合」は列に記録した(lastleg_start・lastleg_retrace)
+K33,missing,,一部だけ: 首(線)を終値でATR×0.3抜けた形だけ(candidates.py breaks・hs_breaks)。形の点・首・抜けの足に印を付けた絵が無い
 K34,implemented,research_pdca/small_wave/code/rules.py:second_bottom,二番底の根拠は2つの底の差がATR×0.5以内の時だけ。1つ底の首抜けも形C2として数えるが根拠Bにはしない
 K35,missing,,所有者未決: 三尊の頭の高さ・肩のそろい・首の傾き(今は制限をほぼ足していない)
-K36,implemented,research_pdca/small_wave/code/rules.py:flips,2回抑え→ATR×1.0抜け→戻って触れて上で閉じる、の順を全部見る。3つの時点を描いた絵は無い
+K36,missing,,一部だけ: 2回抑え→ATR×1.0抜け→戻って触れて上で閉じる、の順を全部見る(rules.py flips)。3つの時点を描いた絵が無い
 K37,missing,,所有者未決: 3つが重なる幅(今はATR×0.5、AI)
-K38,implemented,research_pdca/small_wave/code/report.py:coverage,形ごとの見る・見ないの表を報告に出す
+K38,implemented,research_pdca/small_wave/code/report.py:coverage,形ごとの見る・見ないの表を報告に出す。前は2つの底を「三回の底」と呼んでいた(一覧で48回)。同じ高さの底が3つ以上ある時だけそう呼ぶように直した。三回の底だけを探す作りは無い、と表に書いた
 K39,missing,,前のアプリの方法の確認と、所有者が見て確かめた認識の絵がこの調査に無い(round45 の20枚は未回答)
-K40,implemented,research_pdca/small_wave/code/rules.py:reversal_bar,帯の中の反転の足(時刻の番号と種類 rev_i・rev_kind)が無ければ入らない。「帯」は波の足の戻り帯
+K40,implemented,research_pdca/small_wave/code/rules.py:reversal_bar,帯の中の反転の足が無ければ入らない。足の時刻と種類(rev_time・rev_kind)を入る理由に出す。「帯」は波の足の戻り帯。戻りの入りでは、入る何本も前の足の事が多い
 K41,missing,,はらみ足と上下のひげは見ていない
 K42,missing,,確認の足の決めは書いたとおり(実体ATR×1.0、反対の長いひげは不可)だが、入りに必須ではない(反転の足でも通る)
-K43,missing,,戻りの回数(1〜2回)と深さ(ATR×0.3〜1.0)で絞っていない。depth_atr と ret_no は記録。絞った時の数は ASSUMPTIONS.csv の A84
-K44,missing,,移動平均とMACDが5軸の数に入り、3に届くかの決め手になる時がある。指標を切った時の数は ASSUMPTIONS.csv の A73
+K43,missing,,入り方(抜け・戻り)の列、戻りの深さ(depth_atr)、回数(ret_no)はある。1〜2回・ATR×0.3〜1.0で絞っていない。中か外かは列 ret_ideal に出す(戻りの入り185回のうち中は10回)
+K44,missing,,移動平均とMACDが5軸の数に入り、3に届くかの決め手になる時がある。指標を切っても残るかを列 no_ind_ok に出す(波の端の版 153/334、近い線の版 111/225)
 K45,missing,,MACDを正負と勢いの向きだけで読む。相場の状態で分けていない
 K46,missing,,所有者未決: 指標の設定(MA20、MACD 12・26・9、AI)
 K47,missing,,8項目の賛成・反対・不明の列は作っていない
@@ -50,22 +50,22 @@ K48,missing,,「反対があれば入らない」は作っていない
 K49,implemented,research_pdca/small_wave/code/rules.py:five_axes,5軸の数が3未満は入らない。列 five。3つの根拠とは別に出す。5つへの割り当てはAI
 K50,missing,,6つの質問を入りごとの列にしていない。上位足と下位足の「完全一致」は4時間足だけ
 K51,missing,,所有者未決: 3つ・5軸・8項目の組み合わせ方
-K52,implemented,research_pdca/small_wave/code/candidates.py:make_row;research_pdca/small_wave/code/arith.py:resolve,入り・損切り・利確は判断の足で決めて行に残し、成績の計算はその値段だけを読む
-K53,implemented,research_pdca/small_wave/code/candidates.py:stop_of,形の端の外(三尊は右肩、二番底は谷、旗三角は形の中の一番安い所)。斜め線・水平線・フィボ別の置き方は作っていない(所有者 M164 の「型の端の少し外」)。絵に構造の名前は出していない
+K52,implemented,research_pdca/small_wave/code/candidates.py:make_row;research_pdca/small_wave/code/arith.py:settle,入り・損切り・利確は判断の足で決めて行に残し、成績の計算はその値段だけを読む
+K53,missing,,一部だけ: 形の端の外(三尊は右肩、二番底は谷、旗・三角は形の中の一番安い所)に置く(candidates.py stop_of)。何の外かの名前を入りごとに出していない。絵が無い。斜め線・フィボ別の置き方は無い
 K54,implemented,research_pdca/small_wave/code/candidates.py:stop_of,構造の値段を受け取る。ATRや固定だけの損切りは無い
 K55,implemented,research_pdca/small_wave/code/candidates.py:stop_of,所有者の答え(M164)「Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍」で 0.5。どの足のATRかはAI。答えの文に K55 の番号は無いので門は未決と出す
 K56,implemented,research_pdca/small_wave/code/rules.py:judge,利確÷損切りが2.0未満は入らない。列 rr
-K57,implemented,research_pdca/small_wave/code/candidates.py:make_row,利確は波の端(直近の高値・安値)。型の値幅ぶん(メジャードムーブ)は使わない。2倍に合わせて遠くへ置くことはしない。所有者の M162「利確の目標: 直近の主要な線」とは違う可能性がある(未確認)
+K57,missing,,利確の線を2つ持つ(近い線=波の足の直近の反対側の高値・安値、波の端)。どちらも2倍未満は見送り。線の名前と時刻を列に出す。どちらを主にするかは所有者が未決(ASSUMPTIONS の B13)。線を描いた絵が無い
 K58,missing,,所有者未決: 持っている間の扱い・2軸の枚数・1回の危険。今は利確か損切りまで持つだけ
 K59,missing,,振り返りの表は空の列で出すだけ。埋めていない
 K60,missing,,所有者の承認が無い。round45 の20枚のページは未回答で、斜めの支え線も描いていない
 K61,missing,,この調査のコードは絵を描かない。AI が絵を見た記録は round45(調査の外)
-K62,implemented,research_pdca/small_wave/code/report.py:checked_lists,全項目は FIDELITY.csv、AIが足した物は ASSUMPTIONS.csv。報告に数を出す
-K63,missing,,PREREG.md は未登録(下書き triple2_draft/round47/PREREG_draft.md)。報告は sha256 を出す作り
-K64,implemented,research_pdca/small_wave/code/report.py:reason,通貨・足の組・期間・件数と、入りごとの理由を日本語で出す
-K65,implemented,research_pdca/small_wave/code/report.py:line,勝率の横に必ず損益がゼロになる勝率
+K62,missing,,LEDGER.md の本文と所有者の言葉 M001〜M149 は全部は読んでいない(SOURCES.md)。項目ごとの答えはこの表、AIが足した物は ASSUMPTIONS.csv
+K63,missing,,PREREG.md は未登録(下書き triple2_draft/round49/PREREG_draft.md)。登録した時の指紋とコード・ASSUMPTIONS.csv・予定表が違えば report.py が止まる作りにした
+K64,implemented,research_pdca/small_wave/code/report.py:reason,通貨・足の組・期間・件数と、入りごとの理由(線・戻しの深さ・根拠・反転の足・上の足・損切り・利確)を日本語で出す。英語の記号は出さない
+K65,implemented,research_pdca/small_wave/code/arith.py:line,勝率の横に必ず「損益がゼロになる勝率」=負けの平均の損÷(負けの平均の損+勝ちの平均の得)。前は1回ごとの値の平均で、損益と合わなかった。比べる相手は平均の損益と差で出す
 K66,missing,,所有者未決: 「損益分岐70%」の意味
 K67,implemented,research_pdca/small_wave/code/report.py:checked_lists,前の調査の原因と対策 triple2_draft/causes/causes.md を報告と README に出す。手法は前の回と同じ
 K68,implemented,research_pdca/small_wave/code/report.py:header,王道(波の形)の調査。時間帯の条件は使っていない
-K69,implemented,research_pdca/small_wave/code/report.py:checked_lists,確かめた物と確かめていない物を分けて出す
+K69,implemented,research_pdca/small_wave/code/report.py:checked_lists,確かめた物と確かめていない物を分けて出す。数はこの表と試験の記録から読む(固定の文字をやめた)
 K70,missing,,ドル円・5分足は M162 の答え。1分足・15分足の組と楽天の費用は未確認

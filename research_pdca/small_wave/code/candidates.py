@@ -47,6 +47,8 @@ class Pair:
         self.state, ext = S.push_states(self.wd, k, lf)
         bar = bars[self.entry].reset_index(drop=True)
         self.D = {s: Side(bar, s) for s in (1, -1)}
+        self.swings = {s: (S.mirror(self.wd) if s < 0 else self.wd) for s in (1, -1)}
+        self.swings = {s: (d.h.values, d.l.values, *S.pivots(d.h.values, d.l.values, k)) for s, d in self.swings.items()}
         self.walk, self.recs = {}, {}
         lo, hi = V.nums("A16")
         for s in (1, -1):
@@ -64,6 +66,35 @@ class Pair:
         n = np.searchsorted(self.wd.end.values, times, side="right")
         v = np.array([{"up": 1, "down": -1}.get(x, 0) for x in self.state])
         return np.where(n > 0, v[np.maximum(n - 1, 0)], 0) * s
+
+
+def near_line(P, r):
+    """近い線の利確: 波の足で左右 A12 本の、時間が一番新しい反対側の山(売りは谷)で、入る値段より先の物。AI の仮定(A104)。
+    波の端より後に、閉じた足だけで決まった山が無ければ、波の端そのもの。戻り値: (値段, 名前, その足の始まりの時刻)。"""  # K57
+    s, k = r["s"], V.whole("A12")
+    D = P.D[s]
+    h, _, hs, _ = P.swings[s]
+    n = int(np.searchsorted(P.wd.end.values, D.tend[r["i"]], side="right"))
+    t = P.wd.t.values
+    ok = hs[(hs + k < n) & (t[hs] > D.times[r["end_i"]]) & (h[hs] > D.c[r["i"]])]
+    if not len(ok):
+        return r["wave_end"], "波の端", str(pd.Timestamp(D.times[r["end_i"]]))
+    return px(s * h[ok[-1]]), "直近の山" if s > 0 else "直近の谷", str(pd.Timestamp(t[ok[-1]]))
+
+
+def last_leg(P, r):
+    """最後の上げ(下げ)だけの波の、始まりの値段と戻しの割合(所有者 M168「A は別に記録」)。記録だけで、決まりには使わない。
+    始まり = 波の端の前に決まった最後の谷から、端までの一番安い所。big_wave/code/lastleg.py の Leg.foot と同じ決め方。"""  # K32
+    s, k = r["s"], V.whole("A12")
+    D = P.D[s]
+    _, l, _, ls = P.swings[s]
+    n = int(np.searchsorted(P.wd.end.values, D.tend[r["i"]], side="right"))
+    e = min(int(np.searchsorted(P.wd.t.values, D.times[r["end_i"]], side="right")) - 1, n - 1)
+    p = ls[ls < e - k]
+    if not len(p):
+        return None, None
+    foot, end = float(l[p[-1]:e + 1].min()), s * r["wave_end"]
+    return px(s * foot), round(float((end - D.l[r["low_i"]]) / (end - foot)), 4)
 
 
 def stop_of(D, ref, t):
@@ -94,8 +125,8 @@ def any_broke(D, i, t, level):
     return bool((D.c[i:t] > level + V.num("A17") * D.a[i:t]).any())
 
 
-def triple_bottom(D, t, wave):
-    """C3: 底 → 戻り → それより高い底 → その間の高値を終値で抜けた。"""
+def higher_low(D, t, wave):
+    """C3: 底 → 戻り → それより高い底 → その間の高値を終値で抜けた(底は2つ。「三回の底」ではない。名前は rules.shape_name)。"""
     L, k, sl = wave.low, V.whole("A19"), D.sl
     x = int(np.searchsorted(sl, L, side="right"))
     m = None
@@ -137,7 +168,7 @@ def breaks(P, ts):
     rows = []
     for s, t in ts:
         D, r = P.D[s], P.recs[s][t]
-        for form, fn in (("C3", triple_bottom), ("C2", double_bottom)):
+        for form, fn in (("C3", higher_low), ("C2", double_bottom)):
             x = fn(D, t, r)
             if x:
                 row = make_row(P, s, t, r, r.low, x["level"], form, low3_i=x["low3_i"], a1=x["a1"], etype="抜け")

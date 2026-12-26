@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import arith
 import values as V
 
 HERE = Path(__file__).resolve().parent
@@ -135,7 +136,17 @@ def spread_table():
 
 
 def calendar():
-    """A40 の指標の発表時刻(世界標準時)。表は data/calendar.csv。"""
+    """A40 の指標の発表時刻(世界標準時)。表は data/calendar.csv。表が調べる期間をおおっていなければ止まる(A101)。
+    日付だけで時刻の無い CPI は A102 の時刻(ニューヨーク)とみなす。ほかの指標に時刻が無ければ止まる。"""
     cal = pd.read_csv(STUDY / "data/calendar.csv", encoding="utf-8-sig", keep_default_na=False)
-    cal = cal[cal.event.isin(V.words("A40")) & (cal.time_utc != "")]
-    return np.sort(pd.to_datetime(cal.date_utc + " " + cal.time_utc).values)
+    cal = cal[cal.event.isin(V.words("A40"))]
+    blank = cal.time_utc == ""
+    assert set(cal[blank].event) <= {"CPI"}, "時刻の無い指標がある"
+    when = pd.to_datetime(cal.date_utc + " " + cal.time_utc.where(~blank, "00:00"))
+    ny = pd.to_datetime(cal.date_utc[blank] + " " + V.text("A102")).dt.tz_localize("America/New_York").dt.tz_convert("UTC").dt.tz_localize(None)
+    when[blank] = ny
+    start, end = period()
+    if not CUT:                                                  # 打ち切り試験の時は、切る前の期間で確かめてある
+        gaps = {k: int(d) for k, d in (x.split(":") for x in V.text("A103").split(","))}
+        arith.check_calendar(list(zip(cal.event, when.values)), V.words("A40"), start, end, V.text("A101").split(","), gaps)
+    return np.sort(when.values)

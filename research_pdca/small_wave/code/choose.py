@@ -35,10 +35,7 @@ def select(d, times):
         out.append(y[keep])
     if not out:
         return d.iloc[:0]
-    y = pd.concat(out)
-    order = {e: n for n, e in enumerate(V.words("A78"))}           # 同じ足で抜けと戻り: 先に書いた方を残す
-    y = y.sort_values(["_t", "side", "etype"], key=lambda c: c.map(order) if c.name == "etype" else c, kind="stable")
-    y = y.drop_duplicates(["_t", "side"]).sort_values("_t", kind="stable")
+    y = pd.concat(out).sort_values(["_t", "side", "etype"], kind="stable")       # 抜けと戻りは別々に記録(A78、所有者 M162 Q5)。片方を捨てない
     if V.on("A81"):
         neck = []
         for r in y.to_dict("records"):
@@ -54,7 +51,7 @@ def select(d, times):
 
 
 def pool(per):
-    """per: {組: 選んだ行}。足の組をまたいで、同じ向きで A82 時間以内は1つ。
+    """per: {組: 選んだ行}。抜けと戻りは別々に(所有者 M162 Q5)、足の組をまたいで、同じ向きで A82 時間以内は1つ。
     同じ時刻・同じ向きが2つの組にある時は、A83 の順で先の組を残す(並べ替えは全部 stable)。"""
     parts = [per[n] for n in V.words("A83") if n in per and len(per[n])]
     if not parts:
@@ -62,13 +59,13 @@ def pool(per):
     d = pd.concat(parts, ignore_index=True)
     d["_t"] = pd.to_datetime(d.time)
     d["_rank"] = d.ladder.map({n: k for k, n in enumerate(V.words("A83"))})
-    d = d.sort_values(["side", "_t", "_rank"], kind="stable")
+    d = d.sort_values(["etype", "side", "_t", "_rank"], kind="stable")
     hours = pd.Timedelta(hours=V.num("A82"))
     keep, last = [], {}
-    for side, t in zip(d.side, d._t):
+    for side, t in zip(zip(d.etype, d.side), d._t):
         ok = side not in last or t - last[side] > hours
         keep.append(ok)
         if ok:
             last[side] = t
-    d = d[keep].sort_values(["_t", "side", "_rank"], kind="stable")
+    d = d[keep].sort_values(["_t", "side", "etype", "_rank"], kind="stable")
     return d.drop(columns=["_t", "_rank"]).reset_index(drop=True)

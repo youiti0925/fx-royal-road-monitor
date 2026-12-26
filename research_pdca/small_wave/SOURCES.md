@@ -14,8 +14,13 @@
   code_round32(s32・rules32)、code_round34/s34(一部)、code_round28/shapes28、使われた古い部品の必要な関数、round37/decisions.md
 - docs/research/round45 のページの文字(前の方)と round45/picks.csv(先頭の行)
 
+## 49回目に足して読んだ(コードと書類。材料ではない)
+- research_pdca/triple2_draft/round48 の全部、round47 と round35 の下書き、research_pdca/big_wave/code の report・lastleg・targets・run
+- 見ていないデータを調べるため: research_pdca/multi/LEDGER_MULTI.md、events・flows・confluence の DESIGN と登録の文、royal/code/g3_holdout.py の先頭(どれも一部。値段のファイルは開いていない)
+- 材料では docs/doctrine_v7.md の「ビルドアップ」「3サイン」「ダブル・トリプル」の所と、owner_messages の M162〜M171
+
 ## 読んでいない
-- LEDGER.md (research_pdca/materials の中。開いていない。門はこの名前が無いと通らないが、読んでいないので書かない)
+- LEDGER.md (research_pdca/materials の中。言葉を検索しただけで、本文は読んでいない。門はこの名前が無いと通らないが、読んでいないので書かない)
 - 元のスライド2つ(drive の Masterclass 2本の文字ファイルは中身が無い)
 - 設計報告の PDF と その文字ファイル、所有者の参考画像
 - 見本の絵そのもの(round45 の絵は開いて見ていない)、round46 の絵

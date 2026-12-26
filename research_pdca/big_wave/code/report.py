@@ -15,7 +15,7 @@ import study_gate
 
 import numpy as np
 import pandas as pd
-
+import arith
 import selfcheck
 import values as V
 
@@ -109,87 +109,57 @@ def checked_lists(table, fidelity=STUDY / "FIDELITY.csv"):  # CORE K69
 
 
 # ---------------------------------------------------------------- ここから下は門が通ってから
-def resolve(m1, spread, side, decided, entry, stop, target):
-    """R01・R02・T06: 判断の時より後の1分足で、損切りと利確の先に届いた方。同じ1分足なら負け。
-    m1 は t, h, l の表、spread は判断の時の買値と売値の差(値段)。戻り値: (結果, 費用を引いた損益÷損切り幅 の2通り)。"""
-    after = m1[m1.t >= decided]
-    sign = 1 if side == "long" else -1
-    hit_stop = (after.l <= stop) if sign > 0 else (after.h >= stop)
-    hit_target = (after.h >= target) if sign > 0 else (after.l <= target)
-    first = lambda s: int(np.argmax(s.values)) if s.any() else len(s)
-    s, t = first(hit_stop), first(hit_target)
-    if s == t == len(after):
-        return "open", None, None
-    result, price = ("loss", stop) if s <= t else ("win", target)
-    risk = abs(entry - stop)
-    net = lambda pips: float((sign * (price - entry) - spread - pips / 100) / risk)     # 1pip = 0.01円(ドル円)
-    return result, net(0), net(1)
+# 1回の結果・比べる相手・幅の計算は arith.py(小さい波と同じ物の写し)。48回目の点検で見つかった間違いは、そこで直した
+KINDS = (("A", "抜けてすぐ"), ("B", "戻ってから"), ("S", "旗・三角・くさびの抜け"), ("T", "旗・三角・くさびの戻り"))
 
 
-def random_entries(rng, bars, blocked, trade, draws):
-    """T01・T02: 同じ暦の月の入る足を無作為に引き、向き・損切り幅・利確幅は本物と同じにする。
-    blocked は入れない足(発表の前後)の True/False。"""
-    m15 = bars["E"]
-    month = pd.Timestamp(trade["time"]).strftime("%Y-%m")
-    pool = np.nonzero((m15.end.dt.strftime("%Y-%m") == month).values & ~blocked)[0]
-    sign = 1 if trade["side"] == "long" else -1
-    risk, reward = abs(trade["entry"] - trade["stop"]), abs(trade["g1"] - trade["entry"])
-    for i in rng.choice(pool, size=draws):
-        price = float(m15.c.iat[i])
-        yield dict(side=trade["side"], time=str(m15.end.iat[i]), entry=price, stop=price - sign * risk, g1=price + sign * reward)
+def params():
+    """比べる相手の決まりの数字。資料と ASSUMPTIONS.csv の物。"""
+    low, high = V.nums("T03", r"ATR×([\d.]+) から ([\d.]+)")
+    return dict(arith.DEFAULTS, fake_lo=low, fake_hi=high, fake_bars=V.whole("T03", r"(\d+)本"), brk=V.num("E01", r"ATR×([\d.]+)"))
 
 
-def fake_line_entries(rng, bars, trade, draws):
-    """T03: 本物の首をずらした線を、同じ波の一番深い足の後で最初に終値で抜けた足。抜けなければ、その回は無し(None)。"""
-    low_high = V.nums("T03", r"ATR×([\d.]+) から ([\d.]+)")
-    window = V.whole("T03", r"(\d+)本")
-    margin = V.num("E01", r"ATR×([\d.]+)")
-    m15 = bars["E"]
-    sign = 1 if trade["side"] == "long" else -1
-    low_i = int(trade["low_i"])
-    atr = float(m15.atr.iat[low_i])
-    risk, reward = abs(trade["entry"] - trade["stop"]), abs(trade["g1"] - trade["entry"])
-    for _ in range(draws):
-        line = trade["neck"] + rng.choice((-1, 1)) * rng.uniform(*low_high) * atr
-        close = m15.c.values[low_i + 1:low_i + 1 + window]
-        over = np.nonzero(sign * (close - line) >= margin * atr)[0]
-        if not len(over):
-            yield None
-            continue
-        i = low_i + 1 + int(over[0])
-        price = float(m15.c.iat[i])
-        yield dict(side=trade["side"], time=str(m15.end.iat[i]), entry=price, stop=price - sign * risk, g1=price + sign * reward)
+def to_rows(table):
+    """入りの表 → 計算に渡す行。"""
+    return [dict(sign=1 if r["side"] == "long" else -1, time=np.datetime64(pd.Timestamp(r["time"])), entry=r["entry"], stop=r["stop"], goal=r["g1"], wave_start=r["wave_start"],
+                 wave_end=r["wave_end"], level=r["neck"], way="抜け" if r["kind"] in ("A", "S") else "戻り", ladder="E") for r in table.to_dict("records")]
+
+
+class Market:
+    """比べる相手に要る物。q は1分足の買値と売値、blocked は判断の時が発表の前後なら True を返す物、h4 は4時間足の (終わりの時刻, 向き)。"""
+
+    def __init__(self, q, entry, near_release, h4):
+        self.q, self.near_release = q, near_release
+        calm = np.array([not near_release(t) for t in q["t"].astype("datetime64[m]")])
+        n = np.searchsorted(h4[0], q["t"], side="right")
+        way = np.where(n > 0, np.asarray(h4[1])[np.maximum(n - 1, 0)], 0)
+        self.calm, self.same_way = {1: calm, -1: calm}, {k: calm & (way == k) for k in (1, -1)}
+        self.arrays = dict({k: entry[k].values.astype(float) for k in ("o", "h", "l", "c", "atr")}, end=entry.end.values)
+
+    def entry_bars(self, ladder):
+        return self.arrays
 
 
 def win_table(trades, by):  # CORE K65
-    """CORE K65: 勝率の横に、損益がゼロになる勝率を必ず並べる。未決着は勝率に入れない。"""
+    """CORE K65: 勝率の横に、損益がゼロになる勝率を必ず並べる。ゼロになる勝率は、負けの平均の損 ÷(負けの平均の損+勝ちの平均の得)。
+    費用を引いて得なら勝ち。期間の終わりで閉じた物も入れる。入らなかった物は r0 が空。"""
     rows = []
     for key, g in trades.groupby(by, sort=True):
-        done = g[g.result.isin(["win", "loss"])]
-        wins = int((done.result == "win").sum())
-        rows.append({by: key, "件数": len(g), "勝ち": wins, "負け": len(done) - wins, "未決着": len(g) - len(done),
-                     "勝率%": round(100 * wins / len(done), 1) if len(done) else None,
-                     "損益がゼロになる勝率%": round(float((100 / (1 + done.rr)).mean()), 1) if len(done) else None,
-                     "損益÷損切り幅の平均(差だけ)": round(float(done.r0.mean()), 3) if len(done) else None,
-                     "同(さらに1pip)": round(float(done.r1.mean()), 3) if len(done) else None})
+        r = g.r0.dropna().astype(float).values
+        even = arith.breakeven(r)
+        rows.append({by: key, "件数": len(r), "勝ち": int((r > 0).sum()), "負け": int((r <= 0).sum()), "入らなかった": len(g) - len(r),
+                     "勝率%": round(100 * (r > 0).mean(), 1) if len(r) else None,
+                     "損益がゼロになる勝率%": None if even is None else round(100 * even, 1),
+                     "損益÷損切り幅の平均(差だけ)": round(r.mean(), 3) if len(r) else None,
+                     "同(さらに1pip)": round(float(g.r1.mean()), 3) if len(r) else None})
     return pd.DataFrame(rows)
-
-
-def tables(trades):
-    """R04・R05: 全部、入り方ごと、向き、根拠の数、5軸の数、年、場面の1回目だけ。"""
-    t = trades.assign(全部="全部", 年=trades.time.str[:4])
-    first = t.sort_values("time").drop_duplicates(["side", "end_i"])
-    for by in ("全部", "kind", "side", "根拠の数", "5軸の数", "年"):
-        print(win_table(t, by).to_string(index=False))
-    print("■ 場面の1回目だけ")
-    print(win_table(first, "全部").to_string(index=False))
 
 
 def compare_line(label, sets, real):  # CORE K65
     """比べる相手(偶然・にせの線)の1行。sets は組ごとの [件数, 勝率, 損益がゼロになる勝率, 差だけ, さらに1pip]。勝率の横に必ず損益がゼロになる勝率。"""
     t = pd.DataFrame(sets, columns=["件数", "勝率%", "損益がゼロになる勝率%", "損益÷損切り幅(差だけ)", "同(さらに1pip)"])
     mid = " ".join(f"{k} {v}" for k, v in t.median().round(3).items())
-    return f"■ {label}({len(t)}組)の中央の値: {mid} / 本物以上の組の割合: {(t.iloc[:, 3] >= real).mean():.3f}"
+    return f"■ {label}({len(t)}組)の中央の値: {mid} / 本物以上の組の割合: {(1 + (t.iloc[:, 3] >= real).sum()) / (len(t) + 1):.3f}"
 
 
 def review_table(trades):
@@ -205,52 +175,76 @@ def review_table(trades):
     return out
 
 
-def spreads(P):
-    """判断の時の直前の1分足の 売値−買値。期間の中だけ読んで切る。"""
+def m1_quotes(P):
+    """1分足の買値と売値の4本値。期間の中だけ読んで切る。"""
     from common import DATA
+    cols = dict(bo="BidOpen", bh="BidHigh", bl="BidLow", bc="BidClose", ao="AskOpen", ah="AskHigh", al="AskLow", ac="AskClose")
     out = []
-    for year in range(int(P.start[:4]), int(P.end[:4]) + 1):
-        d = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=["DateTime", "BidClose", "AskClose"])
+    for year in range(int(str(P.start)[:4]), int(str(P.end)[:4]) + 1):
+        d = pd.read_csv(DATA / f"USDJPY_m1_{year}.csv.gz", usecols=["DateTime", *cols.values()])
         d["t"] = pd.to_datetime(d.DateTime, format="%m/%d/%Y %H:%M:%S.%f")
-        d = d[(d.t >= P.start) & (d.t < P.end)]
-        out.append(pd.DataFrame({"t": d.t, "s": d.AskClose - d.BidClose}))
-    return pd.concat(out).sort_values("t").reset_index(drop=True)
+        out.append(d[(d.t >= P.start) & (d.t < P.end)])
+    d = pd.concat(out).sort_values("t").reset_index(drop=True)
+    assert d.t.max() < pd.Timestamp("2025-07-01")
+    return dict(t=d.t.values, **{k: d[c].values.astype(float) for k, c in cols.items()})
+
+
+def calendar_covers(book):
+    """発表の表が期間をおおっていなければ止まる。"""
+    import record as Rc
+    gap = dict(FOMC=70, BOJ=70, ECB=70, BOE=70, NFP=45, CPI=45, GDP=45, PCE=45)
+    arith.check_calendar([(e["event"], e["date_utc"]) for e in book.events], Rc.CAL_TYPES, book.P.start, book.P.end, (Rc.CAL_FROM, Rc.CAL_TO), gap)
+
+
+def analyse(rng, market, table, draws, p):
+    """入り方ごと(A・B・S・T。混ぜない)の結果。{名前: (入りの表, arith.cell の結果)}。"""
+    out = {}
+    for kind, name in KINDS:
+        d = table[table.kind == kind].reset_index(drop=True)
+        out[f"{kind} {name}"] = (d, arith.cell(rng, market, to_rows(d), draws, (0, 1), p))
+    return out
+
+
+def show_all(got):
+    """結果の文。最後に、向き・根拠の数・5軸の数・年で分けた表と、場面の1回目だけの表(R04・R05)。"""
+    out, done = [], []
+    for name, (d, c) in got.items():
+        out += arith.show(name, c)
+        if c:
+            done.append(d.assign(result=c["real"].hit.values, r0=arith.cost_r(c["real"], 0), r1=arith.cost_r(c["real"], 1)))
+    if done:
+        t = pd.concat(done).sort_values("time")
+        t = t.assign(年=t.time.astype(str).str[:4], 全部="全部")
+        for by in ("side", "根拠の数", "5軸の数", "年"):
+            for kind, g in t.groupby("kind"):
+                out += [f"■ 参考: {kind} を {by} で分けた表", win_table(g, by).to_string(index=False)]
+        out += ["■ 参考: 場面の1回目だけ", win_table(t.drop_duplicates(["side", "end_i"]), "全部").to_string(index=False)]
+        return out, t
+    return out, None
 
 
 def results():
     study_gate.require(STUDY)                      # 門が通らなければここで止まる。これより前に何も読まない
+    arith.check_fingerprints(STUDY, (STUDY / "PREREG.md").read_text(encoding="utf-8-sig"))
     import run
     judge = run.Q.load()
-    bars, m1 = judge.book.bars, judge.book.bars["M1"]
-    sp = spreads(judge.book.P)
-    spread_at = lambda when: float(sp.s.iat[int(np.searchsorted(sp.t.values, np.datetime64(pd.Timestamp(when)))) - 1])
-    blocked = np.array([bool(run.Rc.calendar(judge.book, end)["near"]) for end in bars["E"].end.values])
+    calendar_covers(judge.book)
+    bars = judge.book.bars
+    times = np.array([np.datetime64(f"{e['date_utc']}T{e['time_utc']}") for e in judge.book.events if e["time_utc"] and e["event"] in run.Rc.USD_JPY])
+    gap = np.timedelta64(int(run.Rc.EVENT_MIN), "m")
+    near = lambda t: bool((np.abs(times - np.datetime64(t)) <= gap).any())
+    import finder
+    h4 = (bars["H4"].end.values, [{"up": 1, "down": -1}.get(x, 0) for x in finder.push_states(bars["H4"], judge.book.P.k_h4)[0]])
+    market = Market(m1_quotes(judge.book.P), bars["E"], near, h4)
     draws, seed = V.whole("T01", r"(\d+)回"), V.whole("T04")
-
-    def one(e):
-        result, r0, r1 = resolve(m1, spread_at(e["time"]), e["side"], pd.Timestamp(e["time"]), e["entry"], e["stop"], e["g1"])
-        rr = abs(e["g1"] - e["entry"]) / abs(e["entry"] - e["stop"])
-        return dict(e, result=result, r0=r0, r1=r1, rr=rr)
-
     for sell4h, name in VERSION_NAMES.items():
         table = run.table(judge, judge.choose(sell4h))
-        trades = pd.DataFrame([one(e) for e in table.to_dict("records")])
-        print(header(trades, name))
-        print(checked_lists(trades))
-        tables(trades)
-        rng = np.random.default_rng(seed)
-        for label, make in (("偶然の入り", lambda e: random_entries(rng, bars, blocked, e, draws)),
-                            ("にせの線", lambda e: fake_line_entries(rng, bars, e, draws))):
-            sets = [[None if x is None else one(x) for x in make(e)] for e in table.to_dict("records")]
-            totals = []
-            for k in range(draws):
-                got = pd.DataFrame([s[k] for s in sets if s[k] is not None])
-                got = got[got.result != "open"]
-                if len(got):
-                    totals.append((len(got), 100 * (got.result == "win").mean(), (100 / (1 + got.rr)).mean(), got.r0.mean(), got.r1.mean()))
-            real = trades[trades.result != "open"].r0.mean()
-            print(compare_line(label, totals, real))
-        print(review_table(trades).to_string(index=False))
+        print(header(table, name))
+        print(checked_lists(table))
+        text, trades = show_all(analyse(np.random.default_rng(seed), market, table, draws, params()))
+        print("\n".join(text))
+        if trades is not None:
+            print(review_table(trades).to_string(index=False))
 
 
 def records():

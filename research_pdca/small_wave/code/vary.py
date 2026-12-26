@@ -1,4 +1,4 @@
-"""AI の仮定を1つずつ別の値にして、入りの回数を数える。成績は計算しない。
+"""AI の仮定を1つずつ別の値にして、入りの回数(利確=波の端)を数える。成績は計算しない。
     python vary.py run [--jobs 4]   # 足の組ごとに並列(時間がかかる。途中から続けられる)
     python vary.py table            # data/vary.csv と、ASSUMPTIONS.csv の回数の列を書く"""
 import argparse
@@ -30,13 +30,13 @@ GRID = {
     "A23": ["0.3", "0.7"], "A24": ["0.3", "0.7"], "A25": ["0.8,1.2", "0.6,1.4"], "A26": ["0.5", "1.5"], "A27": ["0.33", "0.75"],
     "A28": ["4", "10"], "A29": ["4", "12"], "A30": ["96", "200"], "A31": ["2", "4"], "A33": ["0.3", "0.5"], "A34": ["0.786"],
     "A35": ["off", "0.786"], "A36": ["0.0", "0.5"], "A37": ["0.1", "0.5"], "A38": ["0.1", "0.5"], "A39": ["high"],
-    "A40": ["FOMC,CPI,NFP,BOJ"], "A41": ["30", "120"], "A43": ["2", "4"], "A44": ["4", "10"], "A45": ["8", "24"],
+    "A40": ["FOMC,CPI,PCE,NFP,GDP,BOJ"], "A41": ["30", "120"], "A43": ["2", "4"], "A44": ["4", "10"], "A45": ["8", "24"],
     "A46": ["96", "200"], "A47": ["not_opposite", "off"], "A48": ["3", "7"], "A50": ["1", "5"], "A52": ["2,3,2", "8,12,6"],
     "A53": ["H1", "H1,M15,H4"], "A54": ["120", "500"], "A55": ["2", "5"], "A58": ["0.1", "0.5"], "A59": ["0.25", "1.0"],
     "A60": ["0.5", "1.5"], "A61": ["0.25", "1.0"], "A63": ["0.25", "1.0"], "A64": ["H1", "H1,H4,M15,D"], "A65": ["1.5", "3"],
     "A68": ["off"], "A69": ["60", "240"], "A70": ["1", "3"], "A71": ["10", "50"], "A72": ["8,17,9", "24,52,18"], "A73": ["off"],
-    "A77": ["-1", "4"], "A78": ["戻り,抜け"], "A79": ["SH,C3,C2,HS", "HS,C3,C2,SH"], "A80": ["off"], "A81": ["off"],
-    "A82": ["0", "4"], "A84": ["2,0.3,1.0"], "A86": ["off"], "A89": ["off"], "A90": ["off"], "A91": ["off"], "A96": ["H1", "D"],
+    "A77": ["-1", "4"], "A79": ["SH,C3,C2,HS", "HS,C3,C2,SH"], "A80": ["off"], "A81": ["off"],
+    "A82": ["0", "4"], "A84": ["2,0.3,1.0"], "A86": ["off"], "A89": ["off"], "A90": ["off"], "A91": ["off"], "A92": ["auto", "off"], "A96": ["H1", "D"],
     "A97": ["color"], "A100": ["off"],
 }
 BARS_KEYS = {"A05", "A08"}
@@ -108,9 +108,10 @@ def ladder_job(name):
             pairs = {k: v for k, v in pairs.items() if k == base_pk(base)}
             pairs[pk] = C.Pair(bars, name)
         holder = {name: pairs[pk]}
-        rows, _ = run.evaluate(bars, ctx, name, holder)
+        got, _ = run.evaluate(bars, ctx, name, holder)
+        rows = got["far"]                                  # 数えるのは波の端の版(近い線の版は、この中から2倍以上の物を選ぶだけ)
         tmp = f.with_suffix(".tmp")
-        tmp.write_bytes(pickle.dumps(pd.DataFrame([{k: r[k] for k in ("ladder", "side", "time")} for r in rows])))
+        tmp.write_bytes(pickle.dumps(pd.DataFrame([{k: r[k] for k in ("ladder", "side", "etype", "time")} for r in rows])))
         tmp.replace(f)
     print(name, "done", f"{time.time() - t0:.0f}s", flush=True)
 
