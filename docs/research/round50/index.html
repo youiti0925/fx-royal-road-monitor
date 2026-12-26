@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>利確はどっち？</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff;color:#111}
+main{max-width:390px;margin:0 auto;padding:0 0 32px}
+h1{font-size:22px;margin:16px 12px}
+img{display:block;width:100%;height:auto}
+.buttons{display:flex;gap:12px;margin:16px 12px}
+button{flex:1;font-size:22px;padding:18px 0;border:3px solid;border-radius:12px;background:#fff;font-weight:bold}
+#near{color:#b85a00;border-color:#E8710A}
+#far{color:#1260CC;border-color:#1260CC}
+#msg{margin:0 12px;font-size:17px;min-height:1.5em}
+#answer{display:none;box-sizing:border-box;width:calc(100% - 24px);margin:8px 12px;font-size:18px;padding:8px}
+footer{margin:24px 12px 0;font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>利確はどっち？ 近い線 / 波の端</h1>
+<img src="q_target.png" alt="3つの例。値段の線、入る所、損切り、近い線、波の端">
+<div class="buttons">
+<button type="button" id="near" data-a="利確は 近い線">近い線</button>
+<button type="button" id="far" data-a="利確は 波の端">波の端</button>
+</div>
+<p id="msg" aria-live="polite">押すと答えがコピーされます</p>
+<input id="answer" readonly aria-label="答え">
+<footer>観測専用 / READY通知不可 / 売買未使用</footer>
+</main>
+<script>
+var msg=document.getElementById('msg'),box=document.getElementById('answer');
+function byHand(t){box.style.display='block';box.value=t;box.focus();box.select();box.setSelectionRange(0,t.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  msg.textContent=ok?'コピーしました: '+t:'下の字を長押しでコピーしてください';}
+document.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.getAttribute('data-a');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){box.style.display='none';msg.textContent='コピーしました: '+t},function(){byHand(t)});
+  }else byHand(t);
+});});
+</script>
+</body>
+</html>
