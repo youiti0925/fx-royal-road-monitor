@@ -34,3 +34,8 @@
 ## 35回目(2026-12-26、直しとコードを移した時)に読んだ物・読んでいない物
 - 読んだ: CORE.csv の全部の行、round33 の summary.md・conditions.csv・options.csv・entries.csv、code_round33 の lib33・build33・rules33・shapes33・steps33・records33・cond33、scripts/study_gate.py 全部、big_wave のコードと書類、owner_messages.txt の M164・M168〜M176、docs/doctrine_v7.md の30〜80行と急な値動きの言葉の検索、owner_decisions.md の始め
 - 読んでいない: 元のスライド2つ、ドライブの設計報告と書き起こし2つ、LEDGER.md、34回目の中身、33回目の絵、成績のある調査の結果
+
+## 37回目(2026-12-26、点検・絵・未決の値の仕分け)に読んだ物・読んでいない物
+- 読んだ: CORE.csv 全部、docs/doctrine_v7.md 全部、所有者の10段階の手順 全部、設計報告の文字版 ほぼ全部、owner_messages.txt の M036〜M042・M150〜M198、owner_decisions.md 全部、所有者の絵1枚(line896_2.jpeg)、triple2_draft の causes.md・questions.md・oldapp.md・round35 の下書き(どれも始めの方)、このフォルダのコードと書類 全部
+- 読んでいない: 元のスライド2つ(.pptx)、設計報告の PDF、所有者のほかの絵、LEDGER.md の残り、34回目・36回目の中身、成績のある調査の結果
+- 直し: 上に「スライドの書き起こし2つ」とあるが、materials/drive/ の Masterclass 2 本の文字ファイルは中身が無い(見出しだけ)。書き起こしは手元に無い

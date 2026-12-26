@@ -212,10 +212,12 @@ def one(book, r):
     zone_lo, zone_hi = end - F.ZONE[1] * (end - start), end - F.ZONE[0] * (end - start)
     points = [int(p) for p in (r.test1_i, r.low_i, r.low2_i) if p >= 0]
     rev = C.reversal_in_zone(m15, points, zone_lo, zone_hi)
-    depth = None
-    if r.kind == "B":
+    depth, depths = None, {}
+    if r.kind == "B":                                         # K43: 測り方は資料に無いので3通りとも記録(どれでも落とさない)
         back = brk + 1 + int(np.argmin(m15.l.values[brk + 1:i + 1]))
         depth = float((m15.h.values[brk:back + 1].max() - m15.l.values[back]) / atr)
+        depths = {"抜けた後の端から": depth, "抜けた足の終値から": float((m15.c.values[brk] - m15.l.values[back]) / atr),
+                  "ネックの内側へ": float((neck - m15.l.values[back]) / atr)}
     wall_dist, wall_price, wall_name = wall_ahead(book, T, sign, entry, atr)
     any_crisis, down = crisis(m15, i)
     cal = calendar(book, T)
@@ -236,10 +238,11 @@ def one(book, r):
         lines=sl, horizontal=horizontal, flips=flips, axis_a=axis_a, axis_b=True, axis_c=axis_c,
         axis_count=int(axis_a) + 1 + int(axis_c),
         zone=(zone_lo, zone_hi), zone_name=f"4時間足の波の戻り帯(深さ {100 * deep:.0f}%)", in_zone=bool(F.ZONE[0] <= deep <= F.ZONE[1]),
-        reversal=None if rev is None else (rev[0], C.names(rev[1], sign)), candle=C.names(now, sign),
+        reversal=None if rev is None else (rev[0], C.names(rev[1], sign)),
+        reversal_time="" if rev is None else str(pd.Timestamp(m15.end.iat[rev[0]])), candle=C.names(now, sign),
         confirm=C.confirm_candle(m15, i), against_wick="upper_wick" in now,
         entry_strategy="retest" if r.kind == "B" else "breakout", retest_depth_atr=depth,
-        buildup=buildup(m15, brk), stop_pile="測れない", converging=conv, big_fall=big_fall(book, sign, T),
+        retest_depths=depths, buildup=buildup(m15, brk), stop_pile="測れない", converging=conv, big_fall=big_fall(book, sign, T),
         wall_dist=wall_dist, wall_price=sign * wall_price, wall_name=wall_name,
         crisis=any_crisis, crisis_fall=down, band=bool(sign > 0 and BAND_LO <= r.entry <= BAND_HI),
         officials="未収集", ind=I.read(book.ind[sign], i, favour["H4"] != 0),
@@ -251,6 +254,8 @@ def one(book, r):
         stop_name="右肩の外" if r.form == "hs" else ("形の一番端の外" if r.kind == "S" else "底(天井)の外"),
         target_name="大きい波の端")
     x["k23"] = strict_filters(book, sign, T, h4, x)
+    x["flip_filters"] = [L.four_filters(h4, daily_prices, (z["lo"] + z["hi"]) / 2) for z in flips]     # 使った転換の線の4つの答え
+    x["wall_filters"] = L.four_filters(h4, daily_prices, wall_price)                                  # 手前の壁の4つの答え
     x["eight"] = eight_items(x)                               # CORE K47
     x["five"] = five_axes(x)
     x["six"] = six_questions(x)
@@ -270,13 +275,18 @@ def flat(x):
         out[f"斜めの線_{name}_残した本数"] = s["kept"]
         out[f"斜めの線_{name}_落とした線"] = json.dumps(s["lost"])
         out[f"斜めの線_{name}_実体を横切る"] = "" if s["final"] is None else s["final"]["body"]
+    answers = lambda h: f"上の足{'○' if h['higher'] else '×'} タッチ{h['touches']} キリ番{'○' if h['round'] else '×'} ブレイク{h['breaks']}"
     for name, h in x["horizontal"].items():
-        out[f"水平_{name}"] = f"上の足{'○' if h['higher'] else '×'} タッチ{h['touches']} キリ番{'○' if h['round'] else '×'} ブレイク{h['breaks']}"
+        out[f"水平_{name}"] = answers(h)
+    out["転換の線の4つの答え"] = " / ".join(map(answers, x["flip_filters"]))
+    out["手前の壁の4つの答え"] = answers(x["wall_filters"])
+    out["発表の幅の中"] = " ".join(cal["near"] or [])
     out.update({"帯": x["zone_name"], "軸A": x["axis_a"], "軸B": x["axis_b"], "軸C_転換の線": x["axis_c"], "軸の数": x["axis_count"],
-                "反転の足": "" if x["reversal"] is None else x["reversal"][1], "判断の足の形": x["candle"], "確認の足": x["confirm"],
+                "反転の足": "" if x["reversal"] is None else x["reversal"][1], "反転の足が閉じた時": x["reversal_time"], "判断の足の形": x["candle"], "確認の足": x["confirm"],
                 "入り方": x["entry_strategy"], "戻りの深さATR": "" if x["retest_depth_atr"] is None else round(x["retest_depth_atr"], 2),
+                **{f"戻りの深さ_{k}": round(x["retest_depths"][k], 2) if x["retest_depths"] else "" for k in ("抜けた後の端から", "抜けた足の終値から", "ネックの内側へ")},
                 "ため": x["buildup"], "損切りの溜まり": x["stop_pile"], "収束の中": x["converging"],
-                "手前の壁ATR": round(x["wall_dist"], 2), "壁": x["wall_name"], "急な値動き": x["crisis"], "介入の帯の買い": x["band"],
+                "手前の壁ATR": round(x["wall_dist"], 2), "壁": x["wall_name"], "急な値動き": x["crisis"], "大きい足の急な値動き": x["big_fall"], "介入の帯の買い": x["band"],
                 "要人発言": x["officials"], "移動平均": x["ind"]["ma"], "ボリンジャー": x["ind"]["bb"], "オシレーター": x["ind"]["osc"],
                 "オシレーターに使った物": x["ind"]["osc_used"]})
     out.update({f"8_{k}": v for k, v in x["eight"].items()})

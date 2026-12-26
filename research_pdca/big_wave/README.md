@@ -8,16 +8,19 @@
     python truncate.py                   # 6回分。判断の時で1分足を切って作り直す
     python run.py --out <フォルダ>         # 入りと記録の表(今の出力は ../../triple2_draft/round35/)
     python report.py header              # 何を見たか。成績は使わない
+    python charts.py                     # 絵 110枚(1回に5枚: 波・形・入る所・4つの足の向き・線)。約70秒
+    python selfcheck.py ../charts ../charts/selfcheck.csv   # 全部の絵に、見た記録があるか
+    python check_rules.py                # 決まりの確かめ(作り物の足など)。K25 と K53 は足りないと出る
+    python calendar_check.py             # 予定表の抜けの確かめ
+    python run.py --switches             # 切ってある決まりを入れた時の回数
 `report.py results` は門を通るまで動かない。下書き: `../../triple2_draft/round35/PREREG_draft.md`。
 
 ## 注意
-- `scripts/study_gate.py --audit` は rules.py と run.py を「成績のスクリプトかもしれない」と出す(損切りの幅の列名 pips に反応する)。成績は計算していない。
-- 絵はこの版ではまだ無い。33回目の絵は `../../triple2_draft/code_round33/draw33.py`。
+- `scripts/study_gate.py --audit` は rules.py・run.py・charts.py・check_rules.py を「成績のスクリプトかもしれない」と出す(損切りの幅の列名 pips や、報告の言葉に反応する)。成績は計算していない。
+- 絵は `charts/`(判断の時までの足だけ。字の重なり無し。`charts/check_pictures.csv`)。見えたおかしい所は `charts/selfcheck.csv`。所有者にはまだ見せていない。
+- `charts/` も .gitignore の対象(残すなら `git add -f`)。
 - `../triple2_draft/big_wave_papers/sensitivity.py` は消した前の版のコードを使うので、今は動かない。
 - `data/` は .gitignore の対象。予定表 data/calendar.csv は code/event_calendar_build.py で作る。
 
-## 所有者にしか決められない質問(先に聞く順)
-1. 【K08・K15】大きく下げた後の戻りで4時間足が上に向いても、売りを探す? (探す=版1 / 探さない=版2)
-2. 【K44・K49】指標(移動平均・MACD・RSI)の賛成が無いと残らない入りがある。指標を数えてよい?
-3. 【K31・M162】戻りが帯(50〜61.8%)のどこまで外でも根拠に数える?
-4. 【M169の6番】1本の急な足でできた波は使わない?
+## 所有者にしか決められない質問
+`../triple2_draft/round37/decisions.md`(10問と、数字ではない4つ)。1つずつ変えた時の回数は `../triple2_draft/round37/vary.csv`、分類は `undecided.csv`。

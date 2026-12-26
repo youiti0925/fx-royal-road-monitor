@@ -8,7 +8,7 @@ D06 判断の時,入る足(15分足)が閉じた時。上の足は閉じた足�
 D07 足の組,大きい波=4時間足、入る足=15分足、中くらい=1時間足、上の足=日足,textbook_candidate,,code/finder.py:load code/record.py:Book,調べて決めた,M162,問1,5分足で入ると 11→15 場面(待つ長さを81本にすると5場面),research_pdca/entry_research/SYNTHESIS.md「先生の図・市場の教材 は 4 時間足→15 分足」。所有者の決定 Q8 は「5分足」で食い違う
 D08 ATR の本数,14,material,Average True Range (14期間),code/common.py:atr,資料,,,10本で 11→10、20本で場面は同じ11,
 D09 ATR のならし方,ワイルダーの平均,ai_assumption,,code/common.py:atr,AIの仮定,,問10,単純平均にすると 11→7 場面,
-D10 ATR を測る足,15分足の ATR。抜けの幅・戻りの近さ・損切りは判断の足、大きすぎ・遠すぎは1本前、同じ高さは一番安い足で測る,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,未計測,点検で足した。資料は ATR の何倍かだけ。どの足・どの時点の ATR かは無い
+D10 ATR を測る足,15分足の ATR。抜けの幅・戻りの近さ・損切りは判断の足、同じ高さは一番安い足で測る,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,未計測,点検で足した。資料は ATR の何倍かだけ。どの足・どの時点の ATR かは無い。37回目に、もう無い決まり(大きすぎ・遠すぎ)の文を消した
 D11 データの時計,FXCM の時刻を世界標準時とみなす。日足の区切りはニューヨークの夏時間に合わせて動く,ai_assumption,,code/common.py:_to_utc,AIの仮定,,問10,未計測,点検で足した
 W01 4時間足の山と谷,左右5本,owner,あってる,code/common.py:pivot_flags code/finder.py:context,所有者の決定,M166,,3本で13、4本で同じ、7本で10場面,M166 は 4 時間足の色分けの絵 q2_s4_A.png への答え。点検: 所有者の言葉は1枚の絵(2025-04〜06)への「あってる」。5 という数字を選んだ言葉ではない
 W02 4時間足の向き,押し安値(戻り高値)を終値で割るまで同じ向き,owner,あってる,code/finder.py:push_states,所有者の決定,M166,,,
@@ -45,19 +45,19 @@ E10 戻ったとする近さ,ネックから ATR×0.3 まで,ai_assumption,,code
 E11 戻りの回数,2回まで,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,,どちらでも同じ: 2〜5回。1回で入る回数13,資料「戻り回数は1〜2回が理想」の「理想」を上限にしたのは AI
 E12 戻りの入りの確認の足,前の足の高値(安値)を超えて、ネックの外で閉じた足,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,高値越えを要らなくすると13、ネックの外を要らなくすると12場面,
 E13 抜けてすぐと戻ってからを別々に記録,両方,owner,Q5 入る時: 両方を別々に記録,code/rules.py:choose,所有者の決定,M162,,,
-E14 入る値段,判断の足の終値。費用は入れない,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,,
+E14 入る値段,判断の足の終値,material,ネックライン回帰時、または確認足のクローズ近辺,code/finder.py:pattern_rows,資料,,,,docs/doctrine_v7.md 340行。費用の話は E14b に分けた
+E14b 利確÷損切りに費用を入れるか,入れない(記録と、2倍の決まりの計算は費用なし),ai_assumption,,code/rules.py:rr_filter,AIの仮定,,,,37回目に分けた・足した(E14 から)
 S01 損切りの場所と幅,三尊は右肩、二番底は端の少し外。「少し」= ATR×0.5,owner,Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍,code/finder.py:pattern_rows code/finder.py:shape_rows,所有者の決定,M164,,,
 S02 損切りの ATR の足,15分足の、判断の足の ATR,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,M164,問6,5分足の ATR にしても場面は同じ。損切りの線だけ少し変わる,owner_decisions.md「どの足の ATR か、何本の ATR かは未決」。質問の時の説明は「5 分足の平均値幅の半分」
 X01 利確の線,大きい波の端,ai_assumption,,code/rules.py:rr_filter,AIの仮定,M162,問9,手前の4時間足の山(谷)にすると 11→10 場面,所有者 Q7「直近の主要な線」を波の端と読んだのは AI
 X02 利確が損切りの何倍以上,2 倍以上,material,RR 1:2以上,code/rules.py:rr_filter,資料,,,1.5 はどちらでも同じ。3で10、4で9場面,
 C01 1つの押しに1回,向き・波の端ごとに、型(抜けてすぐ/戻ってから)ごとに最初の1回。その後で利確の倍率で落とす,ai_assumption,,code/rules.py:choose,AIの仮定,,問10,,
 C02 同じ足で2つ,同じ足で抜けてすぐと戻ってからが重なれば、抜けてすぐを残す,ai_assumption,,code/rules.py:choose,AIの仮定,,問10,,
-C03 値段の穴,足の間が3時間を超えたら穴。穴の隣の足を使った形は使わない,ai_assumption,,code/finder.py:_Side,AIの仮定,,,どちらでも同じ: 2〜24時間・決まり無し,
+C03 値段の穴(記録だけ),足の間が3時間を超えたら穴。穴の隣の足を使った形に印を付けるだけで、外さない,ai_assumption,,code/finder.py:_Side,AIの仮定,,,どちらでも同じ: 2〜24時間・決まり無し,37回目に文を直した。前の文は「使わない」だったが、コードは印だけ
 C04 山でも谷でもある足の順,1分足で先に付いた方。同じ1分足なら陽線は安値が先,ai_assumption,,code/finder.py:low_first,AIの仮定,,,どちらでも同じ: 見ない場合も11場面・同じ線,
 C05 山谷の同じ高さと並び,同じ高さは先の足。山と谷を交互にし、同じ種類が続けば端の物を残す。ヒゲの先を使う,ai_assumption,,code/common.py:pivot_flags code/common.py:push_pivot,AIの仮定,,問10,,
 R01 勝ち負けの決め方,1分足で、損切りと利確の先に届いた方。同じ1分足で両方なら負け,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py:resolve,AIの仮定,,問10,,
 R02 持つ期限,期限なし。週末もまたぐ。期間の終わりまで届かない物は「未決着」として別に数える,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py:resolve,AIの仮定,,問10,,
-R03 費用,記録の買値売値の差に加えて、1回の往復 0 pips と 1 pips の両方を出す,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py:resolve,AIの仮定,,問10,,楽天の実際の費用は未確認
 R04 同じ場面の2回の入り,抜けてすぐ(A)と戻ってから(B)を別々の表にする,owner,Q5 入る時: 両方を別々に記録,../triple2_draft/round35/PREREG_draft.md code/report.py:tables,所有者の決定,M162,,,点検: 「1回目だけの表」は R05 に分けた
 R05 1回目だけの表,場面ごとの1回目の入りだけの表も出す,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py:tables,AIの仮定,,問10,,点検で R04 から分けた。所有者の言葉(Q5)には無い
 N01 線を引く期間,判断の時までに閉じた4時間足の後ろから250本,ai_assumption,,code/lines.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
@@ -72,9 +72,11 @@ N09 水平の線のキリ番(記録だけ),1円ごと。4時間足の ATR×0.5 �
 N10 レジサポ転換の線,4時間足で2回抑えられ、終値が帯の上へ ATR×1 以上抜け、後の足が帯に触れて帯の上で閉じる,ai_assumption,,code/lines.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N11 3つの根拠が同じ価格帯とする幅,15分足の ATR×0.5 以内,ai_assumption,,code/record.py:one,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N12 手前の壁の近さ,ATR×3 以内,material,直上/直下 ATR×3 以内なら強制 HOLD,code/record.py:wall_ahead code/rules.py:k10,資料,,,,距離を測る ATR は15分足(資料に足の指定なし、AI)
+N51 すぐ先の壁に数える線,日足・週足の確定した山谷のうち、終値でまだ越えていない物とキリ番。距離は15分足の ATR。一度割れて役目が逆になった線は数えない,ai_assumption,,code/record.py:wall_ahead,AIの仮定,,,,37回目に分けた・足した。今までどこにも書いていなかった
 N13 急な値動きの大きさ,値幅が ATR×3 以上,material,ATR×3以上の急落/急騰検出,code/record.py:crisis code/record.py:big_fall,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N14 急な値動きを見る範囲,直近4本(15分足)。ATR は1本前,ai_assumption,,code/record.py:crisis,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N15 指標の前後,60分以内,material,60分以内の高インパクト指標,code/record.py:calendar,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
+N50 避ける発表の種類,FOMC・日銀・CPI・PCE・雇用統計・GDP(ECB と英中銀は記録だけ),ai_assumption,,code/record.py:calendar,AIの仮定,,,,37回目に分けた・足した。今までどこにも書いていなかった
 N16 介入の帯,158 から 162,material,USD/JPY 158-162帯,code/record.py:one,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N17 戻りの帯(資料),50% から 61.8%,material,フィボナッチ 50-61.8% プライムゾーン,code/record.py:one,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N18 確認の足の実体,ATR×1.0 以上,material,ATR×1.0以上,code/candles.py:confirm_candle,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
@@ -82,14 +84,18 @@ N19 逆の長いひげ,逆のひげが実体の1倍より長い,ai_assumption,,c
 N20 ピンバー,片側のひげが実体の2倍以上で、反対のひげより長い,ai_assumption,,code/candles.py:kinds,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N21 大きい陽線・陰線,実体が ATR×2 以上,material,ATR×2 以上,code/candles.py:kinds,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N22 反転の足を探す所,型の試しの足とその次の足。帯の中の物,ai_assumption,,code/candles.py:reversal_in_zone,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
+N53 反転の足に数える物,ピンバー・包み足・ATR×2以上の大きい足,material,プライスアクション (包み足、ピンバー、パワームーブ),code/candles.py:reversal_in_zone,資料,,,,37回目に分けた・足した。docs/doctrine_v7.md 185行。パワームーブ = 実体 ATR×2 以上は N21
+N54 包み足の比べ方,前の足の実体を包む(ひげは見ない),ai_assumption,,code/candles.py:kinds,AIの仮定,,,,37回目に分けた・足した。資料は「前足を完全に飲み込む実体の足」(docs/doctrine_v7.md 452行)で、ひげまで包むのかは書いていない
 N24 次の足の続き,次の15分足が入る向きの色で、抜けた足の終値より先で閉じる。抜けてすぐと旗・三角の入りに当て、戻りの入りには当てない,ai_assumption,,code/rules.py:next_bar,AIの仮定,,,,戻りの入りに当てないのは AI。資料 K28 は抜け全部
 N25 抜ける前のため,左右2本の小さい谷(山)が2回続けて切り上がる(切り下がる),ai_assumption,,code/record.py:buildup,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
+N52 ためを見る入り,抜けてすぐと旗・三角の入りだけ。戻りの入りには当てない,ai_assumption,,code/rules.py:k27_buildup,AIの仮定,,,,37回目に分けた・足した。今までどこにも書いていなかった
 N26 根拠の数の下限,2軸以上,material,`2軸`: ダブル根拠,code/rules.py:k30,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N27 5軸の数の下限,3軸以上(2軸以下は見送り),material,`見送り`: 2軸以下,code/rules.py:k49,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N28 移動平均,15分足20本の単純平均。傾きは1本前との差,ai_assumption,,code/indicators.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N29 ボリンジャー,15分足20本、2シグマ,ai_assumption,,code/indicators.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N30 絞りと帯歩き,帯の幅が直近100本の下から20%で絞り。直近3本の終値が1シグマの外で帯歩き,ai_assumption,,code/indicators.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
-N31 MACD,12・26・9,ai_assumption,,code/indicators.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
+N31 MACD の2本の長さ,12・26,material,短期EMA(12) と 長期EMA(26) の差を MACD線,code/indicators.py,資料,,,,docs/doctrine_v7.md 480行。ならしの本数は資料に無いので N31b に分けた
+N31b MACD のならし(シグナル線),9本,ai_assumption,,code/indicators.py,AIの仮定,,,,37回目に分けた・足した(N31 から)。資料は「それを平均化したもの」とだけ書いてあり、本数は無い
 N32 RSI の本数,14本,ai_assumption,,code/indicators.py,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N33 RSI の線,70 と 30,material,RSI 70/30,code/indicators.py,資料,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
 N34 相場の状態,4時間足の向きが上か下ならトレンド、ほかはレンジ,ai_assumption,,code/indicators.py:read,AIの仮定,,,,2026-12-25 追加(資料の項目の記録と切り替え用)
@@ -105,6 +111,7 @@ SH3 線が横ばいとみなす動き,ATR×0.5 以内,ai_assumption,,code/shapes
 SH4 平行とみなす幅の比,0.7 から 1.3,ai_assumption,,code/shapes.py:classify,AIの仮定,,,,
 SH5 線の両端の離れ,6本以上,ai_assumption,,code/shapes.py:detect,AIの仮定,,,,
 SH6 線の点の数,3点以上,ai_assumption,,code/shapes.py:detect,AIの仮定,,,,資料の斜め線の「3点以上」(doctrine)を旗・くさびに当てたのは AI。所有者の線の決まり(M039)は当てていない
+SH7 見ない形,抜ける側と反対が平らな三角・抜ける向きに傾く平行・横ばいの箱は見ない,ai_assumption,,code/shapes.py:classify,AIの仮定,,,,37回目に分けた・足した。FIDELITY の説明にだけ書いてあった
 N44 手前の壁のキリ番(K10),10円ごと,ai_assumption,,code/record.py:wall_ahead,AIの仮定,,,,
 N45 大きい足の急な値動きを見る範囲,4時間足は直近6本、日足は直近3本,ai_assumption,,code/record.py:big_fall,AIの仮定,,,,
 N46 収束を見る1時間足と15分足の範囲,直近300本,ai_assumption,,code/record.py:one,AIの仮定,,,,
@@ -121,4 +128,3 @@ T03 にせの線,本物の首から ATR×1 から 3 の間(上か下)にずら�
 T04 くじの種,20260505,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py,AIの仮定,,,,
 T05 見ていないデータ,2025-07-01 より後。1回だけ使う,ai_assumption,,../triple2_draft/round35/PREREG_draft.md,AIの仮定,,,,終わりの日は登録の時に決める(何があるかは開いていない)
 T06 実際の費用,判断の時の FXCM の買値と売値の差を引き、さらに 0 pips と 1 pips を足した2通り,ai_assumption,,../triple2_draft/round35/PREREG_draft.md code/report.py:resolve,AIの仮定,,,,楽天の費用は未確認
-T07 試した版の数と今の回数,8〜34回目の表の行 1497、大きい波の回(8〜17・26・28・29・31・33)581。版1 14場面22回、版2 10場面15回,ai_assumption,,../triple2_draft/round35/PREREG_draft.md,AIの仮定,,,,数えた事実の記録。数え方は AI

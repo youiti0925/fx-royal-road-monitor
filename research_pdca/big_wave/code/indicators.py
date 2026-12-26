@@ -9,7 +9,8 @@ MA = V.whole("N28", r"(\d+)本の単純平均")
 BB_N, BB_S = V.whole("N29", r"(\d+)本"), V.num("N29", r"(\d+)シグマ")
 SQ_N, SQ_Q = V.whole("N30", r"直近(\d+)本"), V.num("N30", r"下から(\d+)%") / 100
 WALK_N, WALK_S = V.whole("N30", r"直近(\d+)本の終値"), V.num("N30", r"(\d+)シグマの外")
-M_FAST, M_SLOW, M_SIG = (int(x) for x in V.nums("N31", r"(\d+)・(\d+)・(\d+)"))
+M_FAST, M_SLOW = (int(x) for x in V.nums("N31", r"(\d+)・(\d+)"))
+M_SIG = V.whole("N31b", r"(\d+)本")
 RSI_N = V.whole("N32", r"(\d+)本")
 RSI_HI, RSI_LO = V.nums("N33", r"(\d+) と (\d+)")
 

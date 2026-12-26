@@ -83,6 +83,37 @@ RULES = {"K03": k03, "K05": k05, "K06": k06, "K10": k10, "K25": k25, "K27": k27_
          "K30": k30, "K40": k40, "K49": k49, "K50": k50}
 
 
+def continues(book, r):
+    """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じたか。"""
+    m15 = book.side[1 if r.side == "long" else -1]["M15"]
+    m = int(r.brk_i)
+    return m + 1 < len(m15) and bool(m15.c.iat[m + 1] > m15.c.iat[m] and m15.c.iat[m + 1] > m15.o.iat[m + 1])
+
+
+# 資料の字のままだが、入りが変わる決まり。今は全部切ってある(どれも版にはしない)。回数は run.py --switches で出す。
+SWITCHES = {
+    "K28_戻りの入りにも次の足": lambda book, r, x: r.kind != "B" or continues(book, r),
+    "K08_週足・日足・4時間足のどれかが逆なら見送り": lambda book, r, x: x["eight"]["上の足"] != -1,
+    "K15_4時間足が同じ向きだけ": lambda book, r, x: x["favour"]["H4"] == 1,
+    "K48_8項目に反対が1つでもあれば見送り": lambda book, r, x: -1 not in x["eight"].values(),
+    "K42_判断の足が確認の足だけ": lambda book, r, x: bool(x["confirm"]),
+    "K29_根拠3つだけ": lambda book, r, x: axis_count(r, x) == 3,
+    "K31_帯(50〜61.8%)に止まった物だけを根拠に数える": lambda book, r, x: int(x["axis_a"]) + 1 + int(x["axis_c"]) >= AXES_MIN,
+}
+
+
+def line_stop(book, d):
+    """切ってある決まり K53_線の外: 旗・三角・くさびの損切りを、反対側の線(判断の足の所)からも ATR×0.5 以上外に置く。"""
+    rows = d.to_dict("records")
+    for r in rows:
+        if r["kind"] == "S":
+            s = 1 if r["side"] == "long" else -1
+            first, brk = int(r["tl"].split(";")[0]), int(r["brk_i"])
+            line = s * (r["lo0"] + (r["lo1"] - r["lo0"]) * (r["i"] - first) / (brk - first))
+            r["stop3"] = round(float(s * min(s * r["stop3"], line - F.STOP * book.side[s]["M15"].atr.iat[int(r["i"])])), 3)
+    return pd.DataFrame(rows, columns=d.columns)
+
+
 def next_bar(book, ev):  # CORE K28
     """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じた物だけ。
     抜けてすぐの入りは、次の足の終値に移る(判断の足がその足になる。損切りの ATR もその足)。
@@ -141,18 +172,23 @@ class Judge:
             self.cache[key] = Rc.one(self.book, r)
         return self.cache[key]
 
-    def choose(self, sell4h=False, indicators=True, drop=()):
-        """残った入り。drop は、その決まりを外して数える時だけ使う。"""
+    def choose(self, sell4h=False, indicators=True, drop=(), switches=()):
+        """残った入り。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。"""
         d = self.rows
         moved = next_bar(self.book, d[d.kind != "B"].reset_index(drop=True))
         d = pd.concat([d[d.kind == "B"], moved], ignore_index=True)
         d = d.astype({k: int for k in ("i", "brk_i", "end_i", "low_i")})
         d = higher_zone(d)
+        if "K53_線の外" in switches:
+            d = line_stop(self.book, d)
         d = d[[not dead(self.book, r) for r in d.itertuples()]]
         todo = [f for k, f in RULES.items() if k not in drop] + ([sell_h4] if sell4h else [])
         for rule in todo:
             if len(d):
                 d = d[np.array([rule(r, self.record(r), indicators) for r in d.itertuples()], bool)]
+        for k in switches:
+            if len(d) and k in SWITCHES:
+                d = d[np.array([SWITCHES[k](self.book, r, self.record(r)) for r in d.itertuples()], bool)]
         # 同じ足で重なれば 抜けてすぐ → 戻り → 旗・三角 の順。1つの押しに型ごと1回(C01・C02)
         d = d.assign(o=d.kind.map(ORD)).sort_values(["i", "side", "o"]).drop_duplicates(["side", "end_i", "kind"])
         d = d.drop_duplicates(["i", "side"]).drop(columns="o").assign(stop=lambda z: z.stop3)

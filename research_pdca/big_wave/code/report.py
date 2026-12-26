@@ -19,7 +19,17 @@ import pandas as pd
 import selfcheck
 import values as V
 
-CHARTS = STUDY / "charts"                       # この版の見本の絵(まだ無い)
+CHARTS = STUDY / "charts"                       # この版の見本の絵(charts.py)
+CAUSES = "research_pdca/triple2_draft/causes/causes.md"      # CORE K67: 前の調査の原因と対策
+# CORE K38: 所有者の形ごとに、見るか・見ないか・コードの場所・根拠Bに数えるか
+COVERAGE = (("二番底・二番天井", "見る", "finder.py pattern_rows", "数える"), ("3回の底・天井", "見る(2回以上の試しの中)", "finder.py pattern_rows", "数える"),
+            ("三尊・逆三尊", "見る", "finder.py pattern_rows", "数える"), ("上昇フラッグ・下降フラッグ", "見る(戻りの向きに傾く平行だけ)", "shapes.py classify", "数える"),
+            ("片側が平らな三角(抜ける側が平ら)・両側がせばまる三角", "見る", "shapes.py classify", "数える"), ("片側が平らな三角(抜ける側と反対が平ら)", "見ない", "", ""),
+            ("くさび", "見る", "shapes.py classify", "数える"), ("横ばいの箱", "見ない", "", ""),
+            ("抜けて戻って反発(第2波)", "見る(二番底・三尊だけ。旗・三角・くさびでは見ない)", "finder.py pattern_rows", "数える"))
+# CORE K22: 引く線と引かない線
+LINES = (("支えの斜め線・抑えの斜め線", "引く。2番の質問・5軸の線・収束で使う"), ("水平の線(ネック・損切り・利確の値段)", "引く。3回以上止まった物を2番の質問と5軸の線で使う"),
+         ("レジサポ転換の線", "引く。根拠Cで使う"), ("日足・週足の山谷とキリ番", "すぐ先の壁として使う"), ("ネック", "引く。水平だけ"), ("チャネル線", "引かない"))
 VERSION_NAMES = {False: "版1: 売りも買いと同じ", True: "版2: 売りは4時間足に合わせる"}
 
 
@@ -32,7 +42,35 @@ def reason(row):
         how = f"{'二番底・三尊' if buy else '二番天井・三尊'}のネックを終値で抜けた"
         how += "。抜けてすぐ" if row["kind"] == "A" else "。戻って反発してから"
     out = f"{row['帯']}で、{how}"
-    return out + (f"。帯の中の反転の足: {row['反転の足']}" if row["反転の足"] else "")
+    return out + (f"。帯の中の反転の足: {row['反転の足']}({str(row['反転の足が閉じた時'])[:16]})" if row["反転の足"] else "")
+
+
+def rule_counts(t):
+    """決まりごとの、残った入りの中の数。K03・K05・K06・K10・K12 の報告の行。"""
+    n = len(t)
+    on = lambda c: int(t[c].astype(bool).sum())
+    band = t[(t.entry >= V.nums("N16", r"(\d+) から (\d+)")[0]) & (t.entry <= V.nums("N16", r"(\d+) から (\d+)")[1])]
+    ups = [sum(1 for c in ("向き_W", "向き_D", "向き_H4") if r[c] == "上") for r in t.to_dict("records")]
+    downs = [sum(1 for c in ("向き_W", "向き_D", "向き_H4") if r[c] == "下") for r in t.to_dict("records")]
+    return ["■ 決まりごとの数",
+            f"- 発表の前後 {V.ROWS['N15']} の中の入り: {on('発表の幅の中')}/{n}(幅は所有者が未決)。予定表の外の入り: {int((t['予定表'] != 'あり').sum())}/{n}",
+            f"- 介入の帯({V.ROWS['N16']}円)の中の入り: {len(band)}/{n}" + "".join(f"、{r.entry_no}番 {'買い' if r.side == 'long' else '売り'} {r.entry}" for r in band.itertuples()) + "。要人発言は未収集",
+            f"- 急な値動きの最中の入り: 15分足 {on('急な値動き')}/{n}、4時間足・日足 {on('大きい足の急な値動き')}/{n}(決め方は {V.ROWS['N14']}、{V.ROWS['N45']}。AI の仮定、所有者は未決)",
+            f"- すぐ先の壁まで {V.ROWS['N12']} の入り: {int((t['手前の壁ATR'] <= V.num('N12', r'ATR×([0-9.]+)')).sum())}/{n}(測った ATR は15分足。AI の仮定)",
+            f"- 週足・日足・4時間足の向きが食い違う入り: {sum(1 for u, d in zip(ups, downs) if u and d)}/{n}(どれに従うかは所有者が未決)",
+            f"- 8項目に反対がある入り: {int((t['点_K48_反対の項目'] != 'なし').sum())}/{n}。水平の線と転換の線の4つの答えは、入りごとに点として書くだけで、ふるい落としていない(所有者は未決)"]
+
+
+def undecided():  # CORE K41
+    """AI が選んだ値で、所有者が決めていない物の一覧(ピンバーのひげの比、線に触れたとする幅、指標の設定など)。"""
+    with open(STUDY / "ASSUMPTIONS.csv", encoding="utf-8-sig") as f:
+        rows = [r for r in csv.DictReader(f) if r["basis"] not in ("owner", "material")]
+    return [f"■ AI が選んだ値(所有者は未決) {len(rows)} 個"] + [f"- {r['item']}: {r['value']}" for r in rows]
+
+
+def coverage():  # CORE K38
+    return ["■ 見る形・見ない形"] + [f"- {a}: {b}{'。根拠Bに' + d if d else ''}{'(' + c + ')' if c else ''}" for a, b, c, d in COVERAGE] \
+        + ["■ 引く線・引かない線"] + [f"- {a}: {b}" for a, b in LINES]
 
 
 def header(table, name=""):  # CORE K64, K68
@@ -42,10 +80,11 @@ def header(table, name=""):  # CORE K64, K68
            "調査の種類: 王道(4時間足の波 → 15分足の形の抜け)。時間帯を選んで入る手法は使っていない",
            f"通貨の組: {V.ROWS['D01']}", "足: 大きい波は4時間足、入るのは15分足", f"期間: {V.ROWS['D02']}",
            f"値段: {V.ROWS['D03']}", f"発表の前後を避ける幅: {V.ROWS['N15']}(所有者は未決)", f"件数: {len(table)} 回",
-           "", "■ 入る理由(1回ずつ)"]
+           f"費用の決め方: {V.ROWS['T06']}(楽天の実際の費用は未確認)", f"前の調査の原因と対策: {CAUSES}",
+           *rule_counts(table), "", "■ 入る理由(1回ずつ)"]
     for r in table.fillna("").to_dict("records"):
-        out.append(f"{r['entry_no']}. {'買い' if r['side'] == 'long' else '売り'} {str(r['time'])[:16]}(世界標準時): {reason(r)}")
-    return "\n".join(out)
+        out.append(f"{r['entry_no']}番 {'買い' if r['side'] == 'long' else '売り'} {str(r['time'])[:16]}(世界標準時): {reason(r)}")
+    return "\n".join(out + coverage() + undecided())
 
 
 def checked_lists(table, fidelity=STUDY / "FIDELITY.csv"):  # CORE K69
@@ -144,6 +183,13 @@ def tables(trades):
     print(win_table(first, "全部").to_string(index=False))
 
 
+def compare_line(label, sets, real):  # CORE K65
+    """比べる相手(偶然・にせの線)の1行。sets は組ごとの [件数, 勝率, 損益がゼロになる勝率, 差だけ, さらに1pip]。勝率の横に必ず損益がゼロになる勝率。"""
+    t = pd.DataFrame(sets, columns=["件数", "勝率%", "損益がゼロになる勝率%", "損益÷損切り幅(差だけ)", "同(さらに1pip)"])
+    mid = " ".join(f"{k} {v}" for k, v in t.median().round(3).items())
+    return f"■ {label}({len(t)}組)の中央の値: {mid} / 本物以上の組の割合: {(t.iloc[:, 3] >= real).mean():.3f}"
+
+
 def review_table(trades):
     """10段階の10番の振り返りの表。機械で埋められる列だけ埋め、人が見る列は空にする。"""
     cols = [c for c in trades.columns if c.startswith("8_")]
@@ -199,10 +245,9 @@ def results():
                 got = pd.DataFrame([s[k] for s in sets if s[k] is not None])
                 got = got[got.result != "open"]
                 if len(got):
-                    totals.append((len(got), (got.result == "win").mean(), got.r0.mean(), got.r1.mean()))
-            t = pd.DataFrame(totals, columns=["件数", "勝率", "損益÷損切り幅(差だけ)", "同(さらに1pip)"])
+                    totals.append((len(got), 100 * (got.result == "win").mean(), (100 / (1 + got.rr)).mean(), got.r0.mean(), got.r1.mean()))
             real = trades[trades.result != "open"].r0.mean()
-            print(f"■ {label}({len(t)}組)の中央の値: {t.median().round(3).to_dict()} / 本物以上の組の割合: {(t.iloc[:, 2] >= real).mean():.3f}")
+            print(compare_line(label, totals, real))
         print(review_table(trades).to_string(index=False))
 
 

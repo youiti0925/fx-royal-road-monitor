@@ -1,5 +1,6 @@
 """2つの版の入りを1分足から作る。成績は計算しない。
-使い方: python run.py --out <フォルダ> [--sell-h4]   (付けなければ 2版とも数え、entries_<版>.csv を書く)"""
+使い方: python run.py --out <フォルダ> [--sell-h4]   (付けなければ 2版とも数え、entries_<版>.csv を書く)
+        python run.py --switches              (切ってある決まりを1つずつ入れた時の回数だけを出す)"""
 import argparse
 import sys
 from pathlib import Path
@@ -27,9 +28,18 @@ def table(judge, d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
+    ap.add_argument("--switches", action="store_true")
     ap.add_argument("--sell-h4", action="store_true")
     a = ap.parse_args()
+    if a.switches:
+        judge = Q.load()
+        for k in ((),) + tuple((k,) for k in Q.SWITCHES) + (("K53_線の外",),):
+            got = [judge.choose(s, switches=k) for s in VERSIONS.values()]
+            print(k[0] if k else "今の版", " / ".join(f"場面 {len(Q.scenes(d))} 回数 {len(d)}" for d in got))
+        return
+    if not a.out:
+        ap.error("--out が要る")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     judge = Q.load()
