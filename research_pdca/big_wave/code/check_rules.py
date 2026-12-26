@@ -85,7 +85,7 @@ def triangle_stops():
         if r.kind != "S":
             continue
         s = 1 if r.side == "long" else -1
-        m15 = judge.book.side[s]["M15"]
+        m15 = judge.book.side[s]["E"]
         rows += 1
         edge = m15.l.values[int(r.s):int(r.i) + 1].min()
         first = int(r.tl.split(";")[0])                       # lo0 は線の最初の点、lo1 は抜けの足(brk_i)での線の値段

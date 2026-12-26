@@ -1,6 +1,6 @@
-"""候補の行を作る。4時間足の大きい波 → 15分足の形(二番底・三尊、旗・三角・くさび)。
+"""候補の行を作る。4時間足の大きい波 → 入る足の形(二番底・三尊、旗・三角・くさび)。
 ここは候補を作るだけで、資料の決まりで残すのは rules.py。
-どの値も判断の足(15分足)が閉じた時までで決まる。その後の値動きは見ない。成績は計算しない。
+どの値も判断の足(入る足。今は5分足)が閉じた時までで決まる。その後の値動きは見ない。成績は計算しない。
 買いの向きで書く。売りは値段の符号を反対にした足に同じ決まりを当てる(W15)。
 
 直し(33回目の点検で確かめた物):
@@ -87,8 +87,8 @@ def context(P, bars):
 
 
 def build_index(bars, ext):
-    """15分足の番号から、その時までに閉じた上の足の番号を引く表。"""
-    m15, h4 = bars["M15"], bars["H4"]
+    """入る足の番号から、その時までに閉じた上の足の番号を引く表。"""
+    m15, h4 = bars["E"], bars["H4"]
     T, close = m15.t.values, m15.end.values
     ix = {tf: np.searchsorted(bars[tf].end.values, close, side="right") - 1 for tf in ("H4", "D")}
     a = np.searchsorted(T, h4.t.values, side="left")
@@ -136,7 +136,7 @@ def held_end(P, H4h, H4l, H4c, state, ext):
 
 
 def true_end(P, H4h, H4l, H4c, hi_bar, h, last_of_h4, j, t, i0):
-    """直し1: 端 = 始まりから判断の足 t までの一番高い所(閉じた4時間足 j まで + できかけの15分足)。
+    """直し1: 端 = 始まりから判断の足 t までの一番高い所(閉じた4時間足 j まで + できかけの入る足)。
     端が動いたら始まりを取り直す。端の後に4時間足の終値が W11 の線を超えていたら、波は終わり(None)。"""
     s = last_of_h4[j] + 1
     tail = h[s:t + 1].max() if s <= t else -np.inf
@@ -164,7 +164,7 @@ class _Side:
         st, _, daily = ctx
         self.P, self.sign, self.ix = P, sign, ix
         self.side = "long" if sign > 0 else "short"
-        self.m15 = bars["M15"] if sign > 0 else mirror(bars["M15"])
+        self.m15 = bars["E"] if sign > 0 else mirror(bars["E"])
         h4 = bars["H4"] if sign > 0 else mirror(bars["H4"])
         self.o, self.h, self.l, self.c, self.a = (self.m15[x].values for x in ("o", "h", "l", "c", "atr"))
         self.H4h, self.H4l, self.H4c = h4.h.values, h4.l.values, h4.c.values
@@ -172,7 +172,7 @@ class _Side:
         self.daily = daily if sign > 0 else np.array([FLIP[x] for x in daily])
         self.held = held_end(P, self.H4h, self.H4l, self.H4c, self.state, ix["ext"])
         self.hi_bar, self.last = ix["hi_bar"][self.side], ix["last_of_h4"]
-        times = bars["M15"].t.values
+        times = bars["E"].t.values
         gap = np.r_[False, np.diff(times) > HOLE]
         self.adj = gap | np.r_[gap[1:], False]                    # 値段の穴の隣の足(記録だけ)
 
@@ -207,7 +207,7 @@ class _Side:
 def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
     """二番底(天井)・3回・三尊(逆三尊)。首を終値で抜けた足(kind A)と、戻って反発した足(kind B)。"""
     ix = build_index(bars, ctx[1])
-    ends = bars["M15"].end.values
+    ends = bars["E"].end.values
     events = []
     for sign in (1, -1):
         X = _Side(P, bars, ctx, ix, sign)
@@ -269,7 +269,7 @@ def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
                     wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
                     low=X.rv(l[L]), neck=X.rv(neck), entry=X.rv(entry), stop=X.rv(stop), stop3=X.rv(stop3),
                     g1=X.rv(w.end), g2=X.rv(min(cands) if cands else w.end), returns=int(brk["n"]),
-                    hours=round(float((ends[t] - bars["M15"].t.values[L]) / np.timedelta64(1, "h")), 2)))
+                    hours=round(float((ends[t] - bars["E"].t.values[L]) / np.timedelta64(1, "h")), 2)))
 
             if brk is not None:                              # 直し2: 損切りの値段に触れた形は終わり
                 sb = brk["q"] if brk["form"] == "hs" else brk["anchor"]
@@ -311,25 +311,31 @@ def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
 def shape_rows(P, bars, ctx):  # CORE K38
     """旗・三角・くさび(線を終値で抜けた足、kind S)。線は3点以上(shapes.py)。"""
     ix = build_index(bars, ctx[1])
-    ends = bars["M15"].end.values
+    ends = bars["E"].end.values
     rows = []
     for sign in (1, -1):
         X = _Side(P, bars, ctx, ix, sign)
         h, l, c, a = X.h, X.l, X.c, X.a
         sh, sl = S.pivots(h, l)
-        key, L = None, -1
+        key, L, wait = None, -1, None
         for t in range(1, len(h)):
             w = X.wave(t)
             if w is None:
-                key = None
+                key, wait = None, None
                 continue
             if (w.i0, w.e5) != key:
-                key, L = (w.i0, w.e5), w.e5 + 1 + int(np.argmin(l[w.e5 + 1:t + 1]))
+                key, L, wait = (w.i0, w.e5), w.e5 + 1 + int(np.argmin(l[w.e5 + 1:t + 1])), None
             elif l[t] < l[L]:
                 L = t
             ret = (w.end - l[L]) / (w.end - w.start)
             if X.daily[w.jd] == "down" or t <= L or not 0 < ret <= 1:
                 continue
+            if wait is not None:                             # 抜けた上の線まで戻って反発(所有者 M162 の Q5 を旗などにも)
+                again = shape_return(X, wait, t)
+                if again:
+                    rows.append(dict(again, retrace=round(float(ret), 4), one_bar=X.one_bar(w, t), same_bar=bool(w.i0 >= w.e4),
+                                     wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
+                                     i=t, time=str(pd.Timestamp(ends[t])), g1=X.rv(w.end), g2=X.rv(w.end)))
             hit = S.detect(h, l, c, a, sh, sl, t, w.e5, MINLEN, MAXLEN, early_until=L)
             if not hit:
                 continue
@@ -345,12 +351,41 @@ def shape_rows(P, bars, ctx):  # CORE K38
                 stop3=X.rv(l[low] - STOP * a[t]), g1=X.rv(w.end), g2=X.rv(w.end), returns=0,
                 shape=hit["shape"], s=s_, b=b_, c1=c1, c2=c2, tu=hit["tu"], tl=hit["tl"],
                 up0=X.rv(h[s_]), up1=X.rv(neck), lo0=X.rv(l[c1]), lo1=X.rv(l[c1] + sdn * (t - c1))))
+            if wait is None or (wait["done"] and wait["row"]["s"] != s_):
+                wait = dict(row=rows[-1], m=t, low=low, s=s_, su=su, n=0, on=False, away=False, done=False)
     return pd.DataFrame(rows)
 
 
-def load(end=None):
+def shape_return(X, w, t):
+    """旗・三角・くさびの抜けた線まで戻って反発した足。待つ本数・離れる幅・近さ・回数・確認の足は、二番底の戻り(E07〜E12)と同じ値。"""
+    h, l, c, a = X.h, X.l, X.c, X.a
+    if w["done"] or t <= w["m"]:
+        return None
+    if t - w["m"] > WAIT or l[w["low"] + 1:t + 1].min() <= l[w["low"]] - STOP * a[t]:
+        w["done"] = True
+        return None
+    line = h[w["s"]] + w["su"] * (t - w["s"])
+    if not w["away"]:
+        w["away"] = bool(h[t] >= c[w["m"]] + AWAY * a[t])
+        return None
+    if l[t] <= line + NEAR * a[t]:
+        if not w["on"]:
+            w["n"] += 1
+            w["on"] = True
+    else:
+        w["on"] = False
+    if w["n"] > TOUCH:
+        w["done"] = True
+    elif w["n"] and c[t] > h[t - 1] and c[t] > line:
+        w["done"] = True
+        stop = X.rv(l[w["low"]] - STOP * a[t])
+        return dict(w["row"], kind="T", neck=X.rv(line), entry=X.rv(c[t]), stop=stop, stop3=stop, returns=int(w["n"]))
+    return None
+
+
+def load(end=None, entry=None):
     """1分足から足を作り、向きと候補の行を作る。end を渡すと、その時刻より前の1分足だけで作る。"""
-    P = Params(end)
+    P = Params(end, entry)
     bars = load_bars(P)
     ctx = context(P, bars)
     rows = pd.concat([pattern_rows(P, bars, ctx), shape_rows(P, bars, ctx)], ignore_index=True)

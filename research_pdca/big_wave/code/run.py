@@ -19,7 +19,7 @@ def table(judge, d):
     for n, r in enumerate(d.itertuples(), 1):
         x = judge.record(r)
         rows.append(dict(entry_no=n, **{k: getattr(r, k) for k in (
-            "side", "time", "kind", "entry", "stop", "g1", "rr", "stop_pips", "target_pips", "neck", "low", "retrace", "form",
+            "side", "time", "kind", "entry", "stop", "g1", "g_tf", "g_name", "fig_wave_end", "entry_retrace", "retrace_lastleg", "pattern_retrace", "flip_retrace", "rr", "stop_pips", "target_pips", "neck", "low", "retrace", "form",
             "wave_start", "wave_end", "end_i", "low_i", "one_bar", "gap_bad")},
             根拠の数=Q.axis_count(r, x), 根拠の数_50から61の帯だけ=int(x["axis_a"]) + 1 + int(x["axis_c"]),
             指標なしの5軸=Rc.five_axes(x, False), **Rc.flat(x)))

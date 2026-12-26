@@ -9,9 +9,13 @@ import pandas as pd
 
 import finder as F
 import record as Rc
+import targets as G
 import values as V
+from common import pivot_flags
 
-ORD = {"A": 0, "B": 1, "S": 2}
+ORD = {"A": 0, "S": 1, "B": 2, "T": 3}
+# 33回目の形(15分足・波の端・同じ足は1つ)に戻す切り替え。load(entry="M15") と合わせると 22回・15回が出る
+OLD = dict(target="wave", both=False, k53=False)
 AXES_MIN = V.whole("N26", r"(\d+)軸以上")
 FIVE_MIN = V.whole("N27", r"(\d+)軸以上")
 AXIS_A_FROM = V.pct("N47", r"([\d.]+)% 以上")[0]
@@ -46,7 +50,7 @@ def k25(r, x, ind):  # CORE K25
 
 def k27_buildup(r, x, ind):
     """抜けの3つのしるしのうち「ため」だけ(戻りの入りには当てない)。他の2つは入れていないので K27 は未実装と書く。"""
-    return r.kind == "B" or x["buildup"]
+    return r.kind in Rc.RETURNS or x["buildup"]
 
 
 def axis_count(r, x):
@@ -85,14 +89,18 @@ RULES = {"K03": k03, "K05": k05, "K06": k06, "K10": k10, "K25": k25, "K27": k27_
 
 def continues(book, r):
     """抜けた次の15分足が、入る向きの色で、抜けた足の終値より先で閉じたか。"""
-    m15 = book.side[1 if r.side == "long" else -1]["M15"]
+    m15 = book.side[1 if r.side == "long" else -1]["E"]
     m = int(r.brk_i)
     return m + 1 < len(m15) and bool(m15.c.iat[m + 1] > m15.c.iat[m] and m15.c.iat[m + 1] > m15.o.iat[m + 1])
 
 
 # 資料の字のままだが、入りが変わる決まり。今は全部切ってある(どれも版にはしない)。回数は run.py --switches で出す。
 SWITCHES = {
-    "K28_戻りの入りにも次の足": lambda book, r, x: r.kind != "B" or continues(book, r),
+    "K28_戻りの入りにも次の足": lambda book, r, x: r.kind not in Rc.RETURNS or continues(book, r),
+    "K23_線の4つの答えを全部必要": lambda book, r, x: True,          # choose が記録を置き換える
+    "K44_指標を根拠に数えない": lambda book, r, x: True,             # choose が指標の票を切る
+    "形の端が帯の中(38.2〜78.6%)": lambda book, r, x: F.ZONE[0] <= pattern_retrace(r) <= F.ZONE[1],
+    "形の端が帯の中(50〜61.8%)": lambda book, r, x: Rc.ZONE_AXIS[0] <= pattern_retrace(r) <= Rc.ZONE_AXIS[1],
     "K08_週足・日足・4時間足のどれかが逆なら見送り": lambda book, r, x: x["eight"]["上の足"] != -1,
     "K15_4時間足が同じ向きだけ": lambda book, r, x: x["favour"]["H4"] == 1,
     "K48_8項目に反対が1つでもあれば見送り": lambda book, r, x: -1 not in x["eight"].values(),
@@ -102,15 +110,20 @@ SWITCHES = {
 }
 
 
-def line_stop(book, d):
-    """切ってある決まり K53_線の外: 旗・三角・くさびの損切りを、反対側の線(判断の足の所)からも ATR×0.5 以上外に置く。"""
+def pattern_retrace(r):
+    """反転の形そのものの端(二番底・三尊の一番安い足、旗などは形の中の一番安い足)が、波の何%戻った所か。"""
+    return round(float((r.wave_end - r.low) / (r.wave_end - r.wave_start)), 4)
+
+
+def line_stop(book, d):  # CORE K53
+    """既定で入っている: 旗・三角・くさびの損切りを、反対側の線(判断の足の所)からも ATR×0.5 以上外に置く。"""
     rows = d.to_dict("records")
     for r in rows:
-        if r["kind"] == "S":
+        if r["kind"] in Rc.SHAPES:
             s = 1 if r["side"] == "long" else -1
             first, brk = int(r["tl"].split(";")[0]), int(r["brk_i"])
             line = s * (r["lo0"] + (r["lo1"] - r["lo0"]) * (r["i"] - first) / (brk - first))
-            r["stop3"] = round(float(s * min(s * r["stop3"], line - F.STOP * book.side[s]["M15"].atr.iat[int(r["i"])])), 3)
+            r["stop3"] = round(float(s * min(s * r["stop3"], line - F.STOP * book.side[s]["E"].atr.iat[int(r["i"])])), 3)
     return pd.DataFrame(rows, columns=d.columns)
 
 
@@ -121,7 +134,7 @@ def next_bar(book, ev):  # CORE K28
     rows = []
     for r in ev.to_dict("records"):
         s = 1 if r["side"] == "long" else -1
-        m15 = book.side[s]["M15"]
+        m15 = book.side[s]["E"]
         m = int(r["brk_i"])
         n = m + 1
         if n >= len(m15) or not (m15.c.iat[n] > m15.c.iat[m] and m15.c.iat[n] > m15.o.iat[n]):
@@ -130,9 +143,9 @@ def next_bar(book, ev):  # CORE K28
             if m15.l.iat[n] < s * r["low"]:
                 continue
             level = s * r["stop3"] + F.STOP * m15.atr.iat[r["i"]]
-            r.update(i=n, time=str(pd.Timestamp(book.ends["M15"][n])), entry=round(float(s * m15.c.iat[n]), 3),
+            r.update(i=n, time=str(pd.Timestamp(book.ends["E"][n])), entry=round(float(s * m15.c.iat[n]), 3),
                      stop3=round(float(s * (level - F.STOP * m15.atr.iat[n])), 3),
-                     hours=round(float((book.ends["M15"][n] - m15.t.values[int(r["low_i"])]) / np.timedelta64(1, "h")), 2))
+                     hours=round(float((book.ends["E"][n] - m15.t.values[int(r["low_i"])]) / np.timedelta64(1, "h")), 2))
         rows.append(r)
     return pd.DataFrame(rows, columns=ev.columns)
 
@@ -146,8 +159,8 @@ def higher_zone(d):  # CORE K09, K24
 
 def dead(book, r):
     """直し2: 損切りを取る足より後、判断の足までに、損切りの値段に触れた形は終わり。"""
-    m15 = book.bars["M15"]
-    sb = int(r.right_i) if r.form == "hs" else int(r.low_i if r.kind == "S" else r.anchor_i)
+    m15 = book.bars["E"]
+    sb = int(r.right_i) if r.form == "hs" else int(r.low_i if r.kind in Rc.SHAPES else r.anchor_i)
     i = int(r.i)
     if sb >= i:
         return False
@@ -157,7 +170,7 @@ def dead(book, r):
 
 
 def rr_filter(d):  # CORE K56
-    """利確(大きい波の端)が損切りの X02 倍以上。"""
+    """利確(targets.py の線)が損切りの X02 倍以上。"""
     d = d.assign(rr=((d.g1 - d.entry) / (d.entry - d.stop)).round(3))
     return d[d.rr >= RR_MIN].sort_values(["i", "side"]).reset_index(drop=True)
 
@@ -167,43 +180,74 @@ class Judge:
         self.book, self.rows, self.cache = Rc.Book(P, bars), rows, {}
 
     def record(self, r):
-        key = (r.kind, r.side, r.i, r.end_i, r.brk_i, r.entry, r.stop3, r.neck, r.wave_end, r.wave_start)
+        key = (r.kind, r.side, r.i, r.end_i, r.brk_i, r.entry, r.stop3, r.neck, r.wave_end, r.wave_start, r.g1)
         if key not in self.cache:
             self.cache[key] = Rc.one(self.book, r)
         return self.cache[key]
 
-    def choose(self, sell4h=False, indicators=True, drop=(), switches=()):
-        """残った入り。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。"""
-        d = self.rows
-        moved = next_bar(self.book, d[d.kind != "B"].reset_index(drop=True))
-        d = pd.concat([d[d.kind == "B"], moved], ignore_index=True)
-        d = d.astype({k: int for k in ("i", "brk_i", "end_i", "low_i")})
+    def choose(self, sell4h=False, indicators=True, drop=(), switches=(), target=G.DEFAULT, both=True, k53=True, shape_ret=None):
+        """残った入り。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。
+        target: 利確の線の読み(targets.py)。both: 抜けと戻りを別々に残す。shape_ret: 旗などの戻りも数える(指定しなければ both と同じ)。
+        k53: 旗・三角・くさびの損切りを、反対側の線から ATR×0.5 以上外にする(資料。docs/doctrine_v7.md のトレンドラインベース)。"""
+        d = self.rows if (both if shape_ret is None else shape_ret) else self.rows[self.rows.kind != "T"]
+        back = d.kind.isin(Rc.RETURNS)
+        moved = next_bar(self.book, d[~back].reset_index(drop=True))
+        d = pd.concat([d[back], moved], ignore_index=True)
+        d = d.astype({k: int for k in ("i", "brk_i", "end_i", "low_i", "wave_end_h4")})
         d = higher_zone(d)
-        if "K53_線の外" in switches:
+        if k53 or "K53_線の外" in switches:
             d = line_stop(self.book, d)
         d = d[[not dead(self.book, r) for r in d.itertuples()]]
+        found = [G.find(self.book, r, target) for r in d.itertuples()]
+        d = d.assign(g1=[g[0] for g in found], g_tf=[g[1] for g in found], g_bar=[g[2] for g in found], g_name=G.NAMES[target])
+        if "K44_指標を根拠に数えない" in switches:
+            indicators = False
+        record = (lambda r: Rc.all_four(self.record(r))) if "K23_線の4つの答えを全部必要" in switches else self.record
         todo = [f for k, f in RULES.items() if k not in drop] + ([sell_h4] if sell4h else [])
         for rule in todo:
             if len(d):
-                d = d[np.array([rule(r, self.record(r), indicators) for r in d.itertuples()], bool)]
+                d = d[np.array([rule(r, record(r), indicators) for r in d.itertuples()], bool)]
         for k in switches:
             if len(d) and k in SWITCHES:
-                d = d[np.array([SWITCHES[k](self.book, r, self.record(r)) for r in d.itertuples()], bool)]
-        # 同じ足で重なれば 抜けてすぐ → 戻り → 旗・三角 の順。1つの押しに型ごと1回(C01・C02)
+                d = d[np.array([SWITCHES[k](self.book, r, record(r)) for r in d.itertuples()], bool)]
+        # 1つの押しに型ごと1回(C01)。同じ足で重なる時は、抜け同士・戻り同士だけ1つにする(C02)。抜けと戻りは別々の記録(所有者 M162)
         d = d.assign(o=d.kind.map(ORD)).sort_values(["i", "side", "o"]).drop_duplicates(["side", "end_i", "kind"])
-        d = d.drop_duplicates(["i", "side"]).drop(columns="o").assign(stop=lambda z: z.stop3)
+        d = d.assign(back=d.kind.isin(Rc.RETURNS)).drop_duplicates(["i", "side"] + (["back"] if both else []))
+        d = d.drop(columns=["o", "back"]).assign(stop=lambda z: z.stop3)
         near = [Rc.near_levels(self.book, r) for r in d.itertuples()]
         d = d.assign(near_high=[a for a, _ in near], near_low=[b for _, b in near])
         d = rr_filter(d)
         d["stop_pips"] = ((d.entry - d.stop).abs() * 100).round(1)
         d["target_pips"] = ((d.g1 - d.entry).abs() * 100).round(1)
+        d["fig_wave_end"] = [G.find(self.book, r, "figwave")[0] for r in d.itertuples()]   # Q7 の絵の波の高値(記録だけ)
+        # 深さは2つとも記録する(外さない): 一番深い押し(retrace)と、入る値段の戻り幅。M168: 最後の上げだけの深さも別に記録
+        d["entry_retrace"] = ((d.wave_end - d.entry) / (d.wave_end - d.wave_start)).round(4)
+        d["retrace_lastleg"] = [last_leg(self.book, r) for r in d.itertuples()]
+        d["pattern_retrace"] = [pattern_retrace(r) for r in d.itertuples()]
+        flips = [record(r)["flips"] for r in d.itertuples()]          # 使った転換の線の位置(波の戻り幅で。記録だけ)
+        s = [1 if x == "long" else -1 for x in d.side]
+        d["flip_retrace"] = [";".join(f"{(k * r.wave_end - (z['lo'] + z['hi']) / 2) / (k * (r.wave_end - r.wave_start)):.3f}" for z in f)
+                             for r, k, f in zip(d.itertuples(), s, flips)]
         return d
+
+
+def last_leg(book, r):
+    """波の端の前の、最後の確定した4時間足の谷(天井)から端までを1本の波とした時の、一番深い押しの割合(記録だけ)。"""
+    s = 1 if r.side == "long" else -1
+    h4 = book.side[s]["H4"]
+    a, b = int(r.wave_start_h4), min(int(r.wave_end_h4), book.closed("H4", np.datetime64(pd.Timestamp(r.time))))
+    low = pivot_flags(h4.h.values[a:b], h4.l.values[a:b], book.P.k_h4)[1]
+    found = np.nonzero(low)[0]
+    foot = h4.l.values[a + found[-1]] if len(found) else s * r.wave_start
+    end, start = s * r.wave_end, s * r.wave_start
+    deepest = end - r.retrace * (end - start)
+    return round(float((end - deepest) / (end - foot)), 4)
 
 
 def scenes(d):
     return d.sort_values(["i", "side"]).drop_duplicates(["side", "end_i"])
 
 
-def load(end=None):
-    P, bars, _, rows = F.load(end)
+def load(end=None, entry=None):
+    P, bars, _, rows = F.load(end, entry)
     return Judge(P, bars, rows)

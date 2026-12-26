@@ -3,6 +3,7 @@
         python charts.py 1 5        番号を選んで描く
 1つの入りに5枚: 1_wave 大きい波 / 2_shape 形 / 3_entry 入る所 / 4_dirs 4つの足の向き / 5_lines 線。
 点検(コード): 描いた足が判断の時より前の1分足だけでできているか、字が字・太い線にかからないか、はみ出さないか。"""
+import random
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from matplotlib import font_manager
 import directions as D
 import finder as F
 import lines as L
+import record as Rc
 import rules as Q
 from common import mirror, pivot_flags
 
@@ -31,15 +33,15 @@ ARROWS = {}                                       # 字から点への矢印。�
 
 
 class Bars:
-    """判断の時までの足だけを渡す。右端は、できかけの足(1分足から作った15分足で作る)。"""
+    """判断の時までの足だけを渡す。右端は、できかけの足(1分足から作った入る足で作る)。"""
 
     def __init__(self, book):
         self.bars = book.bars
 
     def upto(self, i, tf):
-        base = self.bars["M15"]
+        base = self.bars["E"]
         cols = ["t", "o", "h", "l", "c"]
-        if tf == "M15":
+        if tf == "E":
             return base.iloc[:i + 1][cols].astype({k: float for k in "ohlc"}).reset_index(drop=True)
         n = int(np.searchsorted(self.bars[tf].end.values, base.end.values[i], side="right"))
         d = self.bars[tf].iloc[:n][cols]
@@ -158,29 +160,36 @@ def wave_picture(view, r, x, name):  # CORE K09
     """大きい波(始まり・端)と、上の足の戻り帯。"""
     d = view.upto(int(r.i), "H4")
     i0, i1 = int(r.wave_start_h4), int(r.wave_end_h4)
-    first = max(0, min(len(d) - 90, i0 - 8, i1 - 8))
+    ig = int(r.g_bar)                                        # 利確にした山(谷)の4時間足
+    assert r.g_tf == "H4" and 0 <= ig < len(d)
+    first = max(0, min(len(d) - 90, i0 - 8, i1 - 8, ig - 8))
     d = d.iloc[first:].reset_index(drop=True)
     x0, x1, last, long = i0 - first, i1 - first, len(d) - 1, r.side == "long"
     assert abs((d.l if long else d.h).iloc[x0] - r.wave_start) < 0.002 and abs((d.h if long else d.l).iloc[x1] - r.wave_end) < 0.002
     assert abs((d.h.iloc[x0:].max() if long else d.l.iloc[x0:].min()) - r.wave_end) < 0.002, "端が一番端でない"
     s = 1 if long else -1
     zone = sorted(s * v for v in x["zone"])
-    fig, ax = frame(f"{name} ① 大きい波", d)
+    fig, ax = frame("① 大きい波", d)
+    xg = ig - first
+    assert abs((d.h if long else d.l).iloc[xg] - r.g1) < 0.002, "利確の山が合わない"
     ax.axhspan(*zone, color=BAND, alpha=0.30, lw=0, zorder=1)
     ax.plot([x0, x1], [r.wave_start, r.wave_end], color=BLUE, lw=6, zorder=5, solid_capstyle="round")
     ax.plot([x0, x1], [r.wave_start, r.wave_end], "o", color=BLUE, ms=12, zorder=6)
     ax.plot([last], [r.entry], "o", color=BLACK, ms=13, mec="white", mew=2, zorder=7)
+    xl = max(0, min(xg, last - int(len(d) * 0.15)))          # 近い山でも線が見える長さにする(高さは同じ)
+    ax.plot([xl, last], [r.g1, r.g1], color=GREEN, lw=4, zorder=4, solid_capstyle="butt")
     lo, hi = min(d.l.min(), zone[0]), max(d.h.max(), zone[1])
     pad = (hi - lo) * 0.16
     ax.set_ylim(lo - pad, hi + pad)
     ax.set_xlim(-len(d) * 0.08, last + len(d) * 0.34)
     t = ax.text(last + len(d) * 0.32, zone[1] - (hi - lo) * 0.045, "戻り帯", fontsize=20, color="#8a6100", ha="right", va="center", zorder=11)
     fig.canvas.draw()
-    keep, boxes, taken = points_on(ax, [x0, x1], [r.wave_start, r.wave_end]), candle_boxes(ax, d), [extent(fig, t)]
+    keep, boxes, taken = np.vstack([points_on(ax, [x0, x1], [r.wave_start, r.wave_end]), points_on(ax, [xl, last], [r.g1, r.g1])]), candle_boxes(ax, d), [extent(fig, t)]
     place(fig, ax, "ここ", (last, r.entry), BLACK, taken, keep, boxes, first=[(75, 0), (75, 40), (75, -40)])
     place(fig, ax, "始まり", (x0, r.wave_start), BLUE, taken, keep, boxes)
     place(fig, ax, "端", (x1, r.wave_end), BLUE, taken, keep, boxes)
-    return fig, [(ax, d, keep, [])]
+    place(fig, ax, "利確の線", ((xl + last) / 2, r.g1), GREEN, taken, keep, boxes, size=20)
+    return fig, [(ax, d, keep, [r.g1])]
 
 
 def turns(r, m15):
@@ -206,10 +215,10 @@ def turns(r, m15):
 
 def shape_picture(view, r, x, name):  # CORE K39
     """形の点・ネック(線)・抜けた足。点は探す部品(finder.py・shapes.py)が使った足そのもの。"""
-    m15 = view.upto(int(r.i), "M15")
+    m15 = view.upto(int(r.i), "E")
     t, brk, up = int(r.i), int(r.brk_i), (1 if r.side == "long" else -1)
     ohlc = ["t", "o", "h", "l", "c"]
-    if r.kind != "S":
+    if r.kind not in Rc.SHAPES:
         pts = turns(r, m15)
         first = max(0, min(pts[0][0] - 10, t - 45))
         d = m15.iloc[first:][ohlc].reset_index(drop=True)
@@ -217,7 +226,7 @@ def shape_picture(view, r, x, name):  # CORE K39
         xs = [i - first for i, _, _ in pts] + ([b] if b < last else []) + [last]
         ys = [v for _, v, _ in pts] + ([d.c.iat[b]] if b < last else []) + [r.entry]
         assert xs == sorted(xs) and abs(d.c.iat[last] - r.entry) < 0.002
-        fig, ax = frame(f"{name} ② " + ({"double": "二番底", "hs": "逆三尊"} if up > 0 else {"double": "二番天井", "hs": "三尊"})[r.form], d)
+        fig, ax = frame("② " + ({"double": "二番底", "hs": "逆三尊"} if up > 0 else {"double": "二番天井", "hs": "三尊"})[r.form], d)
         ax.plot(xs, ys, color=BLUE, lw=4.5, zorder=5, solid_capstyle="round", solid_joinstyle="round")
         ax.plot([i - first for i, _, k in pts if k == "test"], [v for _, v, k in pts if k == "test"], "o", color=BLUE, ms=12, mec="white", mew=2, zorder=6)
         lo, hi = min(d.l.min(), r.neck), max(d.h.max(), r.neck)
@@ -233,14 +242,16 @@ def shape_picture(view, r, x, name):  # CORE K39
         first = max(0, min(t - 60, s - max(8, (t - s) // 3)))
         d = m15.iloc[first:][ohlc].reset_index(drop=True)
         last, b = len(d) - 1, brk - first
-        fig, ax = frame(f"{name} ② " + {"flag": "旗", "tri_flat": "三角", "tri_sym": "三角", "wedge": "くさび"}[r.shape], d)
-        ends = [((s - first, b), (r.up0, r.up1), BLUE), ((c1 - first, b), (r.lo0, r.lo1), PURPLE)]
+        fig, ax = frame("② " + {"flag": "旗", "tri_flat": "三角", "tri_sym": "三角", "wedge": "くさび"}[r.shape], d)
+        upper = ((s - first, b), (r.up0, r.up1)) if r.kind == "S" else ((s - first, b, last), (r.up0, r.up1, r.neck))   # 戻りは線を今まで延ばす
+        ends = [(*upper, BLUE), ((c1 - first, b), (r.lo0, r.lo1), PURPLE)]
         for xx, yy, col in ends:
             ax.plot(xx, yy, color=col, lw=4, zorder=5)
         for side, ids, col in (("h" if up > 0 else "l", r.tu, BLUE), ("l" if up > 0 else "h", r.tl, PURPLE)):
             ii = [int(v) for v in str(ids).split(";")]
             ax.plot([i - first for i in ii], [float(m15[side].iat[i]) for i in ii], "o", color=col, ms=11, mec="white", mew=2, zorder=6)
-        lo, hi = min(d.l.min(), r.lo0, r.lo1, r.up0, r.up1), max(d.h.max(), r.lo0, r.lo1, r.up0, r.up1)
+        ys_ = [r.lo0, r.lo1, r.up0, r.up1] + ([r.neck] if r.kind == "T" else [])
+        lo, hi = min(d.l.min(), *ys_), max(d.h.max(), *ys_)
         ax.set_xlim(-2, last + len(d) * 0.36)
         t_neck, lines_xy, levels, broke = None, [(xx, yy) for xx, yy, _ in ends], [], (b, float(d.c.iat[b]))
     pad = (hi - lo) * 0.24
@@ -272,13 +283,12 @@ def spread(want, gap, lo, hi):
 def entry_picture(view, r, x, name):  # CORE K60
     """入る値段・損切り・利確。損切りの線は、損切りを取った足(型の端)から引く。"""
     t, up = int(r.i), (1 if r.side == "long" else -1)
-    stop_at = int(r.low_i) if r.kind == "S" else (int(r.low2_i) if r.form == "hs" else int(r.anchor_i))
+    stop_at = int(r.low_i) if r.kind in Rc.SHAPES else (int(r.low2_i) if r.form == "hs" else int(r.anchor_i))
     first = max(0, min(stop_at - 8, t - 40))
-    d = view.upto(t, "M15").iloc[first:].reset_index(drop=True)
+    d = view.upto(t, "E").iloc[first:].reset_index(drop=True)
     last, n = len(d) - 1, len(d)
     assert abs(d.c.iat[last] - r.entry) < 0.002
-    fig, ax = frame(f"{name} ③ 入る所", d)
-    fig.suptitle(f"{name} ③ 入る所({x['reversal'][1]})", fontsize=22, y=0.968)       # CORE K41: 帯の中で出た反転の足の名前
+    fig, ax = frame("③ 入る所", d)
     lo, hi = min(d.l.min(), r.stop), max(d.h.max(), r.stop)
     near = lo - (hi - lo) * 0.5 <= r.g1 <= hi + (hi - lo) * 0.5
     if near:
@@ -313,7 +323,7 @@ def direction_picture(view, r, x, name):  # CORE K13
     """週足・日足・4時間足・1時間足の向きと、使った山と谷(HH 高値更新・HL 安値切り上げ・LH 高値切り下げ・LL 安値更新)。"""
     fig, grid = plt.subplots(2, 2, figsize=(12, 12), dpi=DPI)
     fig.subplots_adjust(left=0.015, right=0.985, top=0.885, bottom=0.015, hspace=0.12, wspace=0.03)
-    fig.suptitle(f"{name} ④ 4つの足の向き", fontsize=30, y=0.985)
+    fig.suptitle("④ 4つの足の向き", fontsize=30, y=0.985)
     out = []
     for ax, (tf, ja) in zip(grid.flat, (("W", "週足"), ("D", "日足"), ("H4", "4時間足"), ("H1", "1時間足"))):
         d, sw = view.upto(int(r.i), tf), x["swings"][tf]
@@ -350,7 +360,7 @@ def line_picture(view, r, x, name):  # CORE K22
     first = max(0, len(full) - L.PERIOD - 1)
     d = full.iloc[first:].reset_index(drop=True)
     last = len(d) - 1
-    fig, ax = frame(f"{name} ⑤ 線(4時間足)", d)
+    fig, ax = frame("⑤ 線(4時間足)", d)
     lo, hi = d.l.min(), d.h.max()
     ax.set_ylim(lo - (hi - lo) * 0.18, hi + (hi - lo) * 0.18)
     ax.set_xlim(-len(d) * 0.05, last + len(d) * 0.20)
@@ -375,9 +385,9 @@ def line_picture(view, r, x, name):  # CORE K22
         ax.fill_between([x0, last], *band, color=ORANGE, alpha=0.45, lw=0, zorder=4)
         ax.plot([x0, last], [mid, mid], color=ORANGE, lw=3, zorder=4)
         keep_xy.append(([x0, last], [mid, mid]))
-        for i, word in ((use["a"], "1回目"), (use["b"], "2回目"), (use["m"], "突破"), (use["r"], "役目が逆")):
+        for i in (use["a"], use["b"], use["m"], use["r"]):            # 2回抑え・突破・役目が逆の4つの足
             ax.plot([i - first], [mid], "s", color=ORANGE, ms=9, mec="white", mew=1.2, zorder=7)
-            marks.append((word, (i - first, mid), ORANGE))
+        marks.append(("役目が逆の線", (use["r"] - first, mid), ORANGE))
     if not use and any(h["strong"] for h in x["horizontal"].values()):        # 転換の線が無い時は、3回以上止まった値段の線を使っている
         key = next(k for k in ("損切り", "ネック", "利確") if x["horizontal"][k]["strong"])
         v = {"損切り": r.stop, "ネック": r.neck, "利確": r.g1}[key]
@@ -390,30 +400,39 @@ def line_picture(view, r, x, name):  # CORE K22
     keep, boxes, taken = np.vstack([points_on(ax, a, b) for a, b in keep_xy]), candle_boxes(ax, d), []
     place(fig, ax, "ここ", (last, r.entry), BLACK, taken, keep, boxes, size=20, first=[(45, 40), (45, -40), (40, 70), (40, -70)])
     for word, xy, col in marks:
-        place(fig, ax, word, xy, col, taken, keep, boxes, size=18, others=[m[1] for m in marks if m[2] == ORANGE and m[1] != xy])
+        place(fig, ax, word, xy, col, taken, keep, boxes, size=18, radii=(24, 32, 40, 55, 70, 90, 120, 150, 190, 235, 290), others=[m[1] for m in marks if m[2] == ORANGE and m[1] != xy])
     return fig, [(ax, d, keep, [])]
 
 
-KINDS = (("1_wave", wave_picture), ("2_shape", shape_picture), ("3_entry", entry_picture), ("4_dirs", direction_picture), ("5_lines", line_picture))
+KINDS = (("1_wave", wave_picture), ("2_shape", shape_picture), ("3_entry", entry_picture), ("5_lines", line_picture))
+SEED, MOST = 20261226, 40
+
+
+def sample(n):
+    """入りが MOST より多い時は、種 SEED で MOST 個を引く(良い例を選ばない)。"""
+    return sorted(random.Random(SEED).sample(range(1, n + 1), min(n, MOST)))
 
 
 def main():
     judge = Q.load()
     d = judge.choose(False)
-    second = {(a, b) for a, b in zip(*(judge.choose(True)[k] for k in ("side", "time")))}
+    second = {(a, b, c) for a, b, c in zip(*(judge.choose(True)[k] for k in ("side", "time", "kind")))}
     view, log = Bars(judge.book), []
     CHARTS.mkdir(exist_ok=True)
     want = {int(a) for a in sys.argv[1:]}
+    picked = set(sample(len(d)))
+    if not want:
+        for old in CHARTS.glob("e*.png"):
+            old.unlink()
     for n, r in enumerate(d.itertuples(), 1):
-        if want and n not in want:
+        if n not in (want or picked):
             continue
         x, when = judge.record(r), pd.Timestamp(r.time)
-        assert np.datetime64(when) == judge.book.bars["M15"].end.values[int(r.i)]
-        name = f"{n}番 {'買い' if r.side == 'long' else '売り'}"
+        assert np.datetime64(when) == judge.book.bars["E"].end.values[int(r.i)]
         for kind, fn in KINDS:
-            fig, axes = fn(view, r, x, name)
+            fig, axes = fn(view, r, x, f"{n}番")
             finish(fig, axes, CHARTS / f"e{n:02d}_{kind}.png", when, judge.book.bars["M1"], log)
-            log[-1].update(entry_no=n, side=r.side, in_version2=(r.side, r.time) in second)
+            log[-1].update(entry_no=n, side=r.side, kind=r.kind, in_version2=(r.side, r.time, r.kind) in second)
     out = pd.DataFrame(log)
     if not want:
         out.to_csv(CHARTS / "check_pictures.csv", index=False, encoding="utf-8-sig")

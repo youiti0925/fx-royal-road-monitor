@@ -38,6 +38,8 @@ def reason(row):
     buy = row["side"] == "long"
     if row["kind"] == "S":
         how = "旗・三角・くさびの線を終値で抜けた"
+    elif row["kind"] == "T":
+        how = "旗・三角・くさびの抜けた線まで戻って反発した"
     else:
         how = f"{'二番底・三尊' if buy else '二番天井・三尊'}のネックを終値で抜けた"
         how += "。抜けてすぐ" if row["kind"] == "A" else "。戻って反発してから"
@@ -55,8 +57,8 @@ def rule_counts(t):
     return ["■ 決まりごとの数",
             f"- 発表の前後 {V.ROWS['N15']} の中の入り: {on('発表の幅の中')}/{n}(幅は所有者が未決)。予定表の外の入り: {int((t['予定表'] != 'あり').sum())}/{n}",
             f"- 介入の帯({V.ROWS['N16']}円)の中の入り: {len(band)}/{n}" + "".join(f"、{r.entry_no}番 {'買い' if r.side == 'long' else '売り'} {r.entry}" for r in band.itertuples()) + "。要人発言は未収集",
-            f"- 急な値動きの最中の入り: 15分足 {on('急な値動き')}/{n}、4時間足・日足 {on('大きい足の急な値動き')}/{n}(決め方は {V.ROWS['N14']}、{V.ROWS['N45']}。AI の仮定、所有者は未決)",
-            f"- すぐ先の壁まで {V.ROWS['N12']} の入り: {int((t['手前の壁ATR'] <= V.num('N12', r'ATR×([0-9.]+)')).sum())}/{n}(測った ATR は15分足。AI の仮定)",
+            f"- 急な値動きの最中の入り: 5分足 {on('急な値動き')}/{n}、4時間足・日足 {on('大きい足の急な値動き')}/{n}(決め方は {V.ROWS['N14']}、{V.ROWS['N45']}。AI の仮定、所有者は未決)",
+            f"- すぐ先の壁まで {V.ROWS['N12']} の入り: {int((t['手前の壁ATR'] <= V.num('N12', r'ATR×([0-9.]+)')).sum())}/{n}(測った ATR は入る足の5分足。AI の仮定)",
             f"- 週足・日足・4時間足の向きが食い違う入り: {sum(1 for u, d in zip(ups, downs) if u and d)}/{n}(どれに従うかは所有者が未決)",
             f"- 8項目に反対がある入り: {int((t['点_K48_反対の項目'] != 'なし').sum())}/{n}。水平の線と転換の線の4つの答えは、入りごとに点として書くだけで、ふるい落としていない(所有者は未決)"]
 
@@ -77,8 +79,8 @@ def header(table, name=""):  # CORE K64, K68
     """CORE K64: 通貨の組・足・期間・件数・数えた入りごとの理由を、普通の日本語で出す。"""
     out = ["■ 何を見たか " + name,
            # CORE K68: 王道(波の形)の調査が先。時間帯の手法はこの調査では使わない
-           "調査の種類: 王道(4時間足の波 → 15分足の形の抜け)。時間帯を選んで入る手法は使っていない",
-           f"通貨の組: {V.ROWS['D01']}", "足: 大きい波は4時間足、入るのは15分足", f"期間: {V.ROWS['D02']}",
+           "調査の種類: 王道(4時間足の波 → 5分足の形の抜け)。時間帯を選んで入る手法は使っていない",
+           f"通貨の組: {V.ROWS['D01']}", "足: 大きい波は4時間足、入るのは5分足", f"期間: {V.ROWS['D02']}",
            f"値段: {V.ROWS['D03']}", f"発表の前後を避ける幅: {V.ROWS['N15']}(所有者は未決)", f"件数: {len(table)} 回",
            f"費用の決め方: {V.ROWS['T06']}(楽天の実際の費用は未確認)", f"前の調査の原因と対策: {CAUSES}",
            *rule_counts(table), "", "■ 入る理由(1回ずつ)"]
@@ -125,9 +127,9 @@ def resolve(m1, spread, side, decided, entry, stop, target):
 
 
 def random_entries(rng, bars, blocked, trade, draws):
-    """T01・T02: 同じ暦の月の15分足を無作為に引き、向き・損切り幅・利確幅は本物と同じにする。
+    """T01・T02: 同じ暦の月の入る足を無作為に引き、向き・損切り幅・利確幅は本物と同じにする。
     blocked は入れない足(発表の前後)の True/False。"""
-    m15 = bars["M15"]
+    m15 = bars["E"]
     month = pd.Timestamp(trade["time"]).strftime("%Y-%m")
     pool = np.nonzero((m15.end.dt.strftime("%Y-%m") == month).values & ~blocked)[0]
     sign = 1 if trade["side"] == "long" else -1
@@ -142,7 +144,7 @@ def fake_line_entries(rng, bars, trade, draws):
     low_high = V.nums("T03", r"ATR×([\d.]+) から ([\d.]+)")
     window = V.whole("T03", r"(\d+)本")
     margin = V.num("E01", r"ATR×([\d.]+)")
-    m15 = bars["M15"]
+    m15 = bars["E"]
     sign = 1 if trade["side"] == "long" else -1
     low_i = int(trade["low_i"])
     atr = float(m15.atr.iat[low_i])
@@ -222,7 +224,7 @@ def results():
     bars, m1 = judge.book.bars, judge.book.bars["M1"]
     sp = spreads(judge.book.P)
     spread_at = lambda when: float(sp.s.iat[int(np.searchsorted(sp.t.values, np.datetime64(pd.Timestamp(when)))) - 1])
-    blocked = np.array([bool(run.Rc.calendar(judge.book, end)["near"]) for end in bars["M15"].end.values])
+    blocked = np.array([bool(run.Rc.calendar(judge.book, end)["near"]) for end in bars["E"].end.values])
     draws, seed = V.whole("T01", r"(\d+)回"), V.whole("T04")
 
     def one(e):

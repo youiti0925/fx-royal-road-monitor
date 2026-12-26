@@ -16,6 +16,7 @@ import candles as C
 import indicators as I
 from common import dow_states, mirror, pivot_flags
 
+SHAPES, RETURNS = ("S", "T"), ("B", "T")      # 旗・三角・くさび / 戻ってから
 CAL = Path(__file__).resolve().parents[1] / "data/calendar.csv"            # code/event_calendar_build.py が公開ページから作る
 CAL_FROM, CAL_TO = pd.Timestamp("2022-01-01"), pd.Timestamp("2025-07-01")
 CAL_TYPES = ("FOMC", "BOJ", "ECB", "BOE", "CPI", "PCE", "NFP", "GDP")
@@ -41,12 +42,12 @@ class Book:
     def __init__(self, P, bars):
         self.P, self.bars = P, bars
         self.st4, _, self.daily = F.context(P, bars)
-        self.ends = {k: bars[k].end.values for k in ("M15", "H1", "H4", "D", "W")}
+        self.ends = {k: bars[k].end.values for k in ("E", "H1", "H4", "D", "W")}
         self.side = {s: {k: (bars[k] if s > 0 else mirror(bars[k])) for k in self.ends} for s in (1, -1)}
-        self.ind = {s: I.table(self.side[s]["M15"]) for s in (1, -1)}
+        self.ind = {s: I.table(self.side[s]["E"]) for s in (1, -1)}
         self.states = D.states(self)
         self.events = pd.read_csv(CAL, encoding="utf-8-sig", keep_default_na=False).to_dict("records") if CAL.exists() else []
-        self.m15dir = {s: dow_states(self.side[s]["M15"], D.K_OTHER)[0] for s in (1, -1)}
+        self.m15dir = {s: dow_states(self.side[s]["E"], D.K_OTHER)[0] for s in (1, -1)}
 
     def closed(self, tf, T):
         return int(np.searchsorted(self.ends[tf], T, side="right"))
@@ -89,7 +90,7 @@ def crisis(m15, i):
 
 
 def wall_ahead(book, T, sign, entry, atr):
-    """すぐ先の日足・週足の線(確定した山谷で、終値でまだ越えていない物)とキリ番までの距離(15分足 ATR の倍数)。"""
+    """すぐ先の日足・週足の線(確定した山谷で、終値でまだ越えていない物)とキリ番までの距離(入る足の ATR の倍数)。"""
     found = [((np.floor(entry / ROUND_STEP) + 1) * ROUND_STEP, "キリ番")]
     for tf, name in (("D", "日足の線"), ("W", "週足の線")):
         n = book.closed(tf, T)
@@ -162,8 +163,8 @@ def near_levels(book, r):
     piv_hi, piv_lo = np.nonzero(hi_f)[0], np.nonzero(lo_f)[0]
     piv_hi = piv_hi[piv_hi <= j - book.P.k_h4]
     piv_lo = piv_lo[piv_lo <= j - book.P.k_h4]
-    s = int(np.searchsorted(book.bars["M15"].t.values, h4.end.values[j]))
-    part = book.bars["M15"].iloc[s:int(r.i) + 1]
+    s = int(np.searchsorted(book.bars["E"].t.values, h4.end.values[j]))
+    part = book.bars["E"].iloc[s:int(r.i) + 1]
     tail_h = part.h.max() if len(part) else -np.inf
     tail_l = part.l.min() if len(part) else np.inf
     up = [h[i] for i in piv_hi if h[i] > r.entry and h[i] >= tail_h and not (h[i + 1:] > h[i]).any()]
@@ -195,7 +196,7 @@ def one(book, r):
     sign = 1 if r.side == "long" else -1
     T = np.datetime64(pd.Timestamp(r.time))
     i, brk = int(r.i), int(r.brk_i)
-    m15, h4 = book.view(sign, "M15", T), book.view(sign, "H4", T)
+    m15, h4 = book.view(sign, "E", T), book.view(sign, "H4", T)
     assert i == len(m15) - 1
     atr = float(m15.atr.values[i])
     entry, stop, target = sign * r.entry, sign * r.stop3, sign * r.g1
@@ -226,12 +227,12 @@ def one(book, r):
     below = [s for s in (sl["support"]["final"],) if s is not None and L.at(s, n4) <= entry]
     horizontal = {name: L.four_filters(h4, daily_prices, p) for name, p in (("ネック", neck), ("損切り", stop), ("利確", target))}
     conv = inside_converging(h4, sl, entry)
-    for tf in ("H1", "M15"):                                   # K25: 1時間足・15分足でも見る(N40)
+    for tf in ("H1", "E"):                                   # K25: 1時間足・15分足でも見る(N40)
         v = book.view(sign, tf, T).iloc[-CONV_BARS:].reset_index(drop=True)
         conv |= inside_converging(v, L.slanted(v), entry)
     strong = any(h["strong"] for h in horizontal.values())
     m15dir = book.m15dir[sign][i]
-    first = int(r.s if r.kind == "S" else r.test1_i)
+    first = int(r.s if r.kind in SHAPES else r.test1_i)
     x = dict(
         fundamentals="未収集", calendar=cal, favour=favour, dirs=real,
         swings={tf: D.labelled_swings(book, tf, T) for tf in ("W", "D", "H4", "H1")},
@@ -241,7 +242,7 @@ def one(book, r):
         reversal=None if rev is None else (rev[0], C.names(rev[1], sign)),
         reversal_time="" if rev is None else str(pd.Timestamp(m15.end.iat[rev[0]])), candle=C.names(now, sign),
         confirm=C.confirm_candle(m15, i), against_wick="upper_wick" in now,
-        entry_strategy="retest" if r.kind == "B" else "breakout", retest_depth_atr=depth,
+        entry_strategy="retest" if r.kind in RETURNS else "breakout", retest_depth_atr=depth,
         retest_depths=depths, buildup=buildup(m15, brk), stop_pile="測れない", converging=conv, big_fall=big_fall(book, sign, T),
         wall_dist=wall_dist, wall_price=sign * wall_price, wall_name=wall_name,
         crisis=any_crisis, crisis_fall=down, band=bool(sign > 0 and BAND_LO <= r.entry <= BAND_HI),
@@ -251,15 +252,28 @@ def one(book, r):
         m15_favour=1 if m15dir == "up" else (-1 if m15dir == "down" else 0),
         returns=int(r.returns), first_i=first, rr=float((target - entry) / (entry - stop)),
         measured=float(sign * (neck + (neck - low))), nearest_line=float(r.g2),
-        stop_name="右肩の外" if r.form == "hs" else ("形の一番端の外" if r.kind == "S" else "底(天井)の外"),
-        target_name="大きい波の端")
+        stop_name="右肩の外" if r.form == "hs" else ("形の一番端の外" if r.kind in SHAPES else "底(天井)の外"),
+        target_name=getattr(r, "g_name", "大きい波の端"))
     x["k23"] = strict_filters(book, sign, T, h4, x)
+    ok = lambda f: f["higher"] and f["strong"] and f["round"] and not f["worn"]     # CORE K23 の切り替えで使う値
+    good = [z for z in flips if ok(L.four_filters(h4, daily_prices, (z["lo"] + z["hi"]) / 2))]
+    x["k23_all"] = dict(axis_c=bool(good), line_below=bool(below or good or ok(horizontal["損切り"])),
+                        drawable=bool(sl["support"]["final"] is not None or good or any(ok(f) for f in horizontal.values())))
     x["flip_filters"] = [L.four_filters(h4, daily_prices, (z["lo"] + z["hi"]) / 2) for z in flips]     # 使った転換の線の4つの答え
     x["wall_filters"] = L.four_filters(h4, daily_prices, wall_price)                                  # 手前の壁の4つの答え
     x["eight"] = eight_items(x)                               # CORE K47
     x["five"] = five_axes(x)
     x["six"] = six_questions(x)
     return x
+
+
+def all_four(x):  # CORE K23
+    """水平の線と転換の線を、4つの答えが全部通る物だけにした時の記録。"""
+    y = dict(x, **x["k23_all"])
+    y["eight"] = eight_items(y)
+    y["five"] = five_axes(y)
+    y["six"] = six_questions(y)
+    return y
 
 
 def flat(x):

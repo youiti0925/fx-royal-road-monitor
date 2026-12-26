@@ -16,7 +16,8 @@ DATA = REPO / "data/ohlc/fxcm_m1"
 
 
 class Params:
-    def __init__(self, end=None):
+    def __init__(self, end=None, entry=None):
+        self.entry = entry or V.entry_tf("D07")      # 入る足(所有者 M162: 5分足)。M15 は切り替え
         self.start, self.end = V.dates("D02")
         if end:
             self.end = end
@@ -75,7 +76,7 @@ def load_bars(P):  # CORE K70
     日足と4時間足はニューヨーク17時で区切る。通貨の組は D01、値段は D03。"""
     cache = cache_dir() / f"bars_{str(P.end).replace(' ', '_').replace(':', '')}.pkl"
     if cache.exists():
-        return pd.read_pickle(cache)
+        return with_entry(P, pd.read_pickle(cache))
     m1 = pd.concat([read_m1(y, P) for y in range(int(str(P.start)[:4]), int(str(P.end)[:4]) + 1)])
     assert len(m1) and m1.t.min() >= pd.Timestamp(P.start) and m1.t.max() < pd.Timestamp(P.end) <= pd.Timestamp("2025-07-01")
     local = m1.t.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta(hours=7)
@@ -104,6 +105,12 @@ def load_bars(P):  # CORE K70
             x[col] = x[col].astype(float)
     cache.parent.mkdir(parents=True, exist_ok=True)
     pd.to_pickle(bars, cache)
+    return with_entry(P, bars)
+
+
+def with_entry(P, bars):
+    """E = 入る足。"""
+    bars["E"] = bars[P.entry]
     return bars
 
 

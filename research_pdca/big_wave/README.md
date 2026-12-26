@@ -4,13 +4,13 @@
 
 ## 作り直し(リポジトリの中で)
     cd research_pdca/big_wave/code
-    python repro.py                      # 版1 14場面22回、版2 10場面15回。33回目の表と同じかを比べる
-    python truncate.py                   # 6回分。判断の時で1分足を切って作り直す
-    python run.py --out <フォルダ>         # 入りと記録の表(今の出力は ../../triple2_draft/round35/)
+    python repro.py                      # 切り替え(15分足・前の作り)で 14/22, 10/15 が33回目と同じかを比べる
+    python truncate.py                   # 8回分。判断の時で1分足を切って作り直す
+    python run.py --out <フォルダ>         # 入りと記録の表(今の出力は ../../triple2_draft/round38/)
     python report.py header              # 何を見たか。成績は使わない
-    python charts.py                     # 絵 110枚(1回に5枚: 波・形・入る所・4つの足の向き・線)。約70秒
+    python charts.py                     # 絵 160枚(44回から種を固定して40回。1回に4枚: 波・形・入る所・線)
     python selfcheck.py ../charts ../charts/selfcheck.csv   # 全部の絵に、見た記録があるか
-    python check_rules.py                # 決まりの確かめ(作り物の足など)。K25 と K53 は足りないと出る
+    python check_rules.py                # 決まりの確かめ(作り物の足など)。K25 は足りないと出る
     python calendar_check.py             # 予定表の抜けの確かめ
     python run.py --switches             # 切ってある決まりを入れた時の回数
 `report.py results` は門を通るまで動かない。下書き: `../../triple2_draft/round35/PREREG_draft.md`。

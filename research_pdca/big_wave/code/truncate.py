@@ -1,6 +1,6 @@
 """切って作り直す確かめ: 1分足を判断の時で切り、空のキャッシュで最初から作り直して、
-入りの行と記録が同じか、そこまでの入りの一覧が同じかを比べる(版1の22回から6回)。成績は見ない。
-使い方: python truncate.py [番号 ...]   (番号を省くと 1 5 9 13 18 22)"""
+入りの行と記録が同じか、そこまでの入りの一覧が同じかを比べる(版1の44回から8回)。成績は見ない。
+使い方: python truncate.py [番号 ...]   (番号を省くと 1 4 10 15 22 27 36 41)"""
 import json
 import os
 import sys
@@ -14,7 +14,7 @@ import pandas as pd
 
 import rules as Q
 
-PICK = (1, 5, 9, 13, 18, 22)
+PICK = (1, 4, 10, 15, 22, 27, 36, 41)
 
 
 def dump(x):
@@ -22,7 +22,7 @@ def dump(x):
 
 
 def row(r):
-    return {k: getattr(r, k) for k in ("side", "time", "kind", "i", "entry", "stop", "g1", "neck", "low", "retrace", "rr", "near_high", "near_low")}
+    return {k: getattr(r, k) for k in ("side", "time", "kind", "i", "entry", "stop", "g1", "neck", "low", "retrace", "rr", "near_high", "near_low", "fig_wave_end", "entry_retrace", "retrace_lastleg", "pattern_retrace", "flip_retrace")}
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
         r = rows[n - 1]
         cut = Q.load(end=r.time)
         assert cut.book.bars["M1"].t.max() < pd.Timestamp(r.time)
-        assert cut.book.bars["M15"].end.max() <= np.datetime64(pd.Timestamp(r.time))
+        assert cut.book.bars["E"].end.max() <= np.datetime64(pd.Timestamp(r.time))
         same = {}
         for s in (False, True):
             d = cut.choose(s)

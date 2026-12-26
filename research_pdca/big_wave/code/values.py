@@ -28,6 +28,10 @@ def pct(item, pattern):
     return tuple(round(x / 100, 6) for x in nums(item, pattern))
 
 
+def entry_tf(item):
+    return f"M{int(nums(item, r'入る足=(\d+)分足')[0])}"
+
+
 def dates(item):
     first, last = re.findall(r"\d{4}-\d\d-\d\d", ROWS[item])
     return first, last
