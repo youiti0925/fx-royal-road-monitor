@@ -16,7 +16,7 @@ ROUND33 = Path(__file__).resolve().parents[2] / "triple2_draft/round33"
 COLS = ["side", "time", "kind", "entry", "stop", "g1", "neck", "low", "retrace", "wave_start", "wave_end", "end_i", "low_i"]
 SELL_H4_NUMBERS = "2 3 5 6 8 9 10 11 13 14 18 19 21 22 23"     # round33/options.csv の読み3(entries.csv の番号)
 
-judge = Q.load(entry="M15")          # 33回目の形(切り替え)
+judge = Q.load(entry="M15", fix=())  # 33回目の形(切り替え。三尊の直しと回数の上限も切る)
 ref = pd.read_csv(ROUND33 / "step_1.csv", encoding="utf-8-sig")
 numbered = pd.read_csv(ROUND33 / "entries.csv", encoding="utf-8-sig")
 numbered = numbered[numbered.entry_no.isin([int(n) for n in SELL_H4_NUMBERS.split()])]

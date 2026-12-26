@@ -15,7 +15,8 @@ from common import pivot_flags
 
 ORD = {"A": 0, "S": 1, "B": 2, "T": 3}
 # 33回目の形(15分足・波の端・同じ足は1つ)に戻す切り替え。load(entry="M15") と合わせると 22回・15回が出る
-OLD = dict(target="wave", both=False, k53=False)
+OLD = dict(target="wave", both=False, k53=False, limits=())
+LIMITS = ("neckline", "direction")          # C06・C07: 1つの首の線で抜け1回と戻り1回まで / 同じ日の買いと売りの両方はしない
 AXES_MIN = V.whole("N26", r"(\d+)軸以上")
 FIVE_MIN = V.whole("N27", r"(\d+)軸以上")
 AXIS_A_FROM = V.pct("N47", r"([\d.]+)% 以上")[0]
@@ -175,9 +176,73 @@ def rr_filter(d):  # CORE K56
     return d[d.rr >= RR_MIN].sort_values(["i", "side"]).reset_index(drop=True)
 
 
+def one_line(d):
+    """C06(38回目の点検・所有者 Q5「両方を別々に記録」): 1つの波の押しで、最初に入れた首の線(旗などは形の線)の
+    抜け1回と、同じ線への戻り1回まで。ほかの線の入りは数えない。結果は見ないで、時間の早い順で決める。"""
+    keep = []
+    for _, g in d.groupby(["side", "end_i"], sort=False):
+        g = g.sort_values(["i", "kind"])
+        g = g[g.brk_i == g.brk_i.iloc[0]]
+        back = g.kind.isin(Rc.RETURNS)
+        keep += list(g[~back].index[:1]) + list(g[back].index[:1])
+    return d.loc[sorted(keep)]
+
+
+def opportunities(d):
+    """別々の機会の番号(行ごと)。同じ向きで4時間以内か、同じ押し(波の端の足)なら1つ(38・40回目の数え方)。"""
+    x = d.assign(when=pd.to_datetime(d.time), pos=range(len(d)))
+    parent = list(range(len(d)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for _, g in x.groupby("side"):
+        g = g.sort_values("when")
+        p, w = g.pos.values, g.when.values
+        for a in range(len(p) - 1):
+            if w[a + 1] - w[a] <= np.timedelta64(4, "h"):
+                parent[find(p[a + 1])] = find(p[a])
+        for _, h in g.groupby("end_i"):
+            for b in h.pos.values[1:]:
+                parent[find(b)] = find(h.pos.values[0])
+    return np.array([find(i) for i in range(len(d))], int)
+
+
 class Judge:
     def __init__(self, P, bars, rows):
         self.book, self.rows, self.cache = Rc.Book(P, bars), rows, {}
+
+    def side(self, sign):
+        """片方の向きの波(finder._Side)。1回だけ作る。"""
+        if not hasattr(self, "sides"):
+            ctx = F.context(self.book.P, self.book.bars)
+            ix = F.build_index(self.book.bars, ctx[1])
+            self.sides = {s: F._Side(self.book.P, self.book.bars, ctx, ix, s) for s in (1, -1)}
+        return self.sides[sign]
+
+    def one_direction(self, d, reading="day"):
+        """C07: 反対の向きを同時に持たない。先に入った方を残す。判断の足までの足だけで決まる。
+        "day"  (既定): 38回目の点検の言葉「同じ日の買いと売りの両方をやめる」のとおり。日本の日付が同じ反対向きは入らない。
+        "wave" (数える時だけ): 先に入った押し(始まりと端が同じ波)がまだ今の波なら、反対は入らない。
+        "held" (数える時だけ): 端が伸びても、始まりが同じ波が続く間は、反対は入らない。"""
+        day = lambda t: (pd.Timestamp(t) + pd.Timedelta(hours=9)).date()
+        kept, idx = [], []
+        for r in d.sort_values(["i", "side"]).itertuples():
+            stop = False
+            for k in kept:
+                if k.side == r.side:
+                    continue
+                if reading == "day":
+                    stop = stop or day(k.time) == day(r.time)
+                else:
+                    w = self.side(1 if k.side == "long" else -1).wave(int(r.i))
+                    stop = stop or (w is not None and w.i0 == k.wave_start_h4 and (reading == "held" or w.e5 == k.end_i))
+            if not stop:
+                kept.append(r)
+                idx.append(r.Index)
+        return d.loc[idx].sort_values(["i", "side"])
 
     def record(self, r):
         key = (r.kind, r.side, r.i, r.end_i, r.brk_i, r.entry, r.stop3, r.neck, r.wave_end, r.wave_start, r.g1)
@@ -185,8 +250,8 @@ class Judge:
             self.cache[key] = Rc.one(self.book, r)
         return self.cache[key]
 
-    def choose(self, sell4h=False, indicators=True, drop=(), switches=(), target=G.DEFAULT, both=True, k53=True, shape_ret=None):
-        """残った入り。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。
+    def choose(self, sell4h=False, indicators=True, drop=(), switches=(), target=G.DEFAULT, both=True, k53=True, shape_ret=None, limits=LIMITS):
+        """残った入り。limits は回数の上限(one_line・one_direction)。数える時だけ外す。drop は決まりを外して、switches は切ってある決まり(SWITCHES)を入れて数える時だけ使う。
         target: 利確の線の読み(targets.py)。both: 抜けと戻りを別々に残す。shape_ret: 旗などの戻りも数える(指定しなければ both と同じ)。
         k53: 旗・三角・くさびの損切りを、反対側の線から ATR×0.5 以上外にする(資料。docs/doctrine_v7.md のトレンドラインベース)。"""
         d = self.rows if (both if shape_ret is None else shape_ret) else self.rows[self.rows.kind != "T"]
@@ -217,6 +282,11 @@ class Judge:
         near = [Rc.near_levels(self.book, r) for r in d.itertuples()]
         d = d.assign(near_high=[a for a, _ in near], near_low=[b for _, b in near])
         d = rr_filter(d)
+        if "neckline" in limits:
+            d = one_line(d)
+        for name, reading in (("direction", "day"), ("direction_wave", "wave"), ("direction_held", "held")):
+            if name in limits:
+                d = self.one_direction(d, reading)
         d["stop_pips"] = ((d.entry - d.stop).abs() * 100).round(1)
         d["target_pips"] = ((d.g1 - d.entry).abs() * 100).round(1)
         d["fig_wave_end"] = [G.find(self.book, r, "figwave")[0] for r in d.itertuples()]   # Q7 の絵の波の高値(記録だけ)
@@ -248,6 +318,6 @@ def scenes(d):
     return d.sort_values(["i", "side"]).drop_duplicates(["side", "end_i"])
 
 
-def load(end=None, entry=None):
-    P, bars, _, rows = F.load(end, entry)
+def load(end=None, entry=None, fix=None):
+    P, bars, _, rows = F.load(end, entry, fix)
     return Judge(P, bars, rows)

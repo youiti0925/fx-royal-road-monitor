@@ -205,12 +205,22 @@ def turns(r, m15):
         mid = highs[(highs > u) & (highs < v) & (highs <= brk - F.PIVOT)]
         if len(mid):
             j = int(mid[np.argmax(m.h.values[mid])])
+            if r.form == "hs" and F.FIX:                  # 斜めの首は、首の線の2点そのもの
+                j = int(r.neck1_i) if u == p1 else nb
             found.append(j)
             out.append((j, "high"))
     out.append((p2, "test"))
-    assert nb in found and abs(s * r.neck - m.h.values[nb]) < 0.002, "ネックが合わない"
+    at = int(r.i) if r.kind == "B" else brk                 # 首の値段は、抜けの足(戻りは判断の足)の所の線の値段
+    assert nb in found and abs(s * r.neck - s * neck_at(r, m15, at)) < 0.002, "ネックが合わない"
     price = lambda i, kind: (m15.l if (kind == "test") == (s > 0) else m15.h).iat[i]
     return [(i, float(price(i, kind)), kind) for i, kind in out]
+
+
+def neck_at(r, m15, x):
+    """首の線の、足 x の所の値段(実際の値段)。三尊は2つの押し安値(戻り高値)を結ぶ線、二番底は水平。"""
+    d = m15.h if r.side == "long" else m15.l
+    n1, n2 = int(r.neck1_i), int(r.neck_i)
+    return float(d.iat[n2]) if n1 == n2 or "line" not in F.FIX else float(d.iat[n1] + (d.iat[n2] - d.iat[n1]) * (x - n1) / (n2 - n1))
 
 
 def shape_picture(view, r, x, name):  # CORE K39
@@ -229,14 +239,15 @@ def shape_picture(view, r, x, name):  # CORE K39
         fig, ax = frame("② " + ({"double": "二番底", "hs": "逆三尊"} if up > 0 else {"double": "二番天井", "hs": "三尊"})[r.form], d)
         ax.plot(xs, ys, color=BLUE, lw=4.5, zorder=5, solid_capstyle="round", solid_joinstyle="round")
         ax.plot([i - first for i, _, k in pts if k == "test"], [v for _, v, k in pts if k == "test"], "o", color=BLUE, ms=12, mec="white", mew=2, zorder=6)
-        lo, hi = min(d.l.min(), r.neck), max(d.h.max(), r.neck)
         right = last + len(d) * 0.42
         ax.set_xlim(-2, right)
-        x_a, x_b = max(0, xs[0] - 3), right - len(d) * 0.30
-        ax.plot([x_a, x_b], [r.neck, r.neck], color=BLACK, lw=3, zorder=7)
-        t_neck = (right - len(d) * 0.02, r.neck, "ネック")
-        lines_xy = [(xs, ys), ([x_a, x_b], [r.neck, r.neck])]
-        levels, broke = [r.neck], (b, float(d.c.iat[b]))
+        x_a, x_b = max(0, xs[0] - 3), last
+        ya, yb = neck_at(r, m15, x_a + first), neck_at(r, m15, x_b + first)
+        lo, hi = min(d.l.min(), ya, yb), max(d.h.max(), ya, yb)
+        ax.plot([x_a, x_b], [ya, yb], color=BLACK, lw=3, zorder=7)
+        t_neck = (right - len(d) * 0.02, yb, "ネック")
+        lines_xy = [(xs, ys), ([x_a, x_b], [ya, yb])]
+        levels, broke = [], (b, float(d.c.iat[b]))
     else:
         s, c1 = int(r.s), int(r.c1)
         first = max(0, min(t - 60, s - max(8, (t - s) // 3)))

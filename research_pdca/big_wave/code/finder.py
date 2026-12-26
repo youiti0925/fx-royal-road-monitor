@@ -5,7 +5,13 @@
 
 直し(33回目の点検で確かめた物):
  1) 波の端は、始まりから判断の足までの本当の一番端(true_end)。
- 2) 損切りの値段に一度触れた二番底・三尊の形は終わり(walk の中と rules.dead)。"""
+ 2) 損切りの値段に一度触れた二番底・三尊の形は終わり(walk の中と rules.dead)。
+
+直し(2026-12-26、三尊・逆三尊の見つけ方。切り替え FIX。load(fix=()) で前の作り):
+ alt : 山と谷を交互に並べ、頭の両どなりを肩にする(C05)。左の肩と頭の間・頭と右の肩の間に押し安値が1つずつ要る
+ line: ネックは、その2つを結ぶ線(前は、全部の中で一番端の1点を通る水平の線)
+ 資料 docs/doctrine_v7.md「ネックラインは2つの押し安値を結ぶ」(376行)「水平または緩斜の線」(392行)。
+ 傾きの上限(「緩」がどこまでか)は入れていない。二番底・3回は変えない。"""
 from types import SimpleNamespace
 
 import numpy as np
@@ -25,6 +31,7 @@ TOUCH = V.whole("E11", r"(\d+)回まで")
 NEAR = V.num("E10", r"ATR×([\d.]+)")
 AWAY = V.num("E09", r"ATR×([\d.]+)")
 PIVOT = V.whole("P02", r"左右(\d+)本")
+FIX = ("alt", "line")                         # P07・P12: 三尊の直し。() にすると前の作り
 GAP = V.whole("P03")
 MINLEN = V.whole("P04", r"(\d+)本")
 MAXLEN = V.whole("P05")
@@ -204,8 +211,65 @@ class _Side:
         return round(float(part.max() / (w.end - w.start)), 4)
 
 
-def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
+def shoulders(l, sh, sl, s0, c0, c1, last):
+    """頭のかたまり c0〜c1 の両どなりの肩(山と谷を交互に並べた時の、となりの谷)。無ければ None。last までに確定した山谷だけ。"""
+    between = lambda x: x[np.searchsorted(x, s0 + 1):np.searchsorted(x, last, side="right")]
+    H, Lw = between(sh), between(sl)
+    a, b = H[H < c0], H[H > c1]
+    if not len(a) or not len(b):
+        return None
+    lo, ro = Lw[Lw < a[-1]], Lw[Lw > b[0]]
+    if not len(lo) or not len(ro):
+        return None
+    deepest = lambda run: int(run[np.argmin(l[run])])
+    p, q = a[a < lo[-1]], b[b < ro[-1]]                # 同じ種類が続いた分は、一番深い谷を残す
+    return deepest(lo[lo > p[-1]] if len(p) else lo), deepest(ro[ro > q[-1]] if len(q) else ro)
+
+
+def find_shape(h, l, a, sh, sl, t, A, s0, fix):
+    """二番底・3回・三尊。形の中心 A(押しの一番深い足)。t までに確定した山谷だけ。
+    戻り値: (首の線の関数, 首の線の2つ目の足, 最後の谷, 最初の谷, 形, 首の線の1つ目の足) か None。"""
+    last = t - PIVOT
+    if last < A:
+        return None
+    lows = sl[np.searchsorted(sl, s0 + 1):np.searchsorted(sl, last, side="right")]
+    near = sorted({int(i) for i in lows if l[i] - l[A] <= SAME * a[A]} | {A})     # CORE K34: 同じ高さ = ATR×SAME 以内
+    if near[-1] - near[0] >= GAP:
+        p1, p2, form = near[0], near[-1], "double"
+    else:
+        form = "hs"
+        if "alt" in fix:
+            two = shoulders(l, sh, sl, s0, near[0], near[-1], last)
+            if two is None:
+                return None
+            p1, p2 = two
+        else:
+            left = [int(i) for i in lows if i < A and l[i] - l[A] > SAME * a[A]]
+            right = [int(i) for i in lows if i > A and l[i] - l[A] > SAME * a[A]]
+            if not (left and right):
+                return None
+            p1, p2 = left[-1], right[-1]
+        if p2 - p1 < GAP:
+            return None
+    highs = sh[np.searchsorted(sh, p1 + 1):np.searchsorted(sh, p2)]
+    highs = highs[highs <= last]
+    if not len(highs):
+        return None
+    top = lambda x: int(x[np.argmax(h[x])])
+    nb = top(highs)
+    flat = lambda x: h[nb] + 0.0 * x
+    if form == "double" or "alt" not in fix:
+        return flat, nb, p2, p1, form, nb
+    n1, n2 = top(highs[highs < near[0]]), top(highs[highs > near[-1]])
+    if "line" not in fix:
+        return flat, nb, p2, p1, form, n1
+    m = (h[n2] - h[n1]) / (n2 - n1)
+    return (lambda x: h[n1] + m * (x - n1)), n2, p2, p1, form, n1
+
+
+def pattern_rows(P, bars, ctx, fix=None):  # CORE K33, K38, K34
     """二番底(天井)・3回・三尊(逆三尊)。首を終値で抜けた足(kind A)と、戻って反発した足(kind B)。"""
+    fix = FIX if fix is None else fix
     ix = build_index(bars, ctx[1])
     ends = bars["E"].end.values
     events = []
@@ -216,27 +280,6 @@ def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
         sh, sl = np.nonzero(hi)[0], np.nonzero(lo)[0]
         piv4 = np.nonzero(pivot_flags(X.H4h, X.H4l, P.k_h4)[0])[0]
         cm = c - BRK * a
-
-        def shape(t, A, s0):
-            """形の中心 A(押しの一番深い足)。t までに確定した山谷だけ。戻り値: (首の値, 首の足, 最後の谷, 最初の谷, 形)。"""
-            if t - PIVOT < A:
-                return None
-            lows = sl[np.searchsorted(sl, s0 + 1):np.searchsorted(sl, t - PIVOT, side="right")]
-            near = sorted({int(i) for i in lows if l[i] - l[A] <= SAME * a[A]} | {A})     # CORE K34: 同じ高さ = ATR×SAME 以内
-            if near[-1] - near[0] >= GAP:
-                p1, p2, form = near[0], near[-1], "double"
-            else:
-                left = [int(i) for i in lows if i < A and l[i] - l[A] > SAME * a[A]]
-                right = [int(i) for i in lows if i > A and l[i] - l[A] > SAME * a[A]]
-                if not (left and right) or right[-1] - left[-1] < GAP:
-                    return None
-                p1, p2, form = left[-1], right[-1], "hs"
-            highs = sh[np.searchsorted(sh, p1 + 1):np.searchsorted(sh, p2)]
-            highs = highs[highs <= t - PIVOT]
-            if not len(highs):
-                return None
-            nb = int(highs[np.argmax(h[highs])])
-            return h[nb], nb, p2, p1, form
 
         key, L, brk = None, -1, None
         for t in range(1, len(h)):
@@ -263,7 +306,7 @@ def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
                          if X.H4h[i] > entry and X.H4h[i] >= tail and not (X.H4h[i + 1:w.j + 1] > X.H4h[i]).any()]
                 events.append(dict(
                     kind=kind, side=X.side, i=t, time=str(pd.Timestamp(ends[t])), end_i=w.e5, low_i=L, low2_i=q, neck_i=nb,
-                    brk_i=brk["m"], test1_i=brk["p1"], right_i=brk["q"], anchor_i=brk["anchor"], form=brk["form"],
+                    brk_i=brk["m"], neck1_i=brk["n1"], test1_i=brk["p1"], right_i=brk["q"], anchor_i=brk["anchor"], form=brk["form"],
                     retrace=round(float(ret), 4), daily_bad=bool(X.daily[w.jd] == "down"),   # CORE K11: 日足がはっきり逆の時だけ
                     gap_bad=bool(X.adj[[L, nb, q]].any()), same_bar=bool(w.i0 >= w.e4), one_bar=X.one_bar(w, t),
                     wave_start_h4=w.i0, wave_end_h4=w.e4, wave_start=X.rv(w.start), wave_end=X.rv(w.end),
@@ -276,21 +319,23 @@ def pattern_rows(P, bars, ctx):  # CORE K33, K38, K34
                 if l[sb + 1:t + 1].min() <= l[sb] - STOP * a[t]:
                     brk = None
             if brk is None:
-                found = shape(t, L, w.e5)
+                found = find_shape(h, l, a, sh, sl, t, L, w.e5, fix)
                 if found is None:
                     continue
-                neck, nb, q, p1, form = found
+                line, nb, q, p1, form, n1 = found
+                neck = line(t)
                 if not (c[t] >= neck + BRK * a[t] and MINLEN <= t - p1 <= MAXLEN):   # CORE K33: 首を終値で抜けた足だけ
                     continue
-                if np.nanmax(np.r_[cm[nb + 1:t], -np.inf]) >= neck:                  # 最初の抜けだけ(E02)
+                b0 = (q if form == "hs" and "line" in fix else nb) + 1                # 斜めの首は、右の肩ができた後の抜けから見る
+                if np.nanmax(np.r_[cm[b0:t] - line(np.arange(b0, t)), -np.inf]) >= 0:  # 最初の抜けだけ(E02)
                     continue
-                brk = dict(m=t, neck=neck, nb=nb, q=q, p1=p1, form=form, anchor=L, n=0, on=False, done=False, away=False)
+                brk = dict(m=t, line=line, n1=n1, nb=nb, q=q, p1=p1, form=form, anchor=L, n=0, on=False, done=False, away=False)
                 record("A", neck, nb, q)
             elif not brk["done"]:                            # 戻って反発してから
                 if t - brk["m"] > WAIT:
                     brk["done"] = True
                     continue
-                neck = brk["neck"]
+                neck = brk["line"](t)
                 if not brk["away"]:
                     brk["away"] = bool(h[t] >= c[brk["m"]] + AWAY * a[t])
                     continue
@@ -383,10 +428,10 @@ def shape_return(X, w, t):
     return None
 
 
-def load(end=None, entry=None):
+def load(end=None, entry=None, fix=None):
     """1分足から足を作り、向きと候補の行を作る。end を渡すと、その時刻より前の1分足だけで作る。"""
     P = Params(end, entry)
     bars = load_bars(P)
     ctx = context(P, bars)
-    rows = pd.concat([pattern_rows(P, bars, ctx), shape_rows(P, bars, ctx)], ignore_index=True)
+    rows = pd.concat([pattern_rows(P, bars, ctx, fix), shape_rows(P, bars, ctx)], ignore_index=True)
     return P, bars, ctx, rows

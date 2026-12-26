@@ -1,6 +1,6 @@
 """切って作り直す確かめ: 1分足を判断の時で切り、空のキャッシュで最初から作り直して、
-入りの行と記録が同じか、そこまでの入りの一覧が同じかを比べる(版1の44回から8回)。成績は見ない。
-使い方: python truncate.py [番号 ...]   (番号を省くと 1 4 10 15 22 27 36 41)"""
+入りの行と記録が同じか、そこまでの入りの一覧が同じかを比べる(版1の全部の入りから同じ間隔で8回)。成績は見ない。
+使い方: python truncate.py [番号 ...]   (番号を省くと同じ間隔の8回)"""
 import json
 import os
 import sys
@@ -14,7 +14,7 @@ import pandas as pd
 
 import rules as Q
 
-PICK = (1, 4, 10, 15, 22, 27, 36, 41)
+PICK = 8                                    # 番号を指定しない時に、入りの全体から同じ間隔で取る数
 
 
 def dump(x):
@@ -22,14 +22,14 @@ def dump(x):
 
 
 def row(r):
-    return {k: getattr(r, k) for k in ("side", "time", "kind", "i", "entry", "stop", "g1", "neck", "low", "retrace", "rr", "near_high", "near_low", "fig_wave_end", "entry_retrace", "retrace_lastleg", "pattern_retrace", "flip_retrace")}
+    return {k: getattr(r, k) for k in ("side", "time", "kind", "i", "entry", "stop", "g1", "end_i", "wave_start", "neck", "low", "retrace", "rr", "near_high", "near_low", "fig_wave_end", "entry_retrace", "retrace_lastleg", "pattern_retrace", "flip_retrace")}
 
 
 def main():
-    picks = [int(a) for a in sys.argv[1:]] or PICK
     judge = Q.load()
     full = {s: judge.choose(s) for s in (False, True)}
     rows = list(full[False].itertuples())
+    picks = [int(a) for a in sys.argv[1:]] or sorted({1 + round(k * (len(rows) - 1) / (PICK - 1)) for k in range(PICK)})
     want = {n: (dump(row(rows[n - 1])), dump(judge.record(rows[n - 1]))) for n in picks}
     bad = 0
     for n in picks:

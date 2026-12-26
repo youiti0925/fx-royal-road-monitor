@@ -39,3 +39,7 @@
 - 読んだ: CORE.csv 全部、docs/doctrine_v7.md 全部、所有者の10段階の手順 全部、設計報告の文字版 ほぼ全部、owner_messages.txt の M036〜M042・M150〜M198、owner_decisions.md 全部、所有者の絵1枚(line896_2.jpeg)、triple2_draft の causes.md・questions.md・oldapp.md・round35 の下書き(どれも始めの方)、このフォルダのコードと書類 全部
 - 読んでいない: 元のスライド2つ(.pptx)、設計報告の PDF、所有者のほかの絵、LEDGER.md の残り、34回目・36回目の中身、成績のある調査の結果
 - 直し: 上に「スライドの書き起こし2つ」とあるが、materials/drive/ の Masterclass 2 本の文字ファイルは中身が無い(見出しだけ)。書き起こしは手元に無い
+
+## 43回目(2026-12-26、三尊の直し・回数の上限・最後の波の版・所有者向けのページ)に読んだ物・読んでいない物
+- 読んだ: owner_messages.txt の M150〜M202、owner_decisions.md の後ろの90行、docs/doctrine_v7.md の 360〜400行と引いた言葉の行、round38/summary.md、round42 の counts.csv・owner24_found.csv とコード(finder42・lib42・base42・count42・run42)、round40 のコード(gen40・cond40・tab40)、big_wave のコードと書類、scripts/study_gate.py の前半、docs/research/round2/index.html のボタンの作り
+- 読んでいない: CORE.csv(この回は開いていない。FIDELITY の番号は前の回のまま)、LEDGER.md、所有者の10段階の手順、元のスライド2つ(未読)、ドライブの資料、所有者の参考画像、round41

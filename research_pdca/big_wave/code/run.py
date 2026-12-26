@@ -16,9 +16,11 @@ VERSIONS = {"sell_as_buy": False, "sell_h4": True}
 
 def table(judge, d):
     rows = []
+    opp = {v: k for k, v in enumerate(dict.fromkeys(Q.opportunities(d)), 1)}
+    group = [opp[v] for v in Q.opportunities(d)]
     for n, r in enumerate(d.itertuples(), 1):
         x = judge.record(r)
-        rows.append(dict(entry_no=n, **{k: getattr(r, k) for k in (
+        rows.append(dict(entry_no=n, 機会=group[n - 1], **{k: getattr(r, k) for k in (
             "side", "time", "kind", "entry", "stop", "g1", "g_tf", "g_name", "fig_wave_end", "entry_retrace", "retrace_lastleg", "pattern_retrace", "flip_retrace", "rr", "stop_pips", "target_pips", "neck", "low", "retrace", "form",
             "wave_start", "wave_end", "end_i", "low_i", "one_bar", "gap_bad")},
             根拠の数=Q.axis_count(r, x), 根拠の数_50から61の帯だけ=int(x["axis_a"]) + 1 + int(x["axis_c"]),
@@ -49,7 +51,7 @@ def main():
         d = judge.choose(sell4h)
         off = judge.choose(sell4h, indicators=False)
         keys = lambda t: set(zip(t.side, t.time))
-        print(f"{name}: scenes {len(Q.scenes(d))} entries {len(d)} / 指標を全部切ると scenes {len(Q.scenes(off))} entries {len(off)}"
+        print(f"{name}: 機会 {len(set(Q.opportunities(d)))} scenes {len(Q.scenes(d))} entries {len(d)} / 指標を全部切ると scenes {len(Q.scenes(off))} entries {len(off)}"
               f" (消える {len(keys(d) - keys(off))}, 増える {len(keys(off) - keys(d))})")
         table(judge, d).to_csv(out / f"entries_{name}.csv", index=False, encoding="utf-8-sig")
 

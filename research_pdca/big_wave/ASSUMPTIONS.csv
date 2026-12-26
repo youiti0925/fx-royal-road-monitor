@@ -34,11 +34,11 @@ P03 2回の試しの間,6本以上,ai_assumption,,code/finder.py:pattern_rows,AI
 P04 型の長さ(最短),12本(最初の試しから抜けの足まで),textbook_candidate,,code/finder.py:pattern_rows code/finder.py:shape_rows,調べて決めた,,,どちらでも同じ: 0〜16本。24本以上で10場面,research_pdca/entry_research/SYNTHESIS.md「迷晴れ 15 分足 12〜136 本」。点検: 1人の先生の18例の一番短い・長い値。決まりとして書かれた数ではない。教材の本数は15分足の例。今は5分足で同じ本数を使う(時間は3分の1)。AI の読み
 P05 型の長さ(最長),136本,textbook_candidate,,code/finder.py:pattern_rows code/finder.py:shape_rows,調べて決めた,,,どちらでも同じ: 112〜400本。96本で10場面,同上
 P06 同じ高さの幅,一番低い足から ATR×0.5 以内,material,2山の安値差はATRの0.5倍以内が目安。,code/finder.py:pattern_rows,資料,,,0.3で9、0.4で10、0.7で10、1.0で10場面,
-P07 ネック,最初と最後の試しの間の一番高い山(安い谷)。水平,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,,
+P07 ネック,二番底・3回: 最初と最後の試しの間の一番高い山(安い谷)を通る水平の線。三尊: P15,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,,三尊は 2026-12-26 の直しで P15・P16 に分けた
 P11 形の中心,形は、押しの一番深い足を中心(二番底の底・三尊の頭)に作る。もっと深い足が出たら作り直す,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,未計測,点検で足した
-P12 三尊の肩,肩 = 頭より ATR×0.5 を超えて高い谷。左肩は頭の直前の谷、右肩は頭の後の一番新しい谷,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,未計測,点検で足した。0.5 は資料では二番底の「同じ高さ」の数(K34)。肩の区切りに使うのは AI
+P12 三尊の肩,肩 = 頭より ATR×0.5 を超えて高い谷。山と谷を交互に並べた時の、頭の両どなり(同じ種類が続けば一番深い物)。前の作り(左は頭の直前の谷、右は一番新しい谷)は finder.load(fix=()) の切り替え,ai_assumption,,code/finder.py:find_shape,AIの仮定,,問10,未計測,点検で足した。0.5 は資料では二番底の「同じ高さ」の数(K34)。肩の区切りに使うのは AI
 E01 抜けの幅,終値がネックを ATR×0.3 以上抜けた足,material,実体抜けの幅は ATR×0.3 以上を目安,code/finder.py:pattern_rows code/shapes.py:detect,資料,,,0〜0.5 で場面は同じ(入る時刻が変わる),資料 K28 の「次足の方向継続」は未実装
-E02 最初の抜けだけ,ネックができた後の最初の抜けだけ。早い抜けの後は、一度内側に戻ってからの次の抜け,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,2回目以降も数えると場面同じ、入る回数 14→15,
+E02 最初の抜けだけ,首の線ができた後の最初の抜けだけ(三尊の斜めの首は、右の肩ができた後から数える),ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,2回目以降も数えると場面同じ、入る回数 14→15,
 E07 戻りを待つ本数,抜けてから 24 本まで,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,36本はどちらでも同じ。12本で10、48本以上で12場面,
 E09 一度離れる,抜けた足の終値より ATR×0.3 先まで進んでから,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,0.15はどちらでも同じ。1.0で9場面,
 E10 戻ったとする近さ,ネックから ATR×0.3 まで,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,,問10,0〜1.0 で場面は同じ(入る回数13〜14),
@@ -51,7 +51,7 @@ S01 損切りの場所と幅,三尊は右肩、二番底は端の少し外。「
 S02 損切りの ATR の足,入る足(5分足)の、判断の足の ATR,ai_assumption,,code/finder.py:pattern_rows,AIの仮定,M164,問6,5分足の ATR にしても場面は同じ。損切りの線だけ少し変わる,M164 で足は未決と書いた。質問の説明は「5 分足の平均値幅の半分」で、今の作りはそれと同じ足
 X01 利確の線,大きい波の端(所有者が選んだ B の絵の線=4時間足の波の高値),owner,Q7 利確の目標: 直近の主要な線,code/targets.py:find,所有者の決定,M162,,,選択肢の文は「直近の主要な線(反対側の高値・安値)」。絵 q7_s1_B.png は4時間足の波の高値に線を引いた(近い方の A は選ばれていない)。絵の波は「値段を挟む直近の上げ波」で、波全体の端と違う場面は round38 に数えた
 X02 利確が損切りの何倍以上,2 倍以上,material,RR 1:2以上,code/rules.py:rr_filter,資料,,,1.5 はどちらでも同じ。3で10、4で9場面,
-C01 1つの押しに1回,向き・波の端ごとに、型(抜けてすぐ/戻ってから)ごとに最初の1回。その後で利確の倍率で落とす,ai_assumption,,code/rules.py:choose,AIの仮定,,問10,,
+C01 1つの押しに1回,向き・波の端ごとに、型(抜けてすぐ/戻ってから)ごとに最初の1回。その後で利確の倍率で落とし、最後に C06・C07 の上限を当てる,ai_assumption,,code/rules.py:choose,AIの仮定,,問10,,
 C02 同じ足で2つ,同じ足で抜けてすぐと戻ってからが重なれば、抜けてすぐを残す,ai_assumption,,code/rules.py:choose,AIの仮定,,問10,,
 C03 値段の穴(記録だけ),足の間が3時間を超えたら穴。穴の隣の足を使った形に印を付けるだけで、外さない,ai_assumption,,code/finder.py:_Side,AIの仮定,,,どちらでも同じ: 2〜24時間・決まり無し,37回目に文を直した。前の文は「使わない」だったが、コードは印だけ
 C04 山でも谷でもある足の順,1分足で先に付いた方。同じ1分足なら陽線は安値が先,ai_assumption,,code/finder.py:low_first,AIの仮定,,,どちらでも同じ: 見ない場合も11場面・同じ線,
@@ -133,3 +133,10 @@ E15 旗・三角・くさびの戻り,抜けた線まで戻って反発した足
 E16 抜けと戻りが同じ足,同じ足で抜けと戻りが出たら両方残す。抜け同士・戻り同士は1つ,ai_assumption,,code/rules.py:Judge,AIの仮定,,,,所有者 Q5「両方を別々に記録」の読み
 S03 旗・三角・くさびの損切り,反対側の線から ATR×0.5 以上外(形の端の外とも比べて遠い方),material,ラインの明確な外側 (ATR×0.5以上の距離),code/rules.py:line_stop,資料,,,,docs/doctrine_v7.md の invalidation_placement。旗などをトレンドラインベースと読んだのは AI
 N55 最後の上げだけの深さ,波の端の前の、最後の確定した4時間足の谷から端まで(記録だけ),ai_assumption,,code/rules.py:last_leg,AIの仮定,,,,所有者 M168「A は別に記録」。谷の決め方は AI
+P15 三尊のネックは2点を結ぶ線,三尊(逆三尊)のネックは、2つの押し安値(戻り高値)を結ぶ線,material,ネックラインは2つの押し安値を結ぶ,code/finder.py:find_shape,資料,,,,docs/doctrine_v7.md 376行。どの2点かは P16
+P16 ネックに使う2点と傾き,左の肩と頭の間・頭と右の肩の間の、それぞれ一番高い山(安い谷)。傾きの上限は入れない,ai_assumption,,code/finder.py:find_shape,AIの仮定,,,,資料は「水平または緩斜」(392行)。どこまでが緩いかの数は資料に無いので、急な線も通る
+C06 首の線ごとの回数,1つの波の押しで、最初に入れた首の線(旗などは形の線)の抜け1回と、同じ線への戻り1回まで。ほかの線の入りは数えない,ai_assumption,,code/rules.py:one_line,AIの仮定,,,,38回目の点検の読み。所有者 Q5 は「両方を別々に記録」まで
+C07 反対向きを持たない,日本の日付が同じ日に、先に入った向きと反対には入らない,ai_assumption,,code/rules.py:one_direction,AIの仮定,,,,38回目の点検「同じ日の買いと売りの両方をやめる」。波が続く間で止める読みは数だけ(round43/counts.csv)
+LL01 最後の波の版の波,4時間足が同じ向きの間の、最後の確定した4時間足の谷(天井)から一番高い(安い)所まで。大きい波の版とは別の手法で、表も合計も分ける,ai_assumption,,code/lastleg.py:Leg,AIの仮定,,,,所有者 M168「A は別に記録」。谷の決め方は AI
+LL02 最後の波の版の決まり,4時間足が同じ向きの時だけ。線は4時間足でタッチ3点以上・ブレイク3回未満だけ。形の線への戻りと、両側がせばまる三角は入れない。根拠は2つ以上,ai_assumption,,code/lastleg.py:built,AIの仮定,,,,40回目のまま。外した2つは38回目の目の確かめで悪かった物(AI の判断)
+LL03 最後の波の版の利確,遠い線 = 波全体の端(大きい波が続いていない時は、この波の端)。近い線 = 値段をはさむ直近の4時間足の波の端。2つを別々に数える,ai_assumption,,code/lastleg.py:choose,AIの仮定,,,,
