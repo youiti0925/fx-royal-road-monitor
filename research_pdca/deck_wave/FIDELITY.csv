@@ -1,0 +1,71 @@
+﻿id,status,where,note
+K01,missing,,ファンダの大方向は集めていない
+K02,missing,,予定表に要人発言・臨時会合・PMI・豪中銀が無い。CPI 3回は時刻未確認(外していない)
+K03,implemented,research_pdca/deck_wave/code/filters.py:near,60分(AI ではなく資料の字。幅は K04 で未決)。当てる発表は FOMC・日銀・CPI・PCE・雇用統計・GDP・ECB・英中銀を通貨の組ごと(AI)。時刻未確認の3日は外さず列 news_day_unknown
+K04,missing,,60分と30分のどちらかは所有者が未決。今は60分(30分の数は switches.csv)
+K05,implemented,research_pdca/deck_wave/code/filters.py:in_band,ドル円の158〜162円の買いを外す。要人発言の語は集めていない(未収集)。ほかの円の組には帯を当てていない
+K06,implemented,research_pdca/deck_wave/code/filters.py:sharp,値幅 ATR×3 の足が、入る足の直近4本か上の足の直近6本に逆向きであれば入らない(本数は AI、所有者は未決)。旗が立った入りは表で0件。発表後・要人発言のクライシス条件は K03 だけ
+K07,implemented,research_pdca/deck_wave/code/scan.py:records,週足・日足・4時間足・1時間足の向きを列 dir_W/dir_D/dir_H4/dir_H1 に記録(週足はデータが短く不明が多い)。条件にはしない
+K08,missing,,一部: 足の組の上の足には逆らわない。日足が逆の入りは残る(records.csv の daily_against)
+K09,missing,,一部: (3)だけ線に到達してから入る。(1)(2)は上の足の帯や線への到達を求めていない
+K10,missing,,手前の壁(日足・週足の線、キリ番の ATR×3)は見ていない
+K11,missing,,日足の向きは記録だけ
+K12,missing,,上の足どうしが食い違う時の決まりは所有者が未決
+K13,missing,,一部: HH/HL の分類の列と絵は作っていない
+K14,implemented,research_pdca/deck_wave/code/data.py:states,終値で割るまで同じ向き。ひげだけの割れは test_wick_only_keeps_trend
+K15,implemented,research_pdca/deck_wave/code/data.py:states,入る向き=足の組の上の足のダウの向き。M176 の切り替えを入れた時だけ逆が混じる(列 under_m176)
+K16,missing,,山谷の本数は、向きと線は5本(M166)、型は3本(AI)。所有者は未決
+K17,missing,,斜めの線(所有者の決まり)は作っていない
+K18,missing,,同上
+K19,missing,,同上
+K20,missing,,同上
+K21,missing,,同上。実体を横切る線かの印も無い
+K22,missing,,一部: 水平線と型の首の線だけ
+K23,implemented,research_pdca/deck_wave/code/scan.py:setups,(3)の線だけ。上の足で引ける・3回以上は条件。キリ番(round_atr)と抜かれた回数(prior_breaks)は記録だけで、落とさない(点か必須かは所有者が未決)
+K24,missing,,一部: (3)だけ帯+反転の足。抜けで入る型は帯を待たない
+K25,missing,,2本の線が狭まる中かは見ていない
+K26,missing,,所有者が未決。作っていない
+K27,missing,,抜け前の「ため」と、線の向こうの損切りのたまりは見ていない
+K28,implemented,research_pdca/deck_wave/code/scan.py:breaks_at,型の首は終値で ATR×0.3 以上+次の足。(3)の線の抜けは setups で同じ決まり。抜け前の「ため」は見ていない
+K29,missing,,フィボ×型×転換線の3軸はこの調査の入り方ではない。フィボと g_line は記録だけ
+K30,missing,,3軸で数えていない
+K31,missing,,"フィボは記録だけ(fib_big, fib_last)"
+K32,missing,,フィボを引く波は M164・M168(大きい波が主)。記録だけ
+K33,missing,,一部: 二番天井・底と三尊・逆三尊は作った。トリプルトップ・ボトムは作っていない
+K34,implemented,research_pdca/deck_wave/code/scan.py:double_bottoms,0.5ATR。どの足の ATR かは資料に無い(入る足を使った)
+K35,missing,,一部: M170 で形の制限は足していない。右肩の山谷を求めないので、前に見せた絵より広い形も数える
+K36,implemented,research_pdca/deck_wave/code/scan.py:setups,山3回以上→終値で抜け→離れる→戻って反発。絵に3つの時点を描いた
+K37,missing,,重なりの幅は所有者が未決
+K38,missing,,一部: ウェッジ・対称三角・第2波(型として)は作っていない
+K39,missing,,形の認識を所有者が見て確かめていない
+K40,missing,,一部: (3)は反転の足が必要。(1)(2)は首抜け、戻りは陽線の反発だけ
+K41,missing,,一部: ピンバー・包み足・大陽線。はらみ足とひげ単独は数えない。ひげの比は AI
+K42,missing,,一部: 大陽線は実体 ATR×1.0 以上。抜けの足には求めていない
+K43,missing,,一部: breakout / retest の列と戻りの深さは記録。深さ ATR×0.3〜1.0 は条件にしていない
+K44,implemented,research_pdca/deck_wave/code/scan.py:find,指標の列は記録だけ。向きも指標で決めない
+K45,implemented,research_pdca/deck_wave/code/scan.py:records,指標は条件に使っていない(使わない)。MACD と 25EMA は記録の列だけ
+K46,missing,,指標の設定は所有者が未決(25EMA、MACD 12/26。どれも記録だけ)
+K47,missing,,8項目の表は作っていない
+K48,missing,,同上
+K49,missing,,5軸では数えていない(スライド18の5根拠は記録)
+K50,missing,,6つの質問の列は作っていない
+K51,missing,,数え方3つの合わせ方は所有者が未決
+K52,implemented,research_pdca/deck_wave/code/scan.py:find,決済の計算は無い
+K53,implemented,research_pdca/deck_wave/code/scan.py:row,型の端の外に ATR×0.5(M164)。(3)は「線と戻りの安値の低い方」の外で、これは AI
+K54,implemented,research_pdca/deck_wave/code/scan.py:shape_row,(1)(2)は型の値段が元。(3)は線と安値が元
+K55,missing,,コードは所有者 M164 の「型の端の少し外 = ATR×0.5」(scan.py:row)。言葉に K55 の番号が無いので門は未決と出す。どの足の ATR かは AI
+K56,implemented,research_pdca/deck_wave/code/tables.py:gate,利確は押しが始まった高値(売りは安値)
+K57,implemented,research_pdca/deck_wave/code/scan.py:row,基準の利確は押しが始まった所で、一番近い反対の線とは限らない(M162 Q7 の「直近の主要な線」は列 target_near)
+K58,missing,,利確が食い違う時・途中の扱い・ロットは未決
+K59,missing,,結果を出していないので見直しの表も無い
+K60,missing,,所有者にまだ見せていない。承認は無い
+K61,implemented,research_pdca/deck_wave/code/charts.py:main,6枚を開いて README に書いた。承認用の絵ではない
+K62,missing,,一部: 仮定の一覧はあるが、資料を全部は読んでいない(SOURCES.md)
+K63,missing,,登録(PREREG.md)は書いていない(指示どおり)
+K64,missing,,README の冒頭に通貨・足・期間・件数・入る理由を書いた(コードではないので未実装と書く)
+K65,missing,,勝率を出していない
+K66,missing,,「損益分岐70%」の意味は所有者が未確認
+K67,missing,,前の調査の原因と対策の紙とはつないでいない
+K68,missing,,王道の調査。時間帯は見ていない(コードで示す物は無い)
+K69,missing,,README に「確かめた/していない」を書いた(コードではない)
+K70,missing,,ドル円が主。費用はデータの売値と買値の差を列にしただけで、楽天の実際の値ではない。所有者の確認は無い

@@ -1,0 +1,93 @@
+"""ASSUMPTIONS.csv を作る。幅を変えた時の数は tables/sensitivity.csv と switches.csv から。 python assumptions.py"""
+import pandas as pd
+from pathlib import Path
+
+STUDY = Path(__file__).resolve().parents[1]
+A, M = "ai_assumption", "material"
+# (項目, 値, 根拠の種類, 引用, 使う所, sensitivity の param)
+ITEMS = [
+    ("上の足の山谷の本数", "左右5本", "owner", "あってる", "scan.py P.kd / data.py:states", "kd"),
+    ("向き", "押し安値・戻り高値を終値で割るまで同じ", "owner", "あってる", "data.py:states", None),
+    ("損切りを型の外に出す幅", "ATR×0.5", "owner", "Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍", "scan.py:row", "buf"),
+    ("その ATR の足", "入る足", A, "", "scan.py P.buf_atr", "buf_atr"),
+    ("ATR の本数", "14本(Wilder)", A, "", "data.py:atr", None),
+    ("利益の下限", "損の2.0倍", M, "2.0未満なら final_status を HOLD に強制降格", "tables.py:gate", None),
+    ("利益を測る先", "押しが始まった高値・安値", A, "", "scan.py:row", None),
+    ("抜けの幅", "ATR×0.3", M, "実体抜けの幅は ATR×0.3 以上を目安。", "scan.py P.margin", "margin"),
+    ("抜けの次の足", "同じ向きで続く", M, "次足の方向継続(フェイク除外)", "scan.py P.nextbar", "nextbar"),
+    ("二番底の2つの差", "ATR×0.5", M, "2山の安値差はATRの0.5倍以内が目安。", "scan.py P.tol", "tol"),
+    ("型の山谷の本数", "左右3本", A, "", "scan.py P.kp", "kp"),
+    ("逆三尊の頭の低さ", "両肩より ATR×0.5", A, "", "scan.py P.head", "head"),
+    ("左の底と押しの始まりの間", "上の足1本以上", A, "", "scan.py P.gap", "gap"),
+    ("首を伸ばす長さ", "型の幅の1.0倍まで", A, "", "scan.py P.ext", "ext"),
+    ("頭の候補の谷の数", "直近6個(右肩・左肩の探す範囲 10個も同じく AI)", A, "", "scan.py P.heads", "heads"),
+    ("型が押しの一番安い所を含むこと(atlow)", "求めない", A, "", "scan.py P.atlow(前の作りは求める。steps.csv の段3)", None),
+    ("右肩・後の底が山谷であること(rswing)", "求めない", A, "", "scan.py P.rswing(同上)", None),
+    ("押しの始まり", "上の足で最後に決まった山から後の一番高い所", A, "", "scan.py:_tops", None),
+    ("型の戻り: 首から離れる幅", "ATR×0.3", A, "", "scan.py P.away", "away"),
+    ("首・線に戻ったとみなす幅", "入る足 ATR×0.3", A, "", "scan.py P.touch", "touch"),
+    ("旗の2本の線の幅の比", "0.7〜1.3", A, "", "scan.py:continuation(幅は変えて数えていない)", None),
+    ("近い主要な線を探す本数", "上の足100本", A, "", "scan.py P.near(利確の別の列だけ)", "near"),
+    ("大きい波の始まりを探す本数", "上の足250本", A, "", "scan.py P.wave(フィボの記録と M176)", "m176のwave"),
+    ("M176 の例外をやめる戻り", "78.6%", A, "", "data.py:m176_extra(所有者は言っていない。doctrine の損切りの字を波の終わりと読んだ)", "m176のwave_limit"),
+    ("M176 の例外を売りにも当てる", "鏡にする", A, "", "data.py:m176_extra", None),
+    ("線の山の本数", "左右5本", A, "", "scan.py P.lk", "lk"),
+    ("線に触れた回数", "3回以上", M, "3点以上=強、2点以下=弱", "scan.py P.ltouch", "ltouch"),
+    ("同じ高さとみなす幅", "線の足 ATR×0.5", A, "", "scan.py P.ltol", "ltol"),
+    ("触れた回数に谷も数える", "数えない", A, "", "scan.py P.lboth", "lboth"),
+    ("線の山を探す本数", "100本", A, "", "scan.py P.look", "look"),
+    ("同じ足で複数の線を抜けた時", "一番外の線", A, "", "scan.py:setups", None),
+    ("線の抜けを見る足", "線の足の終値(比べる用は入る足)", A, "", "scan.py:setups", None),
+    ("戻りを数える前に離れる幅", "線の足 ATR×1.0", A, "", "scan.py P.depart", "depart"),
+    ("線が終わる割れ", "入る足の終値が線の足 ATR×0.3 割る", A, "", "scan.py P.back", "back"),
+    ("抜けてから待つ長さ", "線の足48本", A, "", "scan.py P.wait", "wait"),
+    ("触れてから反発の足まで", "3本以内", A, "", "scan.py P.bounce", "bounce"),
+    ("線の反発に反転の足を求める", "ピンバー・包み足・大陽線", M, "上位足の根拠ゾーンで下位足の反転が出ているか", "scan.py P.confirm(color=陽線だけ)", "confirm"),
+    ("ピンバーのひげ", "下ひげが実体の2倍以上、上ひげは実体以下", A, "", "filters.py:candle", None),
+    ("大陽線の実体", "ATR×1.0以上", M, "ブレイク方向への中型実体足(ATR×1.0以上)", "filters.py:candle", None),
+    ("戻りの番号", "1回目と2回目だけ(3回目以降は入らない)", A, "", "scan.py:Lines.run", None),
+    ("指標の発表の前後", "60分(所有者は未決)", M, "60分以内の高インパクト指標", "filters.py:near(30分は switches.csv)", None),
+    ("避ける発表の種類", "FOMC・日銀・CPI・PCE・雇用統計・GDP・ECB・英中銀を通貨の組ごと", A, "", "filters.py CAL_TYPES", None),
+    ("急な値動きの大きさ", "値幅 ATR×3", M, "ATR×3以上の急落/急騰検出", "filters.py:sharp", None),
+    ("急な値動きを見る本数", "入る足4本、上の足6本", A, "", "filters.py(1本・16本・入る足だけは switches.csv)", None),
+    ("急な値動きは逆向きだけ止める(急騰後の売りにも鏡)", "逆向きだけ", A, "", "filters.py:sharp(向きを問わないは switches.csv)", None),
+    ("介入の帯", "158〜162円の買い", M, "USD/JPY 158-162帯等", "filters.py:in_band", None),
+    ("同じ注文", "向き・時刻・入る値段・損切りが同じ", A, "", "tables.py:once", None),
+    ("同じ機会", "向きと押しの底を付けた1分足が同じ", A, "", "tables.py:opps(時刻でもつなぐ数は opp_linked)", None),
+    ("4時間足・日足の区切り", "ニューヨーク17時", A, "", "data.py:make", None),
+    ("助走", "最初の1週間は数えない", A, "", "data.py COUNT_FROM", None),
+    ("根拠(スライド18)の線", "押しの底が生きた水平線から ATR×0.5 以内", A, "", "scan.py:records(記録だけ)", None),
+    ("根拠の 25EMA・MACD・ピンバー", "25EMAに触れて上で閉じる・上向き(5本前比) / MACD 12・26 の谷2つの食い違い / 底の近くのピンバー", A, "", "scan.py:records(記録だけ)", None),
+    ("キリ番", "100pips ごと", A, "", "scan.py:setups(記録だけ)", None),
+]
+COLS = (("大: 4時間足→15分足", "大4h"), ("大: 1時間足→15分足", "大1h"), ("小: 上の2組を合わせて", "小"))
+
+
+def main():
+    s = pd.read_csv(STUDY / "tables/sensitivity.csv", keep_default_na=False)
+    s = s[s.method == "3つの重なりを除く"]
+
+    def nums(d):
+        out = []
+        for frame, tag in COLS:
+            x = d[d.frame == frame]
+            if len(x):
+                out.append(f"{tag} {x.entries.iloc[0]}/{x.opportunities.iloc[0]}")
+        return " ".join(out)
+
+    base = nums(s[s.param == "基準"])
+    rows = []
+    for item, value, basis, quote, used, param in ITEMS:
+        rng = ""
+        if param:
+            x = s[s.param == param]
+            vals = list(dict.fromkeys(x.value.astype(str)))
+            rng = f"基準 {base} | " + " | ".join(f"{v}: {nums(x[x.value.astype(str) == v])}" for v in vals)
+        rows.append(dict(item=item, value=value, basis=basis, quote=quote, where_used=used,
+                         counts_entries_opportunities=rng))
+    pd.DataFrame(rows).to_csv(STUDY / "ASSUMPTIONS.csv", index=False, encoding="utf-8-sig")
+    print(len(rows), sum(r["basis"] == A for r in rows))
+
+
+if __name__ == "__main__":
+    main()
