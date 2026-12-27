@@ -1,0 +1,15 @@
+id,item,value,source
+A1,F1 small-swing size,1.5 x ATR14 reversal (marks C),AI assumption — owner to decide (doctrine has 高値切り下げ only as a divergence / Dow idea)
+A2,F2 window,no new ride high in 6 bars; at least 7 ride bars,AI assumption — owner to decide
+A3,F2 body shrink,mean body last 3 < 50% of the 3 before,AI assumption — owner to decide
+A4,F3 big opposite candle,body >= 1.5 x ATR14,AI assumption — owner to decide (doctrine_v7 line 444 says ATR x2 for 大陰線; not used)
+A5,F3 upper wick,wick >= 2 x body; close in lower half; only at a new ride high,AI assumption — owner to decide (doctrine_v7 line 448 says only 'wick clearly longer than body')
+A6,F4 level,major high = 3 x ATR (marks A) or multiple of 0.50; within 0.2 ATR and close below; lowest level above close,AI assumption — owner to decide
+A7,F5 SMA20 re-cross,close crosses SMA20 against the ride,material: sma_1h slide 11 (20 SMA); close-based and dropping the 'stall' condition = AI assumption
+A8,F6 divergence,MACD line 12/26 at marks C highs: higher price lower MACD,material: masterclass slides 15/16/18; marks and bar choice = AI assumption
+A9,F7 MACD cross,line 12/26 crosses signal 9 against the ride,material: owner 10 steps step 7; slide 16 (12 and 26 'about'); signal 9 = AI assumption
+A10,firing,event = condition turns on,AI assumption — owner to decide
+A11,in profit,open pips after costs > 0 at the close,AI assumption — owner to decide
+A12,drop-first test,1 ATR either way within 12 bars,AI assumption — owner to decide
+A13,exits,full or half at next open; no re-entry until the next dow_ride entry,AI assumption — owner to decide
+A14,big winner,best >= 50 pips (H1) / 150 (H4),set in the task text; AI assumption — owner to decide
