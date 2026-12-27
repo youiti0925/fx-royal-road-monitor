@@ -1,0 +1,9 @@
+id,assumption,basis,status
+R01,E1 (enter at the second low when a bar closes above the previous high) as an entry,none; against CORE K33 (kept from entry3),AI assumption
+R02,T2: nearest-in-price known swing high/low of the line timeframe ahead; no age limit; exceeded ones kept,K57 「直近の主要S/R」; the exact reading is AI's,AI assumption
+R03,No band ahead means no T1 place and no trade (no shape-height fallback),Q7 says the target is the line; the handling of 'no line' is AI's,AI assumption
+R04,RR measured at the entry price without costs; threshold 2.0,K56 (computed from entry/stop/target fixed before entry; 2.0); costs-excluded is AI's,partly AI assumption
+R05,No time exit and no swing-break exit; open trades closed at the end of the year,task instruction; year-end close is AI's,AI assumption
+R06,Break-even move after 1x stop distance,NOT in the materials (K59); comparison only,AI assumption
+R07,Overlap rule applied separately inside taken and refused,none,AI assumption
+R08,Stop = 0.5 x ATR14 of the shape timeframe beyond the lower low,owner Q6/M164 (which timeframe's ATR is AI's; unchanged from entry3),partly AI assumption

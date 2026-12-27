@@ -1,0 +1,9 @@
+size,entry,target,year1,year2,signals1,signals2
+big,E1,T1,3,0,18,34
+big,E1,T12,1,0,18,34
+big,E2a,T1,1,0,8,13
+big,E2a,T12,0,0,8,13
+big,E2,T1,1,0,5,7
+big,E2,T12,0,0,5,7
+big,E3,T1,1,0,2,5
+big,E3,T12,0,0,2,5
