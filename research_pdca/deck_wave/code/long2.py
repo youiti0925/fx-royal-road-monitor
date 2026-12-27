@@ -305,7 +305,7 @@ def tables(out, cache_dir, slant_dir, tri_dir):
     cols = ["need", "rank", "ratio_limit", "ladder", "group", "kind", "etype", "side", "time", "entry", "stop",
             "target", "rr_top", "rr_height", "line", "break_time", "width_bars", "height_pips", "height_atr",
             "shrink_ratio", "span_broken", "span_other", "touches_broken", "touches_other", "opp"]
-    save(e[(e.ratio_limit == "07") & (e.ladder.map(SL.SIZE) == "big")][cols], "long2_entries_big.csv")
+    save(e[(e.ratio_limit == RATIOS["07"]) & (e.ladder.map(SL.SIZE) == "big")][cols], "long2_entries_big.csv")
 
 
 if __name__ == "__main__":

@@ -62,6 +62,12 @@ class Entries(unittest.TestCase):
                     pd.testing.assert_frame_equal(upto(run(mk)), full, check_dtype=False)
 
 
+class SavedList(unittest.TestCase):
+    def test_big_entry_list_is_not_empty(self):
+        t = pd.read_csv(D.STUDY / "tables" / "long2_entries_big.csv", encoding="utf-8-sig")
+        self.assertGreater(len(t), 0)
+
+
 def touches(a, val, x1, x2):
     """触れどうしを2本離す読みで1本ずつ数える。"""
     old, G.GAP = G.GAP, N.GAP

@@ -112,3 +112,8 @@ long: 辺の引き方,直近6つの確定した山(谷)のどの2つでも。終
 long: 触れ,端どうし20本以上・端を除いて2回(所有者 M039)。幅 ATR×0.6/0.3、触れどうし3本以上。両側/抜けた側だけの2つの読み,ai_assumption,,long.py(幅と間隔と当て方は AI),
 K27 ③の山,形より前の山(both と signs で同じ),ai_assumption,,both.py:scene・signs.py:measure,
 long2: 三角の引き方,山は直近10、触れどうし2本以上、相手の線は順に探し終値の越えは ATR×0.3 まで、順は傾き→一番端(M039の言葉の順)、幅は2本ともある所で比0.7/0.5,ai_assumption,,long2.py(所有者に聞く),
+against: 前の波(戻しの深さの元),向きを決めている線(押し安値/戻り高値。kd=5)から、その向きで一番伸びた所まで。上の足の閉じた足,ai_assumption,,against.py:record(記録だけ),
+against: 戻しの深さ,(波の端 − 端の後の判断の足までの一番深いひげ) ÷ 波の高さ。1.0=全部戻した,ai_assumption,,against.py:record(記録だけ),
+against: 戻しの区切り 50/61.8/78.6/100%,数字は資料(K31・K53・K14)。これより深い入りを外すという使い方は AI,ai_assumption,,against.py:readings(条件にしていない),
+against: 押しの長さと波の長さ,上の足の本数。押し<波 の読み,ai_assumption,,against.py:record(条件にしていない),
+against: 25EMA の側,25本。閉じた最後の足の EMA と入る値段を比べる,ai_assumption,,against.py:record(条件にしていない),
