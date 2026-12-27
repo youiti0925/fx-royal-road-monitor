@@ -61,6 +61,13 @@ Hand check of the drawings: slides 7 and 8 pass; slide 5 does NOT (its marked ca
 - No G cell (24) has p<0.05.
 Pictures g_entry_1..8.png (seed 1023), AI's eye: trend leg + dip + rebound candle in 5 (1, 4, 5, 7, 8); 2, 3, 6 are flat at the top. None has slide 7's deep dip to the 75 SMA with a very big candle.
 
+## Why G (S1) lost in year 1 — description only, no rule added
+- Y1 / Y2: avg win 63.4 / 61.6, avg loss -94.2 / -77.9 pips; median stop 63.5 / 68.7; losses over 100 pips 10 (-1,504) / 4 (-624); without the 5 largest losses +241 / +1,007 (without the 5 largest wins -1,294 / -239).
+- Four sells of one episode (2022-12-02..05) lost -711 pips, more than the whole year's -644.
+- 27 Y1 losers (by eye): 9 stopped then reached the target within 48 bars; 8 late sells after a big fall; 5 bought with a sharp fall or lower high already on screen; 4 turned down after entry; 1 sideways.
+- Losers' stops were wider than winners' in Y1 (93.7 vs 63.9 mean) but not in Y2 (67.9 vs 62.1). No before-entry difference found that holds in both years.
+- Cards: docs/research/round102/g_loss_*.png, g_win_*.png (sheets g_loss_sheet1..5, g_win_sheet1..2); per card: tables/g_cards_y1.csv; code/loss.py, code/notes.py.
+
 ## What the method sees / does not see
 - Sees: slope of the 75 SMA over 24 bars, a touch of the 20 SMA zone, one candle's colour and body size, close vs 20 SMA (cluster: a 6-candle box).
 - Does not see: sideways price while the 75 SMA still slopes ("tangled" on slide 9 is only covered by the slope), horizontal lines, wave shape / Elliott 3rd wave (slide 13), higher timeframes, news, time of day.
@@ -92,4 +99,4 @@ SOURCES.md. Read: both materials' pictures (15 + 12) and READINGs. Not read: the
 - Recheck: 150 random trades (rows without early exit, filter on) re-walked from raw minutes, 0 mismatches. Early exit, random draws and ai_fx trades were not independently rechecked. No separate reviewer has checked the code against the slides.
 
 ## Run (in code/)
-python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count; python -B g.py pics; python -B g.py count
+python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count; python -B g.py pics; python -B g.py count; python -B loss.py; python -B notes.py
