@@ -27,6 +27,13 @@ class Mainline2(unittest.TestCase):
                 got = [n[f"型の高さが押しの{c}%以上({tag})"] for c in (30, 20, 10)] + [n["本筋のまま"]]
                 self.assertEqual(got, sorted(got))
 
+    def test_neck_readings_and_the_two_sides_add_up(self):
+        t = pd.read_csv(D.STUDY / "tables" / "mainline2_neck.csv", encoding="utf-8-sig")
+        for _, x in t.groupby(["frame", "method"]):
+            n = x.set_index("reading").entries
+            got = [n[f"首の傾き{c}以下(逆三尊・三尊だけ)"] for c in ("0.25", "0.5", "1")]
+            self.assertEqual(got, sorted(got))
+
     def test_close_depth_is_never_deeper_than_wick_depth(self):
         e = self.entries.dropna(subset=["depth_wick"])
         self.assertTrue((e.depth_close_entry <= np.maximum(e.depth_wick, 0) + 1e-9).all())

@@ -1,4 +1,5 @@
 """本筋の一覧(組A・利益が損の2倍以上・日足も4時間足も逆でない)の回数、K27 の3つ、両側の予約の回数。
+数え始めは 2022-02-11(それより前は日足の向きがまだ無い。不明を「逆でない」で通さない)。始まりの時期の入りは別の一覧。
 本筋の決まりは materials/owner_decisions.md の末尾(AI の決定。資料 K08・K11、doctrine 264 行、M164)。
 「日足だけ」と、外した入りは別の行で数える。週足は見ない。
 戻しの深さでは切らない。大きい波(M167・M168。fib_big と同じ測り方)を先に出し、最後の波(against.py)も残す。
@@ -34,6 +35,20 @@ ALL = "全部(同じ場面は1回)"
 GOAL = dict(big="週1回(M202)", small="1日数回(M200)")
 MIN_SPREADS = 10                 # 両側の注文の間。調整役の指定(資料に無い)
 LAPSE = 0.786                    # CORE K53
+START = pd.Timestamp("2022-02-11")  # 日足と4時間足の向きがそろって決まった後
+
+
+def span(mk):
+    """START からの (平日の日数, 週の数)。数え方は data.Market.span と同じ。"""
+    d = pd.DatetimeIndex(mk.bars("M15").t)
+    d = d[d >= START]
+    day = pd.Series(days_of(d)).drop_duplicates()
+    day = day[day.dt.weekday < 5]
+    return len(day), int((day - pd.to_timedelta(day.dt.weekday, unit="D")).nunique())
+
+
+def counted(d):
+    return d[pd.to_datetime(d.time) >= START]
 
 
 def lists(dirs):
@@ -138,7 +153,9 @@ def count(d, span, size):
 
 
 def main_line(d):
-    return d[~d.daily_anti & ~against(d, "dir_H4")]
+    """START 以後で、日足も4時間足も入る向きと同じ。"""
+    d = counted(d)
+    return d[d.daily_same & (d.dir_H4 == np.where(d.side == "long", "上", "下"))]
 
 
 def frame_rows(got, span, keep, **label):
@@ -149,7 +166,7 @@ def frame_rows(got, span, keep, **label):
             if name == ALL:
                 x = pd.concat(parts, ignore_index=True)
             else:
-                x = keep(got[name])
+                x = keep(counted(got[name]))
                 x = x[x.ladder.isin(lads)]
                 parts.append(x)
             rows.append(dict(label, frame=fname, method=name, owner_goal=GOAL[size], **count(x, span, size)))
@@ -230,7 +247,7 @@ def both_tables(mk, both_dir, m51, span):
                         ("入る足1分", ("M15>M1", "M5>M1"))):
         for sname, kinds in (("三角とウェッジ", B.TRIANGLES), ("もみ合い(値幅が小さい)", ("SQUEEZE",)),
                              ("両方の形", (*B.TRIANGLES, "SQUEEZE"))):
-            x = B.pick(d, lads, kinds)
+            x = counted(B.pick(d, lads, kinds))
             either = (x.buildup_buy == "yes") | (x.buildup_sell == "yes")
             both = (x.buildup_buy == "yes") & (x.buildup_sell == "yes")
             for trig, tname in B.READINGS.items():
@@ -298,28 +315,32 @@ def build(dirs):
 
 def main(*dirs):
     mk, got = build(dirs)
-    span = mk.span()
+    days_weeks = span(mk)
     save = lambda t, n: t.to_csv(D.STUDY / "tables" / n, index=False, encoding="utf-8-sig")
-    rows = frame_rows(got, span, main_line, row="本筋(日足も4時間足も逆でない)")
-    rows += frame_rows(got, span, lambda d: d[~d.daily_anti], row="参考: 日足だけ逆でない")
-    rows += frame_rows(got, span, lambda d: d[d.daily_anti], row="別の行: 日足が逆(入らない)")
-    rows += frame_rows(got, span, lambda d: d[~d.daily_anti & against(d, "dir_H4")], row="別の行: 4時間足が逆(入らない)")
-    rows += frame_rows(got, span, lambda d: main_line(d)[main_line(d).big_lapsed == 0],
+    rows = frame_rows(got, days_weeks, main_line, row="本筋(日足も4時間足も同じ向き)")
+    rows += frame_rows(got, days_weeks, lambda d: d[d.daily_same], row="参考: 日足だけ同じ向き")
+    rows += frame_rows(got, days_weeks, lambda d: d[d.daily_anti], row="別の行: 日足が逆(入らない)")
+    rows += frame_rows(got, days_weeks, lambda d: d[d.daily_same & against(d, "dir_H4")], row="別の行: 4時間足が逆(入らない)")
+    rows += frame_rows(got, days_weeks, lambda d: main_line(d)[main_line(d).big_lapsed == 0],
                        row="当てていない読み: 本筋から、大きい波の78.6%を実体で抜けた物を外す(K53)")
     counts = pd.DataFrame(rows)
+    counts["counted_from"] = str(START.date())
     counts["warmup"] = warmup(mk)
     save(counts, "mainline_counts.csv")
     save(depth_table(got), "mainline_depth.csv")
     add_signs(got)
-    save(k27_tables(got, span), "mainline_k27.csv")
-    save(both_tables(mk, dirs[4], dirs[5], span), "mainline_both_sides.csv")
+    save(k27_tables(got, days_weeks), "mainline_k27.csv")
+    save(both_tables(mk, dirs[4], dirs[5], days_weeks), "mainline_both_sides.csv")
+    early = pd.concat([d[~d.daily_anti & ~against(d, "dir_H4") & (pd.to_datetime(d.time) < START)] for d in got.values()],
+                      ignore_index=True)
+    save(early[["source", "ladder", "side", "time", "etype", "pattern", "dir_D", "dir_H4"]], "mainline_warmup_entries.csv")
     cols = ["source", "ladder", "side", "time", "etype", "pattern", "entry", "stop", "target", "opp", "top_time",
             "leg_end", "dir_W", "dir_D", "dir_H4", "dir_H1", "big_depth", "big_lapsed", "big_lapsed_entry_frame",
             "last_depth", "signs", "sign_build", "sign_same", "sign_pool"]
     big = pd.concat([main_line(d[d.ladder.str.endswith("M15")]) for d in got.values()], ignore_index=True)
     save(big[cols], "mainline_entries_big.csv")
     pd.to_pickle(got, Path(dirs[5]) / "mainline_lists.pkl")
-    print("span", span, {k: (len(v), int(v.daily_anti.sum())) for k, v in got.items()})
+    print("span", days_weeks, {k: (len(v), int(v.daily_anti.sum())) for k, v in got.items()})
 
 
 if __name__ == "__main__":

@@ -20,6 +20,11 @@ class Mainline(unittest.TestCase):
         self.assertFalse((self.entries.dir_D == anti).any())
         self.assertFalse((self.entries.dir_H4 == anti).any())
 
+    def test_counts_start_after_the_directions_exist(self):
+        self.assertTrue((pd.to_datetime(self.entries.time) >= ML.START).all())
+        self.assertTrue(self.entries.dir_D.isin(["上", "下"]).all())
+        self.assertTrue(self.entries.dir_H4.isin(["上", "下"]).all())
+
     def test_all_line_is_at_least_each_method_and_at_most_their_sum(self):
         for _, x in self.counts.groupby(["row", "frame"]):
             one = x[~x.method.str.startswith("全部")]

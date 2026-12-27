@@ -54,14 +54,14 @@ def shape_lines(mk, r):
         start = int(np.searchsorted(L.t, np.datetime64(pd.Timestamp(r.line_first))))
         a = max(start, e - 400)
         return [([a, e], [r.line, r.line])], max(a, int(r.break_i) - 100)
-    a_, n = int(r.p_A), int(r.p_N)
+    a_, n, brk = int(r.p_A), int(r.p_N), int(r.break_i)         # 首の線は首の点から抜けの足まで
     if r.pattern == "IHS":
         n2 = int(r.p_N2)
-        return [seg(straight(n, hi[n], n2, hi[n2]), a_, e)], a_
-    return [([a_, e], [hi[n], hi[n]])], a_
+        return [seg(straight(n, hi[n], n2, hi[n2]), n, brk)], a_
+    return [([n, brk], [hi[n], hi[n]])], a_
 
 
-def entry_panel(mk, r):
+def entry_panel(mk, r, title=None, far_arrow=False):
     L = mk.bars("M15")
     e = int(r.i)
     lines, s0 = shape_lines(mk, r)
@@ -81,19 +81,30 @@ def entry_panel(mk, r):
     for xs, ys in lines:
         ax.plot(xs, ys, color=P.LINE, lw=2.8, zorder=4, solid_capstyle="round")
         shown += [y for u, y in zip(xs, ys) if u >= a]
-    seen = [l.min(), h.max(), r.entry, r.stop, r.target, *shown]
+    seen = [l.min(), h.max(), r.entry, r.stop, *shown]
     lo, hi = min(seen), max(seen)
+    far = far_arrow and max(r.target - hi, lo - r.target) > 0.6 * (hi - lo)    # 遠い利確は矢印の言葉だけ
+    if not far:
+        lo, hi = min(lo, r.target), max(hi, r.target)
     pad = 0.07 * (hi - lo)
     ax.set_ylim(lo - pad, hi + pad)
     span = e - a
     ax.set_xlim(a - span * 0.02, e + span * 0.24)
-    items = [(r.entry, "入る", "black"), (r.stop, "損切り", P.DOT), (r.target, "利確", M.GREEN)]
+    items = [(r.entry, "入る", "black"), (r.stop, "損切り", P.DOT)] + ([] if far else [(r.target, "利確", M.GREEN)])
+    if far:
+        up = r.target > r.entry
+        ax.text(e + span * 0.07, hi if up else lo, "利確 ↑" if up else "利確 ↓", fontsize=12, color=M.GREEN, va="center")
     ys = M.spread([v for v, _, _ in items], 0.065 * (hi - lo), lo, hi)
     for (v, word, col), y in zip(items, ys):
         ax.plot([e - span * 0.25, e + span * 0.05], [v, v], color=col, ls=(0, (4, 2)), lw=1.5, zorder=5)
         ax.text(e + span * 0.07, y, word, fontsize=12, color=col, va="center")
     ax.plot([e], [r.entry], "o", color="black", ms=7, zorder=8)
-    fig.text(0.03, 0.975, "15分足：" + ("ここで買う" if r.side == "long" else "ここで売る"), fontsize=14, va="top", weight="bold")
+    if r.source == ML.METHODS[0] and r.method == "reversal":            # 首の線を決める点
+        at = [int(r.p_N)] + ([int(r.p_N2)] if r.pattern == "IHS" else [])
+        px = L.h if r.side == "long" else L.l
+        ax.plot(at, [px[i] for i in at], "o", color=P.LINE, ms=6, zorder=7)
+    fig.text(0.03, 0.975, title or "15分足：" + ("ここで買う" if r.side == "long" else "ここで売る"), fontsize=14,
+             va="top", weight="bold")
     return M.png(fig)
 
 
