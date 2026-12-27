@@ -58,3 +58,11 @@ def test_gap_score_wilson_run():
     lo, hi = O.wilson(5, 10)
     assert (round(lo, 4), round(hi, 4)) == (0.2366, 0.7634)
     assert O.losing_run(["loss", "open", "loss", "win", "loss"]) == 2
+
+
+def test_mfe_stops_before_stop_bar():
+    import sweep as S
+    t, o, h, l = bars([(100, 100.5, 99.5), (100, 102, 98)])
+    assert S.mfe_price(t, h, l, "long", WHEN, 99) == 100.5          # 損切りの足の高値は使わない
+    assert S.mfe_price(t, h, l, "short", WHEN, 101) == 99.5
+    assert S.mfe_price(t, h, l, "long", WHEN, 99.6) is None
