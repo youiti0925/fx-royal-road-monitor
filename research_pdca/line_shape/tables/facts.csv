@@ -1,0 +1,9 @@
+var,rr_median,rr_2_or_more,no_target,target_is_measured,both_exist_measured_nearer,how
+LS-all-hold,0.31,2,0,10,9,{'stop': np.int64(12)}
+LS-all-tp,0.31,2,0,10,9,"{'tp': np.int64(9), 'stop': np.int64(3)}"
+LS-noagainst-hold,0.31,2,0,8,7,{'stop': np.int64(10)}
+LS-noagainst-tp,0.31,2,0,8,7,"{'tp': np.int64(7), 'stop': np.int64(3)}"
+LS-H1-all-hold,0.49,0,0,2,2,{'stop': np.int64(2)}
+LS-H1-all-tp,0.49,0,0,2,2,{'tp': np.int64(2)}
+LS-H1-noagainst-hold,,0,0,0,0,{}
+LS-H1-noagainst-tp,,0,0,0,0,{}
