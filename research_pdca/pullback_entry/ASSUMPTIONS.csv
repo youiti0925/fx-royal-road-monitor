@@ -1,0 +1,9 @@
+id,assumption,material_basis,status
+P1,Swing = wave_marks B (2 x ATR14 reversal); PB can only enter after price has already moved 2 ATR off the low,none (K16: owner decides),AI assumption — owner to decide
+P2,"Rising" = more than 0.5 x ATR14 above (HH, HL, higher-frame state),K34 0.5 ATR is for double tops only; borrowed,AI assumption — owner to decide
+P3,"Pullback ended = the new higher low becomes known; no candle shape, no lower-frame pattern",K24 / K40 ask for a reversal sign; this stand-in is the AI's,AI assumption — owner to decide
+P4,One entry per swing low; signals while already riding are dropped,none,AI assumption — owner to decide
+P5,"Higher frame: H1 uses H4, H4 uses daily; up = last two highs and lows rising",K08 (direction); K12: which frame is not in the material,AI assumption — owner to decide
+P6,"PB3: low <= previous broken high + 0.5 ATR, any depth below",K36 / slide 9 (role reversal) support the idea; K37: the width is not stated,width and depth are AI assumptions
+P7,Previous broken high = the second-latest known high; 'held twice' and 'broken strongly' not checked,K36 asks for both,AI assumption — owner to decide
+P8,"Exit, fills, costs, random baseline as dow_ride",K14 for the body close; rest repo convention,AI assumption — owner to decide
