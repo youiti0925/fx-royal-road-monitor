@@ -1,0 +1,33 @@
+reading,filter,big_n,big_per_week,big_y1_per_week,big_y2_per_week,small_n,small_per_week,small_y1_per_week,small_y2_per_week
+old,all scenes (enter points),288,2.8,2.17,3.41,3763,36.58,36.26,36.9
+old,class a only,99,0.96,0.63,1.28,619,6.02,5.68,6.35
+old,class b only,24,0.23,0.08,0.38,269,2.62,0.91,4.28
+old,class c only,7,0.07,0.06,0.08,50,0.49,0.47,0.5
+old,class none,158,1.54,1.4,1.67,2837,27.58,29.3,25.91
+old,class a/b/c,130,1.26,0.77,1.75,938,9.12,7.06,11.12
+old,grounds 2 of 3 or more,50,0.49,0.3,0.67,886,8.61,9.01,8.23
+old,grounds 3 of 3,1,0.01,0.02,0.0,14,0.14,0.12,0.15
+old,K56 reward >= 2x,129,1.25,0.87,1.63,1995,19.4,19.4,19.39
+old,K50 five blocking questions yes,60,0.58,0.43,0.73,363,3.53,3.08,3.97
+old,no major daily wall within 3xATR,184,1.79,1.58,1.99,3436,33.41,34.39,32.45
+old,side: no swing of any higher frame within 3xATR,56,0.54,0.83,0.27,759,7.38,12.8,2.11
+old,"with all (class, K50, >=2 grounds, K56, wall)",5,0.05,0.02,0.08,40,0.39,0.47,0.31
+old,"with all, 3 of 3",0,0.0,0.0,0.0,3,0.03,0.04,0.02
+old,side: with all but wall = any higher swing,1,0.01,0.02,0.0,8,0.08,0.16,0.0
+old,"side reading: class+K50+>=2 grounds+wall, stop on reaction ATR K56",7,0.07,0.04,0.1,50,0.49,0.63,0.35
+new,all scenes (enter points),220,2.14,1.74,2.53,3131,30.44,29.75,31.11
+new,class a only,64,0.62,0.39,0.84,520,5.06,4.65,5.45
+new,class b only,25,0.24,0.12,0.36,222,2.16,0.71,3.57
+new,class c only,5,0.05,0.06,0.04,40,0.39,0.37,0.4
+new,class none,126,1.22,1.16,1.28,2361,22.95,24.08,21.86
+new,class a/b/c,94,0.91,0.57,1.25,782,7.6,5.74,9.42
+new,grounds 2 of 3 or more,49,0.48,0.34,0.61,749,7.28,7.34,7.23
+new,grounds 3 of 3,0,0.0,0.0,0.0,11,0.11,0.14,0.08
+new,K56 reward >= 2x,156,1.52,1.24,1.78,1981,19.26,19.17,19.35
+new,K50 five blocking questions yes,34,0.33,0.22,0.44,290,2.82,2.31,3.32
+new,no major daily wall within 3xATR,143,1.39,1.26,1.52,2867,27.87,28.39,27.37
+new,side: no swing of any higher frame within 3xATR,49,0.48,0.67,0.29,627,6.1,10.53,1.78
+new,"with all (class, K50, >=2 grounds, K56, wall)",7,0.07,0.12,0.02,44,0.43,0.39,0.46
+new,"with all, 3 of 3",0,0.0,0.0,0.0,3,0.03,0.06,0.0
+new,side: with all but wall = any higher swing,3,0.03,0.06,0.0,9,0.09,0.16,0.02
+new,"side reading: class+K50+>=2 grounds+wall, stop on reaction ATR K56",7,0.07,0.12,0.02,53,0.52,0.49,0.54

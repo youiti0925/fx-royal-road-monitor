@@ -1,0 +1,9 @@
+reading,wave,enter,reached_line,not_reached,median_short_pips_of_not_reached,passed_scenes,bounce_scenes
+old,D,44,2,42,60.0,1,31
+old,H4,250,43,207,18.1,24,199
+old,H1,993,209,784,8.2,95,760
+old,M15,3140,993,2147,3.4,514,2552
+new,D,30,17,13,4.7,6,23
+new,H4,193,94,99,4.3,40,152
+new,H1,746,363,383,2.2,175,568
+new,M15,2659,1233,1426,1.9,571,2083

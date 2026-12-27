@@ -1,0 +1,37 @@
+wave,frame,scenes,cand,n,fired,pct,before,same,after
+D,M15,all touch scenes,A,40,3.0,7.5,,,
+D,M15,all touch scenes,B,40,1.0,2.5,,,
+D,M15,all touch scenes,C,40,36.0,90.0,,,
+D,M15,enter points,A,30,4.0,13.3,,,
+D,M15,enter points,B,30,1.0,3.3,,,
+D,M15,enter points,C,30,24.0,80.0,,,
+D,M15,timing vs enter bar,A,4,,,0.0,1.0,3.0
+D,M15,timing vs enter bar,B,1,,,0.0,0.0,1.0
+D,M15,timing vs enter bar,C,24,,,1.0,1.0,22.0
+H4,M15,all touch scenes,A,248,13.0,5.2,,,
+H4,M15,all touch scenes,B,248,23.0,9.3,,,
+H4,M15,all touch scenes,C,248,225.0,90.7,,,
+H4,M15,enter points,A,193,19.0,9.8,,,
+H4,M15,enter points,B,193,22.0,11.4,,,
+H4,M15,enter points,C,193,160.0,82.9,,,
+H4,M15,timing vs enter bar,A,19,,,5.0,1.0,13.0
+H4,M15,timing vs enter bar,B,22,,,2.0,0.0,20.0
+H4,M15,timing vs enter bar,C,160,,,6.0,3.0,151.0
+H1,M5,all touch scenes,A,980,55.0,5.6,,,
+H1,M5,all touch scenes,B,980,85.0,8.7,,,
+H1,M5,all touch scenes,C,980,848.0,86.5,,,
+H1,M5,enter points,A,746,57.0,7.6,,,
+H1,M5,enter points,B,746,82.0,11.0,,,
+H1,M5,enter points,C,746,608.0,81.5,,,
+H1,M5,timing vs enter bar,A,57,,,7.0,13.0,37.0
+H1,M5,timing vs enter bar,B,82,,,9.0,4.0,69.0
+H1,M5,timing vs enter bar,C,608,,,25.0,28.0,555.0
+M15,M5,all touch scenes,A,3533,415.0,11.7,,,
+M15,M5,all touch scenes,B,3533,292.0,8.3,,,
+M15,M5,all touch scenes,C,3533,2874.0,81.3,,,
+M15,M5,enter points,A,2659,415.0,15.6,,,
+M15,M5,enter points,B,2659,289.0,10.9,,,
+M15,M5,enter points,C,2659,2077.0,78.1,,,
+M15,M5,timing vs enter bar,A,415,,,49.0,105.0,261.0
+M15,M5,timing vs enter bar,B,289,,,57.0,11.0,221.0
+M15,M5,timing vs enter bar,C,2077,,,85.0,90.0,1902.0

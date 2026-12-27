@@ -1,0 +1,13 @@
+scene,line,old,new,changed,drawn_old,drawn_new
+1,137.102,●4 ×2 ◇1,●4 ×2 ◇1,False,True,True
+1,135.112,●4 ×2 ◇2,●4 ×2 ◇2,False,True,True
+1,132.872,●2 ×2 ◇2,●2 ×2 ◇2,False,True,True
+1,slanted_安値,●1 ×1 ◇0,●1 ×1 ◇0,False,True,True
+2,145.071,●2 ×0 ◇0,●2 ×0 ◇0,False,True,True
+2,143.871,●4 ×2 ◇0,●4 ×2 ◇0,False,True,True
+2,142.933,●2 ×3 ◇0,●2 ×4 ◇0,True,True,True
+3,131.347,●2 ×1 ◇0,●2 ×1 ◇0,False,True,True
+3,130.812,●3 ×1 ◇0,●3 ×1 ◇0,False,True,True
+3,130.241,●1 ×5 ◇2,●1 ×5 ◇2,False,False,True
+3,130.206,●2 ×4 ◇1,●1 ×5 ◇2,True,True,False
+3,slanted_安値,●4 ×5 ◇1,●4 ×5 ◇1,False,True,True
