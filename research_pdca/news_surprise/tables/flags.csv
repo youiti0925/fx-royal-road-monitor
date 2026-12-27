@@ -1,0 +1,27 @@
+item,cell,flag,strict
+S1,ALL 30m,True,True
+S1,ALL rest,False,False
+S1,ALL 1d,True,False
+S1,ALL 3d,False,False
+S1,ALL 5d,False,False
+S1,MAJOR 30m,True,True
+S1,MAJOR rest,False,False
+S1,MAJOR 1d,True,False
+S1,MAJOR 3d,False,False
+S1,MAJOR 5d,False,False
+S2,ALL 1d stop p0,True,False
+S2,ALL 1d time only,True,False
+S2,ALL 3d stop p0,False,False
+S2,ALL 3d time only,False,False
+S2,ALL 5d stop p0,False,False
+S2,ALL 5d time only,False,False
+S2,MAJOR 1d stop p0,True,False
+S2,MAJOR 1d time only,True,False
+S2,MAJOR 3d stop p0,True,False
+S2,MAJOR 3d time only,False,False
+S2,MAJOR 5d stop p0,True,False
+S2,MAJOR 5d time only,False,False
+S3,ALL disagree 1d surprise side,False,False
+S3,ALL disagree 3d surprise side,False,False
+S4,surprise + price rule,False,False
+S4,surprise alone,False,False
