@@ -1135,3 +1135,7 @@ itirou0925で合ってる
 
 ===== M282 | typed | 2026-12-27T10:25:05Z (recorded time) | kind=typed | images: 0 =====
 良いのか悪いのか数値で
+
+===== M283 | typed | 2026-12-27T10:26:29Z (recorded time) | kind=typed | images: 0 =====
+見づらい
+勝率とかpipsとか負けとか勝ちとか利益とかが見えない
