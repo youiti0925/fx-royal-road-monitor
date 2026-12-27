@@ -1094,3 +1094,6 @@ YouTubeとかでね
 ===== M269 | typed | 2026-12-27T10:08:43.070Z | kind=typed | images: 0 =====
 違う
 それじゃない
+
+===== M270 | tapped | 2026-12-27T10:09:05Z (recorded time) | kind=tapped | images: 0 =====
+(質問「「それじゃない」は、どれの事ですか?」への答え)パソコンが違う
