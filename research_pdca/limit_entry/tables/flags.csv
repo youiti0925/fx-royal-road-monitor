@@ -1,0 +1,17 @@
+W,L,E,flagged,chance
+base,0.5,E1,True,0.235
+base,0.5,E2,False,0.005
+base,0.618,E1,True,0.259
+base,0.618,E2,False,0.009
+M30,0.5,E1,False,0.022
+M30,0.5,E2,False,0.004
+M30,0.618,E1,False,0.04
+M30,0.618,E2,False,0.003
+M15,0.5,E1,False,0.0
+M15,0.5,E2,False,0.0
+M15,0.618,E1,False,0.001
+M15,0.618,E2,False,0.001
+M5,0.5,E1,False,0.0
+M5,0.5,E2,False,0.0
+M5,0.618,E1,False,0.0
+M5,0.618,E2,False,0.0
