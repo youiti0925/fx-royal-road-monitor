@@ -1,0 +1,10 @@
+id,assumption,material_basis,status
+D1,Wave size = wave_marks marking B (2 x ATR14 reversal; ATR at the extreme),none; K16 says the owner decides from sample charts,AI assumption — owner to decide
+D2,'Equal' = within 0.5 x ATR14 counts as not rising / not falling,"K34 gives 0.5 ATR for double top/bottom only; borrowed for a different purpose",AI assumption — owner to decide
+D3,Get on = close above last known high while the last two known lows are rising; the previous two highs need not have been rising,"K13 (HH and HL); the trigger itself is not in the material",AI assumption — owner to decide
+D4,Each high (low) mark triggers one entry at most: the first close beyond it,none,AI assumption — owner to decide
+D5,"Exit level moves up to any newly known higher low (any amount), even before a new high is made",K14 names the last pullback low; this mechanical version can use a low that never led to a new high,AI assumption — owner to decide
+D6,Body close below the level = exit at the next open; wick ignored,K14,from the material
+D7,"After exit flat until the next entry; no stop, no target",none,AI assumption — owner to decide
+D8,"High/low = wick; H4 cut at New York 17:00; bid bars; ATR14 as scene4; next-open fills and costs as sma_ride2",repo convention,AI assumption — owner to decide
+D9,Random baseline shuffles the rule's own (holding length; side) pairs without overlap,none,AI assumption — owner to decide
