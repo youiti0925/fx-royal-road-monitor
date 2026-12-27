@@ -129,3 +129,7 @@ mainline2: 型の長さ・上の足のATR・線を越えた回数,抜けまで�
 mainline2: 首の傾きの区切り,0.25/0.5/1.0(首の2点の高さの差÷首から頭の高さ),ai_assumption,doctrine 392行は水平または緩斜とだけ書く。数字は無い,mainline2.py:neck_readings(条件にしていない),
 mainline2: 肩のそろい,左右の肩の深さの小さい方÷大きい方、頭までと頭からの本数の比,ai_assumption,,mainline2.py(記録だけ),
 round72: 聞く絵の選び方,本筋の大の三尊・逆三尊(抜けで入る・型の高さ20%以上)から傾き0〜1.5に一番近い物。±0.05はくじ83,ai_assumption,,pics72.py:questions,
+core_rows: 転換の線・フィボの帯に「着いた」,大きい波の戻り50%以上か、転換の線の重なり(ATR×0.5),ai_assumption,,core_rows.py:reached / zone,
+core_rows: ヒゲ・足の形の区切り,ピンバー=ヒゲが実体の2倍以上、ヒゲ=実体より長い、大陽線=実体ATR×1以上、はらみ=実体が前の実体の中,ai_assumption,資料は「明確に長い」「前足の実体内に収まる小さな足」,core_rows.py:candle_types,
+core_rows: トリプルの底の数え方,二番の型の手前10個の山谷のうち、高さの差がATR×0.5以内で、その間の高値も終値で越えた物,ai_assumption,doctrine「2山の安値差はATRの0.5倍以内が目安」「ダブルトップ/ボトムの3山版」,core_rows.py:neck_close,
+core_rows: 決まりをまとめて当てる読み,同じ番号は最初の読み(3つの根拠は2つ以上),ai_assumption,,core_rows.py:TOGETHER,

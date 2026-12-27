@@ -1,66 +1,66 @@
 ﻿id,status,where,note
-K01,missing,,ファンダの大方向は集めていない
-K02,missing,,予定表に要人発言・臨時会合・PMI・豪中銀が無い。CPI 3回は時刻未確認(外していない)
+K01,missing,,一部: core_rows.py:fundamentals(列「未収集」100%)。残り: 金利・中銀の姿勢・リスクオンオフのデータと、所有者が使う情報源が無い
+K02,missing,,"一部: filters.py:calendar, core_rows.py:calendar_cover(期間の外は0件)。残り: 要人発言・臨時会合・PMI・豪中銀の日時、CPI 3回の時刻が無い"
 K03,implemented,research_pdca/deck_wave/code/filters.py:near,60分(AI ではなく資料の字。幅は K04 で未決)。当てる発表は FOMC・日銀・CPI・PCE・雇用統計・GDP・ECB・英中銀を通貨の組ごと(AI)。時刻未確認の3日は外さず列 news_day_unknown
-K04,missing,,60分と30分のどちらかは所有者が未決。今は60分(30分の数は switches.csv)
+K04,missing,,一部: filters.py:near(60分)、列 news30。残り: 60分か30分か
 K05,implemented,research_pdca/deck_wave/code/filters.py:in_band,ドル円の158〜162円の買いを外す。要人発言の語は集めていない(未収集)。ほかの円の組には帯を当てていない
 K06,implemented,research_pdca/deck_wave/code/filters.py:sharp,値幅 ATR×3 の足が、入る足の直近4本か上の足の直近6本に逆向きであれば入らない(本数は AI、所有者は未決)。旗が立った入りは表で0件。発表後・要人発言のクライシス条件は K03 だけ
 K07,implemented,research_pdca/deck_wave/code/scan.py:records,週足・日足・4時間足・1時間足の向きを列 dir_W/dir_D/dir_H4/dir_H1 に記録(週足はデータが短く不明が多い)。条件にはしない
-K08,missing,,一部: 足の組の上の足には逆らわない。日足が逆の入りは残る(records.csv の daily_against)
-K09,missing,,一部: (3)だけ線に到達してから入る。(1)(2)は上の足の帯や線への到達を求めていない
-K10,missing,,一部: 壁の列(日足と入る足の ATR の2通り)と落とした時の数だけ。外していない。ATR の足とキリ番の幅は資料に無い
-K11,missing,,日足の向きは記録だけ
-K12,missing,,上の足どうしが食い違う時の決まりは所有者が未決
-K13,missing,,一部: 週・日・4時間・1時間・入る足の HH/HL/LH/LL と形は列に。絵に山谷の字があるのは4時間足と15分足だけで、「各足で使う山谷を描く」が足りない。山谷の本数は K16 未決
+K08,implemented,research_pdca/deck_wave/code/core_rows.py:higher,本筋の一覧(日足・4時間・組の上の足)で逆らう入り0件(tables/core_rows_summary.csv)。週足を数えるかは K12 未決。scan.py の一覧そのものは変えていない
+K09,missing,,一部: core_rows.py:reached(フィボ50%以上か転換の線)。残り: 帯・線の幅
+K10,missing,,一部: ground.py:walls(列4通り)。残り: どの足のATRか、キリ番は何円きざみか
+K11,missing,,一部: 列 struct_D / struct_H4(レンジの印)。残り: 日足がレンジの時(所有者は M164 で4時間足に進めると答えた。番号を挙げた言葉は無い)
+K12,missing,,一部: 列 struct_W・D・H4・H1。残り: どの足を「上」に数え、食い違う時どれが勝つか
+K13,implemented,research_pdca/deck_wave/code/ground.py:label,週・日・4時間・1時間・入る足の HH/HL/LH/LL を列に。絵 docs/research/round73/dow_swings.png。山谷の本数は K16 未決
 K14,implemented,research_pdca/deck_wave/code/data.py:states,終値で割るまで同じ向き。ひげだけの割れは test_wick_only_keeps_trend
 K15,implemented,research_pdca/deck_wave/code/data.py:states,入る向き=足の組の上の足のダウの向き。M176 の切り替えを入れた時だけ逆が混じる(列 under_m176)
-K16,missing,,山谷の本数は、向きと線は5本(M166)、型は3本(AI)。所有者は未決
-K17,missing,,一部(ground.py:owner_lines。289本中65本は期間の一番先を使わず、86本は一番先が終わりの点): 受け取った作り(M039→M042→M047→M048)を足さずに呼ぶ。端の離れ20以上、端を除いて2回以上(重み1.5)。始点は一番端の確定した山谷(期間の最安値・最高値でない線もある: lines_anchor_not_lowest)。期間は未定で60・120・250を並べる。記録の列で、入る条件ではない
-K18,missing,,一部: 一番端から急な順に片側3本まで(M047)。この行の文は「1本だけ」なので、後の答えとどちらを取るかが決まっていない。今の呼び出し側のコードも1本
-K19,missing,,同上
-K20,missing,,一部: 場面ごとの本数(M039だけ / 残した線)と、線が減った場面の一覧 tables/grounds_lines_lost.csv。重み1.5と片側3本で減る場面があるので、満たしたとは言えない
-K21,missing,,一部: 線が実体を横切るかの列(ln*_body)と絵の字。外すかは所有者が未決
-K22,missing,,一部: 斜めの線・水平の転換の線・首の線を作り記録と絵に使う。入る条件には使っていない
+K16,missing,,一部: 向き5本・型3本。残り: 山谷の大きさ
+K17,missing,,一部: ground.py:owner_lines(列 ln60_*)。残り: 期間・タッチの近さ
+K18,missing,,一部: ground.py:owner_lines(片側3本まで)。残り: 1本か3本か
+K19,missing,,一部: ATR×0.6(受け取った作り)。残り: どこまで近ければタッチか
+K20,missing,,一部: ground.py:owner_columns(減った本数の列)、tables/core_rows_summary.csv。残り: M047の「片側3本」と「足した条件で線を消さない」のどちらを取るか
+K21,missing,,一部: 列 ln60_*_body。残り: 実体を切る線を捨てるか
+K22,implemented,research_pdca/deck_wave/code/core_rows.py:line_type,"斜めの線は入りに使う(slant.py, tri_slant.py)。作った線の種類は tables/core_setups.csv(チャネルは作っていない)"
 K23,implemented,research_pdca/deck_wave/code/scan.py:setups,(3)の線だけ。上の足で引ける事だけ条件。触れた回数は2回から数え、3回以上は「強い」と記録(K36 の「2度抑えられる」。3回だけなら大4h 週1.01回)。キリ番(round_atr)と抜かれた回数(prior_breaks)は記録だけで、落とさない(点か必須かは所有者が未決)
-K24,missing,,一部: (3)だけ帯+反転の足。抜けで入る型は帯を待たない
-K25,missing,,一部: 所有者の決まりの2本が狭まる中かの列だけ。外していない。小さい収束は、この線の引き方では見つからない。所有者の絵の場面の試験は無い
+K24,missing,,一部: core_rows.py:zone(帯の上下と反転の足の列)。残り: 帯の幅。抜けの入りも帯を待つか
+K25,missing,,一部: ground.py の列 converging_htf / ltf。残り: どの2本を収束と呼ぶか。所有者の絵の場面の日時
 K26,missing,,所有者が未決。作っていない
-K27,missing,,抜け前の「ため」と、線の向こうの損切りのたまりは見ていない
+K27,missing,,一部: signs.py:measure(3つのサインの列)。残り: 「ため」と損切りのたまりの測り方
 K28,implemented,research_pdca/deck_wave/code/scan.py:breaks_at,型の首は終値で ATR×0.3 以上+次の足。(3)の線の抜けは setups で同じ決まり。抜け前の「ため」は見ていない
-K29,missing,,一部: 3軸の列と絵(帯・型・転換の線)。型の場所と帯・線が同じ値段かは見ていない(軸A・Cは押しの一番先で測る)。幅は K37 未決
-K30,missing,,一部: 軸の数の列と数ごとの表(grounds_axes.csv)。1軸以下を外していない
+K29,missing,,"一部: core_rows.py:axes, ground.py:fib / flips。残り: 3つが同じ値段とみなす幅"
+K30,missing,,一部: core_rows.py:axes(軸の数)。残り: K29 の幅。1軸以下を外すか
 K31,implemented,research_pdca/deck_wave/code/ground.py:fib,大きい波(M168、250本は AI)の始点から端までに 50〜61.8% の帯。絵に波と帯。記録の列だけ。最後の上げは別の列
-K32,missing,,フィボを引く波は M164・M168(大きい波が主)。記録だけ
-K33,missing,,一部: 二番天井・底と三尊・逆三尊は作った。トリプルトップ・ボトムは作っていない
+K32,missing,,一部: ground.py:fib(大きい波・最後の波)。残り: 流れの始点の決め方と足
+K33,missing,,一部: core_rows.py:neck_close(首抜けの確認と三尊底の列)、pics73.py:shapes。残り: 残り: 首が高い3山だけの型を入りとして作っていない(入りの一覧は変えないため)
 K34,implemented,research_pdca/deck_wave/code/scan.py:double_bottoms,0.5ATR。どの足の ATR かは資料に無い(入る足を使った)
-K35,missing,,一部: M170 で形の制限は足していない。右肩は左右2本で確定した谷、頭は2つの首の間で一番先の所
+K35,missing,,一部: scan.py:inverse_hs、列 neck_tilt・肩のそろい。残り: 首の傾き・肩のそろいの範囲
 K36,implemented,research_pdca/deck_wave/code/scan.py:setups,山2回以上→終値で抜け→離れる→戻って反発。絵に3つの時点を描いた
-K37,missing,,重なりの幅は所有者が未決
-K38,missing,,一部: ウェッジ・対称三角・第2波(型として)は作っていない
+K37,missing,,一部: ATR×0.5(AI)。残り: 重なりの幅
+K38,implemented,research_pdca/deck_wave/code/core_rows.py:setup,作った/作っていないと軸Bに数えるかは tables/core_setups.csv。トリプルは列だけ
 K39,missing,,形の認識を所有者が見て確かめていない
-K40,missing,,一部: (3)は反転の足が必要。(1)(2)は首抜け、戻りは陽線の反発だけ
-K41,missing,,一部: ピンバー・包み足・大陽線。はらみ足とひげ単独は数えない。ひげの比は AI
-K42,missing,,一部: 大陽線は実体 ATR×1.0 以上。抜けの足には求めていない
-K43,missing,,一部: breakout / retest の列と戻りの深さを2通りで記録。深さの読み方は資料に無く、条件にしていない
+K40,missing,,一部: core_rows.py:confirm(足の名前・時刻・帯の中か)。残り: 帯の幅(K37)
+K41,implemented,research_pdca/deck_wave/code/core_rows.py:candle_types,ピンバー・包み足・はらみ足・大陽線・大陰線・上下のヒゲ。絵 docs/research/round73/candles.png。ヒゲの比は AI の仮定で所有者は未決
+K42,missing,,一部: core_rows.py:body_test(実体ATR×1.0の列)。残り: 「逆の長ヒゲ」の長さ。入る条件にするか
+K43,missing,,一部: 列 entry_strategy・retest_depth_atr・ret_past_neck_atr。残り: 深さをどこから測るか、戻りの回数の数え方
 K44,implemented,research_pdca/deck_wave/code/scan.py:find,指標の列は記録だけ。向きも指標で決めない
 K45,implemented,research_pdca/deck_wave/code/scan.py:records,指標は条件に使っていない(使わない)。MACD と 25EMA は記録の列だけ
-K46,missing,,指標の設定は所有者が未決(25EMA、MACD 12/26。どれも記録だけ)
-K47,missing,,一部: 8項目を全部の入りに記録。型・ファンダ・リスク位置は反対になれず(ファンダは全部不明)、決め方は AI の仮定。条件にはしない
-K48,missing,,一部: 反対がある入りの数を出した。外していない
-K49,missing,,一部: 5軸の数を3軸と別の列に。2以下を外していない。指標の2軸は K44 とぶつかる
-K50,missing,,一部: 6つの はい/いいえ の列。いいえ でも外していない
-K51,missing,,数え方3つの合わせ方は所有者が未決
+K46,missing,,"一部: 25EMA・MACD(12,26,9) を記録。残り: 指標の設定"
+K47,missing,,一部: ground.py:features(8項目の列)。残り: 各項目の賛成・反対の決め方
+K48,missing,,一部: 列 e_disagree(反対の数)。残り: 何を反対と数えるか
+K49,missing,,一部: 列 five。残り: 指標の設定と、3軸との合わせ方
+K50,missing,,一部: 列 q1〜q6・six_block。残り: 「支える線」などの決め方
+K51,missing,,一部: 3つの数え方を並べた列。残り: 合わせ方
 K52,implemented,research_pdca/deck_wave/code/scan.py:find,決済の計算は無い
 K53,implemented,research_pdca/deck_wave/code/scan.py:row,型の端の外に ATR×0.5(M164)。(3)は「線と戻りの安値の低い方」の外で、これは AI
 K54,implemented,research_pdca/deck_wave/code/scan.py:shape_row,(1)(2)は型の値段が元。(3)は線と安値が元
-K55,missing,,コードは所有者 M164 の「型の端の少し外 = ATR×0.5」(scan.py:row)。言葉に K55 の番号が無いので門は未決と出す。どの足の ATR かは AI
+K55,missing,,一部: 型の端 + ATR×0.5(M164)。残り: どの足のATRか、ダウ・線の時の幅
 K56,implemented,research_pdca/deck_wave/code/tables.py:gate,利確は押しが始まった高値(売りは安値)
 K57,implemented,research_pdca/deck_wave/code/scan.py:row,基準の利確は押しが始まった所で、一番近い反対の線とは限らない(M162 Q7 の「直近の主要な線」は列 target_near)
-K58,missing,,利確が食い違う時・途中の扱い・ロットは未決
+K58,missing,,一部: 利確は直近の節目(M162 Q7)。残り: 途中の扱い・ロット
 K59,missing,,結果を出していないので見直しの表も無い
 K60,missing,,所有者にまだ見せていない。承認は無い
 K61,implemented,research_pdca/deck_wave/code/charts.py:main,6枚を開いて README に書いた。承認用の絵ではない
-K62,missing,,一部: 仮定の一覧はあるが、資料を全部は読んでいない(SOURCES.md)
+K62,missing,,"一部: FIDELITY.csv, ASSUMPTIONS.csv。残り: 資料の全読み(SOURCES.md の未読分)"
 K63,missing,,登録(PREREG.md)は書いていない(指示どおり)
 K64,missing,,README の冒頭に通貨・足・期間・件数・入る理由を書いた(コードではないので未実装と書く)
 K65,missing,,勝率を出していない

@@ -1,0 +1,11 @@
+﻿name,state,code,axis_b
+二番底・二番天井,作った,scan.py:double_bottoms,数える
+三尊・逆三尊,作った,scan.py:inverse_hs,数える
+トリプルトップ・ボトム,列だけ(二番の型の中で3つ目がある物),core_rows.py:neck_close,数える
+上昇・下降の旗,作った(本筋の一覧には入れていない),scan.py:continuation,数えない
+対称の三角・ウェッジ・片側が平らな三角,作った,"tri_slant.py, long.py, long2.py",数えない
+抜けて戻る(第2波),作った,scan.py:returns,数えない
+抜けた水平の線,作った,scan.py:setups,数えない(軸C)
+斜めの線(支え・抵抗・トレンドの線),作った,slant.py,数えない
+首の線(水平・斜め),作った,scan.py:inverse_hs,数える
+チャネル(平行な2本),作っていない,,-
