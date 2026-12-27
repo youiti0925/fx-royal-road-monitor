@@ -90,6 +90,27 @@ ITEMS = [
     ("6つの質問の読み方", "1=上の足の向き(M166) 2=支える線 3=上と入る足の向き 4=25EMA 5=反転の足か転換の線 6=損切りがある", A, "", "ground.py:features", None),
     ("5軸の読み方", "ダウ=上の足の向き 線=支える線 MA=25EMA の向き オシレーター=MACD 値動き=反転の足", A, "", "ground.py:features", None),
     ("戻りの深さ", "2通り: 抜けた後の先から戻った幅 / 首との差", A, "", "ground.py:features", None),
+    # ここから slant_ret(code/slant.py)
+    ("slant_ret: 線が固定される時", "抜けの足の1本前までの足(期間60・120・250本)で引き、引き直さない", A, "", "slant.py:breaks", None),
+    ("slant_ret: 抜けは線ごとに最初の1回", "2つ目の端の後に確かな抜けがあった線は使わない。端より前に終値が越えた線は残す(列 closed_through)", A, "", "slant.py:breaks", None),
+    ("slant_ret: 線の向き", "受け取った作りの上から3本を引いた後で、自分の側の向き(買いは下がる線)だけにする", A, "", "slant.py:breaks", None),
+    ("slant_ret: 上の足の線を入る足で読む", "上の足の番号+足の中の経過で線の値をなめらかに伸ばす", A, "", "slant.py:follow", None),
+    ("slant_ret: 戻りの幅と回数", "水平の線の方法と同じ値(離れる1.0・触れる0.3・抜け返し0.3 ATR、48本、3本以内、1回目と2回目)を斜めの線にも使う", A, "", "slant.py:follow(S.P)", None),
+    ("slant_ret: B と C の利確", "抜けた後・戻る前の一番先(水平の線の方法と同じ)。A は上の足の押しが始まった所", A, "", "slant.py:entry", None),
+    ("tri_slant: 収縮とみなす幅の比", "終わりの幅が始まりの幅の0.7倍以下(0.5・0.9・1.0は tri_slant_sensitivity.csv)", A, "", "tri_slant.py SHRINK", None),
+    ("tri_slant: 平らな線とみなす幅", "2つの山(谷)の差が ATR×0.5 以内(scan の P.tol。0.3・1.0も)", A, "", "tri_slant.py:kind_of", None),
+    ("tri_slant: 形の点", "確定した直近の山2つ・谷2つ(左右3本。2本・5本も)が交互", A, "", "tri_slant.py:quads", None),
+    ("tri_slant: 形の寿命と戻りを待つ長さ", "旗・三角と同じ(形の幅の1.0倍)", A, "", "tri_slant.py", None),
+    ("tri_slant: 組 B の利確", "型の高さ(押しの始まりが無いため)。pull_over は見ない", A, "", "tri_slant.py:passed", None),
+    ("both_sides: もみ合い", "直近20本の値幅が ATR×3 以下(2・4倍、12・40本は both_sensitivity.csv)", A, "", "both.py SQ_N SQ_K", None),
+    ("both_sides: 箱・旗", "両方の線が平ら=箱。平行(幅の比0.7〜1.3)で斜め、来た向きが合う=旗", A, "", "both.py:shapes", None),
+    ("both_sides: 予約を置く場所の3つの読み", "線+差 / 線±ATR×0.3 / 形の一番大きい振れの外。どれも選んでいない", A, "", "both.py:scene", None),
+    ("both_sides: 損切りと利確の読み", "反対の線 か 形の真ん中 / 形の高さ か 損の2倍", A, "", "both.py:scene", None),
+    ("both_sides: 予約がたまる所の代わり", "線の先 ATR×1.0 以内の前の山谷(上の足100本ぶんの探し幅は入る足で100本)か、1円のキリ番", A, "", "both.py:scene / signs.py", None),
+    ("印: 寄せ(ビルドアップ)", "抜ける向きに谷が切り上がる(直近2つ)かつ後半の値幅が前半より小さい、の両方で yes", A, "", "signs.py:measure", None),
+    ("印: 線に触れた回数", "高値が線の ATR×0.3 以内に来て終値は越えない区間の数", A, "", "signs.py:measure", None),
+    ("印: 前のだまし", "形の始まりから抜けの前までに、終値が線を越えて次の足が続かなかった数", A, "", "signs.py:measure", None),
+    ("印: 次の上の足の線", "確定した上の足の山(左右5本、直近100本)で終値がまだ越えていない一番近い物", A, "", "signs.py:measure", None),
 ]
 COLS = (("大: 4時間足→15分足", "大4h"), ("大: 1時間足→15分足", "大1h"), ("小: 上の2組を合わせて", "小"))
 
