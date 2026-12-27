@@ -1,0 +1,12 @@
+id,item,value,material_basis,status
+F01,which wave is the latest trend,"R3x (primary) / R2x, H4 swings, void on H4 body close beyond 78.6","none (K32: owner decides)",AI assumption
+F02,zone,50-61.8 of the wave,"K31 price has reached the 50-61.8% retracement zone",material
+F03,first arrival: not beyond 61.8 before the shape,wick counts; M5 bars between wave end and first point,"K32 価格が 50-61.8% プライムゾーン に到達したか確認; first-arrival reading is the AI's",AI assumption
+F04,second point is the deepest,tolerance 0.5 x ATR14 M5,none,AI assumption
+F05,F-wide,38.2-61.8,none,AI assumption
+F06,one trade per wave,one open at a time among qualifying signals; F1 = first only,none,AI assumption
+F07,double shape and neckline break,"two ends within 0.5 ATR; first close beyond neckline","K33 (shape definition numbers are the AI's)",AI assumption
+F08,E2 break,0.3 ATR and next close further,K28,material (M5 ATR is the AI's choice)
+F09,exit RC+N and costs,as zone_shape,none (K53 structure only),AI assumption
+F10,zone-holds measure,"turned = new extreme before H4 close beyond 78.6; shuffled wave size; random-walk reference",none,AI assumption
+F11,chance threshold,p < 0.05/24 and both years positive,none,AI assumption
