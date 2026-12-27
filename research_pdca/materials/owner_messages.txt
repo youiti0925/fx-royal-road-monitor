@@ -1209,3 +1209,7 @@ itirou0925で合ってる
 
 ===== M303 | typed | 2026-12-27T10:40:38Z (recorded time) | kind=typed | images: 0 =====
 レンジというか線引いてそこから跳ね返るかとかの話ね
+
+===== M304 | typed | 2026-12-27T10:41:01Z (recorded time) | kind=typed | images: 0 =====
+え
+いやあったよ
