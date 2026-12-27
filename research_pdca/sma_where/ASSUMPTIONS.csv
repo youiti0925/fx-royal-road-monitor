@@ -1,0 +1,10 @@
+id,item,value,source_in_deck_or_status
+a,Bars since the trend extreme,"highest high (sell: lowest low) of the last 75 H1 bars including the signal bar; latest if tied","AI assumption — owner to decide"
+b,Depth from the extreme,"(extreme - signal bar close) / ATR14 of the signal bar; sell mirrored","AI assumption — owner to decide"
+c,Swing points and class,"fractal 5 bars each side, confirmed by the signal bar; last two highs and last two lows, no alternation or size filter; HH+HL / mixed / LH+LL (mirror for sells)","AI assumption — owner to decide"
+d,Close beyond the 75 SMA recently,"any close against the trade in the last 24 bars including the signal bar","AI assumption — owner to decide"
+e,Age of the 75 SMA slope,"bars since the one-bar change of SMA75 last changed sign","AI assumption — owner to decide"
+price,Price at entry,"close of the signal bar (the fill is the next open)","AI assumption — owner to decide"
+bucket,Buckets,"a b e: terciles per reading (both years); c d: classes","AI assumption — owner to decide"
+perm,Permutation,"1000 shuffles within year; spread of win rate and of mean pips; buckets under 5 trades left out","AI assumption — owner to decide"
+support,What counts as supported,"ended side worse in win rate and mean pips in both years and both readings","AI assumption — owner to decide"
