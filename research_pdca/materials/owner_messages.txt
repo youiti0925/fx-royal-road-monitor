@@ -1260,3 +1260,7 @@ MSAなんで出てないの？
 
 ===== M317 | typed | 2026-12-27T11:52:41Z (recorded time) | kind=typed | images: 0 =====
 調べなさい
+
+===== M318 | upload | 2026-12-27T12:28:10Z (recorded time) | kind=upload | files: 2 =====
+(ファイル 2 つ)「勝率80% 1時間足SMAトレード完全マニュアル.pptx」「1日1万円スキャルピング戦略.pptx」
+(言葉は無し)
