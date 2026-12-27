@@ -1,0 +1,7 @@
+id,value,status,note
+B01,"approach windows 3 / 6 / 24 h counted as M1 bars; end = close of the first bottom/top shape bar; unit = line ATR14 (no multiplier)",AI,fixed in PREREG
+B02,size terciles from year 1 unique signals; large vs small; hard-against = against and large,AI,
+B03,"day = NY 17:00; 5-day range = today + previous 4 weekdays; thirds; lower vs upper",AI,
+B04,"sessions JST 07-09 / 09-15 / 15-21 / 21-02 / 02-07; weekday of NY day; category vs rest",AI,set in the task
+B05,"big bar = M5 range > 3 x mean of previous 288 M5 bars; bins <30 / 30-180 / >180 min",AI,not a news calendar
+B06,pass = same side higher net per trade in small y1 / y2 and tiny y1 / y2,AI,as situation
