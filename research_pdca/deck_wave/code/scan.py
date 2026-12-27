@@ -153,9 +153,13 @@ class Ctx:
         g["grounds"] = sum(g.values())
         # フィボ(記録だけ)
         own = int(np.searchsorted(H.t, L.t[top_i], side="right") - 1)
-        big0 = H.l[max(0, own - p["wave"] + 1):own + 1].min()
-        before = self.hpl[self.hpl < own]
-        last0 = H.l[before[-1]:own + 1].min() if len(before) else np.nan
+        closed = int(self.j[e])                 # 判断の時に閉じている上の足まで。閉じていない分は入る足の、一番高い所まで
+        x = int(np.searchsorted(L.t, H.end[closed]))
+        tail = L.l[x:top_i + 1].min() if own > closed and x <= top_i else np.inf
+        last = min(own, closed)
+        big0 = min(H.l[max(0, own - p["wave"] + 1):last + 1].min(), tail)
+        before = self.hpl[(self.hpl < own) & (self.hpl <= closed - p["kd"])]   # 確定した谷だけ
+        last0 = min(H.l[before[-1]:last + 1].min(), tail) if len(before) else np.nan
         ret = lambda a0: round(float((peak - pull) / (peak - a0)), 3) if a0 == a0 and peak > a0 else np.nan
         g.update(fib_big=ret(big0), fib_last=ret(last0), candle=F.candle(L, e),
                  entry_strategy="breakout" if etype == "break" else "retest",  # CORE K43
