@@ -1,0 +1,20 @@
+id,page,quote,how_used
+R01,4,BOS (Break of Structure): 高値・安値の更新(トレンドの継続)。,close beyond latest swing high/low in trend direction
+R02,4,CHoCH (Change of Character): 直近の安値/高値を割り込む動き(トレンド転換の最初の兆候)。,close beyond latest swing against trend
+R03,4,上位足(HTF)の大きな波の中に、下位足(LTF)のBOSとCHoCHがフラクタル(自己相似)に内包されている。,same detector on both frames
+R04,5,直近の高値・安値を明確にブレイク(BOSまたはCHoCH)させた起点の波。,strong origin
+R05,5,この水準は機関投資家に「守られやすい」。需要/供給ゾーンの有力な候補となる。,claim measured: tables/zone_hold.csv
+R06,5,反発したものの、直近の高値・安値を更新できなかった起点の波。,weak origin
+R07,5,この水準は「突破されやすい」。ターゲット(流動性)として狙われ、損切りを狩られる危険地帯。,claim measured; weak high used in T-b
+R08,6,実体が直前の足の2〜3倍以上ある急激な値動き(機関投資家の介入)を探す。,momentum candle
+R09,6,その巨大な足の「1本前」のロウソク足を、ヒゲからヒゲまで丸ごと四角で囲み、右へ延長する。,box
+R10,6,価格が再びこのゾーンに戻ってきた時、再度の強い反発を狙う。,enter on the return
+R11,7,モメンタム足の「1本前のヒゲ先」と「1本後のヒゲ先」の間に残された空間をマークする。,FVG
+R12,7,需要ゾーンに届かない場合の強力な代替シグナルとなる。,NOT implemented (FVG-only entry); see README
+R13,8,流動性の刈り取り直後に発生した、需要ゾーンとFVGが重なるポイント。,the sniper entry
+R14,2,急激な下抜け (Liquidity Sweep) / ストップ狩り (Stop-Hunt) → 個人を振り落とした後の急騰,stop hunt; claim measured: tables/grab_claim.csv
+R15,9,ボス(BOS)を確認し、現在の大きなトレンド(上昇か下降か)を決定する。,higher-frame bias = direction of last break (BOS or CHoCH)
+R16,9,強い水準(起点の波)に絞り、需要/供給ゾーンとFVGをドローイングして待機する。,boxes on higher frame (p9)
+R17,9,価格がゾーンに到達後、下位足でCHoCH(トレンド転換)や流動性グラブが発生するのを待つ。,lower-frame confirmation
+R18,9,反転を確認したロウソク足の確定でエントリー。ゾーンの少し外側に必ず損切り(SL)を置く。,entry and stop
+R19,10,間違ったゾーンの描画 / 待てない焦り / 時間足の混同 / 流動性グラブと単なるブレイクの誤認,warnings; no rule
