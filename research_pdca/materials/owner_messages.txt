@@ -1125,3 +1125,7 @@ itirou0925で合ってる
 
 ===== M279 | typed | 2026-12-27T10:18:45Z (recorded time) | kind=typed | images: 0 =====
 引っ越し？
+
+===== M280 | typed | 2026-12-27T10:22:22Z (recorded time) | kind=typed | images: 0 =====
+あなたなんで止まってるの？
+する事ないと思ってるの？
