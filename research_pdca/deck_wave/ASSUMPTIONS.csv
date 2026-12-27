@@ -111,3 +111,4 @@ both_sides: 予約がたまる所の代わり,線の先 ATR×1.0 以内の前の
 long: 辺の引き方,直近6つの確定した山(谷)のどの2つでも。終値が越えていない線だけ。一番の線 = 触れた回数→端が一番端→長い。各側1本,ai_assumption,,long.py:pairs・best(所有者に聞く),
 long: 触れ,端どうし20本以上・端を除いて2回(所有者 M039)。幅 ATR×0.6/0.3、触れどうし3本以上。両側/抜けた側だけの2つの読み,ai_assumption,,long.py(幅と間隔と当て方は AI),
 K27 ③の山,形より前の山(both と signs で同じ),ai_assumption,,both.py:scene・signs.py:measure,
+long2: 三角の引き方,山は直近10、触れどうし2本以上、相手の線は順に探し終値の越えは ATR×0.3 まで、順は傾き→一番端(M039の言葉の順)、幅は2本ともある所で比0.7/0.5,ai_assumption,,long2.py(所有者に聞く),

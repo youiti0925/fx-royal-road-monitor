@@ -58,6 +58,21 @@ class Lines(unittest.TestCase):
                 self.assertTrue(int(r.x1) in last and int(r.x2) in last, (r, b))
 
 
+class FunnelCountedOnce(unittest.TestCase):
+    """段の1〜5は入る足だけで決まる。2つの足の組を足しても、同じ入る足は1回。"""
+
+    def test_same_entry_frame_is_not_added_twice(self):
+        per = {"H4>M15": {"a": 5}, "H1>M15": {"a": 5}, "H1>M5": {"a": 7}}
+        row = dict(side="long", time="2024-01-01", etype="break")
+        rows = pd.DataFrame([dict(row, ladder="H4>M15"), dict(row, ladder="H1>M15")])
+        got = G.funnel_once(per, {"rows": rows})
+        self.assertEqual([(r["entry_frame"], r["a"], r["rows"]) for r in got], [("M15", 5, 1), ("M5", 7, 0)])
+
+    def test_the_saved_table_has_each_entry_frame_once(self):
+        t = pd.read_csv(D.STUDY / "tables" / "long_funnel.csv", encoding="utf-8-sig")
+        self.assertFalse(t.duplicated(["touch_width", "need", "entry_frame"]).any())
+
+
 class Entries(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

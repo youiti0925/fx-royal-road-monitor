@@ -36,18 +36,19 @@ CUTS = [("20本以上", "width_bars", 20), ("40本以上", "width_bars", 40), ("
         ("高さATR×3以上", "height_atr", 3), ("高さATR×5以上", "height_atr", 5)]
 
 
-def pairs(c, a, val, piv, kp, width):
-    """上側の線の候補(下側は値段を逆にして渡す)。直近6つの中で組める2点すべて。
+def pairs(c, a, val, piv, kp, width, swings=SWINGS, gap=GAP, margin=0.0):
+    """上側の線の候補(下側は値段を逆にして渡す)。直近 swings 個の中で組める2点すべて。
+    gap = 触れどうしを離す本数。margin = 終値が線+ATR×margin を越えたら死ぬ(long は 0)。
     戻り値: 1行=1本の線。start..end = 2点とも直近6つに入っている判断の足、death = 終値が初めて越えた足。"""
     n, m = len(c), len(piv)
     if m < 2:
         return pd.DataFrame(columns=["x1", "x2", "g", "start", "end", "death", "touches"])
-    i = np.concatenate([np.arange(m - d) for d in range(1, SWINGS) if m > d])
-    j = np.concatenate([np.arange(m - d) + d for d in range(1, SWINGS) if m > d])
+    i = np.concatenate([np.arange(m - d) for d in range(1, swings) if m > d])
+    j = np.concatenate([np.arange(m - d) + d for d in range(1, swings) if m > d])
     x1, x2 = piv[i], piv[j]
     y1 = val[x1]
     g = (val[x2] - y1) / (x2 - x1)
-    later = np.where(i + SWINGS < m, piv[np.minimum(i + SWINGS, m - 1)] + kp, n - 1)
+    later = np.where(i + swings < m, piv[np.minimum(i + swings, m - 1)] + kp, n - 1)
     start, end = piv[j] + kp + 1, np.minimum(later, n - 1)
     death = end + 1
     count, last = np.zeros(len(i), int), x1.copy()
@@ -59,11 +60,11 @@ def pairs(c, a, val, piv, kp, width):
         line = y1[act] + g[act] * t
         live = k <= end[act]
         act, k, line = act[live], k[live], line[live]
-        dead = c[k] > line
+        dead = c[k] > line + margin * a[k]
         death[act[dead]] = k[dead]
         near = (k <= x2[act]) & (val[k] >= line - width * a[k])
         hit = act[near]
-        count[hit] += (k[near] - last[hit] >= GAP)
+        count[hit] += (k[near] - last[hit] >= gap)
         last[hit] = k[near]
         act = act[~dead]
     touches = np.maximum(count - 1, 0)          # 2つ目の端のまとまりは数えない(高値が線そのものなので必ず入る)
@@ -322,6 +323,21 @@ GROUPS = {"A": "A 上の足の向きへ抜けた", "B": "B 逆へ抜けた(足�
 FRAMES = ("大: 4時間→15分", "大: 2組を合わせて", "小: 5分で入る2組を合わせて", "小: 3組を合わせて")
 
 
+def funnel_once(per_ladder, rows):
+    """段は入る足ごとに1回。1〜5段は入る足だけで決まるので、同じ入る足の足の組は先の1つ(15分は4時間、5分は1時間)。
+    6・7段(行)は、同じ入る足の組を合わせて、同じ向き・時刻・入り方の行を1回。
+    per_ladder: {足の組: 1〜5段の数}。rows: {段の名前: 行(ladder, side, time, etype)}。"""
+    out = []
+    for lt in dict.fromkeys(k.split(">")[1] for k in per_ladder):
+        first = next(k for k in per_ladder if k.split(">")[1] == lt)
+        r = dict(entry_frame=lt, **per_ladder[first])
+        for name, x in rows.items():
+            y = x[x.ladder.str.split(">").str[1] == lt] if len(x) else x
+            r[name] = len(y.drop_duplicates(["side", "time", "etype"])) if len(y) else 0
+        out.append(r)
+    return out
+
+
 def tables(out, cache_dir, slant_dir, tri_dir, both_dir):
     span = D.Market().span()
     base = TS.with_cont(cache_dir)
@@ -342,11 +358,10 @@ def tables(out, cache_dir, slant_dir, tri_dir, both_dir):
             d = load(out, tag)
             keep = passed(d)
             entries.append(keep.assign(touch_width=w, need=need))
-            for h, l in SL.BIG + SL.SMALL:
-                f = pd.read_pickle(Path(out) / f"USDJPY_{h}-{l}_{tag}_funnel.pkl")
-                x = d[d.ladder == f"{h}>{l}"]
-                funnel.append(dict(touch_width=w, need=nname, ladder=f"{h}>{l}", **f.to_dict(), **{
-                    "6 入りの行(全部の組)": len(x), "7 利益2倍と入らない決まりの後(全部の組)": len(passed(x))}))
+            per = {f"{h}>{l}": pd.read_pickle(Path(out) / f"USDJPY_{h}-{l}_{tag}_funnel.pkl").to_dict()
+                   for h, l in SL.BIG + SL.SMALL}
+            funnel += [dict(touch_width=w, need=nname, **r) for r in funnel_once(
+                per, {"6 入りの行(全部の組)": d, "7 利益2倍と入らない決まりの後(全部の組)": keep})]
             sc = load(out, tag, "_scenes")
             for fname in FRAMES:
                 ladders, size = SL.FRAME_SETS[fname]
