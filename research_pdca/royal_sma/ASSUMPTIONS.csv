@@ -1,0 +1,14 @@
+id,question,used,alternative_1,alternative_2,status
+Q01,Which 75 SMA conditions count as the deck's direction rule?,"removed: 75 slope, 20 above 75, close above 75; kept: not tangled","remove only the 75 slope",also remove not tangled,AI assumption — owner to decide
+Q02,"""At a line"" when the 20 SMA decides the moment",line reached any time during this pullback and trigger closes on the trade side,line reached by the trigger candle itself,line within N bars (no number given),AI assumption — owner to decide
+Q03,"""50% zone""",line inside 50..61.8% +-0.5 wave ATR (scene4 as built),price (not the line) reached 50% or deeper,any depth 38.2..61.8%,AI assumption — owner to decide
+Q04,Which frames are big / small,big: D+H4 waves; small: H1+M15 waves; P1 targets from H4 / H1,one frame per size,timing frame tied to wave frame,AI assumption — owner to decide
+Q05,Class c without a line (P1),P1 = a and b only,c = fresh turn alone,,AI assumption — owner to decide
+Q06,Stop place,S1 (below the pullback low by 0.25 x rebound),scene4 line - 0.5 wave ATR (shown as T0L only),just below the trigger candle,AI assumption — owner to decide
+Q07,Which line is the X2 target,nearest one with bounce history,strongest one,daily major level only (K10),AI assumption — owner to decide
+Q08,X3 when the wave frame does not point the same way,scene4 fallback: extreme of last 200 reaction bars,no trade,,AI assumption — owner to decide
+Q09,Entry order,market at next bar open,resting limit order,,AI assumption — owner to decide
+Q10,Positions at once,one per row (both directions),one per direction,count every signal,AI assumption — owner to decide
+Q11,Time limit / weekend,none; held,close before weekend,,AI assumption — owner to decide
+Q12,"""Clear"" candle size",2.3 x median body (slide 5),1.5,5.0 (slide 7),AI assumption — owner to decide
+Q13,Random comparison matching,side + class + year,+ same hour,+ same stop width,AI assumption — owner to decide
