@@ -1,0 +1,7 @@
+id,item,value,source_in_deck_or_status
+N1,No flow = an E2 box is known on H4,"E2 of range_fix3 unchanged; on from the bar it became known until the breaking close; an H1 signal uses the last H4 bar closed by the signal's close","AI assumption — owner to decide (the deck names no box). E2 thresholds: range_fix3/ASSUMPTIONS.csv"
+N2a,E3 = E2 without the start-leg rule,"rule F5 removed; longest-leg test kept","AI assumption — owner to decide"
+N2b,E3 drops the imbalance rule for low bands,"imbalance ignored when band height <= 4 ATR14 (re-checked every bar)","AI assumption — owner to decide (value given by the coordinator from the missed flat crawls; not tuned)"
+N3a,75 SMA flat (H1),"|SMA75 now - SMA75 24 bars ago| < 1.0 ATR14","slide 9: 「75 SMAが横ばい(水平)になっている」 / the deck gives no number: 1.0 ATR over 24 bars = the value sma_1h already uses (AI assumption)"
+N3b,20 and 75 tangled (H1),"SMA20 went to the other side of SMA75 at least 3 times within the last 38 closed bars","slide 9: 「ローソク足と20 SMA、75 SMAが複雑に絡み合い交錯している」 / the deck gives no number: 38 = candles in the slide 9 STOP drawing, 3 = clear 20/75 crossings seen in it (AI reading, not tuned). Candle-to-line crossings are not counted."
+N3,No flow = N3a or N3b,,"slide 9 STOP list. The old signals already require a 75 SMA slope >= 1.0 ATR, so on trades only N3b can remove anything"
