@@ -27,7 +27,8 @@ SEED = 81
 
 def shape_lines(mk, r):
     """形の線。[(15分足の位置の並び, 値段の並び)] と、描き始める位置。"""
-    L = mk.bars("M15")
+    ltf = r.ladder.split(">")[1]
+    L = mk.bars(ltf)
     s = 1 if r.side == "long" else -1
     e = int(r.i)
     straight = lambda x1, y1, x2, y2: (lambda i: y1 + (y2 - y1) / (x2 - x1) * (i - x1))
@@ -40,11 +41,11 @@ def shape_lines(mk, r):
         brk = int(r.brk_i)
         return [seg(up, min(q[:2]), e), seg(dn, min(q[2:]), brk)], min(q)
     if r.source == ML.METHODS[1]:
-        ftf = "M15" if r.frame == "ltf" else r.ladder.split(">")[0]
+        ftf = ltf if r.frame == "ltf" else r.ladder.split(">")[0]
         F = mk.bars(ftf)
         a_i = int(r.a_i)
         line = lambda i: r.y0 + r.slope * (i - a_i)
-        if ftf == "M15":
+        if ftf == ltf:
             return [seg(line, a_i, e)], a_i
         last = int(np.searchsorted(F.end, L.end[e], side="right"))     # 閉じた足まで
         idx = np.arange(a_i, last + 1)

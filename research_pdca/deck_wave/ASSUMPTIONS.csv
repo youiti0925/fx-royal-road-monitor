@@ -133,3 +133,6 @@ core_rows: 転換の線・フィボの帯に「着いた」,大きい波の戻�
 core_rows: ヒゲ・足の形の区切り,ピンバー=ヒゲが実体の2倍以上、ヒゲ=実体より長い、大陽線=実体ATR×1以上、はらみ=実体が前の実体の中,ai_assumption,資料は「明確に長い」「前足の実体内に収まる小さな足」,core_rows.py:candle_types,
 core_rows: トリプルの底の数え方,二番の型の手前10個の山谷のうち、高さの差がATR×0.5以内で、その間の高値も終値で越えた物,ai_assumption,doctrine「2山の安値差はATRの0.5倍以内が目安」「ダブルトップ/ボトムの3山版」,core_rows.py:neck_close,
 core_rows: 決まりをまとめて当てる読み,同じ番号は最初の読み(3つの根拠は2つ以上),ai_assumption,,core_rows.py:TOGETHER,
+round74: 手前の大きい線,前の日・前の週の高値安値と4時間足の山谷(左右5本・直近200個)で、終値がまだ越えていない物。キリ番は入れない,ai_assumption,,pics74.py:Walls,
+round74: ためを絵で並べる測り方,抜ける直前8本の値幅÷その前の時点のふつうの足,ai_assumption,,pics74.py:before_range,
+round74: 戻りの深さ,抜けた線(の延長)を通り越した分÷抜けの足の時点のふつうの足,ai_assumption,,pics74.py:depths,
