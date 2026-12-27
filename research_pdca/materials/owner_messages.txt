@@ -1249,3 +1249,7 @@ itirou0925で合ってる
 ===== M314 | typed | 2026-12-27T11:50:58Z (recorded time) | kind=typed | images: 0 =====
 何いいたいのかわからん
 MSAなんで出てないの？
+
+===== M315 | typed | 2026-12-27T11:51:38Z (recorded time) | kind=typed | images: 0 =====
+えーとこれが王道とかすべてを情報として出した波形なの？
+あなたがだした絵であなたは何を見せたかったの？
