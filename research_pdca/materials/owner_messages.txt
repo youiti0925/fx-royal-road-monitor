@@ -1110,3 +1110,6 @@ itirou0925で合ってる
 ===== M274 | typed | 2026-12-27T10:13:52Z (recorded time) | kind=typed | images: 0 =====
 今開いてるよ
 今チャット画面がitirou0925
+
+===== M275 | typed | 2026-12-27T10:14:45Z (recorded time) | kind=typed | images: 0 =====
+へーそんな事できるのか
