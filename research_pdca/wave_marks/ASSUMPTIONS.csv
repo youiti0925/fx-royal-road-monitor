@@ -1,0 +1,11 @@
+id,assumption,material_basis,status
+W1,Swing size: reversal of 3 / 2 / 1.5 x ATR14 (ATR at the extreme),none; material gives bar counts 2-2/5-5/10-10 (doctrine L436) and K16 says the owner decides,AI assumption — owner to decide
+W2,D uses 5 bars each side,doctrine L436 'swing(5-5)'; which size is the Dow swing is undecided (K16),AI assumption — owner to decide
+W3,D minimum leg 1 x ATR14 (ATR at the new point) from the previous opposite point,none (given by the task),AI assumption — owner to decide
+W4,Two same-type points in a row: keep the more extreme one (in D this replaces an already known mark),none,AI assumption — owner to decide
+W5,'Equal' high/low = within 0.5 x ATR14 (ATR at the later point); equal counts as neither up nor down,K34 gives 0.5 ATR for double top/bottom only; use for Dow is not in the material,AI assumption — owner to decide
+W6,"Label = last two highs and last two lows: both higher up, both lower down, else none",doctrine HH+HL / LH+LL; 'none' covering range and mixed is AI,AI assumption — owner to decide
+W7,Label here ignores the body-close break of the last pullback low (K14),simplification for this count; K14 is a threshold the real reading must include,AI assumption — owner to decide
+W8,High/low = bar wick (bid high/low),none,AI assumption — owner to decide
+W9,"H4 cut at New York 17:00, ATR14 as in scene4; data bid 1-minute","repo convention, not from the material",AI assumption — owner to decide
+W10,What 'a person would mark' in eye_notes is the AI's own eye,"none; owner_decisions M310: the owner's view is the model, not the AI's",AI assumption — owner to decide
