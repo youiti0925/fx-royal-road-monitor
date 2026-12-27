@@ -1,0 +1,13 @@
+row,reading,part,n,per_week,wins,losses,unresolved,win_pct,geometry_win_pct,total_pips,total_R,worst_pips,losing_run,maxdd_pips,maxdd_R,without_best5_pips
+main,"main reading (1 min delay, +0.5)",all,64,0.84,52,12,0,81.2,81.3,17.2,1.11,-211.2,1,249.0,2.36,-170.0
+main,"main reading (1 min delay, +0.5)",2025-07..12,26,0.99,20,6,0,76.9,83.2,-63.6,-0.87,-154.7,1,249.0,2.36,-191.3
+main,"main reading (1 min delay, +0.5)",2026-01..06,21,0.81,17,4,0,81.0,76.8,147.3,0.25,-23.3,1,23.3,1.65,-9.2
+main,"main reading (1 min delay, +0.5)",2026-07..12,17,0.65,15,2,0,88.2,84.1,-66.4,1.73,-211.2,1,211.2,1.0,-158.2
+main,"main reading (1 min delay, +0.5)",long,39,0.51,32,7,0,82.1,82.0,188.1,0.88,-23.3,1,23.3,1.59,40.7
+main,"main reading (1 min delay, +0.5)",short,25,0.33,20,5,0,80.0,80.3,-170.9,0.23,-211.2,1,362.2,2.53,-317.8
+main,"reference (next open, no extra)",all,64,0.84,53,11,0,82.8,81.3,33.1,0.63,-211.0,1,259.7,2.61,-156.3
+main,"reference (next open, no extra)",2025-07..12,26,0.99,21,5,0,80.8,83.2,-68.0,-1.39,-161.1,1,259.7,2.56,-194.5
+main,"reference (next open, no extra)",2026-01..06,21,0.81,17,4,0,81.0,76.8,155.4,-0.05,-32.8,1,32.8,1.67,-9.7
+main,"reference (next open, no extra)",2026-07..12,17,0.65,15,2,0,88.2,84.1,-54.3,2.07,-211.0,1,211.0,1.0,-158.0
+main,"reference (next open, no extra)",long,39,0.51,33,6,0,84.6,82.0,196.0,0.91,-25.1,1,25.1,1.71,52.4
+main,"reference (next open, no extra)",short,25,0.33,20,5,0,80.0,80.3,-162.9,-0.28,-211.0,1,368.2,2.81,-321.9

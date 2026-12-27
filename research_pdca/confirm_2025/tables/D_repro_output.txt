@@ -1,0 +1,55 @@
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2024/code/confirm.py:113: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  pd.DataFrame(parts).to_csv(HERE / "tables/random.csv", index=False)
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2024/code/confirm.py:115: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  los = a[(a.pips <= 0) & a.reading.str.startswith("main")][["row", "time", "s", "htf", "pips", "R", "res", "exit_time"]]
+ row                          reading             part  n  per_week  wins  losses  unresolved  win_pct  geometry_win_pct  total_pips  total_R  worst_pips  losing_run  maxdd_pips  maxdd_R  without_best5_pips
+main main reading (1 min delay, +0.5)              all 75      1.02    63      12           0     84.0              82.6       544.2     1.25      -147.3           2       169.8     2.93               241.8
+main main reading (1 min delay, +0.5)      2024-02..07 21      0.81    17       4           0     81.0              80.7        47.4    -1.42       -68.3           1        76.3     2.24              -100.4
+main main reading (1 min delay, +0.5) 2024-08..2025-01 28      1.07    23       5           0     82.1              85.6       298.1    -0.10       -86.9           2        86.9     2.09                34.4
+main main reading (1 min delay, +0.5)      2025-02..06 26      1.21    23       3           0     88.5              81.0       198.8     2.77      -147.3           1       169.8     1.35                44.1
+main main reading (1 min delay, +0.5)             long 31      0.42    26       5           0     83.9              83.9       179.7    -0.65       -68.3           2        68.3     1.71                -2.7
+main main reading (1 min delay, +0.5)            short 44      0.60    37       7           0     84.1              81.7       364.5     1.90      -147.3           1       169.8     2.29                79.0
+main  reference (next open, no extra)              all 75      1.02    64      11           0     85.3              82.6       486.2     0.82      -148.9           1       174.3     2.93               187.7
+main  reference (next open, no extra)      2024-02..07 21      0.81    17       4           0     81.0              80.7        46.3    -1.55       -77.0           1        80.2     2.43              -104.3
+main  reference (next open, no extra) 2024-08..2025-01 28      1.07    24       4           0     85.7              85.6       270.8    -0.46       -84.7           1        86.8     1.84                10.4
+main  reference (next open, no extra)      2025-02..06 26      1.21    23       3           0     88.5              81.0       169.2     2.83      -148.9           1       174.3     1.40                18.7
+main  reference (next open, no extra)             long 31      0.42    27       4           0     87.1              83.9       160.7    -0.56       -77.0           1        77.0     1.56                -5.9
+main  reference (next open, no extra)            short 44      0.60    37       7           0     84.1              81.7       325.5     1.38      -148.9           1       174.3     2.71                43.4
+twin main reading (1 min delay, +0.5)              all 75      1.02    68       7           0     90.7              89.5       693.9     2.02      -250.0           2       250.0     1.98               356.9
+twin main reading (1 min delay, +0.5)      2024-02..07 21      0.81    20       1           0     95.2              88.9       314.8     1.42       -35.1           1        35.1     1.14                68.7
+twin main reading (1 min delay, +0.5) 2024-08..2025-01 28      1.07    24       4           0     85.7              90.7       256.0    -0.46      -133.0           2       166.3     1.98                -7.7
+twin main reading (1 min delay, +0.5)      2025-02..06 26      1.21    24       2           0     92.3              88.6       123.1     1.07      -250.0           1       250.0     1.04               -31.5
+twin main reading (1 min delay, +0.5)             long 31      0.42    27       4           0     87.1              90.1       236.7    -0.45       -66.0           2        66.2     1.23               -12.0
+twin main reading (1 min delay, +0.5)            short 44      0.60    41       3           0     93.2              89.0       457.2     2.47      -250.0           1       250.0     1.76               171.6
+twin  reference (next open, no extra)              all 75      1.02    69       6           0     92.0              89.5       635.9     1.72      -251.6           1       251.6     2.01               307.1
+twin  reference (next open, no extra)      2024-02..07 21      0.81    20       1           0     95.2              88.9       313.7     1.48       -31.4           1        31.4     1.02                75.0
+twin  reference (next open, no extra) 2024-08..2025-01 28      1.07    25       3           0     89.3              90.7       228.7    -0.75      -130.8           1       174.8     1.83               -31.6
+twin  reference (next open, no extra)      2025-02..06 26      1.21    24       2           0     92.3              88.6        93.5     0.99      -251.6           1       251.6     1.01               -57.0
+twin  reference (next open, no extra)             long 31      0.42    28       3           0     90.3              90.1       217.7    -0.48       -64.1           1        64.1     1.47                -2.1
+twin  reference (next open, no extra)            short 44      0.60    41       3           0     93.2              89.0       418.2     2.20      -251.6           1       251.6     1.81               136.0
+ row  real_total  random_mean  random_p95   p
+main       544.2       -554.3       -24.5 0.0
+twin       693.9      -1113.4      -275.8 0.0
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2024/code/confirm.py:117: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  pd.set_option("display.width", 300)
+ row                time  s htf    pips     R    res           exit_time
+main 2024-03-12 03:15:00 -1  H1  -67.91 -1.02   stop 2024-03-12 12:30:00
+main 2024-04-12 12:30:00  1  H1  -21.65 -1.26   stop 2024-04-12 12:37:00
+main 2024-04-29 05:00:00  1  H1  -68.26 -0.90   stop 2024-04-29 05:03:00
+main 2024-07-25 13:45:00 -1  H1   -4.60 -0.75   stop 2024-07-25 13:50:00
+main 2024-09-16 13:00:00 -1  H1  -86.92 -1.03   stop 2024-09-16 23:18:00
+main 2024-09-30 09:15:00 -1  H1  -42.18 -0.96   stop 2024-09-30 12:49:00
+main 2024-11-14 13:45:00  1  H1   -0.14 -0.00 target 2024-11-14 13:46:00
+main 2024-11-15 07:45:00  1  H1  -26.53 -1.09   stop 2024-11-15 08:29:00
+main 2024-12-02 00:00:00 -1  H1  -73.88 -0.95   stop 2024-12-02 02:11:00
+main 2025-03-03 15:30:00  1  H1  -20.94 -1.14   stop 2025-03-03 15:38:00
+main 2025-04-22 19:30:00 -1  H4 -147.29 -0.99   stop 2025-04-22 22:00:00
+main 2025-05-21 20:30:00 -1  H1  -64.71 -1.02   stop 2025-05-21 22:16:00
+twin 2024-04-12 12:30:00  1  H1  -35.13 -1.14   stop 2024-04-12 12:45:00
+twin 2024-09-16 13:00:00 -1  H1 -132.95 -1.02   stop 2024-09-17 13:53:00
+twin 2024-09-30 09:15:00 -1  H1  -84.17 -0.98   stop 2024-09-30 15:44:00
+twin 2024-11-14 13:45:00  1  H1   -0.14 -0.00 target 2024-11-14 13:46:00
+twin 2024-11-15 07:45:00  1  H1  -66.01 -1.04   stop 2024-11-15 10:35:00
+twin 2025-03-03 15:30:00  1  H1  -64.60 -1.04   stop 2025-03-03 20:08:00
+twin 2025-04-22 19:30:00 -1  H4 -250.01 -0.99   stop 2025-04-25 15:23:00
+line1 True line2 True VERDICT PASS | data max 2025-06-30 23:59:00
