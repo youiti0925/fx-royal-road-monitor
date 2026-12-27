@@ -1257,3 +1257,6 @@ MSAなんで出てないの？
 ===== M316 | typed | 2026-12-27T11:52:27Z (recorded time) | kind=typed | images: 0 =====
 (AI の問い「MSA は、安値から次の安値までの周期を数えて、次の底を狙うという考え方で合っていますか」を引いて)
 違うかな入るタイミングだね
+
+===== M317 | typed | 2026-12-27T11:52:41Z (recorded time) | kind=typed | images: 0 =====
+調べなさい
