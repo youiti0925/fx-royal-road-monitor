@@ -49,6 +49,18 @@ Basic, S1 (S2, S3, early exit, cluster: tables/rows_f.csv):
 F loses money in year 2 with this stop; it is not better than random entries under the same conditions. In F's 24 cells, p<0.05 in 2 (chance: about 1), both cluster S2 year 1.
 Pictures f_entry_1..8.png (seed 1022), AI's eye: none looks like p.7/p.8 in full (deep dip, then a very big candle). Closest: 4. Partly: 2 (big candle, but after a flat stretch) and 8 (trend, but tiny candle). 1, 3, 5, 6, 7 are flat around the 20 SMA with small candles.
 
+## Reading G (closer to the drawings of slides 5/7/8; PREREG addendum; all rows tables/rows_g.csv)
+Read from the pictures: 19 closes above the 20 SMA before the dip; trigger 16 (slide 7) and 18 (slide 5) bars after that run; trigger body 5.0x (slide 7) and 2.3x (slide 5) the median of the 20 candles before.
+G = 75 rising, that trend leg, dip to the 20 SMA, one clear candle (k=2.3; 1.5 and 5.0 beside it) that starts at the lines and closes above both SMAs, not tangled.
+Hand check of the drawings: slides 7 and 8 pass; slide 5 does NOT (its marked candle closes under the 75 SMA). Stricter k=5.0 is exactly slide 7's value.
+- G S1 Y1: 57回 30勝27敗 52.6% -644pips -64,357円 週1.1回 最悪-215 (でたらめ平均-16, p=0.89)
+- G S1 Y2: 50回 30勝20敗 60.0% +292pips +29,155円 週1.0回 最悪-273 (でたらめ平均-122, p=0.18)
+- G S2 Y1: 57回 35勝22敗 61.4% +84pips / Y2: 50回 25勝25敗 50.0% -221pips
+- G S1 early exit Y1: 24勝33敗 +226pips / Y2: 19勝31敗 +114pips (p=0.19, 0.10)
+- k=1.5 S1: Y1 -1,092 / Y2 +297pips. k=5.0 S1: 9回 -686 / 15回 -111pips.
+- No G cell (24) has p<0.05.
+Pictures g_entry_1..8.png (seed 1023), AI's eye: trend leg + dip + rebound candle in 5 (1, 4, 5, 7, 8); 2, 3, 6 are flat at the top. None has slide 7's deep dip to the 75 SMA with a very big candle.
+
 ## What the method sees / does not see
 - Sees: slope of the 75 SMA over 24 bars, a touch of the 20 SMA zone, one candle's colour and body size, close vs 20 SMA (cluster: a 6-candle box).
 - Does not see: sideways price while the 75 SMA still slopes ("tangled" on slide 9 is only covered by the slope), horizontal lines, wave shape / Elliott 3rd wave (slide 13), higher timeframes, news, time of day.
@@ -67,8 +79,8 @@ Pictures f_entry_1..8.png (seed 1022), AI's eye: none looks like p.7/p.8 in full
 - Next step: the owner's answers to the pictures below, then one recount of this same method. No change of method, no stop/target tuning.
 
 ## Only the owner can decide (pictures)
-1. slide 7 / f_entry_4.png:「お手本の7枚目は、値段がいったん75の線の下に落ちてから買っています。これも買っていいですか?(Fは買いません)」
-2. f_entry_2.png:「横ばいが続いた後の大きい陽線です。これは入る場面ですか?」
+1. slide 5:「この印の陽線は75の線(赤)の下で終わっています。ここで買いますか?(Gは買いません)」
+2. g_entry_3.png:「上で横ばいになった後の陽線です。これは入る場面ですか?」
 3. entry_2.png:「損切りはこの位置(押しの安値の少し下)でいいですか?」
 
 ## Read / not read
@@ -80,4 +92,4 @@ SOURCES.md. Read: both materials' pictures (15 + 12) and READINGs. Not read: the
 - Recheck: 150 random trades (rows without early exit, filter on) re-walked from raw minutes, 0 mismatches. Early exit, random draws and ai_fx trades were not independently rechecked. No separate reviewer has checked the code against the slides.
 
 ## Run (in code/)
-python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count
+python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count; python -B g.py pics; python -B g.py count

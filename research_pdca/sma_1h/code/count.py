@@ -71,12 +71,12 @@ class Book:
             return x["l"][j] - (self.spread[k] + PIP)
         return x["s20"][j] - .5 * self.W.a[j]
 
-    def row(self, kw, stop, early, filt, keep=None, state=None, cand=None):
+    def row(self, kw, stop, early, filt, keep=None, state=None, cand=None, events=None):
         W = self.W
         kw = dict(kw)
         if not filt: kw["slope"] = 0
         P = dict(MID, **kw)
-        E = W.signals(**kw)
+        E = W.signals(**kw) if events is None else events
         if keep: E = [e for e in E if keep(e)]
         T = []
         for e in E:

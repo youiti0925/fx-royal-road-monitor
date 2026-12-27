@@ -52,3 +52,18 @@ Known before counting: conditions 2 and 4 would reject the deck's own buy drawin
 Rows: {basic, cluster} x {S1, S2, S3} x {no early exit, early exit}, filter on; the same 12 for old, F and "removed by F".
 Random: as before. For F the pool also has to satisfy conditions 2, 3, 5 and (with the same number of bars as the real pullback) 4. For old and removed the pool is as before. Both random comparisons (same construction, same width), 1,000 draws.
 F pictures: 8 random F basic signals, seed 1022, docs/research/round102/f_entry_1..8.png.
+
+## Addendum G — written 2026-12-27T12:45Z, before any G picture or count
+Old and F rows were already computed and seen. G is given by the coordinator as a closer reading of the drawings of slides 5/7/8; old and F are unchanged and shown beside it. All numbers below are read from the pictures (pixels), not from results.
+Measured: slide 7 (1 bar = 14 px on its axis): closes above the 20 SMA run from bar 18 to bar 36 (19 bars) before the dip; trigger at bar 52 (16 bars after the run ends); trigger body 63 px = 5.0 x the median body of the 20 candles before (12.5 px). Slide 5: same first leg; marked candle at bar 54 (18 bars after the run ends), body 35 px = 2.3 x the median (15.5 px).
+G buy (sell mirrored), 1H, all at the trigger bar i:
+1. 75 SMA rising: >= 1.0 ATR over 24 bars.
+2. Trend leg: some bar e in [i-18, i-1] ends >= 19 consecutive closes above the 20 SMA, with 20 above 75 on all 19 and SMA20[e] > SMA20[e-18].
+3. Dip: some candle after e, up to i, has low <= SMA20 + 0.25 ATR. It may go under the 75 SMA.
+4. Clear candle: close > open, body >= k x median body of the previous 20 candles, close above BOTH SMA20 and SMA75, and its low <= higher of the two + 0.25 ATR (it starts at the lines). k = 2.3 (used), looser 1.5, stricter 5.0; all three reported.
+5. Not tangled: as F.5.
+One entry per dip: a new signal needs a touching candle after the previous entry of that side.
+Stops: S1 (pullback low = lowest low after e up to i), S2; target 1:1; with and without early exit. Rows: 3 k x 2 stops x 2 exits = 12, x 2 years. Fills and costs as above.
+Random: same side, year, hour, among bars where 1 and 5 hold and a leg (2) ended within the last 18 bars; same stop construction and same width; 1,000 draws.
+Hand check of the drawings (not run by code): slide 7 and slide 8 pass; slide 5 FAILS condition 4 (its marked candle closes under the 75 SMA).
+Pictures: 8 random G (k=2.3) signals, seed 1023, docs/research/round102/g_entry_1..8.png.
