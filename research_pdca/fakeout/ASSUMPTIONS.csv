@@ -1,0 +1,16 @@
+id,assumption,value,source
+U01,margin beyond a chart place,0.5 x entry-frame ATR14,M164 gives 0.5 ATR; which ATR frame is AI
+U02,pivots for swing highs/lows,5 left 5 right; last 250 bars,AI
+U03,stop position "on" a reference,+-0.5 pip,AI
+U04,return windows,5/20/60 entry bars,task
+U05,S2 for rows without a pattern,pullback low,AI
+U06,opposing place sources,swing highs (entry + wave frame) and resistance flip lines (wave frame),AI
+U07,weak sign w2,place closer than 1.0 wave-frame ATR,AI
+U08,weak sign w3 ATR and level,3 x wave-frame ATR; daily swing highs; no round numbers,K10 number; rest AI
+U09,weak = any of w1-w3,,AI
+U10,reverse target,first trade's entry fill,AI
+U11,bounce sign,close back below place and below own open within 5 bars,AI
+U12,extra cost in 2c,0.5 pip per leg,task
+U13,fakeout sign F2 window,3 bars,AI
+U14,re-entry rule,see PLAN section 3 (20 bars; close across break line; stop under spike),AI
+U15,random time match for reverse legs,same UTC hour,AI
