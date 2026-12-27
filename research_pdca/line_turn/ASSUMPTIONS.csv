@@ -1,0 +1,15 @@
+id,what,value,basis,status
+B01,link two lines into one band,price gap <= 0.5 x H4 ATR (last closed bar when the later line became usable); fixed,task says within 0.5 ATR; which ATR and when is AI,AI assumption - owner undecided
+B02,chains,linked lines group transitively; band = lowest to highest member,AI,AI assumption
+B03,band role at birth and after regrouping,side of last H4 close (inside: oldest line's role); regrouped band keeps oldest member's role; flips by K28 on the far edge; may flip repeatedly,task + K28/K36; regrouping rule AI,AI assumption
+B04,band life,as long as any member line lives,AI,AI assumption
+B05,arrival,M15 bar overlaps band +/- 0.25 H4 ATR; either side allowed,0.25 borrowed from ZT,AI assumption
+B06,arrival dropped,whole M15 bar >= 1 ATR from band or role flips,AI,AI assumption
+B07,band usable again,after a whole M15 bar >= 1 current ATR away,task; "whole bar" is AI,AI assumption
+B08,ATR of a trade,H4 ATR14 of last closed bar at arrival,AI,AI assumption
+B09,LT-tp target,near edge of nearest band (any role) >= 1 ATR from entry; else as LT-hold,owner: old target too near; "1 ATR" is AI,AI assumption - owner undecided
+B10,K14 line start,a swing low already above price is not used until price closes above it (mirror for shorts),AI (ZT's start was always below),AI assumption
+B11,variants with / noagainst,H4 state marks B at last closed bar at signal; filtered signals still consume the arrival,task; timing AI,AI assumption
+B12,overlaps,trades may overlap; two neighbouring bands on one bar give two trades,as ZT,AI assumption
+B13,entry / turn / stop,M15 close beyond last known swing; next open; extreme since arrival -/+ 0.1 ATR,ZT,borrowed
+B14,line rules,all of watch_lines ASSUMPTIONS.csv A01-A09 and A13,watch_lines,open with owner
