@@ -1,0 +1,16 @@
+findfont: Failed to find font weight bold for IPAGothic, now using 400.
+close_01.png 1 2022-02-17 03:54:00 -1 0 stop 7.4 height 3.7 bars bottom-neck-bottom 5 1 band 0.0
+close_02.png 20 2022-04-26 11:17:00 1 5 stop 22.3 height 9.0 bars bottom-neck-bottom 10 7 band 6.4
+close_03.png 39 2022-06-16 04:30:00 1 10 stop 35.3 height 21.0 bars bottom-neck-bottom 3 3 band 3.0
+close_04.png 58 2022-09-08 15:49:00 1 -25 stop 24.4 height 17.7 bars bottom-neck-bottom 3 8 band 7.8
+close_05.png 77 2022-11-24 14:15:00 -1 -11 stop 10.8 height 7.0 bars bottom-neck-bottom 4 2 band 0.0
+close_06.png 96 2023-01-09 11:17:00 1 -16 stop 15.6 height 11.1 bars bottom-neck-bottom 5 2 band 0.0
+close_07.png 115 2023-02-14 14:52:00 1 4 stop 11.9 height 7.5 bars bottom-neck-bottom 6 5 band 9.6
+close_08.png 134 2023-04-06 19:51:00 -1 -11 stop 10.6 height 6.8 bars bottom-neck-bottom 3 3 band 0.0
+close_09.png 153 2023-05-30 11:50:00 1 -3 stop 13.9 height 6.1 bars bottom-neck-bottom 5 2 band 0.0
+close_10.png 172 2023-07-26 01:09:00 1 5 stop 10.5 height 7.4 bars bottom-neck-bottom 12 1 band 0.0
+close_11.png 191 2023-09-09 04:55:00 -1 0 stop 5.1 height 2.5 bars bottom-neck-bottom 5 1 band 1.0
+close_12.png 210 2023-11-20 19:26:00 -1 -24 stop 23.6 height 18.2 bars bottom-neck-bottom 12 3 band 0.0
+findfont: Failed to find font weight bold for IPAGothic, now using 400.
+week_2022.png {'抜': 4, '戻': 2}
+week_2023.png {'抜': 3, '戻': 1}

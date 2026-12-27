@@ -1,0 +1,10 @@
+id,what,value,basis,status
+N01,what "one more step down" means,line frame H1->M15; swing lines H4->H1; shape and entry M5->M1,"task statement; owner's M171 example 「1 時間足で波を見て、1 分足で入る」 (AI's sentence pasted back). Here H1 is the swing-line frame and M15 the two-touch frame",AI assumption - owner undecided
+N02,ATR in each rule,M15 ATR where H1 ATR was used; M1 ATR where M5 ATR was used,task,AI assumption
+N03,counts in bars,"retest wait 12 bars (12 minutes), ATR14, 14-bar warm-up kept as bar counts",nothing else changed,AI assumption
+N04,second shape frame,not built,as small V04,borrowed
+N05,half-years,"by entry time, split 2022-08-01 / 2023-02-01 / 2023-08-01; trades are the yearly runs only grouped",task asks 4 halves,AI assumption
+N06,cost sensitivity,net minus 0.5 pips per trade; entries and exits unchanged,task,AI assumption
+N07,overview weeks,second Monday of June (2022-06-06; 2023-06-05); Monday to Friday NY days; drawn on M15,fixed in PREREG before results,AI assumption
+N08,picture choice,every N-th breakout-mm trade,task; fixed before results,AI assumption
+N09,all other definitions,line_shape_small/ASSUMPTIONS.csv V05-V11 and line_shape S01-S20 / line_shape2 T01-T10 (timeframes moved),unchanged,open with owner
