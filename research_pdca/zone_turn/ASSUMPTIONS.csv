@@ -1,0 +1,12 @@
+id,assumption,material_basis,status
+Z1,"Swings = 2 x ATR14 reversal on H4 (big) and M15 (small)",none (K16: owner decides swing size),AI assumption — owner to decide
+Z2,"Rising = more than 0.5 x ATR14 above",K34 0.5 ATR is for double tops; borrowed,AI assumption — owner to decide
+Z3,"Zone = previous broken H4 high (old ceiling) down to the last H4 pullback low; no zone if the low is above the old ceiling",K36 / K24 support a zone at the old ceiling; the lower edge and the no-zone case are the AI's,AI assumption — owner to decide
+Z4,"K36 'held twice' and 'broken strongly' not checked",K36 asks for both,AI assumption — owner to decide
+Z5,"Arrival = M15 wick within top + 0.25 H4-ATR",K24 says zone not line; no width given,AI assumption — owner to decide
+Z6,"Reversal sign = first M15 close beyond the last known M15 swing point (no candle shape)",K24 / K40 ask for a reversal (candle) sign; this stand-in is the AI's,AI assumption — owner to decide
+Z7,"Stop = lowest M15 low since arrival minus 0.1 H4-ATR, touch stop",K53 'slightly outside' the structure; K55: distance not stated,AI assumption — owner to decide
+Z8,"K14 line trails up to newer H4 lows",K14 (body close); trailing as dow_ride; K52 says stops are not moved,AI assumption — owner to decide
+Z9,"ZT-tp target = the H4 high that fixed the zone; no minimum reward/risk",K57 real chart objective; K56 (RR 2 or better) NOT applied,AI assumption — owner to decide
+Z10,"One entry per zone; trades may overlap so both exit variants have identical entries",none,AI assumption — owner to decide
+Z11,"Flow (H4 state) checked only when the zone is fixed",the task's zone validity rule; K08 direction,AI assumption — owner to decide
