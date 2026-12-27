@@ -1,0 +1,9 @@
+id,item,value,material_basis,status
+B01,wave start and end,"R2x / R3x / plain zigzag 2x,3x ATR (H4); R3x rule on H1","none (K32: owner decides which swing)",AI assumption
+B02,levels,23.6 / 38.2 / 50 / 61.8,"K31 names 50-61.8; the others are the designer's list",AI assumption
+B03,wave is over,78.6% back (touch or H4 close),"none for this use (K14 uses the last pullback low by body close; not used here)",AI assumption
+B04,continued,a new extreme beyond the wave end,none,AI assumption
+B05,touch outcomes,"wick counts, both sides alike","K14 says a wick is not a break; the close version is shown beside it",AI assumption
+B06,sym distance,0.25 x wave size,none,AI assumption
+B07,chance,"same-year random whole days, 500 paths; mirrored path",none,AI assumption
+B08,age groups,<12 / 12-48 / >48 h,none,AI assumption
