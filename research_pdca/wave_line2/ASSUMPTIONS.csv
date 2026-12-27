@@ -1,0 +1,20 @@
+id,item,value,reason,status
+V01,big wave size,reversal >= 3 x ATR14 of the extreme bar,old candidate B; read the flow in round96; no number in the material,AI assumption; owner to decide
+V02,small wave size,5 bars each side inside the big leg,old candidate A; owner said あってる to one H4 picture (M166),AI assumption; owner to decide
+V03,alternation,two highs (lows) in a row: keep the more extreme,one high and one low per wave,AI assumption
+V04,structure,both higher = up / both lower = down / else range; close beyond last big pullback swing = range,K13 and K14; how to join them is not in the material (wave_range W07),AI assumption; owner to decide
+V05,pullback depth,(push end - close) / (push end - push start); push end may still be unconfirmed (running extreme),how far the last big push has been given back,AI assumption
+V06,shallow / deep words,below 38.2% = 浅い; 38.2-61.8% = ふつう; above 61.8% = 深い,fib levels already used in this project; the word cuts are not in the material,AI assumption; owner to decide
+V07,pullback finished,"latest small low higher than the one before and close over the small high between them, after the push end (mirrored)",task wording; no rule in the material,AI assumption; owner to decide
+V08,line margin,0.5 x ATR14 on each side of the line,same nearness as the round95 cards the owner saw (M310: not bad; not an approval); K19 leaves it open,AI assumption; owner to decide
+V09,decision time N,6 bars from the touch; no close outside the margin by then = neither (not counted),a bounce should be quick; no number in the material,AI assumption; owner to decide
+V10,stayed through,3 bars after the close through: no close back beyond the margin on the old side (else counted as bounce),separates a false break from a break,AI assumption; owner to decide
+V11,line history,last 300 bars of the same timeframe,fits in one readable chart; no number in the material,AI assumption; owner to decide
+V12,recency weight,half as much per 100 bars of age,recent ones count more (task); number is free,AI assumption; owner to decide
+V13,near price,within 6 x ATR14 of the current close,lines a person would look at now,AI assumption; owner to decide
+V14,same line,two lines closer than 2 x margin: keep the stronger (statistic: keep the older),avoid counting one zone twice,AI assumption
+V15,slanted line choice,steepest of the qualifying lines from the window extreme; touches = swing points within the margin,K17 K18; what is a touch is open (K19),AI assumption; owner to decide
+V16,control lines,"at each new swing line, one more line at a random price 1-6 ATR away (seed 98)",to see whether swing lines bounce more than any price,AI assumption
+V17,bars,bid; H4 and D cut at New York 17:00; Friday-17:00 bar dropped; ATR Wilder 14; no warm-up,same as wave_range,AI assumption
+V18,new visit,"after a visit, the close must go more than 2 x ATR14 from the line before another bounce counts (a pass always counts)","first version counted every wobble (one line had 52 bounces); added after seeing those counts; both versions are in next_visit_bounce.csv",AI assumption; owner to decide
+V19,gap between two small highs (lows),the lowest (highest) bar between them is also a small turn,"without it the 2023-03-10 bounce inside the big fall was dropped; previous picture kept as waves_h4_202303_before_gapfill.png",AI assumption; owner to decide
