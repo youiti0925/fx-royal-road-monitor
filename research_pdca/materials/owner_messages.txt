@@ -1197,3 +1197,6 @@ itirou0925で合ってる
 
 ===== M299 | typed | 2026-12-27T10:38:10Z (recorded time) | kind=typed | images: 0 =====
 あなたに任せてもだめなのは理解したからびっくりした
+
+===== M300 | typed | 2026-12-27T10:38:53Z (recorded time) | kind=typed | images: 0 =====
+だって波形を理解せずに入ってたんでしょ？
