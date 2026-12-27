@@ -1,0 +1,11 @@
+id,item,value,material_basis,status
+A1,d1 spike wave,two largest H4 pushes > 50% of wave size,none,AI assumption
+A2,d2a already deeper than zone before first point,any M5 price past 61.8% between wave end and first point,"K31 gives 50-61.8 only",AI assumption
+A3,d2b second point not deepest,tolerance 0.5 x ATR14 M5,none,AI assumption
+A4,break margin and next bar,0.3 ATR and next close further,"K28 実体抜けの幅は ATR×0.3 以上を目安",material (M5 ATR is the AI's choice)
+A5,break bar body size,body >= 1.0 ATR,"doctrine_v7 confirmation_candle 中型実体足(ATR×1.0以上)",material
+A6,neckline distance cut,3 ATR,none,AI assumption
+A7,reversal candle,repo is_pin or is_engulf on bar i2 or i2+1,"K40 下位足の反転 / K24 反転兆し",AI assumption (definition and window)
+A8,retest held,"see PREREG S7; 12 bars; depth = high after break minus retest low","K43 深さ ATR×0.3〜1.0",AI assumption (reading of depth; window)
+A9,fast loser / runner,"<= 12 bars and net <= 0 / net >= +20 pips",none,AI assumption
+A10,separation threshold,15 points both years and p < 0.05,none,AI assumption

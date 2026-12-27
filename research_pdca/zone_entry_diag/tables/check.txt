@@ -1,0 +1,21 @@
+E2a 2022-03-11 00:35:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2022-04-15 20:35:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2022-08-16 00:55:00 50-61.8 shape True wave True flags True later-labels True exit True
+E2a 2022-08-19 14:40:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2022-09-20 02:05:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2022-10-20 11:55:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2022-11-24 01:00:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2023-01-25 06:10:00 38.2-50 shape True wave True flags True later-labels True exit True
+E2a 2023-02-03 07:20:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2023-05-19 16:20:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2023-05-22 02:40:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2023-10-02 20:05:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2a 2023-12-29 05:25:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2 2022-08-24 19:35:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2 2022-09-22 01:00:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2 2022-10-20 07:20:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2 2023-03-09 08:00:00 50-61.8 shape True wave True flags True later-labels True exit True
+E2 2023-05-16 07:10:00 50-61.8 shape True wave True flags True later-labels True exit True
+E2 2023-05-25 12:40:00 0-38.2 shape True wave True flags True later-labels True exit True
+E2 2023-07-13 03:30:00 0-38.2 shape True wave True flags True later-labels True exit True
+mismatches: 0 of 20
