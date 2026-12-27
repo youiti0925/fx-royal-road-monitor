@@ -1,0 +1,25 @@
+﻿size,counting,place,entries,count,percent
+big,6 kinds,ahead5,581,18,3.1
+big,6 kinds,ahead10,581,47,8.1
+big,6 kinds,ahead20,581,100,17.2
+big,6 kinds,to_target,581,364,62.7
+big,6 kinds,to_stop,581,120,20.7
+big,6 kinds,past_stop,581,48,8.3
+big,swing4h+swing1h as 1,ahead5,581,18,3.1
+big,swing4h+swing1h as 1,ahead10,581,47,8.1
+big,swing4h+swing1h as 1,ahead20,581,100,17.2
+big,swing4h+swing1h as 1,to_target,581,364,62.7
+big,swing4h+swing1h as 1,to_stop,581,115,19.8
+big,swing4h+swing1h as 1,past_stop,581,47,8.1
+small,6 kinds,ahead5,1701,39,2.3
+small,6 kinds,ahead10,1701,86,5.1
+small,6 kinds,ahead20,1701,215,12.6
+small,6 kinds,to_target,1701,409,24.0
+small,6 kinds,to_stop,1701,138,8.1
+small,6 kinds,past_stop,1701,91,5.3
+small,swing4h+swing1h as 1,ahead5,1701,39,2.3
+small,swing4h+swing1h as 1,ahead10,1701,86,5.1
+small,swing4h+swing1h as 1,ahead20,1701,215,12.6
+small,swing4h+swing1h as 1,to_target,1701,409,24.0
+small,swing4h+swing1h as 1,to_stop,1701,138,8.1
+small,swing4h+swing1h as 1,past_stop,1701,90,5.3
