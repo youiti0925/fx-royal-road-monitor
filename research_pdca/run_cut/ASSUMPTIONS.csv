@@ -1,0 +1,12 @@
+id,what,value,basis,status
+R01,exit built from the owner's words,"run while it extends; cut on structure break of the entry timeframe","M344 + CORE K14; reading of M344 is AI's",AI assumption - owner undecided
+R02,timeframe of the exit structure,shape frame (M15 / M5 / M1),"K14 says 'current trend' without naming a frame",AI assumption
+R03,swing size,"marks B (2 x ATR14) ; RC-fast marks C (1.5 x ATR14)","wave_marks candidates; no material gives a number",AI assumption
+R04,level below the low,0.5 x ATR14 of the shape frame at the low bar,"owner Q6/M164 (given for the entry stop; which ATR undecided); K14 itself says the low",AI assumption
+R05,break test,bid body close beyond the level; exit next bar open,K14,"material (body close); fill AI"
+R06,which lows,"any swing low known after entry that raises the level, even if its bar is before entry",AI,AI assumption
+R07,initial stop,stays active on touch,"entry3 / K53",carried
+R08,no take-profit; no line-frame exit in RC,-,task from M344,AI assumption
+R09,E1 entry,enter at the second bottom,"NOT in the materials; CORE K33 says the opposite",AI assumption - owner undecided
+R10,E1 reversal sign / E2a / bands / shapes,as entry3 ASSUMPTIONS E02-E07,entry3,carried
+R11,gave-back,MFE >= 1 x stop distance and net <= 0,AI reading of the owner's concern,AI assumption

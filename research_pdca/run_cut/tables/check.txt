@@ -1,0 +1,23 @@
+identical big E1 2022-04-30 03:15:00 steps 4 cut
+identical big E1 2022-06-20 10:00:00 steps 1 cut
+identical big E1 2023-02-09 20:15:00 steps 1 stop
+identical big E1 2023-03-08 02:30:00 steps 0 stop
+identical big E2a 2022-05-26 15:45:00 steps 1 cut
+identical big E2a 2023-02-02 20:30:00 steps 1 cut
+identical big E2 2023-09-18 15:00:00 steps 1 cut
+big cut-off check identical for 7 RC trades; 9 staircase steps
+identical small E1 2022-03-11 09:00:00 steps 1 stop
+identical small E1 2022-05-20 06:55:00 steps 2 cut
+identical small E1 2023-01-13 01:30:00 steps 0 stop
+identical small E1 2023-03-20 07:15:00 steps 1 cut
+identical small E2a 2022-05-19 20:40:00 steps 0 stop
+identical small E2a 2023-03-21 23:20:00 steps 0 stop
+identical small E2 2023-08-28 21:50:00 steps 0 stop
+small cut-off check identical for 7 RC trades; 4 staircase steps
+identical tiny E1 2022-03-03 12:56:00 steps 0 stop
+identical tiny E1 2022-05-06 13:56:00 steps 3 cut
+identical tiny E1 2022-12-19 18:20:00 steps 2 cut
+identical tiny E2a 2022-04-28 07:04:00 steps 1 cut
+identical tiny E2a 2023-01-09 11:31:00 steps 0 stop
+identical tiny E2 2023-04-26 03:29:00 steps 1 cut
+tiny cut-off check identical for 6 RC trades; 7 staircase steps
