@@ -1084,3 +1084,6 @@ YouTubeとかでね
 
 ===== M266 | image | 2026-12-27T10:05:53Z (recorded time) | kind=image | images: 1 (not stored in the repo) =====
 (画像のみ。YouTube の検索画面。検索語「ユーちぇる社長」。チャンネル「ユーちぇる監督【株・FXが動く理由がわかる】」 @toushi-yucheru、登録者数 15万人、439 本の動画)
+
+===== M267 | typed | 2026-12-27T10:06:38.310Z | kind=typed | images: 0 =====
+確認できるアプリ作れば？
