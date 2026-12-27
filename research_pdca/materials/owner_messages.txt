@@ -1203,3 +1203,6 @@ itirou0925で合ってる
 
 ===== M301 | typed | 2026-12-27T10:39:18Z (recorded time) | kind=typed | images: 0 =====
 レンジもわからないのにどうやっては入れるの？
+
+===== M302 | typed | 2026-12-27T10:40:06Z (recorded time) | kind=typed | images: 0 =====
+いやー意味わからない、どこで跳ね返ってて強いとかフィボナッチとかも見てないんだよね？
