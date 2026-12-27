@@ -1328,3 +1328,7 @@ SMAの2枚目がよくわからないなんで買いなの？
 ===== M337 | typed | 2026-12-27 | kind=typed | images: 1 =====
 これ利確42じゃなくて420じゃない？
 (貼った絵: docs/research/round119/m15_first_strip1.png)
+
+===== M338 | typed | 2026-12-27 | kind=typed =====
+横線はあってると思う
+(直前に送った絵: docs/research/round121/L1_04.png, L2_04.png)
