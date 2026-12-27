@@ -1129,3 +1129,6 @@ itirou0925で合ってる
 ===== M280 | typed | 2026-12-27T10:22:22Z (recorded time) | kind=typed | images: 0 =====
 あなたなんで止まってるの？
 する事ないと思ってるの？
+
+===== M281 | typed | 2026-12-27T10:24:41Z (recorded time) | kind=typed | images: 0 =====
+現状を報告して
