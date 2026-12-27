@@ -1,0 +1,7 @@
+id,what,value,basis,status
+C00,"all shape / entry / exit / W / F3 / cost rules","run_cut2 unchanged (ASSUMPTIONS there; E1 is not in the materials)",PREREG.md,AI assumption - owner undecided
+P01,data start (warm-up),"2022-02-11, continuous to 2025-06-30","same start as every earlier folder; PREREG allows warm-up before 2024-02-01",AI assumption
+P02,entries window,"2024-02-01 .. 2025-06-30 (UTC)",PREREG.md,given
+P03,first / second half,"split at 2024-10-16; two segments as year1 / year2 before (forced close at the end of a segment; no trade was closed that way)",AI (middle date of the window),AI assumption
+P04,quarters,calendar quarters of the entry minute (2024Q1 = Feb-Mar only),AI,AI assumption
+P05,holes in the data file,"left as they are (29 weekdays missing from 2024-02-01); no gapfill","loader of run_cut2 reads fxcm_m1 only",known defect

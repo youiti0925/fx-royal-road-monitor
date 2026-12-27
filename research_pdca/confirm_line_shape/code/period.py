@@ -13,7 +13,7 @@ import own                                                    # noqa: E402
 import core as CORE                                           # noqa: E402  (scene4: load_bars source)
 import numpy as np, pandas as pd
 
-SCR = Path("/tmp/claude-0/s/297670254253/scratchpad/confirm_ls")
+SCR = Path("/dev/shm/confirm_ls")     # cache only (the /tmp volume filled during the run)
 # data start is 2022-02-11 in both (as before); entries only in [lo, hi); two segments [lo, mid), [mid, hi) as year1 / year2 before
 PERIODS = {"old": dict(data_end="2024-02-01", lo="2022-02-11", mid="2023-02-01", hi="2024-02-01"),
            "new": dict(data_end="2025-07-01", lo="2024-02-01", mid="2024-10-16", hi="2025-07-01")}
