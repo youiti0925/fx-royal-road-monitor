@@ -1200,3 +1200,6 @@ itirou0925で合ってる
 
 ===== M300 | typed | 2026-12-27T10:38:53Z (recorded time) | kind=typed | images: 0 =====
 だって波形を理解せずに入ってたんでしょ？
+
+===== M301 | typed | 2026-12-27T10:39:18Z (recorded time) | kind=typed | images: 0 =====
+レンジもわからないのにどうやっては入れるの？
