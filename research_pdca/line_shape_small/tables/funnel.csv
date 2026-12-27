@@ -1,0 +1,11 @@
+,"big (H4/D lines, M15)","small (H1/H4 lines, M5)"
+0 M5/M15 three marks,4944,15043
+1 double shape (two ends within 0.5 ATR),915,2934
+2 at a band of right role,56,204
+3 correct side,53,201
+4 broke neckline,22,86
+"5 entry signal (next close, stop untouched, band alive)",12,47
+6 came back to the neckline and bounced (retest signal),7,18
+retest no_return,4,21
+retest no_bounce,1,5
+retest stop_first,0,3
