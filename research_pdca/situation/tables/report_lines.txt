@@ -1,0 +1,350 @@
+[1a Dow one above | E1-MM]
+  small year1: with: 19 trades 4W 15L 21.1% -137p (-7.23/trade) / against: 15 trades 5W 10L 33.3% -122p (-8.16/trade) / neutral: 41 trades 13W 28L 31.7% -28p (-0.68/trade) / unknown: 4 trades 2W 2L 50.0% -2p (-0.63/trade)
+  small year2: with: 34 trades 8W 26L 23.5% -111p (-3.26/trade) / against: 28 trades 12W 16L 42.9% +71p (+2.52/trade) / neutral: 49 trades 19W 30L 38.8% +88p (+1.80/trade)
+  tiny year1: with: 133 trades 39W 94L 29.3% -280p (-2.11/trade) / against: 126 trades 34W 92L 27.0% -307p (-2.43/trade) / neutral: 281 trades 90W 191L 32.0% -218p (-0.78/trade) / unknown: 3 trades 0W 3L 0.0% -16p (-5.27/trade)
+  tiny year2: with: 133 trades 43W 90L 32.3% -173p (-1.30/trade) / against: 121 trades 37W 84L 30.6% -201p (-1.66/trade) / neutral: 398 trades 132W 266L 33.2% -174p (-0.44/trade)
+[1a Dow one above | E2a-MM]
+  small year1: with: 7 trades 3W 4L 42.9% -38p (-5.46/trade) / against: 7 trades 5W 2L 71.4% -57p (-8.20/trade) / neutral: 19 trades 10W 9L 52.6% -8p (-0.44/trade) / unknown: 2 trades 2W 0L 100.0% +17p (+8.30/trade)
+  small year2: with: 13 trades 8W 5L 61.5% -16p (-1.27/trade) / against: 17 trades 10W 7L 58.8% +43p (+2.51/trade) / neutral: 26 trades 18W 8L 69.2% +120p (+4.62/trade)
+  tiny year1: with: 70 trades 35W 35L 50.0% -258p (-3.68/trade) / against: 56 trades 32W 24L 57.1% -76p (-1.36/trade) / neutral: 137 trades 74W 63L 54.0% -376p (-2.74/trade) / unknown: 1 trades 0W 1L 0.0% -10p (-9.90/trade)
+  tiny year2: with: 71 trades 39W 32L 54.9% -190p (-2.67/trade) / against: 67 trades 35W 32L 52.2% -158p (-2.36/trade) / neutral: 195 trades 112W 83L 57.4% -201p (-1.03/trade)
+[1a Dow one above | E2-MM]
+  small year1: with: 3 trades 2W 1L 66.7% -28p (-9.30/trade) / against: 5 trades 3W 2L 60.0% -58p (-11.70/trade) / neutral: 7 trades 3W 4L 42.9% -35p (-4.94/trade) / unknown: 1 trades 1W 0L 100.0% +7p (+7.30/trade)
+  small year2: with: 7 trades 5W 2L 71.4% +92p (+13.20/trade) / against: 9 trades 6W 3L 66.7% +42p (+4.68/trade) / neutral: 14 trades 10W 4L 71.4% +68p (+4.84/trade)
+  tiny year1: with: 27 trades 11W 16L 40.7% -250p (-9.28/trade) / against: 23 trades 15W 8L 65.2% +5p (+0.21/trade) / neutral: 53 trades 29W 24L 54.7% -206p (-3.88/trade)
+  tiny year2: with: 35 trades 20W 15L 57.1% -135p (-3.86/trade) / against: 28 trades 14W 14L 50.0% -68p (-2.44/trade) / neutral: 70 trades 42W 28L 60.0% -66p (-0.95/trade)
+[1a Dow one above | E3-MM]
+  small year1: with: 2 trades 1W 1L 50.0% -13p (-6.60/trade) / against: 2 trades 2W 0L 100.0% +20p (+10.05/trade) / neutral: 2 trades 0W 2L 0.0% -29p (-14.45/trade)
+  small year2: against: 4 trades 4W 0L 100.0% +63p (+15.68/trade) / neutral: 8 trades 6W 2L 75.0% +94p (+11.71/trade)
+  tiny year1: with: 9 trades 2W 7L 22.2% -90p (-9.96/trade) / against: 10 trades 5W 5L 50.0% +10p (+1.04/trade) / neutral: 20 trades 10W 10L 50.0% -34p (-1.70/trade)
+  tiny year2: with: 16 trades 10W 6L 62.5% -1p (-0.07/trade) / against: 13 trades 7W 6L 53.8% -35p (-2.72/trade) / neutral: 30 trades 19W 11L 63.3% +6p (+0.19/trade)
+[1a Dow one above | E1-N]
+  small year1: with: 20 trades 9W 11L 45.0% -87p (-4.34/trade) / against: 16 trades 7W 9L 43.8% -153p (-9.55/trade) / neutral: 43 trades 25W 18L 58.1% -40p (-0.92/trade) / unknown: 4 trades 2W 2L 50.0% -25p (-6.15/trade)
+  small year2: with: 33 trades 10W 23L 30.3% -150p (-4.55/trade) / against: 27 trades 13W 14L 48.1% -75p (-2.78/trade) / neutral: 51 trades 30W 21L 58.8% -92p (-1.79/trade)
+  tiny year1: with: 145 trades 64W 81L 44.1% -151p (-1.04/trade) / against: 129 trades 50W 79L 38.8% -365p (-2.83/trade) / neutral: 292 trades 154W 138L 52.7% -188p (-0.64/trade) / unknown: 3 trades 0W 3L 0.0% -7p (-2.40/trade)
+  tiny year2: with: 142 trades 79W 63L 55.6% -86p (-0.60/trade) / against: 123 trades 55W 68L 44.7% -237p (-1.93/trade) / neutral: 410 trades 183W 227L 44.6% -422p (-1.03/trade)
+[1b Dow two above | E1-MM]
+  small year1: with: 19 trades 4W 15L 21.1% -106p (-5.61/trade) / against: 27 trades 8W 19L 29.6% -112p (-4.14/trade) / neutral: 17 trades 4W 13L 23.5% -159p (-9.33/trade) / unknown: 16 trades 8W 8L 50.0% +87p (+5.42/trade)
+  small year2: with: 37 trades 7W 30L 18.9% -267p (-7.21/trade) / against: 36 trades 17W 19L 47.2% +143p (+3.98/trade) / neutral: 38 trades 15W 23L 39.5% +172p (+4.52/trade)
+  tiny year1: with: 116 trades 34W 82L 29.3% -201p (-1.74/trade) / against: 127 trades 35W 92L 27.6% -88p (-0.69/trade) / neutral: 271 trades 83W 188L 30.6% -542p (-2.00/trade) / unknown: 29 trades 11W 18L 37.9% +10p (+0.34/trade)
+  tiny year2: with: 200 trades 60W 140L 30.0% -279p (-1.40/trade) / against: 185 trades 56W 129L 30.3% -218p (-1.18/trade) / neutral: 267 trades 96W 171L 36.0% -51p (-0.19/trade)
+[1b Dow two above | E2a-MM]
+  small year1: with: 7 trades 3W 4L 42.9% -78p (-11.17/trade) / against: 13 trades 7W 6L 53.8% -30p (-2.35/trade) / neutral: 6 trades 3W 3L 50.0% -12p (-1.95/trade) / unknown: 9 trades 7W 2L 77.8% +33p (+3.67/trade)
+  small year2: with: 11 trades 6W 5L 54.5% +25p (+2.26/trade) / against: 23 trades 16W 7L 69.6% +105p (+4.57/trade) / neutral: 22 trades 14W 8L 63.6% +16p (+0.73/trade)
+  tiny year1: with: 60 trades 29W 31L 48.3% -259p (-4.31/trade) / against: 59 trades 32W 27L 54.2% -150p (-2.53/trade) / neutral: 127 trades 70W 57L 55.1% -277p (-2.18/trade) / unknown: 18 trades 10W 8L 55.6% -34p (-1.91/trade)
+  tiny year2: with: 95 trades 49W 46L 51.6% -210p (-2.21/trade) / against: 96 trades 52W 44L 54.2% -202p (-2.10/trade) / neutral: 142 trades 85W 57L 59.9% -136p (-0.96/trade)
+[1b Dow two above | E2-MM]
+  small year1: with: 4 trades 1W 3L 25.0% -86p (-21.38/trade) / against: 6 trades 4W 2L 66.7% +3p (+0.53/trade) / neutral: 3 trades 2W 1L 66.7% -9p (-3.13/trade) / unknown: 3 trades 2W 1L 66.7% -22p (-7.33/trade)
+  small year2: with: 6 trades 4W 2L 66.7% +4p (+0.67/trade) / against: 11 trades 8W 3L 72.7% +100p (+9.05/trade) / neutral: 13 trades 9W 4L 69.2% +99p (+7.59/trade)
+  tiny year1: with: 22 trades 14W 8L 63.6% -133p (-6.03/trade) / against: 19 trades 7W 12L 36.8% -154p (-8.12/trade) / neutral: 52 trades 30W 22L 57.7% -123p (-2.37/trade) / unknown: 10 trades 4W 6L 40.0% -41p (-4.10/trade)
+  tiny year2: with: 40 trades 24W 16L 60.0% -52p (-1.30/trade) / against: 35 trades 17W 18L 48.6% -104p (-2.98/trade) / neutral: 58 trades 35W 23L 60.3% -114p (-1.96/trade)
+[1b Dow two above | E3-MM]
+  small year1: with: 1 trades 1W 0L 100.0% +8p (+7.90/trade) / against: 2 trades 0W 2L 0.0% -29p (-14.45/trade) / neutral: 1 trades 1W 0L 100.0% +12p (+12.20/trade) / unknown: 2 trades 1W 1L 50.0% -13p (-6.60/trade)
+  small year2: with: 1 trades 1W 0L 100.0% +19p (+19.00/trade) / against: 7 trades 7W 0L 100.0% +114p (+16.29/trade) / neutral: 4 trades 2W 2L 50.0% +23p (+5.85/trade)
+  tiny year1: with: 7 trades 3W 4L 42.9% -31p (-4.40/trade) / against: 8 trades 3W 5L 37.5% -60p (-7.45/trade) / neutral: 21 trades 10W 11L 47.6% -4p (-0.20/trade) / unknown: 3 trades 1W 2L 33.3% -19p (-6.23/trade)
+  tiny year2: with: 23 trades 15W 8L 65.2% +15p (+0.66/trade) / against: 19 trades 10W 9L 52.6% -58p (-3.03/trade) / neutral: 17 trades 11W 6L 64.7% +12p (+0.68/trade)
+[1b Dow two above | E1-N]
+  small year1: with: 20 trades 11W 9L 55.0% +33p (+1.63/trade) / against: 29 trades 17W 12L 58.6% -108p (-3.74/trade) / neutral: 17 trades 4W 13L 23.5% -197p (-11.60/trade) / unknown: 17 trades 11W 6L 64.7% -31p (-1.81/trade)
+  small year2: with: 37 trades 12W 25L 32.4% -293p (-7.91/trade) / against: 36 trades 23W 13L 63.9% +76p (+2.11/trade) / neutral: 38 trades 18W 20L 47.4% -100p (-2.64/trade)
+  tiny year1: with: 121 trades 63W 58L 52.1% -84p (-0.70/trade) / against: 134 trades 63W 71L 47.0% -168p (-1.25/trade) / neutral: 283 trades 128W 155L 45.2% -432p (-1.53/trade) / unknown: 31 trades 14W 17L 45.2% -27p (-0.88/trade)
+  tiny year2: with: 206 trades 101W 105L 49.0% -304p (-1.48/trade) / against: 191 trades 80W 111L 41.9% -184p (-0.96/trade) / neutral: 278 trades 136W 142L 48.9% -257p (-0.92/trade)
+[2a SMA75 slope 12x shape | E1-MM]
+  small year1: with: 38 trades 11W 27L 28.9% -193p (-5.08/trade) / against: 41 trades 13W 28L 31.7% -97p (-2.37/trade)
+  small year2: with: 40 trades 16W 24L 40.0% +169p (+4.22/trade) / against: 71 trades 23W 48L 32.4% -121p (-1.70/trade)
+  tiny year1: with: 227 trades 69W 158L 30.4% -205p (-0.90/trade) / against: 316 trades 94W 222L 29.7% -616p (-1.95/trade)
+  tiny year2: with: 245 trades 76W 169L 31.0% -201p (-0.82/trade) / against: 407 trades 136W 271L 33.4% -347p (-0.85/trade)
+[2a SMA75 slope 12x shape | E2a-MM]
+  small year1: with: 17 trades 8W 9L 47.1% -82p (-4.79/trade) / against: 18 trades 12W 6L 66.7% -6p (-0.33/trade)
+  small year2: with: 25 trades 17W 8L 68.0% +104p (+4.14/trade) / against: 31 trades 19W 12L 61.3% +43p (+1.37/trade)
+  tiny year1: with: 108 trades 58W 50L 53.7% -251p (-2.32/trade) / against: 156 trades 83W 73L 53.2% -469p (-3.00/trade)
+  tiny year2: with: 119 trades 67W 52L 56.3% -127p (-1.07/trade) / against: 214 trades 119W 95L 55.6% -422p (-1.97/trade)
+[2a SMA75 slope 12x shape | E2-MM]
+  small year1: with: 8 trades 4W 4L 50.0% -50p (-6.29/trade) / against: 8 trades 5W 3L 62.5% -63p (-7.92/trade)
+  small year2: with: 13 trades 12W 1L 92.3% +256p (+19.65/trade) / against: 17 trades 9W 8L 52.9% -53p (-3.14/trade)
+  tiny year1: with: 36 trades 19W 17L 52.8% -187p (-5.19/trade) / against: 67 trades 36W 31L 53.7% -264p (-3.95/trade)
+  tiny year2: with: 49 trades 27W 22L 55.1% -176p (-3.59/trade) / against: 84 trades 49W 35L 58.3% -94p (-1.12/trade)
+[2a SMA75 slope 12x shape | E3-MM]
+  small year1: with: 4 trades 1W 3L 25.0% -42p (-10.52/trade) / against: 2 trades 2W 0L 100.0% +20p (+10.05/trade)
+  small year2: with: 4 trades 4W 0L 100.0% +109p (+27.22/trade) / against: 8 trades 6W 2L 75.0% +48p (+5.94/trade)
+  tiny year1: with: 15 trades 6W 9L 40.0% -69p (-4.61/trade) / against: 24 trades 11W 13L 45.8% -44p (-1.84/trade)
+  tiny year2: with: 19 trades 12W 7L 63.2% +4p (+0.18/trade) / against: 40 trades 24W 16L 60.0% -34p (-0.86/trade)
+[2a SMA75 slope 12x shape | E1-N]
+  small year1: with: 40 trades 24W 16L 60.0% -66p (-1.65/trade) / against: 43 trades 19W 24L 44.2% -238p (-5.53/trade)
+  small year2: with: 41 trades 25W 16L 61.0% +27p (+0.66/trade) / against: 70 trades 28W 42L 40.0% -344p (-4.91/trade)
+  tiny year1: with: 242 trades 114W 128L 47.1% -298p (-1.23/trade) / against: 327 trades 154W 173L 47.1% -414p (-1.26/trade)
+  tiny year2: with: 253 trades 116W 137L 45.8% -314p (-1.24/trade) / against: 422 trades 201W 221L 47.6% -431p (-1.02/trade)
+[2b SMA75 slope line TF | E1-MM]
+  small year1: with: 38 trades 11W 27L 28.9% -193p (-5.08/trade) / against: 41 trades 13W 28L 31.7% -97p (-2.37/trade)
+  small year2: with: 40 trades 16W 24L 40.0% +169p (+4.22/trade) / against: 71 trades 23W 48L 32.4% -121p (-1.70/trade)
+  tiny year1: with: 241 trades 79W 162L 32.8% -200p (-0.83/trade) / against: 302 trades 84W 218L 27.8% -620p (-2.05/trade)
+  tiny year2: with: 259 trades 83W 176L 32.0% -129p (-0.50/trade) / against: 393 trades 129W 264L 32.8% -419p (-1.07/trade)
+[2b SMA75 slope line TF | E2a-MM]
+  small year1: with: 17 trades 8W 9L 47.1% -82p (-4.79/trade) / against: 18 trades 12W 6L 66.7% -6p (-0.33/trade)
+  small year2: with: 25 trades 17W 8L 68.0% +104p (+4.14/trade) / against: 31 trades 19W 12L 61.3% +43p (+1.37/trade)
+  tiny year1: with: 115 trades 67W 48L 58.3% -204p (-1.77/trade) / against: 149 trades 74W 75L 49.7% -516p (-3.46/trade)
+  tiny year2: with: 125 trades 71W 54L 56.8% -114p (-0.91/trade) / against: 208 trades 115W 93L 55.3% -435p (-2.09/trade)
+[2b SMA75 slope line TF | E2-MM]
+  small year1: with: 8 trades 4W 4L 50.0% -50p (-6.29/trade) / against: 8 trades 5W 3L 62.5% -63p (-7.92/trade)
+  small year2: with: 13 trades 12W 1L 92.3% +256p (+19.65/trade) / against: 17 trades 9W 8L 52.9% -53p (-3.14/trade)
+  tiny year1: with: 43 trades 24W 19L 55.8% -144p (-3.34/trade) / against: 60 trades 31W 29L 51.7% -308p (-5.12/trade)
+  tiny year2: with: 54 trades 28W 26L 51.9% -204p (-3.79/trade) / against: 79 trades 48W 31L 60.8% -66p (-0.83/trade)
+[2b SMA75 slope line TF | E3-MM]
+  small year1: with: 4 trades 1W 3L 25.0% -42p (-10.52/trade) / against: 2 trades 2W 0L 100.0% +20p (+10.05/trade)
+  small year2: with: 4 trades 4W 0L 100.0% +109p (+27.22/trade) / against: 8 trades 6W 2L 75.0% +48p (+5.94/trade)
+  tiny year1: with: 15 trades 6W 9L 40.0% -70p (-4.65/trade) / against: 24 trades 11W 13L 45.8% -44p (-1.81/trade)
+  tiny year2: with: 26 trades 14W 12L 53.8% -30p (-1.17/trade) / against: 33 trades 22W 11L 66.7% -0p (-0.01/trade)
+[2b SMA75 slope line TF | E1-N]
+  small year1: with: 40 trades 24W 16L 60.0% -66p (-1.65/trade) / against: 43 trades 19W 24L 44.2% -238p (-5.53/trade)
+  small year2: with: 41 trades 25W 16L 61.0% +27p (+0.66/trade) / against: 70 trades 28W 42L 40.0% -344p (-4.91/trade)
+  tiny year1: with: 256 trades 120W 136L 46.9% -353p (-1.38/trade) / against: 313 trades 148W 165L 47.3% -358p (-1.14/trade)
+  tiny year2: with: 268 trades 121W 147L 45.1% -331p (-1.23/trade) / against: 407 trades 196W 211L 48.2% -414p (-1.02/trade)
+[3a SMA20 vs 75 order | E1-MM]
+  small year1: with: 35 trades 11W 24L 31.4% -121p (-3.46/trade) / against: 44 trades 13W 31L 29.5% -169p (-3.84/trade)
+  small year2: with: 55 trades 21W 34L 38.2% +85p (+1.55/trade) / against: 56 trades 18W 38L 32.1% -37p (-0.66/trade)
+  tiny year1: with: 254 trades 73W 181L 28.7% -338p (-1.33/trade) / against: 289 trades 90W 199L 31.1% -482p (-1.67/trade)
+  tiny year2: with: 271 trades 81W 190L 29.9% -287p (-1.06/trade) / against: 381 trades 131W 250L 34.4% -261p (-0.69/trade)
+[3a SMA20 vs 75 order | E2a-MM]
+  small year1: with: 16 trades 9W 7L 56.2% -32p (-1.97/trade) / against: 19 trades 11W 8L 57.9% -56p (-2.94/trade)
+  small year2: with: 27 trades 18W 9L 66.7% +106p (+3.94/trade) / against: 29 trades 18W 11L 62.1% +40p (+1.37/trade)
+  tiny year1: with: 113 trades 58W 55L 51.3% -347p (-3.07/trade) / against: 151 trades 83W 68L 55.0% -372p (-2.47/trade)
+  tiny year2: with: 126 trades 67W 59L 53.2% -189p (-1.50/trade) / against: 207 trades 119W 88L 57.5% -359p (-1.74/trade)
+[3a SMA20 vs 75 order | E2-MM]
+  small year1: with: 6 trades 3W 3L 50.0% -35p (-5.87/trade) / against: 10 trades 6W 4L 60.0% -78p (-7.85/trade)
+  small year2: with: 14 trades 13W 1L 92.9% +267p (+19.06/trade) / against: 16 trades 8W 8L 50.0% -65p (-4.04/trade)
+  tiny year1: with: 38 trades 20W 18L 52.6% -156p (-4.10/trade) / against: 65 trades 35W 30L 53.8% -296p (-4.55/trade)
+  tiny year2: with: 47 trades 26W 21L 55.3% -178p (-3.78/trade) / against: 86 trades 50W 36L 58.1% -92p (-1.07/trade)
+[3a SMA20 vs 75 order | E3-MM]
+  small year1: with: 3 trades 1W 2L 33.3% -27p (-8.97/trade) / against: 3 trades 2W 1L 66.7% +5p (+1.63/trade)
+  small year2: with: 5 trades 5W 0L 100.0% +127p (+25.36/trade) / against: 7 trades 5W 2L 71.4% +30p (+4.23/trade)
+  tiny year1: with: 14 trades 6W 8L 42.9% -63p (-4.52/trade) / against: 25 trades 11W 14L 44.0% -50p (-2.00/trade)
+  tiny year2: with: 18 trades 12W 6L 66.7% +15p (+0.82/trade) / against: 41 trades 24W 17L 58.5% -46p (-1.11/trade)
+[3a SMA20 vs 75 order | E1-N]
+  small year1: with: 37 trades 22W 15L 59.5% -57p (-1.55/trade) / against: 46 trades 21W 25L 45.7% -247p (-5.36/trade)
+  small year2: with: 57 trades 32W 25L 56.1% -124p (-2.18/trade) / against: 54 trades 21W 33L 38.9% -193p (-3.57/trade)
+  tiny year1: with: 269 trades 124W 145L 46.1% -361p (-1.34/trade) / against: 300 trades 144W 156L 48.0% -351p (-1.17/trade)
+  tiny year2: with: 280 trades 123W 157L 43.9% -364p (-1.30/trade) / against: 395 trades 194W 201L 49.1% -380p (-0.96/trade)
+[3b SMA tangled (no/yes) | E1-MM]
+  small year1: no: 53 trades 14W 39L 26.4% -214p (-4.03/trade) / yes: 26 trades 10W 16L 38.5% -77p (-2.95/trade)
+  small year2: no: 73 trades 24W 49L 32.9% -91p (-1.25/trade) / yes: 38 trades 15W 23L 39.5% +139p (+3.67/trade)
+  tiny year1: no: 394 trades 113W 281L 28.7% -746p (-1.89/trade) / yes: 149 trades 50W 99L 33.6% -75p (-0.50/trade)
+  tiny year2: no: 480 trades 159W 321L 33.1% -190p (-0.39/trade) / yes: 172 trades 53W 119L 30.8% -358p (-2.08/trade)
+[3b SMA tangled (no/yes) | E2a-MM]
+  small year1: no: 24 trades 12W 12L 50.0% -141p (-5.86/trade) / yes: 11 trades 8W 3L 72.7% +53p (+4.84/trade)
+  small year2: no: 31 trades 22W 9L 71.0% +198p (+6.40/trade) / yes: 25 trades 14W 11L 56.0% -52p (-2.09/trade)
+  tiny year1: no: 191 trades 96W 95L 50.3% -675p (-3.53/trade) / yes: 73 trades 45W 28L 61.6% -45p (-0.61/trade)
+  tiny year2: no: 238 trades 139W 99L 58.4% -207p (-0.87/trade) / yes: 95 trades 47W 48L 49.5% -342p (-3.60/trade)
+[3b SMA tangled (no/yes) | E2-MM]
+  small year1: no: 10 trades 5W 5L 50.0% -98p (-9.78/trade) / yes: 6 trades 4W 2L 66.7% -16p (-2.65/trade)
+  small year2: no: 17 trades 11W 6L 64.7% +44p (+2.57/trade) / yes: 13 trades 10W 3L 76.9% +158p (+12.19/trade)
+  tiny year1: no: 68 trades 31W 37L 45.6% -438p (-6.45/trade) / yes: 35 trades 24W 11L 68.6% -13p (-0.37/trade)
+  tiny year2: no: 96 trades 56W 40L 58.3% -126p (-1.31/trade) / yes: 37 trades 20W 17L 54.1% -144p (-3.90/trade)
+[3b SMA tangled (no/yes) | E3-MM]
+  small year1: no: 4 trades 2W 2L 50.0% -15p (-3.68/trade) / yes: 2 trades 1W 1L 50.0% -7p (-3.65/trade)
+  small year2: no: 9 trades 7W 2L 77.8% +101p (+11.26/trade) / yes: 3 trades 3W 0L 100.0% +55p (+18.37/trade)
+  tiny year1: no: 25 trades 9W 16L 36.0% -99p (-3.97/trade) / yes: 14 trades 8W 6L 57.1% -14p (-1.01/trade)
+  tiny year2: no: 42 trades 29W 13L 69.0% +29p (+0.70/trade) / yes: 17 trades 7W 10L 41.2% -60p (-3.54/trade)
+[3b SMA tangled (no/yes) | E1-N]
+  small year1: no: 56 trades 30W 26L 53.6% -127p (-2.27/trade) / yes: 27 trades 13W 14L 48.1% -177p (-6.55/trade)
+  small year2: no: 73 trades 30W 43L 41.1% -392p (-5.37/trade) / yes: 38 trades 23W 15L 60.5% +75p (+1.97/trade)
+  tiny year1: no: 414 trades 192W 222L 46.4% -627p (-1.51/trade) / yes: 155 trades 76W 79L 49.0% -84p (-0.54/trade)
+  tiny year2: no: 494 trades 232W 262L 47.0% -528p (-1.07/trade) / yes: 181 trades 85W 96L 47.0% -216p (-1.20/trade)
+[4a MACD hist sign | E1-MM]
+  small year1: with: 19 trades 5W 14L 26.3% -54p (-2.87/trade) / against: 60 trades 19W 41L 31.7% -236p (-3.93/trade)
+  small year2: with: 36 trades 15W 21L 41.7% +267p (+7.42/trade) / against: 75 trades 24W 51L 32.0% -219p (-2.92/trade)
+  tiny year1: with: 178 trades 60W 118L 33.7% -52p (-0.29/trade) / against: 365 trades 103W 262L 28.2% -768p (-2.11/trade)
+  tiny year2: with: 205 trades 72W 133L 35.1% -16p (-0.08/trade) / against: 447 trades 140W 307L 31.3% -532p (-1.19/trade)
+[4a MACD hist sign | E2a-MM]
+  small year1: with: 4 trades 2W 2L 50.0% -16p (-3.95/trade) / against: 31 trades 18W 13L 58.1% -72p (-2.31/trade)
+  small year2: with: 23 trades 15W 8L 65.2% +133p (+5.80/trade) / against: 33 trades 21W 12L 63.6% +13p (+0.39/trade)
+  tiny year1: with: 85 trades 49W 36L 57.6% -69p (-0.81/trade) / against: 179 trades 92W 87L 51.4% -651p (-3.64/trade)
+  tiny year2: with: 114 trades 64W 50L 56.1% -189p (-1.66/trade) / against: 219 trades 122W 97L 55.7% -359p (-1.64/trade)
+[4a MACD hist sign | E2-MM]
+  small year1: with: 3 trades 1W 2L 33.3% -16p (-5.23/trade) / against: 13 trades 8W 5L 61.5% -98p (-7.54/trade)
+  small year2: with: 12 trades 8W 4L 66.7% +198p (+16.51/trade) / against: 18 trades 13W 5L 72.2% +4p (+0.23/trade)
+  tiny year1: with: 29 trades 19W 10L 65.5% -17p (-0.59/trade) / against: 74 trades 36W 38L 48.6% -434p (-5.87/trade)
+  tiny year2: with: 51 trades 27W 24L 52.9% -155p (-3.04/trade) / against: 82 trades 49W 33L 59.8% -115p (-1.40/trade)
+[4a MACD hist sign | E3-MM]
+  small year1: with: 1 trades 0W 1L 0.0% -14p (-13.70/trade) / against: 5 trades 3W 2L 60.0% -8p (-1.66/trade)
+  small year2: with: 6 trades 4W 2L 66.7% +66p (+11.03/trade) / against: 6 trades 6W 0L 100.0% +90p (+15.03/trade)
+  tiny year1: with: 13 trades 9W 4L 69.2% +20p (+1.55/trade) / against: 26 trades 8W 18L 30.8% -134p (-5.13/trade)
+  tiny year2: with: 24 trades 13W 11L 54.2% -49p (-2.05/trade) / against: 35 trades 23W 12L 65.7% +18p (+0.53/trade)
+[4a MACD hist sign | E1-N]
+  small year1: with: 21 trades 8W 13L 38.1% -123p (-5.84/trade) / against: 62 trades 35W 27L 56.5% -181p (-2.92/trade)
+  small year2: with: 35 trades 21W 14L 60.0% +53p (+1.52/trade) / against: 76 trades 32W 44L 42.1% -370p (-4.87/trade)
+  tiny year1: with: 186 trades 93W 93L 50.0% -144p (-0.78/trade) / against: 383 trades 175W 208L 45.7% -567p (-1.48/trade)
+  tiny year2: with: 210 trades 102W 108L 48.6% -304p (-1.45/trade) / against: 465 trades 215W 250L 46.2% -440p (-0.95/trade)
+[4b MACD hist change | E1-MM]
+  small year1: with: 20 trades 6W 14L 30.0% -77p (-3.85/trade) / against: 59 trades 18W 41L 30.5% -213p (-3.61/trade)
+  small year2: with: 41 trades 15W 26L 36.6% +228p (+5.55/trade) / against: 70 trades 24W 46L 34.3% -180p (-2.57/trade)
+  tiny year1: with: 171 trades 54W 117L 31.6% -263p (-1.54/trade) / against: 372 trades 109W 263L 29.3% -558p (-1.50/trade)
+  tiny year2: with: 215 trades 69W 146L 32.1% +42p (+0.20/trade) / against: 437 trades 143W 294L 32.7% -590p (-1.35/trade)
+[4b MACD hist change | E2a-MM]
+  small year1: with: 16 trades 8W 8L 50.0% -39p (-2.43/trade) / against: 19 trades 12W 7L 63.2% -48p (-2.55/trade)
+  small year2: with: 24 trades 15W 9L 62.5% +30p (+1.24/trade) / against: 32 trades 21W 11L 65.6% +116p (+3.63/trade)
+  tiny year1: with: 93 trades 54W 39L 58.1% -227p (-2.45/trade) / against: 171 trades 87W 84L 50.9% -492p (-2.88/trade)
+  tiny year2: with: 128 trades 70W 58L 54.7% -148p (-1.16/trade) / against: 205 trades 116W 89L 56.6% -400p (-1.95/trade)
+[4b MACD hist change | E2-MM]
+  small year1: with: 8 trades 4W 4L 50.0% -53p (-6.67/trade) / against: 8 trades 5W 3L 62.5% -60p (-7.54/trade)
+  small year2: with: 13 trades 7W 6L 53.8% -30p (-2.28/trade) / against: 17 trades 14W 3L 82.4% +232p (+13.64/trade)
+  tiny year1: with: 44 trades 23W 21L 52.3% -186p (-4.22/trade) / against: 59 trades 32W 27L 54.2% -266p (-4.50/trade)
+  tiny year2: with: 65 trades 37W 28L 56.9% -96p (-1.47/trade) / against: 68 trades 39W 29L 57.4% -174p (-2.56/trade)
+[4b MACD hist change | E3-MM]
+  small year1: with: 3 trades 1W 2L 33.3% -28p (-9.50/trade) / against: 3 trades 2W 1L 66.7% +6p (+2.17/trade)
+  small year2: with: 9 trades 7W 2L 77.8% +108p (+12.04/trade) / against: 3 trades 3W 0L 100.0% +48p (+16.00/trade)
+  tiny year1: with: 19 trades 10W 9L 52.6% -7p (-0.36/trade) / against: 20 trades 7W 13L 35.0% -106p (-5.32/trade)
+  tiny year2: with: 35 trades 22W 13L 62.9% +8p (+0.23/trade) / against: 24 trades 14W 10L 58.3% -39p (-1.62/trade)
+[4b MACD hist change | E1-N]
+  small year1: with: 21 trades 13W 8L 61.9% -31p (-1.48/trade) / against: 62 trades 30W 32L 48.4% -273p (-4.40/trade)
+  small year2: with: 40 trades 18W 22L 45.0% -72p (-1.80/trade) / against: 71 trades 35W 36L 49.3% -245p (-3.45/trade)
+  tiny year1: with: 189 trades 91W 98L 48.1% -295p (-1.56/trade) / against: 380 trades 177W 203L 46.6% -417p (-1.10/trade)
+  tiny year2: with: 225 trades 106W 119L 47.1% -319p (-1.42/trade) / against: 450 trades 211W 239L 46.9% -425p (-0.95/trade)
+[5a approach sign | E1-MM]
+  small year1: with: 6 trades 3W 3L 50.0% +73p (+12.13/trade) / against: 73 trades 21W 52L 28.8% -363p (-4.97/trade)
+  small year2: with: 15 trades 6W 9L 40.0% +41p (+2.76/trade) / against: 95 trades 33W 62L 34.7% +13p (+0.13/trade) / neutral: 1 trades 0W 1L 0.0% -6p (-6.00/trade)
+  tiny year1: with: 77 trades 21W 56L 27.3% -56p (-0.73/trade) / against: 464 trades 141W 323L 30.4% -774p (-1.67/trade) / neutral: 2 trades 1W 1L 50.0% +10p (+4.95/trade)
+  tiny year2: with: 79 trades 28W 51L 35.4% +46p (+0.59/trade) / against: 570 trades 183W 387L 32.1% -589p (-1.03/trade) / neutral: 3 trades 1W 2L 33.3% -5p (-1.80/trade)
+[5a approach sign | E2a-MM]
+  small year1: with: 3 trades 3W 0L 100.0% +73p (+24.37/trade) / against: 32 trades 17W 15L 53.1% -160p (-5.02/trade)
+  small year2: with: 11 trades 5W 6L 45.5% -71p (-6.44/trade) / against: 45 trades 31W 14L 68.9% +217p (+4.82/trade)
+  tiny year1: with: 30 trades 21W 9L 70.0% +49p (+1.62/trade) / against: 234 trades 120W 114L 51.3% -768p (-3.28/trade)
+  tiny year2: with: 35 trades 18W 17L 51.4% +29p (+0.83/trade) / against: 297 trades 167W 130L 56.2% -580p (-1.95/trade) / neutral: 1 trades 1W 0L 100.0% +2p (+2.20/trade)
+[5a approach sign | E2-MM]
+  small year1: with: 1 trades 0W 1L 0.0% +0p (+0.00/trade) / against: 15 trades 9W 6L 60.0% -114p (-7.58/trade)
+  small year2: with: 6 trades 3W 3L 50.0% +1p (+0.13/trade) / against: 24 trades 18W 6L 75.0% +201p (+8.39/trade)
+  tiny year1: with: 9 trades 5W 4L 55.6% -30p (-3.30/trade) / against: 94 trades 50W 44L 53.2% -422p (-4.49/trade)
+  tiny year2: with: 14 trades 9W 5L 64.3% +18p (+1.26/trade) / against: 119 trades 67W 52L 56.3% -288p (-2.42/trade)
+[5a approach sign | E3-MM]
+  small year1: against: 6 trades 3W 3L 50.0% -22p (-3.67/trade)
+  small year2: with: 4 trades 2W 2L 50.0% -14p (-3.50/trade) / against: 8 trades 8W 0L 100.0% +170p (+21.30/trade)
+  tiny year1: with: 5 trades 3W 2L 60.0% -26p (-5.30/trade) / against: 34 trades 14W 20L 41.2% -87p (-2.55/trade)
+  tiny year2: with: 8 trades 5W 3L 62.5% +0p (+0.06/trade) / against: 51 trades 31W 20L 60.8% -31p (-0.61/trade)
+[5a approach sign | E1-N]
+  small year1: with: 8 trades 5W 3L 62.5% +33p (+4.13/trade) / against: 75 trades 38W 37L 50.7% -337p (-4.49/trade)
+  small year2: with: 16 trades 11W 5L 68.8% +47p (+2.96/trade) / against: 94 trades 42W 52L 44.7% -358p (-3.81/trade) / neutral: 1 trades 0W 1L 0.0% -6p (-6.00/trade)
+  tiny year1: with: 81 trades 28W 53L 34.6% -199p (-2.46/trade) / against: 485 trades 237W 248L 48.9% -520p (-1.07/trade) / neutral: 3 trades 3W 0L 100.0% +7p (+2.47/trade)
+  tiny year2: with: 82 trades 37W 45L 45.1% -122p (-1.49/trade) / against: 590 trades 279W 311L 47.3% -619p (-1.05/trade) / neutral: 3 trades 1W 2L 33.3% -3p (-1.10/trade)
+[5b approach speed | E1-MM]
+  small year1: notfast: 73 trades 23W 50L 31.5% -217p (-2.97/trade) / fast: 6 trades 1W 5L 16.7% -73p (-12.23/trade)
+  small year2: notfast: 108 trades 38W 70L 35.2% +40p (+0.37/trade) / fast: 3 trades 1W 2L 33.3% +8p (+2.70/trade)
+  tiny year1: notfast: 521 trades 161W 360L 30.9% -599p (-1.15/trade) / fast: 22 trades 2W 20L 9.1% -222p (-10.07/trade)
+  tiny year2: notfast: 634 trades 207W 427L 32.6% -545p (-0.86/trade) / fast: 18 trades 5W 13L 27.8% -3p (-0.16/trade)
+[5b approach speed | E2a-MM]
+  small year1: notfast: 34 trades 19W 15L 55.9% -122p (-3.60/trade) / fast: 1 trades 1W 0L 100.0% +35p (+34.90/trade)
+  small year2: notfast: 55 trades 35W 20L 63.6% +123p (+2.24/trade) / fast: 1 trades 1W 0L 100.0% +23p (+22.80/trade)
+  tiny year1: notfast: 254 trades 141W 113L 55.5% -527p (-2.07/trade) / fast: 10 trades 0W 10L 0.0% -192p (-19.25/trade)
+  tiny year2: notfast: 326 trades 183W 143L 56.1% -507p (-1.56/trade) / fast: 7 trades 3W 4L 42.9% -41p (-5.91/trade)
+[5b approach speed | E2-MM]
+  small year1: notfast: 15 trades 8W 7L 53.3% -131p (-8.75/trade) / fast: 1 trades 1W 0L 100.0% +18p (+17.50/trade)
+  small year2: notfast: 29 trades 20W 9L 69.0% +189p (+6.53/trade) / fast: 1 trades 1W 0L 100.0% +13p (+12.90/trade)
+  tiny year1: notfast: 100 trades 55W 45L 55.0% -386p (-3.86/trade) / fast: 3 trades 0W 3L 0.0% -65p (-21.67/trade)
+  tiny year2: notfast: 132 trades 75W 57L 56.8% -297p (-2.25/trade) / fast: 1 trades 1W 0L 100.0% +27p (+26.90/trade)
+[5b approach speed | E3-MM]
+  small year1: notfast: 6 trades 3W 3L 50.0% -22p (-3.67/trade)
+  small year2: notfast: 12 trades 10W 2L 83.3% +156p (+13.03/trade)
+  tiny year1: notfast: 36 trades 17W 19L 47.2% -63p (-1.74/trade) / fast: 3 trades 0W 3L 0.0% -51p (-16.90/trade)
+  tiny year2: notfast: 59 trades 36W 23L 61.0% -31p (-0.52/trade)
+[5b approach speed | E1-N]
+  small year1: notfast: 77 trades 42W 35L 54.5% -193p (-2.51/trade) / fast: 6 trades 1W 5L 16.7% -111p (-18.43/trade)
+  small year2: notfast: 108 trades 52W 56L 48.1% -292p (-2.70/trade) / fast: 3 trades 1W 2L 33.3% -25p (-8.37/trade)
+  tiny year1: notfast: 547 trades 259W 288L 47.3% -592p (-1.08/trade) / fast: 22 trades 9W 13L 40.9% -119p (-5.43/trade)
+  tiny year2: notfast: 657 trades 307W 350L 46.7% -733p (-1.12/trade) / fast: 18 trades 10W 8L 55.6% -12p (-0.67/trade)
+[6 inside range box | E1-MM]
+  small year1: yes: 5 trades 2W 3L 40.0% +46p (+9.14/trade) / no: 74 trades 22W 52L 29.7% -336p (-4.54/trade)
+  small year2: yes: 10 trades 5W 5L 50.0% +44p (+4.44/trade) / no: 101 trades 34W 67L 33.7% +4p (+0.04/trade)
+  tiny year1: yes: 48 trades 15W 33L 31.2% -56p (-1.16/trade) / no: 495 trades 148W 347L 29.9% -765p (-1.55/trade)
+  tiny year2: yes: 44 trades 12W 32L 27.3% -37p (-0.84/trade) / no: 608 trades 200W 408L 32.9% -511p (-0.84/trade)
+[6 inside range box | E2a-MM]
+  small year1: yes: 4 trades 2W 2L 50.0% +25p (+6.15/trade) / no: 31 trades 18W 13L 58.1% -112p (-3.61/trade)
+  small year2: yes: 7 trades 6W 1L 85.7% +39p (+5.59/trade) / no: 49 trades 30W 19L 61.2% +107p (+2.18/trade)
+  tiny year1: yes: 18 trades 9W 9L 50.0% -37p (-2.06/trade) / no: 246 trades 132W 114L 53.7% -682p (-2.77/trade)
+  tiny year2: yes: 21 trades 10W 11L 47.6% -37p (-1.75/trade) / no: 312 trades 176W 136L 56.4% -512p (-1.64/trade)
+[6 inside range box | E2-MM]
+  small year1: yes: 2 trades 0W 2L 0.0% -41p (-20.45/trade) / no: 14 trades 9W 5L 64.3% -73p (-5.20/trade)
+  small year2: yes: 4 trades 2W 2L 50.0% -18p (-4.57/trade) / no: 26 trades 19W 7L 73.1% +220p (+8.48/trade)
+  tiny year1: yes: 5 trades 3W 2L 60.0% +6p (+1.18/trade) / no: 98 trades 52W 46L 53.1% -457p (-4.67/trade)
+  tiny year2: yes: 8 trades 4W 4L 50.0% -8p (-1.05/trade) / no: 125 trades 72W 53L 57.6% -262p (-2.09/trade)
+[6 inside range box | E3-MM]
+  small year1: yes: 1 trades 0W 1L 0.0% -14p (-13.70/trade) / no: 5 trades 3W 2L 60.0% -8p (-1.66/trade)
+  small year2: yes: 2 trades 0W 2L 0.0% -38p (-19.00/trade) / no: 10 trades 10W 0L 100.0% +194p (+19.44/trade)
+  tiny year1: yes: 2 trades 2W 0L 100.0% +9p (+4.40/trade) / no: 37 trades 15W 22L 40.5% -122p (-3.30/trade)
+  tiny year2: yes: 3 trades 1W 2L 33.3% -5p (-1.73/trade) / no: 56 trades 35W 21L 62.5% -26p (-0.46/trade)
+[6 inside range box | E1-N]
+  small year1: yes: 5 trades 4W 1L 80.0% +19p (+3.84/trade) / no: 78 trades 39W 39L 50.0% -323p (-4.14/trade)
+  small year2: yes: 11 trades 7W 4L 63.6% -13p (-1.22/trade) / no: 100 trades 46W 54L 46.0% -304p (-3.04/trade)
+  tiny year1: yes: 51 trades 21W 30L 41.2% -84p (-1.65/trade) / no: 518 trades 247W 271L 47.7% -627p (-1.21/trade)
+  tiny year2: yes: 44 trades 14W 30L 31.8% -89p (-2.02/trade) / no: 631 trades 303W 328L 48.0% -656p (-1.04/trade)
+[7a line role | E1-MM]
+  small year1: original: 37 trades 13W 24L 35.1% -48p (-1.29/trade) / flipped: 42 trades 11W 31L 26.2% -242p (-5.77/trade)
+  small year2: original: 59 trades 18W 41L 30.5% -218p (-3.70/trade) / flipped: 52 trades 21W 31L 40.4% +266p (+5.12/trade)
+  tiny year1: original: 243 trades 72W 171L 29.6% -370p (-1.52/trade) / flipped: 300 trades 91W 209L 30.3% -450p (-1.50/trade)
+  tiny year2: original: 277 trades 91W 186L 32.9% -368p (-1.33/trade) / flipped: 375 trades 121W 254L 32.3% -180p (-0.48/trade)
+[7a line role | E2a-MM]
+  small year1: original: 20 trades 11W 9L 55.0% -78p (-3.92/trade) / flipped: 15 trades 9W 6L 60.0% -9p (-0.59/trade)
+  small year2: original: 29 trades 19W 10L 65.5% +107p (+3.70/trade) / flipped: 27 trades 17W 10L 63.0% +39p (+1.43/trade)
+  tiny year1: original: 120 trades 63W 57L 52.5% -316p (-2.64/trade) / flipped: 144 trades 78W 66L 54.2% -403p (-2.80/trade)
+  tiny year2: original: 144 trades 82W 62L 56.9% -280p (-1.94/trade) / flipped: 189 trades 104W 85L 55.0% -269p (-1.42/trade)
+[7a line role | E2-MM]
+  small year1: original: 8 trades 3W 5L 37.5% -132p (-16.46/trade) / flipped: 8 trades 6W 2L 75.0% +18p (+2.25/trade)
+  small year2: original: 15 trades 9W 6L 60.0% +12p (+0.79/trade) / flipped: 15 trades 12W 3L 80.0% +190p (+12.69/trade)
+  tiny year1: original: 45 trades 23W 22L 51.1% -107p (-2.37/trade) / flipped: 58 trades 32W 26L 55.2% -345p (-5.94/trade)
+  tiny year2: original: 54 trades 33W 21L 61.1% -18p (-0.34/trade) / flipped: 79 trades 43W 36L 54.4% -251p (-3.18/trade)
+[7a line role | E3-MM]
+  small year1: original: 4 trades 2W 2L 50.0% -16p (-4.07/trade) / flipped: 2 trades 1W 1L 50.0% -6p (-2.85/trade)
+  small year2: original: 7 trades 5W 2L 71.4% +28p (+4.07/trade) / flipped: 5 trades 5W 0L 100.0% +128p (+25.58/trade)
+  tiny year1: original: 21 trades 9W 12L 42.9% -5p (-0.24/trade) / flipped: 18 trades 8W 10L 44.4% -108p (-6.01/trade)
+  tiny year2: original: 23 trades 15W 8L 65.2% -14p (-0.59/trade) / flipped: 36 trades 21W 15L 58.3% -17p (-0.48/trade)
+[7a line role | E1-N]
+  small year1: original: 39 trades 24W 15L 61.5% -52p (-1.32/trade) / flipped: 44 trades 19W 25L 43.2% -252p (-5.73/trade)
+  small year2: original: 59 trades 24W 35L 40.7% -295p (-5.01/trade) / flipped: 52 trades 29W 23L 55.8% -22p (-0.42/trade)
+  tiny year1: original: 255 trades 122W 133L 47.8% -282p (-1.10/trade) / flipped: 314 trades 146W 168L 46.5% -430p (-1.37/trade)
+  tiny year2: original: 286 trades 125W 161L 43.7% -597p (-2.09/trade) / flipped: 389 trades 192W 197L 49.4% -148p (-0.38/trade)
+[7b touches | E1-MM]
+  small year1: 1: 5 trades 2W 3L 40.0% +29p (+5.82/trade) / 2: 15 trades 5W 10L 33.3% -18p (-1.21/trade) / 3+: 59 trades 17W 42L 28.8% -301p (-5.11/trade)
+  small year2: 1: 6 trades 2W 4L 33.3% -153p (-25.43/trade) / 2: 22 trades 6W 16L 27.3% -35p (-1.58/trade) / 3+: 83 trades 31W 52L 37.3% +235p (+2.84/trade)
+  tiny year1: 1: 19 trades 7W 12L 36.8% -0p (-0.02/trade) / 2: 128 trades 32W 96L 25.0% -376p (-2.94/trade) / 3+: 396 trades 124W 272L 31.3% -444p (-1.12/trade)
+  tiny year2: 1: 29 trades 8W 21L 27.6% -112p (-3.87/trade) / 2: 143 trades 42W 101L 29.4% -301p (-2.10/trade) / 3+: 480 trades 162W 318L 33.8% -135p (-0.28/trade)
+[7b touches | E2a-MM]
+  small year1: 1: 2 trades 1W 1L 50.0% -16p (-7.85/trade) / 2: 6 trades 4W 2L 66.7% +40p (+6.65/trade) / 3+: 27 trades 15W 12L 55.6% -112p (-4.13/trade)
+  small year2: 1: 2 trades 2W 0L 100.0% +17p (+8.65/trade) / 2: 9 trades 5W 4L 55.6% -21p (-2.36/trade) / 3+: 45 trades 29W 16L 64.4% +150p (+3.33/trade)
+  tiny year1: 1: 8 trades 6W 2L 75.0% +27p (+3.34/trade) / 2: 59 trades 29W 30L 49.2% -208p (-3.53/trade) / 3+: 197 trades 106W 91L 53.8% -538p (-2.73/trade)
+  tiny year2: 1: 10 trades 8W 2L 80.0% +12p (+1.17/trade) / 2: 77 trades 38W 39L 49.4% -287p (-3.73/trade) / 3+: 246 trades 140W 106L 56.9% -273p (-1.11/trade)
+[7b touches | E2-MM]
+  small year1: 1: 1 trades 1W 0L 100.0% +14p (+14.00/trade) / 2: 3 trades 1W 2L 33.3% -13p (-4.30/trade) / 3+: 12 trades 7W 5L 58.3% -115p (-9.57/trade)
+  small year2: 1: 1 trades 1W 0L 100.0% +1p (+0.80/trade) / 2: 3 trades 3W 0L 100.0% +24p (+7.97/trade) / 3+: 26 trades 17W 9L 65.4% +178p (+6.83/trade)
+  tiny year1: 1: 3 trades 1W 2L 33.3% -17p (-5.63/trade) / 2: 21 trades 11W 10L 52.4% -37p (-1.78/trade) / 3+: 79 trades 43W 36L 54.4% -397p (-5.03/trade)
+  tiny year2: 1: 3 trades 3W 0L 100.0% +12p (+3.93/trade) / 2: 32 trades 16W 16L 50.0% -123p (-3.84/trade) / 3+: 98 trades 57W 41L 58.2% -159p (-1.62/trade)
+[7b touches | E3-MM]
+  small year1: 2: 2 trades 1W 1L 50.0% -7p (-3.60/trade) / 3+: 4 trades 2W 2L 50.0% -15p (-3.70/trade)
+  small year2: 3+: 12 trades 10W 2L 83.3% +156p (+13.03/trade)
+  tiny year1: 1: 2 trades 0W 2L 0.0% -20p (-10.05/trade) / 2: 7 trades 3W 4L 42.9% +24p (+3.40/trade) / 3+: 30 trades 14W 16L 46.7% -117p (-3.90/trade)
+  tiny year2: 1: 3 trades 3W 0L 100.0% +15p (+5.13/trade) / 2: 12 trades 5W 7L 41.7% -61p (-5.05/trade) / 3+: 44 trades 28W 16L 63.6% +14p (+0.33/trade)
+[7b touches | E1-N]
+  small year1: 1: 6 trades 4W 2L 66.7% +25p (+4.13/trade) / 2: 15 trades 9W 6L 60.0% +48p (+3.19/trade) / 3+: 62 trades 30W 32L 48.4% -376p (-6.07/trade)
+  small year2: 1: 6 trades 3W 3L 50.0% -110p (-18.32/trade) / 2: 21 trades 9W 12L 42.9% -19p (-0.89/trade) / 3+: 84 trades 41W 43L 48.8% -188p (-2.24/trade)
+  tiny year1: 1: 19 trades 10W 9L 52.6% -43p (-2.28/trade) / 2: 134 trades 60W 74L 44.8% -175p (-1.31/trade) / 3+: 416 trades 198W 218L 47.6% -493p (-1.19/trade)
+  tiny year2: 1: 29 trades 9W 20L 31.0% -140p (-4.84/trade) / 2: 151 trades 70W 81L 46.4% -269p (-1.78/trade) / 3+: 495 trades 238W 257L 48.1% -335p (-0.68/trade)
+[8 day already above average range | E1-MM]
+  small year1: no: 60 trades 19W 41L 31.7% -100p (-1.67/trade) / yes: 14 trades 2W 12L 14.3% -195p (-13.95/trade) / unknown: 5 trades 3W 2L 60.0% +5p (+1.04/trade)
+  small year2: no: 96 trades 35W 61L 36.5% +283p (+2.94/trade) / yes: 15 trades 4W 11L 26.7% -235p (-15.65/trade)
+  tiny year1: no: 398 trades 116W 282L 29.1% -617p (-1.55/trade) / yes: 98 trades 32W 66L 32.7% -189p (-1.93/trade) / unknown: 47 trades 15W 32L 31.9% -14p (-0.30/trade)
+  tiny year2: no: 527 trades 172W 355L 32.6% -586p (-1.11/trade) / yes: 125 trades 40W 85L 32.0% +38p (+0.30/trade)
+[8 day already above average range | E2a-MM]
+  small year1: no: 30 trades 17W 13L 56.7% -50p (-1.65/trade) / yes: 3 trades 1W 2L 33.3% -54p (-18.13/trade) / unknown: 2 trades 2W 0L 100.0% +17p (+8.30/trade)
+  small year2: no: 51 trades 33W 18L 64.7% +141p (+2.77/trade) / yes: 5 trades 3W 2L 60.0% +5p (+0.96/trade)
+  tiny year1: no: 187 trades 96W 91L 51.3% -550p (-2.94/trade) / yes: 52 trades 31W 21L 59.6% -136p (-2.62/trade) / unknown: 25 trades 14W 11L 56.0% -34p (-1.36/trade)
+  tiny year2: no: 276 trades 151W 125L 54.7% -499p (-1.81/trade) / yes: 57 trades 35W 22L 61.4% -50p (-0.87/trade)
+[8 day already above average range | E2-MM]
+  small year1: no: 12 trades 8W 4L 66.7% -21p (-1.78/trade) / yes: 3 trades 0W 3L 0.0% -100p (-33.23/trade) / unknown: 1 trades 1W 0L 100.0% +7p (+7.30/trade)
+  small year2: no: 26 trades 17W 9L 65.4% +136p (+5.23/trade) / yes: 4 trades 4W 0L 100.0% +66p (+16.52/trade)
+  tiny year1: no: 73 trades 39W 34L 53.4% -323p (-4.42/trade) / yes: 18 trades 11W 7L 61.1% -84p (-4.69/trade) / unknown: 12 trades 5W 7L 41.7% -44p (-3.67/trade)
+  tiny year2: no: 105 trades 58W 47L 55.2% -239p (-2.28/trade) / yes: 28 trades 18W 10L 64.3% -31p (-1.10/trade)
+[8 day already above average range | E3-MM]
+  small year1: no: 5 trades 3W 2L 60.0% -1p (-0.16/trade) / yes: 1 trades 0W 1L 0.0% -21p (-21.20/trade)
+  small year2: no: 11 trades 9W 2L 81.8% +100p (+9.05/trade) / yes: 1 trades 1W 0L 100.0% +57p (+56.80/trade)
+  tiny year1: no: 29 trades 11W 18L 37.9% -132p (-4.57/trade) / yes: 7 trades 5W 2L 71.4% +38p (+5.40/trade) / unknown: 3 trades 1W 2L 33.3% -19p (-6.23/trade)
+  tiny year2: no: 48 trades 30W 18L 62.5% -27p (-0.57/trade) / yes: 11 trades 6W 5L 54.5% -4p (-0.32/trade)
+[8 day already above average range | E1-N]
+  small year1: no: 64 trades 36W 28L 56.2% -118p (-1.84/trade) / yes: 14 trades 4W 10L 28.6% -162p (-11.56/trade) / unknown: 5 trades 3W 2L 60.0% -24p (-4.84/trade)
+  small year2: no: 95 trades 47W 48L 49.5% -84p (-0.88/trade) / yes: 16 trades 6W 10L 37.5% -233p (-14.58/trade)
+  tiny year1: no: 417 trades 192W 225L 46.0% -547p (-1.31/trade) / yes: 100 trades 54W 46L 54.0% -107p (-1.07/trade) / unknown: 52 trades 22W 30L 42.3% -57p (-1.09/trade)
+  tiny year2: no: 544 trades 250W 294L 46.0% -654p (-1.20/trade) / yes: 131 trades 67W 64L 51.1% -91p (-0.69/trade)
