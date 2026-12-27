@@ -1,0 +1,30 @@
+item,cell,flag,strict,pmax
+C1,follow 1d,True,False,0.171
+C1,follow 3d,True,False,0.26
+C1,follow 5d,True,False,0.118
+C1,fade 1d,False,False,0.679
+C1,fade 3d,False,False,0.998
+C1,fade 5d,False,False,0.946
+C2,news bias,True,False,0.072
+C3,bounce 20,False,False,0.636
+C3,bounce 40,True,False,0.304
+C4,bounce 20,False,False,0.773
+C4,bounce 40,False,False,0.74
+C5,SP500 <= -1%,False,False,0.311
+C5,SP500 <= -2%,False,False,0.371
+C5,NIKKEI225 <= -1%,False,False,0.623
+C5,NIKKEI225 <= -2%,False,False,0.877
+C6,real yield 20-day,False,False,0.415
+C7,last 3 days range,False,False,0.688
+C7,last 3 days buy,False,False,0.747
+C7,first 3 days range,False,False,0.567
+C7,first 3 days buy,False,False,0.935
+C7,fix pre abs move,False,False,0.47
+C7,fix pre buy,False,False,0.992
+C7,fix post abs move,False,False,0.343
+C7,fix post buy,False,False,0.865
+C8,range,True,False,0.146
+C8,efficiency,False,False,0.684
+C8,next day in same direction,False,False,0.895
+C9,target 100,False,False,0.672
+C9,target 200,False,False,0.709
