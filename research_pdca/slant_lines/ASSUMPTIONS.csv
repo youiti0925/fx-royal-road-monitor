@@ -1,0 +1,16 @@
+id,item,value,material_basis,status
+A1,line points,rising: 2 swing lows second higher; falling: 2 swing highs second lower,"task S1; doctrine_v7 line 280 asks 3 or more points; CORE K17 asks lowest low + 20 candles + 2 extra touches",AI assumption (2 points = candidate only)
+A2,no body close beyond line between the two points,strict (0 margin),"CORE K21: never decided, the owner must decide",AI assumption
+A3,which earlier point,the latest valid one and the earliest valid one,none,AI assumption
+A4,look back for the first point,360 H4 bars,none,AI assumption
+A5,same-line removal,0.5 x H4 ATR at birth bar and at second point,none,AI assumption
+A6,swing marks,B = 2 x ATR; A = 3 x ATR; daily = 2 x daily ATR,none (same marks as watch_lines),AI assumption
+A7,break,H4 close 0.3 ATR beyond and next close beyond,"CORE K28: ATR x0.3, next candle same direction",materials (applying it to daily lines with H4 bars is AI)
+A8,broken line ends,first H4 close back across (no margin),owner M210-M211 say a broken line stays as evidence; no end given,AI assumption
+A9,longest life of a broken line,120 H4 bars,"doctrine line 280: newer latest touch is stronger; no number",AI assumption
+A10,third point tolerance,0.25 x H4 ATR,none (task value),AI assumption
+A11,touch / moved away,0.25 ATR / 1.0 ATR,none (same as watch_lines),AI assumption
+A12,leg start has a line,line within 0.5 H4 ATR,none (task value),AI assumption
+A13,daily point position,H4 bar of that day's extreme,none,AI assumption
+A14,third point counted only before the line is broken,yes,none,AI assumption
+A15,random lines,same slope and birth bar; offset uniform in 60-day range (box) or shuffled real distances (near); 1000 draws,none,AI assumption
