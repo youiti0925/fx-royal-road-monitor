@@ -123,3 +123,6 @@ mainline: 大きい波の78.6%を実体で抜けた,上の足の閉じた足の�
 mainline: 上の足と同じ向き(K27),日足と足の組の上の足の両方が同じ向きで yes,ai_assumption,,mainline.py:sign_count(条件にしていない),
 mainline: 3つそろわない抜けは戻りだけ,3つ未満の抜けの行を外した時の回数,ai_assumption,資料 K27・K43。組み合わせ方は AI,mainline.py:k27_tables(条件にしていない),
 両側の予約: ためと間隔,ためは片側以上(両側も並べる)。注文の間は差(スプレッド)の10倍以上,ai_assumption,,mainline.py:both_tables(王道に足さない),
+mainline2: 最後の波の深さの区切り,61.8/78.6/90%。ひげ・上の足の終値・入る足の終値の3通り,ai_assumption,78.6% は資料 K53。どの波・どの足の実体かは資料に無い。90% は調整役の指定,mainline2.py(条件にしていない),
+mainline2: 型の高さ ÷ 押しの高さ,10/20/30%。反転の型は shape_over_pull の高さ、三角は形の始まりの幅,ai_assumption,資料にも元のスライドにも大きさの数字は無い。所有者 M170 は型の高さの制限を足さないと決めている,mainline2.py(条件にしていない),
+mainline2: 型の長さ・上の足のATR・線を越えた回数,抜けまでの本数の比、上の足のATRで割った高さ、終値が線を移った回数(押しの始まりから・直近200本),ai_assumption,,mainline2.py(記録だけ),
