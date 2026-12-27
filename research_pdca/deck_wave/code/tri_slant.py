@@ -101,6 +101,11 @@ def sizes(d, span, touch_cols):
 
 
 class Tri(S.Shapes):
+    def row(self, method, etype, pattern, e, stop_ref, top_i, low_i, level, break_i, more):
+        height = more.get("height", np.nan)
+        r = super().row(method, etype, pattern, e, stop_ref, top_i, low_i, level, break_i, more)
+        return r and SL.exact_rr(self, r, e, stop_ref, top_i, level, height)
+
     def scan(self, shrink, first_bar=None, last_bar=None):
         L, p = self.L, self.p
         kp, m, n = p["kp"], p["margin"], len(L.c)
@@ -150,6 +155,13 @@ class Tri(S.Shapes):
                         height_pips=height / D.pip_size(self.mk.pair),
                         touches_broken=contacts(L.h, L.c, L.a, line, s0, b - 1),
                         touches_other=contacts(self.neg_l, self.neg_c, L.a, lambda j: -under(j), s0, b - 1),
+                        **{f"{n}_{side}": SL.separate_touches(hh, L.a, ff, i1, i2, w)
+                           for n, w in SL.SEP_W.items()
+                           for side, hh, ff, i1, i2 in (("broken", L.h, line, a1, a2),
+                                                        ("other", self.neg_l, lambda j: -under(j), c1, c2))},
+                        sep_to_break_broken=SL.separate_touches(L.h, L.a, line, a1, a2, 0.6, (a1, b - 1)),
+                        sep_to_break_other=SL.separate_touches(self.neg_l, L.a, lambda j: -under(j), c1, c2, 0.6,
+                                                              (c1, b - 1)),
                         wedge_dir="" if kind != "WEDGE" else ("上向き" if (dhi[b] > 0) == (self.s > 0) else "下向き"),
                         **{"q_" + k: int(v) for k, v in zip(("h1", "h2", "l1", "l2"), key)})
             r = self.tri_row("break", e, hit, b, more)
@@ -297,8 +309,27 @@ def tables(out, cache_dir, slant_dir):
 
     save(sizes(passed(d[d.group == "A"]), span, ("touches_broken", "touches_other")), "tri_slant_size.csv")
 
+    two = lambda y, n: y[(y[f"{n}_broken"] >= 2) & (y[f"{n}_other"] >= 2)]
+    cuts = (("今のまま", lambda y: y),
+            ("抜けた側だけ 端の間で2回以上(0.6)", lambda y: y[y.sep_touches_broken >= 2]),
+            ("両側とも 端の間で2回以上(0.6)", lambda y: two(y, "sep_touches")),
+            ("両側とも 端の間で2回以上(0.3)", lambda y: two(y, "sep_touches_03")),
+            ("抜けた側だけ 抜けの足の前まで2回以上(0.6)", lambda y: y[y.sep_to_break_broken >= 2]),
+            ("両側とも 抜けの足の前まで2回以上(0.6)", lambda y: two(y, "sep_to_break")))
+    f = passed(d[d.group == "A"])
+    f = f[f.first_plain == 1]
+    listed = SL.passed(SL.load(slant_dir))
+    listed = listed[(listed.period == SL.G.USE) & (listed.reading == "first") & (listed.group == "A")]
+    touch = []
+    for fname in SIZE_SETS:
+        ladders, size = SL.FRAME_SETS[fname]
+        known = pd.concat([base[size], listed[listed.ladder.map(SL.SIZE) == size]], ignore_index=True)
+        for cut, fn in cuts:
+            touch.append(SL.numbers(fn(f[f.ladder.isin(ladders)]), span, size, known, frame=fname, cut=cut))
+    save(pd.DataFrame(touch), "tri_slant_touches.csv")
+
     keep = passed(d)
-    cols = ["first_plain", "width_bars", "height_pips", "height_atr", "touches_broken", "touches_other", "ladder", "group", "kind", "wedge_dir", "etype", "side", "time", "entry", "stop", "target", "rr_top", "rr_height",
+    cols = ["sep_touches_broken", "sep_touches_other", "first_plain", "width_bars", "height_pips", "height_atr", "touches_broken", "touches_other", "ladder", "group", "kind", "wedge_dir", "etype", "side", "time", "entry", "stop", "target", "rr_top", "rr_height",
             "line", "break_time", "shrink_ratio", "opp", "top_time", "stop_pips"]
     save(keep[cols], "tri_slant_entries.csv")
 

@@ -172,7 +172,7 @@ def rows_base(c, cache_dir):
 
 def rows_both(c, folder):
     d = B.load(folder)
-    d = d[d.kind.isin((*B.TRIANGLES, "SQUEEZE"))]
+    d = B.uniq(d[d.kind.isin((*B.TRIANGLES, "SQUEEZE"))])       # 同じ場面は入る足ごとに1回
     for r in d.to_dict("records"):
         ltf = r["ladder"].split(">")[1]
         b, s0 = int(r["b"]), int(r["s0"])

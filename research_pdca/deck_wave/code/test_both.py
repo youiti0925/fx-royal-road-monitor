@@ -82,5 +82,21 @@ class Both(unittest.TestCase):
                     pd.testing.assert_frame_equal(run(mk), full, check_dtype=False)
 
 
+class TestSceneCountedOnce(unittest.TestCase):
+    """両側の場面は上の足に関係しない。2つの足の組を足しても、同じ場面は1回。"""
+
+    def test_identical_scenes_are_not_added_twice(self):
+        one = pd.DataFrame([dict(b=10, kind="SYM", time="2024-01-01 00:00:00", news=0, shape_start="2023-12-31"),
+                            dict(b=20, kind="WEDGE", time="2024-01-02 00:00:00", news=0, shape_start="2024-01-01")])
+        two = pd.concat([one.assign(ladder="H4>M15"), one.assign(ladder="H1>M15")], ignore_index=True)
+        self.assertEqual(len(B.pick(two, list(B.SL.FRAME_SETS["大: 2組を合わせて"][0]))), 2)
+        with self.assertRaises(AssertionError):
+            B.stats(two, (873, 177), "big", {})
+
+    def test_the_saved_list_has_no_scene_twice(self):
+        t = pd.read_csv(B.D.STUDY / "tables" / "both_scenes_big.csv", encoding="utf-8-sig")
+        self.assertFalse(t.duplicated(["time", "kind"]).any())
+
+
 if __name__ == "__main__":
     unittest.main()

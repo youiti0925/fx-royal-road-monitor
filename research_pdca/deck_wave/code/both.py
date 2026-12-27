@@ -95,7 +95,7 @@ class Both(S.Shapes):
             if b - xe > p["ext"] * (xe - s0):
                 continue
             span = np.arange(s0, b + 1)
-            a1, c1 = key[0], key[2]
+            a1, a2, c1, c2 = key[:4]
             if (L.c[span] > L.h[a1] + up[b] * (span - a1) + m * L.a[span]).any() or \
                (L.c[span] < L.l[c1] + dn[b] * (span - c1) - m * L.a[span]).any():
                 continue
@@ -109,6 +109,12 @@ class Both(S.Shapes):
             yield dict(kind=k, b=b, s0=s0, upper=float(u[b]), lower=float(v[b]),
                        first_plain=int(not (L.c[su] > line(su)).any() and not (L.c[sl_] < under(sl_)).any()),
                        touches_up=TS.contacts(L.h, L.c, L.a, line, s0, b),
+                       **{f"{n.replace('touches', side)}": SL.separate_touches(hh, L.a, ff, i1, i2, w)
+                          for n, w in SL.SEP_W.items()
+                          for side, hh, ff, i1, i2 in (("up", L.h, line, a1, a2),
+                                                       ("down", self.neg_l, lambda i: -under(i), c1, c2))},
+                       sep_up_to_now=SL.separate_touches(L.h, L.a, line, a1, a2, 0.6, (a1, b)),
+                       sep_down_to_now=SL.separate_touches(self.neg_l, L.a, lambda i: -under(i), c1, c2, 0.6, (c1, b)),
                        touches_down=TS.contacts(self.neg_l, self.neg_c, L.a, lambda i: -under(i), s0, b),
                        high=float(L.h[s0:b + 1].max()), low=float(L.l[s0:b + 1].min()),
                        q_h1=key[0], q_h2=key[1], q_l1=key[2], q_l2=key[3])
@@ -241,6 +247,23 @@ def episodes(d):
     return n
 
 
+PREF = {"H4>M15": 0, "H1>M15": 1, "H1>M5": 0, "M15>M5": 1, "M15>M1": 0}
+
+
+def uniq(d):
+    """場面は入る足だけで決まる(上の足は関係ない)。入る足・形がそろった足・形が同じ物は1回。
+    上の足で変わる列(htf_dir など)は、表の先の組(15分は4時間、5分は1時間)の値を残す。"""
+    if not len(d):
+        return d
+    x = d.assign(_tf=d.ladder.str.split(">").str[1], _p=d.ladder.map(PREF))
+    return x.sort_values("_p", kind="stable").drop_duplicates(["_tf", "b", "kind"]).sort_index().drop(columns=["_tf", "_p"])
+
+
+def pick(d, ladders, kinds=None):
+    x = d[d.ladder.isin(ladders)]
+    return uniq(x if kinds is None else x[x.kind.isin(kinds)])
+
+
 def seen_before(d, entries):
     """形の始まりから判断の時までに、入りがすでにある(一覧の時刻が中にある)。判断の時より後は見ない。"""
     times = np.sort(pd.to_datetime(entries.time).values)
@@ -252,6 +275,7 @@ def seen_before(d, entries):
 def stats(d, span, size, listed):
     days, weeks = span
     n = len(d)
+    assert n == len(uniq(d)), "同じ場面が2回入っている(uniq/pick を通す)"
     out = dict(scenes=n, contractions=episodes(d) if n else 0, owner_goal=T.GOAL[size])
     if not n:
         return dict(out, weeks_none=weeks)
@@ -278,7 +302,7 @@ def tables(out, cache_dir, slant_dir, tri_dir):
     rows, read, k27 = [], [], []
     for fname, (ladders, size) in SL.FRAME_SETS.items():
         for sname, kinds in SETS.items():
-            x = d[d.ladder.isin(ladders) & d.kind.isin(kinds)]
+            x = pick(d, ladders, kinds)
             lab = dict(frame=fname, shape=sname)
             rows.append(dict(lab, reading="asis", **stats(x, span, size, listed[size])))
             rows.append(dict(lab, reading="first", **stats(x[x.first_plain == 1], span, size, listed[size])))
@@ -308,14 +332,25 @@ def tables(out, cache_dir, slant_dir, tri_dir):
     save(pd.DataFrame(rows), "both_counts.csv")
     save(pd.DataFrame(read), "both_readings.csv")
     save(pd.DataFrame(k27), "both_k27.csv")
-    save(TS.sizes(d[d.kind.isin(TRIANGLES)], span, ("touches_up", "touches_down")), "both_size.csv")
+    touch = []
+    for fname in TS.SIZE_SETS:
+        ladders, size = SL.FRAME_SETS[fname]
+        x = pick(d, ladders, TRIANGLES)
+        x = x[x.first_plain == 1]
+        for cut, y in (("今のまま", x),
+                       ("両側とも 端の間で2回以上(0.6)", x[(x.sep_up >= 2) & (x.sep_down >= 2)]),
+                       ("両側とも 端の間で2回以上(0.3)", x[(x.sep_up_03 >= 2) & (x.sep_down_03 >= 2)]),
+                       ("両側とも 判断の足まで2回以上(0.6)", x[(x.sep_up_to_now >= 2) & (x.sep_down_to_now >= 2)])):
+            touch.append(dict(frame=fname, cut=cut, **stats(y, span, size, listed[size])))
+    save(pd.DataFrame(touch), "both_touches.csv")
+    save(TS.sizes(uniq(d[d.kind.isin(TRIANGLES)]), span, ("touches_up", "touches_down")), "both_size.csv")
 
     var = []
     for name in ["base"] + [f"shrink={v}" for v in TS.VARY["shrink"]] + [f"squeeze={n},{k}" for n, k in SQ_VARY]:
         v = load(out, name)
         for fname in ("大: 2組を合わせて", "小: 3組を合わせて"):
             ladders, size = SL.FRAME_SETS[fname]
-            x = v[v.ladder.isin(ladders)]
+            x = pick(v, ladders)
             for sname in ("三角とウェッジ", KINDS["SQUEEZE"]):
                 y = x[x.kind.isin(SETS[sname])]
                 if name.startswith("squeeze") and sname == "三角とウェッジ":
@@ -326,14 +361,14 @@ def tables(out, cache_dir, slant_dir, tri_dir):
                                 per_week=round(len(y) / span[1], 2), per_day=round(len(y) / span[0], 3)))
     save(pd.DataFrame(var), "both_sensitivity.csv")
 
-    hours = d[d.kind.isin(TRIANGLES)].assign(size=lambda x: x.ladder.map(SL.SIZE))
+    hours = uniq(d[d.kind.isin(TRIANGLES)]).assign(size=lambda x: x.ladder.map(SL.SIZE))
     save(hours.groupby(["size", "hour_utc"]).size().reset_index(name="triangle_scenes"), "both_hours.csv")
     cols = ["ladder", "kind", "time", "shape_start", "hour_utc", "news", "htf_dir", "width_now_atr", "width_now_pips",
             "height_pips", "spread_pips", "upper", "lower", "high", "low", "width_bars", "first_plain",
-            "touches_up", "touches_down"] + \
+            "touches_up", "touches_down", "sep_up", "sep_down"] + \
         [f"{r}_{s}_trigger" for r in READINGS for s in ("buy", "sell")] + \
         [f"k27_{s}_{c}" for s in ("buy", "sell") for c in ("buildup", "same_way", "prior_swing", "round")]
-    big = d[d.ladder.map(SL.SIZE) == "big"][cols].round(3)     # 一覧は大きい波だけ(小は行が多いので数だけ)
+    big = uniq(d[d.ladder.map(SL.SIZE) == "big"])[cols].round(3)     # 一覧は大きい波だけ(小は行が多いので数だけ)
     save(big, "both_scenes_big.csv")
 
 

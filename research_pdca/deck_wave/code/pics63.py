@@ -258,10 +258,22 @@ def main(slant_dir, tri_dir, both_dir):
         name = f"tri{n:02d}_{r.kind}.png"
         stack(OUT / name, tri_panel(mk, r))
         key.append((name, r.ladder, r.group, r.side, r.time, r.break_time, r.etype))
+    # 大きい波(15分で入る)の三角4枚。くじ 77
+    t = TS.passed(TS.load(tri_dir))
+    t = t[(t.group == "A") & (t.first_plain == 1) & (t.ladder.map(SL.SIZE) == "big")]
+    print("tri big pool", t.drop_duplicates(["side", "time"]).kind.value_counts().to_dict())
+    for n, r in enumerate(draw(conds, t, 77, lambda r: (r.side, r.opp)), 5):
+        name = f"tri{n:02d}_big_{r.kind}.png"
+        stack(OUT / name, tri_panel(mk, r))
+        key.append((name, r.ladder, r.group, r.side, r.time, r.break_time, r.etype))
     d = B.load(both_dir)
     d = d[d.kind.isin(B.TRIANGLES)]
     conds = [((lambda r: SL.SIZE[r.ladder] == "big"), 2), ((lambda r: SL.SIZE[r.ladder] == "small"), 2)]
     for n, r in enumerate(draw(conds, d, 76, lambda r: (r.ladder, r.time)), 1):
+        if n == 4 and not r.first_plain:        # 4枚目は前に終値が線を越えていた場面だった。first の小さい波から引き直す
+            used = {(x[1], x[4]) for x in key if x[0].startswith("both")}
+            pool = d[(d.first_plain == 1) & (d.ladder.map(SL.SIZE) == "small")]
+            r = draw([(lambda r: (r.ladder, r.time) not in used, 1)], pool, 76, lambda r: (r.ladder, r.time))[0]
         name = f"both{n:02d}_{r.kind}.png"
         stack(OUT / name, both_panel(mk, r))
         key.append((name, r.ladder, "", "", r.time, r.htf_dir, r.kind))

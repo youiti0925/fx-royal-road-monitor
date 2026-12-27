@@ -184,6 +184,35 @@ def alive(A, ln, b, margin):
     return not (A.c[i] > value(ln, i) + margin * A.a[i]).any()
 
 
+def exact_rr(ctx, r, e, stop_ref, top_i, level, height):
+    """利益2倍は丸める前の値で見る(scan.row は小数3けたに丸めるので 1.9996 が通る)。前の丸めた値は rr_round に残す。
+    9けたの丸めは小数の計算の誤差を消すだけ。"""
+    L = ctx.L
+    a = L.a[e] if ctx.p["buf_atr"] == "ltf" else ctx.H.a[int(ctx.j[e])]
+    entry = L.c[e]
+    risk = entry - (stop_ref - ctx.p["buf"] * a)
+    r["rr_round"] = r["rr_top"]
+    r["rr_top"] = round(float((L.h[top_i] - entry) / risk), 9)
+    if height == height:
+        r["rr_height"] = round(float((level + height - entry) / risk), 9)
+    return r
+
+
+SEP = 3                                  # 端と互いから3本より離れた触れだけを1回と数える
+SEP_W = dict(sep_touches=0.6, sep_touches_03=0.3, sep_touches_01=0.1)   # 0.6 = 受け取った関数の幅(ATR×)
+
+
+def separate_touches(high, atr, line, a, b, w, extra=()):
+    """a と b の間(extra=(始め, 終わり) があればその範囲で a・b の近くを除く)で、高値が線の ATR×w 以内に来た回数。"""
+    lo, hi = extra if extra else (a, b)
+    i = np.arange(max(lo, 0), hi + 1)
+    i = i[(np.abs(i - a) > SEP) & (np.abs(i - b) > SEP)]
+    if not len(i):
+        return 0
+    k = i[high[i] >= line(i) - w * atr[i]]
+    return int(1 + (np.diff(k) > SEP).sum()) if len(k) else 0
+
+
 class Slant(S.Shapes):
     """1つの足の組・向き。scan.Shapes からは「上の足の押しが始まった所」と行の作り方を使う。"""
 
@@ -192,6 +221,10 @@ class Slant(S.Shapes):
         self.frame = frame                                  # "ltf"=組 A / "htf"=組 B・C
         self.A = self.L if frame == "ltf" else self.H
         self.F = Frame(self.A, D.pip_size(mk.pair))
+
+    def row(self, method, etype, pattern, e, stop_ref, top_i, low_i, level, break_i, more):
+        r = super().row(method, etype, pattern, e, stop_ref, top_i, low_i, level, break_i, more)
+        return r and exact_rr(self, r, e, stop_ref, top_i, level, float("nan"))
 
     def breaks(self, funnel, first_bar=None, last_bar=None):
         """抜けた線。足 b の抜けは、足 b-1 までで作った線だけを見る。"""
@@ -332,6 +365,8 @@ class Slant(S.Shapes):
         r = self.row("slant_ret", f"touch{touch_no}", "SLANT", u, L.l[low_ret], top_i, low_ret, lv, b, more)
         if not r:
             return None
+        for name, w in SEP_W.items():
+            r[name] = separate_touches(A.h, A.a, lambda i: value(ln, i), ln["a"], ln["b"], w)
         r["rr_break"] = round(float((L.h[ep_top_i] - self.s * r["entry"]) / (self.s * (r["entry"] - r["stop"]))), 3)
         r["opp_ret"] = r["opp"]
         if grp == "A":                                      # 機会 = 上の足の押しの一番先(元の一覧と同じ数え方)
@@ -462,6 +497,16 @@ def tables(out, cache_dir):
             "new_opp_per_day"]
     save(head[cols], "slant_headline.csv")
     save(returns(passed(d), span), "slant_returns.csv")
+    touch = []
+    f = passed(d)
+    f = f[(f.period == G.USE) & (f.reading == "first") & (f.group == "A")]
+    for fname in ("大: 2組を合わせて", "小: 5分で入る2組を合わせて", "小: 3組を合わせて"):
+        ladders, size = FRAME_SETS[fname]
+        for cut, col in TOUCH_CUTS:
+            x = f[f.ladder.isin(ladders)]
+            x = x if col is None else x[x[col] >= 2]
+            touch.append(numbers(x, span, size, base[size], frame=fname, cut=cut))
+    save(pd.DataFrame(touch), "slant_touches.csv")
 
     fun = pd.concat([pd.read_pickle(p) for p in sorted(Path(out).glob("USDJPY_*tf_funnel.pkl"))], ignore_index=True)
     out_rows = []
@@ -520,6 +565,10 @@ def returns(d, span):
                         r[f"within{n}_per_day"] = round(r[f"within{n}_opportunities"] / span[0], 3)
                     rows.append(r)
     return pd.DataFrame(rows)
+
+
+TOUCH_CUTS = (("今のまま", None), ("間の離れた触れ2回以上(ATR×0.6=関数の幅)", "sep_touches"),
+              ("同 ×0.3", "sep_touches_03"), ("同 ×0.1", "sep_touches_01"))
 
 
 if __name__ == "__main__":
