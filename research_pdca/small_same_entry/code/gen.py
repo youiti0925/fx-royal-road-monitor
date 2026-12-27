@@ -114,3 +114,16 @@ def detect(D, htf, s, dirs, etf):
                                 a=a, z=z, c=cl[u], stop=stop, sstart=a - 0.5 * a_e[u], time=L["end"][u],
                                 atrw=H["a"][j]))
     return visits
+
+def weekly(m):
+    """Weekly bid bars, week cut at New York Friday/Sunday 17:00; usable from the following Sunday 17:00 NY."""
+    ny = m.t.dt.tz_localize("UTC").dt.tz_convert("America/New_York").dt.tz_localize(None) + pd.Timedelta("7h")
+    key = ny.dt.normalize() - pd.to_timedelta(ny.dt.weekday, unit="D")
+    g = m.groupby(key.values).agg(o=("BidOpen", "first"), h=("BidHigh", "max"), l=("BidLow", "min"), c=("BidClose", "last"))
+    def utc(x):
+        return (x - pd.Timedelta("7h")).tz_localize("America/New_York", ambiguous=True, nonexistent="shift_forward").tz_convert("UTC").tz_localize(None)
+    d = {k: g[k].values.astype(float) for k in "ohlc"}
+    d["start"] = utc(pd.DatetimeIndex(g.index)).values.astype("datetime64[ns]")
+    d["end"] = utc(pd.DatetimeIndex(g.index) + pd.Timedelta("7D")).values.astype("datetime64[ns]")
+    d["a"] = np.full(len(g), np.nan)  # not used: weekly is a direction frame only
+    return d

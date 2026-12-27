@@ -48,3 +48,31 @@ Union with row B under the same exit E_frozen for B: walk by entry time, skip a 
 visit interval of an already kept same-side trade (one position per wave; no chaining through skipped ones). Yearly pips
 and R; compounding (1 + f R) at f = 1% and 2%, ordered by exit; growth per year and worst drawdown. Overlapping positions
 are treated sequentially, which understates real simultaneous risk.
+
+---
+# Addendum: the larger wave (written before any outcome for these rows was computed)
+
+Reason: costs matter least on big waves. Owner: "もっとでかいところ狙えるポイントもある" (its exact meaning has not been asked;
+reading it as "a larger wave with the same rule" is an AI assumption). Same window, data `< 2024-02-01`, same generalised code.
+
+| row | direction frames (plus the wave frame) | wave frames | entry |
+|---|---|---|---|
+| L | W, D | D, H4 | H1 |
+| L2 | D, H4 | D, H4 | H1 |
+| B (reference) | D, H4 | H4, H1 | M15 |
+
+Weekly bars: NY 17:00 week, pivots 5/5 as everywhere, usable after the week ends. No price data before 2022 is opened, so the
+weekly direction is first known 2022-09-04 21:00 UTC (checked before outcomes; it is up until 2023-01-15, down afterwards
+through 2024-01). L counts only from 2022-09-05: about 21 weeks in year 1 and 52 in year 2 (73 in all).
+
+Exits: E_frozen, E_sym, E_extreme (as above), E_hold5 and E_hold10 = no target; frozen stop; else close at the last 1m price
+of the 5th / 10th NY trading day after the entry day. Data ending first = closed at the last price (counted open_at_end).
+Main reading: 1 min delay, +0.5 pip. No swap/rollover cost is modelled (it matters for multi-day holds).
+
+Reported per row, exit, year as above (no geometry win rate or target size for E_hold), plus long/short split.
+Random, 1000 draws each, same stop/target distances or holding rule as the real trade:
+(a) random eligible H1 bar (B: M15) inside the same visit;
+(b) "direction day": random entry-frame bar close in the same year where the row's direction frames agree with the trade's side;
+(c) "trend only": random entry-frame bar close in the same year, same side as the trade, no condition.
+Fewer than 20 trades in a year = no conclusion possible for that row, whatever the numbers. Cells: 2 rows x 5 exits = 10 new
+(B's 5 are reference). Flag rule as before (both years positive pips and R, above (a)).

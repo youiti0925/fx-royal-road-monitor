@@ -45,3 +45,42 @@ stop/target distances imply. Any next idea on small waves needs a new reason fro
 visits and trades as `own.py`: 56 / 78, +815.2 / +896.7 pips, difference 0. `results.csv` (all metrics, three readings,
 random mean / 95% / p), `trades_main.csv.gz`, `chance.csv`, `combined.csv`. Worst losses below -1R are gaps at the open.
 Read: only fxcm_m1 2022-2024 through `own.load()`, cut at 2024-02-01. The code does not call `study_gate.require()`.
+
+---
+# The larger wave (addendum; `code/run_up.py`, tables `*_up.csv`)
+
+## Answer: not shown to be worth anything
+- L (weekly + daily): 3 trades in year 1, 8 in year 2. **No conclusion possible.** Weekly direction is first known
+  2022-09-04 (no prices before 2022 opened), so it has about 21 + 52 = 73 weeks; it said "up" until 2023-01-15, then "down".
+- L2 (daily + H4 direction, daily/H4 waves, H1 entry): 27 / 31 trades (0.53 / 0.59 a week). Small but countable.
+- Flag rule: 2 of 10 new cells (L E_frozen, 11 trades; L2 E_hold10). A random bar in the visit gives 1.0 on average,
+  P(2 or more) = 0.28. **Nothing beyond chance.**
+
+| L2 | win y1/y2 | pips | total R | against random bar in visit, R mean |
+|---|---|---|---|---|
+| E_frozen | 96/81% | +720/+153 | +4.3/-1.2 | +0.6/-1.7 |
+| E_sym | 52/45% | +362/-192 | -0.2/-3.8 | +1.9/-2.0 |
+| E_extreme | 67/61% | +549/+914 | +3.5/+1.1 | +1.2/+2.9 |
+| E_hold5 | 70/48% | +1808/+819 | +15.3/+2.8 | +16.0/+6.8 |
+| E_hold10 | 59/48% | +3441/+1372 | +30.4/+2.0 | +28.7/+1.7 |
+
+- L2 E_hold10 makes about what any bar in the same visit makes (p .42 / .47); without its best 5 trades +4.3 / -11 R.
+  Random direction day (same side, same stop, same hold): +18 / +2.5 R. Trend only (any day, same side): +10 / +3.7 R.
+
+## Reference row B with the new hold exits (the largest number seen; not a new row)
+| B E_hold10 | year 1 | year 2 |
+|---|---|---|
+| n / win | 56 / 38% | 78 / 32% |
+| pips (long, short) | +4083 (+4447, -364) | +2252 (+1492, +760) |
+| total R / without best 5 | +119 / +12 | +24 / -39 |
+| max drawdown R | 12 | 43 |
+| random bar in visit R / direction day / trend only | +117 / +63 / +38 | -6 / +5 / +9 |
+| growth at 1% (DD) | +186% (11%) | +19% (35%) |
+| growth at 2% (DD) | +566% (22%) | +27% (59%) |
+
+Year 2 rests on fewer than 5 trades; year 1 long profits came in a yen fall (116 -> 130). Up to 7 positions open at once
+(treated sequentially, so real risk is higher). No swap cost. Small stops inflate R (smallest 2.8 pips; sizing as if stop
+>= 20 pips: +92 / +17 R). Picked here after seeing five exits: not evidence.
+
+## Yen trend
+USDJPY 116.1 -> 130.1 (year 1), 130.1 -> 147.0 (year 2). Long/short per cell is in `results_up.csv`.
