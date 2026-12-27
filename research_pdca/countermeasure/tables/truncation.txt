@@ -1,0 +1,6 @@
+cut 2022-08-15 old X0 compared 32 differences 0 only-in-cut (no exit) 0
+cut 2022-08-15 v2 X2 compared 30 differences 0 only-in-cut (no exit) 0
+cut 2023-03-15 old X0 compared 65 differences 0 only-in-cut (no exit) 0
+cut 2023-03-15 v2 X2 compared 61 differences 0 only-in-cut (no exit) 0
+cut 2023-09-15 old X0 compared 110 differences 0 only-in-cut (no exit) 0
+cut 2023-09-15 v2 X2 compared 104 differences 0 only-in-cut (no exit) 0
