@@ -1097,3 +1097,6 @@ YouTubeとかでね
 
 ===== M270 | tapped | 2026-12-27T10:09:05Z (recorded time) | kind=tapped | images: 0 =====
 (質問「「それじゃない」は、どれの事ですか?」への答え)パソコンが違う
+
+===== M271 | typed | 2026-12-27T10:09:28.004Z | kind=typed | images: 0 =====
+itirou0925で合ってる
