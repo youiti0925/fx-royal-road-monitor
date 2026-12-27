@@ -879,3 +879,6 @@ Pdca諦めるなよ
 
 ===== M207 | file attached, no words | 2026-12-26T15:45:17.003Z | kind=upload | images: 16 slides =====
 (FX_Trading_Masterclass_Roadmap.pptx を貼った。本文の言葉なし)
+
+===== M208 | typed | 2026-12-27T01:07:51.266Z | kind=typed | images: 0 =====
+消す理由は？
