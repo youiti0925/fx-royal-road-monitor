@@ -1324,3 +1324,7 @@ SMAの2枚目がよくわからないなんで買いなの？
 
 ===== M336 | typed | 2026-12-27 | kind=typed | images: 0 =====
 王道はどうなった？
+
+===== M337 | typed | 2026-12-27 | kind=typed | images: 1 =====
+これ利確42じゃなくて420じゃない？
+(貼った絵: docs/research/round119/m15_first_strip1.png)

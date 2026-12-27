@@ -1,0 +1,4 @@
+method,lines,lines_per_month,alive_median,alive_max,near3atr_median,near3atr_max,touches,touches_per_line,never_touched,bounce,broke,undecided,bounce_pct,bounce_pct_first_role,n_first,bounce_pct_flipped,n_flipped,legs_with_line,legs_with_fitting_role,legs
+L1,51,2.2,12.0,18,1.0,4,142,2.78,12,81,61,0,57.0,54.4,68,59.5,74,18,18,107
+L2,52,2.2,12.0,17,0.0,5,135,2.6,10,71,64,0,52.6,47.9,71,57.8,64,10,10,107
+L3,30,1.3,7.0,13,0.0,3,67,2.23,9,35,32,0,52.2,51.4,35,53.1,32,11,11,107
