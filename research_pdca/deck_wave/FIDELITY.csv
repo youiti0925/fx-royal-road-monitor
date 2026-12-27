@@ -15,7 +15,7 @@ K13,missing,,一部: 週・日・4時間・1時間・入る足の HH/HL/LH/LL �
 K14,implemented,research_pdca/deck_wave/code/data.py:states,終値で割るまで同じ向き。ひげだけの割れは test_wick_only_keeps_trend
 K15,implemented,research_pdca/deck_wave/code/data.py:states,入る向き=足の組の上の足のダウの向き。M176 の切り替えを入れた時だけ逆が混じる(列 under_m176)
 K16,missing,,山谷の本数は、向きと線は5本(M166)、型は3本(AI)。所有者は未決
-K17,implemented,research_pdca/deck_wave/code/ground.py:owner_lines,受け取った作り(M039→M042→M047→M048)を足さずに呼ぶ。端の離れ20以上、端を除いて2回以上(重み1.5)。始点は一番端の確定した山谷(期間の最安値・最高値でない線もある: lines_anchor_not_lowest)。期間は未定で60・120・250を並べる。記録の列で、入る条件ではない
+K17,missing,,一部(ground.py:owner_lines。289本中65本は期間の一番先を使わず、86本は一番先が終わりの点): 受け取った作り(M039→M042→M047→M048)を足さずに呼ぶ。端の離れ20以上、端を除いて2回以上(重み1.5)。始点は一番端の確定した山谷(期間の最安値・最高値でない線もある: lines_anchor_not_lowest)。期間は未定で60・120・250を並べる。記録の列で、入る条件ではない
 K18,missing,,一部: 一番端から急な順に片側3本まで(M047)。この行の文は「1本だけ」なので、後の答えとどちらを取るかが決まっていない。今の呼び出し側のコードも1本
 K19,missing,,同上
 K20,missing,,一部: 場面ごとの本数(M039だけ / 残した線)と、線が減った場面の一覧 tables/grounds_lines_lost.csv。重み1.5と片側3本で減る場面があるので、満たしたとは言えない
