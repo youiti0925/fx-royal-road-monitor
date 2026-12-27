@@ -1,0 +1,23 @@
+identical big 2022-04-14 17:00:00 signals so far 1 N 125.469 MM/Q7 (125.857, None)
+identical big 2022-05-26 12:45:00 signals so far 3 N 127.253 MM/Q7 (126.924, 125.106)
+identical big 2022-11-21 10:00:00 signals so far 12 N 140.155 MM/Q7 (139.882, 137.5845)
+identical big 2022-12-07 17:45:00 signals so far 14 N 137.302 MM/Q7 (136.749, 132.402)
+identical big 2023-05-18 14:30:00 signals so far 29 N 137.286 MM/Q7 (136.828, 133.8165)
+identical big 2023-07-18 10:30:00 signals so far 33 N 138.666 MM/Q7 (138.407, 137.773)
+identical big 2023-11-17 22:45:00 signals so far 46 N 149.604 MM/Q7 (150.015, 151.723)
+big cut-off check identical for 7 E1 signals
+identical small 2022-03-01 00:30:00 signals so far 4 N 115.291 MM/Q7 (115.425, 115.7635)
+identical small 2022-04-05 21:00:00 signals so far 11 N 122.814 MM/Q7 (122.653, 121.414)
+identical small 2022-08-19 03:05:00 signals so far 46 N 135.69 MM/Q7 (135.479, 134.691)
+identical small 2022-09-14 08:30:00 signals so far 53 N 144.692 MM/Q7 (144.42, 144.501)
+identical small 2023-05-01 14:00:00 signals so far 120 N 136.793 MM/Q7 (136.639, 135.137)
+identical small 2023-07-14 00:55:00 signals so far 138 N 138.418 MM/Q7 (138.787, 138.757)
+identical small 2023-10-20 01:55:00 signals so far 186 N 149.675 MM/Q7 (149.39, 149.464)
+small cut-off check identical for 7 E1 signals
+identical tiny 2022-02-24 14:22:00 signals so far 20 N 114.653 MM/Q7 (114.729, 114.829)
+identical tiny 2022-03-28 07:15:00 signals so far 70 N 122.158 MM/Q7 (122.105, 121.417)
+identical tiny 2022-08-05 15:25:00 signals so far 285 N 133.332 MM/Q7 (133.25, 132.521)
+identical tiny 2023-04-27 23:35:00 signals so far 765 N 134.123 MM/Q7 (134.25, 134.254)
+identical tiny 2023-06-28 03:02:00 signals so far 879 N 144.011 MM/Q7 (144.062, 144.383)
+identical tiny 2023-11-20 16:58:00 signals so far 1174 N 148.914 MM/Q7 (149.007, 149.188)
+tiny cut-off check identical for 6 E1 signals
