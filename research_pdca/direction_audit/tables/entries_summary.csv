@@ -1,0 +1,6 @@
+set,n,evaluable,H4_sys_opp2,D_sys_opp2,either_sys_opp2,H4_side_opp2,D_side_opp2,either_side_opp2,H4_side_agree2,both_D_H4_side_agree2
+royal_sma P2xT1,45,43,0,0,0,0,0,0,42,33
+royal_sma P2xT2,51,50,0,1,1,2,2,3,41,31
+royal_sma P2 T1+T2,96,93,0,1,1,2,2,3,83,64
+scene4 all,3628,3100,58,125,183,692,974,1245,1116,702
+scene4 class a/b/c,959,949,8,0,8,20,17,29,703,548
