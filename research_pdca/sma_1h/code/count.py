@@ -71,17 +71,19 @@ class Book:
             return x["l"][j] - (self.spread[k] + PIP)
         return x["s20"][j] - .5 * self.W.a[j]
 
-    def row(self, kw, stop, early, filt):
+    def row(self, kw, stop, early, filt, keep=None, state=None, cand=None):
         W = self.W
         kw = dict(kw)
         if not filt: kw["slope"] = 0
         P = dict(MID, **kw)
         E = W.signals(**kw)
+        if keep: E = [e for e in E if keep(e)]
         T = []
         for e in E:
             r = self.trade(e["s"], e["i"], self.stop(e["s"], e["i"], stop, e["low"]), early)
             T.append((e, r))
         dirs = {s: W.dir_ok(s, P["slope"], P["order"]) & (W.year > 0) for s in (1, -1)}
+        if state: dirs = {s: dirs[s] & state[s] for s in (1, -1)}
         pool = {}
         for s in (1, -1):
             for j in np.flatnonzero(dirs[s]):
@@ -94,6 +96,7 @@ class Book:
             tot = np.zeros((2, DRAWS)); wins = np.zeros((2, DRAWS))
             for e, r in got:
                 s = e["s"]; c = pool[s, y, self.hour[e["i"]]]; L = e["L"]
+                if cand: c = [j for j in c if cand(s, j, L)]
                 wid = r["width"] * PIP / W.a[e["i"]]
                 for v in (0, 1):
                     val = np.full(len(c), np.nan)

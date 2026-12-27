@@ -71,6 +71,19 @@ class H1:
                     active = armed = False
         return sorted(out, key=lambda e: (e["i"], e["s"]))
 
+    def f_state(self, s):
+        """PREREG addendum F, conditions 2, 3, 5 (bar state)."""
+        x = self.S[s]; s20, s75 = x["s20"], x["s75"]
+        rising = np.r_[np.zeros(3, bool), s20[3:] >= s20[:-3]]
+        side = pd.Series(x["c"] > s75)
+        flips = (side != side.shift()).astype(float).rolling(35).sum().values      # changes inside 36 bars
+        return (s20 > s75) & rising & (flips <= 2)
+
+    def f_low_ok(self, s, j, L):
+        """condition 4: the last L lows all above the 75 SMA."""
+        x = self.S[s]
+        return bool((x["l"][j-L+1:j+1] > x["s75"][j-L+1:j+1]).all())
+
     def fill_minute(self, i):
         """First 1m bar at/after the close of 1H bar i = next bar's open."""
         return int(np.searchsorted(self.D.t, self.end[i]))

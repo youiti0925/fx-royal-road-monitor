@@ -39,3 +39,16 @@ Written after the owner's second material arrived; the 38 rows above had been co
 - Period 2022-02-11..2024-01-31 only (the material's own test year 2024 is not touched beyond January), split in the same two years. Fills, spread, +0.5 pip, stop-first as above. Break-even with 10/10 and 0.5 pip = 52.5%.
 - Random: same side, same 4H state (which average is above; for AI2 also the daily filter), same year, same New York hour of bar start; same 10/10; 1,000 draws, seed 102.
 - Cells now 38 + 3 = 41 rows x 2 years = 82.
+
+## Addendum F — written 2026-12-27T12:42Z, before any F count or F picture
+Why: the owner looked at entry_8.png and asked why it is a buy (20 SMA under the 75 SMA and falling, price under the 75 SMA). The old rows above were already computed and seen. F was given by the coordinator from that question, not chosen from results. The old middle reading is unchanged and counted beside it.
+F = an old middle-reading signal that ALSO passes all of these at the trigger bar (buys; sells mirrored). F is a filter, so F entries are a subset of the old ones:
+1. 75 SMA rising (already required: >= 1.0 ATR over 24 bars).
+2. 20 SMA above 75 SMA (slide 9 GO).
+3. 20 SMA not falling: SMA20[i] >= SMA20[i-3]. (3 bars: AI assumption.)
+4. Every candle from the first touch of the pullback to the trigger has its low above the 75 SMA of that bar. Cluster rows: the same over the cluster candles and the break candle.
+5. Not tangled (AI reading of slide 9 STOP, where closes cross the 75 SMA about 6 times in 38 bars): in the last 36 bars the close changed side of the 75 SMA at most 2 times.
+Known before counting: conditions 2 and 4 would reject the deck's own buy drawings on slides 5 and 7.
+Rows: {basic, cluster} x {S1, S2, S3} x {no early exit, early exit}, filter on; the same 12 for old, F and "removed by F".
+Random: as before. For F the pool also has to satisfy conditions 2, 3, 5 and (with the same number of bars as the real pullback) 4. For old and removed the pool is as before. Both random comparisons (same construction, same width), 1,000 draws.
+F pictures: 8 random F basic signals, seed 1022, docs/research/round102/f_entry_1..8.png.

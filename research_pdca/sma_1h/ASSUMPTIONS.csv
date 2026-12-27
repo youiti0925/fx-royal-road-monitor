@@ -17,3 +17,6 @@ X-A2,(ai_fx p.3) sell side on the opposite cross,used (p.3 draws only the buy),"
 X-A3,(ai_fx p.11) what crosses what in the pro version,EMA20 crosses SMA75,A (used): EMA20 replaces SMA20,B: price crosses EMA20 (the p.11 drawing shows candles and one line),,B not computed,AI assumption — owner to decide
 X-A4,(ai_fx p.11) TP/SL of the pro version,10/10 kept from p.3,A (used): 10/10,,,,AI assumption — owner to decide
 X-A5,(ai_fx) 4H candle boundary,"New York 17:00 based, Friday-17:00 stubs dropped",A (used): as v2.py,B: whatever Forex Tester uses (unknown),,,AI assumption — owner to decide
+F1,"(reading F) what 'lined up' means at a buy (slide 9 GO vs slides 5,7)",both counted: old and F,old: 75 SMA slope only,"F: 20 above 75, 20 not falling, pullback lows above the 75 SMA",,F rejects the deck's own slide 5 and 7 buys,AI assumption — owner to decide
+F2,(reading F) '20 SMA not falling',SMA20 now >= SMA20 3 bars ago,A (used): 3 bars,B: 1 bar,C: the visible shape over the whole pullback,"B, C not computed",AI assumption — owner to decide
+F3,"(reading F, slide 9 STOP) 'tangled'",close changed side of 75 SMA at most 2 times in 36 bars,A (used): 2 in 36,B: any other count,,B not computed; slide 9 STOP shows about 6 changes in 38 bars,AI assumption — owner to decide

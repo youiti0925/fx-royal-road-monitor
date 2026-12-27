@@ -39,14 +39,14 @@ def note(ax, text, xy, xytext, color=INK):
                 arrowprops=dict(arrowstyle="->", color=color, lw=2), bbox=dict(fc="#1f2a36", ec=color), zorder=10)
 
 
-def entry(W, e, num):
+def entry(W, e, num, prefix="", tag="真ん中の読み方"):
     s, i = e["s"], e["i"]; x = W.S[s]
     px = W.D.m["AskOpen" if s > 0 else "BidOpen"].values[W.fill_minute(i)]
     if s > 0: px = max(px, W.D.m.BidOpen.values[W.fill_minute(i)] + .004)
     stop = s * (e["low"] - .25 * (x["c"][i] - e["low"]))
     tp = px + (px - stop)
     up = "上向き" if s > 0 else "下向き"
-    fig, ax, a, b = draw(W, i, f"場面{num}  {pd.Timestamp(W.end[i]):%Y-%m-%d %H時}  {'買い' if s > 0 else '売り'}(真ん中の読み方・損切りはS1)", f"entry_{num}")
+    fig, ax, a, b = draw(W, i, f"場面{num}  {pd.Timestamp(W.end[i]):%Y-%m-%d %H時}  {'買い' if s > 0 else '売り'}({tag}・損切りはS1)", f"entry_{num}")
     n = b - a; lo, hi = min(ax.get_ylim()[0], stop, tp), max(ax.get_ylim()[1], stop, tp)
     pad = (hi - lo) * .14; ax.set_ylim(lo - pad, hi + pad); span = hi - lo + 2 * pad
     lo, hi = lo - pad, hi + pad
@@ -56,13 +56,13 @@ def entry(W, e, num):
         ax.text(n + 6.5, ty, f"{label}\n{price:.3f}", color=col, fontsize=17, va="center")
     top, bot = hi - span * .07, lo + span * .07
     far, near = (top, bot) if s > 0 else (bot, top)
-    k75 = max(8, n - 55)
-    note(ax, f"75 SMA が{up}", (k75, W.S[1]["s75"][a + k75]), (n * .12, near))
+    k75 = n - 14 if prefix else max(8, n - 55)   # F: point at the 75 SMA near the entry
+    note(ax, f"75 SMA が{up}", (k75, W.S[1]["s75"][a + k75]), (n * (.3 if prefix else .12), near))
     t = [j for j in range(e["start"], i + 1) if x["l"][j] <= x["s20"][j] + MID["near"] * W.a[j]]
     j = min(t, key=lambda j: x["l"][j])
     note(ax, "20 SMA に寄った", (j - a, s * x["l"][j]), (n - 30, near), BLUE)
     note(ax, f"反発の{'陽線' if s > 0 else '陰線'}(確定)", (n - 1, s * x["h"][i]), (n - 17, far))
-    fig.savefig(OUT / f"entry_{num}.png", facecolor=BG); plt.close(fig)
+    fig.savefig(OUT / f"{prefix}entry_{num}.png", facecolor=BG); plt.close(fig)
 
 
 def stopscene(W, i, num):

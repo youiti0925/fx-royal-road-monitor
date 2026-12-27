@@ -3,7 +3,7 @@
 scripts/study_gate.py has NOT passed. No picture is owner-approved. USDJPY, entries 2022-02-11..2024-01-31 (used many times before).
 
 ## Numbers
-- 82 cells (38 rows of the 15-slide deck + 3 rows of the second material, x 2 years). 1:1 kept everywhere; no stop/target search.
+- Before reading F (below): 82 cells (38 rows of the 15-slide deck + 3 rows of the second material, x 2 years). 1:1 kept everywhere; no stop/target search.
 - Win rate 25.4% to 61.9%. 0 cells reach the deck's 78%. Win rate above the row's break-even in 29 cells. Pips positive: 25 cells in year 1, 4 in year 2.
 - Against random entries: p<0.05 in 5 of 82 (chance: about 4), p<0.01 in 0; all 5 in year 1. Same-width random: 1 of 76. Nothing is distinguishable from chance.
 - Positive in both years: only cluster break with stop S2, filter on (+272 / +40 pips; with early exit +252 / +33). Year 2 is close to zero; with 82 cells this is not a finding.
@@ -28,6 +28,27 @@ scripts/study_gate.py has NOT passed. No picture is owner-approved. USDJPY, entr
 - ai_fx_entry_1..4.png: random 4H crosses.
 - Against slides 7/8 (AI's eye, not the owner's): 1, 2, 6 look similar. 3, 4, 7, 8 have price going sideways around the 20 SMA; 8 looks like the slide 9 STOP picture. Trigger candles are mostly smaller than the big ones on slides 7/8.
 
+## Reading F (added after the owner asked why entry_8 is a buy; PREREG addendum, rows in tables/rows_f.csv)
+Deck, buy side:
+- p.4「上向き: ロング(買い)のみ」(only the 75 SMA direction). p.5「価格が20 SMAに接触、または一時的に割り込むポイント。」: its drawing has price and the 20 SMA under the 75 SMA at the dip; the marked bullish candle is still under the 75 SMA.
+- p.7「寄り付き: 価格が下落し、20 SMA(青線)に深く接触。」: lows go under the 75 SMA, the 20 SMA dips to / slightly under it, then the big candle.
+- p.8 sell: 20 SMA stays under the 75 SMA; price rallies through the 20 SMA up to the 75 SMA; big bearish candle.
+- p.9 GO「ローソク足、20 SMA、75 SMAが規則正しく並んでいる」; STOP「ローソク足と20 SMA、75 SMAが複雑に絡み合い交錯している」.
+Conflict: p.9 wants candles, 20 and 75 in order; p.5 and p.7 buy right after price fell under the 75 SMA and the 20 SMA went under (p.5) / down to (p.7) it.
+
+F = old signals with 20 above 75, 20 not falling (3 bars), pullback lows above the 75 SMA, not tangled (<=2 side changes in 36 bars). Removes 118 of 300 (20 below 75: 32, 20 falling: 83, low through 75: 69; overlapping).
+entry_8 is removed (20 under 75, low through 75); by the 3-bar test its 20 SMA was NOT falling.
+
+Basic, S1 (S2, S3, early exit, cluster: tables/rows_f.csv):
+- old Y1: 142回 78勝64敗 54.9% +389pips +38,863円 週2.8回 最悪-139 (でたらめ平均+212, p=0.44)
+- F Y1: 88回 54勝34敗 61.4% +711pips +71,053円 週1.7回 最悪-137 (でたらめ平均+281, p=0.24)
+- removed Y1: 54回 24勝30敗 44.4% -322pips
+- old Y2: 158回 80勝78敗 50.6% -1,448pips -144,795円 週3.0回 最悪-273 (でたらめ平均-697, p=0.82)
+- F Y2: 94回 49勝45敗 52.1% -879pips -87,885円 週1.8回 最悪-273 (でたらめ平均-257, p=0.91)
+- removed Y2: 64回 31勝33敗 48.4% -569pips
+F loses money in year 2 with this stop; it is not better than random entries under the same conditions. In F's 24 cells, p<0.05 in 2 (chance: about 1), both cluster S2 year 1.
+Pictures f_entry_1..8.png (seed 1022), AI's eye: none looks like p.7/p.8 in full (deep dip, then a very big candle). Closest: 4. Partly: 2 (big candle, but after a flat stretch) and 8 (trend, but tiny candle). 1, 3, 5, 6, 7 are flat around the 20 SMA with small candles.
+
 ## What the method sees / does not see
 - Sees: slope of the 75 SMA over 24 bars, a touch of the 20 SMA zone, one candle's colour and body size, close vs 20 SMA (cluster: a 6-candle box).
 - Does not see: sideways price while the 75 SMA still slopes ("tangled" on slide 9 is only covered by the slope), horizontal lines, wave shape / Elliott 3rd wave (slide 13), higher timeframes, news, time of day.
@@ -39,15 +60,15 @@ scripts/study_gate.py has NOT passed. No picture is owner-approved. USDJPY, entr
 - Flat filter: better than no filter in 13 of 24 pairs.
 - Candle size: any candle -574 / -804; body >= 1.5 ATR only 29 / 41 trades, -137 / -1,457.
 - Basic rule with S1: year 2 is negative under every one-at-a-time reading.
-- 20 above 75 (slide 9 GO) conflicts with slides 5 and 7, where price and the 20 SMA are below the 75 SMA just before entry.
+- 20 above 75 (slide 9 GO) vs slides 5 and 7: see Reading F.
 
 ## Result is bad: cause and next step
 - Cause: not established. Observed: year 2 win rate is about 50% at 1:1, not above random entries in the same direction; sideways scenes pass the filter.
 - Next step: the owner's answers to the pictures below, then one recount of this same method. No change of method, no stop/target tuning.
 
-## Only the owner can decide (3 pictures)
-1. entry_8.png:「75は上向きでも、値段が横に行ったり来たりしています。これは入る場面ですか?」
-2. entry_3.png:「この小さめの陽線は『明確な陽線』ですか?」
+## Only the owner can decide (pictures)
+1. slide 7 / f_entry_4.png:「お手本の7枚目は、値段がいったん75の線の下に落ちてから買っています。これも買っていいですか?(Fは買いません)」
+2. f_entry_2.png:「横ばいが続いた後の大きい陽線です。これは入る場面ですか?」
 3. entry_2.png:「損切りはこの位置(押しの安値の少し下)でいいですか?」
 
 ## Read / not read
@@ -59,4 +80,4 @@ SOURCES.md. Read: both materials' pictures (15 + 12) and READINGs. Not read: the
 - Recheck: 150 random trades (rows without early exit, filter on) re-walked from raw minutes, 0 mismatches. Early exit, random draws and ai_fx trades were not independently rechecked. No separate reviewer has checked the code against the slides.
 
 ## Run (in code/)
-python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py
+python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count
