@@ -1,0 +1,7 @@
+id,item,value,material
+C00,zone_shape rules (Z01-Z11),"carried over unchanged (../zone_shape/ASSUMPTIONS.csv)",see there
+C01,halves,"calendar midpoint: 2024-02-01..2024-10-15 / 2024-10-16..2025-06-30 (as confirm_line_shape); a trade still open at a half's end is closed there, as zone_shape's year end",PREREG says halves only; AI assumption; written before the new run
+C02,best single day,"day with the largest summed pips by JST entry date (NY trading day by entry / exit printed beside it)",PREREG does not define the day; AI assumption; written before the new run
+C03,Z2 one-open rule,"Z2 = the whole list run with exit RC (its own exits decide which later signals are blocked)",PREREG: same entry method with exit RC; AI reading; written before the new run
+C04,quarters,"calendar quarters of the entry time (UTC); 2024Q1 is Feb-Mar only",AI assumption
+C05,yen,"1 pip = 100 yen at 10,000 units",zone_shape Z10

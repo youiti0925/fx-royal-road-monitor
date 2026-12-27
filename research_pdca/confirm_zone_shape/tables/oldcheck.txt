@@ -1,0 +1,9 @@
+R3x E2a RC+N: 626 trade rows identical to zone_shape (all bands +501 pips); zone 59 trades +854 pips
+R3x E2 RC+N: 259 trade rows identical to zone_shape (all bands +1277 pips); zone 28 trades +796 pips
+R2x E2a RC+N: 618 trade rows identical to zone_shape (all bands -174 pips); zone 59 trades +76 pips
+R2x E2 RC+N: 253 trade rows identical to zone_shape (all bands +520 pips); zone 24 trades +74 pips
+R3x E2a RC+N: all band/year cells identical incl. random mean / p95 / p; zone p 0.012
+R3x E2 RC+N: all band/year cells identical incl. random mean / p95 / p; zone p 0.011
+R2x E2a RC+N: all band/year cells identical incl. random mean / p95 / p; zone p 0.288
+R2x E2 RC+N: all band/year cells identical incl. random mean / p95 / p; zone p 0.24
+required three numbers reproduced: 59/+854, 28/+796, 626/+501
