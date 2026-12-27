@@ -1,0 +1,9 @@
+id,assumption,basis,status
+A1,"wave_pick assumptions A1-A8 carry over (H4, 2x/3x ATR swings, start-moving, etc.)",wave_pick/ASSUMPTIONS.csv,AI assumption
+A2,"A wave is void when an H4 body closes beyond 78.6% retracement",K53 says this for the stop of a Fibonacci entry (それ以上戻すとトレンド失効); using it to choose the wave is the designer's reading,AI assumption; owner not asked
+A3,"The void is judged on the H4 candle",none (timeframe not stated),AI assumption
+A4,"After a void the new wave is the counter-move from the old extreme, at once",none,AI assumption
+A5,"At most one void per H4 close",none,AI assumption
+A6,"Wave end for a trade = extreme before the second bottom/top; direction and start as known at entry",K31 draws the leg then waits for the pullback; details silent,AI assumption
+A7,"Pullback entry = second bottom/top inside 50-61.8%",K31 K32 (price has reached the zone),AI assumption (which price of the shape)
+A8,"Trade entry E1",not in the materials,AI assumption
