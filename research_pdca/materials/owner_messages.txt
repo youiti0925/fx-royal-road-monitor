@@ -1264,3 +1264,8 @@ MSAなんで出てないの？
 ===== M318 | upload | 2026-12-27T12:28:10Z (recorded time) | kind=upload | files: 2 =====
 (ファイル 2 つ)「勝率80% 1時間足SMAトレード完全マニュアル.pptx」「1日1万円スキャルピング戦略.pptx」
 (言葉は無し)
+
+===== M319 | upload | 2026-12-27T12:31:58Z (recorded time) | kind=upload | files: 3 =====
+(その前に)パワポとPDFどっちがいいんだろ
+(ファイル 3 つ)「AI時代のFX手法構築.pdf」「SMC相場のレントゲン.pdf」「1日1万円スキャルピング戦略.pdf」
+(言葉は無し)
