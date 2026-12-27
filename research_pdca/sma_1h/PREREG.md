@@ -67,3 +67,16 @@ Stops: S1 (pullback low = lowest low after e up to i), S2; target 1:1; with and 
 Random: same side, year, hour, among bars where 1 and 5 hold and a leg (2) ended within the last 18 bars; same stop construction and same width; 1,000 draws.
 Hand check of the drawings (not run by code): slide 7 and slide 8 pass; slide 5 FAILS condition 4 (its marked candle closes under the 75 SMA).
 Pictures: 8 random G (k=2.3) signals, seed 1023, docs/research/round102/g_entry_1..8.png.
+
+## Addendum G1 / G2 — written 2026-12-27T12:49Z, before any G1 or G2 count or picture
+POST-HOC: the G losers have been looked at card by card. G1 and G2 were asked for because of what those cards show, on the same two years. Any better number here is not evidence. Old, F and G stay unchanged and are listed beside them. No stop cap, no stop/target search.
+Slide 8 measured again (pixels): the rally is 18 bars from the low to the trigger; it goes THROUGH the 20 SMA (up to about 3 median bodies above it) and up to the 75 SMA; the trigger body is 54 px = 2.8 x the median body of the 20 candles before (19 px); no rally candle is bigger than it. The text says 「接触」, the drawing shoots through. S1 applied to the drawing: stop = 75 px from the trigger close = 3.9 median bodies = 1.4 x the trigger body.
+G1 = G (k = 2.3) with one open position at most (both directions together); a signal whose next-bar open comes before the open trade has exited is skipped. After a stop-out, no new entry in the same direction until a new pullback (AI assumption, both as rows):
+ G1a: after the exit bar, a candle entirely clear of the zone on the trend side (buy: low > SMA20 + 0.25 ATR) and then a new touching candle.
+ G1b: a whole new trend leg (19 closes beyond the 20 SMA, as G) after the exit bar.
+G2 = G1 (G2a on G1a, G2b on G1b) plus the pullback as slides 7/8 draw it (gradual, the trigger candle stands out):
+ (i) the extreme the pullback starts from (buy: highest high of the 48 bars before the trigger; sell: lowest low) is at least 18 bars before the trigger (slide 8: 18, slide 7: 19 from the peak);
+ (ii) no candle against the trade direction between that extreme and the trigger has a body larger than the trigger's.
+ The 48-bar lookback is AI. Condition (i) is what stops a quick V rebound.
+Rows: {G1a, G1b, G2a, G2b} x {S1, S2} x {no early exit, early exit} x {all, buys, sells}; old, F, G (S1, no early exit) shown also by side. Random as before (same side, year, hour; G state; for G2 also condition (i) at the random bar); the random bars do not apply the one-position rule.
+Pictures: G2a with S1, seed 1025: 3 random sells and 5 random from all the other G2a signals, docs/research/round102/g2_entry_1..8.png and g2_sheet.png.

@@ -68,6 +68,13 @@ Pictures g_entry_1..8.png (seed 1023), AI's eye: trend leg + dip + rebound candl
 - Losers' stops were wider than winners' in Y1 (93.7 vs 63.9 mean) but not in Y2 (67.9 vs 62.1). No before-entry difference found that holds in both years.
 - Cards: docs/research/round102/g_loss_*.png, g_win_*.png (sheets g_loss_sheet1..5, g_win_sheet1..2); per card: tables/g_cards_y1.csv; code/loss.py, code/notes.py.
 
+## Readings G1 / G2 (post-hoc, written after seeing the G losers; PREREG addendum; tables/rows_g12.csv)
+- Slide 8 measured: the rally shoots THROUGH the 20 SMA up to the 75 SMA (18 bars), though the text says 「接触」. Trigger body 2.8x the median body; S1 on the drawing would be 3.9 median bodies from entry (G median 10.1; the four Dec 2-5 sells 14 to 25).
+- The code counts a touch at any depth or speed (buy form low <= SMA20 + 0.25 ATR).
+- G1 (one position at a time): S1 Y1 36回 19勝17敗 -89pips / Y2 35回 19勝16敗 -93pips (G: -644 / +292).
+- G2a (+ pullback as drawn): Y1 11回 6勝5敗 -82pips / Y2 3回 2勝1敗 +100pips. No sells at all. Too few to judge.
+- No G1/G2 all-trade cell (32) has p<0.05.
+
 ## What the method sees / does not see
 - Sees: slope of the 75 SMA over 24 bars, a touch of the 20 SMA zone, one candle's colour and body size, close vs 20 SMA (cluster: a 6-candle box).
 - Does not see: sideways price while the 75 SMA still slopes ("tangled" on slide 9 is only covered by the slope), horizontal lines, wave shape / Elliott 3rd wave (slide 13), higher timeframes, news, time of day.
@@ -99,4 +106,4 @@ SOURCES.md. Read: both materials' pictures (15 + 12) and READINGs. Not read: the
 - Recheck: 150 random trades (rows without early exit, filter on) re-walked from raw minutes, 0 mismatches. Early exit, random draws and ai_fx trades were not independently rechecked. No separate reviewer has checked the code against the slides.
 
 ## Run (in code/)
-python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count; python -B g.py pics; python -B g.py count; python -B loss.py; python -B notes.py
+python -B pics.py; python -B count.py; python -B count_ai.py pics; python -B count_ai.py; python -B summary.py; python -B f.py pics; python -B f.py count; python -B g.py pics; python -B g.py count; python -B loss.py; python -B notes.py; python -B g12.py pics; python -B g12.py count
