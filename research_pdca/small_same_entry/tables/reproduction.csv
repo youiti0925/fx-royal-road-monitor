@@ -1,0 +1,3 @@
+year,own_n,gen_n,own_pips,gen_pips,same_visits,same_times,max_abs_diff
+1,56,56,815.2,815.2,True,True,0.0
+2,78,78,896.7,896.7,True,True,0.0
