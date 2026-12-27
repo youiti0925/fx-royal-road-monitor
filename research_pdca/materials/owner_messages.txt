@@ -1238,3 +1238,6 @@ itirou0925で合ってる
 
 ===== M311 | typed | 2026-12-27T11:05:23Z (recorded time) | kind=typed | images: 0 =====
 これ状況によって利確する方向の方がいいものあるかもなあ
+
+===== M312 | typed | 2026-12-27T11:06:23Z (recorded time) | kind=typed | images: 0 =====
+どっちかというと利確してすぐ逆に入りなおすとかだめなのかな
