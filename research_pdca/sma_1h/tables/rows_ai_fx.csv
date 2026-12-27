@@ -1,0 +1,7 @@
+group,change,entry,stop,early_exit,flat_filter,year,entries,no_trade,wins,losses,win_pct,breakeven_pct,pips,yen,worst_pips,maxdd_pips,per_week,median_width_pips,early_exits,open_at_end,rand_mean,rand_p95,rand_p,rand_win_pct
+ai_fx,,AI1 4H 20SMA/75SMA cross 10/10,10pips,no,-,1,17,1,7,10,41.2,52.5,-38,-3850,-10,48,0.34,10.0,0,0,-16,41,0.781,47.8
+ai_fx,,AI1 4H 20SMA/75SMA cross 10/10,10pips,no,-,2,19,2,6,13,31.6,52.5,-79,-7950,-10,88,0.36,10.0,0,0,-41,40,0.873,44.0
+ai_fx,,AI2 20EMA cross + daily D1,10pips,no,-,1,11,1,6,5,54.5,52.5,4,450,-10,31,0.22,10.0,0,0,-16,44,0.387,45.1
+ai_fx,,AI2 20EMA cross + daily D1,10pips,no,-,2,12,1,6,6,50.0,52.5,-6,-600,-10,33,0.23,10.0,0,0,-7,54,0.607,49.9
+ai_fx,,AI2 20EMA cross + daily D2,10pips,no,-,1,8,0,4,4,50.0,52.5,-4,-400,-10,21,0.16,10.0,0,0,-9,36,0.567,46.7
+ai_fx,,AI2 20EMA cross + daily D2,10pips,no,-,2,8,0,4,4,50.0,52.5,-4,-400,-10,32,0.15,10.0,0,0,-6,36,0.635,49.6
