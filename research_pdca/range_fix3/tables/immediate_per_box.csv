@@ -1,0 +1,318 @@
+N,measure,group,box,value
+20,ratio,range,1,0.121
+20,ratio,range,3,0.197
+20,ratio,range,5,0.166
+20,ratio,range,6,0.222
+20,ratio,range,7,0.154
+20,ratio,range,13,0.327
+20,ratio,range,18,0.129
+20,ratio,range,24,0.161
+20,ratio,range,26,0.137
+20,ratio,range,29,0.09
+20,ratio,range,36,0.065
+20,ratio,not,2,0.4
+20,ratio,not,4,0.121
+20,ratio,not,8,0.254
+20,ratio,not,9,0.262
+20,ratio,not,11,0.217
+20,ratio,not,12,0.234
+20,ratio,not,17,0.208
+20,ratio,not,19,0.22
+20,ratio,not,21,0.258
+20,ratio,not,25,0.284
+20,ratio,not,28,0.154
+20,ratio,not,31,0.238
+20,ratio,not,34,0.266
+20,ratio,not,35,0.127
+20,ratio,trend,2022-03-04 21:00:00,0.498
+20,ratio,trend,2022-08-11 16:00:00,0.289
+20,ratio,trend,2022-08-23 20:00:00,0.397
+20,ratio,trend,2022-10-05 04:00:00,0.499
+20,ratio,trend,2022-11-03 20:00:00,0.321
+20,ratio,trend,2023-01-06 17:00:00,0.17
+20,ratio,trend,2023-02-10 13:00:00,0.217
+20,ratio,trend,2023-05-11 16:00:00,0.358
+20,ratio,trend,2023-06-16 08:00:00,0.32
+20,ratio,trend,2023-06-30 08:00:00,0.599
+20,ratio,trend,2023-07-14 08:00:00,0.231
+20,ratio,trend,2023-10-17 16:00:00,0.139
+20,ratio,trend,2023-11-03 20:00:00,0.435
+20,ratio,trend,2023-11-30 21:00:00,0.104
+20,ratio,trend,2023-12-19 17:00:00,0.256
+20,height,range,1,3.928
+20,height,range,3,4.854
+20,height,range,5,3.519
+20,height,range,6,3.922
+20,height,range,7,4.213
+20,height,range,13,5.981
+20,height,range,18,3.846
+20,height,range,24,3.889
+20,height,range,26,4.068
+20,height,range,29,3.646
+20,height,range,36,4.015
+20,height,not,2,5.126
+20,height,not,4,3.798
+20,height,not,8,4.789
+20,height,not,9,5.333
+20,height,not,11,5.09
+20,height,not,12,3.983
+20,height,not,17,3.241
+20,height,not,19,5.478
+20,height,not,21,4.444
+20,height,not,25,5.026
+20,height,not,28,3.11
+20,height,not,31,5.146
+20,height,not,34,4.792
+20,height,not,35,4.422
+20,height,trend,2022-03-04 21:00:00,5.772
+20,height,trend,2022-08-11 16:00:00,5.426
+20,height,trend,2022-08-23 20:00:00,5.234
+20,height,trend,2022-10-05 04:00:00,5.117
+20,height,trend,2022-11-03 20:00:00,4.732
+20,height,trend,2023-01-06 17:00:00,5.154
+20,height,trend,2023-02-10 13:00:00,4.406
+20,height,trend,2023-05-11 16:00:00,5.62
+20,height,trend,2023-06-16 08:00:00,4.95
+20,height,trend,2023-06-30 08:00:00,8.953
+20,height,trend,2023-07-14 08:00:00,4.284
+20,height,trend,2023-10-17 16:00:00,3.863
+20,height,trend,2023-11-03 20:00:00,4.929
+20,height,trend,2023-11-30 21:00:00,4.316
+20,height,trend,2023-12-19 17:00:00,4.321
+20,sma20_cross,range,1,3.0
+20,sma20_cross,range,3,1.0
+20,sma20_cross,range,5,5.0
+20,sma20_cross,range,6,1.0
+20,sma20_cross,range,7,1.0
+20,sma20_cross,range,13,1.0
+20,sma20_cross,range,18,4.0
+20,sma20_cross,range,24,3.0
+20,sma20_cross,range,26,1.0
+20,sma20_cross,range,29,2.0
+20,sma20_cross,range,36,6.0
+20,sma20_cross,not,2,0.0
+20,sma20_cross,not,4,3.0
+20,sma20_cross,not,8,1.0
+20,sma20_cross,not,9,1.0
+20,sma20_cross,not,11,1.0
+20,sma20_cross,not,12,2.0
+20,sma20_cross,not,17,4.0
+20,sma20_cross,not,19,3.0
+20,sma20_cross,not,21,2.0
+20,sma20_cross,not,25,1.0
+20,sma20_cross,not,28,1.0
+20,sma20_cross,not,31,1.0
+20,sma20_cross,not,34,1.0
+20,sma20_cross,not,35,2.0
+20,sma20_cross,trend,2022-03-04 21:00:00,0.0
+20,sma20_cross,trend,2022-08-11 16:00:00,3.0
+20,sma20_cross,trend,2022-08-23 20:00:00,1.0
+20,sma20_cross,trend,2022-10-05 04:00:00,0.0
+20,sma20_cross,trend,2022-11-03 20:00:00,3.5
+20,sma20_cross,trend,2023-01-06 17:00:00,2.0
+20,sma20_cross,trend,2023-02-10 13:00:00,3.0
+20,sma20_cross,trend,2023-05-11 16:00:00,1.0
+20,sma20_cross,trend,2023-06-16 08:00:00,2.0
+20,sma20_cross,trend,2023-06-30 08:00:00,1.0
+20,sma20_cross,trend,2023-07-14 08:00:00,3.0
+20,sma20_cross,trend,2023-10-17 16:00:00,0.0
+20,sma20_cross,trend,2023-11-03 20:00:00,1.0
+20,sma20_cross,trend,2023-11-30 21:00:00,4.0
+20,sma20_cross,trend,2023-12-19 17:00:00,1.0
+20,sma20_75_cross,range,3,0.0
+20,sma20_75_cross,range,5,0.0
+20,sma20_75_cross,range,6,0.0
+20,sma20_75_cross,range,7,0.237
+20,sma20_75_cross,range,13,0.0
+20,sma20_75_cross,range,18,0.0
+20,sma20_75_cross,range,24,0.21
+20,sma20_75_cross,range,26,0.0
+20,sma20_75_cross,range,29,0.606
+20,sma20_75_cross,range,36,0.0
+20,sma20_75_cross,not,2,0.0
+20,sma20_75_cross,not,4,0.0
+20,sma20_75_cross,not,8,0.111
+20,sma20_75_cross,not,9,0.421
+20,sma20_75_cross,not,11,0.167
+20,sma20_75_cross,not,12,0.0
+20,sma20_75_cross,not,17,0.0
+20,sma20_75_cross,not,19,0.526
+20,sma20_75_cross,not,21,0.774
+20,sma20_75_cross,not,25,0.253
+20,sma20_75_cross,not,28,0.0
+20,sma20_75_cross,not,31,0.519
+20,sma20_75_cross,not,34,0.0
+20,sma20_75_cross,not,35,0.161
+20,sma20_75_cross,trend,2022-03-04 21:00:00,0.0
+20,sma20_75_cross,trend,2022-08-11 16:00:00,0.891
+20,sma20_75_cross,trend,2022-08-23 20:00:00,0.0
+20,sma20_75_cross,trend,2022-10-05 04:00:00,0.0
+20,sma20_75_cross,trend,2022-11-03 20:00:00,0.0
+20,sma20_75_cross,trend,2023-01-06 17:00:00,0.886
+20,sma20_75_cross,trend,2023-02-10 13:00:00,0.0
+20,sma20_75_cross,trend,2023-05-11 16:00:00,0.424
+20,sma20_75_cross,trend,2023-06-16 08:00:00,0.213
+20,sma20_75_cross,trend,2023-06-30 08:00:00,0.484
+20,sma20_75_cross,trend,2023-07-14 08:00:00,0.188
+20,sma20_75_cross,trend,2023-10-17 16:00:00,0.214
+20,sma20_75_cross,trend,2023-11-03 20:00:00,0.784
+20,sma20_75_cross,trend,2023-11-30 21:00:00,0.0
+20,sma20_75_cross,trend,2023-12-19 17:00:00,0.0
+40,ratio,range,1,0.085
+40,ratio,range,3,0.3
+40,ratio,range,5,0.192
+40,ratio,range,6,0.408
+40,ratio,range,7,0.081
+40,ratio,range,13,0.121
+40,ratio,range,18,0.173
+40,ratio,range,24,0.102
+40,ratio,range,26,0.303
+40,ratio,range,29,0.082
+40,ratio,range,36,0.099
+40,ratio,not,2,0.347
+40,ratio,not,4,0.039
+40,ratio,not,8,0.191
+40,ratio,not,9,0.184
+40,ratio,not,11,0.147
+40,ratio,not,12,0.175
+40,ratio,not,17,0.247
+40,ratio,not,19,0.216
+40,ratio,not,21,0.069
+40,ratio,not,25,0.171
+40,ratio,not,28,0.13
+40,ratio,not,31,0.086
+40,ratio,not,34,0.133
+40,ratio,not,35,0.252
+40,ratio,trend,2022-03-04 21:00:00,0.481
+40,ratio,trend,2022-08-11 16:00:00,0.062
+40,ratio,trend,2022-08-23 20:00:00,0.314
+40,ratio,trend,2022-10-05 04:00:00,0.414
+40,ratio,trend,2022-11-03 20:00:00,0.175
+40,ratio,trend,2023-01-06 17:00:00,0.096
+40,ratio,trend,2023-02-10 13:00:00,0.233
+40,ratio,trend,2023-05-11 16:00:00,0.185
+40,ratio,trend,2023-06-16 08:00:00,0.282
+40,ratio,trend,2023-06-30 08:00:00,0.308
+40,ratio,trend,2023-07-14 08:00:00,0.338
+40,ratio,trend,2023-10-17 16:00:00,0.185
+40,ratio,trend,2023-11-03 20:00:00,0.092
+40,ratio,trend,2023-11-30 21:00:00,0.185
+40,ratio,trend,2023-12-19 17:00:00,0.124
+40,height,range,1,5.423
+40,height,range,3,10.176
+40,height,range,5,5.186
+40,height,range,6,11.601
+40,height,range,7,5.234
+40,height,range,13,7.66
+40,height,range,18,6.377
+40,height,range,24,5.376
+40,height,range,26,8.355
+40,height,range,29,7.514
+40,height,range,36,4.548
+40,height,not,2,11.486
+40,height,not,4,5.387
+40,height,not,8,6.297
+40,height,not,9,7.296
+40,height,not,11,8.878
+40,height,not,12,6.234
+40,height,not,17,6.868
+40,height,not,19,8.045
+40,height,not,21,5.861
+40,height,not,25,8.274
+40,height,not,28,5.073
+40,height,not,31,7.082
+40,height,not,34,7.257
+40,height,not,35,8.01
+40,height,trend,2022-03-04 21:00:00,12.017
+40,height,trend,2022-08-11 16:00:00,6.026
+40,height,trend,2022-08-23 20:00:00,7.706
+40,height,trend,2022-10-05 04:00:00,9.257
+40,height,trend,2022-11-03 20:00:00,5.312
+40,height,trend,2023-01-06 17:00:00,7.47
+40,height,trend,2023-02-10 13:00:00,6.868
+40,height,trend,2023-05-11 16:00:00,5.826
+40,height,trend,2023-06-16 08:00:00,7.188
+40,height,trend,2023-06-30 08:00:00,11.225
+40,height,trend,2023-07-14 08:00:00,10.42
+40,height,trend,2023-10-17 16:00:00,5.105
+40,height,trend,2023-11-03 20:00:00,7.082
+40,height,trend,2023-11-30 21:00:00,6.227
+40,height,trend,2023-12-19 17:00:00,6.582
+40,sma20_cross,range,3,2.0
+40,sma20_cross,range,5,8.0
+40,sma20_cross,range,6,1.0
+40,sma20_cross,range,7,3.0
+40,sma20_cross,range,13,3.0
+40,sma20_cross,range,18,8.0
+40,sma20_cross,range,24,4.0
+40,sma20_cross,range,26,1.0
+40,sma20_cross,range,29,4.0
+40,sma20_cross,range,36,7.0
+40,sma20_cross,not,2,1.0
+40,sma20_cross,not,4,5.0
+40,sma20_cross,not,8,4.0
+40,sma20_cross,not,9,3.0
+40,sma20_cross,not,11,2.0
+40,sma20_cross,not,12,4.0
+40,sma20_cross,not,17,4.0
+40,sma20_cross,not,19,5.0
+40,sma20_cross,not,21,5.0
+40,sma20_cross,not,25,3.0
+40,sma20_cross,not,28,3.0
+40,sma20_cross,not,31,3.0
+40,sma20_cross,not,34,3.0
+40,sma20_cross,not,35,3.0
+40,sma20_cross,trend,2022-03-04 21:00:00,3.0
+40,sma20_cross,trend,2022-08-11 16:00:00,5.0
+40,sma20_cross,trend,2022-08-23 20:00:00,4.0
+40,sma20_cross,trend,2022-10-05 04:00:00,3.5
+40,sma20_cross,trend,2022-11-03 20:00:00,5.0
+40,sma20_cross,trend,2023-01-06 17:00:00,3.0
+40,sma20_cross,trend,2023-02-10 13:00:00,4.5
+40,sma20_cross,trend,2023-05-11 16:00:00,3.0
+40,sma20_cross,trend,2023-06-16 08:00:00,5.0
+40,sma20_cross,trend,2023-06-30 08:00:00,1.0
+40,sma20_cross,trend,2023-07-14 08:00:00,5.0
+40,sma20_cross,trend,2023-10-17 16:00:00,1.5
+40,sma20_cross,trend,2023-11-03 20:00:00,3.0
+40,sma20_cross,trend,2023-11-30 21:00:00,5.0
+40,sma20_cross,trend,2023-12-19 17:00:00,3.0
+40,sma20_75_cross,range,3,0.0
+40,sma20_75_cross,range,5,0.057
+40,sma20_75_cross,range,6,0.242
+40,sma20_75_cross,range,7,0.237
+40,sma20_75_cross,range,13,0.0
+40,sma20_75_cross,range,18,0.0
+40,sma20_75_cross,range,24,0.37
+40,sma20_75_cross,range,26,0.0
+40,sma20_75_cross,range,29,0.697
+40,sma20_75_cross,range,36,0.0
+40,sma20_75_cross,not,2,0.0
+40,sma20_75_cross,not,4,0.0
+40,sma20_75_cross,not,8,0.481
+40,sma20_75_cross,not,9,0.722
+40,sma20_75_cross,not,11,0.333
+40,sma20_75_cross,not,12,0.0
+40,sma20_75_cross,not,17,0.0
+40,sma20_75_cross,not,19,0.763
+40,sma20_75_cross,not,21,1.0
+40,sma20_75_cross,not,25,0.506
+40,sma20_75_cross,not,28,0.0
+40,sma20_75_cross,not,31,0.519
+40,sma20_75_cross,not,34,0.0
+40,sma20_75_cross,not,35,0.806
+40,sma20_75_cross,trend,2022-03-04 21:00:00,0.0
+40,sma20_75_cross,trend,2022-08-11 16:00:00,1.0
+40,sma20_75_cross,trend,2022-08-23 20:00:00,0.182
+40,sma20_75_cross,trend,2022-10-05 04:00:00,0.026
+40,sma20_75_cross,trend,2022-11-03 20:00:00,0.125
+40,sma20_75_cross,trend,2023-01-06 17:00:00,0.886
+40,sma20_75_cross,trend,2023-02-10 13:00:00,0.321
+40,sma20_75_cross,trend,2023-05-11 16:00:00,1.0
+40,sma20_75_cross,trend,2023-06-16 08:00:00,0.541
+40,sma20_75_cross,trend,2023-06-30 08:00:00,0.484
+40,sma20_75_cross,trend,2023-07-14 08:00:00,0.812
+40,sma20_75_cross,trend,2023-10-17 16:00:00,0.69
+40,sma20_75_cross,trend,2023-11-03 20:00:00,0.784
+40,sma20_75_cross,trend,2023-11-30 21:00:00,0.0
+40,sma20_75_cross,trend,2023-12-19 17:00:00,0.0

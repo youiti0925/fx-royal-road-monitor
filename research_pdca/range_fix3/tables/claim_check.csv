@@ -1,0 +1,43 @@
+frame,E_box,designer,height_atr,cross,abs_drift,three_tests_pass,all_E2_tests_fail
+H4,1,range,5.055,8,0.2484,True,
+H4,2,not,14.06,7,0.2535,False,tall drift
+H4,3,range,3.907,7,0.0465,True,
+H4,4,not,5.778,4,0.0688,False,cross imbalance leg
+H4,5,range,3.575,6,0.0953,True,
+H4,6,range,4.054,10,0.1116,True,
+H4,7,range,5.916,15,0.1009,True,
+H4,8,not,6.373,4,0.0469,False,tall cross
+H4,9,not,12.6,10,0.2647,False,tall drift
+H4,10,unclear,10.196,11,0.2135,False,tall imbalance
+H4,11,not,10.408,6,0.2146,False,tall
+H4,12,not,5.616,4,0.1068,False,cross
+H4,13,range,4.01,8,0.0141,True,
+H4,14,unclear,5.39,8,0.1183,True,
+H4,15,unclear,7.969,14,0.1673,False,tall
+H4,16,unclear,6.699,9,0.0972,False,tall
+H4,17,not,3.828,3,0.32,False,cross drift
+H4,18,range,4.089,9,0.0113,True,
+H4,19,not,6.451,5,0.2709,False,tall cross imbalance drift
+H4,20,unclear,5.054,9,0.0492,True,
+H4,21,not,6.64,4,0.3239,False,tall cross drift
+H4,22,unclear,5.211,8,0.1402,True,
+H4,23,unclear,4.416,6,0.214,True,
+H4,24,range,5.966,17,0.0142,True,
+H4,25,not,14.534,6,0.2931,False,tall drift leg
+H4,26,range,4.183,6,0.0643,True,
+H4,27,unclear,5.165,4,0.2549,False,cross drift leg
+H4,28,not,3.852,6,0.2773,False,drift
+H4,29,range,3.709,9,0.0237,True,
+H4,30,unclear,9.108,7,0.0611,False,tall
+H4,31,not,7.371,6,0.2631,False,tall drift leg
+H4,32,unclear,9.502,9,0.03,False,tall
+H4,33,unclear,4.417,4,0.1837,False,cross imbalance
+H4,34,not,8.42,5,0.1563,False,tall cross imbalance
+H4,35,not,5.539,5,0.1463,False,cross
+H4,36,range,4.659,17,0.0837,True,
+D,1,range,3.882,5,0.1895,False,cross
+D,2,unclear,6.123,5,0.0948,False,tall cross imbalance
+D,3,not,8.496,4,0.0805,False,tall cross
+D,4,unclear,4.632,6,0.1628,True,leg
+D,5,unclear,6.26,5,0.0019,False,tall cross
+D,6,unclear,5.515,7,0.0392,True,leg
