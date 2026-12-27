@@ -1,0 +1,324 @@
+## small E1 (E1 = AI assumption): all 184 trades
+small E1 (E1 = AI assumption) | all | year 1: 76 trades, 17 wins 59 losses, win 22.4%, net +39 pips (+3,943 yen), avg win +54.2 / avg loss -14.9, 1.50/week
+small E1 (E1 = AI assumption) | all | year 2: 108 trades, 29 wins 79 losses, win 26.9%, net -6 pips (-572 yen), avg win +35.3 / avg loss -13.0, 2.11/week
+small E1 (E1 = AI assumption) | all | year 1+2: 184 trades, 46 wins 138 losses, win 25.0%, net +34 pips (+3,371 yen), avg win +42.3 / avg loss -13.9, 1.80/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 1: 32 trades, 8 wins 24 losses, win 25.0%, net +121 pips (+12,145 yen), avg win +55.2 / avg loss -13.3, 0.63/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 2: 48 trades, 14 wins 34 losses, win 29.2%, net +229 pips (+22,874 yen), avg win +45.2 / avg loss -11.9, 0.94/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 1+2: 80 trades, 22 wins 58 losses, win 27.5%, net +350 pips (+35,020 yen), avg win +48.8 / avg loss -12.5, 0.78/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 1: 30 trades, 6 wins 24 losses, win 20.0%, net -93 pips (-9,255 yen), avg win +50.8 / avg loss -16.6, 0.59/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 2: 41 trades, 10 wins 31 losses, win 24.4%, net -198 pips (-19,760 yen), avg win +25.9 / avg loss -14.7, 0.80/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 1+2: 71 trades, 16 wins 55 losses, win 22.5%, net -290 pips (-29,015 yen), avg win +35.3 / avg loss -15.5, 0.70/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 1: 12 trades, 3 wins 9 losses, win 25.0%, net +38 pips (+3,839 yen), avg win +58.4 / avg loss -15.2, 0.24/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 2: 18 trades, 5 wins 13 losses, win 27.8%, net -24 pips (-2,360 yen), avg win +26.5 / avg loss -12.0, 0.35/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 1+2: 30 trades, 8 wins 22 losses, win 26.7%, net +15 pips (+1,479 yen), avg win +38.5 / avg loss -13.3, 0.29/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -28 pips (-2,787 yen), avg win - / avg loss -13.9, 0.04/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -13 pips (-1,327 yen), avg win - / avg loss -13.3, 0.02/week
+small E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -41 pips (-4,113 yen), avg win - / avg loss -13.7, 0.03/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 1: 36 trades, 9 wins 27 losses, win 25.0%, net +83 pips (+8,280 yen), avg win +49.2 / avg loss -13.3, 0.71/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 2: 63 trades, 17 wins 46 losses, win 27.0%, net +24 pips (+2,420 yen), avg win +39.5 / avg loss -14.1, 1.23/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 1+2: 99 trades, 26 wins 73 losses, win 26.3%, net +107 pips (+10,700 yen), avg win +42.9 / avg loss -13.8, 0.97/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 1: 36 trades, 8 wins 28 losses, win 22.2%, net +41 pips (+4,109 yen), avg win +59.8 / avg loss -15.6, 0.71/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 2: 44 trades, 12 wins 32 losses, win 27.3%, net -17 pips (-1,665 yen), avg win +29.4 / avg loss -11.5, 0.86/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 1+2: 80 trades, 20 wins 60 losses, win 25.0%, net +24 pips (+2,444 yen), avg win +41.5 / avg loss -13.4, 0.78/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 1: 4 trades, 0 wins 4 losses, win 0.0%, net -84 pips (-8,447 yen), avg win - / avg loss -21.1, 0.08/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -13 pips (-1,327 yen), avg win - / avg loss -13.3, 0.02/week
+small E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 1+2: 5 trades, 0 wins 5 losses, win 0.0%, net -98 pips (-9,773 yen), avg win - / avg loss -19.5, 0.05/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 present | year 1: 9 trades, 2 wins 7 losses, win 22.2%, net +3 pips (+344 yen), avg win +70.5 / avg loss -19.7, 0.18/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 present | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net +10 pips (+1,030 yen), avg win +68.8 / avg loss -14.6, 0.10/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 present | year 1+2: 14 trades, 3 wins 11 losses, win 21.4%, net +14 pips (+1,374 yen), avg win +70.0 / avg loss -17.8, 0.14/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 1: 67 trades, 15 wins 52 losses, win 22.4%, net +36 pips (+3,599 yen), avg win +52.0 / avg loss -14.3, 1.32/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 2: 103 trades, 28 wins 75 losses, win 27.2%, net -16 pips (-1,602 yen), avg win +34.1 / avg loss -13.0, 2.01/week
+small E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 1+2: 170 trades, 43 wins 127 losses, win 25.3%, net +20 pips (+1,997 yen), avg win +40.4 / avg loss -13.5, 1.67/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 1: 17 trades, 3 wins 14 losses, win 17.6%, net -89 pips (-8,940 yen), avg win +52.1 / avg loss -17.5, 0.33/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 2: 13 trades, 1 wins 12 losses, win 7.7%, net -66 pips (-6,648 yen), avg win +68.8 / avg loss -11.3, 0.25/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 1+2: 30 trades, 4 wins 26 losses, win 13.3%, net -156 pips (-15,588 yen), avg win +56.3 / avg loss -14.6, 0.29/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 1: 59 trades, 14 wins 45 losses, win 23.7%, net +129 pips (+12,883 yen), avg win +54.6 / avg loss -14.1, 1.16/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 2: 95 trades, 28 wins 67 losses, win 29.5%, net +61 pips (+6,076 yen), avg win +34.1 / avg loss -13.4, 1.86/week
+small E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 1+2: 154 trades, 42 wins 112 losses, win 27.3%, net +190 pips (+18,959 yen), avg win +41.0 / avg loss -13.7, 1.51/week
+small E1 (E1 = AI assumption) | C flip present | year 1: 35 trades, 6 wins 29 losses, win 17.1%, net -131 pips (-13,128 yen), avg win +56.2 / avg loss -16.1, 0.69/week
+small E1 (E1 = AI assumption) | C flip present | year 2: 41 trades, 11 wins 30 losses, win 26.8%, net -53 pips (-5,348 yen), avg win +25.8 / avg loss -11.2, 0.80/week
+small E1 (E1 = AI assumption) | C flip present | year 1+2: 76 trades, 17 wins 59 losses, win 22.4%, net -185 pips (-18,476 yen), avg win +36.5 / avg loss -13.7, 0.75/week
+small E1 (E1 = AI assumption) | C flip absent | year 1: 41 trades, 11 wins 30 losses, win 26.8%, net +171 pips (+17,071 yen), avg win +53.1 / avg loss -13.8, 0.81/week
+small E1 (E1 = AI assumption) | C flip absent | year 2: 67 trades, 18 wins 49 losses, win 26.9%, net +48 pips (+4,776 yen), avg win +41.1 / avg loss -14.1, 1.31/week
+small E1 (E1 = AI assumption) | C flip absent | year 1+2: 108 trades, 29 wins 79 losses, win 26.9%, net +218 pips (+21,847 yen), avg win +45.7 / avg loss -14.0, 1.06/week
+small E1 (E1 = AI assumption) | with direction present | year 1: 16 trades, 4 wins 12 losses, win 25.0%, net +28 pips (+2,847 yen), avg win +44.3 / avg loss -12.4, 0.31/week
+small E1 (E1 = AI assumption) | with direction present | year 2: 34 trades, 8 wins 26 losses, win 23.5%, net -241 pips (-24,142 yen), avg win +21.5 / avg loss -15.9, 0.66/week
+small E1 (E1 = AI assumption) | with direction present | year 1+2: 50 trades, 12 wins 38 losses, win 24.0%, net -213 pips (-21,294 yen), avg win +29.1 / avg loss -14.8, 0.49/week
+small E1 (E1 = AI assumption) | with direction absent | year 1: 60 trades, 13 wins 47 losses, win 21.7%, net +11 pips (+1,095 yen), avg win +57.2 / avg loss -15.6, 1.18/week
+small E1 (E1 = AI assumption) | with direction absent | year 2: 74 trades, 21 wins 53 losses, win 28.4%, net +236 pips (+23,570 yen), avg win +40.6 / avg loss -11.6, 1.45/week
+small E1 (E1 = AI assumption) | with direction absent | year 1+2: 134 trades, 34 wins 100 losses, win 25.4%, net +247 pips (+24,665 yen), avg win +47.0 / avg loss -13.5, 1.31/week
+small E1 (E1 = AI assumption) | L1 state at entry: up 51, down 42, BRK-up 18, BRK-down 16, none 57
+small E1 (E1 = AI assumption) | all of A, C, dir: 3; all three materials axes (B, A, C): 5
+small E1 (E1 = AI assumption) | retracement % bins (trades, wins, net pips; y1/y2): unknown: 1t 0W -9 (-9/+0); <0: 28t 8W +99 (-33/+132); 0-10: 17t 3W +19 (+101/-82); 10-20: 7t 3W +17 (-17/+33); 20-30: 7t 5W +175 (+163/+12); 30-40: 3t 0W -33 (-28/-5); 40-50: 10t 0W -129 (-67/-62); 50-60: 9t 1W -45 (+1/-46); 60-70: 8t 3W +49 (+3/+46); 70-80: 2t 0W -24 (-10/-14); 80-90: 13t 2W -91 (-31/-60); 90-100: 20t 4W -72 (+53/-125); >=100: 59t 17W +79 (-86/+165)
+small E1 (E1 = AI assumption) | trend n3: slope pips/trade per +1 ground: y1 -2.68 (shuffle as strong 0.660), y2 -4.47 (0.865), both -3.67 (0.864) -> NO
+small E1 (E1 = AI assumption) | trend materials: slope pips/trade per +1 ground: y1 -5.68 (shuffle as strong 0.750), y2 -1.43 (0.603), both -3.35 (0.770) -> NO
+## small E2a: all 94 trades
+small E2a | all | year 1: 36 trades, 7 wins 29 losses, win 19.4%, net +128 pips (+12,781 yen), avg win +52.4 / avg loss -8.2, 0.71/week
+small E2a | all | year 2: 58 trades, 8 wins 50 losses, win 13.8%, net +48 pips (+4,804 yen), avg win +56.1 / avg loss -8.0, 1.13/week
+small E2a | all | year 1+2: 94 trades, 15 wins 79 losses, win 16.0%, net +176 pips (+17,586 yen), avg win +54.4 / avg loss -8.1, 0.92/week
+small E2a | grounds(A,C,dir)=0 | year 1: 17 trades, 5 wins 12 losses, win 29.4%, net +236 pips (+23,626 yen), avg win +68.5 / avg loss -8.8, 0.33/week
+small E2a | grounds(A,C,dir)=0 | year 2: 29 trades, 4 wins 25 losses, win 13.8%, net +27 pips (+2,749 yen), avg win +71.3 / avg loss -10.3, 0.57/week
+small E2a | grounds(A,C,dir)=0 | year 1+2: 46 trades, 9 wins 37 losses, win 19.6%, net +264 pips (+26,376 yen), avg win +69.7 / avg loss -9.8, 0.45/week
+small E2a | grounds(A,C,dir)=1 | year 1: 12 trades, 1 wins 11 losses, win 8.3%, net -81 pips (-8,085 yen), avg win +13.9 / avg loss -8.6, 0.24/week
+small E2a | grounds(A,C,dir)=1 | year 2: 22 trades, 2 wins 20 losses, win 9.1%, net -16 pips (-1,595 yen), avg win +47.4 / avg loss -5.5, 0.43/week
+small E2a | grounds(A,C,dir)=1 | year 1+2: 34 trades, 3 wins 31 losses, win 8.8%, net -97 pips (-9,680 yen), avg win +36.2 / avg loss -6.6, 0.33/week
+small E2a | grounds(A,C,dir)=2 | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net -17 pips (-1,660 yen), avg win +10.6 / avg loss -6.8, 0.10/week
+small E2a | grounds(A,C,dir)=2 | year 2: 7 trades, 2 wins 5 losses, win 28.6%, net +37 pips (+3,650 yen), avg win +34.6 / avg loss -6.5, 0.14/week
+small E2a | grounds(A,C,dir)=2 | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net +20 pips (+1,990 yen), avg win +26.6 / avg loss -6.6, 0.12/week
+small E2a | grounds(A,C,dir)=3 | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -11 pips (-1,100 yen), avg win - / avg loss -5.5, 0.04/week
+small E2a | grounds(A,C,dir)=3 | year 2: 0 trades
+small E2a | grounds(A,C,dir)=3 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -11 pips (-1,100 yen), avg win - / avg loss -5.5, 0.02/week
+small E2a | materials axes(B+A+C)=1 | year 1: 19 trades, 5 wins 14 losses, win 26.3%, net +223 pips (+22,336 yen), avg win +68.5 / avg loss -8.5, 0.37/week
+small E2a | materials axes(B+A+C)=1 | year 2: 34 trades, 5 wins 29 losses, win 14.7%, net +13 pips (+1,304 yen), avg win +62.4 / avg loss -10.3, 0.66/week
+small E2a | materials axes(B+A+C)=1 | year 1+2: 53 trades, 10 wins 43 losses, win 18.9%, net +236 pips (+23,641 yen), avg win +65.4 / avg loss -9.7, 0.52/week
+small E2a | materials axes(B+A+C)=2 | year 1: 14 trades, 2 wins 12 losses, win 14.3%, net -79 pips (-7,935 yen), avg win +12.3 / avg loss -8.7, 0.28/week
+small E2a | materials axes(B+A+C)=2 | year 2: 24 trades, 3 wins 21 losses, win 12.5%, net +35 pips (+3,500 yen), avg win +45.7 / avg loss -4.9, 0.47/week
+small E2a | materials axes(B+A+C)=2 | year 1+2: 38 trades, 5 wins 33 losses, win 13.2%, net -44 pips (-4,435 yen), avg win +32.3 / avg loss -6.2, 0.37/week
+small E2a | materials axes(B+A+C)=3 | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -16 pips (-1,620 yen), avg win - / avg loss -5.4, 0.06/week
+small E2a | materials axes(B+A+C)=3 | year 2: 0 trades
+small E2a | materials axes(B+A+C)=3 | year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -16 pips (-1,620 yen), avg win - / avg loss -5.4, 0.03/week
+small E2a | A fib 50-61.8 present | year 1: 5 trades, 0 wins 5 losses, win 0.0%, net -36 pips (-3,640 yen), avg win - / avg loss -7.3, 0.10/week
+small E2a | A fib 50-61.8 present | year 2: 3 trades, 1 wins 2 losses, win 33.3%, net +43 pips (+4,290 yen), avg win +55.1 / avg loss -6.1, 0.06/week
+small E2a | A fib 50-61.8 present | year 1+2: 8 trades, 1 wins 7 losses, win 12.5%, net +6 pips (+650 yen), avg win +55.1 / avg loss -6.9, 0.08/week
+small E2a | A fib 50-61.8 absent | year 1: 31 trades, 7 wins 24 losses, win 22.6%, net +164 pips (+16,421 yen), avg win +52.4 / avg loss -8.4, 0.61/week
+small E2a | A fib 50-61.8 absent | year 2: 55 trades, 7 wins 48 losses, win 12.7%, net +5 pips (+514 yen), avg win +56.3 / avg loss -8.1, 1.07/week
+small E2a | A fib 50-61.8 absent | year 1+2: 86 trades, 14 wins 72 losses, win 16.3%, net +169 pips (+16,936 yen), avg win +54.3 / avg loss -8.2, 0.84/week
+small E2a | A-wide 38.2-78.6 present | year 1: 9 trades, 2 wins 7 losses, win 22.2%, net -26 pips (-2,570 yen), avg win +14.1 / avg loss -7.7, 0.18/week
+small E2a | A-wide 38.2-78.6 present | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net +11 pips (+1,080 yen), avg win +55.1 / avg loss -11.1, 0.10/week
+small E2a | A-wide 38.2-78.6 present | year 1+2: 14 trades, 3 wins 11 losses, win 21.4%, net -15 pips (-1,490 yen), avg win +27.8 / avg loss -8.9, 0.14/week
+small E2a | A-wide 38.2-78.6 absent | year 1: 27 trades, 5 wins 22 losses, win 18.5%, net +154 pips (+15,351 yen), avg win +67.7 / avg loss -8.4, 0.53/week
+small E2a | A-wide 38.2-78.6 absent | year 2: 53 trades, 7 wins 46 losses, win 13.2%, net +37 pips (+3,724 yen), avg win +56.3 / avg loss -7.8, 1.04/week
+small E2a | A-wide 38.2-78.6 absent | year 1+2: 80 trades, 12 wins 68 losses, win 15.0%, net +191 pips (+19,076 yen), avg win +61.0 / avg loss -8.0, 0.78/week
+small E2a | C flip present | year 1: 15 trades, 2 wins 13 losses, win 13.3%, net -75 pips (-7,535 yen), avg win +12.3 / avg loss -7.7, 0.30/week
+small E2a | C flip present | year 2: 21 trades, 2 wins 19 losses, win 9.5%, net -8 pips (-790 yen), avg win +41.0 / avg loss -4.7, 0.41/week
+small E2a | C flip present | year 1+2: 36 trades, 4 wins 32 losses, win 11.1%, net -83 pips (-8,325 yen), avg win +26.6 / avg loss -5.9, 0.35/week
+small E2a | C flip absent | year 1: 21 trades, 5 wins 16 losses, win 23.8%, net +203 pips (+20,316 yen), avg win +68.5 / avg loss -8.7, 0.41/week
+small E2a | C flip absent | year 2: 37 trades, 6 wins 31 losses, win 16.2%, net +56 pips (+5,594 yen), avg win +61.2 / avg loss -10.0, 0.72/week
+small E2a | C flip absent | year 1+2: 58 trades, 11 wins 47 losses, win 19.0%, net +259 pips (+25,911 yen), avg win +64.5 / avg loss -9.6, 0.57/week
+small E2a | with direction present | year 1: 8 trades, 1 wins 7 losses, win 12.5%, net -35 pips (-3,530 yen), avg win +10.6 / avg loss -6.6, 0.16/week
+small E2a | with direction present | year 2: 12 trades, 3 wins 9 losses, win 25.0%, net +22 pips (+2,205 yen), avg win +32.0 / avg loss -8.2, 0.23/week
+small E2a | with direction present | year 1+2: 20 trades, 4 wins 16 losses, win 20.0%, net -13 pips (-1,325 yen), avg win +26.6 / avg loss -7.5, 0.20/week
+small E2a | with direction absent | year 1: 28 trades, 6 wins 22 losses, win 21.4%, net +163 pips (+16,311 yen), avg win +59.4 / avg loss -8.8, 0.55/week
+small E2a | with direction absent | year 2: 46 trades, 5 wins 41 losses, win 10.9%, net +26 pips (+2,599 yen), avg win +70.6 / avg loss -8.0, 0.90/week
+small E2a | with direction absent | year 1+2: 74 trades, 11 wins 63 losses, win 14.9%, net +189 pips (+18,911 yen), avg win +64.5 / avg loss -8.3, 0.73/week
+small E2a | L1 state at entry: up 24, down 21, BRK-up 13, BRK-down 6, none 30
+small E2a | all of A, C, dir: 2; all three materials axes (B, A, C): 3
+small E2a | retracement % bins (trades, wins, net pips; y1/y2): unknown: 0t 0W +0 (+0/+0); <0: 16t 3W +70 (+15/+55); 0-10: 6t 1W -43 (-13/-29); 10-20: 5t 1W -14 (-23/+9); 20-30: 5t 1W +121 (+153/-32); 30-40: 1t 0W -3 (+0/-3); 40-50: 1t 0W -8 (-8/+0); 50-60: 5t 1W +24 (-21/+46); 60-70: 5t 2W +10 (+13/-3); 70-80: 3t 0W -59 (-10/-49); 80-90: 5t 0W -34 (-31/-2); 90-100: 11t 1W -75 (-24/-51); >=100: 31t 5W +185 (+77/+107)
+small E2a | trend n3: slope pips/trade per +1 ground: y1 -8.73 (shuffle as strong 0.936), y2 +0.98 (0.415), both -3.72 (0.817) -> NO
+small E2a | trend materials: slope pips/trade per +1 ground: y1 -12.27 (shuffle as strong 0.922), y2 +1.07 (0.429), both -5.41 (0.827) -> NO
+## small E2: all 47 trades
+small E2 | all | year 1: 16 trades, 5 wins 11 losses, win 31.2%, net +223 pips (+22,300 yen), avg win +69.7 / avg loss -11.4, 0.31/week
+small E2 | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net +29 pips (+2,925 yen), avg win +63.2 / avg loss -14.0, 0.61/week
+small E2 | all | year 1+2: 47 trades, 11 wins 36 losses, win 23.4%, net +252 pips (+25,225 yen), avg win +66.2 / avg loss -13.2, 0.46/week
+small E2 | grounds(A,C,dir)=0 | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +232 pips (+23,200 yen), avg win +69.9 / avg loss -11.9, 0.16/week
+small E2 | grounds(A,C,dir)=0 | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net +170 pips (+16,950 yen), avg win +80.8 / avg loss -17.1, 0.25/week
+small E2 | grounds(A,C,dir)=0 | year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net +402 pips (+40,150 yen), avg win +75.4 / avg loss -15.5, 0.21/week
+small E2 | grounds(A,C,dir)=1 | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net +22 pips (+2,220 yen), avg win +68.9 / avg loss -11.7, 0.10/week
+small E2 | grounds(A,C,dir)=1 | year 2: 16 trades, 1 wins 15 losses, win 6.2%, net -118 pips (-11,845 yen), avg win +52.3 / avg loss -11.4, 0.31/week
+small E2 | grounds(A,C,dir)=1 | year 1+2: 21 trades, 2 wins 19 losses, win 9.5%, net -96 pips (-9,625 yen), avg win +60.6 / avg loss -11.4, 0.21/week
+small E2 | grounds(A,C,dir)=2 | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -16 pips (-1,600 yen), avg win - / avg loss -8.0, 0.04/week
+small E2 | grounds(A,C,dir)=2 | year 2: 2 trades, 1 wins 1 losses, win 50.0%, net -22 pips (-2,180 yen), avg win +3.8 / avg loss -25.6, 0.04/week
+small E2 | grounds(A,C,dir)=2 | year 1+2: 4 trades, 1 wins 3 losses, win 25.0%, net -38 pips (-3,780 yen), avg win +3.8 / avg loss -13.9, 0.04/week
+small E2 | grounds(A,C,dir)=3 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -15 pips (-1,520 yen), avg win - / avg loss -15.2, 0.02/week
+small E2 | grounds(A,C,dir)=3 | year 2: 0 trades
+small E2 | grounds(A,C,dir)=3 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -15 pips (-1,520 yen), avg win - / avg loss -15.2, 0.01/week
+small E2 | materials axes(B+A+C)=1 | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +232 pips (+23,200 yen), avg win +69.9 / avg loss -11.9, 0.16/week
+small E2 | materials axes(B+A+C)=1 | year 2: 17 trades, 4 wins 13 losses, win 23.5%, net +110 pips (+11,005 yen), avg win +80.8 / avg loss -16.4, 0.33/week
+small E2 | materials axes(B+A+C)=1 | year 1+2: 25 trades, 8 wins 17 losses, win 32.0%, net +342 pips (+34,205 yen), avg win +75.4 / avg loss -15.3, 0.25/week
+small E2 | materials axes(B+A+C)=2 | year 1: 7 trades, 1 wins 6 losses, win 14.3%, net +6 pips (+620 yen), avg win +68.9 / avg loss -10.4, 0.14/week
+small E2 | materials axes(B+A+C)=2 | year 2: 14 trades, 2 wins 12 losses, win 14.3%, net -81 pips (-8,080 yen), avg win +28.1 / avg loss -11.4, 0.27/week
+small E2 | materials axes(B+A+C)=2 | year 1+2: 21 trades, 3 wins 18 losses, win 14.3%, net -75 pips (-7,460 yen), avg win +41.7 / avg loss -11.1, 0.21/week
+small E2 | materials axes(B+A+C)=3 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -15 pips (-1,520 yen), avg win - / avg loss -15.2, 0.02/week
+small E2 | materials axes(B+A+C)=3 | year 2: 0 trades
+small E2 | materials axes(B+A+C)=3 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -15 pips (-1,520 yen), avg win - / avg loss -15.2, 0.01/week
+small E2 | A fib 50-61.8 present | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -28 pips (-2,820 yen), avg win - / avg loss -14.1, 0.04/week
+small E2 | A fib 50-61.8 present | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -26 pips (-2,560 yen), avg win - / avg loss -25.6, 0.02/week
+small E2 | A fib 50-61.8 present | year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -54 pips (-5,380 yen), avg win - / avg loss -17.9, 0.03/week
+small E2 | A fib 50-61.8 absent | year 1: 14 trades, 5 wins 9 losses, win 35.7%, net +251 pips (+25,120 yen), avg win +69.7 / avg loss -10.8, 0.28/week
+small E2 | A fib 50-61.8 absent | year 2: 30 trades, 6 wins 24 losses, win 20.0%, net +55 pips (+5,485 yen), avg win +63.2 / avg loss -13.5, 0.59/week
+small E2 | A fib 50-61.8 absent | year 1+2: 44 trades, 11 wins 33 losses, win 25.0%, net +306 pips (+30,605 yen), avg win +66.2 / avg loss -12.8, 0.43/week
+small E2 | A-wide 38.2-78.6 present | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -30 pips (-2,990 yen), avg win - / avg loss -10.0, 0.06/week
+small E2 | A-wide 38.2-78.6 present | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -32 pips (-3,170 yen), avg win - / avg loss -15.9, 0.04/week
+small E2 | A-wide 38.2-78.6 present | year 1+2: 5 trades, 0 wins 5 losses, win 0.0%, net -62 pips (-6,160 yen), avg win - / avg loss -12.3, 0.05/week
+small E2 | A-wide 38.2-78.6 absent | year 1: 13 trades, 5 wins 8 losses, win 38.5%, net +253 pips (+25,290 yen), avg win +69.7 / avg loss -12.0, 0.26/week
+small E2 | A-wide 38.2-78.6 absent | year 2: 29 trades, 6 wins 23 losses, win 20.7%, net +61 pips (+6,095 yen), avg win +63.2 / avg loss -13.8, 0.57/week
+small E2 | A-wide 38.2-78.6 absent | year 1+2: 42 trades, 11 wins 31 losses, win 26.2%, net +314 pips (+31,385 yen), avg win +66.2 / avg loss -13.4, 0.41/week
+small E2 | C flip present | year 1: 7 trades, 1 wins 6 losses, win 14.3%, net +4 pips (+400 yen), avg win +68.9 / avg loss -10.8, 0.14/week
+small E2 | C flip present | year 2: 13 trades, 2 wins 11 losses, win 15.4%, net -55 pips (-5,520 yen), avg win +28.1 / avg loss -10.1, 0.25/week
+small E2 | C flip present | year 1+2: 20 trades, 3 wins 17 losses, win 15.0%, net -51 pips (-5,120 yen), avg win +41.7 / avg loss -10.4, 0.20/week
+small E2 | C flip absent | year 1: 9 trades, 4 wins 5 losses, win 44.4%, net +219 pips (+21,900 yen), avg win +69.9 / avg loss -12.1, 0.18/week
+small E2 | C flip absent | year 2: 18 trades, 4 wins 14 losses, win 22.2%, net +84 pips (+8,445 yen), avg win +80.8 / avg loss -17.1, 0.35/week
+small E2 | C flip absent | year 1+2: 27 trades, 8 wins 19 losses, win 29.6%, net +303 pips (+30,345 yen), avg win +75.4 / avg loss -15.8, 0.26/week
+small E2 | with direction present | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -31 pips (-3,120 yen), avg win - / avg loss -10.4, 0.06/week
+small E2 | with direction present | year 2: 6 trades, 1 wins 5 losses, win 16.7%, net -81 pips (-8,125 yen), avg win +3.8 / avg loss -17.0, 0.12/week
+small E2 | with direction present | year 1+2: 9 trades, 1 wins 8 losses, win 11.1%, net -112 pips (-11,245 yen), avg win +3.8 / avg loss -14.5, 0.09/week
+small E2 | with direction absent | year 1: 13 trades, 5 wins 8 losses, win 38.5%, net +254 pips (+25,420 yen), avg win +69.7 / avg loss -11.8, 0.26/week
+small E2 | with direction absent | year 2: 25 trades, 5 wins 20 losses, win 20.0%, net +111 pips (+11,050 yen), avg win +75.1 / avg loss -13.3, 0.49/week
+small E2 | with direction absent | year 1+2: 38 trades, 10 wins 28 losses, win 26.3%, net +365 pips (+36,470 yen), avg win +72.4 / avg loss -12.8, 0.37/week
+small E2 | L1 state at entry: up 13, down 11, BRK-up 7, BRK-down 1, none 15
+small E2 | all of A, C, dir: 1; all three materials axes (B, A, C): 1
+small E2 | retracement % bins (trades, wins, net pips; y1/y2): unknown: 0t 0W +0 (+0/+0); <0: 8t 2W +8 (+31/-23); 0-10: 2t 0W -27 (-14/-13); 10-20: 3t 1W -22 (-25/+4); 20-30: 4t 1W +115 (+150/-35); 30-40: 1t 0W -6 (+0/-6); 40-50: 0t 0W +0 (+0/+0); 50-60: 2t 0W -41 (-15/-26); 60-70: 2t 0W -15 (-15/+0); 70-80: 1t 0W -27 (+0/-27); 80-90: 2t 0W -21 (-21/+0); 90-100: 5t 1W -34 (-11/-22); >=100: 17t 6W +322 (+145/+177)
+small E2 | trend n3: slope pips/trade per +1 ground: y1 -17.13 (shuffle as strong 0.922), y2 -16.30 (0.926), both -16.07 (0.990) -> NO
+small E2 | trend materials: slope pips/trade per +1 ground: y1 -25.20 (shuffle as strong 0.905), y2 -12.24 (0.824), both -16.62 (0.949) -> NO
+## big E1 (E1 = AI assumption): all 48 trades
+big E1 (E1 = AI assumption) | all | year 1: 17 trades, 7 wins 10 losses, win 41.2%, net +251 pips (+25,143 yen), avg win +71.7 / avg loss -25.0, 0.34/week
+big E1 (E1 = AI assumption) | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net -330 pips (-33,047 yen), avg win +50.2 / avg loss -25.3, 0.61/week
+big E1 (E1 = AI assumption) | all | year 1+2: 48 trades, 13 wins 35 losses, win 27.1%, net -79 pips (-7,904 yen), avg win +61.8 / avg loss -25.2, 0.47/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 1: 4 trades, 2 wins 2 losses, win 50.0%, net +188 pips (+18,780 yen), avg win +114.2 / avg loss -20.2, 0.08/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 2: 17 trades, 5 wins 12 losses, win 29.4%, net +35 pips (+3,463 yen), avg win +55.8 / avg loss -20.4, 0.33/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=0 | year 1+2: 21 trades, 7 wins 14 losses, win 33.3%, net +222 pips (+22,243 yen), avg win +72.5 / avg loss -20.3, 0.21/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 1: 11 trades, 5 wins 6 losses, win 45.5%, net +114 pips (+11,398 yen), avg win +54.7 / avg loss -26.6, 0.22/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 2: 11 trades, 1 wins 10 losses, win 9.1%, net -284 pips (-28,411 yen), avg win +22.2 / avg loss -30.6, 0.21/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=1 | year 1+2: 22 trades, 6 wins 16 losses, win 27.3%, net -170 pips (-17,013 yen), avg win +49.3 / avg loss -29.1, 0.22/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -50 pips (-5,036 yen), avg win - / avg loss -25.2, 0.04/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -81 pips (-8,098 yen), avg win - / avg loss -27.0, 0.06/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=2 | year 1+2: 5 trades, 0 wins 5 losses, win 0.0%, net -131 pips (-13,134 yen), avg win - / avg loss -26.3, 0.05/week
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 1: 0 trades
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 2: 0 trades
+big E1 (E1 = AI assumption) | grounds(A,C,dir)=3 | year 1+2: 0 trades
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 1: 7 trades, 4 wins 3 losses, win 57.1%, net +294 pips (+29,413 yen), avg win +88.5 / avg loss -19.9, 0.14/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 2: 20 trades, 5 wins 15 losses, win 25.0%, net -35 pips (-3,469 yen), avg win +55.8 / avg loss -20.9, 0.39/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=1 | year 1+2: 27 trades, 9 wins 18 losses, win 33.3%, net +259 pips (+25,944 yen), avg win +70.3 / avg loss -20.7, 0.27/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 1: 10 trades, 3 wins 7 losses, win 30.0%, net -43 pips (-4,271 yen), avg win +49.3 / avg loss -27.2, 0.20/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 2: 11 trades, 1 wins 10 losses, win 9.1%, net -296 pips (-29,577 yen), avg win +22.2 / avg loss -31.8, 0.21/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=2 | year 1+2: 21 trades, 4 wins 17 losses, win 19.0%, net -338 pips (-33,848 yen), avg win +42.5 / avg loss -29.9, 0.21/week
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 1: 0 trades
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 2: 0 trades
+big E1 (E1 = AI assumption) | materials axes(B+A+C)=3 | year 1+2: 0 trades
+big E1 (E1 = AI assumption) | A fib 50-61.8 present | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -24 pips (-2,424 yen), avg win - / avg loss -24.2, 0.02/week
+big E1 (E1 = AI assumption) | A fib 50-61.8 present | year 2: 0 trades
+big E1 (E1 = AI assumption) | A fib 50-61.8 present | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -24 pips (-2,424 yen), avg win - / avg loss -24.2, 0.01/week
+big E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 1: 16 trades, 7 wins 9 losses, win 43.8%, net +276 pips (+27,566 yen), avg win +71.7 / avg loss -25.1, 0.32/week
+big E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net -330 pips (-33,047 yen), avg win +50.2 / avg loss -25.3, 0.61/week
+big E1 (E1 = AI assumption) | A fib 50-61.8 absent | year 1+2: 47 trades, 13 wins 34 losses, win 27.7%, net -55 pips (-5,480 yen), avg win +61.8 / avg loss -25.2, 0.46/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 1: 4 trades, 2 wins 2 losses, win 50.0%, net +17 pips (+1,734 yen), avg win +33.8 / avg loss -25.2, 0.08/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 2: 4 trades, 1 wins 3 losses, win 25.0%, net -71 pips (-7,073 yen), avg win +31.0 / avg loss -33.9, 0.08/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 present | year 1+2: 8 trades, 3 wins 5 losses, win 37.5%, net -53 pips (-5,339 yen), avg win +32.9 / avg loss -30.4, 0.08/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 1: 13 trades, 5 wins 8 losses, win 38.5%, net +234 pips (+23,408 yen), avg win +86.8 / avg loss -25.0, 0.26/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 2: 27 trades, 5 wins 22 losses, win 18.5%, net -260 pips (-25,973 yen), avg win +54.0 / avg loss -24.1, 0.53/week
+big E1 (E1 = AI assumption) | A-wide 38.2-78.6 absent | year 1+2: 40 trades, 10 wins 30 losses, win 25.0%, net -26 pips (-2,565 yen), avg win +70.4 / avg loss -24.3, 0.39/week
+big E1 (E1 = AI assumption) | C flip present | year 1: 9 trades, 3 wins 6 losses, win 33.3%, net -18 pips (-1,847 yen), avg win +49.3 / avg loss -27.7, 0.18/week
+big E1 (E1 = AI assumption) | C flip present | year 2: 11 trades, 1 wins 10 losses, win 9.1%, net -296 pips (-29,577 yen), avg win +22.2 / avg loss -31.8, 0.21/week
+big E1 (E1 = AI assumption) | C flip present | year 1+2: 20 trades, 4 wins 16 losses, win 20.0%, net -314 pips (-31,425 yen), avg win +42.5 / avg loss -30.3, 0.20/week
+big E1 (E1 = AI assumption) | C flip absent | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +270 pips (+26,990 yen), avg win +88.5 / avg loss -21.0, 0.16/week
+big E1 (E1 = AI assumption) | C flip absent | year 2: 20 trades, 5 wins 15 losses, win 25.0%, net -35 pips (-3,469 yen), avg win +55.8 / avg loss -20.9, 0.39/week
+big E1 (E1 = AI assumption) | C flip absent | year 1+2: 28 trades, 9 wins 19 losses, win 32.1%, net +235 pips (+23,520 yen), avg win +70.3 / avg loss -20.9, 0.28/week
+big E1 (E1 = AI assumption) | with direction present | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net +56 pips (+5,597 yen), avg win +62.8 / avg loss -23.2, 0.10/week
+big E1 (E1 = AI assumption) | with direction present | year 2: 6 trades, 0 wins 6 losses, win 0.0%, net -150 pips (-15,030 yen), avg win - / avg loss -25.1, 0.12/week
+big E1 (E1 = AI assumption) | with direction present | year 1+2: 11 trades, 2 wins 9 losses, win 18.2%, net -94 pips (-9,433 yen), avg win +62.8 / avg loss -24.4, 0.11/week
+big E1 (E1 = AI assumption) | with direction absent | year 1: 12 trades, 5 wins 7 losses, win 41.7%, net +195 pips (+19,545 yen), avg win +75.2 / avg loss -25.8, 0.24/week
+big E1 (E1 = AI assumption) | with direction absent | year 2: 25 trades, 6 wins 19 losses, win 24.0%, net -180 pips (-18,016 yen), avg win +50.2 / avg loss -25.3, 0.49/week
+big E1 (E1 = AI assumption) | with direction absent | year 1+2: 37 trades, 11 wins 26 losses, win 29.7%, net +15 pips (+1,529 yen), avg win +61.6 / avg loss -25.5, 0.36/week
+big E1 (E1 = AI assumption) | L1 state at entry: up 12, down 11, BRK-up 7, BRK-down 7, none 11
+big E1 (E1 = AI assumption) | all of A, C, dir: 0; all three materials axes (B, A, C): 0
+big E1 (E1 = AI assumption) | retracement % bins (trades, wins, net pips; y1/y2): unknown: 0t 0W +0 (+0/+0); <0: 5t 2W -16 (+30/-46); 0-10: 2t 0W -75 (-39/-36); 10-20: 0t 0W +0 (+0/+0); 20-30: 2t 1W -13 (+0/-13); 30-40: 0t 0W +0 (+0/+0); 40-50: 6t 2W -60 (+11/-71); 50-60: 1t 0W -24 (-24/+0); 60-70: 1t 1W +31 (+31/+0); 70-80: 1t 1W +95 (+95/+0); 80-90: 4t 1W -42 (-4/-38); 90-100: 5t 0W -81 (-1/-80); >=100: 21t 5W +106 (+154/-48)
+big E1 (E1 = AI assumption) | trend n3: slope pips/trade per +1 ground: y1 -36.18 (shuffle as strong 0.897), y2 -19.36 (0.972), both -18.39 (0.990) -> NO
+big E1 (E1 = AI assumption) | trend materials: slope pips/trade per +1 ground: y1 -46.29 (shuffle as strong 0.906), y2 -25.15 (0.965), both -25.73 (0.987) -> NO
+## big E2a: all 21 trades
+big E2a | all | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +72 pips (+7,162 yen), avg win +58.7 / avg loss -40.8, 0.16/week
+big E2a | all | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net -133 pips (-13,260 yen), avg win +15.8 / avg loss -21.7, 0.25/week
+big E2a | all | year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net -61 pips (-6,098 yen), avg win +37.2 / avg loss -27.6, 0.21/week
+big E2a | grounds(A,C,dir)=0 | year 1: 4 trades, 1 wins 3 losses, win 25.0%, net +39 pips (+3,942 yen), avg win +177.7 / avg loss -46.1, 0.08/week
+big E2a | grounds(A,C,dir)=0 | year 2: 7 trades, 3 wins 4 losses, win 42.9%, net +26 pips (+2,580 yen), avg win +17.9 / avg loss -7.0, 0.14/week
+big E2a | grounds(A,C,dir)=0 | year 1+2: 11 trades, 4 wins 7 losses, win 36.4%, net +65 pips (+6,522 yen), avg win +57.9 / avg loss -23.8, 0.11/week
+big E2a | grounds(A,C,dir)=1 | year 1: 4 trades, 3 wins 1 losses, win 75.0%, net +32 pips (+3,220 yen), avg win +19.0 / avg loss -24.8, 0.08/week
+big E2a | grounds(A,C,dir)=1 | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -114 pips (-11,370 yen), avg win +9.3 / avg loss -30.7, 0.10/week
+big E2a | grounds(A,C,dir)=1 | year 1+2: 9 trades, 4 wins 5 losses, win 44.4%, net -81 pips (-8,150 yen), avg win +16.6 / avg loss -29.6, 0.09/week
+big E2a | grounds(A,C,dir)=2 | year 1: 0 trades
+big E2a | grounds(A,C,dir)=2 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win - / avg loss -44.7, 0.02/week
+big E2a | grounds(A,C,dir)=2 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win - / avg loss -44.7, 0.01/week
+big E2a | grounds(A,C,dir)=3 | year 1: 0 trades
+big E2a | grounds(A,C,dir)=3 | year 2: 0 trades
+big E2a | grounds(A,C,dir)=3 | year 1+2: 0 trades
+big E2a | materials axes(B+A+C)=1 | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net +55 pips (+5,472 yen), avg win +96.5 / avg loss -46.1, 0.10/week
+big E2a | materials axes(B+A+C)=1 | year 2: 7 trades, 3 wins 4 losses, win 42.9%, net +26 pips (+2,580 yen), avg win +17.9 / avg loss -7.0, 0.14/week
+big E2a | materials axes(B+A+C)=1 | year 1+2: 12 trades, 5 wins 7 losses, win 41.7%, net +81 pips (+8,052 yen), avg win +49.4 / avg loss -23.8, 0.12/week
+big E2a | materials axes(B+A+C)=2 | year 1: 3 trades, 2 wins 1 losses, win 66.7%, net +17 pips (+1,690 yen), avg win +20.8 / avg loss -24.8, 0.06/week
+big E2a | materials axes(B+A+C)=2 | year 2: 6 trades, 1 wins 5 losses, win 16.7%, net -158 pips (-15,840 yen), avg win +9.3 / avg loss -33.5, 0.12/week
+big E2a | materials axes(B+A+C)=2 | year 1+2: 9 trades, 3 wins 6 losses, win 33.3%, net -142 pips (-14,150 yen), avg win +17.0 / avg loss -32.1, 0.09/week
+big E2a | materials axes(B+A+C)=3 | year 1: 0 trades
+big E2a | materials axes(B+A+C)=3 | year 2: 0 trades
+big E2a | materials axes(B+A+C)=3 | year 1+2: 0 trades
+big E2a | A fib 50-61.8 present | year 1: 0 trades
+big E2a | A fib 50-61.8 present | year 2: 0 trades
+big E2a | A fib 50-61.8 present | year 1+2: 0 trades
+big E2a | A fib 50-61.8 absent | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +72 pips (+7,162 yen), avg win +58.7 / avg loss -40.8, 0.16/week
+big E2a | A fib 50-61.8 absent | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net -133 pips (-13,260 yen), avg win +15.8 / avg loss -21.7, 0.25/week
+big E2a | A fib 50-61.8 absent | year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net -61 pips (-6,098 yen), avg win +37.2 / avg loss -27.6, 0.21/week
+big E2a | A-wide 38.2-78.6 present | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net -10 pips (-950 yen), avg win +15.3 / avg loss -24.8, 0.04/week
+big E2a | A-wide 38.2-78.6 present | year 2: 2 trades, 1 wins 1 losses, win 50.0%, net -35 pips (-3,500 yen), avg win +9.7 / avg loss -44.7, 0.04/week
+big E2a | A-wide 38.2-78.6 present | year 1+2: 4 trades, 2 wins 2 losses, win 50.0%, net -45 pips (-4,450 yen), avg win +12.5 / avg loss -34.8, 0.04/week
+big E2a | A-wide 38.2-78.6 absent | year 1: 6 trades, 3 wins 3 losses, win 50.0%, net +81 pips (+8,112 yen), avg win +73.1 / avg loss -46.1, 0.12/week
+big E2a | A-wide 38.2-78.6 absent | year 2: 11 trades, 3 wins 8 losses, win 27.3%, net -98 pips (-9,760 yen), avg win +17.8 / avg loss -18.9, 0.21/week
+big E2a | A-wide 38.2-78.6 absent | year 1+2: 17 trades, 6 wins 11 losses, win 35.3%, net -16 pips (-1,648 yen), avg win +45.5 / avg loss -26.3, 0.17/week
+big E2a | C flip present | year 1: 3 trades, 2 wins 1 losses, win 66.7%, net +17 pips (+1,690 yen), avg win +20.8 / avg loss -24.8, 0.06/week
+big E2a | C flip present | year 2: 6 trades, 1 wins 5 losses, win 16.7%, net -158 pips (-15,840 yen), avg win +9.3 / avg loss -33.5, 0.12/week
+big E2a | C flip present | year 1+2: 9 trades, 3 wins 6 losses, win 33.3%, net -142 pips (-14,150 yen), avg win +17.0 / avg loss -32.1, 0.09/week
+big E2a | C flip absent | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net +55 pips (+5,472 yen), avg win +96.5 / avg loss -46.1, 0.10/week
+big E2a | C flip absent | year 2: 7 trades, 3 wins 4 losses, win 42.9%, net +26 pips (+2,580 yen), avg win +17.9 / avg loss -7.0, 0.14/week
+big E2a | C flip absent | year 1+2: 12 trades, 5 wins 7 losses, win 41.7%, net +81 pips (+8,052 yen), avg win +49.4 / avg loss -23.8, 0.12/week
+big E2a | with direction present | year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +15 pips (+1,530 yen), avg win +15.3 / avg loss -, 0.02/week
+big E2a | with direction present | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win - / avg loss -44.7, 0.02/week
+big E2a | with direction present | year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net -29 pips (-2,940 yen), avg win +15.3 / avg loss -44.7, 0.02/week
+big E2a | with direction absent | year 1: 7 trades, 3 wins 4 losses, win 42.9%, net +56 pips (+5,632 yen), avg win +73.1 / avg loss -40.8, 0.14/week
+big E2a | with direction absent | year 2: 12 trades, 4 wins 8 losses, win 33.3%, net -88 pips (-8,790 yen), avg win +15.8 / avg loss -18.9, 0.23/week
+big E2a | with direction absent | year 1+2: 19 trades, 7 wins 12 losses, win 36.8%, net -32 pips (-3,158 yen), avg win +40.4 / avg loss -26.2, 0.19/week
+big E2a | L1 state at entry: up 1, down 4, BRK-up 6, BRK-down 5, none 5
+big E2a | all of A, C, dir: 0; all three materials axes (B, A, C): 0
+big E2a | retracement % bins (trades, wins, net pips; y1/y2): unknown: 0t 0W +0 (+0/+0); <0: 4t 2W -37 (+2/-39); 0-10: 1t 0W -15 (+0/-15); 10-20: 0t 0W +0 (+0/+0); 20-30: 1t 1W +1 (+0/+1); 30-40: 0t 0W +0 (+0/+0); 40-50: 3t 1W -60 (-25/-35); 50-60: 0t 0W +0 (+0/+0); 60-70: 1t 1W +15 (+15/+0); 70-80: 0t 0W +0 (+0/+0); 80-90: 1t 0W -11 (-11/+0); 90-100: 1t 0W -10 (-10/+0); >=100: 9t 3W +55 (+100/-45)
+big E2a | trend n3: slope pips/trade per +1 ground: y1 -1.80 (shuffle as strong 0.543), y2 -25.18 (0.995), both -19.20 (0.825) -> NO
+big E2a | trend materials: slope pips/trade per +1 ground: y1 -5.31 (shuffle as strong 0.512), y2 -30.09 (0.990), both -22.43 (0.764) -> NO
+## big E2: all 12 trades
+big E2 | all | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net -31 pips (-3,118 yen), avg win +90.9 / avg loss -71.0, 0.10/week
+big E2 | all | year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -124 pips (-12,420 yen), avg win +0.7 / avg loss -20.8, 0.14/week
+big E2 | all | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -155 pips (-15,538 yen), avg win +60.8 / avg loss -37.5, 0.12/week
+big E2 | grounds(A,C,dir)=0 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +14 pips (+1,352 yen), avg win +142.4 / avg loss -128.9, 0.04/week
+big E2 | grounds(A,C,dir)=0 | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -46 pips (-4,550 yen), avg win +0.7 / avg loss -11.6, 0.10/week
+big E2 | grounds(A,C,dir)=0 | year 1+2: 7 trades, 2 wins 5 losses, win 28.6%, net -32 pips (-3,198 yen), avg win +71.6 / avg loss -35.0, 0.07/week
+big E2 | grounds(A,C,dir)=1 | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net -45 pips (-4,470 yen), avg win +39.3 / avg loss -42.0, 0.06/week
+big E2 | grounds(A,C,dir)=1 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -30 pips (-2,970 yen), avg win - / avg loss -29.7, 0.02/week
+big E2 | grounds(A,C,dir)=1 | year 1+2: 4 trades, 1 wins 3 losses, win 25.0%, net -74 pips (-7,440 yen), avg win +39.3 / avg loss -37.9, 0.04/week
+big E2 | grounds(A,C,dir)=2 | year 1: 0 trades
+big E2 | grounds(A,C,dir)=2 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win - / avg loss -49.0, 0.02/week
+big E2 | grounds(A,C,dir)=2 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win - / avg loss -49.0, 0.01/week
+big E2 | grounds(A,C,dir)=3 | year 1: 0 trades
+big E2 | grounds(A,C,dir)=3 | year 2: 0 trades
+big E2 | grounds(A,C,dir)=3 | year 1+2: 0 trades
+big E2 | materials axes(B+A+C)=1 | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net -7 pips (-698 yen), avg win +142.4 / avg loss -74.7, 0.06/week
+big E2 | materials axes(B+A+C)=1 | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -46 pips (-4,550 yen), avg win +0.7 / avg loss -11.6, 0.10/week
+big E2 | materials axes(B+A+C)=1 | year 1+2: 8 trades, 2 wins 6 losses, win 25.0%, net -52 pips (-5,248 yen), avg win +71.6 / avg loss -32.6, 0.08/week
+big E2 | materials axes(B+A+C)=2 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net -24 pips (-2,420 yen), avg win +39.3 / avg loss -63.5, 0.04/week
+big E2 | materials axes(B+A+C)=2 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -79 pips (-7,870 yen), avg win - / avg loss -39.4, 0.04/week
+big E2 | materials axes(B+A+C)=2 | year 1+2: 4 trades, 1 wins 3 losses, win 25.0%, net -103 pips (-10,290 yen), avg win +39.3 / avg loss -47.4, 0.04/week
+big E2 | materials axes(B+A+C)=3 | year 1: 0 trades
+big E2 | materials axes(B+A+C)=3 | year 2: 0 trades
+big E2 | materials axes(B+A+C)=3 | year 1+2: 0 trades
+big E2 | A fib 50-61.8 present | year 1: 0 trades
+big E2 | A fib 50-61.8 present | year 2: 0 trades
+big E2 | A fib 50-61.8 present | year 1+2: 0 trades
+big E2 | A fib 50-61.8 absent | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net -31 pips (-3,118 yen), avg win +90.9 / avg loss -71.0, 0.10/week
+big E2 | A fib 50-61.8 absent | year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -124 pips (-12,420 yen), avg win +0.7 / avg loss -20.8, 0.14/week
+big E2 | A fib 50-61.8 absent | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -155 pips (-15,538 yen), avg win +60.8 / avg loss -37.5, 0.12/week
+big E2 | A-wide 38.2-78.6 present | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -84 pips (-8,400 yen), avg win - / avg loss -42.0, 0.04/week
+big E2 | A-wide 38.2-78.6 present | year 2: 2 trades, 1 wins 1 losses, win 50.0%, net -48 pips (-4,830 yen), avg win +0.7 / avg loss -49.0, 0.04/week
+big E2 | A-wide 38.2-78.6 present | year 1+2: 4 trades, 1 wins 3 losses, win 25.0%, net -132 pips (-13,230 yen), avg win +0.7 / avg loss -44.3, 0.04/week
+big E2 | A-wide 38.2-78.6 absent | year 1: 3 trades, 2 wins 1 losses, win 66.7%, net +53 pips (+5,282 yen), avg win +90.9 / avg loss -128.9, 0.06/week
+big E2 | A-wide 38.2-78.6 absent | year 2: 5 trades, 0 wins 5 losses, win 0.0%, net -76 pips (-7,590 yen), avg win - / avg loss -15.2, 0.10/week
+big E2 | A-wide 38.2-78.6 absent | year 1+2: 8 trades, 2 wins 6 losses, win 25.0%, net -23 pips (-2,308 yen), avg win +90.9 / avg loss -34.1, 0.08/week
+big E2 | C flip present | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net -24 pips (-2,420 yen), avg win +39.3 / avg loss -63.5, 0.04/week
+big E2 | C flip present | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -79 pips (-7,870 yen), avg win - / avg loss -39.4, 0.04/week
+big E2 | C flip present | year 1+2: 4 trades, 1 wins 3 losses, win 25.0%, net -103 pips (-10,290 yen), avg win +39.3 / avg loss -47.4, 0.04/week
+big E2 | C flip absent | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net -7 pips (-698 yen), avg win +142.4 / avg loss -74.7, 0.06/week
+big E2 | C flip absent | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -46 pips (-4,550 yen), avg win +0.7 / avg loss -11.6, 0.10/week
+big E2 | C flip absent | year 1+2: 8 trades, 2 wins 6 losses, win 25.0%, net -52 pips (-5,248 yen), avg win +71.6 / avg loss -32.6, 0.08/week
+big E2 | with direction present | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -21 pips (-2,050 yen), avg win - / avg loss -20.5, 0.02/week
+big E2 | with direction present | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win - / avg loss -49.0, 0.02/week
+big E2 | with direction present | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -70 pips (-6,950 yen), avg win - / avg loss -34.8, 0.02/week
+big E2 | with direction absent | year 1: 4 trades, 2 wins 2 losses, win 50.0%, net -11 pips (-1,068 yen), avg win +90.9 / avg loss -96.2, 0.08/week
+big E2 | with direction absent | year 2: 6 trades, 1 wins 5 losses, win 16.7%, net -75 pips (-7,520 yen), avg win +0.7 / avg loss -15.2, 0.12/week
+big E2 | with direction absent | year 1+2: 10 trades, 3 wins 7 losses, win 30.0%, net -86 pips (-8,588 yen), avg win +60.8 / avg loss -38.3, 0.10/week
+big E2 | L1 state at entry: up 0, down 4, BRK-up 4, BRK-down 2, none 2
+big E2 | all of A, C, dir: 0; all three materials axes (B, A, C): 0
+big E2 | retracement % bins (trades, wins, net pips; y1/y2): unknown: 0t 0W +0 (+0/+0); <0: 0t 0W +0 (+0/+0); 0-10: 1t 0W -30 (+0/-30); 10-20: 0t 0W +0 (+0/+0); 20-30: 1t 0W -7 (+0/-7); 30-40: 0t 0W +0 (+0/+0); 40-50: 3t 1W -112 (-64/-48); 50-60: 0t 0W +0 (+0/+0); 60-70: 1t 0W -21 (-21/+0); 70-80: 0t 0W +0 (+0/+0); 80-90: 0t 0W +0 (+0/+0); 90-100: 0t 0W +0 (+0/+0); >=100: 6t 2W +13 (+53/-40)
+big E2 | trend n3: slope pips/trade per +1 ground: y1 -21.66 (shuffle as strong 0.596), y2 -20.05 (1.000), both -18.94 (0.783) -> NO
+big E2 | trend materials: slope pips/trade per +1 ground: y1 -9.77 (shuffle as strong 0.615), y2 -30.25 (1.000), both -19.16 (0.650) -> NO

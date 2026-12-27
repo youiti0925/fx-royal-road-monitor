@@ -1,0 +1,11 @@
+id,assumption,basis,status
+A1,"Fib leg = latest known H4 swing high before the second bottom and the swing low just before it (sell mirrored)",K32: which swing and which frame are not stated (owner must see charts),AI assumption
+A2,"Swing size 2 x ATR14 on H4",none (K16 owner-undecided),AI assumption
+A3,"A = second bottom/top inside 50-61.8% (no tolerance)",K29/K31 give 50-61.8; using the second bottom as the measuring point is AI,zone from materials; point is AI assumption
+A4,"A-wide = 38.2-78.6%",none,AI assumption (shown apart)
+A5,"Flip = latest stretch on the other side of the band before the first bottom has >= 20 closes beyond it, then a close beyond the far edge",K36 gives old ceiling -> floor; 20 and the stretch rule are AI,AI assumption
+A6,"K36 'held twice' and 'broken strongly' are not checked",K36,deviation
+A7,"Band = entry3 band (swing lines within a tolerance)",none,AI assumption (inherited)
+A8,"Direction ground = dir_label L1 on H4; BRK and none are not 'with'",K13/K14 (labels); frame K12 undecided,AI assumption
+A9,"Count n3 = A + C + direction (direction is not a K29 axis); materials count = B + A + C",K29/K30; n3 is the task's own definition,both shown
+A10,"Entry E1 is not in the materials; exit RC+N, costs, one trade per band",none,AI assumption (inherited)
