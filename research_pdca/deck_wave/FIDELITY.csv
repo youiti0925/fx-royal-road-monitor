@@ -11,15 +11,15 @@ K09,missing,,一部: (3)だけ線に到達してから入る。(1)(2)は上の�
 K10,missing,,一部: 壁の列(日足と入る足の ATR の2通り)と落とした時の数だけ。外していない。ATR の足とキリ番の幅は資料に無い
 K11,missing,,日足の向きは記録だけ
 K12,missing,,上の足どうしが食い違う時の決まりは所有者が未決
-K13,implemented,research_pdca/deck_wave/code/ground.py:label,週・日・4時間・1時間・入る足の HH/HL/LH/LL と形を列に(grounds_entries.csv)。絵は4時間足と15分足だけに山谷の字。条件にはしない。山谷の本数は K16 未決
+K13,missing,,一部: 週・日・4時間・1時間・入る足の HH/HL/LH/LL と形は列に。絵に山谷の字があるのは4時間足と15分足だけで、「各足で使う山谷を描く」が足りない。山谷の本数は K16 未決
 K14,implemented,research_pdca/deck_wave/code/data.py:states,終値で割るまで同じ向き。ひげだけの割れは test_wick_only_keeps_trend
 K15,implemented,research_pdca/deck_wave/code/data.py:states,入る向き=足の組の上の足のダウの向き。M176 の切り替えを入れた時だけ逆が混じる(列 under_m176)
 K16,missing,,山谷の本数は、向きと線は5本(M166)、型は3本(AI)。所有者は未決
-K17,implemented,research_pdca/deck_wave/code/ground.py:slant,所有者の3条件を big_wave/code/lines.py のまま使う(条件は足していない)。期間250本・山谷3本・幅 ATR×0.3 は AI。線は記録の列だけで、入る条件にしていない
-K18,implemented,research_pdca/deck_wave/code/ground.py:slant,一番急な1本だけ(lines.py:select)。残さなかった線は絵に薄く描いた。一番急な線が値段に越えられ、緩い線がまだ支える場面がある(所有者に聞く)
+K17,implemented,research_pdca/deck_wave/code/ground.py:owner_lines,受け取った作り(M039→M042→M047→M048)を足さずに呼ぶ。端の離れ20以上、端を除いて2回以上(重み1.5)。始点は一番端の確定した山谷(期間の最安値・最高値でない線もある: lines_anchor_not_lowest)。期間は未定で60・120・250を並べる。記録の列で、入る条件ではない
+K18,missing,,一部: 一番端から急な順に片側3本まで(M047)。この行の文は「1本だけ」なので、後の答えとどちらを取るかが決まっていない。今の呼び出し側のコードも1本
 K19,missing,,同上
-K20,implemented,research_pdca/deck_wave/code/ground.py:slant,所有者の決まりの本数と残した本数を列 slant_*_rule_n / kept_n に。減るのは K18 の分だけ
-K21,missing,,一部: 支える線が実体を横切るかの印と絵の字。外すかは所有者が未決
+K20,missing,,一部: 場面ごとの本数(M039だけ / 残した線)と、線が減った場面の一覧 tables/grounds_lines_lost.csv。重み1.5と片側3本で減る場面があるので、満たしたとは言えない
+K21,missing,,一部: 線が実体を横切るかの列(ln*_body)と絵の字。外すかは所有者が未決
 K22,missing,,一部: 斜めの線・水平の転換の線・首の線を作り記録と絵に使う。入る条件には使っていない
 K23,implemented,research_pdca/deck_wave/code/scan.py:setups,(3)の線だけ。上の足で引ける事だけ条件。触れた回数は2回から数え、3回以上は「強い」と記録(K36 の「2度抑えられる」。3回だけなら大4h 週1.01回)。キリ番(round_atr)と抜かれた回数(prior_breaks)は記録だけで、落とさない(点か必須かは所有者が未決)
 K24,missing,,一部: (3)だけ帯+反転の足。抜けで入る型は帯を待たない
@@ -45,7 +45,7 @@ K43,missing,,一部: breakout / retest の列と戻りの深さを2通りで記�
 K44,implemented,research_pdca/deck_wave/code/scan.py:find,指標の列は記録だけ。向きも指標で決めない
 K45,implemented,research_pdca/deck_wave/code/scan.py:records,指標は条件に使っていない(使わない)。MACD と 25EMA は記録の列だけ
 K46,missing,,指標の設定は所有者が未決(25EMA、MACD 12/26。どれも記録だけ)
-K47,implemented,research_pdca/deck_wave/code/ground.py:features,8項目を賛成・反対・不明で全部の入りに記録(空なし)。決め方は AI の仮定。ファンダは全部不明。条件にはしない
+K47,missing,,一部: 8項目を全部の入りに記録。型・ファンダ・リスク位置は反対になれず(ファンダは全部不明)、決め方は AI の仮定。条件にはしない
 K48,missing,,一部: 反対がある入りの数を出した。外していない
 K49,missing,,一部: 5軸の数を3軸と別の列に。2以下を外していない。指標の2軸は K44 とぶつかる
 K50,missing,,一部: 6つの はい/いいえ の列。いいえ でも外していない

@@ -1,14 +1,20 @@
 """資料の必須の決まりのうち所有者の答えが要らない物を、判断の足の「記録の列」にする。
 入る・入らないは変えない(元の一覧はそのまま)。勝ち負けも、判断の足より後も計算しない。
 どの値も、判断の時までに閉じた足(と判断の足まで)だけで作る。指標は入る理由にしない(CORE K44)。
-決め方が資料に無い物は ai_assumption(assumptions.py)。斜めの線とレジサポ転換の線は big_wave/code/lines.py をそのまま使う。"""
+決め方が資料に無い物は ai_assumption(assumptions.py)。
+斜めの線は、所有者が受け取った作り src/fx_monitor/live/structure_detector.py:detect_extreme_anchored_trendline を
+呼んだ側の数字(entry_validator.py・research/owner_line.py・7ac46e7・d3c9783)でそのまま呼ぶ。条件は足さない。
+列 slant_* は前の作り(big_wave の一番急な1本。M042〜M048 が入っていない)で、比べるためだけに残す。
+レジサポ転換の線は big_wave/code/lines.py。"""
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.append(str(HERE.parents[1] / "big_wave/code"))
+sys.path.append(str(HERE.parents[2] / "src"))
 import numpy as np
 import pandas as pd
 
@@ -16,6 +22,20 @@ import data as D
 import filters as F
 import lines as BL          # big_wave: 所有者の決まりの斜めの線(K17・K18・K20)、レジサポ転換(K36)
 import scan as S
+from fx_monitor.live.atr import atr as live_atr
+from fx_monitor.live.candle import Candle
+from fx_monitor.live.pivots_v2 import detect_multi_scale_pivots     # 山谷 micro2・swing5・major10
+from fx_monitor.live.structure_detector import detect_extreme_anchored_trendline
+
+# 所有者が受け取った線の数字(M039 → M042 → M047 → M048)。呼んだ側と同じ
+OWNER_LINE = dict(min_duration_bars=20, min_additional_touches=1.5, direction_aware=True, swing_weight=1.0,
+                  micro_weight=0.7)
+TOP_K = 3                   # 片側3本まで(M047。7ac46e7)
+TOL_MULT = 0.6              # M048。d3c9783
+ALONE = dict(OWNER_LINE, min_additional_touches=2.0, micro_weight=1.0, direction_aware=False)  # K20: M039 だけ(端を除いて2回)
+PERIODS = (60, 120, 250)    # 期間は所有者が言っていない。60は呼んだ側、250は前の作り
+USE = 60                    # 8項目・質問・5軸の「支える線」に使う読み(決定ではない)
+CHAIN = ("M1", "M5", "M15", "H1", "H4", "D", "W")
 
 # 数字は assumptions.py に根拠を書く
 KD = S.P["kd"]              # 上の足の山谷 左右の本数(所有者 M166)
@@ -46,7 +66,7 @@ def label(b, ph, pl, n):  # CORE K13
 class Ground:
     def __init__(self, mk):
         self.mk = mk
-        self._piv, self._slant, self._flip, self._ind, self._frame = {}, {}, {}, {}, {}
+        self._piv, self._slant, self._flip, self._ind, self._owner, self._candle = {}, {}, {}, {}, {}, {}
 
     # ------------------------------------------------------------ 足
     def closed(self, tf, T):
@@ -64,7 +84,7 @@ class Ground:
         a = max(0, n - BL.PERIOD - BL.K)
         return pd.DataFrame(dict(o=b.o[a:n], h=b.h[a:n], l=b.l[a:n], c=b.c[a:n], atr=b.a[a:n])), a
 
-    def slant(self, s, tf, n):  # CORE K17, K18, K20
+    def slant(self, s, tf, n):  # 前の作り(比べるためだけ。M042〜M048 が入っていない)
         key = (s, tf, n)
         if key not in self._slant:
             d, a = self.frame(s, tf, n)
@@ -74,6 +94,74 @@ class Ground:
                 out = BL.slanted(d)     # 条件は足さない(所有者の決まりと、一番急な1本だけ)
                 self._slant[key] = dict(out, first=a, n=len(d))
         return self._slant[key]
+
+    def candles(self, tf, a, n):
+        b, c = self.mk.bars(tf), self._candle.setdefault(tf, {})
+        for i in range(a, n):
+            if i not in c:
+                c[i] = Candle(t=datetime.fromtimestamp(int(b.t[i].astype("datetime64[s]").astype(int)), timezone.utc),
+                              o=float(b.o[i]), h=float(b.h[i]), l=float(b.l[i]), c=float(b.c[i]))
+        return [c[i] for i in range(a, n)]
+
+    def owner_lines(self, tf, n, period):  # CORE K17
+        """閉じた足 n-period..n-1 だけで引く。kind ごとに top(受け取った作りの3本まで)、all(本数を切らない)、
+        alone(M039 だけ)。線の値・割れは元の向きの値段。"""
+        key = (tf, n, period)
+        if key not in self._owner:
+            a, pip = max(0, n - period), D.pip_size(self.mk.pair)
+            window = self.candles(tf, a, n)
+            atr_w = live_atr(window, period=14) if window else 0.0
+            out = dict(first=a, n=n, LOW=dict(top=[], all=[], alone=[]), HIGH=dict(top=[], all=[], alone=[]))
+            if atr_w > 0:
+                pivots = [dict(index=p.index, price=p.price, kind=p.kind, scale=p.scale)
+                          for p in detect_multi_scale_pivots(window, atr_m5=atr_w)]
+                tol = max(0.5, atr_w / pip * TOL_MULT)
+                b = self.mk.bars(tf)
+                o, h, l, c = (x[a:n] for x in (b.o, b.h, b.l, b.c))
+                for kind, sgn in (("LOW", 1), ("HIGH", -1)):
+                    call = lambda kw, k: detect_extreme_anchored_trendline(
+                        pivots, kind=kind, tolerance_pip=tol, pip_size=pip, top_k=k, **kw)
+                    every = call(OWNER_LINE, 10 ** 6)
+                    out[kind]["all"] = [(t.start_index, t.end_index) for t in every]
+                    out[kind]["alone"] = [(t.start_index, t.end_index) for t in call(ALONE, 10 ** 6)]
+                    edge = l.min() if kind == "LOW" else h.max()
+                    for t in every[:TOP_K]:
+                        x = np.arange(len(c))
+                        y = t.intercept_price + t.slope_pip_per_bar * pip * x
+                        after = x > t.start_index
+                        through = (sgn * (c - y) < 0) & after
+                        out[kind]["top"].append(dict(
+                            a=a + t.start_index, b=a + t.end_index, now=float(y[-1]), slope=float(t.slope_pip_per_bar * pip),
+                            touches=[a + i for i, _ in t.touches], broken=bool(through.any()),
+                            before2=bool(through[x < t.end_index].any()),
+                            body=bool(((np.minimum(o, c) < y) & (y < np.maximum(o, c)) & after).any()),
+                            anchor_not_edge=bool(edge not in (t.start_price, t.end_price))))
+            self._owner[key] = out
+        return self._owner[key]
+
+    def owner_columns(self, s, tag, tf, n, entry_price):  # CORE K20
+        """1つの足の線の列。entry_price は元の向きの値段。割れた線を残す読み(keep)と外す読み(drop)の両方。"""
+        out = {}
+        mine, other = ("LOW", "HIGH") if s > 0 else ("HIGH", "LOW")
+        for p in PERIODS:
+            x = self.owner_lines(tf, n, p)
+            ok = lambda v: s * (entry_price - v["now"]) >= 0            # 線が入る値段の支える側にある
+            broke = lambda v: v["broken"] or not ok(v)
+            sup, res = x[mine]["top"], x[other]["top"]
+            k = f"ln{p}_{tag}"
+            out.update({f"{k}_n": len(sup), f"{k}_broken": sum(map(broke, sup)), f"{k}_beyond": sum(not ok(v) for v in sup), f"{k}_before2": sum(v["before2"] for v in sup),
+                        f"{k}_body": sum(v["body"] for v in sup), f"{k}_not_edge": sum(v["anchor_not_edge"] for v in sup),
+                        f"{k}_sup_keep": int(any(map(ok, sup))), f"{k}_sup_drop": int(any(not broke(v) for v in sup))})
+            for tail, keep in (("keep", lambda v: True), ("drop", lambda v: not v["broken"])):
+                lo, hi = [v for v in x["LOW"]["top"] if keep(v)], [v for v in x["HIGH"]["top"] if keep(v)]
+                out[f"{k}_conv_{tail}"] = int(any(u["slope"] > d["slope"] and u["now"] < entry_price < d["now"]
+                                                  for u in lo for d in hi))
+            alone = {(kd, ab) for kd in ("LOW", "HIGH") for ab in x[kd]["alone"]}
+            every = {(kd, ab) for kd in ("LOW", "HIGH") for ab in x[kd]["all"]}
+            top = {(kd, (v["a"] - x["first"], v["b"] - x["first"])) for kd in ("LOW", "HIGH") for v in x[kd]["top"]}
+            out.update({f"{k}_alone": len(alone), f"{k}_final": len(top), f"{k}_lost_filter": len(alone - every),
+                        f"{k}_lost_top3": len((alone & every) - top)})
+        return out
 
     def flips(self, s, tf, n):  # CORE K36
         key = (s, tf, n)
@@ -165,6 +253,15 @@ class Ground:
                         f"slant_{tag}_body": int(bool(best) and best["body"]),
                         f"slant_{tag}_rule_n": sup["by_owner_rule"] + res["by_owner_rule"] if x else 0,
                         f"slant_{tag}_kept_n": sup["kept"] + res["kept"] if x else 0})
+            through = []
+            if best:
+                b = D.mirror(self.mk.bars(tf), s)
+                i0 = x["first"] + best["a"]
+                n_tf = x["first"] + x["n"]
+                through = [i for i in range(i0 + 1, n_tf) if b.c[i] < BL.at(best, i - x["first"])]
+            out.update({f"slant_{tag}_broken": int(bool(best) and (bool(through) or now > entry)),
+                        f"slant_{tag}_before2": int(any(i < x["first"] + best["b"] for i in through)) if best else 0})
+            out.update(self.owner_columns(s, tag, tf, self.closed(tf, T), float(r.entry)))
             up, dn = (res["final"] if res else None), best
             out[f"converging_{tag}"] = int(bool(up and dn) and dn["slope"] > up["slope"]
                                            and BL.at(dn, x["n"] - 1) < entry < BL.at(up, x["n"] - 1))
@@ -222,7 +319,9 @@ class Ground:
                  "インジケーター": int(np.sign(ma + osc)),
                  "ファンダメンタルズ": 0,                               # 集めていない。推測しない
                  "リスク位置": 1 if r.rr_top >= 2 else -1}
-        line_ok = bool(wide or out["slant_htf"] or out["slant_ltf"])
+        if dirs["W"] == 0 and items["上位足方向"] == 1:
+            items["上位足方向"] = 0                                   # 週足が不明なら賛成にしない
+        line_ok = bool(wide or out[f"ln{USE}_htf_sup_keep"] or out[f"ln{USE}_ltf_sup_keep"])
         for tag, col in (("", "wall_r1_atrE"), ("_D", "wall_r1_atrD")):   # ATR を入る足で読むか、日足で読むか
             items["サポレジ"] = -1 if out[col] else (1 if line_ok else 0)
             v = [items[k] for k in EIGHT]
@@ -242,6 +341,22 @@ class Ground:
         five = dict(five_dow=int(dow_htf == 1), five_line=int(line_ok), five_ma=int(ma == 1), five_osc=int(osc == 1),
                     five_action=int(action))
         out.update(five, five=sum(five.values()), five_noind=five["five_dow"] + five["five_line"] + five["five_action"])
+
+        # 直した8項目の材料(上の足の向きの読み4つ、支える線の読み6つ)
+        d2 = dict(dirs)
+        for tf in ("M5", "M15", "H1", "H4", "D", "W"):
+            if tf not in d2:
+                m = self.closed(tf, T)
+                d2[tf] = int(mk.state(tf, KD)[0][m - 1]) * s if m else 0
+        d2[ltf] = dirs["ltf"]
+        for tag, base in (("up_entry", ltf), ("up_pair", htf)):
+            tf = CHAIN[CHAIN.index(base) + 1]
+            out[f"hi_{tag}"] = 0 if tf == htf else d2[tf]           # 組の上の足は入る条件そのもの。数え直さない
+        out["hi_D"] = d2["D"]
+        out["hi_WD"] = -1 if -1 in (d2["W"], d2["D"]) else int(d2["W"] == 1 and d2["D"] == 1)
+        for p in PERIODS:
+            for tail in ("keep", "drop"):
+                out[f"line_{p}_{tail}"] = int(bool(wide) or out[f"ln{p}_htf_sup_{tail}"] or out[f"ln{p}_ltf_sup_{tail}"])
 
         # 抜けか戻りか(K43)。深さの読み方は2つ
         out["entry_strategy_now"] = "breakout" if r.etype == "break" else "retest"

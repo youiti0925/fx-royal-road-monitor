@@ -1,5 +1,5 @@
 """ground.py の列から表を作る。勝ち負けは計算しない。「落とすとしたら」の数は比べるためで、元の一覧は変えない。
-使い方: python ground_tables.py cols 一覧のフォルダ 出力フォルダ 大4h|大1h|小|15m1m   (足の組ごと。同時に3まで)
+使い方: python ground_tables.py cols 一覧のフォルダ 出力フォルダ 大4h|大1h|小|15m1m [番号 分ける数]   (同時に3まで)
         python ground_tables.py tables 出力フォルダ"""
 import sys
 from pathlib import Path
@@ -56,14 +56,15 @@ def rules():
     for tag, name in (("line", "日足・週足の線だけ"), ("r1", "線とキリ番1円"), ("r10", "線とキリ番10円")):
         for a, an in (("atrD", "日足の ATR"), ("atrE", "入る足の ATR")):
             add(f"手前の壁が {an}×3 以内({name})", "K10", lambda d, c=f"wall_{tag}_{a}": d[c] == 1)
-    add("支える斜めの線が無い(上の足)", "K17・K22", lambda d: d.slant_htf == 0, "資料は線が無ければ入らないとは言っていない")
-    add("支える斜めの線が無い(入る足)", "K17・K22", lambda d: d.slant_ltf == 0, "同上")
-    add("支える斜めの線が無い(どちらの足も)", "K17・K22", lambda d: (d.slant_htf == 0) & (d.slant_ltf == 0), "同上")
-    add("支える線が実体を横切る(どちらかの足)", "K21", lambda d: (d.slant_htf & d.slant_htf_body) | (d.slant_ltf & d.slant_ltf_body) == 1,
-        "記録だけ。所有者は未決")
-    add("2本の線が狭まる中(上の足)", "K25", lambda d: d.converging_htf == 1)
-    add("2本の線が狭まる中(入る足)", "K25", lambda d: d.converging_ltf == 1)
-    add("2本の線が狭まる中(どちらかの足)", "K25", lambda d: (d.converging_htf == 1) | (d.converging_ltf == 1))
+    for p in G.PERIODS:
+        for tail, how in (("keep", "割れた線を残す"), ("drop", "割れた線を外す")):
+            add(f"支える斜めの線が無い(どちらの足も。{p}本、{how})", "K17・K22",
+                lambda d, p=p, t=tail: (d[f"ln{p}_htf_sup_{t}"] == 0) & (d[f"ln{p}_ltf_sup_{t}"] == 0),
+                "資料は線が無ければ入らないとは言っていない")
+            add(f"2本の線が狭まる中(どちらかの足。{p}本、{how})", "K25",
+                lambda d, p=p, t=tail: (d[f"ln{p}_htf_conv_{t}"] == 1) | (d[f"ln{p}_ltf_conv_{t}"] == 1))
+        add(f"斜めの線が実体を横切る(どちらかの足。{p}本)", "K21",
+            lambda d, p=p: (d[f"ln{p}_htf_body"] + d[f"ln{p}_ltf_body"]) > 0, "記録だけ。所有者は未決")
     out = lambda x: x.notna() & ~x.between(G.RET_LO, G.RET_HI)
     add("戻りの深さ(抜けた後の先から戻った幅)が ATR×0.3〜1.0 の外", "K43", lambda d: out(d.ret_from_high_atr), "戻りの入りだけ")
     add("戻りの深さ(首との差)が ATR×0.3〜1.0 の外", "K43", lambda d: out(d.ret_past_neck_atr), "戻りの入りだけ。別の読み")
@@ -77,11 +78,99 @@ def measure(d, span):
     return dict(entries=len(d), opportunities=o, opp_per_week=round(o / weeks, 2), opp_per_day=round(o / days, 3))
 
 
+HI = dict(hi_up_entry="入る足の1つ上だけ", hi_up_pair="組の上の足の1つ上だけ", hi_D="日足だけ", hi_WD="週足と日足")
+WALL = {"wall_r1_atrE": "入る足の ATR(線+1円)", "wall_line_atrD": "日足の ATR(線だけ)"}
+KEEP = dict(keep="割れた線を残す", drop="割れた線を外す")
+
+
+def load(folder, key):
+    one = Path(folder) / f"ground_{key}.pkl"
+    if one.exists():
+        return pd.read_pickle(one)
+    parts = sorted(Path(folder).glob(f"ground_{key}_part*.pkl"))
+    return pd.concat([pd.read_pickle(p) for p in parts], ignore_index=True)
+
+
+def eight2(d, hi, wall, line):
+    """直した8項目: いつも同じになる3つ(型・ファンダ・リスク位置)を外した5つ。同じ根拠は1回だけ。"""
+    sr = np.where(d[wall] == 1, -1, np.where(d[line] == 1, 1, 0))
+    return pd.DataFrame({"上位足方向": d[hi], "ダウ構造": d["item_ダウ構造"], "サポレジ": sr,
+                         "ローソク足反応": d["item_ローソク足反応"], "インジケーター": d["item_インジケーター"]})
+
+
+def tables2(name, d, span):
+    agree, items = [], []
+    days, weeks = span
+    for hi, hn in HI.items():
+        for wall, wn in WALL.items():
+            for p in G.PERIODS:
+                for tail, kn in KEEP.items():
+                    v = eight2(d, hi, wall, f"line_{p}_{tail}")
+                    for ind, cols in (("入れる(5項目)", list(v.columns)), ("入れない(4項目)", list(v.columns[:-1]))):
+                        a, x = (v[cols] == 1).sum(axis=1), (v[cols] == -1).sum(axis=1)
+                        for k in range(len(cols) + 1):
+                            row = dict(frame=name, higher=hn, wall=wn, line_period=p, broken_line=kn, indicator=ind, n=k,
+                                       agree_entries=int((a == k).sum()), disagree_entries=int((x == k).sum()))
+                            for tag, sub in (("agree_at_least", d[a >= k]), ("disagree_at_most", d[x <= k])):
+                                row.update({f"{tag}_{m}": z for m, z in measure(sub, span).items()})
+                            agree.append(row)
+    one = [("上位足方向: " + hn, d[hi]) for hi, hn in HI.items()]
+    one += [("ダウ構造", d["item_ダウ構造"])]
+    one += [(f"サポレジ: 壁は{wn}、線は{p}本・{kn}", pd.Series(eight2(d, "hi_D", wall, f"line_{p}_{tail}")["サポレジ"]))
+            for wall, wn in WALL.items() for p in G.PERIODS for tail, kn in KEEP.items()]
+    one += [(k, d["item_" + k]) for k in ("ローソク足反応", "インジケーター")]
+    for item, v in one:
+        items.append(dict(frame=name, item=item, entries=len(d), disagree=int((v == -1).sum()), agree=int((v == 1).sum()),
+                          unknown=int((v == 0).sum()), disagree_opportunities=T.opps(d[v == -1])))
+    return agree, items
+
+
+def line_rows(name, d):
+    """前の作り(一番急な1本・250本)と、受け取った作り(3本まで)を並べる。入りの数。"""
+    rows = []
+    for tag, tn in (("htf", "上の足"), ("ltf", "入る足")):
+        has = d[f"slant_{tag}_value"].notna()
+        rows.append(dict(frame=name, tf=tn, version="前の作り(1本)", period=250, entries=len(d), with_line=int(has.sum()),
+                         lines=int(has.sum()), lines_beyond_now=int((has & (d[f"slant_{tag}"] == 0)).sum()), lines_broken=int(d[f"slant_{tag}_broken"].sum()),
+                         lines_broken_before_2nd=int(d[f"slant_{tag}_before2"].sum()),
+                         entries_all_broken=int(d[f"slant_{tag}_broken"].sum()), support_keep=int(d[f"slant_{tag}"].sum()),
+                         support_drop=int(((d[f"slant_{tag}"] == 1) & (d[f"slant_{tag}_broken"] == 0)).sum()),
+                         lines_body=int(d[f"slant_{tag}_body"].sum()), lines_anchor_not_lowest=0))
+        for p in G.PERIODS:
+            k = f"ln{p}_{tag}"
+            n = d[k + "_n"]
+            rows.append(dict(frame=name, tf=tn, version="受け取った作り(3本まで)", period=p, entries=len(d),
+                             with_line=int((n > 0).sum()), lines=int(n.sum()), lines_beyond_now=int(d[k + "_beyond"].sum()), lines_broken=int(d[k + "_broken"].sum()),
+                             lines_broken_before_2nd=int(d[k + "_before2"].sum()),
+                             entries_all_broken=int(((n > 0) & (n == d[k + "_broken"])).sum()),
+                             support_keep=int(d[k + "_sup_keep"].sum()), support_drop=int(d[k + "_sup_drop"].sum()),
+                             lines_body=int(d[k + "_body"].sum()), lines_anchor_not_lowest=int(d[k + "_not_edge"].sum())))
+    either = dict(frame=name, tf="どちらかの足", entries=len(d))
+    rows.append(dict(either, version="前の作り(1本)", period=250, support_keep=int(((d.slant_htf + d.slant_ltf) > 0).sum())))
+    for p in G.PERIODS:
+        rows.append(dict(either, version="受け取った作り(3本まで)", period=p,
+                         support_keep=int(((d[f"ln{p}_htf_sup_keep"] + d[f"ln{p}_ltf_sup_keep"]) > 0).sum()),
+                         support_drop=int(((d[f"ln{p}_htf_sup_drop"] + d[f"ln{p}_ltf_sup_drop"]) > 0).sum())))
+    return rows
+
+
+def lost_rows(name, d):
+    """K20: 所有者の決まり(M039)だけなら引ける線が、残した線に無い場面。"""
+    cols = [f"ln{p}_{tag}_{c}" for p in G.PERIODS for tag in ("htf", "ltf") for c in ("alone", "final", "lost_filter", "lost_top3")]
+    bad = d[[c for c in cols if "_lost_" in c]].sum(axis=1) > 0
+    return d.loc[bad, ["time", "ladder", "side", "method", *cols]].assign(frame=name)
+
+
 def make_tables(folder, out):
     span = D.Market().span()
-    agree, rule_rows, counts = [], [], []
+    agree, rule_rows, counts, agree2, items2, lines, lost = [], [], [], [], [], [], []
     for key, (name, _, _) in FRAMES.items():
-        d = pd.read_pickle(Path(folder) / f"ground_{key}.pkl")
+        d = load(folder, key)
+        a2, i2 = tables2(name, d, span)
+        agree2 += a2
+        items2 += i2
+        lines += line_rows(name, d)
+        lost.append(lost_rows(name, d))
         all_ = measure(d, span)
         rule_rows.append(dict(frame=name, rule="何も落とさない(元の一覧)", core="", note="", **all_,
                               lost_entries=0, lost_opportunities=0))
@@ -108,17 +197,21 @@ def make_tables(folder, out):
     save(agree, "grounds_agree.csv")
     save(rule_rows, "grounds_rules.csv")
     save(counts, "grounds_axes.csv")
+    save(agree2, "grounds_eight5.csv")
+    save(items2, "grounds_eight5_items.csv")
+    save(lines, "grounds_lines.csv")
+    save(pd.concat(lost), "grounds_lines_lost.csv")
     keep = ["time", "ladder", "side", "method", "etype", "pattern"]
     per = []
     for key, (name, _, _) in FRAMES.items():
-        d = pd.read_pickle(Path(folder) / f"ground_{key}.pkl")
+        d = load(folder, key)
         cols = keep + [c for c in d.columns if c.startswith(("item", "q", "five", "e_", "axis", "axes", "swing_", "struct_"))
                        and not c.endswith("_side")] + ["entry_strategy_now", "ret_from_high_atr", "ret_past_neck_atr",
-                                                       "slant_htf", "slant_ltf", "slant_htf_body", "slant_ltf_body",
-                                                       "converging_htf", "converging_ltf", "wall_r1_dist_atrD",
-                                                       "wall_r1_dist_atrE", "fib_big_now", "fib_last_now",
-                                                       "slant_htf_rule_n", "slant_htf_kept_n", "slant_ltf_rule_n",
-                                                       "slant_ltf_kept_n"]
+                                                       "wall_r1_dist_atrD", "wall_r1_dist_atrE", "fib_big_now", "fib_last_now"]
+        cols += [c for c in d.columns if c.startswith(("hi_", "line_")) and c not in ("line", "line_break", "line_first")]
+        cols += [f"ln{p}_{t}_{c}" for p in G.PERIODS for t in ("htf", "ltf") for c in ("n", "broken", "before2", "sup_keep",
+                                                                                      "sup_drop")]
+        cols = list(dict.fromkeys(cols))
         per.append(d[cols].assign(frame=name).round(3))
     pd.concat(per).to_csv(D.STUDY / "tables/grounds_entries.csv", index=False, encoding="utf-8-sig")
     print("span", span)
@@ -129,9 +222,14 @@ def main():
         folder, out, key = sys.argv[2], Path(sys.argv[3]), sys.argv[4]
         out.mkdir(parents=True, exist_ok=True)
         rows, shapes = base(T.Cache(folder), key)
+        name = f"ground_{key}.pkl"
+        if len(sys.argv) > 5:           # 長い足の組は分けて作る
+            i, k = int(sys.argv[5]), int(sys.argv[6])
+            rows = rows.iloc[len(rows) * i // k:len(rows) * (i + 1) // k]
+            name = f"ground_{key}_part{i}.pkl"
         mk = D.Market()
         d = G.Ground(mk).table(rows, shapes)
-        d.to_pickle(out / f"ground_{key}.pkl")
+        d.to_pickle(out / name)
         print(key, len(d), T.opps(d))
     else:
         make_tables(sys.argv[2], sys.argv[2])

@@ -34,6 +34,25 @@ class Label(unittest.TestCase):
         self.assertIsNone(G.label(b, ph, pl, second_low + G.KD)[2])      # 右に5本そろう前は使わない
 
 
+class OwnerLines(unittest.TestCase):
+    def test_reused_function_and_closed_bars_only(self):
+        mk = D.Market()
+        g, n = G.Ground(mk), 1500
+        x = g.owner_lines("H4", n, 60)
+        later = mk.bars("H4")
+        for k in ("o", "h", "l", "c"):
+            getattr(later, k)[n:] = 1.0                        # 閉じていない足を壊しても同じ
+        self.assertEqual(G.Ground(mk).owner_lines("H4", n, 60), x)
+        lines = x["LOW"]["top"] + x["HIGH"]["top"]
+        self.assertTrue(lines)
+        for kind in ("LOW", "HIGH"):
+            self.assertLessEqual(len(x[kind]["top"]), 3)       # M047
+        for v in lines:
+            self.assertGreaterEqual(v["b"] - v["a"], 20)       # K17
+            self.assertGreaterEqual(len(v["touches"]) - 2, 2)  # 端を除いて2回
+            self.assertTrue(all(v["a"] <= t <= v["b"] < n for t in v["touches"]))
+
+
 class NoLookAhead(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

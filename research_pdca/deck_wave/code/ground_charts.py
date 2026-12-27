@@ -50,27 +50,23 @@ def swings(ax, b, a, z, count=3):
 
 
 def slant(ax, ground, s, tf, n, a, z, b, entry):
-    """所有者の決まりの斜めの線(支える側だけ)。始点と2点目、タッチに印。値段がもう越えた線は点線。"""
-    x = ground.slant(s, tf, n)
-    line = x["support"]["final"] if x else None
-    if not line:
+    """受け取った作りの支える側の線(60本、3本まで)。太いのが一番急な線。端は四角、間のタッチは丸。
+    割れた線は点線(残すか外すかは所有者に聞く)。ほかの2本は細く。"""
+    lines = ground.owner_lines(tf, n, G.USE)["LOW" if s > 0 else "HIGH"]["top"]
+    if not lines:
         return "斜めの線なし"
-    first = x["first"]
-    i0, i1 = first + line["a"], z
-    xs = np.array([max(i0, a), i1])
-    holds = BL.at(line, x["n"] - 1) <= s * entry
-    ax.plot(xs - a, s * BL.at(line, xs - first), color=ORANGE, lw=2.0 if holds else 1.0, ls="-" if holds else ":")
-    for c in x["support"]["all"]:          # K18 で残さなかった線は薄く
-        if c["b"] != line["b"]:
-            xr = np.array([max(first + c["a"], a), z])
-            ylim = ax.get_ylim()
-            ax.plot(xr - a, s * BL.at(c, xr - first), color=ORANGE, lw=0.7, alpha=0.3)
-            ax.set_ylim(ylim)
-    price = b.l if s > 0 else b.h
-    for k, m, size in ((line["a"], "s", 8), (line["b"], "s", 8), *((t, "o", 7) for t in line["touches"])):
-        if first + k >= a:
-            ax.plot(first + k - a, price[first + k], m, mfc="none", color=ORANGE, ms=size)
-    return ("橙=支える斜めの線" if holds else "橙の点線=値段が越えた斜めの線(根拠に数えない)") + ("(実体を横切る)" if line["body"] else "")
+    lo, hi = ax.get_ylim()
+    for k, v in enumerate(lines):
+        xs = np.array([max(v["a"], a), z])
+        y = v["now"] - v["slope"] * (n - 1 - xs)
+        ax.plot(xs - a, y, color=ORANGE, lw=2.2 if k == 0 else 0.9, ls=":" if v["broken"] else "-", alpha=1 if k == 0 else 0.6)
+    ax.set_ylim(lo, hi)
+    price, v = (b.l if s > 0 else b.h), lines[0]
+    for i, m, size in ((v["a"], "s", 9), (v["b"], "s", 9), *((t, "o", 7) for t in v["touches"] if t not in (v["a"], v["b"]))):
+        if i >= a:
+            ax.plot(i - a, price[i], m, mfc="none", color=ORANGE, ms=size)
+    return (f"橙=支える斜めの線{len(lines)}本" + ("(点線=割れた)" if any(v["broken"] for v in lines) else "")
+            + ("(太い線は実体を横切る)" if lines[0]["body"] else ""))
 
 
 def draw(mk, ground, r, n, path):
@@ -160,7 +156,7 @@ def main(folder):
     for n, k in enumerate(pick, 1):
         r = rows.iloc[int(k)]
         f = draw(mk, ground, r, n, OUT / f"g{n}.png")
-        keep = ("struct_H4", "struct_ltf", "slant_htf", "slant_ltf", "slant_htf_body", "slant_ltf_body", "axis_a", "axis_b",
+        keep = ("struct_H4", "struct_ltf", "ln60_htf_n", "ln60_htf_broken", "ln60_ltf_n", "ln60_ltf_broken", "axis_a", "axis_b",
                 "axis_c", "axes", "e_agree", "e_disagree", "e_unknown", "six_block", "five", "wall_r1_dist_atrE",
                 "wall_r1_dist_atrD", "fib_big_now", "entry_strategy_now")
         key.append(dict(chart=f"g{n}.png", time=r.time, side=r.side, method=r.method, pattern=r.pattern, etype=r.etype,
