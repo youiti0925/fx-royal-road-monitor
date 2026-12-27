@@ -1142,3 +1142,6 @@ itirou0925で合ってる
 
 ===== M284 | typed | 2026-12-27T10:26:54Z (recorded time) | kind=typed | images: 0 =====
 違う今の状況だと
+
+===== M285 | pasted | 2026-12-27T10:27:38Z (recorded time) | kind=pasted | images: 0 =====
+(AI の直前の報告の表を、そのまま貼り返した物。表の線が無く、列が詰まった字の並びになっていた)
