@@ -1,0 +1,8 @@
+recogniser,D,H4,H4_in_box,class_a_or_b_buy
+old,1,1,False,True
+new 2+2 (main),1,0,False,False
+new 2+1,0,1,False,True
+new 2+2 tol 0.5 ATR,1,0,False,False
+new 2+2 tol 25% of height,1,0,False,False
+new 2+2 height >= 2 ATR,1,0,False,False
+new 2+2 end: close beyond + next bar holds,1,0,False,False
