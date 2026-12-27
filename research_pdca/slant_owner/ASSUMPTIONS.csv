@@ -1,0 +1,15 @@
+id,item,value,material_basis,status
+A1,look-back window,60 bars (base) and 120 bars,"none from the owner; 60 is what the old owner_line.py used",AI assumption
+A2,touch tolerance,0.6 x ATR14 of the window,"K19: not given; value written in owner_line.py",AI assumption (undecided)
+A3,swing points usable as ends and touches,"2-2, 5-5, 10-10 candle pivots, noise filter 0.5 ATR (old code)","K16: the owner has not chosen",AI assumption
+A4,start point,"lowest (highest) swing point of the window, end point later",K17 text; old code also allowed the extreme as the end point,AI assumption
+A5,two end points,20+ bars apart and 2+ swing points between them (unweighted),"K17; old code needed weighted 1.5 (swing 1.0, small 0.7)",owner (counting unweighted: AI)
+A6,several candidates,steepest,K18,owner
+A7,steepest already broken,next steepest unbroken one is drawn,none,AI assumption
+A8,a different pair found later,replaces the unbroken line (HOLD pictures: does not),K18 read bar by bar; no owner sentence,AI assumption
+A9,no pair found at a later bar,line stays until broken,none,AI assumption
+A10,break,close 0.3 ATR14 beyond and next close beyond,K28,materials
+A11,broken line,"dashed while within 3 ATR, removed on close back or further","M210-M211 (evidence); 3 ATR from the task",AI assumption
+A12,body crossing,"any body beyond the line between the ends, no margin; colour only","K21: not decided",AI assumption
+A13,later touch / bounce,0.25 ATR / 1.0 ATR,none,AI assumption
+A14,random lines,"same slope, birth bar and life rules; distances shuffled; 1000 draws (H4) 200 (H1)",none,AI assumption
