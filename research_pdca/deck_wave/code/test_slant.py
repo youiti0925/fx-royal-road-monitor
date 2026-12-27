@@ -66,6 +66,18 @@ class Entries(unittest.TestCase):
         for htf, ltf, frame in (("H4", "M15", "ltf"), ("H4", "M15", "htf"), ("H1", "M5", "ltf"), ("H1", "M5", "htf")):
             cls.d[htf, ltf, frame] = SL.job(None, cls.mk, htf, ltf, frame, save=False)[0]
 
+    def test_first_reading_has_no_close_beyond_before_the_break(self):
+        for (htf, ltf, frame), d in self.d.items():
+            x = d[d.reading == "first"]
+            self.assertTrue(len(x) or frame == "htf")
+            self.assertTrue((x.closed_through == 0).all() and (x.closes_beyond == 0).all())
+            A = self.mk.bars(ltf if frame == "ltf" else htf)
+            for r in x.itertuples():
+                s = 1 if r.side == "long" else -1
+                i = np.arange(r.a_i + 1, r.brk_i)
+                self.assertFalse((s * A.c[i] > s * (r.y0 + r.slope * (i - r.a_i)) + 1e-9).any())
+                self.assertGreater(s * A.c[r.brk_i], s * (r.y0 + r.slope * (r.brk_i - r.a_i)))
+
     def test_no_pivot_after_the_break(self):
         for d in self.d.values():
             self.assertTrue((pd.to_datetime(d.line_pivot_last) < pd.to_datetime(d.break_bar)).all())

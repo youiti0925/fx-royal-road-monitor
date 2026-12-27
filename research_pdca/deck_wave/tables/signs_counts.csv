@@ -1,778 +1,1100 @@
-﻿method,size,group,shapes,sign,value,scenes,share,opportunities,per_week,per_day,weeks_none
-both_sides,big,上(買い),もみ合い,全部,,1372,1.0,,7.75,1.572,4
-both_sides,big,上(買い),もみ合い,k27_buildup,no,844,0.615,,4.77,0.967,13
-both_sides,big,上(買い),もみ合い,k27_buildup,yes,528,0.385,,2.98,0.605,43
-both_sides,big,上(買い),もみ合い,k27_lows_toward_line,no,668,0.487,,3.77,0.765,25
-both_sides,big,上(買い),もみ合い,k27_lows_toward_line,yes,704,0.513,,3.98,0.806,24
-both_sides,big,上(買い),もみ合い,k27_range_shrinking,no,538,0.392,,3.04,0.616,38
-both_sides,big,上(買い),もみ合い,k27_range_shrinking,yes,834,0.608,,4.71,0.955,19
-both_sides,big,上(買い),もみ合い,k27_same_way_htf,no,619,0.451,,3.5,0.709,41
-both_sides,big,上(買い),もみ合い,k27_same_way_htf,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,上(買い),もみ合い,k27_same_way_htf,yes,752,0.548,,4.25,0.861,36
-both_sides,big,上(買い),もみ合い,k27_stop_pool,no,644,0.469,,3.64,0.738,31
-both_sides,big,上(買い),もみ合い,k27_stop_pool,yes,728,0.531,,4.11,0.834,16
-both_sides,big,上(買い),もみ合い,k27_prior_swing_beyond,no,728,0.531,,4.11,0.834,23
-both_sides,big,上(買い),もみ合い,k27_prior_swing_beyond,yes,644,0.469,,3.64,0.738,22
-both_sides,big,上(買い),もみ合い,k27_round_beyond,no,1222,0.891,,6.9,1.4,8
-both_sides,big,上(買い),もみ合い,k27_round_beyond,yes,150,0.109,,0.85,0.172,114
-both_sides,big,上(買い),もみ合い,k27_all_three,no,1228,0.895,,6.94,1.407,7
-both_sides,big,上(買い),もみ合い,k27_all_three,yes,144,0.105,,0.81,0.165,111
-both_sides,big,上(買い),もみ合い,touches,1回以下,446,0.325,,2.52,0.511,55
-both_sides,big,上(買い),もみ合い,touches,2回,532,0.388,,3.01,0.609,40
-both_sides,big,上(買い),もみ合い,touches,3回以上,394,0.287,,2.23,0.451,49
-both_sides,big,上(買い),もみ合い,earlier_failed_closes,0回,1372,1.0,,7.75,1.572,4
-both_sides,big,上(買い),もみ合い,news_minutes,60分より先,1356,0.988,,7.66,1.553,4
-both_sides,big,上(買い),もみ合い,news_minutes,60分以内,16,0.012,,0.09,0.018,169
-both_sides,big,上(買い),三角とウェッジ,全部,,1994,1.0,,11.27,2.284,3
-both_sides,big,上(買い),三角とウェッジ,k27_buildup,no,554,0.278,,3.13,0.635,45
-both_sides,big,上(買い),三角とウェッジ,k27_buildup,yes,1440,0.722,,8.14,1.649,4
-both_sides,big,上(買い),三角とウェッジ,k27_lows_toward_line,no,448,0.225,,2.53,0.513,56
-both_sides,big,上(買い),三角とウェッジ,k27_lows_toward_line,yes,1546,0.775,,8.73,1.771,4
-both_sides,big,上(買い),三角とウェッジ,k27_range_shrinking,no,198,0.099,,1.12,0.227,106
-both_sides,big,上(買い),三角とウェッジ,k27_range_shrinking,yes,1796,0.901,,10.15,2.057,3
-both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,no,842,0.422,,4.76,0.964,43
-both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,yes,1151,0.577,,6.5,1.318,31
-both_sides,big,上(買い),三角とウェッジ,k27_stop_pool,no,560,0.281,,3.16,0.641,44
-both_sides,big,上(買い),三角とウェッジ,k27_stop_pool,yes,1434,0.719,,8.1,1.643,3
-both_sides,big,上(買い),三角とウェッジ,k27_prior_swing_beyond,no,626,0.314,,3.54,0.717,39
-both_sides,big,上(買い),三角とウェッジ,k27_prior_swing_beyond,yes,1368,0.686,,7.73,1.567,3
-both_sides,big,上(買い),三角とウェッジ,k27_round_beyond,no,1770,0.888,,10.0,2.027,4
-both_sides,big,上(買い),三角とウェッジ,k27_round_beyond,yes,224,0.112,,1.27,0.257,102
-both_sides,big,上(買い),三角とウェッジ,k27_all_three,no,1389,0.697,,7.85,1.591,11
-both_sides,big,上(買い),三角とウェッジ,k27_all_three,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,上(買い),三角とウェッジ,k27_all_three,yes,604,0.303,,3.41,0.692,47
-both_sides,big,上(買い),三角とウェッジ,touches,1回以下,2,0.001,,0.01,0.002,176
-both_sides,big,上(買い),三角とウェッジ,touches,2回,694,0.348,,3.92,0.795,34
-both_sides,big,上(買い),三角とウェッジ,touches,3回以上,1298,0.651,,7.33,1.487,7
-both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,0回,1688,0.847,,9.54,1.934,4
-both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,1回,236,0.118,,1.33,0.27,88
-both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,2回以上,70,0.035,,0.4,0.08,147
-both_sides,big,上(買い),三角とウェッジ,news_minutes,60分より先,1958,0.982,,11.06,2.243,3
-both_sides,big,上(買い),三角とウェッジ,news_minutes,60分以内,36,0.018,,0.2,0.041,161
-both_sides,big,下(売り),もみ合い,全部,,1372,1.0,,7.75,1.572,4
-both_sides,big,下(売り),もみ合い,k27_buildup,no,878,0.64,,4.96,1.006,12
-both_sides,big,下(売り),もみ合い,k27_buildup,yes,494,0.36,,2.79,0.566,38
-both_sides,big,下(売り),もみ合い,k27_lows_toward_line,no,660,0.481,,3.73,0.756,27
-both_sides,big,下(売り),もみ合い,k27_lows_toward_line,yes,712,0.519,,4.02,0.816,24
-both_sides,big,下(売り),もみ合い,k27_range_shrinking,no,538,0.392,,3.04,0.616,38
-both_sides,big,下(売り),もみ合い,k27_range_shrinking,yes,834,0.608,,4.71,0.955,19
-both_sides,big,下(売り),もみ合い,k27_same_way_htf,no,752,0.548,,4.25,0.861,36
-both_sides,big,下(売り),もみ合い,k27_same_way_htf,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,下(売り),もみ合い,k27_same_way_htf,yes,619,0.451,,3.5,0.709,41
-both_sides,big,下(売り),もみ合い,k27_stop_pool,no,680,0.496,,3.84,0.779,22
-both_sides,big,下(売り),もみ合い,k27_stop_pool,yes,692,0.504,,3.91,0.793,25
-both_sides,big,下(売り),もみ合い,k27_prior_swing_beyond,no,778,0.567,,4.4,0.891,19
-both_sides,big,下(売り),もみ合い,k27_prior_swing_beyond,yes,594,0.433,,3.36,0.68,31
-both_sides,big,下(売り),もみ合い,k27_round_beyond,no,1222,0.891,,6.9,1.4,6
-both_sides,big,下(売り),もみ合い,k27_round_beyond,yes,150,0.109,,0.85,0.172,121
-both_sides,big,下(売り),もみ合い,k27_all_three,no,1256,0.915,,7.1,1.439,4
-both_sides,big,下(売り),もみ合い,k27_all_three,yes,116,0.085,,0.66,0.133,122
-both_sides,big,下(売り),もみ合い,touches,1回以下,502,0.366,,2.84,0.575,45
-both_sides,big,下(売り),もみ合い,touches,2回,538,0.392,,3.04,0.616,39
-both_sides,big,下(売り),もみ合い,touches,3回以上,332,0.242,,1.88,0.38,69
-both_sides,big,下(売り),もみ合い,earlier_failed_closes,0回,1372,1.0,,7.75,1.572,4
-both_sides,big,下(売り),もみ合い,news_minutes,60分より先,1356,0.988,,7.66,1.553,4
-both_sides,big,下(売り),もみ合い,news_minutes,60分以内,16,0.012,,0.09,0.018,169
-both_sides,big,下(売り),三角とウェッジ,全部,,1994,1.0,,11.27,2.284,3
-both_sides,big,下(売り),三角とウェッジ,k27_buildup,no,788,0.395,,4.45,0.903,30
-both_sides,big,下(売り),三角とウェッジ,k27_buildup,yes,1206,0.605,,6.81,1.381,4
-both_sides,big,下(売り),三角とウェッジ,k27_lows_toward_line,no,670,0.336,,3.79,0.767,35
-both_sides,big,下(売り),三角とウェッジ,k27_lows_toward_line,yes,1324,0.664,,7.48,1.517,4
-both_sides,big,下(売り),三角とウェッジ,k27_range_shrinking,no,198,0.099,,1.12,0.227,106
-both_sides,big,下(売り),三角とウェッジ,k27_range_shrinking,yes,1796,0.901,,10.15,2.057,3
-both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,no,1151,0.577,,6.5,1.318,31
-both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,yes,842,0.422,,4.76,0.964,43
-both_sides,big,下(売り),三角とウェッジ,k27_stop_pool,no,530,0.266,,2.99,0.607,49
-both_sides,big,下(売り),三角とウェッジ,k27_stop_pool,yes,1464,0.734,,8.27,1.677,6
-both_sides,big,下(売り),三角とウェッジ,k27_prior_swing_beyond,no,614,0.308,,3.47,0.703,42
-both_sides,big,下(売り),三角とウェッジ,k27_prior_swing_beyond,yes,1380,0.692,,7.8,1.581,8
-both_sides,big,下(売り),三角とウェッジ,k27_round_beyond,no,1764,0.885,,9.97,2.021,3
-both_sides,big,下(売り),三角とウェッジ,k27_round_beyond,yes,230,0.115,,1.3,0.263,95
-both_sides,big,下(売り),三角とウェッジ,k27_all_three,no,1566,0.785,,8.85,1.794,7
-both_sides,big,下(売り),三角とウェッジ,k27_all_three,unknown,1,0.001,,0.01,0.001,176
-both_sides,big,下(売り),三角とウェッジ,k27_all_three,yes,427,0.214,,2.41,0.489,64
-both_sides,big,下(売り),三角とウェッジ,touches,2回,696,0.349,,3.93,0.797,38
-both_sides,big,下(売り),三角とウェッジ,touches,3回以上,1298,0.651,,7.33,1.487,11
-both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,0回,1706,0.856,,9.64,1.954,3
-both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,1回,220,0.11,,1.24,0.252,92
-both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,2回以上,68,0.034,,0.38,0.078,147
-both_sides,big,下(売り),三角とウェッジ,news_minutes,60分より先,1958,0.982,,11.06,2.243,3
-both_sides,big,下(売り),三角とウェッジ,news_minutes,60分以内,36,0.018,,0.2,0.041,161
-both_sides,small,上(買い),もみ合い,全部,,11650,1.0,,65.82,13.345,1
-both_sides,small,上(買い),もみ合い,k27_buildup,no,7549,0.648,,42.65,8.647,1
-both_sides,small,上(買い),もみ合い,k27_buildup,yes,4101,0.352,,23.17,4.698,1
-both_sides,small,上(買い),もみ合い,k27_lows_toward_line,no,5938,0.51,,33.55,6.802,1
-both_sides,small,上(買い),もみ合い,k27_lows_toward_line,yes,5712,0.49,,32.27,6.543,1
-both_sides,small,上(買い),もみ合い,k27_range_shrinking,no,4812,0.413,,27.19,5.512,1
-both_sides,small,上(買い),もみ合い,k27_range_shrinking,yes,6838,0.587,,38.63,7.833,1
-both_sides,small,上(買い),もみ合い,k27_same_way_htf,no,5429,0.466,,30.67,6.219,3
-both_sides,small,上(買い),もみ合い,k27_same_way_htf,yes,6221,0.534,,35.15,7.126,5
-both_sides,small,上(買い),もみ合い,k27_stop_pool,no,5918,0.508,,33.44,6.779,1
-both_sides,small,上(買い),もみ合い,k27_stop_pool,yes,5732,0.492,,32.38,6.566,1
-both_sides,small,上(買い),もみ合い,k27_prior_swing_beyond,no,6215,0.533,,35.11,7.119,1
-both_sides,small,上(買い),もみ合い,k27_prior_swing_beyond,yes,5435,0.467,,30.71,6.226,1
-both_sides,small,上(買い),もみ合い,k27_round_beyond,no,11157,0.958,,63.03,12.78,1
-both_sides,small,上(買い),もみ合い,k27_round_beyond,yes,493,0.042,,2.79,0.565,43
-both_sides,small,上(買い),もみ合い,k27_all_three,no,10590,0.909,,59.83,12.131,1
-both_sides,small,上(買い),もみ合い,k27_all_three,yes,1060,0.091,,5.99,1.214,7
-both_sides,small,上(買い),もみ合い,touches,1回以下,3460,0.297,,19.55,3.963,1
-both_sides,small,上(買い),もみ合い,touches,2回,4543,0.39,,25.67,5.204,1
-both_sides,small,上(買い),もみ合い,touches,3回以上,3647,0.313,,20.6,4.178,1
-both_sides,small,上(買い),もみ合い,earlier_failed_closes,0回,11650,1.0,,65.82,13.345,1
-both_sides,small,上(買い),もみ合い,news_minutes,60分より先,11416,0.98,,64.5,13.077,1
-both_sides,small,上(買い),もみ合い,news_minutes,60分以内,234,0.02,,1.32,0.268,73
-both_sides,small,上(買い),三角とウェッジ,全部,,22344,1.0,,126.24,25.595,0
-both_sides,small,上(買い),三角とウェッジ,k27_buildup,no,7069,0.316,,39.94,8.097,0
-both_sides,small,上(買い),三角とウェッジ,k27_buildup,yes,15275,0.684,,86.3,17.497,1
-both_sides,small,上(買い),三角とウェッジ,k27_lows_toward_line,no,5852,0.262,,33.06,6.703,0
-both_sides,small,上(買い),三角とウェッジ,k27_lows_toward_line,yes,16492,0.738,,93.18,18.891,1
-both_sides,small,上(買い),三角とウェッジ,k27_range_shrinking,no,2197,0.098,,12.41,2.517,1
-both_sides,small,上(買い),三角とウェッジ,k27_range_shrinking,yes,20147,0.902,,113.82,23.078,0
-both_sides,small,上(買い),三角とウェッジ,k27_same_way_htf,no,10638,0.476,,60.1,12.186,2
-both_sides,small,上(買い),三角とウェッジ,k27_same_way_htf,yes,11706,0.524,,66.14,13.409,5
-both_sides,small,上(買い),三角とウェッジ,k27_stop_pool,no,6944,0.311,,39.23,7.954,0
-both_sides,small,上(買い),三角とウェッジ,k27_stop_pool,yes,15400,0.689,,87.01,17.64,1
-both_sides,small,上(買い),三角とウェッジ,k27_prior_swing_beyond,no,7283,0.326,,41.15,8.342,0
-both_sides,small,上(買い),三角とウェッジ,k27_prior_swing_beyond,yes,15061,0.674,,85.09,17.252,1
-both_sides,small,上(買い),三角とウェッジ,k27_round_beyond,no,21488,0.962,,121.4,24.614,0
-both_sides,small,上(買い),三角とウェッジ,k27_round_beyond,yes,856,0.038,,4.84,0.981,18
-both_sides,small,上(買い),三角とウェッジ,k27_all_three,no,16530,0.74,,93.39,18.935,0
-both_sides,small,上(買い),三角とウェッジ,k27_all_three,yes,5814,0.26,,32.85,6.66,5
-both_sides,small,上(買い),三角とウェッジ,touches,1回以下,5,0.0,,0.03,0.006,173
-both_sides,small,上(買い),三角とウェッジ,touches,2回,7889,0.353,,44.57,9.037,0
-both_sides,small,上(買い),三角とウェッジ,touches,3回以上,14450,0.647,,81.64,16.552,1
-both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,0回,18784,0.841,,106.12,21.517,0
-both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,1回,2816,0.126,,15.91,3.226,1
-both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,2回以上,744,0.033,,4.2,0.852,9
-both_sides,small,上(買い),三角とウェッジ,news_minutes,60分より先,21962,0.983,,124.08,25.157,0
-both_sides,small,上(買い),三角とウェッジ,news_minutes,60分以内,382,0.017,,2.16,0.438,69
-both_sides,small,下(売り),もみ合い,全部,,11650,1.0,,65.82,13.345,1
-both_sides,small,下(売り),もみ合い,k27_buildup,no,7642,0.656,,43.18,8.754,1
-both_sides,small,下(売り),もみ合い,k27_buildup,yes,4008,0.344,,22.64,4.591,1
-both_sides,small,下(売り),もみ合い,k27_lows_toward_line,no,6018,0.517,,34.0,6.893,1
-both_sides,small,下(売り),もみ合い,k27_lows_toward_line,yes,5632,0.483,,31.82,6.451,1
-both_sides,small,下(売り),もみ合い,k27_range_shrinking,no,4812,0.413,,27.19,5.512,1
-both_sides,small,下(売り),もみ合い,k27_range_shrinking,yes,6838,0.587,,38.63,7.833,1
-both_sides,small,下(売り),もみ合い,k27_same_way_htf,no,6221,0.534,,35.15,7.126,5
-both_sides,small,下(売り),もみ合い,k27_same_way_htf,yes,5429,0.466,,30.67,6.219,3
-both_sides,small,下(売り),もみ合い,k27_stop_pool,no,6066,0.521,,34.27,6.948,1
-both_sides,small,下(売り),もみ合い,k27_stop_pool,yes,5584,0.479,,31.55,6.396,1
-both_sides,small,下(売り),もみ合い,k27_prior_swing_beyond,no,6296,0.54,,35.57,7.212,1
-both_sides,small,下(売り),もみ合い,k27_prior_swing_beyond,yes,5354,0.46,,30.25,6.133,1
-both_sides,small,下(売り),もみ合い,k27_round_beyond,no,11241,0.965,,63.51,12.876,1
-both_sides,small,下(売り),もみ合い,k27_round_beyond,yes,409,0.035,,2.31,0.468,52
-both_sides,small,下(売り),もみ合い,k27_all_three,no,10749,0.923,,60.73,12.313,1
-both_sides,small,下(売り),もみ合い,k27_all_three,yes,901,0.077,,5.09,1.032,10
-both_sides,small,下(売り),もみ合い,touches,1回以下,3661,0.314,,20.68,4.194,1
-both_sides,small,下(売り),もみ合い,touches,2回,4565,0.392,,25.79,5.229,1
-both_sides,small,下(売り),もみ合い,touches,3回以上,3424,0.294,,19.34,3.922,1
-both_sides,small,下(売り),もみ合い,earlier_failed_closes,0回,11650,1.0,,65.82,13.345,1
-both_sides,small,下(売り),もみ合い,news_minutes,60分より先,11416,0.98,,64.5,13.077,1
-both_sides,small,下(売り),もみ合い,news_minutes,60分以内,234,0.02,,1.32,0.268,73
-both_sides,small,下(売り),三角とウェッジ,全部,,22344,1.0,,126.24,25.595,0
-both_sides,small,下(売り),三角とウェッジ,k27_buildup,no,8368,0.375,,47.28,9.585,1
-both_sides,small,下(売り),三角とウェッジ,k27_buildup,yes,13976,0.625,,78.96,16.009,0
-both_sides,small,下(売り),三角とウェッジ,k27_lows_toward_line,no,7157,0.32,,40.44,8.198,1
-both_sides,small,下(売り),三角とウェッジ,k27_lows_toward_line,yes,15187,0.68,,85.8,17.396,0
-both_sides,small,下(売り),三角とウェッジ,k27_range_shrinking,no,2197,0.098,,12.41,2.517,1
-both_sides,small,下(売り),三角とウェッジ,k27_range_shrinking,yes,20147,0.902,,113.82,23.078,0
-both_sides,small,下(売り),三角とウェッジ,k27_same_way_htf,no,11706,0.524,,66.14,13.409,5
-both_sides,small,下(売り),三角とウェッジ,k27_same_way_htf,yes,10638,0.476,,60.1,12.186,2
-both_sides,small,下(売り),三角とウェッジ,k27_stop_pool,no,6995,0.313,,39.52,8.013,0
-both_sides,small,下(売り),三角とウェッジ,k27_stop_pool,yes,15349,0.687,,86.72,17.582,1
-both_sides,small,下(売り),三角とウェッジ,k27_prior_swing_beyond,no,7226,0.323,,40.82,8.277,0
-both_sides,small,下(売り),三角とウェッジ,k27_prior_swing_beyond,yes,15118,0.677,,85.41,17.317,1
-both_sides,small,下(売り),三角とウェッジ,k27_round_beyond,no,21678,0.97,,122.47,24.832,0
-both_sides,small,下(売り),三角とウェッジ,k27_round_beyond,yes,666,0.03,,3.76,0.763,41
-both_sides,small,下(売り),三角とウェッジ,k27_all_three,no,17503,0.783,,98.89,20.049,0
-both_sides,small,下(売り),三角とウェッジ,k27_all_three,yes,4841,0.217,,27.35,5.545,4
-both_sides,small,下(売り),三角とウェッジ,touches,1回以下,6,0.0,,0.03,0.007,172
-both_sides,small,下(売り),三角とウェッジ,touches,2回,7968,0.357,,45.02,9.127,1
-both_sides,small,下(売り),三角とウェッジ,touches,3回以上,14370,0.643,,81.19,16.46,0
-both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,0回,18893,0.846,,106.74,21.641,0
-both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,1回,2654,0.119,,14.99,3.04,1
-both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,2回以上,797,0.036,,4.5,0.913,6
-both_sides,small,下(売り),三角とウェッジ,news_minutes,60分より先,21962,0.983,,124.08,25.157,0
-both_sides,small,下(売り),三角とウェッジ,news_minutes,60分以内,382,0.017,,2.16,0.438,69
-slant_ret,big,A asis,,全部,,148,1.0,137,0.84,0.17,85
-slant_ret,big,A asis,,k27_buildup,no,107,0.723,98,0.6,0.123,103
-slant_ret,big,A asis,,k27_buildup,yes,41,0.277,40,0.23,0.047,143
-slant_ret,big,A asis,,k27_lows_toward_line,no,95,0.642,87,0.54,0.109,109
-slant_ret,big,A asis,,k27_lows_toward_line,yes,53,0.358,52,0.3,0.061,135
-slant_ret,big,A asis,,k27_range_shrinking,no,49,0.331,43,0.28,0.056,141
-slant_ret,big,A asis,,k27_range_shrinking,yes,99,0.669,94,0.56,0.113,109
-slant_ret,big,A asis,,k27_same_way_htf,yes,148,1.0,137,0.84,0.17,85
-slant_ret,big,A asis,,k27_stop_pool,no,49,0.331,46,0.28,0.056,135
-slant_ret,big,A asis,,k27_stop_pool,yes,99,0.669,92,0.56,0.113,105
-slant_ret,big,A asis,,k27_prior_swing_beyond,no,53,0.358,50,0.3,0.061,131
-slant_ret,big,A asis,,k27_prior_swing_beyond,yes,95,0.642,88,0.54,0.109,107
-slant_ret,big,A asis,,k27_round_beyond,no,129,0.872,120,0.73,0.148,96
-slant_ret,big,A asis,,k27_round_beyond,yes,19,0.128,18,0.11,0.022,161
-slant_ret,big,A asis,,k27_all_three,no,118,0.797,108,0.67,0.135,96
-slant_ret,big,A asis,,k27_all_three,yes,30,0.203,29,0.17,0.034,151
-slant_ret,big,A asis,,k28_next_bar_continued,yes,148,1.0,137,0.84,0.17,85
-slant_ret,big,A asis,,k42_body_1atr,no,114,0.77,104,0.64,0.131,103
-slant_ret,big,A asis,,k42_body_1atr,yes,34,0.23,33,0.19,0.039,146
-slant_ret,big,A asis,,k42_wick_longer_than_body,no,123,0.831,115,0.69,0.141,96
-slant_ret,big,A asis,,k42_wick_longer_than_body,yes,25,0.169,24,0.14,0.029,154
-slant_ret,big,A asis,,k43_entry,retest,148,1.0,137,0.84,0.17,85
-slant_ret,big,A asis,,touches,2回,1,0.007,1,0.01,0.001,176
-slant_ret,big,A asis,,touches,3回以上,147,0.993,136,0.83,0.168,86
-slant_ret,big,A asis,,earlier_failed_closes,0回,35,0.236,32,0.2,0.04,147
-slant_ret,big,A asis,,earlier_failed_closes,1回,25,0.169,25,0.14,0.029,153
-slant_ret,big,A asis,,earlier_failed_closes,2回以上,88,0.595,82,0.5,0.101,115
-slant_ret,big,A asis,,news_minutes,60分より先,148,1.0,137,0.84,0.17,85
-slant_ret,big,A strict,,全部,,70,1.0,61,0.4,0.08,129
-slant_ret,big,A strict,,k27_buildup,no,55,0.786,47,0.31,0.063,139
-slant_ret,big,A strict,,k27_buildup,yes,15,0.214,14,0.08,0.017,165
-slant_ret,big,A strict,,k27_lows_toward_line,no,46,0.657,41,0.26,0.053,142
-slant_ret,big,A strict,,k27_lows_toward_line,yes,24,0.343,20,0.14,0.027,160
-slant_ret,big,A strict,,k27_range_shrinking,no,27,0.386,22,0.15,0.031,159
-slant_ret,big,A strict,,k27_range_shrinking,yes,43,0.614,39,0.24,0.049,144
-slant_ret,big,A strict,,k27_same_way_htf,yes,70,1.0,61,0.4,0.08,129
-slant_ret,big,A strict,,k27_stop_pool,no,18,0.257,17,0.1,0.021,160
-slant_ret,big,A strict,,k27_stop_pool,yes,52,0.743,44,0.29,0.06,140
-slant_ret,big,A strict,,k27_prior_swing_beyond,no,20,0.286,19,0.11,0.023,158
-slant_ret,big,A strict,,k27_prior_swing_beyond,yes,50,0.714,43,0.28,0.057,141
-slant_ret,big,A strict,,k27_round_beyond,no,52,0.743,49,0.29,0.06,136
-slant_ret,big,A strict,,k27_round_beyond,yes,18,0.257,14,0.1,0.021,166
-slant_ret,big,A strict,,k27_all_three,no,57,0.814,49,0.32,0.065,137
-slant_ret,big,A strict,,k27_all_three,yes,13,0.186,12,0.07,0.015,167
-slant_ret,big,A strict,,k28_next_bar_continued,yes,70,1.0,61,0.4,0.08,129
-slant_ret,big,A strict,,k42_body_1atr,no,53,0.757,45,0.3,0.061,141
-slant_ret,big,A strict,,k42_body_1atr,yes,17,0.243,16,0.1,0.019,163
-slant_ret,big,A strict,,k42_wick_longer_than_body,no,55,0.786,49,0.31,0.063,139
-slant_ret,big,A strict,,k42_wick_longer_than_body,yes,15,0.214,13,0.08,0.017,166
-slant_ret,big,A strict,,k43_entry,retest,70,1.0,61,0.4,0.08,129
-slant_ret,big,A strict,,touches,2回,1,0.014,1,0.01,0.001,176
-slant_ret,big,A strict,,touches,3回以上,69,0.986,60,0.39,0.079,130
-slant_ret,big,A strict,,earlier_failed_closes,0回,17,0.243,17,0.1,0.019,161
-slant_ret,big,A strict,,earlier_failed_closes,1回,7,0.1,7,0.04,0.008,170
-slant_ret,big,A strict,,earlier_failed_closes,2回以上,46,0.657,38,0.26,0.053,147
-slant_ret,big,A strict,,news_minutes,60分より先,70,1.0,61,0.4,0.08,129
-slant_ret,big,B asis,,全部,,48,1.0,47,0.27,0.055,142
-slant_ret,big,B asis,,k27_buildup,no,37,0.771,36,0.21,0.042,150
-slant_ret,big,B asis,,k27_buildup,yes,11,0.229,11,0.06,0.013,169
-slant_ret,big,B asis,,k27_lows_toward_line,no,34,0.708,33,0.19,0.039,153
-slant_ret,big,B asis,,k27_lows_toward_line,yes,14,0.292,14,0.08,0.016,166
-slant_ret,big,B asis,,k27_range_shrinking,no,11,0.229,10,0.06,0.013,167
-slant_ret,big,B asis,,k27_range_shrinking,yes,37,0.771,37,0.21,0.042,151
-slant_ret,big,B asis,,k27_same_way_htf,no,48,1.0,47,0.27,0.055,142
-slant_ret,big,B asis,,k27_stop_pool,no,11,0.229,10,0.06,0.013,168
-slant_ret,big,B asis,,k27_stop_pool,yes,37,0.771,37,0.21,0.042,149
-slant_ret,big,B asis,,k27_prior_swing_beyond,no,16,0.333,15,0.09,0.018,163
-slant_ret,big,B asis,,k27_prior_swing_beyond,yes,32,0.667,32,0.18,0.037,153
-slant_ret,big,B asis,,k27_round_beyond,no,34,0.708,33,0.19,0.039,150
-slant_ret,big,B asis,,k27_round_beyond,yes,14,0.292,14,0.08,0.016,166
-slant_ret,big,B asis,,k27_all_three,no,48,1.0,47,0.27,0.055,142
-slant_ret,big,B asis,,k28_next_bar_continued,yes,48,1.0,47,0.27,0.055,142
-slant_ret,big,B asis,,k42_body_1atr,no,39,0.812,38,0.22,0.045,147
-slant_ret,big,B asis,,k42_body_1atr,yes,9,0.188,9,0.05,0.01,170
-slant_ret,big,B asis,,k42_wick_longer_than_body,no,32,0.667,31,0.18,0.037,153
-slant_ret,big,B asis,,k42_wick_longer_than_body,yes,16,0.333,16,0.09,0.018,164
-slant_ret,big,B asis,,k43_entry,retest,48,1.0,47,0.27,0.055,142
-slant_ret,big,B asis,,touches,2回,2,0.042,2,0.01,0.002,176
-slant_ret,big,B asis,,touches,3回以上,46,0.958,45,0.26,0.053,143
-slant_ret,big,B asis,,earlier_failed_closes,0回,16,0.333,16,0.09,0.018,163
-slant_ret,big,B asis,,earlier_failed_closes,1回,6,0.125,6,0.03,0.007,172
-slant_ret,big,B asis,,earlier_failed_closes,2回以上,26,0.542,25,0.15,0.03,157
-slant_ret,big,B asis,,news_minutes,60分より先,48,1.0,47,0.27,0.055,142
-slant_ret,big,B strict,,全部,,17,1.0,16,0.1,0.019,163
-slant_ret,big,B strict,,k27_buildup,no,11,0.647,10,0.06,0.013,167
-slant_ret,big,B strict,,k27_buildup,yes,6,0.353,6,0.03,0.007,173
-slant_ret,big,B strict,,k27_lows_toward_line,no,10,0.588,9,0.06,0.011,168
-slant_ret,big,B strict,,k27_lows_toward_line,yes,7,0.412,7,0.04,0.008,172
-slant_ret,big,B strict,,k27_range_shrinking,no,6,0.353,5,0.03,0.007,172
-slant_ret,big,B strict,,k27_range_shrinking,yes,11,0.647,11,0.06,0.013,168
-slant_ret,big,B strict,,k27_same_way_htf,no,17,1.0,16,0.1,0.019,163
-slant_ret,big,B strict,,k27_stop_pool,no,4,0.235,3,0.02,0.005,174
-slant_ret,big,B strict,,k27_stop_pool,yes,13,0.765,13,0.07,0.015,166
-slant_ret,big,B strict,,k27_prior_swing_beyond,no,4,0.235,3,0.02,0.005,174
-slant_ret,big,B strict,,k27_prior_swing_beyond,yes,13,0.765,13,0.07,0.015,166
-slant_ret,big,B strict,,k27_round_beyond,no,14,0.824,13,0.08,0.016,165
-slant_ret,big,B strict,,k27_round_beyond,yes,3,0.176,3,0.02,0.003,175
-slant_ret,big,B strict,,k27_all_three,no,17,1.0,16,0.1,0.019,163
-slant_ret,big,B strict,,k28_next_bar_continued,yes,17,1.0,16,0.1,0.019,163
-slant_ret,big,B strict,,k42_body_1atr,no,15,0.882,14,0.08,0.017,165
-slant_ret,big,B strict,,k42_body_1atr,yes,2,0.118,2,0.01,0.002,175
-slant_ret,big,B strict,,k42_wick_longer_than_body,no,14,0.824,13,0.08,0.016,166
-slant_ret,big,B strict,,k42_wick_longer_than_body,yes,3,0.176,3,0.02,0.003,174
-slant_ret,big,B strict,,k43_entry,retest,17,1.0,16,0.1,0.019,163
-slant_ret,big,B strict,,touches,2回,2,0.118,2,0.01,0.002,176
-slant_ret,big,B strict,,touches,3回以上,15,0.882,14,0.08,0.017,164
-slant_ret,big,B strict,,earlier_failed_closes,0回,10,0.588,10,0.06,0.011,168
-slant_ret,big,B strict,,earlier_failed_closes,1回,2,0.118,2,0.01,0.002,175
-slant_ret,big,B strict,,earlier_failed_closes,2回以上,5,0.294,4,0.03,0.006,173
-slant_ret,big,B strict,,news_minutes,60分より先,17,1.0,16,0.1,0.019,163
-slant_ret,big,C asis,,全部,,20,1.0,19,0.11,0.023,161
-slant_ret,big,C asis,,k27_buildup,no,15,0.75,14,0.08,0.017,165
-slant_ret,big,C asis,,k27_buildup,yes,5,0.25,5,0.03,0.006,173
-slant_ret,big,C asis,,k27_lows_toward_line,no,11,0.55,11,0.06,0.013,167
-slant_ret,big,C asis,,k27_lows_toward_line,yes,9,0.45,8,0.05,0.01,171
-slant_ret,big,C asis,,k27_range_shrinking,no,6,0.3,5,0.03,0.007,173
-slant_ret,big,C asis,,k27_range_shrinking,yes,14,0.7,14,0.08,0.016,165
-slant_ret,big,C asis,,k27_same_way_htf,yes,20,1.0,19,0.11,0.023,161
-slant_ret,big,C asis,,k27_stop_pool,no,1,0.05,1,0.01,0.001,176
-slant_ret,big,C asis,,k27_stop_pool,yes,19,0.95,18,0.11,0.022,162
-slant_ret,big,C asis,,k27_prior_swing_beyond,no,1,0.05,1,0.01,0.001,176
-slant_ret,big,C asis,,k27_prior_swing_beyond,yes,19,0.95,18,0.11,0.022,162
-slant_ret,big,C asis,,k27_round_beyond,no,12,0.6,11,0.07,0.014,168
-slant_ret,big,C asis,,k27_round_beyond,yes,8,0.4,8,0.05,0.009,170
-slant_ret,big,C asis,,k27_all_three,no,15,0.75,14,0.08,0.017,165
-slant_ret,big,C asis,,k27_all_three,yes,5,0.25,5,0.03,0.006,173
-slant_ret,big,C asis,,k28_next_bar_continued,yes,20,1.0,19,0.11,0.023,161
-slant_ret,big,C asis,,k42_body_1atr,no,7,0.35,6,0.04,0.008,172
-slant_ret,big,C asis,,k42_body_1atr,yes,13,0.65,13,0.07,0.015,166
-slant_ret,big,C asis,,k42_wick_longer_than_body,no,19,0.95,18,0.11,0.022,162
-slant_ret,big,C asis,,k42_wick_longer_than_body,yes,1,0.05,1,0.01,0.001,176
-slant_ret,big,C asis,,k43_entry,retest,20,1.0,19,0.11,0.023,161
-slant_ret,big,C asis,,touches,2回,1,0.05,1,0.01,0.001,176
-slant_ret,big,C asis,,touches,3回以上,19,0.95,18,0.11,0.022,162
-slant_ret,big,C asis,,earlier_failed_closes,0回,11,0.55,10,0.06,0.013,169
-slant_ret,big,C asis,,earlier_failed_closes,1回,5,0.25,5,0.03,0.006,173
-slant_ret,big,C asis,,earlier_failed_closes,2回以上,4,0.2,4,0.02,0.005,173
-slant_ret,big,C asis,,news_minutes,60分より先,20,1.0,19,0.11,0.023,161
-slant_ret,big,C strict,,全部,,15,1.0,14,0.08,0.017,166
-slant_ret,big,C strict,,k27_buildup,no,11,0.733,10,0.06,0.013,169
-slant_ret,big,C strict,,k27_buildup,yes,4,0.267,4,0.02,0.005,174
-slant_ret,big,C strict,,k27_lows_toward_line,no,7,0.467,7,0.04,0.008,171
-slant_ret,big,C strict,,k27_lows_toward_line,yes,8,0.533,7,0.05,0.009,172
-slant_ret,big,C strict,,k27_range_shrinking,no,6,0.4,5,0.03,0.007,173
-slant_ret,big,C strict,,k27_range_shrinking,yes,9,0.6,9,0.05,0.01,170
-slant_ret,big,C strict,,k27_same_way_htf,yes,15,1.0,14,0.08,0.017,166
-slant_ret,big,C strict,,k27_stop_pool,no,1,0.067,1,0.01,0.001,176
-slant_ret,big,C strict,,k27_stop_pool,yes,14,0.933,13,0.08,0.016,167
-slant_ret,big,C strict,,k27_prior_swing_beyond,no,1,0.067,1,0.01,0.001,176
-slant_ret,big,C strict,,k27_prior_swing_beyond,yes,14,0.933,13,0.08,0.016,167
-slant_ret,big,C strict,,k27_round_beyond,no,10,0.667,9,0.06,0.011,170
-slant_ret,big,C strict,,k27_round_beyond,yes,5,0.333,5,0.03,0.006,173
-slant_ret,big,C strict,,k27_all_three,no,11,0.733,10,0.06,0.013,169
-slant_ret,big,C strict,,k27_all_three,yes,4,0.267,4,0.02,0.005,174
-slant_ret,big,C strict,,k28_next_bar_continued,yes,15,1.0,14,0.08,0.017,166
-slant_ret,big,C strict,,k42_body_1atr,no,6,0.4,5,0.03,0.007,173
-slant_ret,big,C strict,,k42_body_1atr,yes,9,0.6,9,0.05,0.01,170
-slant_ret,big,C strict,,k42_wick_longer_than_body,no,15,1.0,14,0.08,0.017,166
-slant_ret,big,C strict,,k43_entry,retest,15,1.0,14,0.08,0.017,166
-slant_ret,big,C strict,,touches,2回,1,0.067,1,0.01,0.001,176
-slant_ret,big,C strict,,touches,3回以上,14,0.933,13,0.08,0.016,167
-slant_ret,big,C strict,,earlier_failed_closes,0回,9,0.6,8,0.05,0.01,171
-slant_ret,big,C strict,,earlier_failed_closes,1回,5,0.333,5,0.03,0.006,173
-slant_ret,big,C strict,,earlier_failed_closes,2回以上,1,0.067,1,0.01,0.001,176
-slant_ret,big,C strict,,news_minutes,60分より先,15,1.0,14,0.08,0.017,166
-slant_ret,small,A asis,,全部,,3390,1.0,2660,19.15,3.883,1
-slant_ret,small,A asis,,k27_buildup,no,2423,0.715,2007,13.69,2.775,1
-slant_ret,small,A asis,,k27_buildup,unknown,18,0.005,18,0.1,0.021,160
-slant_ret,small,A asis,,k27_buildup,yes,949,0.28,805,5.36,1.087,5
-slant_ret,small,A asis,,k27_lows_toward_line,no,2175,0.642,1822,12.29,2.491,1
-slant_ret,small,A asis,,k27_lows_toward_line,unknown,18,0.005,18,0.1,0.021,160
-slant_ret,small,A asis,,k27_lows_toward_line,yes,1197,0.353,1004,6.76,1.371,4
-slant_ret,small,A asis,,k27_range_shrinking,no,938,0.277,812,5.3,1.074,3
-slant_ret,small,A asis,,k27_range_shrinking,yes,2452,0.723,1983,13.85,2.809,1
-slant_ret,small,A asis,,k27_same_way_htf,yes,3390,1.0,2660,19.15,3.883,1
-slant_ret,small,A asis,,k27_stop_pool,no,1357,0.4,1215,7.67,1.554,1
-slant_ret,small,A asis,,k27_stop_pool,yes,2033,0.6,1607,11.49,2.329,1
-slant_ret,small,A asis,,k27_prior_swing_beyond,no,1392,0.411,1247,7.86,1.595,1
-slant_ret,small,A asis,,k27_prior_swing_beyond,yes,1998,0.589,1575,11.29,2.289,1
-slant_ret,small,A asis,,k27_round_beyond,no,3303,0.974,2594,18.66,3.784,1
-slant_ret,small,A asis,,k27_round_beyond,yes,87,0.026,80,0.49,0.1,129
-slant_ret,small,A asis,,k27_all_three,no,2712,0.8,2229,15.32,3.107,1
-slant_ret,small,A asis,,k27_all_three,unknown,10,0.003,10,0.06,0.011,167
-slant_ret,small,A asis,,k27_all_three,yes,668,0.197,555,3.77,0.765,13
-slant_ret,small,A asis,,k28_next_bar_continued,yes,3390,1.0,2660,19.15,3.883,1
-slant_ret,small,A asis,,k42_body_1atr,no,2359,0.696,1959,13.33,2.702,1
-slant_ret,small,A asis,,k42_body_1atr,yes,1031,0.304,880,5.82,1.181,4
-slant_ret,small,A asis,,k42_wick_longer_than_body,no,2866,0.845,2290,16.19,3.283,1
-slant_ret,small,A asis,,k42_wick_longer_than_body,yes,524,0.155,474,2.96,0.6,12
-slant_ret,small,A asis,,k43_entry,retest,3390,1.0,2660,19.15,3.883,1
-slant_ret,small,A asis,,touches,2回,57,0.017,51,0.32,0.065,133
-slant_ret,small,A asis,,touches,3回以上,3333,0.983,2626,18.83,3.818,1
-slant_ret,small,A asis,,earlier_failed_closes,0回,849,0.25,725,4.8,0.973,4
-slant_ret,small,A asis,,earlier_failed_closes,1回,622,0.183,558,3.51,0.712,11
-slant_ret,small,A asis,,earlier_failed_closes,2回以上,1919,0.566,1620,10.84,2.198,1
-slant_ret,small,A asis,,news_minutes,60分より先,3390,1.0,2660,19.15,3.883,1
-slant_ret,small,A strict,,全部,,1647,1.0,1355,9.31,1.887,1
-slant_ret,small,A strict,,k27_buildup,no,1119,0.679,960,6.32,1.282,3
-slant_ret,small,A strict,,k27_buildup,unknown,2,0.001,2,0.01,0.002,175
-slant_ret,small,A strict,,k27_buildup,yes,526,0.319,449,2.97,0.603,21
-slant_ret,small,A strict,,k27_lows_toward_line,no,997,0.605,858,5.63,1.142,5
-slant_ret,small,A strict,,k27_lows_toward_line,unknown,2,0.001,2,0.01,0.002,175
-slant_ret,small,A strict,,k27_lows_toward_line,yes,648,0.393,558,3.66,0.742,10
-slant_ret,small,A strict,,k27_range_shrinking,no,379,0.23,333,2.14,0.434,32
-slant_ret,small,A strict,,k27_range_shrinking,yes,1268,0.77,1057,7.16,1.452,2
-slant_ret,small,A strict,,k27_same_way_htf,yes,1647,1.0,1355,9.31,1.887,1
-slant_ret,small,A strict,,k27_stop_pool,no,519,0.315,477,2.93,0.595,13
-slant_ret,small,A strict,,k27_stop_pool,yes,1128,0.685,925,6.37,1.292,1
-slant_ret,small,A strict,,k27_prior_swing_beyond,no,530,0.322,487,2.99,0.607,13
-slant_ret,small,A strict,,k27_prior_swing_beyond,yes,1117,0.678,914,6.31,1.279,1
-slant_ret,small,A strict,,k27_round_beyond,no,1605,0.974,1324,9.07,1.838,1
-slant_ret,small,A strict,,k27_round_beyond,yes,42,0.026,36,0.24,0.048,148
-slant_ret,small,A strict,,k27_all_three,no,1238,0.752,1059,6.99,1.418,2
-slant_ret,small,A strict,,k27_all_three,yes,409,0.248,344,2.31,0.468,32
-slant_ret,small,A strict,,k28_next_bar_continued,yes,1647,1.0,1355,9.31,1.887,1
-slant_ret,small,A strict,,k42_body_1atr,no,1090,0.662,926,6.16,1.249,2
-slant_ret,small,A strict,,k42_body_1atr,yes,557,0.338,481,3.15,0.638,14
-slant_ret,small,A strict,,k42_wick_longer_than_body,no,1412,0.857,1175,7.98,1.617,1
-slant_ret,small,A strict,,k42_wick_longer_than_body,yes,235,0.143,215,1.33,0.269,55
-slant_ret,small,A strict,,k43_entry,retest,1647,1.0,1355,9.31,1.887,1
-slant_ret,small,A strict,,touches,2回,45,0.027,40,0.25,0.052,141
-slant_ret,small,A strict,,touches,3回以上,1602,0.973,1326,9.05,1.835,2
-slant_ret,small,A strict,,earlier_failed_closes,0回,593,0.36,520,3.35,0.679,13
-slant_ret,small,A strict,,earlier_failed_closes,1回,324,0.197,287,1.83,0.371,40
-slant_ret,small,A strict,,earlier_failed_closes,2回以上,730,0.443,638,4.12,0.836,9
-slant_ret,small,A strict,,news_minutes,60分より先,1647,1.0,1355,9.31,1.887,1
-slant_ret,small,B asis,,全部,,352,1.0,302,1.99,0.403,48
-slant_ret,small,B asis,,k27_buildup,no,253,0.719,215,1.43,0.29,71
-slant_ret,small,B asis,,k27_buildup,unknown,1,0.003,1,0.01,0.001,176
-slant_ret,small,B asis,,k27_buildup,yes,98,0.278,87,0.55,0.112,121
-slant_ret,small,B asis,,k27_lows_toward_line,no,213,0.605,180,1.2,0.244,85
-slant_ret,small,B asis,,k27_lows_toward_line,unknown,1,0.003,1,0.01,0.001,176
-slant_ret,small,B asis,,k27_lows_toward_line,yes,138,0.392,121,0.78,0.158,99
-slant_ret,small,B asis,,k27_range_shrinking,no,102,0.29,87,0.58,0.117,121
-slant_ret,small,B asis,,k27_range_shrinking,yes,250,0.71,216,1.41,0.286,71
-slant_ret,small,B asis,,k27_same_way_htf,no,352,1.0,302,1.99,0.403,48
-slant_ret,small,B asis,,k27_stop_pool,no,131,0.372,114,0.74,0.15,106
-slant_ret,small,B asis,,k27_stop_pool,yes,221,0.628,189,1.25,0.253,77
-slant_ret,small,B asis,,k27_prior_swing_beyond,no,154,0.438,135,0.87,0.176,102
-slant_ret,small,B asis,,k27_prior_swing_beyond,yes,198,0.562,168,1.12,0.227,83
-slant_ret,small,B asis,,k27_round_beyond,no,309,0.878,262,1.75,0.354,57
-slant_ret,small,B asis,,k27_round_beyond,yes,43,0.122,40,0.24,0.049,152
-slant_ret,small,B asis,,k27_all_three,no,352,1.0,302,1.99,0.403,48
-slant_ret,small,B asis,,k28_next_bar_continued,yes,352,1.0,302,1.99,0.403,48
-slant_ret,small,B asis,,k42_body_1atr,no,262,0.744,228,1.48,0.3,70
-slant_ret,small,B asis,,k42_body_1atr,yes,90,0.256,74,0.51,0.103,127
-slant_ret,small,B asis,,k42_wick_longer_than_body,no,281,0.798,240,1.59,0.322,62
-slant_ret,small,B asis,,k42_wick_longer_than_body,yes,71,0.202,63,0.4,0.081,143
-slant_ret,small,B asis,,k43_entry,retest,352,1.0,302,1.99,0.403,48
-slant_ret,small,B asis,,touches,2回,1,0.003,1,0.01,0.001,176
-slant_ret,small,B asis,,touches,3回以上,351,0.997,301,1.98,0.402,48
-slant_ret,small,B asis,,earlier_failed_closes,0回,82,0.233,73,0.46,0.094,125
-slant_ret,small,B asis,,earlier_failed_closes,1回,59,0.168,51,0.33,0.068,141
-slant_ret,small,B asis,,earlier_failed_closes,2回以上,211,0.599,178,1.19,0.242,81
-slant_ret,small,B asis,,news_minutes,60分より先,352,1.0,302,1.99,0.403,48
-slant_ret,small,B strict,,全部,,155,1.0,133,0.88,0.178,103
-slant_ret,small,B strict,,k27_buildup,no,100,0.645,86,0.56,0.115,121
-slant_ret,small,B strict,,k27_buildup,yes,55,0.355,48,0.31,0.063,149
-slant_ret,small,B strict,,k27_lows_toward_line,no,91,0.587,77,0.51,0.104,127
-slant_ret,small,B strict,,k27_lows_toward_line,yes,64,0.413,56,0.36,0.073,143
-slant_ret,small,B strict,,k27_range_shrinking,no,30,0.194,26,0.17,0.034,160
-slant_ret,small,B strict,,k27_range_shrinking,yes,125,0.806,108,0.71,0.143,116
-slant_ret,small,B strict,,k27_same_way_htf,no,155,1.0,133,0.88,0.178,103
-slant_ret,small,B strict,,k27_stop_pool,no,48,0.31,39,0.27,0.055,151
-slant_ret,small,B strict,,k27_stop_pool,yes,107,0.69,94,0.6,0.123,121
-slant_ret,small,B strict,,k27_prior_swing_beyond,no,60,0.387,50,0.34,0.069,147
-slant_ret,small,B strict,,k27_prior_swing_beyond,yes,95,0.613,83,0.54,0.109,125
-slant_ret,small,B strict,,k27_round_beyond,no,133,0.858,113,0.75,0.152,109
-slant_ret,small,B strict,,k27_round_beyond,yes,22,0.142,20,0.12,0.025,165
-slant_ret,small,B strict,,k27_all_three,no,155,1.0,133,0.88,0.178,103
-slant_ret,small,B strict,,k28_next_bar_continued,yes,155,1.0,133,0.88,0.178,103
-slant_ret,small,B strict,,k42_body_1atr,no,109,0.703,94,0.62,0.125,123
-slant_ret,small,B strict,,k42_body_1atr,yes,46,0.297,39,0.26,0.053,152
-slant_ret,small,B strict,,k42_wick_longer_than_body,no,130,0.839,111,0.73,0.149,111
-slant_ret,small,B strict,,k42_wick_longer_than_body,yes,25,0.161,24,0.14,0.029,164
-slant_ret,small,B strict,,k43_entry,retest,155,1.0,133,0.88,0.178,103
-slant_ret,small,B strict,,touches,2回,1,0.006,1,0.01,0.001,176
-slant_ret,small,B strict,,touches,3回以上,154,0.994,132,0.87,0.176,104
-slant_ret,small,B strict,,earlier_failed_closes,0回,54,0.348,47,0.31,0.062,142
-slant_ret,small,B strict,,earlier_failed_closes,1回,25,0.161,22,0.14,0.029,160
-slant_ret,small,B strict,,earlier_failed_closes,2回以上,76,0.49,64,0.43,0.087,140
-slant_ret,small,B strict,,news_minutes,60分より先,155,1.0,133,0.88,0.178,103
-slant_ret,small,C asis,,全部,,109,1.0,95,0.62,0.125,121
-slant_ret,small,C asis,,k27_buildup,no,84,0.771,74,0.47,0.096,133
-slant_ret,small,C asis,,k27_buildup,yes,25,0.229,21,0.14,0.029,161
-slant_ret,small,C asis,,k27_lows_toward_line,no,60,0.55,53,0.34,0.069,143
-slant_ret,small,C asis,,k27_lows_toward_line,yes,49,0.45,42,0.28,0.056,150
-slant_ret,small,C asis,,k27_range_shrinking,no,55,0.505,46,0.31,0.063,151
-slant_ret,small,C asis,,k27_range_shrinking,yes,54,0.495,49,0.31,0.062,142
-slant_ret,small,C asis,,k27_same_way_htf,yes,109,1.0,95,0.62,0.125,121
-slant_ret,small,C asis,,k27_stop_pool,no,16,0.147,15,0.09,0.018,167
-slant_ret,small,C asis,,k27_stop_pool,yes,93,0.853,81,0.53,0.107,127
-slant_ret,small,C asis,,k27_prior_swing_beyond,no,17,0.156,16,0.1,0.019,166
-slant_ret,small,C asis,,k27_prior_swing_beyond,yes,92,0.844,80,0.52,0.105,128
-slant_ret,small,C asis,,k27_round_beyond,no,102,0.936,89,0.58,0.117,124
-slant_ret,small,C asis,,k27_round_beyond,yes,7,0.064,6,0.04,0.008,172
-slant_ret,small,C asis,,k27_all_three,no,84,0.771,74,0.47,0.096,133
-slant_ret,small,C asis,,k27_all_three,yes,25,0.229,21,0.14,0.029,161
-slant_ret,small,C asis,,k28_next_bar_continued,yes,109,1.0,95,0.62,0.125,121
-slant_ret,small,C asis,,k42_body_1atr,no,63,0.578,56,0.36,0.072,140
-slant_ret,small,C asis,,k42_body_1atr,yes,46,0.422,39,0.26,0.053,151
-slant_ret,small,C asis,,k42_wick_longer_than_body,no,100,0.917,86,0.56,0.115,127
-slant_ret,small,C asis,,k42_wick_longer_than_body,yes,9,0.083,9,0.05,0.01,171
-slant_ret,small,C asis,,k43_entry,retest,109,1.0,95,0.62,0.125,121
-slant_ret,small,C asis,,touches,2回,1,0.009,1,0.01,0.001,176
-slant_ret,small,C asis,,touches,3回以上,108,0.991,94,0.61,0.124,122
-slant_ret,small,C asis,,earlier_failed_closes,0回,43,0.394,37,0.24,0.049,148
-slant_ret,small,C asis,,earlier_failed_closes,1回,32,0.294,30,0.18,0.037,158
-slant_ret,small,C asis,,earlier_failed_closes,2回以上,34,0.312,29,0.19,0.039,161
-slant_ret,small,C asis,,news_minutes,60分より先,109,1.0,95,0.62,0.125,121
-slant_ret,small,C strict,,全部,,53,1.0,44,0.3,0.061,147
-slant_ret,small,C strict,,k27_buildup,no,47,0.887,38,0.27,0.054,151
-slant_ret,small,C strict,,k27_buildup,yes,6,0.113,6,0.03,0.007,171
-slant_ret,small,C strict,,k27_lows_toward_line,no,35,0.66,29,0.2,0.04,157
-slant_ret,small,C strict,,k27_lows_toward_line,yes,18,0.34,15,0.1,0.021,164
-slant_ret,small,C strict,,k27_range_shrinking,no,28,0.528,21,0.16,0.032,163
-slant_ret,small,C strict,,k27_range_shrinking,yes,25,0.472,23,0.14,0.029,159
-slant_ret,small,C strict,,k27_same_way_htf,yes,53,1.0,44,0.3,0.061,147
-slant_ret,small,C strict,,k27_stop_pool,no,1,0.019,1,0.01,0.001,176
-slant_ret,small,C strict,,k27_stop_pool,yes,52,0.981,43,0.29,0.06,147
-slant_ret,small,C strict,,k27_prior_swing_beyond,no,2,0.038,2,0.01,0.002,175
-slant_ret,small,C strict,,k27_prior_swing_beyond,yes,51,0.962,42,0.29,0.058,148
-slant_ret,small,C strict,,k27_round_beyond,no,47,0.887,39,0.27,0.054,150
-slant_ret,small,C strict,,k27_round_beyond,yes,6,0.113,5,0.03,0.007,173
-slant_ret,small,C strict,,k27_all_three,no,47,0.887,38,0.27,0.054,151
-slant_ret,small,C strict,,k27_all_three,yes,6,0.113,6,0.03,0.007,171
-slant_ret,small,C strict,,k28_next_bar_continued,yes,53,1.0,44,0.3,0.061,147
-slant_ret,small,C strict,,k42_body_1atr,no,33,0.623,28,0.19,0.038,156
-slant_ret,small,C strict,,k42_body_1atr,yes,20,0.377,16,0.11,0.023,164
-slant_ret,small,C strict,,k42_wick_longer_than_body,no,49,0.925,40,0.28,0.056,150
-slant_ret,small,C strict,,k42_wick_longer_than_body,yes,4,0.075,4,0.02,0.005,174
-slant_ret,small,C strict,,k43_entry,retest,53,1.0,44,0.3,0.061,147
-slant_ret,small,C strict,,touches,2回,1,0.019,1,0.01,0.001,176
-slant_ret,small,C strict,,touches,3回以上,52,0.981,43,0.29,0.06,148
-slant_ret,small,C strict,,earlier_failed_closes,0回,18,0.34,16,0.1,0.021,162
-slant_ret,small,C strict,,earlier_failed_closes,1回,18,0.34,16,0.1,0.021,166
-slant_ret,small,C strict,,earlier_failed_closes,2回以上,17,0.321,13,0.1,0.019,168
-slant_ret,small,C strict,,news_minutes,60分より先,53,1.0,44,0.3,0.061,147
-tri_slant,big,A,,全部,,209,1.0,173,1.18,0.239,60
-tri_slant,big,A,,k27_buildup,no,126,0.603,115,0.71,0.144,90
-tri_slant,big,A,,k27_buildup,yes,83,0.397,67,0.47,0.095,121
-tri_slant,big,A,,k27_lows_toward_line,no,124,0.593,113,0.7,0.142,91
-tri_slant,big,A,,k27_lows_toward_line,yes,85,0.407,69,0.48,0.097,120
-tri_slant,big,A,,k27_range_shrinking,no,19,0.091,18,0.11,0.022,159
-tri_slant,big,A,,k27_range_shrinking,yes,190,0.909,158,1.07,0.218,67
-tri_slant,big,A,,k27_same_way_htf,no,1,0.005,1,0.01,0.001,176
-tri_slant,big,A,,k27_same_way_htf,yes,208,0.995,172,1.18,0.238,61
-tri_slant,big,A,,k27_stop_pool,no,92,0.44,86,0.52,0.105,108
-tri_slant,big,A,,k27_stop_pool,yes,117,0.56,95,0.66,0.134,100
-tri_slant,big,A,,k27_prior_swing_beyond,no,103,0.493,97,0.58,0.118,100
-tri_slant,big,A,,k27_prior_swing_beyond,yes,106,0.507,85,0.6,0.121,109
-tri_slant,big,A,,k27_round_beyond,no,191,0.914,158,1.08,0.219,70
-tri_slant,big,A,,k27_round_beyond,yes,18,0.086,16,0.1,0.021,160
-tri_slant,big,A,,k27_all_three,no,150,0.718,137,0.85,0.172,78
-tri_slant,big,A,,k27_all_three,yes,59,0.282,47,0.33,0.068,138
-tri_slant,big,A,,k28_next_bar_continued,yes,209,1.0,173,1.18,0.239,60
-tri_slant,big,A,,k42_body_1atr,no,184,0.88,156,1.04,0.211,70
-tri_slant,big,A,,k42_body_1atr,yes,25,0.12,21,0.14,0.029,157
-tri_slant,big,A,,k42_wick_longer_than_body,no,152,0.727,133,0.86,0.174,77
-tri_slant,big,A,,k42_wick_longer_than_body,yes,57,0.273,49,0.32,0.065,138
-tri_slant,big,A,,k43_entry,breakout,187,0.895,168,1.06,0.214,63
-tri_slant,big,A,,k43_entry,retest,22,0.105,22,0.12,0.025,158
-tri_slant,big,A,,touches,2回,57,0.273,53,0.32,0.065,132
-tri_slant,big,A,,touches,3回以上,152,0.727,128,0.86,0.174,76
-tri_slant,big,A,,earlier_failed_closes,0回,142,0.679,122,0.8,0.163,89
-tri_slant,big,A,,earlier_failed_closes,1回,50,0.239,40,0.28,0.057,140
-tri_slant,big,A,,earlier_failed_closes,2回以上,17,0.081,17,0.1,0.019,160
-tri_slant,big,A,,news_minutes,60分より先,209,1.0,173,1.18,0.239,60
-tri_slant,big,B,,全部,,94,1.0,84,0.53,0.108,111
-tri_slant,big,B,,k27_buildup,no,44,0.468,41,0.25,0.05,140
-tri_slant,big,B,,k27_buildup,yes,50,0.532,43,0.28,0.057,140
-tri_slant,big,B,,k27_lows_toward_line,no,42,0.447,40,0.24,0.048,141
-tri_slant,big,B,,k27_lows_toward_line,yes,52,0.553,44,0.29,0.06,140
-tri_slant,big,B,,k27_range_shrinking,no,13,0.138,11,0.07,0.015,166
-tri_slant,big,B,,k27_range_shrinking,yes,81,0.862,73,0.46,0.093,118
-tri_slant,big,B,,k27_same_way_htf,no,94,1.0,84,0.53,0.108,111
-tri_slant,big,B,,k27_stop_pool,no,42,0.447,41,0.24,0.048,140
-tri_slant,big,B,,k27_stop_pool,yes,52,0.553,44,0.29,0.06,138
-tri_slant,big,B,,k27_prior_swing_beyond,no,48,0.511,47,0.27,0.055,136
-tri_slant,big,B,,k27_prior_swing_beyond,yes,46,0.489,38,0.26,0.053,143
-tri_slant,big,B,,k27_round_beyond,no,79,0.84,72,0.45,0.09,117
-tri_slant,big,B,,k27_round_beyond,yes,15,0.16,12,0.08,0.017,166
-tri_slant,big,B,,k27_all_three,no,94,1.0,84,0.53,0.108,111
-tri_slant,big,B,,k28_next_bar_continued,yes,94,1.0,84,0.53,0.108,111
-tri_slant,big,B,,k42_body_1atr,no,88,0.936,78,0.5,0.101,114
-tri_slant,big,B,,k42_body_1atr,yes,6,0.064,6,0.03,0.007,171
-tri_slant,big,B,,k42_wick_longer_than_body,no,57,0.606,51,0.32,0.065,135
-tri_slant,big,B,,k42_wick_longer_than_body,yes,37,0.394,33,0.21,0.042,146
-tri_slant,big,B,,k43_entry,breakout,73,0.777,72,0.41,0.084,116
-tri_slant,big,B,,k43_entry,retest,21,0.223,21,0.12,0.024,158
-tri_slant,big,B,,touches,2回,33,0.351,32,0.19,0.038,149
-tri_slant,big,B,,touches,3回以上,61,0.649,52,0.34,0.07,126
-tri_slant,big,B,,earlier_failed_closes,0回,69,0.734,62,0.39,0.079,126
-tri_slant,big,B,,earlier_failed_closes,1回,24,0.255,21,0.14,0.027,159
-tri_slant,big,B,,earlier_failed_closes,2回以上,1,0.011,1,0.01,0.001,176
-tri_slant,big,B,,news_minutes,60分より先,94,1.0,84,0.53,0.108,111
-tri_slant,small,A,,全部,,2710,1.0,2097,15.31,3.104,1
-tri_slant,small,A,,k27_buildup,no,1667,0.615,1439,9.42,1.91,1
-tri_slant,small,A,,k27_buildup,yes,1043,0.385,827,5.89,1.195,4
-tri_slant,small,A,,k27_lows_toward_line,no,1611,0.594,1400,9.1,1.845,1
-tri_slant,small,A,,k27_lows_toward_line,yes,1099,0.406,863,6.21,1.259,3
-tri_slant,small,A,,k27_range_shrinking,no,300,0.111,276,1.69,0.344,32
-tri_slant,small,A,,k27_range_shrinking,yes,2410,0.889,1880,13.62,2.761,1
-tri_slant,small,A,,k27_same_way_htf,no,1,0.0,1,0.01,0.001,176
-tri_slant,small,A,,k27_same_way_htf,yes,2709,1.0,2096,15.31,3.103,1
-tri_slant,small,A,,k27_stop_pool,no,1293,0.477,1153,7.31,1.481,1
-tri_slant,small,A,,k27_stop_pool,yes,1417,0.523,1106,8.01,1.623,5
-tri_slant,small,A,,k27_prior_swing_beyond,no,1324,0.489,1180,7.48,1.517,1
-tri_slant,small,A,,k27_prior_swing_beyond,yes,1386,0.511,1080,7.83,1.588,5
-tri_slant,small,A,,k27_round_beyond,no,2645,0.976,2052,14.94,3.03,1
-tri_slant,small,A,,k27_round_beyond,yes,65,0.024,56,0.37,0.074,132
-tri_slant,small,A,,k27_all_three,no,1955,0.721,1648,11.05,2.239,1
-tri_slant,small,A,,k27_all_three,yes,755,0.279,601,4.27,0.865,11
-tri_slant,small,A,,k28_next_bar_continued,yes,2710,1.0,2097,15.31,3.104,1
-tri_slant,small,A,,k42_body_1atr,no,2105,0.777,1707,11.89,2.411,1
-tri_slant,small,A,,k42_body_1atr,yes,605,0.223,520,3.42,0.693,6
-tri_slant,small,A,,k42_wick_longer_than_body,no,2131,0.786,1692,12.04,2.441,2
-tri_slant,small,A,,k42_wick_longer_than_body,yes,579,0.214,524,3.27,0.663,12
-tri_slant,small,A,,k43_entry,breakout,2337,0.862,1989,13.2,2.677,1
-tri_slant,small,A,,k43_entry,retest,373,0.138,365,2.11,0.427,19
-tri_slant,small,A,,touches,2回,697,0.257,604,3.94,0.798,7
-tri_slant,small,A,,touches,3回以上,2013,0.743,1628,11.37,2.306,1
-tri_slant,small,A,,earlier_failed_closes,0回,1894,0.699,1506,10.7,2.17,1
-tri_slant,small,A,,earlier_failed_closes,1回,616,0.227,546,3.48,0.706,12
-tri_slant,small,A,,earlier_failed_closes,2回以上,200,0.074,186,1.13,0.229,68
-tri_slant,small,A,,news_minutes,60分より先,2710,1.0,2097,15.31,3.104,1
-tri_slant,small,B,,全部,,914,1.0,864,5.16,1.047,4
-tri_slant,small,B,,k27_buildup,no,354,0.387,346,2.0,0.405,21
-tri_slant,small,B,,k27_buildup,yes,560,0.613,519,3.16,0.641,14
-tri_slant,small,B,,k27_lows_toward_line,no,339,0.371,335,1.92,0.388,23
-tri_slant,small,B,,k27_lows_toward_line,yes,575,0.629,530,3.25,0.659,14
-tri_slant,small,B,,k27_range_shrinking,no,93,0.102,89,0.53,0.107,108
-tri_slant,small,B,,k27_range_shrinking,yes,821,0.898,775,4.64,0.94,5
-tri_slant,small,B,,k27_same_way_htf,no,914,1.0,864,5.16,1.047,4
-tri_slant,small,B,,k27_stop_pool,no,419,0.458,405,2.37,0.48,17
-tri_slant,small,B,,k27_stop_pool,yes,495,0.542,460,2.8,0.567,22
-tri_slant,small,B,,k27_prior_swing_beyond,no,430,0.47,416,2.43,0.493,16
-tri_slant,small,B,,k27_prior_swing_beyond,yes,484,0.53,449,2.73,0.554,22
-tri_slant,small,B,,k27_round_beyond,no,890,0.974,841,5.03,1.019,4
-tri_slant,small,B,,k27_round_beyond,yes,24,0.026,23,0.14,0.027,154
-tri_slant,small,B,,k27_all_three,no,914,1.0,864,5.16,1.047,4
-tri_slant,small,B,,k28_next_bar_continued,yes,914,1.0,864,5.16,1.047,4
-tri_slant,small,B,,k42_body_1atr,no,782,0.856,738,4.42,0.896,5
-tri_slant,small,B,,k42_body_1atr,yes,132,0.144,127,0.75,0.151,89
-tri_slant,small,B,,k42_wick_longer_than_body,no,700,0.766,657,3.95,0.802,10
-tri_slant,small,B,,k42_wick_longer_than_body,yes,214,0.234,207,1.21,0.245,53
-tri_slant,small,B,,k43_entry,breakout,667,0.73,667,3.77,0.764,9
-tri_slant,small,B,,k43_entry,retest,247,0.27,247,1.4,0.283,44
-tri_slant,small,B,,touches,2回,226,0.247,214,1.28,0.259,59
-tri_slant,small,B,,touches,3回以上,688,0.753,650,3.89,0.788,8
-tri_slant,small,B,,earlier_failed_closes,0回,650,0.711,609,3.67,0.745,9
-tri_slant,small,B,,earlier_failed_closes,1回,203,0.222,195,1.15,0.233,65
-tri_slant,small,B,,earlier_failed_closes,2回以上,61,0.067,61,0.34,0.07,129
-tri_slant,small,B,,news_minutes,60分より先,914,1.0,864,5.16,1.047,4
-元の一覧の抜け,big,cont_pull,,全部,,27,1.0,25,0.15,0.031,152
-元の一覧の抜け,big,cont_pull,,k27_buildup,no,15,0.556,15,0.08,0.017,162
-元の一覧の抜け,big,cont_pull,,k27_buildup,unknown,3,0.111,3,0.02,0.003,174
-元の一覧の抜け,big,cont_pull,,k27_buildup,yes,9,0.333,9,0.05,0.01,168
-元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,no,13,0.481,13,0.07,0.015,164
-元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,unknown,3,0.111,3,0.02,0.003,174
-元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,yes,11,0.407,11,0.06,0.013,166
-元の一覧の抜け,big,cont_pull,,k27_range_shrinking,no,3,0.111,3,0.02,0.003,174
-元の一覧の抜け,big,cont_pull,,k27_range_shrinking,yes,24,0.889,22,0.14,0.027,155
-元の一覧の抜け,big,cont_pull,,k27_same_way_htf,yes,27,1.0,25,0.15,0.031,152
-元の一覧の抜け,big,cont_pull,,k27_stop_pool,no,13,0.481,13,0.07,0.015,164
-元の一覧の抜け,big,cont_pull,,k27_stop_pool,yes,14,0.519,14,0.08,0.016,164
-元の一覧の抜け,big,cont_pull,,k27_prior_swing_beyond,no,13,0.481,13,0.07,0.015,164
-元の一覧の抜け,big,cont_pull,,k27_prior_swing_beyond,yes,14,0.519,14,0.08,0.016,164
-元の一覧の抜け,big,cont_pull,,k27_round_beyond,no,24,0.889,22,0.14,0.027,155
-元の一覧の抜け,big,cont_pull,,k27_round_beyond,yes,3,0.111,3,0.02,0.003,174
-元の一覧の抜け,big,cont_pull,,k27_all_three,no,17,0.63,17,0.1,0.019,160
-元の一覧の抜け,big,cont_pull,,k27_all_three,unknown,1,0.037,1,0.01,0.001,176
-元の一覧の抜け,big,cont_pull,,k27_all_three,yes,9,0.333,9,0.05,0.01,168
-元の一覧の抜け,big,cont_pull,,k28_next_bar_continued,yes,27,1.0,25,0.15,0.031,152
-元の一覧の抜け,big,cont_pull,,k42_body_1atr,no,21,0.778,21,0.12,0.024,157
-元の一覧の抜け,big,cont_pull,,k42_body_1atr,yes,6,0.222,6,0.03,0.007,171
-元の一覧の抜け,big,cont_pull,,k42_wick_longer_than_body,no,20,0.741,18,0.11,0.023,158
-元の一覧の抜け,big,cont_pull,,k42_wick_longer_than_body,yes,7,0.259,7,0.04,0.008,170
-元の一覧の抜け,big,cont_pull,,k43_entry,breakout,27,1.0,25,0.15,0.031,152
-元の一覧の抜け,big,cont_pull,,touches,2回,5,0.185,5,0.03,0.006,172
-元の一覧の抜け,big,cont_pull,,touches,3回以上,22,0.815,20,0.12,0.025,157
-元の一覧の抜け,big,cont_pull,,earlier_failed_closes,0回,17,0.63,17,0.1,0.019,161
-元の一覧の抜け,big,cont_pull,,earlier_failed_closes,1回,6,0.222,6,0.03,0.007,171
-元の一覧の抜け,big,cont_pull,,earlier_failed_closes,2回以上,4,0.148,4,0.02,0.005,173
-元の一覧の抜け,big,cont_pull,,news_minutes,60分より先,27,1.0,25,0.15,0.031,152
-元の一覧の抜け,big,reversal,,全部,,283,1.0,196,1.6,0.324,51
-元の一覧の抜け,big,reversal,,k27_buildup,no,153,0.541,125,0.86,0.175,82
-元の一覧の抜け,big,reversal,,k27_buildup,unknown,16,0.057,16,0.09,0.018,162
-元の一覧の抜け,big,reversal,,k27_buildup,yes,114,0.403,96,0.64,0.131,97
-元の一覧の抜け,big,reversal,,k27_lows_toward_line,no,127,0.449,111,0.72,0.145,90
-元の一覧の抜け,big,reversal,,k27_lows_toward_line,unknown,16,0.057,16,0.09,0.018,162
-元の一覧の抜け,big,reversal,,k27_lows_toward_line,yes,140,0.495,114,0.79,0.16,86
-元の一覧の抜け,big,reversal,,k27_range_shrinking,no,62,0.219,53,0.35,0.071,131
-元の一覧の抜け,big,reversal,,k27_range_shrinking,yes,221,0.781,163,1.25,0.253,61
-元の一覧の抜け,big,reversal,,k27_same_way_htf,yes,283,1.0,196,1.6,0.324,51
-元の一覧の抜け,big,reversal,,k27_stop_pool,no,58,0.205,52,0.33,0.066,133
-元の一覧の抜け,big,reversal,,k27_stop_pool,yes,225,0.795,165,1.27,0.258,63
-元の一覧の抜け,big,reversal,,k27_prior_swing_beyond,no,65,0.23,59,0.37,0.074,127
-元の一覧の抜け,big,reversal,,k27_prior_swing_beyond,yes,218,0.77,160,1.23,0.25,65
-元の一覧の抜け,big,reversal,,k27_round_beyond,no,252,0.89,181,1.42,0.289,59
-元の一覧の抜け,big,reversal,,k27_round_beyond,yes,31,0.11,29,0.18,0.036,150
-元の一覧の抜け,big,reversal,,k27_all_three,no,173,0.611,135,0.98,0.198,75
-元の一覧の抜け,big,reversal,,k27_all_three,unknown,8,0.028,8,0.05,0.009,169
-元の一覧の抜け,big,reversal,,k27_all_three,yes,102,0.36,89,0.58,0.117,102
-元の一覧の抜け,big,reversal,,k28_next_bar_continued,yes,283,1.0,196,1.6,0.324,51
-元の一覧の抜け,big,reversal,,k42_body_1atr,no,195,0.689,147,1.1,0.223,70
-元の一覧の抜け,big,reversal,,k42_body_1atr,yes,88,0.311,77,0.5,0.101,113
-元の一覧の抜け,big,reversal,,k42_wick_longer_than_body,no,232,0.82,171,1.31,0.266,59
-元の一覧の抜け,big,reversal,,k42_wick_longer_than_body,yes,51,0.18,46,0.29,0.058,132
-元の一覧の抜け,big,reversal,,k43_entry,breakout,283,1.0,196,1.6,0.324,51
-元の一覧の抜け,big,reversal,,touches,1回以下,16,0.057,16,0.09,0.018,161
-元の一覧の抜け,big,reversal,,touches,2回,65,0.23,56,0.37,0.074,129
-元の一覧の抜け,big,reversal,,touches,3回以上,202,0.714,152,1.14,0.231,67
-元の一覧の抜け,big,reversal,,earlier_failed_closes,0回,194,0.686,149,1.1,0.222,69
-元の一覧の抜け,big,reversal,,earlier_failed_closes,1回,31,0.11,31,0.18,0.036,147
-元の一覧の抜け,big,reversal,,earlier_failed_closes,2回以上,58,0.205,49,0.33,0.066,131
-元の一覧の抜け,big,reversal,,news_minutes,60分より先,283,1.0,196,1.6,0.324,51
-元の一覧の抜け,small,cont_pull,,全部,,641,1.0,613,3.62,0.734,6
-元の一覧の抜け,small,cont_pull,,k27_buildup,no,361,0.563,353,2.04,0.414,26
-元の一覧の抜け,small,cont_pull,,k27_buildup,unknown,134,0.209,133,0.76,0.153,82
-元の一覧の抜け,small,cont_pull,,k27_buildup,yes,146,0.228,146,0.82,0.167,85
-元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,no,336,0.524,329,1.9,0.385,29
-元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,unknown,134,0.209,133,0.76,0.153,82
-元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,yes,171,0.267,169,0.97,0.196,78
-元の一覧の抜け,small,cont_pull,,k27_range_shrinking,no,97,0.151,96,0.55,0.111,108
-元の一覧の抜け,small,cont_pull,,k27_range_shrinking,yes,544,0.849,524,3.07,0.623,7
-元の一覧の抜け,small,cont_pull,,k27_same_way_htf,yes,641,1.0,613,3.62,0.734,6
-元の一覧の抜け,small,cont_pull,,k27_stop_pool,no,330,0.515,323,1.86,0.378,36
-元の一覧の抜け,small,cont_pull,,k27_stop_pool,yes,311,0.485,304,1.76,0.356,29
-元の一覧の抜け,small,cont_pull,,k27_prior_swing_beyond,no,340,0.53,333,1.92,0.389,35
-元の一覧の抜け,small,cont_pull,,k27_prior_swing_beyond,yes,301,0.47,294,1.7,0.345,31
-元の一覧の抜け,small,cont_pull,,k27_round_beyond,no,622,0.97,596,3.51,0.712,6
-元の一覧の抜け,small,cont_pull,,k27_round_beyond,yes,19,0.03,19,0.11,0.022,160
-元の一覧の抜け,small,cont_pull,,k27_all_three,no,445,0.694,434,2.51,0.51,20
-元の一覧の抜け,small,cont_pull,,k27_all_three,unknown,84,0.131,83,0.47,0.096,114
-元の一覧の抜け,small,cont_pull,,k27_all_three,yes,112,0.175,112,0.63,0.128,97
-元の一覧の抜け,small,cont_pull,,k28_next_bar_continued,yes,641,1.0,613,3.62,0.734,6
-元の一覧の抜け,small,cont_pull,,k42_body_1atr,no,458,0.715,442,2.59,0.525,18
-元の一覧の抜け,small,cont_pull,,k42_body_1atr,yes,183,0.285,181,1.03,0.21,65
-元の一覧の抜け,small,cont_pull,,k42_wick_longer_than_body,no,553,0.863,529,3.12,0.633,9
-元の一覧の抜け,small,cont_pull,,k42_wick_longer_than_body,yes,88,0.137,87,0.5,0.101,104
-元の一覧の抜け,small,cont_pull,,k43_entry,breakout,641,1.0,613,3.62,0.734,6
-元の一覧の抜け,small,cont_pull,,touches,2回,107,0.167,107,0.6,0.123,97
-元の一覧の抜け,small,cont_pull,,touches,3回以上,534,0.833,514,3.02,0.612,10
-元の一覧の抜け,small,cont_pull,,earlier_failed_closes,0回,442,0.69,427,2.5,0.506,11
-元の一覧の抜け,small,cont_pull,,earlier_failed_closes,1回,142,0.222,142,0.8,0.163,79
-元の一覧の抜け,small,cont_pull,,earlier_failed_closes,2回以上,57,0.089,57,0.32,0.065,126
-元の一覧の抜け,small,cont_pull,,news_minutes,60分より先,641,1.0,613,3.62,0.734,6
-元の一覧の抜け,small,reversal,,全部,,4941,1.0,3023,27.92,5.66,1
-元の一覧の抜け,small,reversal,,k27_buildup,no,2605,0.527,1982,14.72,2.984,1
-元の一覧の抜け,small,reversal,,k27_buildup,unknown,306,0.062,293,1.73,0.351,34
-元の一覧の抜け,small,reversal,,k27_buildup,yes,2030,0.411,1509,11.47,2.325,1
-元の一覧の抜け,small,reversal,,k27_lows_toward_line,no,2187,0.443,1717,12.36,2.505,1
-元の一覧の抜け,small,reversal,,k27_lows_toward_line,unknown,306,0.062,293,1.73,0.351,34
-元の一覧の抜け,small,reversal,,k27_lows_toward_line,yes,2448,0.495,1750,13.83,2.804,1
-元の一覧の抜け,small,reversal,,k27_range_shrinking,no,1090,0.221,952,6.16,1.249,1
-元の一覧の抜け,small,reversal,,k27_range_shrinking,yes,3851,0.779,2519,21.76,4.411,1
-元の一覧の抜け,small,reversal,,k27_same_way_htf,yes,4941,1.0,3023,27.92,5.66,1
-元の一覧の抜け,small,reversal,,k27_stop_pool,no,1333,0.27,1158,7.53,1.527,2
-元の一覧の抜け,small,reversal,,k27_stop_pool,yes,3608,0.73,2396,20.38,4.133,1
-元の一覧の抜け,small,reversal,,k27_prior_swing_beyond,no,1369,0.277,1181,7.73,1.568,2
-元の一覧の抜け,small,reversal,,k27_prior_swing_beyond,yes,3572,0.723,2378,20.18,4.092,1
-元の一覧の抜け,small,reversal,,k27_round_beyond,no,4810,0.973,2969,27.18,5.51,1
-元の一覧の抜け,small,reversal,,k27_round_beyond,yes,131,0.027,121,0.74,0.15,100
-元の一覧の抜け,small,reversal,,k27_all_three,no,3217,0.651,2332,18.18,3.685,1
-元の一覧の抜け,small,reversal,,k27_all_three,unknown,152,0.031,146,0.86,0.174,75
-元の一覧の抜け,small,reversal,,k27_all_three,yes,1572,0.318,1228,8.88,1.801,1
-元の一覧の抜け,small,reversal,,k28_next_bar_continued,yes,4941,1.0,3023,27.92,5.66,1
-元の一覧の抜け,small,reversal,,k42_body_1atr,no,3099,0.627,2212,17.51,3.55,1
-元の一覧の抜け,small,reversal,,k42_body_1atr,yes,1842,0.373,1454,10.41,2.11,2
-元の一覧の抜け,small,reversal,,k42_wick_longer_than_body,no,4342,0.879,2760,24.53,4.974,1
-元の一覧の抜け,small,reversal,,k42_wick_longer_than_body,yes,599,0.121,564,3.38,0.686,7
-元の一覧の抜け,small,reversal,,k43_entry,breakout,4941,1.0,3023,27.92,5.66,1
-元の一覧の抜け,small,reversal,,touches,1回以下,216,0.044,214,1.22,0.247,50
-元の一覧の抜け,small,reversal,,touches,2回,1141,0.231,982,6.45,1.307,3
-元の一覧の抜け,small,reversal,,touches,3回以上,3584,0.725,2402,20.25,4.105,1
-元の一覧の抜け,small,reversal,,earlier_failed_closes,0回,3399,0.688,2324,19.2,3.893,1
-元の一覧の抜け,small,reversal,,earlier_failed_closes,1回,684,0.138,641,3.86,0.784,7
-元の一覧の抜け,small,reversal,,earlier_failed_closes,2回以上,858,0.174,754,4.85,0.983,3
-元の一覧の抜け,small,reversal,,news_minutes,60分より先,4941,1.0,3023,27.92,5.66,1
+﻿method,size,group,shapes,sign,value,by_construction,scenes,share,opportunities,per_week,per_day,weeks_none
+both_sides,big,上(買い),もみ合い,全部,,,1372,1.0,,7.75,1.572,4
+both_sides,big,上(買い),もみ合い,k27_buildup,no,,844,0.615,,4.77,0.967,13
+both_sides,big,上(買い),もみ合い,k27_buildup,yes,,528,0.385,,2.98,0.605,43
+both_sides,big,上(買い),もみ合い,k27_lows_toward_line,no,,668,0.487,,3.77,0.765,25
+both_sides,big,上(買い),もみ合い,k27_lows_toward_line,yes,,704,0.513,,3.98,0.806,24
+both_sides,big,上(買い),もみ合い,k27_range_shrinking,no,,538,0.392,,3.04,0.616,38
+both_sides,big,上(買い),もみ合い,k27_range_shrinking,yes,,834,0.608,,4.71,0.955,19
+both_sides,big,上(買い),もみ合い,k27_same_way_htf,no,,619,0.451,,3.5,0.709,41
+both_sides,big,上(買い),もみ合い,k27_same_way_htf,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,上(買い),もみ合い,k27_same_way_htf,yes,,752,0.548,,4.25,0.861,36
+both_sides,big,上(買い),もみ合い,k27_stop_pool,no,,644,0.469,,3.64,0.738,31
+both_sides,big,上(買い),もみ合い,k27_stop_pool,yes,,728,0.531,,4.11,0.834,16
+both_sides,big,上(買い),もみ合い,k27_prior_swing_beyond,no,,728,0.531,,4.11,0.834,23
+both_sides,big,上(買い),もみ合い,k27_prior_swing_beyond,yes,,644,0.469,,3.64,0.738,22
+both_sides,big,上(買い),もみ合い,k27_round_beyond,no,,1222,0.891,,6.9,1.4,8
+both_sides,big,上(買い),もみ合い,k27_round_beyond,yes,,150,0.109,,0.85,0.172,114
+both_sides,big,上(買い),もみ合い,k27_all_three,no,,1228,0.895,,6.94,1.407,7
+both_sides,big,上(買い),もみ合い,k27_all_three,yes,,144,0.105,,0.81,0.165,111
+both_sides,big,上(買い),もみ合い,touches,1回以下,,446,0.325,,2.52,0.511,55
+both_sides,big,上(買い),もみ合い,touches,2回,,532,0.388,,3.01,0.609,40
+both_sides,big,上(買い),もみ合い,touches,3回以上,,394,0.287,,2.23,0.451,49
+both_sides,big,上(買い),もみ合い,earlier_failed_closes,0回,,1372,1.0,,7.75,1.572,4
+both_sides,big,上(買い),もみ合い,news_minutes,60分より先,,1356,0.988,,7.66,1.553,4
+both_sides,big,上(買い),もみ合い,news_minutes,60分以内,,16,0.012,,0.09,0.018,169
+both_sides,big,上(買い),三角とウェッジ,全部,,,1994,1.0,,11.27,2.284,3
+both_sides,big,上(買い),三角とウェッジ,k27_buildup,no,,554,0.278,,3.13,0.635,45
+both_sides,big,上(買い),三角とウェッジ,k27_buildup,yes,,1440,0.722,,8.14,1.649,4
+both_sides,big,上(買い),三角とウェッジ,k27_lows_toward_line,no,,448,0.225,,2.53,0.513,56
+both_sides,big,上(買い),三角とウェッジ,k27_lows_toward_line,yes,,1546,0.775,,8.73,1.771,4
+both_sides,big,上(買い),三角とウェッジ,k27_range_shrinking,no,,198,0.099,,1.12,0.227,106
+both_sides,big,上(買い),三角とウェッジ,k27_range_shrinking,yes,,1796,0.901,,10.15,2.057,3
+both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,no,,842,0.422,,4.76,0.964,43
+both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,上(買い),三角とウェッジ,k27_same_way_htf,yes,,1151,0.577,,6.5,1.318,31
+both_sides,big,上(買い),三角とウェッジ,k27_stop_pool,no,,560,0.281,,3.16,0.641,44
+both_sides,big,上(買い),三角とウェッジ,k27_stop_pool,yes,,1434,0.719,,8.1,1.643,3
+both_sides,big,上(買い),三角とウェッジ,k27_prior_swing_beyond,no,,626,0.314,,3.54,0.717,39
+both_sides,big,上(買い),三角とウェッジ,k27_prior_swing_beyond,yes,,1368,0.686,,7.73,1.567,3
+both_sides,big,上(買い),三角とウェッジ,k27_round_beyond,no,,1770,0.888,,10.0,2.027,4
+both_sides,big,上(買い),三角とウェッジ,k27_round_beyond,yes,,224,0.112,,1.27,0.257,102
+both_sides,big,上(買い),三角とウェッジ,k27_all_three,no,,1389,0.697,,7.85,1.591,11
+both_sides,big,上(買い),三角とウェッジ,k27_all_three,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,上(買い),三角とウェッジ,k27_all_three,yes,,604,0.303,,3.41,0.692,47
+both_sides,big,上(買い),三角とウェッジ,touches,1回以下,,2,0.001,,0.01,0.002,176
+both_sides,big,上(買い),三角とウェッジ,touches,2回,,694,0.348,,3.92,0.795,34
+both_sides,big,上(買い),三角とウェッジ,touches,3回以上,,1298,0.651,,7.33,1.487,7
+both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,0回,,1688,0.847,,9.54,1.934,4
+both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,1回,,236,0.118,,1.33,0.27,88
+both_sides,big,上(買い),三角とウェッジ,earlier_failed_closes,2回以上,,70,0.035,,0.4,0.08,147
+both_sides,big,上(買い),三角とウェッジ,news_minutes,60分より先,,1958,0.982,,11.06,2.243,3
+both_sides,big,上(買い),三角とウェッジ,news_minutes,60分以内,,36,0.018,,0.2,0.041,161
+both_sides,big,下(売り),もみ合い,全部,,,1372,1.0,,7.75,1.572,4
+both_sides,big,下(売り),もみ合い,k27_buildup,no,,878,0.64,,4.96,1.006,12
+both_sides,big,下(売り),もみ合い,k27_buildup,yes,,494,0.36,,2.79,0.566,38
+both_sides,big,下(売り),もみ合い,k27_lows_toward_line,no,,660,0.481,,3.73,0.756,27
+both_sides,big,下(売り),もみ合い,k27_lows_toward_line,yes,,712,0.519,,4.02,0.816,24
+both_sides,big,下(売り),もみ合い,k27_range_shrinking,no,,538,0.392,,3.04,0.616,38
+both_sides,big,下(売り),もみ合い,k27_range_shrinking,yes,,834,0.608,,4.71,0.955,19
+both_sides,big,下(売り),もみ合い,k27_same_way_htf,no,,752,0.548,,4.25,0.861,36
+both_sides,big,下(売り),もみ合い,k27_same_way_htf,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,下(売り),もみ合い,k27_same_way_htf,yes,,619,0.451,,3.5,0.709,41
+both_sides,big,下(売り),もみ合い,k27_stop_pool,no,,680,0.496,,3.84,0.779,22
+both_sides,big,下(売り),もみ合い,k27_stop_pool,yes,,692,0.504,,3.91,0.793,25
+both_sides,big,下(売り),もみ合い,k27_prior_swing_beyond,no,,778,0.567,,4.4,0.891,19
+both_sides,big,下(売り),もみ合い,k27_prior_swing_beyond,yes,,594,0.433,,3.36,0.68,31
+both_sides,big,下(売り),もみ合い,k27_round_beyond,no,,1222,0.891,,6.9,1.4,6
+both_sides,big,下(売り),もみ合い,k27_round_beyond,yes,,150,0.109,,0.85,0.172,121
+both_sides,big,下(売り),もみ合い,k27_all_three,no,,1256,0.915,,7.1,1.439,4
+both_sides,big,下(売り),もみ合い,k27_all_three,yes,,116,0.085,,0.66,0.133,122
+both_sides,big,下(売り),もみ合い,touches,1回以下,,502,0.366,,2.84,0.575,45
+both_sides,big,下(売り),もみ合い,touches,2回,,538,0.392,,3.04,0.616,39
+both_sides,big,下(売り),もみ合い,touches,3回以上,,332,0.242,,1.88,0.38,69
+both_sides,big,下(売り),もみ合い,earlier_failed_closes,0回,,1372,1.0,,7.75,1.572,4
+both_sides,big,下(売り),もみ合い,news_minutes,60分より先,,1356,0.988,,7.66,1.553,4
+both_sides,big,下(売り),もみ合い,news_minutes,60分以内,,16,0.012,,0.09,0.018,169
+both_sides,big,下(売り),三角とウェッジ,全部,,,1994,1.0,,11.27,2.284,3
+both_sides,big,下(売り),三角とウェッジ,k27_buildup,no,,788,0.395,,4.45,0.903,30
+both_sides,big,下(売り),三角とウェッジ,k27_buildup,yes,,1206,0.605,,6.81,1.381,4
+both_sides,big,下(売り),三角とウェッジ,k27_lows_toward_line,no,,670,0.336,,3.79,0.767,35
+both_sides,big,下(売り),三角とウェッジ,k27_lows_toward_line,yes,,1324,0.664,,7.48,1.517,4
+both_sides,big,下(売り),三角とウェッジ,k27_range_shrinking,no,,198,0.099,,1.12,0.227,106
+both_sides,big,下(売り),三角とウェッジ,k27_range_shrinking,yes,,1796,0.901,,10.15,2.057,3
+both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,no,,1151,0.577,,6.5,1.318,31
+both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,下(売り),三角とウェッジ,k27_same_way_htf,yes,,842,0.422,,4.76,0.964,43
+both_sides,big,下(売り),三角とウェッジ,k27_stop_pool,no,,530,0.266,,2.99,0.607,49
+both_sides,big,下(売り),三角とウェッジ,k27_stop_pool,yes,,1464,0.734,,8.27,1.677,6
+both_sides,big,下(売り),三角とウェッジ,k27_prior_swing_beyond,no,,614,0.308,,3.47,0.703,42
+both_sides,big,下(売り),三角とウェッジ,k27_prior_swing_beyond,yes,,1380,0.692,,7.8,1.581,8
+both_sides,big,下(売り),三角とウェッジ,k27_round_beyond,no,,1764,0.885,,9.97,2.021,3
+both_sides,big,下(売り),三角とウェッジ,k27_round_beyond,yes,,230,0.115,,1.3,0.263,95
+both_sides,big,下(売り),三角とウェッジ,k27_all_three,no,,1566,0.785,,8.85,1.794,7
+both_sides,big,下(売り),三角とウェッジ,k27_all_three,unknown,,1,0.001,,0.01,0.001,176
+both_sides,big,下(売り),三角とウェッジ,k27_all_three,yes,,427,0.214,,2.41,0.489,64
+both_sides,big,下(売り),三角とウェッジ,touches,2回,,696,0.349,,3.93,0.797,38
+both_sides,big,下(売り),三角とウェッジ,touches,3回以上,,1298,0.651,,7.33,1.487,11
+both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,0回,,1706,0.856,,9.64,1.954,3
+both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,1回,,220,0.11,,1.24,0.252,92
+both_sides,big,下(売り),三角とウェッジ,earlier_failed_closes,2回以上,,68,0.034,,0.38,0.078,147
+both_sides,big,下(売り),三角とウェッジ,news_minutes,60分より先,,1958,0.982,,11.06,2.243,3
+both_sides,big,下(売り),三角とウェッジ,news_minutes,60分以内,,36,0.018,,0.2,0.041,161
+both_sides,small,上(買い),もみ合い,全部,,,11650,1.0,,65.82,13.345,1
+both_sides,small,上(買い),もみ合い,k27_buildup,no,,7549,0.648,,42.65,8.647,1
+both_sides,small,上(買い),もみ合い,k27_buildup,yes,,4101,0.352,,23.17,4.698,1
+both_sides,small,上(買い),もみ合い,k27_lows_toward_line,no,,5938,0.51,,33.55,6.802,1
+both_sides,small,上(買い),もみ合い,k27_lows_toward_line,yes,,5712,0.49,,32.27,6.543,1
+both_sides,small,上(買い),もみ合い,k27_range_shrinking,no,,4812,0.413,,27.19,5.512,1
+both_sides,small,上(買い),もみ合い,k27_range_shrinking,yes,,6838,0.587,,38.63,7.833,1
+both_sides,small,上(買い),もみ合い,k27_same_way_htf,no,,5429,0.466,,30.67,6.219,3
+both_sides,small,上(買い),もみ合い,k27_same_way_htf,yes,,6221,0.534,,35.15,7.126,5
+both_sides,small,上(買い),もみ合い,k27_stop_pool,no,,5918,0.508,,33.44,6.779,1
+both_sides,small,上(買い),もみ合い,k27_stop_pool,yes,,5732,0.492,,32.38,6.566,1
+both_sides,small,上(買い),もみ合い,k27_prior_swing_beyond,no,,6215,0.533,,35.11,7.119,1
+both_sides,small,上(買い),もみ合い,k27_prior_swing_beyond,yes,,5435,0.467,,30.71,6.226,1
+both_sides,small,上(買い),もみ合い,k27_round_beyond,no,,11157,0.958,,63.03,12.78,1
+both_sides,small,上(買い),もみ合い,k27_round_beyond,yes,,493,0.042,,2.79,0.565,43
+both_sides,small,上(買い),もみ合い,k27_all_three,no,,10590,0.909,,59.83,12.131,1
+both_sides,small,上(買い),もみ合い,k27_all_three,yes,,1060,0.091,,5.99,1.214,7
+both_sides,small,上(買い),もみ合い,touches,1回以下,,3460,0.297,,19.55,3.963,1
+both_sides,small,上(買い),もみ合い,touches,2回,,4543,0.39,,25.67,5.204,1
+both_sides,small,上(買い),もみ合い,touches,3回以上,,3647,0.313,,20.6,4.178,1
+both_sides,small,上(買い),もみ合い,earlier_failed_closes,0回,,11650,1.0,,65.82,13.345,1
+both_sides,small,上(買い),もみ合い,news_minutes,60分より先,,11416,0.98,,64.5,13.077,1
+both_sides,small,上(買い),もみ合い,news_minutes,60分以内,,234,0.02,,1.32,0.268,73
+both_sides,small,上(買い),三角とウェッジ,全部,,,22344,1.0,,126.24,25.595,0
+both_sides,small,上(買い),三角とウェッジ,k27_buildup,no,,7069,0.316,,39.94,8.097,0
+both_sides,small,上(買い),三角とウェッジ,k27_buildup,yes,,15275,0.684,,86.3,17.497,1
+both_sides,small,上(買い),三角とウェッジ,k27_lows_toward_line,no,,5852,0.262,,33.06,6.703,0
+both_sides,small,上(買い),三角とウェッジ,k27_lows_toward_line,yes,,16492,0.738,,93.18,18.891,1
+both_sides,small,上(買い),三角とウェッジ,k27_range_shrinking,no,,2197,0.098,,12.41,2.517,1
+both_sides,small,上(買い),三角とウェッジ,k27_range_shrinking,yes,,20147,0.902,,113.82,23.078,0
+both_sides,small,上(買い),三角とウェッジ,k27_same_way_htf,no,,10638,0.476,,60.1,12.186,2
+both_sides,small,上(買い),三角とウェッジ,k27_same_way_htf,yes,,11706,0.524,,66.14,13.409,5
+both_sides,small,上(買い),三角とウェッジ,k27_stop_pool,no,,6944,0.311,,39.23,7.954,0
+both_sides,small,上(買い),三角とウェッジ,k27_stop_pool,yes,,15400,0.689,,87.01,17.64,1
+both_sides,small,上(買い),三角とウェッジ,k27_prior_swing_beyond,no,,7283,0.326,,41.15,8.342,0
+both_sides,small,上(買い),三角とウェッジ,k27_prior_swing_beyond,yes,,15061,0.674,,85.09,17.252,1
+both_sides,small,上(買い),三角とウェッジ,k27_round_beyond,no,,21488,0.962,,121.4,24.614,0
+both_sides,small,上(買い),三角とウェッジ,k27_round_beyond,yes,,856,0.038,,4.84,0.981,18
+both_sides,small,上(買い),三角とウェッジ,k27_all_three,no,,16530,0.74,,93.39,18.935,0
+both_sides,small,上(買い),三角とウェッジ,k27_all_three,yes,,5814,0.26,,32.85,6.66,5
+both_sides,small,上(買い),三角とウェッジ,touches,1回以下,,5,0.0,,0.03,0.006,173
+both_sides,small,上(買い),三角とウェッジ,touches,2回,,7889,0.353,,44.57,9.037,0
+both_sides,small,上(買い),三角とウェッジ,touches,3回以上,,14450,0.647,,81.64,16.552,1
+both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,0回,,18784,0.841,,106.12,21.517,0
+both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,1回,,2816,0.126,,15.91,3.226,1
+both_sides,small,上(買い),三角とウェッジ,earlier_failed_closes,2回以上,,744,0.033,,4.2,0.852,9
+both_sides,small,上(買い),三角とウェッジ,news_minutes,60分より先,,21962,0.983,,124.08,25.157,0
+both_sides,small,上(買い),三角とウェッジ,news_minutes,60分以内,,382,0.017,,2.16,0.438,69
+both_sides,small,下(売り),もみ合い,全部,,,11650,1.0,,65.82,13.345,1
+both_sides,small,下(売り),もみ合い,k27_buildup,no,,7642,0.656,,43.18,8.754,1
+both_sides,small,下(売り),もみ合い,k27_buildup,yes,,4008,0.344,,22.64,4.591,1
+both_sides,small,下(売り),もみ合い,k27_lows_toward_line,no,,6018,0.517,,34.0,6.893,1
+both_sides,small,下(売り),もみ合い,k27_lows_toward_line,yes,,5632,0.483,,31.82,6.451,1
+both_sides,small,下(売り),もみ合い,k27_range_shrinking,no,,4812,0.413,,27.19,5.512,1
+both_sides,small,下(売り),もみ合い,k27_range_shrinking,yes,,6838,0.587,,38.63,7.833,1
+both_sides,small,下(売り),もみ合い,k27_same_way_htf,no,,6221,0.534,,35.15,7.126,5
+both_sides,small,下(売り),もみ合い,k27_same_way_htf,yes,,5429,0.466,,30.67,6.219,3
+both_sides,small,下(売り),もみ合い,k27_stop_pool,no,,6066,0.521,,34.27,6.948,1
+both_sides,small,下(売り),もみ合い,k27_stop_pool,yes,,5584,0.479,,31.55,6.396,1
+both_sides,small,下(売り),もみ合い,k27_prior_swing_beyond,no,,6296,0.54,,35.57,7.212,1
+both_sides,small,下(売り),もみ合い,k27_prior_swing_beyond,yes,,5354,0.46,,30.25,6.133,1
+both_sides,small,下(売り),もみ合い,k27_round_beyond,no,,11241,0.965,,63.51,12.876,1
+both_sides,small,下(売り),もみ合い,k27_round_beyond,yes,,409,0.035,,2.31,0.468,52
+both_sides,small,下(売り),もみ合い,k27_all_three,no,,10749,0.923,,60.73,12.313,1
+both_sides,small,下(売り),もみ合い,k27_all_three,yes,,901,0.077,,5.09,1.032,10
+both_sides,small,下(売り),もみ合い,touches,1回以下,,3661,0.314,,20.68,4.194,1
+both_sides,small,下(売り),もみ合い,touches,2回,,4565,0.392,,25.79,5.229,1
+both_sides,small,下(売り),もみ合い,touches,3回以上,,3424,0.294,,19.34,3.922,1
+both_sides,small,下(売り),もみ合い,earlier_failed_closes,0回,,11650,1.0,,65.82,13.345,1
+both_sides,small,下(売り),もみ合い,news_minutes,60分より先,,11416,0.98,,64.5,13.077,1
+both_sides,small,下(売り),もみ合い,news_minutes,60分以内,,234,0.02,,1.32,0.268,73
+both_sides,small,下(売り),三角とウェッジ,全部,,,22344,1.0,,126.24,25.595,0
+both_sides,small,下(売り),三角とウェッジ,k27_buildup,no,,8368,0.375,,47.28,9.585,1
+both_sides,small,下(売り),三角とウェッジ,k27_buildup,yes,,13976,0.625,,78.96,16.009,0
+both_sides,small,下(売り),三角とウェッジ,k27_lows_toward_line,no,,7157,0.32,,40.44,8.198,1
+both_sides,small,下(売り),三角とウェッジ,k27_lows_toward_line,yes,,15187,0.68,,85.8,17.396,0
+both_sides,small,下(売り),三角とウェッジ,k27_range_shrinking,no,,2197,0.098,,12.41,2.517,1
+both_sides,small,下(売り),三角とウェッジ,k27_range_shrinking,yes,,20147,0.902,,113.82,23.078,0
+both_sides,small,下(売り),三角とウェッジ,k27_same_way_htf,no,,11706,0.524,,66.14,13.409,5
+both_sides,small,下(売り),三角とウェッジ,k27_same_way_htf,yes,,10638,0.476,,60.1,12.186,2
+both_sides,small,下(売り),三角とウェッジ,k27_stop_pool,no,,6995,0.313,,39.52,8.013,0
+both_sides,small,下(売り),三角とウェッジ,k27_stop_pool,yes,,15349,0.687,,86.72,17.582,1
+both_sides,small,下(売り),三角とウェッジ,k27_prior_swing_beyond,no,,7226,0.323,,40.82,8.277,0
+both_sides,small,下(売り),三角とウェッジ,k27_prior_swing_beyond,yes,,15118,0.677,,85.41,17.317,1
+both_sides,small,下(売り),三角とウェッジ,k27_round_beyond,no,,21678,0.97,,122.47,24.832,0
+both_sides,small,下(売り),三角とウェッジ,k27_round_beyond,yes,,666,0.03,,3.76,0.763,41
+both_sides,small,下(売り),三角とウェッジ,k27_all_three,no,,17503,0.783,,98.89,20.049,0
+both_sides,small,下(売り),三角とウェッジ,k27_all_three,yes,,4841,0.217,,27.35,5.545,4
+both_sides,small,下(売り),三角とウェッジ,touches,1回以下,,6,0.0,,0.03,0.007,172
+both_sides,small,下(売り),三角とウェッジ,touches,2回,,7968,0.357,,45.02,9.127,1
+both_sides,small,下(売り),三角とウェッジ,touches,3回以上,,14370,0.643,,81.19,16.46,0
+both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,0回,,18893,0.846,,106.74,21.641,0
+both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,1回,,2654,0.119,,14.99,3.04,1
+both_sides,small,下(売り),三角とウェッジ,earlier_failed_closes,2回以上,,797,0.036,,4.5,0.913,6
+both_sides,small,下(売り),三角とウェッジ,news_minutes,60分より先,,21962,0.983,,124.08,25.157,0
+both_sides,small,下(売り),三角とウェッジ,news_minutes,60分以内,,382,0.017,,2.16,0.438,69
+slant_ret,big,A asis,,全部,,,148,1.0,137,0.84,0.17,85
+slant_ret,big,A asis,,k27_buildup,no,,107,0.723,98,0.6,0.123,103
+slant_ret,big,A asis,,k27_buildup,yes,,41,0.277,40,0.23,0.047,143
+slant_ret,big,A asis,,k27_lows_toward_line,no,,95,0.642,87,0.54,0.109,109
+slant_ret,big,A asis,,k27_lows_toward_line,yes,,53,0.358,52,0.3,0.061,135
+slant_ret,big,A asis,,k27_range_shrinking,no,,49,0.331,43,0.28,0.056,141
+slant_ret,big,A asis,,k27_range_shrinking,yes,,99,0.669,94,0.56,0.113,109
+slant_ret,big,A asis,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,148,1.0,137,0.84,0.17,85
+slant_ret,big,A asis,,k27_stop_pool,no,,49,0.331,46,0.28,0.056,135
+slant_ret,big,A asis,,k27_stop_pool,yes,,99,0.669,92,0.56,0.113,105
+slant_ret,big,A asis,,k27_prior_swing_beyond,no,,53,0.358,50,0.3,0.061,131
+slant_ret,big,A asis,,k27_prior_swing_beyond,yes,,95,0.642,88,0.54,0.109,107
+slant_ret,big,A asis,,k27_round_beyond,no,,129,0.872,120,0.73,0.148,96
+slant_ret,big,A asis,,k27_round_beyond,yes,,19,0.128,18,0.11,0.022,161
+slant_ret,big,A asis,,k27_all_three,no,,118,0.797,108,0.67,0.135,96
+slant_ret,big,A asis,,k27_all_three,yes,,30,0.203,29,0.17,0.034,151
+slant_ret,big,A asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,148,1.0,137,0.84,0.17,85
+slant_ret,big,A asis,,k42_body_1atr,no,,114,0.77,104,0.64,0.131,103
+slant_ret,big,A asis,,k42_body_1atr,yes,,34,0.23,33,0.19,0.039,146
+slant_ret,big,A asis,,k42_wick_longer_than_body,no,,123,0.831,115,0.69,0.141,96
+slant_ret,big,A asis,,k42_wick_longer_than_body,yes,,25,0.169,24,0.14,0.029,154
+slant_ret,big,A asis,,k43_entry,retest,,148,1.0,137,0.84,0.17,85
+slant_ret,big,A asis,,touches,2回,,1,0.007,1,0.01,0.001,176
+slant_ret,big,A asis,,touches,3回以上,,147,0.993,136,0.83,0.168,86
+slant_ret,big,A asis,,earlier_failed_closes,0回,,35,0.236,32,0.2,0.04,147
+slant_ret,big,A asis,,earlier_failed_closes,1回,,25,0.169,25,0.14,0.029,153
+slant_ret,big,A asis,,earlier_failed_closes,2回以上,,88,0.595,82,0.5,0.101,115
+slant_ret,big,A asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,148,1.0,137,0.84,0.17,85
+slant_ret,big,A first,,全部,,,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first,,k27_buildup,no,,18,0.692,18,0.1,0.021,159
+slant_ret,big,A first,,k27_buildup,yes,,8,0.308,8,0.05,0.009,169
+slant_ret,big,A first,,k27_lows_toward_line,no,,13,0.5,13,0.07,0.015,164
+slant_ret,big,A first,,k27_lows_toward_line,yes,,13,0.5,13,0.07,0.015,164
+slant_ret,big,A first,,k27_range_shrinking,no,,5,0.192,5,0.03,0.006,172
+slant_ret,big,A first,,k27_range_shrinking,yes,,21,0.808,21,0.12,0.024,156
+slant_ret,big,A first,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first,,k27_stop_pool,no,,5,0.192,5,0.03,0.006,172
+slant_ret,big,A first,,k27_stop_pool,yes,,21,0.808,21,0.12,0.024,156
+slant_ret,big,A first,,k27_prior_swing_beyond,no,,6,0.231,6,0.03,0.007,171
+slant_ret,big,A first,,k27_prior_swing_beyond,yes,,20,0.769,20,0.11,0.023,157
+slant_ret,big,A first,,k27_round_beyond,no,,23,0.885,23,0.13,0.026,154
+slant_ret,big,A first,,k27_round_beyond,yes,,3,0.115,3,0.02,0.003,174
+slant_ret,big,A first,,k27_all_three,no,,20,0.769,20,0.11,0.023,157
+slant_ret,big,A first,,k27_all_three,yes,,6,0.231,6,0.03,0.007,171
+slant_ret,big,A first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first,,k42_body_1atr,no,,13,0.5,13,0.07,0.015,164
+slant_ret,big,A first,,k42_body_1atr,yes,,13,0.5,13,0.07,0.015,164
+slant_ret,big,A first,,k42_wick_longer_than_body,no,,23,0.885,23,0.13,0.026,154
+slant_ret,big,A first,,k42_wick_longer_than_body,yes,,3,0.115,3,0.02,0.003,174
+slant_ret,big,A first,,k43_entry,retest,,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first,,touches,2回,,1,0.038,1,0.01,0.001,176
+slant_ret,big,A first,,touches,3回以上,,25,0.962,25,0.14,0.029,152
+slant_ret,big,A first,,earlier_failed_closes,0回,,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,26,1.0,26,0.15,0.03,151
+slant_ret,big,A first_k28,,全部,,,65,1.0,61,0.37,0.074,129
+slant_ret,big,A first_k28,,k27_buildup,no,,47,0.723,44,0.27,0.054,139
+slant_ret,big,A first_k28,,k27_buildup,yes,,18,0.277,17,0.1,0.021,161
+slant_ret,big,A first_k28,,k27_lows_toward_line,no,,39,0.6,37,0.22,0.045,145
+slant_ret,big,A first_k28,,k27_lows_toward_line,yes,,26,0.4,25,0.15,0.03,154
+slant_ret,big,A first_k28,,k27_range_shrinking,no,,16,0.246,14,0.09,0.018,164
+slant_ret,big,A first_k28,,k27_range_shrinking,yes,,49,0.754,47,0.28,0.056,140
+slant_ret,big,A first_k28,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,65,1.0,61,0.37,0.074,129
+slant_ret,big,A first_k28,,k27_stop_pool,no,,10,0.154,10,0.06,0.011,168
+slant_ret,big,A first_k28,,k27_stop_pool,yes,,55,0.846,51,0.31,0.063,135
+slant_ret,big,A first_k28,,k27_prior_swing_beyond,no,,11,0.169,11,0.06,0.013,167
+slant_ret,big,A first_k28,,k27_prior_swing_beyond,yes,,54,0.831,50,0.31,0.062,136
+slant_ret,big,A first_k28,,k27_round_beyond,no,,61,0.938,57,0.34,0.07,133
+slant_ret,big,A first_k28,,k27_round_beyond,yes,,4,0.062,4,0.02,0.005,173
+slant_ret,big,A first_k28,,k27_all_three,no,,49,0.754,46,0.28,0.056,138
+slant_ret,big,A first_k28,,k27_all_three,yes,,16,0.246,15,0.09,0.018,163
+slant_ret,big,A first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,65,1.0,61,0.37,0.074,129
+slant_ret,big,A first_k28,,k42_body_1atr,no,,47,0.723,43,0.27,0.054,141
+slant_ret,big,A first_k28,,k42_body_1atr,yes,,18,0.277,18,0.1,0.021,160
+slant_ret,big,A first_k28,,k42_wick_longer_than_body,no,,54,0.831,52,0.31,0.062,135
+slant_ret,big,A first_k28,,k42_wick_longer_than_body,yes,,11,0.169,10,0.06,0.013,167
+slant_ret,big,A first_k28,,k43_entry,retest,,65,1.0,61,0.37,0.074,129
+slant_ret,big,A first_k28,,touches,2回,,1,0.015,1,0.01,0.001,176
+slant_ret,big,A first_k28,,touches,3回以上,,64,0.985,60,0.36,0.073,130
+slant_ret,big,A first_k28,,earlier_failed_closes,0回,,39,0.6,36,0.22,0.045,144
+slant_ret,big,A first_k28,,earlier_failed_closes,1回,,14,0.215,14,0.08,0.016,163
+slant_ret,big,A first_k28,,earlier_failed_closes,2回以上,,12,0.185,11,0.07,0.014,167
+slant_ret,big,A first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,65,1.0,61,0.37,0.074,129
+slant_ret,big,A strict,,全部,,,70,1.0,61,0.4,0.08,129
+slant_ret,big,A strict,,k27_buildup,no,,55,0.786,47,0.31,0.063,139
+slant_ret,big,A strict,,k27_buildup,yes,,15,0.214,14,0.08,0.017,165
+slant_ret,big,A strict,,k27_lows_toward_line,no,,46,0.657,41,0.26,0.053,142
+slant_ret,big,A strict,,k27_lows_toward_line,yes,,24,0.343,20,0.14,0.027,160
+slant_ret,big,A strict,,k27_range_shrinking,no,,27,0.386,22,0.15,0.031,159
+slant_ret,big,A strict,,k27_range_shrinking,yes,,43,0.614,39,0.24,0.049,144
+slant_ret,big,A strict,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,70,1.0,61,0.4,0.08,129
+slant_ret,big,A strict,,k27_stop_pool,no,,18,0.257,17,0.1,0.021,160
+slant_ret,big,A strict,,k27_stop_pool,yes,,52,0.743,44,0.29,0.06,140
+slant_ret,big,A strict,,k27_prior_swing_beyond,no,,20,0.286,19,0.11,0.023,158
+slant_ret,big,A strict,,k27_prior_swing_beyond,yes,,50,0.714,43,0.28,0.057,141
+slant_ret,big,A strict,,k27_round_beyond,no,,52,0.743,49,0.29,0.06,136
+slant_ret,big,A strict,,k27_round_beyond,yes,,18,0.257,14,0.1,0.021,166
+slant_ret,big,A strict,,k27_all_three,no,,57,0.814,49,0.32,0.065,137
+slant_ret,big,A strict,,k27_all_three,yes,,13,0.186,12,0.07,0.015,167
+slant_ret,big,A strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,70,1.0,61,0.4,0.08,129
+slant_ret,big,A strict,,k42_body_1atr,no,,53,0.757,45,0.3,0.061,141
+slant_ret,big,A strict,,k42_body_1atr,yes,,17,0.243,16,0.1,0.019,163
+slant_ret,big,A strict,,k42_wick_longer_than_body,no,,55,0.786,49,0.31,0.063,139
+slant_ret,big,A strict,,k42_wick_longer_than_body,yes,,15,0.214,13,0.08,0.017,166
+slant_ret,big,A strict,,k43_entry,retest,,70,1.0,61,0.4,0.08,129
+slant_ret,big,A strict,,touches,2回,,1,0.014,1,0.01,0.001,176
+slant_ret,big,A strict,,touches,3回以上,,69,0.986,60,0.39,0.079,130
+slant_ret,big,A strict,,earlier_failed_closes,0回,,17,0.243,17,0.1,0.019,161
+slant_ret,big,A strict,,earlier_failed_closes,1回,,7,0.1,7,0.04,0.008,170
+slant_ret,big,A strict,,earlier_failed_closes,2回以上,,46,0.657,38,0.26,0.053,147
+slant_ret,big,A strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,70,1.0,61,0.4,0.08,129
+slant_ret,big,B asis,,全部,,,48,1.0,47,0.27,0.055,142
+slant_ret,big,B asis,,k27_buildup,no,,37,0.771,36,0.21,0.042,150
+slant_ret,big,B asis,,k27_buildup,yes,,11,0.229,11,0.06,0.013,169
+slant_ret,big,B asis,,k27_lows_toward_line,no,,34,0.708,33,0.19,0.039,153
+slant_ret,big,B asis,,k27_lows_toward_line,yes,,14,0.292,14,0.08,0.016,166
+slant_ret,big,B asis,,k27_range_shrinking,no,,11,0.229,10,0.06,0.013,167
+slant_ret,big,B asis,,k27_range_shrinking,yes,,37,0.771,37,0.21,0.042,151
+slant_ret,big,B asis,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,48,1.0,47,0.27,0.055,142
+slant_ret,big,B asis,,k27_stop_pool,no,,11,0.229,10,0.06,0.013,168
+slant_ret,big,B asis,,k27_stop_pool,yes,,37,0.771,37,0.21,0.042,149
+slant_ret,big,B asis,,k27_prior_swing_beyond,no,,16,0.333,15,0.09,0.018,163
+slant_ret,big,B asis,,k27_prior_swing_beyond,yes,,32,0.667,32,0.18,0.037,153
+slant_ret,big,B asis,,k27_round_beyond,no,,34,0.708,33,0.19,0.039,150
+slant_ret,big,B asis,,k27_round_beyond,yes,,14,0.292,14,0.08,0.016,166
+slant_ret,big,B asis,,k27_all_three,no,,48,1.0,47,0.27,0.055,142
+slant_ret,big,B asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,48,1.0,47,0.27,0.055,142
+slant_ret,big,B asis,,k42_body_1atr,no,,39,0.812,38,0.22,0.045,147
+slant_ret,big,B asis,,k42_body_1atr,yes,,9,0.188,9,0.05,0.01,170
+slant_ret,big,B asis,,k42_wick_longer_than_body,no,,32,0.667,31,0.18,0.037,153
+slant_ret,big,B asis,,k42_wick_longer_than_body,yes,,16,0.333,16,0.09,0.018,164
+slant_ret,big,B asis,,k43_entry,retest,,48,1.0,47,0.27,0.055,142
+slant_ret,big,B asis,,touches,2回,,2,0.042,2,0.01,0.002,176
+slant_ret,big,B asis,,touches,3回以上,,46,0.958,45,0.26,0.053,143
+slant_ret,big,B asis,,earlier_failed_closes,0回,,16,0.333,16,0.09,0.018,163
+slant_ret,big,B asis,,earlier_failed_closes,1回,,6,0.125,6,0.03,0.007,172
+slant_ret,big,B asis,,earlier_failed_closes,2回以上,,26,0.542,25,0.15,0.03,157
+slant_ret,big,B asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,48,1.0,47,0.27,0.055,142
+slant_ret,big,B first,,全部,,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,k27_buildup,no,,9,0.818,9,0.05,0.01,169
+slant_ret,big,B first,,k27_buildup,yes,,2,0.182,2,0.01,0.002,175
+slant_ret,big,B first,,k27_lows_toward_line,no,,8,0.727,8,0.05,0.009,170
+slant_ret,big,B first,,k27_lows_toward_line,yes,,3,0.273,3,0.02,0.003,174
+slant_ret,big,B first,,k27_range_shrinking,no,,2,0.182,2,0.01,0.002,175
+slant_ret,big,B first,,k27_range_shrinking,yes,,9,0.818,9,0.05,0.01,169
+slant_ret,big,B first,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,k27_stop_pool,no,,2,0.182,2,0.01,0.002,175
+slant_ret,big,B first,,k27_stop_pool,yes,,9,0.818,9,0.05,0.01,168
+slant_ret,big,B first,,k27_prior_swing_beyond,no,,3,0.273,3,0.02,0.003,174
+slant_ret,big,B first,,k27_prior_swing_beyond,yes,,8,0.727,8,0.05,0.009,169
+slant_ret,big,B first,,k27_round_beyond,no,,9,0.818,9,0.05,0.01,169
+slant_ret,big,B first,,k27_round_beyond,yes,,2,0.182,2,0.01,0.002,175
+slant_ret,big,B first,,k27_all_three,no,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,k42_body_1atr,no,,5,0.455,5,0.03,0.006,172
+slant_ret,big,B first,,k42_body_1atr,yes,,6,0.545,6,0.03,0.007,172
+slant_ret,big,B first,,k42_wick_longer_than_body,no,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,k43_entry,retest,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,touches,3回以上,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,earlier_failed_closes,0回,,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,11,1.0,11,0.06,0.013,167
+slant_ret,big,B first_k28,,全部,,,26,1.0,26,0.15,0.03,156
+slant_ret,big,B first_k28,,k27_buildup,no,,19,0.731,19,0.11,0.022,162
+slant_ret,big,B first_k28,,k27_buildup,yes,,7,0.269,7,0.04,0.008,171
+slant_ret,big,B first_k28,,k27_lows_toward_line,no,,18,0.692,18,0.1,0.021,163
+slant_ret,big,B first_k28,,k27_lows_toward_line,yes,,8,0.308,8,0.05,0.009,170
+slant_ret,big,B first_k28,,k27_range_shrinking,no,,5,0.192,5,0.03,0.006,172
+slant_ret,big,B first_k28,,k27_range_shrinking,yes,,21,0.808,21,0.12,0.024,160
+slant_ret,big,B first_k28,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,26,1.0,26,0.15,0.03,156
+slant_ret,big,B first_k28,,k27_stop_pool,no,,4,0.154,4,0.02,0.005,173
+slant_ret,big,B first_k28,,k27_stop_pool,yes,,22,0.846,22,0.12,0.025,159
+slant_ret,big,B first_k28,,k27_prior_swing_beyond,no,,6,0.231,6,0.03,0.007,171
+slant_ret,big,B first_k28,,k27_prior_swing_beyond,yes,,20,0.769,20,0.11,0.023,161
+slant_ret,big,B first_k28,,k27_round_beyond,no,,18,0.692,18,0.1,0.021,162
+slant_ret,big,B first_k28,,k27_round_beyond,yes,,8,0.308,8,0.05,0.009,170
+slant_ret,big,B first_k28,,k27_all_three,no,,26,1.0,26,0.15,0.03,156
+slant_ret,big,B first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,26,1.0,26,0.15,0.03,156
+slant_ret,big,B first_k28,,k42_body_1atr,no,,20,0.769,20,0.11,0.023,160
+slant_ret,big,B first_k28,,k42_body_1atr,yes,,6,0.231,6,0.03,0.007,172
+slant_ret,big,B first_k28,,k42_wick_longer_than_body,no,,21,0.808,21,0.12,0.024,160
+slant_ret,big,B first_k28,,k42_wick_longer_than_body,yes,,5,0.192,5,0.03,0.006,173
+slant_ret,big,B first_k28,,k43_entry,retest,,26,1.0,26,0.15,0.03,156
+slant_ret,big,B first_k28,,touches,2回,,2,0.077,2,0.01,0.002,176
+slant_ret,big,B first_k28,,touches,3回以上,,24,0.923,24,0.14,0.027,157
+slant_ret,big,B first_k28,,earlier_failed_closes,0回,,17,0.654,17,0.1,0.019,162
+slant_ret,big,B first_k28,,earlier_failed_closes,1回,,5,0.192,5,0.03,0.006,173
+slant_ret,big,B first_k28,,earlier_failed_closes,2回以上,,4,0.154,4,0.02,0.005,174
+slant_ret,big,B first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,26,1.0,26,0.15,0.03,156
+slant_ret,big,B strict,,全部,,,17,1.0,16,0.1,0.019,163
+slant_ret,big,B strict,,k27_buildup,no,,11,0.647,10,0.06,0.013,167
+slant_ret,big,B strict,,k27_buildup,yes,,6,0.353,6,0.03,0.007,173
+slant_ret,big,B strict,,k27_lows_toward_line,no,,10,0.588,9,0.06,0.011,168
+slant_ret,big,B strict,,k27_lows_toward_line,yes,,7,0.412,7,0.04,0.008,172
+slant_ret,big,B strict,,k27_range_shrinking,no,,6,0.353,5,0.03,0.007,172
+slant_ret,big,B strict,,k27_range_shrinking,yes,,11,0.647,11,0.06,0.013,168
+slant_ret,big,B strict,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,17,1.0,16,0.1,0.019,163
+slant_ret,big,B strict,,k27_stop_pool,no,,4,0.235,3,0.02,0.005,174
+slant_ret,big,B strict,,k27_stop_pool,yes,,13,0.765,13,0.07,0.015,166
+slant_ret,big,B strict,,k27_prior_swing_beyond,no,,4,0.235,3,0.02,0.005,174
+slant_ret,big,B strict,,k27_prior_swing_beyond,yes,,13,0.765,13,0.07,0.015,166
+slant_ret,big,B strict,,k27_round_beyond,no,,14,0.824,13,0.08,0.016,165
+slant_ret,big,B strict,,k27_round_beyond,yes,,3,0.176,3,0.02,0.003,175
+slant_ret,big,B strict,,k27_all_three,no,,17,1.0,16,0.1,0.019,163
+slant_ret,big,B strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,17,1.0,16,0.1,0.019,163
+slant_ret,big,B strict,,k42_body_1atr,no,,15,0.882,14,0.08,0.017,165
+slant_ret,big,B strict,,k42_body_1atr,yes,,2,0.118,2,0.01,0.002,175
+slant_ret,big,B strict,,k42_wick_longer_than_body,no,,14,0.824,13,0.08,0.016,166
+slant_ret,big,B strict,,k42_wick_longer_than_body,yes,,3,0.176,3,0.02,0.003,174
+slant_ret,big,B strict,,k43_entry,retest,,17,1.0,16,0.1,0.019,163
+slant_ret,big,B strict,,touches,2回,,2,0.118,2,0.01,0.002,176
+slant_ret,big,B strict,,touches,3回以上,,15,0.882,14,0.08,0.017,164
+slant_ret,big,B strict,,earlier_failed_closes,0回,,10,0.588,10,0.06,0.011,168
+slant_ret,big,B strict,,earlier_failed_closes,1回,,2,0.118,2,0.01,0.002,175
+slant_ret,big,B strict,,earlier_failed_closes,2回以上,,5,0.294,4,0.03,0.006,173
+slant_ret,big,B strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,17,1.0,16,0.1,0.019,163
+slant_ret,big,C asis,,全部,,,20,1.0,19,0.11,0.023,161
+slant_ret,big,C asis,,k27_buildup,no,,15,0.75,14,0.08,0.017,165
+slant_ret,big,C asis,,k27_buildup,yes,,5,0.25,5,0.03,0.006,173
+slant_ret,big,C asis,,k27_lows_toward_line,no,,11,0.55,11,0.06,0.013,167
+slant_ret,big,C asis,,k27_lows_toward_line,yes,,9,0.45,8,0.05,0.01,171
+slant_ret,big,C asis,,k27_range_shrinking,no,,6,0.3,5,0.03,0.007,173
+slant_ret,big,C asis,,k27_range_shrinking,yes,,14,0.7,14,0.08,0.016,165
+slant_ret,big,C asis,,k27_same_way_htf,yes,,20,1.0,19,0.11,0.023,161
+slant_ret,big,C asis,,k27_stop_pool,no,,1,0.05,1,0.01,0.001,176
+slant_ret,big,C asis,,k27_stop_pool,yes,,19,0.95,18,0.11,0.022,162
+slant_ret,big,C asis,,k27_prior_swing_beyond,no,,1,0.05,1,0.01,0.001,176
+slant_ret,big,C asis,,k27_prior_swing_beyond,yes,,19,0.95,18,0.11,0.022,162
+slant_ret,big,C asis,,k27_round_beyond,no,,12,0.6,11,0.07,0.014,168
+slant_ret,big,C asis,,k27_round_beyond,yes,,8,0.4,8,0.05,0.009,170
+slant_ret,big,C asis,,k27_all_three,no,,15,0.75,14,0.08,0.017,165
+slant_ret,big,C asis,,k27_all_three,yes,,5,0.25,5,0.03,0.006,173
+slant_ret,big,C asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,20,1.0,19,0.11,0.023,161
+slant_ret,big,C asis,,k42_body_1atr,no,,7,0.35,6,0.04,0.008,172
+slant_ret,big,C asis,,k42_body_1atr,yes,,13,0.65,13,0.07,0.015,166
+slant_ret,big,C asis,,k42_wick_longer_than_body,no,,19,0.95,18,0.11,0.022,162
+slant_ret,big,C asis,,k42_wick_longer_than_body,yes,,1,0.05,1,0.01,0.001,176
+slant_ret,big,C asis,,k43_entry,retest,,20,1.0,19,0.11,0.023,161
+slant_ret,big,C asis,,touches,2回,,1,0.05,1,0.01,0.001,176
+slant_ret,big,C asis,,touches,3回以上,,19,0.95,18,0.11,0.022,162
+slant_ret,big,C asis,,earlier_failed_closes,0回,,11,0.55,10,0.06,0.013,169
+slant_ret,big,C asis,,earlier_failed_closes,1回,,5,0.25,5,0.03,0.006,173
+slant_ret,big,C asis,,earlier_failed_closes,2回以上,,4,0.2,4,0.02,0.005,173
+slant_ret,big,C asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,20,1.0,19,0.11,0.023,161
+slant_ret,big,C first,,全部,,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k27_buildup,no,,9,0.9,8,0.05,0.01,171
+slant_ret,big,C first,,k27_buildup,yes,,1,0.1,1,0.01,0.001,176
+slant_ret,big,C first,,k27_lows_toward_line,no,,6,0.6,6,0.03,0.007,172
+slant_ret,big,C first,,k27_lows_toward_line,yes,,4,0.4,3,0.02,0.005,175
+slant_ret,big,C first,,k27_range_shrinking,no,,4,0.4,3,0.02,0.005,175
+slant_ret,big,C first,,k27_range_shrinking,yes,,6,0.6,6,0.03,0.007,172
+slant_ret,big,C first,,k27_same_way_htf,yes,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k27_stop_pool,yes,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k27_prior_swing_beyond,yes,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k27_round_beyond,no,,6,0.6,5,0.03,0.007,174
+slant_ret,big,C first,,k27_round_beyond,yes,,4,0.4,4,0.02,0.005,173
+slant_ret,big,C first,,k27_all_three,no,,9,0.9,8,0.05,0.01,171
+slant_ret,big,C first,,k27_all_three,yes,,1,0.1,1,0.01,0.001,176
+slant_ret,big,C first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k42_body_1atr,no,,4,0.4,3,0.02,0.005,175
+slant_ret,big,C first,,k42_body_1atr,yes,,6,0.6,6,0.03,0.007,172
+slant_ret,big,C first,,k42_wick_longer_than_body,no,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,k43_entry,retest,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,touches,3回以上,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,earlier_failed_closes,0回,,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,10,1.0,9,0.06,0.011,170
+slant_ret,big,C first_k28,,全部,,,18,1.0,17,0.1,0.021,163
+slant_ret,big,C first_k28,,k27_buildup,no,,15,0.833,14,0.08,0.017,165
+slant_ret,big,C first_k28,,k27_buildup,yes,,3,0.167,3,0.02,0.003,175
+slant_ret,big,C first_k28,,k27_lows_toward_line,no,,11,0.611,11,0.06,0.013,167
+slant_ret,big,C first_k28,,k27_lows_toward_line,yes,,7,0.389,6,0.04,0.008,173
+slant_ret,big,C first_k28,,k27_range_shrinking,no,,6,0.333,5,0.03,0.007,173
+slant_ret,big,C first_k28,,k27_range_shrinking,yes,,12,0.667,12,0.07,0.014,167
+slant_ret,big,C first_k28,,k27_same_way_htf,yes,,18,1.0,17,0.1,0.021,163
+slant_ret,big,C first_k28,,k27_stop_pool,no,,1,0.056,1,0.01,0.001,176
+slant_ret,big,C first_k28,,k27_stop_pool,yes,,17,0.944,16,0.1,0.019,164
+slant_ret,big,C first_k28,,k27_prior_swing_beyond,no,,1,0.056,1,0.01,0.001,176
+slant_ret,big,C first_k28,,k27_prior_swing_beyond,yes,,17,0.944,16,0.1,0.019,164
+slant_ret,big,C first_k28,,k27_round_beyond,no,,10,0.556,9,0.06,0.011,170
+slant_ret,big,C first_k28,,k27_round_beyond,yes,,8,0.444,8,0.05,0.009,170
+slant_ret,big,C first_k28,,k27_all_three,no,,15,0.833,14,0.08,0.017,165
+slant_ret,big,C first_k28,,k27_all_three,yes,,3,0.167,3,0.02,0.003,175
+slant_ret,big,C first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,18,1.0,17,0.1,0.021,163
+slant_ret,big,C first_k28,,k42_body_1atr,no,,5,0.278,4,0.03,0.006,174
+slant_ret,big,C first_k28,,k42_body_1atr,yes,,13,0.722,13,0.07,0.015,166
+slant_ret,big,C first_k28,,k42_wick_longer_than_body,no,,18,1.0,17,0.1,0.021,163
+slant_ret,big,C first_k28,,k43_entry,retest,,18,1.0,17,0.1,0.021,163
+slant_ret,big,C first_k28,,touches,2回,,1,0.056,1,0.01,0.001,176
+slant_ret,big,C first_k28,,touches,3回以上,,17,0.944,16,0.1,0.019,164
+slant_ret,big,C first_k28,,earlier_failed_closes,0回,,11,0.611,10,0.06,0.013,169
+slant_ret,big,C first_k28,,earlier_failed_closes,1回,,5,0.278,5,0.03,0.006,173
+slant_ret,big,C first_k28,,earlier_failed_closes,2回以上,,2,0.111,2,0.01,0.002,175
+slant_ret,big,C first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,18,1.0,17,0.1,0.021,163
+slant_ret,big,C strict,,全部,,,15,1.0,14,0.08,0.017,166
+slant_ret,big,C strict,,k27_buildup,no,,11,0.733,10,0.06,0.013,169
+slant_ret,big,C strict,,k27_buildup,yes,,4,0.267,4,0.02,0.005,174
+slant_ret,big,C strict,,k27_lows_toward_line,no,,7,0.467,7,0.04,0.008,171
+slant_ret,big,C strict,,k27_lows_toward_line,yes,,8,0.533,7,0.05,0.009,172
+slant_ret,big,C strict,,k27_range_shrinking,no,,6,0.4,5,0.03,0.007,173
+slant_ret,big,C strict,,k27_range_shrinking,yes,,9,0.6,9,0.05,0.01,170
+slant_ret,big,C strict,,k27_same_way_htf,yes,,15,1.0,14,0.08,0.017,166
+slant_ret,big,C strict,,k27_stop_pool,no,,1,0.067,1,0.01,0.001,176
+slant_ret,big,C strict,,k27_stop_pool,yes,,14,0.933,13,0.08,0.016,167
+slant_ret,big,C strict,,k27_prior_swing_beyond,no,,1,0.067,1,0.01,0.001,176
+slant_ret,big,C strict,,k27_prior_swing_beyond,yes,,14,0.933,13,0.08,0.016,167
+slant_ret,big,C strict,,k27_round_beyond,no,,10,0.667,9,0.06,0.011,170
+slant_ret,big,C strict,,k27_round_beyond,yes,,5,0.333,5,0.03,0.006,173
+slant_ret,big,C strict,,k27_all_three,no,,11,0.733,10,0.06,0.013,169
+slant_ret,big,C strict,,k27_all_three,yes,,4,0.267,4,0.02,0.005,174
+slant_ret,big,C strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,15,1.0,14,0.08,0.017,166
+slant_ret,big,C strict,,k42_body_1atr,no,,6,0.4,5,0.03,0.007,173
+slant_ret,big,C strict,,k42_body_1atr,yes,,9,0.6,9,0.05,0.01,170
+slant_ret,big,C strict,,k42_wick_longer_than_body,no,,15,1.0,14,0.08,0.017,166
+slant_ret,big,C strict,,k43_entry,retest,,15,1.0,14,0.08,0.017,166
+slant_ret,big,C strict,,touches,2回,,1,0.067,1,0.01,0.001,176
+slant_ret,big,C strict,,touches,3回以上,,14,0.933,13,0.08,0.016,167
+slant_ret,big,C strict,,earlier_failed_closes,0回,,9,0.6,8,0.05,0.01,171
+slant_ret,big,C strict,,earlier_failed_closes,1回,,5,0.333,5,0.03,0.006,173
+slant_ret,big,C strict,,earlier_failed_closes,2回以上,,1,0.067,1,0.01,0.001,176
+slant_ret,big,C strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,15,1.0,14,0.08,0.017,166
+slant_ret,small,A asis,,全部,,,3390,1.0,2660,19.15,3.883,1
+slant_ret,small,A asis,,k27_buildup,no,,2423,0.715,2007,13.69,2.775,1
+slant_ret,small,A asis,,k27_buildup,unknown,,18,0.005,18,0.1,0.021,160
+slant_ret,small,A asis,,k27_buildup,yes,,949,0.28,805,5.36,1.087,5
+slant_ret,small,A asis,,k27_lows_toward_line,no,,2175,0.642,1822,12.29,2.491,1
+slant_ret,small,A asis,,k27_lows_toward_line,unknown,,18,0.005,18,0.1,0.021,160
+slant_ret,small,A asis,,k27_lows_toward_line,yes,,1197,0.353,1004,6.76,1.371,4
+slant_ret,small,A asis,,k27_range_shrinking,no,,938,0.277,812,5.3,1.074,3
+slant_ret,small,A asis,,k27_range_shrinking,yes,,2452,0.723,1983,13.85,2.809,1
+slant_ret,small,A asis,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,3390,1.0,2660,19.15,3.883,1
+slant_ret,small,A asis,,k27_stop_pool,no,,1357,0.4,1215,7.67,1.554,1
+slant_ret,small,A asis,,k27_stop_pool,yes,,2033,0.6,1607,11.49,2.329,1
+slant_ret,small,A asis,,k27_prior_swing_beyond,no,,1392,0.411,1247,7.86,1.595,1
+slant_ret,small,A asis,,k27_prior_swing_beyond,yes,,1998,0.589,1575,11.29,2.289,1
+slant_ret,small,A asis,,k27_round_beyond,no,,3303,0.974,2594,18.66,3.784,1
+slant_ret,small,A asis,,k27_round_beyond,yes,,87,0.026,80,0.49,0.1,129
+slant_ret,small,A asis,,k27_all_three,no,,2712,0.8,2229,15.32,3.107,1
+slant_ret,small,A asis,,k27_all_three,unknown,,10,0.003,10,0.06,0.011,167
+slant_ret,small,A asis,,k27_all_three,yes,,668,0.197,555,3.77,0.765,13
+slant_ret,small,A asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,3390,1.0,2660,19.15,3.883,1
+slant_ret,small,A asis,,k42_body_1atr,no,,2359,0.696,1959,13.33,2.702,1
+slant_ret,small,A asis,,k42_body_1atr,yes,,1031,0.304,880,5.82,1.181,4
+slant_ret,small,A asis,,k42_wick_longer_than_body,no,,2866,0.845,2290,16.19,3.283,1
+slant_ret,small,A asis,,k42_wick_longer_than_body,yes,,524,0.155,474,2.96,0.6,12
+slant_ret,small,A asis,,k43_entry,retest,,3390,1.0,2660,19.15,3.883,1
+slant_ret,small,A asis,,touches,2回,,57,0.017,51,0.32,0.065,133
+slant_ret,small,A asis,,touches,3回以上,,3333,0.983,2626,18.83,3.818,1
+slant_ret,small,A asis,,earlier_failed_closes,0回,,849,0.25,725,4.8,0.973,4
+slant_ret,small,A asis,,earlier_failed_closes,1回,,622,0.183,558,3.51,0.712,11
+slant_ret,small,A asis,,earlier_failed_closes,2回以上,,1919,0.566,1620,10.84,2.198,1
+slant_ret,small,A asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,3390,1.0,2660,19.15,3.883,1
+slant_ret,small,A first,,全部,,,848,1.0,726,4.79,0.971,6
+slant_ret,small,A first,,k27_buildup,no,,544,0.642,482,3.07,0.623,14
+slant_ret,small,A first,,k27_buildup,unknown,,5,0.006,5,0.03,0.006,172
+slant_ret,small,A first,,k27_buildup,yes,,299,0.353,262,1.69,0.342,49
+slant_ret,small,A first,,k27_lows_toward_line,no,,491,0.579,434,2.77,0.562,19
+slant_ret,small,A first,,k27_lows_toward_line,unknown,,5,0.006,5,0.03,0.006,172
+slant_ret,small,A first,,k27_lows_toward_line,yes,,352,0.415,309,1.99,0.403,39
+slant_ret,small,A first,,k27_range_shrinking,no,,148,0.175,135,0.84,0.17,86
+slant_ret,small,A first,,k27_range_shrinking,yes,,700,0.825,596,3.95,0.802,10
+slant_ret,small,A first,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,848,1.0,726,4.79,0.971,6
+slant_ret,small,A first,,k27_stop_pool,no,,167,0.197,152,0.94,0.191,82
+slant_ret,small,A first,,k27_stop_pool,yes,,681,0.803,587,3.85,0.78,10
+slant_ret,small,A first,,k27_prior_swing_beyond,no,,173,0.204,157,0.98,0.198,81
+slant_ret,small,A first,,k27_prior_swing_beyond,yes,,675,0.796,581,3.81,0.773,10
+slant_ret,small,A first,,k27_round_beyond,no,,827,0.975,707,4.67,0.947,6
+slant_ret,small,A first,,k27_round_beyond,yes,,21,0.025,20,0.12,0.024,160
+slant_ret,small,A first,,k27_all_three,no,,581,0.685,515,3.28,0.666,13
+slant_ret,small,A first,,k27_all_three,unknown,,3,0.004,3,0.02,0.003,174
+slant_ret,small,A first,,k27_all_three,yes,,264,0.311,229,1.49,0.302,58
+slant_ret,small,A first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,848,1.0,726,4.79,0.971,6
+slant_ret,small,A first,,k42_body_1atr,no,,434,0.512,384,2.45,0.497,23
+slant_ret,small,A first,,k42_body_1atr,yes,,414,0.488,359,2.34,0.474,26
+slant_ret,small,A first,,k42_wick_longer_than_body,no,,795,0.938,682,4.49,0.911,6
+slant_ret,small,A first,,k42_wick_longer_than_body,yes,,53,0.062,48,0.3,0.061,138
+slant_ret,small,A first,,k43_entry,retest,,848,1.0,726,4.79,0.971,6
+slant_ret,small,A first,,touches,2回,,29,0.034,27,0.16,0.033,154
+slant_ret,small,A first,,touches,3回以上,,819,0.966,706,4.63,0.938,6
+slant_ret,small,A first,,earlier_failed_closes,0回,,838,0.988,716,4.73,0.96,6
+slant_ret,small,A first,,earlier_failed_closes,1回,,10,0.012,10,0.06,0.011,168
+slant_ret,small,A first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,848,1.0,726,4.79,0.971,6
+slant_ret,small,A first_k28,,全部,,,1926,1.0,1570,10.88,2.206,1
+slant_ret,small,A first_k28,,k27_buildup,no,,1237,0.642,1060,6.99,1.417,1
+slant_ret,small,A first_k28,,k27_buildup,unknown,,11,0.006,11,0.06,0.013,166
+slant_ret,small,A first_k28,,k27_buildup,yes,,678,0.352,574,3.83,0.777,10
+slant_ret,small,A first_k28,,k27_lows_toward_line,no,,1112,0.577,956,6.28,1.274,1
+slant_ret,small,A first_k28,,k27_lows_toward_line,unknown,,11,0.006,11,0.06,0.013,166
+slant_ret,small,A first_k28,,k27_lows_toward_line,yes,,803,0.417,675,4.54,0.92,6
+slant_ret,small,A first_k28,,k27_range_shrinking,no,,340,0.177,297,1.92,0.389,36
+slant_ret,small,A first_k28,,k27_range_shrinking,yes,,1586,0.823,1303,8.96,1.817,1
+slant_ret,small,A first_k28,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,1926,1.0,1570,10.88,2.206,1
+slant_ret,small,A first_k28,,k27_stop_pool,no,,473,0.246,440,2.67,0.542,26
+slant_ret,small,A first_k28,,k27_stop_pool,yes,,1453,0.754,1174,8.21,1.664,1
+slant_ret,small,A first_k28,,k27_prior_swing_beyond,no,,480,0.249,446,2.71,0.55,26
+slant_ret,small,A first_k28,,k27_prior_swing_beyond,yes,,1446,0.751,1167,8.17,1.656,1
+slant_ret,small,A first_k28,,k27_round_beyond,no,,1890,0.981,1540,10.68,2.165,1
+slant_ret,small,A first_k28,,k27_round_beyond,yes,,36,0.019,33,0.2,0.041,152
+slant_ret,small,A first_k28,,k27_all_three,no,,1360,0.706,1165,7.68,1.558,1
+slant_ret,small,A first_k28,,k27_all_three,unknown,,7,0.004,7,0.04,0.008,170
+slant_ret,small,A first_k28,,k27_all_three,yes,,559,0.29,463,3.16,0.64,19
+slant_ret,small,A first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,1926,1.0,1570,10.88,2.206,1
+slant_ret,small,A first_k28,,k42_body_1atr,no,,1237,0.642,1050,6.99,1.417,1
+slant_ret,small,A first_k28,,k42_body_1atr,yes,,689,0.358,580,3.89,0.789,8
+slant_ret,small,A first_k28,,k42_wick_longer_than_body,no,,1675,0.87,1371,9.46,1.919,1
+slant_ret,small,A first_k28,,k42_wick_longer_than_body,yes,,251,0.13,230,1.42,0.288,48
+slant_ret,small,A first_k28,,k43_entry,retest,,1926,1.0,1570,10.88,2.206,1
+slant_ret,small,A first_k28,,touches,2回,,60,0.031,54,0.34,0.069,132
+slant_ret,small,A first_k28,,touches,3回以上,,1866,0.969,1532,10.54,2.137,1
+slant_ret,small,A first_k28,,earlier_failed_closes,0回,,1054,0.547,883,5.95,1.207,2
+slant_ret,small,A first_k28,,earlier_failed_closes,1回,,506,0.263,459,2.86,0.58,16
+slant_ret,small,A first_k28,,earlier_failed_closes,2回以上,,366,0.19,327,2.07,0.419,37
+slant_ret,small,A first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,1926,1.0,1570,10.88,2.206,1
+slant_ret,small,A strict,,全部,,,1647,1.0,1355,9.31,1.887,1
+slant_ret,small,A strict,,k27_buildup,no,,1119,0.679,960,6.32,1.282,3
+slant_ret,small,A strict,,k27_buildup,unknown,,2,0.001,2,0.01,0.002,175
+slant_ret,small,A strict,,k27_buildup,yes,,526,0.319,449,2.97,0.603,21
+slant_ret,small,A strict,,k27_lows_toward_line,no,,997,0.605,858,5.63,1.142,5
+slant_ret,small,A strict,,k27_lows_toward_line,unknown,,2,0.001,2,0.01,0.002,175
+slant_ret,small,A strict,,k27_lows_toward_line,yes,,648,0.393,558,3.66,0.742,10
+slant_ret,small,A strict,,k27_range_shrinking,no,,379,0.23,333,2.14,0.434,32
+slant_ret,small,A strict,,k27_range_shrinking,yes,,1268,0.77,1057,7.16,1.452,2
+slant_ret,small,A strict,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,1647,1.0,1355,9.31,1.887,1
+slant_ret,small,A strict,,k27_stop_pool,no,,519,0.315,477,2.93,0.595,13
+slant_ret,small,A strict,,k27_stop_pool,yes,,1128,0.685,925,6.37,1.292,1
+slant_ret,small,A strict,,k27_prior_swing_beyond,no,,530,0.322,487,2.99,0.607,13
+slant_ret,small,A strict,,k27_prior_swing_beyond,yes,,1117,0.678,914,6.31,1.279,1
+slant_ret,small,A strict,,k27_round_beyond,no,,1605,0.974,1324,9.07,1.838,1
+slant_ret,small,A strict,,k27_round_beyond,yes,,42,0.026,36,0.24,0.048,148
+slant_ret,small,A strict,,k27_all_three,no,,1238,0.752,1059,6.99,1.418,2
+slant_ret,small,A strict,,k27_all_three,yes,,409,0.248,344,2.31,0.468,32
+slant_ret,small,A strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,1647,1.0,1355,9.31,1.887,1
+slant_ret,small,A strict,,k42_body_1atr,no,,1090,0.662,926,6.16,1.249,2
+slant_ret,small,A strict,,k42_body_1atr,yes,,557,0.338,481,3.15,0.638,14
+slant_ret,small,A strict,,k42_wick_longer_than_body,no,,1412,0.857,1175,7.98,1.617,1
+slant_ret,small,A strict,,k42_wick_longer_than_body,yes,,235,0.143,215,1.33,0.269,55
+slant_ret,small,A strict,,k43_entry,retest,,1647,1.0,1355,9.31,1.887,1
+slant_ret,small,A strict,,touches,2回,,45,0.027,40,0.25,0.052,141
+slant_ret,small,A strict,,touches,3回以上,,1602,0.973,1326,9.05,1.835,2
+slant_ret,small,A strict,,earlier_failed_closes,0回,,593,0.36,520,3.35,0.679,13
+slant_ret,small,A strict,,earlier_failed_closes,1回,,324,0.197,287,1.83,0.371,40
+slant_ret,small,A strict,,earlier_failed_closes,2回以上,,730,0.443,638,4.12,0.836,9
+slant_ret,small,A strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,1647,1.0,1355,9.31,1.887,1
+slant_ret,small,B asis,,全部,,,352,1.0,302,1.99,0.403,48
+slant_ret,small,B asis,,k27_buildup,no,,253,0.719,215,1.43,0.29,71
+slant_ret,small,B asis,,k27_buildup,unknown,,1,0.003,1,0.01,0.001,176
+slant_ret,small,B asis,,k27_buildup,yes,,98,0.278,87,0.55,0.112,121
+slant_ret,small,B asis,,k27_lows_toward_line,no,,213,0.605,180,1.2,0.244,85
+slant_ret,small,B asis,,k27_lows_toward_line,unknown,,1,0.003,1,0.01,0.001,176
+slant_ret,small,B asis,,k27_lows_toward_line,yes,,138,0.392,121,0.78,0.158,99
+slant_ret,small,B asis,,k27_range_shrinking,no,,102,0.29,87,0.58,0.117,121
+slant_ret,small,B asis,,k27_range_shrinking,yes,,250,0.71,216,1.41,0.286,71
+slant_ret,small,B asis,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,352,1.0,302,1.99,0.403,48
+slant_ret,small,B asis,,k27_stop_pool,no,,131,0.372,114,0.74,0.15,106
+slant_ret,small,B asis,,k27_stop_pool,yes,,221,0.628,189,1.25,0.253,77
+slant_ret,small,B asis,,k27_prior_swing_beyond,no,,154,0.438,135,0.87,0.176,102
+slant_ret,small,B asis,,k27_prior_swing_beyond,yes,,198,0.562,168,1.12,0.227,83
+slant_ret,small,B asis,,k27_round_beyond,no,,309,0.878,262,1.75,0.354,57
+slant_ret,small,B asis,,k27_round_beyond,yes,,43,0.122,40,0.24,0.049,152
+slant_ret,small,B asis,,k27_all_three,no,,352,1.0,302,1.99,0.403,48
+slant_ret,small,B asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,352,1.0,302,1.99,0.403,48
+slant_ret,small,B asis,,k42_body_1atr,no,,262,0.744,228,1.48,0.3,70
+slant_ret,small,B asis,,k42_body_1atr,yes,,90,0.256,74,0.51,0.103,127
+slant_ret,small,B asis,,k42_wick_longer_than_body,no,,281,0.798,240,1.59,0.322,62
+slant_ret,small,B asis,,k42_wick_longer_than_body,yes,,71,0.202,63,0.4,0.081,143
+slant_ret,small,B asis,,k43_entry,retest,,352,1.0,302,1.99,0.403,48
+slant_ret,small,B asis,,touches,2回,,1,0.003,1,0.01,0.001,176
+slant_ret,small,B asis,,touches,3回以上,,351,0.997,301,1.98,0.402,48
+slant_ret,small,B asis,,earlier_failed_closes,0回,,82,0.233,73,0.46,0.094,125
+slant_ret,small,B asis,,earlier_failed_closes,1回,,59,0.168,51,0.33,0.068,141
+slant_ret,small,B asis,,earlier_failed_closes,2回以上,,211,0.599,178,1.19,0.242,81
+slant_ret,small,B asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,352,1.0,302,1.99,0.403,48
+slant_ret,small,B first,,全部,,,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,k27_buildup,no,,49,0.71,43,0.28,0.056,144
+slant_ret,small,B first,,k27_buildup,yes,,20,0.29,18,0.11,0.023,160
+slant_ret,small,B first,,k27_lows_toward_line,no,,41,0.594,36,0.23,0.047,149
+slant_ret,small,B first,,k27_lows_toward_line,yes,,28,0.406,25,0.16,0.032,155
+slant_ret,small,B first,,k27_range_shrinking,no,,9,0.13,8,0.05,0.01,171
+slant_ret,small,B first,,k27_range_shrinking,yes,,60,0.87,53,0.34,0.069,136
+slant_ret,small,B first,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,k27_stop_pool,no,,17,0.246,15,0.1,0.019,165
+slant_ret,small,B first,,k27_stop_pool,yes,,52,0.754,47,0.29,0.06,139
+slant_ret,small,B first,,k27_prior_swing_beyond,no,,22,0.319,20,0.12,0.025,162
+slant_ret,small,B first,,k27_prior_swing_beyond,yes,,47,0.681,42,0.27,0.054,142
+slant_ret,small,B first,,k27_round_beyond,no,,59,0.855,51,0.33,0.068,136
+slant_ret,small,B first,,k27_round_beyond,yes,,10,0.145,10,0.06,0.011,171
+slant_ret,small,B first,,k27_all_three,no,,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,k42_body_1atr,no,,35,0.507,31,0.2,0.04,151
+slant_ret,small,B first,,k42_body_1atr,yes,,34,0.493,30,0.19,0.039,155
+slant_ret,small,B first,,k42_wick_longer_than_body,no,,62,0.899,55,0.35,0.071,132
+slant_ret,small,B first,,k42_wick_longer_than_body,yes,,7,0.101,6,0.04,0.008,173
+slant_ret,small,B first,,k43_entry,retest,,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,touches,2回,,1,0.014,1,0.01,0.001,176
+slant_ret,small,B first,,touches,3回以上,,68,0.986,60,0.38,0.078,131
+slant_ret,small,B first,,earlier_failed_closes,0回,,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,69,1.0,61,0.39,0.079,130
+slant_ret,small,B first_k28,,全部,,,180,1.0,155,1.02,0.206,87
+slant_ret,small,B first_k28,,k27_buildup,no,,116,0.644,100,0.66,0.133,118
+slant_ret,small,B first_k28,,k27_buildup,unknown,,1,0.006,1,0.01,0.001,176
+slant_ret,small,B first_k28,,k27_buildup,yes,,63,0.35,54,0.36,0.072,139
+slant_ret,small,B first_k28,,k27_lows_toward_line,no,,104,0.578,89,0.59,0.119,123
+slant_ret,small,B first_k28,,k27_lows_toward_line,unknown,,1,0.006,1,0.01,0.001,176
+slant_ret,small,B first_k28,,k27_lows_toward_line,yes,,75,0.417,65,0.42,0.086,131
+slant_ret,small,B first_k28,,k27_range_shrinking,no,,28,0.156,26,0.16,0.032,159
+slant_ret,small,B first_k28,,k27_range_shrinking,yes,,152,0.844,129,0.86,0.174,100
+slant_ret,small,B first_k28,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,180,1.0,155,1.02,0.206,87
+slant_ret,small,B first_k28,,k27_stop_pool,no,,49,0.272,41,0.28,0.056,151
+slant_ret,small,B first_k28,,k27_stop_pool,yes,,131,0.728,115,0.74,0.15,103
+slant_ret,small,B first_k28,,k27_prior_swing_beyond,no,,63,0.35,54,0.36,0.072,147
+slant_ret,small,B first_k28,,k27_prior_swing_beyond,yes,,117,0.65,102,0.66,0.134,110
+slant_ret,small,B first_k28,,k27_round_beyond,no,,152,0.844,129,0.86,0.174,97
+slant_ret,small,B first_k28,,k27_round_beyond,yes,,28,0.156,26,0.16,0.032,161
+slant_ret,small,B first_k28,,k27_all_three,no,,180,1.0,155,1.02,0.206,87
+slant_ret,small,B first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,180,1.0,155,1.02,0.206,87
+slant_ret,small,B first_k28,,k42_body_1atr,no,,118,0.656,102,0.67,0.135,112
+slant_ret,small,B first_k28,,k42_body_1atr,yes,,62,0.344,53,0.35,0.071,143
+slant_ret,small,B first_k28,,k42_wick_longer_than_body,no,,149,0.828,128,0.84,0.171,97
+slant_ret,small,B first_k28,,k42_wick_longer_than_body,yes,,31,0.172,28,0.18,0.036,161
+slant_ret,small,B first_k28,,k43_entry,retest,,180,1.0,155,1.02,0.206,87
+slant_ret,small,B first_k28,,touches,2回,,1,0.006,1,0.01,0.001,176
+slant_ret,small,B first_k28,,touches,3回以上,,179,0.994,154,1.01,0.205,88
+slant_ret,small,B first_k28,,earlier_failed_closes,0回,,98,0.544,85,0.55,0.112,117
+slant_ret,small,B first_k28,,earlier_failed_closes,1回,,45,0.25,38,0.25,0.052,150
+slant_ret,small,B first_k28,,earlier_failed_closes,2回以上,,37,0.206,32,0.21,0.042,155
+slant_ret,small,B first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,180,1.0,155,1.02,0.206,87
+slant_ret,small,B strict,,全部,,,155,1.0,133,0.88,0.178,103
+slant_ret,small,B strict,,k27_buildup,no,,100,0.645,86,0.56,0.115,121
+slant_ret,small,B strict,,k27_buildup,yes,,55,0.355,48,0.31,0.063,149
+slant_ret,small,B strict,,k27_lows_toward_line,no,,91,0.587,77,0.51,0.104,127
+slant_ret,small,B strict,,k27_lows_toward_line,yes,,64,0.413,56,0.36,0.073,143
+slant_ret,small,B strict,,k27_range_shrinking,no,,30,0.194,26,0.17,0.034,160
+slant_ret,small,B strict,,k27_range_shrinking,yes,,125,0.806,108,0.71,0.143,116
+slant_ret,small,B strict,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,155,1.0,133,0.88,0.178,103
+slant_ret,small,B strict,,k27_stop_pool,no,,48,0.31,39,0.27,0.055,151
+slant_ret,small,B strict,,k27_stop_pool,yes,,107,0.69,94,0.6,0.123,121
+slant_ret,small,B strict,,k27_prior_swing_beyond,no,,60,0.387,50,0.34,0.069,147
+slant_ret,small,B strict,,k27_prior_swing_beyond,yes,,95,0.613,83,0.54,0.109,125
+slant_ret,small,B strict,,k27_round_beyond,no,,133,0.858,113,0.75,0.152,109
+slant_ret,small,B strict,,k27_round_beyond,yes,,22,0.142,20,0.12,0.025,165
+slant_ret,small,B strict,,k27_all_three,no,,155,1.0,133,0.88,0.178,103
+slant_ret,small,B strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,155,1.0,133,0.88,0.178,103
+slant_ret,small,B strict,,k42_body_1atr,no,,109,0.703,94,0.62,0.125,123
+slant_ret,small,B strict,,k42_body_1atr,yes,,46,0.297,39,0.26,0.053,152
+slant_ret,small,B strict,,k42_wick_longer_than_body,no,,130,0.839,111,0.73,0.149,111
+slant_ret,small,B strict,,k42_wick_longer_than_body,yes,,25,0.161,24,0.14,0.029,164
+slant_ret,small,B strict,,k43_entry,retest,,155,1.0,133,0.88,0.178,103
+slant_ret,small,B strict,,touches,2回,,1,0.006,1,0.01,0.001,176
+slant_ret,small,B strict,,touches,3回以上,,154,0.994,132,0.87,0.176,104
+slant_ret,small,B strict,,earlier_failed_closes,0回,,54,0.348,47,0.31,0.062,142
+slant_ret,small,B strict,,earlier_failed_closes,1回,,25,0.161,22,0.14,0.029,160
+slant_ret,small,B strict,,earlier_failed_closes,2回以上,,76,0.49,64,0.43,0.087,140
+slant_ret,small,B strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,155,1.0,133,0.88,0.178,103
+slant_ret,small,C asis,,全部,,,109,1.0,95,0.62,0.125,121
+slant_ret,small,C asis,,k27_buildup,no,,84,0.771,74,0.47,0.096,133
+slant_ret,small,C asis,,k27_buildup,yes,,25,0.229,21,0.14,0.029,161
+slant_ret,small,C asis,,k27_lows_toward_line,no,,60,0.55,53,0.34,0.069,143
+slant_ret,small,C asis,,k27_lows_toward_line,yes,,49,0.45,42,0.28,0.056,150
+slant_ret,small,C asis,,k27_range_shrinking,no,,55,0.505,46,0.31,0.063,151
+slant_ret,small,C asis,,k27_range_shrinking,yes,,54,0.495,49,0.31,0.062,142
+slant_ret,small,C asis,,k27_same_way_htf,yes,,109,1.0,95,0.62,0.125,121
+slant_ret,small,C asis,,k27_stop_pool,no,,16,0.147,15,0.09,0.018,167
+slant_ret,small,C asis,,k27_stop_pool,yes,,93,0.853,81,0.53,0.107,127
+slant_ret,small,C asis,,k27_prior_swing_beyond,no,,17,0.156,16,0.1,0.019,166
+slant_ret,small,C asis,,k27_prior_swing_beyond,yes,,92,0.844,80,0.52,0.105,128
+slant_ret,small,C asis,,k27_round_beyond,no,,102,0.936,89,0.58,0.117,124
+slant_ret,small,C asis,,k27_round_beyond,yes,,7,0.064,6,0.04,0.008,172
+slant_ret,small,C asis,,k27_all_three,no,,84,0.771,74,0.47,0.096,133
+slant_ret,small,C asis,,k27_all_three,yes,,25,0.229,21,0.14,0.029,161
+slant_ret,small,C asis,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,109,1.0,95,0.62,0.125,121
+slant_ret,small,C asis,,k42_body_1atr,no,,63,0.578,56,0.36,0.072,140
+slant_ret,small,C asis,,k42_body_1atr,yes,,46,0.422,39,0.26,0.053,151
+slant_ret,small,C asis,,k42_wick_longer_than_body,no,,100,0.917,86,0.56,0.115,127
+slant_ret,small,C asis,,k42_wick_longer_than_body,yes,,9,0.083,9,0.05,0.01,171
+slant_ret,small,C asis,,k43_entry,retest,,109,1.0,95,0.62,0.125,121
+slant_ret,small,C asis,,touches,2回,,1,0.009,1,0.01,0.001,176
+slant_ret,small,C asis,,touches,3回以上,,108,0.991,94,0.61,0.124,122
+slant_ret,small,C asis,,earlier_failed_closes,0回,,43,0.394,37,0.24,0.049,148
+slant_ret,small,C asis,,earlier_failed_closes,1回,,32,0.294,30,0.18,0.037,158
+slant_ret,small,C asis,,earlier_failed_closes,2回以上,,34,0.312,29,0.19,0.039,161
+slant_ret,small,C asis,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,109,1.0,95,0.62,0.125,121
+slant_ret,small,C first,,全部,,,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first,,k27_buildup,no,,34,0.773,31,0.19,0.039,154
+slant_ret,small,C first,,k27_buildup,yes,,10,0.227,7,0.06,0.011,172
+slant_ret,small,C first,,k27_lows_toward_line,no,,17,0.386,15,0.1,0.019,164
+slant_ret,small,C first,,k27_lows_toward_line,yes,,27,0.614,23,0.15,0.031,163
+slant_ret,small,C first,,k27_range_shrinking,no,,22,0.5,20,0.12,0.025,164
+slant_ret,small,C first,,k27_range_shrinking,yes,,22,0.5,18,0.12,0.025,162
+slant_ret,small,C first,,k27_same_way_htf,yes,,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first,,k27_stop_pool,no,,1,0.023,1,0.01,0.001,176
+slant_ret,small,C first,,k27_stop_pool,yes,,43,0.977,37,0.24,0.049,151
+slant_ret,small,C first,,k27_prior_swing_beyond,no,,2,0.045,2,0.01,0.002,175
+slant_ret,small,C first,,k27_prior_swing_beyond,yes,,42,0.955,36,0.24,0.048,152
+slant_ret,small,C first,,k27_round_beyond,no,,42,0.955,36,0.24,0.048,152
+slant_ret,small,C first,,k27_round_beyond,yes,,2,0.045,2,0.01,0.002,175
+slant_ret,small,C first,,k27_all_three,no,,34,0.773,31,0.19,0.039,154
+slant_ret,small,C first,,k27_all_three,yes,,10,0.227,7,0.06,0.011,172
+slant_ret,small,C first,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first,,k42_body_1atr,no,,16,0.364,16,0.09,0.018,165
+slant_ret,small,C first,,k42_body_1atr,yes,,28,0.636,22,0.16,0.032,161
+slant_ret,small,C first,,k42_wick_longer_than_body,no,,41,0.932,35,0.23,0.047,152
+slant_ret,small,C first,,k42_wick_longer_than_body,yes,,3,0.068,3,0.02,0.003,175
+slant_ret,small,C first,,k43_entry,retest,,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first,,touches,3回以上,,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first,,earlier_failed_closes,0回,,42,0.955,37,0.24,0.048,150
+slant_ret,small,C first,,earlier_failed_closes,1回,,2,0.045,1,0.01,0.002,176
+slant_ret,small,C first,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,44,1.0,38,0.25,0.05,150
+slant_ret,small,C first_k28,,全部,,,84,1.0,70,0.47,0.096,133
+slant_ret,small,C first_k28,,k27_buildup,no,,65,0.774,55,0.37,0.074,141
+slant_ret,small,C first_k28,,k27_buildup,yes,,19,0.226,15,0.11,0.022,165
+slant_ret,small,C first_k28,,k27_lows_toward_line,no,,43,0.512,37,0.24,0.049,151
+slant_ret,small,C first_k28,,k27_lows_toward_line,yes,,41,0.488,33,0.23,0.047,155
+slant_ret,small,C first_k28,,k27_range_shrinking,no,,41,0.488,34,0.23,0.047,156
+slant_ret,small,C first_k28,,k27_range_shrinking,yes,,43,0.512,36,0.24,0.049,149
+slant_ret,small,C first_k28,,k27_same_way_htf,yes,,84,1.0,70,0.47,0.096,133
+slant_ret,small,C first_k28,,k27_stop_pool,no,,3,0.036,3,0.02,0.003,174
+slant_ret,small,C first_k28,,k27_stop_pool,yes,,81,0.964,67,0.46,0.093,135
+slant_ret,small,C first_k28,,k27_prior_swing_beyond,no,,4,0.048,4,0.02,0.005,173
+slant_ret,small,C first_k28,,k27_prior_swing_beyond,yes,,80,0.952,66,0.45,0.092,136
+slant_ret,small,C first_k28,,k27_round_beyond,no,,81,0.964,67,0.46,0.093,135
+slant_ret,small,C first_k28,,k27_round_beyond,yes,,3,0.036,3,0.02,0.003,174
+slant_ret,small,C first_k28,,k27_all_three,no,,65,0.774,55,0.37,0.074,141
+slant_ret,small,C first_k28,,k27_all_three,yes,,19,0.226,15,0.11,0.022,165
+slant_ret,small,C first_k28,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,84,1.0,70,0.47,0.096,133
+slant_ret,small,C first_k28,,k42_body_1atr,no,,45,0.536,40,0.25,0.052,149
+slant_ret,small,C first_k28,,k42_body_1atr,yes,,39,0.464,31,0.22,0.045,154
+slant_ret,small,C first_k28,,k42_wick_longer_than_body,no,,78,0.929,64,0.44,0.089,137
+slant_ret,small,C first_k28,,k42_wick_longer_than_body,yes,,6,0.071,6,0.03,0.007,173
+slant_ret,small,C first_k28,,k43_entry,retest,,84,1.0,70,0.47,0.096,133
+slant_ret,small,C first_k28,,touches,2回,,1,0.012,1,0.01,0.001,176
+slant_ret,small,C first_k28,,touches,3回以上,,83,0.988,69,0.47,0.095,134
+slant_ret,small,C first_k28,,earlier_failed_closes,0回,,50,0.595,42,0.28,0.057,145
+slant_ret,small,C first_k28,,earlier_failed_closes,1回,,25,0.298,22,0.14,0.029,163
+slant_ret,small,C first_k28,,earlier_failed_closes,2回以上,,9,0.107,7,0.05,0.01,173
+slant_ret,small,C first_k28,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,84,1.0,70,0.47,0.096,133
+slant_ret,small,C strict,,全部,,,53,1.0,44,0.3,0.061,147
+slant_ret,small,C strict,,k27_buildup,no,,47,0.887,38,0.27,0.054,151
+slant_ret,small,C strict,,k27_buildup,yes,,6,0.113,6,0.03,0.007,171
+slant_ret,small,C strict,,k27_lows_toward_line,no,,35,0.66,29,0.2,0.04,157
+slant_ret,small,C strict,,k27_lows_toward_line,yes,,18,0.34,15,0.1,0.021,164
+slant_ret,small,C strict,,k27_range_shrinking,no,,28,0.528,21,0.16,0.032,163
+slant_ret,small,C strict,,k27_range_shrinking,yes,,25,0.472,23,0.14,0.029,159
+slant_ret,small,C strict,,k27_same_way_htf,yes,,53,1.0,44,0.3,0.061,147
+slant_ret,small,C strict,,k27_stop_pool,no,,1,0.019,1,0.01,0.001,176
+slant_ret,small,C strict,,k27_stop_pool,yes,,52,0.981,43,0.29,0.06,147
+slant_ret,small,C strict,,k27_prior_swing_beyond,no,,2,0.038,2,0.01,0.002,175
+slant_ret,small,C strict,,k27_prior_swing_beyond,yes,,51,0.962,42,0.29,0.058,148
+slant_ret,small,C strict,,k27_round_beyond,no,,47,0.887,39,0.27,0.054,150
+slant_ret,small,C strict,,k27_round_beyond,yes,,6,0.113,5,0.03,0.007,173
+slant_ret,small,C strict,,k27_all_three,no,,47,0.887,38,0.27,0.054,151
+slant_ret,small,C strict,,k27_all_three,yes,,6,0.113,6,0.03,0.007,171
+slant_ret,small,C strict,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,53,1.0,44,0.3,0.061,147
+slant_ret,small,C strict,,k42_body_1atr,no,,33,0.623,28,0.19,0.038,156
+slant_ret,small,C strict,,k42_body_1atr,yes,,20,0.377,16,0.11,0.023,164
+slant_ret,small,C strict,,k42_wick_longer_than_body,no,,49,0.925,40,0.28,0.056,150
+slant_ret,small,C strict,,k42_wick_longer_than_body,yes,,4,0.075,4,0.02,0.005,174
+slant_ret,small,C strict,,k43_entry,retest,,53,1.0,44,0.3,0.061,147
+slant_ret,small,C strict,,touches,2回,,1,0.019,1,0.01,0.001,176
+slant_ret,small,C strict,,touches,3回以上,,52,0.981,43,0.29,0.06,148
+slant_ret,small,C strict,,earlier_failed_closes,0回,,18,0.34,16,0.1,0.021,162
+slant_ret,small,C strict,,earlier_failed_closes,1回,,18,0.34,16,0.1,0.021,166
+slant_ret,small,C strict,,earlier_failed_closes,2回以上,,17,0.321,13,0.1,0.019,168
+slant_ret,small,C strict,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,53,1.0,44,0.3,0.061,147
+tri_slant,big,A,,全部,,,209,1.0,173,1.18,0.239,60
+tri_slant,big,A,,k27_buildup,no,,126,0.603,115,0.71,0.144,90
+tri_slant,big,A,,k27_buildup,yes,,83,0.397,67,0.47,0.095,121
+tri_slant,big,A,,k27_lows_toward_line,no,,124,0.593,113,0.7,0.142,91
+tri_slant,big,A,,k27_lows_toward_line,yes,,85,0.407,69,0.48,0.097,120
+tri_slant,big,A,,k27_range_shrinking,no,,19,0.091,18,0.11,0.022,159
+tri_slant,big,A,,k27_range_shrinking,yes,,190,0.909,158,1.07,0.218,67
+tri_slant,big,A,,k27_same_way_htf,no,上の足の向きが入りの条件なので必ず yes,1,0.005,1,0.01,0.001,176
+tri_slant,big,A,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,208,0.995,172,1.18,0.238,61
+tri_slant,big,A,,k27_stop_pool,no,,92,0.44,86,0.52,0.105,108
+tri_slant,big,A,,k27_stop_pool,yes,,117,0.56,95,0.66,0.134,100
+tri_slant,big,A,,k27_prior_swing_beyond,no,,103,0.493,97,0.58,0.118,100
+tri_slant,big,A,,k27_prior_swing_beyond,yes,,106,0.507,85,0.6,0.121,109
+tri_slant,big,A,,k27_round_beyond,no,,191,0.914,158,1.08,0.219,70
+tri_slant,big,A,,k27_round_beyond,yes,,18,0.086,16,0.1,0.021,160
+tri_slant,big,A,,k27_all_three,no,,150,0.718,137,0.85,0.172,78
+tri_slant,big,A,,k27_all_three,yes,,59,0.282,47,0.33,0.068,138
+tri_slant,big,A,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,209,1.0,173,1.18,0.239,60
+tri_slant,big,A,,k42_body_1atr,no,,184,0.88,156,1.04,0.211,70
+tri_slant,big,A,,k42_body_1atr,yes,,25,0.12,21,0.14,0.029,157
+tri_slant,big,A,,k42_wick_longer_than_body,no,,152,0.727,133,0.86,0.174,77
+tri_slant,big,A,,k42_wick_longer_than_body,yes,,57,0.273,49,0.32,0.065,138
+tri_slant,big,A,,k43_entry,breakout,,187,0.895,168,1.06,0.214,63
+tri_slant,big,A,,k43_entry,retest,,22,0.105,22,0.12,0.025,158
+tri_slant,big,A,,touches,2回,,57,0.273,53,0.32,0.065,132
+tri_slant,big,A,,touches,3回以上,,152,0.727,128,0.86,0.174,76
+tri_slant,big,A,,earlier_failed_closes,0回,,142,0.679,122,0.8,0.163,89
+tri_slant,big,A,,earlier_failed_closes,1回,,50,0.239,40,0.28,0.057,140
+tri_slant,big,A,,earlier_failed_closes,2回以上,,17,0.081,17,0.1,0.019,160
+tri_slant,big,A,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,209,1.0,173,1.18,0.239,60
+tri_slant,big,B,,全部,,,94,1.0,84,0.53,0.108,111
+tri_slant,big,B,,k27_buildup,no,,44,0.468,41,0.25,0.05,140
+tri_slant,big,B,,k27_buildup,yes,,50,0.532,43,0.28,0.057,140
+tri_slant,big,B,,k27_lows_toward_line,no,,42,0.447,40,0.24,0.048,141
+tri_slant,big,B,,k27_lows_toward_line,yes,,52,0.553,44,0.29,0.06,140
+tri_slant,big,B,,k27_range_shrinking,no,,13,0.138,11,0.07,0.015,166
+tri_slant,big,B,,k27_range_shrinking,yes,,81,0.862,73,0.46,0.093,118
+tri_slant,big,B,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,94,1.0,84,0.53,0.108,111
+tri_slant,big,B,,k27_stop_pool,no,,42,0.447,41,0.24,0.048,140
+tri_slant,big,B,,k27_stop_pool,yes,,52,0.553,44,0.29,0.06,138
+tri_slant,big,B,,k27_prior_swing_beyond,no,,48,0.511,47,0.27,0.055,136
+tri_slant,big,B,,k27_prior_swing_beyond,yes,,46,0.489,38,0.26,0.053,143
+tri_slant,big,B,,k27_round_beyond,no,,79,0.84,72,0.45,0.09,117
+tri_slant,big,B,,k27_round_beyond,yes,,15,0.16,12,0.08,0.017,166
+tri_slant,big,B,,k27_all_three,no,,94,1.0,84,0.53,0.108,111
+tri_slant,big,B,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,94,1.0,84,0.53,0.108,111
+tri_slant,big,B,,k42_body_1atr,no,,88,0.936,78,0.5,0.101,114
+tri_slant,big,B,,k42_body_1atr,yes,,6,0.064,6,0.03,0.007,171
+tri_slant,big,B,,k42_wick_longer_than_body,no,,57,0.606,51,0.32,0.065,135
+tri_slant,big,B,,k42_wick_longer_than_body,yes,,37,0.394,33,0.21,0.042,146
+tri_slant,big,B,,k43_entry,breakout,,73,0.777,72,0.41,0.084,116
+tri_slant,big,B,,k43_entry,retest,,21,0.223,21,0.12,0.024,158
+tri_slant,big,B,,touches,2回,,33,0.351,32,0.19,0.038,149
+tri_slant,big,B,,touches,3回以上,,61,0.649,52,0.34,0.07,126
+tri_slant,big,B,,earlier_failed_closes,0回,,69,0.734,62,0.39,0.079,126
+tri_slant,big,B,,earlier_failed_closes,1回,,24,0.255,21,0.14,0.027,159
+tri_slant,big,B,,earlier_failed_closes,2回以上,,1,0.011,1,0.01,0.001,176
+tri_slant,big,B,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,94,1.0,84,0.53,0.108,111
+tri_slant,small,A,,全部,,,2710,1.0,2097,15.31,3.104,1
+tri_slant,small,A,,k27_buildup,no,,1667,0.615,1439,9.42,1.91,1
+tri_slant,small,A,,k27_buildup,yes,,1043,0.385,827,5.89,1.195,4
+tri_slant,small,A,,k27_lows_toward_line,no,,1611,0.594,1400,9.1,1.845,1
+tri_slant,small,A,,k27_lows_toward_line,yes,,1099,0.406,863,6.21,1.259,3
+tri_slant,small,A,,k27_range_shrinking,no,,300,0.111,276,1.69,0.344,32
+tri_slant,small,A,,k27_range_shrinking,yes,,2410,0.889,1880,13.62,2.761,1
+tri_slant,small,A,,k27_same_way_htf,no,上の足の向きが入りの条件なので必ず yes,1,0.0,1,0.01,0.001,176
+tri_slant,small,A,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,2709,1.0,2096,15.31,3.103,1
+tri_slant,small,A,,k27_stop_pool,no,,1293,0.477,1153,7.31,1.481,1
+tri_slant,small,A,,k27_stop_pool,yes,,1417,0.523,1106,8.01,1.623,5
+tri_slant,small,A,,k27_prior_swing_beyond,no,,1324,0.489,1180,7.48,1.517,1
+tri_slant,small,A,,k27_prior_swing_beyond,yes,,1386,0.511,1080,7.83,1.588,5
+tri_slant,small,A,,k27_round_beyond,no,,2645,0.976,2052,14.94,3.03,1
+tri_slant,small,A,,k27_round_beyond,yes,,65,0.024,56,0.37,0.074,132
+tri_slant,small,A,,k27_all_three,no,,1955,0.721,1648,11.05,2.239,1
+tri_slant,small,A,,k27_all_three,yes,,755,0.279,601,4.27,0.865,11
+tri_slant,small,A,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,2710,1.0,2097,15.31,3.104,1
+tri_slant,small,A,,k42_body_1atr,no,,2105,0.777,1707,11.89,2.411,1
+tri_slant,small,A,,k42_body_1atr,yes,,605,0.223,520,3.42,0.693,6
+tri_slant,small,A,,k42_wick_longer_than_body,no,,2131,0.786,1692,12.04,2.441,2
+tri_slant,small,A,,k42_wick_longer_than_body,yes,,579,0.214,524,3.27,0.663,12
+tri_slant,small,A,,k43_entry,breakout,,2337,0.862,1989,13.2,2.677,1
+tri_slant,small,A,,k43_entry,retest,,373,0.138,365,2.11,0.427,19
+tri_slant,small,A,,touches,2回,,697,0.257,604,3.94,0.798,7
+tri_slant,small,A,,touches,3回以上,,2013,0.743,1628,11.37,2.306,1
+tri_slant,small,A,,earlier_failed_closes,0回,,1894,0.699,1506,10.7,2.17,1
+tri_slant,small,A,,earlier_failed_closes,1回,,616,0.227,546,3.48,0.706,12
+tri_slant,small,A,,earlier_failed_closes,2回以上,,200,0.074,186,1.13,0.229,68
+tri_slant,small,A,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,2710,1.0,2097,15.31,3.104,1
+tri_slant,small,B,,全部,,,914,1.0,864,5.16,1.047,4
+tri_slant,small,B,,k27_buildup,no,,354,0.387,346,2.0,0.405,21
+tri_slant,small,B,,k27_buildup,yes,,560,0.613,519,3.16,0.641,14
+tri_slant,small,B,,k27_lows_toward_line,no,,339,0.371,335,1.92,0.388,23
+tri_slant,small,B,,k27_lows_toward_line,yes,,575,0.629,530,3.25,0.659,14
+tri_slant,small,B,,k27_range_shrinking,no,,93,0.102,89,0.53,0.107,108
+tri_slant,small,B,,k27_range_shrinking,yes,,821,0.898,775,4.64,0.94,5
+tri_slant,small,B,,k27_same_way_htf,no,組 B は逆向きが条件なので必ず no,914,1.0,864,5.16,1.047,4
+tri_slant,small,B,,k27_stop_pool,no,,419,0.458,405,2.37,0.48,17
+tri_slant,small,B,,k27_stop_pool,yes,,495,0.542,460,2.8,0.567,22
+tri_slant,small,B,,k27_prior_swing_beyond,no,,430,0.47,416,2.43,0.493,16
+tri_slant,small,B,,k27_prior_swing_beyond,yes,,484,0.53,449,2.73,0.554,22
+tri_slant,small,B,,k27_round_beyond,no,,890,0.974,841,5.03,1.019,4
+tri_slant,small,B,,k27_round_beyond,yes,,24,0.026,23,0.14,0.027,154
+tri_slant,small,B,,k27_all_three,no,,914,1.0,864,5.16,1.047,4
+tri_slant,small,B,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,914,1.0,864,5.16,1.047,4
+tri_slant,small,B,,k42_body_1atr,no,,782,0.856,738,4.42,0.896,5
+tri_slant,small,B,,k42_body_1atr,yes,,132,0.144,127,0.75,0.151,89
+tri_slant,small,B,,k42_wick_longer_than_body,no,,700,0.766,657,3.95,0.802,10
+tri_slant,small,B,,k42_wick_longer_than_body,yes,,214,0.234,207,1.21,0.245,53
+tri_slant,small,B,,k43_entry,breakout,,667,0.73,667,3.77,0.764,9
+tri_slant,small,B,,k43_entry,retest,,247,0.27,247,1.4,0.283,44
+tri_slant,small,B,,touches,2回,,226,0.247,214,1.28,0.259,59
+tri_slant,small,B,,touches,3回以上,,688,0.753,650,3.89,0.788,8
+tri_slant,small,B,,earlier_failed_closes,0回,,650,0.711,609,3.67,0.745,9
+tri_slant,small,B,,earlier_failed_closes,1回,,203,0.222,195,1.15,0.233,65
+tri_slant,small,B,,earlier_failed_closes,2回以上,,61,0.067,61,0.34,0.07,129
+tri_slant,small,B,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,914,1.0,864,5.16,1.047,4
+元の一覧の抜け,big,cont_pull,,全部,,,27,1.0,25,0.15,0.031,152
+元の一覧の抜け,big,cont_pull,,k27_buildup,no,,15,0.556,15,0.08,0.017,162
+元の一覧の抜け,big,cont_pull,,k27_buildup,unknown,,3,0.111,3,0.02,0.003,174
+元の一覧の抜け,big,cont_pull,,k27_buildup,yes,,9,0.333,9,0.05,0.01,168
+元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,no,,13,0.481,13,0.07,0.015,164
+元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,unknown,,3,0.111,3,0.02,0.003,174
+元の一覧の抜け,big,cont_pull,,k27_lows_toward_line,yes,,11,0.407,11,0.06,0.013,166
+元の一覧の抜け,big,cont_pull,,k27_range_shrinking,no,,3,0.111,3,0.02,0.003,174
+元の一覧の抜け,big,cont_pull,,k27_range_shrinking,yes,,24,0.889,22,0.14,0.027,155
+元の一覧の抜け,big,cont_pull,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,27,1.0,25,0.15,0.031,152
+元の一覧の抜け,big,cont_pull,,k27_stop_pool,no,,13,0.481,13,0.07,0.015,164
+元の一覧の抜け,big,cont_pull,,k27_stop_pool,yes,,14,0.519,14,0.08,0.016,164
+元の一覧の抜け,big,cont_pull,,k27_prior_swing_beyond,no,,13,0.481,13,0.07,0.015,164
+元の一覧の抜け,big,cont_pull,,k27_prior_swing_beyond,yes,,14,0.519,14,0.08,0.016,164
+元の一覧の抜け,big,cont_pull,,k27_round_beyond,no,,24,0.889,22,0.14,0.027,155
+元の一覧の抜け,big,cont_pull,,k27_round_beyond,yes,,3,0.111,3,0.02,0.003,174
+元の一覧の抜け,big,cont_pull,,k27_all_three,no,,17,0.63,17,0.1,0.019,160
+元の一覧の抜け,big,cont_pull,,k27_all_three,unknown,,1,0.037,1,0.01,0.001,176
+元の一覧の抜け,big,cont_pull,,k27_all_three,yes,,9,0.333,9,0.05,0.01,168
+元の一覧の抜け,big,cont_pull,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,27,1.0,25,0.15,0.031,152
+元の一覧の抜け,big,cont_pull,,k42_body_1atr,no,,21,0.778,21,0.12,0.024,157
+元の一覧の抜け,big,cont_pull,,k42_body_1atr,yes,,6,0.222,6,0.03,0.007,171
+元の一覧の抜け,big,cont_pull,,k42_wick_longer_than_body,no,,20,0.741,18,0.11,0.023,158
+元の一覧の抜け,big,cont_pull,,k42_wick_longer_than_body,yes,,7,0.259,7,0.04,0.008,170
+元の一覧の抜け,big,cont_pull,,k43_entry,breakout,,27,1.0,25,0.15,0.031,152
+元の一覧の抜け,big,cont_pull,,touches,2回,,5,0.185,5,0.03,0.006,172
+元の一覧の抜け,big,cont_pull,,touches,3回以上,,22,0.815,20,0.12,0.025,157
+元の一覧の抜け,big,cont_pull,,earlier_failed_closes,0回,,17,0.63,17,0.1,0.019,161
+元の一覧の抜け,big,cont_pull,,earlier_failed_closes,1回,,6,0.222,6,0.03,0.007,171
+元の一覧の抜け,big,cont_pull,,earlier_failed_closes,2回以上,,4,0.148,4,0.02,0.005,173
+元の一覧の抜け,big,cont_pull,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,27,1.0,25,0.15,0.031,152
+元の一覧の抜け,big,reversal,,全部,,,283,1.0,196,1.6,0.324,51
+元の一覧の抜け,big,reversal,,k27_buildup,no,,153,0.541,125,0.86,0.175,82
+元の一覧の抜け,big,reversal,,k27_buildup,unknown,,16,0.057,16,0.09,0.018,162
+元の一覧の抜け,big,reversal,,k27_buildup,yes,,114,0.403,96,0.64,0.131,97
+元の一覧の抜け,big,reversal,,k27_lows_toward_line,no,,127,0.449,111,0.72,0.145,90
+元の一覧の抜け,big,reversal,,k27_lows_toward_line,unknown,,16,0.057,16,0.09,0.018,162
+元の一覧の抜け,big,reversal,,k27_lows_toward_line,yes,,140,0.495,114,0.79,0.16,86
+元の一覧の抜け,big,reversal,,k27_range_shrinking,no,,62,0.219,53,0.35,0.071,131
+元の一覧の抜け,big,reversal,,k27_range_shrinking,yes,,221,0.781,163,1.25,0.253,61
+元の一覧の抜け,big,reversal,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,283,1.0,196,1.6,0.324,51
+元の一覧の抜け,big,reversal,,k27_stop_pool,no,,58,0.205,52,0.33,0.066,133
+元の一覧の抜け,big,reversal,,k27_stop_pool,yes,,225,0.795,165,1.27,0.258,63
+元の一覧の抜け,big,reversal,,k27_prior_swing_beyond,no,,65,0.23,59,0.37,0.074,127
+元の一覧の抜け,big,reversal,,k27_prior_swing_beyond,yes,,218,0.77,160,1.23,0.25,65
+元の一覧の抜け,big,reversal,,k27_round_beyond,no,,252,0.89,181,1.42,0.289,59
+元の一覧の抜け,big,reversal,,k27_round_beyond,yes,,31,0.11,29,0.18,0.036,150
+元の一覧の抜け,big,reversal,,k27_all_three,no,,173,0.611,135,0.98,0.198,75
+元の一覧の抜け,big,reversal,,k27_all_three,unknown,,8,0.028,8,0.05,0.009,169
+元の一覧の抜け,big,reversal,,k27_all_three,yes,,102,0.36,89,0.58,0.117,102
+元の一覧の抜け,big,reversal,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,283,1.0,196,1.6,0.324,51
+元の一覧の抜け,big,reversal,,k42_body_1atr,no,,195,0.689,147,1.1,0.223,70
+元の一覧の抜け,big,reversal,,k42_body_1atr,yes,,88,0.311,77,0.5,0.101,113
+元の一覧の抜け,big,reversal,,k42_wick_longer_than_body,no,,232,0.82,171,1.31,0.266,59
+元の一覧の抜け,big,reversal,,k42_wick_longer_than_body,yes,,51,0.18,46,0.29,0.058,132
+元の一覧の抜け,big,reversal,,k43_entry,breakout,,283,1.0,196,1.6,0.324,51
+元の一覧の抜け,big,reversal,,touches,1回以下,,16,0.057,16,0.09,0.018,161
+元の一覧の抜け,big,reversal,,touches,2回,,65,0.23,56,0.37,0.074,129
+元の一覧の抜け,big,reversal,,touches,3回以上,,202,0.714,152,1.14,0.231,67
+元の一覧の抜け,big,reversal,,earlier_failed_closes,0回,,194,0.686,149,1.1,0.222,69
+元の一覧の抜け,big,reversal,,earlier_failed_closes,1回,,31,0.11,31,0.18,0.036,147
+元の一覧の抜け,big,reversal,,earlier_failed_closes,2回以上,,58,0.205,49,0.33,0.066,131
+元の一覧の抜け,big,reversal,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,283,1.0,196,1.6,0.324,51
+元の一覧の抜け,small,cont_pull,,全部,,,641,1.0,613,3.62,0.734,6
+元の一覧の抜け,small,cont_pull,,k27_buildup,no,,361,0.563,353,2.04,0.414,26
+元の一覧の抜け,small,cont_pull,,k27_buildup,unknown,,134,0.209,133,0.76,0.153,82
+元の一覧の抜け,small,cont_pull,,k27_buildup,yes,,146,0.228,146,0.82,0.167,85
+元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,no,,336,0.524,329,1.9,0.385,29
+元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,unknown,,134,0.209,133,0.76,0.153,82
+元の一覧の抜け,small,cont_pull,,k27_lows_toward_line,yes,,171,0.267,169,0.97,0.196,78
+元の一覧の抜け,small,cont_pull,,k27_range_shrinking,no,,97,0.151,96,0.55,0.111,108
+元の一覧の抜け,small,cont_pull,,k27_range_shrinking,yes,,544,0.849,524,3.07,0.623,7
+元の一覧の抜け,small,cont_pull,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,641,1.0,613,3.62,0.734,6
+元の一覧の抜け,small,cont_pull,,k27_stop_pool,no,,330,0.515,323,1.86,0.378,36
+元の一覧の抜け,small,cont_pull,,k27_stop_pool,yes,,311,0.485,304,1.76,0.356,29
+元の一覧の抜け,small,cont_pull,,k27_prior_swing_beyond,no,,340,0.53,333,1.92,0.389,35
+元の一覧の抜け,small,cont_pull,,k27_prior_swing_beyond,yes,,301,0.47,294,1.7,0.345,31
+元の一覧の抜け,small,cont_pull,,k27_round_beyond,no,,622,0.97,596,3.51,0.712,6
+元の一覧の抜け,small,cont_pull,,k27_round_beyond,yes,,19,0.03,19,0.11,0.022,160
+元の一覧の抜け,small,cont_pull,,k27_all_three,no,,445,0.694,434,2.51,0.51,20
+元の一覧の抜け,small,cont_pull,,k27_all_three,unknown,,84,0.131,83,0.47,0.096,114
+元の一覧の抜け,small,cont_pull,,k27_all_three,yes,,112,0.175,112,0.63,0.128,97
+元の一覧の抜け,small,cont_pull,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,641,1.0,613,3.62,0.734,6
+元の一覧の抜け,small,cont_pull,,k42_body_1atr,no,,458,0.715,442,2.59,0.525,18
+元の一覧の抜け,small,cont_pull,,k42_body_1atr,yes,,183,0.285,181,1.03,0.21,65
+元の一覧の抜け,small,cont_pull,,k42_wick_longer_than_body,no,,553,0.863,529,3.12,0.633,9
+元の一覧の抜け,small,cont_pull,,k42_wick_longer_than_body,yes,,88,0.137,87,0.5,0.101,104
+元の一覧の抜け,small,cont_pull,,k43_entry,breakout,,641,1.0,613,3.62,0.734,6
+元の一覧の抜け,small,cont_pull,,touches,2回,,107,0.167,107,0.6,0.123,97
+元の一覧の抜け,small,cont_pull,,touches,3回以上,,534,0.833,514,3.02,0.612,10
+元の一覧の抜け,small,cont_pull,,earlier_failed_closes,0回,,442,0.69,427,2.5,0.506,11
+元の一覧の抜け,small,cont_pull,,earlier_failed_closes,1回,,142,0.222,142,0.8,0.163,79
+元の一覧の抜け,small,cont_pull,,earlier_failed_closes,2回以上,,57,0.089,57,0.32,0.065,126
+元の一覧の抜け,small,cont_pull,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,641,1.0,613,3.62,0.734,6
+元の一覧の抜け,small,reversal,,全部,,,4941,1.0,3023,27.92,5.66,1
+元の一覧の抜け,small,reversal,,k27_buildup,no,,2605,0.527,1982,14.72,2.984,1
+元の一覧の抜け,small,reversal,,k27_buildup,unknown,,306,0.062,293,1.73,0.351,34
+元の一覧の抜け,small,reversal,,k27_buildup,yes,,2030,0.411,1509,11.47,2.325,1
+元の一覧の抜け,small,reversal,,k27_lows_toward_line,no,,2187,0.443,1717,12.36,2.505,1
+元の一覧の抜け,small,reversal,,k27_lows_toward_line,unknown,,306,0.062,293,1.73,0.351,34
+元の一覧の抜け,small,reversal,,k27_lows_toward_line,yes,,2448,0.495,1750,13.83,2.804,1
+元の一覧の抜け,small,reversal,,k27_range_shrinking,no,,1090,0.221,952,6.16,1.249,1
+元の一覧の抜け,small,reversal,,k27_range_shrinking,yes,,3851,0.779,2519,21.76,4.411,1
+元の一覧の抜け,small,reversal,,k27_same_way_htf,yes,上の足の向きが入りの条件なので必ず yes,4941,1.0,3023,27.92,5.66,1
+元の一覧の抜け,small,reversal,,k27_stop_pool,no,,1333,0.27,1158,7.53,1.527,2
+元の一覧の抜け,small,reversal,,k27_stop_pool,yes,,3608,0.73,2396,20.38,4.133,1
+元の一覧の抜け,small,reversal,,k27_prior_swing_beyond,no,,1369,0.277,1181,7.73,1.568,2
+元の一覧の抜け,small,reversal,,k27_prior_swing_beyond,yes,,3572,0.723,2378,20.18,4.092,1
+元の一覧の抜け,small,reversal,,k27_round_beyond,no,,4810,0.973,2969,27.18,5.51,1
+元の一覧の抜け,small,reversal,,k27_round_beyond,yes,,131,0.027,121,0.74,0.15,100
+元の一覧の抜け,small,reversal,,k27_all_three,no,,3217,0.651,2332,18.18,3.685,1
+元の一覧の抜け,small,reversal,,k27_all_three,unknown,,152,0.031,146,0.86,0.174,75
+元の一覧の抜け,small,reversal,,k27_all_three,yes,,1572,0.318,1228,8.88,1.801,1
+元の一覧の抜け,small,reversal,,k28_next_bar_continued,yes,抜けの条件(K28)そのものなので必ず yes,4941,1.0,3023,27.92,5.66,1
+元の一覧の抜け,small,reversal,,k42_body_1atr,no,,3099,0.627,2212,17.51,3.55,1
+元の一覧の抜け,small,reversal,,k42_body_1atr,yes,,1842,0.373,1454,10.41,2.11,2
+元の一覧の抜け,small,reversal,,k42_wick_longer_than_body,no,,4342,0.879,2760,24.53,4.974,1
+元の一覧の抜け,small,reversal,,k42_wick_longer_than_body,yes,,599,0.121,564,3.38,0.686,7
+元の一覧の抜け,small,reversal,,k43_entry,breakout,,4941,1.0,3023,27.92,5.66,1
+元の一覧の抜け,small,reversal,,touches,1回以下,,216,0.044,214,1.22,0.247,50
+元の一覧の抜け,small,reversal,,touches,2回,,1141,0.231,982,6.45,1.307,3
+元の一覧の抜け,small,reversal,,touches,3回以上,,3584,0.725,2402,20.25,4.105,1
+元の一覧の抜け,small,reversal,,earlier_failed_closes,0回,,3399,0.688,2324,19.2,3.893,1
+元の一覧の抜け,small,reversal,,earlier_failed_closes,1回,,684,0.138,641,3.86,0.784,7
+元の一覧の抜け,small,reversal,,earlier_failed_closes,2回以上,,858,0.174,754,4.85,0.983,3
+元の一覧の抜け,small,reversal,,news_minutes,60分より先,指標の60分内は元から入らないので必ず60分より先,4941,1.0,3023,27.92,5.66,1

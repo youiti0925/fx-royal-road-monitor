@@ -34,11 +34,33 @@ TRIANGLES = ("SYM", "WEDGE", "FLAT_TOP", "FLAT_BOTTOM")
 SETS = {"三角とウェッジ": TRIANGLES, **{v: (k,) for k, v in KINDS.items()}}
 
 
+def buildup(low, high, piv_low, start, end, kp, a):
+    """寄せ(K27 ①)。1つの読みを both と signs で使う。抜ける向きを上にした足で、直近2つの谷が切り上がる、かつ
+    後半の値幅が前半より小さい、の両方で yes。戻り値: (まとめ, 切り上げ, 縮み, 谷の差ATR, 値幅の比)。"""
+    lows = piv_low[(piv_low >= start) & (piv_low <= end - kp)]
+    rising, step = "unknown", np.nan
+    if len(lows) >= 2:
+        step = float((low[lows[-1]] - low[lows[-2]]) / a)
+        rising = "yes" if step > 0 else "no"
+    shrink, ratio = "unknown", np.nan
+    i = np.arange(start, end + 1)
+    if len(i) >= 4:
+        h1, h2 = np.array_split(i, 2)
+        first = high[h1].max() - low[h1].min()
+        if first > 0:
+            ratio = float((high[h2].max() - low[h2].min()) / first)
+            shrink = "yes" if ratio < 1 else "no"
+    known = "unknown" not in (rising, shrink)
+    both_yes = ("yes" if rising == shrink == "yes" else "no") if known else "unknown"
+    return both_yes, rising, shrink, step, ratio
+
+
 class Both(S.Shapes):
     def __init__(self, *a):
         super().__init__(*a)
         L = self.L
         self.pip = D.pip_size(self.mk.pair)
+        self.neg_l, self.neg_h, self.neg_c = -L.l, -L.h, -L.c       # 鏡(毎回作らない)
 
     def shapes(self, shrink, first_bar, last_bar):
         """三角・ウェッジ・箱・旗: 4点目が確定した足で、抜けるまでずっと2本の線の中。"""
@@ -81,9 +103,14 @@ class Both(S.Shapes):
             if k == "PAR":                              # 旗は棒(下がる帯なら下から来た、上がる帯なら上から来た)が要る
                 came = self.prior(s0, max(L.h[key[0]], L.h[key[1]]), min(L.l[key[2]], L.l[key[3]]))
                 k = "FLAG" if came == ("below" if dhi[b] < 0 else "above") else "CHANNEL"
+            line = lambda i: L.h[a1] + up[b] * (i - a1)
+            under = lambda i: L.l[c1] + dn[b] * (i - c1)
+            su, sl_ = np.arange(a1, b + 1), np.arange(c1, b + 1)
             yield dict(kind=k, b=b, s0=s0, upper=float(u[b]), lower=float(v[b]),
+                       first_plain=int(not (L.c[su] > line(su)).any() and not (L.c[sl_] < under(sl_)).any()),
+                       touches_up=TS.contacts(L.h, L.c, L.a, line, s0, b),
+                       touches_down=TS.contacts(self.neg_l, self.neg_c, L.a, lambda i: -under(i), s0, b),
                        high=float(L.h[s0:b + 1].max()), low=float(L.l[s0:b + 1].min()),
-                       buildup_buy=int(dlo[b] > tol[b]), buildup_sell=int(dhi[b] < -tol[b]),
                        q_h1=key[0], q_h2=key[1], q_l1=key[2], q_l2=key[3])
 
     def squeezes(self, n_bars, k, first_bar, last_bar):
@@ -108,7 +135,7 @@ class Both(S.Shapes):
                 continue
             s0 = b - n_bars + 1
             yield dict(kind="SQUEEZE", b=b, s0=s0, upper=float(hi[b]), lower=float(lo[b]), high=float(hi[b]),
-                       low=float(lo[b]), buildup_buy=0, buildup_sell=0)
+                       low=float(lo[b]), first_plain=1)
 
     def scene(self, g):
         """判断の足の値だけで、両側の注文・損切り・利確(3つの出し方と2つの損切り・2つの利確)。"""
@@ -141,6 +168,11 @@ class Both(S.Shapes):
                     r[f"{k}_target_{stag}_height"] = price + sgn * height
                     r[f"{k}_rr_{stag}_height"] = height / risk if risk > 0 else np.nan
                     r[f"{k}_target_{stag}_2r"] = price + sgn * 2 * risk
+        ph, pl = self.ph, self.pl
+        r["width_bars"] = b - s0 + 1
+        for side, got in (("buy", buildup(L.l, L.h, pl, s0, b, p["kp"], a)),
+                          ("sell", buildup(self.neg_h, self.neg_l, ph, s0, b, p["kp"], a))):
+            r[f"buildup_{side}"] = got[0]
         # K27 の3つ(側ごと)。予約の集まりのデータは無いので、前の山谷とキリ番で代える
         n0 = max(0, s0 - p["near"])
         for side, price, sgn, piv, val, shape_dir in (("buy", g["upper"], 1, self.ph, L.h, 1),
@@ -151,9 +183,10 @@ class Both(S.Shapes):
             nxt = (np.floor(price / ROUND) + 1) * ROUND if sgn > 0 else (np.ceil(price / ROUND) - 1) * ROUND
             rnd = int(sgn * (nxt - price) <= POOL_ATR * a)
             same = int(st == shape_dir)
-            r.update({f"k27_{side}_buildup": g[f"buildup_{side}"], f"k27_{side}_same_way": same,
+            build = int(r[f"buildup_{side}"] == "yes")
+            r.update({f"k27_{side}_buildup": build, f"k27_{side}_same_way": same,
                       f"k27_{side}_prior_swing": prior, f"k27_{side}_round": rnd,
-                      f"k27_{side}_three": int(g[f"buildup_{side}"] and same and (prior or rnd))})
+                      f"k27_{side}_three": int(build and same and (prior or rnd))})
         return r
 
 
@@ -247,7 +280,8 @@ def tables(out, cache_dir, slant_dir, tri_dir):
         for sname, kinds in SETS.items():
             x = d[d.ladder.isin(ladders) & d.kind.isin(kinds)]
             lab = dict(frame=fname, shape=sname)
-            rows.append(dict(lab, **stats(x, span, size, listed[size])))
+            rows.append(dict(lab, reading="asis", **stats(x, span, size, listed[size])))
+            rows.append(dict(lab, reading="first", **stats(x[x.first_plain == 1], span, size, listed[size])))
             if not len(x):
                 continue
             med = lambda c: round(float(x[c].median()), 3)
@@ -274,6 +308,7 @@ def tables(out, cache_dir, slant_dir, tri_dir):
     save(pd.DataFrame(rows), "both_counts.csv")
     save(pd.DataFrame(read), "both_readings.csv")
     save(pd.DataFrame(k27), "both_k27.csv")
+    save(TS.sizes(d[d.kind.isin(TRIANGLES)], span, ("touches_up", "touches_down")), "both_size.csv")
 
     var = []
     for name in ["base"] + [f"shrink={v}" for v in TS.VARY["shrink"]] + [f"squeeze={n},{k}" for n, k in SQ_VARY]:
@@ -294,7 +329,8 @@ def tables(out, cache_dir, slant_dir, tri_dir):
     hours = d[d.kind.isin(TRIANGLES)].assign(size=lambda x: x.ladder.map(SL.SIZE))
     save(hours.groupby(["size", "hour_utc"]).size().reset_index(name="triangle_scenes"), "both_hours.csv")
     cols = ["ladder", "kind", "time", "shape_start", "hour_utc", "news", "htf_dir", "width_now_atr", "width_now_pips",
-            "height_pips", "spread_pips", "upper", "lower", "high", "low"] + \
+            "height_pips", "spread_pips", "upper", "lower", "high", "low", "width_bars", "first_plain",
+            "touches_up", "touches_down"] + \
         [f"{r}_{s}_trigger" for r in READINGS for s in ("buy", "sell")] + \
         [f"k27_{s}_{c}" for s in ("buy", "sell") for c in ("buildup", "same_way", "prior_swing", "round")]
     big = d[d.ladder.map(SL.SIZE) == "big"][cols].round(3)     # 一覧は大きい波だけ(小は行が多いので数だけ)

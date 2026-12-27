@@ -33,7 +33,10 @@ import scan as S
 import tables as T
 
 PERIODS = G.PERIODS
-READINGS = ("asis", "strict")
+READINGS = ("asis", "strict", "first", "first_k28")
+# first = 1つ目の端から抜けの足の前まで、終値が1本も線を越えていない線だけ(幅なし)。first_k28 = 同じ(ATR×0.3 の幅で数える)。
+# 線は asis と同じ関数の全部の候補。生きている線だけを残してから、急な順に上から3本。
+ALIVE = dict(first=0.0, first_k28=S.P["margin"])
 SCALES = (2, 5, 10)     # pivots_v2 の micro・swing・major
 BIG = (("H4", "M15"), ("H1", "M15"))
 SMALL = (("H1", "M5"), ("M15", "M5"), ("M15", "M1"))
@@ -103,7 +106,7 @@ class Frame:
         """閉じた足 n-period..n-1 だけの下がる線と上がる線。読みごとに上から3本。
         戻り値: {読み: [dict(a, b, y0, g, pivots)]}。位置は系列の番号。pivots は使った山の右の確定の足の最大。"""
         a = max(0, n - period)
-        out = {r: [] for r in READINGS}
+        out = {r: [] for r in ("asis", "strict", "every")}
         atr_w = self.atr.atr(a, n)
         if not atr_w > 0:
             return out
@@ -137,6 +140,7 @@ class Frame:
             if beyond_not_counted(t):
                 strict.append(rec(t))
         out["strict"] = strict
+        out["every"] = [rec(t) for t in every]
         return out
 
     def possible(self, b, period, margin):
@@ -174,6 +178,12 @@ def confirmed_break(B, ln, u, margin):
             and B.c[u + 1] > B.c[u] and B.c[u + 1] > B.o[u + 1])
 
 
+def alive(A, ln, b, margin):
+    """1つ目の端の次の足から抜けの足の前まで、終値が線(+ATR×margin)を越えた足が無い。"""
+    i = np.arange(ln["a"] + 1, b)
+    return not (A.c[i] > value(ln, i) + margin * A.a[i]).any()
+
+
 class Slant(S.Shapes):
     """1つの足の組・向き。scan.Shapes からは「上の足の押しが始まった所」と行の作り方を使う。"""
 
@@ -202,7 +212,11 @@ class Slant(S.Shapes):
                 got = self.F.lines(b, period)
                 for reading in READINGS:
                     k = (period, reading)
-                    for ln in got[reading]:
+                    if reading in ALIVE:
+                        use = [ln for ln in got["every"] if ln["g"] < 0 and alive(A, ln, b, ALIVE[reading])][:G.TOP_K]
+                    else:
+                        use = got[reading]
+                    for ln in use:
                         if not ln["g"] < 0:                 # 自分の側の線だけ(買い=下がる線)
                             continue
                         funnel[k][0].add((ln["a"], ln["b"]))
@@ -250,6 +264,7 @@ class Slant(S.Shapes):
         top_i = x0 + int(np.argmax(L.h[x0:start]))
         departed = any(A.h[i] - value(ln, i) >= p["depart"] * aH for i in (b, b + 1))
         in_ep, touch_no, done, ep_top_i, last_touch, rows = False, 0, False, 0, 0, []
+        came_back = 0
         ep_top = 0.0
         for u in range(start, end):
             a, lv = L.a[u], line(u)
@@ -260,7 +275,7 @@ class Slant(S.Shapes):
                     top_i = u
                 if departed and L.l[u] <= lv + p["touch"] * a:
                     in_ep, done, last_touch, ep_top_i, ep_top = True, False, u, top_i, L.h[top_i]
-                    touch_no += 1
+                    touch_no, came_back = touch_no + 1, u
                     funnel[k][3].add(key)
                 elif L.h[u] - lv >= p["depart"] * aH:
                     departed = True
@@ -275,7 +290,7 @@ class Slant(S.Shapes):
                 grp = self.group(b, u)
                 if grp and F.candle(L, u):
                     funnel[k][4].add(key)
-                    r = self.entry(grp, period, reading, b, ln, u, ep_top_i, touch_no, last_touch, lv)
+                    r = self.entry(grp, period, reading, b, ln, u, ep_top_i, touch_no, last_touch, lv, came_back, start, line)
                     if grp == "X":
                         done = True
                     elif r:
@@ -286,7 +301,7 @@ class Slant(S.Shapes):
                 in_ep, departed = False, True
         return rows
 
-    def entry(self, grp, period, reading, b, ln, u, ep_top_i, touch_no, last_touch, lv):
+    def entry(self, grp, period, reading, b, ln, u, ep_top_i, touch_no, last_touch, lv, came_back, start, line):
         if grp == "X":
             return None
         L, A = self.L, self.A
@@ -297,12 +312,21 @@ class Slant(S.Shapes):
             if top_i < 0 or top_i >= u:
                 return None
         at = lambda i: str(pd.Timestamp(A.t[i]))
+        # 戻りの形と、抜けの前の線の生き方(記録だけ)
+        bar = (lambda x: x) if self.frame == "ltf" else (lambda x: int(self.own[x]))
+        aH = A.a[b]
+        away = max([A.h[i] - value(ln, i) for i in (b, b + 1)] + [L.h[x] - line(x) for x in range(start, came_back)])
+        i = np.arange(ln["a"], b)
+        v = value(ln, i)
+        through = (np.minimum(A.o[i], A.c[i]) < v) & (v < np.maximum(A.o[i], A.c[i]))
         more = dict(height=np.nan, group=grp, period=period, reading=reading, frame=self.frame, touch_no=touch_no,
                     line_a=at(ln["a"]), line_b=at(ln["b"]), line_pivot_last=at(ln["pivots"]), break_bar=at(b),
                     break_time=str(pd.Timestamp(A.end[b])), line_known=str(pd.Timestamp(A.end[b - 1])),
                     y0=float(self.s * ln["y0"]), slope=float(self.s * ln["g"]), a_i=int(ln["a"]), b_i=int(ln["b"]),
                     brk_i=int(b), touch_i=int(last_touch),
                     target_break=float(self.s * L.h[ep_top_i]),
+                    bars_to_touch=int(bar(came_back) - b), away_atr=float(away / aH),
+                    body_share=float(through.mean()), closes_beyond=int((A.c[i[1:]] > v[1:]).sum()),
                     rr_break=float("nan"),
                     closed_through=int((A.c[ln["a"] + 1:b] > value(ln, np.arange(ln["a"] + 1, b))).any()))  # 前に終値が越えていた
         r = self.row("slant_ret", f"touch{touch_no}", "SLANT", u, L.l[low_ret], top_i, low_ret, lv, b, more)
@@ -429,7 +453,15 @@ def tables(out, cache_dir):
                                             period=period, reading=reading,
                                             reward="利益が損の2倍以上" if rr else "利益の決まり無し(参考)"))
     save = lambda t, n: t.to_csv(D.STUDY / "tables" / n, index=False, encoding="utf-8-sig")
-    save(pd.DataFrame(rows), "slant_counts.csv")
+    counts = pd.DataFrame(rows)
+    save(counts, "slant_counts.csv")
+    head = counts[(counts.reward == "利益が損の2倍以上") &
+                  counts.frame.isin(["大: 2組を合わせて", "小: 5分で入る2組を合わせて", "小: 3組を合わせて"])]
+    cols = ["frame", "group", "period", "reading", "owner_goal", "entries", "opportunities", "first_per_pullback",
+            "opp_per_week", "opp_per_day", "weeks_none", "new_entries", "new_opportunities", "new_opp_per_week",
+            "new_opp_per_day"]
+    save(head[cols], "slant_headline.csv")
+    save(returns(passed(d), span), "slant_returns.csv")
 
     fun = pd.concat([pd.read_pickle(p) for p in sorted(Path(out).glob("USDJPY_*tf_funnel.pkl"))], ignore_index=True)
     out_rows = []
@@ -446,7 +478,7 @@ def tables(out, cache_dir):
     keep = passed(d)
     base_cols = ["ladder", "group", "period", "reading", "side", "time", "etype", "entry", "stop", "target", "rr_top",
                  "rr_break", "line", "break_time", "line_a", "line_b", "opp", "opp_ret", "top_time", "stop_pips",
-                 "daily_against", "closed_through"]
+                 "daily_against", "closed_through", "bars_to_touch", "away_atr", "body_share", "closes_beyond"]
     keep = keep[base_cols].copy()
     flags = [new_flags(keep[[SIZE[x] == s for x in keep.ladder]], base[s]) for s in ("big", "small")]
     for n, col in enumerate(("in_base_same_pullback", "in_base_same_bar")):
@@ -454,8 +486,40 @@ def tables(out, cache_dir):
         for s, f in zip(("big", "small"), flags):
             keep.loc[[SIZE[x] == s for x in keep.ladder], col] = f[n].astype(int)
     # 一覧は大きい波と、小さい波は 60本・asis だけ(大きさのため。数は slant_counts.csv に全部)
-    keep = keep[[SIZE[x] == "big" or (p == G.USE and r == "asis") for x, p, r in zip(keep.ladder, keep.period, keep.reading)]]
+    keep = keep[[SIZE[x] == "big" or (p == G.USE and r in ("asis", "first")) for x, p, r in zip(keep.ladder, keep.period, keep.reading)]]
     save(keep, "slant_entries.csv")
+
+
+WITHIN = (5, 10, 20, 48)
+
+
+def returns(d, span):
+    """戻りの幅と、抜けの前の線の状態(読みごと)。どれも決めない。"""
+    rows = []
+    for fname in ("大: 2組を合わせて", "小: 5分で入る2組を合わせて", "小: 3組を合わせて"):
+        ladders, size = FRAME_SETS[fname]
+        for g in GROUPS:
+            for period in PERIODS:
+                for reading in READINGS:
+                    x = d[d.ladder.isin(ladders) & (d.group == g) & (d.period == period) & (d.reading == reading)]
+                    if not len(x):
+                        continue
+                    x = T.once_bar(x)
+                    r = dict(frame=fname, group=g, period=period, reading=reading, entries=len(x),
+                             opportunities=T.opps(x), body_share_mean=round(float(x.body_share.mean()), 3),
+                             body_share_median=round(float(x.body_share.median()), 3),
+                             closes_beyond_median=float(x.closes_beyond.median()),
+                             lines_with_no_close_beyond=round(float((x.closes_beyond == 0).mean()), 3))
+                    for col in ("bars_to_touch", "away_atr"):
+                        for q, tag in ((0.1, "p10"), (0.25, "p25"), (0.5, "median"), (0.75, "p75"), (0.9, "p90")):
+                            r[f"{col}_{tag}"] = round(float(x[col].quantile(q)), 2)
+                    for n in WITHIN:
+                        y = x[x.bars_to_touch <= n]
+                        r[f"within{n}_opportunities"] = T.opps(y) if len(y) else 0
+                        r[f"within{n}_per_week"] = round(r[f"within{n}_opportunities"] / span[1], 2)
+                        r[f"within{n}_per_day"] = round(r[f"within{n}_opportunities"] / span[0], 3)
+                    rows.append(r)
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":

@@ -64,6 +64,42 @@ def kind_of(dhi, dlo, tol):
     return ""
 
 
+def contacts(high, close, atr, line, start, end):
+    """線に触れた回数(片側): 高値が線の ATR×0.3 以内に来て、終値は線+ATR×0.3 を越えない足のまとまりの数。"""
+    i = np.arange(start, end + 1)
+    near = (high[i] >= line(i) - S.P["touch"] * atr[i]) & (close[i] <= line(i) + S.P["margin"] * atr[i])
+    return int((near & ~np.r_[False, near[:-1]]).sum())
+
+
+MIN_BARS, MIN_ATR = (10, 20, 40), (1, 2, 3)
+SIZE_SETS = ("大: 2組を合わせて", "小: 5分で入る2組を合わせて", "小: 3組を合わせて")
+
+
+def sizes(d, span, touch_cols):
+    """三角の大きさの分布と、下限の読みごとの数。どれも決めない。"""
+    rows = []
+    for fname in SIZE_SETS:
+        x = d[d.ladder.isin(SL.FRAME_SETS[fname][0])]
+        for reading in ("asis", "first"):
+            y = x if reading == "asis" else x[x.first_plain == 1]
+            if not len(y):
+                continue
+            few = y[list(touch_cols)].min(axis=1)
+            cuts = [("全部", np.ones(len(y), bool))] + [(f"幅{n}本以上", y.width_bars >= n) for n in MIN_BARS] + \
+                [(f"高さ ATR×{n}以上", y.height_atr >= n) for n in MIN_ATR] + \
+                [("どちらかの側が2回以下", few <= 2), ("両側とも3回以上", few >= 3)]
+            q = {f"{c}_{t}": round(float(y[c].quantile(v)), 2) for c in ("width_bars", "height_pips", "height_atr")
+                 for v, t in ((0.1, "p10"), (0.5, "median"), (0.9, "p90"))}
+            for name, m in cuts:
+                z = y[np.asarray(m)]
+                key = z[["side", "time"]] if "side" in z else z[["ladder", "time"]]          # 入りは同じ足を1回
+                rows.append(dict(frame=fname, reading=reading, cut=name, scenes=len(key.drop_duplicates()),
+                                 per_week=round(len(key.drop_duplicates()) / span[1], 2),
+                                 per_day=round(len(key.drop_duplicates()) / span[0], 3),
+                                 **(q if name == "全部" else {})))
+    return pd.DataFrame(rows)
+
+
 class Tri(S.Shapes):
     def scan(self, shrink, first_bar=None, last_bar=None):
         L, p = self.L, self.p
@@ -84,6 +120,7 @@ class Tri(S.Shapes):
         first = first if first_bar is None else max(first, first_bar)
         last = n - 1 if last_bar is None else min(n - 1, last_bar)
         rows, seen = [], set()
+        self.neg_l, self.neg_c = -L.l, -L.c
         for b in (np.nonzero(brk[first:last])[0] + first).tolist():
             a1, a2, c1, c2, s0 = int(x1[b]), int(x2[b]), int(y1[b]), int(y2[b]), int(x0[b])
             key = (a1, a2, c1, c2)
@@ -101,11 +138,18 @@ class Tri(S.Shapes):
             if b - xe > p["ext"] * (xe - s0):
                 continue
             floor = min(under(b), L.l[c2:b + 1].min())
+            i = np.arange(a1, b)
+            height = float(L.h[s0:b].max() - L.l[s0:b].min())
             hit = dict(pattern=kind, line=line, pts=dict(A=a1, N=a2, B1=c1, R=c2), bottom=L.l[c1:b + 1].min(),
                        stop_ref=floor, height=float(w0[b]), width=xe - s0)
             e = b + 1
             more = dict(group="A" if st == 1 else "B", kind=kind, brk_i=b,
                         break_time=str(pd.Timestamp(self.Lb.end[b])), shrink_ratio=round(float(we[b] / w0[b]), 3),
+                        first_plain=int(not (L.c[i] > line(i)).any()),       # 抜けた線を前に終値が越えていない
+                        width_bars=b - s0, height_atr=height / float(L.a[b]),
+                        height_pips=height / D.pip_size(self.mk.pair),
+                        touches_broken=contacts(L.h, L.c, L.a, line, s0, b - 1),
+                        touches_other=contacts(self.neg_l, self.neg_c, L.a, lambda j: -under(j), s0, b - 1),
                         wedge_dir="" if kind != "WEDGE" else ("上向き" if (dhi[b] > 0) == (self.s > 0) else "下向き"),
                         **{"q_" + k: int(v) for k, v in zip(("h1", "h2", "l1", "l2"), key)})
             r = self.tri_row("break", e, hit, b, more)
@@ -221,9 +265,9 @@ def tables(out, cache_dir, slant_dir):
                     x = d[d.ladder.isin(ladders) & (d.group == g)]
                     x = x[(x.kind == kind) | (kind == "")]
                     x = x[(x.etype == ename) | (ename == "")]
-                    for reward in (True, False):
-                        y = passed(x, reward)
-                        lab = dict(frame=fname, group=gname, shape=KINDS.get(kind, "3つ合わせて"),
+                    for reading, reward in ((r_, w) for r_ in ("asis", "first") for w in (True, False)):
+                        y = passed(x if reading == "asis" else x[x.first_plain == 1], reward)
+                        lab = dict(frame=fname, group=gname, reading=reading, shape=KINDS.get(kind, "3つ合わせて"),
                                    entry=dict(break_="抜けで入る").get(ename) or
                                    {"": "両方", "break": "抜けで入る", "return": "戻りで入る"}[ename],
                                    reward="利益が損の2倍以上" if reward else "利益の決まり無し(参考)")
@@ -251,8 +295,10 @@ def tables(out, cache_dir, slant_dir):
                                 **{KINDS[k]: int((x.kind == k).sum()) if len(x) else 0 for k in KINDS}))
     save(pd.DataFrame(var), "tri_slant_sensitivity.csv")
 
+    save(sizes(passed(d[d.group == "A"]), span, ("touches_broken", "touches_other")), "tri_slant_size.csv")
+
     keep = passed(d)
-    cols = ["ladder", "group", "kind", "wedge_dir", "etype", "side", "time", "entry", "stop", "target", "rr_top", "rr_height",
+    cols = ["first_plain", "width_bars", "height_pips", "height_atr", "touches_broken", "touches_other", "ladder", "group", "kind", "wedge_dir", "etype", "side", "time", "entry", "stop", "target", "rr_top", "rr_height",
             "line", "break_time", "shrink_ratio", "opp", "top_time", "stop_pips"]
     save(keep[cols], "tri_slant_entries.csv")
 

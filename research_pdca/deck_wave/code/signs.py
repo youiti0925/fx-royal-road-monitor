@@ -63,21 +63,8 @@ def measure(c, ladder, s, frame_tf, e, b, start, line, lower=None, pending=False
     at_b = float(line(b))
     out = {}
     # ---- K27(1) 寄せ
-    lows = pl[(pl >= start) & (pl <= n_end - KP)]
-    rising, step = "unknown", np.nan
-    if len(lows) >= 2:
-        step = float((A.l[lows[-1]] - A.l[lows[-2]]) / a)
-        rising = "yes" if step > 0 else "no"
-    shrink, ratio = "unknown", np.nan
-    if len(i) >= 4:
-        h1, h2 = np.array_split(i, 2)
-        first = A.h[h1].max() - A.l[h1].min()
-        if first > 0:
-            ratio = float((A.h[h2].max() - A.l[h2].min()) / first)
-            shrink = "yes" if ratio < 1 else "no"
-    both_known = "unknown" not in (rising, shrink)
-    out.update(k27_lows_toward_line=rising, k27_range_shrinking=shrink,
-               k27_buildup=("yes" if rising == shrink == "yes" else "no") if both_known else "unknown",
+    build, rising, shrink, step, ratio = B.buildup(A.l, A.h, pl, start, n_end, KP, a)
+    out.update(k27_lows_toward_line=rising, k27_range_shrinking=shrink, k27_buildup=build,
                low_step_atr=step, range_second_over_first=ratio)
     # ---- K27(2) 上の足と同じ向き
     Hb = c.mk.bars(htf)
@@ -227,6 +214,21 @@ SPLITS = {"touches": lambda x: np.select([x <= 1, x == 2], ["1回以下", "2回"
           "news_minutes": lambda x: np.where(x <= F.NEWS_MIN, "60分以内", "60分より先")}
 
 
+def fixed(method, group, sign):
+    """入りの作りでいつも同じになる印には、その理由を書く。"""
+    if method == "both_sides":
+        return "抜ける前なので空" if sign.startswith(("k28", "k42", "k43")) else ""
+    if sign == "k28_next_bar_continued":
+        return "抜けの条件(K28)そのものなので必ず yes"
+    if sign == "k27_same_way_htf" and (method == "元の一覧の抜け" or group.startswith("A")):
+        return "上の足の向きが入りの条件なので必ず yes"
+    if sign == "k27_same_way_htf" and group.startswith("B"):
+        return "組 B は逆向きが条件なので必ず no"
+    if sign == "news_minutes":
+        return "指標の60分内は元から入らないので必ず60分より先"
+    return ""
+
+
 def tables(out):
     span = D.Market().span()
     d = pd.concat([pd.read_pickle(Path(out) / f"{n}.pkl") for n in ("slant", "tri", "base", "both")], ignore_index=True)
@@ -242,7 +244,7 @@ def tables(out):
 
         def add(sign, value, y):
             wk = T.week_of(y.time).nunique() if len(y) else 0
-            filt.append(dict(lab, sign=sign, value=value, scenes=len(y), share=round(len(y) / total, 3),
+            filt.append(dict(lab, sign=sign, value=value, by_construction=fixed(method, group, sign), scenes=len(y), share=round(len(y) / total, 3),
                              opportunities="" if method == "both_sides" else T.opps(y),
                              per_week=round(len(y) / span[1], 2), per_day=round(len(y) / span[0], 3),
                              weeks_none=span[1] - wk))
