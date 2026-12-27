@@ -1,0 +1,11 @@
+id,assumption,basis
+A1,SMA20 and SMA75 of closes on each frame,task (owner question; 20 and 75 as in the sma_1h materials)
+A2,SMA75 slope = sign of one-bar change,AI assumption (simplest; no number search)
+A3,close equal to average keeps the previous side,AI assumption
+A4,after a box ends the rule's current side is taken at once (no wait for a new cross),AI assumption
+A5,0.5 pip extra charged once per ride,repo (clean_v2/code/v2.py EXTRA); task says +0.5 pip per side change
+A6,each year starts flat and is closed at its end,AI assumption (to compare years and buy-and-hold)
+A7,all rows of a frame start when SMA75 exists,AI assumption (same period for A/B/C; no data before 2022-02-11)
+A8,box = range_fix 2+2 main; not owner-approved,task
+A9,wave window: net move >= 0.6 x window high-low and no box,AI assumption (pictures only)
+A10,random comparison is always in the market,task
