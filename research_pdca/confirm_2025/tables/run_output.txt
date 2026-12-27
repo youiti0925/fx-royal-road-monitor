@@ -1,0 +1,49 @@
+dropped Friday-17:00 bars H4 1
+dropped Friday-17:00 bars D 1
+dropped Friday-17:00 bars H4 1
+dropped Friday-17:00 bars D 1
+period 2025-07-01 00:00:00 2026-12-19 00:00:00 last bar 2026-12-18 21:59:00 weeks 76.57 months 17.61
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2025/code/confirm.py:227: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  t.drop(columns="k").round(3).to_csv(HERE / f"tables/trades_{lab}_{ex}.csv", index=False)
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2025/code/confirm.py:227: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  t.drop(columns="k").round(3).to_csv(HERE / f"tables/trades_{lab}_{ex}.csv", index=False)
+/home/user/fx-royal-road-monitor/research_pdca/confirm_2025/code/confirm.py:227: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  t.drop(columns="k").round(3).to_csv(HERE / f"tables/trades_{lab}_{ex}.csv", index=False)
+                  0       1       2      3
+shape          A X2    A X1    B X2   C R6
+n                60      60     110     44
+per_week       0.78    0.78    1.44   0.57
+win_pct        35.0    35.0    40.0   15.9
+pips          -1767   -1155   -1915  -2178
+per_month      -100     -66    -109   -124
+pct_of_1100    -9.1    -6.0    -9.9  -11.2
+worst          -277    -215    -215   -308
+maxdd          1788    1196    2075   2968
+wo_best5      -2527   -1694   -2777  -3713
+long_n           36      36      81     22
+long_pips      -263    -216    -587   -191
+short_n          24      24      29     22
+short_pips    -1504    -940   -1328  -1987
+entries          60      60     110     44
+open_at_end       0       0       0      1
+rand_mean      -990    -707   -1327   -444
+rand_p95        104      61     -53   1648
+p             0.887   0.832   0.776  0.918
+early_mean  -1875.0 -1236.0 -1902.0    NaN
+early_p       0.019   0.129   0.557    NaN
+verdict        FAIL    FAIL    FAIL   FAIL
+shift_mean      NaN     NaN     NaN  479.0
+shift_p         NaN     NaN     NaN  0.992
+flips           NaN     NaN     NaN   43.0
+quarter  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+shape                                                  
+A X1       -298    -197    -325    -188     106    -253
+A X2       -479    -117    -692    -187      23    -313
+B X2       -686     -71    -428    -217    -112    -402
+C R6       -538    -165     -49    -841    -283    -301
+quarter  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+shape                                                  
+A X1          6      18      12       7       4      13
+A X2          6      18      12       7       4      13
+B X2         20      22      18      14      12      24
+C R6         13       5       5       6       5      10
