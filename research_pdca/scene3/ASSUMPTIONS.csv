@@ -1,0 +1,26 @@
+id,item,value,reason,status
+S01,wave-line constants,wave_line2 V01-V19 kept (big = 3 x ATR14 reversal; small = 5 bars; history 300 bars; margin 0.5 x ATR14; decision 6 bars; stay 3; rearm 2 x ATR),copied unchanged except S02,AI assumption
+S02,change to copied history counter,a visit with no decision no longer resets the side,a slow crossing was counted as neither pass nor flip (card 7 line); round98 pictures still have the old behaviour,AI fix
+S03,V2 deep give-back,80% (wick) of the push with no close past the push start,task example; K13 alone is already in V1,AI assumption; owner to decide
+S04,V2 which leg,only a leg in the current direction (a push),without it every trend leg after a pullback made a box,AI assumption
+S05,V2 box,that leg's high and low; drawn from the leg start; ends on the first close outside,task wording,AI assumption
+S06,V2 after the box,direction = exit side until two new big turns or a close beyond the far edge; then the V1 rule,"""the leg that leaves the box starts the next big wave""; end rule is free",AI assumption; owner to decide
+S07,zone where the line must sit,20% to 100% back inside the big push,"""price is in a pullback"" has no number",AI assumption; owner to decide
+S08,touch,price comes within 0.5 x ATR14 of the WAVE frame of the line (same margin as history),K24 says zone; no width in the material (K19 K37),AI assumption; owner to decide - visibly too wide
+S09,bounce,within 16 lower-frame bars a candle in the trade direction closes beyond line + margin,M211 says quickly; no number,AI assumption; owner to decide
+S10,passed,close beyond the far side of the margin and 3 lower-frame bars without closing back,K28 next-candle idea,AI assumption
+S11,role flip (M210 M211),after passing: price leaves then returns within 96 lower bars and a candle closes away again,owner words give no number,AI assumption; owner to decide
+S12,mirror scene,wave-frame line whose last event is a pass against the direction at that time; at most 30 wave bars old; then reaction as S09,owner M210 M211; numbers are free,AI assumption; owner to decide
+S13,same entry,same direction and zone within 16 lower bars = one; big (D+H4) within 4 h and 20 pips = one; small (H1+M15) within 1 h and 20 pips = one,avoid double counting,AI assumption
+S14,warm-up,60 wave bars,enough turns to read,AI assumption
+S15,frames,D and H4 waves with M15; H1 and M15 waves with M5,task allows M1 or M5,AI assumption
+S16,stop,line +/- 0.5 x ATR14 of the wave frame,"owner decided 0.5 ATR outside a pattern edge (M164); using it on a line, and which frame's ATR, is not decided",AI assumption; owner to decide
+S17,target,previous extreme of the big push; else extreme of the last 200 lower bars,M258 chart place,AI assumption
+S18,opposing line / daily wall,nearest line with history before the target / daily swing within 3 x wave ATR ahead,K57 and K10; K10 does not say which ATR; shown only and not used as a filter,AI assumption
+S19,round number,.00/.50; counts as overlap within min(margin 10 pips),with the wave margin it would always overlap,AI assumption; owner to decide
+S20,Fibonacci overlap,38.2 / 50 / 61.8 within the margin of the line; triple axis A uses 50-61.8 (K31),width not given (K37),AI assumption
+S21,pattern search,deck_wave scan.py detectors (copied) on the lower frame; neckline break within the last 16 bars; next candle continues,K28 K33-K35 K38 and that folder's constants,AI assumption
+S22,candle names,deck_wave filters.candle (pin / engulfing / large body); inside bar not counted,K41 K42,AI assumption
+S23,moving average,SMA 20 and 75 on the wave frame; slope over 5 bars,period not in the material (K46); shown only,AI assumption; owner to decide
+S24,cycle,median and quartiles of bars between big lows,meaning of MSA not confirmed; shown only,AI assumption; ask owner
+S25,grounds count,nine yes/no items listed on each card,material has 3 different lists (K51); not used as a filter,AI assumption; owner to decide
