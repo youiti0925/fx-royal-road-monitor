@@ -1,0 +1,7 @@
+big E1 RC+N reproduced trade by trade: 48 trades -79 pips
+big E1 RC+N+W reproduced trade by trade: 9 trades 26 pips
+big E2a RC+N reproduced trade by trade: 21 trades -61 pips
+big E2a RC+N+W reproduced trade by trade: 3 trades -64 pips
+big E2 RC+N reproduced trade by trade: 12 trades -155 pips
+big E2 RC+N+W reproduced trade by trade: 1 trades -49 pips
+big days [252, 256] share of bars {'D1': {'up': np.float64(40.4), 'down': np.float64(26.3), 'none': np.float64(33.3)}, 'D2': {'up': np.float64(38.1), 'down': np.float64(28.5), 'none': np.float64(33.4)}, 'D3': {'up': np.float64(39.6), 'down': np.float64(28.7), 'none': np.float64(31.7)}} unknown % {'D1': np.float64(2.3), 'D2': np.float64(0.4), 'D3': np.float64(10.6)}

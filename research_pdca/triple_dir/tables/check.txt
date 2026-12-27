@@ -1,0 +1,21 @@
+identical small E1 none 2022-05-20 06:55:00 D1/D2/D3 [0, 0, 1] stairs
+identical small E1 none 2022-11-18 01:25:00 D1/D2/D3 [-1, 0, -1] stairs
+identical small E1 D1 2022-12-27 18:30:00 D1/D2/D3 [-1, 0, -1] stop
+identical small E1 D1 2023-04-11 04:25:00 D1/D2/D3 [1, 1, 1] stop
+identical small E1 D2 2022-03-10 07:10:00 D1/D2/D3 [0, 1, 0] stairs
+identical small E1 D2 2023-04-26 18:00:00 D1/D2/D3 [0, -1, 1] stop
+identical small E1 D1D2 2022-03-21 23:00:00 D1/D2/D3 [1, 1, 0] stairs
+identical small E1 antiD1 2022-10-27 03:55:00 D1/D2/D3 [-1, 1, 1] stop
+identical small E1 antiD1 2023-06-02 19:15:00 D1/D2/D3 [-1, 0, 1] stairs
+identical small E1 W 2023-04-21 21:30:00 D1/D2/D3 [1, -1, 1] stop
+identical small E1 W 2023-04-26 07:15:00 D1/D2/D3 [0, -1, 1] stairs
+identical small E2a D2 2022-09-24 04:30:00 D1/D2/D3 [0, -1, 1] neck
+identical small E2a D1none 2023-09-25 06:10:00 D1/D2/D3 [0, 1, 1] neck
+identical small E2 antiD1 2023-06-13 22:45:00 D1/D2/D3 [-1, 1, 1] stairs
+identical small E2 W 2022-04-16 05:40:00 D1/D2/D3 [1, 1, 0] neck
+identical big E1 none 2022-04-14 17:00:00 D1/D2/D3 [1, 0, 0] stairs
+identical big E1 D1 2022-05-26 12:45:00 D1/D2/D3 [-1, 0, 1] stairs
+identical big E1 D3D1 2023-04-21 18:15:00 D1/D2/D3 [1, -1, 1] stop
+identical big E1 antiD1 2023-03-20 14:30:00 D1/D2/D3 [-1, -1, 0] stop
+identical big E1 D1none 2023-11-17 22:45:00 D1/D2/D3 [0, 0, 1] stairs
+cut-off check identical for 20 of 20 trades; pool 1150
