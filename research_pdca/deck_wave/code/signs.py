@@ -72,7 +72,7 @@ def measure(c, ladder, s, frame_tf, e, b, start, line, lower=None, pending=False
     st = int(c.mk.state(htf, KD)[0][j]) * s
     out["k27_same_way_htf"] = {1: "yes", -1: "no", 0: "unknown"}[st]
     # ---- K27(3) 線の先の予約(代わり)
-    ids = ph[(ph >= b - NEAR) & (ph <= n_end - KP)]
+    ids = ph[(ph >= start - NEAR) & (ph < start) & (ph <= n_end - KP)]     # both.py と同じ1つの読み: 形より前の山だけ
     beyond = A.h[ids] - at_b
     prior = bool(((beyond > 0) & (beyond <= POOL_ATR * a)).any())
     to_round = float(np.floor(at_b / B.ROUND) + 1) * B.ROUND - at_b

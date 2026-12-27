@@ -114,7 +114,11 @@ def finish(fig, ax, lows, highs, a, ex, r, s, events, line_values):
     else:
         y = hi - 0.04 * unit if s > 0 else lo + 0.04 * unit
         ax.text(ex + span * 0.29, y, "利確 ↑" if s > 0 else "利確 ↓", fontsize=13, color=M.GREEN, va="center", ha="right")
+    placed = []
     for n, (px, py, word) in enumerate(events):
+        while any(abs(px - qx) < span * 0.05 and abs(py - qy) < unit * 0.04 for qx, qy in placed):
+            px += span * 0.05                           # 重なる丸は右へずらす
+        placed.append((px, py))
         num = word.split()[0]
         ax.plot([px], [py], "o", color=DOT, ms=15, zorder=8)
         ax.text(px, py, num, color="white", fontsize=10, ha="center", va="center", zorder=9, weight="bold")
@@ -169,12 +173,9 @@ def tri_panel(mk, r):
         end = e if broken_side else brk                 # 抜けた線は入る足まで。もう片方は抜けの足まで(交差させない)
         ax.plot([start, end], [f(start), f(end)], color=LINE, lw=3.0, zorder=4)
     events = [(brk, L.c[brk], "1 抜ける" if s > 0 else "1 割れる")]
-    if r.etype == "return":                             # 戻って触れた足 = 抜けの後で線に一番近い足
-        k = np.arange(brk + 2, e + 1)
+    if r.etype == "return":                             # 戻って触れた足 = 反発の足そのもの(入る足)
         broken = up if s > 0 else dn
-        edge = (L.l if s > 0 else L.h)[k]
-        t = int(k[np.argmin(s * (edge - broken(k)))])
-        events += [(t, broken(t), "2 戻って触れる"), (e, r.entry, "3 入る")]
+        events += [(e, broken(e), "2 戻って触れる"), (e, r.entry, "3 入る")]
     else:
         events += [(e, r.entry, "2 入る")]
     return finish(fig, ax, lows, highs, a, e, r, s, events, [up(e), dn(e)])
