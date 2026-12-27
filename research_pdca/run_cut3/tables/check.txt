@@ -1,0 +1,23 @@
+identical big E2a RC+N 2022-05-26 15:45:00 T1 125.106 T2 127.023 K True stairs
+identical big E2a RC+N 2022-11-09 22:15:00 T1 148.41649999999998 T2 147.673 K True stop
+identical big E2a RC+N+K 2022-06-20 11:15:00 T1 131.491 T2 133.591 K True neck
+identical big E2a RC+N+K 2022-12-22 10:00:00 T1 130.391 T2 131.734 K True stairs
+identical big E2 RC+N 2022-05-02 07:30:00 T1 None T2 131.253 K True neck
+identical big E2 RC+N 2023-07-18 11:15:00 T1 137.773 T2 138.459 K False stairs
+identical big E3 RC+N 2023-12-15 10:30:00 T1 146.589 T2 142.481 K False neck
+big cut-off check identical for 7 trades
+identical small E2a RC+N 2022-04-22 12:20:00 T1 127.52799999999999 T2 128.064 K True stairs
+identical small E2a RC+N 2022-08-04 20:40:00 T1 132.283 T2 134.014 K False stairs
+identical small E2a RC+N+K 2022-03-01 00:35:00 T1 115.7635 T2 115.406 K True neck
+identical small E2a RC+N+K 2022-07-29 07:00:00 T1 134.74 T2 134.477 K True neck
+identical small E2a RC+N+notK 2023-09-28 03:45:00 T1 148.848 T2 149.55 K False neck
+identical small E2 RC+N 2023-06-13 22:45:00 T1 139.6845 T2 139.595 K False stairs
+identical small E3 RC+N 2023-06-02 22:35:00 T1 139.95 T2 139.05 K False stairs
+small cut-off check identical for 7 trades
+identical tiny E2a RC+N 2022-03-30 12:46:00 T1 121.975 T2 121.749 K True neck
+identical tiny E2a RC+N 2022-07-26 23:05:00 T1 136.7665 T2 136.478 K False stairs
+identical tiny E2a RC+N 2023-09-30 04:34:00 T1 148.704 T2 149.375 K False neck
+identical tiny E2a RC+N+notK 2023-05-13 04:27:00 T1 135.852 T2 135.732 K False neck
+identical tiny E2 RC+N 2022-05-24 17:41:00 T1 127.362 T2 127.362 K False neck
+identical tiny E3 RC+N 2023-01-06 13:32:00 T1 132.948 T2 133.818 K True neck
+tiny cut-off check identical for 6 trades
