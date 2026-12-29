@@ -1,0 +1,12 @@
+item,value,source
+decision moments,"120 random H1 closes, seed 20261229, >=3 trading days apart",task instruction
+panels,H4 8 weeks + H1 2 weeks,task instruction
+data hole rule,"8 weeks behind / 2 weeks ahead (task said 4 weeks behind; stricter)",AI assumption
+day labels,"trading days counted as 24 H1 bars / 6 H4 bars back",AI assumption
+candles,bid prices; newest H4 candle may be unfinished,AI assumption
+cost,"spread + 0.5 pip",repo convention (run_cut/code/rc.py)
+holding limit,"10 trading days = 2880 M5 bars",task instruction
+gap fill,"stop at open if gapped; target at target",AI assumption
+level passed at entry,skipped and listed,AI assumption
+half split,2023-02-01,AI assumption (repo year split)
+success line,random-side p<0.05 on net pips,AI assumption
