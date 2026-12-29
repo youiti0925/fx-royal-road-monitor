@@ -3,6 +3,19 @@ import sys, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     from full import *
 import raw; raw.nowu=np.datetime64(pd.Timestamp('2022-10-20 06:00')-JST,'ns')
+
+def ind_strips(fig,full,mask,n,xr,y0,h,lab):
+    """MACD and RSI strips under a chart. full = all bars up to now (DataFrame with c), mask = rows shown."""
+    c=full.c; mac=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean(); sig=mac.ewm(span=9,adjust=False).mean(); hist=mac-sig
+    dl=c.diff(); rsi=100-100/(1+dl.clip(lower=0).ewm(alpha=1/14,adjust=False).mean()/(-dl.clip(upper=0)).ewm(alpha=1/14,adjust=False).mean())
+    k=np.arange(n); hh=hist[mask].values
+    a1=fig.add_axes([.07,y0+h+.004,.91,h]); a1.bar(k,hh,.8,color=np.where(hh>=0,UP,DN)); a1.plot(k,mac[mask].values,color='#0044dd',lw=2); a1.plot(k,sig[mask].values,color='#f09000',lw=2); a1.axhline(0,color='#555',lw=1)
+    a1.set_xlim(-1,xr); a1.set_xticks([]); a1.tick_params(labelsize=15); a1.grid(alpha=.3); a1.axvline(n-.5,color='#d00000',lw=2)
+    up=hh[-1]>0; a1.text(n+1,0,f"MACD（{lab}）\n"+("上向き" if up else "下向き"),fontsize=18,va='center',color='#0a6b5a' if up else '#b00000')
+    a2=fig.add_axes([.07,y0,.91,h]); rr=rsi[mask].values; a2.plot(k,rr,color='#7a00cc',lw=2.4); a2.axhline(70,color='#d00000',lw=1.5,ls='--'); a2.axhline(30,color='#0044dd',lw=1.5,ls='--'); a2.set_ylim(10,90)
+    a2.set_xlim(-1,xr); a2.set_xticks([]); a2.tick_params(labelsize=15); a2.grid(alpha=.3); a2.axvline(n-.5,color='#d00000',lw=2)
+    a2.text(n+1,50,f"RSI {rr[-1]:.0f}\n"+("買われすぎ" if rr[-1]>=70 else "売られすぎ" if rr[-1]<=30 else "どちらでもない"),fontsize=18,va='center',color='#7a00cc')
+    return hh[-1],rr[-1]
 NOW3=pd.Timestamp("2022-10-13 21:40"); M=pd.DataFrame(raw.cut('M5',10**6)); M['t']=pd.to_datetime(M.start)+JST
 d=raw.daily(); D=pd.DataFrame(d); D['t']=pd.to_datetime(D.start); D=D[D.t.dt.dayofweek<5].reset_index(drop=True)
 H1=pd.DataFrame(raw.cut('H1',10**6)); H1['t']=pd.to_datetime(H1.start)+JST
@@ -14,12 +27,13 @@ fig.text(.5,.9715,f"今までの機械で一番大きい負け　入る {ENT:.2f
 # 1 daily
 Xd=D[(D.t>='2022-07-25')&(D.t<NOW3.normalize())].reset_index(drop=True); n=len(Xd)
 title(fig,.948,"① 日足：上げの一番上。介入があった値段より上","7月25日〜10月12日")
-ax=fig.add_axes([.07,.745,.91,.185]); cd2(ax,Xd); tk(ax,Xd.t,8); sma(ax,Xd.c.values,20,'#f09000','平均線 20日'); ax.legend(loc='upper left',fontsize=20)
+ax=fig.add_axes([.07,.805,.91,.125]); cd2(ax,Xd); tk(ax,Xd.t,8); sma(ax,Xd.c.values,20,'#f09000','平均線 20日'); ax.legend(loc='upper left',fontsize=20)
 iv=int(Xd.index[Xd.t=='2022-09-22'][0]); ring(ax,iv,145.90,'#d00000',30)
 ax.plot([iv-3,n+8],[145.90,145.90],color='#d00000',lw=3,ls='--',zorder=7)
 ax.annotate("9/22 政府の介入\n145.90 → 140.34（1日で 5.5円 下げ）",(iv,144.2),xytext=(iv-26,147.9),fontsize=20,color='#d00000',arrowprops=dict(arrowstyle='->',lw=3,color='#d00000'),bbox=dict(fc='white',ec='#d00000',pad=3),zorder=12)
 ax.plot(n+.6,ENT,'^',ms=24,color='#0044dd',zorder=12); ax.text(n+2,ENT+.9,f"買った所 {ENT:.2f}\n（介入の値段の上・\n　上げの一番上）",fontsize=20,color='#0044dd',va='center')
 ax.set_xlim(-1,n+18); ax.set_ylim(130.0,150.5); now(ax,n)
+Fd=D[D.t<NOW3.normalize()].reset_index(drop=True); md_=(Fd.t>='2022-07-25'); print('daily macd hist, rsi',ind_strips(fig,Fd,md_,n,n+18,.738,.027,'日足'))
 # 2 M5
 Xm=M[(M.t>='2022-10-13 19:00')&(M.t<='2022-10-13 23:55')].reset_index(drop=True); n=len(Xm); ie=int(Xm.index[Xm.t==NOW3][0])
 title(fig,.716,"② 5分足：発表の急騰を「首の線を越えた」と数えて買った","10月13日 19時〜24時（赤い線の右が、その後）")
@@ -44,7 +58,7 @@ L=[("王道の 3 つの根拠",[("×","半分戻し：来ていない（9% だ�
 ("形",[("×","二つの底：小さすぎる"),("×","三尊・逆三尊：ない"),("×","三角（収束）：ない")]),
 ("入る・降りる",[("×","越えたのは発表の急騰（1本で 60 pips）"),("×","戻って止まるのを待っていない"),("×","利確の場所を決めていなかった"),("×","損切りが遠い（70 pips）")]),
 ("ファンダ・時刻",[("×","発表の 10 分後に買った（資料：前後 60分は入らない）"),("×","介入があった値段（145.90）より上で買い"),("？","指標の表：手元にない（発表の時刻は私の記憶）"),("×","MSA・周期：見ていない")]),
-("テクニカル（助け）",[("△","急騰直後で、平均線・RSI は当てにならない")])]
+("テクニカル（助け）",[("×","日足の MACD：勢いが落ちている（下向き）"),("×","日足の RSI：買われすぎ（一番上で買い）")])]
 G={'○':'#008a00','×':'#d00000','△':'#c07000','？':'#666666'}
 for ci,col in enumerate([L[:3],L[3:]]):
     x=.05+.44*ci; y=.388

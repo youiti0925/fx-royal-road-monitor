@@ -3,6 +3,19 @@ import sys, io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     from full import *
 import raw; raw.nowu=np.datetime64(pd.Timestamp('2022-07-13 06:00')-JST,'ns')
+
+def ind_strips(fig,full,mask,n,xr,y0,h,lab):
+    """MACD and RSI strips under a chart. full = all bars up to now (DataFrame with c), mask = rows shown."""
+    c=full.c; mac=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean(); sig=mac.ewm(span=9,adjust=False).mean(); hist=mac-sig
+    dl=c.diff(); rsi=100-100/(1+dl.clip(lower=0).ewm(alpha=1/14,adjust=False).mean()/(-dl.clip(upper=0)).ewm(alpha=1/14,adjust=False).mean())
+    k=np.arange(n); hh=hist[mask].values
+    a1=fig.add_axes([.07,y0+h+.004,.91,h]); a1.bar(k,hh,.8,color=np.where(hh>=0,UP,DN)); a1.plot(k,mac[mask].values,color='#0044dd',lw=2); a1.plot(k,sig[mask].values,color='#f09000',lw=2); a1.axhline(0,color='#555',lw=1)
+    a1.set_xlim(-1,xr); a1.set_xticks([]); a1.tick_params(labelsize=15); a1.grid(alpha=.3); a1.axvline(n-.5,color='#d00000',lw=2)
+    up=hh[-1]>0; a1.text(n+1,0,f"MACD（{lab}）\n"+("上向き" if up else "下向き"),fontsize=18,va='center',color='#0a6b5a' if up else '#b00000')
+    a2=fig.add_axes([.07,y0,.91,h]); rr=rsi[mask].values; a2.plot(k,rr,color='#7a00cc',lw=2.4); a2.axhline(70,color='#d00000',lw=1.5,ls='--'); a2.axhline(30,color='#0044dd',lw=1.5,ls='--'); a2.set_ylim(10,90)
+    a2.set_xlim(-1,xr); a2.set_xticks([]); a2.tick_params(labelsize=15); a2.grid(alpha=.3); a2.axvline(n-.5,color='#d00000',lw=2)
+    a2.text(n+1,50,f"RSI {rr[-1]:.0f}\n"+("買われすぎ" if rr[-1]>=70 else "売られすぎ" if rr[-1]<=30 else "どちらでもない"),fontsize=18,va='center',color='#7a00cc')
+    return hh[-1],rr[-1]
 NOW2=pd.Timestamp("2022-07-06 09:15"); M=pd.DataFrame(raw.cut('M5',10**6))
 d=raw.daily(); D=pd.DataFrame(d); D['t']=pd.to_datetime(D.start); D=D[D.t.dt.dayofweek<5].reset_index(drop=True)
 H4=pd.DataFrame(raw.cut('H4',10**6)); H4['t']=pd.to_datetime(H4.start)+JST
@@ -29,7 +42,7 @@ ax.set_xlim(-1,n+29); ax.set_ylim(113.6,141.5); now(ax,n)
 # 2 H4
 X4=H4[(H4.t>='2022-06-13')&(H4.t+pd.Timedelta('4h')<=NOW2)].reset_index(drop=True); n=len(X4)
 title(fig,.778,"② 4時間足：2週間 横ばい。その真ん中で買っている","6月13日〜7月6日 朝")
-ax=fig.add_axes([.07,.628,.91,.138]); cd2(ax,X4); tk(ax,X4.t,18)
+ax=fig.add_axes([.07,.676,.91,.090]); cd2(ax,X4); tk(ax,X4.t,18)
 r0=int(X4.index[X4.t>='2022-06-21 18:00'][0]); ax.add_patch(Rectangle((r0,RLO),n+1-r0,RHI-RLO,fc='#888',alpha=.13,ec='#555',lw=2.5,ls='--',zorder=1))
 T(ax,r0+1,RHI+.22,f"横ばいの上の端 {RHI:.2f}",'#555',fs=20); T(ax,r0+1,RLO-.22,f"横ばいの下の端 {RLO:.2f}",'#555',fs=20)
 hs=[int(X4[(X4.t>=s)&(X4.t<e)].h.idxmax()) for s,e in [("2022-06-29","2022-06-30"),("2022-07-05","2022-07-06")]]
@@ -41,6 +54,7 @@ ax.axhspan(z618,z50,xmin=hs[1]/(n+26),color='#ffb000',alpha=.45,zorder=2)
 ax.text(n+1.5,z50-.05,"機械が測った波は\nこの小さい波（1.6円）。\nその半分戻し",fontsize=19,color='#8a4a00',va='top')
 ring(ax,n-.3,ENT,'#0044dd',26); ax.text(n+1.5,ENT+.5,f"買った所 {ENT:.2f}\n（横ばいの真ん中）",fontsize=20,color='#0044dd',va='center')
 ax.set_xlim(-1,n+25); ax.set_ylim(133.7,137.9); now(ax,n)
+F4=H4[H4.t+pd.Timedelta('4h')<=NOW2].reset_index(drop=True); m4=(F4.t>='2022-06-13'); print('H4 macd hist, rsi',ind_strips(fig,F4,m4,n,n+25,.624,.019,'4時間足'))
 # 3 M5 with after
 Xm=M[(M.t>='2022-07-06 04:00')&(M.t<='2022-07-06 13:00')].reset_index(drop=True); n=len(Xm); ie=int(Xm.index[Xm.t==NOW2][0])
 title(fig,.604,"③ 5分足：形が小さい。越えたが、すぐ戻された","高さ 15 pips・35分の形。7月6日 4時〜13時")
@@ -71,7 +85,7 @@ L=[("王道の 3 つの根拠",[("×",f"日足の半分戻し：来ていない�
 ("向き",[("○","日足：上向き"),("×","4時間足：2週間 横ばいの真ん中"),("×","4時間足：山が下がっている"),("？","週足：データ不足で見ていない")]),
 ("形",[("△","二つの底（とても小さい）"),("×","三尊・逆三尊：ない"),("×","三角（収束）：ない"),("×","斜めの線：引ける線がない")]),
 ("入る・降りる",[("○","首の線を実体で越えた（11 pips）"),("×","戻って止まるのを待っていない"),("×","利確の場所を決めていなかった"),("×",f"利確は損切りの {rw/rk:.1f} 倍（2 倍に足りない）"),("×","すぐ上に横ばいの山（壁）")]),
-("テクニカル（助け）",[("△","1時間足の平均線：20本より下、75本より上"),(mk(hist>0),"MACD 上向き" if hist>0 else "MACD 下向き"),("△",f"RSI {rs:.0f}：どちらでもない"),("○","日足の平均線 20 日より上")]),
+("テクニカル（助け）",[("△","1時間足の平均線：20本より下、75本より上"),("△","MACD：4時間足は上向き、1時間足は下向き"),("△","RSI：どちらでもない（4時間足 53）"),("○","日足の平均線 20 日より上")]),
 ("ファンダ・時刻",[("○","介入が心配な値段から遠い"),("？","ファンダ：表で未確認"),("？","指標の時刻：2022 年の表がない"),("×","MSA・周期：見ていない")])]
 G={'○':'#008a00','×':'#d00000','△':'#c07000','？':'#666666'}
 for ci,col in enumerate([L[:3],L[3:]]):
