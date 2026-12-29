@@ -5,6 +5,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "research_pdca/eye_test/code"))
+sys.path.insert(0, str(ROOT / "scripts"))
+import conditions_gate
+BANNER = conditions_gate.require(ROOT / "research_pdca/eye_test2")   # stops unless every required item is answered
 import numpy as np, pandas as pd
 from common import load, SEED, PIP                   # eye_test: data 2022-02-11..2024-01-31 only
 from score import m5_bars, walk, stats               # eye_test: M5 first touch (10 trading days, both = stop, +0.5 pip)
