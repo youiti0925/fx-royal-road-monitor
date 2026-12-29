@@ -19,8 +19,9 @@ def saved():
 
 
 def cut(part):
-    A = saved(); A = A[A.signal.isin(["S1", "S2", "S3", "S4"])].reset_index(drop=True)
-    pick = np.random.default_rng(SEED).choice(len(A), 30, replace=False)[part::2]
+    """part 0/1: the 30 of the task (S1..S4). part 2: 10 extra from the pattern signals only (S3 dominates the 30)."""
+    A = saved(); A = A[A.signal.isin(["S1", "S2", "S3", "S4"] if part < 2 else ["S1", "S2", "S4"])].reset_index(drop=True)
+    pick = np.random.default_rng(SEED).choice(len(A), 30, replace=False)[part::2] if part < 2 else np.random.default_rng(SEED).choice(len(A), 10, replace=False)
     m1 = gen.load_m1(); rows = []
     for k in pick:
         r = A.iloc[k]; T = r.time_utc
