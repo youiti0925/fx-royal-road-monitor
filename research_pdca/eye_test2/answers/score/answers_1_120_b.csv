@@ -1,0 +1,4 @@
+group,trades,wins,losses,win_pct,net_pips,yen_10000,avg_win_pips,avg_loss_pips,median_pips
+own levels,18,5,13,27.8,80.0,8001.0,110.0,-36.1,-27.2
+"own levels, year 1",8,1,7,12.5,-35.3,-3529.0,185.1,-31.5,-27.2
+"own levels, year 2",10,4,6,40.0,115.3,11529.0,91.2,-41.6,-30.9

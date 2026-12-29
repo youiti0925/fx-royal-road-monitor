@@ -1,0 +1,7 @@
+group,take_rate_pct,trades,wins,losses,win_pct,net_pips,yen_10000,avg_win_pips,avg_loss_pips,median_pips
+not mirrored: taken RC+N,17.5,10,2,8,20.0,-9.7,-970.0,35.0,-10.0,-6.8
+not mirrored: passed RC+N,17.5,47,18,29,38.3,690.2,69016.0,55.3,-10.5,-6.5
+not mirrored: taken own,17.5,10,3,7,30.0,59.4,5936.0,99.4,-34.1,-27.2
+mirrored: taken RC+N,12.7,8,1,7,12.5,-58.8,-5880.0,7.8,-9.5,-7.9
+mirrored: passed RC+N,12.7,55,17,38,30.9,256.4,25637.0,48.8,-15.1,-8.7
+mirrored: taken own,12.7,8,2,6,25.0,20.6,2065.0,125.9,-38.5,-30.9

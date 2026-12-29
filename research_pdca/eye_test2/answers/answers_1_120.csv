@@ -1,0 +1,121 @@
+id,decision,stop,target,grounds,reason
+cand_001,pass,,,1,"sharp H1 rebound broke prior highs, momentum against the sell"
+cand_002,pass,,,0,selling against a strong H4 uptrend
+cand_003,pass,,,0,"selling at the low with support just below, no pullback"
+cand_004,take,100.16,99.20,2,"downtrend, pullback to about half and flipped level 100, small double top"
+cand_005,take,100.18,99.30,2,"downtrend, rally rejected at half / old support 100.5, double top broke"
+cand_006,pass,,,0,uptrend but no real pullback and ceiling 100.4 just above
+cand_007,pass,,,0,buying after a long steep run with no pullback
+cand_008,pass,,,0,"strong fall, only a tiny rebound, low just below"
+cand_009,pass,,,0,"H4 structure broken by the drop, buy not aligned"
+cand_010,pass,,,0,"selling into the range low, no pullback"
+cand_011,pass,,,0,"selling at the fresh low, no pullback"
+cand_012,pass,,,0,"crash of huge candles, do not chase"
+cand_013,pass,,,0,"near the top of a long run, no pullback, high just above"
+cand_014,pass,,,0,"flat at range low after the drop, no pullback for a sell"
+cand_015,pass,,,0,"violent spike broke the structure, sharp rebound"
+cand_016,pass,,,0,"buying right under the 100.0-100.6 resistance"
+cand_017,pass,,,0,"H4 lower highs, buy right under old high 100.2"
+cand_018,pass,,,0,"selling at the low, no pullback"
+cand_019,pass,,,0,"after a huge vertical spike, wait"
+cand_020,take,99.83,100.45,2,"H4 higher lows, pullback to old highs, double bottom"
+cand_021,pass,,,0,"buy right under the old high 100.3 after a V rebound"
+cand_022,pass,,,0,"H4 downtrend, buy after a long rally without pullback"
+cand_023,pass,,,0,"buying into a ceiling tested many times"
+cand_024,pass,,,0,"ceiling at 100, no pullback"
+cand_025,pass,,,0,"sharp crash candles, do not chase"
+cand_026,pass,,,0,"selling onto support 100, H4 recent swing is up"
+cand_027,pass,,,1,"downtrend but rebound too shallow, low just below"
+cand_028,pass,,,0,"sell against H4 uptrend"
+cand_029,pass,,,0,"buying into a flat ceiling"
+cand_030,take,100.25,99.35,2,"H4 lower highs, pullback to half / flipped 100, double top"
+cand_031,pass,,,0,"parabolic run, buy at the top with no real pullback"
+cand_032,pass,,,0,"H1 lower highs after spike, no zone"
+cand_033,pass,,,0,"buying into the old high 100.4 after a long rally"
+cand_034,take,99.65,101.00,3,"H4 uptrend, pullback to half / old resistance, double bottom"
+cand_035,pass,,,0,"steep run, no pullback"
+cand_036,pass,,,0,"H4 lower highs, buy after a sharp drop"
+cand_037,pass,,,0,"sell against rising H4 lows and highs"
+cand_038,pass,,,0,"vertical spike, do not chase"
+cand_039,pass,,,0,"extended uptrend, no pullback"
+cand_040,pass,,,0,"huge one-candle spike, wait"
+cand_041,pass,,,0,"range top area, only shallow pullback"
+cand_042,pass,,,0,"buying just under resistance 100.2-100.5"
+cand_043,pass,,,0,"H1 lower highs, choppy range, no zone"
+cand_044,pass,,,0,"buy against H4 downtrend"
+cand_045,pass,,,0,"selling at the fresh low, no pullback"
+cand_046,take,99.62,101.30,3,"H4 uptrend, pullback to half-61.8 / old highs, double bottom"
+cand_047,pass,,,1,"rebound not clearly at a zone, H1 lows rising, choppy"
+cand_048,pass,,,0,"extended rally, no pullback"
+cand_049,take,99.78,100.65,2,"H4 uptrend, pullback to half and old highs 100, quick double bottom"
+cand_050,pass,,,1,"downtrend but choppy around 100, weak location"
+cand_051,pass,,,0,"no clear H4 trend after the crash, lower highs, mid-range"
+cand_052,pass,,,0,"selling near the lows, target under 2x stop"
+cand_053,pass,,,0,"parabolic run, no pullback"
+cand_054,pass,,,0,"range, price in the middle to upper part, no clear edge"
+cand_055,pass,,,0,"extended uptrend, buying new highs"
+cand_056,pass,,,0,"H4 stalled range, H1 lower highs, no zone"
+cand_057,take,100.18,99.10,2,"H4 lower high and low, rebound to half of drop, double top"
+cand_058,take,100.33,99.30,2,"strong downtrend, rebound to half and lower high, double top"
+cand_059,pass,,,1,"pullback too shallow for the leg, lower highs on H1"
+cand_060,pass,,,0,"huge spike, wait"
+cand_061,pass,,,1,"5m top is tiny and messy, price mid-range after bounce"
+cand_062,pass,,,1,resistance 100.5 just ahead
+cand_063,pass,,,0,"shallow retrace, not at a sell zone"
+cand_064,take,99.68,100.75,2,H4 uptrend pullback to old resistance turned support
+cand_065,pass,,,0,"selling at the lows, no pullback"
+cand_066,pass,,,0,"after spike candle, higher TF not up"
+cand_067,pass,,,1,retrace shallow and below the zone
+cand_068,pass,,,0,mid-range on higher TF
+cand_069,pass,,,0,no pullback after strong run
+cand_070,take,99.83,100.55,2,uptrend pullback to 100 support with 5m double bottom
+cand_071,pass,,,1,"noisy range, support just below"
+cand_072,pass,,,0,buying into resistance at the top
+cand_073,pass,,,0,higher TF range and mid-range
+cand_074,pass,,,0,"no real pullback, at the highs"
+cand_075,pass,,,0,flat range at the top
+cand_076,pass,,,1,support just below after deep drop
+cand_077,pass,,,0,"selling at the lows, no pullback"
+cand_078,pass,,,0,higher TF not up
+cand_079,take,99.86,100.35,2,uptrend dip to held support with 5m double bottom
+cand_080,pass,,,0,selling on support with no pullback
+cand_081,pass,,,0,no pullback after vertical rally
+cand_082,take,99.60,101.00,2,uptrend deep pullback to old resistance zone with double bottom
+cand_083,pass,,,0,selling at the lows into support
+cand_084,pass,,,2,target to prior high is under 2x the stop
+cand_085,pass,,,0,selling against higher TF up move
+cand_086,pass,,,0,selling into support after big fall
+cand_087,pass,,,0,flat 5m and no real pullback
+cand_088,pass,,,0,shallow pullback after strong run
+cand_089,pass,,,0,shallow pullback after steep run
+cand_090,pass,,,0,selling on support
+cand_091,pass,,,1,"shallow pullback, target under 2x stop"
+cand_092,pass,,,0,buying against higher TF downtrend
+cand_093,pass,,,1,"price already fallen below the sell zone, tiny pattern"
+cand_094,pass,,,0,selling into a strong rally with no clear downtrend
+cand_095,pass,,,0,buying into prior highs
+cand_096,pass,,,0,selling into support with no pullback
+cand_097,pass,,,0,higher TF not down
+cand_098,pass,,,0,after spike with no pullback
+cand_099,pass,,,0,vertical run with no pullback
+cand_100,pass,,,1,"shallow rally, target under 2x stop"
+cand_101,take,99.82,100.45,2,uptrend dip to old highs turned support with double bottom
+cand_102,pass,,,0,"shallow bounce, selling near recent low"
+cand_103,pass,,,0,"selling at new low, no pullback"
+cand_104,pass,,,0,selling into support range
+cand_105,take,100.25,99.15,3,"downtrend retrace to old support, double top broke neckline"
+cand_106,pass,,,1,"choppy spike, support shelf just below"
+cand_107,pass,,,0,price below the sell zone and on support
+cand_108,pass,,,0,selling just above support after long fall
+cand_109,pass,,,0,flat range
+cand_110,pass,,,0,range bottom with support
+cand_111,pass,,,1,tiny pattern after drift and no clear zone at entry
+cand_112,pass,,,0,flat after spike with no real pullback
+cand_113,pass,,,0,"no pullback, buying at highs"
+cand_114,pass,,,0,"no real pullback, prior high close ahead"
+cand_115,take,99.74,100.55,2,uptrend dip to old highs with 5m double bottom
+cand_116,pass,,,0,mid-range below the sell zone
+cand_117,take,100.30,99.05,3,"downtrend half retrace to old support, double top broke neckline"
+cand_118,pass,,,0,selling into range support
+cand_119,pass,,,0,"selling at the lows, no pullback"
+cand_120,take,100.36,99.20,2,downtrend rally to old resistance with double top
