@@ -1,0 +1,2 @@
+wait,invalid,no_answer,outcomes,runs,net_pips_mean,net_pips_p95,p_net,win_pct_mean,win_pct_p95,p_win
+116,0,0,"{'stop': 3, 'target': 1}",1000,-279.0,-128.8,0.4755,11.9,25.0,0.4755
