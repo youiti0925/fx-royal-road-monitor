@@ -31,3 +31,11 @@ Development years, used many times. All sizes are AI assumptions (ASSUMPTIONS.cs
 - code/td.py (generator + must-pass check), code/pics.py
 - tables/mustpass.txt (diagnosis output)
 - ../../docs/research/round151/mustpass_fail.png
+
+## Version 2 (PREREG_v2.md; written after the v1 failure, before any totals): MUST-PASS FAILED again. Stopped. No totals.
+- Now matches the hand reading: lows 126.36 / 126.55 / 126.68, neckline 127.58, break bar 5/30 21:00 JST, stop 127.34, T2 131.35.
+- E (K42): the 08:00 bar (hand's confirming candle) has body 16.3 pips; 1.0 x ATR = 17.8. The next bar (body 41) triggers: entry 10:00 at 128.20.
+- F (K56): risk 86 pips, measured-move T1 128.80 = +60 pips, RR 0.70 < 2. The main version drops the good example.
+- Arithmetic only, not a run: at the hand entry 127.79, RR to 128.80 would be 2.3.
+- The tension: waiting for a 1 ATR candle (K42) moves the entry away from the stop and toward the target, which RR 2 (K56) then rejects.
+- Files: code/td2.py, code/pics2.py, tables/mustpass_v2.txt, ../../docs/research/round151/mustpass_v2_fail.png
