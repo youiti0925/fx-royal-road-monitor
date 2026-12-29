@@ -1,0 +1,10 @@
+id,assumption,value,source
+A01,"5-minute swing low (high) = lowest (highest) of 2 bars each side, confirmed by the close before the fill; must be on the loss side of the entry",2 bars,AI assumption - undecided
+A02,buffer outside a stop point,spread at the fill + 1 pip,AI assumption - undecided (0.5 ATR is no longer treated as an owner decision)
+A03,bars the resting order lives after the break bar,12,AI assumption - undecided
+A04,neckline break = K28 (0.3 x M5 ATR14 and next bar further),0.3 ATR,materials K28; applying it on M5 is AI
+A05,entry = resting order at the neckline (no reversal sign at the fill),neck,AI assumption - conflicts with K24
+A06,pattern detector (2 x ATR zigzag; ends within 0.5 ATR; near the pullback extreme within 0.5 ATR),from signal_rebuild,AI (0.5 ATR level match is K34)
+A07,stop D: H&S = right shoulder (slides 8/19); double = the second (later) bottom/top as its equivalent. Stop C = deepest point of the pattern (H&S: head),,D for a double is AI reading of the slides
+A08,counter-move size that arms the setting,>= 1 ATR of H4 (big) / H1 (small),task instruction
+A09,cancel the order when the higher direction changes,yes,AI (from K08)
