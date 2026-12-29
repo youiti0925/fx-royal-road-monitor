@@ -1,0 +1,98 @@
+column,core_id
+time_utc,
+time_jst,
+side,
+price,
+atr_dir_pips,K10 K28
+counter_move_atr,K24
+pullback_extreme,K24 K53
+pullback_extreme_time_jst,K24 K53
+trigger_body_atr,K42
+K42_trigger_body_ge_1atr,K42
+K07_weekly_dir,K07 K08 K11
+K07_daily_dir,K07 K08 K11
+K07_h4_dir,K07 K08 K11
+K07_h1_dir,K07 K08 K11
+whole_leg_start,K31 K32
+whole_leg_end,K31 K32
+K31_depth_whole_pct,K31
+K31_reached_50,K31
+K31_in_50_618,K31
+K53_beyond_786,K53
+depth_last_pct,K31 K32
+last_in_50_618,K31 K32
+K36_flip_at_pullback,K36
+flip_lo,K36
+flip_hi,K36
+flip_position,K36
+K23_band_touches,K23
+K23_band_3plus,K23
+K17_line_exists,K17 K22
+K17_line_touched,K17 K22
+K17_line_broken,K17 K22
+round_ahead_pips,K23
+pullback_to_round_or_half_pips,K23
+K10_wall_level_pips,K10
+K10_wall_level_kind,K10
+K10_wall_level_atr_h1,K10
+K10_wall_level_atr_h4,K10
+K10_wall_level_atr_d,K10
+K10_wall_level_within3_h1,K10
+K10_wall_level_within3_h4,K10
+K10_wall_level_within3_d,K10
+K10_wall_any_pips,K10
+K10_wall_any_kind,K10
+K10_wall_any_atr_h1,K10
+K10_wall_any_within3_h1,K10
+K10_wall_any_atr_h4,K10
+K10_wall_any_within3_h4,K10
+K10_wall_any_atr_d,K10
+K10_wall_any_within3_d,K10
+stop,K52 K53
+risk_pips,K52
+target1,K52 K57
+rr1,K56
+K56_rr1_ge_2,K56
+target2,K52 K57
+rr2,K56
+K56_rr2_ge_2,K56
+target1_from,K52 K57
+K34_double_at_pullback,K33 K34 K38
+K28_neck_broken_03atr,K28 K33
+K28_next_bar_continued,K28 K33
+K43_retest_gap_atr,K43
+K43_returned_to_neck,K43
+break_body_atr_m5,K42
+next_body_atr_m5,K42
+K29_axis_A_zone,K29
+K29_axis_B_shape,K29
+K29_axis_C_flip,K29
+K30_axis_count,K30
+h1_sma20,K44 K45
+h1_sma75,K44 K45
+h1_macd_sign,K44 K45
+h1_macd_slope,K44 K45
+h1_macd_hist_slope,K44 K45
+h1_rsi,K44 K45
+h1_rsi_zone,K44 K45
+h4_sma20,K44 K45
+h4_sma75,K44 K45
+h4_macd_sign,K44 K45
+h4_macd_slope,K44 K45
+h4_macd_hist_slope,K44 K45
+h4_rsi,K44 K45
+h4_rsi_zone,K44 K45
+K06_range24h_over_daily_atr,K06
+range24h_ge_2_daily_atr,K06
+move24h_vs_side,K06
+K03_us_event_60min,K03
+us_events,K02 K03
+K03_japan_event_60min,K03
+K05_in_158_162,K05
+yield_gap,K01
+yield_gap_change20,K01
+K01_yield_gap_dir,K01
+hour_jst,K68
+weekday_jst,K68
+scene_no_same_leg_end,
+unknown_reasons,
