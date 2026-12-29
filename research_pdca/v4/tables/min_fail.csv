@@ -1,0 +1,36 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 21・半分 24・入っていない 0。 ※全部の条件での評価ではない。
+# 実験。勝ち負けは計算していない(入りの本数だけ)。観測専用 / READY通知不可 / 売買未使用。
+size,gates_failed_at_the_best_moment,lines
+BIG,4,1
+BIG,5,5
+BIG,6,24
+BIG,7,65
+BIG,8,140
+BIG,9,221
+BIG,10,346
+BIG,11,501
+BIG,12,555
+BIG,13,561
+BIG,14,541
+BIG,15,396
+BIG,16,219
+BIG,17,123
+BIG,18,29
+BIG,19,7
+SMALL,4,3
+SMALL,5,14
+SMALL,6,88
+SMALL,7,264
+SMALL,8,505
+SMALL,9,1054
+SMALL,10,1745
+SMALL,11,2379
+SMALL,12,2220
+SMALL,13,1699
+SMALL,14,1287
+SMALL,15,798
+SMALL,16,399
+SMALL,17,171
+SMALL,18,41
+SMALL,19,13
+SMALL,20,1
