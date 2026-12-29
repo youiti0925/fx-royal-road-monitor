@@ -1028,3 +1028,25 @@
 
 ## 全部は読んでいない可能性がある README（前半を中心に読んだ）
 big_trend、big_wave、clean_v2、cond_score、confirm_2023、confirm_2024、confirm_2025、confirm_2025_cause、confirm_line_shape、confirm_zone_shape、countermeasure、deck_wave、direction_audit、direction_fix、dow_ride、edge_vs_random、edge_vs_random2、entry2、exit_chart、exit_design、experiment_1y、fade_signs、fakeout、limit_entry、line_shape_small、line_turn、news_surprise、order_marks、pullback_entry、pullback_turn、range_fix、range_fix2、rates_direction、repro_blind、royal_repair、royal_sma、scalp_3tf、scene3、scene4、session_methods、slant_lines、slant_owner、sma_1h、sma_ride、sma_where、small_funnel、small_same_entry、small_wave、smc、stop_study、topdown、tp_places、trader_rules、watch_lines、wave_line2、wave_range、yucheru_claims、zone_turn、zone_year2
+
+## 2026-12-29 sheet20(追記:一覧を作った後に足した分)
+- 試した事:前の機械の候補 269 から選ばずに 20 場面を取り、45 項目を全部並べた絵を作って、結果を知らない読み手 4 人(同じ場面を 2 人ずつ)に ○× を付けさせた
+- 見て入る:読み手は入らない。全 20 場面「見送り」
+- 条件の点検:45 項目のうち、入っている 26・半分 15・入っていない 4
+- 期間:ドル円 2022-02-11〜2024-01-31(何度も使った)
+- 結果1:読み手 2 人の印が同じ 86%(773/900)。○と×が逆 0/540
+- 結果2:× が多い項目:半分戻しなし 20/20、三つの根拠なし 20/20、すぐ先に壁 19/20、入れ替わりの線なし 17/20、もうけ÷損 2 未満 16/20
+- 結果3:前の機械のこの 20 回:5 勝 15 敗、+93 pips
+- 門:通していない(実験)
+- 結論:前の機械の候補は王道の場面ではない。この 20 枚からは「どの○が効くか」は見えない
+- 注意:20 枚。絵の自動の向きの印に間違いがあった(3 場面)
+
+## 2026-12-29 zone_scenes
+- 試した事:前の機械を使わず、「日足と4時間足の向きがそろう → 50〜61.8% 戻し → 線がある → 1時間足が流れの向きに戻る」時刻を探した。結果は数えていない
+- 条件の点検:45 項目のうち、入っている 16・半分 20・入っていない 9
+- 期間:ドル円 2022-02-11〜2024-01-31
+- 結果1:場面の数(2 年):直近の日足の波 4(週 0.04)、直近の4時間足の波 36(週 0.35)、全体の流れ・日足 3、全体の流れ・4時間足 6。目標(大きい波 週 1 回)に足りない
+- 結果2:全場面で「すぐ先に壁(4時間足 ATR×3 以内)」に当たる。切りのいい円がほぼ必ずその中にあるため。壁の測り方(どの足の ATR か)は AI の仮定
+- 門:通していない(実験)。勝ち負けは未計算
+- 似ている前の回:trendfirst(12/23、大きい足の向きを最初の関門)、zone_first(12/27、戻しの最初の到着だけ:10 回)、topdown(12/29:7〜8 回)。どれも「上の足から絞ると回数が少ない」で同じ
+- 注意:どの波を測るかは所有者が決めていた(M164・M167・M168:全体の流れが主)。AI は「未決」と書いて指示を出していた(間違い)

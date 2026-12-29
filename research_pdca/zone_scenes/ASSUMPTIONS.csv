@@ -1,0 +1,20 @@
+thing,value,source_or_note,status
+swing size for direction,"5 bars each side on weekly, daily, H4, H1",M166 confirmed it on one H4 picture only; K16 (size per timeframe) is open,AI の仮定 (H4 は所有者確認 M166)
+direction start,"first body close beyond the last confirmed swing high / low",as zone_year2/check/own.py,AI の仮定
+direction bars for daily / weekly,"completed days (07:00 JST) and weeks (Mon-Fri) built from H1",sheet20 used the partial day; the finder does not,AI の仮定
+weekly unknown,allowed and flagged,asked in this task; CORE K07 allows unknown,AI の仮定
+data window,bars from 2022-02-11 to 2024-01-31,weekly direction is unknown until 2022-09,AI の仮定
+latest leg (D / H),"zigzag reversal 3 x ATR14 (daily) / 2 x ATR14 (H4); from the last confirmed swing to the furthest H1 price since",sizes as sheet20; after large moves a swing can stay unconfirmed for weeks,AI の仮定
+whole-flow leg (WD / WH),"from the extreme where the current direction started to the furthest price since",owner M164 M167 M168 (whole flow); how the start is found by program is mine,AI の仮定
+pullback reached,"H1 high/low at or past 50%; void past 78.6%; deeper than 61.8% kept",K31 K53; how to treat 61.8-78.6% is not written,AI の仮定
+level window and width,"H4 bars of the last 26 weeks; width 0.25 x H4 ATR; pivots 2 bars each side; touches 4+ bars apart; within 0.5 x H4 ATR of the zone",0.5 ATR was given in the task; the rest as sheet20,AI の仮定
+flipped level,"2+ swing highs in a band, then H4 close 0.3 x ATR above it, no later close 0.3 x ATR below (sells mirrored)",K36; 0.3 ATR borrowed from K28 for '力強く',AI の仮定
+which level is shown,"a flipped one first, then nearest the middle of the zone",mine; can show a band that lies on the target side of the entry,AI の仮定
+trigger,"first H1 body in the trend direction closing beyond the previous H1 low/high, later than the bar that reached the zone",K24 K40 name candle signs; this definition is from the task,AI の仮定
+zone visit,"one scene per visit; a new visit needs a whole H1 bar 1 x H4 ATR back past the 50% price and then the zone reached again",mine,AI の仮定
+entry,"open of the next minute (buy at ask, spread floor 0.4 pip)",as sheet20,AI の仮定
+stop,"pullback extreme +/- 0.1 x H4 ATR",K55 does not say how far; owner M164 said 0.5 ATR for pattern ends (not this case),AI の仮定
+target 1,"near edge of H4 band 3+ touches with a daily swing inside (5 weeks, else 26 weeks, else daily swing)",owner M162 Q7 'nearest major line'; what makes a line major is mine,AI の仮定
+target 2,the leg's extreme,asked in this task; K57 names measured move or major level,AI の仮定
+wall,"nearest of major band, daily swing, weekly swing, whole-yen number",as sheet20,AI の仮定
+calendar / yields / ATR / averages,as sheet20 ASSUMPTIONS.csv,,AI の仮定
