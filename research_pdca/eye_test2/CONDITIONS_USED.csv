@@ -1,0 +1,51 @@
+id,in_reading,note,requirement
+K01,no,ファンダの向き:絵にも手順にもない,"Before any chart reading, each candidate records the fundamental big direction (rates, central-bank stance, currency str"
+K02,no,指標の日程表:2022〜2023年の表が手元にない,"A dated calendar of danger events (FOMC, BOJ/ECB/BOE, CPI, PCE, NFP, GDP, official speeches) from a named real source co"
+K03,no,発表の前後60分は入らない:時刻を隠した絵なので見られない,No new entry when a high-impact release is within 60 minutes before or after.
+K05,no,介入の値段:値段を隠した絵なので見られない,"When officials use escalation wording or price is near the intervention band (USD/JPY 158-162), the yen-selling (long) s"
+K06,in,,"During a sharp fall (crisis), no counter-trend buy on the first rebound (""do not catch the falling knife""); normal techn"
+K07,part,4時間足と1時間足だけ。週足・日足は絵にない,"Trend direction is judged on weekly, daily, 4-hour and 1-hour charts, top-down, before the entry timeframe is looked at;"
+K08,in,,"Never enter against the higher-timeframe direction: higher timeframe up means buys only, down means sells only."
+K09,part,上の足の戻しの所で下の足の形を探す、は入っている。足は2段だけ,The flow is higher -> middle -> lower timeframe: the lower-timeframe pattern is searched only where the higher timeframe
+K10,part,「すぐ先の壁」は入っている。日足・週足の壁、ATR×3 の数字はない,"If a major daily/weekly support, resistance or round number lies directly ahead within ATR x3, do not enter (hidden wall"
+K13,in,,"Market structure is classified by Dow theory from confirmed swing highs and lows (HH, HL, LH, LL) into uptrend, downtren"
+K14,in,,A trend continues until the last pullback low (or last rally high) is broken by a candle body close; a wick alone is not
+K15,in,,"Dow structure is a reason for the trade direction, not only a label: entry direction must equal the Dow direction of the"
+K17,part,斜めの線は引かせたが、所有者の引き方(一番安い所から、20本以上あける)は渡していない,"A slanted trendline follows the owner rule: it starts at the lowest low (or highest high) of the period, its two end poi"
+K18,part,同上,"When several lines fit the same period, only the steepest one / the one from the most extreme start is kept."
+K20,no,線の決まりを消さない:読みでは関係しない,Added conditions must not delete the owner line rule or make needed lines disappear.
+K22,in,,"Slanted lines must actually be drawn and used: support, resistance, horizontal lines, trendlines and necklines are all p"
+K23,part,「3回当たり」だけ。上の足で引ける・切りのいい数字・新しさ、はない,"A horizontal line is adopted only after the 4 filters: drawable on a higher timeframe, 3 or more touches (2 or fewer is "
+K24,in,,"Wait in a zone, not on a line: entries are not taken at the exact touch of a price; the zone must be reached and then a "
+K25,in,,Inside a converging formation (between an upper and a lower line) there is no entry; direction is judged only after one 
+K27,part,抜ける前のため込みと上の足の向きだけ,"""It broke, so buy/sell"" is forbidden: a breakout needs the three signs (build-up before the break, same direction as the"
+K28,in,,"A line or neckline counts as broken only by a candle body close beyond it of about ATR x0.3 or more, with the next candl"
+K29,in,,"The triple confluence is tested exactly as written in the material: the three axes are (A) Fibonacci 50-61.8% zone, (B) "
+K30,in,,"Axis count decides: 1 axis or fewer = stay out, 2 axes = candidate with smaller size, 3 axes = main entry; results are r"
+K31,in,,Axis A: price has reached the 50-61.8% retracement zone of the latest trend leg; the Fibonacci is drawn low to high in a
+K33,in,,"Axis B: a lower-timeframe reversal pattern (double top/bottom, triple top/bottom, head-and-shoulders, inverse head-and-s"
+K34,part,「近い高さ」とだけ書き、0.5 ATR の数字はない,"Double top/bottom: the two peaks (bottoms) are at almost the same level, within about 0.5 ATR, with a clear opposite swi"
+K36,in,,Axis C: a support/resistance flip line is a past support or resistance that was broken and now works in the opposite rol
+K38,part,底2回・三尊だけ。旗・三角・くさびは見分けさせていない,"The study states which of the owner setups it recognises and which it does not: double top/bottom, head-and-shoulders an"
+K39,no,波を形として見る・前のアプリのやり方:確かめていない,"The waveform must be recognised as a shape, the method of the old app must be checked and reused where usable, and recog"
+K40,in,,Entry needs a lower-timeframe reversal candle that appears inside the higher-timeframe reason zone; reaching the zone al
+K41,part,ピンバー・包み足だけ,"The confirmation candles recognised are stated with their definitions: pin bar, engulfing, inside bar (harami), large bu"
+K42,no,確かめの陽線が ATR×1 以上:手順にない,The confirmation candle is a body of ATR x1.0 or more in the break direction (ATR x2 or more is a power move); a long wi
+K43,no,首の線に戻って止まる深さ:手順にない,"Retest (second wave): after the break, price returns to the neckline and bounces, depth ATR x0.3 to 1.0, one or two retu"
+K44,no,指標は助けだけ:平均線・MACD・RSI を絵に描いていない,"Indicators are support only: no entry may have an indicator (RSI, MACD, SMA/EMA, Bollinger) as its only or deciding reas"
+K45,no,指標は相場の状態で読む:同上,"If indicators are used they are read by market state, not uniformly: RSI 70/30 counter-trend only in a range and not in "
+K47,no,入る前の 8 項目:記録させていない,Before entry the eight items are each recorded as agree / disagree / unknown for the trade direction: higher-timeframe d
+K48,in,,"If in doubt, stay out: when the signs are split the result is no entry (hold)."
+K49,no,5 つの軸の数:数えさせていない,"Five-axis count (Dow, line analysis, moving average, oscillator, price action): 2 or fewer = stay out, 3-4 = candidate, "
+K50,no,6 つの質問:答えさせていない,"The six checklist questions are answered for every entry (Dow trend clear, a supporting line can be drawn, higher and lo"
+K52,in,,"Stop and target are decided before the entry, recorded at signal time, and not moved afterwards."
+K53,in,,"The stop sits where the reason for the trade breaks, according to the entry method: beyond the last pullback low/rally h"
+K54,in,,"A stop that is only an ATR multiple or a fixed distance, and tuning the stop width as the main lever, are not the method"
+K56,in,,"Reward is at least 2 times the risk (RR 1:2 or better), computed from the entry, stop and target fixed before entry; bel"
+K57,in,,The target is a real chart objective: the measured move of the pattern or the nearest major opposite support/resistance;
+K59,no,負けた回の振り返り:まだしていない,"After results, every trade is reviewed with the owner questions: what was aligned on wins, what was missing on losses, c"
+O1,no,所有者:平均線・MACD・RSI を絵に(M373)。読みの絵に描いていない,
+O2,no,所有者:MSA・周期。意味を聞けていない,
+O3,no,所有者:細かい版(足を下げて何度も入る)。読みは 1 つの形だけ,
+O4,no,"所有者:伸びる間は持つ・逆に行ったら引く・勢いがなければ撤退(M344,M345)。降り方に入っていない",
+O5,part,所有者:利確と損切りはチャートの場所(入っている)。損切りの2倍以上(入っている),
