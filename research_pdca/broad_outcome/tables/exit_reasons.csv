@@ -1,0 +1,40 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 10・半分 27・入っていない 8。 ※全部の条件での評価ではない。 入っていない: K25 K27 K39 K41 K48 K49 K50 K59
+# 実験(王道の検証ではない)。study_gate 不合格のまま。観測専用 / READY通知不可 / 売買未使用。同じ2年を何十回も使った数字。
+size,exit,how,n
+BIG,X1,stop,334
+BIG,X1,target1,256
+BIG,X1,left out,110
+BIG,X1,time,3
+BIG,X2,stop,470
+BIG,X2,target2,222
+BIG,X2,left out,8
+BIG,X2,time,3
+BIG,X3,stop+stop,309
+BIG,X3,target1+breakeven,144
+BIG,X3,target1+target2,110
+BIG,X3,stop,58
+BIG,X3,target2,52
+BIG,X3,stop+target2,22
+BIG,X3,left out,3
+BIG,X3,time+time,2
+BIG,X3,target1,2
+BIG,X3,time+target2,1
+SMALL,X1,stop,1479
+SMALL,X1,target1,1294
+SMALL,X1,left out,189
+SMALL,X1,time,9
+SMALL,X2,stop,2045
+SMALL,X2,target2,838
+SMALL,X2,left out,46
+SMALL,X2,time,42
+SMALL,X3,stop+stop,1365
+SMALL,X3,target1+breakeven,839
+SMALL,X3,target1+target2,410
+SMALL,X3,stop+target2,104
+SMALL,X3,stop,97
+SMALL,X3,target2,93
+SMALL,X3,target1,27
+SMALL,X3,target1+time,18
+SMALL,X3,left out,9
+SMALL,X3,time+time,8
+SMALL,X3,time+target2,1

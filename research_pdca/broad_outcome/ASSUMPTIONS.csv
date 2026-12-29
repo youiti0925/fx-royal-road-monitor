@@ -1,0 +1,16 @@
+thing,value,source_or_note,status
+fills and cost,"first minute after the trigger bar; ask/bid; spread floor 0.4 pip; +0.5 pip",set by the task,AI の仮定
+time limit,"BIG 10 / SMALL 3 trading days, exit at close",set by the task; not in the materials,AI の仮定
+exits X1 X2 X3,"all at T1 / all at T2 / half T1 then stop to entry (headline)",set by the task; X3 moves the stop although K52 says stop and target are not moved,AI の仮定
+gap fills,stop gapped = minute open; target = target price,mine,AI の仮定
+X3 edge cases,"T1 unusable -> all T2; T2 unusable -> all T1; T2 nearer than T1 -> two separate limit orders, stop not moved; breakeven from the next minute",mine,AI の仮定
+trading day,"weekday on NY 17:00 boundary; same clock time N trading days later",mine,AI の仮定
+data hole,"2023-06-30 20:59 .. 2023-07-09 21:16 UTC; scenes whose trade window overlaps it are skipped",observed gap in fxcm_m1,AI の仮定
+win,net pips after cost > 0,mine,AI の仮定
+independent trades,"each scene 10,000 units, overlaps allowed",mine,AI の仮定
+fact cuts,"materials thresholds where they exist, else terciles of the fact itself (PREREG list)",set by the task,AI の仮定
+good side (○),PREREG list,"materials where stated (K ids there); the 2 x daily ATR for a sharp move is mine",AI の仮定
+scored wall fact,wall_any_within3_h1,K10 says ATR x3 but not which ATR,AI の仮定
+cluster shuffle,"block order shuffle of leg-end clusters, 2000, seed 20261229",mine,AI の仮定
+rule selection,"year-1 highest win rate with >= 30 trades; one per size",mine,AI の仮定
+year split,entry before 2023-02-01 UTC = year 1,set by the task,AI の仮定
