@@ -1,0 +1,19 @@
+thing,value,source_or_note,status
+zigzag size,2 x ATR14 of signal timeframe,broad_scenes used 2 ATR on M5; materials give none,AI の仮定
+ATR for stop,0.5 x ATR of the signal timeframe,owner said 'a little' = 0.5 ATR; which ATR undecided,AI の仮定
+S0 stop ATR,H1 / M15 (S0's own bars),task: ATR of the signal timeframe,AI の仮定
+S0m,one-bar rule on M15/M5,extra control added by me,AI の仮定
+episode,from latest extreme until passed; armed at 1 ATR(direction bars),task: counter-move >= 1 ATR,AI の仮定
+double: level,0.5 ATR,K34: 2山の安値差はATRの0.5倍以内が目安,materials quote
+pattern at pullback end,lower point within 0.5 ATR of pullback low; first point after E,materials give none,AI の仮定
+IHS numbers,"head lower by >0.5 ATR; shoulders within 1.0; necks within 1.0; neck = higher neck, flat",materials give none,AI の仮定
+break margin,0.3 ATR and next bar closes higher,K28: ATR×0.3 以上 / next candle continuing,materials quote
+retest touch,"low <= neck + 0.3 ATR, never below neck - 1.0 ATR",K43: 深さ ATR×0.3〜1.0 (how to measure depth is my reading),materials quote
+retest wait,48 signal bars; first return only,materials give none,AI の仮定
+retest holds,bull bar closing above the neck,task wording: closes back in the direction,AI の仮定
+engulfing,"opposite previous bar, body covers its body",K41: 前足を完全に飲み込む実体の足 (body vs body is my reading),materials quote
+pin bar,"wick >= 2 x body, longer than other wick, body in direction","K41: ヒゲが実体より明確に長い (2x is mine; owner undecided, S16)",materials quote
+candle at pullback end,makes the lowest low so far of the pullback,materials give none,AI の仮定
+K42 not applied to pin/engulfing,body >= 1 ATR not required,a pin bar cannot satisfy it; listed as deviation needing owner approval,AI の仮定
+time limit and fills,BIG 10 / SMALL 3 days; 0.5 pip cost; spread floor 0.4,same as broad_outcome,AI の仮定
+random draws,1000; same pullback (R1) / same side+year armed bars (R2),R2 added by me,AI の仮定
