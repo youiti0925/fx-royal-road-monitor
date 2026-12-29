@@ -9,6 +9,11 @@ research_pdca/materials/CORE.csv (all rows except step=process and kind=show_own
 Missing file, missing id, unknown status or empty note -> the script stops.
 Otherwise the banner (how many of the items are in) is printed before any result and returned,
 so the count always travels with the numbers. This does not replace study_gate.py.
+
+Since 2026-12-29 (owner M452-M454): an item that is "part" or "no" also stops the script, unless
+FOLDER/OWNER_EXEMPT.csv has a row  id,message,quote  where `message` is an owner message id (e.g. M460)
+and `quote` is text found verbatim inside that message in research_pdca/materials/owner_messages.txt.
+Only the owner's own words can let a result be counted with an item missing.
 """
 import csv, sys
 from pathlib import Path
@@ -20,6 +25,37 @@ CORE = ROOT / "research_pdca/materials/CORE.csv"
 def required_ids():
     with open(CORE, encoding="utf-8") as f:
         return [r["id"] for r in csv.DictReader(f) if r["step"] != "process" and r["kind"] != "show_owner"]
+
+
+OWNER = ROOT / "research_pdca/materials/owner_messages.txt"
+
+
+def owner_message(mid):
+    """text of one owner message (between its ===== header and the next), or None."""
+    out, on = [], False
+    for line in OWNER.read_text(encoding="utf-8").splitlines():
+        if line.startswith("===== "):
+            if on: break
+            on = line.split("|")[0].replace("=", "").strip() == mid
+            continue
+        if on: out.append(line)
+    return "\n".join(out) if on or out else None
+
+
+def exemptions(folder):
+    """-> ({id: message id}, problems). A row counts only if its quote is really in that owner message."""
+    p = Path(folder) / "OWNER_EXEMPT.csv"
+    ok, bad = {}, []
+    if not p.is_file():
+        return ok, bad
+    with open(p, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            k, m, q = ((r.get(c) or "").strip() for c in ("id", "message", "quote"))
+            text = owner_message(m)
+            if not k or len(q) < 4 or text is None or q not in text:
+                bad.append(f"{k or '?'}: OWNER_EXEMPT の引用が所有者の言葉({m})の中にない"); continue
+            ok[k] = m
+    return ok, bad
 
 
 def check(folder):
@@ -41,10 +77,17 @@ def check(folder):
         if st != "in" and not (r.get("note") or "").strip():
             bad.append(f"{k}: {st} なのに理由がない"); continue
         n[st] += 1
+    ex, exbad = exemptions(folder)
+    bad += exbad
+    for k in ids:
+        st = (rows.get(k) or {}).get("in_reading", "").strip()
+        if st in ("part", "no") and k not in ex:
+            bad.append(f"{k}: {st}。全部入るか、所有者の言葉での免除(OWNER_EXEMPT.csv)がないと数えない")
     out = [k for k in ids if k in rows and rows[k].get("in_reading", "").strip() == "no"]
     banner = (f"【条件の点検】資料の必須 {len(ids)} 項目のうち、入っている {n['in']}・半分 {n['part']}・入っていない {n['no']}。"
               + ("" if n["no"] == 0 and n["part"] == 0 else " ※全部の条件での評価ではない。")
-              + (f" 入っていない: {' '.join(out)}" if out else ""))
+              + (f" 入っていない: {' '.join(out)}" if out else "")
+              + (f" 所有者の免除: {' '.join(f'{k}({m})' for k, m in sorted(ex.items()))}" if ex else ""))
     return bad, banner
 
 
