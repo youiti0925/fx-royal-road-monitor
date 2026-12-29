@@ -1,0 +1,24 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 6・半分 28・入っていない 11。 ※全部の条件での評価ではない。 入っていない: K05 K17 K18 K20 K23 K25 K27 K29 K30 K48 K59
+# 実験。結果(勝ち負け)は計算していない。観測専用 / READY通知不可 / 売買未使用。
+group,year,entries,per_week,per_day,target
+BIG,year1,6,0.12,0.024,週1回
+BIG,year2,8,0.15,0.031,週1回
+BIG,both,14,0.14,0.027,週1回
+SMALL,year1,26,0.51,0.103,1日数回
+SMALL,year2,21,0.4,0.08,1日数回
+SMALL,both,47,0.46,0.091,1日数回
+ALL,year1,28,0.55,0.111,
+ALL,year2,23,0.44,0.088,
+ALL,both,51,0.5,0.099,
+BIG flip,year1,6,0.12,0.024,週1回
+BIG flip,year2,6,0.12,0.023,週1回
+BIG flip,both,12,0.12,0.023,週1回
+BIG pattern,year1,0,0.0,0.0,週1回
+BIG pattern,year2,2,0.04,0.008,週1回
+BIG pattern,both,2,0.02,0.004,週1回
+SMALL flip,year1,25,0.49,0.099,1日数回
+SMALL flip,year2,20,0.38,0.077,1日数回
+SMALL flip,both,45,0.44,0.088,1日数回
+SMALL pattern,year1,1,0.02,0.004,1日数回
+SMALL pattern,year2,1,0.02,0.004,1日数回
+SMALL pattern,both,2,0.02,0.004,1日数回
