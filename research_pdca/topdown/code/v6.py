@@ -74,7 +74,7 @@ def legs6(W):
     return legs
 
 
-def generate6(W, body, F=None):
+def generate6(W, body, F=None, crash_on=True):
     """same rules as td5.generate5, incremental."""
     F = {} if F is None else F
     fresh = W["cfg"]["fresh"]
@@ -109,7 +109,7 @@ def generate6(W, body, F=None):
                 hi, lo = max(hi, h[i]), min(lo, l[i])
             top = min(d0, d1 - 1)
             crash = (top > iH and cb[top + 1] - cb[iH + 1] > 0) or (d0 == d1 and d1 > iH and hi - lo >= 2.5 * L["a"][d1 - 1])
-            if crash:
+            if crash and crash_on:
                 if not crashed: crashed = True; add("legs stopped by the crash rule")
                 continue
             x, y = np.searchsorted(pb, first, side="right"), np.searchsorted(pc, i, side="right")

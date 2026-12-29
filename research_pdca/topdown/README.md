@@ -75,3 +75,9 @@ Same v5 rules on D->H1, H4->M15, H1->M5. D reproduces v5 exactly. tables/v6/ (re
 - Crash rule stops 26 of 58 legs (B), 114 of 245 (S).
 - Cut-off check: D 13/13, B 29/29, S 30 of 125, 0 mismatches.
 Code: v6.py, run6.py, pics6.py, check6.py.
+
+## Version 7 (PREREG_v7.md; written AFTER v6 totals and charts) 観測専用 / READY通知不可 / 売買未使用. 実験
+New direction rule (close vs 20 average and average's 5-bar slope), K56 also tested against the leg extreme (T2), crash rule on/off. Scales B and S.
+Headline (fixed before the run: direction on, K56-T2, crash on, S, E-retest, x3): B 7 trades 2W 5L -129 pips; S 8 trades 2W 6L -96 pips. p 0.91 both. 0.07 / 0.08 a week.
+The 2023-08-24 scene is now taken (H: +86 pips x3; S: +4). Cut-off check 30 per scale, 0 mismatches. tables/v7/, ../../docs/research/round151/v7/.
+Code: run7.py, pics7.py. A few no-RR rows have a measured-move T1 behind the entry price (B 6 rows, S 6 rows); they are booked as a small loss.

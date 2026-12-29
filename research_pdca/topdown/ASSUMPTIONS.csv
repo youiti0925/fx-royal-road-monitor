@@ -23,3 +23,6 @@ V08,v5: skip the leg if a daily range >= 2.5 x daily ATR lies between top and pu
 V09,v6: timeframe sets D/H1 H4/M15 H1/M5 with the v5 numbers carried over in bars and ATR multiples,AI assumption (task); K09 gives only higher->lower
 V10,v6: direction filter = close vs 20-bar average and latest confirmed zigzag swing on D (scale B) or H4 (scale S),K08 gives the rule; this definition is an AI assumption
 V11,v6: time limit 10 (B) and 3 (S) trading days; 24-bar retest window in pattern bars,AI assumption
+V12,v7: direction = close vs 20-bar average and average rising/falling vs 5 bars earlier,K08 rule; definition AI assumption
+V13,v7: 2:1 test uses the leg extreme (T2) as reward,K57 allows the major opposite S/R; choosing it for the test is AI assumption
+V14,v7: crash rule also shown switched off for B and S,AI assumption

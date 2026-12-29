@@ -27,7 +27,7 @@ def ticks(ax, start, n=8):
     ax.set_xticks(list(ix), [f"{t[i].month}/{t[i].day} {t[i].hour}時" for i in ix], fontsize=8)
 
 
-def chart(W, x, vers, path, title):
+def chart(W, x, vers, path, title, note=None):
     s = x["s"]; cfg = W.W["cfg"]
     L, P = W.W["B"][cfg["L"]], W.W["B"][cfg["P"]]
     res = {m_: W.walk(s, x["m5"], x["entry"], x["stop"], x["T1"], x["T2"], m_) for m_ in EXITS}
@@ -41,6 +41,7 @@ def chart(W, x, vers, path, title):
     flt = "" if cfg["filt"] is None else ("　上の足の向き：合う" if x["trend_ok"] else "　上の足の向き：合わない")
     fig.text(.5, .972, f"{title}　{jst(x['when'])[:16]} {side}　{typ}　版 {vers}{flt}", ha="center", va="top", fontsize=15)
     skip = "" if x["rr"] >= 2 else "　※2未満：見送る版では入らない"
+    if note is not None: skip = note
     fig.text(.5, .952, f"入る {entry:.2f}　損切り {stop:.2f}（-{(x['entry'] - x['stop']) * 100:.0f}）　利確① {T1:.2f}（+{(x['T1'] - x['entry']) * 100:.0f}）　利確② {T2:.2f}　利益÷損 {x['rr']:.1f}{skip}", ha="center", va="top", fontsize=12)
     fig.text(.5, .933, "結果： " + "　/　".join(f"{NAME[m_]} {res[m_][0]:+.0f} pips" for m_ in EXITS), ha="center", va="top", fontsize=14,
              color="#006600" if res["x1"][0] > 0 else "#b00000")

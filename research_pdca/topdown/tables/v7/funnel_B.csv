@@ -1,0 +1,79 @@
+crash,filter,entry,version,step,n
+crash-v6,-,all,S,legs (both sides),67
+crash-v6,-,all,S,legs active and zone reached,58
+crash-v6,-,all,S,necklines with 2+ lows in the band,32
+crash-v6,-,all,S,"patterns (2-4 lows, height >= 3 ATR)",31
+crash-v6,-,all,S,neckline breaks in time,16
+crash-v6,-,all,S,E-break signals (next bar continued),7
+crash-v6,-,all,S,legs stopped by the crash rule,26
+crash-v6,-,all,S,retest touched,15
+crash-v6,-,all,S,retest voided,5
+crash-v6,-,all,S,E-retest signals (confirm candle),8
+crash-v6,-,all,S,necklines skipped: 5+ lows (range),3
+crash-v6,-,all,H,legs (both sides),67
+crash-v6,-,all,H,legs active and zone reached,58
+crash-v6,-,all,H,necklines with 2+ lows in the band,32
+crash-v6,-,all,H,"patterns (2-4 lows, height >= 3 ATR)",31
+crash-v6,-,all,H,neckline breaks in time,16
+crash-v6,-,all,H,E-break signals (next bar continued),7
+crash-v6,-,all,H,legs stopped by the crash rule,26
+crash-v6,-,all,H,retest touched,15
+crash-v6,-,all,H,retest voided,4
+crash-v6,-,all,H,E-retest signals (confirm candle),9
+crash-v6,-,all,H,necklines skipped: 5+ lows (range),3
+crash-off,-,all,S,legs (both sides),67
+crash-off,-,all,S,legs active and zone reached,58
+crash-off,-,all,S,necklines with 2+ lows in the band,52
+crash-off,-,all,S,"patterns (2-4 lows, height >= 3 ATR)",51
+crash-off,-,all,S,neckline breaks in time,27
+crash-off,-,all,S,E-break signals (next bar continued),12
+crash-off,-,all,S,retest touched,22
+crash-off,-,all,S,retest voided,7
+crash-off,-,all,S,E-retest signals (confirm candle),11
+crash-off,-,all,S,necklines skipped: 5+ lows (range),4
+crash-off,-,all,H,legs (both sides),67
+crash-off,-,all,H,legs active and zone reached,58
+crash-off,-,all,H,necklines with 2+ lows in the band,52
+crash-off,-,all,H,"patterns (2-4 lows, height >= 3 ATR)",51
+crash-off,-,all,H,neckline breaks in time,27
+crash-off,-,all,H,E-break signals (next bar continued),12
+crash-off,-,all,H,retest touched,22
+crash-off,-,all,H,E-retest signals (confirm candle),14
+crash-off,-,all,H,retest voided,6
+crash-off,-,all,H,necklines skipped: 5+ lows (range),4
+crash-v6,filter,E-break,S+H,signals after K56-T2,3
+crash-v6,filter,E-break,S+H,signals after K56-T1,0
+crash-v6,filter,E-break,S+H,signals after no-RR,6
+crash-v6,filter,E-retest,S,signals after K56-T2,7
+crash-v6,filter,E-retest,S,signals after K56-T1,3
+crash-v6,filter,E-retest,S,signals after no-RR,8
+crash-v6,filter,E-retest,H,signals after K56-T2,9
+crash-v6,filter,E-retest,H,signals after K56-T1,6
+crash-v6,filter,E-retest,H,signals after no-RR,9
+crash-v6,none,E-break,S+H,signals after K56-T2,3
+crash-v6,none,E-break,S+H,signals after K56-T1,0
+crash-v6,none,E-break,S+H,signals after no-RR,7
+crash-v6,none,E-retest,S,signals after K56-T2,7
+crash-v6,none,E-retest,S,signals after K56-T1,3
+crash-v6,none,E-retest,S,signals after no-RR,8
+crash-v6,none,E-retest,H,signals after K56-T2,9
+crash-v6,none,E-retest,H,signals after K56-T1,6
+crash-v6,none,E-retest,H,signals after no-RR,9
+crash-off,filter,E-break,S+H,signals after K56-T2,4
+crash-off,filter,E-break,S+H,signals after K56-T1,0
+crash-off,filter,E-break,S+H,signals after no-RR,9
+crash-off,filter,E-retest,S,signals after K56-T2,9
+crash-off,filter,E-retest,S,signals after K56-T1,4
+crash-off,filter,E-retest,S,signals after no-RR,10
+crash-off,filter,E-retest,H,signals after K56-T2,12
+crash-off,filter,E-retest,H,signals after K56-T1,8
+crash-off,filter,E-retest,H,signals after no-RR,12
+crash-off,none,E-break,S+H,signals after K56-T2,4
+crash-off,none,E-break,S+H,signals after K56-T1,0
+crash-off,none,E-break,S+H,signals after no-RR,12
+crash-off,none,E-retest,S,signals after K56-T2,10
+crash-off,none,E-retest,S,signals after K56-T1,4
+crash-off,none,E-retest,S,signals after no-RR,11
+crash-off,none,E-retest,H,signals after K56-T2,14
+crash-off,none,E-retest,H,signals after K56-T1,10
+crash-off,none,E-retest,H,signals after no-RR,14
