@@ -3,6 +3,9 @@ from td2 import *
 
 SEED, DRAWS = 20261229, 1000
 EXITS = ("x1", "x2", "x3")
+V5 = "v5" in sys.argv
+if V5: from td5 import generate5 as generate2          # python -B run.py v5
+TAB = HERE / ("tables/v5" if V5 else "tables")
 GROUPS = (("E-break", "S+H"), ("E-retest", "S"), ("E-retest", "H"))
 
 
@@ -119,9 +122,9 @@ def main():
                 print(et, ver, "rr" if rr else "no-RR", mode, len(p), round(float(p.sum()), 1), flush=True)
     for v in ("S", "H"):
         funnel = [dict(entry="all", version=v, step=k, n=n) for k, n in W.F[v].items()] + funnel
-    pd.DataFrame(rows).round(3).to_csv(HERE / "tables/results.csv", index=False)
-    pd.DataFrame(trades).round(3).to_csv(HERE / "tables/trades.csv", index=False)
-    pd.DataFrame(funnel).to_csv(HERE / "tables/funnel.csv", index=False)
+    pd.DataFrame(rows).round(3).to_csv(TAB / "results.csv", index=False)
+    pd.DataFrame(trades).round(3).to_csv(TAB / "trades.csv", index=False)
+    pd.DataFrame(funnel).to_csv(TAB / "funnel.csv", index=False)
 
 
 if __name__ == "__main__":

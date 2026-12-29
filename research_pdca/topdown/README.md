@@ -60,3 +60,9 @@ Pictures (31, all trades): 14 of 31 have 4+ "bottoms" (max 16). Rule 3 lets a wh
 E-break without K56 is positive (+141 / +867 / +415 for x1/x2/x3) but p 0.55-0.71 and that version breaks K56.
 Cut-off check: 50 signal rows rebuilt with later data removed, 0 mismatches (tables/cutoff_check.csv).
 Files: code/run.py, pics3.py, check.py; tables/results.csv, trades.csv, funnel.csv; ../../docs/research/round151/t01..t31, summary.png.
+
+## Version 5 (PREREG_v5.md; written AFTER v4 totals and charts were seen) 観測専用 / READY通知不可 / 売買未使用. 実験
+Changes: lows within 0.5 daily ATR (max 4), break within 10 trading days, leg skipped after a crash day. Relaxed must-pass met (same as v3-H).
+With K56, x1: E-break 0 trades. E-retest S 1 trade, 0W 1L, -44. E-retest H 4 trades, 1W 3L, -15 (x2 +239, x3 +112); the win is the 2022-05-31 example; without it -131.
+No K56, E-break: 3 trades, 3W, +308 / +1105 / +440 (x1/x2/x3); 3 trades only.
+Frequency 0.01-0.04 a week against a target of about 1. tables/v5/, ../../docs/research/round151/v5/. Cut-off check: 13 rows, 0 mismatches.

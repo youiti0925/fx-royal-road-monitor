@@ -3,7 +3,7 @@ from run import *
 
 m, m5 = load()
 W = World()
-t = pd.read_csv(HERE / "tables/trades.csv")
+t = pd.read_csv(TAB / "trades.csv")
 keys = sorted({(r.entry_jst, 1 if r.side == "buy" else -1, r.entry_type, v) for r in t.itertuples() for v in (["S", "H"] if r.version == "S+H" else [r.version])})
 cache, bad, out = {}, 0, []
 for when, s, et, v in keys:
@@ -17,5 +17,5 @@ for when, s, et, v in keys:
     same = len(got) == 1 and all(np.isclose(got[0][k], x[k]) for k in ("neck", "stop", "T1m", "H", "L")) and got[0]["lows"] == x["lows"]
     bad += not same
     out.append(dict(entry_jst=when, side=s, entry=et, version=v, identical=bool(same)))
-pd.DataFrame(out).to_csv(HERE / "tables/cutoff_check.csv", index=False)
+pd.DataFrame(out).to_csv(TAB / "cutoff_check.csv", index=False)
 print("cut-off check: signals", len(keys), "mismatches", bad)

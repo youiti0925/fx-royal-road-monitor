@@ -9,7 +9,7 @@ plt.rcParams.update({"font.family": "IPAGothic", "axes.unicode_minus": False})
 """EXPERIMENT (実験). One chart per trade + summary sheet, from the generator's own values. python -B pics3.py"""
 from run import *
 
-OUT = ROOT / "docs/research/round151"
+OUT = ROOT / ("docs/research/round151/v5" if V5 else "docs/research/round151")
 BANNER = "観測専用 / READY通知不可 / 売買未使用　【実験】"
 NAME = {"x1": "①で全部", "x2": "②で全部", "x3": "半分ずつ"}
 
@@ -101,7 +101,7 @@ def chart(W, x, vers, path, num):
 
 def main():
     W = World()
-    t = pd.read_csv(HERE / "tables/trades.csv")
+    t = pd.read_csv(TAB / "trades.csv")
     keys = {}
     for r in t.itertuples():
         keys.setdefault((r.entry_jst, 1 if r.side == "buy" else -1, r.entry_type), set()).update(r.version.split("+"))
@@ -112,14 +112,18 @@ def main():
         name = f"t{n:02d}_{when[:10]}_{'buy' if s > 0 else 'sell'}_{et[2:]}_{''.join(sorted(vers, reverse=True))}.png"
         chart(W, x, "・".join(sorted(vers, reverse=True)), OUT / name, f"{n}/{len(keys)}")
         names.append(name)
-    r = pd.read_csv(HERE / "tables/results.csv")
+    r = pd.read_csv(TAB / "results.csv")
     fig = plt.figure(figsize=(15, 12), dpi=75)
     fig.text(.5, .99, BANNER, ha="center", va="top", fontsize=15, color="#a00000")
-    fig.text(.5, .962, "まとめ：2022-02-11〜2024-01-31 ドル円（見本を通す判定は「ゆるめた」もの。合格ではない）", ha="center", va="top", fontsize=17)
+    fig.text(.5, .962, f"まとめ{'（版5）' if V5 else ''}：2022-02-11〜2024-01-31 ドル円（見本を通す判定は「ゆるめた」もの。合格ではない）", ha="center", va="top", fontsize=17)
     y = .925
     for r_ in r.itertuples():
         nm = f"{ {'E-break': '抜けの次', 'E-retest': '戻り'}[r_.entry]} 版{r_.version} {'利益÷損2未満は見送り' if r_.K56 == 'skip' else '見送りなし'} {NAME[r_.exit]}"
         wr = f"勝率{r_.win_pct:.0f}%"
+        if r_.trades == 0:
+            fig.text(.02, y, f"{nm}：0回（入った所なし）", fontsize=12.5, color="#555")
+            y -= .029 if r_.exit != "x3" else .04
+            continue
         fig.text(.02, y, f"{nm}：{r_.trades:.0f}回 {r_.wins:.0f}勝{r_.losses:.0f}敗 {wr}　{r_.net_pips:+.0f} pips（{r_.yen:+,.0f}円）　でたらめが同じか上 p={r_.p:.2f}　週 {r_.per_week:.2f}回（目標 週1回）",
                  fontsize=12.5, color="#006600" if r_.net_pips > 0 else "#b00000")
         y -= .029 if r_.exit != "x3" else .04

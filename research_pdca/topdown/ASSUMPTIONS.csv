@@ -17,3 +17,6 @@ V02,v2: confirming body >= 1.0 ATR of the break bar; K42 wick clause not applied
 V03,v2: K28 'continues' = next bar closes above the break close; E-break only,AI assumption for the test; K43 for retest
 V04,v2: T1 = neckline + pattern height; T2 = leg top,K57 (measured move); choosing it over 'major S/R' is AI assumption
 V05,v3 H: confirming body >= 0.5 ATR,AI assumption: not in the materials (K42 says 1.0); added after the v2 failure
+V06,v5: pattern lows within 0.5 x daily ATR above the pullback low; more than 4 = skip,K34 gives 0.5 ATR; daily ATR and the max of 4 are AI assumptions
+V07,v5: neckline break within 10 trading days of the pullback low,AI assumption
+V08,v5: skip the leg if a daily range >= 2.5 x daily ATR lies between top and pullback low,K06 wording; the number is an AI assumption
