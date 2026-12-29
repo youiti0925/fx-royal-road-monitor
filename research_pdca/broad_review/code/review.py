@@ -325,18 +325,17 @@ def draw(P, m1, M):
     items = [(entry, f"入る {entry:.3f}", BLUE), (stop, f"損切り {stop:.3f}", RED)]
     for v, nm in ((T1, "利確①"), (T2, "利確②")):
         if v is not None: hline(ax, v, ke, n, GRN, 2); items.append((v, f"{nm} {v:.3f}", GRN))
-    span = ax.get_ylim()[1] - ax.get_ylim()[0]
+    ya, yb = ax.get_ylim(); ax.set_ylim(ya - (yb - ya) * .14, yb + (yb - ya) * .14)          # empty strips for the exit labels
     groups = {}
     for k, l in enumerate(legs): groups.setdefault((l["how"], l["t"], round(l["price"], 3)), []).append(k + 1)
+    used = {}
     for (how, u, p), ks in groups.items():
         k = kx(u); ax.plot(k, p, "X", ms=17, color="#000", mec="white", mew=1.5, zorder=13)
-        up = 1 if how.startswith("target") == (sg > 0) else -1
-        room = (ax.get_ylim()[1] - p) / span if up > 0 else (p - ax.get_ylim()[0]) / span
-        if room < .14: up = -up
+        top = p > sum(ax.get_ylim()) / 2
+        fy = (.94 - .075 * used.get(top, 0)) if top else (.06 + .075 * used.get(top, 0)); used[top] = used.get(top, 0) + 1
         nm = ("全部" if len(ks) == len(legs) else "半分" + "①②"[ks[0] - 1]) + f"が出た: {HOW[how]}"
-        dx = -120 if k > n * .65 else 120
-        ax.annotate(nm, (k, p), xytext=(dx, up * (44 if ks[0] == 1 else 66)), textcoords="offset points", fontsize=13.5, ha="center", va="center", zorder=14,
-                    bbox=dict(fc="white", ec="#000", pad=2), arrowprops=dict(arrowstyle="->", color="#000"))
+        ax.annotate(nm, (k, p), xytext=(min(max(k, n * .09), n * .86), fy), textcoords=("data", "axes fraction"), fontsize=13.5, ha="center", va="center", zorder=14,
+                    bbox=dict(fc="white", ec="#000", pad=2), arrowprops=dict(arrowstyle="->", color="#000", lw=.9))
     ticks(ax, x.t, 10, "{m}/{d} {H}時" if tf == "1h" else "{d}日{H}:{M:02d}"); rlabels(ax, n - .5, items, 12.5)
     y += 480 + 55
 
