@@ -10,32 +10,42 @@ def chain2(H1, lows3, i, top):
     return [first] + [b for b, c in lows3 if b > first and c <= i and H1["l"][b] >= floor - 0.5 * H1["a"][b]]
 
 
-def generate2(S, legs, body=1.0):
+def generate2(S, legs, body=1.0, F=None):
     sig, log = [], []
+    F = {} if F is None else F
+    def add(k): F[k] = F.get(k, 0) + 1
+    F["daily legs (both sides)"] = len(legs)
     z3 = {s: [(b, c) for k, b, c in zigzag(S[s]["b"]["H1"], 3.0) if k == -1] for s in (1, -1)}
     for g in legs:
         s = g["s"]
         H1 = S[s]["b"]["H1"]; o, h, l, c, a = (H1[k] for k in "ohlca")
         N = len(c)
         if g["from"] >= g["end"] or g["zone"] is None or g["zone"] >= g["end"]: continue
-        broken = set()
+        broken, two, pat = set(), set(), set()
+        add("legs active and zone reached")
         for i in range(max(g["zone"], g["from"]), g["end"]):
             run = chain2(H1, z3[s], i, g["topbar"])
             if len(run) < 2: continue
             nb = run[0] + int(np.argmax(h[run[0]:run[-1] + 1])); neck = h[nb]
             height = neck - l[run].min()
-            if height < 3.0 * a[i] or nb in broken or not c[i] > neck + 0.3 * a[i]: continue
+            if nb not in two: two.add(nb); add("necklines with 2+ lows")
+            if height < 3.0 * a[i]: continue
+            if nb not in pat: pat.add(nb); add("patterns (height >= 3 ATR)")
+            if nb in broken or not c[i] > neck + 0.3 * a[i]: continue
+            add("neckline breaks")
             broken.add(nb)
             base = dict(leg=g["id"], s=s, neck=neck, nb=nb, lows=list(run), brk=i, A=a[i], zone=g["zone"], L=g["L"], H=g["H"],
                         iL=g["iL"], iH=g["iH"], T1m=neck + height)
             log.append(base)
             if i + 1 < min(g["end"], N) and c[i + 1] > c[i]:
+                add("E-break signals (next bar continued)")
                 sig.append(dict(base, v="E-break", i=i + 1, stop=l[run[-1]] - 0.5 * a[i], touch=None))
             touch = None
             for j in range(i + 1, min(i + 25, g["end"], N)):
-                if c[j] < neck - 1.0 * a[i]: break
-                if touch is None and l[j] <= neck + 0.3 * a[i]: touch = j
+                if c[j] < neck - 1.0 * a[i]: add("retest voided"); break
+                if touch is None and l[j] <= neck + 0.3 * a[i]: touch = j; add("retest touched")
                 if touch is not None and c[j] - o[j] >= body * a[i] and c[j] > neck:
+                    add("E-retest signals (confirm candle)")
                     sig.append(dict(base, v="E-retest", i=j, stop=l[i + 1:j + 1].min() - 0.5 * a[i], touch=touch))
                     break
     H1 = S[1]["b"]["H1"]

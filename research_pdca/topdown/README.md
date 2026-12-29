@@ -45,3 +45,18 @@ Development years, used many times. All sizes are AI assumptions (ASSUMPTIONS.cs
 - Everything else matches: stop 127.34, T1 128.80 (measured move), T2 131.35, RR 3.86, kept by K56.
 - No single body size was searched. 0.5 lets an earlier candle through; 1.0 skips the hand's candle. The hand entry follows no body-size rule fixed so far.
 - Files: code/td3.py, tables/mustpass_v3.txt
+
+## Totals (PREREG_v4.md; must-pass RELAXED, not passed). 観測専用 / READY通知不可 / 売買未使用. 実験
+Funnel: 10 daily legs, 9 reached the zone, 43 necklines with 2+ lows (all reach 3 ATR), 30 breaks.
+E-break 17 signals -> 2 pass K56. E-retest H 15 -> 13 pass (11 trades). E-retest S 10 -> 5 pass (4 trades).
+
+Exit all at T1 (x1), with K56 skip:
+- E-break (S=H): 2 trades, 0W 2L, -253 pips (-25,275 yen), 0.02/week.
+- E-retest S: 4 trades, 0W 4L, -237 pips (-23,747 yen), 0.04/week.
+- E-retest H: 11 trades, 1W 10L, -500 pips (-49,966 yen), 0.11/week. The one win is the 2022-05-31 example used to build the rules; without it -615.
+Owner target (big wave): about 1 a week. x2 / x3, no-RR, per year, random p (0.55-1.00): tables/results.csv.
+
+Pictures (31, all trades): 14 of 31 have 4+ "bottoms" (max 16). Rule 3 lets a whole rising move count as one bottom pattern (e.g. t19, t24); a person would not mark it so.
+E-break without K56 is positive (+141 / +867 / +415 for x1/x2/x3) but p 0.55-0.71 and that version breaks K56.
+Cut-off check: 50 signal rows rebuilt with later data removed, 0 mismatches (tables/cutoff_check.csv).
+Files: code/run.py, pics3.py, check.py; tables/results.csv, trades.csv, funnel.csv; ../../docs/research/round151/t01..t31, summary.png.

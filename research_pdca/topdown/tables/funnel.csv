@@ -1,0 +1,28 @@
+entry,version,step,n
+all,H,daily legs (both sides),10
+all,H,legs active and zone reached,9
+all,H,necklines with 2+ lows,43
+all,H,patterns (height >= 3 ATR),43
+all,H,neckline breaks,30
+all,H,retest touched,21
+all,H,E-retest signals (confirm candle),15
+all,H,E-break signals (next bar continued),17
+all,H,retest voided,5
+all,S,daily legs (both sides),10
+all,S,legs active and zone reached,9
+all,S,necklines with 2+ lows,43
+all,S,patterns (height >= 3 ATR),43
+all,S,neckline breaks,30
+all,S,retest touched,21
+all,S,E-retest signals (confirm candle),10
+all,S,E-break signals (next bar continued),17
+all,S,retest voided,8
+E-break,S+H,signals with an entry bar,17
+E-break,S+H,entry between stop and T2,17
+E-break,S+H,K56: T1 >= 2 x stop,2
+E-retest,S,signals with an entry bar,10
+E-retest,S,entry between stop and T2,10
+E-retest,S,K56: T1 >= 2 x stop,5
+E-retest,H,signals with an entry bar,15
+E-retest,H,entry between stop and T2,15
+E-retest,H,K56: T1 >= 2 x stop,13
