@@ -1,0 +1,15 @@
+id,value,basis
+A1,swing = 2 bars each side on D and H4,AI assumption: K16 gives no size
+A2,daily direction = close vs 20-day average AND both swing highs and lows rising,AI assumption: average period and swing size not in material
+A3,leg = lowest low -> highest high of last 40 D bars,AI assumption: K32 not stated
+A4,depth window 38.2-78.6% (2b 50-61.8% is material K31),AI assumption: width chosen in the task; wider than the material
+A5,range = 10-day H4 range < 3 x D ATR; middle third,AI assumption: K11/K25 give no numbers
+A6,"flip: swing before the leg end, last 60 D bars, within 0.5 x H4 ATR of either bottom",AI assumption: K37 width not stated
+A7,"trendline: swing pair >= 20 H4 bars apart, break within 12 bars, close only (no ATR margin)",AI assumption: K19 K26 no numbers; K28 margin not applied here
+A8,pattern size >= 1.0 x H1 ATR and bottoms >= 12 M5 bars apart,AI assumption: no size in the material
+A9,"target = nearest D/H4 swing high above, last 60 D bars; decision price = last M5 bid close",AI assumption: K57 K58
+A10,wall = D swing high within 1 x D ATR,AI assumption: K10 says ATR x3 and also round numbers; task fixed 1 x D ATR; round numbers not looked at
+A11,spike stand-in: M5 range >= 4 x 24h median in last 6 bars,AI assumption: NOT the K03 news window; no 2022-23 calendar
+A12,"H1 SMA 20/75, MACD 12/26/9, RSI 14 <= 70",AI assumption: K46 settings not in material
+A13,equal weight per condition; bands 0-4/5-6/7-8/9+,"AI assumption: the material counts 3 axes (K30), not 12 marks"
+A14,method outcome: 10 trading days limit; no target = stop or timeout,AI assumption: K58 management not stated
