@@ -39,3 +39,9 @@ Development years, used many times. All sizes are AI assumptions (ASSUMPTIONS.cs
 - Arithmetic only, not a run: at the hand entry 127.79, RR to 128.80 would be 2.3.
 - The tension: waiting for a 1 ATR candle (K42) moves the entry away from the stop and toward the target, which RR 2 (K56) then rejects.
 - Files: code/td2.py, code/pics2.py, tables/mustpass_v2.txt, ../../docs/research/round151/mustpass_v2_fail.png
+
+## Version 3 (PREREG_v3.md; S = 1.0 ATR body, H = 0.5 ATR body, not in the materials): MUST-PASS FAILED. Stopped. No totals.
+- H enters 2022-05-31 07:00 JST at 127.64 (2 h before the hand's 09:00; limit was 1 h). Its trigger is the 06:00 bar, body 12.0 pips (minimum 8.9).
+- Everything else matches: stop 127.34, T1 128.80 (measured move), T2 131.35, RR 3.86, kept by K56.
+- No single body size was searched. 0.5 lets an earlier candle through; 1.0 skips the hand's candle. The hand entry follows no body-size rule fixed so far.
+- Files: code/td3.py, tables/mustpass_v3.txt

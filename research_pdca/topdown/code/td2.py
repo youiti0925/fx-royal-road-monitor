@@ -10,7 +10,7 @@ def chain2(H1, lows3, i, top):
     return [first] + [b for b, c in lows3 if b > first and c <= i and H1["l"][b] >= floor - 0.5 * H1["a"][b]]
 
 
-def generate2(S, legs):
+def generate2(S, legs, body=1.0):
     sig, log = [], []
     z3 = {s: [(b, c) for k, b, c in zigzag(S[s]["b"]["H1"], 3.0) if k == -1] for s in (1, -1)}
     for g in legs:
@@ -35,7 +35,7 @@ def generate2(S, legs):
             for j in range(i + 1, min(i + 25, g["end"], N)):
                 if c[j] < neck - 1.0 * a[i]: break
                 if touch is None and l[j] <= neck + 0.3 * a[i]: touch = j
-                if touch is not None and c[j] - o[j] >= 1.0 * a[i] and c[j] > neck:
+                if touch is not None and c[j] - o[j] >= body * a[i] and c[j] > neck:
                     sig.append(dict(base, v="E-retest", i=j, stop=l[i + 1:j + 1].min() - 0.5 * a[i], touch=touch))
                     break
     H1 = S[1]["b"]["H1"]

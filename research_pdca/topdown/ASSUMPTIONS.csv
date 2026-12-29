@@ -16,3 +16,4 @@ V01,v2: pattern starts at the lowest H1 low since the leg top; later lows by H1 
 V02,v2: confirming body >= 1.0 ATR of the break bar; K42 wick clause not applied,K42 gives 1.0; which ATR bar and no wick test = AI assumption
 V03,v2: K28 'continues' = next bar closes above the break close; E-break only,AI assumption for the test; K43 for retest
 V04,v2: T1 = neckline + pattern height; T2 = leg top,K57 (measured move); choosing it over 'major S/R' is AI assumption
+V05,v3 H: confirming body >= 0.5 ATR,AI assumption: not in the materials (K42 says 1.0); added after the v2 failure
