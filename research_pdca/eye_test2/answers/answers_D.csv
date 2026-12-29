@@ -1,0 +1,75 @@
+id,decision,stop,target,grounds,reason
+cand_196,take,100.35,99.00,2,"H4 broke last pullback low; 1H retrace about half into flipped 100 area; 5m double top confirmed"
+cand_197,pass,,,1,small messy double bottom mid-range after bounce already ran
+cand_198,pass,,,0,1H lower highs and lows; no uptrend leg to buy
+cand_199,pass,,,0,no pullback; price far extended
+cand_200,pass,,,1,H4 range middle; tiny flat pattern
+cand_201,pass,,,0,H4 range middle
+cand_202,pass,,,0,against H4 downtrend / range
+cand_203,pass,,,0,chasing after vertical run
+cand_204,pass,,,0,selling after drop with support just below; target under 2x
+cand_205,pass,,,0,no pullback; sell far from zone at lows
+cand_206,pass,,,0,violent spikes recently and flat drifting pattern
+cand_207,take,100.38,99.00,3,"H4 downtrend; rally to about 61.8% and old floor near 100; 5m double top confirmed"
+cand_208,pass,,,1,target to previous high is under 2x stop
+cand_209,pass,,,0,huge spike candle just happened
+cand_210,pass,,,0,no pullback; sell at the lows
+cand_211,pass,,,0,H4 not a clear downtrend
+cand_212,pass,,,1,price below the pullback zone; mid-air
+cand_213,pass,,,0,buying into the highs; no pullback
+cand_214,pass,,,0,previous high wall just ahead
+cand_215,pass,,,0,tight range; no zone
+cand_216,take,100.19,99.20,2,"1H downtrend; bounce to about half of last leg and old floor 100; small 5m double top broken"
+cand_217,pass,,,0,no pullback; selling at the lows
+cand_218,pass,,,0,against H4 uptrend
+cand_219,take,99.63,101.00,2,"H4 uptrend; deep 1H pullback; clean 5m double bottom with neckline close"
+cand_220,pass,,,0,no pullback; selling at the lows
+cand_221,pass,,,0,chasing after rise; no pullback
+cand_222,pass,,,1,"messy pattern, target to old low under 2x"
+cand_223,pass,,,1,old lows close below are a wall
+cand_224,pass,,,0,previous high wall at entry
+cand_225,pass,,,0,breakdown without pullback
+cand_226,pass,,,0,at highs after run; no real pullback
+cand_227,pass,,,0,no pullback; at support
+cand_228,pass,,,0,shallow pullback; flat drift
+cand_229,pass,,,0,at highs; no zone
+cand_230,pass,,,0,H4 mixed; middle of range
+cand_231,pass,,,0,near previous highs
+cand_232,pass,,,0,flat range at top
+cand_233,pass,,,0,huge spike candles
+cand_234,pass,,,0,selling into support at lows
+cand_235,pass,,,0,pullback too shallow and highs overhead
+cand_236,take,100.25,99.00,2,"H4 downtrend; pullback to about half; small 5m double top with neckline break"
+cand_237,pass,,,0,H4 pullback low broken and 1H still lower
+cand_238,pass,,,0,against H4 downtrend; gap jump
+cand_239,pass,,,0,chasing after vertical run
+cand_240,pass,,,0,flat range at top
+cand_241,pass,,,0,no pullback; selling at the lows
+cand_242,take,99.78,101.00,2,"H4 uptrend; pullback to about half and old level near 100; 5m double bottom"
+cand_243,pass,,,0,at lows with support just below
+cand_244,pass,,,0,huge crash candle just happened
+cand_245,take,99.72,100.65,2,"H4 up; 1H pullback to higher low; clean 5m double bottom confirmed"
+cand_246,pass,,,0,bottom of H4 range; do not sell into it
+cand_247,pass,,,0,at highs; no pullback
+cand_248,pass,,,0,no real retracement after crash
+cand_249,pass,,,0,H4 range floor and sudden drop
+cand_250,pass,,,1,pullback too shallow for a zone
+cand_251,pass,,,0,H4 sideways; tiny pattern mid-range
+cand_252,pass,,,0,at highs; no pullback
+cand_253,pass,,,0,no pullback; selling at the lows
+cand_254,pass,,,1,small pattern in the middle of a fast bounce
+cand_255,take,99.71,101.00,2,"H4 up; 1H pullback to about half; 5m double bottom with neckline break"
+cand_256,pass,,,0,H4 direction unclear; no pullback after jump
+cand_257,pass,,,0,H4 pullback low broken; flat pattern
+cand_258,pass,,,0,H4 pullback low broken; 1H still lower
+cand_259,pass,,,0,huge spike run just happened
+cand_260,pass,,,0,H4 range middle
+cand_261,pass,,,0,range with spike candles
+cand_262,pass,,,0,1H and H4 falling; not an uptrend pullback
+cand_263,pass,,,0,H4 range middle
+cand_264,take,100.37,99.05,3,"H4 downtrend; bounce to about half and old support; 5m double top confirmed"
+cand_265,take,100.30,99.35,2,"H4 broke prior low; bounce to about half near 100; 5m double top confirmed"
+cand_266,pass,,,0,against H4 uptrend
+cand_267,take,100.16,99.20,3,"H4 lower highs and lows; bounce to about half and old floor 100; 5m double top"
+cand_268,take,99.75,101.20,2,"H4 up; pullback to about half and above old highs; 5m double bottom with neckline break"
+cand_269,pass,,,0,H4 range; selling into range floor

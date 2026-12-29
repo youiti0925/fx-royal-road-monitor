@@ -1,0 +1,76 @@
+id,decision,stop,target,grounds,reason
+cand_121,pass,,,1,bounce already run; resistance 100.0-100.2 just ahead
+cand_122,pass,,,0,at highs with no pullback zone
+cand_123,pass,,,0,support 99.6-99.8 just below the sell
+cand_124,pass,,,0,higher frame range/up; sell in mid-range
+cand_125,pass,,,0,higher frame not up; resistance 100.4-100.5 just above
+cand_126,pass,,,0,selling into support 99.5-100 after long fall
+cand_127,pass,,,0,at highs under 100.15; no pullback
+cand_128,pass,,,0,higher frame range; buying near highs into resistance
+cand_129,pass,,,0,1h strongly rising; sell is against it
+cand_130,pass,,,0,support 99.5-99.9 close below; no fresh pullback
+cand_131,pass,,,0,chasing a big drop candle; no zone
+cand_132,pass,,,0,resistance 100.1-100.3 just ahead
+cand_133,pass,,,0,higher frame down/range; buy is against it
+cand_134,pass,,,1,pullback zone but pattern is two tight wicks and 1h lower highs
+cand_135,pass,,,0,at lows with no pullback
+cand_136,pass,,,0,extended at highs; no pullback
+cand_137,pass,,,0,extended at highs; no pullback
+cand_138,pass,,,1,support 99.5-99.8 close below the sell
+cand_139,pass,,,0,higher frames rising/range; sell from mid-fall
+cand_140,pass,,,0,rebound after sharp drop; no zone
+cand_141,pass,,,0,buying under 100.3-101 highs after a run; no pullback
+cand_142,pass,,,0,crash-like drop; no pullback to sell
+cand_143,pass,,,0,higher frame rising; sell is against it
+cand_144,pass,,,0,extended rise with no pullback; highs 100.6-100.8 ahead
+cand_145,pass,,,0,extended at highs; no pullback
+cand_146,pass,,,1,downtrend but recent low 99.65 too close for 2x target
+cand_147,pass,,,0,higher frame was down; buying into 100-101 resistance
+cand_148,pass,,,0,selling into support 99.7-100
+cand_149,pass,,,0,higher frame down; buy is against it
+cand_150,pass,,,0,1h strongly rising; sell is against it
+cand_151,pass,,,1,sharp spike and reversal just happened; no calm pullback
+cand_152,pass,,,0,extended at highs after sharp 5m drop
+cand_153,take,100.22,99.30,3,"downtrend, half pullback to old support near 100, double top"
+cand_154,pass,,,0,higher frame not clearly down; recent rise
+cand_155,pass,,,1,1h still making lower lows; no reversal yet
+cand_156,pass,,,0,range; big drop candle into support
+cand_157,take,100.36,99.05,3,"downtrend, half pullback to flipped level, double top"
+cand_158,pass,,,0,higher frames mixed to down; spike entry
+cand_159,pass,,,0,support 99.8 just below; higher frame range
+cand_160,pass,,,0,higher frame unclear; support 100 area
+cand_161,pass,,,0,extended at highs; no pullback
+cand_162,pass,,,2,"pullback zone, but sharp gap drop; wait"
+cand_163,pass,,,0,range; selling at the low edge
+cand_164,pass,,,1,"tiny double top after drop already started"
+cand_165,pass,,,0,at highs after steep rise; no pullback
+cand_166,pass,,,0,1h still falling sharply; pullback not finished
+cand_167,pass,,,0,crash-like fall; no pullback to sell
+cand_168,pass,,,0,selling in the middle of a range
+cand_169,pass,,,0,higher frame range; support 99.6-99.8 close
+cand_170,pass,,,0,buying under recent spike high; no pullback
+cand_171,pass,,,0,selling into support 99.8-100
+cand_172,pass,,,2,"pullback to old highs, but huge spike candle makes pattern messy"
+cand_173,pass,,,0,buying at highs right after a run
+cand_174,pass,,,0,pullback too shallow; support 99.4-99.8 close
+cand_175,pass,,,0,at lows with no pullback
+cand_176,pass,,,0,at lows with no pullback
+cand_177,pass,,,1,1h lower highs; already ran up from zone
+cand_178,pass,,,0,range near top; already ran up
+cand_179,pass,,,1,last rally high already broken; 1h rising
+cand_180,pass,,,0,selling into support 99.7-100
+cand_181,pass,,,0,extended at highs; no pullback
+cand_182,pass,,,0,chasing a huge spike candle
+cand_183,pass,,,0,shallow pullback; resistance just above
+cand_184,pass,,,0,range at top; wall 100.4 ahead
+cand_185,pass,,,0,higher frame not down; sharp drop from rally
+cand_186,pass,,,0,support 99.5-99.8 just below
+cand_187,pass,,,1,middle of a 99-101.4 range after drop started
+cand_188,pass,,,0,selling right onto recent low 100.0
+cand_189,pass,,,0,resistance 100.3 just ahead
+cand_190,pass,,,0,at highs; no pullback
+cand_191,pass,,,0,selling in the middle of a range
+cand_192,pass,,,0,support 99.6-99.8 just below; sideways
+cand_193,pass,,,0,1h strongly rising; sell is against it
+cand_194,pass,,,0,at lows with no real pullback
+cand_195,pass,,,0,resistance 100.2-100.4 just ahead
