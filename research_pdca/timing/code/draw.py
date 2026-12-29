@@ -68,16 +68,22 @@ class Placer:
         return best[0][0]
 
 
-def draw(mk, s):
-    A, why, skipped = T.run_scene(mk, s)
+def draw(mk, s, res):
+    A, why, skipped, events = res
     sg = 1 if s["side"] == "buy" else -1
     M5 = mk.M5
     brk = int(np.searchsorted(mk.end, np.datetime64(pd.Timestamp(s["break_jst"]) - JST, "ns")))
-    ob = s["_old_bar"]; oe = ob + 1                        # old entry bar
-    a = max(0, min([ob - 72, brk - 6] + [r["iL"] - 6 for r in A]))
-    # the stretches that matter; a long quiet stretch between them is left out (and said so on the picture)
-    oz = min(oe + (CAP if not A else 96), len(M5))
-    spans = [[a, oz]] + [[r["iL"] - 36, (r["exit_bar"] if r["status"] == "entry" else r["k"]) + 30] for r in A]
+    oe = int(np.searchsorted(mk.end, np.datetime64(pd.Timestamp(s["time_utc"]), "ns"), "right"))     # old entry bar
+    deps = [b for b, kind in events if kind == "離れた"]
+    used = sorted({max([d for d in deps if d < r["iL"]]) for r in A})     # departures that led to an attempt
+    if not A: used = deps[:4]
+    lined = [(b, kind) for b, kind in events if kind != "離れた"]
+    a = max(0, min([oe - 73, brk - 6] + [r["iL"] - 6 for r in A]))
+    ends = [(r["exit_bar"] if r["status"] == "entry" else r["k"]) + 30 for r in A]
+    last = max([oe + (CAP if not A else 96)] + ends + used)
+    near = [(b, kind) for b, kind in lined if a <= b <= last + 96]
+    spans = [[a, min(oe + (CAP if not A else 96), len(M5))]] + [[r["iL"] - 36, e] for r, e in zip(A, ends)]
+    spans += [[b - 12, b + 12] for b in used] + [[b - 12, b + 12] for b, _ in near]
     z = min(len(M5), max(x[1] for x in spans))
     keep = np.arange(a, z)
     cuts, cut_note = [], ""
@@ -90,18 +96,12 @@ def draw(mk, s):
         keep = np.concatenate([np.arange(max(lo_, a), min(hi_, z)) for lo_, hi_ in merged])
         cuts = [(int(np.searchsorted(keep, m[0])) - .5, (m[0] - p_[1]) / 12) for p_, m in zip(merged, merged[1:])]
         if cuts: cut_note = "  縦の灰色の帯=そこは省いた"
-    walk_end = brk + T.WALK if why.startswith("3営業日") else None
-    if "線が終わった" in why:
-        t = pd.to_datetime(f"{M5.t.iat[z - 1].year}/" + why.split("線の10pips先 ")[1].rstrip(")"), format="%Y/%m/%d %H:%M")
-        walk_end = int(np.searchsorted(M5.t.values, np.datetime64(t)))
-    if walk_end is not None and walk_end > z: cut_note += "  右は途中で切った(この先に入る合図はない)"
+    if z < min(len(M5), brk + T.WALK) and why.startswith("3営業日"): cut_note += "  右は途中で切った(この先に試みはない)"
 
     def X(i):
         """bar number -> x position on the (possibly shortened) axis."""
         return int(np.searchsorted(keep, i))
     w = M5.iloc[keep].reset_index(drop=True); n = len(w)
-    shown = A
-
     fig = plt.figure(figsize=(24, 13.5), dpi=80)
     ax = fig.add_axes([.045, .095, .645, .775])
     O, H_, Lw, C = (w[k].values for k in "ohlc")
@@ -111,53 +111,49 @@ def draw(mk, s):
     ax.add_collection(PatchCollection(body, facecolors=col, edgecolors=col, linewidths=.5))
 
     line, old, ostop = s["line"], s["entry"], s["stop"]
-    targets = {}
-    for r in shown:
-        if r["status"] != "見送り(利確先なし)": targets[r["target"]] = r["target_src"]
-    if not targets: targets[s["target1"]] = "利確1"
-    vals = [Lw.min(), H_.max(), line - .03, line + .03, old, ostop] + list(targets) + [r["stop"] for r in shown] + [r["entry"] for r in shown]
+    taken_ = [r for r in A if r["status"] == "entry"]
+    vals = [Lw.min(), H_.max(), line - .03, line + .03, old, ostop] + [r["target"] for r in taken_] + [r["stop"] for r in A] + [r["entry"] for r in A]
     lo, hi = min(vals), max(vals); span = hi - lo
     ylo, yhi = lo - .13 * span, hi + .13 * span
     right = n + max(4, n // 30)
     ax.set_ylim(ylo, yhi); ax.set_xlim(-2, right)
     ax.axhspan(line - .03, line + .03, color=BLUE, alpha=.12, lw=0)
     ax.hlines(line, -2, right, color=BLUE, lw=2)
-    for v in targets: ax.hlines(v, -2, right, color=GOLD, lw=2.2, ls="-.")
-    ax.hlines(ostop, X(oe), right, color=GREY, lw=1.8, ls=(0, (6, 4)))
+    ax.hlines(ostop, X(oe), min(right, X(oe) + 72), color=GREY, lw=1.8, ls=(0, (6, 4)))
     ax.plot(X(oe), old, "*", ms=24, color="#b0b0b0", mec="#404040", mew=1.2, zorder=9)
 
-    dead_x = None
-    if "線が終わった" in why:
-        t = pd.to_datetime(f"{w.t.iat[0].year}/" + why.split("線の10pips先 ")[1].rstrip(")"), format="%Y/%m/%d %H:%M")
-        if t.month < w.t.iat[0].month: t = t.replace(year=t.year + 1)
-        full = int(np.searchsorted(M5.t.values, np.datetime64(t)))
-        kd = X(full)
-        if full in keep:
-            dead_x = kd - .5
-            ax.axvline(dead_x, color=BLUE, lw=1.6, ls=":")
+    shown_events = []
+    for b, kind in near:
+        if b in keep:
+            x = X(b) - .5
+            ax.axvline(x, color=BLUE, lw=1.6, ls=":" if kind == "線が終わった" else "-.")
+            shown_events.append((x, kind))
 
-    marks, tags, na, nb = [], [], 0, 0
     buy = sg > 0
+    tags, na, nb = [], 0, 0
     for r in A:
         if r["status"] == "entry": tag = MARU[r["no"] - 1]
         else: tag = ABC[nb]; nb += 1
         tags.append(tag)
     for r, tag in zip(A, tags):
-        if r not in shown: continue
         taken = r["status"] == "entry"
         iL, k = X(r["iL"]), X(r["k"])
         ax.axvspan(k - .5, k + .5, color=ORG, alpha=.55 if taken else .22, lw=0)
-        ax.plot(iL, r["L"], "^" if buy else "v", ms=13 if taken else 10, color="black" if taken else "white", mec="black", zorder=8)
-        ax.hlines(r["H"], iL - .5, k + .5, color=PUR, lw=2.6 if taken else 1.6)
+        ax.plot(iL, r["L"], "^" if buy else "v", ms=13 if taken else 9, color="black" if taken else "white", mec="black", zorder=8)
+        ax.hlines(r["H"], iL - .5, k + .5, color=PUR, lw=2.6 if taken else 1.4)
         x = k + 1
         if taken:
             xx = X(r["exit_bar"])
             ax.plot(x, r["entry"], "*", ms=24, color="black", mec="white", mew=.8, zorder=11)
-            ax.hlines(r["stop"], x - .5, max(xx, x + 5) + .5, color=RED, lw=2.6, ls=(0, (4, 2)))
+            ax.hlines(r["stop"], x - .5, max(xx, x + 8) + .5, color=RED, lw=2.6, ls=(0, (4, 2)))
+            ax.hlines(r["target"], x - .5, max(xx, x + 24) + .5, color=GOLD, lw=2.4, ls="-.")
             ax.plot(xx, r["exit_price"], "X", ms=17, color=PINK, mec="black", zorder=10)
         else:
             ax.plot(x, r["entry"], "D", ms=11, color="white", mec="black", mew=2, zorder=9)
             ax.hlines(r["stop"], x - .5, x + 5, color=RED, lw=1.4, ls=(0, (4, 2)))
+    for b in used:
+        if b in keep:
+            ax.plot(X(b), H_[X(b)] if buy else Lw[X(b)], "o", ms=10, mfc="none", mec=BLUE, mew=2.2, zorder=9)
 
     for x, hours in cuts:
         ax.axvspan(x - 4, x + 4, color="#bbbbbb", zorder=7)
@@ -171,7 +167,8 @@ def draw(mk, s):
 
     # right-hand price labels, pushed apart
     lab = [(line, f"線 {line:.3f}", BLUE), (ostop, f"前の損切り {ostop:.3f}", GREY)]
-    lab += [(v, f"利確 {v:.3f}" + ("" if src == "利確1" else "(流れの端)"), GOLD) for v, src in targets.items()]
+    for r, tag in zip(A, tags):
+        if r["status"] == "entry": lab.append((r["target"], f"{tag}利確 {r['target']:.3f}", GOLD))
     lab.sort()
     gap = .035 * (yhi - ylo)
     pos = [v for v, _, _ in lab]
@@ -185,86 +182,84 @@ def draw(mk, s):
 
     P = Placer(fig, ax)
     for k in range(n): P.box(k - .5, Lw[k], k + .5, H_[k], 1)
-    for v in [line] + list(targets): P.box(-2, v, right, v, 3, soft=True)
-    P.box(X(oe), ostop, right, ostop, 3, soft=True)
-    for x, _ in cuts:
-        P.box(x - 4, ylo, x + 4, yhi, 0)
-    if dead_x is not None: P.box(dead_x, ylo, dead_x, yhi, 3, soft=True)
+    P.box(-2, line, right, line, 3, soft=True)
+    for x, _ in shown_events: P.box(x, ylo, x, yhi, 3, soft=True)
+    for x, _ in cuts: P.box(x - 4, ylo, x + 4, yhi, 0)
     P.box(X(oe), old, X(oe), old, 13)
-    for r in shown:
+    for r in A:
         x0, xk = X(r["iL"]), X(r["k"])
-        xe = X(r["exit_bar"]) if r["status"] == "entry" else xk + 6
+        taken = r["status"] == "entry"
+        xe = X(r["exit_bar"]) if taken else xk + 6
         P.box(x0, r["L"], x0, r["L"], 9)
         P.box(x0, r["H"], xk, r["H"], 4)
         P.box(xk + 1, r["entry"], xk + 1, r["entry"], 14)
-        P.box(xk + 1, r["stop"], max(xe, xk + 6), r["stop"], 3)
-        if r["status"] == "entry": P.box(xe, r["exit_price"], xe, r["exit_price"], 11)
+        P.box(xk + 1, r["stop"], max(xe, xk + 9), r["stop"], 3)
+        if taken:
+            P.box(xk + 1, r["target"], max(xe, xk + 25), r["target"], 3, soft=True)
+            P.box(xe, r["exit_price"], xe, r["exit_price"], 11)
     bad = 0
-    bad += P.label(X(oe), old, f"前の入り方 {old:.3f}", "#404040", not buy) > 0
-    stopword, hword = ("止まった安値", "戻りの高値") if buy else ("止まった高値", "戻りの安値")
+    bad += P.label(X(oe), old, "前の入り", "#404040", not buy) > 0
+    short = {"損切り": "損切り", "利確": "利確", "勢いなしで降りる": "勢いなし", "勢いが止まったので利確": "勢い止まり", "データの終わり": "データ末"}
     for r, tag in zip(A, tags):
-        if r not in shown or r["status"] != "entry": continue
+        if r["status"] != "entry": continue
         x0, xk, xe = X(r["iL"]), X(r["k"]), X(r["exit_bar"])
         x = xk + 1
         bad += P.label(x, r["entry"], f"{tag}入る", "black", buy) > 0
-        bad += P.label(x0, r["L"], f"{tag}{stopword}", "black", not buy) > 0
-        bad += P.label((x0 + xk) / 2, r["H"], f"{tag}{hword}", PUR, buy) > 0
+        bad += P.label(x0, r["L"], f"{tag}止まった所", "black", not buy) > 0
         bad += P.label(xk, H_[xk] if buy else Lw[xk], f"{tag}勢いの足", "#a05a00", buy) > 0
-        bad += P.label((x + max(xe, x + 5)) / 2, r["stop"], f"{tag}損切り {r['stop']:.3f}", RED, not buy) > 0
-        bad += P.label(xe, r["exit_price"], f"{tag}出口:{r['exit_kind']}", PINK, buy) > 0
+        bad += P.label((x + max(xe, x + 8)) / 2, r["stop"], f"{tag}損切り", RED, not buy) > 0
+        bad += P.label(xe, r["exit_price"], f"{tag}出口 {short[r['exit_kind']]}", PINK, buy) > 0
     for r, tag in zip(A, tags):
-        if r not in shown or r["status"] == "entry": continue
-        bad += P.label(X(r["k"]) + 1, r["entry"], f"{tag} 見送り", "#333333", buy, fs=15) > 0
-        bad += P.label(X(r["iL"]), r["L"], f"{tag}{'安値' if buy else '高値'}", "black", not buy, fs=13) > 0
-    if dead_x is not None:
-        bad += P.label(dead_x, ylo + .5 * (yhi - ylo), "線が終わった", BLUE, True, fs=15) > 0
+        if r["status"] == "entry": continue
+        bad += P.label(X(r["k"]) + 1, r["entry"], f"{tag}見送り", "#333333", buy, fs=15) > 0
+    for b in used:
+        if b in keep:
+            bad += P.label(X(b), H_[X(b)] if buy else Lw[X(b)], "線から離れた", BLUE, buy, fs=14) > 0
+    for q, (x, kind) in enumerate(shown_events):
+        bad += P.label(x, ylo + (.5 - .06 * (q % 3)) * (yhi - ylo), kind, BLUE, True, fs=15) > 0
 
     size = "大きい波" if s["size"] == "BIG" else "小さい波"
     d = pd.Timestamp(s["time_jst"])
     fig.text(.012, .967, f"{s['name']}  {size}・{'買い' if buy else '売り'}  前の入り {d.year}年{d.month}月{d.day}日(日本時間)  新しい入り方の見本", fontsize=28, fontweight="bold", va="center")
-    fig.text(.012, .928, "5分足。青=線(帯は±3pips) / 灰の★と灰の点線=前の入り方と前の損切り / ▲▼=止まった所 / 紫=戻りの高値・安値 / 橙=勢いの足",
+    fig.text(.012, .928, "5分足。青=線(帯±3pips) / 灰★=前の入り / 青○=線から離れた / ▲▼=止まった所 / 紫=そこからの高値・安値 / 橙=勢いの足",
              fontsize=15, va="center")
-    fig.text(.012, .901, "黒★=入る(①②③) / 赤点線=損切り / 金=利確 / ×=出口 / 白◇=条件に足りず見送り(a,b…) / 足は売値(Bid)。買いは Ask で入る。" + cut_note,
-             fontsize=15, va="center")
+    fig.text(.012, .901, "黒★=入る / 赤点線=損切り / 金=利確 / ×=出口 / 白◇=見送り(a,b…) / 足は売値(Bid)" + cut_note, fontsize=15, va="center")
 
     # text box
     lines = [("前の入り方", True, "#404040"), (f"{md(d)} 入る値段 {old:.3f}", False, "#404040"),
-             (f"損切りまで {100 * sg * (old - ostop):.1f}pips", False, "#404040"), ("", False, "black"), ("新しい入り方", True, "black")]
+             (f"損切りまで {100 * sg * (old - ostop):.1f}pips", False, "#404040"), ("新しい入り方", True, "black")]
     for r, tag in zip(A, tags):
         t = pd.Timestamp(mk.t[r["km"]]) + JST
-        taken = r["status"] == "entry"
-        out = ""
-        lines.append((f"{tag} {md(t)} {'入った' if taken else '見送り'}{out}", True, "black"))
-        lines.append((f"  入る値段 {r['entry']:.3f}", False, "black"))
-        lines.append((f"  線から {r['line_pips']:+.1f}pips" + ("(線の反対側)" if r["line_pips"] < 0 else ""), False, "black"))
-        lines.append((f"  損切りまで {r['stop_pips']}pips", False, "black"))
-        lines.append((f"   (5分足ATRの{r['m5x']}倍)", False, "black"))
-        lines.append((f"  利確まで 損切りの{r['rr']}倍" if r["rr"] != "" else "  利確の先がない", False, "black"))
-        if taken:
+        if r["status"] == "entry":
+            lines.append((f"{tag} {md(t)} 入った", True, "black"))
+            lines.append((f"  {r['entry']:.3f} 線から{r['line_pips']:+.1f}pips", False, "black"))
+            lines.append((f"  損切り {r['stop_pips']}pips(ATR×{r['m5x']})", False, "black"))
+            lines.append((f"  利確まで 損切りの{r['rr']}倍", False, "black"))
             lines.append((f"  出口 {r['exit_kind']}", False, "black"))
             lines.append((f"   {r['pips']:+.1f}pips", False, "black"))
-            if not r["target_known"]: lines.append(("  ※利確の値は入る時まだ無い値", False, RED))
-            if not r["left"]: lines.append(("  ※線から離れず(戻り待ちなし)", False, RED))
+            if r["wide"]: lines.append(("  ※損切りが広い(5分足ATRの3倍超)", False, RED))
             if r["spread"] > .03 + 1e-9: lines.append((f"  ※スプレッドが広い {100 * r['spread']:.1f}pips", False, RED))
-            if r["beyond"] < 0: lines.append((f"  ※損切りが線の手前 {-r['beyond']}pips", False, RED))
+            if r["line_pips"] < 0: lines.append(("  ※入る値段が線の反対側", False, RED))
         else:
-            lines.append(("  出口なし(利確が2倍未満)" if r["status"] == "見送り(RR)" else "  出口なし", False, "black"))
-    if not A: lines.append(("合図なし(入らない)", True, RED))
+            why_ = {"見送り(RR)": "利確が2倍未満", "見送り(線から遠い)": "線から遠い", "見送り(利確先なし)": "利確の先がない"}[r["status"]]
+            lines.append((f"{tag} {md(t)} 見送り:{why_}", False, "black"))
+            lines.append((f"  線から{r['line_pips']:+.1f} 損切り{r['stop_pips']} 利確{r['rr']}倍", False, GREY))
+        if r["dup"]: lines.append((f"  同じ入り({r['dup']})", False, RED))
+    if not A:
+        lines.append(("合図なし(入らない)", True, RED))
+        if not deps: lines.append(("  線から離れなかった(1時間足ATR分)", False, "black"))
     if skipped:
-        lines.append(("合図が出たが数えない:", False, GREY))
-        short = {"止まった所が線の10pipsより先(線割れ)": "線を10pips超えて割れた後", "線から遠すぎ(1時間足ATRより先)": "線から遠すぎ", "次の足がない(週末など)": "次の足がない"}
-        lines += [(f"  {short[k]} {v}回", False, GREY) for k, v in skipped.items()]
+        lines.append(("ほかに数えなかった合図:", False, GREY))
+        nm = {"5分足の終値が線の10pips先(線割れ)": "終値が線の10pips先", "止まった所が線の10pipsより先": "止まった所が10pips超", "次の足がない(週末など)": "次の足がない"}
+        lines += [(f"  {nm[k]} {v}回", False, GREY) for k, v in skipped.items()]
     lines.append(("終わり:", False, GREY))
-    if "線が終わった" in why:
-        lines.append((f"  線が終わった {why.split('pips先 ')[1].rstrip(')')}", False, GREY))
-    else:
-        lines.append((f"  {why}", False, GREY))
+    lines.append((f"  {why}", False, GREY))
     avail = .87 - .055                                     # compact when there are many attempts
     if len(lines) * .0245 > avail:
         lines = [x for x in lines if x[0] != ""]
         merged = []
         for x in lines:
-            if x[0].startswith("   (") or (x[0].startswith("   ") and x[0].endswith("pips")):
+            if x[0].startswith("   ") and x[0].endswith("pips"):
                 merged[-1] = (merged[-1][0] + " " + x[0].strip(), merged[-1][1], merged[-1][2])
             else: merged.append(x)
         lines = merged
@@ -279,8 +274,7 @@ def draw(mk, s):
     clipped = [t.get_text() for t in fig.texts + ax.texts
                if (lambda e: e.x0 < 0 or e.y0 < 0 or e.x1 > W + 1 or e.y1 > Hh + 1)(t.get_window_extent(rr))]
     fig.savefig(OUT / f"{s['name']}.png", dpi=80); plt.close(fig)
-    print(s["name"], f"bars={n}", f"overlap={bad}" if bad else "", f"clipped={clipped}" if clipped else "",
-          f"notshown={len(A) - len(shown)}" if len(shown) < len(A) else "", flush=True)
+    print(s["name"], f"bars={n}", f"overlap={bad}" if bad else "", f"clipped={clipped}" if clipped else "", flush=True)
 
 
 def contact(names):
@@ -303,6 +297,6 @@ if __name__ == "__main__":
         contact([s["name"] for s in S])
     else:
         mk = T.Market(gen.load_m1())
-        for s in S:
+        for s, x in T.run_all(mk):
             if not sys.argv[1:] or s["name"] in sys.argv[1:]:
-                draw(mk, T.prepare(mk, s))
+                draw(mk, s, x)
