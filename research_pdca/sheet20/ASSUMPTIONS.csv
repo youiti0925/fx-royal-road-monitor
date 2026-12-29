@@ -1,0 +1,23 @@
+thing,value,source_or_note,status
+data window,bars from 2022-02-11 (same as eye_test2 and v2),early scenes have very few weekly/daily bars; the sheet prints the count,AI の仮定
+daily / weekly bars,"built from closed H1 bars, day starts 07:00 JST, weekend crumbs to the next/previous weekday; the current day/week is partial",as v2,AI の仮定
+swing points (zigzag),"reversal of k x ATR14: weekly 2, daily 3, H4 2, H1 2",as v2,AI の仮定
+Dow state,latest HH or LL decides; ends only when a body close passes the pullback before it,K14 is from the materials; the 'latest HH or LL' rule is mine; no separate range state,AI の仮定
+panel windows,"weekly all, daily last 110, H4 last 35 days, H1 last 140 bars, M5 last 120 (more if the pattern is older)",about the v2 sample's windows,AI の仮定
+daily leg,from the last confirmed daily swing to the furthest price since,may point against the candidate side; the sheet says which,AI の仮定
+H4 pivot for horizontal bands,"high/low that is the extreme of 2 bars each side, last 35 days; highs and lows together",chosen so the v2 ceiling band comes out (fitted on 1 scene),AI の仮定
+band width,"0.25 x H4 ATR, densest group first; touches counted when at least 4 bars apart",mine,AI の仮定
+"major level (target 2, wall)","H4 band with 3+ touches AND a daily swing point inside it (K23 'drawable on a higher timeframe'); 5 weeks, else 26 weeks, else nearest daily swing ahead","CHOSEN ON THE v2 SCENE: with 3+ touches alone target 2 would be 147.75 (3 touches), not v2's hand-picked 147.87. Not evidence that it is right",AI の仮定
+daily swing for walls,"extreme of 3 days each side, whole history; weekly 2 weeks each side",mine,AI の仮定
+wall (K10),"nearest of: major band, daily swing, weekly swing, whole-yen round number, ahead of the entry",ATR x3 (H4) is from the materials; which ATR is mine,AI の仮定
+round numbers,whole yen and half yen,materials name round numbers; steps are mine,AI の仮定
+trend line,"from the lowest low (buy) / highest high (sell) of the H4 window; end 20+ bars later; 2+ touches between (within 0.25 ATR, 4 bars apart); bodies not beyond by more than 0.02; steepest",K17/K18 from the owner; tolerances and drawing only the candidate-side line are mine,AI の仮定
+ATR,14-bar exponential,mine,AI の仮定
+moving averages / MACD / RSI,"W20, D20/50, H1 20/75, MACD 12-26-9, RSI 14",as v2; periods are mine,AI の仮定
+targets,1 = neckline + height from neckline to the further extreme; 2 = near edge of the major level,K57 names both kinds,AI の仮定
+entry,"open of the next minute (buy at ask, spread floor 0.4 pip), as eye_test2",one quote after the decision time; none of the 20 has a time gap there,AI の仮定
+stop,eye_test2's mechanical stop: further extreme - 0.5 x M5 ATR at the second point,as zone_shape,AI の仮定
+candle types,pin: wick > 2 x body; engulfing in the trade direction; inside bar; large: body >= ATR,as v2,AI の仮定
+yields,US 10y daily value dated before the NY trading date; Japan 10y monthly average of the previous month,as rates_direction; the Japan month may not yet be published in the first days of a month,AI の仮定
+calendar,"news_surprise/data/events.csv (New York times) of 11 US release kinds; releases within 60 minutes, next 24 hours (time only), last one before (with values)","no BOJ, no Japan, no speeches. The utc column of ff_usd_2022_2024jan.csv is wrong for many rows and is not used",AI の仮定
+crisis fact,high / low of the last 24 hours vs daily ATR,the materials give no threshold,AI の仮定
