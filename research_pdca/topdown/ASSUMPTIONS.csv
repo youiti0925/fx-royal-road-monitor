@@ -20,3 +20,6 @@ V05,v3 H: confirming body >= 0.5 ATR,AI assumption: not in the materials (K42 sa
 V06,v5: pattern lows within 0.5 x daily ATR above the pullback low; more than 4 = skip,K34 gives 0.5 ATR; daily ATR and the max of 4 are AI assumptions
 V07,v5: neckline break within 10 trading days of the pullback low,AI assumption
 V08,v5: skip the leg if a daily range >= 2.5 x daily ATR lies between top and pullback low,K06 wording; the number is an AI assumption
+V09,v6: timeframe sets D/H1 H4/M15 H1/M5 with the v5 numbers carried over in bars and ATR multiples,AI assumption (task); K09 gives only higher->lower
+V10,v6: direction filter = close vs 20-bar average and latest confirmed zigzag swing on D (scale B) or H4 (scale S),K08 gives the rule; this definition is an AI assumption
+V11,v6: time limit 10 (B) and 3 (S) trading days; 24-bar retest window in pattern bars,AI assumption

@@ -1,0 +1,41 @@
+entry,version,step,n
+all,S,legs (both sides),67
+all,S,legs active and zone reached,58
+all,S,necklines with 2+ lows in the band,32
+all,S,"patterns (2-4 lows, height >= 3 ATR)",31
+all,S,neckline breaks in time,16
+all,S,E-break signals (next bar continued),7
+all,S,legs stopped by the crash rule,26
+all,S,retest touched,15
+all,S,retest voided,5
+all,S,E-retest signals (confirm candle),8
+all,S,necklines skipped: 5+ lows (range),3
+all,H,legs (both sides),67
+all,H,legs active and zone reached,58
+all,H,necklines with 2+ lows in the band,32
+all,H,"patterns (2-4 lows, height >= 3 ATR)",31
+all,H,neckline breaks in time,16
+all,H,E-break signals (next bar continued),7
+all,H,legs stopped by the crash rule,26
+all,H,retest touched,15
+all,H,retest voided,4
+all,H,E-retest signals (confirm candle),9
+all,H,necklines skipped: 5+ lows (range),3
+E-break,S+H,filter: signals with an entry bar,0
+E-break,S+H,filter: entry between stop and T2,0
+E-break,S+H,filter: K56: T1 >= 2 x stop,0
+E-retest,S,filter: signals with an entry bar,0
+E-retest,S,filter: entry between stop and T2,0
+E-retest,S,filter: K56: T1 >= 2 x stop,0
+E-retest,H,filter: signals with an entry bar,0
+E-retest,H,filter: entry between stop and T2,0
+E-retest,H,filter: K56: T1 >= 2 x stop,0
+E-break,S+H,none: signals with an entry bar,7
+E-break,S+H,none: entry between stop and T2,7
+E-break,S+H,none: K56: T1 >= 2 x stop,0
+E-retest,S,none: signals with an entry bar,8
+E-retest,S,none: entry between stop and T2,8
+E-retest,S,none: K56: T1 >= 2 x stop,3
+E-retest,H,none: signals with an entry bar,9
+E-retest,H,none: entry between stop and T2,9
+E-retest,H,none: K56: T1 >= 2 x stop,6

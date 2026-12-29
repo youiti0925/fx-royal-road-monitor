@@ -66,3 +66,12 @@ Changes: lows within 0.5 daily ATR (max 4), break within 10 trading days, leg sk
 With K56, x1: E-break 0 trades. E-retest S 1 trade, 0W 1L, -44. E-retest H 4 trades, 1W 3L, -15 (x2 +239, x3 +112); the win is the 2022-05-31 example; without it -131.
 No K56, E-break: 3 trades, 3W, +308 / +1105 / +440 (x1/x2/x3); 3 trades only.
 Frequency 0.01-0.04 a week against a target of about 1. tables/v5/, ../../docs/research/round151/v5/. Cut-off check: 13 rows, 0 mismatches.
+
+## Version 6 (PREREG_v6.md; written AFTER v5 totals) 観測専用 / READY通知不可 / 売買未使用. 実験
+Same v5 rules on D->H1, H4->M15, H1->M5. D reproduces v5 exactly. tables/v6/ (results_, trades_, funnel_, cutoff_), ../../docs/research/round151/v6/.
+- Unique traded signals: D 9, B 19, S 80. Highest frequency 0.35/week (owner: big ~1/week, small several a day).
+- E-break never passes K56 at any scale with the measured-move target.
+- The direction filter as defined (close vs 20-bar average AND latest confirmed swing) is nearly self-contradictory: a confirmed swing high means price already fell 3 ATR. It agrees with the active leg on about 7% of bars: B 0 trades, S 1.
+- Crash rule stops 26 of 58 legs (B), 114 of 245 (S).
+- Cut-off check: D 13/13, B 29/29, S 30 of 125, 0 mismatches.
+Code: v6.py, run6.py, pics6.py, check6.py.
