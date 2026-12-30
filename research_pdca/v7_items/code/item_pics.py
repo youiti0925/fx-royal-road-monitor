@@ -1,6 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。項目の絵(場面の足+右に答え)。T より後の足は描かない。入る所・損切り・利確の線は描かない。
 python -B item_pics.py DIR [--out unseen1] B001 ...      1組目(I_)
 python -B item_pics.py DIR --two B001 ...                2組目(J_)
+python -B item_pics.py DIR --waves                        大きい波の6枚(waves/)
 
 picture_gate(scripts/picture_gate.py、利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切り・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
@@ -20,6 +21,7 @@ P = _load("v7pics", HERE.parent / "v7_reading/code/pics.py")
 read, np, pd, v6h, plt, dr = I.read, I.np, I.pd, I.v6h, P.plt, P.dr
 from PIL import Image                                        # noqa: E402
 OUT = HERE.parents[1] / "docs/research/v7_items"
+WAVES = OUT / "waves"
 NAME = dict(K07="4つの足の流れを記録", K08="上の足に逆らわない", K13="6つの足の形(ダウ)", K14="入る向きの構造が生きている", K15="入る足の流れと同じ向き",
             K17="線の条件(所有者の決まり)", K18="一番急か一番外からの線", K20="足した条件で線が消えていない", K22="斜めの線を引いて使う", K23="すぐ後ろの水平線の4条件",
             K25="狭くなる型の中では入らない", K27="抜けの3つの印", K28="抜けの確認(0.3ATRと次の足)", K38="型の名前",
@@ -171,14 +173,14 @@ def chart2(fig, x):
     P.place(fig, p)
 
 
-def wave_panel(fig, x):
+def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
     """4時間足の波と戻りの帯(K31)。役割の線の3つの足(K36)もここに。"""
     d, R, sg = x["d"], x["R"], x["sg"]; T = np.datetime64(R["T"], "ns"); n = d.n_at("H4", T); w = R["wave"]["H4"]
-    q = I._role(x)[0]
+    q = I._role(x)[0] if role else None
     need = [n - 90]
     if w["ok"]: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(w["start_t"], "ns"))) - 4)
     if q is not None: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(q["role_marks"][-1], "ns"))) - 6)
-    p = P.Panel(fig, [.035, .045, .565, .27], d, "H4", T, max(min(need), n - 420))
+    p = P.Panel(fig, list(rect), d, "H4", T, max(min(need), n - 420))
     wa = I.wave_a(x)
     if w["ok"]:
         x0, x1 = max(p.x(w["start_t"]), 0), p.x(w["end_t"])
@@ -202,7 +204,7 @@ def wave_panel(fig, x):
             if j < 0: continue
             j = min(j, p.n - p.a); p.ax.plot(j, q["px"], "o", ms=11, mfc="none", mec=ORG, mew=2.4)
             p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - 40, -30, "center", "top"), (-26 * (len(M) - k) - 80, -30, "center", "top")])
-    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)", fontsize=14, loc="left")
+    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}" + ("。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)" if role else "。橙の線は描かない"), fontsize=14, loc="left")
     P.place(fig, p)
 
 
@@ -227,10 +229,31 @@ def two(c, s):
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 
 
+def waves(c):
+    """所有者が ○ を付けた波 1〜5(M169)と M167 の時刻を、新しい読みで1枚ずつ。"""
+    V = I.pd.read_csv(HERE.parents[0] / "triple2_draft/round2/waves.csv").iloc[:5]
+    cases = [(f"W{i + 1}", str(r.decision_close_utc).replace(" ", "T"), f"所有者が ○ を付けた波 {i + 1} 番(M169): {r.start} → {r.end}") for i, r in V.iterrows()]
+    cases.append(("M167", "2023-05-03T16:55", "M167 の絵: B = 129.64→137.77(A = 133.02→137.77)"))
+    d = I.read.prep(c)
+    for nm, t, want in cases:
+        T = np.datetime64(t, "ns"); R = I.read.read(c, T); w = R["wave"]["H4"]; x = dict(d=d, R=R, sg=w["dir"], tf="M15")
+        a = I.wave_a(x); fig = plt.figure(figsize=(20, 10)); fig.canvas.draw()
+        fig.text(.008, .965, f"{nm}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点の 4時間足の波。実験。観測専用 / READY通知不可 / 売買未使用", fontsize=17)
+        fig.text(.035, .928, want, fontsize=14)
+        old = R["wave_old"]
+        fig.text(.035, .898, f"新しい読み B: {w['start_px']:.3f}({w['start_t']})→{w['end_px']:.3f}({w['end_t']}) 深さ{100 * w['depth']:.0f}%   "
+                 f"A: {a['start_px']:.3f}→{a['end_px']:.3f}{'(B と同じ)' if a['same'] else ''}   前の読み: {old.get('start_px', 0):.3f}→{old.get('end_px', 0):.3f}   "
+                 f"大きい流れと{'逆' if R['wave_vs_flow'] else '同じ'}(時刻は UTC)", fontsize=12.5)
+        wave_panel(fig, x, rect=(.045, .06, .93, .79), role=False); no_trade_marks(fig)
+        out = WAVES / f"{nm}.png"; WAVES.mkdir(parents=True, exist_ok=True); fig.savefig(out, dpi=75); plt.close(fig)
+        dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(nm, out.stat().st_size, flush=True)
+
+
 if __name__ == "__main__":
     m1, c = I.test_read.load(sys.argv[1]); S = {s["id"]: s for s in I.scenes()}
     ids = sys.argv[2:]; out_dir = None
-    if ids[0] == "--two":
+    if ids[0] == "--waves": waves(c); ids = []
+    if ids and ids[0] == "--two":
         for bid in ids[1:]: two(c, S[bid])
         ids = []
     if ids and ids[0] == "--out": out_dir, ids = ids[1], ids[2:]
