@@ -214,7 +214,10 @@ def wave(d, tf, T, series):
 BIG_LOOK = 250                              # 始点を探す本数。○ の絵を作った時の数(数字は AI の案)
 
 
-def wave_big(d, tf, T):
+WIDE_LOOK = (500, 1000)                     # D39: 始点を探す範囲を広げて比べる本数(指示の数)
+
+
+def wave_big(d, tf, T, look=BIG_LOOK):
     """向き=M166 の流れそのまま(h4_held ではない)。端=その向きになってからの一番先。始点=端の足から前へ 250 本の中の
     一番低い所(下げは高い所)。triple2_draft/code_round2/draw_round2.py の waves() と同じ。値段と時刻は5分足で細かくする
     (5分足が無い昔の足は上の足の値と閉じた時刻)。"""
@@ -232,7 +235,7 @@ def wave_big(d, tf, T):
     if ez > ea:
         s5 = ea + int(np.argmax(st * far5[ea:ez])); F, Ft = float(far5[s5]), e5[s5]
     else: Ft = end[e]
-    a = max(0, e - BIG_LOOK + 1); cand = []                                          # (値段, 上の足, 5分足か None)
+    a = max(0, e - look + 1); cand = []                                          # (値段, 上の足, 5分足か None)
     if e > a:
         j = a + int(np.argmin(st * near[a:e])); cand.append((float(near[j]), j, None))
     if s5 is not None:
@@ -260,7 +263,7 @@ def wave_big(d, tf, T):
     band = sorted([F - st * .5 * size, F - st * .618 * size])
     now = float(c5[n5 - 1])
     return dict(dir=st, ok=1, one_bar=int(js == e), moved=0, start0_px=start, start0_t=str(end[js])[:16], start_px=start, start_t=str(St)[:16],
-                end_px=F, end_t=str(Ft)[:16], bars=int(n - 1 - js), edge=int(js == a), pips=round(100 * size, 1),
+                end_px=F, end_t=str(Ft)[:16], bars=int(n - 1 - js), edge=int(js == a), have=int(e + 1), pips=round(100 * size, 1),
                 now_ret=round(float(st * (F - now) / size), 3), depth=round(float(st * (F - pb) / size), 3),
                 band_lo_px=band[0], band_hi_px=band[1], in_band=int(band[0] - EPS <= now <= band[1] + EPS))
 
@@ -563,13 +566,23 @@ def walls(d, T):
 
 
 # ---------------- 形の呼び名(流れとは別) ----------------
-def shape(d, T, tf):
-    """確定した最後の2つの山と2つの谷。両方切り上げ=+1、両方切り下げ=-1、それ以外=0(レンジ)。"""
-    n = d.n_at(tf, T); _, h, l, _ = d.arr[tf]; H, L = pivots(d, tf)
+def shape_info(d, T, tf):
+    """確定した最後の2つの山と2つの谷。両方切り上げ=+1、両方切り下げ=-1、それ以外=0(レンジ)。
+    崩れ(D37。AI の仮定): 上(+1)は最後の確定した谷より後の閉じた足の終値がその谷を1pipより大きく下回ったら 0、下(-1)は最後の確定した山を
+    終値で1pipより大きく上回ったら 0。ひげは数えない。反対の形へは返さない。-> (形, 崩れ dict(px=割った山谷の値段, t=最初に割った足) か None)"""
+    n = d.n_at(tf, T); _, h, l, c = d.arr[tf]; H, L = pivots(d, tf)
     H = sorted(q for q in H if q + WING[tf] <= n - 1)[-2:]; L = sorted(q for q in L if q + WING[tf] <= n - 1)[-2:]
-    if len(H) < 2 or len(L) < 2: return 0
+    if len(H) < 2 or len(L) < 2: return 0, None
     a, b = step(h[H[0]], h[H[1]]), step(l[L[0]], l[L[1]])
-    return a if a == b else 0
+    if a != b or a == 0: return 0, None
+    j, px = (L[1], float(l[L[1]])) if a > 0 else (H[1], float(h[H[1]]))
+    over = np.flatnonzero(a * (px - c[j + 1:n]) > TOUCH + EPS)
+    if len(over): return 0, dict(px=px, dir=a, t=str(d.end[tf][j + 1 + int(over[0])])[:16])
+    return a, None
+
+
+def shape(d, T, tf):
+    return shape_info(d, T, tf)[0]
 
 
 # ---------------- 読み ----------------
@@ -577,7 +590,9 @@ def read_data(d, T):
     T = np.datetime64(T, "ns"); n5 = d.n_at("M5", T)
     R = dict(T=str(T)[:19], close_px=float(d.arr["M5"][3][n5 - 1]))
     R["flow"] = {tf: int(flow_series(d, tf)[0][d.n_at(tf, T) - 1]) for tf in TFS}          # M166 だけで読んだ向き
-    R["shape"] = {tf: shape(d, T, tf) for tf in TFS}
+    got_shape = {tf: shape_info(d, T, tf) for tf in TFS}
+    R["shape"] = {tf: got_shape[tf][0] for tf in TFS}
+    R["shape_broken"] = {tf: got_shape[tf][1] for tf in TFS}
     R["flow_h4_held"] = int(h4_held(d)[0][d.n_at("H4", T) - 1])
     got = {tf: view_series(d, tf, h4_held(d) if tf == "H4" else flow_series(d, tf)) for tf in TFS}     # 読みの流れ(表示と列だけ)
     at = {tf: d.n_at(tf, T) - 1 for tf in TFS}
@@ -588,6 +603,7 @@ def read_data(d, T):
     R["view_conflict"] = dict(H4=conflict_h4(d, T, R))
     if R["view_conflict"]["H4"]: R["view"]["H4"] = 0
     R["wave"] = dict(H4=wave_big(d, "H4", T), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")}, D=wave_big(d, "D", T))   # どれを使うかは決めない
+    R["wave_wide"] = {tf: {k: wave_big(d, tf, T, k) for k in WIDE_LOOK} for tf in ("H4", "D")}   # D39: 記録だけ。答えには使わない
     R["wave_old"] = wave(d, "H4", T, h4_held(d))                                     # 前の4時間足の波(保つ向き)。比べるだけ
     w = R["wave"]["H4"]["dir"]; R["wave_vs_flow"] = "逆" if w and R["flow_h4_held"] and w != R["flow_h4_held"] else ""   # 記録。止めない
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
@@ -601,6 +617,13 @@ def read_data(d, T):
     return R
 
 
+def wave_cut(R, tf):
+    """広げると始点が1pipより大きく変わるなら1。"""
+    w = R["wave"][tf]
+    if not w.get("ok"): return 0
+    return int(any(x.get("ok") and abs(x["start_px"] - w["start_px"]) > TOUCH + EPS for x in R["wave_wide"][tf].values()))
+
+
 def read(c, T):
     return read_data(prep(c), T)
 
@@ -611,6 +634,10 @@ def row(R):
     o.update({f"flow_{k}": v for k, v in R["flow"].items()})
     for a in ("view", "view_deep", "view_deep_pct", "view_back", "view_conflict"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
     o.update({f"shape_{k}": v for k, v in R["shape"].items()})
+    o.update({f"shape_broken_{k}": int(v is not None) for k, v in R["shape_broken"].items()})
+    for tf, head in (("H4", "wave_start"), ("D", "wave_D_start")):
+        o.update({f"{head}_{k}_{a}": R["wave_wide"][tf][k].get("start_" + a) for k in WIDE_LOOK for a in ("px", "t")})
+        o[f"{head}_cut"] = wave_cut(R, tf)
     o["wave_vs_flow"] = R["wave_vs_flow"]
     for tf, w in {**R["wave"], "H4old": R["wave_old"]}.items():
         o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok one_bar moved start0_px start0_t start_px start_t end_px end_t bars pips now_ret depth band_lo_px band_hi_px in_band".split()})

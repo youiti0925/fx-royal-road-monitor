@@ -200,6 +200,10 @@ def horizontal(p, R):
         if x not in role: p.hline(x["px"], f"{x['px']:.3f}", "#9e9e9e", 1.0, ":")
 
 
+def shape_word(R, tf):
+    return "崩れた" if R.get("shape_broken", {}).get(tf) else SHAPE[R["shape"][tf]]
+
+
 def table_lines(R):
     now = R["close_px"]; L = R["levels"]
     pool = lambda s: sorted([x for x in L if s * (x["px"] - now) > 0], key=lambda x: (x["dist_pips"], x["tf"]))[:2]
@@ -239,7 +243,7 @@ def one(c, d, bid, t):
             if n - v <= limit: first = min(first, v)
         p = panels[tf] = Panel(fig, rect, d, tf, T, first)
         swings(p, T)
-        title = f"{TFJ[tf]}  形={SHAPE[R['shape'][tf]]} 流れ={view_text(R, tf)}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
+        title = f"{TFJ[tf]}  形={shape_word(R, tf)} 流れ={view_text(R, tf)}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
         if w.get("ok"):
             title += ("\n" if R["view_deep"][tf] or R["view_conflict"].get(tf) else "  ") + f"波 {w['pips']:.0f}pips 今の戻り{round(100 * w['now_ret'])}%"
             lo_, hi_ = w["band_lo_px"], w["band_hi_px"]
@@ -279,7 +283,7 @@ def one(c, d, bid, t):
     head("流れ(足ごと)")
     for group in ((("週", "W"), ("日", "D"), ("4時間", "H4")), (("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))):
         line("  ".join(f"{a} {view_text(R, k, True)}" for a, k in group))
-    line("形(最後の山2つ・谷2つ) " + "  ".join(f"{a} {SHAPE[R['shape'][k]]}" for a, k in (("週", "W"), ("日", "D"), ("4時間", "H4"), ("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))))
+    line("形(最後の山2つ・谷2つ) " + "  ".join(f"{a} {shape_word(R, k)}" for a, k in (("週", "W"), ("日", "D"), ("4時間", "H4"), ("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))))
     head("今の流れの始点 → 端(どれを使うかは決めていない)")
     for tf in ("H4", "H1", "M15", "M5"):
         w = W[tf]

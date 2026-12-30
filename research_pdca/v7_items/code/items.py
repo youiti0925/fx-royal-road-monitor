@@ -94,6 +94,13 @@ def owner_lines(d, tf, up, born, N, pairs=False):
 
 
 # ---------------- 14項目。x = dict(R, d, tf, sg) ----------------
+def shape_word(R, t):
+    """形の言葉。崩れた形は、割った値段と足の時刻(UTC)を出す(D37)。"""
+    b = R.get("shape_broken", {}).get(t)
+    if b is None: return SHAPE[R["shape"][t]]
+    return f"崩れた({'谷' if b['dir'] > 0 else '山'} {b['px']:.3f} を終値で{'割った' if b['dir'] > 0 else '超えた'}。{b['t']})"
+
+
 def k07(x):
     R = x["R"]; got = [R["view"].get(t) for t in ("W", "D", "H4", "H1")]
     txt = " ".join(f"{TFJ[t]}{ARROW.get(v, '無し')}" for t, v in zip(("W", "D", "H4", "H1"), got))
@@ -102,7 +109,7 @@ def k07(x):
 
 def k08(x):
     R, sg = x["R"], x["sg"]; v, s = R["view"], R["shape"]
-    txt = f"日足 流れ{ARROW[v['D']]}・形{SHAPE[s['D']]} / 4時間 流れ{ARROW[v['H4']]}・形{SHAPE[s['H4']]} / 入る向き{'買い' if sg > 0 else '売り'}"
+    txt = f"日足 流れ{ARROW[v['D']]}・形{shape_word(R, 'D')} / 4時間 流れ{ARROW[v['H4']]}・形{shape_word(R, 'H4')} / 入る向き{'買い' if sg > 0 else '売り'}"
     if (v["D"] == 0 or s["D"] == 0) and v["H4"] != 0:
         return yn(v["H4"] == sg), txt + " / 日足が様子見かレンジ→4時間足の流れに従う(M162・M164)"
     return yn(all(v[t] != -sg and s[t] != -sg for t in ("D", "H4"))), txt + " / 日足と4時間足の流れも形も逆でなければ○"
@@ -114,7 +121,7 @@ def k13(x):
         n = d.n_at(t, T); H, L = confirmed(d, t, True, n)[-2:], confirmed(d, t, False, n)[-2:]
         if len(H) < 2 or len(L) < 2: short.append(TFJ[t]); continue
         h, l = d.arr[t][1], d.arr[t][2]
-        parts.append(f"{TFJ[t]}={SHAPE[R['shape'][t]]}(山{h[H[0]]:.3f}→{h[H[1]]:.3f} 谷{l[L[0]]:.3f}→{l[L[1]]:.3f})")
+        parts.append(f"{TFJ[t]}={shape_word(R, t)}(山{h[H[0]]:.3f}→{h[H[1]]:.3f} 谷{l[L[0]]:.3f}→{l[L[1]]:.3f})")
     return (UNK if short else OK), " ".join(parts) + (f" / 確定した山谷が2つ無い足: {','.join(short)}" if short else "")
 
 
@@ -157,6 +164,14 @@ def k17(x):
     end = "" if c1 else (" 一番外は線の終わり側" if b == s else " 一番外の山谷を使っていない")
     return yn(c1 and c2 and c3), (f"{kind} {e['a_t']}〜{e['b_t']}: (1)始まりが{e['N']}本の一番外={yn(c1)}{end} "
                                   f"(2)両端{b - a}本={yn(c2)} (3)間の触れ{len(touches)}回={yn(c3)}")
+
+
+def k18_flags(x):
+    """D40: (一番急か, 一番外からか)。決められない時は None。"""
+    w = _window(x)
+    if w is None or not w[3]: return None
+    e, _, s, lines = w; a, _, _, sl, _ = e["ln"]
+    return abs(sl) >= max(abs(q["slope"]) for q in lines) - EPS, a == s
 
 
 def k18(x):
@@ -346,7 +361,19 @@ def voided(v):
 def k31(x):
     R, sg = x["R"], x["sg"]; w, w1 = R["wave"]["H4"], R["wave"]["H1"]
     v1 = void_at(x, w1, "H1")
-    return _wave_answer(w, sg, wave_text(w, sg, "4時間足"), " / 参考: " + wave_text(w1, sg, "1時間足") + ("" if v1 is None else voided(v1)), void_at(x, w, "H4"))
+    cut = ""
+    if "wave_wide" in R and read.wave_cut(R, "H4"):
+        q = R["wave_wide"]["H4"][max(read.WIDE_LOOK)]
+        cut = f"(探す範囲で切れた。広げると始点 {q['start_px']:.3f}({q['start_t']}))"
+    return _wave_answer(w, sg, wave_text(w, sg, "4時間足") + cut, " / 参考: " + wave_text(w1, sg, "1時間足") + ("" if v1 is None else voided(v1)), void_at(x, w, "H4"))
+
+
+def k31_wide(x, tf="H4"):
+    """D39 の記録(K31 の答えは変えない)。始点を 1000 本まで広げた波で、帯と届いたか。-> (答え, 文)"""
+    look = max(read.WIDE_LOOK); w = x["R"]["wave_wide"][tf][look]; name = "4時間足" if tf == "H4" else "日足"
+    a, t = _wave_answer(w, x["sg"], wave_text(w, x["sg"], f"{name}({look}本まで広げた)"), "", void_at(x, w, tf))
+    have = w.get("have", look)
+    return a, t + (f" / データが足りない(端から前は {have} 本まで)" if have < look else "")
 
 
 def wave_a(x):
@@ -605,9 +632,19 @@ def _last5(x):
     return _m5(x, n5 - 1, n5)[0]
 
 
+NAME_SIDE = {"下ヒゲピンバー": 1, "陽の包み足": 1, "大陽線": 1, "陽の確認サイズ": 1, "長い下ヒゲ": 1,
+             "上ヒゲピンバー": -1, "陰の包み足": -1, "大陰線": -1, "陰の確認サイズ": -1, "長い上ヒゲ": -1}       # はらみ足は向き無し
+
+
+def same_side(names, sg):
+    """D40: 名前の向き。入る向きの名前が1つでもあれば 1、逆の名前だけなら 0、向きの無い名前だけなら ""(AIの仮定)。"""
+    got = {NAME_SIDE[n] for n in names if n in NAME_SIDE}
+    return 1 if sg in got else 0 if got else ""
+
+
 def k41(x):
-    k = _last5(x)
-    return yn(bool(k["names"])), f"5分足{hhmm(k)}: {cname(k) if k['names'] else 'どれでもない'}(ピンバーのひげは実体の2倍以上=前の作りのAIの仮定)"
+    k = _last5(x); tail = "(入る向きと逆の名前)" if same_side(k["names"], x["sg"]) == 0 else ""
+    return yn(bool(k["names"])), f"5分足{hhmm(k)}: {cname(k) if k['names'] else 'どれでもない'}{tail}(ピンバーのひげは実体の2倍以上=前の作りのAIの仮定)"
 
 
 def k42(x):
@@ -684,7 +721,16 @@ def row(s, x, A):
     left, touch = k24_return(x); o.update(K24_bars_to_return="" if touch is None else touch - left)
     m = k40_mark(x) if A["K40"][0] == OK else None
     o.update(K40_tip_gap_atr="" if m is None else round(m["atr"], 3), K40_is_break_bar=0 if m is None else m["is_break"])
-    e, _ = scene_line(x); R = x["R"]
+    f = k18_flags(x) if A["K18"][0] != UNK else None
+    o.update(K18_steepest="" if f is None else int(f[0]), K18_outermost="" if f is None else int(f[1]))
+    o.update(K41_same_side=same_side(_last5(x)["names"], x["sg"]))
+    R = x["R"]
+    o.update({f"shape_broken_{t}": int(R["shape_broken"][t] is not None) for t in read.TFS})
+    for tf, head, pre in (("H4", "wave_start", ""), ("D", "wave_D_start", "wave_D_")):
+        o.update({f"{head}_{k}_{a}": R["wave_wide"][tf][k].get("start_" + a, "") for k in read.WIDE_LOOK for a in ("px", "t")})
+        o[f"{head}_cut"] = read.wave_cut(R, tf)
+        o[f"{pre}K31_wide"], o[f"{pre}K31_wide_why"] = k31_wide(x, tf)
+    e, _ = scene_line(x)
     kind = "" if e is None else "型の線" if e["pat"] else "斜めの線"          # この列は型の2本かどうか。呼び名(D36)とは別
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
     o.update({f"touch1_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME) and min(R["pattern"][t]["touch_u_shared"], R["pattern"][t]["touch_d_shared"]) == 1) for t in ("M15", "M5")})
@@ -737,8 +783,8 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K40_tip_gap_atr", "K40_is_break_bar"]
-    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side"] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
+    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5", "K18_steepest", "K18_outermost"] + [f"shape_broken_{t}" for t in read.TFS]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra
         out = HERE / "tables" / table; out.write_text(head); T[cols].to_csv(out, mode="a", index=False)

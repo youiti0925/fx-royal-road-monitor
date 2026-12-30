@@ -215,7 +215,7 @@ def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
             if j < 0: continue
             j = min(j, p.n - p.a); p.ax.plot(j, q["px"], "o", ms=11, mfc="none", mec=ORG, mew=2.4)
             p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - x0, dy, "center", va) for dy, va in ((-30, "top"), (30, "bottom")) for x0 in (40, 80)])
-    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}" + ("" if vb is None and va is None else "。失効: " + "・".join(k for k, v in (("B", vb), ("A", va)) if v is not None) + "(帯は描かない)") + ("。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)" if role else "。橙の線は描かない"), fontsize=14, loc="left")
+    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}" + ("" if vb is None and va is None else "。失効: " + "・".join(k for k, v in (("B", vb), ("A", va)) if v is not None) + "(帯は描かない)") + (("。" if vb is None and va is None else "\n")) + ("橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)" if role else "橙の線は描かない"), fontsize=14, loc="left")
     P.place(fig, p)
 
 

@@ -315,6 +315,30 @@ def test_d35_d36():
     assert I.scene_line(x(upper(e)))[1] == "型の線" and I.scene_line(x(upper(entry(LN, pat=0))))[1] == "斜めの線"
 
 
+def test_d37_to_d40():
+    """形の崩れ(終値・ひげ・1pip・下向き・後の足)、K41 の向き、波の範囲の切れ。"""
+    def mk(sg, last, k=55, extra=None):
+        o = np.full(N, 100.0); h = np.full(N, 100.5); l = np.full(N, 99.5); c = np.full(N, 100.0)
+        h[10], h[30] = 101.0, 102.0; l[20], l[40] = 98.0, 99.0                 # 山切り上げ・谷切り上げ(最後の谷99.0)
+        lo, cl = last; l[k], c[k] = lo, cl
+        if extra is not None: l[extra] = c[extra] = 90.0
+        if sg < 0: o, h, l, c = 200 - o, 200 - l, 200 - h, 200 - c
+        d = data(piv_h=(10, 30) if sg > 0 else (20, 40), piv_l=(20, 40) if sg > 0 else (10, 30))
+        for t in read.TFS: d.arr[t] = (o, h, l, c)
+        return d
+    for sg in (1, -1):
+        px = 99.0 if sg > 0 else 101.0
+        got = read.shape_info(mk(sg, (98.5, 98.8)), T, "H4"); assert got == (0, dict(px=px, dir=sg, t=str(END[55])[:16])), (sg, got)
+        assert read.shape(mk(sg, (98.5, 99.4)), T, "H4") == sg                  # ひげだけ
+        assert read.shape(mk(sg, (98.9, 98.99)), T, "H4") == sg                 # 1pip 以内
+        early = read.shape_info(mk(sg, (99.5, 100.0), extra=58), END[50], "H4"); assert early == (sg, None), early   # T より後は見ない
+    assert I.same_side(["長い下ヒゲ"], -1) == 0 and I.same_side(["長い上ヒゲ"], 1) == 0 and I.same_side(["下ヒゲピンバー"], 1) == 1
+    assert I.same_side(["はらみ足"], 1) == "" and I.same_side(["陽の包み足", "長い上ヒゲ"], 1) == 1
+    w = dict(dir=1, ok=1, start_px=99.0, start_t="s", have=100)
+    R = dict(wave=dict(H4=w), wave_wide=dict(H4={500: dict(w), 1000: dict(w, start_px=98.995)})); assert read.wave_cut(R, "H4") == 0
+    R["wave_wide"]["H4"][1000] = dict(w, start_px=98.0); assert read.wave_cut(R, "H4") == 1
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -329,6 +353,7 @@ def fake():
     test_void()
     test_round3b()
     test_d35_d36()
+    test_d37_to_d40()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
