@@ -5,6 +5,9 @@
     ],
     "UserPromptSubmit": [
       { "hooks": [ { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/every_turn.sh" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "python3 -B \"$CLAUDE_PROJECT_DIR\"/scripts/report_gate.py" } ] }
     ]
   }
 }
