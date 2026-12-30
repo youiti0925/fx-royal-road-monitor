@@ -1,0 +1,14 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。最後の描き直しの後、AI が 12 枚全部(1 枚ずつ、または contact)を開いて答えた。
+sheet,size,side,strategy,at,entry_to_line_or_neck_pips,stop_pips,stop_far,stop_x_height,target_farther_than_stop,pattern_by_eye,after_stretch_or_into_sharp_move,middle_of_range,would_i_enter,note
+N001,SMALL,buy,turn,line,3.2,3.6,no,-,no (0.97),no pattern (line only),yes: top of a 127pips 1h rise,yes: daily and H4 shape are range,no,pullback depth 10%. target 3.5pips. stop only about 3pips under the entry
+N002,SMALL,buy,turn,line,3.8,5.2,no,-,yes (4.6),no pattern,yes: right after a 24h surge,no,no,depth 6%. 1h wave 499pips; this buys near the very top
+N003,BIG,buy,turn,line,3.0,7.0,no,-,yes (9.2),no pattern (small base on the line),no: into a sharp 40pips drop 2h before,no,maybe not,best looking of the line turns but depth 16% and band 160pips lower
+N004,BIG,buy,turn,line,4.1,6.3,no,-,no (0.89),no pattern,yes: after 30pips rise into the 5-day high,yes: at the top of the range,no,target is the wall 5.6pips above
+N005,SMALL,sell,turn,neck,2.8,4.7,no,0.42,no (0.04),weak double top (11pips) broken 4h earlier,no,yes: chop around the neck,no,target 0.2pips (nearest minor pivot). neck crossed many times by eye
+N006,SMALL,sell,breakout,neck,4.2,17.3,medium,1.48,no (0.3),weak small double top,yes: big breaking bar,yes,no,1h wave starts at an odd long wick
+N007,SMALL,buy,breakout,neck,7.1,23.3,yes,1.6,no (0.04),plausible small double bottom,yes: 2 big up bars,yes,no,after large fall
+N008,SMALL,buy,breakout,neck,7.5,24.4,yes,0.89,no (0.36),inverse H&S looks ok,after sharp fall and run-up,yes,no,right-shoulder stop still 24pips
+N009,BIG,buy,retest,neck,9.1,40.7,yes,1.35,barely (1.08),tiny double bottom inside a continuation; not a reversal,yes: after strong rally,no,no,band about 170pips below
+N010,BIG,sell,turn,neck,2.9,6.4,no,0.21,no (0.42),double top was real but 6h old; price already fell 60pips and came back,no,yes: neck crossed 9 times,no,target 2.7pips
+N011,BIG,buy,retest,neck,8.2,43.9,yes,1.28,no (0.09),plausible double bottom but not in zone,no,yes,no,entry 13h after the break
+N012,BIG,buy,breakout,neck,9.4,54.7,yes,1.25,no (0.32),ok shape inside consolidation,yes: after a stretch; wall 15pips ahead,no,no,band far below

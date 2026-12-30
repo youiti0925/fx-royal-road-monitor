@@ -1,0 +1,24 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+size,gates_failed_at_best_moment,patterns
+BIG,3,3
+BIG,4,2
+BIG,5,10
+BIG,6,11
+BIG,7,5
+BIG,8,3
+BIG,9,3
+BIG,10,3
+BIG,11,2
+SMALL,2,3
+SMALL,3,7
+SMALL,4,13
+SMALL,5,30
+SMALL,6,27
+SMALL,7,28
+SMALL,8,26
+SMALL,9,22
+SMALL,10,18
+SMALL,11,15
+SMALL,12,4
+SMALL,13,5
+SMALL,14,1

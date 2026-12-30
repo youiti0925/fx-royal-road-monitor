@@ -1,0 +1,24 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+size,change,what,entries_now,entries_with_change
+BIG,K10_50sen,K10 のキリ番に50銭も入れる(v5),0,0
+BIG,zone_deepest,型の底は一番深い点だけ帯の中ならよい,0,0
+BIG,flip_design,線の資格(2回止まる・強い抜け・K23・行き来)を問わない(設計の文だけ),0,0
+BIG,target_measured,利確を型の値幅にする,0,0
+BIG,target_either,利確は型の値幅か山谷の遠い方,0,0
+BIG,stop_m431,戻りの入りの損切りを5分足の戻りの先+帯の外(M431)にする,0,0
+BIG,walk_no_height,「型の高さをもう取ったら終わり」を外す,0,0
+BIG,K40_v5,K40 を v5 のまま(上の足の帯・線),0,0
+BIG,neck_rline,首の線にも24時間の行き来の関門を当てる,0,0
+BIG,leg_bars_60,波を探す本数を500でなく60(型の段階を全部通る型 5),0,0
+BIG,leg_bars_120,波を探す本数を500でなく120(型の段階を全部通る型 2),0,0
+SMALL,K10_50sen,K10 のキリ番に50銭も入れる(v5),0,0
+SMALL,zone_deepest,型の底は一番深い点だけ帯の中ならよい,0,0
+SMALL,flip_design,線の資格(2回止まる・強い抜け・K23・行き来)を問わない(設計の文だけ),0,0
+SMALL,target_measured,利確を型の値幅にする,0,0
+SMALL,target_either,利確は型の値幅か山谷の遠い方,0,0
+SMALL,stop_m431,戻りの入りの損切りを5分足の戻りの先+帯の外(M431)にする,0,0
+SMALL,walk_no_height,「型の高さをもう取ったら終わり」を外す,0,0
+SMALL,K40_v5,K40 を v5 のまま(上の足の帯・線),0,0
+SMALL,neck_rline,首の線にも24時間の行き来の関門を当てる,0,0
+SMALL,leg_bars_60,波を探す本数を500でなく60(型の段階を全部通る型 3),0,0
+SMALL,leg_bars_120,波を探す本数を500でなく120(型の段階を全部通る型 3),0,0
