@@ -1,0 +1,8 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。v6e
+column,definition,kind
+trig_dow,合図の足までに、線の帯で L → H1 → 高い安値L2 → H1超え が済んでいて、その後帯から10pipsより離れていない(売りは逆),AI
+m5_far_closes / m5_crosses,線ができた足から判断の足まで。向こう側=線を1pips超えた5分足の終値の本数/側が入れ替わった回数。首=首の点の足、役割線=元の山谷の足から,AI
+m5_far_after_break,線を抜けた足から判断の足までの、向こう側の終値の本数,AI
+straight_fall,合図の足の前の6本が全部、前の足より安値を更新(売りは高値),AI
+stop_inside_base,損切りが型の一番低い底より上なら○(売りは逆)。型の無い線は L が底,AI
+to_2y_high_pips / to_2y_low_pips,判断の足までの過去730日の高値・安値と入る値段の差,AI
