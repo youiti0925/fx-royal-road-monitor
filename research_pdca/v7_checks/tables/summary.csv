@@ -1,7 +1,7 @@
 # 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。
 # 使った物 v7_items/tables/items_131.csv: sha256=549b85d3bacea47dceb92461e51e99fd67d5dde14b616d7177e9904618c392d8 行131
-# 使った物 v7_items/tables/items2_131.csv: sha256=66cdc540e4a8d530348213a4650fd2aab91401fa918e8a797a7ff65bc90528f9 行131 無い列=K31_A
-# 使った物 v7_stops/tables/stops_131.csv: sha256=a728454f4aae480a3ae7a952d78b35eca1bedd8d9dc75c062a6322f9f5366739 行131
+# 使った物 v7_items/tables/items2_131.csv: sha256=1353c7af231335ed313d7bc887883969642880f694178985bedde95876598b95 行131
+# 使った物 v7_stops/tables/stops_131.csv: sha256=5dc97bd62977e4f35920ea3cc89eb5ed2a24fb83a4d59ea6ac8975c5c9908dfb 行131
 # 使った物 v7_guard/tables/d05_d06_131.csv: sha256=11f26c6b48ff2c0e4d86451db83a0701d7a34e035dc7206adad94972896d8ab5 行131
 # 使った物 v7_reading/code/read.py: sha256=e049162bf118828aaf6b8995804bbcd8386e6f0d9dd7802dca9c847b33339019
 # 使った物 rates_direction/data/DGS10.csv: sha256=c55ccc2fedff8f3fa86486457ee071fbc16bc19c171cfb92150d3dde243a70f2
@@ -14,7 +14,7 @@
 item,○,×,まだ,分からない,対象外,one_kind,note
 K01,131,0,0,0,0,1種類だけ,4つとも、どの時刻にも値がある。VIXなどは集めていないと文に書いた。リスクの向きはS&P500の目安
 K09,40,91,0,0,0,,
-K09_A,40,0,0,91,0,,
+K09_A,71,60,0,0,0,,
 K45,129,0,0,2,0,,
 K47,131,0,0,0,0,1種類だけ,8項目を必ず記録し、分からないには理由を付ける作りなので○になる(記録の項目)
 K48,12,112,0,7,0,,
