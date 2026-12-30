@@ -129,7 +129,13 @@ def measured_moves(x):
         height = sg * (nk["neck_px"] - head)
         if height > 0: out.append(dict(px=nk["neck_px"] + sg * height, name=f"{nk['name']}の値幅の先", base=nk["neck_px"], height=height))
     else: why.append("入る向きの首の型は成立していない")
+    a4 = atr(x, "H4")
+    for m in out: m["height_atr_h4"] = m["height"] / a4
     return out, why
+
+
+def height_text(m):
+    return f"高さ{100 * m['height']:.1f}pips=4時間足ATRの{m['height_atr_h4']:.1f}倍"
 
 
 def stop_shapes(x):
@@ -245,18 +251,31 @@ def nearest(x, lines):
 
 
 def k57(x):
-    sg, TP = x["sg"], x["TP"]; tol = NEAR_ATR * atr(x, "H4")
-    head = f"利確{TP:.3f}(表の名前={x['tp_name']})。"; parts = []
+    """利確が線(支え・抵抗か値幅の先)の0.1ATR以内で、しかも入る値段より線の方に近い時だけ○(同じ距離は×)。"""
+    sg, TP = x["sg"], x["TP"]; tol = NEAR_ATR * atr(x, "H4"); to_entry = round(100 * sg * (TP - x["E"]), 1)
+    head = f"利確{TP:.3f}(表の名前={x['tp_name']})。入る値段から{to_entry:.1f}pips。"; good, far = [], []
     for word, lines in (("支え・抵抗", x["sr"]), ("型の値幅の先", x["moves"])):
         hit = sorted((m for m in lines if abs(m["px"] - TP) <= tol + EPS), key=lambda m: abs(m["px"] - TP))
-        if hit: parts.append(f"{word}の{hit[0]['name']} {hit[0]['px']:.3f}({100 * abs(hit[0]['px'] - TP):.1f}pips差)")
-    if parts: return OK, head + "合う物: " + " / ".join(parts) + f"。幅{100 * tol:.1f}pips以内"
+        if not hit: continue
+        gap = round(100 * abs(hit[0]["px"] - TP), 1)
+        (good if gap < to_entry else far).append(f"{word}の{hit[0]['name']} {hit[0]['px']:.3f}(利確まで{gap:.1f}pips)")
+    if good: return OK, head + "合う物: " + " / ".join(good) + f"。幅{100 * tol:.1f}pips以内で、入る値段より線の方に近い"
+    if far: return NG, head + "線は近くにあるが、利確は線より入る値段の方に近いか同じ: " + " / ".join(far)
     old = [p for p in x["pivots"] if p["broken"] and abs(p["px"] - TP) <= tol + EPS]
     tail = ""
     for word, lines in (("支え・抵抗", x["sr"]), ("型の値幅の先", x["moves"])):
         m = nearest(x, lines)
-        if m: tail += f"。一番近い{word}は{m['name']} {m['px']:.3f}"
+        if m: tail += f"。一番近い{word}は{m['name']} {m['px']:.3f}(利確まで{100 * abs(m['px'] - TP):.1f}pips)"
     return NG, head + ("越えられた線(" + old[0]["name"] + ")と重なる" if old else f"支え・抵抗にも値幅の先にも{100 * tol:.1f}pips以内で合わない") + tail
+
+
+def wick_since(x, e):
+    """ひげが線に届いた(1pip以内か越えた)最後の足から何本か。今の足(抜けた5分足を含む場面の足)は除く。無ければ None。"""
+    d, tf, sg = x["d"], x["tf"], x["sg"]; T = now64(x)
+    n = d.n_at(tf, T); cur = d.n_at(tf, T - np.timedelta64(5, "m"))
+    far = d.arr[tf][1 if sg > 0 else 2]; a = int(e["ln"][0]); j = np.arange(a, cur)
+    hit = j[sg * (far[a:cur] - v6h.at(e["ln"], j)) >= -PIP - EPS]
+    return int(n - 1 - hit[-1]) if len(hit) else None
 
 
 FUNCS = dict(K03=k03, K10=k10, K53=k53, K54=k54, K56=k56, K57=k57)
@@ -297,17 +316,18 @@ def columns(x):
         o[f"alt_{key}_px"] = None if m is None else round(m["px"], 3); o[f"alt_{key}_name"] = None if m is None else m["name"]
         o[f"alt_{key}_pips"] = None if m is None else round(100 * sg * (m["px"] - E), 1)
         o[f"alt_{key}_rr"] = None if m is None else round(sg * (m["px"] - E) / (sg * (E - S)), 2)
+        if key == "move": o["alt_move_height_atr_h4"] = None if m is None else round(m["height_atr_h4"], 2)
     # 未確定の山谷を入れない場合との違い
     hard = pivot_lines(d, np.datetime64(x["R"]["T"], "ns"), sg, False)
     y = dict(x, pivots=hard, sr=supports(x, hard)); a, b = nearest(x, x["sr"]), nearest(y, y["sr"])
     o["unconf_nearest_changed"] = int((a is None) != (b is None) or (a is not None and abs(a["px"] - b["px"]) > 1e-9))
     o["K57_confirmed_only"] = k57(y)[0]
     o["K10_h4atr"] = w["h4_answer"]; o["stop_is_shape_price"] = stop_at_shape(x)
-    o["moves"] = " / ".join(f"{m['name']} {m['px']:.3f}" for m in x["moves"]); o["moves_why"] = "、".join(x["move_why"])
+    o["moves"] = " / ".join(f"{m['name']} {m['px']:.3f}({height_text(m)})" for m in x["moves"]); o["moves_why"] = "、".join(x["move_why"])
     e, _ = I.scene_line(x)
-    o.update(d14_brk_pips=None, d14_brk_atr=None, d17_brk_no=None, d17_min_since_prev=None, d18_bars_since_touch=None)
+    o.update(d14_brk_pips=None, d14_brk_atr=None, d17_brk_no=None, d17_min_since_prev=None, d18_bars_since_swing=None, d18_bars_since_wick=None)
     if e is not None:
-        o["d18_bars_since_touch"] = e["since"]
+        o["d18_bars_since_swing"] = e["since"]; o["d18_bars_since_wick"] = wick_since(x, e)
         if e["brk_t"] and e["state"] != "抜けていない":
             t = np.datetime64(e["brk_t"], "ns"); i = int(np.searchsorted(d.end["M5"], t))
             v = float(v6h.at(e["ln"], d.n_at(tf, t - np.timedelta64(5, "m"))))
@@ -332,6 +352,7 @@ def columns(x):
             v = float(v6h.at(e["ln"], d.n_at(tf, t - np.timedelta64(5, "m"))))
             o["d14_why"] = (f"越えた幅(D14)と何回目(D17)は無い: 抜けた5分足の終値{cl:.3f}は、その足の線の値{v:.3f}を越えていない({100 * sg * (cl - v):+.1f}pips)。"
                             f"前のプログラムの線の値は{x['v6_line']:.3f}")
+    o["line_is_pattern"] = None if e is None else int(e["pat"])
     o["v6_line_px"] = x["v6_line"]
     o["read_line_brk_t"] = "" if e is None else e["brk_t"]
     return o
@@ -443,7 +464,7 @@ def picture(c, s, out_dir):
     for m, word, color, ls in ((major, "一番近い支え・抵抗", P.BLUE, "-."), (wall, "先の壁K10", "#616161", ":")):
         if m: items.append((m["px"], f"{word}: {short(m['name'])} {m['px']:.3f}({100 * sg * (m['px'] - E):.1f}pips先)", color, ls, 2.0, 0))
     for mv in x["moves"]:
-        items.append((mv["px"], f"{mv['name']} {mv['px']:.3f}(高さ{100 * mv['height']:.1f}pips)", "#00695c", ":", 1.8, width - 30))
+        items.append((mv["px"], f"{mv['name']} {mv['px']:.3f}({height_text(mv)})", "#00695c", ":", 1.8, width - 30))
     if major and major.get("t") and p.lo <= major["px"] <= p.hi:          # 支え・抵抗の元の山谷(大きい足の中で一番外の場面の足)に印
         i = int(np.searchsorted(d.end[major["tf"]], np.datetime64(major["t"], "ns")))
         lo_, hi_ = (int(np.searchsorted(d.end[tf], d.end[major["tf"]][k], "right")) for k in (i - 1, i))
@@ -485,7 +506,8 @@ def picture(c, s, out_dir):
         p.ax.text(0, p.hi - gap * (i + .8), "↑枠の外(上): " + text, color=color, fontsize=fs, va="center")
     for i, (px, text, color) in enumerate(sorted(lows, key=lambda q: q[0])):
         p.ax.text(0, p.lo + gap * (i + .8), "↓枠の外(下): " + text, color=color, fontsize=fs, va="center")
-    p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  時刻は日本時間。薄い足=まだ閉じていない足。入った後の足は描かない", fontsize=16, loc="left")
+    note = "  ※場面の線は型の線ではない" if e is not None and not e["pat"] else ""
+    p.ax.set_title(note.strip() + ("\n" if note else "") + f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  時刻は日本時間。薄い足=まだ閉じていない足。入った後の足は描かない", fontsize=16, loc="left")
     # 右の文
     r = fig.canvas.get_renderer(); y = [.915]; limit = fig.bbox.x1 - 8
 
@@ -509,12 +531,13 @@ def picture(c, s, out_dir):
     line("数だけの列(止めない)", "black", 15, .0205)
     line(f"   D14 線を越えた幅: {f(col['d14_brk_pips'], 'pips')} = {f(col['d14_brk_atr'], 'ATR')}")
     line(f"   D17 同じ線の {f(col['d17_brk_no'], '回目')}の抜け。前の抜けから {f(col['d17_min_since_prev'], '分')}")
-    line(f"   D18 線に最後に触れてから {f(col['d18_bars_since_touch'], '本')}({TFJ[tf]}足)")
+    line(f"   D18 線の山谷(跳ね返された所)の最後から {f(col['d18_bars_since_swing'], '本')}({TFJ[tf]}足)")
+    line(f"       ひげが線に届いた最後(今の足を除く。1pip以内か越えた)から {f(col['d18_bars_since_wick'], '本')}")
     line("案(使わない。今の値段は動かしていない)", "black", 15, .0205)
     line(f"   場面の線の外0.5ATRなら損切り幅 {f(col['alt_line_stop_pips'], 'pips')}(今 {stop_pips}pips)")
     line(f"   押し安値・戻り高値の外なら {f(col['alt_pull_stop_pips'], 'pips')}(外へはスプレッド+0.5pip)")
     line(f"   利確を一番近い支え・抵抗にすると {f(col['alt_sr_pips'], 'pips')} = {f(col['alt_sr_rr'], '倍')}(今の損切りで)")
-    line(f"   利確を型の値幅の先にすると {f(col['alt_move_pips'], 'pips')} = {f(col['alt_move_rr'], '倍')}" if col["alt_move_pips"] is not None
+    line(f"   利確を型の値幅の先にすると {f(col['alt_move_pips'], 'pips')} = {f(col['alt_move_rr'], '倍')}。型の高さは4時間足ATRの{col['alt_move_height_atr_h4']}倍" if col["alt_move_pips"] is not None
          else f"   型の値幅の先: {'先に無い' if col['moves'] else '出せない: ' + col['moves_why']}")
     out_dir.mkdir(parents=True, exist_ok=True); out = out_dir / f"S_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     P.dr.fixed(Image.open(out).convert("RGB"), out, 300_000)

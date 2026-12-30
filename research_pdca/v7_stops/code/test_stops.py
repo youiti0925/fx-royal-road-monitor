@@ -107,6 +107,38 @@ def test_k57():
     assert "越えられた線" in S.k57(dict(x, sr=[], pivots=[dict(px=100.45, name="4時間足の山", broken=True)]))[1]
 
 
+def test_k57_near_entry():
+    """利確が線より入る値段の方に近いか同じ距離なら×(幅の中でも)。"""
+    d, T = flat(atr=dict(H4=1.0))                                          # 幅 10pips
+    x = base(d=d, E=100.20, TP=100.24)                                     # 入る値段から4pips
+    both(S.k57, dict(x, sr=[dict(px=100.27, name="日足の山")]), OK)          # 線まで3pips
+    both(S.k57, dict(x, sr=[dict(px=100.28, name="日足の山")]), NG)          # 同じ4pips
+    both(S.k57, dict(x, sr=[dict(px=100.31, name="日足の山")]), NG)          # 線の方が遠い
+    both(S.k57, dict(x, moves=[dict(px=100.31, name="値幅の先")]), NG)
+    why = S.k57(dict(x, sr=[dict(px=100.31, name="日足の山")]))[1]
+    assert "4.0pips" in why and "7.0pips" in why
+
+
+def test_wick_since():
+    """今の足を除いて、ひげが線に1pip以内まで届いた最後の足。後の足を足しても同じ。"""
+    n = 1200
+    for sg in (1, -1):
+        def bar(px): return (100, px, 99.9, 100) if sg > 0 else (100, 100.1, 200 - px, 100)
+        line = 100.50 if sg > 0 else 99.50
+        d, T = flat(bars={("M5", n - 8): bar(100.495), ("M5", n - 4): bar(100.48), ("M5", n - 1): bar(100.60)})
+        x = base(d=d, sg=sg); e = dict(ln=(n - 50, line, n - 30, 0.0, []))
+        assert S.wick_since(x, e) == 7                                     # n-8 の足(0.5pip手前)。2pips手前と今の足は数えない
+        y = base(d=flat()[0], sg=sg); assert S.wick_since(y, e) is None
+        arr = {tf: tuple(np.concatenate([a, np.full(20, v)]) for a, v in zip(d.arr[tf], (500.0, 900.0, 1.0, 700.0))) for tf in d.arr}
+        end = {tf: np.concatenate([d.end[tf], T + np.arange(1, 21) * np.timedelta64(1, "D")]) for tf in d.arr}
+        f = read.D(arr, end, d.X["atr"]); f.off = {}
+        assert S.wick_since(dict(x, d=f), e) == 7
+
+
+def test_height_atr():
+    assert S.height_text(dict(height=.5, height_atr_h4=2.0)) == "高さ50.0pips=4時間足ATRの2.0倍"
+
+
 def _at(got, px):
     return [p for p in got if abs(abs(p["px"]) - px) < 1e-9]
 
