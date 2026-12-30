@@ -114,10 +114,16 @@ def test_k09_line_reached_or_not_both_sides():
 def test_k09_says_which_of_not_reached_or_wrong_way():
     for sg in SIDES:
         wrong = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "逆: 4時間足の波(入る向きと逆) 帯1〜2 / 参考: 1時間足の波 → 帯に届いていない")[0]["why"]
-        short = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "4時間足の波 帯1〜2 / 参考: 1時間足の波(入る向きと逆) → 帯に届いていない")[0]["why"]
+        short = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "4時間足の波 帯1〜2 → 帯に届いていない / 参考: 1時間足の波(入る向きと逆)")[0]["why"]
         assert "帯B: 向きが逆" in wrong and "帯に届いていない" not in wrong
         assert "帯B: 帯に届いていない" in short and "向きが逆" not in short
         assert all("日足の戻りの帯: まだ見ていない" in w for w in (wrong, short))
+        dead = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "4時間足の波 帯1〜2 → 失効(終値で92%まで戻した) / 参考: 1時間足の波 → 帯に届いていない")[0]["why"]
+        assert "帯B: 失効(終値で92%" in dead and "帯に届いていない" not in dead
+        ref = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "4時間足の波 帯1〜2 → 帯に届いていない / 参考: 1時間足の波 → 失効(終値で92%まで戻した)")[0]["why"]
+        assert "帯B: 帯に届いていない" in ref and "失効" not in ref                 # 参考の失効は答えの理由にしない
+        both = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "逆: 4時間足の波 → 失効(終値で92%まで戻した) / 参考: x")[0]["why"]
+        assert "向きが逆" in both and "失効(終値で92%" in both
 
 
 def test_line_axis_flat_or_slant():
@@ -134,6 +140,50 @@ def test_k09_zone_and_missing_table():
     assert a["a"] == UNK and a["reason"] == NOMAT and "まだ来ていない" in a["why"]
     a, _ = C.k09(1, None, 140.2, .5, [140.0], [], NG, "帯B")
     assert a["a"] == UNK and a["reason"] == NOMAT
+
+
+def test_k09_daily_zone_both_sides():
+    for sg in SIDES:
+        wave = lambda why, ans, void=None: dict(ans=ans, why=why, void=void, wave={})
+        a, got = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "", wave("日足の波 1→2 → 帯に届いた", OK))
+        assert a["a"] == OK and got == ["日足の戻りの帯"]
+        assert C.item_sr(got, a["why"], NG)["a"] != OK                        # 帯は「線」に数えない
+        a, got = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "", wave("日足の波 1→2 → 失効(終値で90%まで戻した)", NG, .9))
+        assert a["a"] == NG and not got and "日足の戻りの帯: 失効(終値で90%" in a["why"]
+        a, _ = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "", wave("日足の波は読めない", UNK))
+        assert a["a"] == UNK and a["reason"] == C.PENDING
+        assert C.k09(sg, 140.0, 140.0, .5, [140.0], [], NG, "帯B", "", wave("x", UNK))[0]["a"] == OK
+
+
+def test_daily_zone_uses_the_same_rule_as_k31():
+    n = 60; end = np.datetime64("2022-06-01", "ns") + np.arange(n) * np.timedelta64(1, "D")
+    for sg in SIDES:
+        c = 140.0 + sg * np.r_[np.linspace(0, 10, 30), np.linspace(10, 1, 30)]        # 端の後、終値で90%戻す
+        d = C.read.D({"D": (c, c + .1, c - .1, c)}, {"D": end}, {})
+        w = dict(dir=sg, ok=1, start_px=140.0, start_t=str(end[0])[:16], end_px=140.0 + sg * 10, end_t=str(end[29])[:16], depth=.9, band_lo_px=1, band_hi_px=2)
+        R = dict(T=str(end[-1])[:19], wave=dict(D=w))
+        z = C.daily_zone(d, R, "M5", sg)
+        assert z["ans"] == NG and abs(z["void"] - .9) < .01 and "失効" in C.daily_say(z)
+        R2 = dict(T=str(end[40])[:19], wave=dict(D=dict(w, depth=.55)))             # 失効する前は届いた(後の足は見ない)
+        assert C.daily_zone(d, R2, "M5", sg)["ans"] == OK
+
+
+def test_zone_text_matches_the_void_columns_in_all_scenes():
+    t = pd.read_csv(C.HERE / "tables/checks_131.csv", comment="#", keep_default_na=False).set_index("id")
+    o = pd.read_csv(C.P / "v7_items/tables/items2_131.csv", comment="#", keep_default_na=False).set_index("id")
+    assert len(t) == 131
+    for why, void in (("K09_why", "wave_void_B"), ("K09_A_why", "wave_void_A")):
+        said = t[why].str.split("日足の戻りの帯").str[0].str.contains("失効")
+        assert list(t.index[said]) == list(t.index[o.loc[t.index, void].astype(str) != ""]), why
+    assert list(t.day_void.astype(str)) == list(o.loc[t.index, "wave_void_D"].astype(str))
+
+
+def test_d04_every_unknown_is_traced():
+    t = pd.read_csv(C.HERE / "tables/checks_131.csv", comment="#", keep_default_na=False)
+    u = pd.read_csv(C.HERE / "tables/d04.csv", comment="#", keep_default_na=False)
+    assert len(u) == sum(int((t[c] == UNK).sum()) for c in C.D04_COLS)
+    assert (u["無い物"] != "").all() and (u["無い理由"] != "").all()
+    assert not ((u["理由の種類"] == NOMAT) & (u["無い物"] == C.NODATA)).any()
 
 
 # ---------------- K45 ----------------

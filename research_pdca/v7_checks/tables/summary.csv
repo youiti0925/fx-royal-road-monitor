@@ -1,10 +1,10 @@
 # 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。
-# 使った物 v7_items/tables/items_131.csv: sha256=549b85d3bacea47dceb92461e51e99fd67d5dde14b616d7177e9904618c392d8 行131
-# 使った物 v7_items/tables/items2_131.csv: sha256=1353c7af231335ed313d7bc887883969642880f694178985bedde95876598b95 行131
-# 使った物 v7_stops/tables/stops_131.csv: sha256=11481fd377c73740aacb98e3b0c2448bd7ebf7b664dd78902d0d2285822488d3 行131
+# 使った物 v7_items/tables/items_131.csv: sha256=ba9055ee670796219519fe14781bd548dde9b9f6d75fe9dceb36df68d0c03001 行131
+# 使った物 v7_items/tables/items2_131.csv: sha256=7e7e5752a1f9f3e404e40c7e69d93f23e2c74bc01e3cf00adf01931e21f8e8a1 行131
+# 使った物 v7_stops/tables/stops_131.csv: sha256=cfe241cad30e114b4e6bb35c2a2048afd35c98001e8be1803dfe4788122c70bd 行131
 # 使った物 v7_guard/tables/d05_d06_131.csv: sha256=11f26c6b48ff2c0e4d86451db83a0701d7a34e035dc7206adad94972896d8ab5 行131
-# 使った物 v7_reading/code/read.py: sha256=e049162bf118828aaf6b8995804bbcd8386e6f0d9dd7802dca9c847b33339019(写し コミット bbb37ad)
-# 使った物 v7_items/code/items.py: sha256=19ed302b0384f59cbe7cbb288875b6dd14f33d6ebb3610d4204379cebe2a7c62(写し コミット bbb37ad)
+# 使った物 v7_reading/code/read.py: sha256=fbee015faf23ebf0b2549798aa6f20363ce964fe70e4f49c648321162f8f1e5c
+# 使った物 v7_items/code/items.py: sha256=066616a4816de15adfc34432c3785a6106e33e00f1ab965416b51ad1fb304c7d
 # 使った物 rates_direction/data/DGS10.csv: sha256=c55ccc2fedff8f3fa86486457ee071fbc16bc19c171cfb92150d3dde243a70f2
 # 使った物 v7_checks/data/jgb10y_mof.csv: sha256=1d27b1bb24eeaf96dc4827c27e390288c42de5cc429924938b83c581684e4fab
 # 使った物 yucheru_claims/data/SP500.csv: sha256=ffade1c45024fff2b5c9e88e0540a44a6bbda1bd74cc629df9bb1c6b1104bbb7
@@ -15,7 +15,7 @@
 item,○,×,まだ,分からない,対象外,one_kind,note
 K01,131,0,0,0,0,1種類だけ,4つとも、どの時刻にも値がある。VIXなどは集めていないと文に書いた。リスクの向きはS&P500の目安
 K09,40,91,0,0,0,,
-K09_A,71,60,0,0,0,,
+K09_A,47,84,0,0,0,,
 K45,129,0,0,2,0,,
 K47,131,0,0,0,0,1種類だけ,8項目を必ず記録し、分からないには理由を付ける作りなので○になる(記録の項目)
 K48,11,113,0,7,0,,

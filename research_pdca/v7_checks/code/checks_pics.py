@@ -22,6 +22,7 @@ OUT = HERE.parents[1] / "docs/research/v7_checks"
 IDS = ("B001", "B003", "B007", "B009", "B011", "B012")
 COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100", "まだ": "#6a1b9a"}
 MA20, MA75, BBC, ORG, PUR = "#1565c0", "#8e24aa", "#90a4ae", "#ef6c00", "#6d4c41"
+WAVE = "#ad1457"
 LINE = "#2e7d32"
 
 
@@ -56,20 +57,43 @@ def level(p, px, text, color, lw, ls, up, outside):
     p.label(text, (3, px), color, 13, [(0, d, "left", a), (120, d, "left", a), (260, d, "left", a), (0, -d, "left", b), (120, -d, "left", b), (260, -d, "left", b)])
 
 
+def wave_of(f, tf):
+    return f["wave"] if tf == "H4" else f["dwave"]["wave"] if tf == "D" else None
+
+
+def draw_wave(p, tf, w, sg, void):
+    """その足の波(始点→端)と戻りの帯。失効していれば帯は塗らず、線だけ引いて失効と書く。"""
+    lo, hi = w["band_lo_px"], w["band_hi_px"]
+    a, b = p.x(w["start_t"].replace(" ", "T")), p.x(w["end_t"].replace(" ", "T"))
+    p.ax.plot([a, b], [w["start_px"], w["end_px"]], color=WAVE, lw=2.6, marker="o", ms=9, mfc="white", mew=2.4, zorder=4)
+    word = f"{C.TFJ[tf]}の波 {w['start_px']:.3f}→{w['end_px']:.3f}({'上げ' if w['dir'] > 0 else '下げ'}{'。入る向きと逆' if w['dir'] != sg else ''}) 端の後の戻り{100 * w['depth']:.0f}%"
+    if void is not None:
+        word += f"。失効(終値で{100 * void:.0f}%)"
+        for y in (lo, hi):
+            if p.lo <= y <= p.hi: p.ax.plot([b, p.n - p.a], [y, y], color="#9e9e9e", lw=1, ls="--")
+    elif hi >= p.lo and lo <= p.hi:
+        p.ax.axhspan(max(lo, p.lo), min(hi, p.hi), color="#ffd54f", alpha=.28)
+    word += f"\n50〜61.8%の帯 {lo:.3f}〜{hi:.3f}" + ("(失効したので帯は無い)" if void is not None else "")
+    p.ax.annotate(word, (.012, .97), xycoords="axes fraction", ha="left", va="top", color=WAVE, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.88, pad=1))
+
+
 def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     n = d.n_at(tf, T)
+    w = wave_of(f, tf)
+    if w is not None and w["dir"] != 0 and w["ok"]:                   # 波の始点が見える所まで足を出す
+        want = max(want, n - int(np.searchsorted(d.end[tf], np.datetime64(w["start_t"].replace(" ", "T"), "ns"), "left")) + 8)
+    want = min(want, n)
     p = V.Panel(fig, rect, d, tf, T, n - want)
     I = C.M.indicators(C.bars(d, tf, T))
     overlay(p, I)
-    w = f["wave"]
-    if tf == "H4" and w["dir"] != 0 and w["ok"]:
-        lo, hi = w["band_lo_px"], w["band_hi_px"]
-        word = f"戻りの帯B {lo:.3f}〜{hi:.3f}({'上げ' if w['dir'] > 0 else '下げ'}の波{'。入る向きと逆' if w['dir'] != f['sg'] else ''})"
-        if hi >= p.lo and lo <= p.hi:
-            p.ax.axhspan(max(lo, p.lo), min(hi, p.hi), color="#ffd54f", alpha=.28)
-            p.label(word, (p.n - p.a, (max(lo, p.lo) + min(hi, p.hi)) / 2), "#8d6e00", 13, [(-4, 0, "right", "center"), (-220, 0, "right", "center")])
+    if tf in ("H4", "D"):
+        if w["dir"] != 0 and w["ok"]:
+            void = f["dwave"]["void"] if tf == "D" else f["h4_void"]
+            p.lo, p.hi = min(p.lo, w["start_px"] - .5), p.hi + .18 * (p.hi - p.lo)          # 左上の波の説明の場所を空ける
+            p.ax.set_ylim(p.lo, p.hi)
+            draw_wave(p, tf, w, f["sg"], void)
         else:
-            title += f"\n{word}は枠の外"
+            title += "  波は読めない(流れが様子見、または波の形にならない)"
     L = lines_for(f, reach_text); outside = {}
     for name, px, hit, dist in L:
         word = f"{name} {px:.3f} {'届いた' if hit else '届いていない'}(戻りの先から{dist:.1f}pips)"
@@ -78,9 +102,9 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     for below, items in outside.items():
         for i, (word, color) in enumerate(items):
             p.ax.annotate(f"{word} は枠の外({'下' if below else '上'})", (0, 0 if below else 1), xycoords="axes fraction", textcoords="offset points",
-                          xytext=(6, 5 + 19 * i if below else -5 - 19 * i), color=color, fontsize=13, va="bottom" if below else "top",
+                          xytext=(6, 5 + 19 * i if below else -5 - 19 * i - (44 if tf in ("H4", "D") else 0)), color=color, fontsize=13, va="bottom" if below else "top",
                           bbox=dict(fc="white", ec="none", alpha=.85, pad=.5))
-    if f["extreme"] is not None and f["extreme_t"]:
+    if tf != "D" and f["extreme"] is not None and f["extreme_t"]:            # 日足では小さすぎるので戻りの先は描かない
         word = f"戻りの先({'押し安値' if f['sg'] > 0 else '戻り高値'}) {f['extreme']:.3f}"
         j = p.x(f["extreme_t"])
         if j >= 0 and p.lo <= f["extreme"] <= p.hi:
@@ -89,6 +113,8 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
             p.label(word, (j, f["extreme"]), "#c62828", 13, [(dx, k * dy, "right", va) for dy in (44, 66, 90, 24) for dx in (0, -80, -180)])
     p.ax.plot(p.n - p.a, f["close"], "<", ms=11, color="black")
     p.ax.set_title(title, fontsize=15, loc="left")
+    if tf == "D":
+        p.ax.set_xticklabels([V.jst(d.end[tf][p.a + int(i)], "%Y/%m/%d") for i in p.ax.get_xticks()], fontsize=12)
     V.place(fig, p)
     return p, I
 
@@ -108,7 +134,7 @@ def slant(p, ln, tf, k17):
 
 def oscillators(fig, p, I, d, tf):
     n = p.n - p.a; xs = np.arange(n)
-    ax = fig.add_axes([.035, .165, .565, .12]); ax2 = fig.add_axes([.035, .035, .565, .10])
+    ax = fig.add_axes([.035, .135, .565, .08]); ax2 = fig.add_axes([.035, .03, .565, .07])
     mac, sig, his = (I[k].values[-n:] for k in ("mac", "sig", "his"))
     ax.bar(xs, his, color=np.where(his >= 0, dr.GRN, dr.RED), alpha=.5)
     ax.plot(xs, mac, color="black", lw=1.2); ax.plot(xs, sig, color=ORG, lw=1.2); ax.axhline(0, color="#9e9e9e", lw=.8)
@@ -186,10 +212,11 @@ def one(c, f, row, bid, other):
     fig = plt.figure(figsize=(26, 18)); fig.canvas.draw()
     fig.text(.006, .982, f"{bid}  大きい方向とまとめの点検  {V.jst(f['T'], '%Y-%m-%d %H:%M')}(日本時間)時点  入る向き={'買い' if f['sg'] > 0 else '売り'}  "
                          "試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
-    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 黄=4時間足の戻りの帯。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
+    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 桃色=日足・4時間足の波(始点→端)、黄=その戻りの帯(50〜61.8%)。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
     reach_text = row["K09_why"]
-    chart(fig, [.035, .65, .565, .275], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}  日足の流れ={C.ARROW[f['view']['D']]}")
-    p, I = chart(fig, [.035, .32, .565, .29], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
+    chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.SHAPE[f['shape']['D']]}")
+    chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}")
+    p, I = chart(fig, [.035, .25, .565, .24], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
     slant(p, f["line"], tf, other.get("K17"))
     oscillators(fig, p, I, d, tf)
     bottom = panel(fig, row, has_a); no_trade_marks(fig)
@@ -197,6 +224,6 @@ def one(c, f, row, bid, other):
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 
 
-def six(c, S, others, table):
+def six(c, S, others, table, ids=IDS):
     rows = {r["id"]: r for r in table.to_dict("records")}
-    for bid in IDS: one(c, S[bid], rows[bid], bid, others.get(bid, {}))
+    for bid in ids: one(c, S[bid], rows[bid], bid, others.get(bid, {}))

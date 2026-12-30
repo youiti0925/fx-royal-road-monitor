@@ -2,6 +2,7 @@
 4組目: K01・K09・K44・K45・K47・K48・K49・K50(と D04・D25 の K44 分)。どれも記録だけで入るのを止めない。勝ち負けは計算しない。
 決まりは ../SPEC.md、資料に無い決め方は ../assumptions.csv。
 python -B checks.py cut DIR B001 ...  後の足を捨てても読みが同じか
+python -B checks.py pics DIR B001 ...  表を作った後に絵だけ描く
 python -B checks.py all DIR [秒]   同じ命令を「完了」が出るまで繰り返す(読み→表→6枚の絵)。表だけ作り直す時も同じ。
 流れ・線・波は v7_reading/code/read.py の読みだけ。ほかの項目の答えは v7_items・v7_stops の表を id で読む(数え直さない)。"""
 import hashlib
@@ -139,22 +140,48 @@ def nearest_line(sg, extreme, close, tol, lines):
 
 
 def zone_miss(why):
-    """K31 が×の時、届いていないのか向きが逆なのかを K31 の文(参考より前)から読む。"""
+    """K31 が×の時の理由を K31 の文から読む。参考(1時間足)より前の部分だけを見る(参考の「失効」を取り違えない)。"""
     main = (why or "").split(" / 参考")[0]
-    if "逆: " in main: return "向きが逆(帯を作った波が入る向きと逆)。届いたかは数えていない"
-    if "→ 帯に届いていない" in (why or ""): return "帯に届いていない(波の向きは合っている)"            # v7_items は結論の矢印を文の最後に付ける
-    return f"×。K31の文: {main[:70]}" if main else "×(K31の文が無いので、届いていないのか向きが逆か分からない)"
+    m = re.search(r"→ 失効\(終値で(\d+)%まで戻した\)", main)
+    dead = f"失効(終値で{m.group(1)}%まで戻した。戻りの帯は無い)" if m else ""
+    if "逆: " in main: return "向きが逆(帯を作った波が入る向きと逆)" + (f"。しかも{dead}" if dead else "。届いたかは数えていない")
+    if dead: return dead
+    if "→ 帯に届いていない" in main: return "帯に届いていない(波の向きは合っている)"
+    return f"×。K31の文: {main[:70]}" if main else "×(K31の文が無いので、理由が分からない)"
 
 
-def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why=""):
+def daily_zone(d, R, tf, sg):
+    """日足の波の戻りの帯。届いた/届いていない/向き/失効の決め方は v7_items の K31 と同じ関数(数え直さない)。"""
+    x = dict(R=R, d=d, tf=tf, sg=sg); w = R["wave"]["D"]; void = I.void_at(x, w, "D")
+    ans, why = I._wave_answer(w, sg, I.wave_text(w, sg, "日足"), "", void)
+    return dict(ans=ans, why=why, void=None if void is None else float(void), wave=w)
+
+
+def h4_void(d, R, tf, sg):
+    v = I.void_at(dict(R=R, d=d, tf=tf, sg=sg), R["wave"]["H4"], "H4")
+    return None if v is None else float(v)
+
+
+def daily_say(z):
+    if z is None: return "まだ見ていない"
+    if z["ans"] == OK: return "届いた。" + z["why"].split(" → ")[0]
+    if z["ans"] == NG: return zone_miss(z["why"]) + "。" + z["why"].split(" → ")[0].replace("逆: ", "")
+    return "波が読めない(日足の流れが様子見、または波の形にならない)"
+
+
+def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why="", daily=None):
     """zone = v7_items の K31 の答え(○/×/分からない)。表がまだ無ければ None。extreme=戻りの先(5分足の押し安値・戻り高値)。"""
-    day_note = "日足の戻りの帯: まだ見ていない"
+    day_note = f"日足の戻りの帯: {daily_say(daily)}"
+    day_ok = daily is not None and daily["ans"] == OK
+    day_open = daily is not None and daily["ans"] == UNK
     base = "戻りの先=" + ("無し" if extreme is None else f"{extreme:.3f}")
     ztxt = {None: f"{zone_name}: まだ来ていない", OK: f"{zone_name}: 届いた", NG: f"{zone_name}: {zone_miss(zone_why)}"}.get(zone, f"{zone_name}: {zone}") + f"。{day_note}"
     if extreme is None:
-        return A(OK, ztxt) if zone == OK else A(UNK, f"{base}(5分足で押し安値・戻り高値が見つからない) / {ztxt}", NOMAT), []
+        got = ([zone_name] if zone == OK else []) + (["日足の戻りの帯"] if day_ok else [])
+        return (A(OK, ztxt) if got else A(UNK, f"{base}(5分足で押し安値・戻り高値が見つからない) / {ztxt}", NOMAT)), got
     tol = TOL_ATR * atr_h4; reached, notes = [], []
     if zone == OK: reached.append(zone_name)
+    if day_ok: reached.append("日足の戻りの帯")
     for tfj, lines in (("4時間足の線", h4_lines), ("日足の線", d_lines)):
         hold, broke, near = nearest_line(sg, extreme, close, tol, [(p, tfj) for p in lines])
         if hold: reached.append(f"{tfj} {hold[1]:.3f}(戻りの先から{hold[0]}pips)")
@@ -163,6 +190,7 @@ def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why
     txt = f"{base} 幅±{100 * tol:.0f}pips。{ztxt} / 届いた物: {'、'.join(reached) or '無し'}" + (f" / {'、'.join(notes)}" if notes else "")
     if reached: return A(OK, txt), reached
     if zone is None: return A(UNK, txt, NOMAT), reached
+    if day_open: return A(UNK, txt, PENDING), reached
     return A(NG, txt), reached
 
 
@@ -472,7 +500,9 @@ def facts(d, T, sg, tf, daily):
     q = R["pull_low" if sg > 0 else "rally_high"]
     n4 = d.n_at("H4", t64); atr4 = float(d.X["atr"]["H4"][n4 - 1 - d.off.get("H4", 0)])
     x = bars(d, tf, t64)
-    return dict(line=line_of(d, R, t64, tf, sg), T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=q["px"] if q["found"] else None, extreme_t=q.get("t"), atr4=atr4,
+    H, L = read.pivots(d, tf); nb = d.n_at(tf, t64)
+    piv = tuple(sum(q + read.WING[tf] <= nb - 1 for q in P_) for P_ in (H, L))                 # ダウの形に使える確定した山と谷の数
+    return dict(h4_void=h4_void(d, R, tf, sg), line=line_of(d, R, t64, tf, sg), dwave=daily_zone(d, R, tf, sg), piv=piv, T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=q["px"] if q["found"] else None, extreme_t=q.get("t"), atr4=atr4,
                 h4_lines=sorted({round(float(v["px"]), 3) for v in R["levels_raw"] if v["tf"] == "H4"}),
                 d_lines=sorted({round(float(v), 3) for v in read.upper_swings(d, t64, "H4")[0]}),
                 view=R["view"], shape=R["shape"], wave=R["wave"]["H4"], k01=k01(pd.Timestamp(T), sg, daily),
@@ -493,8 +523,8 @@ def assemble(f, other):
     sg, tf, g = f["sg"], f["tf"], other.get
     total01, parts, funda = f["k01"]
     zone_a = g("K31_A")
-    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)", g("K31_why", ""))
-    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)", g("K31_A_why", ""))
+    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)", g("K31_why", ""), f.get("dwave"))
+    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)", g("K31_A_why", ""), f.get("dwave"))
     a45, r45 = f["k45"]
     items = {
         "上の足の向き": item_upper(sg, g("K08"), (f["view"]["D"], f["view"]["H4"])),
@@ -521,6 +551,8 @@ def assemble(f, other):
     for k, v in top.items(): o.update({k: v["a"], f"{k}_reason": v["reason"], f"{k}_why": v["why"]})
     ln = f.get("line")
     o.update({"line_now": None if ln is None else round(ln["now"], 3), "line_a_t": "" if ln is None else ln["a_t"], "line_b_t": "" if ln is None else ln["b_t"]})
+    dz = f.get("dwave")
+    o.update({"day_zone": "" if dz is None else dz["ans"], "day_void": "" if dz is None or dz["void"] is None else round(dz["void"], 3)})
     o.update({"K09_A": a09a["a"], "K09_A_reason": a09a["reason"], "K09_A_why": a09a["why"], "K44_axis_change": k44_change(axes),
               "K01_funda8": funda["a"], "K48_against": sum(v["a"] == NG for v in items.values()), "K49_lo": lo, "K49_hi": hi})
     o.update({f"K01_{k}": "集めていない" if v is None else side_word(sg, v) for k, (v, _) in parts.items()})
@@ -538,9 +570,56 @@ def no_reason(T):
     return n
 
 
+# ================ D04: K47〜K50 の「分からない」を1回ずつ、何が無いのかまで ================
+D04_COLS = ["K45", "K47", "K48", "K49", "K50"] + [f"K47_{k}" for k in EIGHT] + [f"K49_{k}" for k in AXES] + [f"K50_{k}" for k in QS]
+NODATA = "無し(データはある)"
+
+
+def d04_one(col, o, f, other):
+    """-> (無い物, 無い理由)。o=1回分の表の行、f=facts、other=ほかの表の列。"""
+    name = col.split("_", 1)[-1]; why = o[f"{col}_why"]; g = other.get
+    if col in ("K47", "K48", "K49", "K50"):                                   # まとめ: 元の項目の名前を出す
+        group = {"K47": "K47", "K48": "K47", "K49": "K49", "K50": "K50"}[col]
+        names = EIGHT if group == "K47" else AXES if group == "K49" else QS
+        under = [n for n in names if o[f"{group}_{n}"] == UNK and o[f"{group}_{n}_reason"] != NEITHER and not n.startswith("4")]
+        return "下の項目の答え: " + "、".join(under), "まとめ。それぞれの行に理由"
+    if name in ("ダウの形", "ダウ"):
+        h, l = f["piv"]
+        if h < 2 or l < 2: return f"{TFJ[f['tf']]}の確定した山2つ・谷2つ", f"今ある確定した山{h}・谷{l}"
+        return NODATA, f"{TFJ[f['tf']]}の山と谷はそろっているが同じ向きでない(レンジ)"
+    if name in ("支え・抵抗", "線"):
+        n4, nd = len(f["h4_lines"]), len(f["d_lines"])
+        if not n4 + nd: return "4時間足と日足の水平の線", "読みに線が1本も無い"
+        return NODATA, f"4時間足の線{n4}本・日足の線{nd}本はあるが、戻りの先から幅の中に無い。K36={g('K36')}" + (f"、斜めの線K17={g('K17')}" if name == "線" else "")
+    if name == "型":
+        t = f"首の型(K33)={g('K33')}、型の抜け={g('pattern_break')}"
+        if o[f"{col}_reason"] == PENDING: return "首の線の抜け(まだ起きていない)", t
+        return NODATA, why
+    if name in ("ローソク足", "値動き"):
+        t = f"K40={g('K40')} K42={g('K42')}"
+        if o[f"{col}_reason"] == NOMAT: return "K40・K42の答え", t
+        return NODATA, f"{t}。{why}"
+    a45, r45 = f["k45"]; st = r45["n"]["状態"]
+    if o.get(f"{col}_reason") == NOMAT: return "指標を読むのに要る足(140本)", a45["why"]
+    if st == "スクイーズ" or (name.startswith("4") and r45["n"].get("ボリンジャー") == "スクイーズ"):
+        return "スクイーズの抜けの向き(まだ起きていない)", "相場の状態=スクイーズ(待つ)"
+    if st == "不明": return NODATA, "相場の状態がスクイーズ・トレンド・レンジのどれにも当てはまらない(分け方の数字はAIの仮定): " + a45["why"]
+    return NODATA, f"{st}: {why}"
+
+
+def d04_rows(rows, facts_, others):
+    out = []
+    for o in rows:
+        for col in D04_COLS:
+            if o[col] == UNK:
+                what, reason = d04_one(col, o, facts_[o["id"]], others.get(o["id"], {}))
+                out.append({"番号": o["id"], "項目": col, "理由の種類": o[f"{col}_reason"], "無い物": what, "無い理由": reason})
+    return out
+
+
 # ================ 表を読む(読むだけ) ================
 SOURCES = {"v7_items/tables/items_131.csv": ("K08", "K15", "K17", "K17_why"),
-           "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "K43", "K43_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
+           "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "wave_void_B", "wave_void_A", "wave_void_D", "K43", "K43_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
            "v7_stops/tables/stops_131.csv": ("K53", "K53_why"),
            "v7_guard/tables/d05_d06_131.csv": ("k05",)}
 FILES = ("v7_reading/code/read.py", "v7_items/code/items.py", "rates_direction/data/DGS10.csv", "v7_checks/data/jgb10y_mof.csv", "yucheru_claims/data/SP500.csv",
@@ -575,7 +654,7 @@ def scenes():
 
 def stamp():
     """読みの控えの印。読み・日ごとのデータ・控えを作る関数のどれかが変わったら作り直す。"""
-    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, I.scene_line, I.side_of))
+    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, daily_zone, h4_void, I.scene_line, I.side_of))
     return hashlib.sha256((code + "".join(sha(src(rel)) for rel in FILES)).encode()).hexdigest()
 
 
@@ -607,6 +686,8 @@ def write_tables(rows):
     first = BASE + TOP + ["K44_axis_change"]
     T = T[first + [c for c in T.columns if c not in first]]
     (HERE / "tables/checks_131.csv").write_text(HEAD + T.to_csv(index=False), encoding="utf-8")
+    D4 = pd.DataFrame(d04_rows(out, rows[0], others), columns=["番号", "項目", "理由の種類", "無い物", "無い理由"])
+    (HERE / "tables/d04.csv").write_text(HEAD + D4.to_csv(index=False), encoding="utf-8")
     cols = TOP + [f"K47_{k}" for k in EIGHT] + [f"K49_{k}" for k in AXES] + [f"K50_{k}" for k in QS]
     S, U = [], []
     for k in cols:
@@ -629,6 +710,7 @@ def write_tables(rows):
     print(pd.DataFrame(S[:len(cols)]).drop(columns="note").to_string(index=False))
     print("K44", a44["a"], a44["why"], T.K44_axis_change.value_counts().to_dict())
     print("理由の無い分からない", no_reason(T))
+    print("d04", len(D4), "材料が無い物", int((D4["理由の種類"] == NOMAT).sum()), D4["無い物"].map(lambda s: s if not s.startswith("下の") else "まとめ").value_counts().to_dict())
     print("\n".join(note[:4]))
     return T
 
@@ -652,6 +734,16 @@ def run_cut(folder, ids):
         diff = [k for k in a if repr(a[k]) != repr(b[k])]
         print(i, "同じ" if not diff else f"違う: {diff}", flush=True); bad += diff
     print("後の足を捨てて違った数", len(bad))
+
+
+def run_pics(folder, ids):
+    """all で表を作った後に、指定の番号の絵を描く。"""
+    folder = Path(folder); S = pickle.loads((folder / "facts.pkl").read_bytes())
+    assert S.get("_stamp") == stamp(), "読みが古い。先に all"
+    m1, c = test_read.load(folder); others, _ = load_others()
+    T = pd.read_csv(HERE / "tables/checks_131.csv", comment="#", keep_default_na=False)
+    import checks_pics
+    checks_pics.six(c, S, others, T, ids)
 
 
 def run_all(folder, budget=40.0):
@@ -682,4 +774,5 @@ def run_all(folder, budget=40.0):
 if __name__ == "__main__":
     if sys.argv[1] == "all": run_all(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 40.0)
     elif sys.argv[1] == "cut": run_cut(sys.argv[2], sys.argv[3:])
+    elif sys.argv[1] == "pics": run_pics(sys.argv[2], sys.argv[3:])
     else: raise SystemExit(__doc__)
