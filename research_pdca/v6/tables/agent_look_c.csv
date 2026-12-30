@@ -1,0 +1,14 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。v6c
+sheet,size,side,strategy,at,entry_to_line_pips,stop_pips,stop_far,stop_x_pattern_height,target_farther_than_stop,pattern_by_eye,by_eye,would_i_enter,note,viewed
+C005,BIG,買い,turn,neck,3.4,3.7,近い,0.23,はい,,yes?,弱い,首の所の戻り。利確9.8pipsで近い,1
+C035,SMALL,売り,breakout,neck,0.8,12.7,やや遠い,4.23,はい,,range,no,狭い持ち合いの中の抜け,1
+C036,BIG,売り,turn,neck,4.0,4.3,近い,0.14,はい,,range,no,首を何度も行き来した中,1
+C037,SMALL,売り,turn,neck,1.7,4.2,近い,0.27,はい,,yes,yes,首に下から戻って下げた,1
+C038,SMALL,売り,turn,neck,4.7,8.0,近い,0.22,はい,,range,no,首を何度も行き来,1
+C039,SMALL,売り,turn,neck,4.6,6.6,近い,0.23,はい,,yes,yes,首に下から戻って下げた,1
+C040,SMALL,売り,turn,neck,4.1,7.0,近い,0.38,はい,,stale,no,2日前の首。何度も抜けた線,1
+C061,BIG+SMALL,買い,turn,flip,3.7,8.0,近い,,はい,,fall,no,急な下げの途中。小さい足1本の合図,1
+C084,SMALL,売り,turn,neck,3.7,7.0,近い,0.14,はい,,stale,no,強い上げの途中で古い首,1
+C085,SMALL,売り,turn,neck,3.5,6.0,近い,0.12,はい,,stale,no,同じ首 2回目。持ち合い,1
+C086,SMALL,売り,turn,neck,4.4,4.5,近い,0.09,はい,,stale,no,同じ首 3回目。持ち合い,1
+C087,SMALL,売り,turn,neck,2.1,5.8,近い,0.17,はい,,rise,no,上げの途中が古い首に当たっただけ。週末前,1
