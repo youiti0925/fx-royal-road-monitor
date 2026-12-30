@@ -180,13 +180,13 @@ def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
     for it in (picks() if todo is None else todo).to_dict("records"):
         r = s.loc[it["id"]]
         buy = r.side == "buy"
-        sg, k, t1 = 1 if buy else -1, int(r.k), r.tactic == "T1"
+        sg, k, t1, t3 = 1 if buy else -1, int(r.k), r.tactic == "T1", r.tactic == "T3"
         fig = plt.figure(figsize=(19.2, 10.8), dpi=100)
         head = picture_gate.headline(sg, r.entry, r.stop, r.target_2sigma)
         ok = picture_gate.check(sg, r.entry, r.stop, r.target_2sigma)[0]
         fig.text(.01, .977, f"{it['picture']}  ドル円  {D.NAMES[r.tactic]}  {'買い' if buy else '売り'}  合図 {r.signal_jst:%Y-%m-%d %H:%M}(日本時間)",
                  fontsize=17, va="center")
-        fig.text(.64, .977, head, fontsize=17, va="center", color="#006400" if ok else "#d00000")
+        fig.text(.64, .977, head, fontsize=17 if ok else 15.5, va="center", color="#006400" if ok else "#d00000")
         fig.text(.01, .946, NOTE + "。王道の検証ではない。勝ち負けは計算していない。合図の足が閉じた後の足は描いていない。", fontsize=12, color="#8b0000", va="center")
         left = fig.add_axes([.035, .065, .215, .815])
         ax = fig.add_axes([.285, .065, .475, .815])
@@ -199,7 +199,7 @@ def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
         left.text(1, r.close, "合図の時の値段", fontsize=11, va="bottom", bbox=dict(fc="white", ec="none", pad=0, alpha=.8))
         left.set_title(f"60分足  中心線 {D.DIR_JA[r.ctx_dir]}(傾き {r.ctx_slope:+.2f})\n実線=±2σ 点線=±3σ 桃=21本平均", fontsize=12)
         left.set_xticks([0, (j - h0) // 2, j - h0], [f"{h.t.iat[h0 + t] + JST:%m/%d\n%H:%M}" for t in (0, (j - h0) // 2, j - h0)], fontsize=10)
-        first = int(r.touch_i if t1 else r.dip_i)
+        first = int(r.cross_i if t3 else r.touch_i if t1 else r.dip_i)
         start = min(k - 74, first - 8)
         n = k - start + 1
         i = np.arange(n)
@@ -221,7 +221,12 @@ def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
         ax.set_xticks(ticks, [f"{b.t.iat[start + t] + JST:%H:%M}" for t in ticks], fontsize=10)
         real = b.l.values if buy else b.h.values
         low, far = ("安値", "-") if buy else ("高値", "+")
-        if t1:
+        if t3:
+            side = "上" if buy else "下"
+            marks = [(first, f"① 足が中心線を{side}へ抜けた"), (k, f"② 5EMAが{side}へ抜けた(合図)"), (int(r.low_i), f"直近の{low}(10本)")]
+            ax.plot(first - start, b.c.values[first], "s", ms=10, mfc="none", mec="#7b1fa2", mew=2, zorder=7)
+            ax.plot(k - start, x["ema"][k], "o", ms=10, mfc="none", mec="#8d6e00", mew=2, zorder=7)
+        elif t1:
             marks = [(first, f"① {far}2σに到達"), (int(r.low_i), f"② 直近の{low}"), (k, "③ 合図の足")]
         else:
             marks = [(first, f"① {far}3σ付近"), (int(r.bounce_i), "② 反発"),
@@ -231,15 +236,15 @@ def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
         for q, (bar, text) in enumerate(marks):
             yy = (.04 + .06 * (q % 2)) if buy else (.96 - .06 * (q % 2))
             px = bar - start
-            val = b.c.values[bar] if text.startswith("戻り") else real[bar]
+            val = b.c.values[bar] if text.startswith("戻り") or (t3 and text.startswith("①")) else x["ema"][bar] if t3 and text.startswith("②") else real[bar]
             ax.annotate(text, (px, val), xytext=(xs[q], yy), textcoords="axes fraction", ha="center", va="center", fontsize=12.5, zorder=9,
                         bbox=dict(fc="white", ec="black", pad=2), arrowprops=dict(arrowstyle="->", color="black", lw=1))
-        if not t1 and it["p09_bar_i"] >= start:
+        if not t1 and not t3 and it["p09_bar_i"] >= start:
             pb = int(it["p09_bar_i"])
             ax.plot(pb - start, b.c.values[pb], "D", ms=8, color="#7b1fa2", mec="white", zorder=7)
         ax.plot(int(r.low_i) - start, r.swing, "o", ms=11, mfc="none", mec="black", mew=1.8, zorder=6)
         ax.plot(n, r.entry, "*", ms=21, color="gold", mec="black", zorder=8)
-        labels = [(r.entry, f"★{picture_gate.entry_label(sg, r.entry, r.stop, r.target_2sigma)} {r.entry:.3f}\n(次の足の始値)", "black"),
+        labels = [(r.entry, "★" + picture_gate.entry_label(sg, r.entry, r.stop, r.target_2sigma).replace("(", "\n(") + f" {r.entry:.3f}\n(次の足の始値)", "black"),
                   (r.stop, f"損切り {r.stop:.3f}\n{r.stop_pips:.1f} pips", "#8b0000"),
                   (r.target_2sigma, f"利確 {'+' if buy else '-'}2σ {r.target_2sigma:.3f}\n{r.band2_pips:.1f} pips = {r.rr_2sigma:.1f}倍", "#006400"),
                   (r.target_center, f"(中心線 {r.target_center:.3f}\n{r.center_pips:+.1f} pips = {r.rr_center:.1f}倍)", "#c2185b")]
@@ -263,11 +268,11 @@ def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
                 extra = f" {REGIME_JA[it['env']].replace('エクスパンション', '拡散')}"
             elif p == "P05" and t1:
                 extra = f" 線の動き{max(it[c] for c in ('flat_u2', 'flat_l2', 'flat_u3', 'flat_l3')):.2f} 中心{it['centre_range']:.2f}"
-            elif p == "P09" and not t1:
+            elif p == "P09" and not t1 and not t3:
                 extra = f" 数えた足 {int(it['p09_bars'])}本"
-            elif p == "P10" and not t1:
+            elif p == "P10" and not t1 and not t3:
                 extra = f" 中心線から{int(it['p10_bars'])}本"
-            elif p == "P11" and not t1:
+            elif p == "P11" and not t1 and not t3:
                 extra = f" 戻り{it['p11_rise_sigma']:.1f}σ {int(it['p11_bars_bounce_to_3'])}本 ③差{it['p11_third_dist']:+.2f}"
             if extra_fn:
                 extra = extra_fn(p, it, extra)
