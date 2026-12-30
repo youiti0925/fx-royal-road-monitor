@@ -71,6 +71,8 @@ def chart(fig, x):
     q = R["pull_low" if sg > 0 else "rally_high"]
     if q["found"] and p.lo <= q["px"] <= p.hi:
         p.mark(q["t"], q["px"], f"{'押し安値' if sg > 0 else '戻り高値'}(K14)", P.RED, sg < 0, "o", 15)
+    hit = I.k14_break(x); hidden = None
+    if hit and not mark_time(p, hit[0], hit[1], "終値で割った足", P.RED, sg < 0, "x", 10): hidden = hit[0]
     nk = R["neck"][tf]["bottoms" if sg > 0 else "tops"]
     if nk["name"] != "なし" and p.lo <= nk["neck_px"] <= p.hi:
         p.hline(nk["neck_px"], "", "#2e7d32", 1.4, "-.", x0=max(p.x(nk["a_t"]), 0))
@@ -83,6 +85,7 @@ def chart(fig, x):
     if note: p.label(note, (nx, now), "black", 12, [(0, -80 if sg < 0 else 80, "right", "top" if sg < 0 else "bottom")] + P.around(sg > 0, "right"))
     p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  今の終値 {now:.3f}", fontsize=17, loc="left")
     P.place(fig, p)
+    return hidden
 
 
 def no_trade_marks(fig):
@@ -116,7 +119,9 @@ def one(c, s, out_dir=None):
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
     fig.text(.008, .972, f"{s['id']}  14項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
     fig.text(.035, .93, "絵の時刻は日本時間。右の文は UTC(−9時間)。◇山1・谷2=形(K13)に使った山谷。灰の点線=ほかの候補の線。橙=すぐ後ろの水平線。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
-    chart(fig, x); bottom = panel(fig, A); no_trade_marks(fig)
+    hidden = chart(fig, x)
+    if hidden: A = dict(A, K14=(A["K14"][0], A["K14"][1] + f"。終値で割った最初の足 {hidden} UTC(絵の窓の外)"))
+    bottom = panel(fig, A); no_trade_marks(fig)
     folder = OUT / out_dir if out_dir else OUT
     folder.mkdir(parents=True, exist_ok=True); out = folder / f"I_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)

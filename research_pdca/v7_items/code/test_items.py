@@ -283,7 +283,7 @@ def test_round3b():
     FLAT = (10, 100.0, 40, 0.0, [20, 30])
     broke = entry(FLAT, "抜けた後に線へ戻った", brk=50)
     y = two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), **{j: (100.2, 100.21, 100.02, 100.03) for j in range(51, N)}}))
-    a, why = I.k24(y); assert a != WAIT and "に戻っ" in why, (a, why)
+    a, why = I.k24(y); assert a != WAIT and "に戻っ" in why and why.endswith("離れてから 1 本後") and I.k24_return(y) == (50, 51), (a, why)
     back = entry(FLAT, "戻って返した", brk=50); back["back_t"] = str(END[53])[:16]
     good = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.1, 100.06, 100.08), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
     y = two_(upper(back), bars(good)); assert I.k43_back(y)["gap_pips"] is None and "窓" not in I.k43(y)[1]
@@ -293,6 +293,26 @@ def test_round3b():
     b2 = I.k43_back(y); assert abs(b2["depth"] - b["depth"] * .2) < 1e-9 and b2["depth_m5atr"] == b["depth_m5atr"] and I.k43(y)[0] == OK, (b, b2)
     gap = dict(good); gap[53] = (100.4, 100.45, 100.35, 100.42)
     y = two_(upper(back), bars(gap)); assert I.k43_back(y)["gap_pips"] == 38.0 and "窓 38.0 pips" in I.k43(y)[1]
+
+
+def test_d35_d36():
+    """K40: 足の端の離れ(0・離れた・抜けた足)。K14 の割った足。型なしの線の呼び名。"""
+    FLAT = (10, 100.0, 40, 0.0, [20, 30])
+    def mk(row, e=None):
+        y = two_(upper(e or entry(FLAT)), bars({N - 1: row}), wave=wv(ok=0)); return y, I.k40(y), I.k40_mark(y)
+    y, a, m = mk((99.96, 100.31, 99.96, 100.3))                  # 安値が帯(±0.05)の中
+    assert a[0] == OK and m["gap"] == 0 and m["is_break"] == 0 and "帯から 0.0 pips" in a[1] and "抜けた足そのもの" not in a[1], (a, m)
+    y, a, m = mk((99.8, 100.31, 99.75, 100.3))                   # 安値が帯の下端99.95から20pips
+    assert a[0] == OK and abs(m["gap"] - .2) < 1e-9 and abs(m["atr"] - 1) < 1e-9 and "帯から 20.0 pips(ATR の 1.0 倍)" in a[1], (a, m)
+    y, a, m = mk((99.96, 100.31, 99.96, 100.3), entry(FLAT, "はっきり抜けた", brk=N - 1))
+    assert a[0] == OK and m["is_break"] == 1 and a[1].endswith("(抜けた足そのもの)"), (a, m)
+    y, a, m = mk((100.3, 100.31, 99.94, 99.95)); assert a[0] == NG and m is None and "pips" not in a[1]
+    c_ = np.full(N, 100.0); c_[30] = c_[40] = 99.0
+    R = reading(pull_low=dict(found=1, px=99.5, t=str(END[10])[:16], broken=1))
+    assert I.k14_break(x(R, data(c=c_))) == (str(END[30])[:16], 99.0) and I.k14_break(x()) is None
+    e = entry(LN, pat=1)
+    R = upper(e, pattern=dict(M5=dict(name=read.NO_NAME), M15=dict(name="なし"))); assert I.scene_line(x(R))[1] == "線"
+    assert I.scene_line(x(upper(e)))[1] == "型の線" and I.scene_line(x(upper(entry(LN, pat=0))))[1] == "斜めの線"
 
 
 def fake():
@@ -308,6 +328,7 @@ def fake():
     test_big_wave_and_pull()
     test_void()
     test_round3b()
+    test_d35_d36()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)

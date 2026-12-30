@@ -55,7 +55,7 @@ def env():
     print("60分足", n, "本から 24 本。絵の最大", max(p.stat().st_size for p in ENV_OUT.glob("E*.png")), "バイト")
 
 
-def detect(hour, lo, l2, sd, trig, ho, hl, hc, hm, hsd, trend, first=60):
+def detect(hour, lo, l2, sd, trig, ho, hl, hc, hm, hsd, trend, first=60, touch_limit=42):
     """買いの向きの値。①②は閉じた 60 分足、③と合図は 5 分足。hour=その 5 分足がある 60 分足の番号。
     60 分足 i の中では、その足が閉じる前の状態で 5 分足を見てから、足が閉じた所で ①② を進める。"""
     out, st = [], None
@@ -69,7 +69,8 @@ def detect(hour, lo, l2, sd, trig, ho, hl, hc, hm, hsd, trend, first=60):
     for i in range(first, len(hl)):
         if st and st["stage"] == "bounced":
             for m in range(starts[i], starts[i + 1]):
-                if i - st["dip_h"] > 42 or lo[m] <= st["dip"]:               # 期限切れ・①の安値割れは足が閉じた所で決める
+                late = st["touch_i"] < 0 and i - st["dip_h"] > touch_limit     # ①→③ の上限(第 13 回は 20 本)
+                if i - st["dip_h"] > 42 or late or lo[m] <= st["dip"]:       # 期限切れ・①の安値割れは足が閉じた所で決める
                     break
                 if st["touch_i"] < 0:
                     if lo[m] <= l2[m] + 0.2 * sd[m]:                         # ③の始まり(作りかけの足の今見える -2σ)
@@ -80,7 +81,7 @@ def detect(hour, lo, l2, sd, trig, ho, hl, hc, hm, hsd, trend, first=60):
                     close(i, "合図", m)
                     break
         near3 = hl[i] <= hm[i] - 3 * hsd[i] + 0.2 * hsd[i]
-        if st and i - st["dip_h"] > 42:
+        if st and (i - st["dip_h"] > 42 or (st["touch_i"] < 0 and i - st["dip_h"] > touch_limit)):
             close(i, "期限切れ")
         if st and hl[i] <= st["dip"]:
             if near3 or st["stage"] == "dip":
@@ -97,7 +98,7 @@ def detect(hour, lo, l2, sd, trig, ho, hl, hc, hm, hsd, trend, first=60):
     return out
 
 
-def places(prep):
+def places(prep, trends=None, touch_limit=42):
     b, h, x, y, j, jc, v, sq = prep
     rows, n = [], len(b)
     for sg, side in ((1, "buy"), (-1, "sell")):
@@ -107,9 +108,9 @@ def places(prep):
         flip = np.r_[False, blue[1:] & ~blue[:-1]]
         cross = np.r_[False, (e[1:] > m[1:]) & (e[:-1] <= m[:-1])]
         hl = h.l.values if sg > 0 else -h.h.values
-        trend = y["exp_up" if sg > 0 else "exp_down"]
+        trend = y["exp_up" if sg > 0 else "exp_down"] if trends is None else trends[sg]
         found = detect(j + 1, lo, sg * v["sma"] - 2 * v["sd"], v["sd"], flip | cross, sg * h.o.values, hl, sg * h.c.values,
-                       sg * y["sma"], y["sd"], trend)
+                       sg * y["sma"], y["sd"], trend, touch_limit=touch_limit)
         for p in found:
             if h.t.iat[p["first_h"]] + H < START:
                 continue

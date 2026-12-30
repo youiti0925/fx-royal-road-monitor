@@ -49,7 +49,13 @@ def scene_line(x):
     else:
         pat = [e for e in S if e["pat"]]
         e = pat[0] if pat else S[0] if S else None
-    return (None, "") if e is None else (e, "型の線" if e["pat"] else "斜めの線")
+    return (None, "") if e is None else (e, line_word(x, e))
+
+
+def line_word(x, e):
+    """線の呼び名(D36)。読みの型が「線の抜けだけ(型なし)」の時は「型の線」と書かず「線」。"""
+    if not e["pat"]: return "斜めの線"
+    return "線" if x["R"]["pattern"][x["tf"]]["name"] == read.NO_NAME else "型の線"
 
 
 def since_break(x, e):
@@ -116,6 +122,16 @@ def k14(x):
     sg = x["sg"]; q = x["R"]["pull_low" if sg > 0 else "rally_high"]; nm = "直近の押し安値" if sg > 0 else "直近の戻り高値"
     if not q["found"]: return UNK, f"{nm}が5分足で見つからない"
     return yn(not q["broken"]), f"{nm} {q['px']:.3f}({q['t']} UTC)を終値で{'割った/超えた' if q['broken'] else '割っていない/超えていない'}"
+
+
+def k14_break(x):
+    """K14 が × の時の、終値で割った(超えた)最初の5分足。-> (時刻, 終値) か None。"""
+    sg = x["sg"]; q = x["R"]["pull_low" if sg > 0 else "rally_high"]
+    if not q["found"] or not q["broken"]: return None
+    d = x["d"]; j = int(np.searchsorted(d.end["M5"], np.datetime64(q["t"], "ns"), "left")); c = d.arr["M5"][3]
+    for k in range(j + 1, d.n_at("M5", np.datetime64(x["R"]["T"], "ns"))):
+        if sg * (c[k] - q["px"]) < -EPS: return str(d.end["M5"][k])[:16], float(c[k])
+    return None
 
 
 def k15(x):
@@ -507,24 +523,32 @@ def _after_break(x, e):
     return i, n5, line
 
 
+def k24_return(x):
+    """K24 の戻り。-> (終値が帯の外に出た5分足, ひげが帯に届いた5分足)。無ければ None。"""
+    sg = x["sg"]; e, _ = scene_line(x)
+    if e is None or not e["brk_t"] or e["state"] in ("抜けていない", "抜け失敗"): return None, None
+    i, n5, line = _after_break(x, e); w = .25 * scene_atr(x); _, h, l, c = x["d"].arr["M5"]; near = l if sg > 0 else h
+    left = None
+    for j in range(i, n5):                                      # 終値が帯の外(抜けた向き)に出た後、ひげが帯に届いた足
+        if left is None:
+            if sg * (c[j] - line(j)) > w + EPS: left = j
+        elif sg * (near[j] - line(j)) <= w + EPS: return left, j
+    return left, None
+
+
 def k24(x):
     sg = x["sg"]; e, kind = scene_line(x)
     if e is None: return UNK, "場面の線が無い"
     if not e["brk_t"] or e["state"] == "抜けていない": return WAIT, "まだ抜けていないので、帯への戻りを見られない"
     if e["state"] == "抜け失敗": return NG, "抜けに失敗して線の内側へ戻った"
-    i, n5, line = _after_break(x, e); A = scene_atr(x); w = .25 * A; _, h, l, _ = x["d"].arr["M5"]
-    near = l if sg > 0 else h; c = x["d"].arr["M5"][3]
-    left = touch = None
-    for j in range(i, n5):                                      # 終値が帯の外(抜けた向き)に出た後、ひげが帯に届いた足
-        if left is None:
-            if sg * (c[j] - line(j)) > w + EPS: left = j
-        elif sg * (near[j] - line(j)) <= w + EPS: touch = j; break
+    i, n5, line = _after_break(x, e); w = .25 * scene_atr(x); left, touch = k24_return(x)
     band = f"{kind}の値±{100 * w:.1f}pips(今{line(n5 - 1) - w:.3f}〜{line(n5 - 1) + w:.3f})"
     if touch is None: return WAIT, f"抜けた後、{band}にまだ戻っていない"
     at_ = str(x["d"].end["M5"][touch])[5:16]
+    after = f"。離れてから {touch - left} 本後"
     for k in _m5(x, touch, n5):
-        if rev_candle(k, sg): return OK, f"{band}に{at_}に戻り、{hhmm(k)}の5分足で反転の足({cname(k)})"
-    return NG, f"{band}に{at_}に戻ったが、入る向きの反転の足が無い"
+        if rev_candle(k, sg): return OK, f"{band}に{at_}に戻り、{hhmm(k)}の5分足で反転の足({cname(k)}){after}"
+    return NG, f"{band}に{at_}に戻ったが、入る向きの反転の足が無い{after}"
 
 
 def _zones(x):
@@ -540,6 +564,26 @@ def _zones(x):
     return out
 
 
+def k40_mark(x):
+    """D35 の記録(○×は変えない)。○ を出した足(5分足・15分足のうち、端が帯に近い方)の、入る向きと逆の端(買い=安値、売り=高値)が、
+    その足が重なった帯の近い方の端からどれだけ離れているか(帯の中は0)。抜けた足 = K43 の絵の印と同じ足(dec_t、無ければ brk_t)。
+    15分足は、その5分足を含む足なら同じ足と数える(AIの仮定)。-> dict(gap(値段), atr(倍), is_break) か None。"""
+    sg = x["sg"]; Z = _zones(x)
+    if not Z: return None
+    d = x["d"]; n5 = d.n_at("M5", now64(x)); e, _ = scene_line(x); best = None
+    brk = np.datetime64(e.get("dec_t") or e["brk_t"], "ns") if e is not None and e["brk_t"] and e["state"] != "抜けていない" else None
+    for mins, k in ((5, _m5(x, n5 - 1, n5)[0]), (15, _m15_last(x))):
+        if not rev_candle(k, sg): continue
+        tip = k["l"] if sg > 0 else k["h"]
+        for lo, hi, _n in Z:
+            if k["l"] <= hi + EPS and k["h"] >= lo - EPS:
+                g = float(max(lo - tip, tip - hi, 0.0)); g = 0.0 if g <= EPS else g
+                if best is None or g < best[0] - EPS:
+                    end = np.datetime64(k["time"], "ns")
+                    best = (g, int(brk is not None and end - np.timedelta64(mins, "m") < brk <= end))
+    return None if best is None else dict(gap=best[0], atr=best[0] / scene_atr(x), is_break=best[1])
+
+
 def k40(x):
     sg = x["sg"]; Z = _zones(x)
     if not Z: return UNK, "根拠の帯・線が1つも無い"
@@ -550,7 +594,10 @@ def k40(x):
         rv = rev_candle(k, sg); where = [nm for lo, hi, nm in Z if k["l"] <= hi + EPS and k["h"] >= lo - EPS]
         seen.append(f"{tfj}{hhmm(k)} {cname(k)}: 反転の足={yn(rv)} 帯の中={'、'.join(where) if where else '×'}")
     ok = any(rev_candle(k, sg) and any(k["l"] <= hi + EPS and k["h"] >= lo - EPS for lo, hi, _ in Z) for _, k in C)
-    return yn(ok), " / ".join(seen)
+    m = k40_mark(x); tail = ""
+    if m is not None:
+        tail = f"。足の端は帯から {100 * m['gap']:.1f} pips(ATR の {m['atr']:.1f} 倍)" + ("(抜けた足そのもの)" if m["is_break"] else "")
+    return yn(ok), " / ".join(seen) + tail
 
 
 def _last5(x):
@@ -634,7 +681,11 @@ def row(s, x, A):
     o.update(K31_A=k31_a(x)[0], K31_A_why=k31_a(x)[1], K30_A=k30_a(x), K29_A=k29_a(x), A_same_as_B=wave_a(x)["same"])
     b = k43_back(x)
     o.update(K43_depth_m5atr="" if b is None else round(b["depth_m5atr"], 3), K43_gap_pips="" if b is None or b["gap_pips"] is None else b["gap_pips"])
-    e, kind = scene_line(x); R = x["R"]
+    left, touch = k24_return(x); o.update(K24_bars_to_return="" if touch is None else touch - left)
+    m = k40_mark(x) if A["K40"][0] == OK else None
+    o.update(K40_tip_gap_atr="" if m is None else round(m["atr"], 3), K40_is_break_bar=0 if m is None else m["is_break"])
+    e, _ = scene_line(x); R = x["R"]
+    kind = "" if e is None else "型の線" if e["pat"] else "斜めの線"          # この列は型の2本かどうか。呼び名(D36)とは別
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
     o.update({f"touch1_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME) and min(R["pattern"][t]["touch_u_shared"], R["pattern"][t]["touch_d_shared"]) == 1) for t in ("M15", "M5")})
     o.update({f"named_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME)) for t in ("M15", "M5")})
@@ -686,7 +737,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K40_tip_gap_atr", "K40_is_break_bar"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra

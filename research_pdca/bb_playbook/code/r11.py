@@ -265,7 +265,7 @@ def draw(todo=None, prep=None, marks_fn=None):
             head = "見送り(4つの確認がそろわない)"
         fig.text(.60, .975, head, fontsize=16 if ok else 15, va="center", color="#006400" if ok else "#d00000")
         fig.text(.01, .944, NOTE + "。王道の検証ではない。勝ち負けは計算していない。合図の足より後の足は描いていない。", fontsize=12, color="#8b0000", va="center")
-        four = (f"① 60分足の中心線が逆でない {it.c1}(直近5本 {it.h1_move5:+.2f})   ② 環境が合う {it.c2}({env_ja[it.h1_env]})   "
+        four = (f"① 60分足の中心線が逆でない {it.c1}(直近5本 {it.h1_move5:+.2f})   ② 環境が合う {it.c2}({getattr(it, 'env_text', env_ja[it.h1_env])})   "
                 f"③ 利確が損切りの2倍以上 {it.c3}   ④ 5分足の合図 ○({D.TRIG[it.trigger].replace('中心線', '5分足の平均線')})   現在地 60分足の {it.here_sigma:+.1f}σ")
         fig.text(.01, .912, four, fontsize=13, va="center")
         left = fig.add_axes([.035, .075, .39, .77])
