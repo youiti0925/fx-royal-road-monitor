@@ -25,17 +25,16 @@
 - 1 枚の絵だけに合わせた直しはしない。
 
 ## 今の本当の状態
+- **一番新しい状態は [HANDOFF.md](https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/docs/HANDOFF.md) を見てほしい**(作業が進むたびに書き直す。この紙には数字を写さない)。直した履歴は [FIX_HISTORY.md](https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/docs/research/FIX_HISTORY.md)、不具合は [DEFECTS.csv](https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/docs/research/DEFECTS.csv)。
 - 儲かる方法は見つかっていない。成績と呼べる正しい数字は 1 つも無い。
-- 直っていない不具合 25 個。直ったと確かめ終わった物 0 個。
-- チャートを読む所を作り直し中。固定の 12 枚で AI の目と比べて、合った枚数は 3 → 8 と増えたが、まだ全部は合っていない。
-- 「合う」を決めているのは前の AI の目で、所有者が 1 枚ずつ確かめた物ではない。
+- 絵が「合う」と決めているのは前の AI の目で、所有者が 1 枚ずつ確かめた物ではない。
 
 ## うまくいかなかった事
 1. 三角などの抜けを、水平の線用の判定に流していた。いくつかの項目は、調べずに ○ を返していた。
 2. 悪い所を見つけるたびに「入らない条件」を足し、回数が減って、戻す、を 3 回くり返した。
 3. 正しいと確かめる前に、何度も成績を数えた。
 4. 直した所の確かめが足りず、「合う」と言った絵を後で「合わない」に変えた。
-5. 今つまずいている所:上の線と下の線を別々に選ぶので、長さが 3 時間と 17 時間の 2 本を「三角」と呼ぶ。
+5. 三角・くさびの決め方。上の線と下の線を別々に選び、長さが 3 時間と 17 時間の 2 本を「三角」と呼んだ。割合(重なり 3 分の 1 以上)で決めたら、別の正しい型が消えた。
 
 ## 答えてほしい質問
 1. 山谷・線・型を読む作り(read.py)に、根本の間違いはあるか。直すか、作り直すか。
