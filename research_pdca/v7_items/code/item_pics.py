@@ -162,12 +162,17 @@ def chart2(fig, x):
         p.ax.plot(xs - p.a, y, color=col, lw=2.4); p.ax.fill_between(xs - p.a, y - .25 * A, y + .25 * A, color=col, alpha=.14, lw=0)
         j = max(int(ln[0]), p.a) + (p.n - max(int(ln[0]), p.a)) // 3
         p.label("場面の線と帯±0.25ATR(K24)", (j - p.a, float(v6h.at(ln, j))), col, 13, [(0, 16, "center", "bottom")] + P.around(True, "center"))
-        if e["brk_t"] and e["state"] != "抜けていない":
-            t = e.get("dec_t") or e["brk_t"]; i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
-            mark_time(p, t, float(d.arr["M5"][3][i]), "抜けた足(K43)", "black", sg > 0, "s")
-        if e["back_t"]:
-            i = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns")))
-            mark_time(p, e["back_t"], float(d.arr["M5"][3][i]), "返した足(K43)", "black", sg < 0, "D")
+        if x.get("marks") is not None:                          # D46: 抜けた足・確かめた足・戻った足・返した足
+            for word, t, up in x["marks"]:
+                i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
+                mark_time(p, t, float(d.arr["M5"][3][i]), word, "black", up, "s")
+        else:
+            if e["brk_t"] and e["state"] != "抜けていない":
+                t = e.get("dec_t") or e["brk_t"]; i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
+                mark_time(p, t, float(d.arr["M5"][3][i]), "抜けた足(K43)", "black", sg > 0, "s")
+            if e["back_t"]:
+                i = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns")))
+                mark_time(p, e["back_t"], float(d.arr["M5"][3][i]), "返した足(K43)", "black", sg < 0, "D")
     if nk["name"] != "なし":
         g = "#2e7d32"; x0 = max(p.x(nk["a_t"]), 0)
         p.hline(nk["neck_px"], "", g, 1.8, "-.", x0=x0)
@@ -245,10 +250,14 @@ def role_zoom(fig, x, rect=(.635, .04, .355, .175)):
 
 
 def two(c, s, out_dir=None):
-    x, A = I.answer(c, s); R = x["R"]
+    x, A = I.answer(c, s); R = x["R"]; x["marks"] = s.get("marks")
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
-    fig.text(.008, .972, f"{s['id']}  2組目11項目{after(s)}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
-    fig.text(.035, .935, "絵の時刻は日本時間。右の文は UTC(−9時間)。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
+    if s.get("title"):
+        fig.text(.008, .972, f"{s['id']}  {s['title']}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)  試運転    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
+        fig.text(.035, .935, "時刻は日本時間(右の文は UTC)。線は場面の時刻の線を固定(K24・K40・K42・K43 はこの線)。K29〜K36 の型はこの時刻の読み直し。勝ち負けは見ていない", fontsize=13)
+    else:
+        fig.text(.008, .972, f"{s['id']}  2組目11項目{after(s)}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
+        fig.text(.035, .935, "絵の時刻は日本時間。右の文は UTC(−9時間)。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
     chart2(fig, x); wave_panel(fig, x)
     g = I.axes(x)
     fig.text(.615, .95, "根拠: " + "  ".join(f"{I.AXIS_NAMES[k]}={v}" for k, v in g.items()), fontsize=13)

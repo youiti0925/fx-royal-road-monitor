@@ -644,6 +644,20 @@ def k24_return(x):
     return left, None
 
 
+def k24_away(x):
+    """D45(記録だけ): 帯の外へ出てから戻る足の前まで(まだなら今まで)に、終値が線から一番離れた幅と本数。"""
+    sg = x["sg"]; e, _ = scene_line(x); left, touch = k24_return(x)
+    if left is None: return None
+    i, n5, line = _after_break(x, e); c = x["d"].arr["M5"][3]; z = n5 if touch is None else touch
+    far = max(float(sg * (c[j] - line(j))) for j in range(left, z))
+    return dict(pips=round(100 * far, 1), atr=round(far / scene_atr(x), 2), bars=z - left)
+
+
+def k24_away_cols(x):
+    a = k24_away(x)
+    return dict(K24_max_away_pips="" if a is None else a["pips"], K24_max_away_atr="" if a is None else a["atr"], K24_bars_away="" if a is None else a["bars"])
+
+
 def k24(x):
     sg = x["sg"]; e, kind = scene_line(x)
     if e is None: return UNK, "場面の線が無い"
@@ -651,12 +665,13 @@ def k24(x):
     if e["state"] == "抜け失敗": return NG, "抜けに失敗して線の内側へ戻った"
     i, n5, line = _after_break(x, e); w = .25 * scene_atr(x); left, touch = k24_return(x)
     band = f"{kind}の値±{100 * w:.1f}pips(今{line(n5 - 1) - w:.3f}〜{line(n5 - 1) + w:.3f})"
-    if touch is None: return WAIT, f"抜けた後、{band}にまだ戻っていない"
+    a = k24_away(x); gone = "" if a is None else f"。終値が線から離れた幅は最大{a['pips']:.1f}pips(ATR の {a['atr']:.2f} 倍)、離れていた本数 {a['bars']}"
+    if touch is None: return WAIT, f"抜けた後、{band}にまだ戻っていない{gone}"
     at_ = str(x["d"].end["M5"][touch])[5:16]
     after = f"。離れてから {touch - left} 本後"
     for k in _m5(x, touch, n5):
-        if rev_candle(k, sg): return OK, f"{band}に{at_}に戻り、{hhmm(k)}の5分足で反転の足({cname(k)}){after}"
-    return NG, f"{band}に{at_}に戻ったが、入る向きの反転の足が無い{after}"
+        if rev_candle(k, sg): return OK, f"{band}に{at_}に戻り、{hhmm(k)}の5分足で反転の足({cname(k)}){gone}{after}"
+    return NG, f"{band}に{at_}に戻ったが、入る向きの反転の足が無い{gone}{after}"
 
 
 def _zones(x):
@@ -800,6 +815,7 @@ def row(s, x, A):
     b = k43_back(x)
     o.update(K43_depth_m5atr="" if b is None else round(b["depth_m5atr"], 3), K43_gap_pips="" if b is None or b["gap_pips"] is None else b["gap_pips"])
     left, touch = k24_return(x); o.update(K24_bars_to_return="" if touch is None else touch - left)
+    o.update(k24_away_cols(x))
     m = k40_mark(x) if A["K40"][0] == OK else None
     o.update(K40_tip_gap_atr="" if m is None else round(m["atr"], 3), K40_is_break_bar=0 if m is None else m["is_break"])
     f = k18_flags(x) if A["K18"][0] != UNK else None
@@ -867,7 +883,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side"] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K24_max_away_pips", "K24_max_away_atr", "K24_bars_away", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side"] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5", "K18_steepest", "K18_outermost"] + [f"shape_broken_{t}" for t in read.TFS] + [f"{k}{v}" for k in K23_EXTRA for v in ("", "_why", "_flags")] + ["K27_cluster_all", "K27_cluster_not_line", "K27_3_not_line"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra

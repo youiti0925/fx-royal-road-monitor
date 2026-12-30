@@ -363,6 +363,15 @@ def test_d41_d44():
     assert I.k27_counts(ctx) == (1, 1), I.k27_counts(ctx)                # 線に使っていない山は残る
 
 
+def test_d45():
+    """K24 の離れ: 帯の外に出た後、戻る前までの終値の一番遠い幅と本数。"""
+    FLAT = (10, 100.0, 40, 0.0, [20, 30]); broke = entry(FLAT, "はっきり抜けた", brk=50)
+    y = two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), 51: (100.2, 100.42, 100.15, 100.4), 52: (100.4, 100.41, 100.0, 100.25)}))
+    for j in range(53, N): y["d"].arr["M5"][1][j] = y["d"].arr["M5"][2][j] = y["d"].arr["M5"][3][j] = 100.3
+    a = I.k24_away(y); assert a == dict(pips=40.0, atr=2.0, bars=2), a
+    assert "ATR の 2.00 倍" in I.k24(y)[1]
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -379,6 +388,7 @@ def fake():
     test_d35_d36()
     test_d37_to_d40()
     test_d41_d44()
+    test_d45()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
