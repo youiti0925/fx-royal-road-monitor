@@ -12,7 +12,7 @@ import tally_c                                               # noqa: E402
 
 SWAP = {a: b for x, y in (("upper", "lower"), ("tops", "bottoms"), ("pull_low", "rally_high"), ("above", "below"),
                           ("stops_from_above", "stops_from_below"), ("band_lo_px", "band_hi_px"), ("touch_u_shared", "touch_d_shared")) for a, b in ((x, y), (y, x))}
-NAMES = {a: b for x, y in (("上昇ウェッジ", "下降ウェッジ"), ("上昇三角", "下降三角"), ("上昇フラッグ", "下降フラッグ"), ("二つの山", "二つの底"), ("三尊", "逆三尊"),
+NAMES = {a: b for x, y in (("上昇ウェッジ", "下降ウェッジ"), ("上昇三角", "下降三角"), ("上昇フラッグ", "下降フラッグ"), ("二つの山", "二つの底"), ("三尊", "逆三尊"), ("二つの山(山を超えた)", "二つの底(底を割った)"), ("三尊(山を超えた)", "逆三尊(底を割った)"),
                            ("直近5日の高値", "直近5日の安値")) for a, b in ((x, y), (y, x))}
 SIGNED = {"flow_h4_held", "dir", "role", "from_kind", "W", "D", "H4", "H1", "M15", "M5"}
 

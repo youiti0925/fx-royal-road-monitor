@@ -2,6 +2,7 @@
 2段階目の1組目: 14項目の○×を v7 の読み(read.py)から出す。どれも入るのを止めない。勝ち負けは計算しない。
 決まりは ../ITEMS_SPEC.md、資料に無い決め方は ../assumptions.csv。
 python -B items.py run DIR [秒]  /  python -B items.py report DIR"""
+import hashlib
 import pickle
 import sys
 import time
@@ -39,10 +40,23 @@ def side_of(sg):
 
 
 def scene_line(x):
-    """場面の線 = 場面の足の型の線のうち入る向きの側。型の線が無い時だけ、読みの斜めの線の一番新しい物。"""
+    """場面の線(D01): 入る向きの側で、一番新しく抜けた線(抜け失敗でない物)。同じ時刻なら型の線、次に新しく引けた線。
+    抜けた線が無い時だけ: 型の線、無ければ読みの斜めの線の一番新しい物。K17・K18・K20・K22・K24・K27・K28・K43 と絵は全部この1本。"""
     S = x["R"]["slant"][x["tf"]][side_of(x["sg"])]
-    pat = [e for e in S if e["pat"]]
-    return (pat[0], "型の線") if pat else (S[0], "斜めの線") if S else (None, "")
+    broke = [e for e in S if e["brk_t"] and e["state"] not in ("抜けていない", "抜け失敗")]
+    if broke:
+        e = max(broke, key=lambda e: (e["brk_t"], e["pat"], e["born"]))
+    else:
+        pat = [e for e in S if e["pat"]]
+        e = pat[0] if pat else S[0] if S else None
+    return (None, "") if e is None else (e, "型の線" if e["pat"] else "斜めの線")
+
+
+def since_break(x, e):
+    """抜けた足から今までの5分足の本数(抜けた足=0)。抜けていなければ None。"""
+    if e is None or not e["brk_t"] or e["state"] == "抜けていない": return None
+    d = x["d"]; i = int(np.searchsorted(d.end["M5"], np.datetime64(e["brk_t"], "ns"), "left"))
+    return d.n_at("M5", np.datetime64(x["R"]["T"], "ns")) - 1 - i
 
 
 def confirmed(d, tf, up, n):
@@ -215,7 +229,9 @@ def k25(x):
     if len(got) < 2: return UNK, f"{name}の線の状態が2本そろわない"
     st = {k: e["state"] for k, e in got.items()}
     broke = [k for k, s in st.items() if s not in ("抜けていない", "抜け失敗")]
-    return yn(bool(broke)), f"{name}: 上の線={st['upper']} 下の線={st['lower']} → {'抜けた後' if broke else '型の中'}"
+    e, _ = scene_line(x)
+    other = "" if e is None or e["pat"] or since_break(x, e) is None else f"(場面の線は型の線でない斜めの線で、{e['brk_t']}に抜けている。型の中かどうかは型の2本で見る)"
+    return yn(bool(broke)), f"{name}: 上の線={st['upper']} 下の線={st['lower']} → {'抜けた後' if broke else '型の中'}{other}"
 
 
 def k27(x):
@@ -247,7 +263,7 @@ def k28(x):
     d, tf, sg = x["d"], x["tf"], x["sg"]; e, kind = scene_line(x)
     if e is None: return UNK, "場面の線が無い"
     st = e["state"]
-    ans = OK if st in CLEAR else WAIT if st == "次の足待ち" else NG
+    ans = OK if st in CLEAR else WAIT if st in ("次の足待ち", "抜けていない") else NG
     if not e["brk_t"] or st == "抜けていない": return ans, f"{kind}: {st}"
     dec = e.get("dec_t") or e["brk_t"]; reached = e.get("reached", 1)
     i = int(np.searchsorted(d.end["M5"], np.datetime64(dec, "ns"), "left")); n5 = d.n_at("M5", np.datetime64(x["R"]["T"], "ns"))
@@ -536,30 +552,59 @@ def row(s, x, A):
     g = axes(x); o.update(axis_count=sum(v == OK for v in g.values()), axis_wait=sum(v == WAIT for v in g.values()),
                           axis_A=g["A"], axis_B=g["B"], axis_C=g["C"], pattern_break=_pattern_break(x)[0])
     e, kind = scene_line(x); R = x["R"]
-    o.update(line_kind=kind, line_is_read_line=check_line(x))
+    o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
     o.update({f"touch1_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME) and min(R["pattern"][t]["touch_u_shared"], R["pattern"][t]["touch_d_shared"]) == 1) for t in ("M15", "M5")})
     o.update({f"named_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME)) for t in ("M15", "M5")})
     return o
 
 
+def stamp():
+    """items.py と read.py の中身の印。違う控えは使わない。"""
+    return hashlib.sha256(Path(__file__).read_bytes() + Path(read.__file__).read_bytes()).hexdigest()
+
+
+def cached(folder, name="items.pkl"):
+    p = Path(folder) / name
+    S = pickle.loads(p.read_bytes()) if p.exists() else {}
+    if S and S.get("_stamp") != stamp(): print(f"{name}: コードが変わったので作り直す", flush=True); S = {}
+    S["_stamp"] = stamp(); return S
+
+
 def run(folder, budget):
     p = Path(folder) / "items.pkl"
-    S = pickle.loads(p.read_bytes()) if p.exists() else {}
+    S = cached(folder)
     start = time.time(); m1, c = test_read.load(folder)
     for s in scenes():
         if s["id"] in S: continue
         x, A = answer(c, s); S[s["id"]] = row(s, x, A)
         if time.time() - start > budget: break
-    p.write_bytes(pickle.dumps(S)); print(len(S), "/", len(scenes()), flush=True)
+    p.write_bytes(pickle.dumps(S)); print(len(S) - 1, "/", len(scenes()), flush=True)
+
+
+def why_one(T):
+    """1種類かそれに近い答えの理由。数は表から数える。"""
+    n = len(T); f4 = T.K23_why.str.extract(r"抜け(\d+)回=(○|×)").dropna()
+    rev = int(T.K31_why.str.startswith("逆").sum()); deep = T.K31_why.str.extract(r"^(?!逆)4時間足の波 .*?端の後の一番深い戻り(\d+)%")[0].dropna().astype(int)
+    a_ok = int((T.axis_A == OK).sum())
+    return dict(K07="読みはどの足にも必ず流れ(上・下・様子見)を出すので、記録の項目は○になる。「全部記録したか」だけを見ている",
+                K13="どの時刻もどの足にも確定した山2つ・谷2つがある(2021年からの足があるため)。足りない時だけ分からない",
+                K22="どの時刻も、入る向きの側に斜めの線がある",
+                K23=f"4つ目(抜け3回未満)が×の場面が{n}中{int((f4[1] == NG).sum())}。読みの抜けの回数は拾う範囲全体で終値が線をまたいだ数で、真ん中{f4[0].astype(int).median():g}回",
+                K29=f"根拠A(K31)の○が{n}回で{a_ok}なので、3つそろう事が無い",
+                K31=f"{n}回のうち{rev}回は4時間足の波が入る向きと逆。残り{len(deep)}回は端の後の戻りが一番深くて{deep.max() if len(deep) else 0}%で、帯(50%)に届いていない",
+                K38="首の型か線の型のどちらかは、ほぼいつも名前が付く",
+                K24=f"場面の時刻は抜けた足の時刻そのもの({int((T.line_since_break_5m == 0).sum())}回が抜けてから0本)なので、戻りはまだ起きていない",
+                K43="K24と同じ。抜けた直後なので、線まで戻って返す事はまだ起きない")
 
 
 def report(folder):
     S = pickle.loads((Path(folder) / "items.pkl").read_bytes())
+    if S.get("_stamp") != stamp() or len(S) - 1 != len(scenes()): raise SystemExit("控えが今のコードの物でないか、途中。先に run")
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
     second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break"]
-    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
+    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra
         out = HERE / "tables" / table; out.write_text(head); T[cols].to_csv(out, mode="a", index=False)
@@ -567,19 +612,10 @@ def report(folder):
         for k in names:
             n = {a: int((T[k] == a).sum()) for a in ANS}
             top = max(n.values()); kind = "1種類だけ" if top == len(T) else "ほぼ1種類" if top >= len(T) - 1 else ""
-            rows.append(dict(item=k, **n, one_kind=kind, reason=ONE.get(k, "") if kind else ""))
+            rows.append(dict(item=k, **n, one_kind=kind, reason=why_one(T).get(k, "") if kind else ""))
         out = HERE / "tables" / summary; out.write_text(head); pd.DataFrame(rows).to_csv(out, mode="a", index=False)
         print(pd.DataFrame(rows).drop(columns="reason").to_string(index=False))
     print("根拠の数", T.axis_count.value_counts().sort_index().to_dict())
-
-
-ONE = dict(K07="読みはどの足にも必ず流れ(上・下・様子見)を出すので、記録の項目は必ず○になる。「全部記録したか」だけを見ている",
-           K13="131の時刻はどの足にも確定した山2つ・谷2つがある(2021年からの足があるため)。足りない時だけ分からない",
-           K22="131の時刻は全部、場面の足の入る向きの側に型の線がある(名前の付かない組を含む)ので、必ず斜めの線がある",
-           K23="4つ目(抜け3回未満)が×の場面が131中108。読みの抜けの回数は拾う範囲全体で終値が線をまたいだ数で、真ん中11回。全部○の線は出ない",
-           K38="首の型か線の型のどちらかは、ほぼいつも名前が付く",
-           K29="根拠A(K31)の○が131回で0なので、3つそろう事が無い",
-           K31="131回のうち64回は4時間足の波が入る向きと逆。残り67回は端の後の戻りが一番深くて36%で、帯(50%)に届いていない。読みの4時間足の波は始点が古くて長い(例 130.391→139.681)")
 
 
 if __name__ == "__main__":

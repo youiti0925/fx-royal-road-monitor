@@ -108,6 +108,7 @@ def cases():
     yield "K28", OK, x(upper(entry(LN, "はっきり抜けた", brk=50)))
     yield "K28", NG, x(upper(entry(LN, "終値で抜けた", brk=50)))
     yield "K28", WAIT, x(upper(entry(LN, "次の足待ち", brk=N - 1)))
+    yield "K28", WAIT, x(upper(entry(LN)))
     yield "K38", OK, x(reading(pattern=dict(M5=dict(name="上昇三角"), M15=dict(name="なし"))))
     yield "K38", NG, x(reading(pattern=dict(M5=dict(name=read.NO_NAME), M15=dict(name="なし"))))
 
@@ -216,6 +217,12 @@ def fake():
         if got != want: bad += 1
         print(k, "期待", want, "結果", got, "OK" if got == want else f"違う: {why}")
     test_d30()
+    # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
+    def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
+    quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
+    older = entry(LN, "はっきり抜けた", brk=45, pat=1); failed = entry(LN, "抜け失敗", brk=55, pat=0); plain = entry(LN, "抜けていない", pat=0)
+    assert pick(quiet, free) is free and pick(free, both) is both and pick(older, free) is free and pick(quiet, failed) is quiet and pick(plain, quiet) is quiet
+    assert pick(plain) is plain and pick() is None
     # K23: まとめた後は前側の線だけでも、まとめる前の後ろ側の線を選ぶ
     r = I._level(x(reading(levels=[level(px=100.01)], levels_raw=[level(px=100.01), level(px=99.99)]))); assert r["px"] == 99.99
     # K27: 抜け失敗は×。日足も4時間足も様子見なら(2)は×
@@ -240,9 +247,10 @@ def fake():
 
 def real(folder, budget):
     import test_read
-    p = Path(folder) / "real.pkl"; S = pickle.loads(p.read_bytes()) if p.exists() else {}
+    p = Path(folder) / "real.pkl"; S = I.cached(folder, "real.pkl"); S.pop("_stamp")
     start = time.time(); m1, c = test_read.load(folder)
-    full = pickle.loads((Path(folder) / "items.pkl").read_bytes())
+    full = I.cached(folder)
+    assert len(full) - 1 == len(I.scenes()), "先に items.py run"
     for s in I.scenes():
         if s["id"] in S: continue
         cut = pd.Timestamp(s["T"])
@@ -250,7 +258,7 @@ def real(folder, budget):
         ctx, A = I.answer(c2, s); got = I.row(s, ctx, A)
         S[s["id"]] = [k for k in got if str(got[k]) != str(full[s["id"]][k])]
         if time.time() - start > budget: break
-    p.write_bytes(pickle.dumps(S))
+    p.write_bytes(pickle.dumps({**S, "_stamp": I.stamp()}))
     bad = {k: v for k, v in S.items() if v}
     print("後の足の試験", len(S), "/", len(I.scenes()), "違う場面", len(bad), list(bad.items())[:5], flush=True)
 
