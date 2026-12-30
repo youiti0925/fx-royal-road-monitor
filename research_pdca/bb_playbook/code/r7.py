@@ -27,14 +27,14 @@ SOURCE = {
     "P06": ("touch_i, low_i, swing, k", "B06 B14。合図を作る条件そのもの。戦術②は対象外", ALWAYS),
     "P07": ("center_pips, band2_pips", "B42。戦術②は対象外", REAL),
     "P08": ("(なし)", "入った後の撤退の決まり(B34)。入る時点では判定しない。戦術②は対象外", NOTCHK),
-    "P09": ("dip_i(拡散は急落の前の足)", "B15。-3σ 付近に着いた足の 1 本前の拡散。合図を作る条件。合図の足の拡散は列 exp_signal に記録だけ。戦術①は対象外", ALWAYS),
+    "P09": ("dip_i(拡散は急落の前の足)", "B15 B18。急落の安値の 42 本前までに、-3σ 付近に着いた足の 1 本前が拡散なら ○。合図を作る条件とほぼ同じ。合図の足の拡散は列 exp_signal に記録だけ。戦術①は対象外", "ほぼ全部○(合図の条件とほぼ同じ)"),
     "P10": ("dip_i", "B07。合図を作る条件。下げが「急」かは調べていない。戦術①は対象外", ALWAYS),
     "P11": ("p11_rise_sigma, p11_bars_bounce_to_3, p11_third_dist", "B17 B40 B43。戦術①は対象外", REAL),
     "P12": ("(なし)", "戦術③の条件。190 回に戦術③は入っていない", "対象外"),
     "P13": ("ha_o, ha_c, low_i, k", "B13 B44", REAL),
     "P14": ("ctx_dir(60 分足の傾き)", "B11 B24", REAL),
     "P15": ("stop, swing", "B37。損切りをその決まりで置いている", ALWAYS),
-    "P16": ("center_pips, band2_pips", "B10 B42", REAL),
+    "P16": ("center_pips, band2_pips", "B10 B42", "190 回全部 ○(見分けになっていない)"),
     "P17": ("rr_2sigma(P17_2sigma)", "B10。反対の 2σ まで ÷ 損切り ≥ 2", REAL),
     "P18": ("P14, P04, P17, P13", "B44", REAL),
     "P19": ("side", "買いの決まりを上下反転して同じコードで見ている。買いは対象外", ALWAYS),
@@ -57,7 +57,8 @@ def items(s, b, x):
         a = dict.fromkeys(P, "対象外")
         q = dict(flat_u2=rng["u2"], flat_l2=rng["l2"], flat_u3=rng["u3"], flat_l3=rng["l3"], centre_range=rng["sma"],
                  exp_signal=yn(x["exp_up"][k] if sg > 0 else x["exp_down"][k]),
-                 p11_rise_sigma=np.nan, p11_bars_bounce_to_3=np.nan, p11_third_dist=np.nan, p11_peak_i=-1)
+                 p11_rise_sigma=np.nan, p11_bars_bounce_to_3=np.nan, p11_third_dist=np.nan, p11_peak_i=-1,
+                 bars_3_to_signal=k - low_i)
         opp = x["exp_down"][k] if sg > 0 else x["exp_up"][k]
         same = "up" if sg > 0 else "down"
         a["P01"] = yn(np.isfinite(x["sma"][k]) and x["sd"][k] > 0)
@@ -149,7 +150,7 @@ def cut():
 
 
 SHORT = {"P01": "21本平均と±2σ±3σ", "P02": "中心線の向き", "P03": "収縮か拡散か決まる", "P04": "環境と手法が合う", "P05": "①全部の線が平行",
-         "P06": "①±2σで支えられた", "P07": "①利確の線が先にある", "P08": "①急拡大で撤退(後の話)", "P09": "②拡散の中", "P10": "②±3σ付近へ急落/急騰",
+         "P06": "①±2σで止まった", "P07": "①利確の線が先にある", "P08": "①急拡大で撤退(後の話)", "P09": "②拡散の中", "P10": "②±3σ付近へ急落/急騰",
          "P11": "②一度戻って再び±2σ", "P12": "③5EMAの手法", "P13": "平均足の色が変わった", "P14": "60分足が逆でない", "P15": "損切りは直近の先",
          "P16": "利確の線が先にある", "P17": "利確が損切りの2倍以上", "P18": "4つの確認", "P19": "売りは買いの逆"}
 
@@ -227,7 +228,7 @@ def draw_all():
         ax.plot(n, r.entry, "*", ms=21, color="gold", mec="black", zorder=8)
         labels = [(r.entry, f"★{picture_gate.entry_label(sg, r.entry, r.stop, r.target_2sigma)} {r.entry:.3f}\n(次の足の始値)", "black"),
                   (r.stop, f"損切り {r.stop:.3f}\n{r.stop_pips:.1f} pips", "#8b0000"),
-                  (r.target_2sigma, f"利確 {far if not buy else '+'}2σ {r.target_2sigma:.3f}\n{r.band2_pips:.1f} pips = {r.rr_2sigma:.1f}倍", "#006400"),
+                  (r.target_2sigma, f"利確 {'+' if buy else '-'}2σ {r.target_2sigma:.3f}\n{r.band2_pips:.1f} pips = {r.rr_2sigma:.1f}倍", "#006400"),
                   (r.target_center, f"(中心線 {r.target_center:.3f}\n{r.center_pips:+.1f} pips = {r.rr_center:.1f}倍)", "#c2185b")]
         for val, _, color in labels[1:]:
             ax.hlines(val, n - 14, n + 3, colors=color, lw=2, ls="--", zorder=5)
@@ -250,7 +251,7 @@ def draw_all():
             elif p == "P05" and t1:
                 extra = f" 線の動き{max(it[c] for c in ('flat_u2', 'flat_l2', 'flat_u3', 'flat_l3')):.2f} 中心{it['centre_range']:.2f}"
             elif p == "P11" and not t1:
-                extra = f" 戻り{it['p11_rise_sigma']:.1f}σ {int(it['p11_bars_bounce_to_3'])}本"
+                extra = f" 戻り{it['p11_rise_sigma']:.1f}σ {int(it['p11_bars_bounce_to_3'])}本 ③差{it['p11_third_dist']:+.2f}"
             lines.append((f"{p} {it[p]:　<1} {SHORT[p]}{extra}", it[p]))
         fig.text(.772, .895, "資料の 19 項目", fontsize=14, va="top")
         for q, (text, ans) in enumerate(lines):
