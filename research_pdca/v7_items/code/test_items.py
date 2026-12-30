@@ -114,7 +114,7 @@ def cases():
 
 
 def wv(sg=1, depth=.55, ok=1):
-    return dict(dir=sg, ok=ok, start_px=99.0, start_t="s", end_px=101.0, end_t="e", depth=depth, band_lo_px=99.76, band_hi_px=100.0)
+    return dict(dir=sg, ok=ok, start_px=99.0, start_t="s", end_px=101.0, end_t=str(END[-1])[:16], depth=depth, band_lo_px=99.76, band_hi_px=100.0)
 
 
 def neck(name="二つの底", kind="成立", a=99.0, b=99.05, px=99.9):
@@ -260,6 +260,24 @@ def test_big_wave_and_pull():
             assert abs(q["px"] - px(want)) < 1e-9, (sg, first, q)
 
 
+def test_void():
+    """波の端の後、終値が78.6%より深い → 失効で K31 は ×(ひげだけなら失効でない)。上下反転で同じ。"""
+    for sg in (1, -1):
+        for close, low, dead in ((99.0, 98.9, True), (101.0, 98.9, False), (99.0715, 99.0, False)):
+            h = np.full(N, 102.0); l = np.full(N, 101.8); c = np.full(N, 101.9)
+            l[10], h[50], c[55], l[55] = 98.0, 103.0, close, low
+            o = c.copy()
+            if sg < 0: o, h, l, c = 200 - o, 200 - l, 200 - h, 200 - c
+            px = lambda v: v if sg > 0 else 200 - v
+            w = dict(dir=sg, ok=1, start_px=px(98.0), start_t=str(END[10])[:16], end_px=px(103.0), end_t=str(END[50])[:16], depth=.82,
+                     band_lo_px=min(px(100.5), px(99.91)), band_hi_px=max(px(100.5), px(99.91)))
+            d = data()
+            for t in read.TFS: d.arr[t] = (o, h, l, c)
+            x = two_(d=d, sg=sg, wave=w); v = I.void_at(x, w, "H4")
+            assert (v is not None) == dead, (sg, close, v)
+            a, t = I.k31(x); assert a == (NG if dead else OK) and ("失効" in t) == dead, (a, t)
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -271,6 +289,7 @@ def fake():
     test_d30()
     test_wave_a()
     test_big_wave_and_pull()
+    test_void()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)

@@ -304,13 +304,33 @@ def scene_atr(x):
 def wave_text(w, sg, name):
     if w["dir"] == 0 or not w["ok"]: return f"{name}の波は読めない"
     band = f"帯{w['band_lo_px']:.3f}〜{w['band_hi_px']:.3f}"
-    return (f"{name}の波 {w['start_px']:.3f}({w['start_t']})→{w['end_px']:.3f}({w['end_t']}){ARROW[w['dir']]}{'(入る向きと逆)' if w['dir'] == -sg else ''} "
+    edge = "(始点は探した範囲の端)" if w.get("edge") else ""
+    return (f"{name}の波 {w['start_px']:.3f}({w['start_t']}){edge}→{w['end_px']:.3f}({w['end_t']}){ARROW[w['dir']]}{'(入る向きと逆)' if w['dir'] == -sg else ''} "
             f"{band} 端の後の一番深い戻り{100 * w['depth']:.0f}%")
+
+
+VOID = .786                                                 # doctrine_v7.md 125・220行「78.6% 最終ライン. その先 = トレンド失効」
+
+
+def void_at(x, w, tf):
+    """波の端の後、その波の足の終値が78.6%より深く戻していたら、その深さ(割合)。失効していなければ None。
+    閉じた足だけ。どの足の実体かは資料に無い(AI の仮定: 波を測った足)。"""
+    if not w.get("ok"): return None
+    d, st = x["d"], w["dir"]; n = d.n_at(tf, now64(x))
+    i = int(np.searchsorted(d.end[tf], np.datetime64(w["end_t"], "ns"), "left")); c = d.arr[tf][3][i:n]
+    if not len(c): return None
+    r = st * (w["end_px"] - float(c.min() if st > 0 else c.max())) / (st * (w["end_px"] - w["start_px"]))
+    return float(r) if r > VOID + EPS else None
+
+
+def voided(v):
+    return f" → 失効(終値で{100 * v:.0f}%まで戻した)"
 
 
 def k31(x):
     R, sg = x["R"], x["sg"]; w, w1 = R["wave"]["H4"], R["wave"]["H1"]
-    return _wave_answer(w, sg, wave_text(w, sg, "4時間足"), " / 参考: " + wave_text(w1, sg, "1時間足"))
+    v1 = void_at(x, w1, "H1")
+    return _wave_answer(w, sg, wave_text(w, sg, "4時間足"), " / 参考: " + wave_text(w1, sg, "1時間足") + ("" if v1 is None else voided(v1)), void_at(x, w, "H4"))
 
 
 def wave_a(x):
@@ -331,21 +351,22 @@ def wave_a(x):
     near5 = l5 if st > 0 else h5; pb = float(c5[s5])
     if s5 + 1 < n5: pb = float(min(pb, near5[s5 + 1:n5].min()) if st > 0 else max(pb, near5[s5 + 1:n5].max()))
     band = sorted([F - st * .5 * size, F - st * .618 * size])
-    return dict(w, same=0, start_px=start, start_t=str(d.end["H4"][j])[:16], pips=round(100 * size, 1),
+    return dict(w, same=0, edge=0, start_px=start, start_t=str(d.end["H4"][j])[:16], pips=round(100 * size, 1),
                 depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1])
 
 
-def _wave_answer(w, sg, txt, tail=""):
+def _wave_answer(w, sg, txt, tail="", void=None):
     """答えの言葉は波の文のすぐ後。tail(参考の1時間足)は最後。"""
     if w["dir"] == 0 or not w["ok"]: return UNK, txt + tail
-    if w["dir"] != sg: return NG, "逆: " + txt + tail
+    if w["dir"] != sg: return NG, "逆: " + txt + ("" if void is None else voided(void)) + tail
+    if void is not None: return NG, txt + voided(void) + tail                         # 失効した波に戻りの帯は無い
     reach = w["depth"] >= .5 - EPS
     deep = "(100%より深くまで行った)" if w["depth"] > 1 + EPS else "(61.8%より深くまで行った)" if w["depth"] > .618 + EPS else ""
     return yn(reach), txt + (" → 帯に届いた" if reach else " → 帯に届いていない") + deep + tail
 
 
 def k31_a(x):
-    w = wave_a(x); a, t = _wave_answer(w, x["sg"], wave_text(w, x["sg"], "A(4時間足の最後の一区切り)"))
+    w = wave_a(x); a, t = _wave_answer(w, x["sg"], wave_text(w, x["sg"], "A(4時間足の最後の一区切り)"), "", void_at(x, w, "H4"))
     return a, ("B と同じ: " if w["same"] else "") + t
 
 
@@ -595,6 +616,10 @@ def row(s, x, A):
     w = x["R"]["wave"]["H4"]; old = x["R"].get("wave_old", {}); deep = w.get("depth", 0) if w.get("ok") else 0
     o.update(wave_vs_flow=x["R"].get("wave_vs_flow", ""), wave_depth_over_618=deep if deep > .618 + EPS else "", wave_depth_over_100=deep if deep > 1 + EPS else "",
              wave_old_changed=int(any(w.get(k) != old.get(k) for k in ("dir", "start_px", "end_px"))))
+    pct = lambda v: "" if v is None else round(v, 3)
+    wd, wh = x["R"]["wave"]["D"], x["R"]["wave"]["H1"]
+    o.update(wave_void_B=pct(void_at(x, w, "H4")), wave_void_A=pct(void_at(x, wave_a(x), "H4")), wave_void_H1=pct(void_at(x, wh, "H1")),
+             wave_void_D=pct(void_at(x, wd, "D")), wave_start_edge=int(w.get("edge", 0) or 0), wave_D_start_edge=int(wd.get("edge", 0) or 0))
     o.update(K31_A=k31_a(x)[0], K31_A_why=k31_a(x)[1], K30_A=k30_a(x), K29_A=k29_a(x), A_same_as_B=wave_a(x)["same"])
     e, kind = scene_line(x); R = x["R"]
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
@@ -648,7 +673,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra
