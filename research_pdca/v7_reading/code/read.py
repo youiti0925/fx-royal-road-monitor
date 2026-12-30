@@ -394,13 +394,31 @@ def shared(ln, left):
     return sum(int(k) >= left for k in (ln[0], ln[2], *ln[4]))
 
 
+def pattern_pairs(d, T, tf):
+    """名前の付く線の組を pattern_first と同じ順(新しい時点から、窓の順)で全部出す。1つ目が pattern_first の組。"""
+    n = d.n_at(tf, T)
+    for born in range(n, max(n - LINE_BACK, 60), -1):
+        for N in v6h.WINDOWS:
+            if born < N: continue
+            U, Dn = v6h.line_of_side(d, tf, True, born, N, True), v6h.line_of_side(d, tf, False, born, N, True)
+            if U is None or Dn is None: continue
+            name, det = v6h.classify(d, tf, U, Dn, born)
+            if name != "なし": yield dict(name=name, born=born, U=det["U"], Dn=det["D"])
+
+
 def pattern(d, T, tf):
-    """線の組は pattern_first。型と呼ぶのは、左端(2本の始まりの遅い方)から後で上も下も1回以上触れる組だけ。ほかは名前を付けず線は残す。"""
-    n = d.n_at(tf, T); q = pattern_first(d, T, tf)
-    if q is None: return dict(name="なし", ago=-1, overlap=None, touch_u_shared=None, touch_d_shared=None, old="なし")
-    U, Dn = q["U"], q["Dn"]; left = max(U[0], Dn[0]); u, v = shared(U, left), shared(Dn, left)
-    return dict(name=q["name"] if u >= 1 and v >= 1 else NO_NAME, ago=int(n - q["born"]), U=U, Dn=Dn, overlap=overlap(U, Dn),
-                touch_u_shared=u, touch_d_shared=v, old=q["name"])
+    """型と呼ぶのは、左端(2本の始まりの遅い方)から後で上も下も1回以上触れる組。pattern_first の順で最初に当てはまる組を使う。
+    どれも当てはまらなければ名前を付けず、最初の組の線を残す。pick は何組目で決まったか(名前の付く組を順に数える)。"""
+    n = d.n_at(tf, T); first = pattern_first(d, T, tf)
+    if first is None: return dict(name="なし", ago=-1, overlap=None, touch_u_shared=None, touch_d_shared=None, old="なし", pick=0)
+    def touches(q):
+        left = max(q["U"][0], q["Dn"][0]); return shared(q["U"], left), shared(q["Dn"], left)
+    q, pick, name = first, 1, NO_NAME
+    for k, x in enumerate(pattern_pairs(d, T, tf), 1):
+        if min(touches(x)) >= 1: q, pick, name = x, k, x["name"]; break
+    u, v = touches(q)
+    return dict(name=name, ago=int(n - q["born"]), U=q["U"], Dn=q["Dn"], overlap=overlap(q["U"], q["Dn"]),
+                touch_u_shared=u, touch_d_shared=v, old=first["name"], pick=pick)
 
 
 def necks(d, T, tf):
@@ -508,7 +526,7 @@ def row(R):
         for side in ("upper", "lower"):
             x = next((y for y in R["slant"][tf][side] if y["pat"]), {})
             o.update({f"{tf}_pat_{side}_{a}": x.get(a) for a in "state brk_no brk_t now_px".split()})
-        o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]; o[f"{tf}_pattern_overlap"] = R["pattern"][tf]["overlap"]; o[f"{tf}_pattern_old"] = R["pattern"][tf]["old"]
+        o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]; o[f"{tf}_pattern_overlap"] = R["pattern"][tf]["overlap"]; o[f"{tf}_pattern_old"] = R["pattern"][tf]["old"]; o[f"{tf}_pattern_pick"] = R["pattern"][tf]["pick"]
         o.update({f"{tf}_{a}": R["pattern"][tf][a] for a in ("touch_u_shared", "touch_d_shared")})
         for k in ("tops", "bottoms"):
             x = R["neck"][tf][k]

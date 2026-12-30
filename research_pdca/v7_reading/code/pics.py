@@ -261,7 +261,16 @@ def one(c, d, bid, t):
     # 右の文
     y = [.945]
     def line(s, col="black", fs=14.5, step=.0182):
-        fig.text(.70, y[0], s, color=col, fontsize=fs); y[0] -= step
+        t = fig.text(.70, y[0], s, color=col, fontsize=fs); cut = len(s)
+        r = fig.canvas.get_renderer()
+        while cut > 1 and t.get_window_extent(r).x1 > fig.bbox.x1 - 8:          # 右端で切れる時は折り返す
+            cut -= 1; t.set_text(s[:cut])
+        if cut < len(s):
+            k = max(s.rfind(" ", 0, cut), s.rfind("(", 1, cut))
+            if k > cut // 2: cut = k
+            t.set_text(s[:cut].rstrip()); y[0] -= step
+            line("        " + s[cut:].lstrip(), col, fs, step); return
+        y[0] -= step
     head = lambda s: line(s, "black", 17, .021)
     head("流れ(足ごと)")
     for group in ((("週", "W"), ("日", "D"), ("4時間", "H4")), (("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))):
