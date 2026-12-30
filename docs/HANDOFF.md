@@ -38,7 +38,7 @@
 1. 45 項目:`research_pdca/v7_items/`。初めての 6 枚(`docs/research/v7_items/unseen1/`)と、2 組目(11 項目)。
 2. `research_pdca/v7_guard/`:D05(要人発言)・D07(前のアプリ)・D06(口先介入)・D08(損切りと利確の封)は直った。封は git の履歴を全部見るので、数える時は履歴を切らずに取り出す(`git fetch --unshallow`)。
 3. Fable と Opus の比べ:終わった。`docs/research/model_test/RESULT.md`。所有者 M601 で決定:ふだんは Opus、大事な区切り(45 項目が終わった時・数えるプログラムが出来た時)だけ Fable にも点検させる。
-4. ボリンジャーバンド(プレイブック):止めた。所有者の答え待ち。絵 12 枚で「入る」と思えたのは 1 枚。`research_pdca/bb_playbook/FIX_HISTORY.md` の 8。王道と混ぜない。成績は数えていない。
+4. ボリンジャーバンド(プレイブック):再開。所有者 M604「4つそろった時だけ入る」。2 年分で場面を作り、絵を全部見てから 1 回だけ数える。`research_pdca/bb_playbook/PLAN_R8.md`。王道と混ぜない。成績はまだ数えていない。
 作業役の途中の物も git に入れる。途中の物は、AI(設計)の点検がまだ、と読む。
 
 ### 予定(AI の見積もり。所有者 M598。止まらずに進んだ場合)
@@ -87,4 +87,4 @@
 - 今までの結果:`docs/research/RESULTS_LEDGER.md`
 - 所有者の言葉(原文):`research_pdca/materials/owner_messages.txt`、売買の決まり:`research_pdca/materials/OWNER_TRADE_RULES.md`
 - 45 項目:`research_pdca/materials/CORE.csv`
-- 別の手法(王道と混ぜない):休んでいる `research_pdca/scalp_bb1m/`、所有者の答え待ちの `research_pdca/bb_playbook/`
+- 別の手法(王道と混ぜない):休んでいる `research_pdca/scalp_bb1m/`、作業中の `research_pdca/bb_playbook/`
