@@ -148,6 +148,23 @@ def mark_time(p, t, px, text, color, up, marker="o", size=13):
     return True
 
 
+MARK = "①②③④"
+
+
+def numbered(p, d, marks):
+    """4つの足の印。近い足が重なるので番号にし、上下・左右に散らして引き出し線でつなぐ。凡例は左上か左下。marks = [(名前, 時刻, 番号, 上か)]"""
+    _, h, l, c = d.arr["M5"]; seen = []
+    for word, t, k, up in marks:
+        i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns"))); j = p.x(t)
+        seen.append(f"{MARK[k]}{word} {P.jst(t, '%H:%M')}")
+        if j < 0 or not (p.lo <= c[i] <= p.hi): seen[-1] += "(枠の外)"; continue
+        j = min(j, p.n - p.a); above = (k % 2 == 0) == up; y = float(h[i] if above else l[i])
+        p.ax.annotate(MARK[k], (j, y), xytext=((-30, -14, 14, 30)[k], (34 if above else -34) * (1 if k < 2 else 1.9)), textcoords="offset points",
+                      ha="center", va="center", fontsize=19, color="black", zorder=8, arrowprops=dict(arrowstyle="-", color="black", lw=1),
+                      bbox=dict(boxstyle="circle,pad=0.05", fc="white", ec="none", alpha=.9))
+    p.ax.text(.005, .995, "  ".join(seen), transform=p.ax.transAxes, ha="left", va="top", fontsize=13, zorder=9, bbox=dict(fc="white", ec="#999999", alpha=.95))
+
+
 def chart2(fig, x):
     d, R, tf, sg = x["d"], x["R"], x["tf"], x["sg"]; T = np.datetime64(R["T"], "ns"); n = d.n_at(tf, T)
     e, kind = I.scene_line(x); A = I.scene_atr(x)
@@ -163,9 +180,7 @@ def chart2(fig, x):
         j = max(int(ln[0]), p.a) + (p.n - max(int(ln[0]), p.a)) // 3
         p.label("場面の線と帯±0.25ATR(K24)", (j - p.a, float(v6h.at(ln, j))), col, 13, [(0, 16, "center", "bottom")] + P.around(True, "center"))
         if x.get("marks") is not None:                          # D46: 抜けた足・確かめた足・戻った足・返した足
-            for word, t, up in x["marks"]:
-                i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
-                mark_time(p, t, float(d.arr["M5"][3][i]), word, "black", up, "s")
+            numbered(p, d, x["marks"])
         else:
             if e["brk_t"] and e["state"] != "抜けていない":
                 t = e.get("dec_t") or e["brk_t"]; i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
@@ -254,7 +269,7 @@ def two(c, s, out_dir=None):
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
     if s.get("title"):
         fig.text(.008, .972, f"{s['id']}  {s['title']}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)  試運転    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
-        fig.text(.035, .935, "時刻は日本時間(右の文は UTC)。線は場面の時刻の線を固定(K24・K40・K42・K43 はこの線)。K29〜K36 の型はこの時刻の読み直し。勝ち負けは見ていない", fontsize=13)
+        fig.text(.035, .935, "時刻は日本時間(右の文は UTC)。線は場面の時刻の線を固定(K24・K40・K43 はこの線)。K29〜K36 の型はこの時刻の読み直し。勝ち負けは見ていない", fontsize=13)
     else:
         fig.text(.008, .972, f"{s['id']}  2組目11項目{after(s)}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
         fig.text(.035, .935, "絵の時刻は日本時間。右の文は UTC(−9時間)。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)

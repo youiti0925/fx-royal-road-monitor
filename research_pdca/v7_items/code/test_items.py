@@ -27,7 +27,8 @@ def data(h=None, l=None, c=None, piv_h=(), piv_l=(), atr=0.2):
 
 def entry(ln, state="抜けていない", brk=None, born=N, win=60, pat=1):
     return dict(ln=ln, born=born, N=win, a_t=str(END[ln[0]])[:16], b_t=str(END[ln[2]])[:16], state=state, brk_no=int(bool(brk)),
-                brk_t="" if brk is None else str(END[brk])[:16], pat=pat)
+                brk_t="" if brk is None else str(END[brk])[:16], pat=pat,
+                dec_t="" if brk is None else str(END[brk - 1])[:16])   # 0.3ATRに届いた足を1本前に置く = 確かめた足が brk
 
 
 def reading(**kw):
@@ -180,7 +181,7 @@ def cases2():
     good = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.1, 100.06, 100.08), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
     yield "K43", OK, two_(upper(back), bars(good))
     deep = dict(good); deep[51] = (100.08, 100.6, 100.06, 100.5)
-    yield "K43", NG, two_(upper(back), bars(deep))
+    yield "K43", OK, two_(upper(back), bars(deep))           # 深くても、戻って返せば○(理想は×)
     yield "K43", WAIT, two_(upper(entry(FLAT, "はっきり抜けた", brk=50)))
     yield "K43", NG, two_(upper(entry(FLAT, "抜け失敗", brk=50)))
 
@@ -283,14 +284,14 @@ def test_round3b():
     FLAT = (10, 100.0, 40, 0.0, [20, 30])
     broke = entry(FLAT, "抜けた後に線へ戻った", brk=50)
     y = two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), **{j: (100.2, 100.21, 100.02, 100.03) for j in range(51, N)}}))
-    a, why = I.k24(y); assert a != WAIT and "に戻っ" in why and why.endswith("離れてから 1 本後") and I.k24_return(y) == (50, 51), (a, why)
+    a, why = I.k24(y); assert a != WAIT and "に戻っ" in why and why.endswith("確かめた足から 1 本後") and I.k24_return(y) == (50, 51), (a, why)
     back = entry(FLAT, "戻って返した", brk=50); back["back_t"] = str(END[53])[:16]
     good = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.1, 100.06, 100.08), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
     y = two_(upper(back), bars(good)); assert I.k43_back(y)["gap_pips"] is None and "窓" not in I.k43(y)[1]
     deep = dict(good); deep[51] = (100.08, 100.6, 100.06, 100.5)
-    y = two_(upper(back), bars(deep)); b = I.k43_back(y); assert I.k43(y)[0] == NG
+    y = two_(upper(back), bars(deep)); b = I.k43_back(y); assert I.k43(y)[0] == OK and I.k43_cols(y)["K43_ideal"] == NG and I.k43_old(y) == NG
     y["d"].X["atr"]["M15"] = np.full(N, 1.0); y["tf"] = "M15"; y["R"]["slant"]["M15"] = y["R"]["slant"]["M5"]
-    b2 = I.k43_back(y); assert abs(b2["depth"] - b["depth"] * .2) < 1e-9 and b2["depth_m5atr"] == b["depth_m5atr"] and I.k43(y)[0] == OK, (b, b2)
+    b2 = I.k43_back(y); assert abs(b2["depth"] - b["depth"] * .2) < 1e-9 and b2["depth_m5atr"] == b["depth_m5atr"] and I.k43_cols(y)["K43_ideal"] == OK, (b, b2)
     gap = dict(good); gap[53] = (100.4, 100.45, 100.35, 100.42)
     y = two_(upper(back), bars(gap)); assert I.k43_back(y)["gap_pips"] == 38.0 and "窓 38.0 pips" in I.k43(y)[1]
 
@@ -305,7 +306,7 @@ def test_d35_d36():
     y, a, m = mk((99.8, 100.31, 99.75, 100.3))                   # 安値が帯の下端99.95から20pips
     assert a[0] == OK and abs(m["gap"] - .2) < 1e-9 and abs(m["atr"] - 1) < 1e-9 and "帯から 20.0 pips(ATR の 1.0 倍)" in a[1], (a, m)
     y, a, m = mk((99.96, 100.31, 99.96, 100.3), entry(FLAT, "はっきり抜けた", brk=N - 1))
-    assert a[0] == OK and m["is_break"] == 1 and a[1].endswith("(抜けた足そのもの)"), (a, m)
+    assert a[0] == NG and m is None and "数えない" in a[1] and I.k40(y, old=True)[0] == OK, (a, m)   # 抜けた足は反転の足に数えない
     y, a, m = mk((100.3, 100.31, 99.94, 99.95)); assert a[0] == NG and m is None and "pips" not in a[1]
     c_ = np.full(N, 100.0); c_[30] = c_[40] = 99.0
     R = reading(pull_low=dict(found=1, px=99.5, t=str(END[10])[:16], broken=1))
@@ -372,6 +373,23 @@ def test_d45():
     assert "ATR の 2.00 倍" in I.k24(y)[1]
 
 
+def test_k43_k24_source():
+    """深さ3ATRで戻って返す → K43 ○・理想 ×。確かめる前に帯へかかるだけ → K24 まだ。"""
+    FLAT = (10, 100.0, 40, 0.0, [20, 30])
+    back = entry(FLAT, "戻って返した", brk=50); back["back_t"] = str(END[53])[:16]
+    rows = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.6, 100.06, 100.5), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
+    y = two_(upper(back), bars(rows)); b = I.k43_back(y)
+    assert abs(b["depth"] - 3.0) < .1 and I.k43(y)[0] == OK and I.k43_cols(y)["K43_ideal"] == NG, (b, I.k43(y))
+    touch = {50: (99.99, 100.21, 99.98, 100.2), 51: (100.2, 100.22, 100.0, 100.2)}
+    for st in ("次の足待ち", "終値で抜けた"):
+        y = two_(upper(entry(FLAT, st, brk=50)), bars({**touch, **{j: (100.2, 100.22, 100.15, 100.2) for j in range(52, N)}}))
+        assert I.k24(y)[0] == WAIT and I.confirm_bar(y) is None, (st, I.k24(y))
+    e = entry(FLAT, "はっきり抜けた", brk=50); e["dec_t"] = str(END[50])[:16]               # 確かめた足 = 51。帯にかかるのは 51 だけ
+    y = two_(upper(e), bars({**touch, **{j: (100.2, 100.22, 100.15, 100.2) for j in range(52, N)}}))
+    assert I.confirm_bar(y) == 51 and I.k24(y)[0] == WAIT and I.k24_return(y, old=True) == (50, 51), I.k24(y)
+    assert I.break_bars(y) == {50, 51}
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -389,6 +407,7 @@ def fake():
     test_d37_to_d40()
     test_d41_d44()
     test_d45()
+    test_k43_k24_source()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)

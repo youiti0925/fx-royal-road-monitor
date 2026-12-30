@@ -33,8 +33,13 @@ def one(c, s, n, T):
              line_pts="" if e is None else f"{int(e['ln'][0])}-{int(e['ln'][2])}",
              gap_pips="" if e is None else round(100 * s["sg"] * (R["close_px"] - float(v6h.at(e["ln"], d.n_at(s["tf"], np.datetime64(T, "ns"))))), 1))
     for k in KEYS: o[k], o[f"{k}_why"] = A[k]
-    o.update(I.k24_away_cols(x))
+    o.update(I.k24_away_cols(x)); o.update(old_cols(x))
     return o
+
+
+def old_cols(x):
+    """前の答え(K24・K40・K43)と、K43 の理想の印。"""
+    return dict(K24_old=I.k24(x, old=True)[0], K40_old=I.k40(x, old=True)[0], K43_old=I.k43_old(x), **I.k43_cols(x))
 
 
 def keep(folder, part):
@@ -158,7 +163,7 @@ def frozen_one(c, s):
              line_a_t=str(d.end[s["tf"]][int(e0["ln"][0])])[:16], line_b_t=str(d.end[s["tf"]][int(e0["ln"][2])])[:16],
              line_a_px=round(float(v6h.at(e0["ln"], int(e0["ln"][0]))), 3), line_b_px=round(float(v6h.at(e0["ln"], int(e0["ln"][2]))), 3),
              state_at_T=e0["state"], state=e["state"], touch_t=e["touch_t"], back_t=e["back_t"], new_break_replaced=replaced)
-    o.update(bars_from_break="", away_pips="", away_atr="", ret_depth_atr="", ret_count="", gap_crossed="", by_gap=0)
+    o.update(bars_from_break="", bars_from_confirm="" if confirm is None else decide - confirm, away_pips="", away_atr="", ret_depth_atr="", ret_count="", gap_crossed="", by_gap=0)
     if brk:
         ib, idec = F.m5(brk), F.i0 + decide; o["bars_from_break"] = idec - ib
         eb = dict(e, brk_t=brk); HOLD["e"] = eb
@@ -178,14 +183,14 @@ def frozen_one(c, s):
     o.update(returned_t="" if back is None else back[1], returned_bars="" if back is None else back[0],
              returned_K43="" if back is None else back[2], returned_K43_why="" if back is None else back[3])
     for k in FK: o[k], o[f"{k}_why"] = A[k]
-    o.update(I.k24_away_cols(x))
+    o.update(I.k24_away_cols(x)); o.update(old_cols(x))
     rows = []
     for n in AFTER[1:]:
         if F.i0 + n >= len(d.end["M5"]): break
         x, e = F.at(n, full=True); A = answers(x)
         r = dict(base, after=n, time_utc=str(d.end["M5"][F.i0 + n])[:19], line_brk_t=e["brk_t"], line_state=e["state"])
         for k in FK: r[k], r[f"{k}_why"] = A[k]
-        r.update(I.k24_away_cols(x)); rows.append(r)
+        r.update(I.k24_away_cols(x)); r.update(old_cols(x)); rows.append(r)
     HOLD.clear()
     return o, rows
 
