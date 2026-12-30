@@ -1,0 +1,56 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。
+# 答え: ○ 時刻・向きの道の関数44個に RSI・MACD・SMA/EMA・ボリンジャーの行は0
+what,file,line,code,note
+時刻を見つける,research_pdca/v6_three_ways/code/three.py,78,"for x in v6i.breaks(c,",131の場面はこの呼び出しから
+時刻と向きを表に書く,research_pdca/v6_three_ways/code/three.py,51,break_time_utc=str(pd.Timestamp(E5[k0])),時刻=抜けた5分足の閉じ
+向き,research_pdca/v6/code/v6i.py,36,"for sg, ln in ((1, det[""U""]), (-1, det[""D""])):",上の線を抜けたら買い、下の線なら売り
+抜けの判定,research_pdca/v6/code/v6i.py,38,if sg * (cl[k] - L) > 0 and sg * (cl[k - 1] - L) <= 0:,終値と線だけ
+型の線,research_pdca/v6/code/v6h.py,88,"def pattern_at(c, tf, n, alive=True):",線は山谷から
+山谷,research_pdca/v6/code/v6h.py,27,"m = s.rolling(5, center=True).max().values",直近5本の最大=山の検出。指標ではない
+数え直しの止め,research_pdca/v6_three_ways/code/three.py,80,"if x[""k""] <= S[""busy""].get(key, -1): continue",同じ線の走りの間は数えない
+ATRを使う所,research_pdca/v6/code/v6o.py,43,if d >= ATR_X * c.d.a[i] - 1e-9:,ATR は値幅の物差し。RSI・MACD・平均線・BBではない(AIの仮定)
+指標を読む所(時刻・向きの後),research_pdca/v6_three_ways/code/three.py,33,"g = None if y[""j""] is None else v6i.judge(c, y)",答えの列 ans_* だけに使う。時刻・向き・数え直しには戻らない
+道の関数,research_pdca/missing_items/code/items.py,67,atr,名前でたどれた関数
+道の関数,research_pdca/missing_items/code/items.py,72,swings,名前でたどれた関数
+道の関数,research_pdca/missing_items/code/items.py,80,line_at,名前でたどれた関数
+道の関数,research_pdca/scene4/code/core.py,31,put,名前でたどれた関数
+道の関数,research_pdca/sheet20/code/gen.py,31,atr,名前でたどれた関数
+道の関数,research_pdca/sheet20/code/gen.py,85,swings,名前でたどれた関数
+道の関数,research_pdca/sheet20/code/gen.py,97,dow,名前でたどれた関数
+道の関数,research_pdca/upper_fix/code/upper.py,44,swings,名前でたどれた関数
+道の関数,research_pdca/upper_fix/code/upper.py,208,pivots_k,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,75,minute,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,85,mir,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,89,entry_at,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,153,m,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,157,n_at,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,160,bars_,名前でたどれた関数
+道の関数,research_pdca/v4/code/v4.py,233,swinglevels,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6b.py,24,dow_of,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6b.py,28,flow_b,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6g.py,18,swings,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,22,local,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,32,line_of_side,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,60,<lambda>,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,63,classify,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,88,pattern_at,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6i.py,30,breaks,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6l.py,19,target1,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6m.py,18,swings_ahead,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6m.py,25,pattern_end,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6m.py,34,target1,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6o.py,27,line_at,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6o.py,32,m1_mir,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6o.py,37,confirm,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6o.py,50,follow,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,30,m,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,34,n_at,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,37,mirror,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,60,pivots,名前でたどれた関数
+道の関数,research_pdca/wave_pick/code/wp.py,15,reversal,名前でたどれた関数
+道の関数,research_pdca/zone_scenes/code/dow.py,8,pivots,名前でたどれた関数
+道の関数,research_pdca/zone_scenes/code/dow.py,15,direction,名前でたどれた関数
+道の関数,research_pdca/zone_year2/check/own.py,52,mirror,名前でたどれた関数
+道の関数,research_pdca/zone_year2/check/own.py,56,direction,名前でたどれた関数
+道の関数,src/fx_monitor/live/atr.py,11,true_ranges,名前でたどれた関数
+道の関数,src/fx_monitor/live/atr.py,26,atr,名前でたどれた関数

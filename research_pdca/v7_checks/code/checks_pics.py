@@ -1,0 +1,183 @@
+"""実験。観測専用 / READY通知不可 / 売買未使用。4組目の絵。場面の時刻より後の足は描かない。checks.py all から呼ぶ。
+
+picture_gate(scripts/picture_gate.py。利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切りの値段・利確が無いので、
+headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
+import importlib.util
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]
+P_ = HERE.parent
+
+
+def _load(name, path):
+    sp = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+C = sys.modules.get("__main__") if hasattr(sys.modules.get("__main__"), "assemble") else _load("v7checks", HERE / "code/checks.py")
+V = _load("v7pics_reading", P_ / "v7_reading/code/pics.py")
+read, np, pd, plt, dr = C.read, C.np, C.pd, V.plt, V.dr
+from PIL import Image                                        # noqa: E402
+OUT = HERE.parents[1] / "docs/research/v7_checks"
+IDS = ("B001", "B003", "B007", "B009", "B011", "B012")
+COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100"}
+MA20, MA75, BBC, ORG, PUR = "#1565c0", "#8e24aa", "#90a4ae", "#ef6c00", "#6d4c41"
+
+
+def overlay(p, I):
+    """平均線(20・75)とボリンジャー±2σ。"""
+    xs = np.arange(p.n - p.a)
+    for key, col, lw, ls in (("s20", MA20, 1.4, "-"), ("s75", MA75, 1.4, "-"), ("up", BBC, 1.0, "--"), ("dn", BBC, 1.0, "--")):
+        v = I[key].values[-(p.n - p.a):]
+        p.ax.plot(xs, v, color=col, lw=lw, ls=ls, zorder=1)
+
+
+def lines_for(f, reach_text):
+    """絵に描く上の足の線: 戻りの先に一番近い4時間足と日足の線。届いたと書いた線は橙の太線。"""
+    out = []
+    if f["extreme"] is None: return out
+    for name, L in (("4時間足の線", f["h4_lines"]), ("日足の線", f["d_lines"])):
+        if not L: continue
+        px = min(L, key=lambda v: (abs(v - f["extreme"]), v))
+        hit = f"{name} {px:.3f}(" in reach_text.split("届いた物:")[-1]
+        for v in L:                                            # 届いた線が一番近い線でない時(手前の線は抜けている)
+            if f"{name} {v:.3f}(戻りの先から" in reach_text: px, hit = v, True
+        out.append((name, px, hit, abs(px - f["extreme"]) * 100))
+    return out
+
+
+def level(p, px, text, color, lw, ls, up, outside):
+    """枠の中なら線と名前。外なら outside に足す(後でまとめて1か所に書く)。"""
+    if not p.hline(px, "", color, lw, ls):
+        outside.setdefault(px < p.lo, []).append((text, color)); return
+    a, b = ("bottom", "top") if up else ("top", "bottom")
+    d = 4 if up else -4
+    p.label(text, (3, px), color, 13, [(0, d, "left", a), (120, d, "left", a), (260, d, "left", a), (0, -d, "left", b), (120, -d, "left", b), (260, -d, "left", b)])
+
+
+def chart(fig, rect, d, tf, T, f, reach_text, want, title):
+    n = d.n_at(tf, T)
+    p = V.Panel(fig, rect, d, tf, T, n - want)
+    I = C.M.indicators(C.bars(d, tf, T))
+    overlay(p, I)
+    w = f["wave"]
+    if tf == "H4" and w["dir"] != 0 and w["ok"]:
+        lo, hi = w["band_lo_px"], w["band_hi_px"]
+        word = f"戻りの帯B {lo:.3f}〜{hi:.3f}({'上げ' if w['dir'] > 0 else '下げ'}の波{'。入る向きと逆' if w['dir'] != f['sg'] else ''})"
+        if hi >= p.lo and lo <= p.hi:
+            p.ax.axhspan(max(lo, p.lo), min(hi, p.hi), color="#ffd54f", alpha=.28)
+            p.label(word, (p.n - p.a, (max(lo, p.lo) + min(hi, p.hi)) / 2), "#8d6e00", 13, [(-4, 0, "right", "center"), (-220, 0, "right", "center")])
+        else:
+            title += f"\n{word}は枠の外"
+    L = lines_for(f, reach_text); outside = {}
+    for name, px, hit, dist in L:
+        word = f"{name} {px:.3f} {'届いた' if hit else '届いていない'}(戻りの先から{dist:.1f}pips)"
+        up = all(px >= q for _, q, _, _ in L)                  # 上の線の名前は上へ、下の線の名前は下へ(重ならないように)
+        level(p, px, word, ORG if hit else "#616161", 2.4 if hit else 1.2, "-" if hit else ":", up, outside)
+    for below, items in outside.items():
+        for i, (word, color) in enumerate(items):
+            p.ax.annotate(f"{word} は枠の外({'下' if below else '上'})", (0, 0 if below else 1), xycoords="axes fraction", textcoords="offset points",
+                          xytext=(6, 5 + 19 * i if below else -5 - 19 * i), color=color, fontsize=13, va="bottom" if below else "top",
+                          bbox=dict(fc="white", ec="none", alpha=.85, pad=.5))
+    if f["extreme"] is not None and f["extreme_t"]:
+        word = f"戻りの先({'押し安値' if f['sg'] > 0 else '戻り高値'}) {f['extreme']:.3f}"
+        j = p.x(f["extreme_t"])
+        if j >= 0 and p.lo <= f["extreme"] <= p.hi:
+            up = f["sg"] < 0; va = "bottom" if up else "top"; k = 1 if up else -1
+            p.ax.plot(j, f["extreme"], "o", ms=14, mfc="none", mec="#c62828", mew=2.4)
+            p.label(word, (j, f["extreme"]), "#c62828", 13, [(dx, k * dy, "right", va) for dy in (44, 66, 90, 24) for dx in (0, -80, -180)])
+    p.ax.plot(p.n - p.a, f["close"], "<", ms=11, color="black")
+    p.ax.set_title(title, fontsize=15, loc="left")
+    V.place(fig, p)
+    return p, I
+
+
+def oscillators(fig, p, I, d, tf):
+    n = p.n - p.a; xs = np.arange(n)
+    ax = fig.add_axes([.035, .165, .565, .12]); ax2 = fig.add_axes([.035, .035, .565, .10])
+    mac, sig, his = (I[k].values[-n:] for k in ("mac", "sig", "his"))
+    ax.bar(xs, his, color=np.where(his >= 0, dr.GRN, dr.RED), alpha=.5)
+    ax.plot(xs, mac, color="black", lw=1.2); ax.plot(xs, sig, color=ORG, lw=1.2); ax.axhline(0, color="#9e9e9e", lw=.8)
+    ax.set_title(f"MACD({V.TFJ[tf]}) 黒=MACD 橙=シグナル 棒=ヒストグラム", fontsize=13, loc="left")
+    r = I["rsi"].values[-n:]
+    ax2.plot(xs, r, color="black", lw=1.2); ax2.set_ylim(0, 100)
+    for y in (30, 70): ax2.axhline(y, color="#9e9e9e", lw=.8, ls="--")
+    ax2.set_yticks([30, 70]); ax2.set_title(f"RSI({V.TFJ[tf]}) 今 {r[-1]:.1f}", fontsize=13, loc="left")
+    for a in (ax, ax2):
+        a.set_xlim(p.ax.get_xlim()); a.tick_params(labelsize=11); a.set_xticks(p.ax.get_xticks()); a.set_xticklabels([])
+    ax2.set_xticklabels([t.get_text() for t in p.ax.get_xticklabels()], fontsize=11)
+
+
+class Text:
+    """右の欄。右端で切れないように折り返す。"""
+    def __init__(self, fig, x=.617, top=.945):
+        self.fig, self.x, self.y = fig, x, top; self.r = fig.canvas.get_renderer()
+
+    def line(self, s, color="black", fs=13, step=.0162, indent=""):
+        t = self.fig.text(self.x, self.y, indent + s, color=color, fontsize=fs); right = self.fig.bbox.x1 - 8
+        cut = len(s)
+        while cut > 1 and t.get_window_extent(self.r).x1 > right: cut -= 1; t.set_text(indent + s[:cut])
+        if cut < len(s):
+            k = max(s.rfind(" ", 0, cut), s.rfind("。", 0, cut) + 1, s.rfind("、", 0, cut) + 1, s.rfind("(", 1, cut))
+            if k > cut * .5: cut = k
+            t.set_text(indent + s[:cut].rstrip()); self.y -= step
+            self.line(s[cut:].lstrip(), color, fs, step, "    "); return
+        self.y -= step
+
+
+def short(why):
+    """絵の文は短く。全文は checks_131.csv。"""
+    return why.split("。集めていない")[0]
+
+
+def panel(fig, row, has_a):
+    t = Text(fig)
+    head = lambda s: (t.line(s, "black", 16, .0195))
+    g = lambda k: row[k]
+    head("大きい方向(K01)  " + g("K01"))
+    for part in g("K01_why").split("。集めていない")[0].split(" / "): t.line(part, "#212121", 11.5, .0143)
+    t.line("集めていない: " + C.NOT_COLLECTED, "#757575", 11, .0143)
+    head(f"上の足が届いたか(K09)  B={g('K09')}  A={g('K09_A')}")
+    t.line(g("K09_why"), "#212121", 11.5, .0143)
+    if not has_a: t.line("A の帯(K31_A)は v7_items の表にまだ来ていない。A の答えは線だけで出せる時は○、他は分からない(材料が無い)", "#757575", 11, .0143)
+    head(f"指標の読み(K45) {g('K45')} / 8項目(K47) {g('K47')}")
+    t.line(g("K45_why"), "#212121", 11.5, .0143)
+    t.y -= .003
+    for k in C.EIGHT:
+        a = g(f"K47_{k}"); r = g(f"K47_{k}_reason")
+        t.line(f"{k}: {a}" + (f"({r})" if r else ""), COL.get(a, "black"), 13.5, .0158)
+        t.line(g(f"K47_{k}_why"), "#424242", 11, .0136, "    ")
+    head(f"割れ(K48) {g('K48')}  ×は{g('K48_against')}個。記録だけで止めない")
+    head(f"5軸(K49) {g('K49')}  ○は{g('K49_lo')}" + (f"〜{g('K49_hi')}" if g("K49_hi") != g("K49_lo") else "") + "個")
+    t.line("  ".join(f"{k}{g(f'K49_{k}')}" for k in C.AXES), "#212121", 13, .0158)
+    t.line(f"{g('K49_why').split('。', 1)[1]} / 指標2軸を外すと区分は{g('K44_axis_change')}(K44)", "#212121", 11.5, .0145)
+    head(f"6つの質問(K50) {g('K50')}")
+    for k in C.QS:
+        a = g(f"K50_{k}"); r = g(f"K50_{k}_reason")
+        t.line(f"{k}: {a}" + (f"({r})" if r else ""), COL.get(a, "black"), 13, .0152)
+    return t.y
+
+
+def no_trade_marks(fig):
+    for t in fig.findobj(plt.Text):
+        assert not t.get_text().startswith(("入る ", "入る所", "損切り ", "損切り線", "利確 ", "利確線")), t.get_text()
+
+
+def one(c, f, row, bid, has_a):
+    d = read.prep(c); T = np.datetime64(f["T"].replace(" ", "T"), "ns"); tf = f["tf"]
+    fig = plt.figure(figsize=(26, 18)); fig.canvas.draw()
+    fig.text(.006, .982, f"{bid}  大きい方向とまとめの点検  {V.jst(f['T'], '%Y-%m-%d %H:%M')}(日本時間)時点  入る向き={'買い' if f['sg'] > 0 else '売り'}  "
+                         "試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
+    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 黄=4時間足の戻りの帯。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
+    reach_text = row["K09_why"]
+    chart(fig, [.035, .65, .565, .275], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}  日足の流れ={C.ARROW[f['view']['D']]}")
+    p, I = chart(fig, [.035, .32, .565, .29], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
+    oscillators(fig, p, I, d, tf)
+    bottom = panel(fig, row, has_a); no_trade_marks(fig)
+    OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"C_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
+    dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
+
+
+def six(c, S, others, table):
+    rows = {r["id"]: r for r in table.to_dict("records")}
+    for bid in IDS: one(c, S[bid], rows[bid], bid, "K31_A" in others.get(bid, {}))

@@ -192,7 +192,7 @@ def k53(x):
 def k54(x):
     src, sg = x["src"], x["sg"]; word = "安値" if sg > 0 else "高値"
     sign = "−" if sg > 0 else "+"
-    how = f"今の損切り=抜けた5分足の{word}{src:.3f}{sign}スプレッド{sign}0.5pip(three.py entry() の stop = low_px - spread - PAD。売りは上下を返して計算)"
+    how = f"今の損切り=抜けた5分足の{word}{src:.3f}{sign}スプレッド{sign}0.5pip。決めている行は three.py の entry 関数の stop = low_px - spread - PAD、売りは上下を返して計算"
     gap = sg * (src - x["S"])
     if abs(gap - (x["spread"] * PIP + PAD)) > .0015 + EPS:
         return UNK, f"表の損切り{x['S']:.3f}が、抜けた足の{word}{src:.3f}から作った値と合わない"
@@ -414,7 +414,7 @@ def picture(c, s, out_dir):
         for i in range(len(ys) - 2, -1, -1): ys[i] = min(ys[i], ys[i + 1] - gap)
     for (px, text, color), y in zip(shown, ys):
         p.ax.annotate(text, (width + 2, px), xytext=(width + 7, y), textcoords="data", fontsize=fs, color=color, va="center", ha="left",
-                      arrowprops=dict(arrowstyle="-", lw=1.0, color=color, shrinkA=0, shrinkB=0))
+                      arrowprops=dict(arrowstyle="-", lw=1.0, color=color, shrinkA=0, shrinkB=0, relpos=(0, .5)))
     lows = [q for q in outs if q[0] < p.lo]; highs = [q for q in outs if q[0] > p.hi]
     for i, (px, text, color) in enumerate(sorted(highs, key=lambda q: -q[0])):
         p.ax.text(0, p.hi - gap * (i + .8), "↑枠の外(上): " + text, color=color, fontsize=fs, va="center")
