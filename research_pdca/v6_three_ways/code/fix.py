@@ -166,6 +166,7 @@ def checks(folder):
     seen, pick = set(), []
     for _, q in N.iterrows():
         w = "e2" if pd.isna(q["e2_why"]) else "e1"
+        if pd.isna(q.get(f"{w}_five_n")): continue             # 判定を作れない回
         new = {(k, q.get(f"{w}_ans_{k}")) for k in "K14 K17 K48 K49 K50".split()} - seen
         if new: pick.append((q["id"], w)); seen |= new
         if len(pick) == 6: break
@@ -175,7 +176,8 @@ def checks(folder):
 def draw(folder):
     from PIL import Image
     import draw_m as dm
-    import draw as dr
+    import importlib.util                                     # v6/code にも draw.py があるので、この場所の draw.py を名指しで読む
+    sp = importlib.util.spec_from_file_location("draw3", HERE / "code/draw.py"); dr = importlib.util.module_from_spec(sp); sp.loader.exec_module(dr)
     plt, candles = dm.plt, dm.dk.di.candles
     S = pickle.loads((Path(folder) / "cap.pkl").read_bytes())
     N = pd.read_csv(HERE / "tables/breaks_fixed.csv", comment="#").set_index("id")
