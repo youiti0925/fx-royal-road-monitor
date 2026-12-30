@@ -71,11 +71,14 @@ def diff(a, b, path=""):
 def run(mode, folder, budget=45.0):
     p = Path(folder) / f"t_{mode}.pkl"
     S = pickle.loads(p.read_bytes()) if p.exists() else {}
+    # cutB は cut を後ろから。2つ同時に動かして、間で出会ったら終わり
+    other = Path(folder) / f"t_{dict(cut='cutB', cutB='cut').get(mode)}.pkl"
+    done = lambda: set(pickle.loads(other.read_bytes())) if other.exists() else set()
     start = time.time(); m1, c = load(folder); d = read.prep(c)
     if mode == "mirror": d2 = d.mirror(); d2.off = d.off
-    T = times()[::-1] if mode == "rev" else times()
+    T = times()[::-1] if mode in ("rev", "cutB") else times()
     for bid, t in T:
-        if bid in S: continue
+        if bid in S or bid in done(): continue
         if mode == "full": S[bid] = read.read(c, t)
         elif mode == "rev": S[bid] = read.read(c, t)
         elif mode == "mirror": S[bid] = read.read_data(d2, t)
@@ -84,15 +87,17 @@ def run(mode, folder, budget=45.0):
             c2 = v5.C(m1[m1.t < cut].reset_index(drop=True), cut)
             S[bid] = read.read(c2, t)
         if time.time() - start > budget: break
-    p.write_bytes(pickle.dumps(S))
-    print(mode, len(S), "/", len(T), flush=True)
+    q = p.with_suffix(".tmp"); q.write_bytes(pickle.dumps(S)); q.replace(p)
+    print(mode, len(set(S) | done()), "/", len(T), flush=True)
 
 
 def report(folder):
     load = lambda m: pickle.loads((Path(folder) / f"t_{m}.pkl").read_bytes())
     F = load("full"); out = []
+    cut = {**load("cut"), **(load("cutB") if (Path(folder) / "t_cutB.pkl").exists() else {})}
+    assert len(cut) == len(times()) == len(F)
     for no, name, m, mir in (("1", "どの順で呼んでも同じ", "rev", False), ("2", "後のデータを消しても同じ", "cut", False), ("4", "上下を返すと逆になるだけ", "mirror", True)):
-        O = load(m); bad = {b: diff(canon(F[b], mirror=mir), canon(O[b])) for b in O}
+        O = cut if m == "cut" else load(m); bad = {b: diff(canon(F[b], mirror=mir), canon(O[b])) for b in O}
         ng = {b: v for b, v in bad.items() if v}
         where = pd.Series([x.replace("[]", "") for v in ng.values() for x in set(v)], dtype=str).value_counts().head(8).to_dict()
         out.append(dict(no=no, test=name, checked=len(O), same=len(O) - len(ng), differ=len(ng), ids=" ".join(sorted(ng)[:10]), where=str(where)))

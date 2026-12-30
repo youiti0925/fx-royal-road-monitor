@@ -3,13 +3,13 @@ column,value,n
 shape_W,1,131
 wave_H4_ok,1,131
 wave_H4_one_bar,0,131
+wave_H4_moved,0,131
 wave_H4_in_band,0,131
 wave_H1_ok,1,131
 wave_H1_one_bar,0,131
+wave_H1_moved,0,131
 pull_low_found,1,131
 rally_high_found,1,131
-below_tf,M15,131
-below_role,0.0,131
 role_f4_breaks_lt3,1.0,131
 role_expired,0.0,131
 M15_lower_back_t,nan,131
