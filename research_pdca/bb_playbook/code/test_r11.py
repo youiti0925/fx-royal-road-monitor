@@ -22,7 +22,8 @@ def minutes(c):
 
 
 rng = np.random.RandomState(3)
-c = 140 + np.cumsum(rng.normal(0, .012, 60 * 24 * 25))
+drift = np.repeat(rng.choice([-.004, 0, .004], 24 * 25 // 8 + 1), 8 * 60)[:60 * 24 * 25]   # 8 時間ごとに向きを変える
+c = 140 + np.cumsum(rng.normal(0, .02, 60 * 24 * 25) + drift)
 m1 = minutes(c)
 prep = r11.prepare(m1)
 b, h, x, y, j, jc, v, sq = prep
@@ -32,9 +33,13 @@ w = np.r_[h.c.values[j[k] - 19:j[k] + 1], b.c.values[k]]
 check("見える線", bool(np.isclose(v["sma"][k], w.mean()) and np.isclose(v["l2"][k], w.mean() - 2 * w.std())), True)
 check("作りかけの足は入れない", bool(h.t.iat[j[k]] + r11.H <= b.t.iat[k].floor("60min")), True)
 check("環境の足は閉じている", bool(np.all((h.t.values[jc[300:]] + np.timedelta64(60, "m")) <= (b.t.values[300:] + np.timedelta64(5, "m")))), True)
+# 作り物では場所がほとんど出ないので、次の 2 つは実際の値段(2022-08-01〜10-31)で確かめる
+real = r11.load()
+m1 = real[real.t < pd.Timestamp("2022-11-01")].reset_index(drop=True)
+prep = r11.prepare(m1)
 # 後の足を足しても、前の合図と答えが同じ
 full = r11.places(prep)
-cutm = 60 * 24 * 18
+cutm = int((m1.t < pd.Timestamp("2022-10-05")).sum())
 part = r11.places(r11.prepare(m1.iloc[:cutm]))
 keys = ["tactic", "side", "start_utc", "signal_utc", "c1", "c2", "c3", "enter", "entry", "stop", "target_far"]
 limit = m1.t.iat[cutm - 1] - pd.Timedelta(minutes=10)
@@ -44,7 +49,7 @@ check("後を足しても同じ", a.equals(z), True)
 # 上下を反転すると買いと売りが入れ替わる
 m = m1.copy()
 for col in ("o", "h", "l", "c"):
-    m[col] = 280 - m1[{"h": "l", "l": "h"}.get(col, col)]
+    m[col] = 300 - m1[{"h": "l", "l": "h"}.get(col, col)]
 m["ao"] = m.o + .003
 mir = r11.places(r11.prepare(m))
 flip = {"buy": "sell", "sell": "buy"}
