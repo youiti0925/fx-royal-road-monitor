@@ -72,7 +72,13 @@ def chart(fig, x):
     if q["found"] and p.lo <= q["px"] <= p.hi:
         p.mark(q["t"], q["px"], f"{'押し安値' if sg > 0 else '戻り高値'}(K14)", P.RED, sg < 0, "o", 15)
     hit = I.k14_break(x); hidden = None
-    if hit and not mark_time(p, hit[0], hit[1], "終値で割った足", P.RED, sg < 0, "x", 10): hidden = hit[0]
+    if hit:
+        j = p.x(hit[0])
+        if j < 0 or not (p.lo <= hit[1] <= p.hi): hidden = hit[0]
+        else:                                                   # 印は字の箱より上に描く(隠れないように)。字は離して線でつなぐ
+            j = min(j, p.n - p.a); v = -1 if sg > 0 else 1; va = "bottom" if v > 0 else "top"
+            p.ax.plot(j, hit[1], "x", ms=13, mec=P.RED, mew=3, zorder=6)
+            p.label("終値で割った足", (j, hit[1]), P.RED, 12, [(dx, v * dy, "center", va) for dy in (44, 70, 100) for dx in (0, -70, 70)] + P.around(sg < 0, "center"))
     nk = R["neck"][tf]["bottoms" if sg > 0 else "tops"]
     if nk["name"] != "なし" and p.lo <= nk["neck_px"] <= p.hi:
         p.hline(nk["neck_px"], "", "#2e7d32", 1.4, "-.", x0=max(p.x(nk["a_t"]), 0))
@@ -208,7 +214,7 @@ def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
             j = p.x(t)
             if j < 0: continue
             j = min(j, p.n - p.a); p.ax.plot(j, q["px"], "o", ms=11, mfc="none", mec=ORG, mew=2.4)
-            p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - 40, -30, "center", "top"), (-26 * (len(M) - k) - 80, -30, "center", "top")])
+            p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - x0, dy, "center", va) for dy, va in ((-30, "top"), (30, "bottom")) for x0 in (40, 80)])
     p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}" + ("" if vb is None and va is None else "。失効: " + "・".join(k for k, v in (("B", vb), ("A", va)) if v is not None) + "(帯は描かない)") + ("。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)" if role else "。橙の線は描かない"), fontsize=14, loc="left")
     P.place(fig, p)
 
