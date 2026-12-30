@@ -179,7 +179,7 @@ def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
     q = I._role(x)[0] if role else None
     need = [n - 90]
     if w["ok"]: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(w["start_t"], "ns"))) - 4)
-    if q is not None: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(q["role_marks"][-1], "ns"))) - 6)
+    if q is not None: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(q["role_marks"][-2:][0], "ns"))) - 6)
     p = P.Panel(fig, list(rect), d, "H4", T, max(min(need), n - 420))
     wa = I.wave_a(x); vb = I.void_at(x, w, "H4"); va = I.void_at(x, wa, "H4")
     if w["ok"]:
@@ -211,6 +211,24 @@ def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
 ARROW = {1: "上", -1: "下", 0: "様子見"}
 
 
+def role_zoom(fig, x, rect=(.635, .04, .355, .175)):
+    """K36 が ○ の時だけ。4時間足では印が重なるので、止めた足・抜けた足・返した足の周りを細かい足で出す。"""
+    if I.k36(x)[0] != I.OK: return
+    d = x["d"]; q = I._role(x)[0]; T = np.datetime64(x["R"]["T"], "ns")
+    M = [(t, "止") for t in q["role_marks"][-2:]] + [(q["role_brk_t"], "抜"), (q["conf_t"], "返")]
+    t0, t1 = np.datetime64(M[0][0], "ns"), np.datetime64(M[-1][0], "ns")
+    tf = "M5" if d.n_at("M5", t1) - d.n_at("M5", t0) <= 200 else "M15"
+    end = d.end[tf]; n = d.n_at(tf, T); z = min(n, d.n_at(tf, t1) + 24)
+    p = P.Panel(fig, list(rect), d, tf, end[z - 1], d.n_at(tf, t0) - 24)
+    p.hline(q["px"], "", ORG, 1.4)
+    for k, (t, word) in enumerate(M):
+        j = p.x(t); _, h, l, _ = d.arr[tf]; up = k % 2 == 0
+        y = float(h[p.a + j] if up else l[p.a + j]); p.ax.plot(j, q["px"], "o", ms=9, mfc="none", mec=ORG, mew=2)
+        p.ax.annotate(f"{word} {P.jst(t, '%m/%d %H:%M')}", (j, q["px"]), xytext=(0, (22, -30, 40, -48)[k]), textcoords="offset points",
+                      ha="center", color=ORG, fontsize=11, arrowprops=dict(arrowstyle="-", color=ORG, lw=.8))
+    p.ax.set_title(f"K36 の拡大({'5' if tf == 'M5' else '15'}分足): 役割が変わった線 {q['px']:.3f}", fontsize=12, loc="left")
+
+
 def two(c, s, out_dir=None):
     x, A = I.answer(c, s); R = x["R"]
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
@@ -224,7 +242,7 @@ def two(c, s, out_dir=None):
     fig.text(.615, bottom - .012, f"K31_A(別の記録。答えは上の B) : {a}   K30_A={I.k30_a(x)}  K29_A={I.k29_a(x)}", fontsize=14, color="#00838f", va="top")
     for k, line in enumerate(textwrap.wrap(t, 75)):
         fig.text(.627, bottom - .033 - .015 * k, line, fontsize=11.5, va="top")
-    bottom -= .08; no_trade_marks(fig)
+    bottom -= .08; role_zoom(fig, x); no_trade_marks(fig)
     folder = OUT / out_dir if out_dir else OUT
     folder.mkdir(parents=True, exist_ok=True); out = folder / f"J_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)

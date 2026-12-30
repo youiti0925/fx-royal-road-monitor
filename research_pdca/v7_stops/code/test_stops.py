@@ -139,6 +139,18 @@ def test_height_atr():
     assert S.height_text(dict(height=.5, height_atr_h4=2.0)) == "高さ50.0pips=4時間足ATRの2.0倍"
 
 
+def test_d27_table():
+    """足りない回だけ。資料どおりの損切りは線の値から外へ0.5ATR(買いは下、売りは上)。"""
+    import pandas as pd
+    for sg, side in ((1, "買い"), (-1, "売り")):
+        base_ = dict(id="x", side=side, tf="M5", entry=100.0, line_px=100.0 - sg * .02, stop=100.0 - sg * .04, atr_tf_pips=10.0, line_outside_pips=2.0,
+                     stop_pips=4.0, tp_pips=8.0, rr=2.0, line_short_m5atr=1, line_short=1.0)
+        r = S.d27_table(pd.DataFrame([base_, dict(base_, id="y", line_short=0.0)]))
+        assert list(r.id) == ["x"]
+        q = r.iloc[0]
+        assert abs(q.stop_doc - (100.0 - sg * .07)) < 1e-9 and q.width_doc_pips == 7.0 and q.short_pips == 3.0 and q.rr_doc == 1.14
+
+
 def _at(got, px):
     return [p for p in got if abs(abs(p["px"]) - px) < 1e-9]
 

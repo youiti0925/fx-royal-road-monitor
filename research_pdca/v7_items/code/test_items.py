@@ -278,6 +278,23 @@ def test_void():
             a, t = I.k31(x); assert a == (NG if dead else OK) and ("失効" in t) == dead, (a, t)
 
 
+def test_round3b():
+    """K24: 終値が帯の外へ出れば離れた(ひげは帯に残ってよい)。K43: 深さは場面の足のATR。返した足の窓。"""
+    FLAT = (10, 100.0, 40, 0.0, [20, 30])
+    broke = entry(FLAT, "抜けた後に線へ戻った", brk=50)
+    y = two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), **{j: (100.2, 100.21, 100.02, 100.03) for j in range(51, N)}}))
+    a, why = I.k24(y); assert a != WAIT and "に戻っ" in why, (a, why)
+    back = entry(FLAT, "戻って返した", brk=50); back["back_t"] = str(END[53])[:16]
+    good = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.1, 100.06, 100.08), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
+    y = two_(upper(back), bars(good)); assert I.k43_back(y)["gap_pips"] is None and "窓" not in I.k43(y)[1]
+    deep = dict(good); deep[51] = (100.08, 100.6, 100.06, 100.5)
+    y = two_(upper(back), bars(deep)); b = I.k43_back(y); assert I.k43(y)[0] == NG
+    y["d"].X["atr"]["M15"] = np.full(N, 1.0); y["tf"] = "M15"; y["R"]["slant"]["M15"] = y["R"]["slant"]["M5"]
+    b2 = I.k43_back(y); assert abs(b2["depth"] - b["depth"] * .2) < 1e-9 and b2["depth_m5atr"] == b["depth_m5atr"] and I.k43(y)[0] == OK, (b, b2)
+    gap = dict(good); gap[53] = (100.4, 100.45, 100.35, 100.42)
+    y = two_(upper(back), bars(gap)); assert I.k43_back(y)["gap_pips"] == 38.0 and "窓 38.0 pips" in I.k43(y)[1]
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -290,6 +307,7 @@ def fake():
     test_wave_a()
     test_big_wave_and_pull()
     test_void()
+    test_round3b()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)

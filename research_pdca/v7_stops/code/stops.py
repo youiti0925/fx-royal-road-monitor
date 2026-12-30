@@ -2,7 +2,7 @@
 3組目: 損切り・利確・壁・指標の時刻(K03 K10 K53 K54 K56 K57)と D14・D17・D18 の列。どれも入るのを止めない。
 入った後の値動き・勝ち負けは読まない。入る値段・損切り・利確は breaks_fixed.csv の e1(すぐ入る形)のまま動かさない。下の案は横の列だけ。
 線・型・山谷は v7_reading/code/read.py の読み、場面の線は v7_items/code/items.py の scene_line。決まりは ../SPEC.md、仮定は ../assumptions.csv。
-python -B stops.py run DIR [秒]  /  report DIR  /  pics DIR [--out unseen1] B001 ..."""
+python -B stops.py run DIR [秒]  /  report DIR  /  pics DIR [--out unseen1] B001 ...  /  d27 DIR --out d27 B003 ..."""
 import hashlib
 import re
 import importlib.util
@@ -397,6 +397,9 @@ def report(folder):
         out.append(dict(item=k, name=NAME[k], **n, total=len(T), one_answer_only=f"印: {T[f'{k}_why'].nunique()}通りの数字を1回ずつ確かめて全部同じ答え" if max(n.values()) == len(T) else ""))
     for name, data in (("stops_131.csv", T), ("summary.csv", pd.DataFrame(out))):
         (HERE / "tables" / name).write_text(head + data.to_csv(index=False), encoding="utf-8")
+    low = d27_table(T)
+    (HERE / "tables" / "d27.csv").write_text(head + "# 場面の線から損切りまでが 場面の足ATR×0.5 に足りない回。損切りは変えていない。\n" + low.to_csv(index=False), encoding="utf-8")
+    print("d27", len(low), "資料どおりだと2倍に届く", int((low.rr_doc >= 2 - 1e-9).sum()), "今は届く", int((low.rr_now >= 2 - 1e-9).sum()), "最初の2回", list(low.id[:2]))
     print(pd.DataFrame(out).to_string(index=False))
     print("K10 4時間ATRの答え", T.K10_h4atr.value_counts().to_dict(), "形の値段と同じ損切り", int((T.stop_is_shape_price != "無し").sum()))
     for key in ("sr", "move"):
@@ -412,6 +415,68 @@ def report(folder):
     h = L[L.line_short == 1]
     if len(h): print("足りない回だけ: 今のまん中", h.stop_pips.median(), "線の案のまん中", h.alt_line_stop_pips.median())
     print("K57×", int((T.K57 == NG).sum()), "今の利確まん中", T.tp_pips.median(), "今2倍以上", int((T.rr >= 2 - 1e-9).sum()))
+
+
+def d27_table(T):
+    """D27: 場面の線からの外が 0.5ATR(場面の足)に足りない回。資料どおり=線の値から外へ 0.5ATR(スプレッドは足さない)。番号順。"""
+    out = []
+    for _, r in T[T.line_short == 1].sort_values("id").iterrows():
+        sg = 1 if r.side == "買い" else -1; need = LINE_ATR * r.atr_tf_pips
+        doc = r.line_px - sg * need * PIP; risk = 100 * sg * (r.entry - doc)
+        out.append(dict(id=r.id, side=r.side, tf=r.tf, entry=r.entry, line_px=r.line_px, stop_now=r["stop"], stop_doc=round(doc, 3),
+                        outside_now_pips=r.line_outside_pips, need_pips=round(need, 1), short_pips=round(need - r.line_outside_pips, 1),
+                        width_now_pips=r.stop_pips, width_doc_pips=round(risk, 1), tp_pips=r.tp_pips, rr_now=r.rr, rr_doc=round(r.tp_pips / risk, 2),
+                        short_m5atr=int(r.line_short_m5atr)))
+    return pd.DataFrame(out)
+
+
+def d27_picture(c, s, out_dir):
+    """所有者に見せる1枚: 線1本と、今の損切り・資料どおりの損切り。専門用語を使わない。"""
+    P = _load("v7pics", HERE.parent / "v7_reading/code/pics.py"); plt = P.plt
+    from PIL import Image
+    d = read.prep(c); R = read.read(c, s["T"]); x, _ = answer(d, R, s, events()); col = columns(x)
+    r = d27_table(pd.DataFrame([row(s, x, {k: FUNCS[k](x) for k in ITEMS})]))
+    if not len(r): raise SystemExit(f"{s['id']} は足りない回ではない")
+    r = r.iloc[0]
+    tf, sg, E, S_, TP = s["tf"], s["sg"], s["E"], s["S"], s["TP"]; T = np.datetime64(R["T"], "ns"); n = d.n_at(tf, T)
+    e, _ = I.scene_line(x); ln = e["ln"]
+    fig = plt.figure(figsize=(22, 13)); fig.canvas.draw()
+    fig.text(.01, .965, f"{s['id']}  損切りをどこに置くか  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間) {'買い' if sg > 0 else '売り'}の場面。試運転。入る場面とは限らない", fontsize=19)
+    fig.text(.01, .94, "実験。観測専用 / READY通知不可 / 売買未使用", fontsize=13)
+    for y, word, stop in ((.905, "今の損切りだと", S_), (.872, "資料のとおりに置くと", float(r.stop_doc))):
+        h = gate.headline(sg, E, stop, TP)
+        fig.text(.01, y, f"{word}: {h}", fontsize=21, color=P.RED if h.startswith("見送り") else P.GRN, fontweight="bold")
+    fig.text(.01, .84, f"資料の決まり: 損切りは斜めの線の外へ「{P.TFJ[tf]}ふだん1本の値幅の半分」({r.need_pips:.1f}pips)以上はなす。今の損切りは線から{r.outside_now_pips:.1f}pipsで、{r.short_pips:.1f}pips足りない。", fontsize=18)
+    p = P.Panel(fig, [.05, .06, .93, .745], d, tf, T, max(min(n - 45, int(ln[0]) - 3), n - 130))
+    a5, b5 = d.n_at("M5", d.end[tf][n - 1]), d.n_at("M5", T)
+    if b5 > a5:
+        o5, h5, l5, c5 = d.arr["M5"]; fo, fh, fl, fc = float(o5[a5]), float(h5[a5:b5].max()), float(l5[a5:b5].min()), float(c5[b5 - 1])
+        color = P.dr.GRN if fc >= fo else P.dr.RED; j = n - p.a
+        p.ax.vlines(j, fl, fh, colors=color, lw=.8, alpha=.35); p.ax.vlines(j, min(fo, fc), max(fo, fc) + 1e-4, colors=color, lw=max(1.2, 520 / max(n - p.a, 1)), alpha=.35)
+        p.lo, p.hi = min(p.lo, fl), max(p.hi, fh)
+    width = p.n - p.a; values = [E, S_, float(r.stop_doc)]
+    lo, hi = min([p.lo] + values), max([p.hi] + values); pad = .04 * (hi - lo)
+    far = TP < lo - .5 * (hi - lo) or TP > hi + .5 * (hi - lo)               # 利確が遠い時は枠の外と書く
+    if not far: lo, hi = min(lo, TP), max(hi, TP)
+    p.ax.set_ylim(lo - pad, hi + pad); p.ax.set_xlim(-2, width * 1.55)
+    xs = np.arange(max(int(ln[0]), p.a), p.n + 1); p.ax.plot(xs - p.a, v6h.at(ln, xs), color=P.PUR, lw=2.8)
+    p.ax.plot(width, E, "<", ms=13, color="black")
+    items = [(E, f"{gate.entry_label(sg, E, S_, TP)} {E:.3f}", "black", "-"),
+             (float(r.line_px), f"引いた斜めの線(今の値 {r.line_px:.3f})", P.PUR, None),
+             (S_, f"今の損切り {S_:.3f}({r.width_now_pips:.1f}pips)", P.RED, "-"),
+             (float(r.stop_doc), f"資料のとおりの損切り {r.stop_doc:.3f}({r.width_doc_pips:.1f}pips)", P.BLUE, "--")]
+    if not far: items.append((TP, f"利確 {TP:.3f}({r.tp_pips:.1f}pips)", P.GRN, "-"))
+    else: p.ax.text(width + 4, hi if sg > 0 else lo, f"利確 {TP:.3f}({r.tp_pips:.1f}pips)は枠の{'上' if sg > 0 else '下'}", fontsize=15, color=P.GRN, va="center")
+    items.sort(key=lambda q: q[0]); gap = (hi - lo) * .045; ys = []
+    for q in items: ys.append(max(q[0], ys[-1] + gap) if ys else q[0])
+    shift = sum(q[0] - y for q, y in zip(items, ys)) / len(ys)
+    for (px, text, color, ls), y in zip(items, ys):
+        if ls: p.ax.plot([width - 10, width + 3], [px, px], color=color, ls=ls, lw=3)
+        p.ax.annotate(text, xy=(width + 3, px), xytext=(width * 1.12, y + shift), fontsize=16, color=color, va="center",
+                      arrowprops=dict(arrowstyle="-", color=color, lw=1, shrinkA=0, shrinkB=0, relpos=(0, .5)))
+    out_dir.mkdir(parents=True, exist_ok=True); out = out_dir / f"D27_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
+    P.dr.fixed(Image.open(out).convert("RGB"), out, 300_000)
+    print(s["id"], out.stat().st_size, flush=True)
 
 
 # ---------------- 絵 ----------------
@@ -517,6 +582,7 @@ def picture(c, s, out_dir):
         if cut < len(s_):
             k = max(s_.rfind("。", 0, cut) + 1, s_.rfind(" / ", 0, cut), s_.rfind("(", 0, cut))
             if k > cut * .6: cut = k
+            while cut > 1 and s_[cut - 1] in "0123456789." and s_[cut] in "0123456789.": cut -= 1   # 数字の途中で折らない
             t.set_text(s_[:cut].rstrip()); y[0] -= step
             line("   " + s_[cut:].lstrip(), color, size, step); return
         y[0] -= step
@@ -552,4 +618,4 @@ if __name__ == "__main__":
         m1, c = I.test_read.load(folder); S = {s["id"]: s for s in scenes()}
         ids = sys.argv[3:]; out = ROOT / "docs/research/v7_stops"
         if ids[:1] == ["--out"]: out, ids = out / ids[1], ids[2:]
-        for bid in ids: picture(c, S[bid], out)
+        for bid in ids: d27_picture(c, S[bid], out) if cmd == "d27" else picture(c, S[bid], out)
