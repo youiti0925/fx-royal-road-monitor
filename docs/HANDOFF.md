@@ -1,6 +1,14 @@
 # 引き継ぎ(最初にこれを読む)
 更新:2026-12-30。段階が進むたび、この紙を書き直す(追記で伸ばさない。昔の事は最後の一覧の先にある)。
 
+## git の場所
+- リポジトリ(公開): https://github.com/youiti0925/fx-royal-road-monitor
+- **見る枝(ブランチ): `claude/initial-scaffold-setup-naMYM`**。最初に開く枝には、今の作業は入っていない。
+- 今の状態: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/docs/HANDOFF.md
+- 読みのプログラム: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/research_pdca/v7_reading/code/read.py
+- 線と型を選ぶ部品: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/research_pdca/v6/code/v6h.py
+- 読みの絵 12 枚: https://github.com/youiti0925/fx-royal-road-monitor/tree/claude/initial-scaffold-setup-naMYM/docs/research/v7_reading
+
 ## 1. 何のためか
 - 所有者の「王道」の売買を、プログラムがチャートから正しく読めるようにする。
 - 目標は、儲かる事(1 年で元手 2 倍)と、勝率 70%。

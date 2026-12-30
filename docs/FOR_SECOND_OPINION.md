@@ -1,6 +1,14 @@
 # 別の AI に見てもらうための紙(2026-12-30)
 この紙だけで話が分かるように書いた。くわしくは一緒に渡すファイルを見てほしい。前の AI の結論を正しいと思わず、疑って見てほしい。
 
+## git の場所
+- リポジトリ(公開): https://github.com/youiti0925/fx-royal-road-monitor
+- **見る枝(ブランチ): `claude/initial-scaffold-setup-naMYM`**。最初に開く枝には、今の作業は入っていない。
+- 今の状態: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/docs/HANDOFF.md
+- 読みのプログラム: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/research_pdca/v7_reading/code/read.py
+- 線と型を選ぶ部品: https://github.com/youiti0925/fx-royal-road-monitor/blob/claude/initial-scaffold-setup-naMYM/research_pdca/v6/code/v6h.py
+- 読みの絵 12 枚: https://github.com/youiti0925/fx-royal-road-monitor/tree/claude/initial-scaffold-setup-naMYM/docs/research/v7_reading
+
 ## 頼みたい事
 ドル円のチャートから、人が目で見る「流れ・山谷・水平の線・斜めの線・三角やくさび・二つの底や三尊」をプログラムで読む所が、何度直しても直り切らない。原因と、もっと良い作り方を教えてほしい。
 
