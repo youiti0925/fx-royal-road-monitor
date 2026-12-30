@@ -140,7 +140,7 @@ def flip_detail(c, fl):
         body = sg * (c.d.c[i:i + 2] - c.d.o[i:i + 2])
         strong = bool((body >= c.d.a[i:i + 2] - EPS).any())
         n4 = c.n_at("H4", c.d.end["M5"][i])
-        hp = [p for p, _ in v4.upper.pivots_k(c.bars_("H4", n4, 600), 2)]
+        hp = c.m(("hp", n4), lambda: [p for p, _ in v4.upper.pivots_k(c.bars_("H4", n4, 600), 2)])
         A4 = float(c.X["atr"]["H4"][n4 - 1])
         f1 = any(abs(p - fl["line"]) <= .25 * A4 for p in hp); f2 = len(got) >= 3
         f3 = abs(fl["line"] - round(fl["line"])) <= .20 + EPS; f4 = breaks < 3
