@@ -6,6 +6,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE.parent / "v6" / "code"))
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+import picture_gate                                           # noqa: E402
 from PIL import Image, ImageDraw                             # noqa: E402
 
 OUT = HERE.parents[1] / "docs/research/v6_three_ways"
@@ -50,13 +52,14 @@ def pics(a, b, budget=45.0):
         ax.tick_params(axis="y", labelsize=12)
 
     for row in D.iloc[a:b].to_dict("records"):
-        if (OUT / f"{row['id']}.png").exists(): continue
+        if (OUT / f"{row['id']}.png").exists() and "--again" not in sys.argv: continue
         sg = int(row["sg"]); size = row["size"]; ptf = v6i.PTF[size]; k0 = int(row["k0"])
         x = next(x for x in v6i.breaks(c, k0, k0 + 1, ptf) if x["sg"] == sg and x["ln"][0] == row["line_a"])
         det = x["det"]; e, st, tp = float(row["e1_entry"]), float(row["e1_stop"]), float(row["e1_tp1"])
         fig = plt.figure(figsize=(10, 7.5))
         fig.text(.015, .962, f"{row['id']}  {'大' if size == 'BIG' else '小'}・{row['side']}  {row['break_time_jst']}(日本時間)", fontsize=21)
-        fig.text(.015, .925, f"入る {e:.3f} / 損切り {st:.3f}({row['e1_stop_pips']}pips) / 利確1 {tp:.3f}({row['e1_tp1_pips']}pips)", fontsize=17)
+        ok = picture_gate.check(sg, e, st, tp)[0]; name_e = picture_gate.entry_label(sg, e, st, tp)
+        fig.text(.015, .925, picture_gate.headline(sg, e, st, tp), fontsize=17, color=GRN if ok else RED)
         fig.text(.015, .893, "実験。観測専用 / READY通知不可 / 売買未使用。抜けの足が閉じた所まで", fontsize=11)
         # 型の足(型と線)。右端は抜けの足の時まで
         ax = fig.add_axes([.075, .085, .60, .765])
@@ -81,7 +84,7 @@ def pics(a, b, budget=45.0):
         for ln, col, lw in ((x["ln"], PUR, 2.6), (other, BLUE, 1.8)):
             ax.plot(*zip(*pts(ln)), color=col, lw=lw)
         N = len(o)
-        for y, col, ls, name in ((e, "black", ":", "入る"), (st, RED, "-", "損切り"), (tp, GOLD, "-.", "利確1")):
+        for y, col, ls, name in ((e, "black", ":", name_e), (st, RED, "-", "損切り"), (tp, GOLD, "-.", "利確1")):
             lo_, hi_ = l.min(), h.max(); R = hi_ - lo_
             if lo_ - .7 * R <= y <= hi_ + .7 * R:
                 ax.axhline(y, color=col, ls=ls, lw=1.8)
@@ -100,7 +103,7 @@ def pics(a, b, budget=45.0):
         candles(ax, *(c.arr[utf][q][u0:un] for q in range(4)))
         ax.axhline(e, color="black", ls=":", lw=1.4)
         ticks(ax, c.ends[utf][u0:un], 3); ax.tick_params(labelsize=10)
-        ax.set_title(f"上の足 {'1時間足' if utf == 'H1' else '4時間足'}(点線=入る値段)", fontsize=12, loc="left")
+        ax.set_title(f"上の足 {'1時間足' if utf == 'H1' else '4時間足'}(点線=今)", fontsize=12, loc="left")
         arrow = "↑ 買い" if sg > 0 else "↓ 売り"
         fig.text(.74, .27, f"向き: {arrow}", fontsize=24, color=GRN if sg > 0 else RED)
         fig.text(.74, .20, f"線から {row['e1_line_dist_pips']}pips\n倍率 {row['e1_rr']}倍\nスプレッド {row['e1_spread_pips']}pips", fontsize=15, linespacing=1.6, va="center")
@@ -121,5 +124,5 @@ def contact(n):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "pics": pics(int(sys.argv[2]), int(sys.argv[3]), *map(float, sys.argv[4:5]))
+    if sys.argv[1] == "pics": pics(int(sys.argv[2]), int(sys.argv[3]), *map(float, [q for q in sys.argv[4:5] if q != "--again"]))
     elif sys.argv[1] == "contact": contact(int(sys.argv[2]))
