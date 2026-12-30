@@ -1,0 +1,6 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+source,size,value,n,min,q25,median,q75,max
+tri,SMALL,損切りpips,17,5.0,11.2,13.7,17.6,29.6
+tri,SMALL,入る値段と線のずれpips(±),17,0.2,1.0,2.3,2.7,4.8
+retouch,SMALL,損切りpips,0,,,,,
+retouch,SMALL,入る値段と線のずれpips(±),0,,,,,
