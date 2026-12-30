@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。
-読み read(c, T) の絵。T より後の足は描かない。python -B pics.py B001 B002 ...  /  contact(まとめ)"""
+読み read(c, T) の絵。T より後の足は描かない。python -B pics.py DIR B001 B002 ...  /  contact(まとめ)"""
 import sys, importlib.util
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -18,6 +18,7 @@ OUT = HERE.parents[1] / "docs/research/v7_reading"
 GRN, RED, BLUE, PUR, ORG, BRN = "#1b8a5a", "#c62828", "#1565c0", "#7b1fa2", "#e65100", "#6d4c41"
 TFJ = dict(H4="4時間足", H1="1時間足", M15="15分足", M5="5分足")
 ARROW = {1: "上", -1: "下", 0: "なし"}
+SHAPE = {1: "上", -1: "下", 0: "レンジ"}
 
 
 def jst(t, fmt="%m/%d %H:%M"):
@@ -78,6 +79,23 @@ def pick(S):
     return [x for i, x in enumerate((a, b)) if x is not None and not (i == 1 and x is a)]
 
 
+def far(R, tf, x):
+    """型に使わず、今の値段から ATR の3倍より遠い線は絵に描かない(右の文には出す)。"""
+    q = R["pattern"][tf]
+    used = q["name"] != "なし" and any((int(x["ln"][0]), int(x["ln"][2])) == (int(l[0]), int(l[2])) for l in (q["U"], q["Dn"]))
+    return not used and x["dist_atr"] > 3
+
+
+def necklines(p, R):
+    for k, x in R["neck"][p.tf].items():
+        if x["name"] == "なし": continue
+        x0 = max(p.x(x["a_t"]), 0)
+        if not p.hline(x["neck_px"], f"首{x['neck_px']:.3f}", "#00838f", 2.0, "-.", x0=x0): continue
+        for t, px in ((x["a_t"], x["a_px"]), (x["b_t"], x["b_px"])):
+            if p.x(t) >= 0: p.ax.plot(p.x(t), px, "P", ms=12, color="#00838f", mec="black")
+        if p.x(x["b_t"]) >= 0: p.ax.text(p.x(x["b_t"]), x["neck_px"], f"{x['name']}の首: {x['state']}", color="#00838f", fontsize=12, va="top" if k == "tops" else "bottom")
+
+
 def slant_lines(p, R, T):
     d, tf = p.d, p.tf; out = []
     q = R["pattern"][tf]
@@ -88,6 +106,8 @@ def slant_lines(p, R, T):
         p.ax.set_title(p.ax.get_title(loc="left") + f"  型={q['name']}(太い黄の2本)", fontsize=16, loc="left")
     for side, col, nm in (("upper", PUR, "上の線"), ("lower", BLUE, "下の線")):
         for i, x in enumerate(pick(R["slant"][tf][side])):
+            out.append((nm, x, x["state"] != "抜けていない"))
+            if far(R, tf, x): continue
             ln = x["ln"]; a = int(ln[0]); xs = np.arange(max(a, p.a), p.n + 1); ys = v6h.at(ln, xs)
             broke = x["state"] != "抜けていない"
             p.ax.plot(xs - p.a, ys, color=col, lw=2.6 if broke else 1.6, ls="-" if broke else (0, (6, 3)))
@@ -95,7 +115,6 @@ def slant_lines(p, R, T):
                 if j >= p.a: p.ax.plot(j - p.a, d.arr[tf][1 if side == "upper" else 2][j], "o", ms=11, mfc="none", mec=col, mew=2)
             for j in ln[4]:
                 if j >= p.a: p.ax.plot(j - p.a, d.arr[tf][1 if side == "upper" else 2][j], "s", ms=8, mfc="none", mec=col, mew=1.6)
-            out.append((nm, x, broke))
     return out
 
 
@@ -131,7 +150,7 @@ def one(c, d, bid, t):
         def idx(s): return int(np.searchsorted(d.end[tf], np.datetime64(s, "ns"), "left"))
         need = [idx(w["start_t"]) - 6] if w.get("ok") else []
         if tf in ("M15", "M5"):
-            need += [int(x["ln"][0]) - 4 for side in ("upper", "lower") for x in pick(R["slant"][tf][side])]
+            need += [int(x["ln"][0]) - 4 for side in ("upper", "lower") for x in pick(R["slant"][tf][side]) if not far(R, tf, x)]
         if tf == "M5":
             need += [idx(R[k]["t"]) - 6 for k in ("pull_low", "rally_high") if R[k]["found"]]
         for v in need:
@@ -139,7 +158,7 @@ def one(c, d, bid, t):
         p = panels[tf] = Panel(fig, rect, d, tf, T, first)
         swings(p, T)
         flow = R["flow_h4_held"] if tf == "H4" else R["flow"][tf]
-        title = f"{TFJ[tf]}  流れ={ARROW[flow]}" + (f"(山谷の切り上げ下げだけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
+        title = f"{TFJ[tf]}  形={SHAPE[R['shape'][tf]]} 流れ={ARROW[flow]}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
         if w.get("ok"):
             title += f"  波 {w['pips']:.0f}pips 戻り{max(0, round(100 * w['depth']))}%"
             lo_, hi_ = w["band_lo_px"], w["band_hi_px"]
@@ -150,12 +169,13 @@ def one(c, d, bid, t):
         if tf in ("M15", "M5"):
             horizontal(p, R)
             drawn = slant_lines(p, R, T)
+            necklines(p, R)
             if tf == "M5":
                 for k, nm, up in (("pull_low", "直近の押し安値", False), ("rally_high", "直近の戻り高値", True)):
                     q = R[k]
                     if q["found"]: p.mark(q["t"], q["px"], f"{nm} {q['px']:.3f}" + ("(割れた)" if q["broken"] and not up else "(超えた)" if q["broken"] else ""), RED, up, "o", 16)
             for side in ("upper", "lower"):
-                for x in pick(R["slant"][tf][side]):
+                for x in [x for x in pick(R["slant"][tf][side]) if not far(R, tf, x)]:
                     for key, nm, mk in (("touch_t", "触れた足", "X"), ("back_t", "返した足", "*")):
                         if x[key]:
                             j = int(np.searchsorted(d.end["M5"], np.datetime64(x[key], "ns"), "left"))
@@ -168,11 +188,12 @@ def one(c, d, bid, t):
     head = lambda s: line(s, "black", 17, .021)
     head("流れ(足ごと)")
     line("週 {W}  日 {D}  4時間 {h}  1時間 {H1}  15分 {M15}  5分 {M5}".format(h=ARROW[R["flow_h4_held"]], **{k: ARROW[v] for k, v in R["flow"].items()}))
+    line("形(最後の山2つ・谷2つ) " + "  ".join(f"{a} {SHAPE[R['shape'][k]]}" for a, k in (("週", "W"), ("日", "D"), ("4時間", "H4"), ("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))))
     head("今の流れの始点 → 端(どれを使うかは決めていない)")
     for tf in ("H4", "H1", "M15", "M5"):
         w = W[tf]
-        if not w.get("ok"): line(f"{TFJ[tf]} なし"); continue
-        line(f"{TFJ[tf]} {ARROW[w['dir']]} {w['start_px']:.3f}({jst(w['start_t'])})→{w['end_px']:.3f}({jst(w['end_t'])}) {w['pips']:.0f}pips", BRN, 13.5)
+        if not w.get("ok"): line(f"{TFJ[tf]} 波なし" + ("(1本の足の中で高値と安値の順番が合わない)" if w.get("one_bar") else "")); continue
+        line(f"{TFJ[tf]} {ARROW[w['dir']]} {w['start_px']:.3f}({jst(w['start_t'])})→{w['end_px']:.3f}({jst(w['end_t'])}) {w['pips']:.0f}pips" + ("  ★1本の中の波" if w["one_bar"] else ""), BRN, 13.5)
         line(f"    50〜61.8%の帯 {w['band_lo_px']:.3f}〜{w['band_hi_px']:.3f}  今の戻り {max(0, round(100 * w['depth']))}%  帯の中={'はい' if w['in_band'] else 'いいえ'}", BRN, 13.5)
     head("直近の押し安値・戻り高値(5分足)")
     for k, nm in (("pull_low", "押し安値"), ("rally_high", "戻り高値")):
@@ -184,24 +205,24 @@ def one(c, d, bid, t):
         line(f"{x['px']:.3f}({TFJ[x['tf']]}の山谷) 今は{'下の支え' if x['role'] > 0 else '上の抵抗'} {x['dist_pips']}pips先", ORG)
         line(f"    前に止めた所 {', '.join(jst(t) for t in x['role_marks'][-3:])}({len(x['role_marks'])}回)  抜けた足 {jst(x['role_brk_t'])}", ORG, 13)
     if not role: line("無し(灰色の点線が調べた線)", ORG)
-    head(f"水平の線の4条件(近い上下2本ずつ。全部で {len(R['levels'])} 本調べた)")
+    head(f"水平の線の4条件(近い上下2本ずつ。まとめた後 {len(R['levels'])} 本)")
     for x in table_lines(R):
         line(f"{x['px']:.3f} {TFJ[x['tf']]} 上の足{'○' if x['f1_upper'] else '×'} 止め{x['stops']}回{'○' if x['f2_touch3'] else '×'} "
-             f"キリ番まで{x['round_pips']}p{'○' if x['f3_round'] else '×'} 抜け{x['breaks']}回{'○' if x['f4_breaks_lt3'] else '×'}", "#424242", 13.5)
-        line(f"    上で止め{x['stops_from_above']} 下で止め{x['stops_from_below']} 5分足の行き来{x['m5_cross']} 最後に触れて{x['since']}本", "#424242", 12.5, .0165)
+             f"キリ番まで{x['round_pips']}p{'○' if x['f3_round'] else '×'} 抜け{x['breaks']}回{'○' if x['f4_breaks_lt3'] else '× 賞味期限切れ'}", "#424242", 13.5)
+        line(f"    上で止め{x['stops_from_above']} 下で止め{x['stops_from_below']} 5分足の行き来{x['m5_cross']} 最後に触れて{x['since']}本 まとめた元{x['merged_n']}本", "#424242", 12.5, .0165)
     head("斜めの線(実線=抜けを読んでいる線、破線=まだ)")
     for tf in ("M15", "M5"):
         for side, nm, col in (("upper", "上の線", PUR), ("lower", "下の線", BLUE)):
             S = pick(R["slant"][tf][side])
             if not S: line(f"{TFJ[tf]} {nm} 無し", col, 13.5)
             for x in S:
-                line(f"{TFJ[tf]} {nm} 今 {x['now_px']:.3f} 触れ{x['touches']}回 最後から{x['since']}本 はみ出し{x['poke_pips']}p: {x['state']}", col, 13.5)
+                line(f"{TFJ[tf]} {nm} 今 {x['now_px']:.3f} 触れ{x['touches']}回 最後から{x['since']}本 はみ出し{x['poke_pips']}p 遠さ{x['dist_atr']:.1f}ATR: {x['state']}" + (" (絵に無し)" if far(R, tf, x) else ""), col, 13)
                 if x["state"] != "抜けていない": line(f"    抜けた足 {jst(x['brk_t'])}  線に触れた足 {jst(x['touch_t'])}  返した足 {jst(x['back_t'])}", col, 13)
     head("型")
     for tf in ("M15", "M5"):
         q = R["pattern"][tf]; nk = R["neck"][tf]
         line(f"{TFJ[tf]} 線の型: {q['name']}" + (f"({q['ago']}本前の時点)" if q["ago"] > 0 else ""), fs=13.5)
-        line("    首の型: " + "  ".join(f"{v['name']} 首{v['neck_px']:.3f}{'抜けた' if v['broken'] else 'まだ'}" if v["name"] != "なし" else f"{'山側' if k == 'tops' else '底側'}なし" for k, v in nk.items()), fs=13.5)
+        line("    首の型: " + "  ".join(f"{v['name']} 首{v['neck_px']:.3f} {v['state']}" if v["name"] != "なし" else f"{'山側' if k == 'tops' else '底側'}なし" for k, v in nk.items()), fs=13.5)
     head("近い壁")
     line("  ".join(f"{nm} {R['walls'][k]['px']:.3f}({R['walls'][k]['what']} {R['walls'][k]['pips']}p)" for k, nm in (("above", "上"), ("below", "下"))), fs=13)
     out = OUT / f"R_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
@@ -210,16 +231,16 @@ def one(c, d, bid, t):
 
 def contact():
     files = sorted(OUT.glob("R_B*.png"))
-    for i in range(3):
+    for i in range(len(files) // 2):
         ims = [Image.open(p).convert("RGB") for p in files[2 * i:2 * i + 2]]
         page = Image.new("RGB", (ims[0].width, sum(m.height for m in ims) + 8), "black"); yy = 0
         for m in ims: page.paste(m, (0, yy)); yy += m.height + 8
-        out = OUT / f"R_contact_{i + 1:02d}.png"; print(out.name, dr.fixed(page, out, 700_000), out.stat().st_size)
+        out = OUT / f"R_contact_{i + 1:02d}.png"; print(out.name, dr.fixed(page, out, 300_000), out.stat().st_size)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "contact": contact()
     else:
         OUT.mkdir(parents=True, exist_ok=True)
-        m1, c = v6.load_all(); d = read.prep(c); T = dict(test_read.times())
-        for bid in sys.argv[1:]: one(c, d, bid, T[bid])
+        m1, c = test_read.load(sys.argv[1]); d = read.prep(c); T = dict(test_read.times())
+        for bid in sys.argv[2:]: one(c, d, bid, T[bid])

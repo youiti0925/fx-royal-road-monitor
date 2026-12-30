@@ -45,6 +45,9 @@ def prep(c):
             elif tf in ("H4", "H1"): x, e = v6c.full(c, tf)
             else: x, e = c.X[tf], c.ends[tf]
             arr[tf] = tuple(np.asarray(x[k].values, float) for k in "ohlc"); end[tf] = np.asarray(e, "datetime64[ns]")
+        m = c.d.m                                              # 1分足(1本の中の高値と安値の順番だけに使う)
+        arr["M1"] = tuple(np.asarray(m[k], float) for k in ("BidOpen", "BidHigh", "BidLow", "BidClose"))
+        end["M1"] = np.asarray(c.d.t, "datetime64[ns]") + np.timedelta64(1, "m")
         atr = {tf: np.asarray(c.X["atr"][tf], float) for tf in ("H4", "H1", "M15", "M5")}
         d = D(arr, end, atr)
         d.off = {tf: len(arr[tf][0]) - len(atr[tf]) for tf in ("H4", "H1")}   # 前の足を足した分
@@ -131,10 +134,17 @@ def wave(d, tf, T, series):
         if st * far5[q] > st * F: F, Ft = float(far5[q]), d.end["M5"][q]
     size = st * (F - start)
     if size <= 0: return dict(dir=st, ok=0)
+    one_bar = int(Ft == d.end[tf][org])                                              # 始点と端が同じ1本の足
+    if one_bar:
+        i0 = d.n_at("M1", d.end[tf][org - 1]); i1 = d.n_at("M1", d.end[tf][org])
+        if i1 - i0 < 2: return dict(dir=st, ok=0, one_bar=1)
+        _, h1, l1, _ = d.arr["M1"]
+        hi_at, lo_at = int(np.argmax(h1[i0:i1])), int(np.argmin(l1[i0:i1]))
+        if not (lo_at < hi_at if st > 0 else hi_at < lo_at): return dict(dir=st, ok=0, one_bar=1)
     s5 = a5 + int(np.argmax(st * far5[a5:n5]))                                       # 端をつけた5分足
     pb = float((near5[s5 + 1:n5].min() if st > 0 else near5[s5 + 1:n5].max())) if s5 + 1 < n5 else F
     band = sorted([F - st * .5 * size, F - st * .618 * size])
-    return dict(dir=st, ok=1, start_px=start, start_t=str(d.end[tf][org])[:16], end_px=F, end_t=str(Ft)[:16], bars=int(n - 1 - org),
+    return dict(dir=st, ok=1, one_bar=one_bar, start_px=start, start_t=str(d.end[tf][org])[:16], end_px=F, end_t=str(Ft)[:16], bars=int(n - 1 - org),
                 pips=round(100 * size, 1), depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1],
                 in_band=int(band[0] - EPS <= c5[n5 - 1] <= band[1] + EPS))
 
@@ -145,11 +155,16 @@ def pull(d, T, sg):
     n = d.n_at("M5", T); o, h, l, c = d.arr["M5"]
     hi, lo, cl = (h, l, c) if sg > 0 else (-l, -h, -c)
     P = sorted(q for q in pivots(d, "M5")[0 if sg > 0 else 1] if q + WING["M5"] <= n - 1 and q >= n - 500)
+    def got(j, t):
+        v = float(lo[j])
+        return dict(found=1, px=sg * v, t=str(d.end["M5"][j])[:16], bars=int(n - 1 - j), broken=int((cl[t + 1:n] < v - EPS).any()))
+    if P and n - 1 - P[-1] >= 2 and cl[n - 1] > hi[P[-1]] + EPS:           # 今の足が前の山を終値で越えた → 今の足が新しい山
+        q = P[-1]
+        return got(q + 1 + int(np.argmin(lo[q + 1:n - 1])), n - 1)
     for i in range(len(P) - 1, 0, -1):
         p, t = P[i - 1], P[i]
         if hi[t] > hi[p] + EPS and t - p >= 2:
-            j = p + 1 + int(np.argmin(lo[p + 1:t])); v = float(lo[j])
-            return dict(found=1, px=sg * v, t=str(d.end["M5"][j])[:16], bars=int(n - 1 - j), broken=int((cl[t + 1:n] < v - EPS).any()))
+            return got(p + 1 + int(np.argmin(lo[p + 1:t])), t)
     return dict(found=0)
 
 
@@ -203,9 +218,24 @@ def levels(d, T):
                     z, up = best
                     mz = d.n_at(tf, d.end["M5"][z - 1]) - off
                     before = [k for k, s in got if k < mz and s == -up]
-                    if len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:
+                    if r["breaks"] < 3 and len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:
                         r.update(role=up, role_brk_t=str(d.end["M5"][z])[:16], role_marks=[str(d.end[tf][off + k])[:16] for k in before])
+                r["expired"] = int(r["breaks"] >= 3)                    # 賞味期限切れ(抜け3回以上)
                 out.append(r)
+    return merge(out)
+
+
+def merge(lines):
+    """帯(±3pips)の中で重なる線は1本に。残すのは 上の足で引ける → 止めた回数が多い → 新しい。"""
+    rank = {"H4": 0, "H1": 1, "M15": 2}
+    q = sorted(lines, key=lambda x: (-x["f1_upper"], -x["stops"], -np.datetime64(x["bar_t"], "m").astype(int), rank[x["tf"]], x["dist_pips"]))
+    out = []; used = [False] * len(q)
+    for i, x in enumerate(q):
+        if used[i]: continue
+        n = 1
+        for j in range(i + 1, len(q)):
+            if not used[j] and abs(q[j]["px"] - x["px"]) <= Z + EPS: used[j] = True; n += 1
+        out.append(dict(x, merged_n=n))
     return out
 
 
@@ -259,7 +289,8 @@ def slants(d, T, tf):
             poke = float(max(0.0, (sg * (px[a:born] - v6h.at(ln, xs))).max()))
             out[key].append(dict(alive_now=int(born == n), born=int(born), N=N, a_t=str(d.end[tf][a])[:16], b_t=str(d.end[tf][b])[:16],
                                  a_px=float(px[a]), b_px=float(px[b]), now_px=float(v6h.at(ln, n)), touches=len(touches),
-                                 since=int(n - 1 - max([b, a] + touches)), poke_pips=round(100 * poke, 1), ln=ln, **state_of(d, T, tf, ln, sg, born)))
+                                 since=int(n - 1 - max([b, a] + touches)), poke_pips=round(100 * poke, 1), ln=ln,
+                                 dist_atr=round(float(abs(v6h.at(ln, n) - c[n - 1]) / d.X["atr"][tf][n - 1]), 2), **state_of(d, T, tf, ln, sg, born)))
     return out
 
 
@@ -287,9 +318,10 @@ def necks(d, T, tf):
             if e - a >= 4 and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:
                 got = dict(name="二つの山" if sg > 0 else "二つの底", a=a, b=e, neck=float(lo[a + 1:e].min()))
         if got["name"] != "なし":
-            after = cl[got["b"] + 1:n]
+            a, b = got["a"], got["b"]
+            st = state_of(d, T, tf, (a, sg * got["neck"], b, 0.0, []), -sg, b + WING[tf] + 1)    # 斜めの線と同じ読み方。山の首は下へ、底の首は上へ
             out[key] = dict(name=got["name"], a_t=str(d.end[tf][got["a"]])[:16], b_t=str(d.end[tf][got["b"]])[:16], neck_px=sg * got["neck"],
-                            broken=int((after < got["neck"] - EPS).any()))
+                            a_px=float(sg * hi[a]), b_px=float(sg * hi[b]), **st)
         else: out[key] = dict(name="なし")
     return out
 
@@ -312,11 +344,22 @@ def walls(d, T):
     return out
 
 
+# ---------------- 形の呼び名(流れとは別) ----------------
+def shape(d, T, tf):
+    """確定した最後の2つの山と2つの谷。両方切り上げ=+1、両方切り下げ=-1、それ以外=0(レンジ)。"""
+    n = d.n_at(tf, T); _, h, l, _ = d.arr[tf]; H, L = pivots(d, tf)
+    H = sorted(q for q in H if q + WING[tf] <= n - 1)[-2:]; L = sorted(q for q in L if q + WING[tf] <= n - 1)[-2:]
+    if len(H) < 2 or len(L) < 2: return 0
+    a, b = h[H[1]] - h[H[0]], l[L[1]] - l[L[0]]
+    return 1 if a > EPS and b > EPS else -1 if a < -EPS and b < -EPS else 0
+
+
 # ---------------- 読み ----------------
 def read_data(d, T):
     T = np.datetime64(T, "ns"); n5 = d.n_at("M5", T)
     R = dict(T=str(T)[:19], close_px=float(d.arr["M5"][3][n5 - 1]))
     R["flow"] = {tf: int(flow_series(d, tf)[0][d.n_at(tf, T) - 1]) for tf in TFS}          # M166 だけで読んだ向き
+    R["shape"] = {tf: shape(d, T, tf) for tf in TFS}
     R["flow_h4_held"] = int(h4_held(d)[0][d.n_at("H4", T) - 1])
     R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
@@ -336,24 +379,25 @@ def row(R):
     """読みを、点検と一覧に使う平らな列にする。"""
     o = dict(close_px=R["close_px"], flow_h4_held=R["flow_h4_held"])
     o.update({f"flow_{k}": v for k, v in R["flow"].items()})
+    o.update({f"shape_{k}": v for k, v in R["shape"].items()})
     for tf, w in R["wave"].items():
-        o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok start_px start_t end_px end_t bars pips depth band_lo_px band_hi_px in_band".split()})
+        o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok one_bar start_px start_t end_px end_t bars pips depth band_lo_px band_hi_px in_band".split()})
     for k in ("pull_low", "rally_high"):
         o.update({f"{k}_{a}": R[k].get(a) for a in "found px t bars broken".split()})
     L = R["levels"]; now = R["close_px"]
-    o["levels_n"] = len(L); o["role_n"] = sum(x["role"] != 0 for x in L)
+    o["levels_n"] = len(L); o["role_n"] = sum(x["role"] != 0 for x in L); o["expired_n"] = sum(x["expired"] for x in L)
     for name, pool in (("above", [x for x in L if x["px"] > now]), ("below", [x for x in L if x["px"] < now]), ("role", [x for x in L if x["role"]])):
         x = min(pool, key=lambda x: (x["dist_pips"], x["tf"], x["bar_t"])) if pool else {}
-        o.update({f"{name}_{a}": x.get(a) for a in "tf px stops stops_from_above stops_from_below breaks m5_cross since round_pips dist_pips role f1_upper f2_touch3 f3_round f4_breaks_lt3".split()})
+        o.update({f"{name}_{a}": x.get(a) for a in "tf px stops stops_from_above stops_from_below breaks m5_cross since round_pips dist_pips role f1_upper f2_touch3 f3_round f4_breaks_lt3 expired merged_n".split()})
     for tf in ("M15", "M5"):
         for side in ("upper", "lower"):
             S = R["slant"][tf][side]; o[f"{tf}_{side}_lines"] = len(S)
             x = S[0] if S else {}
-            o.update({f"{tf}_{side}_{a}": x.get(a) for a in "alive_now a_px b_px now_px touches since poke_pips state brk_t touch_t back_t".split()})
+            o.update({f"{tf}_{side}_{a}": x.get(a) for a in "alive_now a_px b_px now_px touches since poke_pips dist_atr state brk_t touch_t back_t".split()})
         o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]
         for k in ("tops", "bottoms"):
             x = R["neck"][tf][k]
-            o.update({f"{tf}_{k}_{a}": x.get(a) for a in "name neck_px broken".split()})
+            o.update({f"{tf}_{k}_{a}": x.get(a) for a in "name neck_px state".split()})
     for k in ("above", "below"):
         o.update({f"wall_{k}_{a}": R["walls"][k][a] for a in "px what pips".split()})
     return o

@@ -17,6 +17,17 @@ NAMES = {a: b for x, y in (("上昇ウェッジ", "下降ウェッジ"), ("上�
 SIGNED = {"flow_h4_held", "dir", "role", "from_kind", "W", "D", "H4", "H1", "M15", "M5"}
 
 
+def load(folder):
+    """読み込み(約40秒)を1回で済ませる控え。DIR/c.pkl。コードを直したら DIR を消す。"""
+    p = Path(folder) / "c.pkl"
+    if p.exists():
+        m1, c, cache = pickle.loads(p.read_bytes()); read.v6c.warm._CACHE.update(cache)
+    else:
+        m1, c = v6.load_all(); read.read(c, times()[0][1])
+        p.write_bytes(pickle.dumps((m1, c, dict(read.v6c.warm._CACHE))))
+    return m1, c
+
+
 def times():
     B = pd.read_csv(HERE.parent / "v6_three_ways/tables/breaks.csv", comment="#")
     return list(zip(B.id, B.break_time_utc))
@@ -44,7 +55,7 @@ def canon(x, key="", mirror=False, parent=""):
     if isinstance(x, str): return NAMES.get(x, x) if mirror else x
     if x is None: return None
     f = float(x)
-    if mirror and (key == "px" or key.endswith("_px") or (key in SIGNED and (key in ("flow_h4_held", "dir", "role", "from_kind") or parent == "flow"))): f = -f
+    if mirror and (key == "px" or key.endswith("_px") or (key in SIGNED and (key in ("flow_h4_held", "dir", "role", "from_kind") or parent in ("flow", "shape")))): f = -f
     return round(f, 6) + 0.0
 
 
@@ -60,7 +71,7 @@ def diff(a, b, path=""):
 def run(mode, folder, budget=45.0):
     p = Path(folder) / f"t_{mode}.pkl"
     S = pickle.loads(p.read_bytes()) if p.exists() else {}
-    start = time.time(); m1, c = v6.load_all(); d = read.prep(c)
+    start = time.time(); m1, c = load(folder); d = read.prep(c)
     if mode == "mirror": d2 = d.mirror(); d2.off = d.off
     T = times()[::-1] if mode == "rev" else times()
     for bid, t in T:

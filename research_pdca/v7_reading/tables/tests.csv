@@ -4,4 +4,4 @@ no,test,checked,same,differ,ids,where
 2,後のデータを消しても同じ,131,131,0,,{}
 3,向き・入り方・大きさを取らず judge/flip を呼ばない,1,1,0,,"引数 ['c', 'T'] 呼び出し []"
 4,上下を返すと逆になるだけ,131,131,0,,{}
-5,いつも同じ値の列,183,9,0,,wave_H4_ok=1 wave_H4_in_band=0 wave_H1_ok=1 wave_M15_ok=1 wave_M5_ok=1 pull_low_found=1 rally_high_found=1 M15_lower_back_t=nan M5_upper_back_t=
+5,いつも同じ値の列,204,14,0,,shape_W=1 wave_H4_ok=1 wave_H4_one_bar=0 wave_H4_in_band=0 wave_H1_ok=1 wave_H1_one_bar=0 pull_low_found=1 rally_high_found=1 below_tf=M15 below_role=0.0 role_f4_breaks_lt3=1.0 role_expired=0.0 M15_lower_back_t=nan M5_upper_back_t=
