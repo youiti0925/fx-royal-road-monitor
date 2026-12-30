@@ -19,7 +19,7 @@ plt.rcParams["font.family"] = "IPAGothic"
 JST = pd.Timedelta(hours=9)
 
 
-def strip(ctx, k, r, v):
+def strip(ctx, k, r, v, title="記録の列(止めない)"):
     """下の帯:5分足(判断の足までに閉じた60本)と記録の列。"""
     n, top, bot, way = ctx.m5_at(k)
     a = n - 60
@@ -55,7 +55,7 @@ def strip(ctx, k, r, v):
     word = dict(up="上(山も谷も切り上げ)", down="下(山も谷も切り下げ)", none="どちらでもない")[way]
     ext = ("高値", "安値") if r.side == "buy" else ("安値", "高値")
     two = lambda idx, vals: " → ".join(f"{vals[j]:.3f}" for j in idx)
-    rows = ["記録の列(止めない)",
+    rows = [title,
             f"m5_dir:{way} {word}",
             f"  山 {two(top, ctx.m5.h.values)}",
             f"  谷 {two(bot, ctx.m5.l.values)}",

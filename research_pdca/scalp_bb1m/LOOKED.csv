@@ -107,3 +107,63 @@ C06072,docs/research/scalp_bb1m/N57.png,0feca79755cd962d0dbce8cbe9dc638675304cc4
 C06187,docs/research/scalp_bb1m/N58.png,bdedb12db4f042a7471d4b744e53e003bac9a143577dfc4d85475639c5cd220e,no,利確まで 1.5 pips で損切り 1.8 より近い。平らな狭いバンド,no
 C06290,docs/research/scalp_bb1m/N59.png,67a5a28969f988b42c7c8c3356e8e05d3eff71aeaab11a3fb485af40253f7a01,no,平らな 200SMA のすぐ上(0.8 pips)。上げの後の押しだが上下が荒い,weak
 C06399,docs/research/scalp_bb1m/N60.png,6099fdbdc79388cb72b3d38ca18f3ba726418c33e9df02ebe0a060a7df7da2a6,no,上げの山から 12 本下げ続けた後の最初の陽線。200SMA は平ら,weak
+C00047,docs/research/scalp_bb1m/D01.png,6f6521db21eb3287265499bb7811d6fdbe4c1a52aeca5a93f97c0a6f66e82dcb,no,上げた後に半分戻して横ばい。利確 2.6・損切り 1.9 と小さい,weak
+C00149,docs/research/scalp_bb1m/D02.png,ebfdf924c7c4f3b6cbe82cd8a673e9c460b3b7603913f847a70689de1d582bf7,no,高値から 7 割戻した所の買い。200SMA のすぐ上(1.4 pips)。利確 2.7,weak
+C00266,docs/research/scalp_bb1m/D03.png,a8d37f6fb893f17189fe079cee29c987f60508ffe12f746591cdfeb9e4d1e679,no,時間外。損切りまで 0.6 pips、利確まで 1.6 pips の狭い横ばい,no
+C00355,docs/research/scalp_bb1m/D04.png,e5104ee69f1559fff1d83332a636b93cd11f093fd66ddaaac208af109dd25dae,no,週明けの窓の直後の時間外。スプレッド 1.1、損切り 8.2 が利確 6.0 より遠い,no
+C00518,docs/research/scalp_bb1m/D05.png,1f74ca9854e96e2fbb36169aeb52ee1ff52a83dd8e4d36cabfe3d2c5f11eadcf,no,時間外。急落の後に 8 割戻して 200SMA の 3 pips 下。戻りが強い,weak
+C00626,docs/research/scalp_bb1m/D06.png,59c5f73c5796016c4dfca2f388e7ebe05c8729ceb72a1090db2b92bba1d46d07,yes,上げの流れ。高値から半分押して -2σ の手前で止まり陽線。200SMA も上向き,yes
+C00735,docs/research/scalp_bb1m/D07.png,3fbca63d5db24a5d7cd96a3460e583eb82badac41a0b4d919ad631be451e50ff,no,急落の後に半分戻した所の売り。損切り 11.9 pips と遠いが利確 28.2,weak
+C00834,docs/research/scalp_bb1m/D08.png,e8d3161728bf4fff62bdc4d54e1bcdbb48b9020a858a39b6df99e52fb0d29373,no,上げの後、高値の近くで上下に振れている所の買い。押しの形がはっきりしない,weak
+C00940,docs/research/scalp_bb1m/D09.png,e23845b6854e778a8dcb66e7a348356197acdc4dac465b678500a30e98578c55,yes,上げの流れの 2 回目の押し。200SMA が上向きで 10 pips 上。5 分足も上,yes
+C00999,docs/research/scalp_bb1m/D10.png,976474a49af8d91201b974120041754594b6e6e9d2ccfc81ed23fddf1e2f1dc8,no,高値での横ばいの中、長い陰線 1 本の直後の買い。押しというより振れ,weak
+C01167,docs/research/scalp_bb1m/D11.png,ac4ff9b035422d74d908de99e988782bb02179441c94873a749d50934bd7aabd,yes,きれいな上げの後、高値から半分押して陽線。200SMA が強く上向き。損切り 2.6,yes
+C01246,docs/research/scalp_bb1m/D12.png,12c1fd57c1924f91fb19b5e9f571d033f95ff7373c3527c8c74b60ab424e2eee,no,早朝でスプレッド 4.8 pips。利確まで 0.5 pips しかない,no
+C01306,docs/research/scalp_bb1m/D13.png,43210ce6e2bffb89b30312e6af617e02086a0d35aebaf886ab6234b868633431,no,時間外。急落の後の戻り売りだが、スプレッド 0.9 に対して損切り 2.0・利確 3.7,weak
+C01387,docs/research/scalp_bb1m/D14.png,58d1b9b98169656816d82f155fc6885b4ce1e3692d0fa66a2fe7b091b5b3a2e5,no,利確まで 1.3 pips で損切り 3.3 より近い。高値での上下の振れ,no
+C01476,docs/research/scalp_bb1m/D15.png,1c83eca4665aab64d8e421ca8ccc6dd6c607663f2e8f441a4bf5d55c2e237b4a,yes,上げの後、高値から 6 割押して止まった所の陽線。利確 15.1・損切り 6.5,yes
+C01572,docs/research/scalp_bb1m/D16.png,07a47977eb246a4b739672e14ba09af587c491412757d69ac7151b1caa4fe8d5,yes,上げの流れ。高値から半分押して平均線の下で止まり陽線。5 分足も上,yes
+C01660,docs/research/scalp_bb1m/D17.png,696576a435c68426bebbdc40910d96737958233dabe3c23b7ce87cbfceed74b0,no,時間外でスプレッド 2.1。利確 2.1 が損切り 5.9 より近い,no
+C01759,docs/research/scalp_bb1m/D18.png,7a33617d11e3bc45992311462a9549612f87303e4c59650619b72cb62afee5ec,no,時間外。長い下ひげが 2 本出た荒れた所。200SMA の 1.4 pips 下,no
+C01869,docs/research/scalp_bb1m/D19.png,91b4b9c997ad057e4a0a876e1c8a267e3932fc8d8a53b1d4fccbd52321c9aea8,no,利確まで 1.5 pips で損切り 5.8 より近い。200SMA に乗った横ばい,no
+C01959,docs/research/scalp_bb1m/D20.png,358333e313c26788e8251d15bdec2d7a1891682e2ac1fd384a61760a7bee3bf5,no,利確まで 1.7 pips で損切り 2.0 より近い。狭い横ばい,no
+C02056,docs/research/scalp_bb1m/D21.png,d31bf505faa452b4a8a1495157b962887c76f517f31ace59fd3a35ec195a5369,yes,強い上げの後、高値から 6 割押して陽線。200SMA が上向き、5 分足も上。利確 17.3,yes
+C02120,docs/research/scalp_bb1m/D22.png,eb54606d7f0b290991077f4e3873a4b2b1cd2548b1a21ff9bc92dae4ec668dc6,no,下げの後に 6 割戻して上下している所の売り。5 分足は上向き,weak
+C02292,docs/research/scalp_bb1m/D23.png,9f0ba7d7a3be2f2b2b9697c74e190ee8e1aa8b5ae9b60a9904cd4c371304a683,no,200SMA のすぐ下(0.5 pips)。損切りまで 1.2 pips の横ばい,no
+C02381,docs/research/scalp_bb1m/D24.png,3d6fe4ba6b9b3d3299f945bd3c76852c7ad728c73fc03e0c5a7c0854b435b5e5,no,大きく下げた後、8 割戻した高い所の売り。200SMA は強く下向きだが戻りが続いている,weak
+C02507,docs/research/scalp_bb1m/D25.png,fb6def9564ea06037e2704bfc9d99c52024af92001fe166181f4f32c9f2b95b4,no,高値から 9 割戻して上げをほぼ消した所の買い。5 分足は下向き,no
+C02571,docs/research/scalp_bb1m/D26.png,c019531e8076d249264daf9653672b758e19aacf6801358996e1dd9dc08c7ccc,no,下げた後の長い横ばいの上の端で売り。戻り 0.95 で向きが弱い,weak
+C02639,docs/research/scalp_bb1m/D27.png,150bda18483a5a134f0f084801bca92e173ca702f201c497baedc76b26f945c1,no,下げと戻りが荒い所。長い陰線を追う形で損切り 7.0・利確 7.2,weak
+C02736,docs/research/scalp_bb1m/D28.png,ba78905fddc719bddaf67397ebb99d7d428a913e0d30fdab6852e6ed8aa42dc9,no,上げを半分以上消して 200SMA の 0.8 pips 上。200SMA は下向き,no
+C02879,docs/research/scalp_bb1m/D29.png,7c494a3258fcbdf1f31229198d280c69a01f073a1bf96f7b4ef36e4d0ef974bb,yes,上げの後の高値圏の押し。200SMA が上向きで 8.8 pips 上。5 分足も上,yes
+C02945,docs/research/scalp_bb1m/D30.png,27ed202181de5c3717476df68894819d9f14cabe838ad5774af1c60cc35bf713,no,急落の後に 7 割戻して 200SMA のすぐ下(1.0 pips)まで来た所の売り,weak
+C03084,docs/research/scalp_bb1m/D31.png,2aa0eb597c7c9aaf0ab1fbaa779bc6e65da0e890837caa5caa6912dea45a2252,no,下げの後に 7 割戻した所の売り。上下に荒い,weak
+C03178,docs/research/scalp_bb1m/D32.png,9dd59f0bd8a2cf2619604012cb4a002de2afd60aa4bf66f1236c5f29eb0afbcc,yes,きれいな上げの流れ。高値から半分押して陽線。利確 17.5・損切り 12.9 は遠め,yes
+C03328,docs/research/scalp_bb1m/D33.png,04fa0b4db8337c729d859ad3044cf7816a59b922cf1f19cf7147f0f65ffada64,no,戻りが前の動きを全部消した(1.03)所の売り。200SMA は平ら、スプレッド 1.0,no
+C03442,docs/research/scalp_bb1m/D34.png,c4030ea671d3118caad9d24308d6b6605c4193e5bb5e9390ee056d521e1b67e1,no,下げの流れの戻りを売る形。200SMA が下向きで 5 分足も下。上下に荒い,weak
+C03594,docs/research/scalp_bb1m/D35.png,67b2f218fe56b6ccc1afa10b20f7a0312c8fd2e48cccf46d69b5d01eb6fd99b4,no,時間外でスプレッド 3.0。損切りまで 1.3 pips、200SMA に重なっている,no
+C03710,docs/research/scalp_bb1m/D36.png,1c3f86ccf237c1c332ffdeb3eb98572403ffa92358b2a8cd0fdebbbea10b01a2,no,上げの流れの押しだが、長い陽線 1 本で戻った後。損切り 10.0 が利確 6.8 より遠い,weak
+C03818,docs/research/scalp_bb1m/D37.png,337c7c324169623c67c48475a29b4d4dc609b428d99dc323981a457894f9135f,no,上げの後に半分押して戻した所の高値近くで買い。利確 3.8・損切り 1.9,weak
+C03959,docs/research/scalp_bb1m/D38.png,27ad79c05a7b3c5acd3e7b79dd6b454a434d8dea3cf02466392e347def2c6029,no,時間外でスプレッド 7.2 pips。利確まで 2.8 pips,no
+C04051,docs/research/scalp_bb1m/D39.png,cd4fc0ff5d32e6fecdca64e83acf65cbbbfdf4710869be50ee594b84f3d04d69,no,急騰の後、高値から半分までゆっくり下げ続けた所の最初の陽線。損切り 11.1,weak
+C04126,docs/research/scalp_bb1m/D40.png,921a0216318fa504a52f0d2a3f391ea4645d50e61d33e93ca20140842117cead,no,押しが前の上げを全部消した(1.14)後の横ばい。損切り 1.4 pips,no
+C04246,docs/research/scalp_bb1m/D41.png,72fbff62aec4df521f6caa87bd7334c10057606ace1c78daeeef75a1c2ae891e,no,上げの後、高値で上下に振れている所の買い。スプレッド 1.1,weak
+C04342,docs/research/scalp_bb1m/D42.png,a629318ccd70077d1ae1fe5e36bf5f3f5ab2e37639a86fa44b65bdcc7f8c4e56,no,下げの後に 9 割戻した所の売り。200SMA は下向きだが戻りが続いている,weak
+C04455,docs/research/scalp_bb1m/D43.png,c2bfa124b5404e2644a6d447cabcc3c763e087d595d4d924e24b182459cbd01d,no,上げを 7 割消して 200SMA の近くまで落ちた後の横ばいで買い。損切り 8.7 が利確 7.4 より遠い,weak
+C04618,docs/research/scalp_bb1m/D44.png,eb8916e8969cca67c14bdbf8a25353b27c5af6d453e20a8da700d1ea82e8b434,no,利確まで 2.8 pips で損切り 5.3 より近い。高値を切り下げている,no
+C04729,docs/research/scalp_bb1m/D45.png,ece789680afb0d006a9f58fb4740d17a7fe5757efcc7ddb7378bf5b1640709e0,no,急落の後に半分戻して横ばいの上の端で売り。200SMA は平ら,weak
+C04802,docs/research/scalp_bb1m/D46.png,a3fea22ae8d155b59da0d308156441c52e778350351c87ef72a1151b762b2038,no,下げの後に 7 割戻して 200SMA に当たった所(0.1 pips)の売り,weak
+C04928,docs/research/scalp_bb1m/D47.png,6622f768b084a1d6cf9e8ab2a3fb3c4d74fdcb4f0fe9c5b63d697111693f4a64,no,戻りが前の下げを全部消した(1.00)後の長い陰線。200SMA は下向き,weak
+C05066,docs/research/scalp_bb1m/D48.png,a0fe0b5f8276a8c24ac2cbb27652ac6499c4fe3aeb3c4faff8668cbabab1ece3,no,長い陽線 1 本で戻った後の買い。損切り 13.7 が利確 3.9 よりずっと遠い,no
+C05188,docs/research/scalp_bb1m/D49.png,9837c80d3bee5a63c054b0d922b7ffaa052c87e19f99e327949621d50a57c965,no,200SMA が下向きで、バンドの下の線が 0.1 pips 上。上下に大きく振れている,no
+C05303,docs/research/scalp_bb1m/D50.png,8e28716a33797874d0613906653cd60a96f3a6a1ea4e59b141cc5395bff02b48,no,押しが前の上げを全部消した(1.08)所の買い。高値を切り下げて下げている,no
+C05388,docs/research/scalp_bb1m/D51.png,a3e081020b3628f4a817c37dfde5d68c61d578d02d70d4407425643416ea8b90,no,戻りが前の動きを超えた(1.68)所の売り。5 分足は上向きに変わっている,no
+C05439,docs/research/scalp_bb1m/D52.png,3974dcc11deb2d9913a67d68eca126ea0ed3a564bc8bcdb0a3b72d4e4118dc8b,no,上げの後に 6 割押した所の買い。200SMA は平らで 2.0 pips 上,weak
+C05546,docs/research/scalp_bb1m/D53.png,ade5bcc655151f31d25367fd8b2a24cd09f89f69e75f7b343f80b47bacd6afa5,no,BOE の発表の前後 60 分。200SMA の 0.9 pips 上の横ばい,no
+C05629,docs/research/scalp_bb1m/D54.png,11b6d7aa753f103739812bc3555276846e85f54997ccdcd5988dfb21cfa94600,yes,200SMA が下向きで 5 分足も下。安値からの戻りが上のバンドで止まって陰線。利確 9.8,yes
+C05726,docs/research/scalp_bb1m/D55.png,53fbb3bb1216ed1f846a38d7c4c1e251e676f22aa58be60e308f629ad399d7ed,no,時間外。長いひげが続く荒れた横ばいで 200SMA の 0.4 pips 下,no
+C05806,docs/research/scalp_bb1m/D56.png,bcc5c59f8b971b56ce83e3626bd62fb35740e30f07e9e807167eb3dc1793de70,yes,上げの流れ。高値からのゆるい押しが -2σ の手前で止まり陽線。200SMA が上向きで 20 pips 上,yes
+C05927,docs/research/scalp_bb1m/D57.png,aee0224d7971005b40e77738d8390a5c3911e3d273f58d8191e75d128044ffce,no,幅の狭い横ばいで 200SMA の 0.4 pips 上。利確 2.0・スプレッド 0.9,no
+C06042,docs/research/scalp_bb1m/D58.png,43d6ce5c11e130355f146e43829cce0705eaa725d9d4f0d827fbecafaa5f52a9,no,下げの後に 8 割戻した所の売り。利確 3.4 が損切り 3.6 より近い,weak
+C06183,docs/research/scalp_bb1m/D59.png,2ad8e49d70f3c1ad3791427166fb1b760df260d8d295eeb1a85a3c9ac8e03bc8,no,利確まで 1.8 pips。200SMA に重なった横ばい(0.5 pips 上),no
+C06262,docs/research/scalp_bb1m/D60.png,47dde6cc413e2156cbc5976f5c5e0e679c9e76040700bc7bab6ec5d38684fa96,no,時間外。利確まで 2.8、損切りまで 1.9 と小さい。高値から下げている,no

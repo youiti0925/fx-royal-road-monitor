@@ -31,7 +31,7 @@ def mark(v):
     return "○" if v else "×"
 
 
-def draw(d, x, r, k, name):
+def draw(d, x, r, k, name, marks=()):
     sg = 1 if r.side == "buy" else -1
     b = k - int(r.bars_break_to_trigger)
     a = k - BEFORE
@@ -62,6 +62,11 @@ def draw(d, x, r, k, name):
         tip = d.l.iat[j] if sg > 0 else d.h.iat[j]
         ax.annotate(text, (j - a, tip), xytext=(fx, fy if sg > 0 else 1 - fy), textcoords="axes fraction", ha="center", va="center", fontsize=15,
                     arrowprops=dict(arrowstyle="->", color="black", lw=1.2), bbox=dict(fc="white", ec="black", pad=2), zorder=6)
+    for j, price, text, up in marks:                             # 追加の目印(足の番号, 値段, 字, 上に置くか)
+        if j >= a:
+            ax.plot(j - a, price, "v" if up else "^", ms=9, color="#5b2a86", zorder=7)
+            ax.annotate(text, (j - a, price), xytext=(0, 9 if up else -20), textcoords="offset points", ha="center", fontsize=14,
+                        color="#5b2a86", bbox=dict(fc="white", ec="none", alpha=.8, pad=1), zorder=8)
     ax.plot(BEFORE + 1, r.entry, "*", ms=22, color="gold", mec="black", zorder=7)
     stop, tgt = (r.l2, r.u2) if sg > 0 else (r.u2, r.l2)
     for val, color in ((stop, "#8b0000"), (tgt, "#006400")):
