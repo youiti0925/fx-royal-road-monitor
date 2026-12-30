@@ -1,0 +1,5 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+size,moments,CHASE_alone,after_CHASE,K03_alone,after_K03,K05_alone,after_K05,K06_alone,after_K06,K08_alone,after_K08,K56_alone,after_K56,K23_alone,after_K23,DOW_alone,after_DOW,dup_removed,entries
+BIG,820,677,143,52,140,0,140,70,132,318,91,484,43,127,31,527,4,0,4
+SMALL,2040,1533,507,142,491,0,491,181,469,1068,260,1430,86,360,72,1396,10,1,9
+両方,2860,2210,650,194,631,0,631,251,601,1386,351,1914,129,487,103,1923,14,1,13
