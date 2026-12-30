@@ -1,5 +1,7 @@
 # fx-royal-road-monitor v2
 
+**今の状態と、何をしているか: [docs/HANDOFF.md](docs/HANDOFF.md)**(この README の下の説明は 2026-12-23 の物で古い)
+
 5分FX チャートに対する **王道判定** の観測専用システム。
 
 - **AI** が王道14手順に沿って分析・画面設計を行う
