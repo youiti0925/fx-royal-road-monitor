@@ -310,8 +310,7 @@ def wave_text(w, sg, name):
 
 def k31(x):
     R, sg = x["R"], x["sg"]; w, w1 = R["wave"]["H4"], R["wave"]["H1"]
-    txt = wave_text(w, sg, "4時間足") + " / 参考: " + wave_text(w1, sg, "1時間足")
-    return _wave_answer(w, sg, txt)
+    return _wave_answer(w, sg, wave_text(w, sg, "4時間足"), " / 参考: " + wave_text(w1, sg, "1時間足"))
 
 
 def wave_a(x):
@@ -336,11 +335,13 @@ def wave_a(x):
                 depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1])
 
 
-def _wave_answer(w, sg, txt):
-    if w["dir"] == 0 or not w["ok"]: return UNK, txt
-    if w["dir"] != sg: return NG, "逆: " + txt
+def _wave_answer(w, sg, txt, tail=""):
+    """答えの言葉は波の文のすぐ後。tail(参考の1時間足)は最後。"""
+    if w["dir"] == 0 or not w["ok"]: return UNK, txt + tail
+    if w["dir"] != sg: return NG, "逆: " + txt + tail
     reach = w["depth"] >= .5 - EPS
-    return yn(reach), txt + (" → 帯に届いた" if reach else " → 帯に届いていない") + ("(61.8%より深くまで行った)" if w["depth"] > .618 + EPS else "")
+    deep = "(100%より深くまで行った)" if w["depth"] > 1 + EPS else "(61.8%より深くまで行った)" if w["depth"] > .618 + EPS else ""
+    return yn(reach), txt + (" → 帯に届いた" if reach else " → 帯に届いていない") + deep + tail
 
 
 def k31_a(x):
@@ -591,6 +592,9 @@ def row(s, x, A):
     o.update({k: A[k][0] for k in ITEMS + ITEMS2}); o.update({f"{k}_why": A[k][1] for k in ITEMS + ITEMS2})
     g = axes(x); o.update(axis_count=sum(v == OK for v in g.values()), axis_wait=sum(v == WAIT for v in g.values()),
                           axis_A=g["A"], axis_B=g["B"], axis_C=g["C"], pattern_break=_pattern_break(x)[0])
+    w = x["R"]["wave"]["H4"]; old = x["R"].get("wave_old", {}); deep = w.get("depth", 0) if w.get("ok") else 0
+    o.update(wave_vs_flow=x["R"].get("wave_vs_flow", ""), wave_depth_over_618=deep if deep > .618 + EPS else "", wave_depth_over_100=deep if deep > 1 + EPS else "",
+             wave_old_changed=int(any(w.get(k) != old.get(k) for k in ("dir", "start_px", "end_px"))))
     o.update(K31_A=k31_a(x)[0], K31_A_why=k31_a(x)[1], K30_A=k30_a(x), K29_A=k29_a(x), A_same_as_B=wave_a(x)["same"])
     e, kind = scene_line(x); R = x["R"]
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
@@ -644,7 +648,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra

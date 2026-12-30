@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。項目の絵(場面の足+右に答え)。T より後の足は描かない。入る所・損切り・利確の線は描かない。
-python -B item_pics.py DIR [--out unseen1] B001 ...      1組目(I_)
+python -B item_pics.py DIR [--out unseen1] B001 ...      1組目(I_)。--out の後に --two でも可
 python -B item_pics.py DIR --two B001 ...                2組目(J_)
 python -B item_pics.py DIR --waves                        大きい波の6枚(waves/)
 
@@ -211,7 +211,7 @@ def wave_panel(fig, x, rect=(.035, .045, .565, .27), role=True):
 ARROW = {1: "上", -1: "下", 0: "様子見"}
 
 
-def two(c, s):
+def two(c, s, out_dir=None):
     x, A = I.answer(c, s); R = x["R"]
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
     fig.text(.008, .972, f"{s['id']}  2組目11項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
@@ -225,7 +225,8 @@ def two(c, s):
     for k, line in enumerate(textwrap.wrap(t, 75)):
         fig.text(.627, bottom - .033 - .015 * k, line, fontsize=11.5, va="top")
     bottom -= .08; no_trade_marks(fig)
-    OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"J_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
+    folder = OUT / out_dir if out_dir else OUT
+    folder.mkdir(parents=True, exist_ok=True); out = folder / f"J_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 
 
@@ -253,8 +254,7 @@ if __name__ == "__main__":
     m1, c = I.test_read.load(sys.argv[1]); S = {s["id"]: s for s in I.scenes()}
     ids = sys.argv[2:]; out_dir = None
     if ids[0] == "--waves": waves(c); ids = []
-    if ids and ids[0] == "--two":
-        for bid in ids[1:]: two(c, S[bid])
-        ids = []
     if ids and ids[0] == "--out": out_dir, ids = ids[1], ids[2:]
-    for bid in ids: one(c, S[bid], out_dir)
+    draw = one
+    if ids and ids[0] == "--two": draw, ids = two, ids[1:]
+    for bid in ids: draw(c, S[bid], out_dir)

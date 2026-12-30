@@ -228,6 +228,38 @@ def test_wave_a():
         assert I.wave_a(ctx(10))["same"] and I.wave_a(ctx())["same"] and I.k31_a(ctx(10))[0] == NG
 
 
+def test_big_wave_and_pull():
+    """大きい波 = 流れの向きの一番先と、そこから前 250 本の一番外。押し安値は山の足の中の安値も1分足の順で数える。上下反転で同じ。"""
+    n = 300; E = np.datetime64("2030-01-01T00:00", "ns") + np.arange(1, n + 1) * np.timedelta64(5, "m")
+    E1 = np.datetime64("2030-01-01T00:00", "ns") + np.arange(1, 5 * n + 1) * np.timedelta64(1, "m")
+    h = np.full(n, 100.5); l = np.full(n, 100.0); c = np.full(n, 100.2); o = c.copy()
+    l[20] = 90.0; l[60] = 95.0; h[290] = 110.0; l[295] = 105.0
+    h1, l1 = np.repeat(h, 5), np.repeat(l, 5); o1, c1 = np.repeat(o, 5), np.repeat(c, 5)
+    h1[:] = 100.3; l1[:] = 100.1
+    for j in range(n): h1[5 * j + 1], l1[5 * j + 3] = h[j], l[j]                       # 高値が先、安値が後
+    for sg in (1, -1):
+        m = lambda a, b, cc, dd: (a, b, cc, dd) if sg > 0 else (200 - a, 200 - cc, 200 - b, 200 - dd)
+        d = read.D({t: m(o, h, l, c) for t in read.TFS}, {t: E for t in read.TFS}, {})
+        d.arr["M1"] = m(o1, h1, l1, c1); d.end["M1"] = E1
+        S = np.full(n, sg); G = np.full(n, 30); d.memo[("flow", "H4")] = (S, G)
+        real = read.flow_series; read.flow_series = lambda dd, tf: (S, G)
+        try: w = read.wave_big(d, "H4", E[-1])
+        finally: read.flow_series = real
+        px = lambda v: v if sg > 0 else 200 - v
+        assert w["end_px"] == px(110.0) and w["start_px"] == px(95.0) and w["dir"] == sg, w   # 足20(90)は250本より前
+        piv = [(100, 120), ()]
+        h2, l2 = h.copy(), l.copy(); h2[100], h2[120] = 101.0, 102.0; l2[100] = 99.0; l2[110] = 99.5
+        for first, want in ((False, 99.0), (True, 99.5)):                                # 山の足100の安値が高値より後/前
+            h1b, l1b = np.full(5 * n, 100.3), np.full(5 * n, 100.1)
+            for j in range(n): h1b[5 * j + (3 if first else 1)], l1b[5 * j + (1 if first else 3)] = h2[j], l2[j]
+            d = read.D({t: m(o, h2, l2, c) for t in read.TFS}, {t: E for t in read.TFS}, {})
+            d.arr["M1"] = m(o1, h1b, l1b, c1); d.end["M1"] = E1
+            realp = read.pivots; read.pivots = lambda dd, tf: (set(piv[0]), set()) if sg > 0 else (set(), set(piv[0]))
+            try: q = read.pull(d, E[130], sg)
+            finally: read.pivots = realp
+            assert abs(q["px"] - px(want)) < 1e-9, (sg, first, q)
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -238,6 +270,7 @@ def fake():
         print(k, "期待", want, "結果", got, "OK" if got == want else f"違う: {why}")
     test_d30()
     test_wave_a()
+    test_big_wave_and_pull()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
