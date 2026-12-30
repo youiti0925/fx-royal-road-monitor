@@ -206,6 +206,14 @@ def table_lines(R):
     return pool(1)[::-1] + pool(-1)
 
 
+def view_text(R, tf, short=False):
+    """読みの流れ。様子見の時は、元の向きと、端の後に終値で一番深く戻した割合も書く。"""
+    if not R["view_deep"][tf]: return ARROW[R["view"][tf]]
+    was = R["flow_h4_held"] if tf == "H4" else R["flow"][tf]
+    p = round(100 * R["view_deep_pct"][tf])
+    return f"様子見(元は{ARROW[was]}、{p}%戻し)" if short else f"様子見(元は{ARROW[was]}、終値で {p}% 戻した)"
+
+
 def one(c, d, bid, t):
     T = np.datetime64(t.replace(" ", "T"), "ns"); R = read.read(c, T)
     fig = plt.figure(figsize=(32, 20))
@@ -225,10 +233,9 @@ def one(c, d, bid, t):
             if n - v <= limit: first = min(first, v)
         p = panels[tf] = Panel(fig, rect, d, tf, T, first)
         swings(p, T)
-        flow = R["flow_h4_held"] if tf == "H4" else R["flow"][tf]
-        title = f"{TFJ[tf]}  形={SHAPE[R['shape'][tf]]} 流れ={ARROW[flow]}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
+        title = f"{TFJ[tf]}  形={SHAPE[R['shape'][tf]]} 流れ={view_text(R, tf)}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
         if w.get("ok"):
-            title += f"  波 {w['pips']:.0f}pips 今の戻り{round(100 * w['now_ret'])}%"
+            title += ("\n" if R["view_deep"][tf] else "  ") + f"波 {w['pips']:.0f}pips 今の戻り{round(100 * w['now_ret'])}%"
             lo_, hi_ = w["band_lo_px"], w["band_hi_px"]
             if hi_ >= p.lo and lo_ <= p.hi: p.ax.axhspan(max(lo_, p.lo), min(hi_, p.hi), color="#ffd54f", alpha=.28)
             else: title += f"  帯 {lo_:.2f}〜{hi_:.2f}(枠の外)"
@@ -255,7 +262,8 @@ def one(c, d, bid, t):
         fig.text(.70, y[0], s, color=col, fontsize=fs); y[0] -= step
     head = lambda s: line(s, "black", 17, .021)
     head("流れ(足ごと)")
-    line("週 {W}  日 {D}  4時間 {h}  1時間 {H1}  15分 {M15}  5分 {M5}".format(h=ARROW[R["flow_h4_held"]], **{k: ARROW[v] for k, v in R["flow"].items()}))
+    for group in ((("週", "W"), ("日", "D"), ("4時間", "H4")), (("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))):
+        line("  ".join(f"{a} {view_text(R, k, True)}" for a, k in group))
     line("形(最後の山2つ・谷2つ) " + "  ".join(f"{a} {SHAPE[R['shape'][k]]}" for a, k in (("週", "W"), ("日", "D"), ("4時間", "H4"), ("1時間", "H1"), ("15分", "M15"), ("5分", "M5"))))
     head("今の流れの始点 → 端(どれを使うかは決めていない)")
     for tf in ("H4", "H1", "M15", "M5"):

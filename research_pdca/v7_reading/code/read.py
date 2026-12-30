@@ -19,6 +19,7 @@ WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)
 LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)
 STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01
 LINE_BACK, DOUBLE_ATR = 24, 0.5
+DEEP = .618                                                  # これより深く終値で戻したら様子見(M447。AI の仮定)
 
 
 class D:
@@ -114,6 +115,33 @@ def h4_held(d):
             G[i] = cur
         return s, G
     return d.m(("v7held",), f)
+
+
+# ---------------- 読みの流れ(深く戻したら様子見) ----------------
+def view_series(d, tf, series):
+    """足ごとの (読みの流れ, 様子見か, 端の後に終値で一番深く戻した割合)。
+    端(今の向きの一番先。ひげ)の足から後の終値が、始点→端の 61.8% より深ければ様子見。端の更新か向き・始点の変化まで続く。"""
+    def f():
+        o, h, l, c = d.arr[tf]; S, G = series; n = len(c)
+        V, deep, pct = S.astype(int).copy(), np.zeros(n, int), np.zeros(n)
+        key, E, st, worst = None, 0.0, 0.0, 0.0
+        for i in range(n):
+            sg, org = int(S[i]), int(G[i])
+            if sg == 0 or org < 0: key = None; continue
+            far, near = (h, l) if sg > 0 else (l, h)
+            new = key != (sg, org)
+            if new or sg * far[i] > sg * E:                  # 新しい波、または端の更新。端の足から数え直す
+                key = (sg, org)
+                j = org + int(np.argmax(sg * far[org:i + 1])) if new else i
+                E = float(far[j]); st = sg * float(np.min(sg * near[org:j + 1])); worst = 0.0; a = j
+            else:
+                a = i
+            size = sg * (E - st)
+            if size > 0: worst = max(worst, float(np.max(sg * (E - c[a:i + 1]))) / size)
+            pct[i] = worst
+            if worst > DEEP + EPS: V[i], deep[i] = 0, 1
+        return V, deep, pct
+    return d.m(("v7view", tf, id(series[0])), f)
 
 
 # ---------------- 今の波 ----------------
@@ -428,6 +456,11 @@ def read_data(d, T):
     R["flow"] = {tf: int(flow_series(d, tf)[0][d.n_at(tf, T) - 1]) for tf in TFS}          # M166 だけで読んだ向き
     R["shape"] = {tf: shape(d, T, tf) for tf in TFS}
     R["flow_h4_held"] = int(h4_held(d)[0][d.n_at("H4", T) - 1])
+    got = {tf: view_series(d, tf, h4_held(d) if tf == "H4" else flow_series(d, tf)) for tf in TFS}     # 読みの流れ(表示と列だけ)
+    at = {tf: d.n_at(tf, T) - 1 for tf in TFS}
+    R["view"] = {tf: int(got[tf][0][at[tf]]) for tf in TFS}
+    R["view_deep"] = {tf: int(got[tf][1][at[tf]]) for tf in TFS}
+    R["view_deep_pct"] = {tf: round(float(got[tf][2][at[tf]]), 3) for tf in TFS}
     R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
     R["levels"] = levels(d, T)
@@ -447,6 +480,7 @@ def row(R):
     """読みを、点検と一覧に使う平らな列にする。"""
     o = dict(close_px=R["close_px"], flow_h4_held=R["flow_h4_held"])
     o.update({f"flow_{k}": v for k, v in R["flow"].items()})
+    for a in ("view", "view_deep", "view_deep_pct"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
     o.update({f"shape_{k}": v for k, v in R["shape"].items()})
     for tf, w in R["wave"].items():
         o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok one_bar moved start0_px start0_t start_px start_t end_px end_t bars pips now_ret depth band_lo_px band_hi_px in_band".split()})

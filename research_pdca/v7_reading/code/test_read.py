@@ -55,7 +55,7 @@ def canon(x, key="", mirror=False, parent=""):
     if isinstance(x, str): return NAMES.get(x, x) if mirror else x
     if x is None: return None
     f = float(x)
-    if mirror and (key == "px" or key.endswith("_px") or (key in SIGNED and (key in ("flow_h4_held", "dir", "role", "from_kind") or parent in ("flow", "shape")))): f = -f
+    if mirror and (key == "px" or key.endswith("_px") or (key in SIGNED and (key in ("flow_h4_held", "dir", "role", "from_kind") or parent in ("flow", "shape", "view")))): f = -f
     return round(f, 6) + 0.0
 
 

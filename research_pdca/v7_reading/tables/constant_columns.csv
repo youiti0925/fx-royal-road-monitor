@@ -1,5 +1,8 @@
 # 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
 column,value,n
+view_deep_W,0,131
+view_deep_D,0,131
+view_deep_H4,0,131
 shape_W,1,131
 wave_H4_ok,1,131
 wave_H4_one_bar,0,131
