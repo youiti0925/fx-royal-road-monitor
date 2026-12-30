@@ -36,7 +36,7 @@ def mirror_x(x):
     for k in ("E", "S", "TP", "src"):
         if k in y: y[k] = -y[k]
     if "dw" in y: y["dw"] = [(-p, n) for p, n in y["dw"]]
-    for k in ("shapes", "pivots", "sr", "moves"):
+    for k in ("shapes", "pivots", "sr", "moves", "dwl"):
         if k in y: y[k] = [dict(q, px=-q["px"]) for q in y[k]]
     return y
 
@@ -202,6 +202,33 @@ def test_dw_levels_match_read():
     assert {round(p, 2) for p, _ in got} >= {100.40, 100.90}
     w = read.walls(d, T)["above"]
     assert w["px"] <= min(p for p, _ in got if p > 100) + 1e-9             # read の壁は、直近5日の高値が足される分だけ近いか同じ
+
+
+def test_k57_uses_k10_walls():
+    """K10 が壁にする日足の山谷が利確の所にあれば、K57 も線として見る。1pip以内は1本。越えられた物は印と記録の列。"""
+    for sg in (1, -1):
+        px = 100.45 if sg > 0 else 99.55
+        bar = (100, px, 99.9, 100) if sg > 0 else (100, 100.1, px, 100)
+        cross = (100, px + .1, 99.9, px + .05) if sg > 0 else (100, 100.1, px - .1, px - .05)
+        for extra, crossed in (({}, False), ({("D", 1150): cross}, True)):
+            d, T = flat(atr=dict(H4=.4), bars={("D", 1100): bar, **extra})
+            assert any(abs(p - px) < 1e-9 for p, _ in S.dw_levels(d, T))
+            x = base(d=d, sg=sg, E=100 + sg * .2, S=100 + sg * .1, TP=px)
+            x["dwl"] = S.dw_lines(d, T)
+            x["sr"] = S.supports(x, [])
+            line = [m for m in x["sr"] if abs(m["px"] - px) < 1e-9]
+            assert len(line) == 1 and line[0].get("crossed", False) == crossed and ("(一度越えられた)" in line[0]["name"]) == crossed
+            a, why = S.k57(x)
+            assert a == OK and "日足の山谷" in why
+            own = dict(x, sr=[m for m in x["sr"] if not m.get("crossed")])
+            assert (S.k57(own)[0] != OK) == crossed
+    near = dict(px=100.455, name="日足の山", broken=False, unconf=False)       # 0.5pip違いは 1本にまとめる
+    d, T = flat(bars={("D", 1100): (100, 100.45, 99.9, 100)})
+    x = base(d=d); x["dwl"] = S.dw_lines(d, T)
+    got = [m for m in S.supports(x, [near]) if abs(m["px"] - 100.45) <= .01]
+    assert [m["name"] for m in got] == ["日足の山"]
+    got = [m for m in S.supports(x, [dict(near, broken=True)]) if abs(m["px"] - 100.45) <= .01]
+    assert [m["name"] for m in got] == ["日足の山谷"]                          # 越えられた4時間足の物は入れず、日足の方が残る
 
 
 def real(folder):

@@ -61,13 +61,29 @@ def atr(x, tf):
     return float(d.X["atr"][tf][i])
 
 
-def dw_levels(d, T):
-    """日足・週足の山谷(read.walls と同じ拾い方)。-> [(値段, 名前)]"""
+def dw_swings(d, T):
+    """日足・週足の山谷(read.walls と同じ拾い方)。-> [dict(px, name, tf, q=足の番号, side=+1山/-1谷)]"""
     got = []
     for tf, name, k, last in (("D", "日足の山谷", 5, 800), ("W", "週足の山谷", 2, 200)):
-        n = d.n_at(tf, T); o, h, l, c = (a[max(0, n - last):n] for a in d.arr[tf])
-        got += [(float(p), name) for p, _ in read.upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]
+        n = d.n_at(tf, T); a = max(0, n - last); o, h, l, c = (v[a:n] for v in d.arr[tf])
+        got += [dict(px=float(p), name=name, tf=tf, q=a + i, side=1 if float(p) == float(h[i]) else -1)
+                for p, i in read.upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]
     return got
+
+
+def dw_levels(d, T):
+    """K10 の壁の一覧。-> [(値段, 名前)]"""
+    return [(m["px"], m["name"]) for m in dw_swings(d, T)]
+
+
+def dw_lines(d, T):
+    """同じ日足・週足の山谷を K57 の線の形にする。山の後で終値が上へ(谷は下へ)出ていれば名前に「(一度越えられた)」。"""
+    out = []
+    for m in dw_swings(d, T):
+        b = broken(d, m["tf"], T, m["q"], m["px"], m["side"])
+        out.append(dict(px=m["px"], name=m["name"] + ("(一度越えられた)" if b else ""), broken=b, crossed=b, unconf=False,
+                        tf=m["tf"], t=str(d.end[m["tf"]][m["q"]])[:16], side=m["side"]))
+    return out
 
 
 def broken(d, tf, T, q, px, sg):
@@ -237,9 +253,12 @@ def k56(x):
 
 
 def supports(x, pivots):
-    """支え・抵抗: 越えられていない日足・4時間足の山谷と、1円のキリ番(利確の近くと、入る値段の先の一番近い物)。"""
+    """支え・抵抗: 越えられていない日足・4時間足の山谷と、K10 と同じ日足・週足の山谷(越えられた物も印を付けて)と、
+    1円のキリ番(利確の近くと、入る値段の先の一番近い物)。山谷どうしは 1pip 以内なら 1本(越えられていない方を残す)。"""
     sg, E = x["sg"], x["E"]
     out = [dict(p) for p in pivots if not p["broken"]]
+    for m in sorted(x.get("dwl", []), key=lambda m: m["crossed"]):
+        if all(abs(m["px"] - q["px"]) > read.TOUCH + EPS for q in out): out.append(dict(m))
     yen = float(np.floor(E + 1e-9) + 1 if sg > 0 else np.ceil(E - 1e-9) - 1)
     for y in sorted({yen, float(round(x["TP"]))}): out.append(dict(px=y, name="1円のキリ番"))
     return out
@@ -253,7 +272,7 @@ def nearest(x, lines):
 def k57(x):
     """利確が線(支え・抵抗か値幅の先)の0.1ATR以内で、しかも入る値段より線の方に近い時だけ○(同じ距離は×)。"""
     sg, TP = x["sg"], x["TP"]; tol = NEAR_ATR * atr(x, "H4"); to_entry = round(100 * sg * (TP - x["E"]), 1)
-    head = f"利確{TP:.3f}(表の名前={x['tp_name']})。入る値段から{to_entry:.1f}pips。"; good, far = [], []
+    name = x.get("tp_show"); head = f"利確{TP:.3f}({name + '。' if name else ''}表の名前={x['tp_name']})。入る値段から{to_entry:.1f}pips。"; good, far = [], []
     for word, lines in (("支え・抵抗", x["sr"]), ("型の値幅の先", x["moves"])):
         hit = sorted((m for m in lines if abs(m["px"] - TP) <= tol + EPS), key=lambda m: abs(m["px"] - TP))
         if not hit: continue
@@ -282,6 +301,16 @@ FUNCS = dict(K03=k03, K10=k10, K53=k53, K54=k54, K56=k56, K57=k57)
 
 
 # ---------------- 1場面 ----------------
+def tp_show(x):
+    """表の名前が「型の一番高い(低い)所」なのに、読みでは場面の足に型が無い時の呼び方。値は変えない。他は None。
+    表の名前は v6m.pattern_end(前のプログラムの 2本の線の端と触れた点の一番外)で付く。"""
+    if not x["tp_name"].startswith("型の一番") or "型なし" not in x["R"]["pattern"][x["tf"]]["name"]: return None
+    d, tf, sg = x["d"], x["tf"], x["sg"]; e, _ = I.scene_line(x); word = ("高い", "山") if sg > 0 else ("低い", "谷")
+    if e is not None and abs(float(d.arr[tf][1 if sg > 0 else 2][int(e["ln"][0])]) - x["TP"]) <= read.TOUCH + EPS:
+        return f"場面の線の始まりの{word[1]}"
+    return f"前のプログラムの2本の線で一番{word[0]}所"
+
+
 def context(d, R, s, ev):
     x = dict(s, d=d, R=R, events=ev)
     T = np.datetime64(R["T"], "ns"); n5 = d.n_at("M5", T)
@@ -290,7 +319,9 @@ def context(d, R, s, ev):
     x["shapes"], x["shape_why"] = stop_shapes(x)
     x["pivots"] = pivot_lines(d, T, s["sg"])
     x["moves"], x["move_why"] = measured_moves(x)
+    x["dwl"] = dw_lines(d, T)
     x["sr"] = supports(x, x["pivots"])
+    x["tp_show"] = tp_show(x)
     return x
 
 
@@ -322,6 +353,8 @@ def columns(x):
     y = dict(x, pivots=hard, sr=supports(x, hard)); a, b = nearest(x, x["sr"]), nearest(y, y["sr"])
     o["unconf_nearest_changed"] = int((a is None) != (b is None) or (a is not None and abs(a["px"] - b["px"]) > 1e-9))
     o["K57_confirmed_only"] = k57(y)[0]
+    own = dict(x, sr=[m for m in x["sr"] if not m.get("crossed")])          # ○ の理由が一度越えられた線だけなら 1
+    o["K57_by_crossed_line"] = int(k57(x)[0] == OK and k57(own)[0] != OK)
     o["K10_h4atr"] = w["h4_answer"]; o["stop_is_shape_price"] = stop_at_shape(x)
     o["moves"] = " / ".join(f"{m['name']} {m['px']:.3f}({height_text(m)})" for m in x["moves"]); o["moves_why"] = "、".join(x["move_why"])
     e, _ = I.scene_line(x)
@@ -519,7 +552,7 @@ def picture(c, s, out_dir):
     stop_pips = col["stop_pips"]
     items.append((E, f"{gate.entry_label(sg, E, S_, TP)} {E:.3f}", "black", "-", 2.0, width - 8))
     items.append((S_, f"損切り {S_:.3f}({stop_pips}pips)", P.RED, "-", 2.6, width - 8))
-    items.append((TP, f"利確 {TP:.3f}({col['tp_pips']}pips・{s['tp_name']})", P.GRN, "-", 2.6, width - 8))
+    items.append((TP, f"利確 {TP:.3f}({col['tp_pips']}pips・{x['tp_show'] or s['tp_name']})", P.GRN, "-", 2.6, width - 8))
     for k, color in (("pull", P.BRN), ("shoulder", "#ad1457"), ("level", P.ORG)):
         q = shapes.get(k)
         if q:
@@ -533,8 +566,9 @@ def picture(c, s, out_dir):
     if major and major.get("t") and p.lo <= major["px"] <= p.hi:          # 支え・抵抗の元の山谷(大きい足の中で一番外の場面の足)に印
         i = int(np.searchsorted(d.end[major["tf"]], np.datetime64(major["t"], "ns")))
         lo_, hi_ = (int(np.searchsorted(d.end[tf], d.end[major["tf"]][k], "right")) for k in (i - 1, i))
+        side = major.get("side", sg)                                     # 日足・週足の線は元が山か谷かで印の足を選ぶ
         if hi_ > lo_:
-            j = lo_ + int(np.argmax(sg * d.arr[tf][1 if sg > 0 else 2][lo_:hi_])) - p.a
+            j = lo_ + int(np.argmax(side * d.arr[tf][1 if side > 0 else 2][lo_:hi_])) - p.a
             if 0 <= j <= width: p.ax.plot(j, major["px"], "s", ms=11, mfc="none", mec=P.BLUE, mew=2.2)
     shown = []
     for px, text, color, ls, lw, x0 in items:
