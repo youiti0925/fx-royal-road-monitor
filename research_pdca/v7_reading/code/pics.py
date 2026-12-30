@@ -208,7 +208,9 @@ def table_lines(R):
 
 def view_text(R, tf, short=False):
     """読みの流れ。様子見の時は、元の向きと、端の後に終値で一番深く戻した割合も書く。"""
-    if not R["view_deep"][tf]: return ARROW[R["view"][tf]]
+    if not R["view_deep"][tf]:
+        if R["view_conflict"].get(tf): return f"様子見(大きい波は{ARROW[R['flow_h4_held']]}、今の波は{ARROW[R['flow'][tf]]})"
+        return ARROW[R["view"][tf]]
     was = R["flow_h4_held"] if tf == "H4" else R["flow"][tf]
     p = round(100 * R["view_deep_pct"][tf])
     return f"様子見(元は{ARROW[was]}、{p}%戻し)" if short else f"様子見(元は{ARROW[was]}、終値で {p}% 戻した)"
@@ -235,7 +237,7 @@ def one(c, d, bid, t):
         swings(p, T)
         title = f"{TFJ[tf]}  形={SHAPE[R['shape'][tf]]} 流れ={view_text(R, tf)}" + (f"(M166だけなら {ARROW[R['flow'][tf]]})" if tf == "H4" else "")
         if w.get("ok"):
-            title += ("\n" if R["view_deep"][tf] else "  ") + f"波 {w['pips']:.0f}pips 今の戻り{round(100 * w['now_ret'])}%"
+            title += ("\n" if R["view_deep"][tf] or R["view_conflict"].get(tf) else "  ") + f"波 {w['pips']:.0f}pips 今の戻り{round(100 * w['now_ret'])}%"
             lo_, hi_ = w["band_lo_px"], w["band_hi_px"]
             if hi_ >= p.lo and lo_ <= p.hi: p.ax.axhspan(max(lo_, p.lo), min(hi_, p.hi), color="#ffd54f", alpha=.28)
             else: title += f"  帯 {lo_:.2f}〜{hi_:.2f}(枠の外)"

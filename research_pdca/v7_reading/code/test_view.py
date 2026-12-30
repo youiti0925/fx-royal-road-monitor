@@ -1,4 +1,5 @@
-"""実験。観測専用 / READY通知不可 / 売買未使用。様子見の決まりを作り物の足で試す。python -B test_view.py"""
+"""実験。観測専用 / READY通知不可 / 売買未使用。様子見の決まりを作り物の足で試す。python -B test_view.py [控えのフォルダ]
+フォルダを渡すと、実データの2場面(M450 と B129)の4時間足も試す。"""
 import sys
 sys.dont_write_bytecode = True
 import read
@@ -25,3 +26,15 @@ for name, extra, want in (("端の直後", [], (1, 0, 1)), ("ひげだけ70%", w
     got = run(extra)
     print(name, got, "OK" if got == want else f"違う(期待 {want})")
     assert got == want
+
+if len(sys.argv) > 1:                                  # 実データ。4時間足の「大きい波と今の波が逆」
+    import test_read
+    d = read.prep(test_read.load(sys.argv[1])[1])
+    cases = (("M450 2022-11-24 15:00(日本時間)", "2022-11-24T06:00", (-1, 0)),
+             ("B129", dict(test_read.times())["B129"].replace(" ", "T"), (0, 1)))
+    for name, T, want in cases:
+        R = read.read_data(d, T); got = (R["view"]["H4"], R["view_conflict"]["H4"])
+        i = d.n_at("H4", np.datetime64(T, "ns")) - 1
+        print(name, "(view_H4, 逆)=", got, "止めた向き", R["flow_h4_held"], "M166", R["flow"]["H4"], "形", R["shape"]["H4"],
+              "M166の波の深い戻り", int(read.view_series(d, "H4", read.flow_series(d, "H4"))[1][i]), "OK" if got == want else f"違う(期待 {want})")
+        assert got == want

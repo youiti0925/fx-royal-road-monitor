@@ -144,6 +144,13 @@ def view_series(d, tf, series):
     return d.m(("v7view", tf, id(series[0])), f)
 
 
+def conflict_h4(d, T, R):
+    """4時間足だけの様子見(大きい波と今の波が逆)。(a) 止めた向きと M166 の向きが逆 (b) 形が M166 と同じ (c) M166 の波が深く戻していない。
+    反対の向きには切り替えない(M450)。深い戻りの様子見(view_deep)とは別の理由。"""
+    i = d.n_at("H4", T) - 1; raw = flow_series(d, "H4"); m = int(raw[0][i])
+    return int(m != 0 and R["flow_h4_held"] == -m and R["shape"]["H4"] == m and not view_series(d, "H4", raw)[1][i])
+
+
 # ---------------- 今の波 ----------------
 def wave(d, tf, T, series):
     n = d.n_at(tf, T); S, G = series
@@ -461,6 +468,8 @@ def read_data(d, T):
     R["view"] = {tf: int(got[tf][0][at[tf]]) for tf in TFS}
     R["view_deep"] = {tf: int(got[tf][1][at[tf]]) for tf in TFS}
     R["view_deep_pct"] = {tf: round(float(got[tf][2][at[tf]]), 3) for tf in TFS}
+    R["view_conflict"] = dict(H4=conflict_h4(d, T, R))
+    if R["view_conflict"]["H4"]: R["view"]["H4"] = 0
     R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
     R["levels"] = levels(d, T)
@@ -480,7 +489,7 @@ def row(R):
     """読みを、点検と一覧に使う平らな列にする。"""
     o = dict(close_px=R["close_px"], flow_h4_held=R["flow_h4_held"])
     o.update({f"flow_{k}": v for k, v in R["flow"].items()})
-    for a in ("view", "view_deep", "view_deep_pct"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
+    for a in ("view", "view_deep", "view_deep_pct", "view_conflict"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
     o.update({f"shape_{k}": v for k, v in R["shape"].items()})
     for tf, w in R["wave"].items():
         o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok one_bar moved start0_px start0_t start_px start_t end_px end_t bars pips now_ret depth band_lo_px band_hi_px in_band".split()})
