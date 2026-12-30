@@ -2115,3 +2115,6 @@ Pdca回せてるね
 ===== M553 | typed | 2026-12-30 | kind=typed(絵 docs/research/ask_target/target_rule.png の損切りについて) =====
 もう言うの疲れた
 損切りは今のグラフで位置あってるんだよね？
+
+===== M554 | typed | 2026-12-30 | kind=typed =====
+確認だけど、勢いがないときの条件はどんな感じなの？覚えてる？
