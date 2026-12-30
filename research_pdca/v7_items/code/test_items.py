@@ -339,6 +339,30 @@ def test_d37_to_d40():
     R["wave_wide"]["H4"][1000] = dict(w, start_px=98.0); assert read.wave_cut(R, "H4") == 1
 
 
+def test_d41_d44():
+    """K27: 線の端だけが近くにある→除くと0個。K23 の採点は4条件それぞれ境目の上下。"""
+    UP = np.array([100.0])
+    f = lambda px=100.2, stops=3, breaks=2, up=UP, w=.3: I.flags4(px, up, w, stops, breaks)
+    assert f() == (True, True, True, True)
+    assert f(w=.2)[0] is True and f(w=.19)[0] is False and f(up=np.array([]))[0] is False
+    assert f(stops=2)[1] is False and f(stops=3)[1] is True
+    assert f(px=100.2)[2] is True and f(px=100.201)[2] is False and f(px=99.8)[2] is True and f(px=99.799)[2] is False
+    assert f(breaks=2)[3] is True and f(breaks=3)[3] is False
+    low_ = np.full(N, 99.0); low_[20], low_[30] = 98.0, 98.5
+    hh = H.copy(); hh[45] = 105.0 + SL * (50 - 10)
+    for touches, want in (([], (1, 0)), ([45], (1, 0))):
+        e = entry(LN, "次の足待ち", brk=50); a, v, b, sl, _ = e["ln"]
+        e["ln"] = (45, float(v6h.at(e["ln"], 45)), b, sl, []) if not touches else (a, v, b, sl, [45])
+        ctx = x(upper(e), data(h=hh, l=low_, piv_h=(45,), piv_l=(20, 30)))
+        lv_at = float(v6h.at(e["ln"], 50)); ctx["d"].arr["M5"][1][45] = lv_at
+        for t_ in read.TFS: ctx["d"].arr[t_][1][45] = lv_at
+        assert I.k27_counts(ctx) == want, (touches, I.k27_counts(ctx))
+        assert "(線の触れた点を除くと 0 個)" in I.k27(ctx)[1]
+    e = entry(LN, "次の足待ち", brk=50); ctx = x(upper(e), data(h=hh, l=low_, piv_h=(45,), piv_l=(20, 30)))
+    for t_ in read.TFS: ctx["d"].arr[t_][1][45] = float(v6h.at(e["ln"], 50))
+    assert I.k27_counts(ctx) == (1, 1), I.k27_counts(ctx)                # 線に使っていない山は残る
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -354,6 +378,7 @@ def fake():
     test_round3b()
     test_d35_d36()
     test_d37_to_d40()
+    test_d41_d44()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
@@ -394,6 +419,10 @@ def real(folder, budget):
         c2 = read.v5.C(m1[m1.t < cut].reset_index(drop=True), cut)
         ctx, A = I.answer(c2, s); got = I.row(s, ctx, A)
         S[s["id"]] = [k for k in got if str(got[k]) != str(full[s["id"]][k])]
+        L = ctx["R"]["levels_raw"]
+        for q in L[::max(1, len(L) // 6)]:                       # D41: 同じ値段・同じ足なら、採点の関数は読みの旗と同じ
+            got4 = I.score4(ctx["d"], I.now64(ctx), q["tf"], q["px"])["f"]
+            if got4 != tuple(bool(q[k]) for k in ("f1_upper", "f2_touch3", "f3_round", "f4_breaks_lt3")): S[s["id"]].append("score4")
         if time.time() - start > budget: break
     p.write_bytes(pickle.dumps({**S, "_stamp": I.stamp()}))
     bad = {k: v for k, v in S.items() if v}

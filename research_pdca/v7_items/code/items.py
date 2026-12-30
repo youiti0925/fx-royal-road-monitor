@@ -253,6 +253,70 @@ def k23(x):
                         f"止め{q['stops']}回={yn(f[1])} キリ番まで{q['round_pips']}pips={yn(f[2])} 抜け{q['breaks']}回={yn(f[3])}" + tail)
 
 
+# ---------------- D41: 場面で使う線にも同じ4条件(記録だけ。K23 の答えは変えない) ----------------
+NONE4 = "無し"
+K23_EXTRA = ("K23_wall", "K23_target", "K23_role", "K23_best_near")
+COND4 = ("上の足で引ける", "止め3回以上", "キリ番20pips以内", "抜け3回未満")
+SCORE_TF = "H1"                                # 足を持たない値段(壁・利確)を数える足(AI の仮定)
+STOPS = HERE.parent / "v7_stops/tables/stops_131.csv"
+
+
+def flags4(px, UP, UPW, stops, breaks):
+    """4条件(read.levels の f1〜f4 と同じ式)。"""
+    return (bool((np.abs(UP - px) <= UPW + EPS).any()), stops >= 3, bool(abs(px - np.round(px)) <= .20 + EPS), breaks < 3)
+
+
+def score4(d, T, tf, px):
+    """値段 px を tf の足で、read.levels と同じ数え方で採点する。"""
+    off = d.off.get(tf, 0); n = d.n_at(tf, T); o, h, l, c = (v[off:n] for v in d.arr[tf]); atr = d.X["atr"][tf][:n - off]; a = max(0, len(c) - read.LEVEL_LOOK[tf])
+    got, _ = read.v5.touch_events(o, h, l, c, atr, px, a, len(c))
+    side = np.where(c[a:] > px + read.Z, 1, np.where(c[a:] < px - read.Z, -1, 0)); side = side[side != 0]
+    breaks = int((np.diff(side) != 0).sum()); UP, UPW = read.upper_swings(d, T, tf)
+    return dict(f=flags4(px, UP, UPW, len(got), breaks), stops=len(got), breaks=breaks)
+
+
+def marks4(f):
+    return "".join(yn(v) for v in f)
+
+
+def text4(px, f, stops, breaks):
+    return (f"上の足で引ける={yn(f[0])} 止め{stops}回={yn(f[1])} キリ番まで{100 * abs(px - np.round(px)):.1f}pips={yn(f[2])} 抜け{breaks}回={yn(f[3])}")
+
+
+def stops_rows():
+    T = pd.read_csv(STOPS, comment="#")
+    return {(str(np.datetime64(r.T_utc.replace(" ", "T"), "s")), r.side, r.tf): r for r in T.itertuples()}
+
+
+def _price4(x, px, name):
+    """足を持たない値段: 1時間足で数える。ほかの足で数えた形は文に残す。-> (答え, 文, ○×4つ)"""
+    d = x["d"]; T = now64(x); q = score4(d, T, SCORE_TF, px)
+    other = "、".join(f"{TFJ[t]}足 {marks4(score4(d, T, t, px)['f'])}" for t in ("H4", "M15"))
+    return yn(all(q["f"])), f"{px:.3f}({name}。{TFJ[SCORE_TF]}足で数える) {text4(px, q['f'], q['stops'], q['breaks'])} / 参考(4条件の順): {other}", marks4(q["f"])
+
+
+def k23_lines(x, stops=None):
+    """-> {列: (○/×/無し, 文, 4条件の○×)}。壁と利確の値段は v7_stops の表から(場面の時刻の物)。"""
+    out = {}; R = x["R"]
+    r = (stops if stops is not None else stops_rows()).get((str(now64(x).astype("datetime64[s]")), "買い" if x["sg"] > 0 else "売り", x["tf"]))
+    for k, col, name, what in (("K23_wall", "wall_px", "wall_name", "先の壁"), ("K23_target", "tp1", "tp1_name", "利確の線")):
+        px = None if r is None else getattr(r, col)
+        out[k] = (NONE4, f"{what}の値段が v7_stops の表に無い", "") if px is None or pd.isna(px) else _price4(x, float(px), f"{what}={getattr(r, name)}")
+    q = _role(x)[0]
+    if q is None: out["K23_role"] = (NONE4, "入る向きの役割が変わった線が無い", "")
+    else:
+        f = tuple(bool(q[k]) for k in ("f1_upper", "f2_touch3", "f3_round", "f4_breaks_lt3"))
+        out["K23_role"] = (yn(all(f)), f"{q['px']:.3f}(役割が変わった線。{TFJ[q['tf']]}足) {text4(q['px'], f, q['stops'], q['breaks'])}", marks4(f))
+    near = atr_h4(x); L = [q for q in R.get("levels_raw", R["levels"]) if q["dist_pips"] <= near + EPS]
+    fs = lambda q: tuple(bool(q[k]) for k in ("f1_upper", "f2_touch3", "f3_round", "f4_breaks_lt3"))
+    if not L: out["K23_best_near"] = (NONE4, f"今の終値の前後 {near:.0f}pips(4時間足ATR)に水平の線が無い", "")
+    else:
+        q = min(L, key=lambda q: (-sum(fs(q)), q["dist_pips"], q["px"], q["tf"])); f = fs(q)
+        bad = "・".join(c for c, v in zip(COND4, f) if not v) or "無し"
+        out["K23_best_near"] = (yn(all(f)), f"前後{near:.0f}pipsで一番多く満たす線 {q['px']:.3f}({TFJ[q['tf']]}足の山谷、{q['dist_pips']:.1f}pips) 満たす数{sum(f)}/4 × の条件: {bad}。{text4(q['px'], f, q['stops'], q['breaks'])}", marks4(f))
+    return out
+
+
 def k25(x):
     R, tf = x["R"], x["tf"]; name = R["pattern"][tf]["name"]
     if name not in CONVERGE: return NA, f"{TFJ[tf]}足に狭くなる型が無い(読みの型={name})"
@@ -263,6 +327,24 @@ def k25(x):
     e, _ = scene_line(x)
     other = "" if e is None or e["pat"] or since_break(x, e) is None else f"(場面の線は型の線でない斜めの線で、{e['brk_t']}に抜けている。型の中かどうかは型の2本で見る)"
     return yn(bool(broke)), f"{name}: 上の線={st['upper']} 下の線={st['lower']} → {'抜けた後' if broke else '型の中'}{other}"
+
+
+def k27_cluster(x, e, ref):
+    """(3) の山谷。-> (線の値, ATR, 全部, D44: 場面の線の両端と間の触れに使った山谷を除いた物)"""
+    d, tf, sg = x["d"], x["tf"], x["sg"]
+    lv = float(v6h.at(e["ln"], ref)); A = float(d.X["atr"][tf][ref - 1 - d.off.get(tf, 0)])
+    near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]
+    own = {int(e["ln"][0]), int(e["ln"][2])} | {int(j) for j in e["ln"][4]}
+    return lv, A, near, [q for q in near if q not in own]
+
+
+def k27_counts(x):
+    """D44 の列。抜けた線が無ければ None。"""
+    e, _ = scene_line(x)
+    if e is None or not e["brk_t"] or e["state"] == "抜けていない": return None
+    ref = x["d"].n_at(x["tf"], np.datetime64(e["brk_t"], "ns") - np.timedelta64(5, "m"))
+    _, _, near, other = k27_cluster(x, e, ref)
+    return len(near), len(other)
 
 
 def k27(x):
@@ -279,10 +361,9 @@ def k27(x):
         one = yn(read.step(px[P[0]], px[P[1]]) == sg)
         t1 = f"{'谷' if sg > 0 else '山'}{px[P[0]]:.3f}→{px[P[1]]:.3f}"
     # (3) 線の向こうに損切りがたまる所: 前の作り(missing_items k27 の印3)= 直近100本の確定した山(売りは谷)が、線の値から0.5ATR以内
-    lv = float(v6h.at(e["ln"], ref)); A = float(d.X["atr"][tf][ref - 1 - d.off.get(tf, 0)])
-    near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]
+    lv, A, near, other = k27_cluster(x, e, ref)
     vals = [f"{d.arr[tf][1 if sg > 0 else 2][q]:.3f}" for q in near[-3:]]
-    three = yn(bool(near)); t3 = f"線の値{lv:.3f}の±{.5 * A * 100:.1f}pipsに{'山' if sg > 0 else '谷'}{len(near)}個{' ' + ','.join(vals) if vals else ''}"
+    three = yn(bool(near)); t3 = f"線の値{lv:.3f}の±{.5 * A * 100:.1f}pipsに{'山' if sg > 0 else '谷'}{len(near)}個{' ' + ','.join(vals) if vals else ''}(線の触れた点を除くと {len(other)} 個)"
     all3 = (one, two, three)
     ans = NG if NG in all3 else UNK if UNK in all3 else OK
     failed = e["state"] == "抜け失敗"
@@ -730,6 +811,9 @@ def row(s, x, A):
         o.update({f"{head}_{k}_{a}": R["wave_wide"][tf][k].get("start_" + a, "") for k in read.WIDE_LOOK for a in ("px", "t")})
         o[f"{head}_cut"] = read.wave_cut(R, tf)
         o[f"{pre}K31_wide"], o[f"{pre}K31_wide_why"] = k31_wide(x, tf)
+    for k, v in k23_lines(x).items(): o[k], o[f"{k}_why"], o[f"{k}_flags"] = v
+    n = k27_counts(x)
+    o.update(K27_cluster_all="" if n is None else n[0], K27_cluster_not_line="" if n is None else n[1], K27_3_not_line="" if n is None else int(n[1] > 0))
     e, _ = scene_line(x)
     kind = "" if e is None else "型の線" if e["pat"] else "斜めの線"          # この列は型の2本かどうか。呼び名(D36)とは別
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
@@ -740,7 +824,7 @@ def row(s, x, A):
 
 def stamp():
     """items.py と read.py の中身の印。違う控えは使わない。"""
-    return hashlib.sha256(Path(__file__).read_bytes() + Path(read.__file__).read_bytes()).hexdigest()
+    return hashlib.sha256(Path(__file__).read_bytes() + Path(read.__file__).read_bytes() + STOPS.read_bytes()).hexdigest()
 
 
 def cached(folder, name="items.pkl"):
@@ -784,7 +868,7 @@ def report(folder):
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
     second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side"] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
-    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5", "K18_steepest", "K18_outermost"] + [f"shape_broken_{t}" for t in read.TFS]),
+    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5", "K18_steepest", "K18_outermost"] + [f"shape_broken_{t}" for t in read.TFS] + [f"{k}{v}" for k in K23_EXTRA for v in ("", "_why", "_flags")] + ["K27_cluster_all", "K27_cluster_not_line", "K27_3_not_line"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra
         out = HERE / "tables" / table; out.write_text(head); T[cols].to_csv(out, mode="a", index=False)

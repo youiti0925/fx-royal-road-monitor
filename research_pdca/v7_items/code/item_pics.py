@@ -120,10 +120,14 @@ def panel(fig, A, items=None, top=.955):
     return y[0]
 
 
+def after(s):
+    return f"  抜けた足の {s['after']} 本後{s.get('note', '')}" if s.get("after") else ""
+
+
 def one(c, s, out_dir=None):
     x, A = I.answer(c, s); R = x["R"]
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
-    fig.text(.008, .972, f"{s['id']}  14項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
+    fig.text(.008, .972, f"{s['id']}  14項目{after(s)}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
     fig.text(.035, .93, "絵の時刻は日本時間。右の文は UTC(−9時間)。◇山1・谷2=形(K13)に使った山谷。灰の点線=ほかの候補の線。橙=すぐ後ろの水平線。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
     hidden = chart(fig, x)
     if hidden: A = dict(A, K14=(A["K14"][0], A["K14"][1] + f"。終値で割った最初の足 {hidden} UTC(絵の窓の外)"))
@@ -243,7 +247,7 @@ def role_zoom(fig, x, rect=(.635, .04, .355, .175)):
 def two(c, s, out_dir=None):
     x, A = I.answer(c, s); R = x["R"]
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
-    fig.text(.008, .972, f"{s['id']}  2組目11項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
+    fig.text(.008, .972, f"{s['id']}  2組目11項目{after(s)}  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
     fig.text(.035, .935, "絵の時刻は日本時間。右の文は UTC(−9時間)。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
     chart2(fig, x); wave_panel(fig, x)
     g = I.axes(x)
