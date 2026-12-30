@@ -17,5 +17,8 @@ cat <<'TXT'
 12. 設計を書く・作業役に渡す前に、下の「所有者が言った売買の決まり」を 1 行ずつ照らしたか。損切りは近いか(所有者 M481–M483)。
 13. 入るのを止める条件を足していないか。悪い所を見つけたら、止めずに ○× の列にして全部出す。回数が減ったら止まる。止める条件を足すのは所有者に聞いてから(所有者 M478・M524)。
 TXT
+D="$(dirname "$0")/../../docs/research/DEFECTS.csv"
+echo "14. 直っていない不具合の数: $(grep -c ',open' "$D" 2>/dev/null)。0 になるまで、入り方・損切り・利確の新しい形を作らない(所有者 M534、LESSONS 23)。直っていない物:"
+grep ',open' "$D" 2>/dev/null | cut -d, -f1-2
 cat "$(dirname "$0")/../../research_pdca/materials/OWNER_TRADE_RULES.md" 2>/dev/null
 exit 0
