@@ -126,7 +126,10 @@ def short_text(r, ex_name, ctx_name):
             f"損切り {r.stop_pips:.1f}pips", f"中心線まで {r.center_pips:+.1f}({r.rr_center:.2f}倍)",
             f"2σまで {r.band2_pips:+.1f}({r.rr_2sigma:.2f}倍)", f"スプレッド {r.spread_pips:.1f}pips",
             *(["", "5 回目の記録", f"centre_against {r.centre_against}", f"width_stable {r.width_stable}({r.width_ratio:.2f}倍)",
-               f"walk {r.walk}本/10本"] if hasattr(r, "width_stable") else [])]
+               f"walk {r.walk}本/10本"] if hasattr(r, "width_stable") else []),
+            *(["", "6 回目の記録", f"centre_range {r.centre_range:.2f}",
+               f"{'③ の足' if r.tactic == 'T2' else '直近の安値/高値'}は {r.third_bars_ago} 本前",
+               f"stop_vs_spread {r.stop_vs_spread:.1f}倍", f"sustained_against {r.sustained_against}"] if hasattr(r, "centre_range") else [])]
 
 
 def draw(b, h, x, y, r, name, note, exits=None, compact=False, pair="M5H1"):
@@ -227,7 +230,7 @@ def draw(b, h, x, y, r, name, note, exits=None, compact=False, pair="M5H1"):
         ax.annotate(text, (at, val), xytext=(tx, p), textcoords="data", fontsize=11.5, color=color, va="center",
                     arrowprops=dict(arrowstyle="-", color=color, lw=.8), bbox=dict(fc="white", ec=color, pad=2), zorder=8)
     fig.text(.805, .895, "主な所" if compact or exits else "資料の項目(○/×)", fontsize=15, va="top")
-    fig.text(.805, .862, "\n".join(short_text(r, ex_name, ctx_name) if compact or exits else checklist(r)), fontsize=12.5, va="top", linespacing=1.55)
+    fig.text(.805, .862, "\n".join(short_text(r, ex_name, ctx_name) if compact or exits else checklist(r)), fontsize=11.5 if hasattr(r, "centre_range") else 12.5, va="top", linespacing=1.45 if hasattr(r, "centre_range") else 1.55)
     fig.savefig(OUT / f"{name}.png")
     plt.close(fig)
 
