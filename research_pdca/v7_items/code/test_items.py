@@ -208,6 +208,26 @@ def test_d30():
         assert I._neck_answer(two_(necks=b, sg=-sg))[0] == NG
 
 
+def test_wave_a():
+    """K31_A: A は端より前の一番新しい確定した逆側の山谷から。B の答えは変えない。"""
+    for sg in (1, -1):
+        h = np.full(N, 102.0); l = np.full(N, 101.8); c = np.full(N, 101.9)
+        l[10], l[30], h[50], l[55] = 98.0, 100.0, 103.0, 101.4
+        o = c.copy()
+        if sg < 0: o, h, l, c = 200 - o, 200 - l, 200 - h, 200 - c
+        px = lambda v: v if sg > 0 else 200 - v
+        w = dict(dir=sg, ok=1, start_px=px(98.0), start_t=str(END[10])[:16], end_px=px(103.0), end_t=str(END[50])[:16], depth=.32,
+                 band_lo_px=min(px(100.5), px(99.91)), band_hi_px=max(px(100.5), px(99.91)))
+        def ctx(*piv):
+            d = data(piv_h=() if sg > 0 else piv, piv_l=piv if sg > 0 else ())
+            for t in read.TFS: d.arr[t] = (o, h, l, c)
+            return two_(d=d, sg=sg, wave=w)
+        a = I.wave_a(ctx(10, 30, 57))                                # 57 はまだ確定していない
+        assert not a["same"] and a["start_px"] == px(100.0) and abs(a["depth"] - .533) < 1e-9, a
+        assert I.k31(ctx(10, 30))[0] == NG and I.k31_a(ctx(10, 30))[0] == OK
+        assert I.wave_a(ctx(10))["same"] and I.wave_a(ctx())["same"] and I.k31_a(ctx(10))[0] == NG
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -217,6 +237,7 @@ def fake():
         if got != want: bad += 1
         print(k, "期待", want, "結果", got, "OK" if got == want else f"違う: {why}")
     test_d30()
+    test_wave_a()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)

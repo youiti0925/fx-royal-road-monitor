@@ -3,7 +3,6 @@
 picture_gate(scripts/picture_gate.py。利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切りの値段・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
 import importlib.util
-import re
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -21,7 +20,7 @@ read, np, pd, plt, dr = C.read, C.np, C.pd, V.plt, V.dr
 from PIL import Image                                        # noqa: E402
 OUT = HERE.parents[1] / "docs/research/v7_checks"
 IDS = ("B001", "B003", "B007", "B009", "B011", "B012")
-COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100"}
+COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100", "まだ": "#6a1b9a"}
 MA20, MA75, BBC, ORG, PUR = "#1565c0", "#8e24aa", "#90a4ae", "#ef6c00", "#6d4c41"
 LINE = "#2e7d32"
 
@@ -94,18 +93,16 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     return p, I
 
 
-def slant(p, d, tf, sg, why, k17):
-    """v7_items が点検した場面の斜めの線。K17 の文の両端の時刻の足(買い=上の線の高値、売り=下の線の安値)を結んで、今まで延ばす。"""
-    m = re.match(r"(型の線|斜めの線) (\S+?)〜(\S+?):", why or "")
-    if not m: return
-    i, j = (int(np.searchsorted(d.end[tf], np.datetime64(t, "ns"))) for t in m.groups()[1:])
-    px = d.arr[tf][1 if sg > 0 else 2]
-    s = (px[j] - px[i]) / (j - i); last = p.n - 1
-    lim = p.ax.get_ylim()
-    p.ax.plot([i - p.a, last - p.a], [px[i], px[i] + s * (last - i)], color=LINE, lw=2.0, zorder=2)
-    p.ax.plot([i - p.a, j - p.a], [px[i], px[j]], "s", ms=8, mfc="none", mec=LINE, mew=2, ls="none")
-    p.ax.set_ylim(lim)
-    p.ax.annotate(f"緑の線=場面の斜めの線({m.group(1)}。四角=両端{'。左の端は枠の外' if i < p.a else ''}) K17={k17}", (.995, .012), xycoords="axes fraction",
+def slant(p, ln, tf, k17):
+    """v7_items の scene_line の線そのもの(足の番号と値段)。今の足の番号まで延ばし、今の値を数字で書く。"""
+    if ln is None: return
+    a, pa, b, sl = ln["ln"]; end, now = ln["n"], ln["now"]
+    lim = p.ax.get_ylim(); right = p.ax.get_xlim()[1]
+    p.ax.plot([a - p.a, end - p.a], [pa, now], color=LINE, lw=2.0, zorder=2)
+    p.ax.plot([a - p.a, b - p.a], [pa, pa + sl * (b - a)], "s", ms=8, mfc="none", mec=LINE, mew=2, ls="none")
+    p.ax.plot(end - p.a, now, "D", ms=6, color=LINE, zorder=3)
+    p.ax.set_ylim(lim); p.ax.set_xlim(right=right)
+    p.ax.annotate(f"緑の線=場面の斜めの線({ln['kind']}。四角=両端{'。左の端は枠の外' if a < p.a else ''}) 今の値 {now:.3f} K17={k17}", (.995, .012), xycoords="axes fraction",
                   ha="right", va="bottom", color=LINE, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.85, pad=.5))
 
 
@@ -167,12 +164,13 @@ def panel(fig, row, has_a):
     head(f"割れ(K48) {g('K48')}  ×は{g('K48_against')}個。記録だけで止めない")
     head(f"5軸(K49) {g('K49')}  ○は{g('K49_lo')}" + (f"〜{g('K49_hi')}" if g("K49_hi") != g("K49_lo") else "") + "個")
     t.line("  ".join(f"{k}{g(f'K49_{k}')}" for k in C.AXES), "#212121", 13, .0158)
-    t.line("線の軸(問2も同じ): " + g("K49_線_why"), "#212121", 11.5, .0145)
+    t.line("線の軸: " + g("K49_線_why"), "#212121", 11.5, .0145)
     t.line(f"{g('K49_why').split('。', 1)[1]} / 指標2軸を外すと区分は{g('K44_axis_change')}(K44)", "#212121", 11.5, .0145)
-    head(f"6つの質問(K50) {g('K50')}")
+    head(f"6つの質問(K50) {g('K50')}" + ("(待つ)" if g("K50") in ("×", "まだ") else ""))
     for k in C.QS:
         a = g(f"K50_{k}"); r = g(f"K50_{k}_reason")
         t.line(f"{k}: {a}" + (f"({r})" if r else ""), COL.get(a, "black"), 13, .0152)
+        if k == C.QS[1]: t.line(g(f"K50_{k}_why"), "#424242", 11, .0136, "    ")
     return t.y
 
 
@@ -191,7 +189,7 @@ def one(c, f, row, bid, other):
     reach_text = row["K09_why"]
     chart(fig, [.035, .65, .565, .275], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}  日足の流れ={C.ARROW[f['view']['D']]}")
     p, I = chart(fig, [.035, .32, .565, .29], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
-    slant(p, d, tf, f["sg"], other.get("K17_why"), other.get("K17"))
+    slant(p, f["line"], tf, other.get("K17"))
     oscillators(fig, p, I, d, tf)
     bottom = panel(fig, row, has_a); no_trade_marks(fig)
     OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"C_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)

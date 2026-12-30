@@ -5,7 +5,7 @@ python -B item_pics.py DIR --two B001 ...                2組目(J_)
 picture_gate(scripts/picture_gate.py、利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切り・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
 import importlib.util
-import sys
+import sys, textwrap
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
@@ -179,14 +179,22 @@ def wave_panel(fig, x):
     if w["ok"]: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(w["start_t"], "ns"))) - 4)
     if q is not None: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(q["role_marks"][-1], "ns"))) - 6)
     p = P.Panel(fig, [.035, .045, .565, .27], d, "H4", T, max(min(need), n - 420))
+    wa = I.wave_a(x)
     if w["ok"]:
         x0, x1 = max(p.x(w["start_t"]), 0), p.x(w["end_t"])
-        p.ax.plot([x0, x1], [w["start_px"], w["end_px"]], color=P.BRN, lw=1.4, ls="--")
+        p.ax.plot([x0, x1], [w["start_px"], w["end_px"]], color=P.BRN, lw=1.6)                        # B は実線
         p.ax.fill_between([x1, p.n - p.a + 4], w["band_lo_px"], w["band_hi_px"], color="#fbc02d", alpha=.35, lw=0)
         p.mark(w["end_t"], w["end_px"], f"端 {w['end_px']:.3f}", P.BRN, w["dir"] > 0, "D", 9)
-        if p.lo <= w["start_px"] <= p.hi: p.mark(w["start_t"], w["start_px"], f"始点 {w['start_px']:.3f}", P.BRN, w["dir"] < 0, "D", 9)
+        if p.lo <= w["start_px"] <= p.hi: p.mark(w["start_t"], w["start_px"], f"B始点 {w['start_px']:.3f}", P.BRN, w["dir"] < 0, "D", 9)
         mid = (w["band_lo_px"] + w["band_hi_px"]) / 2
-        if p.lo <= mid <= p.hi: p.label("帯50〜61.8%(K31)", (p.n - p.a, mid), "#8d6e00", 12, [(0, 0, "right", "center"), (-120, 0, "right", "center")])
+        if p.lo <= mid <= p.hi: p.label("Bの帯50〜61.8%(K31)", (p.n - p.a, mid), "#8d6e00", 12, [(0, 0, "right", "center"), (-120, 0, "right", "center")])
+        if not wa["same"]:
+            xa = max(p.x(wa["start_t"]), 0)
+            p.ax.plot([xa, x1], [wa["start_px"], wa["end_px"]], color="#00838f", lw=2, ls=":")           # A は点線
+            p.ax.fill_between([x1, p.n - p.a + 4], wa["band_lo_px"], wa["band_hi_px"], color="#00838f", alpha=.25, lw=0)
+            if p.lo <= wa["start_px"] <= p.hi: p.mark(wa["start_t"], wa["start_px"], f"A始点 {wa['start_px']:.3f}", "#00838f", w["dir"] < 0, "D", 9)
+            mid = (wa["band_lo_px"] + wa["band_hi_px"]) / 2
+            if p.lo <= mid <= p.hi: p.label("Aの帯", (p.n - p.a, mid), "#00838f", 12, [(0, 16, "right", "bottom"), (-120, 16, "right", "bottom")])
     if q is not None and p.hline(q["px"], "", ORG, 1.6):
         M = [(t, "止") for t in q["role_marks"][-2:]] + [(q["role_brk_t"], "抜")] + ([(q["conf_t"], "返")] if q["conf_t"] else [])
         for k, (t, word) in enumerate(M):                      # 近い足が重なるので、字は左へ順にずらす
@@ -194,7 +202,7 @@ def wave_panel(fig, x):
             if j < 0: continue
             j = min(j, p.n - p.a); p.ax.plot(j, q["px"], "o", ms=11, mfc="none", mec=ORG, mew=2.4)
             p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - 40, -30, "center", "top"), (-26 * (len(M) - k) - 80, -30, "center", "top")])
-    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})と戻りの帯。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)", fontsize=14, loc="left")
+    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})  B=流れ全部(灰の実線・薄橙の帯){' / A=B と同じ' if wa['same'] else ' / A=最後の一区切り(青の点線・薄緑の帯)'}。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)", fontsize=14, loc="left")
     P.place(fig, p)
 
 
@@ -209,7 +217,12 @@ def two(c, s):
     chart2(fig, x); wave_panel(fig, x)
     g = I.axes(x)
     fig.text(.615, .95, "根拠: " + "  ".join(f"{I.AXIS_NAMES[k]}={v}" for k, v in g.items()), fontsize=13)
-    bottom = panel(fig, A, I.ITEMS2, .92); no_trade_marks(fig)
+    bottom = panel(fig, A, I.ITEMS2, .92)
+    a, t = I.k31_a(x)
+    fig.text(.615, bottom - .012, f"K31_A(別の記録。答えは上の B) : {a}   K30_A={I.k30_a(x)}  K29_A={I.k29_a(x)}", fontsize=14, color="#00838f", va="top")
+    for k, line in enumerate(textwrap.wrap(t, 75)):
+        fig.text(.627, bottom - .033 - .015 * k, line, fontsize=11.5, va="top")
+    bottom -= .08; no_trade_marks(fig)
     OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"J_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 

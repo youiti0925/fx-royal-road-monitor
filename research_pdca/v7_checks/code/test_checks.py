@@ -228,9 +228,9 @@ def test_k44_change():
     assert C.k44_change(axes("ooxxp")) == "決まらない"
 
 
-def q_of(sg, *, shape, up, k15, ma, bb, k36, k53, candle, k17=NG):
+def q_of(sg, *, shape, up, k15, ma, bb, k36, k53, candle, k43=NG):
     it = items(8); it["上の足の向き"] = up; it["ローソク足"] = candle; it["支え・抵抗"] = A(OK if shape == sg else NG, "")
-    return C.questions(sg, it, C.line_axis(it["支え・抵抗"], k17, ""), shape, k15, ma, bb, k36, k53, "w")
+    return C.questions(sg, it, C.q_line(it["支え・抵抗"], k43, ""), shape, k15, ma, bb, k36, k53, "w")
 
 
 def test_k50_o_and_x_each_question():
@@ -244,8 +244,23 @@ def test_k50_o_and_x_each_question():
         assert C.k50(only4)["a"] == OK                                # 4番は記録だけ
         miss = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=None, candle=A(OK, ""))
         assert C.k50(miss)["a"] == UNK and C.k50(miss)["reason"] == NOMAT
-        slanted = q_of(sg, shape=0, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=OK, candle=A(OK, ""), k17=OK)
-        assert slanted[C.QS[1]]["a"] == OK and "斜めの線で○" in slanted[C.QS[1]]["why"]
+        for k43, want, total in ((OK, OK, OK), (C.WAIT, C.WAIT, C.WAIT), (NG, NG, NG)):    # 水平の線が無い時(shape!=sg)
+            q = q_of(sg, shape=-sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=OK, candle=A(OK, ""), k43=k43)
+            assert q[C.QS[1]]["a"] == want and C.k50(q)["a"] == total, (k43, q[C.QS[1]], C.k50(q))
+        both = q_of(sg, shape=-sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=NG, candle=A(OK, ""), k43=C.WAIT)
+        assert C.k50(both)["a"] == NG and "まだの問も2" in C.k50(both)["why"]
+        flat = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=OK, candle=A(OK, ""), k43=C.WAIT)
+        assert flat[C.QS[1]]["a"] == OK and C.k50(flat)["a"] == OK
+
+
+# ---------------- 絵と表の緑の線 ----------------
+def test_scene_line_matches_stop_table_in_all_scenes():
+    """checks_131.csv の line_now(scene_line の線の今の値)と v7_stops の line_px が 0.1pip 以内。表を作った後に回す。"""
+    a = pd.read_csv(C.HERE / "tables/checks_131.csv", comment="#").set_index("id")
+    b = pd.read_csv(C.P / "v7_stops/tables/stops_131.csv", comment="#").set_index("id")
+    j = a[["line_now"]].join(b["line_px"]).dropna()
+    bad = j[(j.line_now - j.line_px).abs() > .001 + 1e-9]
+    assert len(a) == 131 and len(j) > 0 and bad.empty, bad
 
 
 # ---------------- K44 の作り方の決まり ----------------
@@ -282,7 +297,7 @@ def fact(sg):
 
 
 def test_assemble_both_sides_and_no_missing_reason():
-    other = dict(K08=OK, K15=OK, K31=NG, K33=OK, K33_why="", pattern_break=NG, K36=OK, K40=OK, K42=OK, K42_why="", K53=OK, K53_why="", K17=OK, K17_why="", K31_why="")
+    other = dict(K08=OK, K15=OK, K31=NG, K33=OK, K33_why="", pattern_break=NG, K36=OK, K40=OK, K42=OK, K42_why="", K53=OK, K53_why="", K17=OK, K17_why="", K31_why="", K43=OK, K43_why="")
     for sg in SIDES:
         full, empty = C.assemble(fact(sg), other), C.assemble(fact(sg), {})
         assert full["K47"] == full["K48"] == full["K49"] == full["K50"] == OK, full

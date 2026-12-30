@@ -311,10 +311,50 @@ def wave_text(w, sg, name):
 def k31(x):
     R, sg = x["R"], x["sg"]; w, w1 = R["wave"]["H4"], R["wave"]["H1"]
     txt = wave_text(w, sg, "4時間足") + " / 参考: " + wave_text(w1, sg, "1時間足")
+    return _wave_answer(w, sg, txt)
+
+
+def wave_a(x):
+    """A = 4時間足の最後の一区切り(M167・M168。B は流れ全部 = wave.H4)。端は B と同じ。
+    始点 = 端の足より前の、確定した一番新しい逆側の山谷(上げは谷)。-> 波の dict。B と同じなら same=1(B の中身)。"""
+    w = x["R"]["wave"]["H4"]
+    if w["dir"] == 0 or not w["ok"]: return dict(w, same=1)
+    d, T, st, k = x["d"], now64(x), w["dir"], read.WING["H4"]
+    n = d.n_at("H4", T); _, h, l, _ = d.arr["H4"]; Ft = np.datetime64(w["end_t"], "ns")
+    je = d.n_at("H4", Ft - np.timedelta64(1, "m"))                                   # 端がある4時間足
+    near = l if st > 0 else h
+    P = [j for j in read.pivots(d, "H4")[1 if st > 0 else 0] if j < je and j + k <= n - 1]
+    j0 = d.n_at("H4", np.datetime64(w["start_t"], "ns") - np.timedelta64(1, "m"))    # B の始点がある4時間足
+    if not P or max(P) <= j0: return dict(w, same=1)
+    j = max(P); start = float(near[j]); F = w["end_px"]; size = st * (F - start)
+    if size <= 0: return dict(w, same=1)
+    n5 = d.n_at("M5", T); s5 = d.n_at("M5", Ft) - 1; _, h5, l5, c5 = d.arr["M5"]      # 端の後の一番深い戻り(B と同じ数え方)
+    near5 = l5 if st > 0 else h5; pb = float(c5[s5])
+    if s5 + 1 < n5: pb = float(min(pb, near5[s5 + 1:n5].min()) if st > 0 else max(pb, near5[s5 + 1:n5].max()))
+    band = sorted([F - st * .5 * size, F - st * .618 * size])
+    return dict(w, same=0, start_px=start, start_t=str(d.end["H4"][j])[:16], pips=round(100 * size, 1),
+                depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1])
+
+
+def _wave_answer(w, sg, txt):
     if w["dir"] == 0 or not w["ok"]: return UNK, txt
     if w["dir"] != sg: return NG, "逆: " + txt
     reach = w["depth"] >= .5 - EPS
     return yn(reach), txt + (" → 帯に届いた" if reach else " → 帯に届いていない") + ("(61.8%より深くまで行った)" if w["depth"] > .618 + EPS else "")
+
+
+def k31_a(x):
+    w = wave_a(x); a, t = _wave_answer(w, x["sg"], wave_text(w, x["sg"], "A(4時間足の最後の一区切り)"))
+    return a, ("B と同じ: " if w["same"] else "") + t
+
+
+def k30_a(x):
+    g = dict(axes(x), A=k31_a(x)[0]); n = sum(v == OK for v in g.values()); u = sum(v == UNK for v in g.values())
+    return OK if n >= 2 else UNK if n + u >= 2 else NG
+
+
+def k29_a(x):
+    return yn(all(v == OK for v in dict(axes(x), A=k31_a(x)[0]).values()))
 
 
 def _neck(x, opposite=False):
@@ -551,6 +591,7 @@ def row(s, x, A):
     o.update({k: A[k][0] for k in ITEMS + ITEMS2}); o.update({f"{k}_why": A[k][1] for k in ITEMS + ITEMS2})
     g = axes(x); o.update(axis_count=sum(v == OK for v in g.values()), axis_wait=sum(v == WAIT for v in g.values()),
                           axis_A=g["A"], axis_B=g["B"], axis_C=g["C"], pattern_break=_pattern_break(x)[0])
+    o.update(K31_A=k31_a(x)[0], K31_A_why=k31_a(x)[1], K30_A=k30_a(x), K29_A=k29_a(x), A_same_as_B=wave_a(x)["same"])
     e, kind = scene_line(x); R = x["R"]
     o.update(line_kind=kind, line_since_break_5m=since_break(x, e), line_is_read_line=check_line(x))
     o.update({f"touch1_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME) and min(R["pattern"][t]["touch_u_shared"], R["pattern"][t]["touch_d_shared"]) == 1) for t in ("M15", "M5")})
@@ -603,7 +644,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra

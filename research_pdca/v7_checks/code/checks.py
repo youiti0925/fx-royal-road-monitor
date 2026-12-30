@@ -22,6 +22,9 @@ import test_read                                             # noqa: E402
 from read import np, pd                                      # noqa: E402
 
 M = read.v5.items                                            # missing_items の items.py(k45・平均線・MACD・RSI)
+_sp = importlib.util.spec_from_file_location("v7items_readonly", P / "v7_items/code/items.py")   # 場面の線はこの scene_line そのもの(読むだけ)
+I = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(I)
+v6h = read.v6h
 OK, NG, WAIT, UNK, NA = "○", "×", "まだ", "分からない", "対象外"
 ANS = (OK, NG, WAIT, UNK, NA)
 NOMAT, PENDING, NEITHER = "材料が無い", "まだ決まらない", "どちらでもない"
@@ -317,10 +320,19 @@ def k44_change(axes):
     return "決まらない"
 
 
+def q_line(sr, k43, k43_why):
+    """K50 の問2「反発を裏付ける線」: 水平の線が○か、斜めの線を抜けて戻って反発(K43=○)。抜けただけでは○にしない。"""
+    t = f"水平の線={sr['a']}、抜けて戻って反発(K43)={k43 or 'まだ来ていない'}"
+    if OK in (sr["a"], k43): return A(OK, t + ("。水平の線で○" if sr["a"] == OK else "。斜めの線を抜けて戻って反発した"))
+    if k43 is None or sr["reason"] == NOMAT: return A(UNK, t, NOMAT)
+    if k43 == WAIT: return A(WAIT, t + "。抜けた後の反発がまだ" + (f"({k43_why})" if k43_why else ""))
+    return A(NG, t + "。反発を裏付ける線が無い")
+
+
 def questions(sg, items, line, shape_tf, k15, ma, bb, k36, k53, k53_why):
     q = {}
     q[QS[0]] = A(OK if shape_tf else NG, f"場面の足の形={SHAPE[shape_tf]}")
-    q[QS[1]] = A(UNK, line["why"], NOMAT) if line["reason"] == NOMAT else A(OK if line["a"] == OK else NG, line["why"])
+    q[QS[1]] = line
     up = items["上の足の向き"]; t = f"上の足の向き={up['a']}、K15(入る足の流れ)={k15 or 'まだ来ていない'}"
     if NG in (up["a"], k15): q[QS[2]] = A(NG, t)
     elif up["a"] == OK and k15 == OK: q[QS[2]] = A(OK, t)
@@ -343,7 +355,9 @@ def k50(q):
     block = [v for k, v in q.items() if not k.startswith("4")]
     bad = [k[0] for k, v in q.items() if not k.startswith("4") and v["a"] == NG]
     txt = " ".join(f"{k[0]}{v['a']}" for k, v in q.items())
-    if bad: return A(NG, f"{txt}。×がある(問{'・'.join(bad)})=待ち")
+    wait = [k[0] for k, v in q.items() if not k.startswith("4") and v["a"] == WAIT]
+    if bad: return A(NG, f"{txt}。×がある(問{'・'.join(bad)})=待つ" + (f"。まだの問も{'・'.join(wait)}" if wait else ""))
+    if wait: return A(WAIT, f"{txt}。×は無いが、まだの問がある(問{'・'.join(wait)})=待つ")
     un = [v for v in block if v["a"] == UNK]
     if un: return A(UNK, f"{txt}。×は無いが分からない問がある", NOMAT if any(v["reason"] == NOMAT for v in un) else PENDING)
     return A(OK, f"{txt}。4番以外は全部○")
@@ -432,11 +446,20 @@ def facts(d, T, sg, tf, daily):
     q = R["pull_low" if sg > 0 else "rally_high"]
     n4 = d.n_at("H4", t64); atr4 = float(d.X["atr"]["H4"][n4 - 1 - d.off.get("H4", 0)])
     x = bars(d, tf, t64)
-    return dict(T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=q["px"] if q["found"] else None, extreme_t=q.get("t"), atr4=atr4,
+    return dict(line=line_of(d, R, t64, tf, sg), T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=q["px"] if q["found"] else None, extreme_t=q.get("t"), atr4=atr4,
                 h4_lines=sorted({round(float(v["px"]), 3) for v in R["levels_raw"] if v["tf"] == "H4"}),
                 d_lines=sorted({round(float(v), 3) for v in read.upper_swings(d, t64, "H4")[0]}),
                 view=R["view"], shape=R["shape"], wave=R["wave"]["H4"], k01=k01(pd.Timestamp(T), sg, daily),
                 k45=k45(x, sg), ma=M.ma_side(x, sg))
+
+
+def line_of(d, R, t64, tf, sg):
+    """v7_items の scene_line が返す線(足の番号と値段)。今の値は v7_stops と同じ v6h.at(線, 今の足の番号)。"""
+    e, kind = I.scene_line(dict(R=R, d=d, tf=tf, sg=sg))
+    if e is None: return None
+    n = d.n_at(tf, t64)
+    return dict(kind=kind, ln=[int(e["ln"][0]), float(e["ln"][1]), int(e["ln"][2]), float(e["ln"][3])], n=int(n), now=float(v6h.at(e["ln"], n)),
+                state=e["state"], a_t=e["a_t"], b_t=e["b_t"])
 
 
 def assemble(f, other):
@@ -464,11 +487,13 @@ def assemble(f, other):
     axes = {"ダウ": items["ダウの形"], "線": line_axis(items["支え・抵抗"], g("K17"), g("K17_why", "")),
             "平均線": A(UNK, "足が足りない", NOMAT) if f["ma"] is None else A(OK if f["ma"] else NG, "終値がSMA20の側で傾きも同じか"),
             "オシレーター": yn(osc, "K45の読み", "相場の状態からは読めない"), "値動き": items["ローソク足"]}
-    q = questions(sg, items, axes["線"], f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""))
+    q = questions(sg, items, q_line(items["支え・抵抗"], g("K43"), g("K43_why", "")), f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""))
     a49, lo, hi = k49(axes)
     top = dict(K01=total01, K09=a09, K45=a45, K47=k47(items), K48=k48(items), K49=a49, K50=k50(q))
     o = {}
     for k, v in top.items(): o.update({k: v["a"], f"{k}_reason": v["reason"], f"{k}_why": v["why"]})
+    ln = f.get("line")
+    o.update({"line_now": None if ln is None else round(ln["now"], 3), "line_a_t": "" if ln is None else ln["a_t"], "line_b_t": "" if ln is None else ln["b_t"]})
     o.update({"K09_A": a09a["a"], "K09_A_reason": a09a["reason"], "K09_A_why": a09a["why"], "K44_axis_change": k44_change(axes),
               "K01_funda8": funda["a"], "K48_against": sum(v["a"] == NG for v in items.values()), "K49_lo": lo, "K49_hi": hi})
     o.update({f"K01_{k}": "集めていない" if v is None else side_word(sg, v) for k, (v, _) in parts.items()})
@@ -488,7 +513,7 @@ def no_reason(T):
 
 # ================ 表を読む(読むだけ) ================
 SOURCES = {"v7_items/tables/items_131.csv": ("K08", "K15", "K17", "K17_why"),
-           "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
+           "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "K43", "K43_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
            "v7_stops/tables/stops_131.csv": ("K53", "K53_why"),
            "v7_guard/tables/d05_d06_131.csv": ("k05",)}
 FILES = ("v7_reading/code/read.py", "rates_direction/data/DGS10.csv", "v7_checks/data/jgb10y_mof.csv", "yucheru_claims/data/SP500.csv",
@@ -523,7 +548,7 @@ def scenes():
 
 def stamp():
     """読みの控えの印。読み・日ごとのデータ・控えを作る関数のどれかが変わったら作り直す。"""
-    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts))
+    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, I.scene_line, I.side_of))
     return hashlib.sha256((code + "".join(sha(P / rel) for rel in FILES)).encode()).hexdigest()
 
 
