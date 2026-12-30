@@ -11,15 +11,16 @@ T = pd.Timestamp("2022-09-15 12:00")
 
 
 # ---------------- K01 ----------------
-def daily(up=1, jp_rows=12, spx=True):
+def daily(up=1, jp_rows=500, spx=True):
     """up=+1: 金利差が広がり、FRB利上げ、USDが強く、株高(円安向き)。-1 はその逆。"""
     days = pd.bdate_range("2022-07-01", "2022-09-14")
     ramp = up * np.arange(len(days)) * .01
-    months = pd.date_range("2021-10-01", periods=jp_rows, freq="MS")
+    jdays = pd.bdate_range("2021-10-01", periods=jp_rows)
+    jdays = jdays[jdays < "2022-09-15"]
     fed = pd.DataFrame(dict(datetime_utc=[pd.Timestamp("2022-07-27 18:00")], change_bp=[75 * up], label=["hike" if up > 0 else "cut"]))
     boj = pd.DataFrame(dict(datetime_utc=[pd.Timestamp("2022-07-21 03:00")], label=["no_change"]))
     cur = pd.DataFrame(dict(date=days, usable_from=days + pd.Timedelta("1D"), strength_USD=.1 * up, strength_JPY=-.1 * up, rank_USD=1, rank_JPY=7))
-    return dict(us10=pd.Series(3 + ramp, index=days), jp10=pd.Series(.2, index=months),
+    return dict(us10=pd.Series(3 + ramp, index=days), jp10=pd.Series(.2, index=jdays),
                 spx=pd.Series(4000 + 1000 * ramp, index=days) if spx else pd.Series([], dtype=float, index=pd.DatetimeIndex([])),
                 fed=fed, boj=boj, cur=cur)
 
@@ -47,16 +48,32 @@ def test_k01_ignores_later_values_and_releases():
     later = pd.bdate_range("2022-09-15", "2022-10-30")          # 当日の日ごとの値も、まだ出ていない物として使わない
     add = lambda s, v: pd.concat([s, pd.Series(v, index=later)])
     D2 = dict(D, us10=add(D["us10"], 0.1), spx=add(D["spx"], 1.0),
-              jp10=pd.concat([D["jp10"], pd.Series([9.0, 9.0], index=pd.to_datetime(["2022-10-01", "2022-11-01"]))]),
+              jp10=add(D["jp10"], 9.0),
               fed=pd.concat([D["fed"], pd.DataFrame(dict(datetime_utc=[T + pd.Timedelta("1min")], change_bp=[-100], label=["cut"]))]),
               boj=pd.concat([D["boj"], pd.DataFrame(dict(datetime_utc=[T], label=["tightening_step"]))]),
               cur=pd.concat([D["cur"], pd.DataFrame(dict(date=later, usable_from=later + pd.Timedelta("1D"), strength_USD=-9.0, strength_JPY=9.0, rank_USD=7, rank_JPY=1))]))
     assert C.k01(T, 1, D2) == before
 
 
-def test_japan_monthly_value_is_two_months_late():
-    jp = pd.Series([1.0, 2.0, 3.0], index=pd.to_datetime(["2022-06-01", "2022-07-01", "2022-08-01"]))
-    assert C.jp_known(jp, pd.Timestamp("2022-09-30"))[0] == 2.0
+def test_japan_value_is_the_day_before():
+    jp = pd.Series([1.0, 2.0, 3.0], index=pd.to_datetime(["2022-09-13", "2022-09-14", "2022-09-15"]))
+    assert C.jp_known(jp, pd.Timestamp("2022-09-15")) == (2.0, pd.Timestamp("2022-09-14"))
+    assert C.jp_known(jp, pd.Timestamp("2022-09-13")) == (None, None)
+
+
+def test_k01_japan_yield_moves_the_direction_both_sides():
+    for up in SIDES:                                               # 日本の金利が米より大きく動くと、金利の向きが反対になる
+        D = daily(up)
+        D["jp10"] = pd.Series(.2 + up * .03 * np.arange(len(D["jp10"])), index=D["jp10"].index)
+        for sg in SIDES:
+            total, parts, funda = C.k01(T, sg, D)
+            assert parts["金利"][0] == -up and funda["a"] == (OK if -up == sg else NG)
+
+
+def test_japan_file_is_the_daily_one_in_the_period():
+    jp = C.load_daily()["jp10"]
+    assert jp.index.min() >= pd.Timestamp("2022-02-01") and jp.index.max() <= pd.Timestamp("2024-01-31")
+    assert jp.index.to_series().diff().median() == pd.Timedelta("1D")
 
 
 # ---------------- K09 ----------------
@@ -71,6 +88,23 @@ def test_k09_line_reached_or_not_both_sides():
         assert a["a"] == OK and "日足の線" in got[0]
         a, _ = C.k09(sg, ext, 140.0 - sg * .5, .5, [140.0], [], NG, "帯B")            # 届いたが終値で抜けた
         assert a["a"] == NG and "届いたが終値で抜けた" in a["why"]
+
+
+def test_k09_says_which_of_not_reached_or_wrong_way():
+    for sg in SIDES:
+        wrong = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "逆: 4時間足の波(入る向きと逆) 帯1〜2 / 参考: 1時間足の波 → 帯に届いていない")[0]["why"]
+        short = C.k09(sg, 140.0, 140.0, .5, [], [], NG, "帯B", "4時間足の波 帯1〜2 / 参考: 1時間足の波(入る向きと逆) → 帯に届いていない")[0]["why"]
+        assert "帯B: 向きが逆" in wrong and "帯に届いていない" not in wrong
+        assert "帯B: 帯に届いていない" in short and "向きが逆" not in short
+        assert all("日足の戻りの帯: まだ見ていない" in w for w in (wrong, short))
+
+
+def test_line_axis_flat_or_slant():
+    flat_o, flat_x, flat_n = A(OK, "w"), A(NG, "w"), A(UNK, "w", NEITHER)
+    assert C.line_axis(flat_n, OK, "型の線")["a"] == OK and "斜めの線で○" in C.line_axis(flat_n, OK, "")["why"]
+    assert C.line_axis(flat_x, OK, "")["a"] == OK and "水平の線で○" in C.line_axis(flat_o, NG, "")["why"]
+    assert C.line_axis(flat_x, NG, "")["a"] == NG and C.line_axis(flat_n, NG, "")["reason"] == NEITHER
+    assert C.line_axis(flat_x, None, "")["reason"] == NOMAT and C.line_axis(flat_o, None, "")["a"] == OK
 
 
 def test_k09_zone_and_missing_table():
@@ -194,22 +228,24 @@ def test_k44_change():
     assert C.k44_change(axes("ooxxp")) == "決まらない"
 
 
-def q_of(sg, *, shape, up, k15, ma, bb, k36, k54, candle):
+def q_of(sg, *, shape, up, k15, ma, bb, k36, k53, candle, k17=NG):
     it = items(8); it["上の足の向き"] = up; it["ローソク足"] = candle; it["支え・抵抗"] = A(OK if shape == sg else NG, "")
-    return C.questions(sg, it, shape, k15, ma, bb, k36, k54, "w")
+    return C.questions(sg, it, C.line_axis(it["支え・抵抗"], k17, ""), shape, k15, ma, bb, k36, k53, "w")
 
 
 def test_k50_o_and_x_each_question():
     for sg in SIDES:
-        good = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="収縮中", k36=NG, k54=OK, candle=A(OK, ""))
+        good = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="収縮中", k36=NG, k53=OK, candle=A(OK, ""))
         assert [v["a"] for v in good.values()] == [OK] * 6 and C.k50(good)["a"] == OK
         walk = "下へバンドウォーク" if sg > 0 else "上へバンドウォーク"
-        bad = q_of(sg, shape=0, up=A(NG, ""), k15=NG, ma=True, bb=walk, k36=NG, k54=NG, candle=A(NG, ""))
+        bad = q_of(sg, shape=0, up=A(NG, ""), k15=NG, ma=True, bb=walk, k36=NG, k53=NG, candle=A(NG, ""))
         assert [v["a"] for v in bad.values()] == [NG] * 6 and C.k50(bad)["a"] == NG
         only4 = dict(good); only4[C.QS[3]] = A(NG, "")
         assert C.k50(only4)["a"] == OK                                # 4番は記録だけ
-        miss = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k54=None, candle=A(OK, ""))
+        miss = q_of(sg, shape=sg, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=None, candle=A(OK, ""))
         assert C.k50(miss)["a"] == UNK and C.k50(miss)["reason"] == NOMAT
+        slanted = q_of(sg, shape=0, up=A(OK, ""), k15=OK, ma=True, bb="", k36=NG, k53=OK, candle=A(OK, ""), k17=OK)
+        assert slanted[C.QS[1]]["a"] == OK and "斜めの線で○" in slanted[C.QS[1]]["why"]
 
 
 # ---------------- K44 の作り方の決まり ----------------
@@ -246,9 +282,11 @@ def fact(sg):
 
 
 def test_assemble_both_sides_and_no_missing_reason():
-    other = dict(K08=OK, K15=OK, K31=NG, K33=OK, K33_why="", pattern_break=NG, K36=OK, K40=OK, K42=OK, K42_why="", K53=OK, K53_why="", K54=OK, K54_why="")
+    other = dict(K08=OK, K15=OK, K31=NG, K33=OK, K33_why="", pattern_break=NG, K36=OK, K40=OK, K42=OK, K42_why="", K53=OK, K53_why="", K17=OK, K17_why="", K31_why="")
     for sg in SIDES:
         full, empty = C.assemble(fact(sg), other), C.assemble(fact(sg), {})
         assert full["K47"] == full["K48"] == full["K49"] == full["K50"] == OK, full
         assert empty["K47"] == OK and empty["K50"] == UNK and empty["K47_損切りの位置_reason"] == NOMAT
         assert C.no_reason(pd.DataFrame([full, empty])) == 0
+        stop = C.assemble(fact(sg), dict(other, K53=NG, K54=OK))          # 問6 は K53。K54 は読まない
+        assert stop[f"K50_{C.QS[5]}"] == NG and full[f"K50_{C.QS[5]}"] == OK

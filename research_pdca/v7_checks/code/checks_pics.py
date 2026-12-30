@@ -3,6 +3,7 @@
 picture_gate(scripts/picture_gate.py。利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切りの値段・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
 import importlib.util
+import re
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -22,6 +23,7 @@ OUT = HERE.parents[1] / "docs/research/v7_checks"
 IDS = ("B001", "B003", "B007", "B009", "B011", "B012")
 COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100"}
 MA20, MA75, BBC, ORG, PUR = "#1565c0", "#8e24aa", "#90a4ae", "#ef6c00", "#6d4c41"
+LINE = "#2e7d32"
 
 
 def overlay(p, I):
@@ -92,6 +94,21 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     return p, I
 
 
+def slant(p, d, tf, sg, why, k17):
+    """v7_items が点検した場面の斜めの線。K17 の文の両端の時刻の足(買い=上の線の高値、売り=下の線の安値)を結んで、今まで延ばす。"""
+    m = re.match(r"(型の線|斜めの線) (\S+?)〜(\S+?):", why or "")
+    if not m: return
+    i, j = (int(np.searchsorted(d.end[tf], np.datetime64(t, "ns"))) for t in m.groups()[1:])
+    px = d.arr[tf][1 if sg > 0 else 2]
+    s = (px[j] - px[i]) / (j - i); last = p.n - 1
+    lim = p.ax.get_ylim()
+    p.ax.plot([i - p.a, last - p.a], [px[i], px[i] + s * (last - i)], color=LINE, lw=2.0, zorder=2)
+    p.ax.plot([i - p.a, j - p.a], [px[i], px[j]], "s", ms=8, mfc="none", mec=LINE, mew=2, ls="none")
+    p.ax.set_ylim(lim)
+    p.ax.annotate(f"緑の線=場面の斜めの線({m.group(1)}。四角=両端{'。左の端は枠の外' if i < p.a else ''}) K17={k17}", (.995, .012), xycoords="axes fraction",
+                  ha="right", va="bottom", color=LINE, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.85, pad=.5))
+
+
 def oscillators(fig, p, I, d, tf):
     n = p.n - p.a; xs = np.arange(n)
     ax = fig.add_axes([.035, .165, .565, .12]); ax2 = fig.add_axes([.035, .035, .565, .10])
@@ -150,6 +167,7 @@ def panel(fig, row, has_a):
     head(f"割れ(K48) {g('K48')}  ×は{g('K48_against')}個。記録だけで止めない")
     head(f"5軸(K49) {g('K49')}  ○は{g('K49_lo')}" + (f"〜{g('K49_hi')}" if g("K49_hi") != g("K49_lo") else "") + "個")
     t.line("  ".join(f"{k}{g(f'K49_{k}')}" for k in C.AXES), "#212121", 13, .0158)
+    t.line("線の軸(問2も同じ): " + g("K49_線_why"), "#212121", 11.5, .0145)
     t.line(f"{g('K49_why').split('。', 1)[1]} / 指標2軸を外すと区分は{g('K44_axis_change')}(K44)", "#212121", 11.5, .0145)
     head(f"6つの質問(K50) {g('K50')}")
     for k in C.QS:
@@ -163,15 +181,17 @@ def no_trade_marks(fig):
         assert not t.get_text().startswith(("入る ", "入る所", "損切り ", "損切り線", "利確 ", "利確線")), t.get_text()
 
 
-def one(c, f, row, bid, has_a):
+def one(c, f, row, bid, other):
+    has_a = "K31_A" in other
     d = read.prep(c); T = np.datetime64(f["T"].replace(" ", "T"), "ns"); tf = f["tf"]
     fig = plt.figure(figsize=(26, 18)); fig.canvas.draw()
     fig.text(.006, .982, f"{bid}  大きい方向とまとめの点検  {V.jst(f['T'], '%Y-%m-%d %H:%M')}(日本時間)時点  入る向き={'買い' if f['sg'] > 0 else '売り'}  "
                          "試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
-    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 黄=4時間足の戻りの帯。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
+    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 黄=4時間足の戻りの帯。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
     reach_text = row["K09_why"]
     chart(fig, [.035, .65, .565, .275], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}  日足の流れ={C.ARROW[f['view']['D']]}")
     p, I = chart(fig, [.035, .32, .565, .29], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
+    slant(p, d, tf, f["sg"], other.get("K17_why"), other.get("K17"))
     oscillators(fig, p, I, d, tf)
     bottom = panel(fig, row, has_a); no_trade_marks(fig)
     OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"C_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
@@ -180,4 +200,4 @@ def one(c, f, row, bid, has_a):
 
 def six(c, S, others, table):
     rows = {r["id"]: r for r in table.to_dict("records")}
-    for bid in IDS: one(c, S[bid], rows[bid], bid, "K31_A" in others.get(bid, {}))
+    for bid in IDS: one(c, S[bid], rows[bid], bid, others.get(bid, {}))

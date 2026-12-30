@@ -55,9 +55,10 @@ def load_daily():
         d = pd.read_csv(p, parse_dates=["observation_date"])
         d[col] = pd.to_numeric(d[col], errors="coerce")
         return d.dropna().set_index("observation_date")[col]
+    jp = pd.read_csv(HERE / "data/jgb10y_mof.csv", comment="#", parse_dates=["date"]).set_index("date")["jp10y"]
     fed, boj = (pd.read_csv(f / n, parse_dates=["datetime_utc"]) for n in ("fed_stance.csv", "boj_stance.csv"))
     cur = pd.read_csv(f / "currency_strength_daily.csv", parse_dates=["date", "usable_from"])
-    return dict(us10=fred(r / "DGS10.csv", "DGS10"), jp10=fred(r / "IRLTLT01JPM156N.csv", "IRLTLT01JPM156N"),
+    return dict(us10=fred(r / "DGS10.csv", "DGS10"), jp10=jp,
                 spx=fred(P / "yucheru_claims/data/SP500.csv", "SP500"), fed=fed, boj=boj, cur=cur)
 
 
@@ -66,9 +67,8 @@ def ny_date(T):
 
 
 def jp_known(jp, day):
-    """日本の10年は月平均。m月の値は m+2月の1日から使う(公表日がデータに無いので遅めに。AIの仮定)。"""
-    last = (day.to_period("M") - 2).to_timestamp()
-    s = jp[jp.index <= last]
+    """日本の10年は財務省の日ごとの値。day より前の日の値だけ使う(当日の値はその日の夕方に出る)。-> (値, その日)"""
+    s = jp[jp.index < day]
     return (float(s.iat[-1]), s.index[-1]) if len(s) else (None, None)
 
 
@@ -78,10 +78,10 @@ def k01(T, sg, D):
     # 金利: 米10年−日10年の20営業日の変化(missing_items A01)。日ごとの値は NY の前の日まで
     u = D["us10"][D["us10"].index < day]
     rate_dir = None
-    if len(u) > 20 and jp_known(D["jp10"], day)[0] is not None and jp_known(D["jp10"], u.index[-21])[0] is not None:
-        j1, m1 = jp_known(D["jp10"], day); j0, _ = jp_known(D["jp10"], u.index[-21])
+    if len(u) > 20 and jp_known(D["jp10"], day)[0] is not None and jp_known(D["jp10"], u.index[-21] + pd.Timedelta("1D"))[0] is not None:
+        j1, m1 = jp_known(D["jp10"], day); j0, _ = jp_known(D["jp10"], u.index[-21] + pd.Timedelta("1D"))   # 20日前は、米国債と同じ日まで
         ch = round((float(u.iat[-1]) - j1) - (float(u.iat[-21]) - j0), 6); rate_dir = int(np.sign(ch))
-        parts["金利"] = (rate_dir, f"米10年{u.iat[-1]:.2f}%({u.index[-1]:%m/%d})−日10年{j1:.3f}%({m1:%Y-%m}の月平均)、金利差の20日変化{ch:+.2f}")
+        parts["金利"] = (rate_dir, f"米10年{u.iat[-1]:.2f}%({u.index[-1]:%m/%d})−日10年{j1:.3f}%({m1:%m/%d}、財務省の日ごと)、金利差の20日変化{ch:+.2f}")
     else:
         parts["金利"] = (None, "集めていない(米10年か日10年の値が足りない)")
     # 中央銀行の姿勢: その時刻より前の最新の決定
@@ -130,10 +130,19 @@ def nearest_line(sg, extreme, close, tol, lines):
     return (hold or [None])[0], (broke or [None])[0], (all_ or [None])[0]
 
 
-def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name):
+def zone_miss(why):
+    """K31 が×の時、届いていないのか向きが逆なのかを K31 の文(参考より前)から読む。"""
+    main = (why or "").split(" / 参考")[0]
+    if "逆: " in main: return "向きが逆(帯を作った波が入る向きと逆)。届いたかは数えていない"
+    if "→ 帯に届いていない" in (why or ""): return "帯に届いていない(波の向きは合っている)"            # v7_items は結論の矢印を文の最後に付ける
+    return f"×。K31の文: {main[:70]}" if main else "×(K31の文が無いので、届いていないのか向きが逆か分からない)"
+
+
+def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why=""):
     """zone = v7_items の K31 の答え(○/×/分からない)。表がまだ無ければ None。extreme=戻りの先(5分足の押し安値・戻り高値)。"""
+    day_note = "日足の戻りの帯: まだ見ていない"
     base = "戻りの先=" + ("無し" if extreme is None else f"{extreme:.3f}")
-    ztxt = {None: f"{zone_name}: まだ来ていない", OK: f"{zone_name}: 届いた", NG: f"{zone_name}: 届いていないか向きが逆"}.get(zone, f"{zone_name}: {zone}")
+    ztxt = {None: f"{zone_name}: まだ来ていない", OK: f"{zone_name}: 届いた", NG: f"{zone_name}: {zone_miss(zone_why)}"}.get(zone, f"{zone_name}: {zone}") + f"。{day_note}"
     if extreme is None:
         return A(OK, ztxt) if zone == OK else A(UNK, f"{base}(5分足で押し安値・戻り高値が見つからない) / {ztxt}", NOMAT), []
     tol = TOL_ATR * atr_h4; reached, notes = [], []
@@ -212,6 +221,16 @@ def item_sr(k09_reached, k09_why, k36):
     if "戻りの先=無し" in k09_why: return A(UNK, "戻りの先が無いので線に届いたか見られない", NOMAT)
     if k36 is None: return A(UNK, "上の足の線には届いていないが、K36の表がまだ来ていない", NOMAT)
     return A(UNK, "どの支え・抵抗にも届いていない", NEITHER)
+
+
+def line_axis(sr, k17, k17_why):
+    """K49 の線・K50 の問2: 水平の線(支え・抵抗の項目)か、場面の斜めの線の点検(K17)が○なら○。"""
+    flat, slant = f"水平の線={sr['a']}", f"斜めの線(K17)={k17 or 'まだ来ていない'}"
+    if OK in (sr["a"], k17):
+        by = "水平の線と斜めの線の両方" if sr["a"] == k17 == OK else "水平の線" if sr["a"] == OK else "斜めの線"
+        return A(OK, f"{by}で○({flat}、{slant})" + (f"。{k17_why}" if k17 == OK else ""))
+    if k17 is None: return A(UNK, f"{flat}、K17の表がまだ来ていない", NOMAT)
+    return A(sr["a"], f"{flat}、{slant}。水平: {sr['why']}", sr["reason"])
 
 
 def item_pattern(k33, k33_why, pb):
@@ -298,11 +317,10 @@ def k44_change(axes):
     return "決まらない"
 
 
-def questions(sg, items, shape_tf, k15, ma, bb, k36, k54, k54_why):
+def questions(sg, items, line, shape_tf, k15, ma, bb, k36, k53, k53_why):
     q = {}
     q[QS[0]] = A(OK if shape_tf else NG, f"場面の足の形={SHAPE[shape_tf]}")
-    sr = items["支え・抵抗"]
-    q[QS[1]] = A(UNK, sr["why"], NOMAT) if sr["reason"] == NOMAT else A(OK if sr["a"] == OK else NG, "支え・抵抗の項目=" + sr["a"])
+    q[QS[1]] = A(UNK, line["why"], NOMAT) if line["reason"] == NOMAT else A(OK if line["a"] == OK else NG, line["why"])
     up = items["上の足の向き"]; t = f"上の足の向き={up['a']}、K15(入る足の流れ)={k15 or 'まだ来ていない'}"
     if NG in (up["a"], k15): q[QS[2]] = A(NG, t)
     elif up["a"] == OK and k15 == OK: q[QS[2]] = A(OK, t)
@@ -317,7 +335,7 @@ def questions(sg, items, shape_tf, k15, ma, bb, k36, k54, k54_why):
     if OK in (k36, c["a"]): q[QS[4]] = A(OK, t5)
     elif k36 is None or c["reason"] == NOMAT: q[QS[4]] = A(UNK, t5, NOMAT)
     else: q[QS[4]] = A(NG, t5)
-    q[QS[5]] = item_from_table(k54, k54_why, "K54")
+    q[QS[5]] = item_from_table(k53, k53_why, "K53")
     return q
 
 
@@ -426,8 +444,8 @@ def assemble(f, other):
     sg, tf, g = f["sg"], f["tf"], other.get
     total01, parts, funda = f["k01"]
     zone_a = g("K31_A")
-    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)")
-    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)")
+    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)", g("K31_why", ""))
+    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)", g("K31_A_why", ""))
     a45, r45 = f["k45"]
     items = {
         "上の足の向き": item_upper(sg, g("K08"), (f["view"]["D"], f["view"]["H4"])),
@@ -443,10 +461,10 @@ def assemble(f, other):
     yn = lambda v, why, miss: A(UNK, miss, miss_reason) if v is None else A(OK if v else NG, why)
     st = r45["n"]["状態"]
     miss_reason = NOMAT if a45["reason"] == NOMAT else PENDING if st in ("不明", "スクイーズ") else NEITHER
-    axes = {"ダウ": items["ダウの形"], "線": items["支え・抵抗"],
+    axes = {"ダウ": items["ダウの形"], "線": line_axis(items["支え・抵抗"], g("K17"), g("K17_why", "")),
             "平均線": A(UNK, "足が足りない", NOMAT) if f["ma"] is None else A(OK if f["ma"] else NG, "終値がSMA20の側で傾きも同じか"),
             "オシレーター": yn(osc, "K45の読み", "相場の状態からは読めない"), "値動き": items["ローソク足"]}
-    q = questions(sg, items, f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K54"), g("K54_why", ""))
+    q = questions(sg, items, axes["線"], f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""))
     a49, lo, hi = k49(axes)
     top = dict(K01=total01, K09=a09, K45=a45, K47=k47(items), K48=k48(items), K49=a49, K50=k50(q))
     o = {}
@@ -469,11 +487,11 @@ def no_reason(T):
 
 
 # ================ 表を読む(読むだけ) ================
-SOURCES = {"v7_items/tables/items_131.csv": ("K08", "K15"),
-           "v7_items/tables/items2_131.csv": ("K31", "K31_A", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
-           "v7_stops/tables/stops_131.csv": ("K53", "K53_why", "K54", "K54_why"),
+SOURCES = {"v7_items/tables/items_131.csv": ("K08", "K15", "K17", "K17_why"),
+           "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
+           "v7_stops/tables/stops_131.csv": ("K53", "K53_why"),
            "v7_guard/tables/d05_d06_131.csv": ("k05",)}
-FILES = ("v7_reading/code/read.py", "rates_direction/data/DGS10.csv", "rates_direction/data/IRLTLT01JPM156N.csv", "yucheru_claims/data/SP500.csv",
+FILES = ("v7_reading/code/read.py", "rates_direction/data/DGS10.csv", "v7_checks/data/jgb10y_mof.csv", "yucheru_claims/data/SP500.csv",
          "funda_data/data/fed_stance.csv", "funda_data/data/boj_stance.csv", "funda_data/data/currency_strength_daily.csv",
          "v6_three_ways/tables/breaks.csv")
 
