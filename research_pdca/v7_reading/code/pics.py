@@ -46,13 +46,15 @@ class Panel:
         x = self.x(t)
         if x < 0: x, text = 0, text + "(枠の左外)"
         self.ax.plot(x, px, marker, ms=size, mfc="none", mec=color, mew=2.4)
-        self.ax.annotate(text, (x, px), textcoords="offset points", xytext=(0, 12 if up else -12), ha="left" if x < 12 else "center", va="bottom" if up else "top",
+        self.ax.annotate(text, (x, px), textcoords="offset points", xytext=(0, 12 if up else -12), ha="left" if x < 12 else "right" if x > .82 * (self.n - self.a) else "center", va="bottom" if up else "top",
                          color=color, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.75, pad=.5), annotation_clip=True)
 
     def hline(self, px, text, color, lw=1.2, ls="-", x0=0, right=True):
         if not (self.lo <= px <= self.hi): return False
         self.ax.plot([x0, self.n - self.a + 1], [px, px], color=color, lw=lw, ls=ls)
-        self.ax.text(self.n - self.a + 1.5 if right else x0, px, text, color=color, fontsize=11, va="center")
+        if text.startswith("役割"):
+            self.ax.text(self.n - self.a + 6.5, px, text, color=color, fontsize=11, va="bottom", ha="right", bbox=dict(fc="white", ec="none", alpha=.75, pad=.3))
+        else: self.ax.text(self.n - self.a + 1.5 if right else x0, px, text, color=color, fontsize=11, va="center")
         return True
 
 
@@ -125,7 +127,7 @@ def slant_lines(p, R, T):
         for ln in (q["U"], q["Dn"]):
             xs = np.arange(max(int(ln[0]), p.a), p.n + 1)
             p.ax.plot(xs - p.a, v6h.at(ln, xs), color="#f9a825", lw=9, alpha=.45, zorder=1)
-        p.ax.set_title(p.ax.get_title(loc="left") + f"  型={q['name']}{short(q)}(太い黄の2本)", fontsize=16, loc="left")
+        p.ax.set_title(p.ax.get_title(loc="left") + ("  " + q["name"] if q["name"] == read.NO_NAME else f"  型={q['name']}(黄の2本)"), fontsize=16, loc="left")
     for side, col, nm in (("upper", PUR, "上の線"), ("lower", BLUE, "下の線")):
         for i, x in enumerate(shown(R["slant"][tf][side])):
             out.append((nm, x, x["state"] != "抜けていない"))
@@ -142,7 +144,7 @@ def slant_lines(p, R, T):
 
 def short(q):
     """型の2本の重なりが 1/3 より短い(AI の仮定。止める条件ではない)。"""
-    return "(2本の重なりが短い)" if q["overlap"] is not None and q["overlap"] < 1 / 3 else ""
+    return "(2本の重なりが短い)" if q["name"] != read.NO_NAME and q["overlap"] is not None and q["overlap"] < 1 / 3 else ""
 
 
 def horizontal(p, R):
