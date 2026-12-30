@@ -137,6 +137,23 @@ def apply(folder):
             N.loc[i, f"{w}_unknown_why"] = " / ".join(f"{a}: {why_unknown(d, a)}" for a, v in eight.items() if v == U)
             N.loc[i, f"{w}_five_n"] = n5; N.loc[i, f"{w}_against"] = against; N.loc[i, f"{w}_unknown"] = unknown
     tally = __import__("tally_c").tally
+    cnt, nth = {}, []
+    for _, q in D.iterrows():                                   # 時刻順。同じ大きさ・向き・抜けた線の2つの端
+        k17_ = S[q["id"]]["k17"][2]; key = (q["size"], q["sg"], k17_["a"], k17_["b"])
+        cnt[key] = cnt.get(key, 0) + 1; nth.append(cnt[key])
+    for T_ in (D, N):
+        if "line_nth" in T_: del T_["line_nth"]
+        T_.insert(T_.columns.get_loc("other_a") + 1, "line_nth", nth)
+    tally.save(HERE / "tables/breaks.csv", D.to_dict("records"))
+    ba = []
+    for i in range(12):
+        for w in ("e1", "e2", "e3"):
+            if not pd.isna(D.at[i, f"{w}_why"]): continue
+            r_ = dict(id=D.at[i, "id"], way=w)
+            for k in ITEMS12: r_[f"{k}_前"], r_[f"{k}_後"] = D.at[i, f"{w}_ans_{k}"], N.at[i, f"{w}_ans_{k}"]
+            ba.append(r_)
+    tally.save(HERE / "tables/fix_before_after_12.csv", ba)
+    print("同じ線の回数", pd.Series(nth).value_counts().sort_index().to_dict())
     tally.save(HERE / "tables/breaks_fixed.csv", N.to_dict("records"))
     # K52: 入る時に決めた値だけを固定した表と指紋。後の計算はこの表の値だけを使う
     plan = [dict(id=q["id"], way=w, entry_time_utc=q[f"{w}_time_utc"], entry=q[f"{w}_entry"], stop=q[f"{w}_stop"], tp1=q[f"{w}_tp1"])
@@ -163,13 +180,16 @@ def apply(folder):
 def checks(folder):
     """確かめる絵: 番号の小さい順に、まだ出ていない(項目, ○/×)が増える回を6回。"""
     N = pd.read_csv(HERE / "tables/breaks_fixed.csv", comment="#")
-    seen, pick = set(), []
+    N = N[N.id <= "B012"]                                    # 固定の12枚の中から(設計役の指示)
+    seen, pick, can = set(), [], []
     for _, q in N.iterrows():
         w = "e2" if pd.isna(q["e2_why"]) else "e1"
         if pd.isna(q.get(f"{w}_five_n")): continue             # 判定を作れない回
+        can.append((q["id"], w))
         new = {(k, q.get(f"{w}_ans_{k}")) for k in "K14 K17 K48 K49 K50".split()} - seen
-        if new: pick.append((q["id"], w)); seen |= new
-        if len(pick) == 6: break
+        if new and len(pick) < 6: pick.append((q["id"], w)); seen |= new
+    pick += [a for a in can if a not in pick][:6 - len(pick)]
+    pick.sort()
     return pick
 
 
