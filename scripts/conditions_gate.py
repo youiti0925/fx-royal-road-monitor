@@ -93,7 +93,8 @@ def check(folder):
     if not p.is_file():
         return [f"{p} がない"], ""
     with open(p, encoding="utf-8") as f:
-        rows = {r["id"].strip(): r for r in csv.DictReader(f)}
+        # 1 行目の注意書き(# の行)は読み飛ばす。前は KeyError で落ちて、理由を言わずに止まっていた。
+        rows = {(r.get("id") or "").strip(): r for r in csv.DictReader(x for x in f if not x.startswith("#"))}
     bad, n = [], {"in": 0, "part": 0, "no": 0}
     ids, label, rbad = route_items(folder)
     if rbad:
