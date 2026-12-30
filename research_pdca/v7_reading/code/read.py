@@ -323,20 +323,17 @@ def slants(d, T, tf):
     return out
 
 
-def add_pattern_lines(d, T, tf, S, q, old):
+def add_pattern_lines(d, T, tf, S, q):
     """型を作っている2本に、斜めの線と同じ状態を当てて一覧に入れる(同じ端の線があれば置き換える)。"""
-    def add(born, U, Dn, pat):
-        for key, up, sg, ln in (("upper", True, 1, U), ("lower", False, -1, Dn)):
-            same = [i for i, y in enumerate(S[key]) if (y["ln"][0], y["ln"][2]) == (ln[0], ln[2])]
-            if same and not pat: continue                                    # 一覧にもうある
-            N = next(N for N in v6h.WINDOWS if born >= N and v6h.line_of_side(d, tf, up, born, N, True) == ln)
-            x = dict(slant_entry(d, T, tf, ln, up, sg, born, N), pat=pat)
-            if same: S[key][same[0]] = x
-            else: S[key].append(x)
-            S[key].sort(key=lambda y: -y["born"])
     if q["name"] == "なし": return
-    add(d.n_at(tf, T) - q["ago"], q["U"], q["Dn"], 1)
-    if old is not None: add(old["born"], old["U"], old["Dn"], 0)                 # 今までの2本も一覧に残す(線は減らさない)
+    born = d.n_at(tf, T) - q["ago"]
+    for key, up, sg, ln in (("upper", True, 1, q["U"]), ("lower", False, -1, q["Dn"])):
+        N = next(N for N in v6h.WINDOWS if born >= N and v6h.line_of_side(d, tf, up, born, N, True) == ln)
+        x = dict(slant_entry(d, T, tf, ln, up, sg, born, N), pat=1)
+        same = [i for i, y in enumerate(S[key]) if (y["ln"][0], y["ln"][2]) == (ln[0], ln[2])]
+        if same: S[key][same[0]] = x
+        else: S[key].append(x)
+        S[key].sort(key=lambda y: -y["born"])
 
 
 def overlap(U, Dn):
@@ -357,32 +354,18 @@ def pattern_first(d, T, tf):
     return None
 
 
-def pattern_pair(d, T, tf):
-    """その足で引ける上の線と下の線の組を全部(窓が違ってもよい)。重なり 1/3 以上の組がある一番新しい足で、重なりが一番大きい組(同じなら新しい組)。"""
-    n = d.n_at(tf, T)
-    for born in range(n, max(n - LINE_BACK, 60), -1):
-        def lines(up):
-            got = [v6h.line_of_side(d, tf, up, born, N, True) for N in v6h.WINDOWS if born >= N]
-            return [x for i, x in enumerate(got) if x is not None and x not in got[:i]]
-        found = []
-        for U in lines(True):
-            for Dn in lines(False):
-                ov = overlap(U, Dn)
-                if ov < 1 / 3: continue
-                name, det = d.m(("v7cl", tf, born, U[0], U[2], Dn[0], Dn[2]), lambda: v6h.classify(d, tf, U, Dn, born))
-                if name == "なし": continue
-                found.append(((ov, max(U[2], Dn[2]), min(U[2], Dn[2]), max(U[0], Dn[0]), min(U[0], Dn[0])), dict(name=name, born=born, U=U, Dn=Dn)))
-        if found: return max(found, key=lambda x: x[0])[1]
-    return None
+def shared(ln, left):
+    """左端から後(左端を含む)の触れの数。線の触れ = 端2つ + 間の触れ。"""
+    return sum(int(k) >= left for k in (ln[0], ln[2], *ln[4]))
 
 
 def pattern(d, T, tf):
-    """-> (型, 今までの決め方の組)。組が無ければ名前を付けず、今までの2本の線はそのまま残す。"""
-    n = d.n_at(tf, T); old = pattern_first(d, T, tf); new = pattern_pair(d, T, tf)
-    q = new or old
-    if q is None: return dict(name="なし", ago=-1, overlap=None, old="なし"), None
-    return dict(name=q["name"] if new else NO_NAME, ago=int(n - q["born"]), U=q["U"], Dn=q["Dn"], overlap=overlap(q["U"], q["Dn"]),
-                old=old["name"] if old else "なし"), old
+    """線の組は pattern_first。型と呼ぶのは、左端(2本の始まりの遅い方)から後で上も下も1回以上触れる組だけ。ほかは名前を付けず線は残す。"""
+    n = d.n_at(tf, T); q = pattern_first(d, T, tf)
+    if q is None: return dict(name="なし", ago=-1, overlap=None, touch_u_shared=None, touch_d_shared=None, old="なし")
+    U, Dn = q["U"], q["Dn"]; left = max(U[0], Dn[0]); u, v = shared(U, left), shared(Dn, left)
+    return dict(name=q["name"] if u >= 1 and v >= 1 else NO_NAME, ago=int(n - q["born"]), U=U, Dn=Dn, overlap=overlap(U, Dn),
+                touch_u_shared=u, touch_d_shared=v, old=q["name"])
 
 
 def necks(d, T, tf):
@@ -449,9 +432,8 @@ def read_data(d, T):
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
     R["levels"] = levels(d, T)
     R["slant"] = {tf: slants(d, T, tf) for tf in ("M15", "M5")}
-    got = {tf: pattern(d, T, tf) for tf in ("M15", "M5")}
-    R["pattern"] = {tf: q for tf, (q, _) in got.items()}
-    for tf, (q, old) in got.items(): add_pattern_lines(d, T, tf, R["slant"][tf], q, old)
+    R["pattern"] = {tf: pattern(d, T, tf) for tf in ("M15", "M5")}
+    for tf in ("M15", "M5"): add_pattern_lines(d, T, tf, R["slant"][tf], R["pattern"][tf])
     R["neck"] = {tf: necks(d, T, tf) for tf in ("M15", "M5")}
     R["walls"] = walls(d, T)
     return R
@@ -484,6 +466,7 @@ def row(R):
             x = next((y for y in R["slant"][tf][side] if y["pat"]), {})
             o.update({f"{tf}_pat_{side}_{a}": x.get(a) for a in "state brk_no brk_t now_px".split()})
         o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]; o[f"{tf}_pattern_overlap"] = R["pattern"][tf]["overlap"]; o[f"{tf}_pattern_old"] = R["pattern"][tf]["old"]
+        o.update({f"{tf}_{a}": R["pattern"][tf][a] for a in ("touch_u_shared", "touch_d_shared")})
         for k in ("tops", "bottoms"):
             x = R["neck"][tf][k]
             o.update({f"{tf}_{k}_{a}": x.get(a) for a in "name kind neck_px state brk_no".split()})

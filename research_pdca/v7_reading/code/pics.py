@@ -28,7 +28,7 @@ def jst(t, fmt="%m/%d %H:%M"):
 class Panel:
     def __init__(self, fig, rect, d, tf, T, first):
         self.d, self.tf = d, tf; n = d.n_at(tf, T); a = max(0, first)
-        self.a, self.n = a, n
+        self.a, self.n = a, n; self.movable = []
         ax = self.ax = fig.add_axes(rect)
         o, h, l, c = (x[a:n] for x in d.arr[tf]); xs = np.arange(len(o))
         col = np.where(c >= o, dr.GRN, dr.RED)
@@ -46,16 +46,58 @@ class Panel:
         x = self.x(t)
         if x < 0: x, text = 0, text + "(枠の左外)"
         self.ax.plot(x, px, marker, ms=size, mfc="none", mec=color, mew=2.4)
-        self.ax.annotate(text, (x, px), textcoords="offset points", xytext=(0, 12 if up else -12), ha="left" if x < 12 else "right" if x > .82 * (self.n - self.a) else "center", va="bottom" if up else "top",
-                         color=color, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.75, pad=.5), annotation_clip=True)
+        ha = "left" if x < 12 else "right" if x > .82 * (self.n - self.a) else "center"
+        self.label(text, (x, px), color, 13, [(0, 12 if up else -12, ha, "bottom" if up else "top")] + around(up, ha))
+
+    def label(self, text, xy, color, fs, tries):
+        """後で place() が、tries の中から他の字と重ならない置き方を選ぶ。"""
+        dx, dy, ha, va = tries[0]
+        t = self.ax.annotate(text, xy, textcoords="offset points", xytext=(dx, dy), ha=ha, va=va, color=color, fontsize=fs,
+                             bbox=dict(fc="white", ec="none", alpha=.75, pad=.5), arrowprops=dict(arrowstyle="-", lw=.6, color=color, shrinkA=0, shrinkB=4), annotation_clip=True)
+        t.arrow_patch.set_visible(False); self.movable.append((t, tries))
 
     def hline(self, px, text, color, lw=1.2, ls="-", x0=0, right=True):
         if not (self.lo <= px <= self.hi): return False
         self.ax.plot([x0, self.n - self.a + 1], [px, px], color=color, lw=lw, ls=ls)
         if text.startswith("役割"):
-            self.ax.text(self.n - self.a + 6.5, px, text, color=color, fontsize=11, va="bottom", ha="right", bbox=dict(fc="white", ec="none", alpha=.75, pad=.3))
+            end = self.n - self.a + 6.5
+            self.label(text, (end, px), color, 11, [(dx, dy, "right", va) for dx in (0, -90, -180, -270, -360) for dy, va in ((1, "bottom"), (-1, "top"))])
         else: self.ax.text(self.n - self.a + 1.5 if right else x0, px, text, color=color, fontsize=11, va="center")
         return True
+
+
+def around(up, ha):
+    """元の場所が塞がっている時に試す置き方(点の近くから順に)。"""
+    first = 1 if up else -1; out = []
+    for dy in (12, 30, 48, 68, 90, 114):
+        for sign in (first, -first):
+            for dx, h in ((0, ha), (14, "left"), (-14, "right"), (70, "left"), (-70, "right")):
+                out.append((dx, sign * dy, h, "bottom" if sign > 0 else "top"))
+    return out
+
+
+def place(fig, p):
+    """図の中の字を1つずつ置き直して、重なりを減らす。"""
+    r = fig.canvas.get_renderer(); box = p.ax.get_window_extent(r)
+    moving = {id(t) for t, _ in p.movable}
+    used = [t.get_window_extent(r) for t in p.ax.texts if id(t) not in moving and t.get_text()]
+
+    def cost(b):
+        out = max(0, box.x0 - b.x0) + max(0, b.x1 - box.x1) + max(0, box.y0 - b.y0) + max(0, b.y1 - box.y1)
+        hit = sum(max(0, min(b.x1, u.x1) - max(b.x0, u.x0)) * max(0, min(b.y1, u.y1) - max(b.y0, u.y0)) for u in used)
+        return hit + 1000 * out
+
+    for t, tries in p.movable:
+        best = None
+        for k, (dx, dy, ha, va) in enumerate(tries):
+            t.set_position((dx, dy)); t.set_ha(ha); t.set_va(va); t.update_positions(r); t.update_bbox_position_size(r)
+            c = cost(t.get_bbox_patch().get_window_extent(r))
+            if best is None or c < best[0]: best = (c, k)
+            if c == 0: break
+        dx, dy, ha, va = tries[best[1]]
+        t.set_position((dx, dy)); t.set_ha(ha); t.set_va(va); t.update_positions(r); t.update_bbox_position_size(r)
+        t.arrow_patch.set_visible(abs(dy) > 30 or 30 < abs(dx) < 80)
+        used.append(t.get_bbox_patch().get_window_extent(r))
 
 
 def swings(p, T):
@@ -123,11 +165,12 @@ def place_necks(fig, p):
 def slant_lines(p, R, T):
     d, tf = p.d, p.tf; out = []
     q = R["pattern"][tf]
-    if q["name"] != "なし":                                            # 型を作っている2本(太い薄い線)= 状態を読んだ線
+    if q["name"] == read.NO_NAME: p.ax.set_title(p.ax.get_title(loc="left") + "  " + q["name"], fontsize=16, loc="left")
+    elif q["name"] != "なし":                                          # 型の時だけ黄色の帯
         for ln in (q["U"], q["Dn"]):
             xs = np.arange(max(int(ln[0]), p.a), p.n + 1)
             p.ax.plot(xs - p.a, v6h.at(ln, xs), color="#f9a825", lw=9, alpha=.45, zorder=1)
-        p.ax.set_title(p.ax.get_title(loc="left") + ("  " + q["name"] if q["name"] == read.NO_NAME else f"  型={q['name']}(黄の2本)"), fontsize=16, loc="left")
+        p.ax.set_title(p.ax.get_title(loc="left") + f"  型={q['name']}(黄の2本)", fontsize=16, loc="left")
     for side, col, nm in (("upper", PUR, "上の線"), ("lower", BLUE, "下の線")):
         for i, x in enumerate(shown(R["slant"][tf][side])):
             out.append((nm, x, x["state"] != "抜けていない"))
@@ -140,11 +183,6 @@ def slant_lines(p, R, T):
             for j in ln[4]:
                 if j >= p.a: p.ax.plot(j - p.a, d.arr[tf][1 if side == "upper" else 2][j], "s", ms=8, mfc="none", mec=col, mew=1.6)
     return out
-
-
-def short(q):
-    """型の2本の重なりが 1/3 より短い(AI の仮定。止める条件ではない)。"""
-    return "(2本の重なりが短い)" if q["name"] != read.NO_NAME and q["overlap"] is not None and q["overlap"] < 1 / 3 else ""
 
 
 def horizontal(p, R):
@@ -252,17 +290,19 @@ def one(c, d, bid, t):
             S = shown(R["slant"][tf][side])
             if not S: line(f"{TFJ[tf]} {nm} 無し", col, 13.5)
             for x in S:
-                line(f"{TFJ[tf]} {'型の' if x['pat'] else ''}{nm} 今 {x['now_px']:.3f} 触れ{x['touches']}回 最後から{x['since']}本 はみ出し{x['poke_pips']}p 遠さ{x['dist_atr']:.1f}ATR: {x['state']}" + (f"({x['brk_no']}回目の抜け)" if x["brk_no"] > 1 else "") + (" (絵に無し)" if far(R, tf, x) else ""), col, 13)
+                line(f"{TFJ[tf]} {('型なしの組の' if R['pattern'][tf]['name'] == read.NO_NAME else '型の') if x['pat'] else ''}{nm} 今 {x['now_px']:.3f} 触れ{x['touches']}回 最後から{x['since']}本 はみ出し{x['poke_pips']}p 遠さ{x['dist_atr']:.1f}ATR: {x['state']}" + (f"({x['brk_no']}回目の抜け)" if x["brk_no"] > 1 else "") + (" (絵に無し)" if far(R, tf, x) else ""), col, 13)
                 if x["state"] != "抜けていない": line(f"    抜けた足 {jst(x['brk_t'])}  線に触れた足 {jst(x['touch_t'])}  返した足 {jst(x['back_t'])}", col, 13)
     head("型")
     for tf in ("M15", "M5"):
         q = R["pattern"][tf]; nk = R["neck"][tf]
-        line(f"{TFJ[tf]} 線の型: {q['name']}" + (f"({q['ago']}本前の時点)" if q["ago"] > 0 else "") + short(q), fs=13.5)
+        line(f"{TFJ[tf]} 線の型: {q['name']}" + (f"({q['ago']}本前の時点)" if q["ago"] > 0 else "") + (f"  両方ある間の触れ 上{q['touch_u_shared']} 下{q['touch_d_shared']}" if q["name"] not in ("なし", read.NO_NAME) else ""), fs=13.5)
         line("    首の型: " + "  ".join(f"{v['name']}({v['kind']}) 首{v['neck_px']:.3f} {v['state']}" if v["name"] != "なし" else f"{'山側' if k == 'tops' else '底側'}なし" for k, v in nk.items()), fs=13.5)
     head("近い壁")
     line("  ".join(f"{nm} {R['walls'][k]['px']:.3f}({R['walls'][k]['what']} {R['walls'][k]['pips']}p)" for k, nm in (("above", "上"), ("below", "下"))), fs=13)
     fig.canvas.draw()
-    for k in ("M15", "M5"): place_necks(fig, panels[k])
+    for k in ("H4", "H1", "M15", "M5"):
+        place(fig, panels[k])
+        if k in ("M15", "M5"): place_necks(fig, panels[k])
     out = OUT / f"R_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "右の下端", round(y[0], 3), flush=True)
 
