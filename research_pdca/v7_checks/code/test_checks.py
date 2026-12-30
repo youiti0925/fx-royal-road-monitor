@@ -408,3 +408,19 @@ def test_assemble_both_sides_and_no_missing_reason():
         assert C.no_reason(pd.DataFrame([full, empty])) == 0
         stop = C.assemble(fact(sg), dict(other, K53=NG, K54=OK))          # 問6 は K53。K54 は読まない
         assert stop[f"K50_{C.QS[5]}"] == NG and full[f"K50_{C.QS[5]}"] == OK
+def test_broken_shape_wording():
+    w = "崩れた(谷 140.000 を終値で割った。2022-01-01T00:00)"
+    for sg in (1, -1):
+        a = C.item_dow(sg, 0, "M5", w); assert a["a"] == UNK and "崩れた" in a["why"] and "レンジ" not in a["why"]
+        assert "レンジ" in C.item_dow(sg, 0, "M5", "レンジ")["why"]
+        txt = C.against_feet(sg, dict(D=sg, H4=-sg, M5=sg), dict(D=0, H4=-sg, M5=0), "M5", NG, None, dict(D=w))
+        assert "日足の形は崩れた" in txt and "レンジ" not in txt, txt
+        it = {"上の足の向き": A(UNK, "", NEITHER), "支え・抵抗": A(OK, ""), "ローソク足": A(OK, "")}
+        q = C.questions(sg, it, A(OK, ""), 0, OK, True, "", NG, OK, "w", "M5", dict(D=w, M5=w))
+        assert "崩れた" in q[C.QS[0]]["why"] and "レンジ" not in q[C.QS[0]]["why"] and "レンジか崩れた" in q[C.QS[2]]["why"]
+        other = {"K08": OK}
+        row = C.assemble(dict(fact(sg), shape=dict(M5=0), shape_word=dict(M5=w)), other)
+        for c in ("K47_ダウの形_why", "K49_ダウ_why", "K50_1 ダウの流れは明確_why"):
+            assert "崩れた" in row[c] and "レンジ" not in row[c], (c, row[c])
+
+

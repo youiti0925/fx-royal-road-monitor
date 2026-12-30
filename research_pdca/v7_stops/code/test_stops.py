@@ -55,11 +55,29 @@ def base(**kw):
 
 
 def test_k03():
-    ev = pd.DataFrame(dict(utc=pd.to_datetime(["2022-01-10 12:00", "2022-03-01 12:00", "2022-05-10 12:00"]), type=["米CPI"] * 3, high=[True] * 3))
-    at = lambda t: dict(R=dict(T=t), events=ev)
-    assert S.k03(at("2022-03-01 14:00:00"))[0] == OK
-    assert S.k03(at("2022-03-01 11:00:00"))[0] == NG and S.k03(at("2022-03-01 13:00:00"))[0] == NG   # 前後とも60分ちょうどは中
-    assert S.k03(at("2023-01-01 00:00:00"))[0] == UNK
+    def ev(*rows):                                                        # 期間の両端は遠い名前のある指標
+        rows = [("2022-01-10 12:00", "米CPI", "named_in_K02"), ("2022-05-10 12:00", "米CPI", "named_in_K02")] + list(rows)
+        return pd.DataFrame(dict(utc=pd.to_datetime([r[0] for r in rows]), type=[r[1] for r in rows], group=[r[2] for r in rows])).sort_values("utc").reset_index(drop=True)
+    at = lambda t, e: dict(R=dict(T=t), events=e)
+    named = ev(("2022-03-01 12:00", "米GDP(確定値)", "named_in_K02"))
+    a, why = S.k03(at("2022-03-01 11:01:00", named)); assert a == NG and "米GDP(確定値) 59分後" in why, why
+    a, why = S.k03(at("2022-03-01 12:59:00", named)); assert a == NG and "59分前" in why, why
+    assert S.k03(at("2022-03-01 13:00:00", named))[0] == NG               # 60分ちょうどは中
+    assert S.k03(at("2022-03-01 13:01:00", named))[0] == OK and S.k03(at("2022-03-01 10:59:00", named))[0] == OK
+    other = at("2022-03-01 11:30:00", ev(("2022-03-01 12:00", "米小売", "other")))
+    a, why = S.k03(other); hit = S.near_events(other)[2]
+    assert a == OK and "米小売 30分後" in why and hit["other"] == ["米小売 30分後"] and not hit["ism"], why
+    ism = at("2022-03-01 12:30:00", ev(("2022-03-01 12:00", "ISM製造業", "ism")))
+    a, why = S.k03(ism); hit = S.near_events(ism)[2]
+    assert a == OK and hit["ism"] == ["ISM製造業 30分前"] and not hit["other"], why
+    assert S.k03(at("2023-01-01 00:00:00", named))[0] == UNK
+    assert S.k03(at("2023-01-01 00:00:00", ev(("2023-06-01 12:00", "ISM製造業", "ism"))))[0] == UNK   # ISM の行は期間を広げない
+
+
+def test_k03_real_table():
+    e = S.events()
+    assert {"米GDP(確定値)", "米PCE"} <= set(e[e.group == "named_in_K02"].type) and set(e[e.group == "ism"].type) == {"ISM製造業", "ISMサービス"}
+    a, why = S.k03(dict(R=dict(T="2022-12-22 13:30:00"), events=e)); assert a == NG and "米GDP(確定値) 同じ時刻" in why, why
 
 
 def test_k10():

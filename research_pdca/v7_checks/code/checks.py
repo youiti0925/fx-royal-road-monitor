@@ -39,6 +39,15 @@ CODE_NOTE = os.environ.get("V7_CODE_NOTE", "")
 TOL_ATR = .25                                                # K09: 届いたと見る幅(4時間足ATRの倍)。AIの仮定
 ARROW = {1: "上", -1: "下", 0: "様子見"}
 SHAPE = {1: "上", -1: "下", 0: "レンジ"}
+
+
+def shape_name(shape, words, t):
+    """形の言葉。words は読みの言葉(v7_items の shape_word)。終値で越えられた形はレンジと呼ばず「崩れた(…)」(D37)。"""
+    return (words or {}).get(t) or SHAPE[shape[t]]
+
+
+def is_broken(words, t):
+    return (words or {}).get(t, "").startswith("崩れた")
 TFJ = dict(H4="4時間足", D="日足", M15="15分足", M5="5分足")
 EIGHT = ("上の足の向き", "ダウの形", "支え・抵抗", "型", "ローソク足", "指標", "ファンダ", "損切りの位置")
 AXES = ("ダウ", "線", "平均線", "オシレーター", "値動き")
@@ -245,9 +254,10 @@ def item_upper(sg, k08, views):
     return A(UNK, f"逆ではないが同じ向きでもない。{txt}", NEITHER)
 
 
-def item_dow(sg, shape, tf):
+def item_dow(sg, shape, tf, word=""):
     if shape == sg: return A(OK, f"{TFJ[tf]}の形が{SHAPE[shape]}(山2つ・谷2つ)")
     if shape == -sg: return A(NG, f"{TFJ[tf]}の形が{SHAPE[shape]}(入る向きと逆)")
+    if word.startswith("崩れた"): return A(UNK, f"{TFJ[tf]}の形は{word}", NEITHER)
     return A(UNK, f"{TFJ[tf]}の形はレンジ(山と谷がそろわない)", NEITHER)
 
 
@@ -364,7 +374,7 @@ def q_line(sr, k43, k43_why):
     return A(NG, t + "。反発を裏付ける線が無い")
 
 
-def against_feet(sg, view, shape, tf, up, k15):
+def against_feet(sg, view, shape, tf, up, k15, words=None):
     """問3が×の時の文: どの足が入る向きと逆か(上の足は K08 と同じ見方。日足が様子見かレンジなら4時間足だけ)。"""
     out = []
     if up == NG:
@@ -372,22 +382,22 @@ def against_feet(sg, view, shape, tf, up, k15):
             why = [f"{n}が{ARROW[v] if n == '流れ' else SHAPE[v]}" for n, v in (("流れ", view[t]), ("形", shape[t])) if v == -sg]
             if why: out.append(f"{TFJ[t]}が逆({'・'.join(why)})")
         if not out: out.append("上の足(4時間足・日足)が逆(K08=×)")
-        elif (view["D"] == 0 or shape["D"] == 0) and view["H4"] != 0: out.append(("日足の流れが様子見" if view["D"] == 0 else "日足の形はレンジ") + "なので、K08は4時間足で決めている")
+        elif (view["D"] == 0 or shape["D"] == 0) and view["H4"] != 0: out.append(("日足の流れが様子見" if view["D"] == 0 else "日足の形は崩れた" if is_broken(words, "D") else "日足の形はレンジ") + "なので、K08は4時間足で決めている")
     if k15 == NG:
         word = "様子見(同じ向きでない)" if view[tf] == 0 else f"逆(流れ{ARROW[view[tf]]})" if view[tf] == -sg else "同じ向きでない(K15=×)"
         out.append(f"入る足の{TFJ[tf]}が{word}")
     return "、".join(out)
 
 
-def questions(sg, items, line, shape_tf, k15, ma, bb, k36, k53, k53_why):
+def questions(sg, items, line, shape_tf, k15, ma, bb, k36, k53, k53_why, tf=None, words=None):
     q = {}
-    q[QS[0]] = A(OK if shape_tf else NG, f"場面の足の形={SHAPE[shape_tf]}")
+    q[QS[0]] = A(OK if shape_tf else NG, f"場面の足の形={(words or {}).get(tf) or SHAPE[shape_tf]}")
     q[QS[1]] = line
     up = items["上の足の向き"]; t = f"上の足の向き={up['a']}、K15(入る足の流れ)={k15 or 'まだ来ていない'}"
     if NG in (up["a"], k15): q[QS[2]] = A(NG, t)
     elif up["a"] == OK and k15 == OK: q[QS[2]] = A(OK, t)
     elif k15 is None or up["reason"] == NOMAT: q[QS[2]] = A(UNK, t, NOMAT)
-    else: q[QS[2]] = A(UNK, t + "。上の足がレンジの時の扱いは所有者未決", PENDING)
+    else: q[QS[2]] = A(UNK, t + ("。上の足がレンジか崩れた時の扱いは所有者未決" if is_broken(words, "D") or is_broken(words, "H4") else "。上の足がレンジの時の扱いは所有者未決"), PENDING)
     walk = {"上へバンドウォーク": 1, "下へバンドウォーク": -1}.get(bb, 0)
     if ma is None: q[QS[3]] = A(UNK, "足が足りない", NOMAT)
     elif bb == "スクイーズ": q[QS[3]] = A(UNK, "スクイーズは待つ", PENDING)
@@ -537,7 +547,7 @@ def facts(d, T, sg, tf, daily):
     return dict(h4_void=h4_void(d, R, tf, sg), line=line_of(d, R, t64, tf, sg), dwave=daily_zone(d, R, tf, sg), piv=piv, T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=px, extreme_t=pt, base_broken=broke, extreme_orig=orig, extreme_orig_t=q.get("t"), a_wave=a_wave(d, R, tf, sg), atr4=atr4,
                 h4_lines=sorted({round(float(v["px"]), 3) for v in R["levels_raw"] if v["tf"] == "H4"}),
                 d_lines=sorted({round(float(v), 3) for v in read.upper_swings(d, t64, "H4")[0]}),
-                view=R["view"], shape=R["shape"], wave=R["wave"]["H4"], k01=k01(pd.Timestamp(T), sg, daily),
+                view=R["view"], shape=R["shape"], shape_word={t: I.shape_word(R, t) for t in ("D", "H4", tf)}, wave=R["wave"]["H4"], k01=k01(pd.Timestamp(T), sg, daily),
                 k45=k45(x, sg), ma=M.ma_side(x, sg))
 
 
@@ -560,7 +570,7 @@ def assemble(f, other):
     a45, r45 = f["k45"]
     items = {
         "上の足の向き": item_upper(sg, g("K08"), (f["view"]["D"], f["view"]["H4"])),
-        "ダウの形": item_dow(sg, f["shape"][tf], tf),
+        "ダウの形": item_dow(sg, f["shape"][tf], tf, shape_name(f["shape"], f.get("shape_word"), tf)),
         "支え・抵抗": item_sr(reached, a09["why"], g("K36")),
         "型": item_pattern(g("K33"), g("K33_why", ""), g("pattern_break")),
         "ローソク足": item_candle(g("K40"), g("K42"), g("K42_why", "")),
@@ -569,7 +579,7 @@ def assemble(f, other):
         "損切りの位置": item_from_table(g("K53"), g("K53_why", ""), "K53"),
     }
     if items["上の足の向き"]["a"] == NG:                       # どの足の流れか形が逆かを文に出す(答えは変えない)
-        items["上の足の向き"]["why"] = against_feet(sg, f["view"], f["shape"], tf, NG, None) + "。" + items["上の足の向き"]["why"]
+        items["上の足の向き"]["why"] = against_feet(sg, f["view"], f["shape"], tf, NG, None, f.get("shape_word")) + "。" + items["上の足の向き"]["why"]
     osc = r45["n"].get("オシレーターの軸")
     yn = lambda v, why, miss: A(UNK, miss, miss_reason) if v is None else A(OK if v else NG, why)
     st = r45["n"]["状態"]
@@ -577,8 +587,8 @@ def assemble(f, other):
     axes = {"ダウ": items["ダウの形"], "線": line_axis(items["支え・抵抗"], g("K17"), g("K17_why", "")),
             "平均線": A(UNK, "足が足りない", NOMAT) if f["ma"] is None else A(OK if f["ma"] else NG, "終値がSMA20の側で傾きも同じか"),
             "オシレーター": yn(osc, "K45の読み", "相場の状態からは読めない"), "値動き": items["ローソク足"]}
-    q = questions(sg, items, q_line(items["支え・抵抗"], g("K43"), g("K43_why", "")), f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""))
-    if q[QS[2]]["a"] == NG: q[QS[2]]["why"] = against_feet(sg, f["view"], f["shape"], tf, items["上の足の向き"]["a"], g("K15")) + "。" + q[QS[2]]["why"]
+    q = questions(sg, items, q_line(items["支え・抵抗"], g("K43"), g("K43_why", "")), f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""), tf, f.get("shape_word"))
+    if q[QS[2]]["a"] == NG: q[QS[2]]["why"] = against_feet(sg, f["view"], f["shape"], tf, items["上の足の向き"]["a"], g("K15"), f.get("shape_word")) + "。" + q[QS[2]]["why"]
     a49, lo, hi = k49(axes)
     top = dict(K01=total01, K09=a09, K45=a45, K47=k47(items), K48=k48(items), K49=a49, K50=k50(q))
     o = {}
@@ -620,6 +630,7 @@ def d04_one(col, o, f, other):
     if name in ("ダウの形", "ダウ"):
         h, l = f["piv"]
         if h < 2 or l < 2: return f"{TFJ[f['tf']]}の確定した山2つ・谷2つ", f"今ある確定した山{h}・谷{l}"
+        if is_broken(f.get("shape_word"), f["tf"]): return NODATA, f"{TFJ[f['tf']]}の形は{f['shape_word'][f['tf']]}"
         return NODATA, f"{TFJ[f['tf']]}の山と谷はそろっているが同じ向きでない(レンジ)"
     if name in ("支え・抵抗", "線"):
         n4, nd = len(f["h4_lines"]), len(f["d_lines"])

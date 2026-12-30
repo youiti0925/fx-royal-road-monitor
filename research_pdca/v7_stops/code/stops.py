@@ -37,10 +37,21 @@ NEAR_ATR = .1                                                 # SPEC K57: 4時�
 LOOK = dict(D=800, H4=600)                                    # まだ越えられていない山谷を探す本数(AI の仮定)
 EPS = 1e-9
 _EVENTS = []
+EVENT_CSV = HERE.parent / "funda_data/data/k02_k03_events.csv"
+EVENT_JA = dict(FOMC="FOMC", BOJ="日銀", ECB="ECB", BOE="英中銀", CPI="米CPI", NFP="米雇用統計", PCE="米PCE", GDP_advance="米GDP(速報値)",
+                GDP_second="米GDP(改定値)", GDP_third="米GDP(確定値)", GDP_initial="米GDP(当初値)", GDP_updated="米GDP(更新値)",
+                RETAIL="米小売", JP_CPI="日本の全国CPI", TOKYO_CPI="東京CPI", JP_GDP_1st="日本GDP(1次)", JP_GDP_2nd="日本GDP(2次)", TANKAN="日銀短観")
 
 
 def events():
-    if not _EVENTS: _EVENTS.append(read.v5.items.load_events())        # events.csv と release_times.csv だけ(実際の値は読まない)
+    """予定の時刻だけ(実際の値は読まない)。group: named_in_K02 = 資料 K02 が名前で挙げる種類(答えに使う)、other = 記録だけ、
+    ism = 前の表にだけある ISM(記録だけ)。"""
+    if not _EVENTS:
+        e = pd.read_csv(EVENT_CSV, usecols=["event_utc", "type", "group"])
+        e = pd.DataFrame(dict(utc=pd.to_datetime(e.event_utc), type=[EVENT_JA.get(t, t) for t in e.type], group=e.group))
+        old = read.v5.items.load_events(); old = old[old.type.str.startswith("ISM")]
+        old = pd.DataFrame(dict(utc=old.utc, type=old.type, group="ism"))
+        _EVENTS.append(pd.concat([e, old]).sort_values(["utc", "type"], kind="stable").reset_index(drop=True))
     return _EVENTS[0]
 
 
@@ -186,20 +197,37 @@ def outside(x, p):
     return 100 * x["sg"] * (p - x["S"])
 
 
+def span(m):
+    return f"{m:.0f}分" if m < 120 else f"{m / 60:.0f}時間" if m < 2880 else f"{m / 1440:.0f}日"
+
+
+def say(name, g):
+    """g = 発表の時刻 − 場面の時刻(分)。正なら発表は後。"""
+    return f"{name} 同じ時刻" if abs(g) < .5 else f"{name} {span(abs(g))}{'後' if g > 0 else '前'}"
+
+
+def near_events(x):
+    """-> (覆っているか, 名前のある指標(group, 分の差つき), 60分以内の 答えに使う / other / ism の文)。覆う期間は K02 の表(ism を除く)。"""
+    ev = x["events"]; T = pd.Timestamp(x["R"]["T"]); base = ev[ev.group != "ism"]; lo, hi = base.utc.min(), base.utc.max()
+    ok = lo <= T - pd.Timedelta("60min") and T + pd.Timedelta("60min") <= hi
+    gap = (ev.utc - T).dt.total_seconds() / 60
+    hit = {g: [say(t, m) for t, m, q in zip(ev.type, gap, ev.group) if q == g and abs(m) <= 60] for g in ("named_in_K02", "other", "ism")}
+    named = ev.group == "named_in_K02"
+    return ok, (ev.type[named], gap[named], lo, hi), hit
+
+
 def k03(x):
-    ev = x["events"]; T = pd.Timestamp(x["R"]["T"]); lo, hi = ev.utc.min(), ev.utc.max()
-    if not (lo <= T - pd.Timedelta("60min") and T + pd.Timedelta("60min") <= hi):
+    ok, (types, gap, lo, hi), hit = near_events(x)
+    if not ok:
         return UNK, f"指標の表は{str(lo)[:10]}〜{str(hi)[:10]}だけ。この時刻は覆っていない"
-    h = ev[ev.high]; gap = (h.utc - T).dt.total_seconds() / 60
-    span = lambda m: f"{m:.0f}分" if m < 120 else f"{m / 60:.0f}時間" if m < 2880 else f"{m / 1440:.0f}日"
-    say = lambda t, g: f"{t} {span(abs(g))}{'後' if g > 0 else '前'}"
-    w = [say(t, g) for t, g in zip(h.type, gap) if abs(g) <= 60]
-    if w: return NG, "60分以内に " + "、".join(w)
+    note = "".join(f"。記録だけ(答えに使わない): {'、'.join(hit[g])}" for g in ("other", "ism") if hit[g])
+    if hit["named_in_K02"]: return NG, "60分以内に " + "、".join(hit["named_in_K02"]) + note
     near = []
-    for mask, pick in (((gap < 0), "idxmax"), ((gap > 0), "idxmin")):
+    for mask, pick in (((gap <= 0), "idxmax"), ((gap > 0), "idxmin")):
         if mask.any():
-            i = getattr(gap[mask], pick)(); near.append(say(h.type[i], gap[i]))
-    return OK, f"60分以内に無い。一番近い物: {'、'.join(near)}(表はFOMC・日銀・ECB・英中銀・米CPI・雇用統計・ISMだけ)"
+            i = getattr(gap[mask], pick)(); near.append(say(types[i], gap[i]))
+    return OK, (f"60分以内に無い。一番近い物: {'、'.join(near)}(答えに使うのは資料K02が名前で挙げる指標: "
+                "FOMC・日銀・ECB・英中銀・米CPI・米PCE・米雇用統計・米GDP)" + note)
 
 
 def k10(x):
@@ -357,6 +385,8 @@ def columns(x):
     o["K57_by_crossed_line"] = int(k57(x)[0] == OK and k57(own)[0] != OK)
     o["K10_h4atr"] = w["h4_answer"]; o["stop_is_shape_price"] = stop_at_shape(x)
     o["moves"] = " / ".join(f"{m['name']} {m['px']:.3f}({height_text(m)})" for m in x["moves"]); o["moves_why"] = "、".join(x["move_why"])
+    ok, _, hit = near_events(x)
+    o["K03_other_60m"], o["K03_ism_60m"] = ("、".join(hit[g]) or "無し" if ok else UNK for g in ("other", "ism"))
     e, _ = I.scene_line(x)
     o.update(d14_brk_pips=None, d14_brk_atr=None, d17_brk_no=None, d17_min_since_prev=None, d18_bars_since_swing=None, d18_bars_since_wick=None)
     if e is not None:
@@ -404,7 +434,7 @@ def row(s, x, A):
 
 
 def stamp():
-    return hashlib.sha256(b"".join(Path(p).read_bytes() for p in (__file__, read.__file__, I.__file__))).hexdigest()
+    return hashlib.sha256(b"".join(Path(p).read_bytes() for p in (__file__, read.__file__, I.__file__, EVENT_CSV))).hexdigest()
 
 
 def run(folder, budget):

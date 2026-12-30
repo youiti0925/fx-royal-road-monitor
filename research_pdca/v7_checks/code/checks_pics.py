@@ -308,9 +308,9 @@ def one(c, f, row, bid, other):
     reach_text = row["K09_why"]
     note = C.a_note(row, f.get("a_wave"))
     f = dict(f, a_band=f.get("a_wave") if note else None)
-    pd_, _ = chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.SHAPE[f['shape']['D']]}")
-    ph, _ = chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}")
-    p, I = chart(fig, [.035, .25, .565, .24], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
+    pd_, _ = chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.shape_name(f['shape'], f.get('shape_word'), 'D').split('(')[0]}")
+    ph, _ = chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.shape_name(f['shape'], f.get('shape_word'), 'H4').split('(')[0]}")
+    p, I = chart(fig, [.035, .25, .565, .24], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.shape_name(f['shape'], f.get('shape_word'), tf).split('(')[0]}  今の終値 {f['close']:.3f}")
     slant(p, f["line"], tf, other.get("K17"))
     left = [place_clear(fig, q) for q in (pd_, ph, p)]
     oscillators(fig, p, I, d, tf)
