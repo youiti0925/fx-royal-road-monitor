@@ -7,6 +7,7 @@ python -B checks.py all DIR [秒]   同じ命令を「完了」が出るまで�
 import hashlib
 import importlib.util
 import inspect
+import os
 import pickle
 import re
 import sys
@@ -16,13 +17,14 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 P = HERE.parent
-sys.path.insert(0, str(P / "v7_reading" / "code"))
+CODE = Path(os.environ.get("V7_CODE_ROOT", P)).resolve()        # read.py・v7_items を別の写し(コミット済みの物)から読む時の場所
+sys.path.insert(0, str(CODE / "v7_reading" / "code"))
 import read                                                  # noqa: E402
 import test_read                                             # noqa: E402
 from read import np, pd                                      # noqa: E402
 
 M = read.v5.items                                            # missing_items の items.py(k45・平均線・MACD・RSI)
-_sp = importlib.util.spec_from_file_location("v7items_readonly", P / "v7_items/code/items.py")   # 場面の線はこの scene_line そのもの(読むだけ)
+_sp = importlib.util.spec_from_file_location("v7items_readonly", CODE / "v7_items/code/items.py")   # 場面の線はこの scene_line そのもの(読むだけ)
 I = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(I)
 v6h = read.v6h
 OK, NG, WAIT, UNK, NA = "○", "×", "まだ", "分からない", "対象外"
@@ -30,6 +32,7 @@ ANS = (OK, NG, WAIT, UNK, NA)
 NOMAT, PENDING, NEITHER = "材料が無い", "まだ決まらない", "どちらでもない"
 REASONS = (NOMAT, PENDING, NEITHER)
 EPS = 1e-9
+CODE_NOTE = os.environ.get("V7_CODE_NOTE", "")
 TOL_ATR = .25                                                # K09: 届いたと見る幅(4時間足ATRの倍)。AIの仮定
 ARROW = {1: "上", -1: "下", 0: "様子見"}
 SHAPE = {1: "上", -1: "下", 0: "レンジ"}
@@ -100,7 +103,9 @@ def k01(T, sg, D):
     c = D["cur"][D["cur"].usable_from <= T.normalize()].sort_values("date")
     if len(c) >= 20:
         w = c.iloc[-20:]; diff = float(w.strength_USD.sum() - w.strength_JPY.sum()); last = w.iloc[-1]
-        parts["通貨の強さ"] = (int(np.sign(round(diff, 6))), f"20日の USD−JPY の強さ{diff:+.1f}({last.date:%m/%d}まで。順位 USD{int(last.rank_USD)}位 JPY{int(last.rank_JPY)}位/7)")
+        total_ = w[[k for k in w.columns if k.startswith("strength_")]].sum().round(6)       # 順位も同じ20日の合計で付ける
+        rank = lambda cur: int((total_ > total_[f"strength_{cur}"]).sum()) + 1
+        parts["通貨の強さ"] = (int(np.sign(round(diff, 6))), f"20日の USD−JPY の強さ{diff:+.1f}({last.date:%m/%d}まで。20日の合計の順位 USD{rank('USD')}位 JPY{rank('JPY')}位/{len(total_)})")
     else:
         parts["通貨の強さ"] = (None, "集めていない(使える日が20日に足りない)")
     # リスクの向き: S&P500 の20日変化を目安にする(missing_items A02)
@@ -329,6 +334,21 @@ def q_line(sr, k43, k43_why):
     return A(NG, t + "。反発を裏付ける線が無い")
 
 
+def against_feet(sg, view, shape, tf, up, k15):
+    """問3が×の時の文: どの足が入る向きと逆か(上の足は K08 と同じ見方。日足が様子見かレンジなら4時間足だけ)。"""
+    out = []
+    if up == NG:
+        for t in ("D", "H4"):
+            why = [f"{n}が{ARROW[v] if n == '流れ' else SHAPE[v]}" for n, v in (("流れ", view[t]), ("形", shape[t])) if v == -sg]
+            if why: out.append(f"{TFJ[t]}が逆({'・'.join(why)})")
+        if not out: out.append("上の足(4時間足・日足)が逆(K08=×)")
+        elif (view["D"] == 0 or shape["D"] == 0) and view["H4"] != 0: out.append(("日足の流れが様子見" if view["D"] == 0 else "日足の形はレンジ") + "なので、K08は4時間足で決めている")
+    if k15 == NG:
+        word = "様子見(同じ向きでない)" if view[tf] == 0 else f"逆(流れ{ARROW[view[tf]]})" if view[tf] == -sg else "同じ向きでない(K15=×)"
+        out.append(f"入る足の{TFJ[tf]}が{word}")
+    return "、".join(out)
+
+
 def questions(sg, items, line, shape_tf, k15, ma, bb, k36, k53, k53_why):
     q = {}
     q[QS[0]] = A(OK if shape_tf else NG, f"場面の足の形={SHAPE[shape_tf]}")
@@ -367,14 +387,20 @@ def k50(q):
 INDICATOR = re.compile(r"\brsi\b|\bmacd\b|\bsma\d*\b|\bema\d*\b|bollinger|\.rolling\([^()]*\)\.(mean|std)\(|\.ewm\(span|indicators\(|market_state\(|\bk45\(", re.I)
 
 
+def real_path(f):
+    """写し(CODE)や近道(リンク)の下のファイルは、元の場所の名前に直す。"""
+    r = os.path.realpath(f)
+    return str(P) + r[len(str(CODE)):] if CODE != P and r.startswith(str(CODE) + os.sep) else r
+
+
 def reach(roots, root_dir):
     """roots の関数から名前でたどれる、root_dir の下の関数と class のメソッドを全部(多めに拾う)。"""
     index = {}
     for m in list(sys.modules.values()):
         f = getattr(m, "__file__", None)
-        if not f or not str(f).startswith(str(root_dir)): continue
+        if not f or not real_path(f).startswith(str(root_dir)): continue
         for n, o in list(vars(m).items()):
-            if inspect.isfunction(o) and o.__code__.co_filename.startswith(str(root_dir)): index.setdefault(n, []).append(o)
+            if inspect.isfunction(o) and real_path(o.__code__.co_filename).startswith(str(root_dir)): index.setdefault(n, []).append(o)
             elif inspect.isclass(o) and o.__module__ == m.__name__:
                 for k, v in vars(o).items():
                     if inspect.isfunction(v): index.setdefault(k, []).append(v)
@@ -414,7 +440,7 @@ def k44_rule():
     import three, v6o                                        # noqa: E401
     funcs = reach([three.v6i.breaks, v6o.confirm, v6o.follow], repo)
     hits = indicator_hits(funcs)
-    rel = lambda p: str(Path(p).relative_to(repo))
+    rel = lambda p: str(Path(real_path(p)).relative_to(repo))
     rows = []
 
     def row(what, path, text, note):
@@ -488,6 +514,7 @@ def assemble(f, other):
             "平均線": A(UNK, "足が足りない", NOMAT) if f["ma"] is None else A(OK if f["ma"] else NG, "終値がSMA20の側で傾きも同じか"),
             "オシレーター": yn(osc, "K45の読み", "相場の状態からは読めない"), "値動き": items["ローソク足"]}
     q = questions(sg, items, q_line(items["支え・抵抗"], g("K43"), g("K43_why", "")), f["shape"][tf], g("K15"), f["ma"], r45["n"].get("ボリンジャー"), g("K36"), g("K53"), g("K53_why", ""))
+    if q[QS[2]]["a"] == NG: q[QS[2]]["why"] = against_feet(sg, f["view"], f["shape"], tf, items["上の足の向き"]["a"], g("K15")) + "。" + q[QS[2]]["why"]
     a49, lo, hi = k49(axes)
     top = dict(K01=total01, K09=a09, K45=a45, K47=k47(items), K48=k48(items), K49=a49, K50=k50(q))
     o = {}
@@ -516,7 +543,7 @@ SOURCES = {"v7_items/tables/items_131.csv": ("K08", "K15", "K17", "K17_why"),
            "v7_items/tables/items2_131.csv": ("K31", "K31_why", "K31_A", "K31_A_why", "K43", "K43_why", "K33", "K33_why", "pattern_break", "K36", "K40", "K42", "K42_why"),
            "v7_stops/tables/stops_131.csv": ("K53", "K53_why"),
            "v7_guard/tables/d05_d06_131.csv": ("k05",)}
-FILES = ("v7_reading/code/read.py", "rates_direction/data/DGS10.csv", "v7_checks/data/jgb10y_mof.csv", "yucheru_claims/data/SP500.csv",
+FILES = ("v7_reading/code/read.py", "v7_items/code/items.py", "rates_direction/data/DGS10.csv", "v7_checks/data/jgb10y_mof.csv", "yucheru_claims/data/SP500.csv",
          "funda_data/data/fed_stance.csv", "funda_data/data/boj_stance.csv", "funda_data/data/currency_strength_daily.csv",
          "v6_three_ways/tables/breaks.csv")
 
@@ -538,7 +565,7 @@ def load_others():
         note.append(f"{rel}: sha256={hashlib.sha256(raw).hexdigest()} 行{len(T)}" + (f" 無い列={','.join(c for c in cols if c not in have)}" if len(have) < len(cols) else ""))
         for r in T.to_dict("records"):
             out.setdefault(r["id"], {}).update({c: r[c] for c in have})
-    return out, note + [f"{rel}: sha256={sha(P / rel)}" for rel in FILES]
+    return out, note + [f"{rel}: sha256={sha(src(rel))}" + (f"(写し {CODE_NOTE})" if "/code/" in rel and CODE != P else "") for rel in FILES]
 
 
 def scenes():
@@ -549,7 +576,12 @@ def scenes():
 def stamp():
     """読みの控えの印。読み・日ごとのデータ・控えを作る関数のどれかが変わったら作り直す。"""
     code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, I.scene_line, I.side_of))
-    return hashlib.sha256((code + "".join(sha(P / rel) for rel in FILES)).encode()).hexdigest()
+    return hashlib.sha256((code + "".join(sha(src(rel)) for rel in FILES)).encode()).hexdigest()
+
+
+def src(rel):
+    """使うファイルの場所。コードは CODE、ほかは P。"""
+    return (CODE if "/code/" in rel else P) / rel
 
 
 HEAD = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"

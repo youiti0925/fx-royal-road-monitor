@@ -76,6 +76,27 @@ def test_japan_file_is_the_daily_one_in_the_period():
     assert jp.index.to_series().diff().median() == pd.Timedelta("1D")
 
 
+def test_currency_rank_uses_the_same_20_days():
+    """20日の USD−JPY が + なら、ドルの順位は円より上(逆も)。131回の表で確かめる。"""
+    t = pd.read_csv(C.HERE / "tables/checks_131.csv", comment="#")
+    got = t["K01_why"].str.extract(r"USD−JPY の強さ([+-][\d.]+)\([^)]*20日の合計の順位 USD(\d)位 JPY(\d)位").astype(float)
+    assert len(got.dropna()) == 131
+    d, u, j = got[0], got[1], got[2]
+    assert (u[d > 0] < j[d > 0]).all() and (u[d < 0] > j[d < 0]).all()
+    for sg in SIDES:
+        assert "USD1位 JPY2位" in C.k01(T, sg, daily(1))[0]["why"] and "USD2位 JPY1位" in C.k01(T, sg, daily(-1))[0]["why"]
+
+
+def test_q3_names_the_opposite_foot():
+    for sg in SIDES:
+        view = dict(D=-sg, H4=sg, M5=0); shape = dict(D=0, H4=-sg, M5=0)
+        t = C.against_feet(sg, view, shape, "M5", NG, NG)           # 日足がレンジでも、流れが逆なら名前を出す
+        assert "日足が逆(流れが" in t and "4時間足が逆(形が" in t and "K08は4時間足で決めている" in t and "入る足の5分足が様子見" in t
+        t = C.against_feet(sg, dict(view, M5=-sg), dict(D=-sg, H4=sg, M5=0), "M5", NG, NG)
+        assert "日足が逆(流れが" in t and "4時間足が逆" not in t and "5分足が逆" in t
+        assert C.against_feet(sg, dict(D=sg, H4=sg, M5=sg), dict(D=sg, H4=sg, M5=sg), "M5", OK, OK) == ""
+
+
 # ---------------- K09 ----------------
 def test_k09_line_reached_or_not_both_sides():
     for sg in SIDES:

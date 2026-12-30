@@ -148,13 +148,14 @@ def panel(fig, row, has_a):
     t = Text(fig)
     head = lambda s: (t.line(s, "black", 16, .0195))
     g = lambda k: row[k]
-    head("大きい方向(K01)  " + g("K01"))
+    done = lambda k: g(k) + ("(記録した)" if g(k) == "○" else "")          # K01・K45・K47 は味方の意味ではない
+    head("大きい方向(K01)  " + done("K01"))
     for part in g("K01_why").split("。集めていない")[0].split(" / "): t.line(part, "#212121", 11.5, .0143)
     t.line("集めていない: " + C.NOT_COLLECTED, "#757575", 11, .0143)
     head(f"上の足が届いたか(K09)  B={g('K09')}  A={g('K09_A')}")
     t.line(g("K09_why"), "#212121", 11.5, .0143)
     if not has_a: t.line("A の帯(K31_A)は v7_items の表にまだ来ていない。A の答えは線だけで出せる時は○、他は分からない(材料が無い)", "#757575", 11, .0143)
-    head(f"指標の読み(K45) {g('K45')} / 8項目(K47) {g('K47')}")
+    head(f"指標の読み(K45) {done('K45')} / 8項目(K47) {done('K47')}")
     t.line(g("K45_why"), "#212121", 11.5, .0143)
     t.y -= .003
     for k in C.EIGHT:
@@ -170,7 +171,7 @@ def panel(fig, row, has_a):
     for k in C.QS:
         a = g(f"K50_{k}"); r = g(f"K50_{k}_reason")
         t.line(f"{k}: {a}" + (f"({r})" if r else ""), COL.get(a, "black"), 13, .0152)
-        if k == C.QS[1]: t.line(g(f"K50_{k}_why"), "#424242", 11, .0136, "    ")
+        if k == C.QS[1] or (k == C.QS[2] and a == "×"): t.line(g(f"K50_{k}_why").split("。上の足の向き=")[0], "#424242", 11, .0136, "    ")
     return t.y
 
 

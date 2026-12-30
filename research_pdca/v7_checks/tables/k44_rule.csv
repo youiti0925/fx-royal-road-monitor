@@ -29,11 +29,6 @@ ATRを使う所,research_pdca/v6/code/v6o.py,43,if d >= ATR_X * c.d.a[i] - 1e-9:
 道の関数,research_pdca/v6/code/v6b.py,24,dow_of,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6b.py,28,flow_b,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6g.py,18,swings,名前でたどれた関数
-道の関数,research_pdca/v6/code/v6h.py,22,local,名前でたどれた関数
-道の関数,research_pdca/v6/code/v6h.py,32,line_of_side,名前でたどれた関数
-道の関数,research_pdca/v6/code/v6h.py,60,<lambda>,名前でたどれた関数
-道の関数,research_pdca/v6/code/v6h.py,63,classify,名前でたどれた関数
-道の関数,research_pdca/v6/code/v6h.py,88,pattern_at,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6i.py,30,breaks,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6l.py,19,target1,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6m.py,18,swings_ahead,名前でたどれた関数
@@ -43,10 +38,6 @@ ATRを使う所,research_pdca/v6/code/v6o.py,43,if d >= ATR_X * c.d.a[i] - 1e-9:
 道の関数,research_pdca/v6/code/v6o.py,32,m1_mir,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6o.py,37,confirm,名前でたどれた関数
 道の関数,research_pdca/v6/code/v6o.py,50,follow,名前でたどれた関数
-道の関数,research_pdca/v7_reading/code/read.py,30,m,名前でたどれた関数
-道の関数,research_pdca/v7_reading/code/read.py,34,n_at,名前でたどれた関数
-道の関数,research_pdca/v7_reading/code/read.py,37,mirror,名前でたどれた関数
-道の関数,research_pdca/v7_reading/code/read.py,60,pivots,名前でたどれた関数
 道の関数,research_pdca/wave_pick/code/wp.py,15,reversal,名前でたどれた関数
 道の関数,research_pdca/zone_scenes/code/dow.py,8,pivots,名前でたどれた関数
 道の関数,research_pdca/zone_scenes/code/dow.py,15,direction,名前でたどれた関数
@@ -54,3 +45,12 @@ ATRを使う所,research_pdca/v6/code/v6o.py,43,if d >= ATR_X * c.d.a[i] - 1e-9:
 道の関数,research_pdca/zone_year2/check/own.py,56,direction,名前でたどれた関数
 道の関数,src/fx_monitor/live/atr.py,11,true_ranges,名前でたどれた関数
 道の関数,src/fx_monitor/live/atr.py,26,atr,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,22,local,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,32,line_of_side,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,60,<lambda>,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,63,classify,名前でたどれた関数
+道の関数,research_pdca/v6/code/v6h.py,88,pattern_at,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,30,m,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,34,n_at,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,37,mirror,名前でたどれた関数
+道の関数,research_pdca/v7_reading/code/read.py,60,pivots,名前でたどれた関数
