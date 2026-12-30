@@ -746,6 +746,21 @@ def run_pics(folder, ids):
     checks_pics.six(c, S, others, T, ids)
 
 
+def run_final(folder, ids):
+    """最後の20の絵(final20/)。表は書き直さない。読みの控えが古ければ、指定の番号だけ今のコードで読み直し、前の控えと比べる。"""
+    folder = Path(folder); S = pickle.loads((folder / "facts.pkl").read_bytes())
+    m1, c = test_read.load(folder); others, _ = load_others()
+    T = pd.read_csv(HERE / "tables/checks_131.csv", comment="#", keep_default_na=False)
+    if S.get("_stamp") != stamp():
+        daily = load_daily(); W = {s["id"]: s for s in scenes()}; F = {}
+        for i in ids: F[i] = facts(read.prep(c), W[i]["T"], W[i]["sg"], W[i]["tf"], daily)
+        print("読み直して前の控えと違う番号", [i for i in ids if repr(F[i]) != repr(S[i])])
+        S = F
+    import checks_pics
+    checks_pics.OUT = checks_pics.OUT / "final20"
+    checks_pics.six(c, S, others, T, ids)
+
+
 def run_all(folder, budget=40.0):
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     mark = folder / "read.sha"                              # 読みが変わったら c.pkl も作り直す
@@ -775,4 +790,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "all": run_all(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 40.0)
     elif sys.argv[1] == "cut": run_cut(sys.argv[2], sys.argv[3:])
     elif sys.argv[1] == "pics": run_pics(sys.argv[2], sys.argv[3:])
+    elif sys.argv[1] == "final": run_final(sys.argv[2], sys.argv[3:])
     else: raise SystemExit(__doc__)

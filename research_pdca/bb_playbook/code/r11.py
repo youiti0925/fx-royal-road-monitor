@@ -246,30 +246,33 @@ def picks(t):
     return e.assign(picture=[f"R11_{i + 1:03d}" for i in range(len(e))])
 
 
-def draw():
+def draw(todo=None, prep=None, marks_fn=None):
+    """引数なし=第 11 回。第 12 回は回の表・足・60 分足の印(番号, 値段, 文)を渡す。"""
     import draw as D
     plt, Image = D.plt, D.Image
-    m1 = load()
-    b, h, x, y, j, jc, v, sq = prepare(m1)
-    t = pd.read_csv(TABLES / "r11_places.csv", comment="#", parse_dates=["start_utc", "signal_utc", "signal_jst", "h1_bar_utc"])
+    b, h, x, y, j, jc, v, sq = prepare(load()) if prep is None else prep
+    if todo is None:
+        todo = picks(pd.read_csv(TABLES / "r11_places.csv", comment="#", parse_dates=["start_utc", "signal_utc", "signal_jst", "h1_bar_utc"]))
     env_ja = {"squeeze": "スクイーズ", "up": "上向きの拡散", "down": "下向きの拡散", "neither": "どちらでもない"}
-    for it in picks(t).itertuples():
+    for it in todo.itertuples():
         buy = it.side == "buy"
         sg, k, si, t1 = 1 if buy else -1, int(it.k), int(it.start_i), it.tactic == "T1"
         fig = plt.figure(figsize=(19.2, 10.8), dpi=100)
         ok = picture_gate.check(sg, it.entry, it.stop, it.target_far)[0] and it.enter == "○"
-        assert ok
         fig.text(.01, .975, f"{it.picture}  ドル円  {D.NAMES[it.tactic]}  {'買い' if buy else '売り'}  合図 {it.signal_jst:%Y-%m-%d %H:%M}(日本時間)", fontsize=17, va="center")
-        fig.text(.60, .975, picture_gate.headline(sg, it.entry, it.stop, it.target_far), fontsize=16, va="center", color="#006400")
+        head = picture_gate.headline(sg, it.entry, it.stop, it.target_far)
+        if not ok and not head.startswith("見送り"):
+            head = "見送り(4つの確認がそろわない)"
+        fig.text(.60, .975, head, fontsize=16 if ok else 15, va="center", color="#006400" if ok else "#d00000")
         fig.text(.01, .944, NOTE + "。王道の検証ではない。勝ち負けは計算していない。合図の足より後の足は描いていない。", fontsize=12, color="#8b0000", va="center")
-        four = (f"① 60分足の中心線が逆でない ○(直近5本 {it.h1_move5:+.2f})   ② 環境が合う ○({env_ja[it.h1_env]})   "
-                f"③ 利確が損切りの2倍以上 ○   ④ 5分足の合図 ○({D.TRIG[it.trigger].replace('中心線', '5分足の平均線')})   現在地 60分足の {it.here_sigma:+.1f}σ")
+        four = (f"① 60分足の中心線が逆でない {it.c1}(直近5本 {it.h1_move5:+.2f})   ② 環境が合う {it.c2}({env_ja[it.h1_env]})   "
+                f"③ 利確が損切りの2倍以上 {it.c3}   ④ 5分足の合図 ○({D.TRIG[it.trigger].replace('中心線', '5分足の平均線')})   現在地 60分足の {it.here_sigma:+.1f}σ")
         fig.text(.01, .912, four, fontsize=13, va="center")
         left = fig.add_axes([.035, .075, .39, .77])
         ax = fig.add_axes([.475, .075, .375, .77])
         # 左:60 分足。閉じた足 + 今作っている足(合図の 5 分足まで)
         jj = int(j[k])
-        hs = int(j[si]) + 1
+        hs = min([int(j[si]) + 1] + ([m[0] for m in marks_fn(it)] if marks_fn else []))
         h0 = max(0, min(jj - 70, hs - 12))
         part = np.flatnonzero((j[:k + 1] == jj))
         forming = (b.o.values[part[0]], b.h.values[part].max(), b.l.values[part].min(), b.c.values[k])
@@ -281,16 +284,19 @@ def draw():
         far = "-" if buy else "+"
         word = "安値" if buy else "高値"
         ext = b.l.values if buy else b.h.values
-        if t1:
+        if marks_fn:
+            marks = []
+        elif t1:
             marks = [(si, f"① 60分足の{far}2σに届いた"), (int(it.low_i), f"② 一番の{word}")]
         else:
             marks = [(int(it.dip_i), f"① {far}3σ付近(急{'落' if buy else '騰'})"), (int(it.bounce_i), "② 反発"), (int(it.low_i), f"③ もう一度{far}2σ")]
-        order = sorted(marks, key=lambda m: ext[m[0]], reverse=True)         # 上にある点ほど上の札(線が交差しない)
-        for q, (bar, text) in enumerate(order):
-            px = int(j[bar]) + 1 - h0
-            left.plot(px, ext[bar], "o", ms=10, mfc="none", mec="black", mew=1.8, zorder=6)
+        pts = marks_fn(it) if marks_fn else [(int(j[bar]) + 1, ext[bar], text) for bar, text in marks]
+        order = sorted(pts, key=lambda m: m[1], reverse=True)                # 上にある点ほど上の札(線が交差しない)
+        for q, (hx, val, text) in enumerate(order):
+            px = hx - h0
+            left.plot(px, val, "o", ms=10, mfc="none", mec="black", mew=1.8, zorder=6)
             yy = .05 + .07 * (len(order) - 1 - q) if buy else .95 - .07 * q
-            left.annotate(text, (px, ext[bar]), xytext=(.2, yy), textcoords="axes fraction", fontsize=12.5, ha="center", va="center",
+            left.annotate(text, (px, val), xytext=(.2, yy), textcoords="axes fraction", fontsize=12.5, ha="center", va="center",
                           bbox=dict(fc="white", ec="black", pad=2), arrowprops=dict(arrowstyle="->", lw=1, relpos=(1, .5)), zorder=9)
         yl = left.get_ylim()
         room = (yl[1] - yl[0]) * .22
@@ -319,7 +325,7 @@ def draw():
         ax.axvline(n - .5, color="gray", lw=1, ls=":")
         rr1 = picture_gate.check(sg, it.entry, it.stop, it.target_centre)[3]   # 見出しと同じ丸め方
         rr2 = picture_gate.check(sg, it.entry, it.stop, it.target_far)[3]
-        labels = [(it.entry, f"★{picture_gate.entry_label(sg, it.entry, it.stop, it.target_far)} {it.entry:.3f}\n(次の5分足の始値)", "black"),
+        labels = [(it.entry, f"★{picture_gate.entry_label(sg, it.entry, it.stop, it.target_far) if ok else '見送り'} {it.entry:.3f}\n(次の5分足の始値)", "black"),
                   (it.stop, f"損切り {it.stop:.3f}\n{it.stop_pips:.1f} pips", "#8b0000"),
                   (it.target_centre, f"利確1 60分足の中心線\n{it.target_centre:.3f}  {it.centre_pips:+.1f} pips = {rr1:.1f}倍", "#c2185b"),
                   (it.target_far, f"利確2 60分足の{'+' if buy else '-'}2σ\n{it.target_far:.3f}  {it.far_pips:.1f} pips = {rr2:.1f}倍", "#006400")]

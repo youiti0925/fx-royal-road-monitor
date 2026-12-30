@@ -53,8 +53,10 @@ def level(p, px, text, color, lw, ls, up, outside):
     if not p.hline(px, "", color, lw, ls):
         outside.setdefault(px < p.lo, []).append((text, color)); return
     a, b = ("bottom", "top") if up else ("top", "bottom")
-    d = 4 if up else -4
-    p.label(text, (3, px), color, 13, [(0, d, "left", a), (120, d, "left", a), (260, d, "left", a), (0, -d, "left", b), (120, -d, "left", b), (260, -d, "left", b)])
+    s = 1 if up else -1
+    tries = [(dx, k * s * dy, "left", a if k > 0 else b) for dy in (4, 14, 26, 40) for k in (1, -1) for dx in range(0, 760, 40)]
+    p.label(text, (3, px), color, 13, tries)
+    p.movable[-1][0].is_level = True
 
 
 def wave_of(f, tf):
@@ -77,6 +79,62 @@ def draw_wave(p, tf, w, sg, void):
     p.ax.annotate(word, (.012, .97), xycoords="axes fraction", ha="left", va="top", color=WAVE, fontsize=13, bbox=dict(fc="white", ec="none", alpha=.88, pad=1))
 
 
+HARD = (ORG, "#616161", WAVE, LINE, "#9e9e9e")                     # 字がまたいではいけない線
+
+
+def shapes(p):
+    """絵の中の、字を避ける物(画面の点の場所): 大事な線の点、ほかの線の点、足の四角。"""
+    from matplotlib.colors import to_hex
+    hard, soft = [], []
+    for ln in p.ax.lines:
+        xy = p.ax.transData.transform(np.column_stack(ln.get_data(orig=False)).astype(float))
+        if len(xy) > 1 and ln.get_linestyle() != "None":
+            xy = np.vstack([a + (b - a) * np.linspace(0, 1, max(2, int(np.hypot(*(b - a)) / 3)))[:, None] for a, b in zip(xy[:-1], xy[1:])])
+        mark = ln.get_marker() not in ("None", "", None)
+        if mark:                                              # 丸や四角の大きさの分も避ける
+            r = ln.get_markersize() * p.ax.figure.dpi / 72 / 2
+            xy = np.vstack([xy + (dx, dy) for dx in (-r, 0, r) for dy in (-r, 0, r)])
+        (hard if to_hex(ln.get_color()) in HARD or mark else soft).append(xy)
+    o, h, l, c = (x[p.a:p.n] for x in p.d.arr[p.tf]); xs = np.arange(len(h))
+    lo, hi = p.ax.transData.transform(np.column_stack([xs, l])), p.ax.transData.transform(np.column_stack([xs, h]))
+    return hard, np.vstack(soft) if soft else np.empty((0, 2)), (lo[:, 0], lo[:, 1], hi[:, 1])
+
+
+def area(b, u):
+    return max(0, min(b.x1, u.x1) - max(b.x0, u.x0)) * max(0, min(b.y1, u.y1) - max(b.y0, u.y0))
+
+
+def crossed(b, hard):
+    return sum(bool(((xy[:, 0] > b.x0) & (xy[:, 0] < b.x1) & (xy[:, 1] > b.y0) & (xy[:, 1] < b.y1)).any()) for xy in hard)
+
+
+def place_clear(fig, p):
+    """動かせる字を、他の字・大事な線・足と重ならない場所に置く。-> 残った重なりの数。"""
+    r = fig.canvas.get_renderer(); box = p.ax.get_window_extent(r); hard, soft, (cx, cl, ch) = shapes(p)
+    moving = {id(t) for t, _ in p.movable}
+    fixed = [t for t in p.ax.texts if id(t) not in moving and t.get_text()]
+    used = [(t.get_bbox_patch() or t).get_window_extent(r) for t in fixed]
+
+    def put(t, c):
+        t.set_position(c[:2]); t.set_ha(c[2]); t.set_va(c[3]); t.update_positions(r); t.update_bbox_position_size(r)
+        return t.get_bbox_patch().get_window_extent(r)
+
+    for t, tries in p.movable:
+        best = None
+        for c in tries:
+            b = put(t, c)
+            out = max(0, box.x0 - b.x0) + max(0, b.x1 - box.x1) + max(0, box.y0 - b.y0) + max(0, b.y1 - box.y1)
+            near = (cx > b.x0) & (cx < b.x1)
+            candle = float(np.clip(np.minimum(ch[near], b.y1) - np.maximum(cl[near], b.y0), 0, None).sum())
+            dots = int(((soft[:, 0] > b.x0) & (soft[:, 0] < b.x1) & (soft[:, 1] > b.y0) & (soft[:, 1] < b.y1)).sum())
+            cost = 1e6 * out + 100 * sum(area(b, u) for u in used) + 3000 * crossed(b, hard) + 8 * candle + dots + 6 * abs(c[1]) + (.05 if getattr(t, "is_level", False) else 2.5) * abs(c[0])
+            if best is None or cost < best[0]: best = (cost, c)
+        used.append(put(t, best[1]))
+        t.arrow_patch.set_visible(not getattr(t, "is_level", False) and (abs(best[1][1]) > 30 or abs(best[1][0]) > 30))
+    bad = sum(area(a, b) > 4 for i, a in enumerate(used) for b in used[i + 1:])
+    return bad + sum(crossed(b, hard) > 0 for b in used)
+
+
 def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     n = d.n_at(tf, T)
     w = wave_of(f, tf)
@@ -89,12 +147,16 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
     if tf in ("H4", "D"):
         if w["dir"] != 0 and w["ok"]:
             void = f["dwave"]["void"] if tf == "D" else f["h4_void"]
-            p.lo, p.hi = min(p.lo, w["start_px"] - .5), p.hi + .18 * (p.hi - p.lo)          # 左上の波の説明の場所を空ける
+            p.lo, p.hi = min(p.lo, w["start_px"] - .5), p.hi + .30 * (p.hi - p.lo)          # 左上の波の説明の場所を空ける
             p.ax.set_ylim(p.lo, p.hi)
             draw_wave(p, tf, w, f["sg"], void)
         else:
             title += "  波は読めない(流れが様子見、または波の形にならない)"
     L = lines_for(f, reach_text); outside = {}
+    span = p.hi - p.lo                                        # 下の隅の文(枠の外・緑の線)の場所を空ける
+    below = sum(px < p.lo for _, px, _, _ in L) + (1 if tf not in ("H4", "D") and f["line"] is not None else 0)
+    p.lo -= (.085 if tf == "D" else .075) * span * max(below, .6); p.hi += .06 * span * sum(px > p.hi for _, px, _, _ in L)
+    p.ax.set_ylim(p.lo, p.hi)
     for name, px, hit, dist in L:
         word = f"{name} {px:.3f} {'届いた' if hit else '届いていない'}(戻りの先から{dist:.1f}pips)"
         up = all(px >= q for _, q, _, _ in L)                  # 上の線の名前は上へ、下の線の名前は下へ(重ならないように)
@@ -110,12 +172,11 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
         if j >= 0 and p.lo <= f["extreme"] <= p.hi:
             up = f["sg"] < 0; va = "bottom" if up else "top"; k = 1 if up else -1
             p.ax.plot(j, f["extreme"], "o", ms=14, mfc="none", mec="#c62828", mew=2.4)
-            p.label(word, (j, f["extreme"]), "#c62828", 13, [(dx, k * dy, "right", va) for dy in (44, 66, 90, 24) for dx in (0, -80, -180)])
+            p.label(word, (j, f["extreme"]), "#c62828", 13, [(dx, s * k * dy, "right", va if s > 0 else ("top" if va == "bottom" else "bottom")) for dy in (24, 44, 66, 90, 120) for s in (1, -1) for dx in (0, -80, -180, -300, -420, -560)])
     p.ax.plot(p.n - p.a, f["close"], "<", ms=11, color="black")
     p.ax.set_title(title, fontsize=15, loc="left")
     if tf == "D":
         p.ax.set_xticklabels([V.jst(d.end[tf][p.a + int(i)], "%Y/%m/%d") for i in p.ax.get_xticks()], fontsize=12)
-    V.place(fig, p)
     return p, I
 
 
@@ -214,14 +275,15 @@ def one(c, f, row, bid, other):
                          "試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
     fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 桃色=日足・4時間足の波(始点→端)、黄=その戻りの帯(50〜61.8%)。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
     reach_text = row["K09_why"]
-    chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.SHAPE[f['shape']['D']]}")
-    chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}")
+    pd_, _ = chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.SHAPE[f['shape']['D']]}")
+    ph, _ = chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}")
     p, I = chart(fig, [.035, .25, .565, .24], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
     slant(p, f["line"], tf, other.get("K17"))
+    left = [place_clear(fig, q) for q in (pd_, ph, p)]
     oscillators(fig, p, I, d, tf)
     bottom = panel(fig, row, has_a); no_trade_marks(fig)
     OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"C_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
-    dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
+    dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "文の下端", round(bottom, 3), "字の重なり(日足・4時間・場面)", left, flush=True)
 
 
 def six(c, S, others, table, ids=IDS):
