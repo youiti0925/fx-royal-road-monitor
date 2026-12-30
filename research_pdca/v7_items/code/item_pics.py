@@ -6,7 +6,7 @@ python -B item_pics.py DIR --waves                        大きい波の6枚(wa
 picture_gate(scripts/picture_gate.py、利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切り・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
 import importlib.util
-import sys, textwrap
+import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
@@ -99,6 +99,29 @@ def no_trade_marks(fig):
         assert not t.get_text().startswith(("入る ", "入る所", "損切り ", "損切り線", "利確 ", "利確線")), t.get_text()
 
 
+NO_HEAD = "。、,.))」』】%・:"
+
+
+def _word(c):
+    return c.isascii() and (c.isalnum() or c == ".")
+
+
+def kinsoku(s, cut):
+    """s[:cut] で折る時、次の行が「。」などで始まらない・英数字の語(pips・FOMC・数字)が割れない所まで cut を戻す。戻せなければそのまま。"""
+    k = cut
+    while k > 1 and k < len(s) and (s[k] in NO_HEAD or (_word(s[k - 1]) and _word(s[k]))): k -= 1
+    fixed = k < len(s) and s[k] not in NO_HEAD and not (_word(s[k - 1]) and _word(s[k]))
+    return k if fixed and s[:k].strip() else cut
+
+
+def wrap(t, width):
+    out = []
+    while len(t) > width:
+        k = t.rfind(" ", 0, width + 1); k = kinsoku(t, k if k > width * .6 else width)
+        out.append(t[:k].rstrip()); t = t[k:].lstrip()
+    return out + ([t] if t else [])
+
+
 def panel(fig, A, items=None, top=.955):
     r = fig.canvas.get_renderer(); y = [top]; right = fig.bbox.x1 - 8
 
@@ -108,6 +131,7 @@ def panel(fig, A, items=None, top=.955):
         if cut < len(s):
             k = max(s.rfind(" ", 0, cut), s.rfind("。", 0, cut) + 1, s.rfind("(", 0, cut))
             if k > cut * .6: cut = k
+            cut = kinsoku(s, cut)
             t.set_text(s[:cut].rstrip()); y[0] -= step
             line("   " + s[cut:].lstrip(), col, fs, step); return
         y[0] -= step
@@ -198,11 +222,8 @@ def chart2(fig, x):
     q = I._role(x)[0]
     if q is not None:
         if p.hline(q["px"], "", ORG, 2.0): p.label("役割が変わった線(K36)", (3, q["px"]), ORG, 12, [(0, 4, "left", "bottom"), (0, -4, "left", "top")])
-    ks = [("5分足", I._m5(x, d.n_at("M5", T) - 1, d.n_at("M5", T))[0]), ("15分足", I._m15_last(x))]
-    used = False
-    for tfj, k in ks:
-        if I.rev_candle(k, sg) and not used:
-            used = mark_time(p, str(np.datetime64(k["time"], "m")), k["l"] if sg > 0 else k["h"], f"反転の足{tfj}(K40)", "#ad1457", sg < 0, "*", 16)
+    m = I.k40_star(x)                                          # D47: ☆ は表の K40 と同じ足。○でない時は描かない
+    if m is not None: mark_time(p, m["t"], m["tip"], f"反転の足{m['tf']}(K40)", "#ad1457", sg < 0, "*", 16)
     p.ax.plot(p.n - p.a, R["close_px"], "<", ms=11, color="black")
     p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  今の終値 {R['close_px']:.3f}", fontsize=16, loc="left")
     P.place(fig, p)
@@ -279,7 +300,7 @@ def two(c, s, out_dir=None):
     bottom = panel(fig, A, I.ITEMS2, .92)
     a, t = I.k31_a(x)
     fig.text(.615, bottom - .012, f"K31_A(別の記録。答えは上の B) : {a}   K30_A={I.k30_a(x)}  K29_A={I.k29_a(x)}", fontsize=14, color="#00838f", va="top")
-    for k, line in enumerate(textwrap.wrap(t, 75)):
+    for k, line in enumerate(wrap(t, 75)):
         fig.text(.627, bottom - .033 - .015 * k, line, fontsize=11.5, va="top")
     bottom -= .08; role_zoom(fig, x); no_trade_marks(fig)
     folder = OUT / out_dir if out_dir else OUT

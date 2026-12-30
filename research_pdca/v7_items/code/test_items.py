@@ -1,7 +1,9 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。14項目の試験。勝ち負けは計算しない。
 python -B test_items.py                 作り物: 項目ごとに○になる場合と×になる場合、K20
-python -B test_items.py real DIR [秒]   実データ: 後の足を消しても(=足しても)答えと文が変わらないか。131の時刻(何回か呼んで続きから)"""
+python -B test_items.py real DIR [秒]   実データ: 後の足を消しても(=足しても)答えと文が変わらないか。131の時刻(何回か呼んで続きから)
+python -B test_items.py star DIR [秒]   実データ: 絵が ☆ を描く足 = 表(items2_131.csv)の K40 の足か(D47)。固定した線の絵(review5)は after_break_frozen.csv と。右の文の折り方も見る"""
 import pickle
+import re
 import sys
 import time
 from pathlib import Path
@@ -13,6 +15,7 @@ I = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(I)
 read, np, pd, v6h, OK, NG, WAIT, UNK, NA = I.read, I.np, I.pd, I.v6h, I.OK, I.NG, I.WAIT, I.UNK, I.NA
 
 N = 60
+HERE = Path(__file__).resolve().parents[1]
 END = np.datetime64("2030-01-01T00:00", "ns") + np.arange(1, N + 1) * np.timedelta64(5, "m")
 T = END[-1]
 
@@ -405,6 +408,15 @@ def test_k43_colour():
     assert I.k43(y)[0] == OK and f["back_t"] == str(END[54])[:16] and q["K43_pierce_pips"] == 1.0 and q["K43_cross_count"] == 0 and q["K43_bounce_pips"] == 23.0, (I.k43(y), q)
 
 
+def test_wrap():
+    """右の文の折り方: 次の行が「。」で始まらない・英数字の語が割れない。"""
+    pics = _load("v7items_pics_w", "item_pics.py")
+    for s, cut, head in (("幅は8.0pips", 6, "8.0pips"), ("理由はFOMCの前", 5, "FOMC"), ("残り5本あり。次", 6, "り。")):
+        k = pics.kinsoku(s, cut); assert s[k:].startswith(head), (s, k)
+    assert pics.kinsoku("abcdefgh", 4) == 4                          # 戻せない長い語はそのまま
+    assert pics.wrap("あいうえお。かきくけこ", 5) == ["あいうえ", "お。かきく", "けこ"]
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -424,6 +436,7 @@ def fake():
     test_d45()
     test_k43_k24_source()
     test_k43_colour()
+    test_wrap()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
     def pick(*es): return I.scene_line(x(reading(slant=dict(M5=dict(upper=list(es), lower=[]), M15=dict(upper=[], lower=[])))))[0]
     quiet = entry(LN, "抜けていない", pat=1); free = entry(LN, "次の足待ち", brk=50, pat=0); both = entry(LN, "次の足待ち", brk=50, pat=1)
@@ -474,6 +487,81 @@ def real(folder, budget):
     print("後の足の試験", len(S), "/", len(I.scenes()), "違う場面", len(bad), list(bad.items())[:5], flush=True)
 
 
+def table_bars(why):
+    """表の文だけから、K40 の○になれる足(反転の足=○・帯の中・数える)。-> [(足の名前, 'MM-DDTHH:MM')]"""
+    head = why.split("。足の端は")[0]
+    return [(m[1], m[2]) for part in head.split(" / ") for m in [re.match(r"(5分足|15分足)(\d\d-\d\dT\d\d:\d\d) .*?反転の足=○ 帯の中=(?!×)", part)] if m and "数えない" not in part]
+
+
+def star(folder, budget):
+    import test_read
+    pics = _load("v7items_pics", "item_pics.py"); P = pics.I; plt = pics.plt
+    ab = _load("v7items_ab", "after_break.py")
+    T2 = pd.read_csv(HERE / "tables/items2_131.csv", comment="#", keep_default_na=False).set_index("id")
+    FZ = pd.read_csv(HERE / "tables/after_break_frozen.csv", comment="#", keep_default_na=False).set_index("id")
+    rv5 = sorted(p.stem[2:-2] for p in (pics.OUT / "review5").glob("J_*_a.png"))
+    store = Path(folder) / "star.pkl"; done = pickle.loads(store.read_bytes()) if store.exists() else {}
+    start = time.time(); m1, c = test_read.load(folder); S = {s["id"]: s for s in P.scenes()}
+    real_mark = pics.mark_time; calls = []
+    def spy(p, t, px, text, color, up, marker="o", size=13):
+        ok = real_mark(p, t, px, text, color, up, marker, size)
+        if marker == "*": calls.append((text, str(np.datetime64(t, "m")), float(px), ok))
+        return ok
+    pics.mark_time = spy; orig = P.scene_line
+    def check(x, A, answer, why, gap):
+        bad = []; calls.clear()
+        fig = plt.figure(figsize=(26, 16)); fig.canvas.draw(); pics.chart2(fig, x); pics.panel(fig, A, P.ITEMS2, .92)
+        src = " ".join([A[k][1] for k in P.ITEMS2] + [f"{k} {pics.NAME[k]} : {A[k][0]}" for k in P.ITEMS2])
+        for at_ in (.615, .627):
+            lines = [t.get_text().strip() for t in fig.texts if t.get_position()[0] == at_]
+            for a, b in zip(lines, lines[1:]):
+                if a and b and (b[0] in pics.NO_HEAD or (pics._word(a[-1]) and pics._word(b[0]) and a[-6:] + b[:6] in src)): bad.append(("折り", a[-10:], b[:10]))
+        plt.close(fig)
+        if A["K40"][0] != answer: bad.append(("答え", A["K40"][0], answer))
+        if answer != OK:
+            if calls: bad.append(("○でないのに☆", calls))
+            return bad, None
+        if len(calls) != 1 or not calls[0][3]: return bad + [("☆が1つ描けていない", calls)], None
+        text, t, px, _ = calls[0]; bar = (text[len("反転の足"):-len("(K40)")], t[5:])
+        if bar not in table_bars(why): bad.append(("足が表と違う", bar, table_bars(why)))
+        d = x["d"]; k = P._m15_last(x) if bar[0] == "15分足" else P._m5(x, d.n_at("M5", P.now64(x)) - 1, d.n_at("M5", P.now64(x)))[0]
+        if abs(px - (k["l"] if x["sg"] > 0 else k["h"])) > 1e-9 or str(np.datetime64(k["time"], "m")) != t: bad.append(("端の値段か時刻", px, t))
+        m = P.k40_mark(x)
+        if gap != "" and abs(m["gap"] * 100 - float(gap)) > .05: bad.append(("離れ", m["gap"], gap))
+        return bad, bar
+    todo = [(i, 0) for i in S] + [(i, 1) for i in rv5]
+    for bid, frozen in todo:
+        key = f"{bid}_a" if frozen else bid
+        if key in done: continue
+        s = S[bid]
+        if not frozen:
+            x, A = P.answer(c, s); why = T2.K40_why[bid]; g = re.search(r"足の端は帯から ([\d.]+) pips", why)
+            done[key] = check(x, A, T2.K40[bid], why, g[1] if g else "")
+        else:
+            r = FZ.loc[bid]; ab.HOLD.clear(); F = ab.Frozen(c, s); _, e = F.at(int(r.bars_after_T)); ab.HOLD.clear()
+            P.scene_line = lambda x, e=e, kind=F.kind: (e, kind)
+            x, A = P.answer(c, dict(s, T=r.decide_t.replace("T", " ")))
+            x["marks"] = None
+            col = "K40" if "K40" in FZ.columns else None
+            done[key] = check(x, A, r[col] if col else A["K40"][0], r["K40_why"] if "K40_why" in FZ.columns else A["K40"][1], "")
+            P.scene_line = orig
+        store.write_bytes(pickle.dumps(done))
+        if time.time() - start > budget: break
+    bad = {k: v[0] for k, v in done.items() if v[0]}; stars = {k: v[1] for k, v in done.items() if v[1]}
+    n131 = [k for k in done if not k.endswith("_a")]
+    print("☆の試験", len(done), "/", len(todo), "食い違い", len(bad), list(bad.items())[:4], flush=True)
+    if len(done) == len(todo):
+        tab = [i for i in S if T2.K40[i] == OK]
+        print("131のうち☆", len([k for k in stars if k in n131]), "表のK40○", len(tab), "一致", sorted(k for k in stars if k in n131) == sorted(tab))
+        print("☆", " ".join(sorted(k for k in stars if k in n131))); print("表○", " ".join(sorted(tab)))
+        print("review5", len(rv5), "枚のうち☆", " ".join(sorted(k for k in stars if k.endswith("_a"))) or "無し")
+
+
+def _load(name, file):
+    sp = importlib.util.spec_from_file_location(name, Path(__file__).resolve().parent / file); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1: real(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 45.0)
+    if len(sys.argv) > 1 and sys.argv[1] == "star": star(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 80.0)
+    elif len(sys.argv) > 1: real(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 45.0)
     else: fake()

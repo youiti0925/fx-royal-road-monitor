@@ -734,12 +734,13 @@ def _k40_bars(x, old=False):
 def k40_mark(x):
     """D35 の記録。○ を出した足(5分足・15分足のうち、端が帯に近い方)の、入る向きと逆の端(買い=安値、売り=高値)が、
     その足が重なった帯の近い方の端からどれだけ離れているか(帯の中は0)。抜けた足 = K43 の絵の印と同じ足(dec_t、無ければ brk_t)。
-    15分足は、その5分足を含む足なら同じ足と数える(AIの仮定)。-> dict(gap(値段), atr(倍), is_break) か None。"""
+    15分足は、その5分足を含む足なら同じ足と数える(AIの仮定)。-> dict(gap(値段), atr(倍), is_break, tf, t, tip) か None。
+    tf・t・tip = その足の種類・閉じた時刻・端の値段(D47: 絵の ☆ はこれを使う)。"""
     sg = x["sg"]; Z = _zones(x)
     if not Z: return None
     e, _ = scene_line(x); best = None
     brk = np.datetime64(e.get("dec_t") or e["brk_t"], "ns") if e is not None and e["brk_t"] and e["state"] != "抜けていない" else None
-    for mins, _tfj, k, skip in _k40_bars(x):
+    for mins, tfj, k, skip in _k40_bars(x):
         if skip or not rev_candle(k, sg): continue
         tip = k["l"] if sg > 0 else k["h"]
         for lo, hi, _n in Z:
@@ -747,8 +748,13 @@ def k40_mark(x):
                 g = float(max(lo - tip, tip - hi, 0.0)); g = 0.0 if g <= EPS else g
                 if best is None or g < best[0] - EPS:
                     end = np.datetime64(k["time"], "ns")
-                    best = (g, int(brk is not None and end - np.timedelta64(mins, "m") < brk <= end))
-    return None if best is None else dict(gap=best[0], atr=best[0] / scene_atr(x), is_break=best[1])
+                    best = (g, int(brk is not None and end - np.timedelta64(mins, "m") < brk <= end), tfj, str(np.datetime64(k["time"], "m")), float(tip))
+    return None if best is None else dict(gap=best[0], atr=best[0] / scene_atr(x), is_break=best[1], tf=best[2], t=best[3], tip=best[4])
+
+
+def k40_star(x):
+    """D47: 絵の ☆。K40 が○の時だけ、その○を決めた足(表の「足の端は帯から」の足)。×・まだ・分からないは None。"""
+    return k40_mark(x) if k40(x)[0] == OK else None
 
 
 def k40(x, old=False):
