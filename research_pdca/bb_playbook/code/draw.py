@@ -124,7 +124,9 @@ def short_text(r, ex_name, ctx_name):
             f"線の動き +2σ {r.flat_u2:.2f}", f"  中心 {r.flat_mid:.2f} / -2σ {r.flat_l2:.2f}",
             f"バンド幅 {r.band_width_pips:.1f}pips", f"{ctx_name} {DIR_JA[r.ctx_dir]} {r.ctx_slope:+.2f}", f"  現在地 {r.ctx_pos_sigma:+.1f}σ",
             f"損切り {r.stop_pips:.1f}pips", f"中心線まで {r.center_pips:+.1f}({r.rr_center:.2f}倍)",
-            f"2σまで {r.band2_pips:+.1f}({r.rr_2sigma:.2f}倍)", f"スプレッド {r.spread_pips:.1f}pips"]
+            f"2σまで {r.band2_pips:+.1f}({r.rr_2sigma:.2f}倍)", f"スプレッド {r.spread_pips:.1f}pips",
+            *(["", "5 回目の記録", f"centre_against {r.centre_against}", f"width_stable {r.width_stable}({r.width_ratio:.2f}倍)",
+               f"walk {r.walk}本/10本"] if hasattr(r, "width_stable") else [])]
 
 
 def draw(b, h, x, y, r, name, note, exits=None, compact=False, pair="M5H1"):
