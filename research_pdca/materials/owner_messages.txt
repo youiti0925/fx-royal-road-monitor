@@ -2111,3 +2111,7 @@ Pdca回せてるね
 
 ===== M552 | typed | 2026-12-30 | kind=typed(絵 docs/research/ask_target/target_rule.png の上と下について) =====
 グラフの下が正しいんだよね
+
+===== M553 | typed | 2026-12-30 | kind=typed(絵 docs/research/ask_target/target_rule.png の損切りについて) =====
+もう言うの疲れた
+損切りは今のグラフで位置あってるんだよね？
