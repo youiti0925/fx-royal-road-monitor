@@ -39,7 +39,7 @@ def one(c, s, n, T):
 
 def old_cols(x):
     """前の答え(K24・K40・K43)と、K43 の理想の印。"""
-    return dict(K24_old=I.k24(x, old=True)[0], K40_old=I.k40(x, old=True)[0], K43_old=I.k43_old(x), K43_old2=I.k43_old2(x), **I.k43_cols(x))
+    return dict(K24_old2=I.k24(x, prev=True)[0], K40_old2=I.k40_old2(x), K24_old=I.k24(x, old=True)[0], K40_old=I.k40(x, old=True)[0], K43_old=I.k43_old(x), K43_old2=I.k43_old2(x), **I.k43_cols(x))
 
 
 def keep(folder, part):

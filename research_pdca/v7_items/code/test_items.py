@@ -408,6 +408,36 @@ def test_k43_colour():
     assert I.k43(y)[0] == OK and f["back_t"] == str(END[54])[:16] and q["K43_pierce_pips"] == 1.0 and q["K43_cross_count"] == 0 and q["K43_bounce_pips"] == 23.0, (I.k43(y), q)
 
 
+def test_rev_bars():
+    """D48: 反転の足の候補。戻りなし=今の2本。戻りあり=戻った足から今まで。15分足は戻った足以降に閉じた物。抜けた足は除く。"""
+    FLAT = (10, 100.0, 40, 0.0, [20, 30])
+    e = entry(FLAT, "戻って返した", brk=50)
+    big = (99.95, 100.31, 99.94, 100.3); flat = (100.2, 100.22, 100.15, 100.2)
+    base = {50: (99.99, 100.21, 99.98, 100.2), 51: flat}
+    mins = lambda y: [(m, int(np.searchsorted(END, t, "left"))) for t, m, _n, _k in I.rev_bars(y)]
+    # 戻りなし: 今の5分足と最後の15分足だけ(前の足の反転は見ない)
+    high = (100.3, 100.66, 100.29, 100.65)                                       # 帯に届かない陽線
+    y = two_(upper(e), bars({**base, **{j: flat for j in range(52, N)}, N - 5: high, N - 1: high}))
+    assert I.k24_return(y)[1] is None and mins(y) == [(5, N - 1), (15, N - 1)], (I.k24_return(y), mins(y))
+    # 戻りあり(足52): 戻った足から今までの全部。戻る前の足は入らない
+    after = {52: (100.2, 100.26, 100.0, 100.25), **{j: flat for j in range(53, N)}, 55: big}
+    y = two_(upper(e), bars({**base, **after}))
+    assert I.k24_return(y)[1] == 52 and (5, 55) in mins(y) and (15, 55) in mins(y) and min(j for _m, j in mins(y)) >= 52, (I.k24_return(y), mins(y))
+    assert I.k24(y)[0] == OK and I.k40(y)[0] == OK and I.k40_star(y)["t"] and I.k41(y)[1].count("K40 が選んだ") == 1, (I.k24(y), I.k40(y))
+    assert I.k40_old2(y) == NG, I.k40(y)
+    # 15分足だけに反転の足がある → K24 も K40 も○(作り物: 5分足は小さい足、15分足だけ大きい足)
+    d = bars({**base, 52: (100.2, 100.21, 100.02, 100.03), **{j: flat for j in range(53, N)}})
+    o, h, l, c = (a.copy() for a in d.arr["M5"]); o[55], h[55], l[55], c[55] = big; d.arr["M15"] = (o, h, l, c)
+    y = two_(upper(e), d)
+    assert mins(y) == [(15, 55)] and I.k24(y)[0] == OK and "15分足で反転の足" in I.k24(y)[1] and I.k24(y, prev=True)[0] == NG, (mins(y), I.k24(y))
+    assert I.k40(y)[0] == OK and I.k40_star(y)["tf"] == "15分足" and I.k41(y)[1].startswith("15分足"), (I.k40(y), I.k41(y))
+    assert I.k41_bar(y)[0] == "15分足" and I.same_side(I.k41_bar(y)[1]["names"], 1) == 1 and I.same_side(I._last5(y)["names"], 1) != 1, I.k41_bar(y)      # 列も K41 と同じ足
+    # 抜けた足・確かめた足(49・50)は入らない。帯の外の反転だけなら K24○・K40×で理由が出る
+    far = (100.6, 101.01, 100.59, 101.0)
+    y = two_(upper(e), bars({49: big, 50: big, 51: flat, 52: (100.2, 100.21, 100.02, 100.03), **{j: flat for j in range(53, N)}, 55: far}), wave=wv(ok=0))
+    assert I.break_bars(y) == {49, 50} and all(j >= 52 for _m, j in mins(y)) and I.k24(y)[0] == OK and I.k40(y)[0] == NG and "は帯の外" in I.k40(y)[1] and I.k40_star(y) is None, (mins(y), I.k40(y))
+
+
 def test_wrap():
     """右の文の折り方: 次の行が「。」で始まらない・英数字の語が割れない。"""
     pics = _load("v7items_pics_w", "item_pics.py")
@@ -435,6 +465,7 @@ def fake():
     test_d41_d44()
     test_d45()
     test_k43_k24_source()
+    test_rev_bars()
     test_k43_colour()
     test_wrap()
     # D01: 抜けた普通の線と抜けていない型の線 → 抜けた方。同時なら型の線。抜けた線が無ければ今まで通り
@@ -524,7 +555,7 @@ def star(folder, budget):
         if len(calls) != 1 or not calls[0][3]: return bad + [("☆が1つ描けていない", calls)], None
         text, t, px, _ = calls[0]; bar = (text[len("反転の足"):-len("(K40)")], t[5:])
         if bar not in table_bars(why): bad.append(("足が表と違う", bar, table_bars(why)))
-        d = x["d"]; k = P._m15_last(x) if bar[0] == "15分足" else P._m5(x, d.n_at("M5", P.now64(x)) - 1, d.n_at("M5", P.now64(x)))[0]
+        d = x["d"]; big = bar[0] == "15分足"; j = int(np.searchsorted(d.end["M15" if big else "M5"], np.datetime64(t, "ns"), "left")); k = (P._m15 if big else P._m5)(x, j, j + 1)[0]
         if abs(px - (k["l"] if x["sg"] > 0 else k["h"])) > 1e-9 or str(np.datetime64(k["time"], "m")) != t: bad.append(("端の値段か時刻", px, t))
         m = P.k40_mark(x)
         if gap != "" and abs(m["gap"] * 100 - float(gap)) > .05: bad.append(("離れ", m["gap"], gap))
