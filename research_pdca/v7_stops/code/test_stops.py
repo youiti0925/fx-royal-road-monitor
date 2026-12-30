@@ -36,7 +36,7 @@ def mirror_x(x):
     for k in ("E", "S", "TP", "src"):
         if k in y: y[k] = -y[k]
     if "dw" in y: y["dw"] = [(-p, n) for p, n in y["dw"]]
-    for k in ("shapes", "pivots", "majors", "moves"):
+    for k in ("shapes", "pivots", "sr", "moves"):
         if k in y: y[k] = [dict(q, px=-q["px"]) for q in y[k]]
     return y
 
@@ -50,7 +50,7 @@ def both(fn, x, want):
 def base(**kw):
     d, T = flat()
     x = dict(d=d, R=dict(T=str(T)[:19]), tf="M5", sg=1, E=100.20, S=100.10, TP=100.45, src=100.11, spread=.5, tp_name="試験", shapes=[], shape_why=["無い"],
-             pivots=[], moves=[], majors=[], dw=[])
+             pivots=[], moves=[], sr=[], dw=[])
     x.update(kw); return x
 
 
@@ -63,11 +63,13 @@ def test_k03():
 
 
 def test_k10():
-    # キリ番(101円)まで80pips、4時間足ATR 10pips -> 8倍で○。壁が20pips先 -> 2倍で×。後ろの値段は数えない
-    d, T = flat(atr=dict(H4=.1))
-    x = base(d=d, E=100.20, S=100.10, dw=[(100.19, "日足の山谷")])
+    # 場面の足(5分)ATR 5pips。キリ番(101円)まで80pips -> 16倍で○。壁が10pips先 -> 2倍で×。後ろの値段は数えない
+    d, T = flat()
+    x = base(d=d, dw=[(100.19, "日足の山谷")])
     both(S.k10, x, OK)
-    both(S.k10, dict(x, dw=[(100.40, "週足の山谷")]), NG)
+    both(S.k10, dict(x, dw=[(100.30, "週足の山谷")]), NG)
+    y = dict(x); S.k10(y)
+    assert y["wall"]["h4_answer"] == NG                                    # 4時間足ATR 40pipsなら2倍。横の列だけ
 
 
 def test_k53():
@@ -81,10 +83,11 @@ def test_k53():
 
 
 def test_k54():
+    both(S.k54, base(), OK)                                                # 100.11 - (0.5+0.5pips) = 100.10
+    both(S.k54, base(src=100.30), NG)                                      # 表の損切りが足の値段から作れない
     pull = dict(key="pull", name="直近の押し安値", px=100.11)
-    both(S.k54, base(shapes=[pull]), OK)
-    both(S.k54, base(shapes=[dict(pull, px=100.05)]), NG)
-    both(S.k54, base(src=100.30), UNK)                                     # 表の損切りが抜けた足から作れない
+    assert S.stop_at_shape(base(shapes=[pull])) == "直近の押し安値"
+    assert S.stop_at_shape(base(shapes=[dict(pull, px=100.05)])) == "無し"
 
 
 def test_k56():
@@ -94,10 +97,46 @@ def test_k56():
 
 def test_k57():
     d, T = flat(atr=dict(H4=.4))                                           # 幅 4pips
-    x = base(d=d, TP=100.45, majors=[dict(px=100.47, name="日足の山")])
+    x = base(d=d, TP=100.45, sr=[dict(px=100.47, name="日足の山")])
     both(S.k57, x, OK)
-    both(S.k57, dict(x, majors=[dict(px=100.60, name="日足の山")], pivots=[dict(px=100.45, name="4時間足の山", broken=True)]), NG)
-    assert "越えられた線" in S.k57(dict(x, majors=[], pivots=[dict(px=100.45, name="4時間足の山", broken=True)]))[1]
+    assert "支え・抵抗の" in S.k57(x)[1]
+    y = dict(x, sr=[], moves=[dict(px=100.46, name="対称三角の値幅の先")])
+    both(S.k57, y, OK)
+    assert "型の値幅の先の" in S.k57(y)[1] and "支え・抵抗の" not in S.k57(y)[1]
+    both(S.k57, dict(x, sr=[dict(px=100.60, name="日足の山")], pivots=[dict(px=100.45, name="4時間足の山", broken=True)]), NG)
+    assert "越えられた線" in S.k57(dict(x, sr=[], pivots=[dict(px=100.45, name="4時間足の山", broken=True)]))[1]
+
+
+def _at(got, px):
+    return [p for p in got if abs(abs(p["px"]) - px) < 1e-9]
+
+
+def test_unconfirmed():
+    """右がそろわない山(谷)。右に閉じた足が1本以上あり、その後で一番外のままなら入る。"""
+    n = 1200
+    for sg in (1, -1):
+        peak = (100, 100.50, 99.9, 100) if sg > 0 else (100, 100.1, 99.50, 100)
+        px = 100.50 if sg > 0 else 99.50
+        higher = (100, 100.60, 99.9, 100) if sg > 0 else (100, 100.1, 99.40, 100)
+        d, T = flat(bars={("H4", n - 3): peak})                            # 右に2本
+        got = _at(S.pivot_lines(d, T, sg), px)
+        assert got and got[0]["unconf"] and "(未確定)" in got[0]["name"] and not got[0]["broken"]
+        assert not _at(S.pivot_lines(d, T, sg, False), px)                 # 確定した物には入らない
+        x = base(d=d, sg=sg, E=100 + sg * .2, S=100 + sg * .1, TP=px)
+        x["sr"] = S.supports(x, S.pivot_lines(d, T, sg)); x["pivots"] = []
+        assert S.k57(x)[0] == OK
+        x["sr"] = S.supports(x, S.pivot_lines(d, T, sg, False))
+        assert S.k57(x)[0] == NG
+        d, T = flat(bars={("H4", n - 1): peak})                            # 右に0本
+        assert not _at(S.pivot_lines(d, T, sg), px)
+        d, T = flat(bars={("H4", n - 3): peak, ("H4", n - 2): higher})     # 後でもっと外へ出た
+        assert not _at(S.pivot_lines(d, T, sg), px)
+        d, T = flat(bars={("H4", n - 3): peak})                            # T より後の足を足しても同じ
+        one = S.pivot_lines(d, T, sg)
+        arr = {tf: tuple(np.concatenate([a, np.full(20, v)]) for a, v in zip(d.arr[tf], (500.0, 900.0, 1.0, 700.0))) for tf in d.arr}
+        end = {tf: np.concatenate([d.end[tf], T + np.arange(1, 21) * np.timedelta64(1, "D")]) for tf in d.arr}
+        e = read.D(arr, end, {tf: np.concatenate([v, np.full(20, 9.0)]) for tf, v in d.X["atr"].items()}); e.off = {}
+        assert S.pivot_lines(e, T, sg) == one
 
 
 def test_pivot_lines():

@@ -4,6 +4,7 @@
 線・型・山谷は v7_reading/code/read.py の読み、場面の線は v7_items/code/items.py の scene_line。決まりは ../SPEC.md、仮定は ../assumptions.csv。
 python -B stops.py run DIR [秒]  /  report DIR  /  pics DIR B001 ..."""
 import hashlib
+import re
 import importlib.util
 import pickle
 import sys
@@ -24,8 +25,8 @@ read, np, pd, v6h = I.read, I.np, I.pd, I.v6h
 OK, NG, UNK = I.OK, I.NG, I.UNK
 ANS = I.ANS
 ITEMS = "K03 K10 K53 K54 K56 K57".split()
-NAME = dict(K03="前後60分に強い指標がない", K10="先の日足・週足の壁まで ATR 3倍より遠い", K53="根拠が崩れる形の外に損切り",
-            K54="損切りが形の値段で決まる", K56="利確÷損切りが2以上", K57="利確が主要な線")
+NAME = dict(K03="前後60分に強い指標がない", K10="先の壁まで 場面の足ATRの3倍より遠い", K53="根拠が崩れる形の外に損切り",
+            K54="損切りがATR倍数や固定幅だけでない", K56="利確÷損切りが2以上", K57="利確が支え・抵抗か値幅の先")
 PTF = I.PTF
 TFJ = I.TFJ
 PIP = .01
@@ -77,15 +78,32 @@ def broken(d, tf, T, q, px, sg):
     return bool((sg * (later - px) > read.TOUCH + EPS).any())
 
 
-def pivot_lines(d, T, sg):
-    """入る向きの反対側になる日足・4時間足の山谷(買いは山、売りは谷)。-> [dict(px, name, broken)]"""
+def forming_extreme(d, tf, T, sg):
+    """最後に閉じた tf の足より後で、T までに閉じた5分足の一番高い所(sg=-1 は一番安い所)。無ければ None。"""
+    n = d.n_at(tf, T); a = d.n_at("M5", d.end[tf][n - 1]); b = d.n_at("M5", T)
+    if b <= a: return None
+    return float(d.arr["M5"][1][a:b].max() if sg > 0 else d.arr["M5"][2][a:b].min())
+
+
+def unconfirmed(d, tf, T, sg):
+    """右が WING 本そろっていない山(sg=+1)/谷。右に閉じた足が1本以上、左 WING 本より外、後に閉じた全部の足の中で一番外のまま。-> [足の番号]"""
+    n = d.n_at(tf, T); k = read.WING[tf]; v = sg * d.arr[tf][1 if sg > 0 else 2][:n]
+    e = forming_extreme(d, tf, T, sg)
+    return [q for q in range(max(k, n - k), n - 1)
+            if v[q] > v[q - k:q].max() and v[q] >= v[q + 1:n].max() and (e is None or v[q] >= sg * e)]
+
+
+def pivot_lines(d, T, sg, with_unconfirmed=True):
+    """入る向きの反対側になる日足・4時間足の山谷(買いは山、売りは谷)。-> [dict(px, name, broken, unconf, tf, t)]"""
     out = []
     for tf in ("D", "H4"):
         n = d.n_at(tf, T); arr = d.arr[tf][1 if sg > 0 else 2]
-        for q in sorted(read.pivots(d, tf)[0 if sg > 0 else 1]):
-            if not (n - LOOK[tf] <= q and q + read.WING[tf] <= n - 1): continue
+        sure = [(q, False) for q in sorted(read.pivots(d, tf)[0 if sg > 0 else 1]) if n - LOOK[tf] <= q and q + read.WING[tf] <= n - 1]
+        soft = [(q, True) for q in unconfirmed(d, tf, T, sg)] if with_unconfirmed else []
+        for q, un in sure + soft:
             px = float(arr[q])
-            out.append(dict(px=px, name=f"{TFJ[tf]}足の{'山' if sg > 0 else '谷'}({str(d.end[tf][q])[:10]})", broken=broken(d, tf, T, q, px, sg)))
+            out.append(dict(px=px, name=f"{TFJ[tf]}足の{'山' if sg > 0 else '谷'}({str(d.end[tf][q])[:10]}){'(未確定)' if un else ''}",
+                            broken=broken(d, tf, T, q, px, sg), unconf=un, tf=tf, t=str(d.end[tf][q])[:16]))
     return out
 
 
@@ -168,10 +186,11 @@ def k10(x):
     yen = float(np.floor(E + 1e-9) + 1 if sg > 0 else np.ceil(E - 1e-9) - 1)
     pool.append((sg * (yen - E), yen, "1円のキリ番"))
     dist, p, nm = min(pool, key=lambda q: (q[0], q[2]))
-    a4, a = atr(x, "H4"), atr(x, x["tf"]); r = dist / a4
-    x["wall"] = dict(px=p, name=nm, pips=100 * dist, h4=r, tf=dist / a)
-    return (NG if r <= WALL_ATR + EPS else OK), (f"先の一番近い物は{nm} {p:.3f}で{100 * dist:.1f}pips。4時間足ATR({100 * a4:.1f}pips)の{r:.2f}倍(基準3倍)。"
-                                                 f"参考: {TFJ[x['tf']]}足ATR({100 * a:.1f}pips)なら{dist / a:.2f}倍={'×' if dist / a <= WALL_ATR else '○'}")
+    a4, a = atr(x, "H4"), atr(x, x["tf"]); r = dist / a
+    h4 = NG if dist / a4 <= WALL_ATR + EPS else OK
+    x["wall"] = dict(px=p, name=nm, pips=100 * dist, h4=dist / a4, tf=r, h4_answer=h4)
+    return (NG if r <= WALL_ATR + EPS else OK), (f"先の一番近い物は{nm} {p:.3f}で{100 * dist:.1f}pips。{TFJ[x['tf']]}足ATR({100 * a:.1f}pips)の{r:.2f}倍(基準3倍)。"
+                                                 f"参考: 4時間足ATR({100 * a4:.1f}pips)なら{dist / a4:.2f}倍={h4}")
 
 
 def k53(x):
@@ -189,18 +208,21 @@ def k53(x):
     return OK, txt + f"。外にある形: {'、'.join(outs)}" + ("" if line is not None else "。斜めの線の0.5ATRは当てる線が無い")
 
 
+def stop_at_shape(x):
+    """抜けた足の高値・安値が、名前の付いた形の値段と同じか(1pip以内)。-> 名前(無ければ "無し")"""
+    same = [s["name"] for s in x["shapes"] if abs(s["px"] - x["src"]) <= read.TOUCH + EPS]
+    return "、".join(same) or "無し"
+
+
 def k54(x):
-    src, sg = x["src"], x["sg"]; word = "安値" if sg > 0 else "高値"
-    sign = "−" if sg > 0 else "+"
-    how = f"今の損切り=抜けた5分足の{word}{src:.3f}{sign}スプレッド{sign}0.5pip。決めている行は three.py の entry 関数の stop = low_px - spread - PAD、売りは上下を返して計算"
-    gap = sg * (src - x["S"])
-    if abs(gap - (x["spread"] * PIP + PAD)) > .0015 + EPS:
-        return UNK, f"表の損切り{x['S']:.3f}が、抜けた足の{word}{src:.3f}から作った値と合わない"
-    same = [s["name"] for s in x["shapes"] if abs(s["px"] - src) <= read.TOUCH + EPS]
-    if same: return OK, how + f"。この{word}は{'、'.join(same)}の値と1pip以内で同じ"
-    near = min(x["shapes"], key=lambda s: abs(s["px"] - src)) if x["shapes"] else None
-    tail = f"。一番近い形は{near['name']}{near['px']:.3f}({100 * abs(near['px'] - src):.1f}pips違い)" if near else ""
-    return NG, how + "。名前の付いた形の値段ではない(ATRの倍数や固定幅だけでもない)" + tail
+    """CORE K54: ATR の倍数や固定の幅だけの損切りでないこと。今の損切り = 足の安値(高値) ∓ (スプレッド+0.5pip) が数字で合えば○。"""
+    src, sg = x["src"], x["sg"]; word = "安値" if sg > 0 else "高値"; sign = "−" if sg > 0 else "+"
+    made = src - sg * (x["spread"] * PIP + PAD)
+    ok = abs(made - x["S"]) <= .0015 + EPS                       # 表の値は0.001円・0.1pip丸め
+    txt = (f"抜けた5分足の{word}{src:.3f}{sign}(スプレッド{x['spread']:.1f}pips+0.5pip)={made:.3f} と 表の損切り{x['S']:.3f} が"
+           f"{'合う。足の値段から決まっていて、ATRの倍数や固定の幅だけではない' if ok else '合わない。何で決まった値か分からない'}"
+           f"(three.py の entry 関数)。名前の付いた形の値段か: {stop_at_shape(x)}")
+    return (OK if ok else NG), txt
 
 
 def k56(x):
@@ -208,26 +230,33 @@ def k56(x):
     return (OK if ok else NG), f"損切り{risk}pips・利確{gain}pips = {rr:.2f}倍(基準2.0)"
 
 
-def majors(x):
-    """K57 の「主要な線」: 越えられていない日足・4時間足の山谷、型の値幅の先、1円のキリ番(利確の近くと、入る値段の先の一番近い物)。"""
+def supports(x, pivots):
+    """支え・抵抗: 越えられていない日足・4時間足の山谷と、1円のキリ番(利確の近くと、入る値段の先の一番近い物)。"""
     sg, E = x["sg"], x["E"]
-    out = [dict(px=p["px"], name=p["name"]) for p in x["pivots"] if not p["broken"]] + [dict(px=m["px"], name=m["name"]) for m in x["moves"]]
+    out = [dict(p) for p in pivots if not p["broken"]]
     yen = float(np.floor(E + 1e-9) + 1 if sg > 0 else np.ceil(E - 1e-9) - 1)
-    for y in {yen, float(round(x["TP"]))}: out.append(dict(px=y, name="1円のキリ番"))
+    for y in sorted({yen, float(round(x["TP"]))}): out.append(dict(px=y, name="1円のキリ番"))
     return out
 
 
+def nearest(x, lines):
+    ahead = [m for m in lines if x["sg"] * (m["px"] - x["E"]) > 0]
+    return min(ahead, key=lambda m: (x["sg"] * (m["px"] - x["E"]), m["name"])) if ahead else None
+
+
 def k57(x):
-    sg, TP = x["sg"], x["TP"]; tol = NEAR_ATR * atr(x, "H4"); M = x["majors"]
-    hit = sorted((m for m in M if abs(m["px"] - TP) <= tol + EPS), key=lambda m: abs(m["px"] - TP))
-    head = f"利確{TP:.3f}(表の名前={x['tp_name']})。"
-    if hit: return OK, head + f"主要な線の{hit[0]['name']} {hit[0]['px']:.3f}と{100 * abs(hit[0]['px'] - TP):.1f}pips差(幅{100 * tol:.1f}pips以内)"
+    sg, TP = x["sg"], x["TP"]; tol = NEAR_ATR * atr(x, "H4")
+    head = f"利確{TP:.3f}(表の名前={x['tp_name']})。"; parts = []
+    for word, lines in (("支え・抵抗", x["sr"]), ("型の値幅の先", x["moves"])):
+        hit = sorted((m for m in lines if abs(m["px"] - TP) <= tol + EPS), key=lambda m: abs(m["px"] - TP))
+        if hit: parts.append(f"{word}の{hit[0]['name']} {hit[0]['px']:.3f}({100 * abs(hit[0]['px'] - TP):.1f}pips差)")
+    if parts: return OK, head + "合う物: " + " / ".join(parts) + f"。幅{100 * tol:.1f}pips以内"
     old = [p for p in x["pivots"] if p["broken"] and abs(p["px"] - TP) <= tol + EPS]
-    ahead = [m for m in M if sg * (m["px"] - x["E"]) > 0]
     tail = ""
-    if ahead:
-        m = min(ahead, key=lambda m: sg * (m["px"] - x["E"])); tail = f"。一番近い主要な線は{m['name']} {m['px']:.3f}"
-    return NG, head + ("越えられた線(" + old[0]["name"] + ")と重なる" if old else f"主要な線のどれにも{100 * tol:.1f}pips以内で合わない") + tail
+    for word, lines in (("支え・抵抗", x["sr"]), ("型の値幅の先", x["moves"])):
+        m = nearest(x, lines)
+        if m: tail += f"。一番近い{word}は{m['name']} {m['px']:.3f}"
+    return NG, head + ("越えられた線(" + old[0]["name"] + ")と重なる" if old else f"支え・抵抗にも値幅の先にも{100 * tol:.1f}pips以内で合わない") + tail
 
 
 FUNCS = dict(K03=k03, K10=k10, K53=k53, K54=k54, K56=k56, K57=k57)
@@ -242,7 +271,7 @@ def context(d, R, s, ev):
     x["shapes"], x["shape_why"] = stop_shapes(x)
     x["pivots"] = pivot_lines(d, T, s["sg"])
     x["moves"], x["move_why"] = measured_moves(x)
-    x["majors"] = majors(x)
+    x["sr"] = supports(x, x["pivots"])
     return x
 
 
@@ -263,11 +292,17 @@ def columns(x):
     o["line_short_m5atr"] = None if ln is None else int(outside(x, ln["px"]) < 100 * LINE_ATR * atr(x, "M5") - 1e-6)
     o["alt_line_stop_pips"] = None if ln is None else round(100 * (sg * (E - ln["px"]) + LINE_ATR * A), 1)
     o["alt_pull_stop_pips"] = round(100 * sg * (E - pl["px"]) + x["spread"] + 100 * PAD, 1) if pl is not None and sg * (E - pl["px"]) > 0 else None
-    ahead = [m for m in x["majors"] if sg * (m["px"] - E) > 0]
-    m = min(ahead, key=lambda m: sg * (m["px"] - E)) if ahead else None
-    o["alt_major_px"] = None if m is None else round(m["px"], 3); o["alt_major_name"] = None if m is None else m["name"]
-    o["alt_major_pips"] = None if m is None else round(100 * sg * (m["px"] - E), 1)
-    o["alt_major_rr"] = None if m is None else round(sg * (m["px"] - E) / (sg * (E - S)), 2)
+    for key, lines in (("sr", x["sr"]), ("move", x["moves"])):
+        m = nearest(x, lines)
+        o[f"alt_{key}_px"] = None if m is None else round(m["px"], 3); o[f"alt_{key}_name"] = None if m is None else m["name"]
+        o[f"alt_{key}_pips"] = None if m is None else round(100 * sg * (m["px"] - E), 1)
+        o[f"alt_{key}_rr"] = None if m is None else round(sg * (m["px"] - E) / (sg * (E - S)), 2)
+    # 未確定の山谷を入れない場合との違い
+    hard = pivot_lines(d, np.datetime64(x["R"]["T"], "ns"), sg, False)
+    y = dict(x, pivots=hard, sr=supports(x, hard)); a, b = nearest(x, x["sr"]), nearest(y, y["sr"])
+    o["unconf_nearest_changed"] = int((a is None) != (b is None) or (a is not None and abs(a["px"] - b["px"]) > 1e-9))
+    o["K57_confirmed_only"] = k57(y)[0]
+    o["K10_h4atr"] = w["h4_answer"]; o["stop_is_shape_price"] = stop_at_shape(x)
     o["moves"] = " / ".join(f"{m['name']} {m['px']:.3f}" for m in x["moves"]); o["moves_why"] = "、".join(x["move_why"])
     e, _ = I.scene_line(x)
     o.update(d14_brk_pips=None, d14_brk_atr=None, d17_brk_no=None, d17_min_since_prev=None, d18_bars_since_touch=None)
@@ -323,10 +358,15 @@ def report(folder):
     out = []
     for k in ITEMS:
         n = {a: int((T[k] == a).sum()) for a in ANS}
-        out.append(dict(item=k, name=NAME[k], **n, total=len(T), one_answer_only="印" if max(n.values()) == len(T) else ""))
+        out.append(dict(item=k, name=NAME[k], **n, total=len(T), one_answer_only=f"印: {T[f'{k}_why'].nunique()}通りの数字を1回ずつ確かめて全部同じ答え" if max(n.values()) == len(T) else ""))
     for name, data in (("stops_131.csv", T), ("summary.csv", pd.DataFrame(out))):
         (HERE / "tables" / name).write_text(head + data.to_csv(index=False), encoding="utf-8")
     print(pd.DataFrame(out).to_string(index=False))
+    print("K10 4時間ATRの答え", T.K10_h4atr.value_counts().to_dict(), "形の値段と同じ損切り", int((T.stop_is_shape_price != "無し").sum()))
+    for key in ("sr", "move"):
+        h = T[T[f"alt_{key}_pips"].notna()]
+        print(key, "ある", len(h), "まん中pips", h[f"alt_{key}_pips"].median(), "2倍に届く", int((h[f"alt_{key}_rr"] >= 2).sum()), "届かない", int((h[f"alt_{key}_rr"] < 2).sum()))
+    print("未確定で一番近い支え・抵抗が変わる", int(T.unconf_nearest_changed.sum()), "K57の答えが変わる", int((T.K57 != T.K57_confirmed_only).sum()))
     L = T[T.line_short.notna()]
     print("場面の線を根拠にできる", len(L), "足りない(場面の足ATR)", int(L.line_short.sum()), "足りない(5分ATR)", int(L.line_short_m5atr.sum()))
     for key in ("alt_line_stop_pips", "alt_pull_stop_pips"):
@@ -335,9 +375,7 @@ def report(folder):
               "広がる", int((diff > .05).sum()), "狭まる", int((diff < -.05).sum()), "同じ", int((diff.abs() <= .05).sum()))
     h = L[L.line_short == 1]
     if len(h): print("足りない回だけ: 今のまん中", h.stop_pips.median(), "線の案のまん中", h.alt_line_stop_pips.median())
-    print("利確が主要な線でない", int((T.K57 == NG).sum()), "今の2倍以上", int((T.rr >= 2 - 1e-9).sum()),
-          "主要な線の案: 2倍に届く", int((T.alt_major_rr >= 2).sum()), "届かない", int((T.alt_major_rr < 2).sum()), "無し", int(T.alt_major_rr.isna().sum()),
-          "今のまん中", T.tp_pips.median(), "案のまん中", T.alt_major_pips.median())
+    print("K57×", int((T.K57 == NG).sum()), "今の利確まん中", T.tp_pips.median(), "今2倍以上", int((T.rr >= 2 - 1e-9).sum()))
 
 
 # ---------------- 絵 ----------------
@@ -357,11 +395,19 @@ def picture(c, s, out_dir):
     fig.text(.008, .943, head, fontsize=22, color=P.RED if head.startswith("見送り") else P.GRN, fontweight="bold")
     p = P.Panel(fig, [.03, .055, .615, .85], d, tf, T, max(min(need), n - 260))
     P.swings(p, T)
-    # 先の主要な線と壁
-    ahead = [m for m in x["majors"] if sg * (m["px"] - E) > 0]
-    major = min(ahead, key=lambda m: sg * (m["px"] - E)) if ahead else None
+    a5, b5 = d.n_at("M5", d.end[tf][n - 1]), d.n_at("M5", T)                 # まだ閉じていない場面の足(T までの5分足から)
+    if b5 > a5:
+        o5, h5, l5, c5 = d.arr["M5"]
+        fo, fh, fl, fc = float(o5[a5]), float(h5[a5:b5].max()), float(l5[a5:b5].min()), float(c5[b5 - 1])
+        color = P.dr.GRN if fc >= fo else P.dr.RED; j = n - p.a
+        p.ax.vlines(j, fl, fh, colors=color, lw=.8, alpha=.35)
+        p.ax.vlines(j, min(fo, fc), max(fo, fc) + 1e-4, colors=color, lw=max(1.2, 520 / max(n - p.a, 1)), alpha=.35)
+        p.lo, p.hi = min(p.lo, fl), max(p.hi, fh)
+    # 支え・抵抗、型の値幅の先、壁
+    major, move = nearest(x, x["sr"]), nearest(x, x["moves"])
+    short = lambda name: re.sub(r"\(\d{4}-", "(", name)                  # 絵の中だけ年を省く
     wall = x["wall"]
-    want = [E, S_, TP] + [q["px"] for q in shapes.values()] + [m["px"] for m in ([major] if major else [])] + [wall["px"]]
+    want = [E, S_, TP] + [q["px"] for q in shapes.values()] + [m["px"] for m in (major, move) if m] + [wall["px"]]
     span = p.hi - p.lo                                                   # 足の幅の1.2倍より遠い値は枠の外と書く
     inside = [v for v in want if p.lo - .7 * span <= v <= p.hi + .7 * span]
     pad = .05 * (max(inside + [p.hi]) - min(inside + [p.lo]))
@@ -379,12 +425,16 @@ def picture(c, s, out_dir):
             o = outside(x, q["px"])
             x0 = max(p.x(q["t"]), 0) if q.get("t") else 0
             items.append((q["px"], f"{q['name']} {q['px']:.3f}(損切りは{'外へ' if o > 0 else '手前'}{abs(o):.1f}pips)", color, "--", 1.6, x0))
-    for m, word in ((major, "先の主要な線"), (wall, "先の壁K10")):
-        if m: items.append((m["px"], f"{word}: {m['name']} {m['px']:.3f}({100 * sg * (m['px'] - E):.1f}pips先)", P.BLUE if word == "先の主要な線" else "#616161",
-                            "-." if word == "先の主要な線" else ":", 2.0, 0))
+    for m, word, color, ls in ((major, "一番近い支え・抵抗", P.BLUE, "-."), (wall, "先の壁K10", "#616161", ":")):
+        if m: items.append((m["px"], f"{word}: {short(m['name'])} {m['px']:.3f}({100 * sg * (m['px'] - E):.1f}pips先)", color, ls, 2.0, 0))
     for mv in x["moves"]:
-        if not (major and abs(mv["px"] - major["px"]) < .001):
-            items.append((mv["px"], f"{mv['name']} {mv['px']:.3f}(高さ{100 * mv['height']:.1f}pips)", "#00695c", ":", 1.8, width - 30))
+        items.append((mv["px"], f"{mv['name']} {mv['px']:.3f}(高さ{100 * mv['height']:.1f}pips)", "#00695c", ":", 1.8, width - 30))
+    if major and major.get("t") and p.lo <= major["px"] <= p.hi:          # 支え・抵抗の元の山谷(大きい足の中で一番外の場面の足)に印
+        i = int(np.searchsorted(d.end[major["tf"]], np.datetime64(major["t"], "ns")))
+        lo_, hi_ = (int(np.searchsorted(d.end[tf], d.end[major["tf"]][k], "right")) for k in (i - 1, i))
+        if hi_ > lo_:
+            j = lo_ + int(np.argmax(sg * d.arr[tf][1 if sg > 0 else 2][lo_:hi_])) - p.a
+            if 0 <= j <= width: p.ax.plot(j, major["px"], "s", ms=11, mfc="none", mec=P.BLUE, mew=2.2)
     shown = []
     for px, text, color, ls, lw, x0 in items:
         if not (p.lo <= px <= p.hi): outs.append((px, text, color)); continue
@@ -420,7 +470,7 @@ def picture(c, s, out_dir):
         p.ax.text(0, p.hi - gap * (i + .8), "↑枠の外(上): " + text, color=color, fontsize=fs, va="center")
     for i, (px, text, color) in enumerate(sorted(lows, key=lambda q: q[0])):
         p.ax.text(0, p.lo + gap * (i + .8), "↓枠の外(下): " + text, color=color, fontsize=fs, va="center")
-    p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  時刻は日本時間。入った後の足は描かない", fontsize=16, loc="left")
+    p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  時刻は日本時間。薄い足=まだ閉じていない足。入った後の足は描かない", fontsize=16, loc="left")
     # 右の文
     r = fig.canvas.get_renderer(); y = [.915]; limit = fig.bbox.x1 - 8
 
@@ -448,8 +498,9 @@ def picture(c, s, out_dir):
     line("案(使わない。今の値段は動かしていない)", "black", 15, .0205)
     line(f"   場面の線の外0.5ATRなら損切り幅 {f(col['alt_line_stop_pips'], 'pips')}(今 {stop_pips}pips)")
     line(f"   押し安値・戻り高値の外なら {f(col['alt_pull_stop_pips'], 'pips')}(外へはスプレッド+0.5pip)")
-    line(f"   利確を一番近い主要な線にすると {f(col['alt_major_pips'], 'pips')} = {f(col['alt_major_rr'], '倍')}(今の損切りで)")
-    line(f"   型の値幅の先: {col['moves'] or '出せない: ' + col['moves_why']}")
+    line(f"   利確を一番近い支え・抵抗にすると {f(col['alt_sr_pips'], 'pips')} = {f(col['alt_sr_rr'], '倍')}(今の損切りで)")
+    line(f"   利確を型の値幅の先にすると {f(col['alt_move_pips'], 'pips')} = {f(col['alt_move_rr'], '倍')}" if col["alt_move_pips"] is not None
+         else f"   型の値幅の先: {'先に無い' if col['moves'] else '出せない: ' + col['moves_why']}")
     out_dir.mkdir(parents=True, exist_ok=True); out = out_dir / f"S_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     P.dr.fixed(Image.open(out).convert("RGB"), out, 300_000)
     print(s["id"], out.stat().st_size, "文の下端", round(y[0], 3), flush=True)
