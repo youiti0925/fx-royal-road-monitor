@@ -14,6 +14,11 @@ Since 2026-12-29 (owner M452-M454): an item that is "part" or "no" also stops th
 FOLDER/OWNER_EXEMPT.csv has a row  id,message,quote  where `message` is an owner message id (e.g. M460)
 and `quote` is text found verbatim inside that message in research_pdca/materials/owner_messages.txt.
 Only the owner's own words can let a result be counted with an item missing.
+
+Since 2026-12-30 (owner M502, M507): a route built from a DIFFERENT material of the owner (not the royal road)
+uses that material's own item list instead of CORE.csv, but only if FOLDER/OWNER_ROUTE.csv has one row
+items_file,message,quote  where items_file is a csv inside FOLDER with an `id` column and `quote` is found
+verbatim in that owner message. Without that row the 45 CORE items apply as before. The banner names the list used.
 """
 import csv, sys
 from pathlib import Path
@@ -58,6 +63,30 @@ def exemptions(folder):
     return ok, bad
 
 
+def route_items(folder):
+    """-> (ids or None, label, problems). Own item list of a non-royal-road route, allowed only by the owner's words."""
+    p = Path(folder) / "OWNER_ROUTE.csv"
+    if not p.is_file():
+        return None, "", []
+    with open(p, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if len(rows) != 1:
+        return None, "", ["OWNER_ROUTE.csv は 1 行だけ"]
+    name, m, q = ((rows[0].get(c) or "").strip() for c in ("items_file", "message", "quote"))
+    text = owner_message(m)
+    items = (Path(folder) / name).resolve()
+    if len(q) < 4 or text is None or q not in text:
+        return None, "", [f"OWNER_ROUTE の引用が所有者の言葉({m})の中にない"]
+    if not name or Path(folder).resolve() not in items.parents or not items.is_file():
+        return None, "", ["OWNER_ROUTE の items_file が調査フォルダの中にない"]
+    with open(items, encoding="utf-8") as f:
+        ids = [(r.get("id") or "").strip() for r in csv.DictReader(f)]
+    ids = [k for k in ids if k]
+    if len(ids) < 5 or len(set(ids)) != len(ids):
+        return None, "", ["OWNER_ROUTE の項目の一覧が短い、または id が重なっている"]
+    return ids, f"(王道ではない別ルート。項目は {name}、所有者 {m})", []
+
+
 def check(folder):
     """-> (problems, banner)."""
     p = Path(folder) / "CONDITIONS_USED.csv"
@@ -66,7 +95,11 @@ def check(folder):
     with open(p, encoding="utf-8") as f:
         rows = {r["id"].strip(): r for r in csv.DictReader(f)}
     bad, n = [], {"in": 0, "part": 0, "no": 0}
-    ids = required_ids()
+    ids, label, rbad = route_items(folder)
+    if rbad:
+        return rbad, ""
+    if ids is None:
+        ids = required_ids()
     for k in ids:
         r = rows.get(k)
         if r is None:
@@ -87,7 +120,8 @@ def check(folder):
     banner = (f"【条件の点検】資料の必須 {len(ids)} 項目のうち、入っている {n['in']}・半分 {n['part']}・入っていない {n['no']}。"
               + ("" if n["no"] == 0 and n["part"] == 0 else " ※全部の条件での評価ではない。")
               + (f" 入っていない: {' '.join(out)}" if out else "")
-              + (f" 所有者の免除: {' '.join(f'{k}({m})' for k, m in sorted(ex.items()))}" if ex else ""))
+              + (f" 所有者の免除: {' '.join(f'{k}({m})' for k, m in sorted(ex.items()))}" if ex else "")
+              + label)
     return bad, banner
 
 

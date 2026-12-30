@@ -14,6 +14,9 @@ FOLDER/LOOKED.csv, one row per trade, written by the AI after opening the pictur
       reason  = what is seen in THIS picture (at least 20 characters; the same sentence may not be reused)
 The script stops when: a counted trade has no row, the picture is missing or changed, a reason is short or reused,
 or any counted trade has enter=no (fix the rules or drop the trade by a rule, then draw and look again).
+Since 2026-12-30 (owner M497): trades with enter=no may be counted BESIDE the enter=yes ones (never mixed into one
+figure without saying so) only if FOLDER/OWNER_COUNT_NO.csv has a row  message,quote  whose quote is found verbatim
+in that owner message. The banner then says how many were yes and how many no. Every trade still needs its own row.
 This cannot prove the picture was looked at; it makes every trade carry a written reason the owner can check against the picture.
 """
 import csv, hashlib, sys
@@ -22,7 +25,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def count_no_allowed(folder):
+    p = Path(folder) / "OWNER_COUNT_NO.csv"
+    if not p.is_file():
+        return False
+    import conditions_gate
+    with open(p, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            m, q = ((r.get(c) or "").strip() for c in ("message", "quote"))
+            text = conditions_gate.owner_message(m)
+            if len(q) >= 4 and text is not None and q in text:
+                return True
+    return False
+
+
 def check(folder, names):
+    allow_no, n_no = count_no_allowed(folder), 0
     p = Path(folder) / "LOOKED.csv"
     if not p.is_file():
         return [f"{p} がない(1 枚ずつ見た記録がない)"], ""
@@ -48,8 +66,13 @@ def check(folder, names):
         if e not in ("yes", "no"):
             bad.append(f"{k}: enter が yes/no でない"); continue
         if e == "no":
-            bad.append(f"{k}: 絵を見て「入らない」と書いた場面が、数える中に入っている"); continue
+            if not allow_no:
+                bad.append(f"{k}: 絵を見て「入らない」と書いた場面が、数える中に入っている"); continue
+            n_no += 1; continue
         n += 1
+    if allow_no:
+        return bad, (f"【絵の点検】数える {len(list(names))} 回すべて、1 枚ずつ絵を見て理由を書いた。"
+                     f"「入る」{n} 枚・「入らない」{n_no} 枚(所有者 M497 により並べて数える。混ぜた数字は全体と明記)。")
     return bad, f"【絵の点検】数える {len(list(names))} 回すべて、1 枚ずつ絵を見て「入る」と理由を書いた({n} 枚)。"
 
 

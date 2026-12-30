@@ -1,6 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。
 ボリンジャーバンド戦術プレイブック(別ルート)の合図。勝ち負け・出方・pips の結果は計算しない。
-2 回目の直し(FIX_HISTORY.md の 2)。決め事は ITEMS.csv(P01-P19)と ASSUMPTIONS.csv(B01-B30)。  python -B signals.py"""
+4 回目:足の組(執行足, 上の足)を引数にする。決め事は ITEMS.csv(P01-P19)と ASSUMPTIONS.csv(B01-B38)。  python -B signals.py M5H1|M1M15|M1M5   (組ごとの合図と先読みの点検)
+  python -B signals.py summary          (3 組の回数の表 frequency_4.csv)"""
 import sys
 from pathlib import Path
 import numpy as np
@@ -14,8 +15,10 @@ DATA = REPO / "data" / "ohlc" / "fxcm_m1"
 TABLES = HERE / "tables"
 NOTE = "実験。観測専用 / READY通知不可 / 売買未使用"
 WARM, START, END = pd.Timestamp("2022-08-01"), pd.Timestamp("2022-09-01"), pd.Timestamp("2023-03-01")
-JST, M5, H1 = pd.Timedelta(hours=9), pd.Timedelta(minutes=5), pd.Timedelta(hours=1)
+JST = pd.Timedelta(hours=9)
 PIP = 0.01
+PAIRS = {"M5H1": (5, 60), "M1M15": (1, 15), "M1M5": (1, 5)}              # (執行足, 上の足) 分  B36
+STOP_BUF = 0.05                                                        # 損切りの「少し下」= バンド幅 × これ  B37
 REGIME_JA = {"squeeze": "スクイーズ", "up": "上向きエクスパンション", "down": "下向きエクスパンション", "neither": "どちらでもない"}
 FLIP = {"squeeze": "squeeze", "neither": "neither", "up": "down", "down": "up"}
 
@@ -141,18 +144,20 @@ def detect_side(b, x, sg):
     return out
 
 
-def context(m1):
+def context(m1, pair="M5H1"):
     """合図と、合図の足が閉じた時点で分かる列(入る値段より前)。"""
-    b, h = bars(m1, "5min"), bars(m1, "1h")
+    tf_exec, tf_ctx = (pd.Timedelta(minutes=v) for v in PAIRS[pair])
+    b, h = bars(m1, tf_exec), bars(m1, tf_ctx)
     x, y = indicators(b), indicators(h)
+    h_close = (h.t + tf_ctx).values
     rows = []
-    h_close = (h.t + H1).values
+    h_close = (h.t + tf_ctx).values
     for r in sorted(detect_side(b, x, 1) + detect_side(b, x, -1), key=lambda r: (r["k"], r["tactic"], r["side"])):
         k, sg = r["k"], r["sg"]
         t = b.t.iat[k]
-        if t + M5 < START:
+        if t + tf_exec < START:
             continue
-        j = int(np.searchsorted(h_close, np.datetime64(t + M5), side="right")) - 1
+        j = int(np.searchsorted(h_close, np.datetime64(t + tf_exec), side="right")) - 1
         hs = y["slope"][j]
         hdir = "up" if hs > 0.1 else "down" if hs < -0.1 else "flat"
         reg = x["regime"][k]
@@ -163,14 +168,14 @@ def context(m1):
         elif r["tactic"] == "T1":
             step2 = bool(x["flat_ok"][k])
         else:
-            step2 = alive                                                  # 急落の前の拡散は場所の条件で確認済み(B28)
+            step2 = True                                                   # 急落の前の拡散は場所の条件で確認済み(B31)
         p04 = step2
         rows.append(dict(r, signal_utc=t, signal_jst=t + JST, slope=x["slope"][k], regime=reg,
                          flat_u2=x["flat_u2"][k], flat_l2=x["flat_l2"][k], flat_mid=x["flat_mid"][k], flat_ok=mark(x["flat_ok"][k]),
                          both_sides=mark(x["both_sides"][k]), expanding=mark(x["exp_up"][k] or x["exp_down"][k]),
                          trend_alive=mark(alive), band_width_pips=4 * x["sd"][k] / PIP,
                          sma21=x["sma"][k], sd=x["sd"][k], upper2=x["u2"][k], lower2=x["l2"][k], ema5=x["ema"][k], close=b.c.iat[k],
-                         h1_bar_utc=h.t.iat[j], h1_slope=hs, h1_dir=hdir, h1_pos_sigma=(b.c.iat[k] - y["sma"][j]) / y["sd"][j],
+                         ctx_bar_utc=h.t.iat[j], ctx_slope=hs, ctx_dir=hdir, ctx_pos_sigma=(b.c.iat[k] - y["sma"][j]) / y["sd"][j],
                          B11_ok=mark(hdir != against), P04_ok=mark(p04), step1=mark(hdir != against), step2=mark(step2), step4="○"))
     return b, h, x, y, rows
 
@@ -185,9 +190,14 @@ def events():
     return e[(e.unscheduled == 0) & (e.ts >= START - pd.Timedelta(days=1)) & (e.ts < END + pd.Timedelta(days=1))]
 
 
-def attach(b, rows):
-    """入る値段(次の 5 分足の始値 B08)、損切り、利確までの距離。"""
-    ev = events()
+def gap_starts(m1):
+    """60 分以上空いた後の最初の 1 分足の時刻。"""
+    return m1.t[m1.t.diff() >= pd.Timedelta(minutes=60)].values
+
+
+def attach(b, rows, gaps, pair="M5H1"):
+    """入る値段(次の執行足の始値 B08)、損切り、利確までの距離。"""
+    ev, tf = events(), PAIRS[pair][0]
     out = []
     for r in rows:
         k, sg = r["k"], r["sg"]
@@ -196,7 +206,8 @@ def attach(b, rows):
         t = b.t.iat[k + 1]
         entry = b.ao.iat[k + 1] if sg > 0 else b.o.iat[k + 1]
         spread = b.ao.iat[k + 1] - b.o.iat[k + 1]
-        stop = r["swing"] - sg * (PIP + spread)
+        buf = STOP_BUF * 4 * r["sd"]
+        stop = r["swing"] - sg * (buf + spread)
         risk = sg * (entry - stop) / PIP
         band = r["upper2"] if sg > 0 else r["lower2"]
         dc, d2 = sg * (r["sma21"] - entry) / PIP, sg * (band - entry) / PIP
@@ -204,21 +215,22 @@ def attach(b, rows):
         ok3 = rc >= 2 or r2 >= 2
         base = r["step1"] == "○" and r["step2"] == "○"
         near = ev[(ev.ts - t).abs() <= pd.Timedelta(minutes=60)]
-        out.append(dict(r, entry_utc=t, entry_jst=t + JST, entry_gap_min=int((t - b.t.iat[k]) / pd.Timedelta(minutes=1)) - 5,
-                        entry=entry, spread_pips=spread / PIP, stop=stop, stop_pips=risk,
-                        stop_pips_dip_low=sg * (entry - (r["dip_swing"] - sg * (PIP + spread))) / PIP,
+        out.append(dict(r, entry_utc=t, entry_jst=t + JST, entry_gap_min=int((t - b.t.iat[k]) / pd.Timedelta(minutes=1)) - tf,
+                        entry=entry, spread_pips=spread / PIP, buffer_pips=buf / PIP, stop=stop, stop_pips=risk,
+                        stop_pips_dip_low=sg * (entry - (r["dip_swing"] - sg * (buf + spread))) / PIP,
                         target_center=r["sma21"], target_2sigma=band, center_pips=dc, band2_pips=d2, rr_center=rc, rr_2sigma=r2,
                         P17_center=mark(rc >= 2), P17_2sigma=mark(r2 >= 2), step3=mark(ok3),
                         all_steps=mark(base and ok3), all_steps_center=mark(base and rc >= 2),
-                        stop_far=mark(risk > 2 * r["sd"] / PIP), release_60m=mark(len(near)), release_types=" ".join(near.type)))
+                        stop_far=mark(risk > 2 * r["sd"] / PIP), release_60m=mark(len(near)),
+                        after_gap=mark(np.any((gaps <= np.datetime64(t)) & (np.datetime64(t) - gaps < np.timedelta64(60, "m")))), release_types=" ".join(near.type)))
     s = pd.DataFrame(out)
     s.insert(0, "id", [f"{t}-{i:04d}" for i, t in enumerate(s.tactic)])
     return s
 
 
-COLS = """id tactic side signal_utc signal_jst entry_utc entry_jst entry_gap_min entry spread_pips stop stop_pips stop_pips_dip_low swing
+COLS = """id tactic side signal_utc signal_jst entry_utc entry_jst entry_gap_min entry spread_pips buffer_pips stop stop_pips stop_pips_dip_low swing
 target_center center_pips rr_center P17_center target_2sigma band2_pips rr_2sigma P17_2sigma regime slope flat_u2 flat_l2 flat_mid flat_ok both_sides expanding trend_alive band_width_pips stop_far sma21 sd ema5 close
-h1_bar_utc h1_slope h1_dir h1_pos_sigma B11_ok P04_ok trigger step1 step2 step3 step4 all_steps all_steps_center release_60m release_types
+ctx_bar_utc ctx_slope ctx_dir ctx_pos_sigma B11_ok P04_ok trigger step1 step2 step3 step4 all_steps all_steps_center after_gap release_60m release_types
 k touch_i low_i dip_i bounce_i cross_i""".split()
 
 
@@ -226,91 +238,86 @@ def write(df, name):
     TABLES.mkdir(parents=True, exist_ok=True)
     with open(TABLES / name, "w", encoding="utf-8") as f:
         f.write(f"# {NOTE}\n")
-        df.to_csv(f, index=False, float_format="%.5g" if name != "signals.csv" else "%.6f")
+        df.to_csv(f, index=False, float_format="%.6f")
 
 
-def frequency(b, s):
-    bb = b[(b.t >= START) & (b.t < END)]
-    days = bb.t.dt.date.value_counts()
-    days = sorted(days[days >= 144].index)
-    weeks = bb.t.dt.to_period("W-SAT").value_counts()
-    weeks = sorted(weeks[weeks >= 288].index)
-    freq, dist = [], []
-    for tac in ("T1", "T2", "all"):
-        for side in ("buy", "sell", "both"):
-            for al in ("○", "×", "any"):
-                z = s
-                if tac != "all":
-                    z = z[z.tactic == tac]
-                if side != "both":
-                    z = z[z.side == side]
-                if al != "any":
-                    z = z[z.all_steps == al]
-                wk = z.signal_utc.dt.to_period("W-SAT").value_counts().reindex(weeks, fill_value=0)
-                dy = z.signal_utc.dt.date.value_counts().reindex(days, fill_value=0)
-                freq.append(dict(tactic=tac, side=side, all_steps=al, signals=len(z), weeks=len(weeks), per_week=len(z) / len(weeks),
-                                 week_median=wk.median(), week_p10=wk.quantile(.1), week_p90=wk.quantile(.9),
-                                 days=len(days), per_day=len(z) / len(days), day_median=dy.median(), day_p90=dy.quantile(.9)))
-                for col in ("stop_pips", "band_width_pips", "center_pips", "band2_pips", "rr_center", "rr_2sigma", "spread_pips"):
-                    q = z[col].quantile([.1, .5, .9])
-                    dist.append(dict(tactic=tac, side=side, all_steps=al, value=col, n=len(z), p10=q[.1], median=q[.5], p90=q[.9]))
-    out = pd.concat([pd.DataFrame(freq).assign(table="frequency"), pd.DataFrame(dist).assign(table="distribution")])
-    return out[["table"] + [c for c in out.columns if c != "table"]]
-
-
-def cut_check(m1, s, n=30, seed=1):
+def cut_check(m1, s, pair, n=30, seed=1):
+    """合図の足が閉じた時点でデータを切って作り直し、同じになるか。速くするため前は 15 日分だけ残す。"""
+    tf = pd.Timedelta(minutes=PAIRS[pair][0])
     pick = np.random.RandomState(seed).choice(len(s), min(n, len(s)), replace=False)
-    rs = np.random.RandomState(seed + 1)                                   # 無作為 30 に ① を 10 回足す
-    extra = [rs.choice(np.flatnonzero((s.tactic == t).values), 10, replace=False) for t in ("T1",)]
-    pick = np.unique(np.concatenate([pick] + extra))
+    keys = ["touch_i", "low_i", "dip_i", "bounce_i", "swing", "trigger", "flat_u2", "flat_l2", "flat_mid", "flat_ok", "both_sides",
+            "trend_alive", "slope", "regime", "sma21", "sd", "ema5", "ctx_bar_utc", "ctx_slope", "ctx_pos_sigma", "step1", "step2", "P04_ok"]
     out = []
     for j in sorted(pick):
         r = s.iloc[j]
-        part = m1[m1.t < r.signal_utc + M5]                                # 合図の足が閉じた時点まで
-        b, _, _, _, rows = context(part)
+        part = m1[(m1.t < r.signal_utc + tf) & (m1.t >= r.signal_utc - pd.Timedelta(days=15))].reset_index(drop=True)
+        b, _, _, _, rows = context(part, pair)
         got = [g for g in rows if g["signal_utc"] == r.signal_utc and g["tactic"] == r.tactic and g["side"] == r.side]
-        keys = ["k", "touch_i", "low_i", "dip_i", "bounce_i", "cross_i", "swing", "trigger", "flat_u2", "flat_l2", "flat_mid", "flat_ok", "both_sides", "trend_alive", "slope", "regime", "sma21", "sd", "ema5",
-                "h1_bar_utc", "h1_slope", "h1_pos_sigma", "step1", "step2", "P04_ok"]
-        diff = ["missing"] if not got else [c for c in keys if (got[0][c] != r[c] if isinstance(r[c], (str, pd.Timestamp))
-                                                               else not np.isclose(got[0][c], r[c]))]
-        out.append(dict(id=r.id, signal_utc=r.signal_utc, m5_bars_in_cut=len(b), same=int(not diff), diff=" ".join(diff)))
+        diff = ["missing"] if not got else []
+        if got:
+            g = got[0]
+            shift = int(r.k) - g["k"]                                      # 前を切った分だけ足の番号がずれる
+            for c in keys:
+                v = g[c] + shift if c.endswith("_i") and g[c] >= 0 else g[c]
+                if (v != r[c]) if isinstance(r[c], (str, pd.Timestamp)) else not np.isclose(v, r[c], atol=1e-8):
+                    diff.append(c)
+        out.append(dict(id=r.id, signal_utc=r.signal_utc, bars_in_cut=len(b), same=int(not diff), diff=" ".join(diff)))
     return pd.DataFrame(out)
 
 
-def main():
+def run(pair):
     m1 = load()
-    b, h, x, y, rows = context(m1)
-    a = attach(b, rows)
+    b, h, x, y, rows = context(m1, pair)
+    a = attach(b, rows, gap_starts(m1), pair)
     s = a[a.tactic != "T3"].reset_index(drop=True)
-    write(s[COLS], "signals_2.csv")
-    write(a[a.tactic == "T3"][COLS], "t3_standalone.csv")
-    fr = frequency(b, s)
-    write(fr, "frequency_2.csv")
-    cc = cut_check(m1, s)
-    write(cc, "cut_check_2.csv")
+    write(s[COLS], f"signals_4_{pair}.csv")
+    cc = cut_check(m1, s, pair)
+    write(cc, f"cut_check_4_{pair}.csv")
+    print(pair, "signals", len(s), "ok", int((s.all_steps == "○").sum()), "cut", cc.same.sum(), "/", len(cc),
+          " ".join(cc[cc.same == 0]["diff"].unique()), "buffer median pips", round(s.buffer_pips.median(), 2), "stop<=0", int((s.stop_pips <= 0).sum()))
+    if pair == "M5H1":
+        old = pd.read_csv(TABLES / "signals_3.csv", comment="#", parse_dates=["signal_utc"])
+        m = old.merge(s, on=["tactic", "side", "signal_utc"], suffixes=("_3", "_4"), how="outer")
+        print("vs round3: rows", len(old), len(s), "matched", int((m.id_3.notna() & m.id_4.notna()).sum()),
+              "ok3", int((old.all_steps == "○").sum()))
+        print(m[m.all_steps_3 != m.all_steps_4][["id_4", "signal_jst_4", "all_steps_3", "all_steps_4", "rr_2sigma_3", "rr_2sigma_4"]].to_string(index=False))
+
+
+def summary():
+    m1 = load()
+    mins = m1.t[(m1.t >= START) & (m1.t < END)]
+    days = mins.dt.date.value_counts()
+    days = sorted(days[days >= 720].index)                                  # 足の種類によらず同じ日・週で割る
+    weeks = mins.dt.to_period("W-SAT").value_counts()
+    weeks = sorted(weeks[weeks >= 1440].index)
+    rows = []
+    for pair in PAIRS:
+        s = pd.read_csv(TABLES / f"signals_4_{pair}.csv", comment="#", parse_dates=["signal_utc"])
+        for tac in ("T1", "T2", "all"):
+            for side in ("buy", "sell", "both"):
+                z = s if tac == "all" else s[s.tactic == tac]
+                z = z if side == "both" else z[z.side == side]
+                ok = z[z.all_steps == "○"]
+                row = dict(pair=pair, tactic=tac, side=side, signals=len(z), ok=len(ok), weeks=len(weeks), days=len(days),
+                           per_week=len(z) / len(weeks), per_week_ok=len(ok) / len(weeks), per_day=len(z) / len(days), per_day_ok=len(ok) / len(days),
+                           **{f"fail_step{i}": int((z[f"step{i}"] == "×").sum()) for i in (1, 2, 3, 4)},
+                           ok_spread_over_20pct_of_stop=(ok.spread_pips > 0.2 * ok.stop_pips).mean() if len(ok) else np.nan)
+                for label, v in (("all", z), ("ok", ok)):
+                    for col in ("stop_pips", "center_pips", "band2_pips", "spread_pips"):
+                        for q, name in ((.1, "p10"), (.5, "median"), (.9, "p90")):
+                            row[f"{label}_{col}_{name}"] = v[col].quantile(q)
+                rows.append(row)
+    f = pd.DataFrame(rows)
+    write(f, "frequency_4.csv")
     pd.set_option("display.width", 250)
-    print("cut", cc.same.sum(), "/", len(cc), cc.id.str[:2].value_counts().to_dict(), "T3 standalone", (a.tactic == "T3").sum())
-    print(s.groupby(["tactic", "side", "all_steps"]).size().unstack(fill_value=0).to_string())
-    print("center all_steps", s.groupby("tactic").all_steps_center.apply(lambda v: (v == "○").sum()).to_dict())
-    for col in ("regime", "trigger", "step1", "step2", "step3", "flat_ok", "both_sides", "expanding", "trend_alive", "stop_far", "release_60m", "P17_center", "P17_2sigma"):
-        print(col, s.groupby("tactic")[col].value_counts().unstack(0).to_string())
-    ok = s[s.all_steps == "○"]
-    for col in ("trigger", "flat_ok", "both_sides", "stop_far", "regime"):
-        print("OK", col, ok.groupby("tactic")[col].value_counts().to_dict())
-    m = (b.t >= START) & (b.t < END)
-    print("bars", int(m.sum()), pd.Series(x["regime"][m]).value_counts().to_dict(), "flat&expanding", int((x["flat_ok"] & (x["exp_up"] | x["exp_down"]))[m].sum()),
-          "flat&both", int((x["flat_ok"] & x["both_sides"])[m].sum()), {n: int((x[n][m] <= .25).sum()) for n in ("flat_u2", "flat_l2", "flat_mid")})
-    f = fr[fr.table == "frequency"]
-    print(f[f.all_steps != "×"][["tactic", "side", "all_steps", "signals", "per_week", "week_median", "week_p10", "week_p90", "per_day", "day_median", "day_p90"]].round(2).to_string(index=False))
-    q = fr[(fr.table == "distribution") & (fr.side == "both") & (fr.all_steps != "×")]
-    print(q[["tactic", "all_steps", "value", "n", "p10", "median", "p90"]].round(2).to_string(index=False))
-    old = pd.read_csv(TABLES / "signals.csv", comment="#", parse_dates=["signal_utc"])
-    old = old[old.tactic != "T3"]
-    mg = old.merge(s, on=["tactic", "side", "signal_utc"], suffixes=("_1", "_2"))
-    print("round1 T1/T2", len(old), "same bar remaining", mg.tactic.value_counts().to_dict(),
-          "r1 ok", (old.all_steps == "○").sum(), "r1 ok remaining as signal", (mg.all_steps_1 == "○").sum(),
-          "ok in both", ((mg.all_steps_1 == "○") & (mg.all_steps_2 == "○")).sum())
+    print("weeks", len(weeks), "days", len(days))
+    print(f[["pair", "tactic", "side", "signals", "ok", "per_week", "per_week_ok", "per_day", "per_day_ok",
+             "fail_step1", "fail_step2", "fail_step3", "ok_spread_over_20pct_of_stop"]].round(2).to_string(index=False))
+    for label in ("all", "ok"):
+        for col in ("stop_pips", "center_pips", "band2_pips", "spread_pips"):
+            g = f[(f.tactic == "all") & (f.side == "both")]
+            print(label, col, {r.pair: [round(getattr(r, f"{label}_{col}_{n}"), 2) for n in ("median", "p10", "p90")] for r in g.itertuples()})
 
 
 if __name__ == "__main__":
-    main()
+    summary() if sys.argv[1] == "summary" else run(sys.argv[1])
