@@ -37,7 +37,7 @@
 ### 同時に動いている作業(2026-12-30 15:25 UTC。所有者 M594・M595)
 1. 45 項目:`research_pdca/v7_items/`。初めての 6 枚(`docs/research/v7_items/unseen1/`)と、2 組目(11 項目)。
 2. `research_pdca/v7_guard/`:D05(要人発言)・D07(前のアプリ)・D06(口先介入)・D08(損切りと利確の封)は直った。封は git の履歴を全部見るので、数える時は履歴を切らずに取り出す(`git fetch --unshallow`)。
-3. Fable と Opus の比べ:終わった。`docs/research/model_test/RESULT.md`。どう使うかは所有者が決める。
+3. Fable と Opus の比べ:終わった。`docs/research/model_test/RESULT.md`。所有者 M601 で決定:ふだんは Opus、大事な区切り(45 項目が終わった時・数えるプログラムが出来た時)だけ Fable にも点検させる。
 4. ボリンジャーバンド(プレイブック):止めた。所有者の答え待ち。絵 12 枚で「入る」と思えたのは 1 枚。`research_pdca/bb_playbook/FIX_HISTORY.md` の 8。王道と混ぜない。成績は数えていない。
 作業役の途中の物も git に入れる。途中の物は、AI(設計)の点検がまだ、と読む。
 
