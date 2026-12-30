@@ -1,0 +1,11 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+column,value,n
+wave_H4_ok,1,131
+wave_H4_in_band,0,131
+wave_H1_ok,1,131
+wave_M15_ok,1,131
+wave_M5_ok,1,131
+pull_low_found,1,131
+rally_high_found,1,131
+M15_lower_back_t,nan,131
+M5_upper_back_t,,131

@@ -1,0 +1,359 @@
+"""実験。観測専用 / READY通知不可 / 売買未使用。
+v7: チャートの読み read(c, T)。向き・入り方・大きさは渡さない。T までに閉じた足だけを使う。勝ち負けは計算しない。
+決まりは ../READING_SPEC.md、資料に無い数字は ../assumptions.csv。"""
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE.parent / "v6" / "code"))
+import v6h                                                   # noqa: E402  (斜めの線と型の呼び名だけを借りる)
+import v6f                                                   # noqa: E402  (4時間足の向きの決まりだけを借りる)
+from v6h import v5, np, pd                                   # noqa: E402
+v6c = v6h.v6c
+upper = v5.v4.upper
+JST = np.timedelta64(9, "h")
+EPS = 1e-9
+
+TFS = ("W", "D", "H4", "H1", "M15", "M5")
+WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)
+LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)
+STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01
+LINE_BACK, DOUBLE_ATR = 24, 0.5
+
+
+class D:
+    """読みに使うデータ(足の配列だけ)。line_of_side が使う形(arr, X['atr'], m)を持つ。"""
+    def __init__(self, arr, end, atr):
+        self.arr, self.end, self.X, self.memo = arr, end, dict(atr=atr), {}
+
+    def m(self, key, fn):
+        if key not in self.memo: self.memo[key] = fn()
+        return self.memo[key]
+
+    def n_at(self, tf, T):
+        return int(np.searchsorted(self.end[tf], T, "right"))
+
+    def mirror(self):
+        return D({t: (-o, -l, -h, -c) for t, (o, h, l, c) in self.arr.items()}, self.end, self.X["atr"])
+
+
+def prep(c):
+    def f():
+        arr, end = {}, {}
+        for tf in TFS:
+            if tf in ("W", "D"): x, e = c.wbars[tf], c.wend[tf]
+            elif tf in ("H4", "H1"): x, e = v6c.full(c, tf)
+            else: x, e = c.X[tf], c.ends[tf]
+            arr[tf] = tuple(np.asarray(x[k].values, float) for k in "ohlc"); end[tf] = np.asarray(e, "datetime64[ns]")
+        atr = {tf: np.asarray(c.X["atr"][tf], float) for tf in ("H4", "H1", "M15", "M5")}
+        d = D(arr, end, atr)
+        d.off = {tf: len(arr[tf][0]) - len(atr[tf]) for tf in ("H4", "H1")}   # 前の足を足した分
+        return d
+    return c.m(("v7prep",), f)
+
+
+# ---------------- 山谷と流れ ----------------
+def pivots(d, tf):
+    """(山の足の集合, 谷の足の集合)。足 j は j+WING が閉じて確定。"""
+    def f():
+        k = WING[tf]; _, h, l, _ = d.arr[tf]
+        if tf in ("M15", "M5"):                                       # 今の線の引き方の山谷(v6h.local。同じ値は両方)
+            return set(map(int, v6h.local(d, tf, True))), set(map(int, v6h.local(d, tf, False)))
+        def side(a):
+            s = pd.Series(a)
+            left = s.rolling(k).max().shift(1).values; right = s[::-1].rolling(k).max().shift(1).values[::-1]
+            return set(map(int, np.flatnonzero((a > left) & (a >= right))))
+        return side(h), side(-l)
+    return d.m(("v7piv", tf), f)
+
+
+def flow_series(d, tf):
+    """足ごとの流れ(M166 の作り方)。-> (state, origin)。zone_scenes/dow.direction と同じ手順を、足ごとの山谷の本数で。"""
+    def f():
+        k = WING[tf]; _, h, l, c = d.arr[tf]; n = len(c); T, L = pivots(d, tf)
+        z = []; st, e, org = 0, -1, -1; S = np.zeros(n, int); G = np.full(n, -1)
+        o = d.arr[tf][0]
+        for i in range(n):
+            j = i - k
+            sides = ((1, T, h), (-1, L, -l))
+            if j in T and j in L:                              # 山と谷を同じ足で付けた時は、陽線なら谷→山、陰線なら山→谷。寄り引け同じなら数えない
+                sides = sides[::-1] if c[j] > o[j] else sides if c[j] < o[j] else ()
+            for kind, P, p in sides:
+                if j in P:
+                    if z and z[-1][0] == kind:
+                        if p[j] > p[z[-1][1]]: z[-1] = (kind, j)
+                    else: z.append((kind, j))
+            if st == 0:
+                H = next((q for t, q in reversed(z) if t == 1), None); Lo = next((q for t, q in reversed(z) if t == -1), None)
+                if H is not None and c[i] > h[H]: st, e, org = 1, i, int(np.argmin(l[:i + 1]))
+                elif Lo is not None and c[i] < l[Lo]: st, e, org = -1, i, int(np.argmax(h[:i + 1]))
+            else:
+                if (h[i] > h[e]) if st == 1 else (l[i] < l[e]): e = i
+                q = next((q for t, q in reversed(z) if t == -st and q < e), None)
+                if q is not None and (c[i] < l[q] if st == 1 else c[i] > h[q]):
+                    org = e
+                    e += int(np.argmin(l[e:i + 1]) if st == 1 else np.argmax(h[e:i + 1])); st = -st
+            S[i] = st; G[i] = org
+        return S, G
+    return d.m(("v7flow", tf), f)
+
+
+def h4_held(d):
+    """v6f の決まり(日足と同じ向きの側は61.8%戻すまで反対へ切り替えない)。始点は、今の向きに切り替わった時の始点。"""
+    def f():
+        def frame(tf):
+            o, h, l, c = d.arr[tf]; return pd.DataFrame(dict(h=h, l=l, c=c))
+        x, dd = frame("H4"), frame("D")
+        s = v6f.held_h4(x, d.end["H4"], dd, d.end["D"])
+        raw, org = flow_series(d, "H4"); G = np.full(len(s), -1); cur = -1
+        for i in range(len(s)):
+            if i == 0 or s[i] != s[i - 1]: cur = org[i] if raw[i] == s[i] else -1
+            G[i] = cur
+        return s, G
+    return d.m(("v7held",), f)
+
+
+# ---------------- 今の波 ----------------
+def wave(d, tf, T, series):
+    n = d.n_at(tf, T); S, G = series
+    st, org = int(S[n - 1]), int(G[n - 1])
+    if st == 0 or org < 0: return dict(dir=st, ok=0)
+    o, h, l, c = d.arr[tf]
+    n5 = d.n_at("M5", T); a5 = d.n_at("M5", d.end[tf][org - 1]) if org else 0       # 始点の足の最初の5分足
+    _, h5, l5, c5 = d.arr["M5"]
+    far, near = (h, l) if st > 0 else (l, h)
+    far5, near5 = (h5, l5) if st > 0 else (l5, h5)
+    start = float(near[org])
+    j = org + int(np.argmax(st * far[org:n])); F = float(far[j]); Ft = d.end[tf][j]
+    b5 = d.n_at("M5", d.end[tf][n - 1])                                             # 最後に閉じた波の足より後の5分足
+    if b5 < n5:
+        q = b5 + int(np.argmax(st * far5[b5:n5]))
+        if st * far5[q] > st * F: F, Ft = float(far5[q]), d.end["M5"][q]
+    size = st * (F - start)
+    if size <= 0: return dict(dir=st, ok=0)
+    s5 = a5 + int(np.argmax(st * far5[a5:n5]))                                       # 端をつけた5分足
+    pb = float((near5[s5 + 1:n5].min() if st > 0 else near5[s5 + 1:n5].max())) if s5 + 1 < n5 else F
+    band = sorted([F - st * .5 * size, F - st * .618 * size])
+    return dict(dir=st, ok=1, start_px=start, start_t=str(d.end[tf][org])[:16], end_px=F, end_t=str(Ft)[:16], bars=int(n - 1 - org),
+                pips=round(100 * size, 1), depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1],
+                in_band=int(band[0] - EPS <= c5[n5 - 1] <= band[1] + EPS))
+
+
+# ---------------- 直近の押し安値・戻り高値(5分足) ----------------
+def pull(d, T, sg):
+    """sg=+1: 押し安値。前の山を超えた一番新しい山と、その前の山の「間」の一番安い所(山の足は除く)。-1 は戻り高値。"""
+    n = d.n_at("M5", T); o, h, l, c = d.arr["M5"]
+    hi, lo, cl = (h, l, c) if sg > 0 else (-l, -h, -c)
+    P = sorted(q for q in pivots(d, "M5")[0 if sg > 0 else 1] if q + WING["M5"] <= n - 1 and q >= n - 500)
+    for i in range(len(P) - 1, 0, -1):
+        p, t = P[i - 1], P[i]
+        if hi[t] > hi[p] + EPS and t - p >= 2:
+            j = p + 1 + int(np.argmin(lo[p + 1:t])); v = float(lo[j])
+            return dict(found=1, px=sg * v, t=str(d.end["M5"][j])[:16], bars=int(n - 1 - j), broken=int((cl[t + 1:n] < v - EPS).any()))
+    return dict(found=0)
+
+
+# ---------------- 水平の線 ----------------
+def upper_swings(d, T, tf):
+    """K23 条件1「上の足で引けるか」に使う値段と幅。H1・M15 の線は4時間足の山谷(左右2本、直近600本。今までの数え方)、H4 の線は日足の山谷。"""
+    n4 = d.n_at("H4", T); A = float(d.X["atr"]["H4"][n4 - 1 - d.off.get("H4", 0)])
+    utf, k, last = ("D", 5, 800) if tf == "H4" else ("H4", 2, 600)
+    n = d.n_at(utf, T); o, h, l, c = (x[max(0, n - last):n] for x in d.arr[utf])
+    return np.array([p for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]), .25 * A
+
+
+def levels(d, T):
+    out = []; n5 = d.n_at("M5", T)
+    o5, h5, l5, c5 = d.arr["M5"]; a5 = d.X["atr"]["M5"]; now = float(c5[n5 - 1])
+    for tf in ("H4", "H1", "M15"):
+        off = d.off.get(tf, 0); n = d.n_at(tf, T)
+        o, h, l, c = (x[off:n] for x in d.arr[tf]); atr = d.X["atr"][tf][:n - off]; m = len(c)
+        a = max(0, m - LEVEL_LOOK[tf])
+        T_, L_ = pivots(d, tf)
+        UP, UPW = upper_swings(d, T, tf)
+        for kind, P, px in ((1, T_, h), (-1, L_, l)):
+            for q in sorted(P):
+                i = q - off
+                if not (a <= i and i + WING[tf] <= m - 1): continue
+                L = float(px[i])
+                got, passes = v5.touch_events(o, h, l, c, atr, L, a, m)
+                side = np.where(c[a:] > L + Z, 1, np.where(c[a:] < L - Z, -1, 0)); side = side[side != 0]
+                z0 = d.n_at("M5", d.end[tf][off + a]); cc = c5[z0:n5]
+                s5 = np.where(cc > L + Z, 1, np.where(cc < L - Z, -1, 0)); s5 = s5[s5 != 0]
+                marks = [k for k, _ in got] + [i]
+                r = dict(tf=tf, px=L, from_kind=kind, bar_t=str(d.end[tf][off + i])[:16],
+                         stops=len(got), stops_from_above=sum(s == 1 for _, s in got), stops_from_below=sum(s == -1 for _, s in got),
+                         breaks=int((np.diff(side) != 0).sum()), m5_cross=int((np.diff(s5) != 0).sum()), since=int(m - 1 - max(marks)),
+                         round_pips=round(100 * abs(L - np.round(L)), 1), dist_pips=round(100 * abs(now - L), 1), role=0, role_brk_t="", role_marks=[],
+                         f1_upper=int(bool((np.abs(UP - L) <= UPW + EPS).any())), f2_touch3=int(len(got) >= 3), f3_round=int(abs(L - np.round(L)) <= .20 + EPS))
+                r["f4_breaks_lt3"] = int(r["breaks"] < 3)
+                known = d.n_at("M5", d.end[tf][off + i + WING[tf]]) - 1
+                best = None
+                for up in (1, -1):                                        # 強く抜けた所(一番新しい物)
+                    a0 = max(known + 1, 1)
+                    if a0 >= n5 - 1: continue
+                    op, cl = up * o5, up * c5; thr = up * L + BREAK_ATR * a5[a0:n5 - 1]
+                    hit = np.flatnonzero((cl[a0:n5 - 1] >= thr) & (cl[a0:n5 - 1] > op[a0:n5 - 1]) & (cl[a0 + 1:n5] > cl[a0:n5 - 1]) & (cl[a0 - 1:n5 - 2] < thr))
+                    for z in hit[::-1]:
+                        z = a0 + int(z)
+                        if ((up * (c5[z:z + 2] - o5[z:z + 2])) >= STRONG * a5[z:z + 2] - EPS).any():
+                            if best is None or z > best[0]: best = (z, up)
+                            break
+                if best is not None:
+                    z, up = best
+                    mz = d.n_at(tf, d.end["M5"][z - 1]) - off
+                    before = [k for k, s in got if k < mz and s == -up]
+                    if len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:
+                        r.update(role=up, role_brk_t=str(d.end["M5"][z])[:16], role_marks=[str(d.end[tf][off + k])[:16] for k in before])
+                out.append(r)
+    return out
+
+
+# ---------------- 斜めの線・型・抜けの状態 ----------------
+def state_of(d, T, tf, ln, sg, born):
+    """線(tf の足で持つ)を、引けた時より後の5分足で読む。sg=+1: 上の線の上抜け、-1: 下の線の下抜け。"""
+    n5 = d.n_at("M5", T); o, h, l, c = d.arr["M5"]; a5 = d.X["atr"]["M5"]
+    z0 = d.n_at("M5", d.end[tf][born - 1])
+    none = dict(brk_t="", touch_t="", back_t="")
+    if z0 >= n5: return dict(none, state="抜けていない")
+    idx = np.arange(z0, n5); m = np.array([d.n_at(tf, d.end["M5"][i - 1]) for i in idx]); line = v6h.at(ln, m)
+    dist = sg * (c[idx] - line)
+    if not (dist > 0).any(): return dict(none, state="抜けていない")
+    i0 = int(np.argmax(dist > 0)); conf = None; wait = False; i = i0
+    while i < len(idx) and dist[i] > 0:
+        if dist[i] >= BREAK_ATR * a5[idx[i]] - EPS:
+            if i + 1 >= len(idx): wait = True
+            elif sg * (c[idx[i + 1]] - c[idx[i]]) > EPS: conf = i + 1; break
+        i += 1
+    t = str(d.end["M5"][idx[i0]])[:16]; got = dict(none, brk_t=t)
+    if conf is None:
+        if wait: return dict(got, state="次の足待ち")
+        if dist[-1] > 0: return dict(got, state="終値で抜けた")
+        return dict(got, state="抜け失敗")
+    near = l if sg > 0 else h
+    touched = False; res = "はっきり抜けた"
+    for i in range(conf + 1, len(idx)):
+        j = idx[i]
+        if dist[i] <= -BREAK_ATR * a5[j] + EPS: return dict(got, state="抜け失敗")
+        if not touched:
+            if sg * (near[j] - line[i]) <= TOUCH + EPS: touched, res = True, "抜けた後に線へ戻った"; got["touch_t"] = str(d.end["M5"][j])[:16]
+        elif not got["back_t"] and sg * c[j] > sg * (h if sg > 0 else l)[j - 1] + EPS: res = "戻って返した"; got["back_t"] = str(d.end["M5"][j])[:16]
+    return dict(got, state=res)
+
+
+def slants(d, T, tf):
+    """今の足から LINE_BACK 本前までの間に引けていた線(上下)。新しく引けた順に、同じ端の線は1本。"""
+    n = d.n_at(tf, T); o, h, l, c = d.arr[tf]; out = dict(upper=[], lower=[])
+    for key, up, sg in (("upper", True, 1), ("lower", False, -1)):
+        seen = set()
+        for born in range(n, max(n - LINE_BACK, 60), -1):
+            for N in v6h.WINDOWS:
+                if born < N: continue
+                ln = v6h.line_of_side(d, tf, up, born, N, True)
+                if ln is not None: break
+            else: continue
+            if (ln[0], ln[2]) in seen: continue
+            seen.add((ln[0], ln[2]))
+            a, b, touches = int(ln[0]), int(ln[2]), list(ln[4])
+            xs = np.arange(a, born); px = h if up else l
+            poke = float(max(0.0, (sg * (px[a:born] - v6h.at(ln, xs))).max()))
+            out[key].append(dict(alive_now=int(born == n), born=int(born), N=N, a_t=str(d.end[tf][a])[:16], b_t=str(d.end[tf][b])[:16],
+                                 a_px=float(px[a]), b_px=float(px[b]), now_px=float(v6h.at(ln, n)), touches=len(touches),
+                                 since=int(n - 1 - max([b, a] + touches)), poke_pips=round(100 * poke, 1), ln=ln, **state_of(d, T, tf, ln, sg, born)))
+    return out
+
+
+def pattern(d, T, tf):
+    n = d.n_at(tf, T)
+    for born in range(n, max(n - LINE_BACK, 60), -1):
+        name, det = v6h.pattern_at(d, tf, born)
+        if det is not None: return dict(name=name, ago=int(n - born), U=det["U"], Dn=det["D"])
+    return dict(name="なし", ago=-1)
+
+
+def necks(d, T, tf):
+    """二つの山(底)・三尊(逆三尊)。一番新しい確定した山(谷)2つ・3つから。首 = 間の一番安い(高い)所。"""
+    n = d.n_at(tf, T); o, h, l, c = d.arr[tf]; A = float(d.X["atr"][tf][n - 1]); out = {}
+    for key, sg in (("tops", 1), ("bottoms", -1)):
+        hi, lo, cl = (h, l, c) if sg > 0 else (-l, -h, -c)
+        P = sorted(q for q in pivots(d, tf)[0 if sg > 0 else 1] if q + WING[tf] <= n - 1 and q >= n - 210)
+        got = dict(name="なし")
+        if len(P) >= 3:
+            a, b, e = P[-3:]
+            if e - b >= 2 and b - a >= 2 and hi[b] > hi[a] and hi[b] > hi[e] and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:
+                got = dict(name="三尊" if sg > 0 else "逆三尊", a=a, b=e, neck=float(min(lo[a + 1:b].min(), lo[b + 1:e].min())))
+        if got["name"] == "なし" and len(P) >= 2:
+            a, e = P[-2:]
+            if e - a >= 4 and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:
+                got = dict(name="二つの山" if sg > 0 else "二つの底", a=a, b=e, neck=float(lo[a + 1:e].min()))
+        if got["name"] != "なし":
+            after = cl[got["b"] + 1:n]
+            out[key] = dict(name=got["name"], a_t=str(d.end[tf][got["a"]])[:16], b_t=str(d.end[tf][got["b"]])[:16], neck_px=sg * got["neck"],
+                            broken=int((after < got["neck"] - EPS).any()))
+        else: out[key] = dict(name="なし")
+    return out
+
+
+# ---------------- 壁 ----------------
+def walls(d, T):
+    n5 = d.n_at("M5", T); now = float(d.arr["M5"][3][n5 - 1]); got = []
+    nd = d.n_at("D", T)
+    for tf, name, k, last in (("D", "日足の山谷", 5, 800), ("W", "週足の山谷", 2, 200)):
+        n = d.n_at(tf, T); o, h, l, c = (x[max(0, n - last):n] for x in d.arr[tf])
+        got += [(float(p), name) for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]
+    got += [(float(d.arr["D"][1][nd - 5:nd].max()), "直近5日の高値"), (float(d.arr["D"][2][nd - 5:nd].min()), "直近5日の安値")]
+    out = {}
+    for key, sg in (("above", 1), ("below", -1)):
+        q = [(sg * (p - now), p, nm) for p, nm in got if sg * (p - now) > 0]
+        yen = float(np.floor(now) + 1 if sg > 0 else np.ceil(now) - 1)
+        q.append((sg * (yen - now), yen, "1円のキリ番"))
+        dist, p, nm = min(q, key=lambda t: (t[0], t[2]))
+        out[key] = dict(px=p, what=nm, pips=round(100 * dist, 1))
+    return out
+
+
+# ---------------- 読み ----------------
+def read_data(d, T):
+    T = np.datetime64(T, "ns"); n5 = d.n_at("M5", T)
+    R = dict(T=str(T)[:19], close_px=float(d.arr["M5"][3][n5 - 1]))
+    R["flow"] = {tf: int(flow_series(d, tf)[0][d.n_at(tf, T) - 1]) for tf in TFS}          # M166 だけで読んだ向き
+    R["flow_h4_held"] = int(h4_held(d)[0][d.n_at("H4", T) - 1])
+    R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
+    R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
+    R["levels"] = levels(d, T)
+    R["slant"] = {tf: slants(d, T, tf) for tf in ("M15", "M5")}
+    R["pattern"] = {tf: pattern(d, T, tf) for tf in ("M15", "M5")}
+    R["neck"] = {tf: necks(d, T, tf) for tf in ("M15", "M5")}
+    R["walls"] = walls(d, T)
+    return R
+
+
+def read(c, T):
+    return read_data(prep(c), T)
+
+
+def row(R):
+    """読みを、点検と一覧に使う平らな列にする。"""
+    o = dict(close_px=R["close_px"], flow_h4_held=R["flow_h4_held"])
+    o.update({f"flow_{k}": v for k, v in R["flow"].items()})
+    for tf, w in R["wave"].items():
+        o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok start_px start_t end_px end_t bars pips depth band_lo_px band_hi_px in_band".split()})
+    for k in ("pull_low", "rally_high"):
+        o.update({f"{k}_{a}": R[k].get(a) for a in "found px t bars broken".split()})
+    L = R["levels"]; now = R["close_px"]
+    o["levels_n"] = len(L); o["role_n"] = sum(x["role"] != 0 for x in L)
+    for name, pool in (("above", [x for x in L if x["px"] > now]), ("below", [x for x in L if x["px"] < now]), ("role", [x for x in L if x["role"]])):
+        x = min(pool, key=lambda x: (x["dist_pips"], x["tf"], x["bar_t"])) if pool else {}
+        o.update({f"{name}_{a}": x.get(a) for a in "tf px stops stops_from_above stops_from_below breaks m5_cross since round_pips dist_pips role f1_upper f2_touch3 f3_round f4_breaks_lt3".split()})
+    for tf in ("M15", "M5"):
+        for side in ("upper", "lower"):
+            S = R["slant"][tf][side]; o[f"{tf}_{side}_lines"] = len(S)
+            x = S[0] if S else {}
+            o.update({f"{tf}_{side}_{a}": x.get(a) for a in "alive_now a_px b_px now_px touches since poke_pips state brk_t touch_t back_t".split()})
+        o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]
+        for k in ("tops", "bottoms"):
+            x = R["neck"][tf][k]
+            o.update({f"{tf}_{k}_{a}": x.get(a) for a in "name neck_px broken".split()})
+    for k in ("above", "below"):
+        o.update({f"wall_{k}_{a}": R["walls"][k][a] for a in "px what pips".split()})
+    return o
