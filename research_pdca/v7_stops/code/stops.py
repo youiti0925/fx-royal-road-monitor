@@ -2,7 +2,7 @@
 3組目: 損切り・利確・壁・指標の時刻(K03 K10 K53 K54 K56 K57)と D14・D17・D18 の列。どれも入るのを止めない。
 入った後の値動き・勝ち負けは読まない。入る値段・損切り・利確は breaks_fixed.csv の e1(すぐ入る形)のまま動かさない。下の案は横の列だけ。
 線・型・山谷は v7_reading/code/read.py の読み、場面の線は v7_items/code/items.py の scene_line。決まりは ../SPEC.md、仮定は ../assumptions.csv。
-python -B stops.py run DIR [秒]  /  report DIR  /  pics DIR B001 ..."""
+python -B stops.py run DIR [秒]  /  report DIR  /  pics DIR [--out unseen1] B001 ..."""
 import hashlib
 import re
 import importlib.util
@@ -317,6 +317,21 @@ def columns(x):
                 born = int(e["ln"][2]) + read.WING[tf] + 1
                 prev = read.state_of(d, t - np.timedelta64(5, "m"), tf, e["ln"], sg, born)
                 if prev["brk_t"]: o["d17_min_since_prev"] = int((t - np.datetime64(prev["brk_t"], "ns")) / np.timedelta64(1, "m"))
+    # 場面の線があれば値は必ず出す。根拠にしない・越えていない時は理由を書く(空のままにしない)
+    o["line_why"], o["d14_why"] = "", ""
+    if e is None:
+        o["line_why"] = o["d14_why"] = "場面の線が無い"
+    else:
+        broke = e["brk_t"] and e["state"] != "抜けていない"
+        if o["line_px"] is None: o["line_px"] = round(float(v6h.at(e["ln"], d.n_at(tf, now64(x)))), 3)
+        if ln is None:
+            o["line_why"] = "根拠にしない: " + ("今の値が入る値段より先にある" if broke and e["state"] != "抜け失敗" else
+                                              "抜けに失敗して内側へ戻った" if broke else "読みでは終値で抜けていない")
+        if not broke:
+            t = now64(x); i = d.n_at("M5", t) - 1; cl = float(d.arr["M5"][3][i])
+            v = float(v6h.at(e["ln"], d.n_at(tf, t - np.timedelta64(5, "m"))))
+            o["d14_why"] = (f"越えた幅(D14)と何回目(D17)は無い: 抜けた5分足の終値{cl:.3f}は、その足の線の値{v:.3f}を越えていない({100 * sg * (cl - v):+.1f}pips)。"
+                            f"前のプログラムの線の値は{x['v6_line']:.3f}")
     o["v6_line_px"] = x["v6_line"]
     o["read_line_brk_t"] = "" if e is None else e["brk_t"]
     return o
@@ -512,4 +527,6 @@ if __name__ == "__main__":
     elif cmd == "report": report(folder)
     else:
         m1, c = I.test_read.load(folder); S = {s["id"]: s for s in scenes()}
-        for bid in sys.argv[3:]: picture(c, S[bid], ROOT / "docs/research/v7_stops")
+        ids = sys.argv[3:]; out = ROOT / "docs/research/v7_stops"
+        if ids[:1] == ["--out"]: out, ids = out / ids[1], ids[2:]
+        for bid in ids: picture(c, S[bid], out)
