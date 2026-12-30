@@ -1,0 +1,32 @@
+id,URL,題,誰が書いた,種類,開いて読んだか,読んだ日
+S01,https://www.bollingerbands.com/bollinger-band-rules,Bollinger Band Rules,John Bollinger,公式,読んだ(取得ツールの抜き出し),2026-12-30
+S02,https://www.cis.upenn.edu/~mkearns/teaching/cis700/lo.pdf,Foundations of Technical Analysis (2000),"Lo, Mamaysky, Wang",論文,読んだ(定義の章),2026-12-30
+S03,https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr4.pdf,Head and Shoulders: Not Just a Flaky Pattern (1995),"Chang, Osler(NY連銀)",論文,読んだ(方法と表の一部、画像),2026-12-30
+S04,https://www.newyorkfed.org/medialibrary/media/research/epr/00v06n2/0007osle.pdf,Support for Resistance (2000),Osler(NY連銀),論文,読んだ(定義と結果),2026-12-30
+S05,https://www.biz.uiowa.edu/faculty/gsavin/papers/HSrevision_paw_10%2019%2006.pdf,Predictive power of head-and-shoulders (株),"Savin, Weller, Zvingelis",論文,読んだ(定義と要旨),2026-12-30
+S06,https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf,"Data-Snooping, Technical Trading Rule Performance (1999)","Sullivan, Timmermann, White",論文,読んだ(決まりの章と付録A),2026-12-30
+S07,https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/bollinger-bandwidth,Bollinger BandWidth,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S08,https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze,Bollinger Band Squeeze,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S09,https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/percent-b-money-flow,%B Money Flow,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S10,https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/head-and-shoulders-top,Head and Shoulders Top,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S11,https://chartschool.stockcharts.com/table-of-contents/chart-analysis/trend-lines.md,Trend Lines,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S12,https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/double-bottom-reversal,Double Bottom Reversal,StockCharts,教育ページ(チャート会社),読んだ(抜き出し),2026-12-30
+S13,https://www.oanda.jp/lab-education/technical_analysis/bollinger_band/band_shape/,バンドの形状,OANDA,証券会社,読んだ(抜き出し),2026-12-30
+S14,https://www.oanda.jp/lab-education/technical_analysis/bollinger_band/trading_method/,±1σのトレード手法,OANDA,証券会社,読んだ(抜き出し),2026-12-30
+S15,https://www.matsui.co.jp/money-satellite/column/beginner/fx/analysis/cl-bollinger.html,ボリンジャーバンドとは,松井証券,証券会社,読んだ(抜き出し),2026-12-30
+S16,https://www-hp.fxtrade.co.jp/pdf/Bollinger_Band.pdf,テクニカル分析解説 ボリンジャーバンド,FXトレード・フィナンシャル,証券会社,読んだ(本文、図は見ていない),2026-12-30
+S17,https://www.forex.com/jp/tradercenter/technical-analysis/bollinger-bands/,ボリンジャーバンド,FOREX.com(StoneX),証券会社,読んだ(抜き出し),2026-12-30
+S18,https://zai.diamond.jp/articles/-/137306,ボリ平ドラゴン式(平均足+BB、2012),ザイFX!の記事,個人(手法の紹介記事),読んだ(抜き出し),2026-12-30
+S19,https://formiq.jp/blog/bollinger-bandwidth-settings,"Bandwidth Squeeze 4,032通りの検証",Formiq(検証道具を売る会社),販売者,読んだ(抜き出し),2026-12-30
+S20,https://repositorio.iscte-iul.pt/bitstream/10071/6396/1/master_pedro_franco_silva.pdf,Technical Analysis in FX (2012),P. F. Silva(修士論文),論文(修士),読んだ(決まりと表),2026-12-30
+S21,https://repository.essex.ac.uk/18805/1/1-s2.0-S1057521916301958-main.pdf,Profitability and persistence of technical rules in FX,"Zarrabi, Snaith, Coakley",論文,読んだ(序と付録の一部),2026-12-30
+S22,https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/1999-016.pdf,Intraday Technical Trading in FX,"Neely, Weller",論文,読んだ(フィルターの節だけ),2026-12-30
+S23,https://zai.diamond.jp/articles/-/304628,三角保ち合い,ザイFX!の記事,個人(解説記事),読んだ(抜き出し),2026-12-30
+S24,https://www.forex.com/jp/tradercenter/technical-analysis/triangle-chart-patterns/,三角持ち合い,FOREX.com(StoneX),証券会社,読んだ(抜き出し),2026-12-30
+S25,https://crexgroup.com/ja/fx/analysis-strategy/fx-zone-how-to-draw/,ゾーンの引き方,crexgroup,販売者(海外FX系の会社サイト),読んだ(抜き出し),2026-12-30
+S26,https://www.luxalgo.com/library/concept/fib-clusters.md,Fib Clusters,LuxAlgo(指標の販売会社),販売者,読んだ(抜き出し),2026-12-30
+S27,https://www.oanda.jp/lab-education/technical_analysis/dow-theory/fx_horizon/,水平線と利益確定,OANDA,証券会社,読んだ(抜き出し),2026-12-30
+S28,https://www.oanda.jp/lab-education/technical_analysis/price_action/false/,ダマシ,OANDA,証券会社,読んだ(抜き出し),2026-12-30
+S29,https://core.ac.uk/download/55846873.pdf,(題は未確認),未確認,論文,未読(403),2026-12-30
+S30,https://core.ac.uk/download/213462372.pdf,(題は未確認),未確認,論文,未読(403),2026-12-30
+S31,https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/trend-lines,Trend Lines(古いURL),StockCharts,教育ページ,未読(ページなし。S11を読んだ),2026-12-30
