@@ -15,6 +15,7 @@ OUT = HERE.parent.parent / "docs" / "research" / "bb_playbook"
 plt.rcParams["font.family"] = "IPAGothic"
 PINK, BEIGE, NAVY = "#ff3d9a", "#c9a063", "#1f4fa8"
 NAMES = {"T1": "戦術① レンジ・リバーサル", "T2": "戦術② トレンド・プルバック", "T3": "戦術③ 5EMA クロス"}
+TRIG = {"heikin_flip": "平均足の色反転", "ema_cross": "5EMAが中心線を抜けた", "both": "色反転と5EMA(同じ足)"}
 DIR_JA = {"up": "上向き", "down": "下向き", "flat": "横ばい"}
 
 
@@ -24,15 +25,15 @@ def every_nth(z, n):
 
 
 def pick(s):
-    """時刻順に等間隔で取る(見た目で選ばない)。all_steps=○ が 2 回に足りない所は残り全部から足す。"""
+    """戦術①②を買い 3・売り 3 ずつ、時刻順に等間隔で取る(見た目で選ばない)。all_steps=○ が足りない所は残りから足す。"""
     out = []
-    for tac in ("T1", "T2", "T3"):
+    for tac in ("T1", "T2"):
         for side in ("buy", "sell"):
             z = s[(s.tactic == tac) & (s.side == side)].sort_values("signal_utc")
             ok = z[z.all_steps == "○"]
-            got = every_nth(ok, min(2, len(ok)))
+            got = every_nth(ok, min(3, len(ok)))
             rest = z[z.all_steps != "○"]
-            got += every_nth(rest, min(2 - len(got), len(rest)))
+            got += every_nth(rest, min(3 - len(got), len(rest)))
             out += got
     return out
 
@@ -57,20 +58,22 @@ def bands(ax, i, x, a, z, ema=False):
 def checklist(r):
     buy = r.side == "buy"
     sign2 = "-2σ" if buy else "+2σ"
-    out = [f"P02 5分足の中心線の傾き {r.slope:+.2f}(1σ/21本)", f"P03 環境:{REGIME_JA[r.regime]}",
-           f"  幅の順位 {r.width_pct:.0f}%(直近100本)", f"P04 環境と手法の組 {r.P04_ok}"]
+    used = "" if r.tactic == "T1" else "  (戦術②では判定に使わない)"
+    out = [f"P02 5分足の中心線の傾き {r.slope:+.2f}", f"P03 環境:{REGIME_JA[r.regime]}",
+           "  直近21本の線の動き÷今の幅", *([used] if used else []), f"  +2σ {r.flat_u2:.2f}  中心 {r.flat_mid:.2f}  -2σ {r.flat_l2:.2f}",
+           f"  3本とも0.25以下 {r.flat_ok} / 上下に往復 {r.both_sides}", f"  バンド幅 {r.band_width_pips:.1f}pips",
+           f"P04 環境と手法の組 {r.P04_ok}"]
     if r.tactic == "T1":
-        out += ["P05 線が平行(スクイーズ)○", f"P06 {sign2}到達→{'安値を割らず' if buy else '高値を超えず'} ○",
+        out += [f"P05 線が平行 {r.flat_ok}", f"P06 {sign2}到達→{'安値を割らず' if buy else '高値を超えず'} ○",
                 f"P07 目標:中心 / {'+' if buy else '-'}2σ(下の P17)", "P08 急拡大で撤退 (出方は今回描かない)"]
-    elif r.tactic == "T2":
-        out += [f"P09 {'上' if buy else '下'}向きエクスパンション中 ○", "  (急落の1本前で確認)" if buy else "  (急騰の1本前で確認)",
-                f"P10 {'-3σ' if buy else '+3σ'} 付近まで到達 ○", f"P11 反発→{sign2}で{'安値切り上げ' if buy else '高値切り下げ'} ○"]
     else:
-        out += [f"P12 足が中心線を{'上' if buy else '下'}へ抜け、", f"  5EMA も{'上' if buy else '下'}へ抜けた ○"]
-    out += ["P13 平均足の色の反転 " + ("対象外" if r.tactic == "T3" else "○"),
+        out += [f"P09 急{'落' if buy else '騰'}の前は{'上' if buy else '下'}向き拡散 ○", f"  合図の時も傾きが{'上' if buy else '下'}向き {r.trend_alive}",
+                f"P10 {'-3σ' if buy else '+3σ'} 付近まで到達 ○", f"P11 反発→{sign2}で{'安値切り上げ' if buy else '高値切り下げ'} ○"]
+    out += ["P13 引き金:" + TRIG[r.trigger],
             f"P14 60分足:{DIR_JA[r.h1_dir]}(傾き {r.h1_slope:+.2f}) {r.B11_ok}",
             f"  60分足の現在地 {r.h1_pos_sigma:+.1f}σ",
             f"P15 損切り:直近{'安値の下' if buy else '高値の上'} {r.stop_pips:.1f}pips",
+            *([f"  遠い(2σ幅 {r.band_width_pips / 2:.1f}pips より大きい)○"] if r.stop_far == "○" else []),
             f"P16 利確:中心 {r.center_pips:+.1f} / 2σ {r.band2_pips:+.1f}",
             f"P17 損益比2以上:中心 {r.P17_center}({r.rr_center:.2f})", f"                2σ {r.P17_2sigma}({r.rr_2sigma:.2f})",
             f"P18 ①上の足{r.step1} ②環境{r.step2}", f"      ③値幅{r.step3} ④合図{r.step4}",
@@ -122,14 +125,15 @@ def draw(b, h, x, y, r, name, note):
     ticks = list(range(n - 1, -1, -24))[::-1]
     ax.set_xticks(ticks, [f"{b.t.iat[start + t] + JST:%H:%M}" for t in ticks], fontsize=10)
     real = b.l.values if buy else b.h.values
-    marks = []
+    trig = {"heikin_flip": "色の反転(合図)", "ema_cross": "5EMAが抜けた(合図)", "both": "色反転+5EMA(合図)"}[r.trigger]
     if r.tactic == "T1":
-        marks = [(int(r.touch_i), f"① {'-2σ' if buy else '+2σ'}に到達"), (int(r.low_i), f"② 直近{'安値' if buy else '高値'}"), (k, "③ 色の反転(合図)")]
-    elif r.tactic == "T2":
-        marks = [(int(r.dip_i), f"① {'-3σ' if buy else '+3σ'}付近まで"), (int(r.bounce_i), "② 反発"),
-                 (int(r.low_i), f"③ {'安値切り上げ' if buy else '高値切り下げ'}({'-' if buy else '+'}2σ)"), (k, "④ 色の反転(合図)")]
+        marks = [(int(r.touch_i), f"① {'-2σ' if buy else '+2σ'}に到達"), (int(r.low_i), f"② 直近{'安値' if buy else '高値'}"), (k, "③ " + trig)]
     else:
-        marks = [(int(r.cross_i), "① 足が中心線を抜けた"), (int(r.low_i), f"直近10本の{'安値' if buy else '高値'}"), (k, "② 5EMAが抜けた(合図)")]
+        marks = [(int(r.dip_i), f"① {'-3σ' if buy else '+3σ'}付近まで"), (int(r.bounce_i), "② 反発"),
+                 (int(r.low_i), f"③ {'安値切り上げ' if buy else '高値切り下げ'}({'-' if buy else '+'}2σ)"), (k, "④ " + trig)]
+    w0 = k - 20 - start
+    ax.axvspan(w0 - .5, n - .5, color="#ffd54a", alpha=.18, lw=0, zorder=0)
+    ax.set_title(ax.get_title() + f"\n黄色=線が平らかを見る21本:線の動き÷今の幅 +2σ {r.flat_u2:.2f} / 中心 {r.flat_mid:.2f} / -2σ {r.flat_l2:.2f}", fontsize=12)
     xs = np.linspace(.14, .70, len(marks))
     yy = .045 if buy else .955
     for m, (bar, text) in enumerate(sorted(marks)):
@@ -178,19 +182,19 @@ def sheet(names, out):
 
 def main():
     b, h, x, y, _ = context(load())
-    s = pd.read_csv(TABLES / "signals.csv", comment="#", parse_dates=["signal_utc", "signal_jst", "h1_bar_utc"])
+    s = pd.read_csv(TABLES / "signals_2.csv", comment="#", parse_dates=["signal_utc", "signal_jst", "h1_bar_utc"])
     s["release_types"] = s.release_types.fillna("")
     OUT.mkdir(parents=True, exist_ok=True)
     names = []
     for n, r in enumerate(pick(s), 1):
-        name = f"P{n:02d}"
+        name = f"P2_{n:02d}"
         assert b.t.iat[int(r.k)] == r.signal_utc
         note = "" if r.all_steps == "○" else "(4つそろう回が足りず、全部の合図から)"
         draw(b, h, x, y, r, name, note)
         names.append(name)
         print(name, r.id, r.side, r.signal_jst, r.all_steps)
-    sheet(names[:6], "contact_p_01")
-    sheet(names[6:], "contact_p_02")
+    sheet(names[:6], "contact_p2_01")
+    sheet(names[6:], "contact_p2_02")
 
 
 if __name__ == "__main__":
