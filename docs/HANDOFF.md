@@ -16,7 +16,7 @@
 
 ## 2. 今の本当の状態
 - **儲かる方法は、まだ見つかっていない。** 今までの成績は全部「実験」で、王道の検証と呼べる物は 1 つも無い。
-- **プログラムはまだ直っていない。** 直っていない不具合は 28 個、直ったと確かめ終わった物は 0 個。
+- **プログラムはまだ直っていない。** 直っていない不具合は 25 個、直ったと確かめ終わった物は 4 個(D05・D07・D08・D22)。何をどこまで直すかは `docs/research/DEFECT_STATUS.md`。
 - 資料の必須 45 項目:入っている 16・半分 29(前の作りでの数。今つなぎ直していて、新しい読みでは 45 個とも「未確認」)。
 - 直す前のプログラムが見つけた場面(131 回)は、正しくない土台。勝ち負けや割合を語る数字に使わない。読みの試運転にだけ使い、直ったら捨てる。
 
@@ -36,7 +36,7 @@
 
 ### 同時に動いている作業(2026-12-30 15:25 UTC。所有者 M594・M595)
 1. 45 項目:`research_pdca/v7_items/`。初めての 6 枚(`docs/research/v7_items/unseen1/`)と、2 組目(11 項目)。
-2. 不具合 D05〜D08:`research_pdca/v7_guard/SPEC.md`。要人発言・口先介入・前のアプリとの比べ・損切りと利確の封。
+2. `research_pdca/v7_guard/`:D05(要人発言)・D07(前のアプリ)・D08(損切りと利確の封)は直った。D06(口先介入)は言葉の強さの順を足す所。封は git の履歴を全部見るので、数える時は履歴を切らずに取り出す(`git fetch --unshallow`)。
 3. Fable と Opus の比べ:`docs/research/model_test/PLAN.md`。Opus は採点済み、Fable は待ち。
 4. ボリンジャーバンド(プレイブック):`research_pdca/bb_playbook/PLAN_R7.md`。王道と混ぜない。成績はまだ数えていない。
 作業役の途中の物も git に入れる。途中の物は、AI(設計)の点検がまだ、と読む。
@@ -76,7 +76,7 @@
 
 ## 7. くわしく見る所
 - 決まり:`CLAUDE.md`、失敗と対策:`docs/LESSONS.md`
-- 不具合の一覧:`docs/research/DEFECTS.csv`、直し方:`docs/research/FIX_PLAN.md`、直した履歴:`docs/research/FIX_HISTORY.md`
+- 不具合の一覧:`docs/research/DEFECTS.csv`、何をどこまで直すか:`docs/research/DEFECT_STATUS.md`、直した履歴:`docs/research/FIX_HISTORY.md`
 - 今までの結果:`docs/research/RESULTS_LEDGER.md`
 - 所有者の言葉(原文):`research_pdca/materials/owner_messages.txt`、売買の決まり:`research_pdca/materials/OWNER_TRADE_RULES.md`
 - 45 項目:`research_pdca/materials/CORE.csv`

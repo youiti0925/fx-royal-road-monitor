@@ -23,7 +23,7 @@ for bid, t in test_read.times()[:12]:
         o, h, l, cl = (x[a:n].copy() for x in d.arr[tf])
         H, L = read.pivots(d, tf); k = read.WING[tf]
         piv = sorted([(q - a, "H") for q in H if a <= q and q + k <= n - 1] + [(q - a, "L") for q in L if a <= q and q + k <= n - 1])
-        S["tf"][tf] = dict(o=o, h=h, l=l, c=cl, end=d.end[tf][a:n].copy(), new=piv, wing=k,
+        S["tf"][tf] = dict(o=o, h=h, l=l, c=cl, end=d.end[tf][a:n].copy(), new=piv, wing=k, off=a,
                            pattern=R["pattern"].get(tf), neck=R["neck"].get(tf), flow=R["flow"][tf], shape=R["shape"][tf])
     out[bid] = S
     print(bid, stf, flush=True)
