@@ -184,6 +184,16 @@ def upper_swings(d, T, tf):
     return np.array([p for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]), .25 * A
 
 
+def returned(o, h, l, c, atr, L, up, a, z):
+    """足 a..z-1 で、新しい側から帯に触れて返した最初の足(返し終わった足)。無ければ -1。決まりは touch_events と同じ。"""
+    if a >= z: return -1
+    got, _ = v5.touch_events(o, h, l, c, atr, L, a, z)
+    for k, s in got:
+        if s == up and k >= a:
+            return next(j for j in range(k, z) if s * (c[j] - L) >= v5.TOUCH_OUT * atr[j] - EPS and s * (c[j] - L) > Z)
+    return -1
+
+
 def levels(d, T):
     out = []; n5 = d.n_at("M5", T)
     o5, h5, l5, c5 = d.arr["M5"]; a5 = d.X["atr"]["M5"]; now = float(c5[n5 - 1])
@@ -206,7 +216,7 @@ def levels(d, T):
                 r = dict(tf=tf, px=L, from_kind=kind, bar_t=str(d.end[tf][off + i])[:16],
                          stops=len(got), stops_from_above=sum(s == 1 for _, s in got), stops_from_below=sum(s == -1 for _, s in got),
                          breaks=int((np.diff(side) != 0).sum()), m5_cross=int((np.diff(s5) != 0).sum()), since=int(m - 1 - max(marks)),
-                         round_pips=round(100 * abs(L - np.round(L)), 1), dist_pips=round(100 * abs(now - L), 1), role=0, role_brk_t="", role_marks=[],
+                         round_pips=round(100 * abs(L - np.round(L)), 1), dist_pips=round(100 * abs(now - L), 1), role=0, role_brk_t="", role_marks=[], role_state="", conf_t="", beyond_pips=0.0,
                          f1_upper=int(bool((np.abs(UP - L) <= UPW + EPS).any())), f2_touch3=int(len(got) >= 3), f3_round=int(abs(L - np.round(L)) <= .20 + EPS))
                 r["f4_breaks_lt3"] = int(r["breaks"] < 3)
                 known = d.n_at("M5", d.end[tf][off + i + WING[tf]]) - 1
@@ -226,7 +236,10 @@ def levels(d, T):
                     mz = d.n_at(tf, d.end["M5"][z - 1]) - off
                     before = [k for k, s in got if k < mz and s == -up]
                     if r["breaks"] < 3 and len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:
-                        r.update(role=up, role_brk_t=str(d.end["M5"][z])[:16], role_marks=[str(d.end[tf][off + k])[:16] for k in before])
+                        t3 = returned(o, h, l, c, atr, L, up, mz + 1, m)          # K36 の3つ目: 抜けた後に帯へ戻って返したか
+                        r.update(role=up, role_brk_t=str(d.end["M5"][z])[:16], role_marks=[str(d.end[tf][off + k])[:16] for k in before],
+                                 role_state="成立" if t3 >= 0 else "候補", conf_t=str(d.end[tf][off + t3])[:16] if t3 >= 0 else "",
+                                 beyond_pips=round(100 * float(max(0.0, up * (L - now))), 1))     # 終値が線の反対側に出ている分
                 r["expired"] = int(r["breaks"] >= 3)                    # 賞味期限切れ(抜け3回以上)
                 out.append(r)
     return merge(out)
@@ -289,7 +302,8 @@ def slant_entry(d, T, tf, ln, up, sg, born, N):
     return dict(alive_now=int(born == n), born=int(born), N=N, a_t=str(d.end[tf][a])[:16], b_t=str(d.end[tf][b])[:16],
                 a_px=float(px[a]), b_px=float(px[b]), now_px=float(v6h.at(ln, n)), touches=len(touches),
                 since=int(n - 1 - max([b, a] + touches)), poke_pips=round(100 * poke, 1), ln=ln, pat=0,
-                dist_atr=round(float(abs(v6h.at(ln, n) - c[n - 1]) / d.X["atr"][tf][n - 1]), 2), **state_of(d, T, tf, ln, sg, born))
+                dist_atr=round(float(abs(v6h.at(ln, n) - c[n - 1]) / d.X["atr"][tf][n - 1]), 2),
+                **state_of(d, T, tf, ln, sg, b + WING[tf] + 1))                 # 2つ目の端が確定した足から読む(同じ線の前の抜けを忘れない)
 
 
 def slants(d, T, tf):
@@ -322,12 +336,18 @@ def add_pattern_lines(d, T, tf, S, q):
         S[key].sort(key=lambda y: -y["born"])
 
 
+def overlap(U, Dn):
+    """型の2本が重なる長さ ÷ 長い方の線の長さ(端から端まで)。"""
+    both = max(0, min(U[2], Dn[2]) - max(U[0], Dn[0]))
+    return round(float(both / max(U[2] - U[0], Dn[2] - Dn[0])), 3)
+
+
 def pattern(d, T, tf):
     n = d.n_at(tf, T)
     for born in range(n, max(n - LINE_BACK, 60), -1):
         name, det = v6h.pattern_at(d, tf, born)
-        if det is not None: return dict(name=name, ago=int(n - born), U=det["U"], Dn=det["D"])
-    return dict(name="なし", ago=-1)
+        if det is not None: return dict(name=name, ago=int(n - born), U=det["U"], Dn=det["D"], overlap=overlap(det["U"], det["D"]))
+    return dict(name="なし", ago=-1, overlap=None)
 
 
 def necks(d, T, tf):
@@ -418,7 +438,7 @@ def row(R):
     o["levels_n"] = len(L); o["role_n"] = sum(x["role"] != 0 for x in L); o["expired_n"] = sum(x["expired"] for x in L)
     for name, pool in (("above", [x for x in L if x["px"] > now]), ("below", [x for x in L if x["px"] < now]), ("role", [x for x in L if x["role"]])):
         x = min(pool, key=lambda x: (x["dist_pips"], x["tf"], x["bar_t"])) if pool else {}
-        o.update({f"{name}_{a}": x.get(a) for a in "tf px stops stops_from_above stops_from_below breaks m5_cross since round_pips dist_pips role f1_upper f2_touch3 f3_round f4_breaks_lt3 expired merged_n".split()})
+        o.update({f"{name}_{a}": x.get(a) for a in "tf px stops stops_from_above stops_from_below breaks m5_cross since round_pips dist_pips role f1_upper f2_touch3 f3_round f4_breaks_lt3 expired merged_n role_state conf_t beyond_pips".split()})
     for tf in ("M15", "M5"):
         for side in ("upper", "lower"):
             S = R["slant"][tf][side]; o[f"{tf}_{side}_lines"] = len(S)
@@ -427,7 +447,7 @@ def row(R):
         for side in ("upper", "lower"):
             x = next((y for y in R["slant"][tf][side] if y["pat"]), {})
             o.update({f"{tf}_pat_{side}_{a}": x.get(a) for a in "state brk_no brk_t now_px".split()})
-        o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]
+        o[f"{tf}_pattern"] = R["pattern"][tf]["name"]; o[f"{tf}_pattern_ago"] = R["pattern"][tf]["ago"]; o[f"{tf}_pattern_overlap"] = R["pattern"][tf]["overlap"]
         for k in ("tops", "bottoms"):
             x = R["neck"][tf][k]
             o.update({f"{tf}_{k}_{a}": x.get(a) for a in "name kind neck_px state brk_no".split()})

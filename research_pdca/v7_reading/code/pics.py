@@ -31,7 +31,7 @@ class Panel:
         self.a, self.n = a, n
         ax = self.ax = fig.add_axes(rect)
         o, h, l, c = (x[a:n] for x in d.arr[tf]); xs = np.arange(len(o))
-        col = np.where(c >= o, "#26a69a", "#ef5350")
+        col = np.where(c >= o, dr.GRN, dr.RED)
         ax.vlines(xs, l, h, colors=col, lw=.8)
         ax.vlines(xs, np.minimum(o, c), np.maximum(o, c) + 1e-4, colors=col, lw=max(1.2, 520 / max(len(o), 1)))
         pad = .06 * (h.max() - l.min()); self.lo, self.hi = float(l.min() - pad), float(h.max() + pad)
@@ -125,7 +125,7 @@ def slant_lines(p, R, T):
         for ln in (q["U"], q["Dn"]):
             xs = np.arange(max(int(ln[0]), p.a), p.n + 1)
             p.ax.plot(xs - p.a, v6h.at(ln, xs), color="#f9a825", lw=9, alpha=.45, zorder=1)
-        p.ax.set_title(p.ax.get_title(loc="left") + f"  型={q['name']}(太い黄の2本)", fontsize=16, loc="left")
+        p.ax.set_title(p.ax.get_title(loc="left") + f"  型={q['name']}{short(q)}(太い黄の2本)", fontsize=16, loc="left")
     for side, col, nm in (("upper", PUR, "上の線"), ("lower", BLUE, "下の線")):
         for i, x in enumerate(shown(R["slant"][tf][side])):
             out.append((nm, x, x["state"] != "抜けていない"))
@@ -140,16 +140,22 @@ def slant_lines(p, R, T):
     return out
 
 
+def short(q):
+    """型の2本の重なりが 1/3 より短い(AI の仮定。止める条件ではない)。"""
+    return "(2本の重なりが短い)" if q["overlap"] is not None and q["overlap"] < 1 / 3 else ""
+
+
 def horizontal(p, R):
     """役割が変わった線(近い2本)。無ければ、調べた線(上下の近い2本ずつ)。"""
     now = R["close_px"]; L = R["levels"]
     role = sorted([x for x in L if x["role"] and p.lo <= x["px"] <= p.hi], key=lambda x: x["dist_pips"])[:2]
     for x in role:
         col = ORG
-        p.hline(x["px"], f"役割{x['px']:.3f}", col, 2.4)
+        p.hline(x["px"], f"役割{x['px']:.3f}{x['role_state']}", col, 2.4, "-" if x["role_state"] == "成立" else (0, (8, 3)))
         for t in x["role_marks"][-3:]:
             if p.x(t) >= 0: p.ax.plot(p.x(t), x["px"], "o", ms=12, mfc="none", mec=col, mew=2.4)
         if p.x(x["role_brk_t"]) >= 0: p.mark(x["role_brk_t"], x["px"], "抜けた足", col, x["role"] > 0, "s", 13)
+        if x["conf_t"] and p.x(x["conf_t"]) >= 0: p.mark(x["conf_t"], x["px"], "床になった" if x["role"] > 0 else "天井になった", col, x["role"] < 0, "D", 12)
     for x in table_lines(R):
         if x not in role: p.hline(x["px"], f"{x['px']:.3f}", "#9e9e9e", 1.0, ":")
 
@@ -227,7 +233,10 @@ def one(c, d, bid, t):
     for x in role:
         if not lo_ <= x["px"] <= hi_:
             line(f"{x['px']:.3f} 遠い({x['dist_pips']}pips先。絵の外)", ORG); continue
-        line(f"{x['px']:.3f}({TFJ[x['tf']]}の山谷) 今は{'下の支え' if x['role'] > 0 else '上の抵抗'} {x['dist_pips']}pips先", ORG)
+        side = "下の支え" if x["role"] > 0 else "上の抵抗"
+        now_is = f"終値が線の{'下' if x['role'] > 0 else '上'}に {x['beyond_pips']}pips。試し中" if x["beyond_pips"] > 0 else f"今は{side} {x['dist_pips']}pips先"
+        line(f"{x['px']:.3f}({TFJ[x['tf']]}の山谷) {x['role_state']}  {now_is}", ORG)
+        line(f"    {'床' if x['role'] > 0 else '天井'}になった足 {jst(x['conf_t'])}", ORG, 13)
         line(f"    前に止めた所 {', '.join(jst(t) for t in x['role_marks'][-3:])}({len(x['role_marks'])}回)  抜けた足 {jst(x['role_brk_t'])}", ORG, 13)
     if not role: line("無し(灰色の点線が調べた線)", ORG)
     head(f"水平の線の4条件(近い上下2本ずつ。まとめた後 {len(R['levels'])} 本)")
@@ -246,7 +255,7 @@ def one(c, d, bid, t):
     head("型")
     for tf in ("M15", "M5"):
         q = R["pattern"][tf]; nk = R["neck"][tf]
-        line(f"{TFJ[tf]} 線の型: {q['name']}" + (f"({q['ago']}本前の時点)" if q["ago"] > 0 else ""), fs=13.5)
+        line(f"{TFJ[tf]} 線の型: {q['name']}" + (f"({q['ago']}本前の時点)" if q["ago"] > 0 else "") + short(q), fs=13.5)
         line("    首の型: " + "  ".join(f"{v['name']}({v['kind']}) 首{v['neck_px']:.3f} {v['state']}" if v["name"] != "なし" else f"{'山側' if k == 'tops' else '底側'}なし" for k, v in nk.items()), fs=13.5)
     head("近い壁")
     line("  ".join(f"{nm} {R['walls'][k]['px']:.3f}({R['walls'][k]['what']} {R['walls'][k]['pips']}p)" for k, nm in (("above", "上"), ("below", "下"))), fs=13)

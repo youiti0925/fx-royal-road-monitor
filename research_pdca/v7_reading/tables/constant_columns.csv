@@ -10,6 +10,8 @@ wave_H1_one_bar,0,131
 wave_H1_moved,0,131
 pull_low_found,1,131
 rally_high_found,1,131
+above_conf_t,,131
+below_beyond_pips,0.0,131
 role_f4_breaks_lt3,1.0,131
 role_expired,0.0,131
 M15_lower_back_t,nan,131
