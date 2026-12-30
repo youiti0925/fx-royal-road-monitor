@@ -126,9 +126,9 @@ def draw(d, x, r, k, name):
     return all((q4, q6, q7, q8))
 
 
-def sheet(names, out, head="(絵の右端 = 判断の足)"):
+def sheet(names, out, head="(絵の右端 = 判断の足)", h=506):
     ims = [Image.open(OUT / f"{n}.png").convert("RGB") for n in names]
-    w, h = 900, 506
+    w = 900
     im = Image.new("RGB", (w * 2, h * 3 + 50), "white")
     for i, a in enumerate(ims):
         im.paste(a.resize((w, h), Image.LANCZOS), (w * (i % 2), 50 + h * (i // 2)))
