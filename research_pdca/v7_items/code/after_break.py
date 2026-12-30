@@ -39,7 +39,7 @@ def one(c, s, n, T):
 
 def old_cols(x):
     """前の答え(K24・K40・K43)と、K43 の理想の印。"""
-    return dict(K24_old=I.k24(x, old=True)[0], K40_old=I.k40(x, old=True)[0], K43_old=I.k43_old(x), **I.k43_cols(x))
+    return dict(K24_old=I.k24(x, old=True)[0], K40_old=I.k40(x, old=True)[0], K43_old=I.k43_old(x), K43_old2=I.k43_old2(x), **I.k43_cols(x))
 
 
 def keep(folder, part):
@@ -123,8 +123,9 @@ class Frozen:
         """抜けた足の時刻から n 本後。-> x(HOLD に固定した線を入れる)。full は K14・K40 用に読み全体。"""
         d, s = self.d, self.s; T = d.end["M5"][self.i0 + n]
         e = {**self.e0, **read.state_of(d, T, s["tf"], self.e0["ln"], s["sg"], self.born)}
-        HOLD.update(e=e, kind=self.kind)
         R = read.read(self.c, T) if full else dict(T=str(T)[:19])
+        e = I.fix_back(dict(R=R, d=d, tf=s["tf"], sg=s["sg"]), e)          # 返した足は items の決まりで探し直す
+        HOLD.update(e=e, kind=self.kind)
         return dict(R=R, d=d, tf=s["tf"], sg=s["sg"]), e
 
     def m5(self, t):

@@ -49,7 +49,22 @@ def scene_line(x):
     else:
         pat = [e for e in S if e["pat"]]
         e = pat[0] if pat else S[0] if S else None
-    return (None, "") if e is None else (e, line_word(x, e))
+    return (None, "") if e is None else (fix_back(x, e), line_word(x, e))
+
+
+def fix_back(x, e):
+    """返した足(資料の「反発」): 線の読みの返し(直前の足の端を終値で越える)のうち、入る向きの色で、終値が帯(±0.25ATR)の入る向きの外にある足だけ。
+    read.py は変えず、ここで探し直す。読みの答えは read_state・back_t_read に残す。帯の幅の ATR はその足の時刻の値(AIの仮定)。"""
+    st = e.get("read_state", e["state"])
+    if st not in ("抜けた後に線へ戻った", "戻って返した") or not e.get("touch_t"): return e
+    d, sg = x["d"], x["sg"]; o, h, l, c = d.arr["M5"]; i, n5, line = _after_break(x, e)
+    far = h if sg > 0 else l
+    t = int(np.searchsorted(d.end["M5"], np.datetime64(e["touch_t"], "ns"), "left"))
+    out = dict(e, read_state=st, back_t_read=e.get("back_t_read", e["back_t"]), state="抜けた後に線へ戻った", back_t="")
+    for j in range(t + 1, n5):
+        if sg * (c[j] - far[j - 1]) > EPS and sg * (c[j] - o[j]) > EPS and sg * (c[j] - line(j)) > .25 * atr_at(x, d.end["M5"][j]) + EPS:
+            out.update(state="戻って返した", back_t=str(d.end["M5"][j])[:16]); break
+    return out
 
 
 def line_word(x, e):
@@ -793,7 +808,13 @@ def k43_back(x):
     peak = i + int(np.argmax(sg * far[i:back + 1]))
     size = float(sg * (far[peak] - (near[peak:back + 1].min() if sg > 0 else near[peak:back + 1].max())))
     gap = float(abs(o[back] - c[back - 1]))
-    return dict(depth=size / A, depth_now=size / scene_atr(x), depth_m5atr=size / float(d.X["atr"]["M5"][back]), returns=returns,
+    t = int(np.searchsorted(d.end["M5"], np.datetime64(e["touch_t"], "ns"), "left")) if e.get("touch_t") else back
+    pierce = max(0.0, max(float(sg * (line(j) - near[j])) for j in range(t, back + 1)))
+    bounce = float(sg * (c[back] - line(back))) - .25 * A
+    out_ = [sg * (c[j] - line(j)) > 0 for j in range(i, back + 1)]
+    more = dict(bounce_pips=round(100 * bounce, 1), bounce_atr=bounce / A, pierce_pips=round(100 * pierce, 1), pierce_atr=pierce / A,
+                cross=sum(a != b for a, b in zip(out_, out_[1:])))
+    return dict(more, depth=size / A, depth_now=size / scene_atr(x), depth_m5atr=size / float(d.X["atr"]["M5"][back]), returns=returns,
                 gap_pips=round(100 * gap, 1) if gap > A + EPS else None)
 
 
@@ -802,11 +823,28 @@ def k43_ideal(b):
     return .3 - EPS <= b["depth"] <= 1.0 + EPS, 1 <= b["returns"] <= 2
 
 
+K43_MORE = ("K43_bounce_pips", "K43_bounce_atr", "K43_pierce_pips", "K43_pierce_atr", "K43_depth_in_atr", "K43_ideal_depth_in", "K43_cross_count")
+
+
+def depth_in_ok(b):
+    return .3 - EPS <= b["pierce_atr"] <= 1.0 + EPS
+
+
 def k43_cols(x):
     b = k43_back(x)
-    if b is None: return dict(K43_ideal_depth="", K43_ideal_count="", K43_ideal="")
+    if b is None: return dict.fromkeys(("K43_ideal_depth", "K43_ideal_count", "K43_ideal") + K43_MORE, "")
     d, n = k43_ideal(b)
-    return dict(K43_ideal_depth=yn(d), K43_ideal_count=yn(n), K43_ideal=yn(d and n))
+    return dict(K43_ideal_depth=yn(d), K43_ideal_count=yn(n), K43_ideal=yn(d and n), K43_bounce_pips=b["bounce_pips"], K43_bounce_atr=round(b["bounce_atr"], 2),
+                K43_pierce_pips=b["pierce_pips"], K43_pierce_atr=round(b["pierce_atr"], 2), K43_depth_in_atr=round(b["pierce_atr"], 2),
+                K43_ideal_depth_in=yn(depth_in_ok(b)), K43_cross_count=b["cross"])
+
+
+def k43_old2(x):
+    """前の答え: 返した足の色と帯を見ない(線の読みの「戻って返した」のまま)。"""
+    e, _ = scene_line(x)
+    if e is None: return UNK
+    st = e.get("read_state", e["state"])
+    return OK if st == "戻って返した" else NG if st == "抜け失敗" else WAIT
 
 
 def k43_old(x):
@@ -825,7 +863,7 @@ def k43(x):
     if st != "戻って返した": return WAIT, head
     b = k43_back(x); good_d, good_n = k43_ideal(b)
     gap = "" if b["gap_pips"] is None else f" 窓 {b['gap_pips']:.1f} pips"
-    return OK, head + f"(返した足{e['back_t']}{gap}) 深さ{b['depth']:.2f}ATR(返した時の場面の足のATR。理想の深さ0.3〜1.0={yn(good_d)}) 戻り{b['returns']}回(理想の回数1〜2回={yn(good_n)})"
+    return OK, head + f"(返した足{e['back_t']}{gap}) 深さ{b['depth']:.2f}ATR(返した時の場面の足のATR。理想の深さ0.3〜1.0={yn(good_d)}) 戻り{b['returns']}回(理想の回数1〜2回={yn(good_n)})。返しの幅(帯の端から){b['bounce_pips']:.1f}pips(ATRの{b['bounce_atr']:.2f}倍)。ひげが線の元の側へ入った深さ{b['pierce_pips']:.1f}pips(ATRの{b['pierce_atr']:.2f}倍、0.3〜1.0={yn(depth_in_ok(b))})。終値が線をまたいだ回数{b['cross']}"
 
 
 FUNCS2 = dict(K24=k24, K29=k29, K30=k30, K31=k31, K33=k33, K34=k34, K36=k36, K40=k40, K41=k41, K42=k42, K43=k43)
@@ -864,7 +902,7 @@ def row(s, x, A):
     b = k43_back(x)
     o.update(K43_depth_m5atr="" if b is None else round(b["depth_m5atr"], 3), K43_gap_pips="" if b is None or b["gap_pips"] is None else b["gap_pips"])
     touch = k24_return(x)[1]; o.update(K24_bars_to_return="" if touch is None else touch - confirm_bar(x))
-    o.update(K24_old=k24(x, old=True)[0], K40_old=k40(x, old=True)[0], K43_old=k43_old(x), **k43_cols(x))
+    o.update(K24_old=k24(x, old=True)[0], K40_old=k40(x, old=True)[0], K43_old=k43_old(x), K43_old2=k43_old2(x), **k43_cols(x))
     o.update(k24_away_cols(x))
     m = k40_mark(x) if A["K40"][0] == OK else None
     o.update(K40_tip_gap_atr="" if m is None else round(m["atr"], 3), K40_is_break_bar=0 if m is None else m["is_break"])
@@ -933,7 +971,7 @@ def report(folder):
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
     base = ["id", "time_utc", "tf", "side"]
-    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K24_max_away_pips", "K24_max_away_atr", "K24_bars_away", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side", "K24_old", "K40_old", "K43_old", "K43_ideal_depth", "K43_ideal_count", "K43_ideal"] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break", "K31_A", "K31_A_why", "K30_A", "K29_A", "A_same_as_B", "wave_vs_flow", "wave_depth_over_618", "wave_depth_over_100", "wave_old_changed", "wave_void_B", "wave_void_A", "wave_void_H1", "wave_void_D", "wave_start_edge", "wave_D_start_edge", "K43_depth_m5atr", "K43_gap_pips", "K24_bars_to_return", "K24_max_away_pips", "K24_max_away_atr", "K24_bars_away", "K40_tip_gap_atr", "K40_is_break_bar", "K41_same_side", "K24_old", "K40_old", "K43_old", "K43_ideal_depth", "K43_ideal_count", "K43_ideal", "K43_old2", *K43_MORE] + [f"{h}_{v}" for h in ("wave_start", "wave_D_start") for v in ("500_px", "500_t", "1000_px", "1000_t", "cut")] + ["K31_wide", "K31_wide_why", "wave_D_K31_wide", "wave_D_K31_wide_why"]
     for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_since_break_5m", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5", "K18_steepest", "K18_outermost"] + [f"shape_broken_{t}" for t in read.TFS] + [f"{k}{v}" for k in K23_EXTRA for v in ("", "_why", "_flags")] + ["K27_cluster_all", "K27_cluster_not_line", "K27_3_not_line"]),
                                          (ITEMS2, "items2_131.csv", "summary2.csv", second)):
         cols = base + names + [f"{k}_why" for k in names] + extra
