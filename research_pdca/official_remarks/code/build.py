@@ -3,12 +3,12 @@ Needs: cache filled by fetch.py, pdftotext."""
 import csv,os,re,sys,subprocess,datetime as dt
 from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
-import fed,lists
+import fed,lists,fsa
 ROOT=os.path.dirname(H); OUT=os.path.join(ROOT,'data'); A,B=lists.A,lists.B; C=lists.C
 UTC,JST=ZoneInfo('UTC'),ZoneInfo('Asia/Tokyo')
 W,U='ページに書いてある','不明'
 def row(org,speaker,kind,title,date,time,tz,url):
-    r=dict(org=org,speaker=speaker,kind=kind,title=title,date_local=date,time_local=time,tz=tz,datetime_utc='',datetime_jst='',time_basis=U,known_from_utc='',url=url)
+    r=dict(org=org,speaker=speaker,kind=kind,title=title,date_local=date,time_local=time,tz=tz,datetime_utc='',datetime_jst='',time_basis=U,known_from_utc='',url=url,time_end_local='',datetime_end_utc='')
     if time:
         t=dt.datetime.fromisoformat(f'{date}T{time}').replace(tzinfo=ZoneInfo(tz))
         r.update(datetime_utc=t.astimezone(UTC).strftime('%Y-%m-%d %H:%M'),datetime_jst=t.astimezone(JST).strftime('%Y-%m-%d %H:%M'),time_basis=W)
@@ -74,18 +74,41 @@ for i,o in enumerate(old):
     if i in used: continue
     r=row(o['bank'],o['speaker'],o['kind'],o['title'],o['date_local'],'','America/New_York' if o['bank']=='FED' else 'Asia/Tokyo',o['url'])
     out.append(r); match[i]=r; r['_oldonly']=1
-# MOF: only the joint press conferences recorded on BOJ pages (mof.go.jp no longer serves the period)
-for b in joint:
-    out.append(row('MOF','鈴木財務大臣兼内閣府特命担当大臣','minister_conference','G7/G20後の大臣・総裁共同記者会見（日銀の記録。大臣の発言は載っていない）',b['date_local'],b['time_local'],b['tz'],b['url']))
+# MOF: FSA minister conference records (the minister is also financial services minister)
+# Time zone is stated by neither FSA page; overseas cases below. joint = BOJ pages (city + 現地時間)
+jz={b['date_local']:b['tz'] for b in joint}
+NOZONE={'2022-09-29','2022-10-12'}   # overseas (ADB annual meeting / G20); page does not say which clock
+pages=list(fsa.pages())
+for p in pages:
+    nz=p['date'] in NOZONE
+    tz='' if nz else jz.get(p['date'],'Asia/Tokyo') if '共同記者会見' in p['title'] or 'Ｇ７' in p['title'] else 'Asia/Tokyo'
+    if '神田' in p['title'] and p['date']=='2022-09-22': tz='Asia/Tokyo'
+    r=row('MOF',p['speaker'],'minister_conference',p['title'],p['date'],'' if nz else p['start'],tz or 'Asia/Tokyo',p['url'])
+    if nz: r.update(time_local=p['start'],tz=U,time_end_local=p['end'],time_basis='ページに書いてある(どの国の時刻かは不明)')
+    else:
+        r['time_end_local']=p['end']
+        r['datetime_end_utc']=row('', '', '', '', p['date'],p['end'],tz,'')['datetime_utc']
+    r['_page']=p; out.append(r)
+assert all(any(p['date']==b['date_local'] and p['start']==b['time_local'] for p in pages) for b in joint),'joint BOJ record not found at FSA'
 out.sort(key=lambda r:(r['date_local'],r['datetime_utc'] or r['date_local'],r['org'],r['speaker']))
 for n,r in enumerate(out,1): r['event_id']=f'R{n:04d}'
 keys=[(r['org'],r['speaker'],r['date_local'],r['time_local'],r['title']) for r in out]
 assert len(set(keys))==len(keys),'duplicate'
 os.makedirs(OUT,exist_ok=True)
-F='event_id,org,speaker,kind,title,date_local,time_local,tz,datetime_utc,datetime_jst,time_basis,known_from_utc,url'.split(',')
+F='event_id,org,speaker,kind,title,date_local,time_local,tz,datetime_utc,datetime_jst,time_basis,known_from_utc,url,time_end_local,datetime_end_utc'.split(',')
 with open(os.path.join(OUT,'remarks.csv'),'w',newline='',encoding='utf-8') as f:
     w=csv.DictWriter(f,F,extrasaction='ignore',lineterminator='\n'); w.writeheader(); w.writerows(out)
-with open(os.path.join(OUT,'fx_words.csv'),'w',encoding='utf-8') as f: f.write('event_id,datetime_jst,speaker,quote_ja,topic,url\n')
+with open(os.path.join(OUT,'fx_words.csv'),'w',newline='',encoding='utf-8') as f:
+    w=csv.writer(f,lineterminator='\n')
+    w.writerow('event_id,datetime_jst,speaker,quote_ja,topic,url,answer_or_opening,cut,question_without_answer'.split(','))
+    for r in out:
+        if '_page' not in r: continue
+        q,asked=fsa.quotes(r['_page'])
+        for who,s_,role,c in q:
+            name='神田財務官' if who=='財務官' else '鈴木大臣'
+            w.writerow([r['event_id'],r['datetime_jst'],name,s_,fsa.topic(s_),r['url'],role,c,''])
+        if not q:
+            w.writerow([r['event_id'],r['datetime_jst'],'鈴木大臣','','質問あり・為替の答の文なし' if asked else '為替の話なし',r['url'],'','','質問はあったが中身を答えず(問に為替あり、答に為替の語の文なし)' if asked else ''])
 timed=sum(bool(match[i]['time_local']) for i in match)
 print('old in period',len(old),'matched-with-time',timed,'without',len(old)-timed,'missing from new',len(old)-len(match))
 print('old-only (not in calendar/list):',[(o['date_local'],o['bank'],o['title'][:40]) for i,o in enumerate(old) if match[i].get('_oldonly')])
