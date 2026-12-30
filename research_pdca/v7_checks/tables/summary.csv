@@ -1,10 +1,10 @@
 # 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。
-# 使った物 v7_items/tables/items_131.csv: sha256=ba9055ee670796219519fe14781bd548dde9b9f6d75fe9dceb36df68d0c03001 行131
-# 使った物 v7_items/tables/items2_131.csv: sha256=7e7e5752a1f9f3e404e40c7e69d93f23e2c74bc01e3cf00adf01931e21f8e8a1 行131
-# 使った物 v7_stops/tables/stops_131.csv: sha256=cfe241cad30e114b4e6bb35c2a2048afd35c98001e8be1803dfe4788122c70bd 行131
+# 使った物 v7_items/tables/items_131.csv: sha256=698301192523fd1031b733dad8b0749a0477a4d510c969e278f2f558e719000c 行131
+# 使った物 v7_items/tables/items2_131.csv: sha256=83e20c25390572061972aa463bc84e9d6bc8a440518031b011c5ac25935ecf48 行131
+# 使った物 v7_stops/tables/stops_131.csv: sha256=4e18f08d6289bdcff292d2be2c5657cf08847608bb295f0806bb0e64f19171dd 行131
 # 使った物 v7_guard/tables/d05_d06_131.csv: sha256=11f26c6b48ff2c0e4d86451db83a0701d7a34e035dc7206adad94972896d8ab5 行131
 # 使った物 v7_reading/code/read.py: sha256=fbee015faf23ebf0b2549798aa6f20363ce964fe70e4f49c648321162f8f1e5c
-# 使った物 v7_items/code/items.py: sha256=066616a4816de15adfc34432c3785a6106e33e00f1ab965416b51ad1fb304c7d
+# 使った物 v7_items/code/items.py: sha256=959bb6c70a1b76c98fb282a7490dc58c15703cb4b0becf35b06cf7c2ebacad3e
 # 使った物 rates_direction/data/DGS10.csv: sha256=c55ccc2fedff8f3fa86486457ee071fbc16bc19c171cfb92150d3dde243a70f2
 # 使った物 v7_checks/data/jgb10y_mof.csv: sha256=1d27b1bb24eeaf96dc4827c27e390288c42de5cc429924938b83c581684e4fab
 # 使った物 yucheru_claims/data/SP500.csv: sha256=ffade1c45024fff2b5c9e88e0540a44a6bbda1bd74cc629df9bb1c6b1104bbb7
@@ -14,8 +14,8 @@
 # 使った物 v6_three_ways/tables/breaks.csv: sha256=2e3a229d0df82101a57a2a6f672f3dbb47c9d84657b0cbec69aeb6c548003837
 item,○,×,まだ,分からない,対象外,one_kind,note
 K01,131,0,0,0,0,1種類だけ,4つとも、どの時刻にも値がある。VIXなどは集めていないと文に書いた。リスクの向きはS&P500の目安
-K09,40,91,0,0,0,,
-K09_A,47,84,0,0,0,,
+K09,42,89,0,0,0,,
+K09_A,49,82,0,0,0,,
 K45,129,0,0,2,0,,
 K47,131,0,0,0,0,1種類だけ,8項目を必ず記録し、分からないには理由を付ける作りなので○になる(記録の項目)
 K48,11,113,0,7,0,,
@@ -23,7 +23,7 @@ K49,82,33,0,16,0,,
 K50,1,124,6,0,0,,
 K47_上の足の向き,48,83,0,0,0,,
 K47_ダウの形,21,31,0,79,0,,
-K47_支え・抵抗,44,2,0,85,0,,
+K47_支え・抵抗,46,1,0,84,0,,
 K47_型,96,5,0,30,0,,
 K47_ローソク足,82,9,0,40,0,,
 K47_指標,65,10,0,56,0,,
@@ -35,7 +35,7 @@ K49_平均線,76,55,0,0,0,,
 K49_オシレーター,81,10,0,40,0,,
 K49_値動き,82,9,0,40,0,,
 K50_1 ダウの流れは明確,52,79,0,0,0,,
-K50_2 反発を支える線がある,44,0,87,0,0,,
+K50_2 反発を支える線がある,46,0,85,0,0,,
 K50_3 上の足と下の足が一致,29,102,0,0,0,,
 K50_4 平均線/BBが順張り(記録だけ),62,31,0,38,0,,
 K50_5 転換・反転の足が出た,82,49,0,0,0,,

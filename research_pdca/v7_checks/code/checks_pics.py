@@ -2,6 +2,7 @@
 
 picture_gate(scripts/picture_gate.py。利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切りの値段・利確が無いので、
 headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
+import os
 import importlib.util
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ IDS = ("B001", "B003", "B007", "B009", "B011", "B012")
 COL = {"○": "#1b8a5a", "×": "#c62828", "分からない": "#e65100", "まだ": "#6a1b9a"}
 MA20, MA75, BBC, ORG, PUR = "#1565c0", "#8e24aa", "#90a4ae", "#ef6c00", "#6d4c41"
 WAVE = "#ad1457"
+ABAND = "#4fc3f7"
 LINE = "#2e7d32"
 
 
@@ -108,19 +110,31 @@ def crossed(b, hard):
     return sum(bool(((xy[:, 0] > b.x0) & (xy[:, 0] < b.x1) & (xy[:, 1] > b.y0) & (xy[:, 1] < b.y1)).any()) for xy in hard)
 
 
+def leader(b, a):
+    """字の箱 b から指す点 a への引き出し線の点(箱の中は除く)。"""
+    c = np.array([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2])
+    xy = c + (a - c) * np.linspace(0, 1, 200)[:, None]
+    return xy[~((xy[:, 0] >= b.x0) & (xy[:, 0] <= b.x1) & (xy[:, 1] >= b.y0) & (xy[:, 1] <= b.y1))]
+
+
 def place_clear(fig, p):
     """動かせる字を、他の字・大事な線・足と重ならない場所に置く。-> 残った重なりの数。"""
     r = fig.canvas.get_renderer(); box = p.ax.get_window_extent(r); hard, soft, (cx, cl, ch) = shapes(p)
     moving = {id(t) for t, _ in p.movable}
     fixed = [t for t in p.ax.texts if id(t) not in moving and t.get_text()]
+    for t in fixed:                                           # まだ描いていない字は箱の場所が古いので合わせる
+        t.update_positions(r) if hasattr(t, "update_positions") else None
+        if t.get_bbox_patch() is not None: t.update_bbox_position_size(r)
     used = [(t.get_bbox_patch() or t).get_window_extent(r) for t in fixed]
+    lead = []                                                 # 置いた引き出し線
 
     def put(t, c):
         t.set_position(c[:2]); t.set_ha(c[2]); t.set_va(c[3]); t.update_positions(r); t.update_bbox_position_size(r)
         return t.get_bbox_patch().get_window_extent(r)
 
     for t, tries in p.movable:
-        best = None
+        best = None; point = p.ax.transData.transform(np.asarray(t.xy, float))
+        lines = lambda b, c: (leader(b, point) if not getattr(t, "is_level", False) and (abs(c[1]) > 30 or abs(c[0]) > 30) else None)
         for c in tries:
             b = put(t, c)
             out = max(0, box.x0 - b.x0) + max(0, b.x1 - box.x1) + max(0, box.y0 - b.y0) + max(0, b.y1 - box.y1)
@@ -128,11 +142,15 @@ def place_clear(fig, p):
             candle = float(np.clip(np.minimum(ch[near], b.y1) - np.maximum(cl[near], b.y0), 0, None).sum())
             dots = int(((soft[:, 0] > b.x0) & (soft[:, 0] < b.x1) & (soft[:, 1] > b.y0) & (soft[:, 1] < b.y1)).sum())
             cost = 1e6 * out + 100 * sum(area(b, u) for u in used) + 3000 * crossed(b, hard) + 8 * candle + dots + 6 * abs(c[1]) + (.05 if getattr(t, "is_level", False) else 2.5) * abs(c[0])
+            seg = lines(b, c)
+            cost += 3000 * (crossed(b, lead) + (0 if seg is None else sum(crossed(u, [seg]) for u in used)))
             if best is None or cost < best[0]: best = (cost, c)
         used.append(put(t, best[1]))
+        seg = lines(used[-1], best[1])
+        if seg is not None: lead.append(seg)
         t.arrow_patch.set_visible(not getattr(t, "is_level", False) and (abs(best[1][1]) > 30 or abs(best[1][0]) > 30))
     bad = sum(area(a, b) > 4 for i, a in enumerate(used) for b in used[i + 1:])
-    return bad + sum(crossed(b, hard) > 0 for b in used)
+    return bad + sum(crossed(b, hard) > 0 for b in used) + sum(crossed(b, lead) for b in used)
 
 
 def chart(fig, rect, d, tf, T, f, reach_text, want, title):
@@ -152,10 +170,21 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
             draw_wave(p, tf, w, f["sg"], void)
         else:
             title += "  波は読めない(流れが様子見、または波の形にならない)"
+    band = f.get("a_band")                                    # A と B が違う時だけ A の帯(水色)
+    if band is not None and tf != "D":
+        lo, hi = max(band["lo"], p.lo), min(band["hi"], p.hi)
+        word = f"A の帯 {band['lo']:.3f}〜{band['hi']:.3f}"
+        if hi > lo:
+            p.ax.axhspan(lo, hi, color=ABAND, alpha=.25, zorder=0)
+            p.label(word, (3, hi), "#01579b", 13, [(dx, dy, "left", "bottom" if dy > 0 else "top") for dy in (4, -4, 18, -18) for dx in range(0, 760, 40)])
+            p.movable[-1][0].is_level = True
+        else:
+            title += f"  {word}は枠の外"
     L = lines_for(f, reach_text); outside = {}
     span = p.hi - p.lo                                        # 下の隅の文(枠の外・緑の線)の場所を空ける
     below = sum(px < p.lo for _, px, _, _ in L) + (1 if tf not in ("H4", "D") and f["line"] is not None else 0)
-    p.lo -= (.085 if tf == "D" else .075) * span * max(below, .6); p.hi += .06 * span * sum(px > p.hi for _, px, _, _ in L)
+    # 場面の絵は下の緑の線の文の分も空ける
+    p.lo -= (.085 if tf == "D" else .075) * span * (max(below, .6) + (0 if tf in ("H4", "D") else .5)); p.hi += .06 * span * sum(px > p.hi for _, px, _, _ in L)
     p.ax.set_ylim(p.lo, p.hi)
     for name, px, hit, dist in L:
         word = f"{name} {px:.3f} {'届いた' if hit else '届いていない'}(戻りの先から{dist:.1f}pips)"
@@ -168,6 +197,7 @@ def chart(fig, rect, d, tf, T, f, reach_text, want, title):
                           bbox=dict(fc="white", ec="none", alpha=.85, pad=.5))
     if tf != "D" and f["extreme"] is not None and f["extreme_t"]:            # 日足では小さすぎるので戻りの先は描かない
         word = f"戻りの先({'押し安値' if f['sg'] > 0 else '戻り高値'}) {f['extreme']:.3f}"
+        if f["base_broken"] == "yes": word = f"戻りの先(割れた後の一番深い所) {f['extreme']:.3f}"
         j = p.x(f["extreme_t"])
         if j >= 0 and p.lo <= f["extreme"] <= p.hi:
             up = f["sg"] < 0; va = "bottom" if up else "top"; k = 1 if up else -1
@@ -231,7 +261,7 @@ def short(why):
     return why.split("。集めていない")[0]
 
 
-def panel(fig, row, has_a):
+def panel(fig, row, has_a, a_text=None):
     t = Text(fig)
     head = lambda s: (t.line(s, "black", 16, .0195))
     g = lambda k: row[k]
@@ -241,6 +271,7 @@ def panel(fig, row, has_a):
     t.line("集めていない: " + C.NOT_COLLECTED, "#757575", 11, .0143)
     head(f"上の足が届いたか(K09)  B={g('K09')}  A={g('K09_A')}")
     t.line(g("K09_why"), "#212121", 11.5, .0143)
+    if a_text: t.line(a_text, "#01579b", 11.5, .0143)
     if not has_a: t.line("A の帯(K31_A)は v7_items の表にまだ来ていない。A の答えは線だけで出せる時は○、他は分からない(材料が無い)", "#757575", 11, .0143)
     head(f"指標の読み(K45) {done('K45')} / 8項目(K47) {done('K47')}")
     t.line(g("K45_why"), "#212121", 11.5, .0143)
@@ -273,15 +304,17 @@ def one(c, f, row, bid, other):
     fig = plt.figure(figsize=(26, 18)); fig.canvas.draw()
     fig.text(.006, .982, f"{bid}  大きい方向とまとめの点検  {V.jst(f['T'], '%Y-%m-%d %H:%M')}(日本時間)時点  入る向き={'買い' if f['sg'] > 0 else '売り'}  "
                          "試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=19)
-    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 桃色=日足・4時間足の波(始点→端)、黄=その戻りの帯(50〜61.8%)。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
+    fig.text(.006, .962, "青=平均線20 紫=平均線75 灰の破線=ボリンジャー±2σ 橙の太線=届いた上の足の線 灰の点線=届いていない線 緑=場面の斜めの線 桃色=日足・4時間足の波(始点→端)、黄=その戻りの帯(50〜61.8%)。水色=A の帯(A と B が違う時)。時刻は日本時間。○×は記録で止めない。勝ち負けは見ていない", fontsize=12.5)
     reach_text = row["K09_why"]
+    note = C.a_note(row, f.get("a_wave"))
+    f = dict(f, a_band=f.get("a_wave") if note else None)
     pd_, _ = chart(fig, [.035, .767, .565, .172], d, "D", T, f, reach_text, 120, f"日足  流れ={C.ARROW[f['view']['D']]}  形={C.SHAPE[f['shape']['D']]}")
     ph, _ = chart(fig, [.035, .537, .565, .188], d, "H4", T, f, reach_text, 130, f"4時間足  流れ={C.ARROW[f['view']['H4']]}  形={C.SHAPE[f['shape']['H4']]}")
     p, I = chart(fig, [.035, .25, .565, .24], d, tf, T, f, reach_text, 160, f"{V.TFJ[tf]}(場面の足)  形={C.SHAPE[f['shape'][tf]]}  今の終値 {f['close']:.3f}")
     slant(p, f["line"], tf, other.get("K17"))
     left = [place_clear(fig, q) for q in (pd_, ph, p)]
     oscillators(fig, p, I, d, tf)
-    bottom = panel(fig, row, has_a); no_trade_marks(fig)
+    bottom = panel(fig, row, has_a, note); no_trade_marks(fig)
     OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"C_{bid}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(bid, out.stat().st_size, "文の下端", round(bottom, 3), "字の重なり(日足・4時間・場面)", left, flush=True)
 

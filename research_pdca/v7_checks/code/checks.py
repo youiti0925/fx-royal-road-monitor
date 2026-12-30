@@ -2,6 +2,8 @@
 4組目: K01・K09・K44・K45・K47・K48・K49・K50(と D04・D25 の K44 分)。どれも記録だけで入るのを止めない。勝ち負けは計算しない。
 決まりは ../SPEC.md、資料に無い決め方は ../assumptions.csv。
 python -B checks.py cut DIR B001 ...  後の足を捨てても読みが同じか
+python -B checks.py tables DIR [秒] 表だけ作る(絵は描かない)
+python -B checks.py final DIR B021 ...  docs/research/v7_checks/final20/ に絵を描く
 python -B checks.py pics DIR B001 ...  表を作った後に絵だけ描く
 python -B checks.py all DIR [秒]   同じ命令を「完了」が出るまで繰り返す(読み→表→6枚の絵)。表だけ作り直す時も同じ。
 流れ・線・波は v7_reading/code/read.py の読みだけ。ほかの項目の答えは v7_items・v7_stops の表を id で読む(数え直さない)。"""
@@ -169,12 +171,12 @@ def daily_say(z):
     return "波が読めない(日足の流れが様子見、または波の形にならない)"
 
 
-def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why="", daily=None):
+def k09(sg, extreme, close, atr_h4, h4_lines, d_lines, zone, zone_name, zone_why="", daily=None, broken=False):
     """zone = v7_items の K31 の答え(○/×/分からない)。表がまだ無ければ None。extreme=戻りの先(5分足の押し安値・戻り高値)。"""
     day_note = f"日足の戻りの帯: {daily_say(daily)}"
     day_ok = daily is not None and daily["ans"] == OK
     day_open = daily is not None and daily["ans"] == UNK
-    base = "戻りの先=" + ("無し" if extreme is None else f"{extreme:.3f}")
+    base = "戻りの先" + ("(割れた後の一番深い所)" if broken else "") + "=" + ("無し" if extreme is None else f"{extreme:.3f}")
     ztxt = {None: f"{zone_name}: まだ来ていない", OK: f"{zone_name}: 届いた", NG: f"{zone_name}: {zone_miss(zone_why)}"}.get(zone, f"{zone_name}: {zone}") + f"。{day_note}"
     if extreme is None:
         got = ([zone_name] if zone == OK else []) + (["日足の戻りの帯"] if day_ok else [])
@@ -494,15 +496,45 @@ def k44_rule():
 
 
 # ================ 読みと表を1回分まとめる ================
+def base_point(d, T, sg, q):
+    """K09 の戻りの先。q=読みの押し安値(sg=+1)・戻り高値(-1)。-> (値, その足の時刻, 割れ "yes"/"no", 元の値)。
+    T までに終値で割れている時は、その点の足から T までに閉じた5分足の一番深い値(買いは安値、売りは高値)。"""
+    if not q["found"]: return None, None, "no", None
+    if not q["broken"]: return q["px"], q["t"], "no", q["px"]
+    n = d.n_at("M5", T); end = d.end["M5"]
+    j = int(np.searchsorted(end[:n], np.datetime64(q["t"], "ns"), "left"))
+    px = d.arr["M5"][2 if sg > 0 else 1][j:n]
+    k = j + int(np.argmin(px) if sg > 0 else np.argmax(px))
+    return float(d.arr["M5"][2 if sg > 0 else 1][k]), str(end[k])[:16], "yes", q["px"]
+
+
+def a_wave(d, R, tf, sg):
+    """v7_items の A の波(4時間足の最後の一区切り)。絵に帯を描くためだけ。"""
+    w = I.wave_a(dict(R=R, d=d, tf=tf, sg=sg))
+    if w["dir"] == 0 or not w["ok"]: return None
+    return dict(lo=float(w["band_lo_px"]), hi=float(w["band_hi_px"]))
+
+
+def a_note(row, band):
+    """K09 の A と B が違う時に絵へ足す A の理由(違わなければ None)。"""
+    if row["K09"] == row["K09_A"]: return None
+    why = row["K09_A_why"]
+    zone = why.split("pips。", 1)[-1].split("。日足の戻りの帯")[0]
+    got = why.split("届いた物: ", 1)[1].split(" / ")[0] if "届いた物: " in why else "無し"
+    b = "A の帯は描けない(波が読めない)" if band is None else f"A の帯 {band['lo']:.3f}〜{band['hi']:.3f}(水色)"
+    return f"A={row['K09_A']} の理由: {b}。{zone}。A の届いた物: {got}"
+
+
 def facts(d, T, sg, tf, daily):
     """T までに分かる物だけ。d=read.prep(c)。-> dict(pickle できる)"""
     t64 = np.datetime64(T, "ns"); R = read.read_data(d, t64)
     q = R["pull_low" if sg > 0 else "rally_high"]
     n4 = d.n_at("H4", t64); atr4 = float(d.X["atr"]["H4"][n4 - 1 - d.off.get("H4", 0)])
+    px, pt, broke, orig = base_point(d, t64, sg, q)
     x = bars(d, tf, t64)
     H, L = read.pivots(d, tf); nb = d.n_at(tf, t64)
     piv = tuple(sum(q + read.WING[tf] <= nb - 1 for q in P_) for P_ in (H, L))                 # ダウの形に使える確定した山と谷の数
-    return dict(h4_void=h4_void(d, R, tf, sg), line=line_of(d, R, t64, tf, sg), dwave=daily_zone(d, R, tf, sg), piv=piv, T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=q["px"] if q["found"] else None, extreme_t=q.get("t"), atr4=atr4,
+    return dict(h4_void=h4_void(d, R, tf, sg), line=line_of(d, R, t64, tf, sg), dwave=daily_zone(d, R, tf, sg), piv=piv, T=str(T), sg=sg, tf=tf, close=R["close_px"], extreme=px, extreme_t=pt, base_broken=broke, extreme_orig=orig, extreme_orig_t=q.get("t"), a_wave=a_wave(d, R, tf, sg), atr4=atr4,
                 h4_lines=sorted({round(float(v["px"]), 3) for v in R["levels_raw"] if v["tf"] == "H4"}),
                 d_lines=sorted({round(float(v), 3) for v in read.upper_swings(d, t64, "H4")[0]}),
                 view=R["view"], shape=R["shape"], wave=R["wave"]["H4"], k01=k01(pd.Timestamp(T), sg, daily),
@@ -523,8 +555,8 @@ def assemble(f, other):
     sg, tf, g = f["sg"], f["tf"], other.get
     total01, parts, funda = f["k01"]
     zone_a = g("K31_A")
-    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)", g("K31_why", ""), f.get("dwave"))
-    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)", g("K31_A_why", ""), f.get("dwave"))
+    a09, reached = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], g("K31"), "戻りの帯B(K31)", g("K31_why", ""), f.get("dwave"), f.get("base_broken") == "yes")
+    a09a, _ = k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], zone_a, "戻りの帯A(K31_A)", g("K31_A_why", ""), f.get("dwave"), f.get("base_broken") == "yes")
     a45, r45 = f["k45"]
     items = {
         "上の足の向き": item_upper(sg, g("K08"), (f["view"]["D"], f["view"]["H4"])),
@@ -536,6 +568,8 @@ def assemble(f, other):
         "ファンダ": funda,
         "損切りの位置": item_from_table(g("K53"), g("K53_why", ""), "K53"),
     }
+    if items["上の足の向き"]["a"] == NG:                       # どの足の流れか形が逆かを文に出す(答えは変えない)
+        items["上の足の向き"]["why"] = against_feet(sg, f["view"], f["shape"], tf, NG, None) + "。" + items["上の足の向き"]["why"]
     osc = r45["n"].get("オシレーターの軸")
     yn = lambda v, why, miss: A(UNK, miss, miss_reason) if v is None else A(OK if v else NG, why)
     st = r45["n"]["状態"]
@@ -553,7 +587,7 @@ def assemble(f, other):
     o.update({"line_now": None if ln is None else round(ln["now"], 3), "line_a_t": "" if ln is None else ln["a_t"], "line_b_t": "" if ln is None else ln["b_t"]})
     dz = f.get("dwave")
     o.update({"day_zone": "" if dz is None else dz["ans"], "day_void": "" if dz is None or dz["void"] is None else round(dz["void"], 3)})
-    o.update({"K09_A": a09a["a"], "K09_A_reason": a09a["reason"], "K09_A_why": a09a["why"], "K44_axis_change": k44_change(axes),
+    o.update({"K09_base_broken": f.get("base_broken", "no"), "K09_base_px": "" if f["extreme"] is None else round(f["extreme"], 3), "K09_A": a09a["a"], "K09_A_reason": a09a["reason"], "K09_A_why": a09a["why"], "K44_axis_change": k44_change(axes),
               "K01_funda8": funda["a"], "K48_against": sum(v["a"] == NG for v in items.values()), "K49_lo": lo, "K49_hi": hi})
     o.update({f"K01_{k}": "集めていない" if v is None else side_word(sg, v) for k, (v, _) in parts.items()})
     for pre, group in (("K47", items), ("K49", axes), ("K50", q)):
@@ -654,7 +688,7 @@ def scenes():
 
 def stamp():
     """読みの控えの印。読み・日ごとのデータ・控えを作る関数のどれかが変わったら作り直す。"""
-    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, daily_zone, h4_void, I.scene_line, I.side_of))
+    code = "".join(inspect.getsource(f) for f in (load_daily, ny_date, jp_known, k01, bars, judge45, k45, facts, line_of, daily_zone, h4_void, base_point, a_wave, I.wave_a, I.scene_line, I.side_of))
     return hashlib.sha256((code + "".join(sha(src(rel)) for rel in FILES)).encode()).hexdigest()
 
 
@@ -757,11 +791,11 @@ def run_final(folder, ids):
         print("読み直して前の控えと違う番号", [i for i in ids if repr(F[i]) != repr(S[i])])
         S = F
     import checks_pics
-    checks_pics.OUT = checks_pics.OUT / "final20"
+    checks_pics.OUT = checks_pics.OUT / os.environ.get("V7_PIC_DIR", "final20")
     checks_pics.six(c, S, others, T, ids)
 
 
-def run_all(folder, budget=40.0):
+def run_all(folder, budget=40.0, pictures=True):
     folder = Path(folder); folder.mkdir(parents=True, exist_ok=True)
     mark = folder / "read.sha"                              # 読みが変わったら c.pkl も作り直す
     if not mark.exists() or mark.read_text() != sha(Path(read.__file__)):
@@ -781,13 +815,15 @@ def run_all(folder, budget=40.0):
         print("続き: 同じ命令をもう一度"); return
     others, note = load_others()
     T = write_tables((S, others, note))
-    import checks_pics
-    checks_pics.six(c, S, others, T)
+    if pictures:
+        import checks_pics
+        checks_pics.six(c, S, others, T)
     print("完了")
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "all": run_all(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 40.0)
+    elif sys.argv[1] == "tables": run_all(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 40.0, pictures=False)
     elif sys.argv[1] == "cut": run_cut(sys.argv[2], sys.argv[3:])
     elif sys.argv[1] == "pics": run_pics(sys.argv[2], sys.argv[3:])
     elif sys.argv[1] == "final": run_final(sys.argv[2], sys.argv[3:])

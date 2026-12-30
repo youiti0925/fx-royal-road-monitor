@@ -186,6 +186,38 @@ def test_d04_every_unknown_is_traced():
     assert not ((u["理由の種類"] == NOMAT) & (u["無い物"] == C.NODATA)).any()
 
 
+def test_broken_pull_point_moves_to_the_deepest_bar_since_then():
+    n = 8; end = np.datetime64("2022-06-01T00:05", "ns") + np.arange(n) * np.timedelta64(5, "m")
+    for sg in SIDES:
+        base = 140.0; low = base + sg * np.array([.3, 0, .2, -.1, -.4, -.2, .1, -.9])     # 7本目は T より後
+        d = C.read.D({"M5": (low, low + .05, low - .05, low)}, {"M5": end}, {})
+        px = lambda j: low[j] - sg * .05
+        q = dict(found=1, px=float(px(1)), t=str(end[1])[:16], broken=1)
+        v, t, broke, orig = C.base_point(d, end[6], sg, q)
+        assert broke == "yes" and abs(v - px(4)) < 1e-9 and t == str(end[4])[:16] and orig == q["px"]
+        assert C.base_point(d, end[6], sg, dict(q, broken=0)) == (q["px"], q["t"], "no", q["px"])
+        assert C.base_point(d, end[6], sg, dict(found=0)) == (None, None, "no", None)
+        assert "割れた後の一番深い所" in C.k09(sg, v, v, .5, [], [], NG, "帯B", broken=True)[0]["why"]
+        assert "割れた後" not in C.k09(sg, v, v, .5, [], [], NG, "帯B")[0]["why"]
+
+
+def test_a_reason_is_shown_only_when_a_and_b_differ():
+    why = "戻りの先=140.000 幅±12pips。戻りの帯A(K31_A): 届いた。日足の戻りの帯: x / 届いた物: 戻りの帯A(K31_A) / y"
+    for b, a in ((NG, OK), (OK, NG)):
+        t = C.a_note(dict(K09=b, K09_A=a, K09_A_why=why), dict(lo=136.757, hi=137.497))
+        assert f"A={a}" in t and "136.757〜137.497" in t and "A の届いた物: 戻りの帯A(K31_A)" in t
+    assert C.a_note(dict(K09=OK, K09_A=OK, K09_A_why=why), None) is None
+
+
+def test_k08_no_says_which_flow_or_shape_is_against():
+    t = pd.read_csv(C.HERE / "tables/checks_131.csv", comment="#", keep_default_na=False)
+    bad = t[t["K47_上の足の向き"] == NG]
+    assert len(bad) and all(("流れが" in w.split("。K08=×")[0]) or ("形が" in w.split("。K08=×")[0]) or "上の足(4時間足・日足)が逆" in w for w in bad["K47_上の足の向き_why"])
+    for sg in SIDES:                                      # 流れは同じ向きで、形だけ逆の時は「形」と出る
+        txt = C.against_feet(sg, dict(D=sg, H4=sg, M5=sg), dict(D=-sg, H4=sg, M5=sg), "M5", NG, None)
+        assert "日足が逆(形が" in txt and "流れが" not in txt
+
+
 # ---------------- K45 ----------------
 def frame(close):
     c = np.asarray(close, float); o = np.r_[c[0], c[:-1]]
