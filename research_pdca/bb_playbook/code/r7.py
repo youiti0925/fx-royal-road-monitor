@@ -170,13 +170,14 @@ def picks():
     return pd.concat([first, pick(ok.drop(first.index))]).assign(picture=[f"R7_{i:03d}" for i in range(1, 13)])
 
 
-def draw_all():
+def draw_all(todo=None, sig=None, ctx=None, out=OUT, top=None, extra_fn=None):
+    """引数なし=第 7 回の 12 枚。第 8 回(r8.py)は回の表・合図・足・置き場所・4 つの確認を渡す。"""
     import draw as D                                                          # matplotlib の設定と足の描き方
     plt, Image = D.plt, D.Image
-    OUT.mkdir(parents=True, exist_ok=True)
-    s = base().set_index("id")
-    b, h, x, y, _ = context(load(), "M5H1")
-    for it in picks().to_dict("records"):
+    out.mkdir(parents=True, exist_ok=True)
+    s = (base() if sig is None else sig).set_index("id")
+    b, h, x, y, _ = context(load(), "M5H1") if ctx is None else ctx
+    for it in (picks() if todo is None else todo).to_dict("records"):
         r = s.loc[it["id"]]
         buy = r.side == "buy"
         sg, k, t1 = 1 if buy else -1, int(r.k), r.tactic == "T1"
@@ -190,13 +191,14 @@ def draw_all():
         left = fig.add_axes([.035, .065, .215, .815])
         ax = fig.add_axes([.285, .065, .475, .815])
         j = int(h.index[h.t == r.ctx_bar_utc][0])
-        i = np.arange(80)
-        D.bands(left, i, y, j - 79, j + 1)
-        D.candles(left, i, *(h[n].values[j - 79:j + 1] for n in "ohlc"), "#1a9850", "#d73027")
+        h0 = max(0, j - 79)
+        i = np.arange(j + 1 - h0)
+        D.bands(left, i, y, h0, j + 1)
+        D.candles(left, i, *(h[n].values[h0:j + 1] for n in "ohlc"), "#1a9850", "#d73027")
         left.axhline(r.close, color="black", lw=.9, ls=":")
         left.text(1, r.close, "合図の時の値段", fontsize=11, va="bottom", bbox=dict(fc="white", ec="none", pad=0, alpha=.8))
         left.set_title(f"60分足  中心線 {D.DIR_JA[r.ctx_dir]}(傾き {r.ctx_slope:+.2f})\n実線=±2σ 点線=±3σ 桃=21本平均", fontsize=12)
-        left.set_xticks([0, 40, 79], [f"{h.t.iat[j - 79 + t] + JST:%m/%d\n%H:%M}" for t in (0, 40, 79)], fontsize=10)
+        left.set_xticks([0, (j - h0) // 2, j - h0], [f"{h.t.iat[h0 + t] + JST:%m/%d\n%H:%M}" for t in (0, (j - h0) // 2, j - h0)], fontsize=10)
         first = int(r.touch_i if t1 else r.dip_i)
         start = min(k - 74, first - 8)
         n = k - start + 1
@@ -267,15 +269,21 @@ def draw_all():
                 extra = f" 中心線から{int(it['p10_bars'])}本"
             elif p == "P11" and not t1:
                 extra = f" 戻り{it['p11_rise_sigma']:.1f}σ {int(it['p11_bars_bounce_to_3'])}本 ③差{it['p11_third_dist']:+.2f}"
+            if extra_fn:
+                extra = extra_fn(p, it, extra)
             lines.append((f"{p} {it[p]:　<1} {SHORT[p]}{extra}", it[p]))
-        fig.text(.772, .895, "資料の 19 項目", fontsize=14, va="top")
+        y0_list, step = (.862, .0315) if not top else (.732, .028)
+        if top:
+            for q, (text, ans) in enumerate(top(it)):
+                fig.text(.772, .915 - q * .028, text, fontsize=14 if q == 0 else 13, va="top", color="#006400" if ans == "○" else "#d00000")
+        fig.text(.772, .895 if not top else .762, "資料の 19 項目", fontsize=14, va="top")
         for q, (text, ans) in enumerate(lines):
-            fig.text(.772, .862 - q * .0315, text, fontsize=11.5, va="top", color={"×": "#d00000", "分からない": "#a05a00", "対象外": "#888888"}.get(ans, "black"))
+            fig.text(.772, y0_list - q * step, text, fontsize=11.5, va="top", color={"×": "#d00000", "分からない": "#a05a00", "対象外": "#888888"}.get(ans, "black"))
         num = [f"損切り {r.stop_pips:.1f}pips・利確 {r.band2_pips:.1f}pips・{r.rr_2sigma:.1f}倍",
                f"バンド幅 {r.band_width_pips:.1f}pips・スプレッド {r.spread_pips:.1f}pips",
                *([f"注意:発表±60分 {r.release_types}"] if r.release_60m == "○" else []), *(["注意:窓・空きの後60分以内"] if r.after_gap == "○" else [])]
-        fig.text(.772, .862 - 19 * .0315 - .012, "\n".join(num), fontsize=11.5, va="top", linespacing=1.6)
-        path = OUT / f"{it['picture']}.png"
+        fig.text(.772, y0_list - 19 * step - .012, "\n".join(num), fontsize=11.5, va="top", linespacing=1.6)
+        path = out / f"{it['picture']}.png"
         fig.savefig(path)
         plt.close(fig)
         for colors in (128, 64, 32):
