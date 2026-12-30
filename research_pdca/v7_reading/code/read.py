@@ -118,6 +118,12 @@ def h4_held(d):
 
 
 # ---------------- 読みの流れ(深く戻したら様子見) ----------------
+def step(a, b):
+    """山(谷)の値段 a→b。+1=切り上げ、-1=切り下げ、0=同じ高さ(差が TOUCH=1pip 以下。AI の仮定)。"""
+    x = b - a
+    return 1 if x > TOUCH + EPS else -1 if x < -TOUCH - EPS else 0
+
+
 def view_series(d, tf, series):
     """足ごとの (読みの流れ, 深く戻した事があるか, 端の後に終値で一番深く戻した割合, 様子見が終わって元の向きに戻ったか)。
     端(今の向きの一番先。ひげ)の足から後の終値が、始点→端の 61.8% より深ければ様子見。端の更新か向き・始点の変化で数え直す。
@@ -130,7 +136,7 @@ def view_series(d, tf, series):
         def aligned(sg, k, i):
             for P, p in ((H, h), (L, l)):
                 q = P[np.searchsorted(P, k):np.searchsorted(P, i - WING[tf], "right")][-2:]
-                if len(q) < 2 or not sg * (p[q[1]] - p[q[0]]) > EPS: return False
+                if len(q) < 2 or step(p[q[0]], p[q[1]]) != sg: return False
             return True
         key, E, st, worst, deepest = None, 0.0, 0.0, 0.0, -1
         for i in range(n):
@@ -483,8 +489,8 @@ def shape(d, T, tf):
     n = d.n_at(tf, T); _, h, l, _ = d.arr[tf]; H, L = pivots(d, tf)
     H = sorted(q for q in H if q + WING[tf] <= n - 1)[-2:]; L = sorted(q for q in L if q + WING[tf] <= n - 1)[-2:]
     if len(H) < 2 or len(L) < 2: return 0
-    a, b = h[H[1]] - h[H[0]], l[L[1]] - l[L[0]]
-    return 1 if a > EPS and b > EPS else -1 if a < -EPS and b < -EPS else 0
+    a, b = step(h[H[0]], h[H[1]]), step(l[L[0]], l[L[1]])
+    return a if a == b else 0
 
 
 # ---------------- 読み ----------------

@@ -46,9 +46,19 @@ for name, extra, want in (
     print(name, "(読み, 深い事, 終わった, M166)=", got, "OK" if got == want else f"違う(期待 {want})")
     assert got == want
 
+# 同じ高さ(差が 1pip 以下)。ちょうど 1pip は同じ高さ
+for a, b, want in ((140.000, 140.010, 0), (140.010, 140.000, 0), (140.000, 140.009, 0), (140.000, 140.011, 1), (140.011, 140.000, -1), (114.00, 114.01, 0)):
+    got = read.step(a, b); print("step", a, b, got, "OK" if got == want else f"違う(期待 {want})"); assert got == want
+for name, top, want in (("山の差ちょうど1pip", 114.01, (0, 1, 0, 1)), ("山の差1pip未満", 114.005, (0, 1, 0, 1)), ("山の差1pip超", 114.02, (1, 1, 1, 1))):
+    got = run(deep + zig(106, 114, 109, top, 112, 113), back=True)
+    print(name, "(読み, 深い事, 終わった, M166)=", got, "OK" if got == want else f"違う(期待 {want})")
+    assert got == want
+
 if len(sys.argv) > 1:                                  # 実データ。4時間足の「大きい波と今の波が逆」
     import test_read
     d = read.prep(test_read.load(sys.argv[1])[1])
+    T9 = dict(test_read.times())["B117"].replace(" ", "T"); R9 = read.read_data(d, T9)
+    print("B117 5分足", R9["view"]["M5"], R9["view_back"]["M5"]); assert (R9["view"]["M5"], R9["view_back"]["M5"]) == (-1, 1)
     cases = (("M450 2022-11-24 15:00(日本時間)", "2022-11-24T06:00", (-1, 0)),
              ("B129", dict(test_read.times())["B129"].replace(" ", "T"), (0, 1)))
     for name, T, want in cases:
