@@ -1,0 +1,5 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+size,breaks,confirmed,touched,turned,passed,line_entries,all_entries,per_week,buy,sell,turned_stop_lt_3spread,entry_stop_lt_3spread
+BIG,50,24,10,5,0,0,3,0.12,0,0,0,0
+SMALL,81,46,18,13,3,3,15,0.58,2,1,0,0
+両方,131,70,28,18,3,3,18,0.7,2,1,0,0
