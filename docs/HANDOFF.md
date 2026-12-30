@@ -16,7 +16,7 @@
 
 ## 2. 今の本当の状態
 - **儲かる方法は、まだ見つかっていない。** 今までの成績は全部「実験」で、王道の検証と呼べる物は 1 つも無い。
-- **プログラムはまだ直っていない。** 直っていない不具合は 25 個、直ったと確かめ終わった物は 4 個(D05・D07・D08・D22)。何をどこまで直すかは `docs/research/DEFECT_STATUS.md`。
+- **プログラムはまだ直っていない。** 直っていない不具合は 24 個、直ったと確かめ終わった物は 5 個(D05・D06・D07・D08・D22)。何をどこまで直すかは `docs/research/DEFECT_STATUS.md`。
 - 資料の必須 45 項目:入っている 16・半分 29(前の作りでの数。今つなぎ直していて、新しい読みでは 45 個とも「未確認」)。
 - 直す前のプログラムが見つけた場面(131 回)は、正しくない土台。勝ち負けや割合を語る数字に使わない。読みの試運転にだけ使い、直ったら捨てる。
 
@@ -36,13 +36,20 @@
 
 ### 同時に動いている作業(2026-12-30 15:25 UTC。所有者 M594・M595)
 1. 45 項目:`research_pdca/v7_items/`。初めての 6 枚(`docs/research/v7_items/unseen1/`)と、2 組目(11 項目)。
-2. `research_pdca/v7_guard/`:D05(要人発言)・D07(前のアプリ)・D08(損切りと利確の封)は直った。D06(口先介入)は言葉の強さの順を足す所。封は git の履歴を全部見るので、数える時は履歴を切らずに取り出す(`git fetch --unshallow`)。
-3. Fable と Opus の比べ:`docs/research/model_test/PLAN.md`。Opus は採点済み、Fable は待ち。
-4. ボリンジャーバンド(プレイブック):`research_pdca/bb_playbook/PLAN_R7.md`。王道と混ぜない。成績はまだ数えていない。
+2. `research_pdca/v7_guard/`:D05(要人発言)・D07(前のアプリ)・D06(口先介入)・D08(損切りと利確の封)は直った。封は git の履歴を全部見るので、数える時は履歴を切らずに取り出す(`git fetch --unshallow`)。
+3. Fable と Opus の比べ:終わった。`docs/research/model_test/RESULT.md`。どう使うかは所有者が決める。
+4. ボリンジャーバンド(プレイブック):止めた。所有者の答え待ち。絵 12 枚で「入る」と思えたのは 1 枚。`research_pdca/bb_playbook/FIX_HISTORY.md` の 8。王道と混ぜない。成績は数えていない。
 作業役の途中の物も git に入れる。途中の物は、AI(設計)の点検がまだ、と読む。
 
 ### 予定(AI の見積もり。所有者 M598。止まらずに進んだ場合)
 2 段階目 3〜5 時間、3 段階目 1〜2 時間、4 段階目 2〜4 時間、5 段階目 1〜2 時間。合わせて 7〜13 時間(日本時間 12-31 の朝 7 時半〜昼 1 時半ごろ)。直しがやり直しになれば 1 日くらい。負けていれば、原因を直して数え直すので、さらに延びる。
+
+### 別の場所で動かす時(2026-12-30 に、まっさらな場所へ取り出して確かめた)
+1. `git clone`(中身は約 3.5 GB)。Python は 3.13、pandas 3.0・numpy 2.5・matplotlib 3.11 で動いた。
+2. `python -B research_pdca/missing_items/code/get_data.py`。git に入れていない 4 つの公開データ(米の金利 2 つ・日本の金利・S&P500)を取り直す。
+3. `python -B research_pdca/v7_items/code/items.py run 作業フォルダ` で読みが動く。
+確かめたのは、データの読み込みと 1 場面の読みまで。131 場面全部はその場所では動かしていない。
+前のアプリとの比べ(`v7_guard/code/d07_*.py`)だけは、前のアプリの置き場所を中の道(path)に合わせる必要がある。
 
 ## 4. この後の順番(飛ばさない)
 1. 固定の 12 枚が全部、目と合う。
@@ -80,4 +87,4 @@
 - 今までの結果:`docs/research/RESULTS_LEDGER.md`
 - 所有者の言葉(原文):`research_pdca/materials/owner_messages.txt`、売買の決まり:`research_pdca/materials/OWNER_TRADE_RULES.md`
 - 45 項目:`research_pdca/materials/CORE.csv`
-- 別の手法(王道と混ぜない):休んでいる `research_pdca/scalp_bb1m/`、作業中の `research_pdca/bb_playbook/`
+- 別の手法(王道と混ぜない):休んでいる `research_pdca/scalp_bb1m/`、所有者の答え待ちの `research_pdca/bb_playbook/`

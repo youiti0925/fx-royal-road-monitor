@@ -1,5 +1,9 @@
-"""実験。観測専用 / READY通知不可 / 売買未使用。14項目の絵(場面の足1枚+右に答え)。T より後の足は描かない。入る・損切り・利確は描かない。
-python -B item_pics.py DIR [--out unseen1] B001 ..."""
+"""実験。観測専用 / READY通知不可 / 売買未使用。項目の絵(場面の足+右に答え)。T より後の足は描かない。入る所・損切り・利確の線は描かない。
+python -B item_pics.py DIR [--out unseen1] B001 ...      1組目(I_)
+python -B item_pics.py DIR --two B001 ...                2組目(J_)
+
+picture_gate(scripts/picture_gate.py、利確が2倍に足りない場面を「入る」と描かせない)について: この絵には入る値段・損切り・利確が無いので、
+headline() に渡す値段が無い。代わりに no_trade_marks() で、そういう線の名前が絵に混ざったら止める。"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -18,7 +22,9 @@ from PIL import Image                                        # noqa: E402
 OUT = HERE.parents[1] / "docs/research/v7_items"
 NAME = dict(K07="4つの足の流れを記録", K08="上の足に逆らわない", K13="6つの足の形(ダウ)", K14="入る向きの構造が生きている", K15="入る足の流れと同じ向き",
             K17="線の条件(所有者の決まり)", K18="一番急か一番外からの線", K20="足した条件で線が消えていない", K22="斜めの線を引いて使う", K23="すぐ後ろの水平線の4条件",
-            K25="狭くなる型の中では入らない", K27="抜けの3つの印", K28="抜けの確認(0.3ATRと次の足)", K38="型の名前")
+            K25="狭くなる型の中では入らない", K27="抜けの3つの印", K28="抜けの確認(0.3ATRと次の足)", K38="型の名前",
+            K24="線でなく帯で待つ", K29="3つの根拠がそろう", K30="根拠の数が2以上", K31="根拠A 戻り50〜61.8%", K33="根拠B 首を抜けた反転の型", K34="二つの山(底)の差",
+            K36="根拠C 役割が変わった線", K40="根拠の帯の中の反転の足", K41="足の型の名前", K42="確認足(実体ATR1倍)", K43="抜けた後の戻り")
 ORG = "#ef6c00"
 COL = {"○": "#1b8a5a", "×": "#c62828"}
 
@@ -77,8 +83,13 @@ def chart(fig, x):
     P.place(fig, p)
 
 
-def panel(fig, A):
-    r = fig.canvas.get_renderer(); y = [.955]; right = fig.bbox.x1 - 8
+def no_trade_marks(fig):
+    for t in fig.findobj(P.plt.Text):
+        assert not t.get_text().startswith(("入る ", "入る所", "損切り ", "損切り線", "利確 ", "利確線")), t.get_text()
+
+
+def panel(fig, A, items=None, top=.955):
+    r = fig.canvas.get_renderer(); y = [top]; right = fig.bbox.x1 - 8
 
     def line(s, col="black", fs=13, step=.0182):
         t = fig.text(.615, y[0], s, color=col, fontsize=fs); cut = len(s)
@@ -90,7 +101,7 @@ def panel(fig, A):
             line("   " + s[cut:].lstrip(), col, fs, step); return
         y[0] -= step
 
-    for k in I.ITEMS:
+    for k in items or I.ITEMS:
         a, why = A[k]
         line(f"{k} {NAME[k]} : {a}", COL.get(a, "#e65100"), 15, .0185)
         line("   " + why, "#212121", 12.5, .0163)
@@ -103,14 +114,107 @@ def one(c, s, out_dir=None):
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
     fig.text(.008, .972, f"{s['id']}  14項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
     fig.text(.035, .93, "絵の時刻は日本時間。右の文は UTC(−9時間)。◇山1・谷2=形(K13)に使った山谷。灰の点線=ほかの候補の線。橙=すぐ後ろの水平線。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
-    chart(fig, x); bottom = panel(fig, A)
+    chart(fig, x); bottom = panel(fig, A); no_trade_marks(fig)
     folder = OUT / out_dir if out_dir else OUT
     folder.mkdir(parents=True, exist_ok=True); out = folder / f"I_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
+    dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
+
+
+def mark_time(p, t, px, text, color, up, marker="o", size=13):
+    """時刻 t の足に印。まだ閉じていない足なら次の場所、枠より左なら描かない。-> 描いたか"""
+    j = p.x(t)
+    if j < 0 or not (p.lo <= px <= p.hi): return False
+    j = min(j, p.n - p.a)
+    p.ax.plot(j, px, marker, ms=size, mfc="none", mec=color, mew=2.4)
+    ha = "right" if j > .82 * (p.n - p.a) else "center"
+    p.label(text, (j, px), color, 12, [(0, 14 if up else -14, ha, "bottom" if up else "top")] + P.around(up, ha))
+    return True
+
+
+def chart2(fig, x):
+    d, R, tf, sg = x["d"], x["R"], x["tf"], x["sg"]; T = np.datetime64(R["T"], "ns"); n = d.n_at(tf, T)
+    e, kind = I.scene_line(x); A = I.scene_atr(x)
+    nk = I._neck(x); opp = nk["name"] == "なし" and I._neck(x, True)["name"] != "なし"
+    if opp: nk = I._neck(x, True)
+    need = [n - 90] + ([int(e["ln"][0]) - 4] if e is not None else [])
+    if nk["name"] != "なし": need.append(int(np.searchsorted(d.end[tf], np.datetime64(nk["a_t"], "ns"))) - 6)
+    p = P.Panel(fig, [.035, .385, .565, .52], d, tf, T, max(min(need), n - 300)); P.swings(p, T)
+    h_, l_ = d.arr[tf][1], d.arr[tf][2]
+    if e is not None:
+        ln = e["ln"]; col = P.PUR if sg > 0 else P.BLUE; xs = np.arange(max(int(ln[0]), p.a), p.n + 1); y = v6h.at(ln, xs)
+        p.ax.plot(xs - p.a, y, color=col, lw=2.4); p.ax.fill_between(xs - p.a, y - .25 * A, y + .25 * A, color=col, alpha=.14, lw=0)
+        j = max(int(ln[0]), p.a) + (p.n - max(int(ln[0]), p.a)) // 3
+        p.label("場面の線と帯±0.25ATR(K24)", (j - p.a, float(v6h.at(ln, j))), col, 13, [(0, 16, "center", "bottom")] + P.around(True, "center"))
+        if e["brk_t"] and e["state"] != "抜けていない":
+            t = e.get("dec_t") or e["brk_t"]; i = int(np.searchsorted(d.end["M5"], np.datetime64(t, "ns")))
+            mark_time(p, t, float(d.arr["M5"][3][i]), "抜けた足(K43)", "black", sg > 0, "s")
+        if e["back_t"]:
+            i = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns")))
+            mark_time(p, e["back_t"], float(d.arr["M5"][3][i]), "返した足(K43)", "black", sg < 0, "D")
+    if nk["name"] != "なし":
+        g = "#2e7d32"; x0 = max(p.x(nk["a_t"]), 0)
+        p.hline(nk["neck_px"], "", g, 1.8, "-.", x0=x0)
+        p.label(f"首(K33){'・逆の型' if opp else ''}", (x0, nk["neck_px"]), g, 12, [(-6, 0, "right", "center"), (0, 8, "left", "bottom"), (0, -8, "left", "top")])
+        up = nk["name"].startswith(("二つの山", "三尊"))
+        for k, (t, px) in enumerate(((nk["a_t"], nk["a_px"]), (nk["b_t"], nk["b_px"]))):
+            mark_time(p, t, px, f"{'山' if up else '底'}{k + 1}", g, up, "D", 10)
+    q = I._role(x)[0]
+    if q is not None:
+        if p.hline(q["px"], "", ORG, 2.0): p.label("役割が変わった線(K36)", (3, q["px"]), ORG, 12, [(0, 4, "left", "bottom"), (0, -4, "left", "top")])
+    ks = [("5分足", I._m5(x, d.n_at("M5", T) - 1, d.n_at("M5", T))[0]), ("15分足", I._m15_last(x))]
+    used = False
+    for tfj, k in ks:
+        if I.rev_candle(k, sg) and not used:
+            used = mark_time(p, str(np.datetime64(k["time"], "m")), k["l"] if sg > 0 else k["h"], f"反転の足{tfj}(K40)", "#ad1457", sg < 0, "*", 16)
+    p.ax.plot(p.n - p.a, R["close_px"], "<", ms=11, color="black")
+    p.ax.set_title(f"{P.TFJ[tf]}(場面の足)  入る向き={'買い' if sg > 0 else '売り'}  型={R['pattern'][tf]['name']}  今の終値 {R['close_px']:.3f}", fontsize=16, loc="left")
+    P.place(fig, p)
+
+
+def wave_panel(fig, x):
+    """4時間足の波と戻りの帯(K31)。役割の線の3つの足(K36)もここに。"""
+    d, R, sg = x["d"], x["R"], x["sg"]; T = np.datetime64(R["T"], "ns"); n = d.n_at("H4", T); w = R["wave"]["H4"]
+    q = I._role(x)[0]
+    need = [n - 90]
+    if w["ok"]: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(w["start_t"], "ns"))) - 4)
+    if q is not None: need.append(int(np.searchsorted(d.end["H4"], np.datetime64(q["role_marks"][-1], "ns"))) - 6)
+    p = P.Panel(fig, [.035, .045, .565, .27], d, "H4", T, max(min(need), n - 420))
+    if w["ok"]:
+        x0, x1 = max(p.x(w["start_t"]), 0), p.x(w["end_t"])
+        p.ax.plot([x0, x1], [w["start_px"], w["end_px"]], color=P.BRN, lw=1.4, ls="--")
+        p.ax.fill_between([x1, p.n - p.a + 4], w["band_lo_px"], w["band_hi_px"], color="#fbc02d", alpha=.35, lw=0)
+        p.mark(w["end_t"], w["end_px"], f"端 {w['end_px']:.3f}", P.BRN, w["dir"] > 0, "D", 9)
+        if p.lo <= w["start_px"] <= p.hi: p.mark(w["start_t"], w["start_px"], f"始点 {w['start_px']:.3f}", P.BRN, w["dir"] < 0, "D", 9)
+        mid = (w["band_lo_px"] + w["band_hi_px"]) / 2
+        if p.lo <= mid <= p.hi: p.label("帯50〜61.8%(K31)", (p.n - p.a, mid), "#8d6e00", 12, [(0, 0, "right", "center"), (-120, 0, "right", "center")])
+    if q is not None and p.hline(q["px"], "", ORG, 1.6):
+        for t, word in [(t, "止") for t in q["role_marks"][-2:]] + [(q["role_brk_t"], "抜")] + ([(q["conf_t"], "返")] if q["conf_t"] else []):
+            if p.x(t) >= 0: mark_time(p, t, q["px"], word, ORG, word == "抜", "o", 11)
+    p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})と戻りの帯。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)", fontsize=14, loc="left")
+    P.place(fig, p)
+
+
+ARROW = {1: "上", -1: "下", 0: "様子見"}
+
+
+def two(c, s):
+    x, A = I.answer(c, s); R = x["R"]
+    fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
+    fig.text(.008, .972, f"{s['id']}  2組目11項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
+    fig.text(.035, .935, "絵の時刻は日本時間。右の文は UTC(−9時間)。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
+    chart2(fig, x); wave_panel(fig, x)
+    g = I.axes(x)
+    fig.text(.615, .95, "根拠: " + "  ".join(f"{I.AXIS_NAMES[k]}={v}" for k, v in g.items()), fontsize=13)
+    bottom = panel(fig, A, I.ITEMS2, .92); no_trade_marks(fig)
+    OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"J_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 
 
 if __name__ == "__main__":
     m1, c = I.test_read.load(sys.argv[1]); S = {s["id"]: s for s in I.scenes()}
     ids = sys.argv[2:]; out_dir = None
-    if ids[0] == "--out": out_dir, ids = ids[1], ids[2:]
+    if ids[0] == "--two":
+        for bid in ids[1:]: two(c, S[bid])
+        ids = []
+    if ids and ids[0] == "--out": out_dir, ids = ids[1], ids[2:]
     for bid in ids: one(c, S[bid], out_dir)

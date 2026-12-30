@@ -1,9 +1,11 @@
 import sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
 sys.dont_write_bytecode=True
-sys.path.insert(0,'/home/user/fx-royal-road-monitor/research_pdca/v6_three_ways/code'); 
+sys.path.insert(0,str(ROOT/'research_pdca/v6_three_ways/code')); 
 import fix; from fix import v6,v6h,np,pd
 c=v6.load_all()[1]; d=c.d
-D=pd.read_csv('/home/user/fx-royal-road-monitor/research_pdca/v6_three_ways/tables/breaks.csv',comment='#',low_memory=False)
+D=pd.read_csv(str(ROOT/'research_pdca/v6_three_ways/tables/breaks.csv'),comment='#',low_memory=False)
 def majors(T,sg,e):
     out=[]
     for tf,nm in(('H4','4時間足'),('D','日足')):

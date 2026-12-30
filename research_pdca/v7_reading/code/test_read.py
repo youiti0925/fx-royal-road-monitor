@@ -51,7 +51,7 @@ def canon(x, key="", mirror=False, parent=""):
     if key in ("ln", "U", "Dn"): return line(x, mirror)
     if isinstance(x, list):
         v = [canon(i, key, mirror, parent) for i in x]
-        return sorted(v, key=repr) if key == "levels" else v
+        return sorted(v, key=repr) if key in ("levels", "levels_raw") else v
     if isinstance(x, str): return NAMES.get(x, x) if mirror else x
     if x is None: return None
     f = float(x)

@@ -184,6 +184,29 @@ def cases2():
     yield "K43", NG, two_(upper(entry(FLAT, "抜け失敗", brk=50)))
 
 
+def neck_data(closes, sg):
+    """D30 の作り物: 山(sg=+1)か底(sg=-1)を足20・30に置き、その後の終値を closes で決める。100を中心に下げた形を上下反転する。"""
+    o = np.full(N, 100.0); h = np.full(N, 100.1); l = np.full(N, 99.9); c = np.full(N, 100.0)
+    h[20], h[30] = 101.0, 101.0; l[25] = 99.5                  # 山101.0が2つ、首99.5
+    for j, v in closes.items(): c[j] = v; h[j] = max(h[j], v); l[j] = min(l[j], v)
+    if sg < 0: o, h, l, c = 200 - o, 200 - l, 200 - h, 200 - c
+    d = data(piv_h=(20, 30) if sg > 0 else (), piv_l=() if sg > 0 else (20, 30))
+    for t in read.TFS: d.arr[t] = (o, h, l, c)
+    d.arr["M5"] = (o, h, l, c)
+    return d
+
+
+def test_d30():
+    for sg, key, mark in ((1, "tops", "(山を超えた)"), (-1, "bottoms", "(底を割った)")):
+        got = lambda cl: read.necks(neck_data(cl, sg), T, "M5")[key]
+        assert got({})["name"] != "なし" and got({})["kind"] == "候補"
+        assert got({40: 101.009})["name"] != "なし"                              # 1pip以内は越えた事にしない
+        assert got({40: 101.05})["name"] == "なし"                               # 首を抜ける前に越えた → 取り消し
+        a = got({35: 99.4}); assert a["kind"] == "成立" and not a["broke"]
+        b = got({35: 99.4, 40: 101.05}); assert b["kind"] == "成立" and b["broke"] and b["name"].endswith(mark) and b["state"] == "抜け失敗"
+        assert I._neck_answer(two_(necks=b, sg=-sg))[0] == NG
+
+
 def fake():
     bad = 0; seen = {}
     F = {**I.FUNCS, **I.FUNCS2}
@@ -192,6 +215,22 @@ def fake():
         seen.setdefault(k, set()).add(want)
         if got != want: bad += 1
         print(k, "期待", want, "結果", got, "OK" if got == want else f"違う: {why}")
+    test_d30()
+    # K23: まとめた後は前側の線だけでも、まとめる前の後ろ側の線を選ぶ
+    r = I._level(x(reading(levels=[level(px=100.01)], levels_raw=[level(px=100.01), level(px=99.99)]))); assert r["px"] == 99.99
+    # K27: 抜け失敗は×。日足も4時間足も様子見なら(2)は×
+    low_ = np.full(N, 99.0); low_[20], low_[30] = 98.0, 98.5
+    hh = H.copy(); hh[45] = 105.0 + SL * (50 - 10)
+    got = I.k27(x(upper(entry(LN, "抜け失敗", brk=50)), data(h=hh, l=low_, piv_h=(45,), piv_l=(20, 30)))); assert got[0] == NG and "失敗した抜け" in got[1], got
+    got = I.k27(x(upper(entry(LN, "次の足待ち", brk=50), view={t: 0 for t in read.TFS}), data(h=hh, l=low_, piv_h=(45,), piv_l=(20, 30))))
+    assert got[0] == NG and "(2)上の足と同じ向き=×" in got[1]
+    # K28: 状態を決めた足から抜け幅を出す
+    e_ = entry(LN, "はっきり抜けた", brk=45); e_.update(dec_t=str(END[50])[:16], reached=1)
+    assert f"{str(END[50])[:16]}の抜け幅" in I.k28(x(upper(e_), line_data()))[1]
+    assert I.k20(x())[0] == NA                                       # 場面の線も引ける線も無い
+    assert I.k20(x(d=line_data()))[0] == OK or I.k20(x(d=line_data()))[0] == UNK
+    cr_ = np.full(N, 100.0); cr_[25] = 110.0
+    assert I.k20(x(d=line_data(c=cr_)))[0] == NG                     # 場面の線が無くても、足した条件で消えれば×
     assert set(seen) == set(I.ITEMS + I.ITEMS2)
     assert I._pattern_break(x(reading(pattern=dict(M5=dict(name="上昇フラッグ"), M15=dict(name="なし")),
                                       slant=dict(M5=dict(upper=[entry(LN, "はっきり抜けた")], lower=[]), M15=dict(upper=[], lower=[])))))[0] == OK

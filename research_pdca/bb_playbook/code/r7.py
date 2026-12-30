@@ -17,18 +17,18 @@ DATES = ["signal_utc", "signal_jst", "entry_utc", "entry_jst", "ctx_bar_utc"]
 yn = lambda v: "○" if v else "×"                                             # noqa: E731
 
 # 項目: (使った列, 決め方, 種類)
-ALWAYS, REAL, NOTCHK = "作り方で必ず○(見分けにならない)", "場面で答えが分かれる", "調べていない"
+ALWAYS, REAL = "作り方で必ず○(見分けにならない)", "場面で答えが分かれる"
 SOURCE = {
     "P01": ("sma21, sd", "B02", ALWAYS),
     "P02": ("slope, tactic, side", "B12 B44", REAL),
-    "P03": ("regime", "B05 B26 B27 B44", REAL),
-    "P04": ("regime, exp_up/exp_down, tactic", "B22 B39 B44", REAL),
-    "P05": ("flat_u2 flat_l2 flat_u3 flat_l3 centre_range", "B26 B40 B41。戦術②は対象外", REAL),
+    "P03": ("env", "B05 B45(スクイーズは P05 と同じ関数)", REAL),
+    "P04": ("env, exp_up/exp_down, tactic", "B05 B45", REAL),
+    "P05": ("flat_u2 flat_l2 flat_u3 flat_l3 centre_range", "B26 B40 B41 B45。戦術②は対象外", REAL),
     "P06": ("touch_i, low_i, swing, k", "B06 B14。合図を作る条件そのもの。戦術②は対象外", ALWAYS),
     "P07": ("center_pips, band2_pips", "B42。戦術②は対象外", REAL),
-    "P08": ("(なし)", "入った後の撤退の決まり(B34)。入る時点では判定しない。戦術②は対象外", NOTCHK),
-    "P09": ("dip_i(拡散は急落の前の足)", "B15 B18。急落の安値の 42 本前までに、-3σ 付近に着いた足の 1 本前が拡散なら ○。合図を作る条件とほぼ同じ。合図の足の拡散は列 exp_signal に記録だけ。戦術①は対象外", "ほぼ全部○(合図の条件とほぼ同じ)"),
-    "P10": ("dip_i", "B07。合図を作る条件。下げが「急」かは調べていない。戦術①は対象外", ALWAYS),
+    "P08": ("(なし)", "入った後に見る(B34 B45)。撤退の動きは test_exits.py で確かめる", "対象外"),
+    "P09": ("p09_bar_i, p09_bars", "B05 B45。戦術①は対象外", REAL),
+    "P10": ("dip_i, p10_bars", "B07 B45。戦術①は対象外", REAL),
     "P11": ("p11_rise_sigma, p11_bars_bounce_to_3, p11_third_dist", "B17 B40 B43。戦術①は対象外", REAL),
     "P12": ("(なし)", "戦術③の条件。190 回に戦術③は入っていない", "対象外"),
     "P13": ("ha_o, ha_c, low_i, k", "B13 B44", REAL),
@@ -41,15 +41,20 @@ SOURCE = {
 }
 
 
+def squeeze(x, k):
+    """B45:スクイーズの決め方はこの 1 つ(P03・P04・P05 と両方の戦術で同じ)。-> (当たるか, 各線の動き÷今の幅)"""
+    rng = {n: (x[n][k - 20:k + 1].max() - x[n][k - 20:k + 1].min()) / (4 * x["sd"][k]) for n in ("u2", "l2", "u3", "l3", "sma")}
+    return max(rng[n] for n in ("u2", "l2", "u3", "l3")) <= 0.25 and rng["sma"] <= 0.1, rng
+
+
 def items(s, b, x):
     """合図の足 k まで(と入る値段)だけで 19 項目の答えと数字を作る。"""
     rows = []
     for r in s.itertuples():
         k, sg, t1 = int(r.k), 1 if r.side == "buy" else -1, r.tactic == "T1"
         assert b.t.iat[k] == r.signal_utc
-        w = slice(k - 20, k + 1)
-        width = 4 * x["sd"][k]
-        rng = {n: (x[n][w].max() - x[n][w].min()) / width for n in ("u2", "l2", "u3", "l3", "sma")}
+        sq, rng = squeeze(x, k)
+        env = "squeeze" if sq else "up" if x["exp_up"][k] else "down" if x["exp_down"][k] else "neither"
         lo = b.l.values if sg > 0 else -b.h.values
         c, m, sd = sg * b.c.values, sg * x["sma"], x["sd"]
         blue = sg * x["ha_c"] > sg * x["ha_o"]
@@ -57,27 +62,29 @@ def items(s, b, x):
         a = dict.fromkeys(P, "対象外")
         q = dict(flat_u2=rng["u2"], flat_l2=rng["l2"], flat_u3=rng["u3"], flat_l3=rng["l3"], centre_range=rng["sma"],
                  exp_signal=yn(x["exp_up"][k] if sg > 0 else x["exp_down"][k]),
-                 p11_rise_sigma=np.nan, p11_bars_bounce_to_3=np.nan, p11_third_dist=np.nan, p11_peak_i=-1,
+                 p11_rise_sigma=np.nan, p11_bars_bounce_to_3=np.nan, p11_third_dist=np.nan, p11_peak_i=-1, env=env, p09_bar_i=-1, p09_bars=0, p10_bars=np.nan,
                  bars_3_to_signal=k - low_i)
         opp = x["exp_down"][k] if sg > 0 else x["exp_up"][k]
-        same = "up" if sg > 0 else "down"
         a["P01"] = yn(np.isfinite(x["sma"][k]) and x["sd"][k] > 0)
         a["P02"] = yn(abs(r.slope) <= 0.1 if t1 else sg * r.slope > 0.1)
-        a["P03"] = "分からない" if r.regime == "neither" else "○"
+        a["P03"] = "分からない" if env == "neither" else "○"
         if t1:
-            a["P04"] = "○" if r.regime == "squeeze" else "分からない" if r.regime == "neither" else "×"
-            a["P05"] = yn(max(rng[n] for n in ("u2", "l2", "u3", "l3")) <= 0.25 and rng["sma"] <= 0.1)
+            a["P04"] = yn(sq)
+            a["P05"] = yn(sq)
             i = int(r.touch_i)
             a["P06"] = yn(lo[i] <= m[i] - 2 * sd[i] and low_i < k and lo[low_i:k + 1].min() >= lo[low_i])
             a["P07"] = yn(r.center_pips > 0 and r.band2_pips > 0)
-            a["P08"] = "分からない"
         else:
-            a["P04"] = "×" if opp or r.regime == "squeeze" else "○" if r.regime == same else "分からない"
+            a["P04"] = yn(not opp)
             d, bi = int(r.dip_i), int(r.bounce_i)
             trend = x["exp_up"] if sg > 0 else x["exp_down"]
             near = [i for i in range(d - 42, bi) if lo[i] <= m[i] - 2.8 * sd[i]]   # -3σ 付近(B07)に着いた足
-            a["P09"] = yn(any(trend[i - 1] for i in near))                    # その 1 本前が向きの拡散(B15)
-            a["P10"] = yn(bool(near))
+            side_bars = np.flatnonzero(c[:d + 1] > m[:d + 1])               # 終値が中心線の入る向き側にあった足
+            last = int(side_bars[-1])
+            good = [i for i in range(d - 21, min(last + 1, d)) if trend[i] and c[i] - m[i] >= sd[i]]
+            q.update(p09_bar_i=good[-1] if good else -1, p09_bars=len(good), p10_bars=d - last)
+            a["P09"] = yn(bool(good))
+            a["P10"] = yn(bool(near) and d - last <= 5)
             pos = (c[bi:low_i] - (m[bi:low_i] - 2 * sd[bi:low_i])) / sd[bi:low_i]
             p = bi + int(np.argmax(pos))
             dist = (lo[low_i] - (m[low_i] - 2 * sd[low_i])) / (4 * sd[low_i])
@@ -158,8 +165,9 @@ SHORT = {"P01": "21本平均と±2σ±3σ", "P02": "中心線の向き", "P03": 
 def picks():
     t = pd.read_csv(TABLES / "items_r7.csv", comment="#")
     ok = t[t.P17 == "○"].sort_values(["signal_utc", "tactic", "side"]).reset_index(drop=True)
-    step = len(ok) / 6
-    return ok.iloc[[int(step / 2 + j * step) for j in range(6)]].assign(picture=[f"R7_{i:03d}" for i in range(1, 7)])
+    pick = lambda z: z.iloc[[int(len(z) / 6 / 2 + j * len(z) / 6) for j in range(6)]]       # noqa: E731
+    first = pick(ok)
+    return pd.concat([first, pick(ok.drop(first.index))]).assign(picture=[f"R7_{i:03d}" for i in range(1, 13)])
 
 
 def draw_all():
@@ -197,7 +205,7 @@ def draw_all():
         ax.vlines(i, b.l.values[start:k + 1], b.h.values[start:k + 1], color="#999999", lw=.7, zorder=2.5)
         ho, hc = x["ha_o"][start:k + 1], x["ha_c"][start:k + 1]
         ax.bar(i, np.maximum(np.abs(hc - ho), .0015), bottom=np.minimum(ho, hc), width=.65, color=np.where(hc > ho, "#2b6fe0", "#e0453a"), zorder=3)
-        ax.set_title("5分足(平均足 青=上げ 赤=下げ。灰の細線=本当の高値安値。茶=5EMA)\n黄色=平行かを見る 21 本", fontsize=12)
+        ax.set_title("5分足(平均足 青=上げ 赤=下げ。灰の細線=本当の高値安値。茶=5EMA)\n黄色=平行かを見る 21 本。紫の◆=P09 で数えた拡散の足(最後の 1 本)", fontsize=12)
         vals = [b.l.values[start:k + 1].min(), b.h.values[start:k + 1].max(), r.stop, r.target_2sigma, r.entry, ho.min(), ho.max(),
                 x["l3"][start:k + 1].min(), x["u3"][start:k + 1].max()]
         lo, hi = min(vals), max(vals)
@@ -224,6 +232,9 @@ def draw_all():
             val = b.c.values[bar] if text.startswith("戻り") else real[bar]
             ax.annotate(text, (px, val), xytext=(xs[q], yy), textcoords="axes fraction", ha="center", va="center", fontsize=12.5, zorder=9,
                         bbox=dict(fc="white", ec="black", pad=2), arrowprops=dict(arrowstyle="->", color="black", lw=1))
+        if not t1 and it["p09_bar_i"] >= start:
+            pb = int(it["p09_bar_i"])
+            ax.plot(pb - start, b.c.values[pb], "D", ms=8, color="#7b1fa2", mec="white", zorder=7)
         ax.plot(int(r.low_i) - start, r.swing, "o", ms=11, mfc="none", mec="black", mew=1.8, zorder=6)
         ax.plot(n, r.entry, "*", ms=21, color="gold", mec="black", zorder=8)
         labels = [(r.entry, f"★{picture_gate.entry_label(sg, r.entry, r.stop, r.target_2sigma)} {r.entry:.3f}\n(次の足の始値)", "black"),
@@ -247,9 +258,13 @@ def draw_all():
             if p == "P02":
                 extra = f" {r.slope:+.2f}"
             elif p == "P03":
-                extra = f" {REGIME_JA[r.regime].replace('エクスパンション', '拡散')}"
+                extra = f" {REGIME_JA[it['env']].replace('エクスパンション', '拡散')}"
             elif p == "P05" and t1:
                 extra = f" 線の動き{max(it[c] for c in ('flat_u2', 'flat_l2', 'flat_u3', 'flat_l3')):.2f} 中心{it['centre_range']:.2f}"
+            elif p == "P09" and not t1:
+                extra = f" 数えた足 {int(it['p09_bars'])}本"
+            elif p == "P10" and not t1:
+                extra = f" 中心線から{int(it['p10_bars'])}本"
             elif p == "P11" and not t1:
                 extra = f" 戻り{it['p11_rise_sigma']:.1f}σ {int(it['p11_bars_bounce_to_3'])}本 ③差{it['p11_third_dist']:+.2f}"
             lines.append((f"{p} {it[p]:　<1} {SHORT[p]}{extra}", it[p]))

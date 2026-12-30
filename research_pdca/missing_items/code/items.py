@@ -91,7 +91,7 @@ def load_events():
     a = pd.read_csv(ROOT / "research_pdca/events/events.csv", dtype=str)
     a = a[a.ts_utc.notna() & (a.unscheduled == "0")]
     a = pd.DataFrame(dict(utc=pd.to_datetime(a.ts_utc), type=a.type))
-    b = pd.read_csv(ROOT / "research_pdca/news_surprise/data/events.csv", dtype=str, usecols=["date", "ny_time", "kind"])
+    b = pd.read_csv(ROOT / "research_pdca/missing_items/data/release_times.csv", dtype=str, usecols=["date", "ny_time", "kind"])
     b = b[b.kind.isin(["ISMm", "ISMs", "retail"])].drop_duplicates(["date", "kind"])
     t = pd.to_datetime(b.date + " " + b.ny_time).dt.tz_localize("America/New_York").dt.tz_convert("UTC").dt.tz_localize(None)
     b = pd.DataFrame(dict(utc=t, type=b.kind.map({"ISMm": "ISM製造業", "ISMs": "ISMサービス", "retail": "米小売"})))
@@ -108,7 +108,7 @@ def load_macro():
     def f(p, n):
         d = pd.read_csv(p, parse_dates=["observation_date"]).dropna().set_index("observation_date")[n].astype(float)
         return d[d.index < NEVER_AFTER]
-    fomc = pd.read_csv(ROOT / "research_pdca/news_surprise/data/events.csv", dtype=str)
+    fomc = pd.read_csv(ROOT / "research_pdca/missing_items/data/release_times.csv", dtype=str)
     fomc = fomc[fomc.kind == "FOMC"]
     ft = pd.to_datetime(fomc.date + " " + fomc.ny_time).dt.tz_localize("America/New_York").dt.tz_convert("UTC").dt.tz_localize(None)
     # 時刻は events.csv(公式の日付)を使う。news_surprise の表は 2022-11 の FOMC が 1 日早い。

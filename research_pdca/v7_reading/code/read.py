@@ -248,7 +248,8 @@ def returned(o, h, l, c, atr, L, up, a, z):
     return -1
 
 
-def levels(d, T):
+def levels(d, T, raw=False):
+    """raw=True は ±3pips でまとめる前の線。"""
     out = []; n5 = d.n_at("M5", T)
     o5, h5, l5, c5 = d.arr["M5"]; a5 = d.X["atr"]["M5"]; now = float(c5[n5 - 1])
     for tf in ("H4", "H1", "M15"):
@@ -296,7 +297,7 @@ def levels(d, T):
                                  beyond_pips=round(100 * float(max(0.0, up * (L - now))), 1))     # 終値が線の反対側に出ている分
                 r["expired"] = int(r["breaks"] >= 3)                    # 賞味期限切れ(抜け3回以上)
                 out.append(r)
-    return merge(out)
+    return out if raw else merge(out)
 
 
 def merge(lines):
@@ -318,7 +319,7 @@ def state_of(d, T, tf, ln, sg, born):
     """線(tf の足で持つ)を、引けた時より後の5分足で読む。sg=+1: 上の線の上抜け、-1: 下の線の下抜け。"""
     n5 = d.n_at("M5", T); o, h, l, c = d.arr["M5"]; a5 = d.X["atr"]["M5"]
     z0 = d.n_at("M5", d.end[tf][born - 1])
-    none = dict(brk_t="", touch_t="", back_t="")
+    none = dict(brk_t="", touch_t="", back_t="", dec_t="", reached=0)      # dec_t = 状態を決めた足(0.3ATRに届いた足。無ければ線の外の最後の足)
     if z0 >= n5: return dict(none, state="抜けていない", brk_no=0)
     idx = np.arange(z0, n5); m = np.array([d.n_at(tf, d.end["M5"][i - 1]) for i in idx]); line = v6h.at(ln, m)
     dist = sg * (c[idx] - line); N = len(idx)
@@ -327,12 +328,14 @@ def state_of(d, T, tf, ln, sg, born):
     while i < N:
         if not dist[i] > 0: i += 1; continue                       # 線の内側
         no += 1; got = dict(none, brk_t=str(d.end["M5"][idx[i]])[:16], brk_no=no)
-        conf = None; wait = False
+        conf = None; wait = False; reach = None
         while i < N and dist[i] > 0:
             if dist[i] >= BREAK_ATR * a5[idx[i]] - EPS:
+                reach = i
                 if i + 1 >= N: wait = True
                 elif sg * (c[idx[i + 1]] - c[idx[i]]) > EPS: conf = i + 1; break
             i += 1
+        got.update(dec_t=str(d.end["M5"][idx[reach if reach is not None else i - 1]])[:16], reached=int(reach is not None))
         if conf is None:
             if wait: return dict(got, state="次の足待ち")
             if i >= N: return dict(got, state="終値で抜けた")
@@ -441,7 +444,8 @@ def pattern(d, T, tf):
 
 
 def necks(d, T, tf):
-    """二つの山(底)・三尊(逆三尊)。一番新しい確定した山(谷)2つ・3つから。首 = 間の一番安い(高い)所。"""
+    """二つの山(底)・三尊(逆三尊)。一番新しい確定した山(谷)2つ・3つから。首 = 間の一番安い(高い)所。
+    D30: 首を終値で抜ける前に、終値が一番高い山(低い底)を1pip超えて越えたら取り消す。首を抜けた後に越えたら「抜け失敗」扱いで名前に出す。"""
     n = d.n_at(tf, T); o, h, l, c = d.arr[tf]; A = float(d.X["atr"][tf][n - 1]); out = {}
     for key, sg in (("tops", 1), ("bottoms", -1)):
         hi, lo, cl = (h, l, c) if sg > 0 else (-l, -h, -c)
@@ -450,17 +454,24 @@ def necks(d, T, tf):
         if len(P) >= 3:
             a, b, e = P[-3:]
             if e - b >= 2 and b - a >= 2 and hi[b] > hi[a] and hi[b] > hi[e] and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:
-                got = dict(name="三尊" if sg > 0 else "逆三尊", a=a, b=e, neck=float(min(lo[a + 1:b].min(), lo[b + 1:e].min())))
+                got = dict(name="三尊" if sg > 0 else "逆三尊", a=a, b=e, ext=float(hi[b]), neck=float(min(lo[a + 1:b].min(), lo[b + 1:e].min())))
         if got["name"] == "なし" and len(P) >= 2:
             a, e = P[-2:]
             if e - a >= 4 and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:
-                got = dict(name="二つの山" if sg > 0 else "二つの底", a=a, b=e, neck=float(lo[a + 1:e].min()))
+                got = dict(name="二つの山" if sg > 0 else "二つの底", a=a, b=e, ext=float(max(hi[a], hi[e])), neck=float(lo[a + 1:e].min()))
+        broke = 0
+        if got["name"] != "なし":
+            after = cl[got["b"] + 1:n]; over = np.flatnonzero(after > got["ext"] + TOUCH + EPS); thru = np.flatnonzero(after < got["neck"] - EPS)
+            if len(over):
+                if not len(thru) or over[0] < thru[0]: got = dict(name="なし")        # D30: 候補を取り消す
+                else: broke = 1
         if got["name"] != "なし":
             a, b = got["a"], got["b"]
             st = state_of(d, T, tf, (a, sg * got["neck"], b, 0.0, []), -sg, b + WING[tf] + 1)    # 斜めの線と同じ読み方。山の首は下へ、底の首は上へ
             done = bool((cl[b + 1:n] < got["neck"] - EPS).any())      # K33: 首を実体の終値で抜けるまで候補
             out[key] = dict(name=got["name"], kind="成立" if done else "候補", a_t=str(d.end[tf][got["a"]])[:16], b_t=str(d.end[tf][got["b"]])[:16], neck_px=sg * got["neck"],
-                            a_px=float(sg * hi[a]), b_px=float(sg * hi[b]), **st)
+                            a_px=float(sg * hi[a]), b_px=float(sg * hi[b]), broke=broke, **st)
+            if broke: out[key].update(name=got["name"] + ("(山を超えた)" if sg > 0 else "(底を割った)"), state="抜け失敗")
         else: out[key] = dict(name="なし")
     return out
 
@@ -510,7 +521,8 @@ def read_data(d, T):
     if R["view_conflict"]["H4"]: R["view"]["H4"] = 0
     R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
     R["pull_low"], R["rally_high"] = pull(d, T, 1), pull(d, T, -1)
-    R["levels"] = levels(d, T)
+    R["levels_raw"] = levels(d, T, raw=True)                                        # K23 はまとめる前の線も見る
+    R["levels"] = merge(R["levels_raw"])
     R["slant"] = {tf: slants(d, T, tf) for tf in ("M15", "M5")}
     R["pattern"] = {tf: pattern(d, T, tf) for tf in ("M15", "M5")}
     for tf in ("M15", "M5"): add_pattern_lines(d, T, tf, R["slant"][tf], R["pattern"][tf])

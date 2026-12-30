@@ -50,9 +50,10 @@ def confirmed(d, tf, up, n):
     return sorted(q for q in read.pivots(d, tf)[0 if up else 1] if q + read.WING[tf] <= n - 1)
 
 
-def owner_lines(d, tf, up, born, N):
+def owner_lines(d, tf, up, born, N, pairs=False):
     """K18・K20 用。所有者の決まりだけで引ける線を全部: 窓の一番外の山(谷) s と、20本以上離れた山(谷)、間に2回以上触れる。
-    山谷は read の物。幅・触れ方の数字は v6h.line_of_side と同じ。-> (s, [dict(a,b,slope,touches,cross,dead)])"""
+    山谷は read の物。幅・触れ方の数字は v6h.line_of_side と同じ。-> (s, [dict(a,b,slope,touches,within,cross,dead)])
+    pairs=True は触れが2回に満たない組も返す(within = 間4本の決まりを外した、幅の中の山谷の数)。"""
     o, h, l, c = d.arr[tf]; sign = 1 if up else -1; y = sign * (h if up else l); yc = sign * c
     L = np.array(sorted(read.pivots(d, tf)[0 if up else 1]), int)
     L = L[(L >= born - N) & (L <= born - 3)]
@@ -64,10 +65,11 @@ def owner_lines(d, tf, up, born, N):
         a, b = min(s, e), max(s, e); sl = (y[b] - y[a]) / (b - a); touches = []
         for i in L[(L >= a + 4) & (L <= b - 4)]:
             if abs(y[i] - (y[a] + sl * (i - a))) <= tol and (not touches or i - touches[-1] >= 4): touches.append(int(i))
-        if len(touches) < 2: continue
+        within = int((np.abs(y[L[(L > a) & (L < b)]] - (y[a] + sl * (L[(L > a) & (L < b)] - a))) <= tol).sum())
+        if len(touches) < 2 and not pairs: continue
         over = lambda z0, z1: bool((yc[z0:z1] > y[a] + sl * (np.arange(z0, z1) - a) + .001).any())
         cross = over(a, b + 1)
-        out.append(dict(a=a, b=b, slope=float(sl), touches=len(touches), cross=cross, dead=not cross and over(b + 1, born)))
+        out.append(dict(a=a, b=b, slope=float(sl), touches=len(touches), within=within, cross=cross, dead=not cross and over(b + 1, born)))
     return s, out
 
 
@@ -138,12 +140,21 @@ def k18(x):
 
 
 def k20(x):
-    w = _window(x)
-    if w is None: return UNK, "場面の線が無いので、数える窓が無い"
-    e, _, _, lines = w
-    cross = sum(q["cross"] for q in lines); dead = sum(q["dead"] for q in lines); left = len(lines) - cross - dead
-    return yn(cross + dead == 0), (f"所有者の決まりだけで{len(lines)}本。足した条件で消えた: 両端の間を終値で割った{cross}本・"
-                                   f"2つ目の端の後で割れた{dead}本。残り{left}本(この中で一番急な1本を使う=所有者の決まり)。型の条件で消した斜めの線は0本")
+    d, tf, up = x["d"], x["tf"], x["sg"] > 0; e, _ = scene_line(x)
+    if e is not None: born, windows = e["born"], (e["N"],)
+    else: born, windows = d.n_at(tf, np.datetime64(x["R"]["T"], "ns")), v6h.WINDOWS      # 場面の線が無い: 今の足から3つの窓を全部
+    got = {}
+    for N in windows:
+        for q in owner_lines(d, tf, up, born, N, pairs=True)[1]: got.setdefault((q["a"], q["b"]), q)
+    P = list(got.values())
+    ok = [q for q in P if q["touches"] >= 2]; spacing = [q for q in P if q["touches"] < 2 and q["within"] >= 2]; none = len(P) - len(ok) - len(spacing)
+    cross = sum(q["cross"] for q in ok); dead = sum(q["dead"] for q in ok); left = len(ok) - cross - dead; total = len(ok) + len(spacing)
+    txt = (f"{'場面の線が無いので窓' + '・'.join(map(str, windows)) + '本。' if e is None else ''}足した条件なしで{total}本。足した条件で消えた: "
+           f"触れの間4本{len(spacing)}本・両端の間を終値で割った{cross}本・2つ目の端の後で割れた{dead}本。残り{left}本"
+           f"(参考: 端が20本以上離れた組{len(P)}のうち、幅0.25ATRの中の触れが2つ無い{none}組は数に入れていない)")
+    if cross + dead + len(spacing): return NG, txt
+    if e is not None: return OK, txt
+    return (NA, txt + "。引ける線が無い") if not total else (UNK, txt + "。残っているのに読みに線が無い")
 
 
 def k22(x):
@@ -174,15 +185,16 @@ def atr_h4(x):
 def _full_dist(x):
     """4条件を全部満たす一番近い水平の線まで: (後ろ側, 前側) pips。無ければ None。"""
     R, sg = x["R"], x["sg"]; now = R["close_px"]
-    D = [100 * sg * (now - q["px"]) for q in R["levels"] if q["f1_upper"] and q["f2_touch3"] and q["f3_round"] and q["f4_breaks_lt3"]]
+    D = [100 * sg * (now - q["px"]) for q in R.get("levels_raw", R["levels"]) if q["f1_upper"] and q["f2_touch3"] and q["f3_round"] and q["f4_breaks_lt3"]]
     return min((v for v in D if v > 0), default=None), min((-v for v in D if v <= 0), default=None)
 
 
 def _level(x):
     """入る値段(今の終値)のすぐ後ろの一番近い水平の線。"""
     R, sg = x["R"], x["sg"]; now = R["close_px"]
-    pool = [q for q in R["levels"] if sg * (now - q["px"]) > 0]
-    return min(pool, key=lambda q: (sg * (now - q["px"]), q["tf"], q["bar_t"])) if pool else None
+    pool = [q for q in R.get("levels_raw", R["levels"]) if sg * (now - q["px"]) > 0]      # ±3pipsでまとめる前の線から選ぶ
+    n = lambda q: q["f1_upper"] + q["f2_touch3"] + q["f3_round"] + q["f4_breaks_lt3"]
+    return min(pool, key=lambda q: (round(sg * (now - q["px"]), 5), -n(q), q["tf"] != "H4", q["tf"], q["bar_t"])) if pool else None
 
 
 def k23(x):
@@ -208,9 +220,10 @@ def k25(x):
 
 def k27(x):
     d, R, tf, sg = x["d"], x["R"], x["tf"], x["sg"]; e, _ = scene_line(x)
-    two, _why = k08(x)
+    two, _why = k08(x); note = ""
+    if R["view"]["D"] == 0 and R["view"]["H4"] == 0: two, note = NG, "(日足も4時間足も様子見)"
     if e is None: return UNK, f"場面の線が無い。(2)上の足と同じ向き={two}"
-    if not e["brk_t"] or e["state"] == "抜けていない": return WAIT, f"まだ抜けていない。(2)上の足と同じ向き={two}"
+    if not e["brk_t"] or e["state"] == "抜けていない": return WAIT, f"まだ抜けていない。(2)上の足と同じ向き={two}{note}"
     brk = np.datetime64(e["brk_t"], "ns"); ref = d.n_at(tf, brk - np.timedelta64(5, "m"))   # 抜けた足より前に閉じた本数=抜けた足を含む足の番号
     # (1) 抜ける前のため
     P = confirmed(d, tf, sg < 0, ref)[-2:]; px = d.arr[tf][2 if sg > 0 else 1]
@@ -219,13 +232,15 @@ def k27(x):
         one = yn(read.step(px[P[0]], px[P[1]]) == sg)
         t1 = f"{'谷' if sg > 0 else '山'}{px[P[0]]:.3f}→{px[P[1]]:.3f}"
     # (3) 線の向こうに損切りがたまる所: 前の作り(missing_items k27 の印3)= 直近100本の確定した山(売りは谷)が、線の値から0.5ATR以内
-    lv = float(v6h.at(e["ln"], ref - 1)); A = float(d.X["atr"][tf][ref - 1 - d.off.get(tf, 0)])
+    lv = float(v6h.at(e["ln"], ref)); A = float(d.X["atr"][tf][ref - 1 - d.off.get(tf, 0)])
     near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]
     vals = [f"{d.arr[tf][1 if sg > 0 else 2][q]:.3f}" for q in near[-3:]]
     three = yn(bool(near)); t3 = f"線の値{lv:.3f}の±{.5 * A * 100:.1f}pipsに{'山' if sg > 0 else '谷'}{len(near)}個{' ' + ','.join(vals) if vals else ''}"
     all3 = (one, two, three)
     ans = NG if NG in all3 else UNK if UNK in all3 else OK
-    return ans, f"抜けた足{e['brk_t']} (1)ため={one}({t1}) (2)上の足と同じ向き={two} (3)損切りがたまる所={three}({t3})"
+    failed = e["state"] == "抜け失敗"
+    return NG if failed else ans, (f"{'失敗した抜けの採点(抜け失敗なので答えは×)。' if failed else ''}抜けた足{e['brk_t']} (1)ため={one}({t1}) "
+                                   f"(2)上の足と同じ向き={two}{note} (3)損切りがたまる所={three}({t3})")
 
 
 def k28(x):
@@ -234,10 +249,12 @@ def k28(x):
     st = e["state"]
     ans = OK if st in CLEAR else WAIT if st == "次の足待ち" else NG
     if not e["brk_t"] or st == "抜けていない": return ans, f"{kind}: {st}"
-    i = int(np.searchsorted(d.end["M5"], np.datetime64(e["brk_t"], "ns"), "left")); n5 = d.n_at("M5", np.datetime64(x["R"]["T"], "ns"))
+    dec = e.get("dec_t") or e["brk_t"]; reached = e.get("reached", 1)
+    i = int(np.searchsorted(d.end["M5"], np.datetime64(dec, "ns"), "left")); n5 = d.n_at("M5", np.datetime64(x["R"]["T"], "ns"))
     c = d.arr["M5"][3]; line = float(v6h.at(e["ln"], d.n_at(tf, d.end["M5"][i - 1]))); w = sg * (c[i] - line); A = float(d.X["atr"]["M5"][i])
     nxt = f"次の足は{'同じ向き' if sg * (c[i + 1] - c[i]) > EPS else '戻った'}({100 * sg * (c[i + 1] - c[i]):+.1f}pips)" if i + 1 < n5 else "次の足はまだ"
-    return ans, f"{kind}: {st}({e['brk_no']}回目)。抜けた足{e['brk_t']}の抜け幅{100 * w:.1f}pips=5分ATRの{w / A:.2f}倍(基準0.3)。{nxt}"
+    what = "状態を決めた足(0.3ATRに届いた足)" if reached else "0.3ATRに届いた足は無い。線の外の最後の足"
+    return ans, f"{kind}: {st}({e['brk_no']}回目、外へ出た足{e['brk_t']})。{what}{dec}の抜け幅{100 * w:.1f}pips=5分ATRの{w / A:.2f}倍(基準0.3)。{nxt}"
 
 
 def k38(x):
@@ -304,6 +321,7 @@ def _pattern_break(x):
 
 def _neck_answer(x):
     n, o = _neck(x), _neck(x, True)
+    if n.get("broke"): return NG, f"{n['name']} 首{n['neck_px']:.3f}。首を抜けた後に{'山を超えた' if x['sg'] < 0 else '底を割った'}(抜け失敗と同じ扱い)"
     if n["name"] != "なし":
         t = f"{n['name']}({n['kind']}) 首{n['neck_px']:.3f} 山谷{n['a_px']:.3f}({n['a_t']})・{n['b_px']:.3f}({n['b_t']})"
         return (OK, t + " 首を終値で抜けた") if n["kind"] == "成立" else (WAIT, t + " 首をまだ終値で抜けていない")
@@ -558,8 +576,10 @@ def report(folder):
 ONE = dict(K07="読みはどの足にも必ず流れ(上・下・様子見)を出すので、記録の項目は必ず○になる。「全部記録したか」だけを見ている",
            K13="131の時刻はどの足にも確定した山2つ・谷2つがある(2021年からの足があるため)。足りない時だけ分からない",
            K22="131の時刻は全部、場面の足の入る向きの側に型の線がある(名前の付かない組を含む)ので、必ず斜めの線がある",
-           K23="4つ目(抜け3回未満)が×の場面が131中106。読みの抜けの回数は拾う範囲全体で終値が線をまたいだ数で、真ん中10.5回。全部○の線は出ない",
-           K38="首の型か線の型のどちらかは、ほぼいつも名前が付く")
+           K23="4つ目(抜け3回未満)が×の場面が131中108。読みの抜けの回数は拾う範囲全体で終値が線をまたいだ数で、真ん中11回。全部○の線は出ない",
+           K38="首の型か線の型のどちらかは、ほぼいつも名前が付く",
+           K29="根拠A(K31)の○が131回で0なので、3つそろう事が無い",
+           K31="131回のうち64回は4時間足の波が入る向きと逆。残り67回は端の後の戻りが一番深くて36%で、帯(50%)に届いていない。読みの4時間足の波は始点が古くて長い(例 130.391→139.681)")
 
 
 if __name__ == "__main__":

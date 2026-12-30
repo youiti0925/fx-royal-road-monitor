@@ -1,5 +1,7 @@
 import sys
-sys.path.insert(0,'/home/user/fx-royal-road-monitor/research_pdca/v7_reading/tools')
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT/'research_pdca/v7_reading/tools'))
 from pick import *
 def piv(tf,T,sg,W=5):
     o,h,l,cl=c.arr[tf][:4]; n=c.n_at(tf,T); s=sg*(h if sg>0 else l); x=sg*cl; out=[]
