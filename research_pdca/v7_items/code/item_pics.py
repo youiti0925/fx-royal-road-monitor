@@ -188,8 +188,12 @@ def wave_panel(fig, x):
         mid = (w["band_lo_px"] + w["band_hi_px"]) / 2
         if p.lo <= mid <= p.hi: p.label("帯50〜61.8%(K31)", (p.n - p.a, mid), "#8d6e00", 12, [(0, 0, "right", "center"), (-120, 0, "right", "center")])
     if q is not None and p.hline(q["px"], "", ORG, 1.6):
-        for t, word in [(t, "止") for t in q["role_marks"][-2:]] + [(q["role_brk_t"], "抜")] + ([(q["conf_t"], "返")] if q["conf_t"] else []):
-            if p.x(t) >= 0: mark_time(p, t, q["px"], word, ORG, word == "抜", "o", 11)
+        M = [(t, "止") for t in q["role_marks"][-2:]] + [(q["role_brk_t"], "抜")] + ([(q["conf_t"], "返")] if q["conf_t"] else [])
+        for k, (t, word) in enumerate(M):                      # 近い足が重なるので、字は左へ順にずらす
+            j = p.x(t)
+            if j < 0: continue
+            j = min(j, p.n - p.a); p.ax.plot(j, q["px"], "o", ms=11, mfc="none", mec=ORG, mew=2.4)
+            p.label(word, (j, q["px"]), ORG, 13, [(-26 * (len(M) - k) - 40, -30, "center", "top"), (-26 * (len(M) - k) - 80, -30, "center", "top")])
     p.ax.set_title(f"4時間足  波({ARROW.get(w['dir'], '無し')})と戻りの帯。橙=役割が変わった線(止=止めた足・抜=抜けた足・返=戻って返した足)", fontsize=14, loc="left")
     P.place(fig, p)
 
