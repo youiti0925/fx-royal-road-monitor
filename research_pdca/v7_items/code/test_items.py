@@ -112,14 +112,89 @@ def cases():
     yield "K38", NG, x(reading(pattern=dict(M5=dict(name=read.NO_NAME), M15=dict(name="なし"))))
 
 
+def wv(sg=1, depth=.55, ok=1):
+    return dict(dir=sg, ok=ok, start_px=99.0, start_t="s", end_px=101.0, end_t="e", depth=depth, band_lo_px=99.76, band_hi_px=100.0)
+
+
+def neck(name="二つの底", kind="成立", a=99.0, b=99.05, px=99.9):
+    return dict(name=name, kind=kind, neck_px=px, a_px=a, b_px=b, a_t="a", b_t="b")
+
+
+def role(px=99.9, state="成立", dist=10.0):
+    return level(px=px, role=1, role_state=state, role_marks=["m1", "m2"], role_brk_t="brk", conf_t="c" if state == "成立" else "", beyond_pips=0.0, dist_pips=dist)
+
+
+def two_(R=None, d=None, sg=1, wave=None, necks=None, **kw):
+    R = R or reading(**kw); no = dict(name="なし")
+    R["wave"] = dict(H4=wave or wv(), H1=wave or wv())
+    R["neck"] = {t: dict(tops=no, bottoms=necks or no) for t in ("M15", "M5")}
+    return x(R, d, sg)
+
+
+def bars(rows, atr=0.2, **kw):
+    """最後の数本の5分足(と15分足)を (o,h,l,c) で決める。前は 100 の小さい足。"""
+    o, h, l, c = np.full(N, 100.0), np.full(N, 100.02), np.full(N, 99.98), np.full(N, 100.0)
+    for j, (a, b, e, f) in rows.items(): o[j], h[j], l[j], c[j] = a, b, e, f
+    d = data(atr=atr, **kw)
+    d.arr["M5"] = (o, h, l, c); d.arr["M15"] = (o, h, l, c); d.X["atr"]["M5"] = np.full(N, atr); d.X["atr"]["M15"] = np.full(N, atr)
+    return d
+
+
+def cases2():
+    FLAT = (10, 100.0, 40, 0.0, [20, 30])
+    big = (99.95, 100.31, 99.94, 100.3)                       # 陽線 実体0.35(ATR0.2の1.75倍)
+    small = (100.0, 100.01, 99.99, 100.0)
+    bear = (100.3, 100.31, 99.94, 99.95)
+    yield "K31", OK, two_()
+    yield "K31", NG, two_(wave=wv(depth=.3))
+    yield "K31", NG, two_(wave=wv(sg=-1))
+    yield "K31", UNK, two_(wave=wv(ok=0))
+    yield "K33", OK, two_(necks=neck())
+    yield "K33", WAIT, two_(necks=neck(kind="候補"))
+    yield "K33", NG, two_()
+    yield "K34", OK, two_(necks=neck(a=99.0, b=99.05))
+    yield "K34", NG, two_(necks=neck(a=99.0, b=99.3))
+    yield "K34", NA, two_()
+    yield "K36", OK, two_(levels=[role()])
+    yield "K36", WAIT, two_(levels=[role(state="候補")])
+    yield "K36", NG, two_()
+    yield "K36", NG, two_(levels=[role(dist=30.0)])
+    yield "K30", OK, two_(necks=neck(), levels=[role()])
+    yield "K30", NG, two_(wave=wv(depth=.1), necks=neck())
+    yield "K29", OK, two_(necks=neck(), levels=[role()])
+    yield "K29", NG, two_(necks=neck())
+    broke = entry(FLAT, "抜けた後に線へ戻った", brk=50)
+    yield "K24", OK, two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), 51: (100.2, 100.22, 100.15, 100.2), 52: (100.2, 100.26, 100.0, 100.25)}))
+    yield "K24", NG, two_(upper(broke), bars({50: (99.99, 100.21, 99.98, 100.2), 51: (100.2, 100.22, 100.15, 100.2), 52: (100.2, 100.21, 100.02, 100.03),
+                                              **{j: (100.03, 100.04, 100.02, 100.03) for j in range(53, N)}}))
+    yield "K24", WAIT, two_(upper(entry(FLAT, "次の足待ち", brk=N - 1)), bars({N - 1: (99.99, 100.21, 99.98, 100.2)}))
+    yield "K40", OK, two_(upper(entry(FLAT)), bars({N - 1: big}))
+    yield "K40", NG, two_(upper(entry(FLAT)), bars({N - 1: bear}))
+    yield "K41", OK, two_(d=bars({N - 1: big}))
+    yield "K41", NG, two_(d=bars({N - 2: (99.9, 100.1, 99.9, 100.1), N - 1: (100.1, 100.16, 100.08, 100.13)}))
+    yield "K42", OK, two_(d=bars({N - 1: big}))
+    yield "K42", NG, two_(d=bars({N - 1: small}))
+    yield "K42", NG, two_(d=bars({N - 1: (100.0, 100.9, 99.99, 100.25)}))   # 逆向きの長いひげ
+    back = entry(FLAT, "戻って返した", brk=50); back["back_t"] = str(END[53])[:16]
+    good = {50: (99.99, 100.1, 99.98, 100.08), 51: (100.08, 100.1, 100.06, 100.08), 52: (100.06, 100.07, 99.99, 100.02), 53: (100.02, 100.15, 100.02, 100.14)}
+    yield "K43", OK, two_(upper(back), bars(good))
+    deep = dict(good); deep[51] = (100.08, 100.6, 100.06, 100.5)
+    yield "K43", NG, two_(upper(back), bars(deep))
+    yield "K43", WAIT, two_(upper(entry(FLAT, "はっきり抜けた", brk=50)))
+    yield "K43", NG, two_(upper(entry(FLAT, "抜け失敗", brk=50)))
+
+
 def fake():
     bad = 0; seen = {}
-    for k, want, ctx in cases():
-        got, why = I.FUNCS[k](ctx)
+    F = {**I.FUNCS, **I.FUNCS2}
+    for k, want, ctx in list(cases()) + list(cases2()):
+        got, why = F[k](ctx)
         seen.setdefault(k, set()).add(want)
         if got != want: bad += 1
         print(k, "期待", want, "結果", got, "OK" if got == want else f"違う: {why}")
-    assert set(seen) == set(I.ITEMS)
+    assert set(seen) == set(I.ITEMS + I.ITEMS2)
+    assert I._pattern_break(x(reading(pattern=dict(M5=dict(name="上昇フラッグ"), M15=dict(name="なし")),
+                                      slant=dict(M5=dict(upper=[entry(LN, "はっきり抜けた")], lower=[]), M15=dict(upper=[], lower=[])))))[0] == OK
     for q in I.owner_lines(line_data(), "M5", True, N, 60)[1]: assert q["b"] - q["a"] >= 20 and q["touches"] >= 2
     print("違い", bad); assert bad == 0
 

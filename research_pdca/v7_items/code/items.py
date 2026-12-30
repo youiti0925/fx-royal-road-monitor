@@ -149,13 +149,33 @@ def k20(x):
 def k22(x):
     R, sg, tf = x["R"], x["sg"], x["tf"]; e, kind = scene_line(x); used = []
     if e is not None: used.append(f"斜め({kind} {e['a_t']}〜{e['b_t']})")
+    near = atr_h4(x); far = []                                  # 水平と役割の線は、今の終値から4時間足のATR1本分以内の物だけ(AIの仮定)
     lv = _level(x)
-    if lv: used.append(f"水平 {lv['px']:.3f}")
+    if lv:
+        dist = 100 * sg * (R["close_px"] - lv["px"])
+        if dist <= near + EPS: used.append(f"水平 {lv['px']:.3f}")
+        else: far.append(f"後ろの水平の線は近くに無い(一番近い物まで{dist:.0f}pips)")
     nk = R["neck"][tf]["bottoms" if sg > 0 else "tops"]
     if nk["name"] != "なし": used.append(f"首 {nk['neck_px']:.3f}({nk['name']})")
     role = sorted((q for q in R["levels"] if q["role"] == sg), key=lambda q: q["dist_pips"])
-    if role: used.append(f"役割が変わった線 {role[0]['px']:.3f}")
-    return yn(e is not None), "使える線: " + (" / ".join(used) if used else "無し") + ("" if e is not None else " / 斜めの線が無い")
+    if role:
+        if role[0]["dist_pips"] <= near + EPS: used.append(f"役割が変わった線 {role[0]['px']:.3f}")
+        else: far.append(f"役割が変わった線は近くに無い(一番近い物まで{role[0]['dist_pips']:.0f}pips)")
+    return yn(e is not None), ("使える線: " + (" / ".join(used) if used else "無し") + ("" if e is not None else " / 斜めの線が無い")
+                              + (f" / {'、'.join(far)}。近い=4時間足ATR{near:.0f}pips以内" if far else ""))
+
+
+def atr_h4(x):
+    """今の4時間足のATR(pips)。"""
+    d = x["d"]; i = d.n_at("H4", np.datetime64(x["R"]["T"], "ns")) - 1 - d.off.get("H4", 0)
+    return 100 * float(d.X["atr"]["H4"][i])
+
+
+def _full_dist(x):
+    """4条件を全部満たす一番近い水平の線まで: (後ろ側, 前側) pips。無ければ None。"""
+    R, sg = x["R"], x["sg"]; now = R["close_px"]
+    D = [100 * sg * (now - q["px"]) for q in R["levels"] if q["f1_upper"] and q["f2_touch3"] and q["f3_round"] and q["f4_breaks_lt3"]]
+    return min((v for v in D if v > 0), default=None), min((-v for v in D if v <= 0), default=None)
 
 
 def _level(x):
@@ -167,11 +187,13 @@ def _level(x):
 
 def k23(x):
     q = _level(x)
-    if q is None: return UNK, "今の終値の後ろ側に水平の線が無い"
+    back, front = _full_dist(x); t = lambda v: "無し" if v is None else f"{v:.1f}pips"
+    tail = f" / 4条件を全部満たす一番近い線まで: 後ろ側{t(back)}・前側{t(front)}"
+    if q is None: return UNK, "今の終値の後ろ側に水平の線が無い" + tail
     f = (q["f1_upper"], q["f2_touch3"], q["f3_round"], q["f4_breaks_lt3"])
     dist = 100 * x["sg"] * (x["R"]["close_px"] - q["px"])
     return yn(all(f)), (f"{q['px']:.3f}({TFJ[q['tf']]}足の山谷、{dist:.1f}pips後ろ) 上の足で引ける={yn(f[0])} "
-                        f"止め{q['stops']}回={yn(f[1])} キリ番まで{q['round_pips']}pips={yn(f[2])} 抜け{q['breaks']}回={yn(f[3])}")
+                        f"止め{q['stops']}回={yn(f[1])} キリ番まで{q['round_pips']}pips={yn(f[2])} 抜け{q['breaks']}回={yn(f[3])}" + tail)
 
 
 def k25(x):
@@ -228,10 +250,255 @@ def k38(x):
 FUNCS = dict(K07=k07, K08=k08, K13=k13, K14=k14, K15=k15, K17=k17, K18=k18, K20=k20, K22=k22, K23=k23, K25=k25, K27=k27, K28=k28, K38=k38)
 
 
+# ================ 2組目: 根拠と確かめ(K24 K29 K30 K31 K33 K34 K36 K40 K41 K42 K43) ================
+# ローソク足の決め方は前の作りをそのまま使う: missing_items/code/items.py candle(180〜208行)・confirm(211〜214行)、
+# v5/code/v5.py rev_candle(234〜237行)。深さと戻りの回数の数え方は v4/code/v4.py 618〜622行。
+CANDLE = read.v5.items                                        # missing_items の items.py(名前が同じなので read 経由で取る)
+rev_candle = read.v5.rev_candle
+ITEMS2 = "K24 K29 K30 K31 K33 K34 K36 K40 K41 K42 K43".split()
+AXIS_NAMES = dict(A="戻りの帯(K31)", B="反転の型(K33・M162)", C="役割が変わった線(K36)")
+
+
+def now64(x):
+    return np.datetime64(x["R"]["T"], "ns")
+
+
+def scene_atr(x):
+    d, tf = x["d"], x["tf"]
+    return float(d.X["atr"][tf][d.n_at(tf, now64(x)) - 1 - d.off.get(tf, 0)])
+
+
+def wave_text(w, sg, name):
+    if w["dir"] == 0 or not w["ok"]: return f"{name}の波は読めない"
+    band = f"帯{w['band_lo_px']:.3f}〜{w['band_hi_px']:.3f}"
+    return (f"{name}の波 {w['start_px']:.3f}({w['start_t']})→{w['end_px']:.3f}({w['end_t']}){ARROW[w['dir']]}{'(入る向きと逆)' if w['dir'] == -sg else ''} "
+            f"{band} 端の後の一番深い戻り{100 * w['depth']:.0f}%")
+
+
+def k31(x):
+    R, sg = x["R"], x["sg"]; w, w1 = R["wave"]["H4"], R["wave"]["H1"]
+    txt = wave_text(w, sg, "4時間足") + " / 参考: " + wave_text(w1, sg, "1時間足")
+    if w["dir"] == 0 or not w["ok"]: return UNK, txt
+    if w["dir"] != sg: return NG, "逆: " + txt
+    reach = w["depth"] >= .5 - EPS
+    return yn(reach), txt + (" → 帯に届いた" if reach else " → 帯に届いていない") + ("(61.8%より深くまで行った)" if w["depth"] > .618 + EPS else "")
+
+
+def _neck(x, opposite=False):
+    key = "bottoms" if (x["sg"] > 0) != opposite else "tops"
+    return x["R"]["neck"][x["tf"]][key]
+
+
+def _pattern_break(x):
+    """型(三角・くさび・旗)の抜け(M162)。-> (答え, 文, 入る向きの型の線)"""
+    R, tf, sg = x["R"], x["tf"], x["sg"]; name = R["pattern"][tf]["name"]
+    if name not in CONVERGE and "フラッグ" not in name: return NG, f"三角・くさび・旗の型は無い(読みの型={name})", None
+    got = {s: e for s in ("upper", "lower") for e in R["slant"][tf][s] if e["pat"]}
+    mine, other = got.get(side_of(sg)), got.get(side_of(-sg))
+    out = lambda e: e is not None and e["state"] not in ("抜けていない", "抜け失敗")
+    if out(mine): return OK, f"{name}: 入る向きの線を終値で抜けた({mine['state']})", mine
+    if out(other): return NG, f"{name}: 逆の側の線を抜けた(逆の型)", None
+    if mine is None: return UNK, f"{name}: 入る向きの線の状態が無い", None
+    return WAIT, f"{name}: 入る向きの線はまだ抜けていない({mine['state']})", None
+
+
+def _neck_answer(x):
+    n, o = _neck(x), _neck(x, True)
+    if n["name"] != "なし":
+        t = f"{n['name']}({n['kind']}) 首{n['neck_px']:.3f} 山谷{n['a_px']:.3f}({n['a_t']})・{n['b_px']:.3f}({n['b_t']})"
+        return (OK, t + " 首を終値で抜けた") if n["kind"] == "成立" else (WAIT, t + " 首をまだ終値で抜けていない")
+    if o["name"] != "なし": return NG, f"入る向きの型は無い。逆の型 {o['name']}({o['kind']}) 首{o['neck_px']:.3f} がある"
+    return NG, "二つの山(底)・三尊(逆三尊)が無い"
+
+
+def k33(x):
+    a, t = _neck_answer(x); b, u, _ = _pattern_break(x)
+    return a, t + f" / 型の抜け(M162)={b}: {u}"
+
+
+def k34(x):
+    n = _neck(x)
+    if not n["name"].startswith("二つの"):
+        o = _neck(x, True)
+        return NA, "入る向きの二つの山(底)が無い" + (f"(首の型={n['name']})" if n["name"] != "なし" else "") + (f"。逆向きに{o['name']}はある" if o["name"].startswith("二つの") else "")
+    A = scene_atr(x); diff = abs(n["a_px"] - n["b_px"])
+    return yn(diff <= .5 * A + EPS), f"{n['name']} {n['a_px']:.3f}と{n['b_px']:.3f}の差{100 * diff:.1f}pips={TFJ[x['tf']]}足ATR{100 * A:.1f}pipsの{diff / A:.2f}倍(基準0.5倍以内)"
+
+
+def _role(x):
+    """入る向きの役割が変わった線。-> (近い物のうち選んだ線 or None, 一番近い線 or None, 近さの幅 pips)"""
+    near = atr_h4(x); L = sorted((q for q in x["R"]["levels"] if q["role"] == x["sg"]), key=lambda q: (q["dist_pips"], q["px"]))
+    inside = [q for q in L if q["dist_pips"] <= near + EPS]
+    full = [q for q in inside if q["role_state"] == "成立"]
+    return (full or inside or [None])[0], (L or [None])[0], near
+
+
+def k36(x):
+    q, first, near = _role(x)
+    if q is None:
+        far = "入る向きの役割が変わった線が無い" if first is None else f"一番近い線{first['px']:.3f}は{first['dist_pips']:.0f}pips先で遠い(4時間足ATR{near:.0f}pipsより遠い)"
+        return NG, far
+    three = f"止めた足{','.join(q['role_marks'][-2:])} 抜けた足{q['role_brk_t']} 戻って返した足{q['conf_t'] or 'まだ'}"
+    back = f" 今は線の反対側に{q['beyond_pips']:.1f}pips出ている" if q["beyond_pips"] > 0 else ""
+    return (OK if q["role_state"] == "成立" else WAIT), f"{q['px']:.3f}({q['dist_pips']:.0f}pips): {three}{back}"
+
+
+def axes(x):
+    a = k31(x)[0]
+    b1, b2 = _neck_answer(x)[0], _pattern_break(x)[0]
+    b = OK if OK in (b1, b2) else WAIT if WAIT in (b1, b2) else UNK if UNK in (b1, b2) else NG
+    return dict(A=a, B=b, C=k36(x)[0])
+
+
+def _axis_text(g):
+    return " ".join(f"根拠{k}={v}" for k, v in g.items())
+
+
+def k30(x):
+    g = axes(x); n = sum(v == OK for v in g.values()); w = sum(v == WAIT for v in g.values()); u = sum(v == UNK for v in g.values())
+    ans = OK if n >= 2 else UNK if n + u >= 2 else NG
+    return ans, f"根拠の○は{n}個(まだ{w}個{'、分からない' + str(u) + '個' if u else ''}): " + _axis_text(g)
+
+
+def _axis_prices(x):
+    """根拠の値段: A=帯(下, 上)、B=首か抜けた型の線、C=役割の線。無ければ None。"""
+    R, sg = x["R"], x["sg"]; w = R["wave"]["H4"]
+    A = (w["band_lo_px"], w["band_hi_px"]) if w["ok"] and w["dir"] == sg else None
+    B = None
+    if _neck_answer(x)[0] == OK: B = _neck(x)["neck_px"]
+    else:
+        line = _pattern_break(x)[2]
+        if line is not None: B = line["now_px"]
+    q = _role(x)[0]
+    return A, B, None if q is None else q["px"]
+
+
+def k29(x):
+    g = axes(x); A, B, C = _axis_prices(x)
+    gap = lambda p: None if A is None or p is None else 100 * max(A[0] - p, p - A[1], 0.0)
+    f = lambda v: "比べる値段が無い" if v is None else f"{v:.1f}pips"
+    bc = None if B is None or C is None else 100 * abs(B - C)
+    return yn(all(v == OK for v in g.values())), _axis_text(g) + f"。値段の離れ: 帯と型 {f(gap(B))}・帯と役割の線 {f(gap(C))}・型と役割の線 {f(bc)}(答えには使わない)"
+
+
+def _m5(x, a, z):
+    """5分足 a..z-1 の型(前の作りの candle)。"""
+    d = x["d"]; o, h, l, c = d.arr["M5"]; s = max(0, a - 1)
+    X = pd.DataFrame(dict(o=o[s:z], h=h[s:z], l=l[s:z], c=c[s:z], t=d.end["M5"][s:z]))
+    A = d.X["atr"]["M5"][s:z]
+    return [CANDLE.candle(X, i, A) for i in range(a - s, z - s)]
+
+
+def _m15_last(x):
+    d = x["d"]; o, h, l, c = d.arr["M15"]; n = d.n_at("M15", now64(x)); off = d.off.get("M15", 0)
+    X = pd.DataFrame(dict(o=o[n - 2:n], h=h[n - 2:n], l=l[n - 2:n], c=c[n - 2:n], t=d.end["M15"][n - 2:n]))
+    return CANDLE.candle(X, 1, d.X["atr"]["M15"][n - 2 - off:n - off])
+
+
+def cname(k):
+    return "/".join(k["names"]) or "名前なし"
+
+
+def hhmm(k):
+    return str(np.datetime64(k["time"], "m"))[5:]
+
+
+def _after_break(x, e):
+    """抜けた5分足の番号と、今の本数と、各5分足の時の線の値を返す関数。"""
+    d, tf = x["d"], x["tf"]
+    i = int(np.searchsorted(d.end["M5"], np.datetime64(e["brk_t"], "ns"), "left")); n5 = d.n_at("M5", now64(x))
+    line = lambda j: float(v6h.at(e["ln"], d.n_at(tf, d.end["M5"][j - 1])))
+    return i, n5, line
+
+
+def k24(x):
+    sg = x["sg"]; e, kind = scene_line(x)
+    if e is None: return UNK, "場面の線が無い"
+    if not e["brk_t"] or e["state"] == "抜けていない": return WAIT, "まだ抜けていないので、帯への戻りを見られない"
+    if e["state"] == "抜け失敗": return NG, "抜けに失敗して線の内側へ戻った"
+    i, n5, line = _after_break(x, e); A = scene_atr(x); w = .25 * A; _, h, l, _ = x["d"].arr["M5"]
+    near = l if sg > 0 else h
+    left = touch = None
+    for j in range(i, n5):                                      # 一度帯の外へ離れてから、帯に戻った足
+        inside = sg * (near[j] - line(j)) <= w + EPS
+        if left is None:
+            if not inside: left = j
+        elif inside: touch = j; break
+    band = f"{kind}の値±{100 * w:.1f}pips(今{line(n5 - 1) - w:.3f}〜{line(n5 - 1) + w:.3f})"
+    if touch is None: return WAIT, f"抜けた後、{band}にまだ戻っていない"
+    at_ = str(x["d"].end["M5"][touch])[5:16]
+    for k in _m5(x, touch, n5):
+        if rev_candle(k, sg): return OK, f"{band}に{at_}に戻り、{hhmm(k)}の5分足で反転の足({cname(k)})"
+    return NG, f"{band}に{at_}に戻ったが、入る向きの反転の足が無い"
+
+
+def _zones(x):
+    """K40 の上の足の根拠の帯: [(下, 上, 名前)]。"""
+    R, sg = x["R"], x["sg"]; w = R["wave"]["H4"]; out = []
+    if w["ok"] and w["dir"] == sg: out.append((w["band_lo_px"], w["band_hi_px"], "戻りの帯(K31)"))
+    q = _role(x)[0]
+    if q is not None: out.append((q["px"] - read.Z, q["px"] + read.Z, "役割が変わった線(K36)の±3pips"))
+    e, _ = scene_line(x)
+    if e is not None:
+        d, tf = x["d"], x["tf"]; v = float(v6h.at(e["ln"], d.n_at(tf, now64(x)))); h = .25 * scene_atr(x)
+        out.append((v - h, v + h, "場面の線の帯(±0.25ATR)"))
+    return out
+
+
+def k40(x):
+    sg = x["sg"]; Z = _zones(x)
+    if not Z: return UNK, "根拠の帯・線が1つも無い"
+    d = x["d"]; n5 = d.n_at("M5", now64(x))
+    C = [("5分足", _m5(x, n5 - 1, n5)[0]), ("15分足", _m15_last(x))]
+    seen = []
+    for tfj, k in C:
+        rv = rev_candle(k, sg); where = [nm for lo, hi, nm in Z if k["l"] <= hi + EPS and k["h"] >= lo - EPS]
+        seen.append(f"{tfj}{hhmm(k)} {cname(k)}: 反転の足={yn(rv)} 帯の中={'、'.join(where) if where else '×'}")
+    ok = any(rev_candle(k, sg) and any(k["l"] <= hi + EPS and k["h"] >= lo - EPS for lo, hi, _ in Z) for _, k in C)
+    return yn(ok), " / ".join(seen)
+
+
+def _last5(x):
+    n5 = x["d"].n_at("M5", now64(x))
+    return _m5(x, n5 - 1, n5)[0]
+
+
+def k41(x):
+    k = _last5(x)
+    return yn(bool(k["names"])), f"5分足{hhmm(k)}: {cname(k) if k['names'] else 'どれでもない'}(ピンバーのひげは実体の2倍以上=前の作りのAIの仮定)"
+
+
+def k42(x):
+    k = _last5(x); sg = x["sg"]; ok = CANDLE.confirm(k, sg); against = k["uw"] if sg > 0 else k["lw"]
+    return yn(ok), (f"5分足{hhmm(k)}: 実体{k['body']:.2f}ATR({'陽線' if k['colour'] > 0 else '陰線' if k['colour'] < 0 else '同値'}、入る向き{'と同じ' if k['colour'] == sg else 'でない'}) "
+                    f"逆向きのひげ{against:.2f}ATR{'(実体より長い)' if against > k['body'] else ''}{' ATR2倍以上の強い足' if k['colour'] == sg and k['body'] >= 2 else ''}")
+
+
+def k43(x):
+    sg = x["sg"]; e, kind = scene_line(x)
+    if e is None: return UNK, "場面の線が無い"
+    st = e["state"]; way = "戻り" if st in ("抜けた後に線へ戻った", "戻って返した") else "抜け"
+    head = f"入り方={way}。{kind}: {st}"
+    if st == "抜け失敗": return NG, head + "(返さず線の内側へ入った)"
+    if st != "戻って返した": return WAIT, head
+    i, n5, line = _after_break(x, e); d = x["d"]; _, h, l, _ = d.arr["M5"]
+    far, near = (h, l) if sg > 0 else (l, h)
+    back = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns"), "left"))
+    inside = np.array([sg * (near[j] - line(j)) <= read.Z + EPS for j in range(i + 1, back + 1)], bool)
+    away = np.r_[False, inside]; returns = int((~away[:-1] & away[1:]).sum())
+    peak = i + int(np.argmax(sg * far[i:back + 1]))
+    depth = float((sg * (far[peak] - (near[peak:back + 1].min() if sg > 0 else near[peak:back + 1].max()))) / d.X["atr"]["M5"][back])
+    good_d, good_n = .3 - EPS <= depth <= 1.0 + EPS, 1 <= returns <= 2
+    return yn(good_d and good_n), head + f"(返した足{e['back_t']}) 深さ{depth:.2f}ATR(0.3〜1.0={yn(good_d)}) 戻り{returns}回(1〜2回={yn(good_n)})"
+
+
+FUNCS2 = dict(K24=k24, K29=k29, K30=k30, K31=k31, K33=k33, K34=k34, K36=k36, K40=k40, K41=k41, K42=k42, K43=k43)
+
+
 def answer(c, s):
     d = read.prep(c); R = read.read(c, np.datetime64(s["T"].replace(" ", "T"), "ns"))
     x = dict(R=R, d=d, tf=s["tf"], sg=s["sg"])
-    return x, {k: f(x) for k, f in FUNCS.items()}
+    return x, {k: f(x) for k, f in {**FUNCS, **FUNCS2}.items()}
 
 
 def check_line(x):
@@ -247,7 +514,9 @@ def check_line(x):
 
 def row(s, x, A):
     o = dict(id=s["id"], time_utc=s["T"], tf=s["tf"], side="買い" if s["sg"] > 0 else "売り")
-    o.update({k: A[k][0] for k in ITEMS}); o.update({f"{k}_why": A[k][1] for k in ITEMS})
+    o.update({k: A[k][0] for k in ITEMS + ITEMS2}); o.update({f"{k}_why": A[k][1] for k in ITEMS + ITEMS2})
+    g = axes(x); o.update(axis_count=sum(v == OK for v in g.values()), axis_wait=sum(v == WAIT for v in g.values()),
+                          axis_A=g["A"], axis_B=g["B"], axis_C=g["C"], pattern_break=_pattern_break(x)[0])
     e, kind = scene_line(x); R = x["R"]
     o.update(line_kind=kind, line_is_read_line=check_line(x))
     o.update({f"touch1_{t}": int(R["pattern"][t]["name"] not in ("なし", read.NO_NAME) and min(R["pattern"][t]["touch_u_shared"], R["pattern"][t]["touch_d_shared"]) == 1) for t in ("M15", "M5")})
@@ -270,14 +539,20 @@ def report(folder):
     S = pickle.loads((Path(folder) / "items.pkl").read_bytes())
     T = pd.DataFrame([S[s["id"]] for s in scenes()])
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。\n"
-    out = HERE / "tables/items_131.csv"; out.write_text(head); T.to_csv(out, mode="a", index=False)
-    rows = []
-    for k in ITEMS:
-        n = {a: int((T[k] == a).sum()) for a in ANS}
-        top = max(n.values()); kind = "1種類だけ" if top == len(T) else "ほぼ1種類" if top >= len(T) - 1 else ""
-        rows.append(dict(item=k, **n, one_kind=kind, reason=ONE.get(k, "") if kind else ""))
-    out = HERE / "tables/summary.csv"; out.write_text(head); pd.DataFrame(rows).to_csv(out, mode="a", index=False)
-    print(pd.DataFrame(rows).drop(columns="reason").to_string(index=False))
+    base = ["id", "time_utc", "tf", "side"]
+    second = ["axis_count", "axis_wait", "axis_A", "axis_B", "axis_C", "pattern_break"]
+    for names, table, summary, extra in ((ITEMS, "items_131.csv", "summary.csv", ["line_kind", "line_is_read_line", "touch1_M15", "touch1_M5", "named_M15", "named_M5"]),
+                                         (ITEMS2, "items2_131.csv", "summary2.csv", second)):
+        cols = base + names + [f"{k}_why" for k in names] + extra
+        out = HERE / "tables" / table; out.write_text(head); T[cols].to_csv(out, mode="a", index=False)
+        rows = []
+        for k in names:
+            n = {a: int((T[k] == a).sum()) for a in ANS}
+            top = max(n.values()); kind = "1種類だけ" if top == len(T) else "ほぼ1種類" if top >= len(T) - 1 else ""
+            rows.append(dict(item=k, **n, one_kind=kind, reason=ONE.get(k, "") if kind else ""))
+        out = HERE / "tables" / summary; out.write_text(head); pd.DataFrame(rows).to_csv(out, mode="a", index=False)
+        print(pd.DataFrame(rows).drop(columns="reason").to_string(index=False))
+    print("根拠の数", T.axis_count.value_counts().sort_index().to_dict())
 
 
 ONE = dict(K07="読みはどの足にも必ず流れ(上・下・様子見)を出すので、記録の項目は必ず○になる。「全部記録したか」だけを見ている",

@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。14項目の絵(場面の足1枚+右に答え)。T より後の足は描かない。入る・損切り・利確は描かない。
-python -B item_pics.py DIR B001 ..."""
+python -B item_pics.py DIR [--out unseen1] B001 ..."""
 import importlib.util
 import sys
 from pathlib import Path
@@ -40,7 +40,10 @@ def chart(fig, x):
             if j >= p.a: p.ax.plot(j - p.a, d.arr[tf][1 if up else 2][j], mk, ms=11 if mk == "o" else 8, mfc="none", mec=col, mew=2)
         if main:
             j = max(int(ln[0]), p.a) + (p.n - max(int(ln[0]), p.a)) // 3
-            p.label(f"場面の線({kind})", (j - p.a, float(v6h.at(ln, j))), col, 14, [(0, 14 if up else -14, "center", "bottom" if up else "top")] + P.around(up, "center"))
+            tries = [(0, 14 if up else -14, "center", "bottom" if up else "top")] + P.around(up, "center")
+            if p.n - int(ln[0]) < .4 * (p.n - p.a):             # 短い線は、始点の左に書く(足と重ならないように)
+                j = int(ln[0]); tries = [(-16, 0, "right", "center"), (-16, 18, "right", "bottom")] + tries
+            p.label(f"場面の線({kind})", (j - p.a, float(v6h.at(ln, j))), col, 14, tries)
     w = I._window(x)                                           # K18: 同じ窓で引けるほかの候補を薄く描く
     if w:
         o_, h_, l_, _ = d.arr[tf]; hi = sg > 0
@@ -63,7 +66,7 @@ def chart(fig, x):
     nk = R["neck"][tf]["bottoms" if sg > 0 else "tops"]
     if nk["name"] != "なし" and p.lo <= nk["neck_px"] <= p.hi:
         p.hline(nk["neck_px"], "", "#2e7d32", 1.4, "-.", x0=max(p.x(nk["a_t"]), 0))
-        p.label("首", (max(p.x(nk["a_t"]), 0) + 2, nk["neck_px"]), "#2e7d32", 12, [(0, 8, "left", "bottom")] + P.around(True, "left"))
+        p.label("首", (max(p.x(nk["a_t"]), 0), nk["neck_px"]), "#2e7d32", 12, [(-30, 0, "right", "center"), (0, 8, "left", "bottom")] + P.around(True, "left"))
     now = R["close_px"]; nx = p.n - p.a; p.ax.plot(nx, now, "<", ms=11, color="black"); note = "今の終値"
     if e is not None and e["brk_t"] and e["state"] != "抜けていない":
         t = e["brk_t"]; j = d.n_at(tf, np.datetime64(t, "ns") - np.timedelta64(5, "m"))
@@ -95,16 +98,19 @@ def panel(fig, A):
     return y[0]
 
 
-def one(c, s):
+def one(c, s, out_dir=None):
     x, A = I.answer(c, s); R = x["R"]
     fig = plt.figure(figsize=(26, 16)); fig.canvas.draw()
     fig.text(.008, .972, f"{s['id']}  14項目  {P.jst(R['T'], '%Y-%m-%d %H:%M')}(日本時間)時点。試運転。入る場面とは限らない    実験。観測専用 / READY通知不可 / 売買未使用", fontsize=21)
     fig.text(.035, .93, "絵の時刻は日本時間。右の文は UTC(−9時間)。◇山1・谷2=形(K13)に使った山谷。灰の点線=ほかの候補の線。橙=すぐ後ろの水平線。○×は記録で止めない。勝ち負けは見ていない", fontsize=13)
     chart(fig, x); bottom = panel(fig, A)
-    OUT.mkdir(parents=True, exist_ok=True); out = OUT / f"I_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
+    folder = OUT / out_dir if out_dir else OUT
+    folder.mkdir(parents=True, exist_ok=True); out = folder / f"I_{s['id']}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(s["id"], out.stat().st_size, "文の下端", round(bottom, 3), flush=True)
 
 
 if __name__ == "__main__":
     m1, c = I.test_read.load(sys.argv[1]); S = {s["id"]: s for s in I.scenes()}
-    for bid in sys.argv[2:]: one(c, S[bid])
+    ids = sys.argv[2:]; out_dir = None
+    if ids[0] == "--out": out_dir, ids = ids[1], ids[2:]
+    for bid in ids: one(c, S[bid], out_dir)
