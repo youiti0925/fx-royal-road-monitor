@@ -6,15 +6,15 @@ import read
 from read import np
 
 
-def run(extra):
+def run(extra, back=False):
     """extra = [(終値, 高値, 安値)]。前半は、下げて山を作り、超えて上向きにして 120 が端。-> (最後の足の 読み, 様子見, M166)"""
     path = [110, 108, 106, 104, 102, 100, 102, 104, 106, 108, 110, 109, 108, 107, 106, 105, 106, 107, 108, 109, 111, 113, 115, 117, 120, 118, 117, 116]
     bars = [(p, p, p) for p in path] + extra
     c = np.array([b[0] for b in bars], float); h = np.array([b[1] for b in bars], float); l = np.array([b[2] for b in bars], float)
     o = np.r_[c[0], c[:-1]]
     d = read.D({"H1": (o, h, l, c)}, {}, {})
-    s = read.flow_series(d, "H1"); V, deep, pct = read.view_series(d, "H1", s)
-    return int(V[-1]), int(deep[-1]), int(s[0][-1])
+    s = read.flow_series(d, "H1"); V, deep, pct, bk = read.view_series(d, "H1", s)
+    return (int(V[-1]), int(deep[-1]), int(bk[-1]), int(s[0][-1])) if back else (int(V[-1]), int(deep[-1]), int(s[0][-1]))
 
 
 wick = [(116, 116, 106)]                       # ひげだけ 70%(120→106)
@@ -25,6 +25,25 @@ for name, extra, want in (("端の直後", [], (1, 0, 1)), ("ひげだけ70%", w
                           ("その後少し戻る", close + back, (0, 1, 1)), ("その後に端を更新", close + back + renew, (1, 0, 1))):
     got = run(extra)
     print(name, got, "OK" if got == want else f"違う(期待 {want})")
+    assert got == want
+
+
+def zig(*pts, step=6):
+    """点から点へ、まっすぐの足でつなぐ(点ごとに step 本。山谷は左右5本で確定する)。"""
+    out, a = [], pts[0]
+    for b in pts[1:]:
+        out += [(float(x),) * 3 for x in np.linspace(a, b, step + 1)[1:]]; a = b
+    return out
+
+
+deep = close                                    # 終値 106(70%)。61.8% の値段は 107.64
+for name, extra, want in (
+        ("終わる(切り上げ+浅い)", deep + zig(106, 114, 109, 117, 112, 113), (1, 1, 1, 1)),
+        ("(a)だけ(切り上げだがまだ深い)", deep + zig(106, 107.0, 106.3, 107.3, 106.6, 107.4, 107.0), (0, 1, 0, 1)),
+        ("(b)だけ(浅いが山が切り下げ)", deep + zig(106, 116, 109, 114, 111, 113), (0, 1, 0, 1)),
+        ("終わった後にもう一度深く", deep + zig(106, 114, 109, 117, 112, 113) + [(106.0,) * 3], (0, 1, 0, 1))):
+    got = run(extra, back=True)
+    print(name, "(読み, 深い事, 終わった, M166)=", got, "OK" if got == want else f"違う(期待 {want})")
     assert got == want
 
 if len(sys.argv) > 1:                                  # 実データ。4時間足の「大きい波と今の波が逆」

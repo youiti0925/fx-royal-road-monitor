@@ -207,13 +207,17 @@ def table_lines(R):
 
 
 def view_text(R, tf, short=False):
-    """読みの流れ。様子見の時は、元の向きと、端の後に終値で一番深く戻した割合も書く。"""
-    if not R["view_deep"][tf]:
-        if R["view_conflict"].get(tf): return f"様子見(大きい波は{ARROW[R['flow_h4_held']]}、今の波は{ARROW[R['flow'][tf]]})"
-        return ARROW[R["view"][tf]]
+    """読みの流れ。様子見の時は元の向きと一番深い戻り、様子見が終わった時はその理由も書く。"""
+    deep, back = R["view_deep"][tf], R["view_back"][tf]
+    if R["view_conflict"].get(tf) and (not deep or back):
+        return f"様子見(大きい波は{ARROW[R['flow_h4_held']]}、今の波は{ARROW[R['flow'][tf]]})"
+    if not deep: return ARROW[R["view"][tf]]
+    pc = round(100 * R["view_deep_pct"][tf])
+    if back:
+        v = R["view"][tf]
+        return f"{ARROW[v]}(一度 {pc}% 戻した後、高値も安値も切り{'上げ' if v > 0 else '下げ'})"
     was = R["flow_h4_held"] if tf == "H4" else R["flow"][tf]
-    p = round(100 * R["view_deep_pct"][tf])
-    return f"様子見(元は{ARROW[was]}、{p}%戻し)" if short else f"様子見(元は{ARROW[was]}、終値で {p}% 戻した)"
+    return f"様子見(元は{ARROW[was]}、{pc}%戻し)" if short else f"様子見(元は{ARROW[was]}、終値で {pc}% 戻した)"
 
 
 def one(c, d, bid, t):

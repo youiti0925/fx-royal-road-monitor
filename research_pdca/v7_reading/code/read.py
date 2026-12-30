@@ -119,12 +119,20 @@ def h4_held(d):
 
 # ---------------- 読みの流れ(深く戻したら様子見) ----------------
 def view_series(d, tf, series):
-    """足ごとの (読みの流れ, 様子見か, 端の後に終値で一番深く戻した割合)。
-    端(今の向きの一番先。ひげ)の足から後の終値が、始点→端の 61.8% より深ければ様子見。端の更新か向き・始点の変化まで続く。"""
+    """足ごとの (読みの流れ, 深く戻した事があるか, 端の後に終値で一番深く戻した割合, 様子見が終わって元の向きに戻ったか)。
+    端(今の向きの一番先。ひげ)の足から後の終値が、始点→端の 61.8% より深ければ様子見。端の更新か向き・始点の変化で数え直す。
+    深く戻した事があっても、(a) 一番深く戻した足(含む)から後に確定した最後の山2つ・谷2つが元の向きに並び (b) その足の終値の戻りが 61.8% 以下、の足は元の向き。
+    そろわない足は様子見(足ごとに見る)。その足までに確定した山谷だけを使う。"""
     def f():
         o, h, l, c = d.arr[tf]; S, G = series; n = len(c)
-        V, deep, pct = S.astype(int).copy(), np.zeros(n, int), np.zeros(n)
-        key, E, st, worst = None, 0.0, 0.0, 0.0
+        V, deep, pct, back = S.astype(int).copy(), np.zeros(n, int), np.zeros(n), np.zeros(n, int)
+        H, L = (np.array(sorted(x), int) for x in pivots(d, tf))
+        def aligned(sg, k, i):
+            for P, p in ((H, h), (L, l)):
+                q = P[np.searchsorted(P, k):np.searchsorted(P, i - WING[tf], "right")][-2:]
+                if len(q) < 2 or not sg * (p[q[1]] - p[q[0]]) > EPS: return False
+            return True
+        key, E, st, worst, deepest = None, 0.0, 0.0, 0.0, -1
         for i in range(n):
             sg, org = int(S[i]), int(G[i])
             if sg == 0 or org < 0: key = None; continue
@@ -133,14 +141,19 @@ def view_series(d, tf, series):
             if new or sg * far[i] > sg * E:                  # 新しい波、または端の更新。端の足から数え直す
                 key = (sg, org)
                 j = org + int(np.argmax(sg * far[org:i + 1])) if new else i
-                E = float(far[j]); st = sg * float(np.min(sg * near[org:j + 1])); worst = 0.0; a = j
+                E = float(far[j]); st = sg * float(np.min(sg * near[org:j + 1])); worst, deepest = 0.0, -1; a = j
             else:
                 a = i
             size = sg * (E - st)
-            if size > 0: worst = max(worst, float(np.max(sg * (E - c[a:i + 1]))) / size)
+            if size > 0:
+                r = sg * (E - c[a:i + 1]) / size; k = int(np.argmax(r))
+                if r[k] > worst: worst, deepest = float(r[k]), a + k
             pct[i] = worst
-            if worst > DEEP + EPS: V[i], deep[i] = 0, 1
-        return V, deep, pct
+            if worst > DEEP + EPS:                               # 深く戻した事がある。終わるかは足ごとに見る
+                deep[i] = 1
+                back[i] = int(sg * (E - c[i]) / size <= DEEP + EPS and aligned(sg, deepest, i))
+                if not back[i]: V[i] = 0
+        return V, deep, pct, back
     return d.m(("v7view", tf, id(series[0])), f)
 
 
@@ -486,6 +499,7 @@ def read_data(d, T):
     R["view"] = {tf: int(got[tf][0][at[tf]]) for tf in TFS}
     R["view_deep"] = {tf: int(got[tf][1][at[tf]]) for tf in TFS}
     R["view_deep_pct"] = {tf: round(float(got[tf][2][at[tf]]), 3) for tf in TFS}
+    R["view_back"] = {tf: int(got[tf][3][at[tf]]) for tf in TFS}
     R["view_conflict"] = dict(H4=conflict_h4(d, T, R))
     if R["view_conflict"]["H4"]: R["view"]["H4"] = 0
     R["wave"] = dict(H4=wave(d, "H4", T, h4_held(d)), **{tf: wave(d, tf, T, flow_series(d, tf)) for tf in ("H1", "M15", "M5")})   # どれを使うかは決めない
@@ -507,7 +521,7 @@ def row(R):
     """読みを、点検と一覧に使う平らな列にする。"""
     o = dict(close_px=R["close_px"], flow_h4_held=R["flow_h4_held"])
     o.update({f"flow_{k}": v for k, v in R["flow"].items()})
-    for a in ("view", "view_deep", "view_deep_pct", "view_conflict"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
+    for a in ("view", "view_deep", "view_deep_pct", "view_back", "view_conflict"): o.update({f"{a}_{k}": v for k, v in R[a].items()})
     o.update({f"shape_{k}": v for k, v in R["shape"].items()})
     for tf, w in R["wave"].items():
         o.update({f"wave_{tf}_{k}": w.get(k) for k in "dir ok one_bar moved start0_px start0_t start_px start_t end_px end_t bars pips now_ret depth band_lo_px band_hi_px in_band".split()})

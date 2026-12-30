@@ -3,6 +3,9 @@ column,value,n
 view_deep_W,0,131
 view_deep_D,0,131
 view_deep_H4,0,131
+view_back_W,0,131
+view_back_D,0,131
+view_back_H4,0,131
 shape_W,1,131
 wave_H4_ok,1,131
 wave_H4_one_bar,0,131
