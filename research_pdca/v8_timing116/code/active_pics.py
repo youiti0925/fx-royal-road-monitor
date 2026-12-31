@@ -12,7 +12,11 @@ r20 = (m.BidHigh.rolling(20).max() - m.BidLow.rolling(20).min()); med = r20.roll
 ma20 = pd.Series(C).rolling(20).mean().values; ma60 = pd.Series(C).rolling(60).mean().values
 ev = [i for i in range(300, n - 100) if act[i] and not act[i - 60:i].any() and Tm[i] - Tm[i - 240] <= 260 and Tm[i + 60] - Tm[i] <= 70]
 g = pd.DataFrame(dict(i=ev, time=T[ev], d20=np.sign(C[ev] - C[np.array(ev) - 20]), f30=(C[np.array(ev) + 30] - C[ev]) * 100, f60=(C[np.array(ev) + 60] - C[ev]) * 100))
-g.to_csv(R + "research_pdca/v8_timing116/tables/active.csv", index=False); print(len(g), "回")
+import os; ONLY = os.environ.get("ONLY", "")   # ONLY=against:24 時間の流れと逆に動き出した回だけ描く(active_against_1/2.png)
+if ONLY == "against":
+    g = g[g.i > 1500]; g = g[[np.sign(C[i] - C[i - 1440]) != d for i, d in zip(g.i, g.d20)]].reset_index(drop=True)
+else: g.to_csv(R + "research_pdca/v8_timing116/tables/active.csv", index=False)
+print(len(g), "回")
 t = .10; piv = []; d = 1; ext = H[0]; ei = 0
 for i in range(1, n):
     if d == 1:
@@ -37,4 +41,4 @@ for s in (0, 1):
         a.axvline(0, color="b", lw=1.2); a.set_ylim(L[s0:s1].min() - .03, H[s0:s1].max() + .03)
         a.set_title(f"{str(r.time)[:16]}UTC last20m {'UP' if r.d20 > 0 else 'DOWN'} -> +30m {r.f30:+.0f}p +60m {r.f60:+.0f}p", fontsize=11)
     fig.suptitle(f"market just became active (20-min range >= 2.5x normal): 12 evenly spaced of {len(g)}. blue = that bar"); fig.tight_layout()
-    fig.savefig(R + f"docs/research/v8_timing116/active_{s+1}.png", dpi=60); plt.close(fig)
+    fig.savefig(R + f"docs/research/v8_timing116/active_{ONLY + "_" if ONLY else ""}{s+1}.png", dpi=60); plt.close(fig)
