@@ -41,7 +41,7 @@ bad_in = bad_st = bad_t2 = bad_back = 0
 for x in s.itertuples():
     b = m5.loc[pd.Timestamp(x.in_utc) - pd.Timedelta(minutes=5)]; px = b.BidClose if x.side == "SELL" else b.AskClose; sp = b.AskClose - b.BidClose
     if abs(px - x.in_price) > 0.0006: bad_in += 1
-    w = m5.loc[pd.Timestamp(x.signal_utc):pd.Timestamp(x.in_utc) - pd.Timedelta(minutes=5)]
+    w = m5.loc[pd.Timestamp(x.signal_utc) - pd.Timedelta(minutes=int(x.tf)):pd.Timestamp(x.in_utc) - pd.Timedelta(minutes=5)]   # signal_utc は抜けの足が閉じた時刻。足の始まりはその tf 分前(最初は閉じた時刻から数えて 70 回ずれた。数字は変わらない)
     ext = (w.AskHigh.max() + sp) if x.side == "SELL" else (w.BidLow.min() - sp)
     if abs(ext - x.stop) > 0.0006: bad_st += 1
     g = 1 if x.side == "BUY" else -1
