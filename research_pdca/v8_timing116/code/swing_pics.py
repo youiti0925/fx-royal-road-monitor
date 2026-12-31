@@ -2,8 +2,8 @@
 swings.py の θ=5 の波で、4 期間ともプラスだった形(前の波の 150% 超を逆へ動いた後、5 pips 切り返した所で入る)を、
 勝ち・負けに分け、時刻の順に等間隔で 12 回ずつ、1 分足(前 120 分〜後 120 分)で描く。選ばない。
 波の山谷=赤い折れ線、入る=青、利確(前の端)=緑、損切り(底)=赤の点線。env KIND=rev(既定)/ shallow(押し 25〜50%、段 1 以上)。"""
-import glob, os, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-R = "/home/user/fx-royal-road-monitor/"; KIND = os.environ.get("KIND", "rev")
+import glob, os, sys, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+R = "/home/user/fx-royal-road-monitor/"; sys.path.insert(0, R + "scripts"); import picture_gate; KIND = os.environ.get("KIND", "rev")
 m = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(R + "data/ohlc/fxcm_m1/USDJPY_m1_202[234]*.csv.gz"))]); tc = m.columns[0]
 m[tc] = pd.to_datetime(m[tc], format="%m/%d/%Y %H:%M:%S.%f"); m = m.sort_values(tc); m = m[(m[tc] >= "2022-02-11") & (m[tc] < "2024-02-01")]
 T = m[tc].values; O, H, L, C = m.BidOpen.values, m.BidHigh.values, m.BidLow.values, m.BidClose.values
@@ -40,7 +40,8 @@ for win, nm in ((1, "win"), (0, "lose")):
         a.bar(xs[~up], (O[s0:s1] - C[s0:s1])[~up], bottom=C[s0:s1][~up], width=0.7, color="k", edgecolor="k", lw=0.4)
         pv = [p for p in piv[max(0, r.k - 40):r.k + 1] if p[0] >= s0]; a.plot([p[0] - r.ci for p in pv], [p[1] for p in pv], color="red", lw=1, alpha=.7)
         a.axvline(0, color="b", lw=1); a.axhline(r.e, color="b", lw=.6); a.axhline(r.tp, color="g", ls="--", lw=1.2); a.axhline(r.sl, color="r", ls="--", lw=1.2)
-        a.set_title(f"{str(T[r.ci])[:16]} {'BUY' if r.sg==1 else 'SELL'} tp{abs(r.tp-r.e)*100:.0f}p sl5p end+{r.bars}m", fontsize=10)
+        ok_rr = picture_gate.check(r.sg, r.e, r.sl, r.tp)[0]   # 利確が損切りの 2 倍に足りない回は「見送り」と出す(所有者 M543・M544)
+        a.set_title(f"{'' if ok_rr else 'SKIP(<2x) '}{str(T[r.ci])[:16]} {'BUY' if r.sg==1 else 'SELL'} tp{abs(r.tp-r.e)*100:.0f}p sl5p end+{r.bars}m", fontsize=10, color="k" if ok_rr else "red")
     fig.suptitle(f"{KIND} {nm}: 12 evenly spaced of {len(g[g.win==win])} (1-min, zigzag 5 pips red)"); fig.tight_layout()
     fig.savefig(R + f"docs/research/v8_timing116/swing_{KIND}_{nm}.png", dpi=62); plt.close(fig)
 # 絵で見えた疑い(速い足の中だけで勝っている)を数える:切り返しが決まった足の高値−安値で分ける。
