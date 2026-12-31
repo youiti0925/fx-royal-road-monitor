@@ -1,0 +1,16 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_l/L01.png,K29,no,K29 は ○ だが、戻りの帯 132.7〜133.7 は今の値段 135.99 から 220 pips 下。首の線と役割の線は 15 pips の所にある。3 つはそろっていない
+docs/research/v7_scenes/step_l/L02.png,K29,no,同じ波の帯で、値段 136.12 から 241 pips 下。首 136.03 と役割 135.75 は 28 pips 離れている。そろっていない
+docs/research/v7_scenes/step_l/L03.png,K29,no,同じ帯で 243 pips 下。首 135.87 と役割 135.75 は 12 pips。帯だけ別の場所
+docs/research/v7_scenes/step_l/L04.png,K23,part,○。線 115.886 は 4 時間足の前の高値 3 つの所で、116.0 の近く。目でも効く線。ただし止め 6 回は全部、直前の 1 日の中に固まっている
+docs/research/v7_scenes/step_l/L05.png,K23,yes,○。線 145.138 は 10/3 の高値と同じ所で 145.0 の近く。止めは 2 つの日に分かれている。目でも効く線
+docs/research/v7_scenes/step_l/L06.png,K23,yes,○。線 133.807 は 2 日前と当日の高値が止まった所。4 時間足でも山谷が 5 つ近い。目でも効く線
+docs/research/v7_scenes/step_l/L07.png,K23,yes,○。線 143.846 は 8/3 の高値と同じ所で 144.0 の近く。目でも効く線
+docs/research/v7_scenes/step_l/L08.png,K23,part,○。線 148.925 は 149.0 の下。上の足の山谷は今の上げの頭 1 つだけで、前の歴史が無い。止めは直前 1 日半に固まっている
+docs/research/v7_scenes/step_l/L09.png,K23,part,○。線 142.869。止め 2 回は 12/7・8 の長い下ひげで、ひげは線より 100 pips 以上下まで行っている。線で止まったとは言いにくい
+docs/research/v7_scenes/step_l/L10.png,K23,yes,×(キリ番が遠い・抜け 18 回)。線 143.478 はもみ合いの真ん中で、何度も行き来している。目でも弱い線
+docs/research/v7_scenes/step_l/L11.png,K23,part,×(上の足で引けない)。線 149.888 は上げ続けた頭で 150.0 のすぐ下。前の歴史は無いが、150 の壁として目では意味がある
+docs/research/v7_scenes/step_l/L12.png,K23,no,×(キリ番 31 pips・抜け 19 回)。線 140.315 は急落の後に上でも下でも何度も止まった所。目では効いている線なのに ×
+docs/research/v7_scenes/step_l/L13.png,K23,no,×(キリ番 26 pips・抜け 16 回)。線 137.257 は 10 日間に上でも下でも止まった所。目では効いている線なのに ×
+docs/research/v7_scenes/step_l/L14.png,K23,yes,×(上の足に無い・止め 1 回・キリ番遠い)。線 128.648 は急落の途中の新しい安値。目でも根拠の薄い線
+docs/research/v7_scenes/step_l/L15.png,K23,part,×(キリ番 47 pips・抜け 7 回)。線 131.525 は 4 時間足の山谷が 5 つ近い。行き来は多いが、目では意味のある所
