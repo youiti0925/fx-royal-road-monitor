@@ -6,7 +6,7 @@
 損切り=抜けてから入るまでの戻りの端の 1 pip 外。利確は 2 列:tp1=抜けてから戻るまでに付けた端、tp2=触れる前 240 分の端(入る値より先にある時だけ)。
 pips の数字は置いていない(60 分・30 分・240 分・1 pip だけ。AI の仮の決め方)。同じ線の同じ抜けは 1 回。
 1 回目の絵 24 回(2 倍以上から等間隔)を AI 本人が見たら、線の上下を行き来しているだけの所で「抜けた・戻った」になっている回がほとんどだった(数えていない)。
-列 real を足した(止める条件ではなく列。表には全部残す):線が抜ける前 120 分壁だった・抜けた後 1 分足の平均の幅の 3 倍以上進んだ・戻るまで 5 分以上。
+列 real と held を足した(止める条件ではなく列。表には全部残す)。held=線が抜ける前 120 分壁だった(60 回しか無く、絵を選ぶのには使わない)。real=抜けた後 1 分足の平均の幅の 3 倍以上進んだ・戻るまで 5 分以上。
 絵:real で、tp1 か tp2 が 2 倍以上の回を時刻順に等間隔で 24 回。入る足までしか描かない。青線=線、灰色×=抜けた足、橙○=線に戻った足、青▲▼=入り。
 出力: tables/break_entries.csv、tables/break_list.csv、docs/research/v8_timing116/break_1〜4.png。数えない。"""
 import sys, glob, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -31,11 +31,11 @@ for q in t.itertuples():
     push = (tp1 - line) * d * 100; bar = (H[b - 60:b] - L[b - 60:b]).mean() * 100
     sp = (C[x] - sl) * d * 100; p1 = (tp1 - C[x]) * d * 100; p2 = (tp2 - C[x]) * d * 100
     out.append(dict(id=q.id, t=str(T[x])[:16], i=i, b=b, r=r, x=x, d=d, line=line, e=C[x], sl=round(sl, 3), tp1=tp1, tp2=tp2, stop_p=round(sp, 1), p1=round(p1, 1), p2=round(p2, 1),
-                    ok1=bool(p1 > 0 and picture_gate.check(d, C[x], sl, tp1)[0]), ok2=bool(p2 > 0 and picture_gate.check(d, C[x], sl, tp2)[0]), held=held, push_p=round(push, 1), push_bars=round(push / bar, 1), real=bool(held and push >= 3 * bar and r - b >= 5), wait_break=b - i, wait_back=r - b, wait_turn=x - r))
+                    ok1=bool(p1 > 0 and picture_gate.check(d, C[x], sl, tp1)[0]), ok2=bool(p2 > 0 and picture_gate.check(d, C[x], sl, tp2)[0]), held=held, push_p=round(push, 1), push_bars=round(push / bar, 1), real=bool(push >= 3 * bar and r - b >= 5), wait_break=b - i, wait_back=r - b, wait_turn=x - r))
 e = pd.DataFrame(out).drop_duplicates(["x", "d"]).reset_index(drop=True); e["tp"] = np.where(e.ok2, e.tp2, e.tp1); e["ok2x"] = e.ok1 | e.ok2
 e.to_csv(R + "research_pdca/v8_timing116/tables/break_entries.csv", index=False)
 print(f"線に触れた {len(t)} 回のうち、抜けて・戻って・切り返した: {len(e)} 回。損切り幅の真ん中 {e.stop_p.median()}、tp1 まで {e.p1.median()}、tp2 まで {e.p2.median()}。2 倍以上:tp1 {e.ok1.sum()}、tp2 {e.ok2.sum()}、どちらか {e.ok2x.sum()}")
-print(f"目で見て抜けと言える形(real=線が 120 分壁だった・抜けた後 1 分足の幅の 3 倍以上進んだ・戻るまで 5 分以上): {e.real.sum()} 回、うち 2 倍以上 {(e.real & e.ok2x).sum()}")
+print(f"目で見て抜けと言える形(real=抜けた後 1 分足の幅の 3 倍以上進んだ・戻るまで 5 分以上): {e.real.sum()} 回、うち 2 倍以上 {(e.real & e.ok2x).sum()}")
 g = e[e.ok2x & e.real].reset_index(drop=True); bb = g.iloc[np.linspace(0, len(g) - 1, 24).round().astype(int)].reset_index(drop=True); bb.insert(0, "no", [f"K{i+1}" for i in range(24)]); bb["picture"] = [f"docs/research/v8_timing116/break_{i//6+1}.png" for i in range(24)]; bb.to_csv(R + "research_pdca/v8_timing116/tables/break_list.csv", index=False)
 for z in range(4):
     fig, ax = plt.subplots(2, 3, figsize=(27, 15))

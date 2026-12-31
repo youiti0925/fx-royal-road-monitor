@@ -95,3 +95,27 @@ reentry24,docs/research/v8_timing116/reentry_4.png,E21,yes,前の高値を上へ
 reentry24,docs/research/v8_timing116/reentry_4.png,E22,yes,線を下へ抜けて急落、V 字で戻したが線の下で 20 分横ばいの売り直し
 reentry24,docs/research/v8_timing116/reentry_4.png,E23,yes,下げの流れ。線を割った後、下から線に戻って上ひげで返された売り直し
 reentry24,docs/research/v8_timing116/reentry_4.png,E24,no,上へも下へも長いひげの後。損切りまで 18 pips で遠い売り直し
+break24,docs/research/v8_timing116/break_1.png,K1,no,強い上げの天井で線を少し割っただけ。上げの流れに逆らう売り
+break24,docs/research/v8_timing116/break_1.png,K2,no,横ばいの中の線で、何度も上下に抜けている。抜けに意味が無い
+break24,docs/research/v8_timing116/break_1.png,K3,yes,下げの流れで安値の線を割り、40 pips 進んでから線まで戻って止まった。戻りは速いが形は割れて戻る型
+break24,docs/research/v8_timing116/break_1.png,K4,no,線は値幅の真ん中。上から落ちてきて線で小さく止まっただけで、買う理由が弱い
+break24,docs/research/v8_timing116/break_1.png,K5,yes,高値を切り下げる下げの流れで安値の線を割り、急落の後に線へ戻って陰線
+break24,docs/research/v8_timing116/break_1.png,K6,no,線の上下を 10 回近く行き来している。抜けではなくもみ合い
+break24,docs/research/v8_timing116/break_2.png,K7,no,130 分上げ続けた後の急落 1 本で線を割った。まだ上げの流れの押しに見える
+break24,docs/research/v8_timing116/break_2.png,K8,yes,高値を切り下げて線の下へ入り、ゆっくり戻って線で止まった。上が重い
+break24,docs/research/v8_timing116/break_2.png,K9,no,下げの流れの中の戻りで線を上に抜けただけ。流れに逆らう買い
+break24,docs/research/v8_timing116/break_2.png,K10,no,10 pips の幅の横ばい。線は真ん中で、抜けも戻りも 1 本の足
+break24,docs/research/v8_timing116/break_2.png,K11,no,下げを全部戻して前の高値の帯に着いた所。線の上下に振れていて上が抑えられている
+break24,docs/research/v8_timing116/break_2.png,K12,yes,きれいな上げの流れで前の高値の線を上に抜け、30 pips 進んで線まで押して止まった
+break24,docs/research/v8_timing116/break_3.png,K13,yes,下げの流れで線を割り 30 pips 進んだ。戻りは線を少し越えたが、すぐ線の下へ戻された
+break24,docs/research/v8_timing116/break_3.png,K14,no,高値を切り下げている中で、下へのひげから線の上へ戻っただけ。買いは流れに逆らう
+break24,docs/research/v8_timing116/break_3.png,K15,no,安値圏の横ばいで線を何度もまたいでいる。戻りの勢いは上向き
+break24,docs/research/v8_timing116/break_3.png,K16,no,急騰と急落の後のもみ合いで、線の上下を行き来している
+break24,docs/research/v8_timing116/break_3.png,K17,no,80 pips 下げ続けた底で線を少し上に抜けただけ。損切り 22 pips と遠く、流れは下
+break24,docs/research/v8_timing116/break_3.png,K18,no,指標で上下 150 pips 振れた後。損切り 29 pips で、線に意味があるか分からない
+break24,docs/research/v8_timing116/break_4.png,K19,yes,安値を切り上げる上げの流れ。線の上へ抜けて進み、線まで押して陽線
+break24,docs/research/v8_timing116/break_4.png,K20,yes,横ばいから強く上へ抜けて 10 pips 進み、線まで押して止まった。押しが浅く短い
+break24,docs/research/v8_timing116/break_4.png,K21,no,急騰を全部戻した後の横ばい。線は安値側で、上へ行く力が見えない
+break24,docs/research/v8_timing116/break_4.png,K22,no,線の下でゆっくり上げてきて線に着いた所。下へ切り返す勢いがまだ出ていない
+break24,docs/research/v8_timing116/break_4.png,K23,yes,上げた後の高い所の横ばいで、線を下へ割ったのがだましになり線の上へ戻った
+break24,docs/research/v8_timing116/break_4.png,K24,no,急騰の後、同じ速さで線まで落ちてきた直後。落ちる勢いが止まったと言えない

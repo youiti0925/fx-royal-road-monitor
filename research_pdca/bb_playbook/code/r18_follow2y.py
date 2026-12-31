@@ -183,7 +183,8 @@ def draw(lo, hi, after=False):
             ohlc = [h[n].values[h0:last + 1] for n in "ohlc"]
             lines = {n: y[n][h0:last + 1] for n in ("sma", "sd", "u2", "l2", "u3", "l3")}
             now = bar(h, it.re_entry_utc - M5) - h0
-        r17.panel(D, top, lines, ohlc, now, z2, sg, max(60, len(ohlc[0])))
+        r17.panel(D, top, lines, ohlc, now + 1.1, z2, sg, max(60, len(ohlc[0])))
+        top.set_xlim(-1, top.get_xlim()[1] + .05 * max(60, len(ohlc[0])))   # 札が枠に掛からないように
         s = k1 - 35
         z = k2 + 1 if not after else int(np.searchsorted(b.t.values, np.datetime64(end)))
         ohlc5 = [b[n].values[s:z] for n in "ohlc"]
@@ -192,10 +193,10 @@ def draw(lo, hi, after=False):
         hit_price = it.stop
         h_first = min(bar(h, it.entry_utc - M5) - h0, now)
         h_hit = min(bar(h, it.stop_hit_utc) - h0, now)
-        for ax, q_first, q_hit in ((top, h_first, h_hit), (low, k1 - s + .6, bar(b, it.stop_hit_utc) - s)):
-            ax.plot(q_first, it.entry, "^" if sg > 0 else "v", ms=11, color="#9e9e9e", mec="black", zorder=7)
-            ax.plot(q_hit, hit_price, "X", ms=11, color="#9e9e9e", mec="black", zorder=9)
-            ax.hlines(it.entry, q_first, ax.get_xlim()[1] if ax is top else z - s, colors="#757575", lw=1.1, ls="--", zorder=5)
+        for ax, q_first, q_hit, q_re, ms in ((top, h_first, h_hit, now + 1.1, 8), (low, k1 - s + .6, bar(b, it.stop_hit_utc) - s, k2 - s + .6, 11)):
+            ax.plot(q_first, it.entry, "^" if sg > 0 else "v", ms=ms, color="#9e9e9e", mec="black", zorder=7)
+            ax.plot(q_hit, hit_price, "X", ms=ms, color="#9e9e9e", mec="black", zorder=7)        # 入り直しの▲▼(zorder 8)が上
+            ax.hlines(it.entry, q_first, q_re, colors="#757575", lw=1.1, ls="--", zorder=5)
         top.set_title("H1 (60 bars%s)  solid=+-2 sigma  dashed=+-1  dotted=+-3  pink=mid" % (", last = forming" if not after else " + after"), fontsize=11)
         ticks = [0, 12, 24, 36, 48, 59]
         top.set_xticks(ticks, [f"{h.t.iat[h0 + q] + JST:%m/%d %H:%M}" if h0 + q <= jj else f"{b.t.iat[k2].floor('60min') + JST:%m/%d %H:%M}" for q in ticks], fontsize=9)
@@ -203,7 +204,7 @@ def draw(lo, hi, after=False):
         ticks = list(range(0, z - s, max(6, (z - s) // 8)))
         low.set_xticks(ticks, [f"{b.t.iat[s + q] + JST:%m/%d %H:%M}" for q in ticks], fontsize=9)
         if not after:
-            top.axvline(60, color="gray", lw=.8, ls="-.")
+            top.axvline(61, color="gray", lw=.8, ls="-.")
             low.axvline(k2 - s + 1, color="gray", lw=.8, ls="-.")
         else:
             low.axvline(k2 - s + .5, color="gray", lw=.8, ls="-.")
@@ -214,10 +215,10 @@ def draw(lo, hi, after=False):
         path = out / f"{it.picture}.png"
         fig.savefig(path)
         plt.close(fig)
-        for colors in (128, 64, 32):
-            Image.open(path).convert("RGB").quantize(colors, dither=Image.Dither.NONE).save(path, optimize=True)
+        for colors in (256, 128, 64):                                          # 減色すると印の金色が消えるので、大きい時だけ
             if path.stat().st_size <= 300_000:
                 break
+            Image.open(path).convert("RGB").quantize(colors, dither=Image.Dither.NONE).save(path, optimize=True)
         assert path.stat().st_size <= 300_000, (it.picture, path.stat().st_size)
     print("描いた", lo, "〜", min(hi, len(t)), "最大バイト", max(p.stat().st_size for p in out.glob("G*.png")))
 
