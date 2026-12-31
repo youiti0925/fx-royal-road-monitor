@@ -211,9 +211,10 @@ def report(folder, suffix):
     print(pd.DataFrame(rows).drop(columns="name").to_string(index=False))
     print("行", len(T), "渡した線", T.line_passed.value_counts().to_dict(), "状態", T.line_state.value_counts().to_dict(),
           "抜けた足が行と同じ", int((T.line_brk_same == "○").sum()), "返した足が行と同じ", int((T.line_back_same == "○").sum()))
-    old = pd.read_csv(io.StringIO(subprocess.check_output(["git", "-C", str(RP), "show", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], text=True)), comment="#", dtype=str, keep_default_na=False)
-    print("前の表から答えが変わった行の数", {k: int((old[k] != T[k]).sum()) for k in ORDER if (old[k] != T[k]).any()})
-    print("足した列のほか、前の表と違う列", [k for k in old.columns if k in T and (old[k] != T[k].astype(str)).any()])
+    if subprocess.run(["git", "-C", str(RP), "cat-file", "-e", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], capture_output=True).returncode == 0:   # 前の表がある時だけ比べる
+        old = pd.read_csv(io.StringIO(subprocess.check_output(["git", "-C", str(RP), "show", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], text=True)), comment="#", dtype=str, keep_default_na=False)
+        print("前の表から答えが変わった行の数", {k: int((old[k] != T[k]).sum()) for k in ORDER if (old[k] != T[k]).any()})
+        print("足した列のほか、前の表と違う列", [k for k in old.columns if k in T and (old[k] != T[k].astype(str)).any()])
     for k in ["K24", "K24_v2", "K24_v3", "K40", "K40_v2", "K40_v3", "K23", "K23_v2"]:
         print(k, {a: int((T[k] == a).sum()) for a in (OK, NG, WAIT, UNK, NA) if (T[k] == a).any()})
     for k in ["K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes"]:

@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の行の絵(5分足と45項目の答え)。場面の記録で、入る所ではない。
-python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も。step_g なら R0009・R0012 と left_pips の小さい4行)   (tables/items45_5days.csv の時刻の早い順)"""
+python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も。step_g なら R0009・R0012 と left_pips の小さい4行。step_h なら半年分の表から等間隔)   (tables/items45_5days.csv の時刻の早い順)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -71,7 +71,8 @@ def one(d, r, L):
 
 if __name__ == "__main__":
     _, c = S.load(sys.argv[1]); d = read.prep(c)
-    A = B.read_csv(HERE / "tables/items45_5days.csv"); L = B.read_csv(HERE / "tables/scene_lines_5days.csv")
+    suf = "halfyear" if len(sys.argv) > 3 and sys.argv[3] == "step_h" else "5days"
+    A = B.read_csv(HERE / f"tables/items45_{suf}.csv"); L = B.read_csv(HERE / f"tables/scene_lines_{suf}.csv")
     if len(sys.argv) > 3: OUT = OUT.parent / sys.argv[3]
     OUT.mkdir(parents=True, exist_ok=True)
     A = A.sort_values(["time_utc", "side"]); pick = A.head(int(sys.argv[2]) if len(sys.argv) > 2 else 6)
@@ -80,4 +81,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 3 and sys.argv[3] == "step_g":                  # R0009・R0012 と、left_pips が一番小さい4行
         two = A[A.id.isin(["R0009", "R0012"])]; rest = A[~A.id.isin(two.id)]
         pick = pd.concat([two, rest.assign(v=pd.to_numeric(rest.K43_left_pips)).sort_values(["v", "id"]).head(4)])
+    if len(sys.argv) > 3 and sys.argv[3] == "step_h":                  # 半年分。5日に入らない日の行から、番号の等間隔で
+        five = {str(t)[:10] for t in B.read_csv(HERE / "tables/scene_lines_5days.csv").time_jst}
+        rest = A[~A.time_jst.astype(str).str[:10].isin(five)].sort_values("id"); n = int(sys.argv[2])
+        pick = rest.iloc[[int((i + .5) * len(rest) / n) for i in range(n)]]
     for r in pick.itertuples(): one(d, r, L)
