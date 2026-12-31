@@ -71,3 +71,27 @@ confirm_all,docs/research/v8_timing116/confirm_after_4.png,C21,no,5 分で +3.7 
 confirm_all,docs/research/v8_timing116/confirm_after_4.png,C22,no,入ってすぐ上へ、10 分で損切り −18.4。5 分で −5.4
 confirm_all,docs/research/v8_timing116/confirm_after_4.png,C23,no,5 分で +1.6、一度線まで戻してから上げて 26 分で利確
 confirm_all,docs/research/v8_timing116/confirm_after_4.png,C24,yes,5 分で −1.7、線の上で 20 分横ばいの後に上げて 37 分で利確。5 分で降りると取れない回
+reentry24,docs/research/v8_timing116/reentry_1.png,E1,no,急落と急騰の後、高値を切り下げて線まで下げ続けている所の買い直し
+reentry24,docs/research/v8_timing116/reentry_1.png,E2,no,2 時間下げて安値圏。線の下から少し戻しただけの買い直し
+reentry24,docs/research/v8_timing116/reentry_1.png,E3,yes,上げの流れ。線を上へ抜けた後、線まで 2 回押して 2 回とも線の上へ戻った
+reentry24,docs/research/v8_timing116/reentry_1.png,E4,yes,高値を切り下げる流れ。一度線の上へ出たがすぐ線の下へ戻された売り直し
+reentry24,docs/research/v8_timing116/reentry_1.png,E5,yes,強く上げて線を越え、押しが線の上で止まって戻った買い直し
+reentry24,docs/research/v8_timing116/reentry_1.png,E6,no,上下に大きく振れて下げた後、線の下から戻って来ただけの買い直し
+reentry24,docs/research/v8_timing116/reentry_2.png,E7,yes,下げの流れ。下から線に戻って 2 回目も線の上で止められた売り直し
+reentry24,docs/research/v8_timing116/reentry_2.png,E8,no,急落の後 80 分かけて安値を切り上げて線まで戻して来た所の売り直し
+reentry24,docs/research/v8_timing116/reentry_2.png,E9,no,安値から V 字で線まで一気に戻した直後の売り直し。上への勢いが強い
+reentry24,docs/research/v8_timing116/reentry_2.png,E10,yes,60 pips 上げた後の押し。線の下へ少し出たが線の上へ戻った買い直し
+reentry24,docs/research/v8_timing116/reentry_2.png,E11,no,上下に荒いレンジの真ん中の線。何度も行き来している売り直し
+reentry24,docs/research/v8_timing116/reentry_2.png,E12,no,安値を切り上げて上げて来ている途中の売り直し。線は値動きの真ん中
+reentry24,docs/research/v8_timing116/reentry_3.png,E13,yes,線を下へ抜けて落ちた後、下から 2 回線に戻って 2 回とも止められた売り直し
+reentry24,docs/research/v8_timing116/reentry_3.png,E14,yes,急騰を全部戻して線の下へ落ち、下から線に戻って止められた売り直し
+reentry24,docs/research/v8_timing116/reentry_3.png,E15,no,線の上下を何度も行き来するレンジの買い直し
+reentry24,docs/research/v8_timing116/reentry_3.png,E16,yes,前の山と同じ高さで 2 回目の山。大きい陰線で線の下へ戻された売り直し
+reentry24,docs/research/v8_timing116/reentry_3.png,E17,yes,下げの流れ。線の下でゆっくり戻し、線に触れて陰線で返された売り直し
+reentry24,docs/research/v8_timing116/reentry_3.png,E18,no,安値から勢いよく上げて前の高値を越えた直後の売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E19,yes,山を作って線の下へ落ち、下から線に戻って止められた売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E20,no,高値も安値も切り下げるが振れが荒く、線が値動きの真ん中の売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E21,yes,前の高値を上へ抜けたがすぐ大きい陰線で線の下へ戻された(抜けの失敗)売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E22,yes,線を下へ抜けて急落、V 字で戻したが線の下で 20 分横ばいの売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E23,yes,下げの流れ。線を割った後、下から線に戻って上ひげで返された売り直し
+reentry24,docs/research/v8_timing116/reentry_4.png,E24,no,上へも下へも長いひげの後。損切りまで 18 pips で遠い売り直し
