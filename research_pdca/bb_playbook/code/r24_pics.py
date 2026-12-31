@@ -82,6 +82,9 @@ def draw(lo_, hi_, after=False):
         head = (f"{q.picture}  {q.side.upper()}   entry {q.entry_jst[:16]} JST    stop t1 {q.pips_t1:.1f}p  t2 {q.pips_t2:.1f}p  "
                 f"t3 {q.pips_t3:.1f}p     target b {q.pips_b:.1f}p (x{q.rr_b_t2:.1f} of t2)")
         fig = plt.figure(figsize=(14, 10.5), dpi=100)
+        gate_ok = r21.picture_gate.check(sg, q.entry, q.t2, q.target_b)[0]   # 2 倍に足りない回は絵の上に赤で出す(AI 本人が足した)
+        if not gate_ok:
+            fig.text(.5, .985, "見送り(利確が損切りの 2 倍に足りない)", color="red", fontsize=16, ha="center", va="top")
         fig.text(.05, .977, head, fontsize=13, va="center")
         note = "experiment only / no trading.  " + ("AFTER: up to 10 days, gray line = entry" if after else "drawn only up to the entry bar")
         fig.text(.05, .954, note + "    (times JST)", fontsize=10, color="#8b0000", va="center")
