@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の行の絵(5分足と45項目の答え)。場面の記録で、入る所ではない。
-python -B items45_pics.py DIR [枚数 [置き場所]]   (tables/items45_5days.csv の時刻の早い順)"""
+python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も)   (tables/items45_5days.csv の時刻の早い順)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -41,7 +41,7 @@ def one(d, r, L):
     P.place(fig, p)
     fig.text(.008, .972, f"場面の記録。入る所ではない。  {r.id}  {r.time_jst[:16]}(日本時間)戻って返した {r.side}  実験。観測専用 / READY通知不可 / 売買未使用", fontsize=16)
     fig.text(.008, .947, f"抜けた足 {', '.join(B.S.pd.Timestamp(b).__add__(pd.Timedelta('9h')).strftime('%H:%M') for b in broke)} / この場面の線 {len(rows)} 本 / 項目に渡した場面の線: "
-                         + f"{r.line_passed}の線(行の線 {r.rep_line_id}。今の状態 {r.line_state})", fontsize=12.5, color=col)
+                         + f"{r.line_passed}の線 {float(r.rep_line_px):.3f}(行の線 {r.rep_line_id}。今の状態 {r.line_state})", fontsize=12.5, color=col)
     y = .972
     for head, ks in (("所有者の6個", OWNER), ("ほかの39個", [k for k in NAMES if k not in OWNER])):
         fig.text(.652, y, head, fontsize=13, va="top"); y -= .022
@@ -51,6 +51,17 @@ def one(d, r, L):
             extra = f"(買いだけ止める案 {r.K06_buy_only})" if k == "K06" else ""
             fig.text(x, yy, f"{a}  {k} {NAMES[k]}{extra}", fontsize=10.5, color=ACOL[a], va="top")
         y -= .0228 * half + .02
+    y -= .012
+    fig.text(.652, y, "別の案の列(記録だけ。上の答えは今のまま)", fontsize=13, va="top"); y -= .026
+    for k in ("K24", "K40"):
+        fig.text(.652, y, f"{k} 今 {getattr(r, k)}", fontsize=11, color=ACOL[getattr(r, k)], va="top")
+        for n, v in enumerate(("v2", "v3", "v4")):
+            a = getattr(r, f"{k}_{v}"); why = getattr(r, f"{k}_{v}_why"); wide = why.split("幅 ")[1].split("。")[0] if "幅 " in why else "帯なし"
+            fig.text(.722 + .09 * n, y, f"{v} {a}({wide})", fontsize=10.5, color=ACOL[a], va="top")
+        y -= .025
+    fig.text(.652, y, "帯の半分の幅: 今=0.25×場面の足ATR / v2=3pips / v3=0.25×15分足ATR / v4=swing_band", fontsize=9.5, va="top"); y -= .03
+    fig.text(.652, y, f"K23 今 {r.K23}(抜け{r.K23_breaks}回)   v2 {r.K23_v2}(抜け{r.K23_v2_breaks}回。線が出来てから抜けの前まで)", fontsize=10.5, va="top"); y -= .027
+    fig.text(.652, y, f"K43 今 {r.K43}  返すまで{r.K43_back_bars}本・線から最大{r.K43_run_pips}pips・反対側の終値{r.K43_wrong_side_closes}本", fontsize=10.5, va="top")
     out = OUT / f"{r.id}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(out.name, "線", len(rows), out.stat().st_size, flush=True)
 
@@ -60,4 +71,7 @@ if __name__ == "__main__":
     A = B.read_csv(HERE / "tables/items45_5days.csv"); L = B.read_csv(HERE / "tables/scene_lines_5days.csv")
     if len(sys.argv) > 3: OUT = OUT.parent / sys.argv[3]
     OUT.mkdir(parents=True, exist_ok=True)
-    for r in A.sort_values(["time_utc", "side"]).head(int(sys.argv[2]) if len(sys.argv) > 2 else 6).itertuples(): one(d, r, L)
+    A = A.sort_values(["time_utc", "side"]); pick = A.head(int(sys.argv[2]) if len(sys.argv) > 2 else 6)
+    if len(sys.argv) > 3 and sys.argv[3] == "step_f":                  # 斜め・首の行も、時刻の早い順に3つずつ(前の6行と重ねない)
+        rest = A[~A.id.isin(pick.id)]; pick = pd.concat([pick, rest[rest.line_passed == "斜め"].head(3), rest[rest.line_passed == "首"].head(3)])
+    for r in pick.itertuples(): one(d, r, L)

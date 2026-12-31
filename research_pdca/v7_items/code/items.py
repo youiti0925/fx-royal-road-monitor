@@ -698,13 +698,18 @@ def break_bars(x):
     return {m(e["brk_t"]), m(e.get("dec_t") or e["brk_t"])} | ({confirm_bar(x)} - {None})
 
 
+def line_band(x):
+    """場面の線の帯の半分の幅。x["band"](別の案を記録する時だけ)があればその値、無ければ 0.25ATR。"""
+    return x["band"] if "band" in x else .25 * scene_atr(x)
+
+
 def k24_return(x, old=False):
     """K24 の戻り。-> (終値が帯の外に出た5分足, ひげが帯に届いた5分足)。無ければ None。
     戻りは確かめた足より後の足だけで数える(資料 K28)。old=True は前の数え方(確かめの前も数える)。"""
     sg = x["sg"]; e, _ = scene_line(x)
     if e is None or not e["brk_t"] or e["state"] in ("抜けていない", "抜け失敗"): return None, None
     kc = -1 if old else confirm_bar(x)
-    i, n5, line = _after_break(x, e); w = .25 * scene_atr(x); _, h, l, c = x["d"].arr["M5"]; near = l if sg > 0 else h
+    i, n5, line = _after_break(x, e); w = line_band(x); _, h, l, c = x["d"].arr["M5"]; near = l if sg > 0 else h
     left = None
     for j in range(i, n5):                                      # 終値が帯の外(抜けた向き)に出た後、ひげが帯に届いた足
         if left is None:
@@ -735,7 +740,7 @@ def k24(x, old=False, prev=False):
     if e["state"] == "抜け失敗": return NG, "抜けに失敗して線の内側へ戻った"
     kc = confirm_bar(x)
     if not old and kc is None: return WAIT, "抜けがまだ確かめられていない(K28 が○になる前)ので、帯にかかっても戻りと数えない"
-    i, n5, line = _after_break(x, e); w = .25 * scene_atr(x); left, touch = k24_return(x, old)
+    i, n5, line = _after_break(x, e); w = line_band(x); left, touch = k24_return(x, old)
     band = f"{kind}の値±{100 * w:.1f}pips(今{line(n5 - 1) - w:.3f}〜{line(n5 - 1) + w:.3f})"
     a = None if old else k24_away(x); gone = "" if a is None else f"。終値が線から離れた幅は最大{a['pips']:.1f}pips(ATR の {a['atr']:.2f} 倍)、離れていた本数 {a['bars']}"
     if touch is None: return WAIT, f"抜けた後、{band}にまだ戻っていない{gone}"
@@ -755,7 +760,7 @@ def _zones(x):
     if q is not None: out.append((q["px"] - read.Z, q["px"] + read.Z, "役割が変わった線(K36)の±3pips"))
     e, _ = scene_line(x)
     if e is not None:
-        d, tf = x["d"], x["tf"]; v = float(v6h.at(e["ln"], d.n_at(tf, now64(x)))); h = .25 * scene_atr(x)
+        d, tf = x["d"], x["tf"]; v = float(v6h.at(e["ln"], d.n_at(tf, now64(x)))); h = line_band(x)
         out.append((v - h, v + h, "場面の線の帯(±0.25ATR)"))
     return out
 

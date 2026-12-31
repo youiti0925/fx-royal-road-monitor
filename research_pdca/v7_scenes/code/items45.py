@@ -76,6 +76,51 @@ def row_line(d, T, r, sg):
     return e, "型の線" if e0["pat"] else "斜めの線", r.tf
 
 
+BANDS = dict(v2="±3pips(場面探しと同じ)", v3="±0.25×15分足ATR", v4="±swing_band(線の±3pips内で一番大きい山谷の大きさ)")
+EXTRA = [f"{k}_{v}" for k in ("K24", "K40") for v in BANDS] + ["K23_v2", "K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes"]
+
+
+def variants(d, T, xl, rep, sg):
+    """K24・K40 の帯の別の案(記録だけ。今の答えは変えない)。-> {列: (値, 理由)}"""
+    atr15 = float(d.X["atr"]["M15"][d.n_at("M15", T) - 1 - d.off.get("M15", 0)])
+    size = rep.swing_band_pips
+    width = dict(v2=read.Z, v3=.25 * atr15, v4=float(size) / 100 if size else None)
+    out = {}
+    for v, w in width.items():
+        for k, f in (("K24", I.k24), ("K40", I.k40)):
+            if w is None: out[f"{k}_{v}"] = (NA, "斜めの線には山谷の帯(swing_band)が無い")
+            else:
+                a, why = f(dict(xl, band=w)); out[f"{k}_{v}"] = (a, f"帯の半分の幅 {100 * w:.1f}pips。{why}")
+    return out
+
+
+def after_cols(d, xl, t):
+    """K43 の記録(答えは変えない)。抜けた足から返した足まで。"""
+    e = I.scene_line(xl)[0]; sg = xl["sg"]; i, _n5, line = I._after_break(xl, e)
+    back = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns"), "left")); _, h, l, c = d.arr["M5"]; far = h if sg > 0 else l
+    return dict(K43_back_bars=(back - i, "抜けた5分足から返した足までの本数"),
+                K43_run_pips=(round(100 * max(float(sg * (far[j] - line(j))) for j in range(i, back + 1)), 1), "その間にひげが線から抜けた向きに進んだ最大"),
+                K43_wrong_side_closes=(sum(bool(sg * (c[j] - line(j)) < 0) for j in range(i + 1, back)), "抜けた足の次から返した足の前まで、終値が線の反対側の本数"))
+
+
+def k23_v2(d, T, x23, r):
+    """抜けの回数を「線が出来てから、抜けた足の前に閉じた足まで」で数えた案。ほかの3条件は今と同じ。"""
+    if x23["k23_line"] is None: return {k: (NA, "斜めの線だけ") for k in ("K23_v2", "K23_breaks", "K23_v2_breaks")}
+    tf, px, _w = x23["k23_line"]; q = I.score4(d, T, tf, px); w = read.WING[r.tf]
+    if r.type == "4": born = S.pivot_i(d, r.tf, r.a_t) + w
+    else: born = S.pivot_i(d, r.tf, r.b_t) + w
+    start = d.end[r.tf][born]                                                  # 線が分かった足が閉じた時刻
+    z = d.n_at(tf, np.datetime64(r.time_utc, "ns") - np.timedelta64(5, "m")); a = d.n_at(tf, start)
+    c = d.arr[tf][3][a:z]; side = np.where(c > px + read.Z, 1, np.where(c < px - read.Z, -1, 0)); side = side[side != 0]
+    breaks = int((np.diff(side) != 0).sum()); f = q["f"][:3] + (breaks < 3,)
+    why = f"{px:.3f}({TFJ(tf)}で数える。線が出来てから抜けた足の前まで{max(z - a, 0)}本) " + I.text4(px, f, q["stops"], breaks)
+    return dict(K23_v2=(I.yn(all(f)), why), K23_breaks=(q["breaks"], "今の数え方"), K23_v2_breaks=(breaks, "v2の数え方"))
+
+
+def TFJ(tf):
+    return I.TFJ[tf] + "足"
+
+
 def one(d, t, side, g):
     D = data(); T = np.datetime64(t, "ns"); sg = 1 if side == "買い" else -1; R = read.read_data(d, T)
     now_row, now_e = slant_entry(R, g, sg)                             # 場面の足 tf の決め方は前のまま(線を渡さない項目を変えない)
@@ -88,6 +133,9 @@ def one(d, t, side, g):
     xl = dict(R=R, d=d, tf=line_tf, sg=sg, given=(e, word), flat=None if rep.type == "1" else CLS[rep.type])
     flat = [r for r in order.itertuples() if r.type == "4"] or [r for r in order.itertuples() if r.type in "23"]
     k23 = None if not flat else (flat[0].tf if flat[0].tf in read.LEVEL_LOOK else "M15", float(flat[0].line_px), f"場面の{CLS[flat[0].type]}の線")
+    X = variants(d, T, xl, rep, sg)
+    X.update(after_cols(d, xl, t))
+    X.update(k23_v2(d, T, dict(k23_line=k23), flat[0] if flat else None))
     extra = dict(K23=dict(x, k23_line=k23), K25=dict(x, given=(e, word) if rep.type == "1" else (None, "")))
     A = {}
     for k, f in {**I.FUNCS, **I.FUNCS2}.items():
@@ -112,17 +160,18 @@ def one(d, t, side, g):
                 rep_line_id=rep.line_id, rep_type=rep.type, line_ids=" ".join(sorted(set(g.line_id))), line_kinds="+".join(sorted(set(g.type))),
                 scene_ids=" ".join(sorted(set(g.id))), line_passed=CLS[rep.type], line_tf=line_tf, line_state=got["state"],
                 line_brk_same=S.I.yn(got["brk_t"] == rep.time_utc[:16]), line_back_same=S.I.yn(got["back_t"] == t[:16]),
-                A={k: A[k] for k in ORDER}, K06_buy_only=g.K06_buy_only.iat[0])
+                rep_line_px=rep.line_px, X={k: X[k] for k in EXTRA}, A={k: A[k] for k in ORDER}, K06_buy_only=g.K06_buy_only.iat[0])
 
 
 def flat(rows):
     out = []
     for n, r in enumerate(rows, 1):
-        o = dict(id=f"R{n:04d}", **{k: v for k, v in r.items() if k not in ("A", "K06_buy_only")})
+        o = dict(id=f"R{n:04d}", **{k: v for k, v in r.items() if k not in ("A", "X", "K06_buy_only")})
         for k in OWNER:
             o[k] = r["A"][k][0]
             if k == "K06": o["K06_buy_only"] = r["K06_buy_only"]
-        o.update({k: r["A"][k][0] for k in ORDER if k not in OWNER}); o.update({f"{k}_why": r["A"][k][1] for k in ORDER})
+        o.update({k: r["A"][k][0] for k in ORDER if k not in OWNER}); o.update({k: r["X"][k][0] for k in EXTRA})
+        o.update({f"{k}_why": r["A"][k][1] for k in ORDER}); o.update({f"{k}_why": r["X"][k][1] for k in EXTRA if not k.startswith("K43")})
         out.append(o)
     return pd.DataFrame(out)
 
@@ -164,7 +213,13 @@ def report(folder, suffix):
           "抜けた足が行と同じ", int((T.line_brk_same == "○").sum()), "返した足が行と同じ", int((T.line_back_same == "○").sum()))
     old = pd.read_csv(io.StringIO(subprocess.check_output(["git", "-C", str(RP), "show", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], text=True)), comment="#", dtype=str, keep_default_na=False)
     print("前の表から答えが変わった行の数", {k: int((old[k] != T[k]).sum()) for k in ORDER if (old[k] != T[k]).any()})
-    for k in NEED_LINE + ["K23"]:
+    print("足した列のほか、前の表と違う列", [k for k in old.columns if k in T and (old[k] != T[k].astype(str)).any()])
+    for k in ["K24", "K24_v2", "K24_v3", "K24_v4", "K40", "K40_v2", "K40_v3", "K40_v4", "K23", "K23_v2"]:
+        print(k, {a: int((T[k] == a).sum()) for a in (OK, NG, WAIT, UNK, NA) if (T[k] == a).any()})
+    for k in ["K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes"]:
+        v = pd.to_numeric(T[k], errors="coerce").dropna(); print(k, "数", len(v), "最小/真ん中/最大", v.min(), v.median(), v.max())
+    L = B.read_csv(HERE / f"tables/scene_lines_{suffix}.csv"); w = pd.to_numeric(L[L.line_id.isin(T.rep_line_id)].swing_band_pips, errors="coerce").dropna(); print("v4の幅pips", w.min(), w.median(), w.max())
+    for k in []:
         w = T[T[k].isin([NG, NA, WAIT, UNK])]
         if len(w): print(k, {a: int((w[k] == a).sum()) for a in (NG, WAIT, UNK, NA) if (w[k] == a).any()}, w[f"{k}_why"].str.replace(r"[0-9][0-9.:T+-]*", "#", regex=True).str[:60].value_counts().head(3).to_dict())
 
