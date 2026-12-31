@@ -62,7 +62,8 @@ def one(d, r, L):
             fig.text(.722 + .09 * n, y, f"{v} {a}({wide})", fontsize=10.5, color=ACOL[a], va="top")
         y -= .025
     fig.text(.652, y, "帯の半分の幅: 今=0.25×場面の足ATR / v2=3pips / v3=0.25×15分足ATR", fontsize=9.5, va="top"); y -= .03
-    fig.text(.652, y, f"K23 今 {r.K23}(抜け{r.K23_breaks}回)   v2 {r.K23_v2}(抜け{r.K23_v2_breaks}回。線が出来てから抜けの前まで)", fontsize=10.5, va="top"); y -= .027
+    n1, n2 = (f"(抜け{v}回" if str(v).isdigit() else "(" for v in (r.K23_breaks, r.K23_v2_breaks))
+    fig.text(.652, y, f"K23 今 {r.K23}{n1 + ")" if n1 != "(" else ""}   v2 {r.K23_v2}{n2 + "。" if n2 != "(" else "("}線が出来てから抜けの前まで)", fontsize=10.5, va="top"); y -= .027
     fig.text(.652, y, f"K43 今 {r.K43}  返すまで{r.K43_back_bars}本・線から最大{r.K43_run_pips}pips・反対側の終値{r.K43_wrong_side_closes}本", fontsize=10.5, va="top"); y -= .022
     fig.text(.652, y, f"抜けた後、戻りで触れるまで: 終値が線から最大{r.K43_left_pips}pips・抜けた足から{r.K43_left_bars}本後に触れた(◆の足)", fontsize=10.5, va="top")
     out = OUT / f"{r.id}.png"; fig.savefig(out, dpi=75); plt.close(fig)
