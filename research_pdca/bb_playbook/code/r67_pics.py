@@ -29,6 +29,42 @@ def xpos(index, t, minutes):
     return i - .5 + frac
 
 
+def labels(ax, f, minutes, groups):
+    """出口の名前を印のすぐ近くに置く。他の名前・印と重ならない所を近い順に探す(画面の座標)。"""
+    for (t, p), vs in sorted(groups.items()):     # 出た所の印(同じ所は大きい順に重ねる)
+        for n, v in enumerate(vs):
+            ax.plot(xpos(f.index, t, minutes), p, marker=STYLE[v][1], ms=14 - 2.2 * n, color=STYLE[v][2], mec="white",
+                    mew=.8, ls="", zorder=9 + n)
+    fig = ax.figure
+    k = fig.dpi / 72
+    pts = [(ax.transData.transform((xpos(f.index, t, minutes), p)), (t, p), vs) for (t, p), vs in sorted(groups.items())]
+    box = ax.get_window_extent()
+    taken = [(c[0] - 9, c[1] - 9, c[0] + 9, c[1] + 9) for c, _, _ in pts]
+    for c, (t, p), vs in pts:
+        text = "・".join(STYLE[v][0] for v in vs)
+        w = sum(8 if ch.isascii() else 15 for ch in text) + 8
+        h = 22
+        best = None
+        for r in (30, 48, 70, 95, 125, 160, 200):
+            for ang in (90, 270, 45, 135, 315, 225, 0, 180):
+                cx = c[0] + np.cos(np.radians(ang)) * (r + abs(np.cos(np.radians(ang))) * w / 2)
+                cy = c[1] + np.sin(np.radians(ang)) * r
+                e = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                inside = e[0] > box.x0 and e[2] < box.x1 and e[1] > box.y0 and e[3] < box.y1
+                if inside and not any(e[0] < o[2] and e[2] > o[0] and e[1] < o[3] and e[3] > o[1] for o in taken):
+                    best = (cx, cy, e)
+                    break
+            if best:
+                break
+        assert best, ("no room for label", text)
+        taken.append(best[2])
+        ax.annotate(text, xy=(xpos(f.index, t, minutes), p),
+                    xytext=((best[0] - c[0]) / k, (best[1] - c[1]) / k), textcoords="offset points",
+                    fontsize=10.5, color=STYLE[vs[0]][2], zorder=12, ha="center", va="center",
+                    bbox=dict(facecolor="white", edgecolor=STYLE[vs[0]][2], pad=1.5),
+                    arrowprops=dict(arrowstyle="-", color=STYLE[vs[0]][2], lw=.9, shrinkA=0, shrinkB=4))
+
+
 def panel(ax, f, minutes, q, sg, res, right, title, lines):
     n = len(f)
     D.candles(ax, np.arange(n), f.o.values, f.h.values, f.l.values, f.c.values, "#1a9850", "#d73027")
@@ -62,30 +98,15 @@ def panel(ax, f, minutes, q, sg, res, right, title, lines):
         if t <= right:
             groups.setdefault((t, round(p, 4)), []).append(v)
     ylo, yhi = ax.get_ylim()
-    placed = []
-    for (t, p), vs in sorted(groups.items()):
-        x = xpos(f.index, t, minutes)
-        for k, v in enumerate(vs):
-            ax.plot(x, p, marker=STYLE[v][1], ms=13 - 2 * k, color=STYLE[v][2], mec="white", mew=.8, ls="", zorder=9 + k)
-        fx, fy = x / (n * 1.13), (p - ylo) / (yhi - ylo)
-        tx = min(max(fx + (.015 if fx < .75 else -.13), .01), .82)
-        ty = fy + (.14 if fy < .6 else -.14)
-        while any(abs(tx - a) < .16 and abs(ty - b) < .085 for a, b in placed):
-            ty += .09 if fy < .6 else -.09
-        ty = min(max(ty, .04), .95)
-        while any(abs(tx - a) < .16 and abs(ty - b) < .085 for a, b in placed):
-            tx = tx - .17 if tx > .2 else tx + .17
-        placed.append((tx, ty))
-        ax.annotate("・".join(STYLE[v][0] for v in vs), xy=(x, p), xytext=(tx, ty), textcoords="axes fraction",
-                    fontsize=11, color=STYLE[vs[0]][2], zorder=12, va="center",
-                    bbox=dict(facecolor="white", edgecolor=STYLE[vs[0]][2], pad=2),
-                    arrowprops=dict(arrowstyle="-", color=STYLE[vs[0]][2], lw=.8))
+    labels(ax, f, minutes, groups)
     ticks = list(range(0, n, max(n // 10, 1)))
     ax.set_xticks(ticks, [f"{f.index[i]:%m-%d %H:%M}" for i in ticks], fontsize=9)
     ax.ticklabel_format(axis="y", useOffset=False, style="plain")
     ax.set_title(title, fontsize=11)
-    if ax.get_legend_handles_labels()[0]:
-        ax.legend(loc="upper left" if (q.entry_price - ylo) / (yhi - ylo) < .5 else "lower left", fontsize=9)
+    if ax.get_legend_handles_labels()[0]:      # 見出しの右の空いた所に置く(足と重ねない)
+        h, lab = ax.get_legend_handles_labels()
+        ax.figure.legend(h, lab, loc="upper right", bbox_to_anchor=(.985, .945 if minutes == 5 else .905),
+                         fontsize=10, frameon=False)
 
 
 def select():
