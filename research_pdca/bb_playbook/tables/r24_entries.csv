@@ -9,7 +9,7 @@
 # 5. 押しの終わり=入った時 / 流れが消えた時 / 始まりの足から 120 本を超えた時。1 回の押しで 1 回だけ。
 # 売りは逆向き。形(PL,HL,SH,引き金)はビッドの足で見て、損切りの値段だけアスクの高値(t1=HL の足、t2=始まりから入る足までの最高値)。入る値はビッドの終値。
 # 損切り t1=HL の 2 pips 外 / t2=PL の 2 pips 外 / t3=r22 の s4(閉じた日足 2 本+今の日足の端の 2 pips 外)。
-# 利確 a/b/c は r21 と同じ。outside_d_2s / h4_ma21_same / week_ma20_same / with_trend / above_h1mid は記録だけ。止める条件にしない。
+# 利確 a/b/c は r21 と同じ。outside_d_2s / h4_ma21_same / week_ma20_same / with_trend は記録だけ。above_h1mid も記録だけ。止める条件にしない。
 # early_break=HL の後、確定より前の足の終値がもう SH を超えていた(○)。
 # python -B r24_turn.py
 row,side,signal_utc,signal_jst,entry_utc,entry_jst,entry,start,start_utc,start_jst,PL,PL_utc,PL_jst,HL,HL_utc,HL_jst,SH,SH_utc,SH_jst,bars_pl_to_entry,entry_above_pl_pips,above_h1mid,early_break,target_a,pips_a,target_b,pips_b,target_c,pips_c,t1,pips_t1,rr_a_t1,ok2x_a_t1,rr_b_t1,ok2x_b_t1,rr_c_t1,ok2x_c_t1,t2,pips_t2,rr_a_t2,ok2x_a_t2,rr_b_t2,ok2x_b_t2,rr_c_t2,ok2x_c_t2,t3,pips_t3,rr_a_t3,ok2x_a_t3,rr_b_t3,ok2x_b_t3,rr_c_t3,ok2x_c_t3,env_closed,env_r14,with_trend,outside_d_2s,h4_ma21_same,week_ma20_same,k,start_i,pl_i,hl_i,sh_i
