@@ -1,4 +1,4 @@
-"""実験。観測専用 / READY通知不可 / 売買未使用。場面の1日分の絵(上=5分足、下=15分足)。勝ち負け・入る値段・損切り・利確は描かない。
+"""実験。観測専用 / READY通知不可 / 売買未使用。場面の1日分の絵(上=5分足、下=15分足)。勝ち負けも、入る値段も、出る値段(負けて出る所・勝って出る所)も描かない。
 python -B scene_pics.py DIR [番号 ...]   (DIR は scenes.py と同じ。tables/scene_lines_5days.csv と日ごとの控えを使う)"""
 import importlib.util
 import sys

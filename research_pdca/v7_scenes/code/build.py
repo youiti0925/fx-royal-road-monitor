@@ -4,10 +4,12 @@
 python -B build.py days DIR 2022-09-01 2023-02-28 [何本目 本数] [--max 日数]   日ごとの表 ../tables/days/(出来た日は飛ばす)
 python -B build.py five DIR                                                   5日の表を書き直し、前の表(git HEAD)と比べる
 python -B build.py half DIR 2022-09-01 2023-02-28                                  半年の表と数"""
+import ast
 import hashlib
 import importlib.util
 import inspect
 import io
+import pickle
 import subprocess
 import sys
 import time
@@ -22,7 +24,7 @@ DAYDIR = HERE / "tables/days"
 GROUP_MIN, GROUP_PIPS = 60, (10, 5, 20)             # group_px(10pips)と別の幅の列(AI の仮定)
 FAN_BARS, FAN_SLOPE_PIPS = 10, 5.0                  # 扇: 両端が10本以内、20本分の傾きの差が5pips以内(AI の仮定)
 HEAD = ("# 実験。観測専用 / READY通知不可 / 売買未使用。新しい読みで探した場面。止める条件は無い。入る値段・損切り・利確は無い。"
-        "勝ち負けは計算していない。after_ の列は後の足で埋まる。group_px・fan・any_fresh・min_nth・has_type123 はまとめ・記録の列。\n")
+        "勝ち負けは計算していない。after_ の列は後の足で埋まる。group_px・fan・any_fresh・min_nth・has_type123・swing_・max_・_same はまとめ・記録の列(分け目は決めていない)。\n")
 AFTER = ("after_confirm_t", "after_touch_t", "after_back_t", "after_outcome", "after_bars", "after_outcome_m15", "after_back_t_m15")
 LINE_COLS = ["time_utc", "time_jst", "side", "type", "kind", "tf", "name", "key", "a_t", "a_px", "b_t", "b_px", "close", "line_px", "nth", "stops", "breaks",
              "expired", "role", "view_h4", "flow_h4_held", "flow_h4_m166", "K06_fall_pips", "K06_fall_atr", "K06_rise_pips", "K06_rise_atr", "K06_state", "K06_buy_only", *AFTER]
@@ -100,6 +102,100 @@ def jst_day(t):
     return str(np.datetime64(str(t).replace(" ", "T"), "m") - np.timedelta64(1, "m"))[:10]       # 24:00 はその日
 
 
+# ---------------- 線の大きさ(記録だけ。場面の時刻 T までの足だけで決まる。分け目は決めない) ----------------
+NEW = ["swing_tf", "swing_left_pips", "swing_right_pips", "swing_pips", "swing_atr", "swing_band_pips", "swing_band_atr", "age_bars", "stops_before",
+       "span_bars", "inner_touches", "owner_rule_ok", "view_d", "h4_same", "d_same"]
+SLANT = {}                                          # (T, 足) -> {(a_t, b_t, 上下): 間で触れた回数}
+
+
+def prominence(d, tf, i, kind, L, T):
+    """山(kind=+1)・谷(-1)の値段 L が足 i にある時の (前の動き, 後の動き)。前 = 前に L を越えた足より後で、そこまでに一番離れた幅。
+    後 = 足 i が閉じた後、T までの5分足で、L を越える(戻る)までに一番離れた幅。"""
+    _, h, l, _ = d.arr[tf]; far, near = (h, l) if kind > 0 else (l, h)
+    over = np.flatnonzero(kind * (far[:i] - L) > 1e-9); k = int(over[-1]) + 1 if len(over) else 0
+    left = float(max(0.0, (kind * (L - near[k:i])).max())) if i > k else 0.0
+    _, h5, l5, _ = d.arr["M5"]; a = d.n_at("M5", d.end[tf][i]); z = d.n_at("M5", T)
+    f5, n5 = (h5, l5) if kind > 0 else (l5, h5)
+    back = np.flatnonzero(kind * (f5[a:z] - L) > 1e-9); z2 = a + int(back[0]) if len(back) else z
+    right = float(max(0.0, (kind * (L - n5[a:z2])).max())) if z2 > a else 0.0
+    return left, right
+
+
+def pivot_arr(d, tf, kind):
+    return d.m(("v7sorted", tf, kind), lambda: np.array(sorted(read.pivots(d, tf)[0 if kind > 0 else 1]), int))
+
+
+def band_swing(d, T, L):
+    """線の値段±3pips にある4時間・1時間・15分の山谷(線を拾う範囲の中)のうち、一番大きい物(pips)。"""
+    best = 0.0
+    for tf in ("H4", "H1", "M15"):
+        n = d.n_at(tf, T); w = read.WING[tf]
+        for kind in (1, -1):
+            P = pivot_arr(d, tf, kind); P = P[(P >= n - read.LEVEL_LOOK[tf]) & (P + w <= n - 1)]
+            v = d.arr[tf][1 if kind > 0 else 2][P]
+            for i, x in zip(P[np.abs(v - L) <= read.Z + 1e-9], v[np.abs(v - L) <= read.Z + 1e-9]):
+                best = max(best, min(prominence(d, tf, int(i), kind, float(x), T)))
+    return best
+
+
+def stops_before(d, tf, a, T, L):
+    """線が出来た足 a から、今の5分足より前に閉じた足までで、読みの「止まった」の回数。"""
+    off = d.off.get(tf, 0); z = d.n_at(tf, T - np.timedelta64(5, "m"))
+    if z - a < 1: return 0
+    o, h, l, c = (x[off:z] for x in d.arr[tf])
+    return len(read.v5.touch_events(o, h, l, c, d.X["atr"][tf][:z - off], L, a - off, z - off)[0])
+
+
+def slant_touches(d, T, tf):
+    if (T, tf) not in SLANT:
+        S_ = read.slants(d, T, tf); read.add_pattern_lines(d, T, tf, S_, read.pattern(d, T, tf))
+        SLANT[(T, tf)] = {(e["a_t"], e["b_t"], side): len(e["ln"][4]) for side in ("upper", "lower") for e in S_[side]}
+    return SLANT[(T, tf)]
+
+
+def view_d(d, T):
+    return int(read.view_series(d, "D", read.flow_series(d, "D"))[0][d.n_at("D", T) - 1])
+
+
+def measure_row(d, r):
+    T = np.datetime64(r.time_utc, "ns"); key = ast.literal_eval(r.key); tf = r.tf; w = read.WING[tf]; sg = 1 if r.side == "買い" else -1
+    o = dict.fromkeys(NEW, "")
+    vd = view_d(d, T); o.update(view_d=vd, h4_same=S.I.yn(int(r.view_h4) == sg), d_same=S.I.yn(vd == sg))
+    at = lambda t: int(np.searchsorted(d.end[tf], np.datetime64(t, "ns"), "left"))
+    n = d.n_at(tf, T)
+    if key[0] == "斜め":
+        a, b = at(r.a_t), at(r.b_t); k = slant_touches(d, T, tf)[(r.a_t, r.b_t, key[2])]
+        o.update(age_bars=n - 1 - (b + w), span_bars=b - a, inner_touches=k, owner_rule_ok=S.I.yn(b - a >= 20 and k >= 2))
+        return o
+    L = float(r.line_px)
+    if key[0] == "水平": kind, i = key[2], at(r.a_t); born = i + w
+    else:
+        a, b = at(r.a_t), at(r.b_t); kind = -1 if key[2] == "tops" else 1                  # 首は、二つの山なら間の谷、二つの底なら間の山
+        i = a + 1 + int(np.argmin(d.arr[tf][2][a + 1:b]) if kind < 0 else np.argmax(d.arr[tf][1][a + 1:b])); born = b + w
+        L = float(d.arr[tf][2 if kind < 0 else 1][i])
+    if key[0] == "首": left, right = abs(float(r.a_px) - L), abs(float(r.b_px) - L)          # 首は、型の中の首の前後(端aまで・端bまで)
+    else: left, right = prominence(d, tf, i, kind, L, T)
+    atr = float(d.X["atr"]["H1"][d.n_at("H1", T) - 1 - d.off.get("H1", 0)])
+    band = max(band_swing(d, T, L), min(left, right))
+    o.update(swing_tf=tf, swing_left_pips=round(100 * left, 1), swing_right_pips=round(100 * right, 1), swing_pips=round(100 * min(left, right), 1),
+             swing_atr=round(min(left, right) / atr, 2), swing_band_pips=round(100 * band, 1), swing_band_atr=round(band / atr, 2),
+             age_bars=n - 1 - born, stops_before=stops_before(d, tf, born + 1, T, L))
+    return o
+
+
+def measure(L, d):
+    M = pd.DataFrame([measure_row(d, r) for r in L.itertuples()], columns=NEW, dtype=object, index=L.index)
+    return pd.concat([L, M], axis=1)
+
+
+def biggest(g):
+    """場面の行に付ける「一番大きい線」の値(山谷の大きさがある線=水平・首だけ。斜めだけの行は空)。"""
+    q = g[g.swing_pips.astype(str) != ""]
+    if not len(q): return dict.fromkeys(("max_swing_pips", "max_swing_atr", "max_tf", "max_swing_band_pips", "max_swing_band_atr"), "")
+    best = q.loc[q.swing_pips.astype(float).idxmax()]; band = q.loc[q.swing_band_pips.astype(float).idxmax()]
+    return dict(max_swing_pips=best.swing_pips, max_swing_atr=best.swing_atr, max_tf=best.swing_tf, max_swing_band_pips=band.swing_band_pips, max_swing_band_atr=band.swing_band_atr)
+
+
 # ---------------- まとめ ----------------
 def assemble(L, d, digits):
     """線ごとの表(日ごとの表をつないだ物)-> (場面の行, 線ごとの表)。まとめの列は、その行より前の行だけで決まる(after_ を除く)。"""
@@ -108,6 +204,7 @@ def assemble(L, d, digits):
     for k in L.key: ids.setdefault(k, f"L{len(ids) + 1:03d}")
     L.insert(7, "line_id", L.key.map(ids))
     L["fan"], L["fan_share"] = fans(L, d)
+    L = measure(L, d)
     scenes, sid = [], []
     for (t, side), g in L.groupby(["time_utc", "side"], sort=False):
         j = lambda col: " / ".join(str(v) for v in g[col])
@@ -123,6 +220,7 @@ def assemble(L, d, digits):
                  min_nth=int(g.nth.astype(int).min()), has_type123=S.I.yn(g.type.isin(["1", "2", "3"]).any()),
                  fan="+".join(dict.fromkeys(x for x in g.fan if x)), fan_share="+".join(dict.fromkeys(x for x in g.fan_share if x)),
                  after_flip="" if not len(brk) else S.I.yn(bool(back)), after_flip_t=min(back) if back else "")
+        o.update(biggest(g), view_d=first.view_d, h4_same=first.h4_same, d_same=first.d_same)
         scenes.append(o); sid += [o["id"]] * len(g)
     T = pd.DataFrame(scenes)
     for pips in GROUP_PIPS:
@@ -184,9 +282,17 @@ def grouped(T, label):
     for pips in GROUP_PIPS[1:]: print(f"組の幅 {pips}pips の組の数", T[f"group_px{pips}"].nunique(), "(10pips は", T.group_px.nunique(), ")")
 
 
-def build(folder, days_, suffix, digits):
+def build(folder, days_, suffix, digits, budget=1e9):
     _, c = S.load(folder); d = read.prep(c)
-    sc, L = assemble(gather(days_, "lines"), d, digits)
+    cache = Path(folder) / "slant.pkl"
+    if cache.exists(): SLANT.update(pickle.loads(cache.read_bytes()))
+    L0 = gather(days_, "lines"); start = time.time(); q = L0[L0.type == "1"]
+    for t, tf in dict.fromkeys(zip(q.time_utc, q.tf)):                              # 時間のかかる所は先に控える(止まっても続きから)
+        if (np.datetime64(t, "ns"), tf) in SLANT: continue
+        if time.time() - start > budget: cache.write_bytes(pickle.dumps(SLANT)); raise SystemExit(f"斜めの線の控え {len(SLANT)} まで。もう一度")
+        slant_touches(d, np.datetime64(t, "ns"), tf)
+    cache.write_bytes(pickle.dumps(SLANT))
+    sc, L = assemble(L0, d, digits)
     write(f"scenes_{suffix}.csv", sc); write(f"scene_lines_{suffix}.csv", L); write(f"candidates_{suffix}.csv", gather(days_, "cand"))
     return sc, L
 
