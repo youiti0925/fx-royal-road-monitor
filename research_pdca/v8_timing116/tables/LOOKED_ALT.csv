@@ -1,0 +1,73 @@
+count,picture,panel,enter,note
+blind24,docs/research/v8_timing116/blind_1.png,B1,no,2 時間ずっと下げ。線を何度も行き来している中での買い
+blind24,docs/research/v8_timing116/blind_1.png,B2,no,急に落ちた直後の小さい戻り。下げに逆らう買い
+blind24,docs/research/v8_timing116/blind_1.png,B3,no,線の上下を 6 回以上行き来。もみ合いの真ん中の売り
+blind24,docs/research/v8_timing116/blind_1.png,B4,no,144.55 から落ちて、線の上下を行き来。下げの中の買い
+blind24,docs/research/v8_timing116/blind_1.png,B5,yes,上げた後に崩れ、支えだった線を下へ抜けた直後。下から線へ戻る所の売り。直前 40 分は下げ
+blind24,docs/research/v8_timing116/blind_1.png,B6,no,2 時間は上げ。線を下へ 1 回抜けただけで、上げに逆らう売り
+blind24,docs/research/v8_timing116/blind_2.png,B7,yes,2 時間きれいな上げ。高値の線に戻った所の買い。流れと同じ向き
+blind24,docs/research/v8_timing116/blind_2.png,B8,no,下げの流れだが、線を何度も行き来。急な戻りの途中の売り
+blind24,docs/research/v8_timing116/blind_2.png,B9,yes,強い上げ。線を上へ 1 回抜け、上から線へ戻る所の買い
+blind24,docs/research/v8_timing116/blind_2.png,B10,yes,上げの流れ。大きい足で線を上へ抜け、上から戻る所の買い
+blind24,docs/research/v8_timing116/blind_2.png,B11,no,下から線へ上がって来る V 字の途中。線は一度も下へ抜けていないのに売り
+blind24,docs/research/v8_timing116/blind_2.png,B12,yes,下げの流れ。線を下へはっきり抜け、下から線へ戻った所の売り
+blind24,docs/research/v8_timing116/blind_3.png,B13,no,2 時間上げた後の高値。線の上下を行き来。上げに逆らう売り
+blind24,docs/research/v8_timing116/blind_3.png,B14,no,レンジ。線を 5 回行き来した真ん中の買い
+blind24,docs/research/v8_timing116/blind_3.png,B15,no,上げて来たが、大きい陰線で線へ落ちて来ている。線も前に何度も行き来
+blind24,docs/research/v8_timing116/blind_3.png,B16,no,レンジ。線を何度も行き来。売りの根拠が見えない
+blind24,docs/research/v8_timing116/blind_3.png,B17,yes,階段の上げ。線を上へ抜けて 15 分、上から線へ静かに戻る所の買い
+blind24,docs/research/v8_timing116/blind_3.png,B18,yes,132.2 から大きく下げ。線を下へ抜け、下から線へ戻る所の売り
+blind24,docs/research/v8_timing116/blind_4.png,B19,yes,上げの流れ。もみ合いの上を勢いよく抜け、上から線へ戻る所の買い
+blind24,docs/research/v8_timing116/blind_4.png,B20,no,高値が切り下がる下げだが、線を 3〜4 回行き来。急な戻りの売り
+blind24,docs/research/v8_timing116/blind_4.png,B21,yes,静かな上げが続き、線を上へきれいに抜けた直後。上から戻る所の買い
+blind24,docs/research/v8_timing116/blind_4.png,B22,no,132.1 から下げ続けた後の底の行き来。下げに逆らう買い
+blind24,docs/research/v8_timing116/blind_4.png,B23,no,底から V 字で 1 時間上げて来た所。上げに逆らう売り
+blind24,docs/research/v8_timing116/blind_4.png,B24,no,レンジ。線の上下を行き来している中の売り
+confirm24,docs/research/v8_timing116/confirm_1.png,C1,no,急落の後 V 字で線まで全部戻して来た所の売り。上への勢いが強い
+confirm24,docs/research/v8_timing116/confirm_1.png,C2,yes,大きく上げた後の高い所のもみ合いから、上から線へ戻って返した買い。流れは上
+confirm24,docs/research/v8_timing116/confirm_1.png,C3,no,下げの流れ。大きい陰線で線へ落ちた直後の買い
+confirm24,docs/research/v8_timing116/confirm_1.png,C4,no,下げた後に戻したが、大きい陰線で線へ落ちて来た所の買い。返しが小さい
+confirm24,docs/research/v8_timing116/confirm_1.png,C5,yes,下げの流れ。線を下へ抜け、ゆっくり戻って下から線に触れて返した売り
+confirm24,docs/research/v8_timing116/confirm_1.png,C6,no,上下に荒いレンジ。線を何度も行き来している買い
+confirm24,docs/research/v8_timing116/confirm_2.png,C7,yes,2 時間の強い上げ。高値の横ばいで線の上に乗っている所の買い
+confirm24,docs/research/v8_timing116/confirm_2.png,C8,no,荒い上げ。大きい陰線が続いて線へ落ちて来た所の買い
+confirm24,docs/research/v8_timing116/confirm_2.png,C9,no,上へのひげの長い急騰を全部戻して線まで来た。急騰が消えた形の買い
+confirm24,docs/research/v8_timing116/confirm_2.png,C10,yes,高値を切り下げる下げ。下から線へ戻って止まった所の売り
+confirm24,docs/research/v8_timing116/confirm_2.png,C11,yes,強い下げ。線を下へ抜けた後、ゆっくり戻って下から線に触れた売り
+confirm24,docs/research/v8_timing116/confirm_2.png,C12,yes,下げの流れ。線を割って落ち、下から線へ戻った所の売り
+confirm24,docs/research/v8_timing116/confirm_3.png,C13,yes,山を作って全部下げ、線を下へ抜けた後の小さい戻りの売り。直前 1 時間は下げ
+confirm24,docs/research/v8_timing116/confirm_3.png,C14,no,レンジ。線を 5 回以上行き来している買い
+confirm24,docs/research/v8_timing116/confirm_3.png,C15,yes,右上がりの流れ。線を上へ抜けて、上から線へ戻って止まった買い
+confirm24,docs/research/v8_timing116/confirm_3.png,C16,yes,下げの流れ。底から戻して下から線に触れ、線で止められた売り
+confirm24,docs/research/v8_timing116/confirm_3.png,C17,no,上げの流れだが、高値から大きい陰線 1 本で線まで落ちた直後の買い
+confirm24,docs/research/v8_timing116/confirm_3.png,C18,no,下げだが上下に荒く、線を何度も行き来している売り
+confirm24,docs/research/v8_timing116/confirm_4.png,C19,no,レンジの中。線の上下を行き来している買い
+confirm24,docs/research/v8_timing116/confirm_4.png,C20,no,下げた後の V 字の戻りの途中。下げの流れに逆らう買い
+confirm24,docs/research/v8_timing116/confirm_4.png,C21,no,底から勢いよく上げてレンジの上の線に来た所の売り。上への勢いが強い
+confirm24,docs/research/v8_timing116/confirm_4.png,C22,no,急落の後の強い戻り。損切りまで 17.9 pips で遠い
+confirm24,docs/research/v8_timing116/confirm_4.png,C23,no,上下に大きく振れた後。線を何度も行き来している買い
+confirm24,docs/research/v8_timing116/confirm_4.png,C24,yes,きれいな上げ。線を上へ抜けて、上から線へ戻って来た買い
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C1,no,入ってすぐ大きい陰線で利確。5 分で +6.6
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C2,yes,入った後じりじり下げて 8 分で損切り。5 分で −6.1、一度も伸びていない
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C3,no,入って 5 分で線の下へ抜けて損切り。その後は上げた。返しが弱いまま入った
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C4,no,入ってすぐ陽線が続き 5 分で +5.2、20 分で利確
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C5,yes,入った後 5 分間は入った値段の近く(+0.2)、そこから急に上げて損切り
+confirm_all,docs/research/v8_timing116/confirm_after_1.png,C6,no,入って 5 分で −1.4、もみ合いのまま 8 分で損切り
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C7,yes,5 分で +5.8 まで伸びたが利確に届かず、戻して 17 分で損切り。伸びたのに降りなかった回
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C8,no,5 分で +0.5 と動かず、15 分で下へ抜けて損切り。その後大きく下げた
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C9,no,5 分で +0.6 と動かず、12 分で大きい陰線で損切り
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C10,yes,入ってすぐ下げて 6 分で利確。5 分で +6.4
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C11,yes,5 分で −0.6、上へ戻して 8 分で損切り。その後は下げた
+confirm_all,docs/research/v8_timing116/confirm_after_2.png,C12,yes,入ってすぐ上へ大きい陽線、7 分で損切り。5 分で −4.3
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C13,yes,入ってすぐ逆へ行き 4 分で損切り。その後は下げて利確の所まで行った。損切り 2.8 pips が近すぎた回
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C14,no,5 分で −1.7、そのまま下げて 8 分で損切り
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C15,yes,5 分で +2.6、横ばいの後 17 分で利確
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C16,yes,入ってすぐ下げて 5 分で +7.6、その後もみ合って 62 分で利確
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C17,no,5 分で −0.8、横ばいの後 12 分で損切り、その後大きく下げた
+confirm_all,docs/research/v8_timing116/confirm_after_3.png,C18,no,入って 3 分で大きい陰線、利確。5 分で +2.4
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C19,no,入ってすぐ上げて 9 分で利確。5 分で +3.8
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C20,no,入ってすぐ上げて 7 分で利確。5 分で +6.8
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C21,no,5 分で +3.7 まで下げたが、戻して 24 分で損切り。伸びたのに降りなかった回
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C22,no,入ってすぐ上へ、10 分で損切り −18.4。5 分で −5.4
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C23,no,5 分で +1.6、一度線まで戻してから上げて 26 分で利確
+confirm_all,docs/research/v8_timing116/confirm_after_4.png,C24,yes,5 分で −1.7、線の上で 20 分横ばいの後に上げて 37 分で利確。5 分で降りると取れない回

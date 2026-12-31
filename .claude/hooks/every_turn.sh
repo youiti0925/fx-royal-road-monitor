@@ -21,5 +21,6 @@ TXT
 D="$(dirname "$0")/../../docs/research/DEFECTS.csv"
 echo "14. 直っていない不具合の数: $(grep -c ',open' "$D" 2>/dev/null)。0 になるまで、入り方・損切り・利確の新しい形を作らない(所有者 M534、LESSONS 23)。直っていない物:"
 grep ',open' "$D" 2>/dev/null | cut -d, -f1-2
+echo "15. 別ルートも、数える前に絵。入った所・損切り・利確・降りた所を描いた絵を 24 回以上、AI 本人が開いて、1 回ずつ「入るか・見えた事」を LOOKED_ALT.csv に書いてから数える。入る・入らないを言う時は、入る前までしか描いていない絵で決めてから結果を開く。数えるスクリプトは pic_first.require を呼ぶ(所有者 M657 M663 M664 M667〜M669、LESSONS 28)。"
 cat "$(dirname "$0")/../../research_pdca/materials/OWNER_TRADE_RULES.md" 2>/dev/null
 exit 0
