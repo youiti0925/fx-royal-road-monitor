@@ -34,18 +34,16 @@ def size(r):
     return f"山谷 {r.swing_pips}pips({r.swing_atr}倍) 帯 {r.swing_band_pips}pips"
 
 
-def one(d, g, G, L):
-    G = G.sort_values("time_utc"); t0 = np.datetime64(G.time_utc.iloc[0], "ns"); H = np.timedelta64(1, "h")
-    end = d.end["M5"]; first = int(np.searchsorted(end, t0 - 3 * H, "left")); T_end = t0 + 2 * H
-    fig = plt.figure(figsize=(22, 13)); fig.canvas.draw()
-    p = P.Panel(fig, [.035, .045, .665, .80], d, "M5", T_end, first)
-    xs = np.arange(p.n - p.a); times = end[p.a:p.n].astype("int64")
+def draw_lines(fig, p, d, L, x0, top, fs_max=11.5, room=.80):
+    """線 L(線ごとの表の行)を5分足の絵に描き、x0・top から一覧を書く。期限切れは薄く。-> 描いた線(値段の高い順)"""
+    xs = np.arange(p.n - p.a); times = d.end["M5"][p.a:p.n].astype("int64")
     lines = {}
-    for r in L[L.id.isin(G.id)].sort_values("time_utc").itertuples():
-        lines.setdefault(key(r), r)                                   # 同じ線は、組で最初の時の値を使う
+    for r in L.sort_values("time_utc").itertuples():
+        lines.setdefault(key(r), r)                                   # 同じ線は、最初の時の値を使う
     rows = sorted(lines.values(), key=lambda r: -float(r.line_px)); ys = [p.lo, p.hi]
     ys += [float(r.line_px) for r in rows]
     lo, hi = min(ys), max(ys); p.lo, p.hi = lo - .05 * (hi - lo), hi + .05 * (hi - lo); p.ax.set_ylim(p.lo, p.hi)
+    step = min(.0235, room / len(rows))
     for k, r in enumerate(rows):
         old = str(getattr(r, "expired", "")) in ("True", "1", "○"); al = .55 if old else .95; col = COL[r.type]; mark = chr(ord("a") + k % 26) * (1 + k // 26)
         if r.type == "1":
@@ -56,10 +54,18 @@ def one(d, g, G, L):
             ye = float(r.line_px)
             p.ax.plot([0, len(xs)], [ye, ye], color=col, lw=1.3, alpha=al, ls="-" if r.type in "45" else "-.")
         if p.lo <= ye <= p.hi:
-            x = len(xs) + 1 + 1.7 * (k % 4)
-            p.ax.text(x, ye, mark, color=col, fontsize=10, va="center", alpha=1 if not old else .6, clip_on=True)
-        fig.text(.712, .852 - min(.0235, .80 / len(rows)) * k, f"{mark}  {TF[r.tf]} {TYPE[r.type].split('の抜け')[0]} {float(r.line_px):.3f} / {size(r)}" + (" 期限切れ" if old else ""),
-                 color=col, fontsize=min(11.5, .80 / len(rows) * 13 * 72 * .7), alpha=1 if not old else .65, va="top")
+            p.ax.text(len(xs) + 1 + 1.7 * (k % 4), ye, mark, color=col, fontsize=10, va="center", alpha=1 if not old else .6, clip_on=True)
+        fig.text(x0, top - step * k, f"{mark}  {TF[r.tf]} {TYPE[r.type].split('の抜け')[0]} {float(r.line_px):.3f} / {size(r)}" + (" 期限切れ" if old else ""),
+                 color=col, fontsize=min(fs_max, step * 13 * 72 * .7), alpha=1 if not old else .65, va="top")
+    return rows
+
+
+def one(d, g, G, L):
+    G = G.sort_values("time_utc"); t0 = np.datetime64(G.time_utc.iloc[0], "ns"); H = np.timedelta64(1, "h")
+    first = int(np.searchsorted(d.end["M5"], t0 - 3 * H, "left")); T_end = t0 + 2 * H
+    fig = plt.figure(figsize=(22, 13)); fig.canvas.draw()
+    p = P.Panel(fig, [.035, .045, .665, .80], d, "M5", T_end, first)
+    rows = draw_lines(fig, p, d, L[L.id.isin(G.id)], .712, .852)
     _, h, l, c = d.arr["M5"]; span = p.hi - p.lo; head = []
     for no, r in enumerate(G.itertuples(), 1):
         t = np.datetime64(r.time_utc, "ns"); i = d.n_at("M5", t) - 1; j = i - p.a; sg = 1 if r.side == "買い" else -1
