@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ak/AK01.png,wave_clean・dist・touch・turned,yes,波の間に137.9の山があり終点133.8より415pips上。wave_clean×は目と合う。帯から16pips、5本前に触れた、も絵の通り
+docs/research/v7_scenes/step_ak/AK02.png,wave_clean・touch_bars15・turned,yes,AK01と同じ波で×は合う。帯に触れたのは139本前で今は105pips上。turned○だけでは遠さが分からず、touch_bars15とdistを一緒に見る必要がある
+docs/research/v7_scenes/step_ak/AK03.png,wave_clean・retr_max・now_pct・dist,yes,139.4→130.4のきれいな下げ波で○は合う。58%まで戻って帯に触れ、168本前。今は160pips下で32%。数字は絵の通り
+docs/research/v7_scenes/step_ak/AK04.png,wave_clean・now_pct・dist,yes,146.56→144.54で間に行き過ぎ無し、今は帯の中58%。列は合う。ただし大きい上げの中の小さい押しを売りの波にしている(波の選び方の話で列の話ではない)
+docs/research/v7_scenes/step_ak/AK05.png,over786・turned,yes,終点の後79%まで戻り、帯を下へ抜けて今73.6%。over786○・turned×は目と合う。それでも今のK31は○のままで、目では波が終わりかけ
+docs/research/v7_scenes/step_ak/AK06.png,wave_bars4h・wave_minutes,yes,145.9→140.6は65分の急落1本(介入の足)。4時間足0.27本という数字は絵の通りで、目では波ではない
