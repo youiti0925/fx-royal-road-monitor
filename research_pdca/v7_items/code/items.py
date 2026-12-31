@@ -259,7 +259,7 @@ def k22(x):
 def atr_h4(x):
     """今の4時間足のATR(pips)。"""
     d = x["d"]; i = d.n_at("H4", np.datetime64(x["R"]["T"], "ns")) - 1 - d.off.get("H4", 0)
-    return 100 * float(d.X["atr"]["H4"][i])
+    return 100 * read.atr_i(d, "H4", i)
 
 
 def _full_dist(x):
@@ -312,7 +312,7 @@ def flags4(px, UP, UPW, stops, breaks):
 
 def score4(d, T, tf, px):
     """値段 px を tf の足で、read.levels と同じ数え方で採点する。"""
-    off = d.off.get(tf, 0); n = d.n_at(tf, T); o, h, l, c = (v[off:n] for v in d.arr[tf]); atr = d.X["atr"][tf][:n - off]; a = max(0, len(c) - read.LEVEL_LOOK[tf])
+    off = d.off.get(tf, 0); n = d.n_at(tf, T); o, h, l, c = (v[off:n] for v in d.arr[tf]); atr = d.X["atr"][tf][:max(0, n - off)]; a = max(0, len(c) - read.LEVEL_LOOK[tf])
     got, _ = read.v5.touch_events(o, h, l, c, atr, px, a, len(c))
     side = np.where(c[a:] > px + read.Z, 1, np.where(c[a:] < px - read.Z, -1, 0)); side = side[side != 0]
     breaks = int((np.diff(side) != 0).sum()); UP, UPW = read.upper_swings(d, T, tf)
@@ -376,7 +376,7 @@ def k25(x):
 def k27_cluster(x, e, ref):
     """(3) の山谷。-> (線の値, ATR, 全部, D44: 場面の線の両端と間の触れに使った山谷を除いた物)"""
     d, tf, sg = x["d"], x["tf"], x["sg"]
-    lv = float(v6h.at(e["ln"], ref)); A = float(d.X["atr"][tf][ref - 1 - d.off.get(tf, 0)])
+    lv = float(v6h.at(e["ln"], ref)); A = read.atr_i(d, tf, ref - 1 - d.off.get(tf, 0))
     near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]
     own = {int(e["ln"][0]), int(e["ln"][2])} | {int(j) for j in e["ln"][4]}
     return lv, A, near, [q for q in near if q not in own]
@@ -423,7 +423,7 @@ def k28(x):
     if not e["brk_t"] or st == "抜けていない": return ans, f"{kind}: {st}"
     dec = e.get("dec_t") or e["brk_t"]; reached = e.get("reached", 1)
     i = int(np.searchsorted(d.end["M5"], np.datetime64(dec, "ns"), "left")); n5 = d.n_at("M5", np.datetime64(x["R"]["T"], "ns"))
-    c = d.arr["M5"][3]; line = float(v6h.at(e["ln"], d.n_at(tf, d.end["M5"][i - 1]))); w = sg * (c[i] - line); A = float(d.X["atr"]["M5"][i])
+    c = d.arr["M5"][3]; line = float(v6h.at(e["ln"], d.n_at(tf, read.prev5(d, i)))); w = sg * (c[i] - line); A = float(d.X["atr"]["M5"][i])
     nxt = f"次の足は{'同じ向き' if sg * (c[i + 1] - c[i]) > EPS else '戻った'}({100 * sg * (c[i + 1] - c[i]):+.1f}pips)" if i + 1 < n5 else "次の足はまだ"
     what = "状態を決めた足(0.3ATRに届いた足)" if reached else "0.3ATRに届いた足は無い。線の外の最後の足"
     return ans, f"{kind}: {st}({e['brk_no']}回目、外へ出た足{e['brk_t']})。{what}{dec}の抜け幅{100 * w:.1f}pips=5分ATRの{w / A:.2f}倍(基準0.3)。{nxt}"
@@ -454,7 +454,7 @@ def now64(x):
 
 def scene_atr(x):
     d, tf = x["d"], x["tf"]
-    return float(d.X["atr"][tf][d.n_at(tf, now64(x)) - 1 - d.off.get(tf, 0)])
+    return read.atr_i(d, tf, d.n_at(tf, now64(x)) - 1 - d.off.get(tf, 0))
 
 
 def wave_text(w, sg, name):
@@ -516,8 +516,13 @@ def wave_a(x):
     j = max(P); start = float(near[j]); F = w["end_px"]; size = st * (F - start)
     if size <= 0: return dict(w, same=1)
     n5 = d.n_at("M5", T); s5 = d.n_at("M5", Ft) - 1; _, h5, l5, c5 = d.arr["M5"]      # 端の後の一番深い戻り(B と同じ数え方)
-    near5 = l5 if st > 0 else h5; pb = float(c5[s5])
-    if s5 + 1 < n5: pb = float(min(pb, near5[s5 + 1:n5].min()) if st > 0 else max(pb, near5[s5 + 1:n5].max()))
+    near5 = l5 if st > 0 else h5
+    if s5 >= 0: pb, after = float(c5[s5]), near5[s5 + 1:n5]
+    else:                                                                             # 端の時刻に5分足が無い: 5分足が始まる前は4時間足(閉じた足だけ)
+        e4, e0 = d.end["H4"], d.end["M5"][0]
+        old = [j for j in range(je + 1, n) if e4[j - 1] < e0]                          # 5分足が始まる前に始まった4時間足
+        pb, after = float(d.arr["H4"][3][je]), np.concatenate([near[old], near5[:n5]])
+    if len(after): pb = float(min(pb, after.min()) if st > 0 else max(pb, after.max()))
     band = sorted([F - st * .5 * size, F - st * .618 * size])
     return dict(w, same=0, edge=0, start_px=start, start_t=str(d.end["H4"][j])[:16], pips=round(100 * size, 1),
                 depth=round(float(st * (F - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1])
@@ -678,7 +683,7 @@ def _after_break(x, e):
     """抜けた5分足の番号と、今の本数と、各5分足の時の線の値を返す関数。"""
     d, tf = x["d"], x["tf"]
     i = int(np.searchsorted(d.end["M5"], np.datetime64(e["brk_t"], "ns"), "left")); n5 = d.n_at("M5", now64(x))
-    line = lambda j: float(v6h.at(e["ln"], d.n_at(tf, d.end["M5"][j - 1])))
+    line = lambda j: float(v6h.at(e["ln"], d.n_at(tf, read.prev5(d, j))))
     return i, n5, line
 
 
@@ -890,7 +895,7 @@ def k42(x):
 
 def atr_at(x, T):
     d, tf = x["d"], x["tf"]
-    return float(d.X["atr"][tf][d.n_at(tf, T) - 1 - d.off.get(tf, 0)])
+    return read.atr_i(d, tf, d.n_at(tf, T) - 1 - d.off.get(tf, 0))
 
 
 def k43_back(x):

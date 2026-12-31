@@ -170,6 +170,17 @@ def conflict_h4(d, T, R):
     return int(m != 0 and R["flow_h4_held"] == -m and R["shape"]["H4"] == m and not view_series(d, "H4", raw)[1][i])
 
 
+# ---------------- 添字が負になる所(5分足・ATR が無い昔) ----------------
+def prev5(d, i):
+    """5分足 i の1本前が閉じた時刻。i=0(最初の5分足)は、その足が始まった時刻(d.end["M5"][-1] は一番後の足なので使わない)。"""
+    return d.end["M5"][i - 1] if i > 0 else d.end["M5"][0] - np.timedelta64(5, "m")
+
+
+def atr_i(d, tf, i):
+    """ATR の i 番目。i が負(まだ無い)なら nan(負の添字は一番後の足の値になるので使わない)。"""
+    return float(d.X["atr"][tf][i]) if i >= 0 else float("nan")
+
+
 # ---------------- 今の波 ----------------
 def wave(d, tf, T, series):
     n = d.n_at(tf, T); S, G = series
@@ -194,7 +205,7 @@ def wave(d, tf, T, series):
     size = st * (F - start)
     if size <= 0: return dict(dir=st, ok=0)
     if j5 == s5:                                                                     # 始点と端が同じ5分足
-        i0 = d.n_at("M1", d.end["M5"][s5 - 1]); i1 = d.n_at("M1", d.end["M5"][s5])
+        i0 = d.n_at("M1", prev5(d, s5)); i1 = d.n_at("M1", d.end["M5"][s5])
         _, h1, l1, _ = d.arr["M1"]
         if i1 - i0 < 2: return dict(dir=st, ok=0, one_bar=1)
         hi_at, lo_at = int(np.argmax(h1[i0:i1])), int(np.argmin(l1[i0:i1]))
@@ -250,7 +261,7 @@ def wave_big(d, tf, T, look=BIG_LOOK):
     size = st * (F - start)
     if size <= 0: return dict(dir=st, ok=0)
     if s5 is not None and j5 == s5:                                                  # 始点と端が同じ5分足
-        i0 = d.n_at("M1", e5[s5 - 1]); i1 = d.n_at("M1", e5[s5])
+        i0 = d.n_at("M1", prev5(d, s5)); i1 = d.n_at("M1", e5[s5])
         _, h1, l1, _ = d.arr["M1"]
         if i1 - i0 < 2: return dict(dir=st, ok=0, one_bar=1)
         hi_at, lo_at = int(np.argmax(h1[i0:i1])), int(np.argmin(l1[i0:i1]))
@@ -303,7 +314,7 @@ def pull(d, T, sg):
 # ---------------- 水平の線 ----------------
 def upper_swings(d, T, tf):
     """K23 条件1「上の足で引けるか」に使う値段と幅。H1・M15 の線は4時間足の山谷(左右2本、直近600本。今までの数え方)、H4 の線は日足の山谷。"""
-    n4 = d.n_at("H4", T); A = float(d.X["atr"]["H4"][n4 - 1 - d.off.get("H4", 0)])
+    n4 = d.n_at("H4", T); A = atr_i(d, "H4", n4 - 1 - d.off.get("H4", 0))
     utf, k, last = ("D", 5, 800) if tf == "H4" else ("H4", 2, 600)
     n = d.n_at(utf, T); o, h, l, c = (x[max(0, n - last):n] for x in d.arr[utf])
     return np.array([p for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]), .25 * A
@@ -392,7 +403,7 @@ def state_of(d, T, tf, ln, sg, born):
     z0 = d.n_at("M5", d.end[tf][born - 1])
     none = dict(brk_t="", touch_t="", back_t="", dec_t="", reached=0)      # dec_t = 状態を決めた足(0.3ATRに届いた足。無ければ線の外の最後の足)
     if z0 >= n5: return dict(none, state="抜けていない", brk_no=0)
-    idx = np.arange(z0, n5); m = np.array([d.n_at(tf, d.end["M5"][i - 1]) for i in idx]); line = v6h.at(ln, m)
+    idx = np.arange(z0, n5); m = np.array([d.n_at(tf, prev5(d, i)) for i in idx]); line = v6h.at(ln, m)
     dist = sg * (c[idx] - line); N = len(idx)
     near = l if sg > 0 else h
     last = dict(none, state="抜けていない", brk_no=0); i = 0; no = 0
