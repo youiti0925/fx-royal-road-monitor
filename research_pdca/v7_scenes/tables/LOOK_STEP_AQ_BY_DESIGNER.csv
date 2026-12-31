@@ -1,0 +1,76 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_aq/AQ01.png,K36 k36_v4,yes,143.1〜143.6 の床を 9/22 に大きく割り、下から戻って 143.17 で止まった。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ02.png,K36 k36_v4,yes,見本で開いた。割れた床へ下から戻って止まる形で ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ03.png,K36 k36_v4,yes,129.1〜129.6 の床を 5/12 に割り、下から戻って帯の中で横ばい。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ04.png,K36 k36_v4,yes,134.3〜134.6 の床を 6/16 に割り、戻りの高値 134.31 が帯に届いて下げた。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ05.png,K36 k36_v4,yes,135.1〜135.4 の床を 7/28 に割り、8/6 に下から帯へ戻って止まり掛け。○ は目と合う(直前の上げは強い)
+docs/research/v7_scenes/step_aq/AQ06.png,K36 k36_v4,part,135.9〜136.1 の床を 3/1 に割って戻ったが、戻りが帯を 15 pips 上へ越えてから帯の上の端にいる。○ は半分だけ目と合う
+docs/research/v7_scenes/step_aq/AQ07.png,K36 k36_v4,part,133.7〜134.1 の昔の天井へ急いで落ちて来た所で、まだ止まっていない。v3a の「まだ」は目と合うが、v4_add と止め 1 回の ○ は早い
+docs/research/v7_scenes/step_aq/AQ08.png,K36 k36_v4,yes,142.05 の細い帯まで 31 pips 手前で、戻りの急な上げの途中。「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ09.png,K36 k36_v4,yes,145.8〜145.9 の床を 8/23 に割り、8/24 に下から届いて 145.96 で返された。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ10.png,K36 k36_v4,no,149.2〜149.5 は 10 月に天井、11/3・11/6 に床で止まった所に見えるのに、3 本とも ×。上の足の止まりを拾えていない見落とし
+docs/research/v7_scenes/step_aq/AQ11.png,K36 k36_v4,yes,149.2〜149.4 の割れた床へ戻った後、終値 9 本が帯の上。「割れた」(天井にならなかった)は目と合う
+docs/research/v7_scenes/step_aq/AQ12.png,K36 k36_v4,part,121.6〜121.75 の帯は 2 日間のもみ合いの下の端で、上下に 2 回行き来している。今は 5 pips 下なだけで、天井になったとはまだ言えない
+docs/research/v7_scenes/step_aq/AQ13.png,K36 k36_v4,no,(見本の時は「合う」と書いたが、見直して直した)134.3〜135.0 は 6/9 から 2 週間、何度も上下にまたいだもみ合いの真ん中。6/16 に 131.5 まで割れて 6/17 に戻っただけ。帯も幅 64〜99 pips。AP13 と同じで ○ は目と合わない
+docs/research/v7_scenes/step_aq/AQ14.png,K36 k36_v4,yes,136.9〜137.1 の床を 8/25 に割り、戻りが 136.95 で帯に届いて返された。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ15.png,K36 k36_v4,yes,146.7〜146.9 の行き来した帯を 11/7 に下へ割り、戻りの高値 146.79 が帯の中で返された。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ16.png,K36 k36_v4,yes,130.8〜131.5 の天井を 1/5 に上へ抜けて 53 pips 上にいて、まだ戻って来ていない。「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ17.png,K36 k36_v4,yes,136.0〜136.2 の 1 週間の床を 3/7 に割り、1 時間足 1 本だけ 135.99 まで戻って落ちた。○ は目と合う(戻りは小さい)
+docs/research/v7_scenes/step_aq/AQ18.png,K36 k36_v4,yes,133.7〜134.1 の昔の天井まで落ち、133.5 まで刺してから帯の上へ戻った。床になった ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ19.png,K36 k36_v4,no,142.7〜142.9 の天井を今 1 時間前に上へ抜けたばかりで、戻って試していない。抜けた足の安値を「反対の役で止まった」と数えて ○。目では「まだ」
+docs/research/v7_scenes/step_aq/AQ20.png,K36 k36_v4,yes,149.26〜149.32 の天井を 10/12 に抜け、10/16 朝に 149.30 まで落ちて跳ねた。床になった ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ21.png,K36 k36_v4,part,141.4〜142.0 は 2 週間の底で、5 分足で 5 pips 割っただけ。天井になったと言うには早い(1 時間足だけの抜け × の方が目に近い)
+docs/research/v7_scenes/step_aq/AQ22.png,K36 k36_v4,yes,AQ05 の 2 日後。135.1〜135.4 の割れた床の中で 2 日止まり、135.58 で返された。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ23.png,K36 k36_v4,part,(見本の時は「合う」と書いたが、見直して直した)135.1〜135.6 は 7/28 に割れた床。8/5 の夜に下から届き、丸 1 日 135.6 の下で横ばいに押さえられている。目では天井になりかけで、v4 の「まだ」は厳しい。v4_add の ○ の方が目に近い
+docs/research/v7_scenes/step_aq/AQ24.png,K36 k36_v4,yes,135.1〜135.4 の割れた床に 8/8 に 1 日いて、下へ離れた。天井になった ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ25.png,K36 k36_v4,yes,同じ帯へ 8/9 夕方にもう 1 度届き、高値 135.16 で返された。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ26.png,K36 k36_v4,yes,同じ帯の 4 日目。帯の下半分で横ばいが続き、135.30 で返された。○ は目と合う(横ばいが長い)
+docs/research/v7_scenes/step_aq/AQ27.png,K36 k36_v4,no,135.0〜135.2 は 8/18 に上へ 135.5 まで越えられた後で、5 分足で少し割っただけの帯。上下に何度も通った所で、天井になったとは見えないのに ○
+docs/research/v7_scenes/step_aq/AQ28.png,K36 k36_v4,yes,140 から 141.9 まで一気に上げた後の小さい押し。割れて天井になった床は近くに無く、3 本とも × は目と合う
+docs/research/v7_scenes/step_aq/AQ29.png,K36 k36_v4,yes,AQ28 の翌日で同じ所。141.0 まで押して戻っただけで、天井になった帯は無い。× は目と合う
+docs/research/v7_scenes/step_aq/AQ30.png,K36 k36_v4,yes,141.5 の小さいもみ合いの下の端を割った後、141.7 まで戻って落ち始めた所。止まった足がまだ無く「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ31.png,K36 k36_v4,yes,AQ30 の 6 時間後。141.54〜141.62 へ 141.52 まで戻って返された。○ は目と合う(帯は 8 pips と細く、弱い)
+docs/research/v7_scenes/step_aq/AQ32.png,K36 k36_v4,yes,121.1〜121.4 の天井を 3/24 に上へ抜け、3/25 に 121.2 まで押して跳ねた。床になった ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ33.png,K36 k36_v4,part,136.05〜136.10 は幅 5 pips で、136.0〜137.0 の 1 週間の高値のもみ合いの下の端。1 回跳ねたが、天井が床になったと言うより箱の中
+docs/research/v7_scenes/step_aq/AQ34.png,K36 k36_v4,no,大きく落ちた後、139.0〜140.3 の 4 日間の小さい箱の中。139.7〜140.05 は箱の上半分で何度も通っていて、天井になった床には見えないのに ○
+docs/research/v7_scenes/step_aq/AQ35.png,K36 k36_v4,no,130.0 前後は 2 週間、上下に十数回通った箱の真ん中。昔の天井が床になった形ではないのに 3 本とも ○
+docs/research/v7_scenes/step_aq/AQ36.png,K36 k36_v4,yes,133.7〜134.15 は 4/11・12 の天井で、4/17 に上へ抜け、4/21 に帯の下の端 133.70 まで押して止まっている。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ37.png,K36 k36_v4,yes,145.5〜146.1 は 8 月半ばから何度も止められた天井で、8/25 に抜け、8/30・31 に 2 回押して跳ねた。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ38.png,K36 k36_v4,part,下げ続きの底で、12/28 の小さい戻り高値 141.2〜141.4 を 5 分足で上へ抜けただけ。床になった ○ は弱い(1 時間足だけの抜け=まだ の方が目に近い)
+docs/research/v7_scenes/step_aq/AQ39.png,K36 k36_v4,yes,130.1〜130.8 の割れた床 3 本を、値段が全部上へ越えて戻った。3 本とも「割れた」は目と合う
+docs/research/v7_scenes/step_aq/AQ40.png,K36 k36_v4,yes,大きく落ちた後の 131.5〜132.4 の箱の中で、線を上下に通っている。昔の天井は床にならず「割れた」は目と合う
+docs/research/v7_scenes/step_aq/AQ41.png,K36 k36_v4,yes,132.55〜133.0 の帯を上へ越えて 13 本終値が向こう側。天井にならなかった「割れた」は目と合う
+docs/research/v7_scenes/step_aq/AQ42.png,K36 k36_v4,yes,149.6〜149.95 は 10/24 に少し割れた後、57 本も上で終わった帯。今は上から落ちて来ただけで、天井ではない。「割れた」は目と合う
+docs/research/v7_scenes/step_aq/AQ43.png,K36 k36_v4,yes,135.0〜135.2 を上から割って 62 pips 下にいて、戻りがまだ無い。「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ44.png,K36 k36_v4,yes,2/6 から床だった 130.2〜130.67 を 1 時間前に下へ割り、今は帯の中へ戻っただけ。天井として止まった足がまだ無く「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ45.png,K36 k36_v4,yes,149.0 から 150.7 へ一気に上げて 149.75〜150.45 を抜けたばかりで、押しがまだ無い。「まだ」は目と合う
+docs/research/v7_scenes/step_aq/AQ46.png,K36 k36_v4,yes,上げ続きの一番上 125.5 で、抜けた天井と言える帯が無い(止め 0 回)。× は目と合う
+docs/research/v7_scenes/step_aq/AQ47.png,K36 k36_v4,yes,上げの一番上 138.7〜139.4 の小さいもみ合いで、床を割っていない。× は目と合う
+docs/research/v7_scenes/step_aq/AQ48.png,K36 k36_v4,yes,138 から 148.8 まで上げ続きの一番上。帯は頭の上の 148.84〜148.87(止め 1 回)だけで、抜けて床になった天井が無い。× は目と合う
+docs/research/v7_scenes/step_aq/AQ49.png,K36 k36_v4,yes,128 から 134.2 へ上げて来た一番上で、帯が 1 本も無い。昔の床が天井になった所は見えず、× は目と合う
+docs/research/v7_scenes/step_aq/AQ50.png,K36 k36_v4,part,140.2 の天井を上へ抜けて戻った所。v3a × だが目では床になり掛け。止め 1 回の帯 ○ の方が目に近い
+docs/research/v7_scenes/step_aq/AQ51.png,K36 k36_v4,yes,149 から 151.7 へ一気に上げた後の 151.2〜151.4 の横ばい。上げの途中に止まった天井が無く、帯 3 本とも × は目と合う
+docs/research/v7_scenes/step_aq/AQ52.png,K36 k36_v4,part,(見本の時は「合う」と書いたが、見直して直した)115.0〜115.3 は 2/16 から何度も上下にまたいだ所(行き来 4/10)。今日は上から割れ、9 時台に 115.28 まで戻って叩かれたので止まりは 1 回見える。ただ線としては弱い
+docs/research/v7_scenes/step_aq/AQ53.png,K36 k36_v4,part,128.0 前後は 5/12・5/19 の床で、5/23 に 127.95 で 2 回頭を押さえたのは見える。ただ 5/19〜5/23 は 127.0〜128.2 を上下に 3 回またいでいて、もみ合いの真ん中でもある
+docs/research/v7_scenes/step_aq/AQ54.png,K36 k36_v4,yes,143.7〜143.8 は 9/7〜9/9 の床。9/14 に下へ割れ、9/15 の 17 時と 22 時に下から届いて 2 回止まった。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ55.png,K36 k36_v4,yes,134.0〜134.2 は 2/15〜2/17 に 4 回以上止められた天井。2/17 に 135 まで抜け、2/20〜2/21 は 133.9〜134.1 で下げが止まって床になっている。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ56.png,K36 k36_v4,yes,131.5〜131.6 は 3/27〜28 と 4/6 に頭を押さえた天井。4/6 の夜に大きい陽線で抜け、4/7 は 131.4〜131.5 で 2 回下げが止まった。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ57.png,K36 k36_v4,part,139.9〜140.0 で 6/7 の 0 時に 1 回叩かれたのは見える。ただ 6/2 に上へ、6/5 に下へとまたいだ所で、帯 1 は幅 73 pips もあり線と呼べない
+docs/research/v7_scenes/step_aq/AQ58.png,K36 k36_v4,no,147.8〜147.9 は 9/6 から 2 週間ずっと頭を押さえている天井で、抜けたのは 9/15 の 8 pips だけ。今は天井そのものの中にいて、床になったとは言えない。帯 1 は幅 58 pips
+docs/research/v7_scenes/step_aq/AQ59.png,K36 k36_v4,yes,144.7〜144.9 は 1/8〜1/9 に何度も止められた天井。1/10 の 15 時台に抜け、その後 144.75〜144.9 で 5 時間下げが止まっている。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ60.png,K36 k36_v4,no,114.8〜115.0 は 2 月から何度も上下にまたいだ所。4 時間前に 115.4 から落ちて割ったばかりで、今はその帯の中(1.8 pips)。下から戻って止められた足がまだ無いのに ○ になっている
+docs/research/v7_scenes/step_aq/AQ61.png,K36 k36_v4,no,6/13〜6/21 の天井 135.0〜135.4 は、6/23 に下へ割れている(帯 3 の「割れた」は合う)。○ の帯 1・2 は幅 78・99 pips で、下げが止まったのは 134.3〜134.5 の昔の幅の中。天井が床になったとは言えない
+docs/research/v7_scenes/step_aq/AQ62.png,K36 k36_v4,no,137.5〜137.7 は 11/24〜11/30 の床で、12/1 に割れた。その後 134 まで下げ、今 136.9 で、まだ 63 pips 届いていない。「止まった足」は割った足そのもの(12/1 10 時)。目では「まだ」
+docs/research/v7_scenes/step_aq/AQ63.png,K36 k36_v4,yes,136.7〜137.0 は 3/8〜3/9 に床だった所。3/9 の夜に割れ、3/10 は 12 時と 19 時台に 137.0 へ届いて 2 回叩かれた。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ64.png,K36 k36_v4,part,132.2〜132.4 は 3/30〜4/4 の床で、4/7 の夜は下から届いて止まった。ただ 4/10 に上へ抜けて 7 本向こうで終わり、今落ちて帯の中へ戻っただけ。天井としては 1 回破られている
+docs/research/v7_scenes/step_aq/AQ65.png,K36 k36_v4,no,139.5〜139.8 は 6/1 から 2 週間、139.0〜140.4 のもみ合いの真ん中で何度も上下にまたいだ所。今は発表の急騰で上へ出ただけで、「止まった足」は急騰の足の押し。○ は目と合わない
+docs/research/v7_scenes/step_aq/AQ66.png,K36 k36_v4,no,AQ58 と同じ場面の 8 時間前。147.8〜147.9 の天井の真下に張り付いていて、まだ抜けていない。帯は幅 43〜46 pips で、床になった所は見えない。○ は目と合わない
+docs/research/v7_scenes/step_aq/AQ67.png,K36 k36_v4,yes,144.7〜144.9 は 1/5〜1/9 の天井で 1/10 に抜けた。1/11 に 146.4 まで上げ、1/12 に戻って来て 144.9 で下げが止まった。○ は目と合う
+docs/research/v7_scenes/step_aq/AQ68.png,K36 k36_v4_add,no,強い上げの途中で 1 回止まっただけの 118.0 の帯が「止め1回も帯 ○」。床が天井になった形には見えない
+docs/research/v7_scenes/step_aq/AQ69.png,K36 k36_v4_add,no,(追加の決まり v4_add が ○ の組)127.0〜127.4 は 5/24 に割れた後、126.6〜127.5 を 4 日上下しているもみ合いの中。天井が床になった所は無い。v4 の「まだ」は合うが、v4_add の ○ は目と合わない
+docs/research/v7_scenes/step_aq/AQ70.png,K36 k36_v4_add,part,(v4_add が ○ の組)9/8 の床 143.2〜143.5 は 9/9 に割れ、9/12 の 15 時に下から届いて強く叩かれた。役の入れ替わりは見えるので v4_add の ○ は合う。ただ今はそこから 70 pips 下で、線の所ではない
+docs/research/v7_scenes/step_aq/AQ71.png,K36 k36_v4_add,no,(v4_add が ○ の組)136.2〜136.6 は 12/5〜12/13 に何度も上下にまたいだ所で、4 時間前に上へ抜けたばかり。今はその帯の中で、押しで止まった足がまだ無い。v4 の「まだ」は合い、v4_add の ○ は目と合わない
+docs/research/v7_scenes/step_aq/AQ72.png,K36 k36_v4_add,yes,(v4_add が ○ の組)134.2〜134.4 は 4/19〜4/20 の床。4/20 の 22 時に大きい陰線で割れ、4/21 の 4 時に下から 134.35 まで戻って止まり、また下げている。v4_add の ○ は目と合う(v4 の「まだ」は厳しすぎ)
+docs/research/v7_scenes/step_aq/AQ73.png,K36 k36_v4_add,yes,(v4_add が ○ の組)140.2〜140.45 は 6/5〜6/14 に何度も止められた天井。6/15 の 10 時に強く抜けて 141.5 へ行き、23 時台に戻って 140.17 で止まり陽線で返した。v4_add の ○ は目と合う
+docs/research/v7_scenes/step_aq/AQ74.png,K36 k36_v4_add,yes,(v4_add が ○ の組)149.2 は 9/26〜9/27 に頭を押さえた天井。9/27 の夜に抜け、9/28 の 21 時台に長い下ひげで 149.13 まで触って返した。v4_add の ○ は目と合う(止まりはひげ 1 本だけ)
+docs/research/v7_scenes/step_aq/AQ75.png,K36 k36_v4_add,yes,(v4_add が ○ の組)147.9〜148.0 は 1/17〜1/18 の高値。1/18 の 23 時に抜け、1/19 の 9 時台に 147.94 まで押して陽線で返した。小さいが天井が床になっている。v4_add の ○ は目と合う
