@@ -90,7 +90,7 @@ def variants(d, T, xl, rep, sg):
         for k, f in (("K24", I.k24), ("K40", I.k40)):
             if w is None: out[f"{k}_{v}"] = (NA, "斜めの線には山谷の帯(swing_band)が無い")
             else:
-                a, why = f(dict(xl, band=w)); out[f"{k}_{v}"] = (a, f"帯の半分の幅 {100 * w:.1f}pips。{why}")
+                a, why = f(dict(xl, band=w)); why = why.replace("(±0.25ATR)", f"(±{100 * w:.1f}pips)"); out[f"{k}_{v}"] = (a, f"帯の半分の幅 {100 * w:.1f}pips。{why}")
     return out
 
 
