@@ -33,6 +33,21 @@ def problems(message, owner, open_defects):
     return out
 
 
+def picture_problems(message):
+    """所有者 M676 M677「絵全部見るんだよ どのルートも」「頼むから絵見るように対策して」。
+    開いていない絵が残る間は、返事にその枚数をそのまま書かせる。絵を見ていない「表だけ」の勝ち負けの数字は出させない。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import unopened_pics
+    n = sum(x[1] for x in unopened_pics.main())
+    body = re.sub(r"「[^」]*」|^>.*$|`[^`]*`", "", message, flags=re.M)
+    out = []
+    if n and not re.search(r"開いていない絵[^0-9]{0,6}%d\s*枚" % n, flat(body)):
+        out.append(f"開いていない絵が {n} 枚ある。返事に「開いていない絵:{n} 枚」とそのまま書く(python3 -B scripts/unopened_pics.py)。")
+    if re.search(r"表だけ", body) and re.search(r"\d+\s*(勝|敗|pips|%)", body):
+        out.append("「表だけ」の数字を書いている。絵を全部開いていない回の勝ち負け・pips は報告しない。消すか、絵を全部開いてから出す。")
+    return out
+
+
 def last_message(data):
     if data.get("last_assistant_message"):
         return data["last_assistant_message"]
@@ -51,7 +66,8 @@ def main():
         return 0                                    # 訂正は 1 回だけ求める(止まらなくなるのを防ぐ)
     owner = (ROOT / "research_pdca/materials/owner_messages.txt").read_text(encoding="utf-8")
     n = (ROOT / "docs/research/DEFECTS.csv").read_text(encoding="utf-8").count(",open")
-    bad = problems(last_message(data), owner, n)
+    msg = last_message(data)
+    bad = problems(msg, owner, n) + picture_problems(msg)
     if bad:
         print("\n".join(bad), file=sys.stderr)
         return 2
