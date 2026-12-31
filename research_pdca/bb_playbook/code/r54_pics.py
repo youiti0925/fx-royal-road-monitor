@@ -21,7 +21,7 @@ DOC = ROOT / "docs" / "research" / "bb_playbook" / "r54"
 WHY = dict(stop="損切り", target="利確", life_end="10日で終了")
 
 
-def panel(ax, f, q, sg, step, title, band=False, avg=False):
+def panel(ax, f, q, sg, step, title, band=False, avg=False, fit=False):
     n = len(f)
     x = np.arange(n)
     D.candles(ax, x, f.bo.values, f.bh.values, f.bl.values, f.bc.values, "#1a9850", "#d73027")
@@ -34,6 +34,9 @@ def panel(ax, f, q, sg, step, title, band=False, avg=False):
         ys += [f.dn.min(), f.up.max()]
     lo, hi = np.nanmin(ys), np.nanmax(ys)
     pad = (hi - lo) * .05
+    if fit:                                                   # 1 分足:足の高安に合わせる(線は範囲内の時だけ)
+        lo, hi = f.bl.min(), f.bh.max()
+        pad = (hi - lo) * .1
     ax.set_ylim(lo - pad, hi + pad)
     ax.set_xlim(-n * .02 - 1, n * 1.13)
     enter = picture_gate.entry_label(sg, q.late_price, q.stop_price_orig, q.target)
@@ -41,6 +44,13 @@ def panel(ax, f, q, sg, step, title, band=False, avg=False):
             (q.late_price, "black", "-", f"{enter} {q.late_price:.3f}"),
             (q.stop_price_orig, "#d00000", "--", f"損切り {q.stop_pips_orig:.1f} p"),
             (q.target, "#008a2e", "--", f"利確 {sg * (q.target - q.late_price) * 100:.1f} p")):
+        if fit and color != "black" and not lo - pad <= val <= hi + pad:
+            up = val > hi
+            word = "利確" if color == "#008a2e" else "損切り"
+            ax.text(.995, .97 if up else .03, f"{word}まで {abs(val - q.late_price) * 100:.0f} p {'↑' if up else '↓'}",
+                    transform=ax.transAxes, color=color, fontsize=11, ha="right", va="top" if up else "bottom",
+                    zorder=7, bbox=dict(facecolor="white", edgecolor=color, pad=2))
+            continue
         ax.axhline(val, color=color, ls=style, lw=1.2, zorder=2)
         ax.text(n * 1.01, val, text, color=color, fontsize=10, va="center", zorder=7,
                 bbox=dict(facecolor="white", edgecolor="none", pad=1))
@@ -99,7 +109,7 @@ def main():
         a4, a1, am = (fig.add_axes([.055, y, .93, ht]) for y, ht in ((.69, .24), (.39, .26), (.03, .32)))
         panel(a4, span(h4, 60, 60), q, sg, pd.Timedelta(hours=4), "4時間足 Bid + SMA20", avg=True)
         panel(a1, span(h1, 72, 120), q, sg, pd.Timedelta(hours=1), "60分足 Bid + ボリンジャー(20, 2σ)", band=True)
-        panel(am, f1, q, sg, pd.Timedelta(minutes=1), "1分足 Bid + SMA20  入る 90 分前〜180 分後", avg=True)
+        panel(am, f1, q, sg, pd.Timedelta(minutes=1), "1分足 Bid + SMA20  入る 90 分前〜180 分後", avg=True, fit=True)
         path = DOC / f"{name}.png"
         fig.savefig(path)
         plt.close(fig)
