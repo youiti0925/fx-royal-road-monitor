@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ac/AC01.png,K23,part,日銀の急落の後の 132.0 前後。目では 1 日に 3 回ほど行き来したもみ合いの線。答え×(止め 2)は合うが、抜けは 1 回と少なく数え、止め 1 のすぐ後のまたぎが範囲の外
+docs/research/v7_scenes/step_ac/AC02.png,K23,no,12/28 に線を 12 時間で 6 回ほど行き来している。目ではもみ合いで×のはず。v5 は 6 時間まとめで抜け 2 回にして 4 つ○
+docs/research/v7_scenes/step_ac/AC03.png,K23,yes,2/8 のもみ合いを抜け 3 回と数えて×。目でも行き来した線
+docs/research/v7_scenes/step_ac/AC04.png,K23,yes,止め 5・抜け 3 で×。127.9 の周りを何度もまたいでいて目と合う
+docs/research/v7_scenes/step_ac/AC05.png,K23,part,3/20〜21 の安値の線。v5 は止め 2 で×、v5b は 3 で○。目では 3/21 の止めは本物、その前の触れは通り抜けと止めの間で弱い線
+docs/research/v7_scenes/step_ac/AC06.png,K23,part,7/24〜26 の支え(止め 3 つは見える)が 7/26 に割れ、7/28 の日銀で上下に貫いた。抜け 2 回は読めるが、7/28 は同じ固まりで 2 回またいでいる
+docs/research/v7_scenes/step_ac/AC07.png,K23,yes,3/10〜13 の急落の後の戻りの線。止め 2・抜け 2、条件 3 も×。目でも線として弱く×で合う
+docs/research/v7_scenes/step_ac/AC08.png,K23,no,11/30・12/7・12/13 の 3 つの山。12/13 の山は触れて戻ってから抜けたのに『通り抜け』で外され止め 2 で×。目では止め 3 の天井
+docs/research/v7_scenes/step_ac/AC09.png,K23,yes,12/7 と 12/12〜13 の山が同じ高さの天井、12/16 に 1 回抜けて戻った。止め 4・抜け 1 で○は目と合う
+docs/research/v7_scenes/step_ac/AC10.png,K23,part,止め 1 は雇用統計の急騰が線を通った所で、目では止めではない。2/8 の 2 回の反発は本物。止め 3 は 1 つ多い
+docs/research/v7_scenes/step_ac/AC11.png,K23,yes,2/7 と 2/14 の山の天井を、指標の上下で抜けた。3 回のまたぎを 1 回にまとめて○。直しの狙いどおり
+docs/research/v7_scenes/step_ac/AC12.png,K23,yes,出来て 18 時間の若い天井。8 時間に 4 回触れたのを止め 2 と数えて×。目でも半日だけの線
+docs/research/v7_scenes/step_ac/AC13.png,K23,yes,4 時間足で 9/6・9/7・9/8 の別々の日の山が 3 つ。止め 3・抜け 0 で○。v4 の止め 1 が直った
+docs/research/v7_scenes/step_ac/AC14.png,K23,yes,3/9 の山 2 つの後に上へ抜け、今は戻ってきた所。抜けの後の触れは外れて止め 2 で×。目でも山は 2 つ
+docs/research/v7_scenes/step_ac/AC15.png,K23,part,山は 4/11 と 4/12 の 2 つ。止め 3 つ目は上へ抜けた直後の同じ固まりの中の足で、別の止めには見えない。○は甘い
+docs/research/v7_scenes/step_ac/AC16.png,K23,yes,2/22 と 2/23〜24 の 2 回、上へ出てすぐ戻った。抜け 2 回・止め 3 で○。出てすぐ戻りを 1 回に数えるのは目と合う
+docs/research/v7_scenes/step_ac/AC17.png,K23,yes,急落の後の 132.9 の天井。12/23 夜に 1 回出て戻り、12/26 に上へ抜けた。抜け 2・止め 4 で○は読める
+docs/research/v7_scenes/step_ac/AC18.png,K23,part,出来て 1 日の線を、上・下・上と 8 時間おきにまたいでいる。最初の上抜けが『通り抜け』で範囲から外れ抜け 2 で○。v5b の抜け 3 で×の方が目に近い
+docs/research/v7_scenes/step_ac/AC19.png,K23,part,11/20〜21 の床(半日に 6 回触れた)は本物。割れた後、11/22 の 0 時の上抜けと 5 時の下・上が 6 時間で 1 つにまとまり抜け 2。目では 3〜4 回
+docs/research/v7_scenes/step_ac/AC20.png,K23,part,124.0 の 2 日間の天井で止めは見える。4/8 の 0〜3 時に実体が線の上で終わる足が何本もあるのに抜け 1 回。v5b は 4 回で×
+docs/research/v7_scenes/step_ac/AC21.png,K23,yes,上げの途中で通っただけの線。止め 1 は通った所、止め 2 は長い下ひげ 1 本。どちらも目では止めでないが、答え×は合う
+docs/research/v7_scenes/step_ac/AC22.png,K23,no,1 時間足で 5/19・5/23・5/24 の安値が 3 つそろった床。3 つ目は触れて 1 時間半戻ってから割れたのに『通り抜け』で外れ止め 2 で×。目では○
+docs/research/v7_scenes/step_ac/AC23.png,K23,no,11/21〜22 に線を 1 日で 6〜7 回またいだもみ合い。v4 は抜け 7 で×だったのに、v5 は 6 時間まとめで抜け 2 にして○
+docs/research/v7_scenes/step_ac/AC24.png,K23,part,天井→抜け→支え→割れ、と役目が替わった線。抜け 2 は合う。止め 2 と止め 4 は抜けのすぐ隣で、別の止めに見えるのは 2 つ
