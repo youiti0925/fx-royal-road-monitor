@@ -1,0 +1,14 @@
+# experiment only / not traded / AI-assumed. Check pictures: eye answer (turn) differs from turn_a; up to 6 eye-yes/a-no, the rest eye-no/a-yes, evenly spaced in blind-name order.
+name,blind,row,N,attempt,side,entry_utc,turn,turn_a,turn_b,turn_c,turn_d
+C01,X02,848,24,2,buy,2023-08-23 17:50:00,yes,no,no,no,no
+C02,X08,978,48,1,buy,2023-11-03 14:10:00,yes,no,no,yes,no
+C03,Y21,629,4,1,sell,2023-03-27 07:45:00,yes,no,no,yes,no
+C04,Y45,8,24,1,buy,2022-02-17 00:50:00,yes,no,no,yes,no
+C05,X05,133,6,1,buy,2022-05-11 10:20:00,no,yes,yes,yes,yes
+C06,X20,332,3,1,buy,2022-09-14 15:35:00,no,yes,no,yes,yes
+C07,X28,500,1,2,sell,2023-01-05 06:15:00,no,yes,no,yes,yes
+C08,X34,325,8,2,buy,2022-09-12 18:05:00,no,yes,yes,yes,no
+C09,Y01,440,1,1,sell,2022-11-21 18:10:00,no,yes,no,yes,yes
+C10,Y18,1023,1,1,sell,2023-11-30 21:15:00,no,yes,yes,yes,no
+C11,Y36,59,12,2,buy,2022-03-30 05:00:00,no,yes,yes,yes,no
+C12,Y42,1065,1,1,sell,2023-12-26 13:25:00,no,yes,yes,yes,yes
