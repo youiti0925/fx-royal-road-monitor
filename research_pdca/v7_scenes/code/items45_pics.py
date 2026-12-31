@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の行の絵(5分足と45項目の答え)。場面の記録で、入る所ではない。
-python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も。step_g なら R0009・R0012 と left_pips の小さい4行。step_h なら半年分の表から等間隔)   (tables/items45_5days.csv の時刻の早い順)"""
+python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も。step_g なら R0009・R0012 と left_pips の小さい4行。step_h なら半年分の表から等間隔。step_i は代表が変わった行。4つ目の引数=直す前の表)   (tables/items45_5days.csv の時刻の早い順)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -20,7 +20,7 @@ OWNER = "K08 K03 K05 K06 K56 K30".split()
 ACOL = {"○": "#1b7f3b", "×": "#c62828", "まだ": "#b26a00", "分からない": "#6a1b9a", "対象外": "#757575", "付けられない": "#9e9e9e"}
 
 
-def one(d, r, L):
+def one(d, r, L, old_id=None):
     T = np.datetime64(r.time_utc, "ns"); H = np.timedelta64(1, "h"); sg = 1 if r.side == "買い" else -1
     Q = L[(L.after_outcome == "戻って返した") & (L.after_back_t == r.time_utc) & (L.side == r.side)]
     broke = sorted(set(Q.time_utc)); b0 = np.datetime64(broke[0], "ns")
@@ -38,6 +38,13 @@ def one(d, r, L):
             p.label(word, (j, y), c2, 12, [(0, -16 if sg > 0 else 16, "center", "top" if sg > 0 else "bottom")] + P.around(sg < 0, "center"))
     k = d.n_at("M5", np.datetime64(Q[Q.line_id == r.rep_line_id].time_utc.iat[0], "ns")) - 1 + int(r.K43_left_bars)          # 戻りで線に触れた足
     p.ax.plot(k - p.a, float(l[k] - .012 * span if sg > 0 else h[k] + .012 * span), "D", ms=8, color="#6a1b9a", zorder=5)
+    if old_id is not None:                                             # 手順I: 前の代表の線を薄く太く、今の代表を黒の点線で重ねる
+        I45 = _load("v7items45", HERE / "code/items45.py")
+        for lid, kw, word in ((old_id, dict(color="#757575", lw=9, alpha=.28), "前の代表"), (r.rep_line_id, dict(color="#000000", lw=1.8, ls="--"), "今の代表")):
+            q = next(Q[Q.line_id == lid].itertuples()); e, _w, tf = I45.row_line(d, T, q, sg)
+            xs = np.arange(p.a, d.n_at("M5", T + 2 * H)); ys = [float(I45.I.v6h.at(e["ln"], d.n_at(tf, d.end["M5"][j - 1]))) for j in xs]
+            p.ax.plot(xs - p.a, ys, zorder=3, **kw)
+            p.ax.text(.01, .99 if word == "今の代表" else .955, f"{word}: {lid} {float(q.line_px):.3f}({'黒の点線' if word == '今の代表' else '薄い太線'})", transform=p.ax.transAxes, va="top", fontsize=11)
     p.ax.axvline(p.x(r.time_utc) + .5, color="gray", lw=.9, ls=":")
     p.ax.set_title("5分足(日本時間・足が閉じた時刻)。点線より右は後の足(参考。答えには使っていない)", fontsize=12, loc="left")
     P.place(fig, p)
@@ -72,7 +79,7 @@ def one(d, r, L):
 
 if __name__ == "__main__":
     _, c = S.load(sys.argv[1]); d = read.prep(c)
-    suf = "halfyear" if len(sys.argv) > 3 and sys.argv[3] == "step_h" else "5days"
+    suf = "halfyear" if len(sys.argv) > 3 and sys.argv[3] in ("step_h", "step_i") else "5days"
     A = B.read_csv(HERE / f"tables/items45_{suf}.csv"); L = B.read_csv(HERE / f"tables/scene_lines_{suf}.csv")
     if len(sys.argv) > 3: OUT = OUT.parent / sys.argv[3]
     OUT.mkdir(parents=True, exist_ok=True)
@@ -86,4 +93,9 @@ if __name__ == "__main__":
         five = {str(t)[:10] for t in B.read_csv(HERE / "tables/scene_lines_5days.csv").time_jst}
         rest = A[~A.time_jst.astype(str).str[:10].isin(five)].sort_values("id"); n = int(sys.argv[2])
         pick = rest.iloc[[int((i + .5) * len(rest) / n) for i in range(n)]]
-    for r in pick.itertuples(): one(d, r, L)
+    old = {}
+    if len(sys.argv) > 3 and sys.argv[3] == "step_i":                  # 代表の線が変わった行から等間隔。argv[4]=直す前の表
+        o = B.read_csv(sys.argv[4]); old = {(t, s): l for t, s, l in zip(o.time_utc, o.side, o.rep_line_id)}
+        rest = A[[old[(t, s)] != l for t, s, l in zip(A.time_utc, A.side, A.rep_line_id)]].sort_values("id"); n = int(sys.argv[2])
+        pick = rest.iloc[[int((i + .5) * len(rest) / n) for i in range(n)]]
+    for r in pick.itertuples(): one(d, r, L, old.get((r.time_utc, r.side)))
