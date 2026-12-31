@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の行の絵(5分足と45項目の答え)。場面の記録で、入る所ではない。
-python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も)   (tables/items45_5days.csv の時刻の早い順)"""
+python -B items45_pics.py DIR [枚数 [置き場所]]  (置き場所が step_f なら、先頭の枚数に加えて斜め3・首3も。step_g なら R0009・R0012 と left_pips の小さい4行)   (tables/items45_5days.csv の時刻の早い順)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -36,6 +36,8 @@ def one(d, r, L):
         p.ax.plot(j, y, marker, ms=ms, color=c2, zorder=5); p.ax.plot(j, float(c[i]), "o", ms=5, mfc="none", mec="black", zorder=6)
         if marker == "*" or t == broke[0]:
             p.label(word, (j, y), c2, 12, [(0, -16 if sg > 0 else 16, "center", "top" if sg > 0 else "bottom")] + P.around(sg < 0, "center"))
+    k = d.n_at("M5", np.datetime64(Q[Q.line_id == r.rep_line_id].time_utc.iat[0], "ns")) - 1 + int(r.K43_left_bars)          # 戻りで線に触れた足
+    p.ax.plot(k - p.a, float(l[k] - .012 * span if sg > 0 else h[k] + .012 * span), "D", ms=8, color="#6a1b9a", zorder=5)
     p.ax.axvline(p.x(r.time_utc) + .5, color="gray", lw=.9, ls=":")
     p.ax.set_title("5分足(日本時間・足が閉じた時刻)。点線より右は後の足(参考。答えには使っていない)", fontsize=12, loc="left")
     P.place(fig, p)
@@ -55,13 +57,14 @@ def one(d, r, L):
     fig.text(.652, y, "別の案の列(記録だけ。上の答えは今のまま)", fontsize=13, va="top"); y -= .026
     for k in ("K24", "K40"):
         fig.text(.652, y, f"{k} 今 {getattr(r, k)}", fontsize=11, color=ACOL[getattr(r, k)], va="top")
-        for n, v in enumerate(("v2", "v3", "v4")):
+        for n, v in enumerate(("v2", "v3")):
             a = getattr(r, f"{k}_{v}"); why = getattr(r, f"{k}_{v}_why"); wide = why.split("幅 ")[1].split("。")[0] if "幅 " in why else "帯なし"
             fig.text(.722 + .09 * n, y, f"{v} {a}({wide})", fontsize=10.5, color=ACOL[a], va="top")
         y -= .025
-    fig.text(.652, y, "帯の半分の幅: 今=0.25×場面の足ATR / v2=3pips / v3=0.25×15分足ATR / v4=swing_band", fontsize=9.5, va="top"); y -= .03
+    fig.text(.652, y, "帯の半分の幅: 今=0.25×場面の足ATR / v2=3pips / v3=0.25×15分足ATR", fontsize=9.5, va="top"); y -= .03
     fig.text(.652, y, f"K23 今 {r.K23}(抜け{r.K23_breaks}回)   v2 {r.K23_v2}(抜け{r.K23_v2_breaks}回。線が出来てから抜けの前まで)", fontsize=10.5, va="top"); y -= .027
-    fig.text(.652, y, f"K43 今 {r.K43}  返すまで{r.K43_back_bars}本・線から最大{r.K43_run_pips}pips・反対側の終値{r.K43_wrong_side_closes}本", fontsize=10.5, va="top")
+    fig.text(.652, y, f"K43 今 {r.K43}  返すまで{r.K43_back_bars}本・線から最大{r.K43_run_pips}pips・反対側の終値{r.K43_wrong_side_closes}本", fontsize=10.5, va="top"); y -= .022
+    fig.text(.652, y, f"抜けた後、戻りで触れるまで: 終値が線から最大{r.K43_left_pips}pips・抜けた足から{r.K43_left_bars}本後に触れた(◆の足)", fontsize=10.5, va="top")
     out = OUT / f"{r.id}.png"; fig.savefig(out, dpi=75); plt.close(fig)
     dr.fixed(Image.open(out).convert("RGB"), out, 300_000); print(out.name, "線", len(rows), out.stat().st_size, flush=True)
 
@@ -74,4 +77,7 @@ if __name__ == "__main__":
     A = A.sort_values(["time_utc", "side"]); pick = A.head(int(sys.argv[2]) if len(sys.argv) > 2 else 6)
     if len(sys.argv) > 3 and sys.argv[3] == "step_f":                  # 斜め・首の行も、時刻の早い順に3つずつ(前の6行と重ねない)
         rest = A[~A.id.isin(pick.id)]; pick = pd.concat([pick, rest[rest.line_passed == "斜め"].head(3), rest[rest.line_passed == "首"].head(3)])
+    if len(sys.argv) > 3 and sys.argv[3] == "step_g":                  # R0009・R0012 と、left_pips が一番小さい4行
+        two = A[A.id.isin(["R0009", "R0012"])]; rest = A[~A.id.isin(two.id)]
+        pick = pd.concat([two, rest.assign(v=pd.to_numeric(rest.K43_left_pips)).sort_values(["v", "id"]).head(4)])
     for r in pick.itertuples(): one(d, r, L)

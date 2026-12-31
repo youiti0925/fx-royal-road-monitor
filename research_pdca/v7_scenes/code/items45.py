@@ -76,21 +76,18 @@ def row_line(d, T, r, sg):
     return e, "型の線" if e0["pat"] else "斜めの線", r.tf
 
 
-BANDS = dict(v2="±3pips(場面探しと同じ)", v3="±0.25×15分足ATR", v4="±swing_band(線の±3pips内で一番大きい山谷の大きさ)")
-EXTRA = [f"{k}_{v}" for k in ("K24", "K40") for v in BANDS] + ["K23_v2", "K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes"]
+BANDS = dict(v2="±3pips(場面探しと同じ)", v3="±0.25×15分足ATR")
+EXTRA = [f"{k}_{v}" for k in ("K24", "K40") for v in BANDS] + ["K23_v2", "K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes", "K43_left_pips", "K43_left_bars"]
 
 
-def variants(d, T, xl, rep, sg):
+def variants(d, T, xl, sg):
     """K24・K40 の帯の別の案(記録だけ。今の答えは変えない)。-> {列: (値, 理由)}"""
     atr15 = float(d.X["atr"]["M15"][d.n_at("M15", T) - 1 - d.off.get("M15", 0)])
-    size = rep.swing_band_pips
-    width = dict(v2=read.Z, v3=.25 * atr15, v4=float(size) / 100 if size else None)
+    width = dict(v2=read.Z, v3=.25 * atr15)
     out = {}
     for v, w in width.items():
         for k, f in (("K24", I.k24), ("K40", I.k40)):
-            if w is None: out[f"{k}_{v}"] = (NA, "斜めの線には山谷の帯(swing_band)が無い")
-            else:
-                a, why = f(dict(xl, band=w)); why = why.replace("(±0.25ATR)", f"(±{100 * w:.1f}pips)"); out[f"{k}_{v}"] = (a, f"帯の半分の幅 {100 * w:.1f}pips。{why}")
+            a, why = f(dict(xl, band=w)); why = why.replace("(±0.25ATR)", f"(±{100 * w:.1f}pips)"); out[f"{k}_{v}"] = (a, f"帯の半分の幅 {100 * w:.1f}pips。{why}")
     return out
 
 
@@ -98,7 +95,10 @@ def after_cols(d, xl, t):
     """K43 の記録(答えは変えない)。抜けた足から返した足まで。"""
     e = I.scene_line(xl)[0]; sg = xl["sg"]; i, _n5, line = I._after_break(xl, e)
     back = int(np.searchsorted(d.end["M5"], np.datetime64(e["back_t"], "ns"), "left")); _, h, l, c = d.arr["M5"]; far = h if sg > 0 else l
-    return dict(K43_back_bars=(back - i, "抜けた5分足から返した足までの本数"),
+    touch = int(np.searchsorted(d.end["M5"], np.datetime64(e["touch_t"], "ns"), "left"))          # 読みの「戻り」(ひげが線の1pip以内)の足
+    return dict(K43_left_pips=(round(100 * max(float(sg * (c[j] - line(j))) for j in range(i + 1, touch)), 1), "抜けた足の次から戻りで触れた足の前まで、終値が線から抜けた向きに一番離れた幅"),
+                K43_left_bars=(touch - i, "抜けた足から戻りで線に触れた足までの本数"),
+                K43_back_bars=(back - i, "抜けた5分足から返した足までの本数"),
                 K43_run_pips=(round(100 * max(float(sg * (far[j] - line(j))) for j in range(i, back + 1)), 1), "その間にひげが線から抜けた向きに進んだ最大"),
                 K43_wrong_side_closes=(sum(bool(sg * (c[j] - line(j)) < 0) for j in range(i + 1, back)), "抜けた足の次から返した足の前まで、終値が線の反対側の本数"))
 
@@ -133,7 +133,7 @@ def one(d, t, side, g):
     xl = dict(R=R, d=d, tf=line_tf, sg=sg, given=(e, word), flat=None if rep.type == "1" else CLS[rep.type])
     flat = [r for r in order.itertuples() if r.type == "4"] or [r for r in order.itertuples() if r.type in "23"]
     k23 = None if not flat else (flat[0].tf if flat[0].tf in read.LEVEL_LOOK else "M15", float(flat[0].line_px), f"場面の{CLS[flat[0].type]}の線")
-    X = variants(d, T, xl, rep, sg)
+    X = variants(d, T, xl, sg)
     X.update(after_cols(d, xl, t))
     X.update(k23_v2(d, T, dict(k23_line=k23), flat[0] if flat else None))
     extra = dict(K23=dict(x, k23_line=k23), K25=dict(x, given=(e, word) if rep.type == "1" else (None, "")))
@@ -214,11 +214,12 @@ def report(folder, suffix):
     old = pd.read_csv(io.StringIO(subprocess.check_output(["git", "-C", str(RP), "show", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], text=True)), comment="#", dtype=str, keep_default_na=False)
     print("前の表から答えが変わった行の数", {k: int((old[k] != T[k]).sum()) for k in ORDER if (old[k] != T[k]).any()})
     print("足した列のほか、前の表と違う列", [k for k in old.columns if k in T and (old[k] != T[k].astype(str)).any()])
-    for k in ["K24", "K24_v2", "K24_v3", "K24_v4", "K40", "K40_v2", "K40_v3", "K40_v4", "K23", "K23_v2"]:
+    for k in ["K24", "K24_v2", "K24_v3", "K40", "K40_v2", "K40_v3", "K23", "K23_v2"]:
         print(k, {a: int((T[k] == a).sum()) for a in (OK, NG, WAIT, UNK, NA) if (T[k] == a).any()})
     for k in ["K23_breaks", "K23_v2_breaks", "K43_back_bars", "K43_run_pips", "K43_wrong_side_closes"]:
         v = pd.to_numeric(T[k], errors="coerce").dropna(); print(k, "数", len(v), "最小/真ん中/最大", v.min(), v.median(), v.max())
-    L = B.read_csv(HERE / f"tables/scene_lines_{suffix}.csv"); w = pd.to_numeric(L[L.line_id.isin(T.rep_line_id)].swing_band_pips, errors="coerce").dropna(); print("v4の幅pips", w.min(), w.median(), w.max())
+    for k, cuts in (("K43_left_pips", ((-1e9, 5, "5未満"), (5, 10, "5〜10"), (10, 1e9, "10以上"))), ("K43_left_bars", ((1, 3, "1〜2"), (3, 6, "3〜5"), (6, 1e9, "6以上")))):
+        v = pd.to_numeric(T[k]); print(k, {n: int(((v >= lo) & (v < hi)).sum()) for lo, hi, n in cuts}, "最小/真ん中/最大", v.min(), v.median(), v.max())
     for k in []:
         w = T[T[k].isin([NG, NA, WAIT, UNK])]
         if len(w): print(k, {a: int((w[k] == a).sum()) for a in (NG, WAIT, UNK, NA) if (w[k] == a).any()}, w[f"{k}_why"].str.replace(r"[0-9][0-9.:T+-]*", "#", regex=True).str[:60].value_counts().head(3).to_dict())
