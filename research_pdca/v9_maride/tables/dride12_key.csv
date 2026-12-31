@@ -1,0 +1,26 @@
+# blind key: picture micro -> row (0-based data row of dride2_entries.csv). N=8h, stop C, target g1
+micro,row
+R01,488
+R02,563
+R03,131
+R04,274
+R05,163
+R06,266
+R07,140
+R08,518
+R09,5
+R10,283
+R11,508
+R12,148
+R13,114
+R14,54
+R15,32
+R16,544
+R17,288
+R18,197
+R19,494
+R20,48
+R21,39
+R22,382
+R23,120
+R24,186
