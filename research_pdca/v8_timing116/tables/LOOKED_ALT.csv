@@ -2495,3 +2495,27 @@ dride73_blind,docs/research/v9_maride/dride73/Q45.png,入る前だけ,no,買い�
 dride73_blind,docs/research/v9_maride/dride73/Q46.png,入る前だけ,no,買い。0 分で触れた扱い。長いひげの足だけ。147.9 は 1 週間何度も止められた天井、遠い利確 3.8 pips
 dride73_blind,docs/research/v9_maride/dride73/Q47.png,入る前だけ,no,買い。0 分で触れた扱い、週明けの線の上の行き来。前の高値 148.46 が 1.5 pips 上(0.2 倍)
 dride73_blind,docs/research/v9_maride/dride73/Q48.png,入る前だけ,no,買い。触れた足=返した足。損切り 2.9 pips しかない。前の高値 2.3 pips 上
+dride74_reentry_blind,docs/research/v9_maride/dride74/R01.png,降りた足・入り直した足まで(その後は無い),no,買い。10 pips 伸びた後に箱の中まで落とされ、線へゆっくり戻っただけ。4 時間足は 1 か月のもみ合いの上の端。入り直さない
+dride74_reentry_blind,docs/research/v9_maride/dride74/R02.png,降りた足・入り直した足まで(その後は無い),yes,買い。4 時間足は数週間まっすぐ上。降りた次の足の大陽線で線の上に戻った。再の損切り 10.6 と近い。往復分は払うが入り直す
+dride74_reentry_blind,docs/research/v9_maride/dride74/R03.png,降りた足・入り直した足まで(その後は無い),yes,売り。降りた後 3 時間、箱の上の端で止められてから 2 本で線を割った。4 時間足は平均線の下の下げ。再の損切り 31.8 は広め
+dride74_reentry_blind,docs/research/v9_maride/dride74/R04.png,降りた足・入り直した足まで(その後は無い),no,買い。降りた後に元の損切りより下まで落ち、8 時間後に戻っただけ。4 時間足は 135〜137 のもみ合い。再の損切り 49 は遠すぎる
+dride74_reentry_blind,docs/research/v9_maride/dride74/R05.png,降りた足・入り直した足まで(その後は無い),no,買い。大陽線の先(線から 41 pips 上)で入って全部戻された。降りた次の足で入り直し。4 時間足はもみ合い。勢いは消えている
+dride74_reentry_blind,docs/research/v9_maride/dride74/R06.png,降りた足・入り直した足まで(その後は無い),yes,買い。4 時間足も 60 分足もきれいな上げ。箱へ浅く押して 1 時間で線へ戻った。再の損切り 14.8
+dride74_reentry_blind,docs/research/v9_maride/dride74/R07.png,降りた足・入り直した足まで(その後は無い),yes,買い。15 pips 伸びた後に箱へ押し、V 字で線の上へ戻した。上の足は強い上げ。再の損切り 23.4 は元とほぼ同じ
+dride74_reentry_blind,docs/research/v9_maride/dride74/R08.png,降りた足・入り直した足まで(その後は無い),no,買い。145.5。4 時間足に 9/22 の介入の高値 145.9 がすぐ上。20 pips 伸びて全部戻された後。入り直さない
+dride74_reentry_blind,docs/research/v9_maride/dride74/R09.png,降りた足・入り直した足まで(その後は無い),yes,買い。4 時間足は強い上げ、箱はごく小さい。降りた次の足で線の上へ戻った。再の損切り 12.4
+dride74_reentry_blind,docs/research/v9_maride/dride74/R10.png,降りた足・入り直した足まで(その後は無い),no,売り。入った足がもう箱の端で、5 分で降りた。入り直しなし。入る所がそもそも線の真上で、抜けていない
+dride74_reentry_blind,docs/research/v9_maride/dride74/R11.png,降りた足・入り直した足まで(その後は無い),no,買い。25 pips 伸びて全部戻し、降りた次の大陽線で入り直し。4 時間足は 135.1 の山から押した後で上が重い
+dride74_reentry_blind,docs/research/v9_maride/dride74/R12.png,降りた足・入り直した足まで(その後は無い),yes,売り。4 時間足は下げ。弱い戻りで箱へ入り、1 時間後にまた線を割った。再の損切り 15.3 で元(52.8)よりずっと近い
+dride74_reentry_blind,docs/research/v9_maride/dride74/R13.png,降りた足・入り直した足まで(その後は無い),no,売り。入ったのは大陰線の後の先端。降りた後 3 時間は元の損切りより上にいた。4 時間足はもみ合いの真ん中。再の損切り 30
+dride74_reentry_blind,docs/research/v9_maride/dride74/R14.png,降りた足・入り直した足まで(その後は無い),no,買い。大陽線の後 20 分で箱へ戻され、すぐ次の足で入り直し。同じ値段の行き来で、勢いが見えない
+dride74_reentry_blind,docs/research/v9_maride/dride74/R15.png,降りた足・入り直した足まで(その後は無い),no,買い。10 pips 伸びて、だらだら箱へ戻った。入り直しの合図は出ていない。出ていても上の足の高値 135.1 が近い
+dride74_reentry_blind,docs/research/v9_maride/dride74/R16.png,降りた足・入り直した足まで(その後は無い),yes,買い。60 分足はじわじわ上げ。浅く押して 30 分で線へ戻った。再の損切り 8.9 と近い。4 時間足は前の山 137.5 まで間がある
+dride74_reentry_blind,docs/research/v9_maride/dride74/R17.png,降りた足・入り直した足まで(その後は無い),yes,買い。4 時間足は強い上げ。15 分で降ろされ、30 分後に線の上へ。再の損切り 27.9(元 53.8 の半分)
+dride74_reentry_blind,docs/research/v9_maride/dride74/R18.png,降りた足・入り直した足まで(その後は無い),no,買い。週明け、15 pips 伸びて 2 時間後に箱の中へ大陰線。入り直しなし。降りた足が勢いよく下で、戻る気配がない
+dride74_reentry_blind,docs/research/v9_maride/dride74/R19.png,降りた足・入り直した足まで(その後は無い),no,買い。降りた後 5 時間半、箱の中で下げてから戻っただけ。再の損切り 31 は元(12.4)の 2.5 倍。別の場面になっている
+dride74_reentry_blind,docs/research/v9_maride/dride74/R20.png,降りた足・入り直した足まで(その後は無い),no,買い。60 分足は 143.9 の山の後の横ばい。1 時間半、箱の中にいて線へ戻った。上に山が残っていて重い
+dride74_reentry_blind,docs/research/v9_maride/dride74/R21.png,降りた足・入り直した足まで(その後は無い),no,売り。入った次の足が大陽線で箱の真ん中まで戻された。入り直しなし。4 時間足は上げの後の最初の下げで、逆向きに近い
+dride74_reentry_blind,docs/research/v9_maride/dride74/R22.png,降りた足・入り直した足まで(その後は無い),no,買い。4 時間足は 146.5 で 3 回止められた天井。10 pips も伸びずに 2 時間で箱へ。入り直しても天井の下
+dride74_reentry_blind,docs/research/v9_maride/dride74/R23.png,降りた足・入り直した足まで(その後は無い),yes,買い。4 時間足も 60 分足もじわじわ上げ。値動きが小さく、浅い押しから 45 分で線へ。再の損切り 11.0
+dride74_reentry_blind,docs/research/v9_maride/dride74/R24.png,降りた足・入り直した足まで(その後は無い),no,買い。149.64。利確の 150.02 はキリ番 150 の上で、介入の警戒の所。6 時間かけて 15 pips 伸びて全部戻した後
