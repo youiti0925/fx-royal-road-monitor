@@ -4,13 +4,13 @@
  B 戻って返した後:線まで戻って、返したと分かった足が閉じた時、抜けた向き
  C 抜け失敗の後:抜けが失敗したと分かった足が閉じた時、逆の向き
 同じ時刻・同じ向きは 1 回にまとめる。先を見て選んでいない(B・C の時刻は、その時点までの足で決まる)。"""
-import sys, glob, numpy as np, pandas as pd
+import sys, os, glob, numpy as np, pandas as pd
 R = "/home/user/fx-royal-road-monitor/"
 m = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(R + "data/ohlc/fxcm_m1/USDJPY_m1_202[23]*.csv.gz"))])
 tc = m.columns[0]
 m[tc] = pd.to_datetime(m[tc], format="%m/%d/%Y %H:%M:%S.%f"); m = m.set_index(tc).sort_index()
 m = m.rename(columns=dict(BidOpen="o", BidHigh="h", BidLow="l", BidClose="c"))[["o", "h", "l", "c"]]
-l = pd.read_csv(R + "research_pdca/v7_scenes/tables/scene_lines_5days.csv", comment="#", dtype=str, keep_default_na=False)
+l = pd.read_csv(R + "research_pdca/v7_scenes/tables/scene_lines_" + os.environ.get("SRC", "5days") + ".csv", comment="#", dtype=str, keep_default_na=False)
 day = sys.argv[1]
 if day != "all": l = l[l.time_jst.str.startswith(day)]
 ent = []
@@ -32,7 +32,7 @@ for _, r in e.iterrows():
         fi = f[0] if len(f) else 10**9; ai = a[0] if len(a) else 10**9
         d[f"T{T}_S{S}"] = "届かず" if fi == ai == 10**9 else ("同じ足" if fi == ai else ("利" if fi < ai else "損"))
     rows.append(d)
-o = pd.DataFrame(rows); o.to_csv(R + f"research_pdca/v8_timing116/tables/ways_{day}.csv", index=False)
+o = pd.DataFrame(rows); o.to_csv(R + f"research_pdca/v8_timing116/tables/ways_{day}_" + os.environ.get("SRC", "5days") + ".csv", index=False)
 for way, g in o.groupby("way"):
     print(f"\n{way}: {len(g)} 回(買い {(g.side=='買い').sum()}・売り {(g.side=='売り').sum()}) 伸びの真ん中 {g.fav240.median()} 逆の真ん中 {g.adv240.median()}")
     for c in [c for c in o.columns if c.startswith("T")]:

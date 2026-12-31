@@ -3,7 +3,7 @@
 止める条件は無い。入る値段・損切り・利確は付けない。勝ち負け・その後の損益は出さない。
 時刻 T の行は T までの足だけで決まる。名前が after_ で始まる列だけは後の足で埋まる(線に対する動きの記録)。
 python -B scenes.py run DIR 番号(0..4) [秒]   1 日分を読む(途中で止まっても続きから)
-python -B scenes.py table DIR [秒]            after_ の列を付けて表を書く
+(表は build.py が作る)
 python -B scenes.py cut DIR [秒]              1 日分を、後の足を消したデータで作り直して after_ 以外が同じか
 (DIR には v7 の読み込みの控え c.pkl を置く。無ければ作る)"""
 import hashlib
@@ -243,95 +243,6 @@ def at_line(F, n):
     return x, q
 
 
-# ---------------- 表 ----------------
-AFTER = ("after_confirm_t", "after_touch_t", "after_back_t", "after_outcome", "after_bars")
-
-
-def rows(S_days, after=None):
-    """日ごとの控え -> (場面の表, 物の表)。同じ時刻・同じ向きは場面の表の1行。"""
-    E = [e for S in S_days for i in sorted(k for k in S if isinstance(k, int)) for e in S[i][0]]
-    E.sort(key=lambda e: (e["T"], -e["sg"], e["type"], e["tf"], str(e["key"])))
-    ids = {}
-    for e in E: ids.setdefault(e["key"], f"L{len(ids) + 1:03d}")
-    items, scenes = [], []
-    for e in E:
-        a = {} if after is None else after.get((e["T"], e["sg"], e["key"]), dict.fromkeys(AFTER, ""))
-        items.append(dict(time_utc=e["T"], time_jst=jst(e["T"]), side=SIDE[e["sg"]], type=e["type"], kind=TYPES[e["type"]], tf=e["tf"], name=e["name"], line_id=ids[e["key"]],
-                          a_t=e["a_t"], a_px=round(e["a_px"], 3), b_t=e["b_t"], b_px=round(e["b_px"], 3), close=round(e["close"], 3), line_px=round(e["line_px"], 3), nth=e["no"],
-                          stops=e.get("stops", ""), breaks=e.get("breaks", ""), expired=e.get("expired", ""), role=e.get("role", ""),
-                          view_h4=e["view_h4"], flow_h4_held=e["flow_h4_held"], flow_h4_m166=e["flow_h4_m166"],
-                          **{k: e[k] for k in e if k.startswith("K06")}, **a))
-    for (t, side), g in pd.DataFrame(items).groupby(["time_utc", "side"], sort=False) if items else []:
-        j = lambda col: " / ".join(str(v) for v in g[col])
-        u = lambda col: "+".join(dict.fromkeys(str(v) for v in g[col]))
-        first = g.iloc[0]
-        o = dict(id=f"S{len(scenes) + 1:03d}", time_utc=t, time_jst=first.time_jst, side=side, types=u("type"), kinds=u("kind"), tf=u("tf"), n_lines=len(g), names=j("name"), line_ids=j("line_id"),
-                 line_ends=" / ".join(f"{r.line_id} {r.a_t} {r.a_px:.3f} → {r.b_t} {r.b_px:.3f}" for r in g.itertuples()), close=first.close, line_px=j("line_px"), nth=j("nth"),
-                 view_h4=first.view_h4, **{k: first[k] for k in g.columns if k.startswith("K06")})
-        o.update({k: j(k) for k in AFTER if k in g.columns})
-        scenes.append(o)
-    for r in items: r["id"] = next(s["id"] for s in scenes if (s["time_utc"], s["side"]) == (r["time_utc"], r["side"]))
-    return pd.DataFrame(scenes), pd.DataFrame(items)
-
-
-def write(name, T):
-    p = HERE / "tables" / name; p.parent.mkdir(exist_ok=True); p.write_text(HEAD); T.to_csv(p, mode="a", index=False)
-
-
-def table(folder, budget):
-    S = [keep(Path(folder) / f"day{k}.pkl") for k in range(len(DAYS))]
-    for k, s in enumerate(S): assert sum(isinstance(x, int) for x in s), f"day{k} が未実行"
-    _, c = load(folder); p = Path(folder) / "after.pkl"; A = keep(p, Track, follow, at_line); start = time.time()
-    E = [e for s in S for i in sorted(k for k in s if isinstance(k, int)) for e in s[i][0] if e["type"] != 5]
-    for e in E:
-        key = (e["T"], e["sg"], e["key"])
-        if key in A: continue
-        if time.time() - start > budget: break
-        A[key] = follow(c, e)
-        if e["type"] == 4: A[("M15",) + key] = follow(c, e, "M15")
-    p.write_bytes(pickle.dumps(A))
-    done = sum((e["T"], e["sg"], e["key"]) in A for e in E)
-    print("after", done, "/", len(E), flush=True)
-    if done < len(E): return
-    sc, it = rows(S, A)
-    write("scenes_5days.csv", sc); write("scene_lines_5days.csv", it[["id"] + [x for x in it.columns if x != "id"]])
-    d = read.prep(c)
-    cand = [dict(time_utc=e["T"], time_jst=jst(e["T"]), side=SIDE[e["sg"]], rule=e["rule"] if e["rule"] not in ("A", "B") else f"斜めの返し {e['rule']}", tf=e["tf"], name=e["name"],
-                 a_t=e["a_t"], b_t=e["b_t"], line_px=round(e["line_px"], 3), view_h4=e["view_h4"], flow_h4_held=e["flow_h4_held"], flow_h4_m166=e["flow_h4_m166"])
-            for s in S for i in sorted(k for k in s if isinstance(k, int)) for e in s[i][1]]
-    write("candidates_5days.csv", pd.DataFrame(cand))
-    report(d, sc, it, pd.DataFrame(cand), S, E, A)
-
-
-def jst_day(t):
-    return str(np.datetime64(str(t).replace(" ", "T"), "m") - np.timedelta64(1, "m"))[:10]       # 24:00 はその日
-
-
-def report(d, sc, it, cand, S, E, A):
-    day = it.time_jst.map(jst_day); sday = sc.time_jst.map(jst_day)
-    print("場面の行", len(sc), "線ごと", len(it), "/ 日ごとの行", sday.value_counts().sort_index().to_dict())
-    print("5分足の本数", {DAYS[k]: len(day_bars(d, DAYS[k])) for k in range(len(DAYS))})
-    print("種類×日(線ごと)"); print(pd.crosstab(it.type, day, margins=True).to_string())
-    print("種類×足(線ごと)"); print(pd.crosstab(it.type, it.tf, margins=True).to_string())
-    print("行の足の組", sc.tf.value_counts().to_dict()); print("向き", sc.side.value_counts().to_dict())
-    print("種類1の名前", it[it.type == 1].name.value_counts().to_dict())
-    n5 = {}
-    for t in ("view_h4", "flow_h4_held", "flow_h4_m166"):                                        # 5 の向きの決め方ごとの数
-        q = [e for s in S for i in (k for k in s if isinstance(k, int)) for e in s[i][0] + s[i][1] if e.get("type") == 5]
-        n5[t] = sum(e["sg"] == e[t] for e in q)
-    print("水平の返し 全部", len(q), "流れの決め方ごと", n5)
-    print("候補(本表に無い)", cand.groupby(["rule"]).size().to_dict() if len(cand) else {})
-    if len(cand):
-        q = cand[cand.rule.str.startswith("斜め")]
-        print("斜めの返し 流れ(view)と同じ向き", q[q.side.map({"買い": 1, "売り": -1}) == q.view_h4].groupby("rule").size().to_dict())
-    print("決着(線ごと)", it[it.type != 5].groupby(["type", "after_outcome"]).size().to_dict())
-    h = [e for e in E if e["type"] == 4]
-    print("水平の抜けの決着 M5/M15", {k: [sum(A[(e['T'], e['sg'], e['key'])]['after_outcome'] == k for e in h), sum(A[('M15', e['T'], e['sg'], e['key'])]['after_outcome'] == k for e in h)] for k in ("戻って返した", "抜け失敗", "時間切れ")})
-    print("期限切れの線の抜け・返し", int(pd.to_numeric(it.expired, errors="coerce").fillna(0).sum()), "/", int(it.type.isin((4, 5)).sum()))
-    print("K06", sc.K06_state.value_counts().to_dict())
-    print("秒", {DAYS[k]: round(S[k]["_secs"]) for k in range(len(DAYS))})
-
-
 def cut(folder, budget):
     """CUT_DAY を、CUT_JST より後の1分足を消したデータで作り直し、その時刻までの after_ 以外が同じか。"""
     m1, c = load(folder); t = pd.Timestamp(CUT_JST) - pd.Timedelta(hours=9); upto = np.datetime64(t, "ns")
@@ -354,5 +265,4 @@ def flat(e):
 if __name__ == "__main__":
     mode, folder = sys.argv[1], sys.argv[2]
     if mode == "run": run(folder, int(sys.argv[3]), float(sys.argv[4]) if len(sys.argv) > 4 else 80.0)
-    elif mode == "table": table(folder, float(sys.argv[3]) if len(sys.argv) > 3 else 80.0)
     elif mode == "cut": cut(folder, float(sys.argv[3]) if len(sys.argv) > 3 else 80.0)

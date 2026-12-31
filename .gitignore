@@ -64,3 +64,7 @@ research_pdca/triple/out/
 research_pdca/textbooks/figures/
 research_pdca/triple2_draft/charts/*.png
 research_pdca/funda_data/cache/
+research_pdca/v7_scenes/tables/days/
+research_pdca/v8_timing116/tables/turn_*halfyear.csv
+research_pdca/v8_timing116/tables/dip_halfyear.csv
+research_pdca/v8_timing116/tables/ways_all_halfyear.csv
