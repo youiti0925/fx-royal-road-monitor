@@ -59,3 +59,11 @@ for nm, m in (("両方 ○", a & b), ("走りだけ ○", a & ~b), ("帯だけ �
 g = z[a & b].sort_values("N").groupby("row").head(1); g2 = z[~(a & b) & ~z.row.isin(g.row)].sort_values("N").groupby("row").head(1)
 def ev(q, n): q = q.sort_values("t").reset_index(drop=True); return q.iloc[np.unique(np.linspace(0, len(q) - 1, min(n, len(q))).round().astype(int))]
 o = pd.concat([ev(g, 24).assign(g="a"), ev(g2, 12).assign(g="b")]).sort_values("t")[["row", "N", "g"]]; o.to_csv(V + "dride20_rows.csv", index=False); print(f"dride20_rows.csv {len(o)} 行(次の回で先に絵を読む行。結果は入れない)")
+g[["row", "N"]].sort_values(["row"]).to_csv(V + "dride21_rows.csv", index=False); print(f"dride21_rows.csv {len(g)} 行(両方 ○ の全部。入った後の絵で負けを 4 つに分ける用。結果は入れない)")
+print(f"確かめ:組 b の元(両方 ○ ではなく、両方 ○ の入りでもない。最初の 1 回): {f(g2)} | 絵に選んだ 12 回: {f(g2.merge(o[o.g=='b'][['row','N']], on=['row','N']))} | 組 a の絵 24 回: {f(g.merge(o[o.g=='a'][['row','N']], on=['row','N']))}")
+print("確かめ(dride21 の後で足した):境を、確かめる半年を除いた 3 つの半年のまん中で決め直す(8・12 時間後、最初に両方 ○ になった N)")
+al = []; z8 = d[d.N.isin((8, 12))]
+for k in HS:
+    tr = z8[z8.h != k]; a, b = tr.run72_R.median(), tr.bw60.median(); te = z8[(z8.h == k) & (z8.run72_R <= a) & (z8.bw60 > b)].sort_values(["row", "N"]).groupby("row").head(1); al.append(te)
+    print(f"  確かめる半年 {k}: 境 走り {a:.2f}・帯 {b:.0f} → {f(te)}")
+al = pd.concat(al); print(f"  合わせて: {f(al)} | 重ならない {f(no(al))}")
