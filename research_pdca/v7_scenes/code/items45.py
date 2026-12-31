@@ -50,7 +50,8 @@ def targets(suffix):
 
 def slant_entry(R, g, sg):
     """行の線のうち、読みの斜めの線(今の時刻)にある物。-> (行, その線) か (None, None)"""
-    for r in g[g.type == "1"].sort_values("line_id").itertuples():
+    for r in g:
+        if r.type != "1": continue
         for e in R["slant"].get(r.tf, {}).get(I.side_of(sg), []):
             if (e["a_t"], e["b_t"]) == (r.a_t, r.b_t): return r, e
     return None, None
@@ -121,17 +122,35 @@ def TFJ(tf):
     return I.TFJ[tf] + "足"
 
 
+TF_UP = dict(H4=0, H1=1, M15=2, M5=3)
+
+
+def touch_gap(d, T, r, sg):
+    """戻りで触れた足の値段(買いは安値・売りは高値)と、その足の時の線の値との差。触れた足(T 以前)までしか使わない。"""
+    e, _word, line_tf = row_line(d, T, r, sg)
+    if not e.get("touch_t"): return float("inf")
+    xl = dict(R=dict(T=str(T)[:19]), d=d, tf=line_tf, sg=sg); _i, _n5, line = I._after_break(xl, e)
+    j = int(np.searchsorted(d.end["M5"], np.datetime64(e["touch_t"], "ns"), "left")); _, h, l, _c = d.arr["M5"]
+    return round(abs(float((l if sg > 0 else h)[j]) - line(j)), 6)
+
+
+def ranked(d, T, g, sg, rank):
+    """行の線の並び: 種類の順(rank)→戻りで触れた足の値段に近い→上の足→値段の小さい方(line_id の番号は使わない。AI の仮定)。"""
+    gap = {r.line_id: touch_gap(d, T, r, sg) for r in g.itertuples()} if len(g) > 1 else {}
+    return sorted(g.itertuples(index=False), key=lambda r: (rank[r.type], gap.get(r.line_id, 0.0), TF_UP.get(r.tf, 9), float(r.line_px), r.a_t, r.b_t, r.type))
+
+
 def one(d, t, side, g):
     D = data(); T = np.datetime64(t, "ns"); sg = 1 if side == "買い" else -1; R = read.read_data(d, T)
-    now_row, now_e = slant_entry(R, g, sg)                             # 場面の足 tf の決め方は前のまま(線を渡さない項目を変えない)
-    order = g.assign(k=g.type.map(RANK)).sort_values(["k", "line_id"])
-    base_row = now_row if now_e is not None else next(g.assign(k=g.type.map({"2": 0, "3": 0, "4": 1, "1": 2})).sort_values(["k", "line_id"]).itertuples())
+    order = ranked(d, T, g, sg, RANK)
+    now_row, now_e = slant_entry(R, order, sg)                         # 場面の足 tf の決め方は前のまま(線を渡さない項目を変えない)
+    base_row = now_row if now_e is not None else ranked(d, T, g, sg, {"2": 0, "3": 0, "4": 1, "1": 2})[0]
     tf = base_row.tf if base_row.tf in ("M15", "M5") else "M15"
     x = dict(R=R, d=d, tf=tf, sg=sg)
-    rep = next(order.itertuples())                                     # 渡す線: 斜め、首、水平の順(line_id の小さい物)
+    rep = order[0]                                     # 渡す線: 斜め、首、水平の順(同じなら ranked)
     e, word, line_tf = row_line(d, T, rep, sg)
     xl = dict(R=R, d=d, tf=line_tf, sg=sg, given=(e, word), flat=None if rep.type == "1" else CLS[rep.type])
-    flat = [r for r in order.itertuples() if r.type == "4"] or [r for r in order.itertuples() if r.type in "23"]
+    flat = [r for r in order if r.type == "4"] or [r for r in order if r.type in "23"]
     k23 = None if not flat else (flat[0].tf if flat[0].tf in read.LEVEL_LOOK else "M15", float(flat[0].line_px), f"場面の{CLS[flat[0].type]}の線")
     X = variants(d, T, xl, sg)
     X.update(after_cols(d, xl, t))
