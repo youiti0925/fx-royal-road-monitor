@@ -119,3 +119,27 @@ break24,docs/research/v8_timing116/break_4.png,K21,no,急騰を全部戻した�
 break24,docs/research/v8_timing116/break_4.png,K22,no,線の下でゆっくり上げてきて線に着いた所。下へ切り返す勢いがまだ出ていない
 break24,docs/research/v8_timing116/break_4.png,K23,yes,上げた後の高い所の横ばいで、線を下へ割ったのがだましになり線の上へ戻った
 break24,docs/research/v8_timing116/break_4.png,K24,no,急騰の後、同じ速さで線まで落ちてきた直後。落ちる勢いが止まったと言えない
+ride24,docs/research/v9_maride/M01.png,M01,yes,5 分足は 2 本の平均線がそろって上向きで、高値を付けた後に 20 本平均まで押した所。1 分足の切り返しは小さい
+ride24,docs/research/v9_maride/M02.png,M02,no,75 本平均がほぼ平らで 5 分足は上下に振れている。急に落ちて 20 本平均の下に出た所での買い
+ride24,docs/research/v9_maride/M03.png,M03,no,高値の辺りで 1 時間動きが無い。損切り 2 pips・利確 4.8 pips で費用に負ける
+ride24,docs/research/v9_maride/M04.png,M04,no,75 本平均が平らで、5 分足は上下 30 pips の中を行き来している。流れが無い
+ride24,docs/research/v9_maride/M05.png,M05,no,上げた後、20 本平均が平らになり高値圏で 1 時間半もみ合い。長いひげもある
+ride24,docs/research/v9_maride/M06.png,M06,no,上向きだが 5 分足のひげが上下に長く、20 本平均を何度もまたいでいる
+ride24,docs/research/v9_maride/M07.png,M07,no,長いひげの急騰の後で、じりじり下げて 20 本平均まで来た。75 本平均の傾きは弱い
+ride24,docs/research/v9_maride/M08.png,M08,yes,横ばいから 50 pips 上げた後の最初の押しで、20 本平均に着いて 1 分足が安値を切り上げた
+ride24,docs/research/v9_maride/M09.png,M09,yes,2 本の平均線が下向きで安値を更新した後、20 本平均まで戻して 1 分足が上で止まった
+ride24,docs/research/v9_maride/M10.png,M10,yes,150 pips 上げて高値で横ばい。20 本平均が追い付いた所で、安値を割っていない
+ride24,docs/research/v9_maride/M11.png,M11,yes,5 時間上げ続けて高値で小休み。20 本平均に着いた所で、1 分足は横ばいの下の端
+ride24,docs/research/v9_maride/M12.png,M12,no,上げが止まって 2 時間横ばい。損切り 2.1 pips は 1 分足の振れより小さい
+ride24,docs/research/v9_maride/M13.png,M13,no,強い下げの後だが、1 分足の大きい陽線で 20 本平均の上まで戻した直後。損切り 17 pips
+ride24,docs/research/v9_maride/M14.png,M14,no,上げはゆるく、急騰のひげの後に値段が 20 本平均の下へ出た
+ride24,docs/research/v9_maride/M15.png,M15,yes,6 時間きれいに上げ、高値を付けた後の押しが 20 本平均で止まった
+ride24,docs/research/v9_maride/M16.png,M16,yes,横ばいから上へ出て 30 pips 上げた後の押し。20 本平均に着いた。上ひげが 1 本ある
+ride24,docs/research/v9_maride/M17.png,M17,no,20 本平均を下へ 10 pips 突き抜けて落ちている最中の小さい陽線
+ride24,docs/research/v9_maride/M18.png,M18,no,下げの流れだが、安値から 50 pips 一気に戻して 20 本平均のはるか上
+ride24,docs/research/v9_maride/M19.png,M19,yes,5 時間かけて安値を切り下げ、20 本平均に頭を抑えられている。損切り 2.7 pips は近すぎる
+ride24,docs/research/v9_maride/M20.png,M20,no,75 本平均が平らで、上げて下げた後。値段は 2 本の平均線の間
+ride24,docs/research/v9_maride/M21.png,M21,yes,指標で 250 pips 上げた後、高値で 2 時間横ばい。20 本平均が追い付き、安値は割れていない
+ride24,docs/research/v9_maride/M22.png,M22,yes,3 時間上げ続けて高値で小休み。20 本平均に着いて 1 分足が下げ止まった
+ride24,docs/research/v9_maride/M23.png,M23,no,75 本平均が平らで上下に振れている。1 分足の急な陽線の直後の売り
+ride24,docs/research/v9_maride/M24.png,M24,yes,4 時間下げ続け、安値から 20 本平均まで戻した最初の所。1 分足の上げが止まった
