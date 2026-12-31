@@ -1,0 +1,13 @@
+picture,item,variant_matches_eye,note
+docs/research/v7_scenes/step_m/M01.png,K31,yes,売り。波 139.39→130.39 の戻りの帯 134.89〜135.95。今の値段は帯の 15 pips 下で、直前の足が帯に触れている。k31_now ○ は目と合う
+docs/research/v7_scenes/step_m/M02.png,K31,part,売り。帯の中に居るので k31_now ○ は計算どおり。ただ波は 9/22 の介入の 1 本(145.90→140.35)で、上げの流れの中の急落。資料の「直近のトレンドの波」とは言いにくい
+docs/research/v7_scenes/step_m/M03.png,K31,yes,売り。波 145.07→137.24 の帯 141.15〜142.08 の中に今の値段 141.73。k31_now ○ は目と合う。役割の線は 39 pips 上で、そろっていない(k29_now × も合う)
+docs/research/v7_scenes/step_m/M04.png,K31,part,売り。波は 10/3 のひげ 1 本(150.16→147.27)。今の値段は帯を 11 pips 上へ通り過ぎている。直前 12 本が触れたので ○。通り過ぎた後も ○ になるのは甘い
+docs/research/v7_scenes/step_m/M05.png,K31,yes,買い。帯 132.7〜133.7 は 229 pips 下。k31_now × と k29_now × は目と合う(L01 と同じ場面)
+docs/research/v7_scenes/step_m/M06.png,K31,yes,買い。帯は 243 pips 下。k31_now ×・k29_now × は目と合う
+docs/research/v7_scenes/step_m/M07.png,K23,no,線 140.315。線が出来てからの抜けは 7 回で、案でも ×。絵では線の上下を何度も行き来している。前に「目では効く線」と書いたのは甘かった。資料の「3 回以上抜けた線は信頼が落ちる」に当たる
+docs/research/v7_scenes/step_m/M08.png,K23,no,線 137.257。線が出来てからの抜け 9 回。同じく、行き来の多い線で × が正しい側
+docs/research/v7_scenes/step_m/M09.png,K23,no,線 128.657 は 2 日のもみ合いの真ん中。「線が出来てから」で数えると 9 本しか無く抜け 1 回で ○ 側になる。出来たばかりの線が通ってしまうので、この案は使えない
+docs/research/v7_scenes/step_m/M10.png,K23,yes,線 115.886。止め 6 回は直前 1 日の 1 かたまり。まとめると 1 回で、案は目と合う(新しい高値で、止まった歴史は 1 回分)
+docs/research/v7_scenes/step_m/M11.png,K23,part,線 145.837。止め 3 回 → 2 かたまり。ただ 4 時間足で 9/22 の高値 145.90 と同じ所で、目では効く線。かたまりの案だけだと × 側になる
+docs/research/v7_scenes/step_m/M12.png,K23,yes,線 143.183 は一直線に上げた頭。止め 4 回 → 2 かたまり。目でも歴史の浅い線
