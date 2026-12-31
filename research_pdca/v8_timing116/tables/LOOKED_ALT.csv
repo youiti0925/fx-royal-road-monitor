@@ -2715,3 +2715,52 @@ dride78_blind,docs/research/v9_maride/dride78/U40.png,入る時(15分後)まで,
 dride78_blind,docs/research/v9_maride/dride78/U41.png,入る時(15分後)まで,no,B組(初めて見る場面)。売り。安値からもう跳ね返して損切りの近く。+1.3。損切り 5.4
 dride78_blind,docs/research/v9_maride/dride78/U42.png,入る時(15分後)まで,no,B組(初めて見る場面)。売り。跳ねて戻ってを繰り返し +2.8。向きが決まらない。損切り 12.2
 dride78_blind,docs/research/v9_maride/dride78/U44.png,入る時(15分後)まで,yes,B組(初めて見る場面)。売り。大きく落ちた日の続きで線を割り、新しく落ち始めた +9.8。損切り 11
+dride79_look,docs/research/v9_maride/dride79/T01.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い 15分後−4.1。入った値段へ戻って降りたが、その後 3 時間線の上下でもみ、翌日に利確 +46。降りて損
+dride79_look,docs/research/v9_maride/dride79/T03.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −13.7 まで押してから入値へ戻る。そこで降りたが半日後に +83.8。深い押しは抜けた足の半分まで
+dride79_look,docs/research/v9_maride/dride79/T04.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い 損切り 7.1。高値の横ばいで入り、入値を行き来して 50 分後に崩れた。降りて −7.1 を避けた
+dride79_look,docs/research/v9_maride/dride79/T05.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −7.7。戻ってきた所が高値の切り下げで、その後ずっと下げて損切り 42.1。降りて正解
+dride79_look,docs/research/v9_maride/dride79/T06.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +1.5 で 3 に足りず、入値に 1 回触れて降りた直後に 40 pips 伸びた。伸びる直前の小休みだった
+dride79_look,docs/research/v9_maride/dride79/T08.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −5.8。入値まで戻るが線の上に乗れず 7 時間もみ、指標で下へ刺されて損切り。降りて −22.8 を避けた
+dride79_look,docs/research/v9_maride/dride79/T10.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い 大きい足 1 本で 60 pips 飛んだ後。入値で降りたがその後 1 時間線の下でもみ +119 まで伸びた
+dride79_look,docs/research/v9_maride/dride79/T12.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −3.1。戻りが入値で止められて切り下げ、1 時間後に損切り 10.6。降りて正解
+dride79_look,docs/research/v9_maride/dride79/T13.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り 長い下ひげの直後に入った。入値へ戻ってから一度 35 pips 進んだが全部戻して損切り 43.7
+dride79_look,docs/research/v9_maride/dride79/T15.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り −12.8。入値へ戻って降りた後 50 pips 進んだ場面があったが結局損切り 57.1。利確 114 は遠すぎ
+dride79_look,docs/research/v9_maride/dride79/T16.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −1.7 のあと 10 pips 押し、損切りの手前で反転。入値で降りた所から真っすぐ +23.2
+dride79_look,docs/research/v9_maride/dride79/T17.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −19.0 と大きく押して 1 時間半後に入値。降りたが翌日 +107.6。損切り 53.8 が遠く長い
+dride79_look,docs/research/v9_maride/dride79/T19.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −2.7。入値の上に 2 回出たが高値を更新できず、ゆっくり下げて損切り 16.9
+dride79_look,docs/research/v9_maride/dride79/T22.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い +1.4。値幅 5 pips の狭い所で損切り 5.6。3 時間後に入値へ落ちて降り、後で損切り
+dride79_look,docs/research/v9_maride/dride79/T23.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −2.0。入値で降りた後 30 pips 上げたが利確 37.6 に届かず、指標の急落で損切り。降りて正解
+dride79_look,docs/research/v9_maride/dride79/T25.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +0.2。入値で降りた 20 分後に 25 pips 押し、そこから翌日 +51.6。押しは損切りの手前まで
+dride79_look,docs/research/v9_maride/dride79/T27.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +0.6。入値で降りた後 1 日近く線の下でもみ、損切り手前を 3 回試してから +35
+dride79_look,docs/research/v9_maride/dride79/T28.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −5.5。30 分で入値へ戻り降りた。その後 2 時間ぴったり入値で横ばいしてから +59.6
+dride79_look,docs/research/v9_maride/dride79/T29.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −7.4。2 時間線の下で小さくもみ、入値へ戻った足がそのまま 60 pips 伸びた足だった
+dride79_look,docs/research/v9_maride/dride79/T30.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +2.0。損切り 7.5。入値に 1 pips 触れて降りた 10 分後に大陽線で +15
+dride79_look,docs/research/v9_maride/dride79/T31.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い +1.2。入値で降りた後 20 pips 上げたが利確 47.6 に届かず戻して損切り 23.8
+dride79_look,docs/research/v9_maride/dride79/T33.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +0.5。入値で降りてから 1 時間で 20 pips、半日かけて +40.4。押しは入値までで止まった
+dride79_look,docs/research/v9_maride/dride79/T34.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り −4.7。入値へ戻った後 7 pips しか進まず、じり上げで損切り 41.1。下げの勢いが切れていた
+dride79_look,docs/research/v9_maride/dride79/T35.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −1.8。押しが 6 pips で止まり入値へ戻って降りた。そこから 1 時間で +48.6
+dride79_look,docs/research/v9_maride/dride79/T38.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +0.4。入値で 30 分横ばいの所で降りた。その後じり上げで +23.8
+dride79_look,docs/research/v9_maride/dride79/T41.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い +1.5。降りた直後に 18 pips 飛んだが利確 23.6 に 5 足りず全部戻して損切り 11.8
+dride79_look,docs/research/v9_maride/dride79/T42.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +1.3。15 分後に入値へ触れて降りた。そのまま 25 分で +26.6、直後に 100 pips の急落
+dride79_look,docs/research/v9_maride/dride79/T44.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い +0.4。入値で降りた後 100 pips 上げたが利確 114 に届かず、介入のような急落で損切り 57.2
+dride79_look,docs/research/v9_maride/dride79/T46.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。売り −10.8。下げた後の戻りの途中で売っていて、入値へ一度も戻らず 25 分で損切り 32.1。降りる形は効かず
+dride79_look,docs/research/v9_maride/dride79/T47.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り +2.8。入値に戻った足がそのまま上へ抜けて 5 分後に損切り 12.9。もみ合いの中の売り
+dride79_look,docs/research/v9_maride/dride79/T50.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い +2.9 で 3 にわずかに足りず降りた。その後 20 pips 上げ、線を 3 回試して +58.2
+dride79_look,docs/research/v9_maride/dride79/T51.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −11.8。急騰の高値から落ち始めた所で買い、入値へ戻らず損切り 32.3。伸びた後の買い
+dride79_look,docs/research/v9_maride/dride79/T52.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り −6.4。入値へ戻った後は一度も下へ進まず、6 時間じり上げで損切り 52.8
+dride79_look,docs/research/v9_maride/dride79/T54.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。売り −11.8。安値の下ひげで売っていて、入値へ戻らず 2 時間で損切り 40.6。降りる形は効かず
+dride79_look,docs/research/v9_maride/dride79/T55.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −6.4。急騰の後の戻りで買い、入値で止められて切り下げ、損切り 20.3
+dride79_look,docs/research/v9_maride/dride79/T56.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −1.2。入値の上に 5 pips 出ただけで下げ始め、5 時間後に損切り 30
+dride79_look,docs/research/v9_maride/dride79/T58.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −1.6。入った所が高値で、入値へ戻れず 3 時間後に損切り 30.4。降りる形は効かず
+dride79_look,docs/research/v9_maride/dride79/T59.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −1.8。30 分横ばいの後に入値を上抜いた足で降りた。そこから 1 時間で +17.8
+dride79_look,docs/research/v9_maride/dride79/T60.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −2.7。入値で降りた後 12 pips 上げたが高値を越えられず、損切り 16.7
+dride79_look,docs/research/v9_maride/dride79/T61.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −2.4。入値の上に 2 pips 出て降り、15 分後に大陰線で損切り 12.4
+dride79_look,docs/research/v9_maride/dride79/T62.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −3.9。入った足が高値で、入値へ戻らず 35 分で損切り 20.2。伸びきった先の買い
+dride79_look,docs/research/v9_maride/dride79/T65.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い +2.2。一度 15 pips 上げてから入値へ落ちて降りた。その後戻せず損切り 28.6
+dride79_look,docs/research/v9_maride/dride79/T68.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −0.2。上ひげ・下ひげが両方出る所で入り、入値で降りて 40 分後に損切り 11.2
+dride79_look,docs/research/v9_maride/dride79/T69.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −4.6。4 時間線の下でもんで入値へ戻り降りた。直後に 25 pips 上げて利確に 2 足りず、急落で損切り
+dride79_look,docs/research/v9_maride/dride79/T70.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い −0.9。入値で降りた後 2 時間入値の上下 8 pips でもみ、午後に +29
+dride79_look,docs/research/v9_maride/dride79/T71.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −0.2。入値で 1 時間半動かず、急落 2 回で損切り 13.9。降りて正解
+dride79_look,docs/research/v9_maride/dride79/T72.png,降りた所と終わりまで(結果が見える),no,結果が見える絵(後から見た感想)。買い 損切り 3.1 は値幅の中。高値から落ちてくる途中で買い、入値へ戻らず損切り
+dride79_look,docs/research/v9_maride/dride79/T74.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。買い −1.7。50 分後に入値へ戻り降りた。5 pips 上げた後に崩れて損切り 5.6
+dride79_look,docs/research/v9_maride/dride79/T75.png,降りた所と終わりまで(結果が見える),yes,結果が見える絵(後から見た感想)。売り −4.9。入値で降りた後 50 pips 下げたが利確 63.8 に届かず全部戻して損切り 31.9
