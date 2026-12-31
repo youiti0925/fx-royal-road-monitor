@@ -41,7 +41,11 @@ def side_of(sg):
 
 def scene_line(x):
     """場面の線(D01): 入る向きの側で、一番新しく抜けた線(抜け失敗でない物)。同じ時刻なら型の線、次に新しく引けた線。
-    抜けた線が無い時だけ: 型の線、無ければ読みの斜めの線の一番新しい物。K17・K18・K20・K22・K24・K27・K28・K43 と絵は全部この1本。"""
+    抜けた線が無い時だけ: 型の線、無ければ読みの斜めの線の一番新しい物。K17・K18・K20・K22・K24・K27・K28・K43 と絵は全部この1本。
+    x["given"] = (線, 呼び名) があれば、選ばずにその線を使う(新しい場面の行の線。given_line で作る)。"""
+    if "given" in x:
+        e, word = x["given"]
+        return (None, "") if e is None else (fix_back(x, e), word)
     S = x["R"]["slant"][x["tf"]][side_of(x["sg"])]
     broke = [e for e in S if e["brk_t"] and e["state"] not in ("抜けていない", "抜け失敗")]
     if broke:
@@ -50,6 +54,18 @@ def scene_line(x):
         pat = [e for e in S if e["pat"]]
         e = pat[0] if pat else S[0] if S else None
     return (None, "") if e is None else (fix_back(x, e), line_word(x, e))
+
+
+def given_line(d, T, line_tf, ln, sg, born, **more):
+    """外から渡す場面の線(斜め・水平・首)。状態は読みと同じ read.state_of で、時刻 T までの足から読む。
+    ln=(a, 値段, b, 傾き, 触れた足)、born=読み始める足の番号(line_tf の足)。水平・首は傾き0。"""
+    st = read.state_of(d, T, line_tf, ln, sg, born)
+    return {**dict(pat=0, born=born, N=0, a_t="", b_t=""), **more, **st, "ln": ln}
+
+
+def flat_line(x, what):
+    """斜めの線だけの決まり: 場面の線が水平・首なら 対象外。x["flat"] = "水平" か "首"。"""
+    return (NA, f"場面の線が{x['flat']}の線。{what}は斜めの線の決まりなので当てない") if x.get("flat") else None
 
 
 def fix_back(x, e):
@@ -172,6 +188,7 @@ def _window(x):
 
 
 def k17(x):
+    if flat_line(x, "引き方(一番外から・20本以上・間に2回)"): return flat_line(x, "引き方(一番外から・20本以上・間に2回)")
     w = _window(x)
     if w is None: return UNK, "場面の線が無い(読みに入る向きの側の線が無い)"
     e, kind, s, _ = w; a, _, b, _, touches = e["ln"]
@@ -190,6 +207,7 @@ def k18_flags(x):
 
 
 def k18(x):
+    if flat_line(x, "一番急か一番外か"): return flat_line(x, "一番急か一番外か")
     w = _window(x)
     if w is None: return UNK, "場面の線が無い"
     e, kind, s, lines = w; a, _, b, sl, _ = e["ln"]
@@ -200,6 +218,7 @@ def k18(x):
 
 
 def k20(x):
+    if flat_line(x, "足した条件で引く線が消えないか"): return flat_line(x, "足した条件で引く線が消えないか")
     d, tf, up = x["d"], x["tf"], x["sg"] > 0; e, _ = scene_line(x)
     if e is not None: born, windows = e["born"], (e["N"],)
     else: born, windows = d.n_at(tf, np.datetime64(x["R"]["T"], "ns")), v6h.WINDOWS      # 場面の線が無い: 今の足から3つの窓を全部
@@ -218,6 +237,7 @@ def k20(x):
 
 
 def k22(x):
+    if flat_line(x, "斜めの線を使っているか"): return flat_line(x, "斜めの線を使っているか")
     R, sg, tf = x["R"], x["sg"], x["tf"]; e, kind = scene_line(x); used = []
     if e is not None: used.append(f"斜め({kind} {e['a_t']}〜{e['b_t']})")
     near = atr_h4(x); far = []                                  # 水平と役割の線は、今の終値から4時間足のATR1本分以内の物だけ(AIの仮定)
@@ -257,7 +277,16 @@ def _level(x):
     return min(pool, key=lambda q: (round(sg * (now - q["px"]), 5), -n(q), q["tf"] != "H4", q["tf"], q["bar_t"])) if pool else None
 
 
+def k23_given(x):
+    """場面の行の水平の線(首も水平)の4条件。回数はその線で数える(score4 = read.levels と同じ数え方)。
+    x["k23_line"] = (数える足, 値段, 呼び名) か None(斜めの線だけの行)。"""
+    if x["k23_line"] is None: return NA, "場面の線が斜めの線だけ。4条件は水平の線の決まりなので当てない"
+    tf, px, word = x["k23_line"]; q = score4(x["d"], now64(x), tf, px)
+    return yn(all(q["f"])), f"{px:.3f}({word}。{TFJ[tf]}足で数える) {text4(px, q['f'], q['stops'], q['breaks'])}"
+
+
 def k23(x):
+    if "k23_line" in x: return k23_given(x)
     q = _level(x)
     back, front = _full_dist(x); t = lambda v: "無し" if v is None else f"{v:.1f}pips"
     tail = f" / 4条件を全部満たす一番近い線まで: 後ろ側{t(back)}・前側{t(front)}"

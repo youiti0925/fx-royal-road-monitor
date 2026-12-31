@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の行の絵(5分足と45項目の答え)。場面の記録で、入る所ではない。
-python -B items45_pics.py DIR [枚数]   (tables/items45_5days.csv の時刻の早い順)"""
+python -B items45_pics.py DIR [枚数 [置き場所]]   (tables/items45_5days.csv の時刻の早い順)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -41,7 +41,7 @@ def one(d, r, L):
     P.place(fig, p)
     fig.text(.008, .972, f"場面の記録。入る所ではない。  {r.id}  {r.time_jst[:16]}(日本時間)戻って返した {r.side}  実験。観測専用 / READY通知不可 / 売買未使用", fontsize=16)
     fig.text(.008, .947, f"抜けた足 {', '.join(B.S.pd.Timestamp(b).__add__(pd.Timedelta('9h')).strftime('%H:%M') for b in broke)} / この場面の線 {len(rows)} 本 / 項目に渡した場面の線: "
-                         + ("読みの斜めの線" if r.line_given == "○" else "渡せない(下の「付けられない」)"), fontsize=12.5, color=col)
+                         + f"{r.line_passed}の線(行の線 {r.rep_line_id}。今の状態 {r.line_state})", fontsize=12.5, color=col)
     y = .972
     for head, ks in (("所有者の6個", OWNER), ("ほかの39個", [k for k in NAMES if k not in OWNER])):
         fig.text(.652, y, head, fontsize=13, va="top"); y -= .022
@@ -58,5 +58,6 @@ def one(d, r, L):
 if __name__ == "__main__":
     _, c = S.load(sys.argv[1]); d = read.prep(c)
     A = B.read_csv(HERE / "tables/items45_5days.csv"); L = B.read_csv(HERE / "tables/scene_lines_5days.csv")
+    if len(sys.argv) > 3: OUT = OUT.parent / sys.argv[3]
     OUT.mkdir(parents=True, exist_ok=True)
     for r in A.sort_values(["time_utc", "side"]).head(int(sys.argv[2]) if len(sys.argv) > 2 else 6).itertuples(): one(d, r, L)

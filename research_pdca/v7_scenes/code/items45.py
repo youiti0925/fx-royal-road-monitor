@@ -1,8 +1,10 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。「戻って返した」の時刻に45項目の○×を付ける(記録だけ。行は消さない・止めない)。
-勝ち負け・入る値段・損切り・利確は作らない。項目のコードは直さず呼ぶ。場面の線だけは、行の線を外から渡す(読みの斜めの線にある物だけ)。
+勝ち負け・入る値段・損切り・利確は作らない。項目の決まりは v7_items のまま。線ごとの項目には、行の線(斜め・首・水平)を外から渡す。
 python -B items45.py run DIR 5days [秒]  /  python -B items45.py report DIR 5days   (DIR は scenes.py と同じ)"""
 import importlib.util
+import io
 import pickle
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -30,8 +32,6 @@ FIXED = dict(K10=(WAIT, "入る値段が無い(壁までの幅は入る値段か
              K54=(WAIT, "損切りが無い"), K56=(WAIT, "入る値段・損切り・利確が無い"), K57=(WAIT, "利確が無い"), K59=(WAIT, "結果を見ていない"),
              K39=(CANNOT, "前のアプリと並べるコード(d07)は決まった12場面の比べで、時刻ごとの答えを出す関数が無い"),
              K44=(CANNOT, "今のコード(k44_rule)は131の場面の作り方の道だけを調べる。新しい場面の作り方の道は調べない"))
-CUR = [(None, "")]
-I.scene_line = lambda x: CUR[0]                              # ファイルは直さない。場面の線を外から渡すだけ
 _DATA = {}
 
 
@@ -56,40 +56,62 @@ def slant_entry(R, g, sg):
     return None, None
 
 
+CLS = {"1": "斜め", "2": "首", "3": "首", "4": "水平"}
+RANK = {"1": 0, "2": 1, "3": 1, "4": 2}
+
+
+def row_line(d, T, r, sg):
+    """行の線1本 -> (線, 呼び名, 場面の足)。作り方は抜けを追う scenes.Track と同じ(水平は5分足で抜けた足から、場面の足は5分)。"""
+    L = float(r.line_px); T0 = np.datetime64(r.time_utc, "ns")
+    if r.type == "4":
+        i0 = d.n_at("M5", T0) - 1
+        return I.given_line(d, T, "M5", (0, L, 0, 0.0, []), sg, i0, a_t=r.a_t, b_t=r.a_t), "水平の線", S.TF_ATR_FLAT
+    a, b = S.pivot_i(d, r.tf, r.a_t), S.pivot_i(d, r.tf, r.b_t); born = b + read.WING[r.tf] + 1
+    if r.type in "23":
+        return I.given_line(d, T, r.tf, (a, L, b, 0.0, []), sg, born, a_t=r.a_t, b_t=r.b_t), "首の線", r.tf
+    lines = read.slants(d, T0, r.tf); read.add_pattern_lines(d, T0, r.tf, lines, read.pattern(d, T0, r.tf))       # 抜けた時刻の読みの線
+    e0 = next(e for e in lines[I.side_of(sg)] if (e["a_t"], e["b_t"]) == (r.a_t, r.b_t)); ln = e0["ln"]
+    ln = (a, float(ln[1]), b, float(ln[3]), [int(k) for k in ln[4]])
+    e = I.given_line(d, T, r.tf, ln, sg, born, pat=e0["pat"], N=e0["N"], a_t=e0["a_t"], b_t=e0["b_t"]); e["born"] = e0["born"]     # 引けた足は読みのまま(K17・K18・K20)
+    return e, "型の線" if e0["pat"] else "斜めの線", r.tf
+
+
 def one(d, t, side, g):
     D = data(); T = np.datetime64(t, "ns"); sg = 1 if side == "買い" else -1; R = read.read_data(d, T)
-    rep, e = slant_entry(R, g, sg)
-    if rep is None:                                                   # 斜めの線が無い: 首、次に水平の線を代表にする
-        order = g.assign(k=g.type.map({"2": 0, "3": 0, "4": 1, "5": 1, "1": 2})).sort_values(["k", "line_id"])
-        rep = next(order.itertuples())
-    tf = rep.tf if rep.tf in ("M15", "M5") else "M15"                  # 読みの型・斜めの線は15分と5分だけ(AI の仮定)
+    now_row, now_e = slant_entry(R, g, sg)                             # 場面の足 tf の決め方は前のまま(線を渡さない項目を変えない)
+    order = g.assign(k=g.type.map(RANK)).sort_values(["k", "line_id"])
+    base_row = now_row if now_e is not None else next(g.assign(k=g.type.map({"2": 0, "3": 0, "4": 1, "1": 2})).sort_values(["k", "line_id"]).itertuples())
+    tf = base_row.tf if base_row.tf in ("M15", "M5") else "M15"
     x = dict(R=R, d=d, tf=tf, sg=sg)
-    CUR[0] = (None, "") if e is None else (I.fix_back(x, e), I.line_word(x, e))
-    why_line = "" if e is not None else ("読みの今の斜めの線に、行の線が無い(引き直されたか消えた)" if (g.type == "1").any()
-                                        else "行の線が水平の線・首の線。場面の線を使う関数は読みの斜めの線の形しか受け取れない")
+    rep = next(order.itertuples())                                     # 渡す線: 斜め、首、水平の順(line_id の小さい物)
+    e, word, line_tf = row_line(d, T, rep, sg)
+    xl = dict(R=R, d=d, tf=line_tf, sg=sg, given=(e, word), flat=None if rep.type == "1" else CLS[rep.type])
+    flat = [r for r in order.itertuples() if r.type == "4"] or [r for r in order.itertuples() if r.type in "23"]
+    k23 = None if not flat else (flat[0].tf if flat[0].tf in read.LEVEL_LOOK else "M15", float(flat[0].line_px), f"場面の{CLS[flat[0].type]}の線")
+    extra = dict(K23=dict(x, k23_line=k23), K25=dict(x, given=(e, word) if rep.type == "1" else (None, "")))
     A = {}
     for k, f in {**I.FUNCS, **I.FUNCS2}.items():
-        A[k] = (CANNOT, why_line) if e is None and k in NEED_LINE else f(x)
+        A[k] = f(xl if k in NEED_LINE else extra.get(k, x))
     facts = C.facts(d, str(t).replace("T", " "), sg, tf, D["daily"])
     other = {}
     for k in ("K08", "K15", "K17", "K31", "K31_A", "K33", "K36", "K40", "K42", "K43"):
         a, why = I.k31_a(x) if k == "K31_A" else A[k]
-        if a != CANNOT: other[k], other[f"{k}_why"] = a, why
+        other[k], other[f"{k}_why"] = a, why
     other["pattern_break"] = I._pattern_break(x)[0]
     o = C.assemble(facts, other)
-    missing = [k for k in ("K17", "K40", "K43") if k not in other] + ["K53"]
     for k in ("K01", "K09", "K45", "K47", "K48", "K49", "K50"):
-        A[k] = (o[k], o[f"{k}_why"] + (f" 〔渡せていない項目: {'、'.join(missing)}〕" if k in ("K47", "K48", "K49", "K50") else ""))
+        A[k] = (o[k], o[f"{k}_why"] + (" 〔渡せていない項目: K53〕" if k in ("K47", "K48", "K49", "K50") else ""))
     A["K03"] = ST.k03(dict(R=R, events=D["events"]))
     p = pd.Timestamp(T); got = G.d05(p, D["r"], D["e"]); A["K02"] = (got["k02"], got["k02_why"])
     got = G.d06(p, side, float(R["close_px"]), D["w"], D["iv"]); A["K05"] = (got["k05"], got["k05_why"])
     s = g.K06_state.iat[0]; blocked = (s == "急落" and sg > 0) or (s == "急騰" and sg < 0)
     A["K06"] = (NG if blocked else OK, f"表の値 K06_state={s}(抜けの時刻の物)。急落の買い・急騰の売りが×")
     A.update(FIXED)
-    st = "" if e is None else CUR[0][0]["state"]
+    got = I.scene_line(xl)[0]
     return dict(time_utc=t, time_jst=str(np.datetime64(t, "m") + np.timedelta64(9, "h")).replace("T", " "), side=side, tf=tf,
                 rep_line_id=rep.line_id, rep_type=rep.type, line_ids=" ".join(sorted(set(g.line_id))), line_kinds="+".join(sorted(set(g.type))),
-                scene_ids=" ".join(sorted(set(g.id))), line_given="○" if e is not None else "×", line_read_state=st,
+                scene_ids=" ".join(sorted(set(g.id))), line_passed=CLS[rep.type], line_tf=line_tf, line_state=got["state"],
+                line_brk_same=S.I.yn(got["brk_t"] == rep.time_utc[:16]), line_back_same=S.I.yn(got["back_t"] == t[:16]),
                 A={k: A[k] for k in ORDER}, K06_buy_only=g.K06_buy_only.iat[0])
 
 
@@ -138,9 +160,13 @@ def report(folder, suffix):
         rows.append(dict(item=k, name=NAMES.get(k, "K06 の買いだけ止める案"), **n, mark=mark))
     out = HERE / "tables" / f"items45_{suffix}_summary.csv"; out.write_text(HEAD); pd.DataFrame(rows).to_csv(out, mode="a", index=False)
     print(pd.DataFrame(rows).drop(columns="name").to_string(index=False))
-    print("行", len(T), "線を渡せた", int((T.line_given == "○").sum()), "代表の線の種類", T.rep_type.value_counts().to_dict())
-    print("渡せた行の読みの状態", T[T.line_given == "○"].line_read_state.value_counts().to_dict())
-    print("渡せなかった理由(K17)", T[T.line_given == "×"].K17_why.value_counts().to_dict())
+    print("行", len(T), "渡した線", T.line_passed.value_counts().to_dict(), "状態", T.line_state.value_counts().to_dict(),
+          "抜けた足が行と同じ", int((T.line_brk_same == "○").sum()), "返した足が行と同じ", int((T.line_back_same == "○").sum()))
+    old = pd.read_csv(io.StringIO(subprocess.check_output(["git", "-C", str(RP), "show", f"HEAD:research_pdca/v7_scenes/tables/items45_{suffix}.csv"], text=True)), comment="#", dtype=str, keep_default_na=False)
+    print("前の表から答えが変わった行の数", {k: int((old[k] != T[k]).sum()) for k in ORDER if (old[k] != T[k]).any()})
+    for k in NEED_LINE + ["K23"]:
+        w = T[T[k].isin([NG, NA, WAIT, UNK])]
+        if len(w): print(k, {a: int((w[k] == a).sum()) for a in (NG, WAIT, UNK, NA) if (w[k] == a).any()}, w[f"{k}_why"].str.replace(r"[0-9][0-9.:T+-]*", "#", regex=True).str[:60].value_counts().head(3).to_dict())
 
 
 if __name__ == "__main__":
