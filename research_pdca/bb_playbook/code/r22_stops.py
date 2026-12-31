@@ -91,11 +91,15 @@ def panel(D, ax, lines, ohlc, at, it, sg, bands):
     pad = (hi - lo) * .06
     ax.set_ylim(lo - pad, hi + pad)
     right = n + max(1, n * .01)
-    ax.set_xlim(-1, n + n * .16)
+    ax.set_xlim(-1, n + n * .22)
     left = max(0, at - n * .2)
     for val, _, color, style in items:
         ax.hlines(val, left, right, colors=color, lw=2.0, linestyles=style, zorder=6)
-    labels = sorted([(v, t, c, s) for v, t, c, s in items] + [(it.entry, f"entry {it.entry:.3f}", "black", "-")], key=lambda z: z[0])
+    merged = {}                                                             # 同じ値の損切りは札を 1 つにまとめる
+    for s in NAMES:
+        merged.setdefault(round(getattr(it, s), 3), []).append(s)
+    labels = [(val, f"{'='.join(g)} {val:.3f}", *STOP_STYLE[g[-1]]) for val, g in merged.items()]
+    labels = sorted(labels + items[len(NAMES):] + [(it.entry, f"entry {it.entry:.3f}", "black", "-")], key=lambda z: z[0])
     step = (hi - lo + 2 * pad) * .07
     ys = []
     for val, *_ in labels:
@@ -105,7 +109,7 @@ def panel(D, ax, lines, ohlc, at, it, sg, bands):
     for i in range(len(ys) - 2, -1, -1):
         ys[i] = min(ys[i], ys[i + 1] - step)
     for (val, text, color, style), at_y in zip(labels, ys):
-        ax.annotate(text, xy=(right, val), xytext=(n + n * .05, at_y), fontsize=10, color=color, va="center",
+        ax.annotate(text, xy=(right, val), xytext=(n + n * .08, at_y), fontsize=10, color=color, va="center",
                     arrowprops=dict(arrowstyle="-", color=color, lw=1.0, ls=style), zorder=7)
 
 

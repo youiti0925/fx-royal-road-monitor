@@ -163,3 +163,6 @@
 - 所有者の言葉(原文):`research_pdca/materials/owner_messages.txt`、売買の決まり:`research_pdca/materials/OWNER_TRADE_RULES.md`
 - 45 項目:`research_pdca/materials/CORE.csv`
 - 別の手法(王道と混ぜない):休んでいる `research_pdca/scalp_bb1m/`、作業中の `research_pdca/bb_playbook/`
+- (2026-12-31 追記)ボリンジャー第 22 回:損切りを「閉じた 2 日+今日の安値の外」(s4)に置くと、利確 b で 39 回 勝率 46% +2,355 pips、4 期間とも黒字(損切りの真ん中 53 pips)。不利な事は RESULTS_LEDGER に 6 つ。今:作業役が第 23 回(この 39 回の絵を全部と、1 時間ごとの含み損益の表)を作っている。AI 本人が 39 枚を見て、負けの原因と「勢いが無い時の降り方」を決めてから数える。
+- (2026-12-31 追記)別ルート 足を上げた形(h1):first −1,225、hl −555。損切り 12 pips が近すぎて 2 時間以内に切られる。今:作業役が同じ場面で損切りを 60 分足の山谷の外に置く形(`v9_maride/code/ma_h1_wide.py`、絵 `docs/research/v9_maride/h1w/`)を作っている。絵 24 枚を見て LOOKED_ALT.csv(count=h1w_24)に書いてから、pic_first.require を呼ぶスクリプトで数える。
+
