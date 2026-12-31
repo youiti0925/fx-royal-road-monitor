@@ -28,3 +28,9 @@ print("--- 大きい流れと逆に動き出した時に、大きい流れの向
 g["fade"] = [first(i, -int(d)) for i, d in zip(g.i, g.d20)]
 q = g[~g.big]; print(len(q), "回 |", " ".join(f"{p} {len(x)}回 勝{(x.fade > 0).mean():.0%} {x.fade.sum():+.0f}" for p, x in q.groupby("per", observed=True)), "| 計", f"{q.fade.sum():+.0f}")
 mo = q.groupby(pd.to_datetime(q.time).dt.to_period("M")).fade.sum(); print("月:黒字", int((mo > 0).sum()), "赤字", int((mo <= 0).sum()), "一番悪い月", f"{mo.min():+.0f}")
+print("--- 絵(active_against_1/2.png、24 回)で見えた違い:急な動きの前から、もうその向きに階段で動いていた回は戻らない。前が平らか逆向きだった回は戻る。")
+print("    前の向き = 急な動きの 20 分前までの 60 分で、60 分の平均が動いた pips(急な動きの向きを +)。流れの向き(急な動きと逆)へ入る。±10、費用 0.5")
+ma = pd.Series(C).rolling(60).mean().values
+g["pre"] = [(ma[i - 20] - ma[i - 80]) * d * 100 for i, d in zip(g.i, g.d20)]; q = g[~g.big]
+for nm, x in (("前からその向き(3 pips 以上)", q[q.pre >= 3]), ("前は平ら(−3〜+3)", q[(q.pre > -3) & (q.pre < 3)]), ("前は逆向き(−3 以下)", q[q.pre <= -3])):
+    print(nm, len(x), "回 |", " ".join(f"{p} {len(y)}回 勝{(y.fade > 0).mean():.0%} {y.fade.sum():+.0f}" for p, y in x.groupby("per", observed=True)), "| 計", f"{x.fade.sum():+.0f}")
