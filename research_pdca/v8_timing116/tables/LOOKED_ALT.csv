@@ -383,3 +383,27 @@ dride7_24,docs/research/v9_maride/dride7/C21.png,C21,yes,買い。青い線の 3
 dride7_24,docs/research/v9_maride/dride7/C22.png,C22,yes,買い。青い線の 10 pips 下。山から下げて線の所まで戻した
 dride7_24,docs/research/v9_maride/dride7/C23.png,C23,no,買い。青い線の 40 pips 上。底から 100 pips 戻した後の押し
 dride7_24,docs/research/v9_maride/dride7/C24.png,C24,yes,買い。青い線の 30 pips 下。下げの流れの安値で、最後に 45 pips の陽線
+dride8_24,docs/research/v9_maride/dride8/M01.png,M01,yes,売り。入ってすぐ下げ続け、2 時間で 70 pips 進んだ
+dride8_24,docs/research/v9_maride/dride8/M02.png,M02,yes,買い。1 時間横ばいの後、段を上げて入った値段の上で止まっている
+dride8_24,docs/research/v9_maride/dride8/M03.png,M03,no,買い。入ってすぐ 20 pips 押し、2 時間かけて入った値段に戻っただけ
+dride8_24,docs/research/v9_maride/dride8/M04.png,M04,no,売り。入った直後から逆に 20 pips 上げ、戻らない
+dride8_24,docs/research/v9_maride/dride8/M05.png,M05,yes,買い。押しを挟みながら高値を切り上げ、2 時間で 10 pips(損切り幅 15)
+dride8_24,docs/research/v9_maride/dride8/M06.png,M06,no,売り。入った足で逆へ 20 pips 上げ、そのまま上で横ばい
+dride8_24,docs/research/v9_maride/dride8/M07.png,M07,no,売り。2 時間ずっと入った値段のまま動かない
+dride8_24,docs/research/v9_maride/dride8/M08.png,M08,yes,売り。じわじわ安値を切り下げ、2 時間で 30 pips
+dride8_24,docs/research/v9_maride/dride8/M09.png,M09,no,買い。入った値段をはさんで上下するだけ
+dride8_24,docs/research/v9_maride/dride8/M10.png,M10,no,売り。入った足で 15 pips 落ちたが、2 時間かけて戻してきた
+dride8_24,docs/research/v9_maride/dride8/M11.png,M11,no,売り。小さく逆へ行って、入った値段へ戻っただけ
+dride8_24,docs/research/v9_maride/dride8/M12.png,M12,no,買い。30 分で 15 pips 上げたが、2 時間後は入った値段近くまで戻した
+dride8_24,docs/research/v9_maride/dride8/M13.png,M13,no,買い。入って 30 分後から下げ続け、30 pips 逆
+dride8_24,docs/research/v9_maride/dride8/M14.png,M14,no,売り。入った値段をはさんで 20 pips 幅の上下
+dride8_24,docs/research/v9_maride/dride8/M15.png,M15,yes,買い。小さい押し 1 回の後、ずっと切り上げて 15 pips
+dride8_24,docs/research/v9_maride/dride8/M16.png,M16,no,売り。逆へ 10 pips 行ってから戻り、最後に少し下
+dride8_24,docs/research/v9_maride/dride8/M17.png,M17,yes,買い。1 時間横ばいの後、2 段で 35 pips 上げた
+dride8_24,docs/research/v9_maride/dride8/M18.png,M18,no,買い。少し上げた後 20 pips 下げ、戻りきらない
+dride8_24,docs/research/v9_maride/dride8/M19.png,M19,no,買い。入った直後に押して、あとは入った値段の上下
+dride8_24,docs/research/v9_maride/dride8/M20.png,M20,no,売り。逆へ 25 pips 戻され、2 時間後にやっと入った値段
+dride8_24,docs/research/v9_maride/dride8/M21.png,M21,no,買い。入った足が山で、あとは下で横ばい(損切り 20 の半分近く逆)
+dride8_24,docs/research/v9_maride/dride8/M22.png,M22,no,買い。入った足から下げて、10 pips 下で上下
+dride8_24,docs/research/v9_maride/dride8/M23.png,M23,no,買い。少し上で 1 時間持ったが、入った値段へ戻った
+dride8_24,docs/research/v9_maride/dride8/M24.png,M24,no,買い。20 pips 押して 1 時間半下にいた後、やっと入った値段の上
