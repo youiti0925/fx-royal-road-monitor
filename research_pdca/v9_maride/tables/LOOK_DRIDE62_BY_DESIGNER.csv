@@ -5,3 +5,9 @@ docs/research/v9_maride/dride62/D03.png,dride62 入る所(入る前までの絵�
 docs/research/v9_maride/dride62/D04.png,dride62 入る所(入る前までの絵。結果は無い),yes,134.4 まで上げた後、端(134.18)まで戻って止まった所で入っている。元より 14 pips 良い値段。損切り 15 pips は端の少し中。狙った形
 docs/research/v9_maride/dride62/D05.png,dride62 入る所(入る前までの絵。結果は無い),no,端(147.6)の上に張り付いたままで、離れてから戻ったのではない。入る値段は元より 7.5 pips 悪い
 docs/research/v9_maride/dride62/D06.png,dride62 入る所(入る前までの絵。結果は無い),no,端(147.63)まで戻っていない(9 pips 上まで)。入る値段は元とほぼ同じ。戻りを待った形になっていない
+docs/research/v9_maride/dride62b/E01.png,dride62b 入る所(入る前までの絵。結果は無い),no,端に張り付いたままで離れていない(left_first 0)。損切り 2.8 pips は小さすぎて、ふつうの揺れで切られる
+docs/research/v9_maride/dride62b/E02.png,dride62b 入る所(入る前までの絵。結果は無い),yes,何時間も端の上で横ばいの後、端まで下げてすぐ戻した足で入る。損切り 17 pips は端のすぐ下。D02 と同じ場面
+docs/research/v9_maride/dride62b/E03.png,dride62b 入る所(入る前までの絵。結果は無い),no,上へ離れた後、端で止まらず横ばいの下の方まで落ちている。落ちている途中の小さい足 1 本で買っている。元より 48 pips 安いが、端で止まった形ではない
+docs/research/v9_maride/dride62b/E04.png,dride62b 入る所(入る前までの絵。結果は無い),yes,134.4 まで離れた後、端(134.18)まで戻って止まった所。元より 14 pips 良い値段、損切り 15 pips。狙った形
+docs/research/v9_maride/dride62b/E05.png,dride62b 入る所(入る前までの絵。結果は無い),no,端の上に張り付いたまま(left_first 0)。元より 3 pips 悪い値段。待った形になっていない
+docs/research/v9_maride/dride62b/E06.png,dride62b 入る所(入る前までの絵。結果は無い),yes,147.8 まで離れた後、端(147.63)まで戻って横ばいになり、小さく上げた所で入る。元より 11 pips 良い値段、損切り 11 pips。狙った形
