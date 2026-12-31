@@ -144,7 +144,7 @@ def main():
                             f"縦の点線 = 2 時間後   利確 {q.target:.3f}", fontsize=10, va="center",
                  color="black" if ok else "#d00000")
         for k, (v, (t, p, why, _, _)) in enumerate(res.items()):
-            fig.text(.05, .941 - .0175 * k, f"{STYLE[v][0]}:{t:%m-%d %H:%M}  {sg * (p - q.entry_price) * 100:+.1f} pips"
+            fig.text(.05, .941 - .0175 * k, f"{STYLE[v][0]}:{t:%m-%d %H:%M}  {round(sg * (p - q.entry_price) * 100, 1) + 0.0:+.1f} pips"
                                             f"  ({WHY[why]})", fontsize=12, va="center", color=STYLE[v][2])
         axes = [fig.add_axes([.055, .385, .93, .46]), fig.add_axes([.055, .035, .93, .305])]
         word = "Bid" if sg > 0 else "Ask"
