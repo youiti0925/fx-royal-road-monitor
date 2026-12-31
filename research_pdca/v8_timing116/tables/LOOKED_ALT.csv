@@ -1712,3 +1712,100 @@ dride51_look,docs/research/v9_maride/dride51/Z37.png,後から見た絵(5 分足
 dride51_look,docs/research/v9_maride/dride51/Z38.png,後から見た絵(5 分足・1 分足。降りた後まで描いてある。yes=降りて正解),yes,"買い。−6.1 で降りた。ひげで損切りに触れてから急騰した"
 dride51_look,docs/research/v9_maride/dride51/Z39.png,後から見た絵(5 分足・1 分足。降りた後まで描いてある。yes=降りて正解),yes,"売り。−4.0 で降りた。上げて損切りを越えた"
 dride51_look,docs/research/v9_maride/dride51/Z40.png,後から見た絵(5 分足・1 分足。降りた後まで描いてある。yes=降りて正解),no,"買い。−3.4 で降りた。その後に上げて利確に届いた。降りて損をした"
+dride53_blind,docs/research/v9_maride/dride53/Q01.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は急騰の後の高値圏の押し。5 分足は山から下げて 115.55 で止まった
+dride53_blind,docs/research/v9_maride/dride53/Q02.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。5 分足は 3 時間下げ続けて底で横ばい、戻りが無い
+dride53_blind,docs/research/v9_maride/dride53/Q03.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は下げてきてレンジの下。5 分足は 5 時間下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q04.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は下げた後の戻り。5 分足はじり上げの後に急騰した直後
+dride53_blind,docs/research/v9_maride/dride53/Q05.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は高値圏の横ばい。5 分足は荒いもみ合いの真ん中
+dride53_blind,docs/research/v9_maride/dride53/Q06.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 124.0 の上の端で 2 日横ばい。5 分足は上げて上の端に届いた
+dride53_blind,docs/research/v9_maride/dride53/Q07.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 124.0 の上の端。5 分足は上の端で横ばいの後に下げ始め。損切り 4.5 pips
+dride53_blind,docs/research/v9_maride/dride53/Q08.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足はじり上げで高値を更新して 124.2。5 分足は上へ抜けた直後。損切り 3.4 pips
+dride53_blind,docs/research/v9_maride/dride53/Q09.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げた後の戻りで 128.6 が壁。5 分足は上げて山を付けた
+dride53_blind,docs/research/v9_maride/dride53/Q10.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げた後の横ばいの上の端 130.2。5 分足は V 字で上げて上の端で横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q11.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は横ばいの下の端 129.0。5 分足は急騰を全部戻した直後
+dride53_blind,docs/research/v9_maride/dride53/Q12.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 129.45 がレンジの上の端で何度も止まった。5 分足はじり上げ
+dride53_blind,docs/research/v9_maride/dride53/Q13.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 135.45 が上の端で何度も止まった。5 分足は V 字で戻って上の端
+dride53_blind,docs/research/v9_maride/dride53/Q14.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は同じレンジの上の端 135.5。5 分足は 6 時間上げ続けて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q15.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 137.4 が上の端。5 分足は荒い上下の上の端
+dride53_blind,docs/research/v9_maride/dride53/Q16.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は直前に 137.9 までの大きい上ひげ。1 分足に飛びがある
+dride53_blind,docs/research/v9_maride/dride53/Q17.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 138.3 がレンジの上の端。5 分足は上で 2 時間横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q18.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は大きく上げた後に下げ始めた戻り 133.1。5 分足は V 字で戻した
+dride53_blind,docs/research/v9_maride/dride53/Q19.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は急騰の後の高い所の横ばいで、下の端 134.9。5 分足は山の後に下の端で横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q20.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は同じ横ばいの上の端 135.2。5 分足は 3 時間じり上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q21.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は横ばいの下の端。5 分足は 4 時間ずっと下げ続けて、戻りが小さい
+dride53_blind,docs/research/v9_maride/dride53/Q22.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は横ばいの真ん中。5 分足は二つ山の後に下げている途中
+dride53_blind,docs/research/v9_maride/dride53/Q23.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上 133.35。5 分足は上で 2 時間横ばいで伸びない
+dride53_blind,docs/research/v9_maride/dride53/Q24.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は急騰の後の押し。5 分足は 134.25 で 2 回止まった
+dride53_blind,docs/research/v9_maride/dride53/Q25.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は下げの流れ。5 分足は階段で下げている
+dride53_blind,docs/research/v9_maride/dride53/Q26.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は下げた後の底 142.85。5 分足は安値を切り下げ中。損切り 3.1 pips
+dride53_blind,docs/research/v9_maride/dride53/Q27.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は荒いレンジの下の端 143.15。5 分足は 143.17 で何度も止まった
+dride53_blind,docs/research/v9_maride/dride53/Q28.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は高い所。5 分足は 143.7 から急に落ちた直後
+dride53_blind,docs/research/v9_maride/dride53/Q29.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げた後の戻りで 144.5 が壁。5 分足は上げて壁に届いた
+dride53_blind,docs/research/v9_maride/dride53/Q30.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上 144.65。5 分足は V 字で戻して上の端
+dride53_blind,docs/research/v9_maride/dride53/Q31.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は高値を更新して 145.15。5 分足は上げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q32.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は 145 から 144 へ下げた底。5 分足は跳ねた後じり下げ
+dride53_blind,docs/research/v9_maride/dride53/Q33.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上 144.7。5 分足は前に落ちた所まで V 字で戻した
+dride53_blind,docs/research/v9_maride/dride53/Q34.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 144.77 が上の端で何度も止まった。5 分足はじり上げ
+dride53_blind,docs/research/v9_maride/dride53/Q35.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げ続けて高値更新 145.15。損切り 2.3 pips
+dride53_blind,docs/research/v9_maride/dride53/Q36.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は上げの流れで高値更新の後の押し 144.95。5 分足は急に落ちて止まった
+dride53_blind,docs/research/v9_maride/dride53/Q37.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は 152 から 146 への急落の後で、148.8 で横ばい。5 分足に長い下ひげ。荒れた後で向きが分からない
+dride53_blind,docs/research/v9_maride/dride53/Q38.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れで、割れた 147.2 へ下から戻った。5 分足は荒い横ばいの上寄り
+dride53_blind,docs/research/v9_maride/dride53/Q39.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は強く上げた後の高い所の押しで、抜けた 141.2 まで戻った。5 分足は下げが緩んで横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q40.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は荒いレンジの真ん中。5 分足も上下が荒く、上の端の手前
+dride53_blind,docs/research/v9_maride/dride53/Q41.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 137 から 132 へ急落した後の底の横ばい。5 分足はじり上げて横ばいの上 132.2
+dride53_blind,docs/research/v9_maride/dride53/Q42.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足はレンジの上まで上げた所。5 分足は 132.7 から急に落ちた直後
+dride53_blind,docs/research/v9_maride/dride53/Q43.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 134.5 の山から下げ、戻りの高値が切り下がっている。5 分足は 133.83 で 2 回止まった
+dride53_blind,docs/research/v9_maride/dride53/Q44.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は急騰して 3 日の高値を更新 132.7。5 分足は上で張り付き
+dride53_blind,docs/research/v9_maride/dride53/Q45.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は急騰を全部戻した後の横ばいで上の端 128.9。5 分足は階段で上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q46.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は高値が切り下がる荒い動き。5 分足は安値を切り下げ中
+dride53_blind,docs/research/v9_maride/dride53/Q47.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は前の高値 130.55 がレンジの上。5 分足はじり上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q48.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は下げの流れで安値更新中
+dride53_blind,docs/research/v9_maride/dride53/Q49.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れの底の横ばいで上の端 128.68。5 分足は緩く戻した
+dride53_blind,docs/research/v9_maride/dride53/Q50.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は下げの流れの底。5 分足は下げている途中
+dride53_blind,docs/research/v9_maride/dride53/Q51.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は急騰して高値更新 131.2。損切り 3.3 pips
+dride53_blind,docs/research/v9_maride/dride53/Q52.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 135 から下げた後の戻りの高値 134.5。5 分足は上下が荒い
+dride53_blind,docs/research/v9_maride/dride53/Q53.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れの中の横ばいで上の端 136.27。5 分足はじり上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q54.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は 131.5 の山から下げた後の戻り。1 分足が飛び飛びで薄い時間。損切り 3.6 pips
+dride53_blind,docs/research/v9_maride/dride53/Q55.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は急落の後の戻りで、割れた 132.87 の所。5 分足は 5 時間上げて上で張り付いた
+dride53_blind,docs/research/v9_maride/dride53/Q56.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は 133 から落ちた後の横ばいで下の端 131.56。5 分足は下の端で横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q57.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れの中の横ばいで上の端 133.73。5 分足は上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q58.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れで横ばいの上の端 133.82。5 分足はじり上げ
+dride53_blind,docs/research/v9_maride/dride53/Q59.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 135.17 がレンジの上で 3 回止まった。5 分足は上で横ばい。1 分足が飛び飛び
+dride53_blind,docs/research/v9_maride/dride53/Q60.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足はレンジの下の端。5 分足は 135.3 から 4 時間下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q61.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 135.2 から 134.3 へ急落し、割れた所まで小さく戻った。5 分足は V 字で戻した
+dride53_blind,docs/research/v9_maride/dride53/Q62.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は高い所の横ばいの下の端。5 分足は高値を切り下げて下げている
+dride53_blind,docs/research/v9_maride/dride53/Q63.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は上げの流れで高値更新の後の押し 136.3。5 分足は 1 時間横ばいで止まった
+dride53_blind,docs/research/v9_maride/dride53/Q64.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げの流れの高値圏 136.5。5 分足は急に上げて届いた直後
+dride53_blind,docs/research/v9_maride/dride53/Q65.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は 140.4 から下げてレンジの下。5 分足は下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q66.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は高値が切り下がる流れで上の端 139.5。5 分足は 2 時間上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q67.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上寄り 139.4。5 分足は落ちた元の所まで V 字で戻した
+dride53_blind,docs/research/v9_maride/dride53/Q68.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げた後のレンジの上の端 139.75。5 分足は上で 2 回止まった
+dride53_blind,docs/research/v9_maride/dride53/Q69.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足はレンジの下の端 138.3。5 分足は 5 時間下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q70.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げの流れ。5 分足はじり上げ。損切り 13.2 pips で遠い
+dride53_blind,docs/research/v9_maride/dride53/Q71.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げの流れで、高値 140.4 の少し下。5 分足は V 字で戻した
+dride53_blind,docs/research/v9_maride/dride53/Q72.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は上げの流れで、抜けた 140.0 までの押し。5 分足は 140.05 で横ばいで止まった
+dride53_blind,docs/research/v9_maride/dride53/Q73.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は V 字で戻して前の棚 145.95。5 分足は横ばいから急に跳ねた直後。損切り 4.4 pips
+dride53_blind,docs/research/v9_maride/dride53/Q74.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は V 字で戻して前のレンジの上 146.05。5 分足は階段で上げて上で荒れた
+dride53_blind,docs/research/v9_maride/dride53/Q75.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 147.9 から落ちた後の戻りで、割れた 147 の下。5 分足は上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q76.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は落ちた後の戻りで前の棚 147.2。5 分足は 6 時間じり上げ
+dride53_blind,docs/research/v9_maride/dride53/Q77.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は 150 から急落した後の横ばい。5 分足は上げた分を戻している途中
+dride53_blind,docs/research/v9_maride/dride53/Q78.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は高値が切り下がる下げの流れで、戻り 148.65。5 分足は急に上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q79.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上 149.38。5 分足は高値が切り下がっている
+dride53_blind,docs/research/v9_maride/dride53/Q80.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジで、前の棚 149.15 まで戻した。5 分足はじり上げ
+dride53_blind,docs/research/v9_maride/dride53/Q81.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足はレンジの上まで上げた後の押し。5 分足は 6 時間下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q82.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足はレンジの上 149.25。5 分足は上げて上で横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q83.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げの流れで高値を抜けた 149.75。5 分足は上で張り付き
+dride53_blind,docs/research/v9_maride/dride53/Q84.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は高い所の横ばいの上 149.85。5 分足は落ちた後に 149.8 へ戻して横ばい
+dride53_blind,docs/research/v9_maride/dride53/Q85.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は横ばいの上 149.93 で、150 のすぐ下。5 分足は急に上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q86.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は上げ続けて高値更新 150.85。5 分足も上げている
+dride53_blind,docs/research/v9_maride/dride53/Q87.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は上げ続ける流れの押し 150.9。5 分足は 151.05 から落ちて止まった
+dride53_blind,docs/research/v9_maride/dride53/Q88.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 149.7 の山から下げた後の戻り 149.3。5 分足は上げて届いた
+dride53_blind,docs/research/v9_maride/dride53/Q89.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,売り。60 分足は前の山 149.6 の近く。5 分足は上げが速くなっている
+dride53_blind,docs/research/v9_maride/dride53/Q90.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は高い所の横ばいの下 149.45。5 分足は落ちた後 1 時間横ばい。損切り 3.5 pips
+dride53_blind,docs/research/v9_maride/dride53/Q91.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は 148.97 がレンジの下で何度も止まった。5 分足は 149.3 から落ちて小さく跳ねた
+dride53_blind,docs/research/v9_maride/dride53/Q92.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は跳ねた後に抜けた所 145.5 まで戻った。5 分足は下げて底で横ばい。損切り 3.0 pips
+dride53_blind,docs/research/v9_maride/dride53/Q93.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は同じ 145.45 の所。5 分足は 4 時間下げ続けている
+dride53_blind,docs/research/v9_maride/dride53/Q94.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,買い。60 分足は上げた後のレンジの下 145.6。5 分足は落ちた後 1 時間横ばいで止まった
+dride53_blind,docs/research/v9_maride/dride53/Q95.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は下げの流れで安値更新の後の小さい戻り 142.4。5 分足は横ばいの上の端
+dride53_blind,docs/research/v9_maride/dride53/Q96.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,no,買い。60 分足は高値が切り下がる荒い動き。5 分足も高値を切り下げて下げている
+dride53_blind,docs/research/v9_maride/dride53/Q97.png,入る足までの絵(その先は描いていない)。結果を開く前に書いた,yes,売り。60 分足は 148.6 から下げた後の戻りで 148 の下。5 分足はじり上げて上で横ばい
