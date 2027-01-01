@@ -15,7 +15,9 @@ HEAD = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順BJ
 
 
 def pre():
-    return pd.read_csv(TAB / "step_bj_pre.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    P = pd.read_csv(TAB / "step_bj_pre.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    q = TAB / "step_bj_e2.csv.gz"                          # e2 の列(step_bj_e2.py)を id で横に足す
+    return P if not q.exists() else P.merge(pd.read_csv(q, comment="#", dtype=str, keep_default_na=False), on="id", how="left", validate="1:1")
 
 
 def pick():
@@ -155,8 +157,8 @@ def context(ids):
 
 def entries(c, y):
     m = c.m
-    for e in ("e0", "e1"):
-        if y[f"{e}_status"] == "入る": yield e, int(np.searchsorted(m["t"], np.datetime64(y[f"{e}_t"], "ns"), "left"))
+    for e in ("e0", "e1", "e2"):
+        if y.get(f"{e}_status") in ("入る", "e0 の前にそろっていた"): yield e, int(np.searchsorted(m["t"], np.datetime64(y[f"{e}_t"], "ns"), "left"))
 
 
 def triangle_after(c, y):
@@ -181,7 +183,7 @@ def run():
     U = pd.read_csv(USED, comment="#", dtype=str); assert len(U) == ROWS
     rows = []
     for (i, c, y), no in zip(context(list(U.id)), U.no):
-        o = dict(no=no, id=i, side=y["side"], line=y["line_name"], e1_status=y["e1_status"], w_tri=y["w_tri"])
+        o = dict(no=no, id=i, side=y["side"], line=y["line_name"], e1_status=y["e1_status"], e2_status=y["e2_status"], w_tri=y["w_tri"])
         if y["w_tri"] == "○": o.update(triangle_after(c, y))
         for e, ke in entries(c, y): o.update({f"{e}_{k}": v for k, v in one_entry(c, ke).items()})
         rows.append(o)
