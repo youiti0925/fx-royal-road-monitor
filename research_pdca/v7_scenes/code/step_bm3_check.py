@@ -64,6 +64,13 @@ for i, r in items.items():
     if hit and r["K25"] != own[hit[0]]["K25_own"]: ng("K25own", i)
     if not hit and r["K25"] != x["k25"]: ng("K25", i)
     nk = x.get("neck"); want33 = NG if not hit and o["K33"] == OK and not (nk["extreme"] == OK and nk["head"] != NG) else o["K33"]
+    z = load("step_bz_check.csv.gz")[i]
+    if r["K36_bz"] != z["K36_bz"] or r["K36_flip_only"] != z["K36_flip_only"]: ng("K36比べ", i)
+    if r["K29"] == OK and z["K29_fix"] != OK: ng("K29", i)
+    if z["K29_fix"] == OK and r["K29"] != OK and not (nk and (nk["extreme"] != OK or nk["head"] == NG)): ng("K29落とし過ぎ", i)
+    kk = load("step_bz_k56.csv").get(i)
+    if r["K56_spread"] != (kk["bz_K56_スプレッド込み"] if kk else ""): ng("K56spread", i)
+    if r["K29_bm2"] != o["K29"]: ng("K29_bm2", i)
     if r["K33"] != want33 or r["K33_name_only"] != o["K33"]: ng("K33", i, r["K33"], want33)
     if nk and nk["neck_name"] == bi["k38_name"] and nk["extreme"] != bu["neck_is_extreme"]: ng("neck_vs_bu", i)
     nm = bi["k38_name"]
@@ -94,7 +101,7 @@ for i, r in tri.items():
     o = oldt[i]; y = bl[i]; sg = 1 if y["c_side"] == "上" else -1
     for m in MAP:
         k = m["item"]
-        if k not in "K22 K25 K30 K38 K45 K47 K48 K49 K50 K52".split() and r[k] != o[k]: ng("tri不変" + k, i, r[k], o[k])
+        if k not in "K22 K25 K29 K30 K38 K45 K47 K48 K49 K50 K52".split() and r[k] != o[k]: ng("tri不変" + k, i, r[k], o[k])
     v = load("step_bn_items.csv.gz")[i]["k45_state_verdict"]
     if r["K45"] != {"待ち": "まだ", "決まらない": UNK}.get(v, v): ng("tri_K45", i)
     if r["K22"] != OK or r["K52"] != (OK if y["c_stop_ok"] == "置ける" and y["c_t10_px"] else "置けない"): ng("tri_K22K52", i)

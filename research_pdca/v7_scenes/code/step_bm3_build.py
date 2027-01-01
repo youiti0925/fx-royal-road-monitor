@@ -78,13 +78,14 @@ def lines(IN, DIR2):
     own3 = rd("step_bn3_own.csv.gz").set_index("id"); bi = rd("step_bi_table.csv.gz").set_index("id"); b2t = rd("step_bi2_table.csv.gz").set_index("id")
     b3 = rd("step_bi3_table.csv.gz").set_index("id"); bd3 = rd("step_bd3_table.csv.gz").set_index("id"); bu = rd("step_bu_neck.csv.gz").set_index("id")
     k06 = rd("step_bs_k06.csv.gz").set_index("id"); bf2 = rd("step_bf2_table.csv.gz").set_index("id"); bp = B2.bp_main()
+    k29t = rd("step_bm3_k29.csv.gz").set_index("id"); bz = rd("step_bz_check.csv.gz").set_index("id"); k56 = rd("step_bz_k56.csv").set_index("id")
     frames, drows = [], []
     for p in PER:
         o = base[base.period == p].reset_index(drop=True); ids = list(o.id); prev = o.copy()
         it = read("items45_{p}.csv.gz", p).reindex(ids); ba3 = read("step_ba3_{p}.csv.gz", p).reindex(ids)
         T = TB.base_table(p); assert list(T.id) == ids
         pbs = {}
-        cols = {k: [] for k in ("K22", "K22_by", "K25", "K29", "K30", "K33", "K33_name_only", "K38", "pattern_name", "K38_name_prev", "stop_inside_recent", "stop_recent_ext", "K54_swing_px", "K06_text", "K17_text")}
+        cols = {k: [] for k in ("K22", "K22_by", "K25", "K29", "K30", "K29_bm2", "K36_bz", "K36_flip_only", "K56_spread", "K33", "K33_name_only", "K38", "pattern_name", "K38_name_prev", "stop_inside_recent", "stop_recent_ext", "K54_swing_px", "K06_text", "K17_text")}
         why33 = []
         for n, i in enumerate(ids):
             x = IN[i]; hit = der.at[i, "tri_ids"].split(); rep = bi.at[i, "rep_type"]
@@ -98,9 +99,8 @@ def lines(IN, DIR2):
             cols["K33"].append(new33); cols["K33_name_only"].append(prevk33)
             bc, c30 = k30_new(bi.at[i, "k30B_n"], bi.at[i, "k31B_reach50"], oldwhy, nk, x["pb"], b3.at[i, "k31C_reach50_fix"])
             cols["K30"].append(yn(c30 >= 2))
-            k29 = bd3.at[i, "k29_now_h4"]
-            if k29 == OK and it.at[i, "K33"] == OK and nk["clear"] != OK and x["pb"] != OK: k29 = NG
-            cols["K29"].append(k29)
+            cols["K29"].append(k29t.at[i, "K29"]); cols["K29_bm2"].append(prev.K29[n]); cols["K36_bz"].append(bz.at[i, "K36_bz"]); cols["K36_flip_only"].append(bz.at[i, "K36_flip_only"])
+            cols["K56_spread"].append(k56.at[i, "bz_K56_スプレッド込み"] if i in k56.index else "")
             nm = bi.at[i, "k38_name"]; neck = nm.split("(")[0] in NECK
             new_nm = nm if neck else name or "なし"
             if neck: k38 = yn(bu.at[i, "neck_is_extreme"] == OK and bu.at[i, "neck_head_out"] != NG)
@@ -139,6 +139,7 @@ def triangles(IN, DIR2):
     X = pick(DIR2, "tri_*of2.pkl"); W = pick(DIR2, "k09.pkl"); tri = rd("step_bn_items2.csv.gz").set_index("id"); old = rd("step_bm2_items_tri.csv.gz")
     it = rd("step_bn_items.csv.gz").set_index("id"); bl = rd("step_bl_tri.csv.gz").set_index("id"); bp = B2.bp_main(); own3 = rd("step_bn3_own.csv.gz").set_index("id")
     assert len(old) == 397
+    k29t = rd("step_bm3_k29.csv.gz").set_index("id"); k56 = rd("step_bz_k56.csv").set_index("id")
     rows, tab, facts = [], [], {}
     for o in old.to_dict("records"):
         i = o["id"]; x = X[i]; q = x["run1"]; y = IN[i]; b = tri.loc[i].to_dict(); sg = 1 if bl.at[i, "c_side"] == "上" else -1
@@ -147,6 +148,7 @@ def triangles(IN, DIR2):
         if neck_ok(oldwhy): nk = y["neck"]
         bc, c30 = k30_new(q["k30B_n"], q["k31B_reach50"], oldwhy, nk, y["pb"], x["k31C_reach50_fix"])
         stop_ok = bl.at[i, "c_stop_ok"] == "置ける"; t10 = bl.at[i, "c_t10_px"]
+        o["K29_bm2"] = o["K29"]; o["K29"] = k29t.at[i, "K29"]; o["K36_bz"] = ""; o["K36_flip_only"] = ""; o["K56_spread"] = k56.at[i, "bz_K56_スプレッド込み"] if i in k56.index else ""
         o["K33_name_only"] = o["K33"]; o["K25"] = y["k25"]; o["K38_name_prev"] = y["prev_name"]; o["pattern_name"] = y["name"]
         o["K38"] = yn(isline(y["name"])); o["K22"] = OK; o["K22_by"] = "三角の線"; o["K30"] = yn(c30 >= 2); o["k30C_n"] = c30
         o["K45"] = convert("k45", q["k45_state_verdict"]); o["K52"] = OK if stop_ok and t10 != "" else "置けない"
@@ -185,6 +187,13 @@ def main(DIR2, DIR3):
             ch.append(dict(sec=sec, item=k, changed=int(m.sum()), maru_before=int((u == OK).sum()), maru_after=int((v == OK).sum()), batsu_before=int((u == NG).sum()), batsu_after=int((v == NG).sum())))
     c = pd.DataFrame(ch); c.to_csv(TAB / "step_bm3_changes.csv", index=False); print(c[c.changed > 0].to_string(index=False))
     d = rd("step_bm3_derived.csv.gz")
+    m = rd("step_bm3_map.csv"); rows = []
+    for p, g in [("halfyear", out[out.period == "halfyear"]), ("2y_extra", out[out.period == "2y_extra"]), ("sankaku", t.fillna(""))]:
+        for k in m.item:
+            v = g[k]; n = {a: int((v == b).sum()) for a, b in zip("maru batsu wakaranai taishougai mada okenai tsukerarenai".split(), [OK, NG, UNK, "対象外", "まだ", "置けない", "付けられない"])}
+            n["other"] = len(g) - sum(n.values()); rows.append(dict(period=p, item=k, rows=len(g), **n, one_side=int(n["maru"] == 0 or n["batsu"] == 0)))
+    pd.DataFrame(rows).to_csv(TAB / "step_bm3_counts.csv", index=False)
+    print("K56_spread", out.K56_spread.value_counts().to_dict(), "三角", t.K56_spread.value_counts().to_dict())
     print("型の名前が変わった行(線9585)", int((d.K38_name != d.K38_name_prev).sum()), "三角397", int((t.pattern_name != t.K38_name_prev).sum()), t.pattern_name.value_counts().to_dict())
     print("stop_inside_recent", out.stop_inside_recent.value_counts().to_dict(), "三角", t.stop_inside_recent.value_counts().to_dict())
     print("K22_by", out.K22_by.value_counts().to_dict())

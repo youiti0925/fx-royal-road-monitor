@@ -12,7 +12,9 @@ def put(k, basis, compare, unsure=""):
 
 put("K22", "場面の線が斜め(rep_type 1)か三角の線なら○、他は斜めが2ATR以内", "step_bm3_items.csv.gz:K22_by;step_bm2_items.csv.gz:K22", "倍率2は AI の仮")
 put("K25", "型の名前は k38_name_flat_height(高さの10%以内だけ平ら)。その2本の入る向きの線が抜けていれば○。三角の抜けと同じ組の行は K25_own", "step_bm2_items.csv.gz:K25", "10%は AI の仮")
-put("K29", "K33 の首が前の根拠で、はっきりした形でなく型の線の抜けも無ければ×", "step_bm2_items.csv.gz:K29", "手順BZ の照らし待ち")
+put("K29", "step_bz の K29_fix と同じ。A=今の主の K31 で帯が1時間足ATR1つ以内、B=首(はっきりした形)か型の線、C=役割の帯が近い(FIX_HISTORY 189)", "step_bm3_items.csv.gz:K29_bm2;step_bz_check.csv.gz:K29_fix", "○が少な過ぎて勝率は当てにできない")
+M.at["K36", "compare"] = "step_bm3_items.csv.gz:K36_bz;step_bm3_items.csv.gz:K36_flip_only"; M.at["K36", "basis"] = "FIX_HISTORY 189(別の計算で確かめられず半分のまま)。" + M.at["K36", "basis"]
+M.at["K56", "compare"] = "step_bm3_items.csv.gz:K56_spread"; M.at["K56", "basis"] = "FIX_HISTORY 189(印の列。主の行だけ)。" + M.at["K56", "basis"]
 put("K30", "B = (首の答え○かつはっきりした形) か 型の抜け○。A は K31 の C の50%到達、C は前のまま", "step_bm2_items.csv.gz:K30")
 put("K33", "首の型は K38 と同じはっきりした形(一番高い/安い・頭の出)で、首を終値(実体)で抜けた時だけ○。線の型の抜け(三角の行)は今のまま", "step_bm3_items.csv.gz:K33_name_only", "「実体で抜けた」=終値が首の外")
 put("K38", "首の型は前と同じ。線の型は k38_name_flat_height", "step_bm3_items.csv.gz:K38_name_prev;step_bm3_derived.csv.gz:K38_name")
