@@ -50,7 +50,7 @@ def charts(i, v, e, d, m1, outA, tmp):
     # B の上半分: 15分・5分・1分
     w.set_visible(False)
     for k in ("D", "H4", "H1"): ax[k].set_visible(False)
-    for n, k in enumerate(("M15", "M5", "M1")): ax[k].set_visible(True); ax[k].set_position([.035 + n * .325, .09, .29, .74])
+    for n, k in enumerate(("M15", "M5", "M1")): ax[k].set_visible(True); ax[k].set_position([.035 + n * .325, .14, .29, .69])
     fig.set_size_inches(18, 6.5); fig.suptitle(title + "\nB:15分・5分・1分足と入る所・損切り・利確。下が45項目", fontsize=14)
     fig.savefig(tmp, dpi=80); close(fig)
 
@@ -60,12 +60,21 @@ def table(i, v, e, MAP, tri, tmp, changed):
 
     def noted(v_, tri_, e_):
         q = notes(v_, tri_, e_)
+        if v_.get("K38_both2") == "×":
+            for k in ("K33", "K38"): q[k] = f"2本がそろった後の点 上{v_.get('both_up_n')}・下{v_.get('both_dn_n')}(各2以上で形がはっきり)。" + q.get(k, "")
+        q["K57"] = q.get("K57", "") + ("(記録なし)" if q.get("K57", "").endswith("=") else "")
         for k, was in changed.items(): q[k] = f"[まとめで {was}→{v_.get(k)}] " + q.get(k, "")
         for k in q: q[k] = q[k].replace("【照らし中CC】", "").replace("【照らし中BV】", "")
         return q
-    P.notes, P.shrink = noted, (lambda path: None)
+    figure = P.plt.figure
+
+    def headed(*a, **k):
+        f = figure(*a, **k); text = f.text
+        f.text = lambda x, y, s, **kw: text(x, y, "答えは tables/step_cm_trades の値。時刻の表示でUTCと書いた物は日本時間−9時間。[まとめで a→b] は前の表から変わった項目。" if s.startswith("答えは行の時刻") else s, **kw)
+        return f
+    P.notes, P.shrink, P.plt.figure = noted, (lambda path: None), headed
     try: P.table_picture(i, v, e, MAP, tri, tmp)
-    finally: P.notes, P.shrink = notes, save
+    finally: P.notes, P.shrink, P.plt.figure = notes, save, figure
 
 
 def stack(top, bottom, out):

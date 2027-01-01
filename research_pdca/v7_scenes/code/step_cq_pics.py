@@ -14,7 +14,7 @@ np, pd, TAB, NS = Q.np, Q.pd, Q.TAB, Q.NS
 CH = CO.CJF["CH"]; F, UP, DOWN, LIGHT, GOLD, RED, BLACK, GREY = CH.F, CH.UP, CH.DOWN, CH.LIGHT, CH.GOLD, CH.RED, CH.BLACK, CH.GREY
 OUT = HERE.parents[1] / "docs/research/v7_scenes/step_cq"
 SEED, CW, CHH, HEAD = 20270111, 800, 400, 78
-BARS, SCALE = 40, 8.0
+BARS, SCALE = 40, 5.0
 
 
 def card(g, K, S, i, box, title):
@@ -92,7 +92,7 @@ def main(nos):
         im = Image.new("RGB", (CW * 2, HEAD + CHH * 4), (255, 255, 255)); g = ImageDraw.Draw(im)
         g.text((8, 6), f"実験・観測専用・入ってよいではない  {i} に似た場面(表し方 2 つ)  入る時刻までの足だけ。売りは上下を裏返し、上が入る向き。%の決め方は AI の仮", font=F[20], fill=BLACK)
         g.text((400, 44), "左: 骨組み(A→B→C→D)で似ている 3 つ", font=F[20], fill=RED, anchor="ma"); g.text((1200, 44), "右: 勢い(5分足24本)で似ている 3 つ", font=F[20], fill=RED, anchor="ma")
-        card(g, K, S, i, (400, HEAD, 1200 - 1, HEAD + CHH - 4), ("今の場面", ""))
+        card(g, K, S, i, (400, HEAD, 1200 - 1, HEAD + CHH - 4), ("今の場面", "%は 100=同じ並び、0=でたらめに選んだ2つの平均、マイナス=それより違う"))
         for col, (lst, name) in enumerate(((left, "骨組み"), (right, "勢い"))):
             for n, q in enumerate(lst):
                 y = HEAD + CHH * (n + 1)
