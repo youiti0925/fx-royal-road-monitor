@@ -2,6 +2,7 @@
 項目の決まりは変えない(v7_items ほかを読むだけ)。勝ち負けは計算しない。T より後の足は描かない・使わない。
 python -B step_bf_check.py counts
 python -B step_bf_check.py pics DIR 枚数/組(2か6)   (DIR の c.pkl を読むだけ)
+python -B step_bf_check.py gaps                      (資料の文とのずれを今の表で数える)
 python -B step_bf_check.py k06 DIR                  (K06 を抜けた時刻と返した時刻で比べる)
 python -B step_bf_check.py cut DIR 何本目 本数        (30行: 時刻より後の1分足を消して作り直し、24項目が同じか)"""
 import importlib.util
@@ -233,6 +234,7 @@ def pic_b(d, c, r, g, no):
     bars = max(150, n - a0 + 15, n - born + N + 5 if slant and N else 0); bars = min(bars, 300)
     p = panel(fig, [.035, .525, .60, .40], d, lt, T, bars, f"{I.TFJ[lt]}  場面の線({M.CLS[rep.type]}の線)  [K17 K20 K22 はこの線] 買い=上の線(山)、売り=下の線(谷)")
     o, h, l, cl = d.arr[lt]; px = h if up else l
+    lo_, hi_ = p.ax.get_ylim(); p.ax.set_ylim(lo_ - .06 * (hi_ - lo_), hi_ + .14 * (hi_ - lo_))
     if slant:
         ln = e["ln"]; a, b, touches = int(ln[0]), int(ln[2]), list(ln[4])
         seg(p, ln, a, n, color="#6a1b9a", lw=2)
@@ -381,6 +383,43 @@ def k06(folder):
     print(pd.crosstab([q.src, q.table], q.at_back)); print("違う行の例", q[q.table != q.at_back].id.head(5).tolist(), f"{time.time() - start:.0f}秒")
 
 
+def gaps():
+    """資料の文とコードのずれを、今の表の行で数える(答えは変えない)。"""
+    import re
+    T = both(); L = {s: pd.read_csv(HERE / f"tables/scene_lines_{s}.csv", comment="#", low_memory=False) for s in ("halfyear", "2y_extra")}
+    num = lambda q: dict(q.src.value_counts())
+    w = T.K08_why.str.extract(r"日足 流れ(上|下|様子見)・形(上|下|レンジ|崩れた).*?4時間 流れ(上|下|様子見)・形(上|下|レンジ|崩れた)")
+    opp = np.where(T.side == "買い", "下", "上")
+    ag = (w[0] == opp) | (w[1] == opp) | (w[2] == opp) | (w[3] == opp)
+    print("K08 ○ なのに日足か4時間の流れか形が逆", num(T[(T.K08 == "○") & ag]), "うち日足の流れが逆", num(T[(T.K08 == "○") & (w[0] == opp)]))
+    print("K08 ○ で日足も4時間も様子見", num(T[(T.K08 == "○") & (w[0] == "様子見") & (w[2] == "様子見")]))
+    for tf, jp in (("M15", "15分"), ("M5", "5分")):
+        sh = T.K13_why.str.extract(rf"(?<![0-9]){jp}=(上|下|レンジ|崩れた)")[0]; q = T[(T.tf == tf) & (T.K15 == "○")]
+        print(f"K15 ○({jp})の形(山谷)", sh[q.index].value_counts().to_dict())
+    v = T.K07_why.str.contains("様子見"); print("K07 ○ で様子見の足がある", num(T[v]))
+    print("K06 急騰の売りで×", num(T[(T.K06 == "×") & (T.side == "売り")]), "急落の買いで×", num(T[(T.K06 == "×") & (T.side == "買い")]))
+    for s, l in L.items():
+        g = l[l.after_outcome == "戻って返した"].groupby(["after_back_t", "side"]).first()
+        tie = (g.K06_state != "なし") & (g.K06_fall_pips == g.K06_rise_pips)
+        print(s, "K06 下げ幅=上げ幅(1本の足)で急落扱い", int(tie.sum()), g[tie].K06_state.value_counts().to_dict())
+    for k in ("K17",):
+        q = T[T[k] == "×"]
+        print("K17 × の内訳: 始まりが一番外でない", int(q.K17_why.str.contains(r"一番外=×").sum()), "うち一番外は線の終わり側", int(q.K17_why.str.contains("終わり側").sum()),
+              "両端×", int(q.K17_why.str.contains(r"本=×").sum()), "触れ×", int(q.K17_why.str.contains(r"回=×").sum()), "全×", len(q))
+    q = T[T.K25 == "○"]; st = q.K25_why.str.extract(r"上の線=([^ ]+) 下の線=([^ ]+) ")
+    out = lambda c: ~c.isin(["抜けていない", "抜け失敗"])
+    wrong = np.where(q.side == "買い", ~out(st[0]), ~out(st[1]))
+    print("K25 ○ のうち、入る向きの線は抜けていない(逆の線だけ抜けた)", int(wrong.sum()), "/", len(q))
+    q = T[(T.K33 == "○")]; print("K33 ○ の型", q.K33_why.str.extract(r"^(二つの山|二つの底|三尊|逆三尊)")[0].value_counts().to_dict())
+    q = T[T.K34 == "○"]; r = q.K34_why.str.extract(r"の([0-9.]+)倍")[0].astype(float); print("K34 ○ 差/ATR 最大", r.max())
+    q = T[T.K42 == "○"]; print("K42 ○ 実体2ATR以上", int(q.K42_why.str.contains("強い足").sum()), "/", len(q))
+    for s in ("halfyear", "2y_extra"):
+        q = T[(T.src == s)]; print(s, "K05 買い", q[q.side == "買い"].K05.value_counts().to_dict(), "売り", q[q.side == "売り"].K05.value_counts().to_dict())
+    print("K03 ○ で記録だけの指標が60分以内", num(T[(T.K03 == "○") & T.K03_why.str.contains("記録だけ")]))
+    print("K01 ○ の理由に『入る向きに逆』が2つ以上", num(T[(T.K01 == "○") & (T.K01_why.str.count("入る向きに逆") >= 2)]))
+    print("K14 ○×: 価格", num(T[T.K14 == "×"]))
+
+
 def cut(folder, k, n):
     d0 = None; T = both(); targets_all(); m1, _ = S.load(folder); bad = 0
     idx = [int((j + .5) * len(T) / 30) for j in range(30)][k::n]
@@ -398,6 +437,7 @@ def cut(folder, k, n):
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "counts": counts()
+    elif mode == "gaps": gaps()
     elif mode == "pics": pics(sys.argv[2], int(sys.argv[3]))
     elif mode == "k06": k06(sys.argv[2])
     else: cut(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
