@@ -142,7 +142,7 @@ def draw(d, i, v, x, no):
         ax.set_title(name + ("(場面の線の足)" if tf == ltf else "") + ("(型を見る足)" if tf == stf else ""), fontsize=11, loc="left")
         lo, hi = ax.get_ylim()
         if wy_band:
-            b0, b1 = float(wy_band[2]), float(wy_band[3])
+            b0, b1 = wy_band[1], wy_band[2]
             if b1 >= lo and b0 <= hi:
                 ax.axhspan(max(b0, lo), min(b1, hi), color="#8e44ad", alpha=.16, zorder=0); ax.text(0, min(b1, hi), "役割の帯(K36)", fontsize=8, color="#6c3483", va="top")
         if tf == "H1" and k36["marks"]:                            # K36 の止め・抜け・戻り
