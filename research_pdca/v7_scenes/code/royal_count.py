@@ -7,11 +7,13 @@
 損切りの目印の山谷を、入る前にもう越えている場面が 1 つでもあれば止まる(D69。追記 17)。入り方・損切り・利確を変えた形は別の物(追記 16・17)で、ここでは数えない。"""
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
+os.chdir(ROOT)                                 # 値段の足は repo の一番上からの道で読む。どこから動かしても同じにする
 sys.path.insert(0, str(ROOT / "scripts"))
 import study_gate  # noqa: E402
 study_gate.require(FOLDER)

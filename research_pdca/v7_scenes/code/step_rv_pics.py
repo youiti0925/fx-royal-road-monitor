@@ -99,7 +99,9 @@ def main():
     per = 1 if "--1枚1回" in argv else 4; argv = [x for x in argv if x != "--1枚1回"]      # 90KB 以下にできるのは 1 枚 1 回だけ(4 回は約 230KB)
     if "--ページ" in argv: i = argv.index("--ページ"); part = tuple(map(int, argv[i + 1].split("-"))); argv = argv[:i] + argv[i + 2:]
     a = R.mode(argv); out = a.place or OUT
-    files, _ = R.tables(True) if a.fake else ((R.FOLDER / f"TRADES_{R.ROUND}.csv", R.FOLDER / f"REVIEW_{R.ROUND}_下書き.csv"), None)
+    made = [a.place / f"TRADES_{R.ROUND}.csv", a.place / f"REVIEW_{R.ROUND}_下書き.csv"] if a.place else []
+    if made and all(p.exists() for p in made): files = made      # 置き場にもう表があれば作り直さない(並列で同じファイルを書き合わない)
+    else: files, _ = R.tables(True) if a.fake else ((R.FOLDER / f"TRADES_{R.ROUND}.csv", R.FOLDER / f"REVIEW_{R.ROUND}_下書き.csv"), None)
     T, paths = R.trades(a.fake); words = R.read(files[1]).set_index("name").to_dict("index")
     order = T.assign(_k=T["勝ち負け"].map({"負け": 0, "勝ち": 1, "まだ": 2})).sort_values(["_k", "入る時刻", "id"]).to_dict("records")
     pages = [order[i:i + per] for i in range(0, len(order), per)]; total = len(pages)
