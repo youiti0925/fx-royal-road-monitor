@@ -62,3 +62,9 @@ docs/research/v7_scenes/step_cx2a/CX2a_NG_X2435.png,yes,K25 × 売り。下の�
 docs/research/v7_scenes/step_cx2/CX2_TF_01.png,half,BL0038 売り。三角の下の線を抜けた足と次の足は合う。K28 の「8 回目の抜け」のとおり、線を何度も出入りしている。2 行目の字が日足の題と重なる
 docs/research/v7_scenes/step_cx2/CX2_TF_02.png,no,BL0057 売り。外へ出た足は大きい陰線(見た目で普段の幅の 1 本分以上)なのに、K42 は次の足から数えて 0.25 倍で ×。抜けた足の取り違え。題の字も重なる
 docs/research/v7_scenes/step_cx2/CX2_TF_03.png,half,BL0076 売り。三尊と三角の抜けは合う。K42 は「1.00 倍で ×」と見え、四捨五入で分からない。題の字が重なる
+docs/research/v7_scenes/step_cx2/CX2_TF_01_v2.png,yes,BL0038 売り。上昇ウェッジの下の線を終値で抜けた足と次の足は合う。ただし 8 回目の抜けで、夜の間ずっと線の外にいた。弱い抜けとして回数の列で比べる
+docs/research/v7_scenes/step_cx2/CX2_TF_02_v2.png,yes,BL0057 売り。15 分足の対称三角の下抜け。抜けた足の実体が 1.33 倍で大きいのは目でも見える
+docs/research/v7_scenes/step_cx2/CX2_TF_03_v2.png,yes,BL0076 売り。三尊の首と三角の下の線を同時に割っている。実体 0.995 倍で × は決まりどおり
+docs/research/v7_scenes/step_cx2/CX2_TF_04_v2.png,half,BL0113 買い。上の線を 11:05 に抜けた後、2 本が線の中へ戻っている。今の抜けは 11:20 からなのに、始まりの印が 11:05 に付いている
+docs/research/v7_scenes/step_cx2/CX2_TF_05_v2.png,half,BL0116 買い。BL0113 と同じ取引。始まりの印が 11:05 に付いている
+docs/research/v7_scenes/step_cx2/CX2_TF_06_v2.png,half,BL0141 売り。線の外へ出たのは 08:45 の足なのに、始まりの印は 08:50 に付いている

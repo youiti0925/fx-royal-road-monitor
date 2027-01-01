@@ -2,6 +2,7 @@
 今の形 = scenes.slant_neck の斜めの線の部分そのまま。0.3 の形 = v6h.line_of_side の割れの見方だけ(+.001 → その足の ATR の 0.3 本分以上)を、この実行の中だけで差し替える(ファイルは直さない)。
 python -B step_dq2_scan.py run 控えの場所 now|th [秒] / count 控えの場所 / depth 控えの場所"""
 import importlib.util
+import os
 import pickle
 import sys
 import time
@@ -10,7 +11,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 sp = importlib.util.spec_from_file_location("v7scenes", HERE / "code/scenes.py"); S = importlib.util.module_from_spec(sp); sys.modules["v7scenes"] = S; sp.loader.exec_module(S)
 read, np, pd, v6h = S.read, S.np, S.pd, S.v6h
-A, Z, TH = "2022-09-01", "2023-02-28", .3
+A, Z, TH = "2022-09-01", "2023-02-28", .3   # count/depth の期間。run は環境変数 DQ2_A, DQ2_Z で広げられる
 
 
 def line_of_side_th(c, tf, up, n, N, alive):
@@ -53,13 +54,13 @@ def bar(d, i):
     return out
 
 
-def days():
-    return [str(x)[:10] for x in pd.date_range(A, Z)]
+def days(a=None, z=None):
+    return [str(x)[:10] for x in pd.date_range(a or A, z or Z)]
 
 
 def run(folder, mode, budget):
     p = Path(folder); start = time.time()
-    todo = [x for x in days() if not (p / f"{mode}_{x}.pkl").exists()]
+    todo = [x for x in days(os.environ.get("DQ2_A"), os.environ.get("DQ2_Z")) if not (p / f"{mode}_{x}.pkl").exists()]
     if not todo: print("残り 0 日"); return
     if mode == "th": v6h.line_of_side = line_of_side_th
     _, c = S.load(folder); d = read.prep(c); done = 0

@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。step_cx2_trirows.py の段の結果を表にまとめ、数え、絵 6 枚を描く。勝ち負けは計算しない。
-python -B code/step_cx2_trirows_out.py table / pics"""
+python -B code/step_cx2_trirows_out.py table / pics / k24(K24 だけ取り直す)"""
 import gzip
 import importlib.util
 import pickle
@@ -27,6 +27,27 @@ def ban():
     return got
 
 
+def k24_col(confirmed=True):
+    """-> 元の id ごとの K24 の主(step_cz_k24_tri)。組=確かめ後 / 今の形。"""
+    K = rd("step_cz_k24_tri.csv.gz"); K = K[K.組 == ("確かめ後" if confirmed else "今の形")]
+    K = K.assign(id=K.id.str.replace("_cf", "", regex=False)).set_index("id")["K24_tri_main" if "K24_tri_main" in K.columns else "K24_tri"]
+    assert K.index.is_unique
+    return K
+
+
+def k24():
+    """K24 だけ取り直して trirows と数の表を書き直す(1 つの命令)。"""
+    head = gzip.decompress(OUTTAB.read_bytes()).decode().split("\n", 1)[0] + "\n"
+    R = rd(OUTTAB.name); K = k24_col(); assert set(R.元のid) <= set(K.index)
+    old = R.K24.copy(); R["K24"] = [K[i] for i in R.元のid]
+    OUTTAB.write_bytes(gzip.compress((head + R.to_csv(index=False)).encode(), mtime=0))
+    C = pd.read_csv(TAB / "step_cx2_trirows_counts.csv"); j = C.index[C["item"] == "K24"][0]
+    for w, a in (("○", OK), ("×", NG), ("まだ", "まだ")): C.loc[j, f"確かめ89_{w}"] = int((R.K24 == a).sum())
+    C.loc[j, "確かめ89_ほか"] = int((~R.K24.isin([OK, NG, "まだ"])).sum())
+    C.to_csv(TAB / "step_cx2_trirows_counts.csv", index=False)
+    print("K24", R.K24.value_counts().to_dict(), "変わった行", int((old != R.K24).sum()))
+
+
 def merged(s):
     """主に使う答え = 三角の行の作り方(s5)+ 後の列(s7)+ K09・K47〜K50(s6)。"""
     R = T.rows_frame(s).set_index("id", drop=False); o7, o6 = T.load("s7", s), T.load("s6", s); o5 = T.load("s5", s)
@@ -36,11 +57,18 @@ def merged(s):
         for k, v in o7[i].items():
             if k in ITEMS: r[k] = v
         r.update({k: v for k, v in o6[i].items() if k in ITEMS}); r.update({f"{k}_chain": v for k, v in raw.items()})
-        r["K41_name"] = o5[i]["K41_name"]; r["K33_step"] = o7[i]["K33_step"]
+        r["K41_name"] = o5[i]["K41_name"]; r["K33_step"] = o7[i]["K33_step"]; r["brk_t"] = o7[i]["brk_t"]
+        r["K42_body"] = o7[i]["K42_body"]; r["K42_lastbar"] = raw["K42"]
         for k in T.load("s5", s)[i]["o"]:
             r.setdefault(k, o5[i]["o"][k])
         rows.append(r)
-    return pd.DataFrame(rows).astype(str)
+    X = pd.DataFrame(rows).astype(str)
+    K = k24_col(T.base_set(s) == "cf")
+    assert set(X.id) <= set(K.index), "K24 の表に無い行"
+    X["K24"] = [K[i] for i in X.id]
+    if T.base_set(s) == "cf": X["K44"] = [T.load("k44", "cf")[i] for i in X.id]
+    else: X["K44"] = [rd("step_bn_items2.csv.gz").set_index("id").K44[i] for i in X.id]
+    return X
 
 
 def table():
@@ -54,7 +82,8 @@ def table():
                            line_key=ev.line_key[r.id] if r.id in ev.index and ev.side[r.id] == r.向き else "TC" + r.id, e2_px=r.入る値段, stop=r.損切り, tp=r.利確) for r in X.itertuples()])
     U = pd.concat([U, V], ignore_index=True).assign(e2_t="", src="行", e2_status="入る")
     mm = dict(t=mt, bl=m1.BidLow.values.astype(float), bh=m1.BidHigh.values.astype(float), ah=m1.AskHigh.values.astype(float), al=m1.AskLow.values.astype(float))
-    H = N.holding(mm, U); assert ((H.held_same_side == "○") | (H.opens == "○")).all(); held = dict(zip(U.id, H.held_same_side))
+    H = N.holding(mm, U); assert ((H.held_same_side == "○") | (H.opens == "○")).all(); held = dict(zip(U.id, H.held_same_side))  # 主・重ねの決まりは step_cy_build.py「持っているか」と同じ(step_bn_events.holding: 同じ向きを持っていれば重ね)
+    print("線の行で、確かめ後の三角を混ぜると主・重ねが変わる行", sum(("主" if held[r.id] == NG else "重ね") != r.数える組 for r in line.itertuples()), "/", len(line), "混ぜる前の主", int((line.数える組 == "主").sum()), "混ぜた後", sum(held[r.id] == NG for r in line.itertuples()))
     rows = []; seen = {}; BAN = ban()
     order = X.assign(_t=X.入る時刻_utc).sort_values(["_t", "id"])
     dup = {}
@@ -75,7 +104,7 @@ def table():
         same = line[line["向き"] == x["向き"]]
         near = OK if (abs(pd.to_datetime(same.入る時刻_utc) - pd.Timestamp(Te)) <= pd.Timedelta("30min")).any() else NG
         o.update(元のid=i, 確かめ_向きは今と=c_.向きが今と, 印_同じ抜けの2行目以後=c_.同じ抜けの2行目以後, 印_時刻と向きが同じ行あり=dup[i], 印_線の場面と30分以内同じ向き=near,
-                 印_最後の20=OK if i in BAN else NG, K42_外へ出た足から=T.load("s1", "cf")[i]["K42_out"], K33_step=x["K33_step"])
+                 印_最後の20=OK if i in BAN else NG, K42_out=T.load("s1", "cf")[i]["K42_out"], K42_lastbar=x["K42_lastbar"], K42_body=x["K42_body"], brk_t=x["brk_t"], K33_step=x["K33_step"])
         rows.append(o)
     R = pd.DataFrame(rows); assert len(R) == len(X) and R.id.is_unique
     OUTTAB.write_bytes(gzip.compress(("# 実験。観測専用 / READY通知不可 / 売買未使用。三角の主=確かめてから入る形(2倍以上の行)。列の並びは step_cy_trades と同じ+後ろに印。45項目は入る時刻。勝ち負けは計算していない。作り方 code/step_cx2_trirows.py, _out.py。\n" + R.to_csv(index=False)).encode(), mtime=0))
@@ -104,7 +133,22 @@ def pics():
     R = rd(OUTTAB.name); z = R[(R.印_最後の20 == NG)]
     pick = z.iloc[np.sort(np.random.RandomState(515).choice(len(z), 6, replace=False))]
     src = (HERE / "code/step_cx2_tri_k33.py").read_text(encoding="utf-8")
-    for a, b in (("CX2_TK_", "CX2_TF_"), ("top=.92", "top=.945"), ("抜けた足の終わり)", "確かめた次の足の終わり)"), ("三角は抜けた足の終わりで入る", "三角は確かめた次の足の終わりで入る")):
+    for a, b in (("CX2_TK_", "CX2_TF_"), ("top=.92", "top=.915"), ("抜けた足の終わり)", "確かめた次の足の終わり)"), ("三角は抜けた足の終わりで入る", "三角は確かめた次の足の終わりで入る")):
+        assert a in src, a; src = src.replace(a, b)
+    n = 1
+    while any((HERE.parents[1] / "docs/research/v7_scenes/step_cx2").glob(f"CX2_TF_*{'' if n == 1 else f'_v{n}'}.png" if n > 1 else "CX2_TF_??.png")): n += 1      # 同じ名前で上書きしない
+    if n > 1: src = src.replace('f"CX2_TF_{no:02d}.png"', 'f"CX2_TF_{no:02d}_v%d.png"' % n); assert "_v%d" % n in src
+    # 今の抜けが始まった足の矢印と、K42 の文(主=その足から入るまで。小数 3 桁)
+    for a, b in (("            for j, word, col in marks:\n", """            bk = int(x["_bt5"])
+            if any(m[0] == bk for m in marks): marks = [(j, w + "=今の抜けの始まり" if j == bk else w, c_) for j, w, c_ in marks]
+            else: marks = marks + [(bk, "今の抜けが始まった足", "#d35400")]
+            for j, word, col in marks:
+"""), ('if t == "M5" or word == "外へ出た足":', 'if t == "M5" or word.startswith("外へ出た足") or "今の抜け" in word:'),
+                 ('off = 42 if word.startswith("外へ出た足") else', 'off = 60 if word == "今の抜けが始まった足" else 42 if word.startswith("外へ出た足") else'),
+                 ('K38=o["K38_why"], K42=o.get("K42_why", "") + f"(抜けた足から入るまでの一番大きい実体 ATRの {o.get(\'k42_max_body_atr\')} 倍)", K43=',
+                  'K38=o["K38_why"], K42=f"今の抜けが始まった足 {x[\'brk_t\']} から入るまで。入る向きの一番大きい実体 = ATRの {float(x[\'K42_body\']):.3f} 倍。前の答え(最後の1本だけ)= {x[\'K42_lastbar\']}", K43='),
+                 ('if o.get(k) != x[k]]', 'if o.get(k) != x["K42_lastbar" if k == "K42" else k]]'),
+                 ('K42="抜けの向きに実体 ATR×1.0 以上の足"', 'K42="今の抜けの足から入るまでに、抜けの向きの実体 ATR×1.000 以上(逆のひげが実体より長くない)の足"')):
         assert a in src, a; src = src.replace(a, b)
     K = {"__name__": "tf_draw", "__file__": str(HERE / "code/step_cx2_tri_k33.py")}; exec(compile(src, "tf_draw", "exec"), K)
     bn = _load("trbnp", "step_bn_items.py"); m1, c, d = bn.A.load(); new = bn.news(); order = bn.tris(d); Y = T.ids_of("cf")[1]
@@ -118,8 +162,9 @@ def pics():
         o = bn.one(d, c, y, order[int(i[2:]) - 1][1], new); bn.line_entry = real
         v = dict(y=y, o={a: str(b) for a, b in o.items()}, e=got["e"])
         why = "首の型が成立" if x["K33_step"] and o["K33"] == OK else x["K33_step"]
+        x["_bt5"] = d.n_at("M5", np.datetime64(x["brk_t"], "ns")) - 1
         K["draw"](d, i, v, x, dict(K36_kept=x["K36"]), dict(K33_tri=x["K33"], 理由=why), no)
 
 
 if __name__ == "__main__":
-    dict(table=table, pics=pics)[sys.argv[1]]()
+    dict(table=table, pics=pics, k24=k24)[sys.argv[1]]()

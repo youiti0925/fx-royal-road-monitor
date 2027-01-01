@@ -208,6 +208,7 @@ def rows_frame(s):
 def s6(s):
     """step_ck_tri を読み込み、K09・K47〜K50 を入る時刻で付ける。K33_tri・K36_kept は s7 の表。"""
     R = rows_frame(s); ids = list(R.id); o7 = load("s7", s)
+    R["K42"] = [o7[i]["K42"] for i in ids]                        # K47〜K50 の式にも主の K42 を渡す
     os.environ["CK_ROWS"] = "trirows_in.csv"; OVR["trirows_in.csv"] = R.assign(形="x")          # 読み込む時の繰り返しは 0 行にする
     OVR["step_cx2_k33tri.csv.gz"] = strs([dict(id=i, K33_tri=o7[i]["K33"]) for i in ids]); OVR["step_cx2_k36.csv.gz"] = strs([dict(id=i, K36_kept=o7[i]["K36"]) for i in ids])
     OVR["step_bn_items.csv.gz"] = strs(list(load("s1", s).values())); OVR["step_bn_items2.csv.gz"] = strs(list(load("s2", s).values()))
@@ -245,17 +246,36 @@ def s7(s):
     while not CX.k25(): pass
     k25 = pickle.loads((CX.WORK / "k25.pkl").read_bytes())
 
+    K24 = rd("step_cz_k24_tri.csv.gz"); K24 = K24[K24.組 == ("確かめ後" if base_set(s) == "cf" else "今の形")]
+    brk_t = K24.assign(id=K24.id.str.replace("_cf", "", regex=False)).set_index("id"); brk_t = brk_t.brk_t.where(brk_t.brk_t != "", brk_t.抜けた足_終わり)      # 今の抜けが始まった足(終わりの時刻)。今の形は抜けた足
+
+    o2 = load("s2", s)                                            # K28 の外へ出た足(前の足の終値が線の中・その足の終値が線の外)
+
     def f(i, y):
         d2 = cutd(B.read, m1, y)[2] if s.endswith("_cut") else d
-        r = R.loc[i]; Ts = r["入る時刻_utc"][:16]; T = np.datetime64(Ts, "ns"); sg = 1 if r.向き == "買い" else -1; o = o5[i]["o"]; b = o1[i]
+        r = R.loc[i]; out_t = re.search(r"外へ出た足(\d{4}-\d\d-\d\dT\d\d:\d\d)", o2[i]["K28_why"])[1]; Ts = r["入る時刻_utc"][:16]; T = np.datetime64(Ts, "ns"); sg = 1 if r.向き == "買い" else -1; o = o5[i]["o"]; b = o1[i]
         ans, step = K33.k28_step(str(b["K28_why"]))
         k33 = OK if b["K33"] == OK else ans
         k02 = o["K02"]
         if k02 == "分からない": k02 = B.N1.k02_k05(Ts, r.向き, float(r["入る値段"]), new2)["K02_2y"]
         T_ = pd.Timestamp(Ts); hit = any(q.start - H <= T_ <= q.stop + H for q in conf.itertuples())
-        return dict(K33=k33, K33_step=step, K36=K36.kept(d2, T, sg)["kept"], K02=k02, K03=NG if hit else o["K03"], K25=k25.get(i, {}).get("K25_fix", o["K25"]),
+        # K42 の主: 今の抜けが始まった足から入る時刻まで(線の行と同じ step_bi_table.k42_since)
+        xl = dict(d=d2, sg=sg, R=dict(T=Ts + ":00"))
+        k42 = B.BI.k42_since(xl, out_t); n5 = d2.n_at("M5", T); bars = B.I._m5(xl, d2.n_at("M5", np.datetime64(out_t, "ns")) - 1, n5)
+        body = max([k["body"] for k in bars if k["colour"] == sg], default=0.0)
+        k42_bn = B.BI.k42_since(xl, brk_t[i])["k42_from_break_1atr"]          # 比べる列: BN の brk_t から
+        return dict(K42=k42["k42_from_break_1atr"], K42_body=round(float(body), 3), brk_t=brk_t[i], out_t=out_t, K42_brk_t=k42_bn, K33=k33, K33_step=step, K36=K36.table_word(K36.kept(d2, T, sg)["kept"]), K02=k02, K03=NG if hit else o["K03"], K25=k25.get(i, {}).get("K25_fix", o["K25"]),
                     K05=B.N1.k02_k05(T, r.向き, float(r["入る値段"]), NEWS)["K05_announced"], K41=CZ.judge(o["K41"], CZ.side_of(o5[i]["K41_name"], sg, B.I.NAME_SIDE)))
     run_rows("s7", s, f)
+
+
+def k44(s):
+    """K44 = 指標を外しても同じ三角が見つかるか。三角の見つかり方の話なので今の抜けの足(step_bl_tri)で見る。397行に無い行だけ step_bn_items2.run_k44 を呼ぶ。"""
+    have = rd("step_bn_items2.csv.gz").set_index("id").K44.to_dict(); ids = ids_of("cf")[0]; need = [i for i in ids if i not in have]
+    T2 = _load("trk44", "step_bn_items2.py"); B = rd("step_bl_tri.csv.gz").set_index("id", drop=False)
+    T2.N1.tri_rows = lambda: B.loc[need].reset_index(drop=True); T2.WORK = WORK; T2.run_k44()
+    got = pickle.loads((WORK / "k44.pkl").read_bytes()); have.update({i: got[i][0] for i in need})
+    save("k44", "cf", {i: have[i] for i in ids})
 
 
 if __name__ == "__main__":

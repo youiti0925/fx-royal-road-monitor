@@ -1,6 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順DQ2の(1)(2): K20_need = 抜けでもない理由(浅い終値・触れの間4本)だけで消えた線が、入る値段のそばでまだ抜けていないか。
 勝ち負け・到達は読まない。入る時刻より後の足は使わない。元の列は K20_anyloss として残す。線の作りは step_dq_k20(owner_lines)と同じ。
 そば = 入る時の線の値段が入る値段から 5分足ATR×2 以内。深さ・まだ抜けていない は 0.3 本分で測る: 主 = 線の足の ATR(その足ごと)、別 = 入る時の 5分足 ATR。
+両端の後だけ浅く割れた線も K28 ではまだ抜けていないので ×(理由「端の後」)。それを入れない前の答えは K20_need_v1。
 python -B step_dq2_k20.py table / pics"""
 import importlib.util
 import sys
@@ -53,10 +54,11 @@ def table():
     for i in X.main.id:
         q, mm = X.cands(i); x = X.main.loc[i]; r = dict(id=i, 数える組=x.数える組, 形=x.形, K20_anyloss=x.K20)
         for m, sfx in (("tf", ""), ("m5", "_5分ATR")):
-            got = pick(q, m, ("ア", "イ", "両方")); w = {z[f"why_{m}"] for z in got}
+            v1 = pick(q, m, ("ア", "イ", "両方")); w = {z[f"why_{m}"] for z in v1}; aft = pick(q, m, ("端の後だけ浅い",)); got = v1 or aft
             r[f"K20_need{sfx}"] = "対象外" if not q else NG if got else OK
-            r[f"理由{sfx}"] = "両方" if "両方" in w or {"ア", "イ"} <= w else (w.pop() if w else "")
-            r[f"本数{sfx}"] = len(got); r[f"端の後だけ浅い本数{sfx}"] = len(pick(q, m, ("端の後だけ浅い",)))
+            r[f"理由{sfx}"] = "両方" if "両方" in w or {"ア", "イ"} <= w else (w.pop() if w else "端の後" if aft else "")
+            r[f"本数{sfx}"] = len(v1) + len(aft); r[f"端の後だけ浅い本数{sfx}"] = len(aft)
+            r[f"K20_need{sfx}_v1"] = "対象外" if not q else NG if v1 else OK
             if not sfx:
                 z = got[0] if got else None
                 r.update(線の足=mm["tf"] if z else "", 端1_t=z["a_t"] if z else "", 端1=z["a_px"] if z else "", 端2_t=z["b_t"] if z else "", 端2=z["b_px"] if z else "",
@@ -65,8 +67,8 @@ def table():
     T = pd.DataFrame(rows); T.to_csv(TAB / "step_dq2_k20.csv.gz", index=False, compression=GZ)
     for g, t in T.groupby("数える組"):
         for sfx in ("", "_5分ATR"):
-            extra = int(((t[f"K20_need{sfx}"] == OK) & (t[f"端の後だけ浅い本数{sfx}"] > 0)).sum())
-            print(g, len(t), f"K20_need{sfx}", t[f"K20_need{sfx}"].value_counts().to_dict(), "理由", t[f"理由{sfx}"].value_counts().drop("", errors="ignore").to_dict(), "○のうち端の後だけ浅い線がある行", extra)
+            extra = int(((t[f"K20_need{sfx}_v1"] == OK) & (t[f"K20_need{sfx}"] == NG)).sum())
+            print(g, len(t), f"K20_need{sfx}", t[f"K20_need{sfx}"].value_counts().to_dict(), "理由", t[f"理由{sfx}"].value_counts().drop("", errors="ignore").to_dict(), "端の後で ○→×", extra)
         print(g, "K20_anyloss", t.K20_anyloss.value_counts().to_dict())
 
 

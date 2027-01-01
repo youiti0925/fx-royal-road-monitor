@@ -60,8 +60,25 @@ old_tp = rd("step_cv_trades.csv.gz").set_index("id")["利確"].to_dict()
 old_tp.update(rd("step_cy_added_materials.csv.gz").set_index("id")["利確_old"].to_dict())
 PRICE_OLD = "K47 K48 K49 K50 K52 K53 K54 K56 K57".split()
 T24 = rd("step_cz_k24t.csv.gz").set_index("id")
+NOTYET = "まだ作っていない"
+dc2 = rd("step_dc2_cols.csv.gz").set_index("id")
+dc3 = rd("step_dc3_cols.csv.gz").set_index("id") if (TAB / "step_dc3_cols.csv.gz").exists() else None
+def from_dc(col, ids):                                   # dc2 の列。dc2 に無い行は dc3(出来ていれば)、無ければ「まだ作っていない」(古い○×は残さない)
+    out = {}
+    for i in ids:
+        v = dc2[col].get(i, "")
+        if v in ("", "内訳の表が無い"): v = (dc3[col].get(i, "") if dc3 is not None and col in dc3 else "") or NOTYET
+        out[i] = v
+    return pd.Series(out)
+MERGE["K57"] = ("step_dc_cols.csv.gz", "K57_fix"); OVM["K57"] = rd("step_dc_cols.csv.gz").set_index("id").K57_fix.reindex(cd.id).fillna(NOTYET).replace("", NOTYET)   # 表に無い139行(落ちた)も古い○を残さない
+MERGE["K48"] = ("step_dc2_cols.csv.gz(無い行は step_dc3_cols)", "K48_fix"); OVM["K48"] = from_dc("K48_fix", cd.id)
+MERGE["K30"] = ("step_dc2_cols.csv.gz(無い行は step_dc3_cols)", "K30_fix"); OVM["K30"] = from_dc("K30_fix", cd[cd["形"] != "c"].id)   # 三角は CK のまま
+print("dc3", "まだ無い" if dc3 is None else len(dc3), {k: int((OVM[k] == NOTYET).sum()) for k in ("K48", "K30")})
 K41E = rd("step_cz_k41_entry.csv.gz").set_index("id").K41_entry; K41DIF = []
-TRI24 = "三角の行は空欄: 抜けた線の帯に届いてから反転の足、で作る物がまだ無い(元の表の値は列 K24_ck)"
+t3 = rd("step_cz_k24_tri.csv.gz"); t3 = t3[t3["組"] == "今の形"].set_index("id")
+K24T = t3["K24_tri_main" if "K24_tri_main" in t3 else "K24_tri"]
+TRI24 = "step_cz_k24_tri の今の形(0.3ATR以上の実体で外へ閉じた足=届いた足)。入る時刻=抜けた足の終わりなのでまだ"
+PAIR = pickle.loads((Path(sys.argv[1]) / "k33pair.pkl").read_bytes())     # 三角と同じ組の線の行: 三角の場面の時刻の K33 を写さない(step_ck_k33pair.py)
 rows, errs = [], {}
 for r in cd.to_dict("records"):
     i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"], CY=r.get("CY", ""), 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], 損切り=r["損切り"], 利確=r["利確"])
@@ -73,21 +90,25 @@ for r in cd.to_dict("records"):
         e, s, t = float(r["入る値段"]), float(r["損切り"]), float(r["利確"]); sg = 1 if r["向き"] == "買い" else -1
         new["K56"] = OK if check(sg, e, s, t)[0] else NG; errs[i] = ""
         new["K52"] = new["K57"] = new["K54"] = OK              # 損切り・利確の値段がある行だけが表にある(上の float で確かめた)
-    keep = {k: new[k] for k in list(MERGE) + ["K33", "K47", "K48", "K49", "K50"]}
+    keep = {k: new[k] for k in list(MERGE) + ["K33", "K47", "K48", "K49", "K50", "K57", "K30"]}
     keep["K05"], keep["K41"] = new["K05"], new["K41"]
     keep.update({k: str(BEFORE[i][k]) for k in ("K47", "K48", "K49", "K50") if i in BEFORE})
     src = {}
     for k, ser in OVM.items():
         if i in ser.index and not (k == "K24" and r["形"] == "c"): new[k] = ser[i]; src[k] = MERGE[k][0]          # 他の手順の列。三角の行にも当てる
     if K33TRI is not None and r["形"] == "c" and i in K33TRI.index: new["K33"] = K33TRI[i]
-    if i in TRI and "new" in TRI[i]: new.update(TRI[i]["new"])
+    if i in TRI and "new" in TRI[i]: new.update({k: v for k, v in TRI[i]["new"].items() if k != "K48"})   # K48 は K48_fix が主
+    if i in PAIR:
+        new["K33"] = PAIR[i]["K33"]; new.update({k: PAIR[i]["price"][k] for k in ("K47", "K49", "K50")})   # K48 は K48_fix が主
     new["K05"] = k05_ann(r)
     nm = names41[i] if r["形"] != "c" else trinm.get(i, "")
     new["K41"] = cz.judge(new["K41"], cz.side_of(nm, 1 if r["向き"] == "買い" else -1, B.I.NAME_SIDE))
     if r["形"] != "c":
-        if new["K41"] != K41E[i]: K41DIF.append((i, new["K41"], K41E[i]))
-        new["K41"] = K41E[i]
-    if r["形"] == "c": new["K24"] = ""
+        if i in K41E.index:                      # 表に無い行(CY で増えた55行)は上の judge の答え
+            if new["K41"] != K41E[i]: K41DIF.append((i, new["K41"], K41E[i]))
+            new["K41"] = K41E[i]
+    if r["形"] == "c": new["K24"] = K24T[i]
+    for c in ("sign2_wick_atr", "sign2_range_atr", "sign2_cross"): o[c] = T24[c][i] if i in T24.index and r["形"] != "c" else ""
     o["K24_fix"] = T24.K24_fix[i] if i in T24.index and r["形"] != "c" else ""
     o["K24_sign"] = T24.K24_sign[i] if i in T24.index and r["形"] != "c" else ""
     o["K41_name"] = nm; o["利確_old"] = old_tp.get(i, "");
@@ -125,7 +146,8 @@ for r in X.to_dict("records"):
             c_ = cd.set_index("id").loc[i]; q = check(1 if c_["向き"] == "買い" else -1, float(c_["入る値段"]), float(c_["損切り"]), float(c_["利確"])); t = f"損切り {q[1]}pips 利確 {q[2]}pips = {q[3]:.2f}倍"
         elif r["形"] == "c": t = "三角の抜けの行: 入る時刻=場面の時刻。前の表(step_bn_items2)の理由のまま"
         if k == "K33" and K33TRI is not None and r["形"] == "c": t = "step_cx2_k33tri の K33_tri"
-        if r["形"] == "c" and i in TRI and k in TRI[i].get("why", {}): t = TRI[i]["why"][k]
+        if r["形"] == "c" and i in TRI and k != "K48" and k in TRI[i].get("why", {}): t = TRI[i]["why"][k]
+        if k == "K33" and i in PAIR: t = "入る時刻で作り直し(三角の場面の時刻の答えを写さない)。 " + PAIR[i]["why"]
         if k == "K05": t = "K05_announced(発表後版)を入る時刻・入る値段で。K05_2y の答えは列 K05_2y"
         if k == "K24" and r["形"] == "c": t = TRI24
         if k == "K41": t = "逆向きの名前だけなら×(step_cz_cols の judge)。名前は列 K41_name。 " + str(t)
@@ -143,7 +165,7 @@ for k in ITEMS:
     if k == "K05": line_src = tri_src = "K05_announced を step_ck_merge で入る時刻・値段から"
     if k == "K41": line_src += " → 同じ向きだけ○(step_cz_cols の judge)"; tri_src += " → 同じ向きだけ○"
     if k in "K52 K54 K56 K57".split(): tri_src = "step_ck_merge が行の損切り・利確(直した利確)で"
-    if k == "K24": tri_src = "空欄(作る物がまだ無い)"
+    if k == "K24": tri_src = "step_cz_k24_tri の今の形の K24_tri(106行とも まだ)"
     if k == "K41": line_src = "step_cz_k41_entry の K41_entry"
     SRC.append(dict(item=k, 主の列=k, 線の行=line_src, 三角の行=tri_src))
 pd.DataFrame(SRC).to_csv(TAB / "step_ck_source.csv", index=False)
