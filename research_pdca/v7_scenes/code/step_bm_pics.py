@@ -18,7 +18,7 @@ def picks():
     j = t.set_index("id").join(d[["K40_h5", "K40_h6", "K40_h56", "K40_h5_why", "K40_h6_why", "line_tf", "atr_line_pips", "atr_scene_pips", "k31_void"]])
     j["K49_new"] = o.K49; j["K40_main"] = o.K40; j["K49_old_line"] = o.K49_line_old; j = j.reset_index()
     rng = np.random.default_rng(20270107); got, times = [], []
-    for mask, n in ((j.K49_new != j.K49_old_line, 2), ((j.K40_h5 != j.K40) & (j.K40_h5 == "○"), 1), ((j.K40_h5 != j.K40) & (j.K40_h5 == "×"), 1),
+    for mask, n in ((j.K49_new != j.K49_old_line, 2), ((j.K40_h5 != j.K40) & (j.K40_h5 == "○"), 2), ((j.K40_h5 != j.K40) & (j.K40_h5 == "×"), 1),
                     ((j.K40_h6 != j.K40) & (j.K40_h6 == "×"), 2)):
         pool = j[mask]; c = 0
         print("変わった行", int(mask.sum()))

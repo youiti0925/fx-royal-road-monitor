@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bt/BT_01.png,三角の勢いの列,yes,右下がりの線を 0.9 pips 抜けた所。直前に線の内側へ一度戻っていて、j1 の×は目と合う
+docs/research/v7_scenes/step_bt/BT_02.png,三角の勢いの列,yes,線から 8.4 pips 上で、直近 5 分は伸びていない。j4 の×と j6 の×は目と合う
+docs/research/v7_scenes/step_bt/BT_03.png,三角の勢いの列,yes,急に落ちて戻した後の抜け。j5 の×(半分戻した)は目と合う。2 倍に足りず見送りと出ている
+docs/research/v7_scenes/step_bt/BT_04.png,三角の勢いの列,half,勢いの列は合う。型の名前が上昇三角だが、上の線は右上がりで平らでない
+docs/research/v7_scenes/step_bt/BT_05.png,三角の勢いの列,yes,動きの無い時間の小さい抜け。1 分足 5 本のうち外は 2 本で、j1 の×は目と合う
+docs/research/v7_scenes/step_bt/BT_06.png,三角の勢いの列,yes,上の線の上に出た。利確が 5 pips しか無く、見送りと出ている

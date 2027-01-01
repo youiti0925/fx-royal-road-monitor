@@ -48,7 +48,7 @@ def derived(folder):
         t10 = read("step_ba5_t10.csv.gz", p).reindex(ids); be = read("step_be_{p}.csv.gz", p).reindex(ids)
         for i in ids:
             a, b, t = ba.loc[i], b3.loc[i], t10.loc[i]; sg = 1 if base.at[i, "side"] == "買い" else -1
-            o = dict(id=i, period=p)
+            o = dict(id=i, period=p, rep_type=a.rep_type, line_now=a.line_now, k53_right_px=a.k53_right_px, atr_m5_pips=a.atr_m5_pips, s6_ok=b.s6_ok, s6_px=b.s6_px, t10_px=t.t10_px, t10_src=t.t10_src)
             if b.s6_ok != "置ける": o.update(K53_s6="置けない", K54_s6="置けない")
             else:
                 v = float(b.s6_px); line = float(a.line_now); a5 = float(a.atr_m5_pips) / 100; out_line = sg * (line - v)
