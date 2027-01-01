@@ -1,0 +1,74 @@
+"""実験。観測専用。royal_count.py の試験。本物の値動き・本物の表・本物の結果は読まない(作り物の SYN の id だけ)。
+最初に、本物の門ではこの調査が止まる事を確かめる。その後の試験だけ、門を「作り物しか数えない」印付きの物に置き換える。"""
+import importlib.util
+import sys
+import types
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+import study_gate as real
+try: real.require(HERE); STOPPED = False
+except SystemExit: STOPPED = True
+import numpy as np, pandas as pd
+
+
+def load(n, f):
+    sp = importlib.util.spec_from_file_location(n, HERE / "code" / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+S = load("rcS", "step_ec_synth.py"); BN = load("rcBN", "step_bn_events.py"); C = S.C
+fake = types.ModuleType("study_gate"); fake.require = lambda *_: None; fake.SYNTHETIC_ONLY = True; sys.modules["study_gate"] = fake
+R = load("rc", "royal_count.py"); E2 = load("rcE2", "step_ed_engine.py"); REP = load("rcREP", "step_ed_report.py")
+
+
+def stops(fn, word):
+    try: fn()
+    except (SystemExit, ValueError) as e: assert word in str(e), (word, str(e)[:200]); return 1
+    raise AssertionError("止まらなかった: " + word)
+
+
+def world(seed, n):
+    df = C.synthetic(seed); S.use(S.V1); G, b0, _ = C.both(df); q = np.random.RandomState(seed); rows, hold = [], []
+    m = dict(t=G.t, bl=G.p["BidLow"], bh=G.p["BidHigh"], ah=G.p["AskHigh"], al=G.p["AskLow"]); k = np.sort(q.choice(np.arange(3000, len(G.t) - 3000), n, replace=False)); k[1::9] = k[::9][:len(k[1::9])]   # 同じ分に 2 つ
+    for a, k0 in enumerate(k):
+        s = int(q.choice([1, -1])); px = float(G.side(s)[3][k0]); w = q.uniform(.04, .2); tri = q.rand() < .25; i = f"SYN{a:04d}" + ("_cf" if tri else "")
+        rows.append({"id": i, "形": "c_cf" if tri else "e2", "向き": "買い" if s > 0 else "売り", "入る時刻_utc": str(G.t[k0])[:16], "入る値段": f"{px:.3f}", "損切り": f"{px - s * w:.3f}", "利確": f"{px + s * w * q.uniform(2.05, 3):.3f}", "brk": str(G.t[k0 - 5])[:16], "tf": str(q.choice(["H1", "M15", "M5"]))})
+    M = pd.DataFrame(rows)
+
+    def group(z):
+        U = pd.DataFrame(dict(id=z.id, side=z["向き"], t=z["入る時刻_utc"], brk_t=z.brk, tf_rank=z.tf.map(BN.TFRANK), line_key=z.id, e2_px=z["入る値段"], stop=z["損切り"], tp=z["利確"], e2_t="", src="行", e2_status="入る")).reset_index(drop=True)
+        return dict(zip(U.id, np.where(BN.holding(m, U).held_same_side == "×", "主", "重ね")))
+    g, t3 = group(M), group(M[M["形"] == "c_cf"]); M["組_合わせ"] = M.id.map(g); M["組_三角だけ"] = [t3.get(i, "") for i in M.id]; M["利確_K23数え"], M["組_合わせ_K23数え"] = M["利確"], M["組_合わせ"]
+    T = pd.DataFrame({"id": M.id, **{f"K{c:02d}": q.choice(["○", "×", "まだ"], n, p=[.45, .45, .1]) for c in (1, 3, 5, 6, 8, 59)}})
+    mk = pd.DataFrame({"id": M.id, "形": M["形"], "根拠の数": "0", **{c: "" for c in REP.MARKS}}); order = {i: (BN.TFRANK[a], b) for i, a, b in zip(M.id, M.tf, M.brk)}
+    REP.START, REP.MID = pd.Timestamp("2022-02-11"), pd.Timestamp("2023-02-01")
+    small = lambda *a: REP.report(*a, boot=200, draws=5)
+    return G, E2.Bars(df), M, T, mk, order, small
+
+
+def main():
+    assert STOPPED, "本物の門で止まらない"; n = 1
+    h = pd.DataFrame([dict(id=a, 向き=b, 入る時刻=c, 出た時刻=d) for a, b, c, d in (("A", "買い", "10:00", "10:30"), ("B", "買い", "10:30", "11:00"), ("C", "買い", "10:31", ""), ("D", "売り", "10:30", "12:00"), ("E", "買い", "23:00", "23:01"))])
+    assert R.hold(h, dict.fromkeys("ABCDE", 0)) == ["A", "D", "C"]       # 出た分と同じ分は、まだ持っている。終わっていない回の後は入らない
+    for seed in (20270201, 20270202):
+        G, B, M, T, mk, order, rep = world(seed, 160); X, out = R.count(T, M, mk, order, G, B, E2, rep, {i: "yes" if a % 3 else "no" for a, i in enumerate(M.id)}); ids = list(M.id[M["組_合わせ"] == "主"])
+        # 手で 1 分ずつ歩いた答えと比べる
+        for r in M.to_dict("records"):
+            s = 1 if r["向き"] == "買い" else -1; o, bad, good, _ = G.side(s); k = int(np.searchsorted(G.t, np.datetime64(r["入る時刻_utc"], "ns"))); st, tp = float(r["損切り"]), float(r["利確"])
+            while k < len(G.t) and not (s * (bad[k] - st) <= 1e-6 or s * (good[k] - tp) >= -1e-6): k += 1
+            z = X.loc[r["id"]]; want = "まだ" if k == len(G.t) else "損切り" if s * (bad[k] - st) <= 1e-6 else "利確"; assert z["理由"] == want, r["id"]
+            if want == "利確": assert float(z["出た値段"]) == tp and (z["利確が窓で飛んだ"] == "○") == (s * (o[k] - tp) > 1e-6)
+            if want == "損切り": assert abs(float(z["出た値段"]) - (min(st, o[k]) if s > 0 else max(st, o[k]))) < 6e-4
+            n += 1
+        a = out["主"]["混ぜた"]["全体"]; assert a["回数"] == len(ids); y, z = (out[k]["混ぜた"]["全体"]["回数"] for k in ("絵を見て 入る とした回(主のうち)", "絵を見て 入らない とした回(主のうち)")); assert y + z == len(ids)
+        assert out["1円の節目の別の数え方"]["混ぜた"]["全体"] == a and out["三角だけの主"]["三角"]["全体"]["回数"] == (M["組_三角だけ"] == "主").sum()
+        one = M.copy(); j = M.index[M["組_合わせ"] == "重ね"][0]; one.loc[j, "組_合わせ"] = "主"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "主の組が表と違う")
+        one = M.copy(); one["id"] = one.id.str.replace("SYN", "R", regex=False); n += stops(lambda: R.trades(one, G, B, E2), "作り物の場面しか")
+        one = M.copy(); one.loc[3, "入る値段"] = f"{float(one.loc[3, '入る値段']) + .002:.3f}"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "始値と違う")
+        one = M.copy(); one.loc[3, "利確"] = f"{float(one.loc[3, '入る値段']) + (1 if one.loc[3, '向き'] == '買い' else -1) * .01:.3f}"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "2 倍に足りない")
+        old = G.sim; G.sim = lambda s, k0, st, tp: (lambda v: (v[0], v[1], v[2] and v[2] + .001, v[3]))(old(s, k0, st, tp)); n += stops(lambda: R.count(T, M, mk, order, G, B, E2, rep), "2 つの道具の答えが違う"); G.sim = old
+    print("合った所", n, "作り物の主", len(ids))
+
+
+if __name__ == "__main__":
+    main()

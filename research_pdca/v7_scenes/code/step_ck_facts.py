@@ -68,32 +68,36 @@ def main():
     left = [r["id"] for r in need if r["id"] not in done]
     print("計算した行", len(need) - len(left), "/", len(need), f"{time.time() - t0:.0f}秒")
     if left: return
+    pbd = {}                                                    # step_ck_pb.py(入る時刻の型の抜け)。2本が別々に書く
+    for PB in sorted(WORK.parent.glob("ck_pb_[0-9].pkl")): pbd.update(pickle.loads(PB.read_bytes()))
     K02 = I_.K02.to_dict(); new = fomc_news(); out = []
     for r in R.to_dict("records"):
         i, shape = r["id"], r["形"]; c = done.get(i, {}); o = dict(id=i, 形=shape, 三角の線=OK if shape != "e2" else NG)
-        o.update(戻りの先=c.get("戻りの先", ""), 線を終値で抜けた=c.get("線を終値で抜けた", ""))
+        o.update(戻りの先=c.get("戻りの先", ""), 線を終値で抜けた=c.get("線を終値で抜けた", ""), 型の抜けの理由="")
         if shape == "c_cf":
             o.update({k: c[k] for k in ("ダウ", "上の同じ向き", "平均線", "オシレーター", "問1", "K45の状態")}, 届いた線=NG, 型の抜け=OK, 逆の型="", 逆向きの足="")
         else:
             t49, t50 = why["K49"].numbers[i], why["K50"].numbers[i]
             g = dict(re.findall(r"(ダウ|平均線|オシレーター|値動き)(○|×|分からない)", t49.split("。")[0]))
             w8 = why["K08"].numbers[i]; w45 = why["K45"].numbers[i]
-            if shape == "c": w8, w45 = bn2.at[i, "K08_why"], bn2.at[i, "K45_why"] if "K45_why" in bn2 else ""
-            flows = dict(re.findall(r"(日|4時間)(上|下|様子見|横)\(形", w8)) or dict(re.findall(r"(日足|4時間)の?流れ?=?(上|下)", w8))
+            if shape == "c": w8, w45 = bn2.at[i, "K07_why"], bn2.at[i, "K45_why"]
+            flows = dict(re.findall(r"(日|4時間)(上|下|様子見)\(形", w8) if shape == "e2" else re.findall(r"(?<![0-9])(日|4時間)(上|下|様子見)", w8))
             sg = "上" if r["向き"] == "買い" else "下"
-            st = re.search(r"状態=(\S+)", w45); st = st[1] if st else ""
+            st = re.search(r"状態=(\S+)", w45); st = st[1] if st else "不明" if "状態が決まらない" in w45 else ""
             if g.get("オシレーター") == "分からない": g["オシレーター"] = "分からない(まだ)" if st in ("不明", "スクイーズ", "") else "分からない(決まらない)"
             candle = g.pop("値動き"); good = OK in (I_.at[i, "K40"], I_.at[i, "K42"])
             # 逆向きの足の有無は、CK の値動きの軸(K49 の理由)から決まる(K42 の入る時刻の文は表に無い)
             o["逆向きの足"] = "有" if candle == NG or candle == UNK and good else "無し"
-            o.update(g, 上の同じ向き="" if not flows else OK if sg in flows.values() else NG, 問1=re.match(r"1(○|×)", t50)[1], K45の状態=f"状態={st}" if st else "")
+            o.update(g, 上の同じ向き="" if not flows else OK if sg in flows.values() else NG, 問1=re.match(r"1(○|×)", t50)[1], K45の状態=w45.split("。RSI")[0] if st else "")
             if shape == "e2":
                 lines = why["K09"].numbers[i].split("届いた線: ", 1)[1].split(" / ")[0]
                 w33 = why["K33"].numbers[i].split(" / 今の首との比べ")[0]
-                o.update(届いた線=NG if lines == "無し" else OK, 型の抜け=re.search(r"型の抜け\(M162\)=(○|×|まだ|分からない)", w33)[1])
+                p = pbd.get(i, {})
+                o.update(届いた線=NG if lines == "無し" else OK, 型の抜け=p.get("pb", ""), 型の抜けの理由=p.get("error", ""))
+                w33 = w33.split(" / 型の抜け")[0] + " " + p["text"] if "text" in p else None
             else:
                 w33 = bn.at[i, "K33_why"]; o.update(届いた線=NG, 型の抜け=OK)
-            o["逆の型"] = OK if "逆の型" in w33 or "抜け失敗" in w33 else NG
+            o["逆の型"] = "" if w33 is None else OK if "逆の型" in w33 or "抜け失敗" in w33 else NG
         o["K02の材料"] = ""
         if K02.get(i, UNK) == UNK:                      # 分からない行だけ、足りない物の言葉を作る
             o["K02の材料"] = N1.BG.G.d05(pd.Timestamp(r["入る時刻_utc"][:16]), new[0], new[2])["k02_why"].split("。覆っていない物")[0]
@@ -102,7 +106,7 @@ def main():
     S2 = _load("ckf_s2", H / "step_ck_stage2.py")
     for o in out:
         i = o["id"]; o["線なしの答え"] = ""
-        if o["形"] != "e2" or o["届いた線"] == OK: continue
+        if o["形"] != "e2" or o["届いた線"] == OK or "" in (o["型の抜け"], o["逆の型"]): continue
         if i in done:
             c = done[i]; o["線なしの答え"] = NG if c["線を終値で抜けた"] == OK else "分からない(材料が無い)" if c["戻りの先"] == NG else UNK
             continue
@@ -110,9 +114,8 @@ def main():
         n = dict(zip((OK, NG, UNK), map(int, re.search(r"○(\d+) ×(\d+) 分からない(\d+)", why["K47"].numbers[i]).groups())))
         v = S2.eight(dict(row, 線なしの答え=UNK))
         rest = {a: n[a] - sum(x["a"] == a for k, x in v.items() if k != "支え・抵抗") for a in n}
-        assert sorted(rest.values()) == [0, 0, 1], (i, rest)
-        a = next(k for k, x in rest.items() if x)
-        assert a != OK, i
+        a = next((k for k, x in rest.items() if x == 1), OK)
+        if sorted(rest.values()) != [0, 0, 1] or a == OK: continue                     # 合わない行は空のまま(2段目で止まる)
         q2 = re.search(r"2(○|×|まだ|分からない)", why["K50"].numbers[i])[1]
         o["線なしの答え"] = NG if a == NG else "分からない(材料が無い)" if q2 == UNK else UNK
     X = pd.DataFrame(out).fillna("")

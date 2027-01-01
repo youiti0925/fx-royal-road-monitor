@@ -1,0 +1,119 @@
+"""実験。観測専用 / READY通知不可 / 売買未使用。王道を 1 回だけ数える入口(設計者が書いた。決まりは PREREG_ROYAL1.md)。
+一番最初に門を通す。1 つでも通らなければ、本物の値動きを開く前に止まる:
+  study_gate(書類と所有者の OK)→ conditions_gate(45 項目)→ table_gate(古い値・調べていない列)→ looked_gate(数える回の絵を全部見た記録)
+その後:道具 2 つ(royal_engine_by_designer・step_ed_engine)で 1 回ずつたどり、1 つでも違えば止まる。持っている・いないも自分で当て直し、表と違えば止まる。
+出す物:tables/ROYAL1_TRADES.csv.gz(1 回 1 行)と ROYAL1_RESULT.json(数)。どちらかがもうあれば数えない(1 回だけの決まり)。
+並べる形:主/三角だけの主/K03・K05・K06・K08 の × を除いて当て直した物(追記 12)/1 円の節目の別の数え方(追記 14)。主を後から選び直さない。"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+FOLDER = Path(__file__).resolve().parents[1]
+ROOT = FOLDER.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import study_gate  # noqa: E402
+study_gate.require(FOLDER)
+import conditions_gate  # noqa: E402
+import looked_gate  # noqa: E402
+import table_gate  # noqa: E402
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+TAB = FOLDER / "tables"
+TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
+MAIN = TAB / "step_dw5_main.csv.gz"            # 場面・利確・組
+EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
+EXEMPT = ("K59",)                              # 数えた後に書く(M703)
+SKIP4 = ("K03", "K05", "K06", "K08")           # 追記 12 で横に並べる形
+EPS = 1e-6
+
+
+def _load(name, file):
+    sp = importlib.util.spec_from_file_location(name, FOLDER / "code" / file); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def stop_if(bad, message):
+    if bad: raise SystemExit("数えない: " + message)
+
+
+def read(p):
+    return pd.read_csv(p, dtype=str, keep_default_na=False, comment="#")
+
+
+def trades(rows, G, B, E2):
+    """rows(id・向き・入る時刻_utc・入る値段・損切り・利確)を損切りか利確まで持つ。道具 2 つの答えが違えば止まる。"""
+    stop_if(getattr(study_gate, "SYNTHETIC_ONLY", False) and not rows.id.str.startswith("SYN").all(), "試験用の門では、作り物の場面しか通せない")
+    ix = pd.Index(G.t); stop_if(len(G.t) != B.n or not (G.t == B.t).all(), "2 つの道具の足が違う"); out, bad = [], []
+    for r in rows.to_dict("records"):
+        s = {"買い": 1, "売り": -1}[r["向き"]]; t = np.datetime64(r["入る時刻_utc"], "ns"); px, st, tp = (float(r[k]) for k in ("入る値段", "損切り", "利確"))
+        stop_if(t not in ix, f"{r['id']}: 入る時刻の 1 分足が無い")
+        k0 = ix.get_loc(t); first, _, _, inn = G.side(s)
+        stop_if(abs(float(inn[k0]) - px) > 5e-4, f"{r['id']}: 入る値段が、その時の始値と違う")
+        stop_if(s * (tp - px) < 2 * s * (px - st) - EPS, f"{r['id']}: 利確が損切りの 2 倍に足りない")
+        why, k, got, _ = G.sim(s, k0, st, tp); a = E2.trade(B, None, s, "xA", B.entry_index(t), px, st, tp)[0]
+        two = ("まだ", None, None) if a["why"] == E2.OPEN else (a["why"], int(a["i_out"]), round(float(a["px_out"]), 3)); one = ("まだ", None, None) if why == "まだ" else (why, k, round(got, 3))
+        if one != two: bad.append((r["id"], one, two)); continue
+        jump = why == "利確" and s * (float(first[k]) - tp) > EPS
+        out.append({"id": r["id"], "向き": r["向き"], "入る時刻": str(t)[:16], "出た時刻": "" if why == "まだ" else str(G.t[k])[:16], "理由": why, "入る値段": r["入る値段"],
+                    "出た値段": "" if why == "まだ" else f"{got:.3f}", "損切り": r["損切り"], "利確": r["利確"], "利確が窓で飛んだ": "○" if jump else "", "始値との差_pips": f"{100 * s * (float(first[k]) - tp):.1f}" if jump else ""})
+    stop_if(bad, f"2 つの道具の答えが違う {len(bad)} 回 {bad[:3]}"); return pd.DataFrame(out)
+
+
+def hold(res, order):
+    """時刻順に、同じ向きを持っていない時だけ入る。-> 主に残る id。同じ分は order(足の大きさ・抜けた時刻・id)の順。"""
+    keep, until = [], {"買い": "", "売り": ""}
+    for r in sorted(res.to_dict("records"), key=lambda r: (r["入る時刻"], order[r["id"]], r["id"])):
+        if r["入る時刻"] <= until[r["向き"]]: continue            # 出た 1 分足の始まりと同じ分に入る時は、まだ持っている
+        keep.append(r["id"]); until[r["向き"]] = r["出た時刻"] or "9999"
+    return keep
+
+
+def count(T, M, marks, order, G, B, E2, report, looked=None):
+    """T = 45 項目の表、M = 場面の表、marks = 印の表。-> (1 回 1 行の表, 数)"""
+    live = M[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]
+    K = [c for c in T.columns if len(c) == 3 and c[0] == "K" and c[1:].isdigit() and c not in EXEMPT]
+    items, mk = T.set_index("id")[K], marks.set_index("id").drop(columns=["利確が窓で飛んだ"], errors="ignore"); R = trades(live, G, B, E2).set_index("id", drop=False)
+
+    def part(ids, res):
+        q = res.loc[ids].reset_index(drop=True); m = mk.loc[ids].reset_index().merge(q[["id", "利確が窓で飛んだ", "始値との差_pips"]], on="id")
+        return report(q.drop(columns=["利確が窓で飛んだ", "始値との差_pips"]), items.loc[ids].reset_index(), m, B)
+
+    main = list(live.id[live["組_合わせ"] == "主"]); mine = hold(R, order); stop_if(set(mine) != set(main), f"持っている・いないを当て直すと、主の組が表と違う {len(set(mine) ^ set(main))} 回 {sorted(set(mine) ^ set(main))[:5]}")
+    tri = list(M.id[(M["形"] == "c_cf") & (M["組_三角だけ"] == "主")]); Rt = R.loc[[i for i in R.index if i.endswith("_cf")]]
+    stop_if(set(hold(Rt, order)) != set(tri), "三角だけの組が表と違う")
+    four = hold(R[~(items.loc[R.index, list(SKIP4)] == "×").any(axis=1)], order)
+    alt = M[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ_K23数え"].isin(["主", "重ね"])].assign(利確=lambda d: d["利確_K23数え"]); Ra = trades(alt, G, B, E2).set_index("id", drop=False)
+    main_a = list(alt.id[alt["組_合わせ_K23数え"] == "主"]); stop_if(set(hold(Ra, order)) != set(main_a), "節目の別の数え方の組が表と違う")
+    out = {"主": part(main, R), "三角だけの主": part(tri, R), "K03・K05・K06・K08 の × を除いて当て直した形": part(four, R), "1円の節目の別の数え方": part(main_a, Ra)}
+    if looked is not None:
+        yes = [i for i in main if looked[i] == "yes"]; out["絵を見て 入る とした回(主のうち)"] = part(yes, R); out["絵を見て 入らない とした回(主のうち)"] = part([i for i in main if looked[i] != "yes"], R)
+    return R.assign(組=["主" if i in set(main) else "重ね" for i in R.id], 三角だけの主=["○" if i in set(tri) else "" for i in R.id]), out
+
+
+def orders():
+    """同じ分に 2 つ出た時の順:上の足の線、先に抜けた方、id(追記 5)。場面の表を作った step_dy_group と同じ元の列から。"""
+    ev, bl, cf = read(TAB / "step_bn_events.csv.gz").set_index("id"), read(TAB / "step_bl_tri.csv.gz").set_index("id"), read(TAB / "step_cx2_tri_confirmed.csv.gz").set_index("id")
+    rank = {"W": 0, "D": 1, "H4": 2, "H1": 3, "M15": 4, "M5": 5}; o = {i: (rank[a], b) for i, a, b in zip(ev.index, ev.line_tf, ev.brk_t) if a in rank}
+    return o | {i + "_cf": (rank[bl.at[i, "tf"]], t) for i, t in zip(cf.index, cf["次の足_終わり"])}
+
+
+def main():
+    done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
+    conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
+    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & ((M["組_合わせ"].isin(["主", "重ね"])) | (M["組_合わせ_K23数え"] == "主"))]); looked_gate.require(FOLDER, names)
+    look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
+    for a, b in (("利確", "利確"), ("損切り", "損切り"), ("入る値段", "入る値段"), ("入る時刻_utc", "入る時刻_utc"), ("数える組", "組_合わせ")): stop_if((T.set_index("id")[a] != M.set_index("id").loc[T.id, b]).any(), f"45 項目の表の {a} が場面の表と違う")
+    D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
+    m1, _ = D.load(); R, out = count(T, M, read(TAB / "step_ee_marks.csv.gz"), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
+    R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip"); (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体") for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
+
+
+def must():
+    return [c for c in read(TABLE).columns if len(c) == 3 and c[0] == "K" and c[1:].isdigit() and c not in EXEMPT] + list(EXTRA)
+
+
+if __name__ == "__main__":
+    main()

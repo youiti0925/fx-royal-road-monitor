@@ -4,8 +4,10 @@ python -B step_ck_join3.py --join     問題が0の時だけ step_ck_items3.csv.
 python -B step_ck_join3.py --selftest 理由・内訳が ○× と別の元だと止まる事などを、仮の小さい表で確かめる
 表の名前・列の名前はこのプログラムに書かない(設定の表の列の見出しと id だけを知っている)。"""
 import gzip
+import hashlib
 import importlib.util
 import io
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -15,9 +17,15 @@ TAB = Path(__file__).resolve().parents[1] / "tables"
 PLAN = "step_ck_plan3.csv"
 
 
+_READ = {}
+
+
 def load(tab, name):
     p = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None)
-    return None if p is None else pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+    if p is None: return None
+    key = (str(p), p.stat().st_mtime_ns, p.stat().st_size)          # 同じ表は1回だけ読む
+    if key not in _READ: _READ[key] = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+    return _READ[key]
 
 
 def pick(tab, p, need, bad, what, cache):
@@ -48,9 +56,13 @@ def rules_of(text):
     return {a: dict(x.split("=") for x in b.split("|")) for a, b in (r.split(">") for r in text.split(";") if r)}
 
 
+_MOD = {}
+
+
 def module(tab, name):
     p = next(q for q in (tab / f"{name}.py", Path(__file__).resolve().parent / f"{name}.py") if q.exists())
-    sp = importlib.util.spec_from_file_location(name, p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+    if p not in _MOD: sp = importlib.util.spec_from_file_location(name, p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); _MOD[p] = m
+    return _MOD[p]
 
 
 def second(tab, P, ids, got, bad):
@@ -108,7 +120,7 @@ def build(tab):
                 if "item" in s: s = s[s["item"] == k]
                 s = s.set_index("id", drop=False); ans = p[what + "の答えの列"]
                 if ans not in s: bad.append(f"{k}/{shape} {what}: 答えの列が無い({name}) ので同じ元か確かめられない"); continue
-                d = [i for i, a in zip(need, v) if i not in s.index or s.at[i, ans] != a]
+                d = [i for i, a in zip(need, v) if not (what == "理由" and i in over) and (i not in s.index or s.at[i, ans] != a)]      # 上書きした行の理由は上書きの文
                 if d: bad.append(f"{k}/{shape} {what}: ○× と違う元 {name} {len(d)}行 {d[:3]}"); continue
             col = p[what + "の列"]
             cols = col.split("+") if col else []
@@ -165,7 +177,7 @@ def diff(tab, P, ids, got):
     for p in (x for x in P if x["種類"] in ("答え", "二段") and x["前の回の列"] and x["項目"] in got and x["形"] in ids):
         tname, col = p["前の回の列"].split(":"); old = load(tab, tname).set_index("id")
         now = f"二段|{p['列']}" if p["種類"] == "二段" else "|".join((p["元の表"], p["列"], p["上書きの表"], p["上書きの列"], p["上書きの規則"])); changed_src = now != p["前の回の元"]
-        d = [i for i in ids[p["形"]] if i in old.index and old.at[i, col] != got[p["項目"]][i]]
+        d = [i for i in ids[p["形"]] if i in old.index and i in got[p["項目"]] and old.at[i, col] != got[p["項目"]][i]]
         out.append(dict(項目=p["項目"], 形=p["形"], 元を替えた=len(d) if changed_src else 0, それ以外=0 if changed_src else len(d), 新しい行=sum(i not in old.index for i in ids[p["形"]]), 例=" ".join(d[:3])))
     return pd.DataFrame(out)
 
@@ -185,7 +197,51 @@ def run(tab, join):
     (tab / "step_ck_items3.csv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
     D.to_csv(tab / "step_ck_diff3.csv", index=False)
     print("書いた行", len(X))
+    out = sources(tab, P, ids, got)
+    code, said = gate(out.parent, tab / "step_ck_items3.csv.gz")
+    print(said)
+    eg = Path(__file__).resolve().parent / "step_eg_check.py"          # 前に絵で決まった答えに戻っていないか(つないだ後に必ず)
+    r = subprocess.run([sys.executable, "-B", str(eg), str(tab / "step_ck_items3.csv.gz")], capture_output=True, text=True, cwd=ROOT); print(r.stdout + r.stderr)
+    if code: return ["表の門が止めた(上の文)"]
     return bad
+
+
+ROOT = Path(__file__).resolve().parents[3]
+ONE = "step_ck_one_answer.csv"          # column,where,one_answer_reason(コードの行を確かめて書いた物だけ)
+MADE = "step_ck_made"
+
+
+def sources(tab, P, ids, got, text_made_rows=None):
+    """門(scripts/table_gate.py)の TABLE_SOURCES.csv を書く。そのまま写した列は元の表、道具の中で作った列(2段目・上書き・2表の足し合わせ・鍵の直し)は made の表。"""
+    allk = sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")})
+    cols = allk + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組") if c in got]
+    one = load(tab, ONE[:-4]); why = {} if one is None else {(r.column, r.where): r.one_answer_reason for r in one.itertuples()}
+    rows, made = [], {}
+    for c in cols:
+        for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
+            where = f"形={p['形']}"
+            if p["種類"] == "二段" or p["上書きの表"] or "+" in p["元の表"] or p["絞り"] or p["鍵の直し"]:
+                made.setdefault(c, {}).update({i: got[c][i] for i in ids[p["形"]]}); src, col = None, c
+            else:
+                src = next(q for q in (tab / f"{p['元の表']}.csv.gz", tab / f"{p['元の表']}.csv") if q.exists()); col = p["列"]
+            rows.append(dict(column=c, where=where, source=src, source_column=col, key="id", one_answer_reason=why.get((c, where), "")))
+    allid = [i for s in ("e2", "c", "c_cf") for i in ids.get(s, [])]
+    m = tab / f"{MADE}.csv.gz"
+    M = pd.DataFrame(dict(id=allid, **{c: [v.get(i, "") for i in allid] for c, v in made.items()}))
+    m.write_bytes(gzip.compress(("# 実験。手順CK。つなぎの道具の中で作った列(code/step_ck_join3.py)。勝ち負けは無い。\n" + M.to_csv(index=False)).encode(), mtime=0))
+    for r in rows:
+        f = r["source"] or m
+        r["sha256"] = hashlib.sha256(f.read_bytes()).hexdigest()
+        r["source"] = str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
+    out = (tab.parent if tab.name == "tables" else tab) / "TABLE_SOURCES.csv"
+    pd.DataFrame(rows, columns="column,where,source,source_column,key,sha256,one_answer_reason".split(",")).to_csv(out, index=False)
+    return out
+
+
+def gate(folder, table):
+    """門を動かして、出た文をそのまま返す。"""
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(folder), str(table)], capture_output=True, text=True, cwd=ROOT)
+    return r.returncode, r.stdout + r.stderr
 
 
 def verify(tab, X):
@@ -207,7 +263,7 @@ def selftest():
         def go(**k):
             W(PLAN[:-4], [row(項目="行", 種類="行", 形="e2", 元の表="a"), row(**{**base, **k})]); return run(d, False)
         assert go() == [], go()
-        W("why", dict(id=["1", "2"], ans=["○", "○"], t=["p", "q"])); assert any("違う元" in b for b in go()), "理由が別の元なのに止まらない"
+        W("why", dict(id=["1", "2"], ans=["○", "○"], t=["p", "q"])); assert any("違う元" in b for b in go(上書きの表="", 上書きの列="", 上書きの規則="")), "理由が別の元なのに止まらない"
         assert any("違う元" in b for b in go(理由の表="", 内訳の表="why", 内訳の列="t", 内訳の答えの列="ans")), "内訳が別の元なのに止まらない"
         assert any("表が無い" in b for b in go(元の表="nai")) and any("許していない" in b for b in go(理由の表="", 許す言葉="×"))
         W("a", dict(id=["1"], x=["○"])); W("a2", dict(id=["1", "2"], x=["○", "○"]))
@@ -220,6 +276,12 @@ def selftest():
         W(PLAN[:-4], [row(項目="行", 種類="行", 形="e2", 元の表="a"), plain, two]); assert run(d, False) == [], run(d, False)
         X = pd.DataFrame(dict(id=["1", "2"], 形=["e2", "e2"], Z=["○", "×"], Y=["○", "×"])); assert verify(d, X) == 0
         assert verify(d, X.assign(Y=["×", "×"])) == 1, "2段目の違いで止まらない"
+        t = d / "step_ck_items3.csv.gz"
+        _P, _ids, _got, _m, _b = build(d); t.write_bytes(gzip.compress(pd.DataFrame(dict(id=_ids["e2"], 形="e2", **{k: [v[i] for i in _ids["e2"]] for k, v in _got.items()})).to_csv(index=False).encode()))
+        sources(d, _P, _ids, _got); code, said = gate(d, t); assert code == 0, said          # Z・Y は K で始まらないので列の点検は無い
+        code, said = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(d), str(t), "Z", "Y"], capture_output=True, text=True, cwd=ROOT).returncode, ""; assert code == 0
+        bytes_ = (d / "a.csv").read_bytes(); (d / "a.csv").write_bytes(bytes_ + b"3,x\n")
+        assert subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(d), str(t), "Z"], capture_output=True, cwd=ROOT).returncode == 1, "元が変わっても門が止まらない"
     print("selftest OK")
 
 

@@ -69,3 +69,11 @@ docs/research/v7_scenes/step_cx2/CX2_TF_04_v2.png,half,BL0113 買い。上の線
 docs/research/v7_scenes/step_cx2/CX2_TF_05_v2.png,half,BL0116 買い。BL0113 と同じ取引。始まりの印が 11:05 に付いている
 docs/research/v7_scenes/step_cx2/CX2_TF_06_v2.png,half,BL0141 売り。線の外へ出たのは 08:45 の足なのに、始まりの印は 08:50 に付いている
 docs/research/v7_scenes/step_cx2/CX2_TF_04_v3.png,yes,直した版。今の抜けの始まりの印が 11:20 の足 1 つになった。線の中へ戻った 2 本の後から数えている
+docs/research/v7_scenes/step_cx2/CX2_K24_01.png,yes,BL0037_cf 売り。線の下へ出た次の足が、上ひげで線の上まで戻してから下で閉じた。反転の足として合う
+docs/research/v7_scenes/step_cx2/CX2_K24_02.png,half,BL0407_cf 買い。線を出た次の足が帯に触れて上で閉じたが、下ひげは 1 pip も無い。「反転の足」と言うには弱い。数を数えさせる
+docs/research/v7_scenes/step_cx2/CX2_K24_03.png,yes,BL0173_cf 売り。線を出た後は小さい足が帯の中で並ぶだけで、反転の足は無い。× で合う。ただし目では三角に見えない(型の形は ○ になっている)
+docs/research/v7_scenes/step_cx2/CX2_K24_04.png,yes,BL0171_cf 売り。今の抜けは 13:45 で、その後に反転の足は無い。前の ○ は 1 つ前の抜けの足を見ていた。× で合う。題の字に説明が重なって読みにくい
+docs/research/v7_scenes/step_cx2/CX2_K24_01_v2.png,yes,直した版。題の字の重なりが無くなった。線を出た次の足が上ひげで線まで戻して下で閉じている。○ で合う
+docs/research/v7_scenes/step_cx2/CX2_K24_02_v2.png,half,直した版。中身は前と同じ。反転の足の下ひげがとても短く「反転」と言うには弱い。別の列で印を付ける
+docs/research/v7_scenes/step_cx2/CX2_K24_03_v2.png,yes,直した版。帯の中に小さい足が並ぶだけで反転の足は無い。× で合う
+docs/research/v7_scenes/step_cx2/CX2_K24_04_v2.png,yes,直した版。説明が題と重ならなくなった。今の抜け 13:45 の後に反転の足は無い。× で合う
