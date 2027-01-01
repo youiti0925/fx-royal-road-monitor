@@ -226,7 +226,7 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     price = price_stage(C, i, A, T_s, px, stop, tp, bp_row, d); A.update(price[0])
     WY = {k: why.get(f"{k}_why", "") for k in ITEMS}          # 元の45項目の関数の文(下で別の式に変えた項目は上書き)
     WY.update(
-        K02=f"予定の表: K02_2y={q['K02_2y']}", K06=f"24時間の下げ {fall / Aw:.2f}ATR・上げ {rise / Aw:.2f}ATR(4時間足ATR {100 * Aw:.1f}pips)。1時間足の急な向き={state}",
+        K02=f"指標・要人の予定: 答え={A['K02']}", K06=f"24時間の下げ {fall / Aw:.2f}ATR・上げ {rise / Aw:.2f}ATR(4時間足ATR {100 * Aw:.1f}pips)。1時間足の急な向き={state}",
         K08=" / ".join(f"{j}{bh[f'k08_{k}_flow']}(形{bh[f'k08_{k}_shape']})" for j, k in (("週", "w"), ("日", "d"), ("4時間", "h4"), ("1時間", "h1"))),
         K13="6つの足の並び: " + "・".join(words), K14=f"場面の足の押し安値/戻り高値 {rec['k14_scene_px']}(崩れていない={rec['k14_scene_held']})",
         K15=why["K13_why"], K17=why["K17_why"], K34=str({k: v for k, v in (b5 or {}).items() if "mid" in k or "wick" in k}),

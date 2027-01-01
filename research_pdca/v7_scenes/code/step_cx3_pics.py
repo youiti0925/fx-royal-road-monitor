@@ -23,7 +23,7 @@ MI = _load("cx3mi", HERE.parent / "missing_items/code/items.py")
 P, MG = RS.P, RS.MG
 picture_gate, plt, np, pd, read = P.picture_gate, P.plt, P.np, P.pd, P.read
 ITEMS = "K29 K30 K40 K41 K44 K45 K47 K48 K49 K50 K52 K53 K54 K56 K57".split()
-SEED, MAXN, NEED = 20270117, 10, 3
+SEED, NEED = 20270117, 3
 OK, NG = "○", "×"
 RULE = dict(
     K29="A=戻りの帯(50〜61.8%)が今の値段から1時間足ATR1本以内、B=首(はっきりした形)か型の線、C=役割が変わった帯が近い。3つそろえば○",
@@ -54,12 +54,16 @@ def pick():
     need = {(k, a): min(NEED, int((C[k] == a).sum())) for k in ITEMS for a in (OK, NG)}
     have = {key: 0 for key in need}; got = []; n = {(k, a): int((C[k] == a).sum()) for k in ITEMS for a in (OK, NG)}
     A = [{(k, r[k]) for k in ITEMS if r[k] in (OK, NG)} for r in C[ITEMS].to_dict("records")]
-    while len(got) < MAXN:
+    while True:
         gain = [0 if j in got else sum((1 + 20 / n[x]) for x in s if need[x] > have[x]) for j, s in enumerate(A)]      # 少ない答えを先に取る
         j = int(np.argmax(gain))
         if not gain[j]: break
         got.append(j)
         for x in A[j]: have[x] += 1
+    for j in list(got[::-1]):      # 外しても足りる場面は外して、枚数を最小に寄せる(くじの順の貪欲。厳密な最小の証明ではない)
+        if all(have[x] - 1 >= need[x] for x in A[j]):
+            got.remove(j)
+            for x in A[j]: have[x] -= 1
     pd.DataFrame(dict(no=range(1, len(got) + 1), id=C.id.values[got], 形=C["形"].values[got])).to_csv(TAB / "step_cx3_pick.csv", index=False)
     S = [dict(item=k, main_ok=int((M[M.数える組 == "主"][k] == OK).sum()), main_ng=int((M[M.数える組 == "主"][k] == NG).sum()), pic_ok=have[(k, OK)], pic_ng=have[(k, NG)],
               note="片方の答えしか無い" if not (need[(k, OK)] and need[(k, NG)]) else "3つに足りない" if have[(k, OK)] < NEED or have[(k, NG)] < NEED else "") for k in ITEMS]
@@ -98,7 +102,7 @@ def whys():
     """線の行の K47〜K50 の理由を、今の表の答えから作り直して取る(前の表の文は答えと合わないことがある)。答えが表と違えば止まる。"""
     M = table(); R = M.set_index("id", drop=False); ids = list(R.id[R["形"] != "c"])
     W = MG.recompute_all(R, ids, None)
-    cols = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith("_why") and c in R.columns and not c.startswith("K47_リスク")]
+    cols = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith(("_why", "_lo", "_hi", "_reason")) and c in R.columns and not c.startswith("K47_リスク")]
     bad = {c: int((W.loc[ids, c].astype(str) != R.loc[ids, c]).sum()) for c in cols}
     assert len(cols) >= 19 and not any(bad.values()), {c: n for c, n in bad.items() if n}
     return W
@@ -109,7 +113,7 @@ def ma_text(d, v, sg):
     tf = v.get("tf"); x = P.B.C.bars(d, tf, np.datetime64(v["time_utc"], "ns")); I = MI.indicators(x); a = I["s20"]
     c, s1, s4, s11 = float(x.c.iat[-1]), float(a.iat[-1]), float(a.iat[-4]), float(a.iat[-11])
     return (f"{P.TFN[tf]}: 終値 {c:.3f} は SMA20 {s1:.3f} の{'上' if c > s1 else '下'}。傾き=3本前 {s4:.3f} → 今 {s1:.3f}({100 * (s1 - s4):+.1f}pips)。"
-            f"参考 10本前との差 {100 * (s1 - s11):+.1f}pips。決まり: 終値が入る側 かつ 3本前との差が入る向き(0より大きければ向きあり)")
+            f"参考 10本前との差 {100 * (s1 - s11):+.1f}pips。決まり: 終値が入る側 かつ 3本前との差が入る向き(0より大きければ向きあり)。K45 がこれを使うのは状態=トレンドの時だけ")
 
 
 def k30_text(i, v, ref):

@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
-OUTDIR = Path("/tmp/claude-0/s/297670254253/scratchpad/cx2")
+OUTDIR = Path(os.environ.get("CX2_DIR", "/tmp/claude-0/s/297670254253/scratchpad/cx2"))   # 同時に使う時は CX2_DIR を分ける
 # ---- 読む表はここだけ(BQ・BM の表が出たら差し替える) ----
 TRADES = "step_cm_trades.csv.gz"        # ○× を見せる表
 TIME = "scene"                          # "scene" = 場面の時刻(step_cm_trades の今の版) / "entry" = 入る時刻(step_ck_items の版)
@@ -39,7 +39,7 @@ def main(ids):
     spy(CK.BI, "k42_since", "k42"); spy(CK.BI, "setup", "setup"); spy(CK.BF2, "derive", "bf2"); spy(CK.BB6, "columns", "bb6", True)
     spy(CK.BB3.N, "columns", "bb3n"); spy(CK.BB3, "columns", "bb3"); spy(CK.BD, "row", "bd"); spy(CK.BC5, "one", "k23"); spy(CK.BF5, "derive", "bf5")
     store = pickle.loads(cache().read_bytes()) if cache().exists() else {}
-    d = C["d"]
+    d = C["d"]; BE = _load("cx2be", "step_be_rows.py")
     for i in ids:
         got.clear(); q = C["rows"].loc[i] if i in C["rows"].index else None; q = bp[i] if q is None else q; it = C["it"].loc[i]
         T_s = q["入る時刻_utc"] if TIME == "entry" else it.time_utc
@@ -70,7 +70,21 @@ def main(ids):
         for k, v in have.items():
             why = CK.BI3.why_lost(v)
             if why: lost.append(dict(key=(int(k[0]), int(k[1])), why=str(why), v={a: b for a, b in v.items() if isinstance(b, (int, float, str, bool, tuple, list))}))
-        store[i] = dict(T=T_s, side=it.side, A={k: str(v) for k, v in A.items()}, errs=errs, F=F, rep=rep._asdict(), ln=e["ln"] if "ln" in e else None,
+        # K33・K38: 首がはっきりしているか(元の neck_cols)
+        neck = {}
+        for key in ("bottoms" if sg > 0 else "tops",):
+            nm = necks[key]["name"]
+            if nm.split("(")[0] in CK.BU.NECK:
+                try: neck = dict(name=nm, **CK.BU.neck_cols(d, dict(id=i, time_utc=T_s, side=it.side, tf=stf, k38_name=nm)))
+                except Exception as ex: neck = dict(name=nm, err=str(ex)[:100])
+        # K39: 前のアプリの波の点と、今の読みの山谷(step_be_rows.old_new と同じ作り)
+        n_ = d.n_at(stf, T); a_ = max(0, n_ - 1000); o_, h_, l_, c_ = (x[a_:n_].copy() for x in d.arr[stf])
+        Hs, Ls = CK.read.pivots(d, stf); w_ = CK.read.WING[stf]
+        piv = sorted([(q_ - a_, "H") for q_ in Hs if a_ <= q_ and q_ + w_ <= n_ - 1] + [(q_ - a_, "L") for q_ in Ls if a_ <= q_ and q_ + w_ <= n_ - 1])
+        Q = BE.OLD.compare(dict(o=o_, h=h_, l=l_, c=c_, end=d.end[stf][a_:n_].copy(), new=piv, wing=w_, off=a_))
+        k39 = dict(off=a_, new=[(a_ + int(q_), s_) for q_, s_ in piv], old=[(a_ + int(t[0]), t[1]) for t in Q["piv"]], same=len(Q["same"]), old_only=len(Q["old_only"]), new_only=len(Q["new_only"]),
+                   scale=str(Q.get("scale", "")), best={k: str(v)[:60] for k, v in (Q.get("best") or {}).items() if k in ("kind", "status", "shape_score")})
+        store[i] = dict(neckc=neck, k39=k39, T=T_s, side=it.side, A={k: str(v) for k, v in A.items()}, errs=errs, F=F, rep=rep._asdict(), ln=e["ln"] if "ln" in e else None,
                         ev={k: e[k] for k in e if k != "ln"}, ltf=ltf, stf=stf, pattern=pat, necks=necks, k34=w5, lost=lost, owner_n=len(have))
         print(i, T_s, "errs", errs, f"{time.time() - T0:.0f}秒", flush=True)
         OUTDIR.mkdir(parents=True, exist_ok=True); cache().write_bytes(pickle.dumps(store))

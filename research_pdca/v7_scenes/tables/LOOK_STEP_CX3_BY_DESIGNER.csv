@@ -1,3 +1,5 @@
 picture,match,note
 docs/research/v7_scenes/step_cx3/CX3_X3460.png,half,15 項目の ○× は目と合う。K50 の文に「K53 の表がまだ来ていない」という古い言葉が残る
 docs/research/v7_scenes/step_cx3/CX3_X5863.png,half,K56 は 2.29 倍なのに ×(場面の値段で付けた物)。K49 は線が ○ になる理由が文から読めない。平均線 20 本の傾きは目ではほぼ平らで、上向きと言えるか数字で確かめる。K41 の時刻だけ UTC
+docs/research/v7_scenes/step_cx3/CX3_X3460.png(直した後),yes,15 項目とも目と合う。古い文が消えた。線の名前も足に重ならない
+docs/research/v7_scenes/step_cx3/CX3_X5863.png(直した後),half,K56 の × だけ違う(2.29 倍)。平均線は 3 本で +0.4 pips とほぼ平らで ○。強さを別の列に残す
