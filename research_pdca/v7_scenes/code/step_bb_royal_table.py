@@ -143,12 +143,12 @@ def line_history(d, r, last):
     return z, [int(s) + z for s in starts], eps
 
 
-def nth_of(hist, i0):
-    """抜けた5分足 i0 の時点の数(i0 までの足だけで決まる)。"""
+def nth_of(hist, i0, iT):
+    """抜けた5分足 i0 が何回目か。iT=行の時刻の5分足。iT までの足だけで決まる(この抜けが確かめられるのは抜けた後なので iT まで見る)。"""
     _z, starts, eps = hist
     st = [s for s in starts if s <= i0]
     before = [e for e in eps if e[2] < i0]
-    now = [e for e in eps if e[0] <= i0 <= e[2] and e[1] <= i0 + MAX_BARS]
+    now = [e for e in eps if e[0] <= i0 <= e[2] and e[1] <= iT]
     first_k = before[0] if before else (now[0] if now else None)
     return dict(nth_close=len(st), nth_k28=len(before) + 1, first_close_i=st[0] if st else i0, first_k28_i=None if first_k is None else min(first_k[0], i0))
 
@@ -161,8 +161,9 @@ def nth_table(d, R, ev):
         ids = [d.n_at("M5", np.datetime64(t, "ns")) - 1 for t in g.brk_t]
         # 線の形は、行の抜けた時刻の線(同じ線は同じ両端)
         r2 = r.copy(); r2["time_utc"] = g.brk_t.iloc[0]
-        hist = line_history(d, r2, max(ids))
-        for rid, i0 in zip(g.id, ids): out[rid] = nth_of(hist, i0)
+        at = [d.n_at("M5", np.datetime64(t, "ns")) - 1 for t in g.time_utc]
+        hist = line_history(d, r2, max(at))
+        for rid, i0, iT in zip(g.id, ids, at): out[rid] = nth_of(hist, i0, iT)
     return out
 
 

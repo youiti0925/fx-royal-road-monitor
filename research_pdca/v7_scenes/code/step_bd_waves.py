@@ -18,3 +18,25 @@ for k, g in A.groupby("wave", sort=True):
 cols = "wave src id time_utc side now atr1h_pips A_pips B B_lo B_pips K33 K33_why K36 C_tf C_lo C_hi C_pips C_brk_t past_m5_px past_m15_px h1_h K30_h4_h1 who_h4_h1".split()
 (TAB / "step_bd_wave_rows.csv").write_text(HEAD + A.sort_values(["wave", "time_utc"])[cols].to_csv(index=False))
 print(pd.DataFrame(rows)[["wave", "rows", "B_maru", "C_maru", "B_and_C", "past_neck_near", "past_or_B_and_C", "h1_h_maru"]].to_string(index=False))
+
+# 2回目: AI(設計)の17枚の答えと、型の高さ・横ばいの列を並べる(境目は決めない)
+if (TAB / "step_bd_table2.csv.gz").exists():
+    M = pd.read_csv(TAB / "step_bd_table2.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    look = pd.read_csv(TAB / "LOOK_STEP_BD_BY_DESIGNER.csv", comment="#", dtype=str)
+    key = pd.read_csv(TAB / "step_bd_key.csv", dtype=str)
+    ids = {r.pic: (r.src, r.id) for r in key.itertuples()}
+    ids.update({f"BDK{k + 1}": (r.src, r.id) for k, r in enumerate(M[M.K29_h4_h1 == "○"].itertuples())})
+    names = "who_h4_h1 B pat_by pat_height_pips pat_height_atr15 pat_height_atr1h line_brk_out_pips line_out_max_pips pat_state now_beyond_pips".split() + \
+        [f"{b}_{f}" for b in ("A", "A1", "C", "C1") for f in ("in24", "in72", "bars_since", "hours_since")]
+    out = []
+    for r in look.itertuples():
+        pic = Path(r.picture).stem; src, i = ids[pic]
+        q = M[(M.src == src) & (M.id == i)].iloc[0]
+        out.append(dict(pic=pic, who="設計", eye=r.program_matches_eye, **{n: q[n] for n in names}))
+    mine = dict(zip([f"BDH{k:02d}" for k in range(1, 12)], "half half yes half half yes half half half half half".split()))   # BD の作業役の答え(設計はまだ見ていない)
+    for k, i in enumerate("R0224 R0251 R2506 X0023 X2532 X2902 X3413 X3989 X4018 X4150 X6765".split()):
+        q = M[(M.id == i) & (M.src == ("半年分" if i[0] == "R" else "追加2年分"))].iloc[0]
+        out.append(dict(pic=f"BDH{k + 1:02d}", who="BD", eye=mine[f"BDH{k + 1:02d}"], **{n: q[n] for n in names}))
+    V = pd.DataFrame(out)
+    (TAB / "step_bd_eye_vs_cols.csv").write_text(HEAD + "# eye=who の人の答え(設計=AIの設計役の17枚、BD=BDの作業役のBDH11枚。yes=合う・half=半分)。境目は決めていない。\n" + V.to_csv(index=False))
+    print(V.to_string(index=False))

@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BE の点検の絵(1時間足・15分足・5分足と、12項目の○×と理由)。時刻 T より後の足は描かない。
-python -B step_be_pics.py DIR list / DIR draw BE01 BE02 ...   (DIR/c.pkl を使う。損切り・利確の線は描かない)"""
+python -B step_be_pics.py DIR list / DIR draw BE01 BE02 ...   (DIR/c.pkl を使う。入った後の線(止める線・目標の線)は描かない)"""
 import importlib.util
 import sys
 import textwrap

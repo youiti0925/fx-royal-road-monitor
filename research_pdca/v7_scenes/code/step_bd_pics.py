@@ -1,6 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BD(D50): 3つの根拠(戻りの帯・型・役割が替わった帯)を1枚に描く。売買の線は描かない。
 選び方: K30(A=4時間足の波、近さ=1時間足ATR)2以上から6枚、K31○で同じK30が1から3枚、1時間足の波の案だけ○(h1_h○でk31_h×)から3枚。種を決めて無作為、時刻は互いに24時間以上離す。
-python -B step_bd_pics.py DIR list / DIR draw BD01 ... / DIR k29 / DIR row 名前 id src (診断用の1枚を DIR に描く)"""
+python -B step_bd_pics.py DIR list / DIR draw BD01 ... / DIR k29 / DIR h / DIR row 名前 id src (診断用の1枚を DIR に描く)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -16,6 +16,7 @@ AO = _load("v7stepbdpo", HERE / "code/step_ao_pics.py")
 BD = _load("v7stepbdpt", HERE / "code/step_bd_table.py")
 G, S, read, np, pd, END, TAB, plt, JST, jst = AO.G, AO.S, AO.read, AO.np, AO.pd, AO.END, AO.TAB, AO.plt, AO.JST, AO.jst
 I, CACHE = BD.I, BD.CACHE
+BM = _load("v7stepbdpm", HERE / "code/step_bd_more.py")
 OUT = HERE.parents[1] / "docs/research/v7_scenes/step_bd"
 ORANGE, PURPLE, BLUE, RED = "#e08a00", "#8a2be2", "#1546d0", "#c000c0"
 
@@ -99,6 +100,86 @@ def draw(d, out, work, name, label, r):
     Image.open(work / f"{name}_t.png").convert("RGB").quantize(96).save(p, optimize=True); print(name, r.id, label, p.stat().st_size)
 
 
+H_IDS = "R0224 R0251 R2506 X0023 X2532 X2902 X3413 X3989 X4018 X4150 X6765".split()
+
+
+def draw_h(d, out, work, name, r):
+    """2回目: 1時間足の波の案でK29が○の行。1時間足の波の帯を濃く、4時間足の帯を薄く。型の拡大の段と、型から今までの段。"""
+    from PIL import Image
+    T = np.datetime64(r.time_utc, "ns"); sg = 1 if r.side == "買い" else -1; tf = r.tf; now = float(r.now)
+    neck = line = None
+    if r.pat_by == "首": neck = read.necks(d, T, tf)["bottoms" if sg > 0 else "tops"]
+    else: line, _n = BM.pattern_line(d, T, sg, tf)
+    start_t = r.pat_start_t or r.line_a_t; end_t = r.pat_end_t or r.line_brk_t
+    e0 = G.bars(d, tf, T)[4]; n0 = len(e0); a0 = BM.bar_i(d, tf, start_t); b0 = min(BM.bar_i(d, tf, end_t if r.pat_by == "首" else str(d.end[tf][BM.bar_i(d, tf, end_t)])), n0 - 1)
+    span = max(b0 - a0, 1); w = max(3 * span, 12); s0 = a0 - (w - span) // 2; s1 = min(s0 + w, n0); s0 = max(0, s1 - w)
+    if r.pat_by != "首": s1 = min(b0 + 18, n0); s0 = s1 - 54                   # 型の線の行は、抜けた所を大きくする(線は幅いっぱい)
+    wide = max(n0 - a0 + 20, 80)
+    panels = (("H4", n0, None), ("H1", n0, None), (tf, None, (s0, s1)), (tf, n0, None))
+    fig = plt.figure(figsize=(16, 24)); ys0 = (.685, .478, .265, .045)
+    for k, ((ptf, _u, win), y) in enumerate(zip(panels, ys0)):
+        a_ = fig.add_axes([.05, y, .91, .175])
+        o_, h, l, c, e = G.bars(d, ptf, T); n = len(c)
+        a, z = win if win else (max(0, n - (130 if k < 2 else wide)), n); width = z - a
+        for i in range(a, z):
+            col = "#0a8a3a" if c[i] >= o_[i] else "#c22"
+            a_.vlines(i - a, l[i], h[i], color=col, lw=.8); a_.add_patch(plt.Rectangle((i - a - .33, min(o_[i], c[i])), .66, max(abs(c[i] - o_[i]), 1e-4), color=col, lw=0))
+        lo_, hi_ = float(l[a:z].min()), float(h[a:z].max()); pad = .15 * (hi_ - lo_) + .01; ylo, yhi = lo_ - pad, hi_ + pad
+        notes = []
+
+        def band(lo, hi, col, al, text, xpos):
+            nonlocal ylo, yhi
+            reach = (yhi - ylo) * (.35 if k != 2 else .15)
+            if hi < ylo - reach or lo > yhi + reach: notes.append(f"{text} {lo:.3f}〜{hi:.3f} は絵の外"); return
+            ylo, yhi = min(ylo, lo - .01), max(yhi, hi + .01)
+            a_.axhspan(lo, max(hi, lo + .003), color=col, alpha=al, zorder=0)
+            a_.text(xpos * width, (lo + hi) / 2, text, color=col, fontsize=11, va="center", zorder=11, bbox=dict(boxstyle="square,pad=0.1", fc="white", ec=col, lw=.8))
+
+        def point(t, px, col, mk, text, dy=6, dx=4):
+            i = int(np.searchsorted(e, np.datetime64(t, "ns"), "left")); i = min(i, n - 1)
+            if not a <= i < z: notes.append(f"{text} {jst(np.datetime64(t, 'ns'))} {px:.3f} は絵の外"); return
+            a_.plot(i - a, px, mk, ms=10, color=col, mec="black", zorder=9); a_.annotate(text, (i - a, px), textcoords="offset points", xytext=(dx, dy), fontsize=11, color=col, zorder=12)
+
+        if r.h1_lo: band(float(r.h1_lo), float(r.h1_hi), PURPLE, .35, "帯A\'(1時間足の波・濃い)", .01)
+        if r.A_lo: band(float(r.A_lo), float(r.A_hi), ORANGE, .08, "帯A(4時間足の波・薄い)", .24)
+        if r.C_lo: band(float(r.C_lo), float(r.C_hi), BLUE, .16, f"帯C 替わった帯 K36={r.K36}", .47)
+        if ptf == "H4" and r.A_from_t: point(r.A_from_t, float(r.A_from_px), ORANGE, "s", "A始"); point(r.A_to_t, float(r.A_to_px), ORANGE, "s", "A端")
+        if ptf == "H1": point(r.h1_from_t, float(r.h1_from_px), PURPLE, "s", "A\'始"); point(r.h1_to_t, float(r.h1_to_px), PURPLE, "s", "A\'端")
+        if k >= 2:
+            if neck is not None:
+                i0 = int(np.searchsorted(e, np.datetime64(neck["a_t"], "ns"), "left")); i1 = int(np.searchsorted(e, np.datetime64(neck["b_t"], "ns"), "left"))
+                far = float(r.pat_far); seg = (h if sg < 0 else l)[i0:i1 + 1]; j = i0 + int(np.argmax(-sg * seg))
+                x0 = max(0, i0 - a); a_.plot([x0, width - 1], [neck["neck_px"]] * 2, color=RED, lw=2)
+                a_.text(width - .5, neck["neck_px"], f"首 {neck['neck_px']:.3f}", color=RED, fontsize=12, va="center", zorder=12, bbox=dict(boxstyle="square,pad=0.1", fc="white", ec=RED, lw=.8))
+                point(neck["a_t"], neck["a_px"], RED, "o", "型の点1", -14 if sg > 0 else 6); point(neck["b_t"], neck["b_px"], RED, "o", "型の点2", -14 if sg > 0 else 6)
+                if a <= j < z:
+                    a_.annotate("", (j - a, far), (j - a, neck["neck_px"]), arrowprops=dict(arrowstyle="<->", color="black", lw=1.4), zorder=12)
+                    if k == 2: a_.text(j - a + .3, (far + neck["neck_px"]) / 2, f"高さ {r.pat_height_pips}pips", fontsize=13, zorder=13, bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="black", lw=.6))
+            else:
+                ln = line["ln"]; xs = np.arange(max(a, int(ln[0])), min(z, int(np.searchsorted(e, np.datetime64(r.line_brk_t, "ns"), "left")) + 12))
+                a_.plot(xs - a, [float(read.v6h.at(ln, i)) for i in xs], color=RED, lw=2); xl = next((i for i in xs if float(read.v6h.at(ln, i)) > ylo + .04 * (yhi - ylo)), xs[-1]); a_.text(xl - a, float(read.v6h.at(ln, xl)), f"抜けた型の線({r.pat_name})", color=RED, fontsize=12, zorder=12)
+                point(r.line_brk_t, float(d.arr["M5"][3][d.n_at("M5", np.datetime64(r.line_brk_t, "ns")) - 1]), RED, "X", f"抜けた終値(線から{r.line_brk_out_pips}pips)", -30 if sg > 0 else 22, -170)
+        if z == n:
+            a_.plot(n - 1 - a, now, "o", ms=7, color="black", zorder=10); a_.axhline(now, color="black", lw=.7, ls=":")
+            a_.annotate(f"今 {now:.3f}", (n - 1 - a, now), textcoords="offset points", xytext=(9, 0 if k < 2 else 13 if neck is None or now >= neck["neck_px"] else -15), va="center", fontsize=11, zorder=12, bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="black", lw=.6))
+        a_.set_ylim(ylo, yhi); a_.set_xlim(-1 - width * .01, width * 1.1)
+        step = max(1, width // 8); a_.set_xticks(range(0, width, step)); a_.set_xticklabels([jst(e[a + i]) for i in range(0, width, step)], fontsize=10)
+        title = f"{G.I.TFJ[ptf]}足 {width}本(日本時間)" + ("  ← 型の拡大" if k == 2 else "  ← 型の前から今まで" if k == 3 else "")
+        a_.set_title(title + ("   " + " / ".join(notes) if notes else ""), loc="left", fontsize=11)
+    dash = lambda v: v if v != "" else "-"
+    fig.text(.02, .986, f"{name}  手順BD 2回目  実験・観測専用・入ってよいではない   {r.src} {r.id} {r.side} {str(T + JST)[:16].replace('T', ' ')}(日本時間)   1時間足の波の案で K29=○", fontsize=15, color="#b00")
+    fig.text(.02, .970, f"A\' h1={r.h1_h}(帯まで{r.h1_pips}pips) / A 4時間足 K31={r.K31}(帯まで{dash(r.A_pips)}pips)   B={r.B}({r.pat_by}・線まで{r.B_pips}pips)   C K36={r.K36}(帯まで{r.C_pips}pips)", fontsize=14, color="#00506a")
+    if neck is not None: t1 = f"型の高さ: {r.pat_name} 首{r.pat_neck}→一番遠い点{r.pat_far} = {r.pat_height_pips}pips(15分足ATRの{r.pat_height_atr15}倍・1時間足ATRの{r.pat_height_atr1h}倍)"
+    else: t1 = f"型の線の抜け: {r.pat_name} 抜けた終値は線から{r.line_brk_out_pips}pips、その後一番出て{r.line_out_max_pips}pips"
+    fig.text(.02, .954, t1 + f"   今は{'首' if neck is not None else '線'}より{r.now_beyond_pips}pips先(負=内側に戻り)・状態={r.pat_state}", fontsize=12.5)
+    for i, (key, lab) in enumerate((("A1", "帯A\'(1時間足の波の端より後)"), ("C1", "帯C(1時間足の波の端より後)"), ("A", "帯A(4時間足の波の端より後)"), ("C", "帯C(4時間足の波の端より後)"))):
+        q = lambda f: dash(r[f"{key}_{f}"])
+        fig.text(.02 + .49 * (i % 2), .939 - .014 * (i // 2), f"{lab}: 直近24本中{q('in24')}本・72本中{q('in72')}本が帯に居た。初めて着いて{q('hours_since')}時間", fontsize=12)
+    fig.text(.02, .908, "紫=帯A\'(濃い) 橙=帯A(薄い) 青=帯C 赤=型 黒丸=今。横ばいの本数は、波の端の足より後の1時間足で帯に触れた数(時間は週末も入る)", fontsize=12)
+    p = out / f"{name}.png"; fig.savefig(work / f"{name}_t.png", dpi=75); plt.close(fig)
+    Image.open(work / f"{name}_t.png").convert("RGB").quantize(96).save(p, optimize=True); print(name, r.id, r.pat_by, f"型の幅の割合 {min(1.0, span / (s1 - s0)):.2f}", p.stat().st_size)
+
+
 if __name__ == "__main__":
     work, cmd = Path(sys.argv[1]), sys.argv[2]; work.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     if cmd == "list":
@@ -111,5 +192,10 @@ if __name__ == "__main__":
     if cmd == "k29":                                            # 追加: K29 が○になる行(4時間足の波・1時間足ATR内)を全部描く
         X = table()
         for k, (_i, r) in enumerate(X[X.K29_h4_h1 == "○"].iterrows()): draw(d, OUT, work, f"BDK{k + 1}", "追加: K29が○の行(全部)", r)
+    if cmd == "h":                                               # 2回目: 1時間足の波の案で K29○ の残り11行
+        X = G.read_tab(TAB / "step_bd_table2.csv.gz")
+        for k, i in enumerate(H_IDS):
+            r = X[(X.id == i) & (X.src == ("半年分" if i[0] == "R" else "追加2年分"))].iloc[0]; assert r.K29_h1_h1 == "○"
+            draw_h(d, OUT, work, f"BDH{k + 1:02d}", r)
     if cmd == "row":
         X = table(); r = X[(X.id == sys.argv[4]) & (X.src == sys.argv[5])].iloc[0]; draw(d, work, work, sys.argv[3], "診断", r)
