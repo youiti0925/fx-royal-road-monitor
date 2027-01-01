@@ -7,6 +7,7 @@ import importlib.util
 import io
 import os
 import pickle
+import re
 import sys
 import time
 from pathlib import Path
@@ -169,9 +170,9 @@ def s5(s):
         k29 = NG
         if o["K31"] == OK and o["K36"] == OK:
             now = BD.now_px(d2, T); a1h = BD.atr(d2, "H1", T); s_, e_ = float(x["k31C_start_px"]), float(x["k31C_end_px"]); lo, hi = sorted((e_ + .5 * (s_ - e_), e_ + .618 * (s_ - e_)))
-            clo, chi = map(float, IN_.re.search(r"帯 \S+ ([\d.]+)〜([\d.]+)", a2.K36_why).groups())
+            clo, chi = map(float, re.search(r"帯 \S+ ([\d.]+)〜([\d.]+)", a2.K36_why).groups())
             near = lambda a, b: 100 * max(a - now, now - b, 0) <= a1h + 1e-9
-            t = a2.K29_why; n = int(IN_.re.search(r"根拠 (\d) 個", t)[1])
+            t = a2.K29_why; n = int(re.search(r"根拠 (\d) 個", t)[1])
             k29 = OK if near(lo, hi) and near(clo, chi) and n - ("K31=○" in t) - 1 >= 1 else NG
         # ---- step_bm3_inputs.tri_row と step_bm3_build.triangles ----
         t_ = IN_.tri_row(d2, order, h1, h4, y, None)

@@ -150,5 +150,39 @@ def k24s(ids):
         ax.set_title("5分足(抜ける少し前から入る直前まで)", fontsize=11, loc="left"); save(fig, f"K24S_{i}.png")
 
 
+def k24t(ids):
+    Tm = _load("czp_t24", HERE / "code/step_cz_k24t.py"); J = Tm.S.Judge(); b = J.b5
+    F = pd.read_csv(HERE / "tables/step_cz_k24.csv.gz", dtype=str, keep_default_na=False).set_index("id")
+    for i in ids:
+        x = F.loc[i]; t2 = Tm.one(J, i, x.time_used); o = t2["_o"]; signs = t2["_signs"]; sg_ = 1 if J.R[i]["ev"]["side"] == "買い" else -1
+        brk, n, w, line, touch = (o[k] for k in ("_brk", "_n", "_w", "_line", "_touch"))
+        names = dict(a="帯の外で閉じたひげ", p="ピンバー", b="包み足", c="パワームーブ"); kinds = "・".join(dict.fromkeys(names[k] for _j, k in signs)) or "反転の足が無い"
+        fig, ax, e, sg, T, trade = frame(i, 1, f"K24: 前の決め(K24_sign) {o['K24_sign']} → 入る直前の戻りだけで {t2['K24_sign2']}。最初の足 {t2['sign2_t'][5:].replace('T', ' ') or '無し'} {t2['sign2_kind']}\n"
+                                          f"帯=±{100 * w:.2f} pips。入る直前の戻りで出た型: {kinds}")
+        # 抜ける少し前から。帯に届いた後が長い行は全部入れる
+        a = max(0, brk - 10); O, H, L, Cl = (b[k][a:n] for k in ("o", "h", "l", "c")); xs = np.arange(n - a); col = np.where(Cl >= O, "#c0392b", "#1a5fb4")
+        ax.vlines(xs, L, H, color=col, lw=.9); ax.bar(xs, np.maximum(np.abs(Cl - O), .002), bottom=np.minimum(O, Cl), color=col, width=.65)
+        E = float(e["入る値段"]); Sp = float(e["損切り"]); Tp = float(e["利確"])
+        ln = np.array([line(j) for j in range(a, n)])
+        lo = min(L.min(), ln.min() - w, E, Sp); hi = max(H.max(), ln.max() + w, E, Sp); span = hi - lo
+        ax.set_ylim(lo - .16 * span, hi + .16 * span); ax.set_xlim(-1, n - a + 1)
+        ax.fill_between(xs, ln - w, ln + w, color="#fbc02d", alpha=.3, label="線の帯"); ax.plot(xs, ln, color="#ef6c00", ls="--", lw=1.4, label=f"抜けた線 {ln[-1]:.3f}")
+        for px_, col_, t_ in trade:
+            price(ax, px_, col_, t_, ":" if col_ != "#000" else "-", 1.2)
+        y0, y1 = ax.get_ylim()
+        if not y0 <= Tp <= y1:
+            up = Tp > y1; ax.annotate(f"利確 {Tp:.3f}(枠の{'上' if up else '下'})", xy=(.015, .995 if up else .005), xytext=(.015, .93 if up else .07), xycoords="axes fraction",
+                                      textcoords="axes fraction", fontsize=10, color="#2e7d32", va="center", arrowprops=dict(arrowstyle="->", color="#2e7d32"))
+        # 反転の足には丸(足の外側=買いは安値の下、売りは高値の上)。字は足に重ねず凡例で読む
+        style = dict(a=("#000000", "○=帯の外で閉じたひげ", 13), p=("#d81b60", "○=ピンバー", 17), b=("#8e24aa", "○=包み足", 21), c=("#00897b", "○=パワームーブ", 25)); used = set()
+        for j, kind in signs:
+            col_, name, size = style[kind]; tip = b["l"][j] - .06 * span if sg > 0 else b["h"][j] + .06 * span
+            ax.plot(j - a, tip, "o", ms=size * .8, mfc="none", mec=col_, mew=1.5, label=None if kind in used else name); used.add(kind)
+        if t2["_start"] is not None: ax.axvspan(t2["_start"] - a - .5, t2["_end"] - a + .5, color="#90a4ae", alpha=.18, label="入る直前の戻り")
+        ax.axvline(brk - a, color="#777", lw=1, alpha=.8, label=f"抜けた足 {str(b['end'][brk])[5:16].replace('T', ' ')}")
+        at = np.unique(np.linspace(0, n - a - 1, 8).astype(int)); ax.set_xticks(at); ax.set_xticklabels([str(b["end"][a + j])[5:16].replace("T", " ") for j in at], fontsize=8); ax.grid(alpha=.2)
+        ax.set_title("5分足(抜ける少し前から入る直前まで)", fontsize=11, loc="left"); save(fig, f"K24T_{i}.png")
+
+
 if __name__ == "__main__":
-    {"k23": k23, "k24": k24, "k24s": k24s}[sys.argv[1]](sys.argv[2:])
+    {"k23": k23, "k24": k24, "k24s": k24s, "k24t": k24t}[sys.argv[1]](sys.argv[2:])

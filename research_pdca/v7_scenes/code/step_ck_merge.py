@@ -34,18 +34,17 @@ for r in line.to_dict("records"):
     i = r["id"]; A, errs, mat, WY = full[i]; A, WY = dict(A), dict(WY)
     if A.get("_sig") != B.sig(r):                            # 値段・損切りだけ後で変わった行は price の答え
         assert spr.get(i) == B.sig(r), ("price を走らせていない行", i)
-        A.update(price[i][0][0]); WY.update(price[i][0][1])
+        assert price[i][0], ("price が失敗", i, price[i][1]); A.update(price[i][0]); WY.update(price[i][1])
     if i in ov:
         assert ov[i][1] == B.sig(r), ("ov が古い行", i, ov[i][2])
         BEFORE[i] = {k: A[k] for k in ov[i][0][0]}; A.update(ov[i][0][0]); WY.update(ov[i][0][1])
     mats[i] = B.apply_mat(C_ov, i, mat); ANS[i], WHY[i], ERR[i] = A, WY, ";".join(errs)
 MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
 (TAB / "step_ck_k2930_materials.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。K29・K30 の式が読む材料(入る時刻まで)。式は step_ck_build.py の k29_of・k30_of。\n" + MT.to_csv(index=False)).encode(), mtime=0))
-MERGE = dict(B.OVERRIDE_MERGE, K23=("step_cz_k23.csv.gz + step_cz_k23_add.csv.gz", "K23_entry"), K24=("step_cz_k24.csv.gz", "K24_fix"), K36=("step_cx2_k36.csv.gz", "K36_kept"))
+MERGE = dict(B.OVERRIDE_MERGE, K23=("step_cz_k23.csv.gz + step_cz_k23_add.csv.gz", "K23_entry"), K24=("step_cz_k24t.csv.gz", "K24_sign2"), K36=("step_cx2_k36.csv.gz", "K36_kept"))
 OVM = {k: pd.concat([rd(x) for x in f.split(" + ")]).set_index("id")[col] for k, (f, col) in MERGE.items()}  # 表に無い行は差し替えない(数を出す)
 assert all(v.index.is_unique for v in OVM.values())
 TRI = pickle.loads((Path(sys.argv[1]) / "tri.pkl").read_bytes()) if (Path(sys.argv[1]) / "tri.pkl").exists() else {}
-SIGN = rd("step_cz_k24_sign.csv.gz").set_index("id") if (TAB / "step_cz_k24_sign.csv.gz").exists() else None
 NEWS = B.N1.news()
 def k05_ann(r):                                  # K05 の主 = 発表後版(K05_announced)。入る時刻と入る値段で
     return B.N1.k02_k05(np.datetime64(r["入る時刻_utc"][:16], "ns"), r["向き"], float(r["入る値段"]), NEWS)["K05_announced"]
@@ -60,6 +59,9 @@ names41 = cz.entry_names(cd[cd["形"] != "c"], {(i, "K41"): ("", str(WHY[i].get(
 old_tp = rd("step_cv_trades.csv.gz").set_index("id")["利確"].to_dict()
 old_tp.update(rd("step_cy_added_materials.csv.gz").set_index("id")["利確_old"].to_dict())
 PRICE_OLD = "K47 K48 K49 K50 K52 K53 K54 K56 K57".split()
+T24 = rd("step_cz_k24t.csv.gz").set_index("id")
+K41E = rd("step_cz_k41_entry.csv.gz").set_index("id").K41_entry; K41DIF = []
+TRI24 = "三角の行は空欄: 抜けた線の帯に届いてから反転の足、で作る物がまだ無い(元の表の値は列 K24_ck)"
 rows, errs = [], {}
 for r in cd.to_dict("records"):
     i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"], CY=r.get("CY", ""), 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], 損切り=r["損切り"], 利確=r["利確"])
@@ -76,13 +78,19 @@ for r in cd.to_dict("records"):
     keep.update({k: str(BEFORE[i][k]) for k in ("K47", "K48", "K49", "K50") if i in BEFORE})
     src = {}
     for k, ser in OVM.items():
-        if i in ser.index: new[k] = ser[i]; src[k] = MERGE[k][0]          # 他の手順の列。三角の行にも当てる
+        if i in ser.index and not (k == "K24" and r["形"] == "c"): new[k] = ser[i]; src[k] = MERGE[k][0]          # 他の手順の列。三角の行にも当てる
     if K33TRI is not None and r["形"] == "c" and i in K33TRI.index: new["K33"] = K33TRI[i]
     if i in TRI and "new" in TRI[i]: new.update(TRI[i]["new"])
     new["K05"] = k05_ann(r)
     nm = names41[i] if r["形"] != "c" else trinm.get(i, "")
     new["K41"] = cz.judge(new["K41"], cz.side_of(nm, 1 if r["向き"] == "買い" else -1, B.I.NAME_SIDE))
-    o["K41_name"] = nm; o["利確_old"] = old_tp.get(i, ""); o["K24_sign"] = SIGN.K24_sign[i] if SIGN is not None and i in SIGN.index else ""
+    if r["形"] != "c":
+        if new["K41"] != K41E[i]: K41DIF.append((i, new["K41"], K41E[i]))
+        new["K41"] = K41E[i]
+    if r["形"] == "c": new["K24"] = ""
+    o["K24_fix"] = T24.K24_fix[i] if i in T24.index and r["形"] != "c" else ""
+    o["K24_sign"] = T24.K24_sign[i] if i in T24.index and r["形"] != "c" else ""
+    o["K41_name"] = nm; o["利確_old"] = old_tp.get(i, "");
     for k in PRICE_OLD: o[f"{k}_old"] = r[k]
     for k in ITEMS: o[k] = new[k]
     for k in ITEMS: o[f"{k}_scene"] = r[k]
@@ -119,9 +127,10 @@ for r in X.to_dict("records"):
         if k == "K33" and K33TRI is not None and r["形"] == "c": t = "step_cx2_k33tri の K33_tri"
         if r["形"] == "c" and i in TRI and k in TRI[i].get("why", {}): t = TRI[i]["why"][k]
         if k == "K05": t = "K05_announced(発表後版)を入る時刻・入る値段で。K05_2y の答えは列 K05_2y"
+        if k == "K24" and r["形"] == "c": t = TRI24
         if k == "K41": t = "逆向きの名前だけなら×(step_cz_cols の judge)。名前は列 K41_name。 " + str(t)
         if k in MERGE and i in OVM[k].index:
-            f, col = MERGE[k]; t = f"{f} の {col}(入る時刻。code/step_cx2b.py)" + (f" 対象外の理由: {W25.at[i, 'K25_why_na']}" if k == "K25" and W25.at[i, "K25_why_na"] else "")
+            f, col = MERGE[k]; t = f"{f} の {col}" + ("(入る時刻)" if f.startswith("step_cx2b") else "") + (f" 対象外の理由: {W25.at[i, 'K25_why_na']}" if k == "K25" and W25.at[i, "K25_why_na"] else "")
         RS.append((i, k, r[k], str(t)))
 (TAB / "step_ck_reasons.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。答えを出したのと同じ計算の、入る時刻で測った数・文。\n" + pd.DataFrame(RS, columns=["id", "item", "answer", "numbers"]).to_csv(index=False)).encode(), mtime=0))
 SRC = []
@@ -134,9 +143,29 @@ for k in ITEMS:
     if k == "K05": line_src = tri_src = "K05_announced を step_ck_merge で入る時刻・値段から"
     if k == "K41": line_src += " → 同じ向きだけ○(step_cz_cols の judge)"; tri_src += " → 同じ向きだけ○"
     if k in "K52 K54 K56 K57".split(): tri_src = "step_ck_merge が行の損切り・利確(直した利確)で"
-    if k == "K24": tri_src = "無い(三角は作り直しの列が無い)。元の表の値のまま"
+    if k == "K24": tri_src = "空欄(作る物がまだ無い)"
+    if k == "K41": line_src = "step_cz_k41_entry の K41_entry"
     SRC.append(dict(item=k, 主の列=k, 線の行=line_src, 三角の行=tri_src))
 pd.DataFrame(SRC).to_csv(TAB / "step_ck_source.csv", index=False)
+print("K41: CK の計算と step_cz_k41_entry の違い", len(K41DIF), K41DIF[:5])
+# K56: 行の値段で計算した方だけを使う。BN の点検の表(step_cm_trades)と違う行の一覧
+cm = rd("step_cm_trades.csv.gz"); now = X.set_index("id"); D = []
+def gate56(x):
+    if not (x["損切り"] and x["利確"]): return "置けない", "損切りか利確の値段が無い"
+    sg = 1 if x["向き"] == "買い" else -1; e, s, t = float(x["入る値段"]), float(x["損切り"]), float(x["利確"])
+    if sg * (e - s) <= 1e-9: return "置けない", f"損切り {s} が入る値段 {e} の反対側に無い"
+    q = check(sg, e, s, t); return (OK if q[0] else NG), f"入る {e} 損切り {s}({q[1]}pips) 利確 {t}({q[2]}pips) = {q[3]:.2f}倍"
+for x in cm.to_dict("records"):
+    a, why = gate56(x)
+    if a != x["K56"]:
+        y = cd.set_index("id").loc[x["id"]].to_dict(); b, why2 = gate56(y)
+        D.append(dict(id=x["id"], 形=x["形"], 数える組=x["数える組"], 前の表のK56=x["K56"], 前の表の行の値段の答え=a, 前の表の行の値段=why, まとめのK56=now.K56[x["id"]], まとめの行の値段=why2))
+(TAB / "step_ck_k56_diff.csv").write_text("# 手順CK。前の表(step_cm_trades)の K56 が、その行の値段で計算した答えと違う行。まとめは今の行(step_cy_trades)の値段の答え。\n" + pd.DataFrame(D).to_csv(index=False), encoding="utf-8")
+print("K56 違う行", len(D), pd.DataFrame(D).groupby(["前の表のK56", "前の表の行の値段の答え"]).size().to_dict())
+bad56 = [r["id"] for r in cd.to_dict("records") if gate56(r)[0] != now.K56[r["id"]]]
+print("まとめの K56 と行の値段の答えが違う行", len(bad56), bad56[:5])
+for x in D:
+    if x["前の表のK56"] == "置けない": print("置けない の行", x)
 print("表 step_ck_items.csv.gz 行", len(X), "鍵の重なり", int(X.id.duplicated().sum()))
 mada = X.melt(id_vars="id", value_vars=ITEMS); mada = mada[mada.value.isin(["まだ", "分からない", "付けられない"])]
 print("まだ・分からない・付けられない"); print(mada.groupby(["variable", "value"]).size().to_string())

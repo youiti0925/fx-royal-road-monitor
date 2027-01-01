@@ -228,7 +228,8 @@ def draw(i):
     if "今の5分足" in q["K41"]:      # K41 が見た足 = 入る前に閉じた最後の5分足
         m5 = ax["M5"]; xx = max(b_.get_x() + b_.get_width() / 2 for b_ in m5.patches if abs(b_.get_width() - .65) < 1e-6)
         bar = P.B.C.bars(d, "M5", T).iloc[-1]
-        m5.annotate("K41が見た足", (xx, float(bar.l)), xytext=(-75, -28), textcoords="offset points", fontsize=9, color="#000", arrowprops=dict(arrowstyle="->", lw=1))
+        y0, y1 = m5.get_ylim(); m5.set_ylim(y0 - .14 * (y1 - y0), y1)      # 字を置く空きを下に作る(足に重ねない)
+        m5.annotate("K41が見た足", (xx, float(bar.l)), xytext=(.60, .025), textcoords="axes fraction", fontsize=9, color="#000", arrowprops=dict(arrowstyle="->", lw=.8, alpha=.6))
     # 指標の段(K45)。場面の足
     tf = v.get("tf") if v.get("tf") in ("M5", "M15", "H1") else "M15"
     bars = P.B.C.bars(d, tf, T); I = MI.indicators(bars); n = 110

@@ -12,7 +12,7 @@ SEED = 20270115
 
 if __name__ == "__main__":
     full = B.load_done(sys.argv[1], "all")
-    for i, v in B.load_done(sys.argv[1], "price").items(): full[i][0].update(v[0][0])
+    for i, v in B.load_done(sys.argv[1], "price").items(): full[i][0].update(v[0])
     C = B.context(); B.prepare(C)
     m1, c = B.BI.S.load(B.BI.CACHE); mins = B.BX.R.minutes()
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]

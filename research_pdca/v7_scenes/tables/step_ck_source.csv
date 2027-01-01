@@ -1,0 +1,46 @@
+item,主の列,線の行,三角の行
+K01,K01,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K02,K02,step_cx2b_cols.csv.gz の K02_fix,step_cx2b_cols.csv.gz の K02_fix
+K03,K03,step_cx2b_cols.csv.gz の K03_fix,step_cx2b_cols.csv.gz の K03_fix
+K05,K05,K05_announced を step_ck_merge で入る時刻・値段から,K05_announced を step_ck_merge で入る時刻・値段から
+K06,K06,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K07,K07,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K08,K08,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K09,K09,CK 作り直し(step_ck_build・入る時刻),step_ck_tri
+K10,K10,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K13,K13,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K14,K14,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K15,K15,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K17,K17,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K18,K18,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K20,K20,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K22,K22,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K23,K23,step_cz_k23.csv.gz + step_cz_k23_add.csv.gz の K23_entry,step_cz_k23.csv.gz + step_cz_k23_add.csv.gz の K23_entry
+K24,K24,step_cz_k24.csv.gz の K24_fix(表に無い 106 行は CK/元の表のまま),無い(三角は作り直しの列が無い)。元の表の値のまま
+K25,K25,step_cx2b_cols.csv.gz の K25_fix,step_cx2b_cols.csv.gz の K25_fix
+K27,K27,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K28,K28,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K29,K29,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K30,K30,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K31,K31,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K33,K33,CK 作り直し(step_ck_build・入る時刻),step_cx2_k33tri の K33_tri
+K34,K34,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K36,K36,step_cx2_k36.csv.gz の K36_kept,step_cx2_k36.csv.gz の K36_kept
+K38,K38,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K39,K39,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K40,K40,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K41,K41,CK 作り直し(step_ck_build・入る時刻) → 同じ向きだけ○(step_cz_cols の judge),元の表 step_cy_trades(場面=入る時刻) → 同じ向きだけ○
+K42,K42,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K43,K43,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K44,K44,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K45,K45,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K47,K47,CK 作り直し(step_ck_build・入る時刻)。K36_kept が違う行は step_ck_ov,step_ck_tri(K33_tri・K36_kept・直した利確)
+K48,K48,CK 作り直し(step_ck_build・入る時刻)。K36_kept が違う行は step_ck_ov,step_ck_tri(K33_tri・K36_kept・直した利確)
+K49,K49,CK 作り直し(step_ck_build・入る時刻)。K36_kept が違う行は step_ck_ov,step_ck_tri(K33_tri・K36_kept・直した利確)
+K50,K50,CK 作り直し(step_ck_build・入る時刻)。K36_kept が違う行は step_ck_ov,step_ck_tri(K33_tri・K36_kept・直した利確)
+K52,K52,CK 作り直し(step_ck_build・入る時刻),step_ck_merge が行の損切り・利確(直した利確)で
+K53,K53,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
+K54,K54,CK 作り直し(step_ck_build・入る時刻),step_ck_merge が行の損切り・利確(直した利確)で
+K56,K56,CK 作り直し(step_ck_build・入る時刻),step_ck_merge が行の損切り・利確(直した利確)で
+K57,K57,CK 作り直し(step_ck_build・入る時刻),step_ck_merge が行の損切り・利確(直した利確)で
+K59,K59,CK 作り直し(step_ck_build・入る時刻),元の表 step_cy_trades(場面=入る時刻)
