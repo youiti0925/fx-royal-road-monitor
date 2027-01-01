@@ -32,3 +32,14 @@ for i in cf.index:
     rows.append(dict(id=i,main=old.at[i,'K24_tri_main'],close=old.at[i,'K24_tri_close'],ep=r["K24_sign2"],brk=str(b5["end"][brk])[:16],bars=n-brk-1,sign_t=r["sign2_t"],kind=r["sign2_kind"],Ts=Ts))
 R=pd.DataFrame(rows)
 print(len(R),R.ep.value_counts().to_dict(),'違い',int((R.ep!=R.main).sum()),'抜けた足の違い',int((R.brk!=old.brk_t.reindex(R.id).str[:16].values).sum()))
+# 285 の後:今の抜けの始まりを K28 の「外へ出た足」にそろえた時の答え(三角の主。FIX_HISTORY 287)
+N=pd.read_csv(H/'tables/step_cx2_trirows2.csv.gz',comment='#').set_index('id'); q=[]
+for i in cf.index:
+    y=B.loc[i]; side,Ts=cf.at[i,"確かめ_向き"],cf.at[i,"確かめ_入る時刻"][:16]; sg=1 if side=="上" else -1; ln=D.line(d,y,"upper" if sg>0 else "lower")
+    tn=lambda j:float(D.at(ln,d.n_at(y.tf,D.CY.read.prev5(d,int(np.searchsorted(e5,b5["end"][j],"left"))))))
+    Tn=np.datetime64(Ts,"ns"); n=K.V.n_at(b5,Tn); w=max(0.25*float(J.B[y.tf]["w"][K.V.n_at(J.B[y.tf],Tn)-1]),0.01)
+    nid=i if i in N.index else i+"_cf"; brk=ix(str(N.at[nid,"今の抜けの始まり"])[:16])
+    J.one=lambda _i,_T,brk=brk:dict(_brk=brk,_n=n,_w=w,_line=tn,_o=dict(K24="まだ"))
+    J.R[i]=dict(ev=dict(side="買い" if sg>0 else "売り")); q.append((nid,old.at[i,'K24_tri_main'],T.one(J,i,Ts)["K24_sign2"]))
+Q=pd.DataFrame(q,columns=["id","前","K24_out"]); print(Q.K24_out.value_counts().to_dict(),"変わった",int((Q.前!=Q.K24_out).sum())); print(pd.crosstab(Q.前,Q.K24_out))
+Q.to_csv(H/'tables/step_cz_k24_tri_out.csv',index=False)

@@ -13,9 +13,24 @@ N, K, np, pd, rd, TAB, GZ, Q3, I, read, OK, NG, OUT = (Q.N, Q.K, Q.np, Q.pd, Q.r
 TH = .3
 
 
+class Light:
+    """step_cz_k24s.Judge の作成は 1 分を超えるので、要る物だけ軽く作る: 5分足(読み込みの控え)、ATR、行の抜けの時刻(step_cc_k24.inputs と同じ結び方)。"""
+    def __init__(self, d):
+        o, h, l, c = d.arr["M5"]; self.b5 = dict(o=o, h=h, l=l, c=c, end=d.end["M5"])
+        self.atr = Q.S.CD.atr(pd.DataFrame(dict(o=o, h=h, l=l, c=c, t=d.end["M5"])))
+        self.R = {}
+        for p in ("halfyear", "2y_extra"):
+            s = pd.read_csv(TAB / f"scene_lines_{p}.csv", comment="#", dtype=str, keep_default_na=False); s = s[s.after_outcome == "戻って返した"]
+            a = rd(f"items45_{p}.csv.gz")[["id", "time_utc", "side", "rep_line_id"]]
+            q = a.merge(s[["after_back_t", "side", "line_id", "time_utc"]].rename(columns=dict(time_utc="brk")), left_on=["time_utc", "side", "rep_line_id"],
+                        right_on=["after_back_t", "side", "line_id"], validate="one_to_one")
+            self.R.update({r.id: dict(ev=dict(time_utc=r.brk)) for r in q.itertuples()})
+
+
 class C(Q.C):
     def __init__(self):
-        super().__init__()
+        self.d = Q.F_.load(Q3.CACHE); self.J = Light(self.d); self.b = self.J.b5; self.cy = rd("step_cy_trades.csv.gz")
+        self.bi = rd("step_bi_table.csv.gz").set_index("id"); self.bn = rd("step_bn_items.csv.gz").set_index("id"); self.tri = rd("step_bl_tri.csv.gz").set_index("id", drop=False)
         self.main = self.cy[self.cy.数える組.isin(["主", "重ね"])].set_index("id", drop=False); assert self.main.index.is_unique
 
     def cands(self, i):
@@ -80,7 +95,7 @@ def table():
 
 
 def pics():
-    X = C(); T = rd("step_dq2_k20.csv.gz")
+    X = C(); X.J = Q.S.Judge(); T = rd("step_dq2_k20.csv.gz")
     sp = importlib.util.spec_from_file_location("dq2_p", HERE / "code/step_cz_pics.py"); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
     plt = P.plt; PG = N.PG; d = X.d
     sp = importlib.util.spec_from_file_location("dq2_db", HERE / "code/step_db_tri.py"); D = importlib.util.module_from_spec(sp); sp.loader.exec_module(D)

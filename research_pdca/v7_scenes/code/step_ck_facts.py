@@ -76,22 +76,24 @@ def main():
             o.update({k: c[k] for k in ("ダウ", "上の同じ向き", "平均線", "オシレーター", "問1", "K45の状態")}, 届いた線=NG, 型の抜け=OK, 逆の型="", 逆向きの足="")
         else:
             t49, t50 = why["K49"].numbers[i], why["K50"].numbers[i]
-            g = dict(re.findall(r"(ダウ|平均線|オシレーター)(○|×|分からない)", t49.split("。")[0]))
+            g = dict(re.findall(r"(ダウ|平均線|オシレーター|値動き)(○|×|分からない)", t49.split("。")[0]))
             w8 = why["K08"].numbers[i]; w45 = why["K45"].numbers[i]
             if shape == "c": w8, w45 = bn2.at[i, "K08_why"], bn2.at[i, "K45_why"] if "K45_why" in bn2 else ""
             flows = dict(re.findall(r"(日|4時間)(上|下|様子見|横)\(形", w8)) or dict(re.findall(r"(日足|4時間)の?流れ?=?(上|下)", w8))
             sg = "上" if r["向き"] == "買い" else "下"
             st = re.search(r"状態=(\S+)", w45); st = st[1] if st else ""
             if g.get("オシレーター") == "分からない": g["オシレーター"] = "分からない(まだ)" if st in ("不明", "スクイーズ", "") else "分からない(決まらない)"
+            candle = g.pop("値動き"); good = OK in (I_.at[i, "K40"], I_.at[i, "K42"])
+            # 逆向きの足の有無は、CK の値動きの軸(K49 の理由)から決まる(K42 の入る時刻の文は表に無い)
+            o["逆向きの足"] = "有" if candle == NG or candle == UNK and good else "無し"
             o.update(g, 上の同じ向き="" if not flows else OK if sg in flows.values() else NG, 問1=re.match(r"1(○|×)", t50)[1], K45の状態=f"状態={st}" if st else "")
             if shape == "e2":
                 lines = why["K09"].numbers[i].split("届いた線: ", 1)[1].split(" / ")[0]
-                w33 = why["K33"].numbers[i].split(" / 今の首との比べ")[0]; w42 = why["K42"].numbers[i]
+                w33 = why["K33"].numbers[i].split(" / 今の首との比べ")[0]
                 o.update(届いた線=NG if lines == "無し" else OK, 型の抜け=re.search(r"型の抜け\(M162\)=(○|×|まだ|分からない)", w33)[1])
             else:
-                w33 = bn.at[i, "K33_why"]; w42 = bn2.at[i, "K42_why"]; o.update(届いた線=NG, 型の抜け=OK)
+                w33 = bn.at[i, "K33_why"]; o.update(届いた線=NG, 型の抜け=OK)
             o["逆の型"] = OK if "逆の型" in w33 or "抜け失敗" in w33 else NG
-            o["逆向きの足"] = C.against_candle(w42) or "無し"
         o["K02の材料"] = ""
         if K02.get(i, UNK) == UNK:                      # 分からない行だけ、足りない物の言葉を作る
             o["K02の材料"] = N1.BG.G.d05(pd.Timestamp(r["入る時刻_utc"][:16]), new[0], new[2])["k02_why"].split("。覆っていない物")[0]

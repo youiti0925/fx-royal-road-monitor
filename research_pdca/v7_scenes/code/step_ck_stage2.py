@@ -28,10 +28,10 @@ def eight(r):
             need(r, "線なしの答え"); w = r["線なしの答え"]
             sr = A(NG, "上の足の線に届いたが終値で抜けた") if w == NG else A(UNK, "戻りの先が無く、線に届いたか見られない" if "材料" in w else "どの支え・抵抗にも届いていない", C.NOMAT if "材料" in w else C.NEITHER)
     against = "" if r["逆向きの足"] == "無し" else r["逆向きの足"]
-    k42_why = "実体9ATR(入る向きでない)" if against == "逆向きの大きい足" else "(実体より長い)" if against else ""
+    k42_why = "(実体より長い)" if against else ""
     return {"上の足の向き": up, "ダウの形": A(r["ダウ"], f"場面の足の形={r['ダウ']}", C.NEITHER), "支え・抵抗": sr,
             "型": C.item_pattern(r["K33"], "逆の型" if r["逆の型"] == OK else "", r["型の抜け"]), "ローソク足": C.item_candle(r["K40"], r["K42"], k42_why),
-            "指標": A(r["K45"], "指標(K45)", C.NEITHER), "ファンダ": A(r["K01"], "金利差・中銀(K01)", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
+            "指標": A(r["K45"], "指標(K45)", C.NEITHER) if r["K45"] in (OK, NG, UNK) else A(UNK, "指標は待ち(スクイーズ)", C.PENDING), "ファンダ": A(r["K01"], "金利差・中銀(K01)", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
 
 
 def k47(r):
