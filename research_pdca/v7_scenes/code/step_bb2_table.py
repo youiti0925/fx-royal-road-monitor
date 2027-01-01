@@ -59,23 +59,27 @@ def columns(d, r, t, scene_tf):
     deep = peak + int(np.argmin(sg * near[peak:back + 1]))
     move = float(sg * (far[peak] - near[deep]))                                    # 一番離れた所から戻った幅(今の文の「深さ」と同じ取り方)
     t0 = int(np.searchsorted(d.end["M5"], np.datetime64(e["touch_t"], "ns"), "left"))
+    peak2 = i + int(np.argmax(sg * far[i:t0]))                                     # 絵で見て足した取り方: 線に触れる足より前の一番離れた所から
+    deep2 = t0 + int(np.argmin(sg * near[t0:back + 1]))
+    pre = float(sg * (far[peak2] - near[deep2]))
     pin = t0 + int(np.argmax([sg * (line(j) - near[j]) for j in range(t0, back + 1)]))
     pierce = max(0.0, float(sg * (line(pin) - near[pin])))                          # ひげが線の元の側へ入った深さ(今の文と同じ)
     A = dict(scene=atr_tf(d, scene_tf, t_end), m5=atr_tf(d, "M5", t_end))
-    out = dict(k43_move_pips=round(100 * move, 1), k43_pierce_pips=round(100 * pierce, 1), atr_scene_tf=scene_tf,
+    out = dict(k43_move_pips=round(100 * move, 1), k43_movepre_pips=round(100 * pre, 1), k43_peak_is_back_bar=I.yn(peak == back), k43_pierce_pips=round(100 * pierce, 1), atr_scene_tf=scene_tf,
                atr_scene_pips=round(100 * A["scene"], 2), atr_m5_pips=round(100 * A["m5"], 2), atr_text_tf=x["tf"])
-    for kind, v in (("move", move), ("pierce", pierce)):
+    for kind, v in (("move", move), ("movepre", pre), ("pierce", pierce)):
         for den, a in A.items():
             out[f"k43_depth_atr_{kind}_{den}"] = round(v / a, 2); out[f"k43_depth_ok_{kind}_{den}"] = ok(v / a)
     n = b["returns"]
     out.update(k43_returns=n, k43_returns_ok=I.yn(1 <= n <= 2), k43_back_atr=round(b["bounce_pips"] / 100 / A["m5"], 2), k43_cross=b["cross"])
     k24, why24 = I.k24(x); ans, which, ratio, jr = reject(x, e)
     sign = I.rev_bars(x)[0] if k24 == I.OK else None
+    tj = I.k24_return(x)[1]
     st = e["state"]
-    out.update(k24_reject=ans, k24_reject_bar=which, k24_reject_wick_body=ratio,
+    out.update(k24_touch_t="" if tj is None else str(d.end["M5"][tj])[:16], k24_reject=ans, k24_reject_bar=which, k24_reject_wick_body=ratio,
                k24_sign="" if sign is None else I.cname(sign[3]), k24_sign_tf="" if sign is None else sign[2],
                entry_strategy="retest" if st in ("抜けた後に線へ戻った", "戻って返した") else "breakout")
-    geo = dict(peak=peak, deep=deep, pin=pin, reject=jr, touch=I.k24_return(x)[1], back=back)
+    geo = dict(peak=peak, deep=deep, peak2=peak2, deep2=deep2, pin=pin, reject=jr, touch=I.k24_return(x)[1], back=back)
     return out, dict(geo=geo, K24=k24, K24_why=why24, K43=I.k43(x)[0], K43_why=I.k43(x)[1], K28=I.k28(x)[0], x=x, e=e)
 
 
@@ -106,7 +110,7 @@ def report(folder, n):
     base = R[["id", "src", "time_utc", "side", "lk", "tf", "K24", "K43"]].rename(columns={"lk": "line_key", "tf": "scene_tf"})
     O = pd.concat([base.reset_index(drop=True), pd.DataFrame([K[i][0] for i in R.id])], axis=1)
     O.to_csv(TAB / "step_bb2_rows.csv.gz", index=False, compression=dict(method="gzip", mtime=0))
-    cols = [c for c in O.columns if c.endswith(tuple("_ok_%s_%s" % (a, b) for a in ("move", "pierce") for b in ("scene", "m5")))] + ["k43_returns_ok", "k24_reject", "entry_strategy"]
+    cols = [c for c in O.columns if c.endswith(tuple("_ok_%s_%s" % (a, b) for a in ("move", "movepre", "pierce") for b in ("scene", "m5")))] + ["k43_returns_ok", "k24_reject", "entry_strategy"]
     C = []
     for col in cols:
         for a, v in O[col].value_counts().items(): C.append(dict(column=col, answer=a, rows=v))
@@ -117,9 +121,10 @@ def report(folder, n):
     print("K24 × k24_reject"); print(pd.crosstab(O.K24, O.k24_reject).to_string())
     print("reject_bar", O.k24_reject_bar.value_counts().to_dict()); print("sign", O.k24_sign.value_counts().to_dict())
     print("場面の足", O.scene_tf.value_counts().to_dict(), "文の足", O.atr_text_tf.value_counts().to_dict())
-    for kind in ("move", "pierce"):
+    for kind in ("move", "movepre", "pierce"):
         for den in ("scene", "m5"):
             m = (O[f"k43_depth_ok_{kind}_{den}"] == "○") & (O.k43_returns_ok == "○"); print("深さと回数の両方○", kind, den, int(m.sum()))
+    print("一番離れた所が返した足そのもの", int((O.k43_peak_is_back_bar == "○").sum()))
     print("BB の行"); print(O[O.id.isin("X4948 X0109 R0118 X1150 R1618 R0742 X2170 X2732".split())].T.to_string())
 
 
