@@ -111,10 +111,12 @@ class Scene:
             brk = t(b["届いた足_終わり"]); assert t(b["次の足_終わり"]) == self.Te and (b["確かめ_向き"] == up), ("確かめの表と入る時刻・向きが違う", i)
             o, h, l, c = X.d.arr["M5"]; end = X.d.end["M5"].astype("datetime64[ns]"); n = int(np.searchsorted(end, self.Te))
             assert end[n] == self.Te and -.001 <= sg * (E - c[n]) <= .03 and end[n - 1] == brk and sg * (c[n] - c[n - 1]) > 0, ("確かめの足が表と違う", i)
-            close = float(c[n - 1]); self.level = float(F3.line_at(X.d, self.lines[0 if sg > 0 else 1], end[n - 1:n])[0])
+            close = float(c[n - 1]); L = self.lines[0 if sg > 0 else 1]; te = X.d.end[L[0]].astype("datetime64[ns]")
+            # 線の値段は、1 本前の 5 分足が閉じる時までに閉じた三角の足の本数の番号(= その 5 分足が入っている三角の足)で読む(read.state_of と同じ)
+            k = int(np.searchsorted(te, end[n - 2], "right")); self.level = float(F3.line_at(X.d, L, X.d.end[L[0]][k:k + 1])[0])
             assert sg * (close - self.level) > 0, ("届いた足の終値が線の外でない", i, close, self.level)
             self.marks = [(1, brk, close), (2, self.Te, float(c[n])), (3, self.Te, E)]
-            self.why = [f"① {jst(brk, True)}  5 分足の終わりが、{self.linename}の{up}の線 {px(self.level)} より{up}で終わった",
+            self.why = [f"① {jst(brk, True)}  5 分足の終わりが、{self.linename}の{up}の線 {px(self.level)} より{up}へ普段の幅の3割以上出た",
                         f"② {jst(self.Te)}  次の 5 分足もさらに{up}で終わった(だましでない確かめ)",
                         f"③ その終わりの値段 {px(E)}({'買値' if sg > 0 else '売値'})で{buy}"]
             self.stopword = f"直前の{'谷' if sg > 0 else '山'} {jst(q.c_stop_swing_t)} の少し{where}" if abs(float(q.c_stop_px) - st) < 1e-6 else ""
