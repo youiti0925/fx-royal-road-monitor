@@ -36,6 +36,7 @@ K40 = _load("ckk40", "step_bs_k40.py")
 BY = _load("ckby", "step_by_k09.py")
 BX = _load("ckbx", "step_bx_check.py")
 BU = _load("ckbu", "step_bu_neck.py")
+K40.F = F                                   # 場面の線の一覧は同じ物を使う
 IN3 = _load("ckin3", "step_bm3_inputs.py")
 BB3 = _load("ckbb3", "step_bb3_table.py")
 BB6 = _load("ckbb6", "step_bb6_table.py")
@@ -56,7 +57,7 @@ def context():
     C["it"] = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     C["rows"] = rd(IN_ROWS).set_index("id")
     C["news"] = N1.news()
-    C["ev"] = BBR.load_tables()
+    C["ev"] = BB3.N.load()
     C["BR"] = IN3.load()
     m = BX.R.minutes(); B = {tf: BX.R.bars(m, tf) for tf in ("M5", "M15", "H1", "H4", "D")}
     C["B"] = B; C["dow"] = {tf: BX.dow_series(B[tf], BX.WING[tf]) for tf in BX.WING}
@@ -286,14 +287,19 @@ if __name__ == "__main__":
     C = context(); prepare(C)
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]
     if mode in ("part", "repro"):
-        k, n = int(sys.argv[3]), int(sys.argv[4]); ids = lines[k::n]
-        if mode == "repro": ids = [lines[int((j + .5) * len(lines) / 60)] for j in range(60)][k::n]
-        p = folder / f"{mode}_{k}_{n}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
-        t0 = time.time()
-        for i in ids:
-            if i in done: continue
-            try: done[i] = one_row(C, i, entry_time=mode == "part")
-            except Exception as ex:
-                import traceback; done[i] = ({}, ["ALL:" + traceback.format_exc()[-600:]])
-            if len(done) % 20 == 0: p.write_bytes(pickle.dumps(done)); print(len(done), f"{time.time() - t0:.0f}秒", flush=True)
-        p.write_bytes(pickle.dumps(done)); print("終わり", len(done), f"{time.time() - t0:.0f}秒", flush=True)
+        import multiprocessing as mp, traceback
+        nproc = int(sys.argv[3])
+        ids = lines if mode == "part" else [lines[int((j + .5) * len(lines) / 60)] for j in range(60)]
+        if len(sys.argv) > 4: ids = ids[:int(sys.argv[4])]
+
+        def work(k):
+            p = folder / f"{mode}_{k}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}; t0 = time.time()
+            for i in ids[k::nproc]:
+                if i in done: continue
+                try: done[i] = one_row(C, i, entry_time=mode == "part")
+                except Exception: done[i] = ({}, ["ALL:" + traceback.format_exc()[-700:]])
+                if len(done) % 20 == 0: p.write_bytes(pickle.dumps(done)); print(k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
+            p.write_bytes(pickle.dumps(done)); print("終わり", k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
+        P = [mp.get_context("fork").Process(target=work, args=(k,)) for k in range(nproc)]
+        for x in P: x.start()
+        for x in P: x.join()
