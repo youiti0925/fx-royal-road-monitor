@@ -16,6 +16,6 @@ def rows(M):
 
 if __name__ == "__main__":
     sp = importlib.util.spec_from_file_location("fz", FOLDER.parent / "v7_guard/code/freeze.py"); F = importlib.util.module_from_spec(sp); sp.loader.exec_module(F)
-    R = rows(pd.read_csv(FOLDER / "tables/step_dw6_main.csv.gz", dtype=str, keep_default_na=False, comment="#"))
+    R = rows(pd.read_csv(FOLDER / "tables/step_dw7_main.csv.gz", dtype=str, keep_default_na=False, comment="#"))
     if len(sys.argv) != 2 or int(sys.argv[1]) != len(R): raise SystemExit(f"封をしない: 場面は {len(R)}。数を確かめて引数に書く")
     F.freeze(R, FOLDER / "tables/royal1_frozen.csv"); print("封をした", len(R))

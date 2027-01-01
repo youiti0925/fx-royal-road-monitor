@@ -11,3 +11,27 @@ docs/research/v7_scenes/step_hn/HN_09.png,half,X6226。1/6 は、高値からの
 docs/research/v7_scenes/step_hn/HN_10.png,half,R2309。5/6 は合う。週明けで、いた値段が分からない
 docs/research/v7_scenes/step_hn/HN_11.png,half,X4099。23 分の足踏みは絵と合う。損切り側が厚く 0.19 も合う
 docs/research/v7_scenes/step_hn/HN_12.png,half,X5208。利確側が厚く 1.15 は合う。付いてきた数は分からない
+docs/research/v7_scenes/step_hn/HN_01_v2.png,yes,X0159。2 本の和が灰色の点線と重なる。18 分の足踏みは 10:11 から 10:29 で合う。B は 09:46 の山。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_02_v2.png,yes,R0669。ドルだけで上げている(円は逆)。14:00 の足の後の足踏み 3 分が灰色の棒で出る。利確側はほとんど居た事がない。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_03_v2.png,yes,X1324。B は 14:28 の山で、3 組とも付いた。9 分の足踏みも合う。利確側の 130.15 が厚い。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_04_v2.png,yes,X1313。B は 00:43 の底で 166 分前。付いた組 0。26 分の足踏みは合う。和が 0 に近い時、円の分の割合は大きい数になる(記録の列だけ)。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_05_v2.png,yes,R0756。前は 1.00 倍だった足踏みが 29 分・0.83 と正しく出た。差は 2.46 倍に広い。月曜でも居た値段が出る。B は急落の底。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_06_v2.png,yes,X1308。続けて下げる足で足踏み 0.26、6/6 と合う。B は 12:11。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_07_v2.png,yes,X5955。B は 16:35 の山。足踏み 0.30 は急落の後の戻りと合う。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_08_v2.png,yes,X4487。円だけで上げ、ドルは逆。差は朝 6 時台の広い所を除いて 1.11 倍。4 分の足踏みも合う。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_09_v2.png,yes,X6226。B は 19:56 の山で 3 組とも付いた。6 分の足踏みと、差 1.43 倍が赤い線で見える。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_10_v2.png,yes,R2309。月曜でも居た値段が出て、利確側 129.90 の厚い棒で 3.65。9 分の足踏みも合う。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_11_v2.png,yes,X4099。23 分の足踏みは合う。損切り側が厚く 0.25。B は 12:29 の底。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_12_v2.png,yes,X5208。B は 23:05 の底。足踏みは最長 2 分で 0.20。利確側が厚く 1.16。H6 の替えはこの絵にまだ無い
+docs/research/v7_scenes/step_hn/HN_01_v3.png,yes,X0159。v2 と違うのは H6 だけ。進む足の方が少し大きく 1.21。本数は半々
+docs/research/v7_scenes/step_hn/HN_02_v3.png,yes,R0669。v2 と違うのは H6 だけ。14:00 の大きい陽線で 1.31 と合う
+docs/research/v7_scenes/step_hn/HN_03_v3.png,yes,X1324。v2 と違うのは H6 だけ。進む足と戻す足がほぼ同じで 1.02
+docs/research/v7_scenes/step_hn/HN_04_v3.png,yes,X1313。v2 と違うのは H6 だけ。戻す足の方が大きく 0.87(本数は進む足が多い)
+docs/research/v7_scenes/step_hn/HN_05_v3.png,yes,R0756。v2 と違うのは H6 だけ。動きが小さく 0.93
+docs/research/v7_scenes/step_hn/HN_06_v3.png,yes,X1308。v2 と違うのは H6 だけ。下げる足は本数が多い(0.72)が 1 本は小さく 0.77。前の H6 では見えなかった違いが出る
+docs/research/v7_scenes/step_hn/HN_07_v3.png,yes,X5955。v2 と違うのは H6 だけ。18:02 の大きい陰線で 0.71
+docs/research/v7_scenes/step_hn/HN_08_v3.png,yes,X4487。v2 と違うのは H6 だけ。00:00 台の大きい陰線で 0.84
+docs/research/v7_scenes/step_hn/HN_09_v3.png,yes,X6226。v2 と違うのは H6 だけ。最後の陽線で 1.26。本数は戻す足が多い
+docs/research/v7_scenes/step_hn/HN_10_v3.png,yes,R2309。v2 と違うのは H6 だけ。ほぼ同じで 0.98
+docs/research/v7_scenes/step_hn/HN_11_v3.png,yes,X4099。v2 と違うのは H6 だけ。戻す足の方が少し大きく 0.80
+docs/research/v7_scenes/step_hn/HN_12_v3.png,yes,X5208。v2 と違うのは H6 だけ。ほぼ同じで 1.08

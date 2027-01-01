@@ -24,7 +24,7 @@ import pandas as pd  # noqa: E402
 
 TAB = FOLDER / "tables"
 TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
-MAIN = TAB / "step_dw6_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
+MAIN = TAB / "step_dw7_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
 FROZEN = TAB / "royal1_frozen.csv"             # 入る前に決めた損切り・利確の封(K52・D08。royal_freeze_by_designer.py が作る)
 EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
 EXEMPT = ("K59",)                              # 数えた後に書く(M703)
