@@ -1,6 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CT: まとめた表の45項目の短い理由を全部の行で作る。○×は変えない。勝ち負けは計算しない。
 python -B step_ct_reasons.py -> tables/step_ct_reasons.csv.gz(id,item,answer,reason)と、確かめの数(画面と tables/step_ct_reasons_check.csv)。
-絵(step_cm_scene.py)も同じ関数 sources()・reasons() を使う。BM3 の notes() を元に、足りない所だけここで書く。"""
+step_cm_scene.py は材料の関数 sources() だけ使う(絵の理由の欄はまだ BM3 の文。reasons() にはつないでいない)。手順CX3 の絵は reasons() を使える。BM3 の notes() を元に、足りない所だけここで書く。"""
 import functools
 import gzip
 import importlib.util

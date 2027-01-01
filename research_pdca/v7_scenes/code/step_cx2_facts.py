@@ -1,0 +1,80 @@
+"""実験。観測専用 / READY通知不可 / 売買未使用。手順CX-2: 16 項目の○×の元になった数と点を取り出す。
+式は写さない。step_ck_build.run_line(元の関数をそのまま呼ぶ)を 1 行ずつ流し、中で呼ばれる関数の戻り値を横で控える。勝ち負けは読まない。
+python3 -B step_cx2_facts.py id.. -> scratchpad/cx2/facts_<時刻の版>.pkl に足す"""
+import importlib.util
+import os
+import pickle
+import sys
+import time
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]
+OUTDIR = Path("/tmp/claude-0/s/297670254253/scratchpad/cx2")
+# ---- 読む表はここだけ(BQ・BM の表が出たら差し替える) ----
+TRADES = "step_cm_trades.csv.gz"        # ○× を見せる表
+TIME = "scene"                          # "scene" = 場面の時刻(step_cm_trades の今の版) / "entry" = 入る時刻(step_ck_items の版)
+
+
+def _load(n, f):
+    sp = importlib.util.spec_from_file_location(n, HERE / "code" / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def cache():
+    return OUTDIR / f"facts_{TIME}.pkl"
+
+
+def main(ids):
+    T0 = time.time(); CK = _load("cx2ck", "step_ck_build.py"); pd, np = CK.pd, CK.np
+    C = CK.context(); CK.prepare(C) if "r23" not in C else None
+    bp = CK.rd("step_bp_main.csv").set_index("id")
+    got = {}
+
+    def spy(mod, name, tag, keep_args=False):
+        f = getattr(mod, name)
+        def g(*a, **k):
+            r = f(*a, **k); got.setdefault(tag, []).append((a[1:], r) if keep_args else r); return r
+        setattr(mod, name, g)
+
+    spy(CK.M, "one", "one"); spy(CK.BI3, "k20", "k20"); spy(CK.BI2, "k22", "k22"); spy(CK.BI, "k25_all", "k25"); spy(CK.BI, "k27_cols", "k27")
+    spy(CK.BI, "k42_since", "k42"); spy(CK.BI, "setup", "setup"); spy(CK.BF2, "derive", "bf2"); spy(CK.BB6, "columns", "bb6", True)
+    spy(CK.BB3.N, "columns", "bb3n"); spy(CK.BB3, "columns", "bb3"); spy(CK.BD, "row", "bd"); spy(CK.BC5, "one", "k23"); spy(CK.BF5, "derive", "bf5")
+    store = pickle.loads(cache().read_bytes()) if cache().exists() else {}
+    d = C["d"]
+    for i in ids:
+        got.clear(); q = C["rows"].loc[i] if i in C["rows"].index else bp.loc[i]; it = C["it"].loc[i]
+        T_s = q["入る時刻_utc"] if TIME == "entry" else it.time_utc
+        A, errs = CK.run_line(C, i, T_s, float(q["入る値段"]), float(q["損切り"]), float(q["利確"]), bp.loc[i])
+        src = C["src"][i]; g = CK.F.context.targets[src][(it.time_utc, it.side)]
+        T = np.datetime64(T_s, "ns"); sg = 1 if it.side == "買い" else -1
+        rep = CK.M.ranked(d, T, g, sg, CK.M.RANK)[0]; e, word, ltf = CK.M.row_line(d, T, rep, sg)
+        stf = got["setup"][0]["tf"]
+        pat = CK.read.pattern(d, T, stf); necks = CK.read.necks(d, T, stf)
+        F = {k: v[0] for k, v in got.items() if k not in ("setup", "bb6")}
+        if "bb6" in got: F["bb6"] = got["bb6"][0][1][1]
+        # K34 の二つの山(底)の点
+        w5 = None
+        if A.get("K34") in ("○", "×") and "one" in got:
+            o = CK.M.flat([got["one"][0]]).iloc[0].to_dict(); y = {**{k: str(v) for k, v in o.items()}, "id": i, "time_utc": T_s, "side": it.side, "tf": o["tf"]}
+            try:
+                w = CK.BF5.measure(d, y); w5 = dict(tf=y["tf"], ia=int(w["ia"]), ib=int(w["ib"]), top=bool(w["top"]), atr=float(w["atr"]), a_px=float(w["neck"]["a_px"]), b_px=float(w["neck"]["b_px"]),
+                                                    neck_px=float(w["neck"]["neck_px"]), far=None if w["far"] is None else float(w["far"]))
+            except Exception as ex: w5 = dict(err=str(ex)[:100])
+        one = CK.M.flat([got["one"][0]]).iloc[0].to_dict()
+        F["one"] = one
+        # K20: 消えた線(所有者の引き方の一覧にあって、足した条件で落ちた線)
+        lost = []
+        ref = d.n_at(stf, np.datetime64(rep.time_utc, "ns") - np.timedelta64(5, "m"))
+        have = {}
+        for Nw in CK.I.v6h.WINDOWS:
+            for k, v in CK.BI3.owner(d, stf, sg > 0, ref, Nw).items(): have.setdefault(k, v)
+        for k, v in have.items():
+            why = CK.BI3.why_lost(v)
+            if why: lost.append(dict(key=(int(k[0]), int(k[1])), why=str(why), v={a: b for a, b in v.items() if isinstance(b, (int, float, str, bool, tuple, list))}))
+        store[i] = dict(T=T_s, side=it.side, A={k: str(v) for k, v in A.items()}, errs=errs, F=F, rep=rep._asdict(), ln=e["ln"] if "ln" in e else None,
+                        ev={k: e[k] for k in e if k != "ln"}, ltf=ltf, stf=stf, pattern=pat, necks=necks, k34=w5, lost=lost, owner_n=len(have))
+        print(i, T_s, "errs", errs, f"{time.time() - T0:.0f}秒", flush=True)
+        OUTDIR.mkdir(parents=True, exist_ok=True); cache().write_bytes(pickle.dumps(store))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

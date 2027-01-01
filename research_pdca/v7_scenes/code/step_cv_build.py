@@ -182,7 +182,7 @@ def table():
             o.update(倍率="", risk="", rr="", t7_rr="", stop_inside="", stop_in_push="", spread_rr="", spread_K56=NG)
             return o
         st = float(st); risk, gain, rr = ratio(sg, E, st, tp)
-        r2 = float(np.round(rr, 2)) if risk > 0 else ""; o["倍率"] = r2; o["risk"] = risk; o["rr"] = r2
+        o["倍率"] = round(rr, 2) if risk > 0 else ""; o["risk"] = risk; o["rr"] = float(np.round(rr, 2)) if risk > 0 else ""
         o["t7_rr"] = "" if pre.target_t7[i] == "" or risk <= 0 else float(np.round(sg * (float(pre.target_t7[i]) - E) * 100 / risk, 2))
         o["stop_inside"] = str(sg * (st - float(e2.e2_bottom_px[i])) > 1e-9) if e2.e2_bottom_px[i] != "" else "False"
         o["stop_in_push"] = str(e2.e2_push_px[i] != "" and sg * (st - float(e2.e2_push_px[i])) > 1e-9)
@@ -272,6 +272,7 @@ def table():
         I["main"] = extra if i in extra.index else mainI
         o = CA.row(d, m, I, rows_xr, "e2", i)
         I["fx"], I["rb"], I["main"] = fx, rb, mainI
+        if o["j5b_now_repro"] != OK: o["j5b_fix"] = "未確認"          # step_bw_compare と同じ(前の○×が再現できない行)
         return o
     CACOLS = CD.CA
     caf = rd("step_ca_entry.csv.gz").set_index("id"); cadiff = {}

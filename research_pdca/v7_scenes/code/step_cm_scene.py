@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 sp = importlib.util.spec_from_file_location("cmpics", HERE / "code/step_bm3_pics.py"); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
 sp = importlib.util.spec_from_file_location("cmsm", HERE / "code/step_cm_merge.py"); MG = importlib.util.module_from_spec(sp); sp.loader.exec_module(MG)
+sp = importlib.util.spec_from_file_location("cmrs", HERE / "code/step_ct_reasons.py"); RS = importlib.util.module_from_spec(sp); sp.loader.exec_module(RS)
 picture_gate, plt, np, pd, read = P.picture_gate, P.plt, P.np, P.pd, P.read
 from PIL import Image
 SCR = MG.SCR
@@ -96,12 +97,11 @@ def main(ids, out):
     old = pd.read_csv(HERE / "tables" / MG.pick("数える表"), comment="#", dtype=str, keep_default_na=False).set_index("id")
     CLT = {f: P.table(f).set_index("id") for f in ("step_cl_items.csv.gz", "step_cl_items_tri.csv.gz")}
     MAP = pd.read_csv(P.TAB / "step_bm3_map.csv", dtype=str, keep_default_na=False)
-    _m1, c = P.S.load(SCR / "be"); d = read.prep(c); P.B.fast_dtw(str(SCR / "be"))
-    out.mkdir(parents=True, exist_ok=True)
+    (SCR / "be").mkdir(parents=True, exist_ok=True); _m1, c = P.S.load(SCR / "be"); d = read.prep(c); P.B.fast_dtw(str(SCR / "be"))
+    out.mkdir(parents=True, exist_ok=True); (SCR / "be").mkdir(parents=True, exist_ok=True)
     for i in ids:
         row = M.loc[i].to_dict(); tri = row["形"] == "c"
-        v = P.sources(i, SCR / "be/bm2")
-        if not tri: v["brk_event"] = P.rows_of(i, ["step_bn_events.csv.gz"])["brk_t"]
+        v = RS.sources(i)[1]                       # 材料は tables/ から(scratchpad の pickle は要らない)
         cl = CLT["step_cl_items_tri.csv.gz" if tri else "step_cl_items.csv.gz"]
         v.update({k: q for k, q in cl.loc[i].to_dict().items() if q != "" and not k.startswith("time")})       # 短い理由の材料(BM の直し)
         v.update({k: q for k, q in row.items() if k.startswith("K") or k == "pattern_name"})                  # 答えはまとめた表
