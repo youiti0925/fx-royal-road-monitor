@@ -2,6 +2,7 @@
 戻り・触れ・入る所は、その抜けの後から同じ決まりで取り直す。線の見つけ方は DU と同じ。前の形(step_du_*)は残す。勝ち負けは読まない。
 python -B step_du2.py scan 控え 秒 / follow 控え A Z 秒 / stages 控え A Z 秒 / table 控え / compare 控え / cut 控え 秒 / pics 控え   (控えは DU と別の場所。c.pkl はリンク)"""
 import importlib.util
+import pickle
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -52,10 +53,46 @@ def state_of(d, T, tf, ln, sg, born):
 
 
 read.state_of = state_of
+
+
+# ---------------- 損切りの直し: 目印の 5分足の山谷を、入る前にもう越えていたら、越えた先の一番端の 1pip 外 ----------------
+_stop_at, _one_entry = U.V.stop_at, U.one_entry
+CUR = {}
+
+
+def stop_at(d, x, G, B3, T):
+    s, px, sw, p = _stop_at(d, x, G, B3, T)
+    if px is None: return s, px, sw, p
+    m = CUR["m"]; sg = s["sg"]; i0 = int(np.searchsorted(m["t"], d.end["M5"][p] - np.timedelta64(5, "m"), "left")); i1 = int(np.searchsorted(m["t"], T, "left"))
+    assert i1 > i0 and m["t"][i1 - 1] < T                       # 入る足は読まない
+    ext = float((m["bl"] if sg > 0 else m["bh"])[i0:i1].min() if sg > 0 else m["bh"][i0:i1].max())
+    new = round(ext - sg * .01, 3) if sg * (sw - ext) > .0005 else px
+    CUR["old"] = px
+    return s, new, sw, p
+
+
+def one_entry(d, m, m_cols, back_t, side, g):
+    CUR.clear(); CUR["m"] = m
+    o = _one_entry(d, m, m_cols, back_t, side, g)
+    if "old" in CUR:
+        o["stop_old"] = CUR["old"]
+        if "tp" in o:
+            sg = 1 if side == "買い" else -1; risk, gain, rr = U.V.ratio(sg, o["e2_px"], CUR["old"], o["tp"])
+            o["stage_old"] = "2倍以上" if risk > 0 and rr >= 2 - 1e-9 else "2倍に足りない"
+    return o
+
+
+U.V.stop_at, U.one_entry = stop_at, one_entry
 _put, _rd = U.put, U.rd
 
 
 def put(df, f, what):
+    if f in ("step_du_trades.csv.gz", "step_du_scenes.csv.gz"):       # 前の損切りの列を残す
+        E = pickle.loads((Path(CUR["folder"]) / "du_entry.pkl").read_bytes())
+        if f == "step_du_scenes.csv.gz": df = df.assign(stop_old=[E[(r.back_t, r.side)].get("stop_old", "") for r in df.itertuples()])
+        else:
+            by = {(o["e2_t"], o["side"], o["stop"]): o for o in E.values() if o["stage"] == "2倍以上"}
+            df = df.assign(損切り_old=[by[(r.入る時刻_utc, r.向き, r.損切り)]["stop_old"] for r in df.itertuples()])
     if "id" in df: df = df.assign(id=df.id.str.replace(r"^DU(\d)", r"DU2-\1", regex=True))
     _put(df, f.replace("step_du_", "step_du2_"), "2(抜けは 0.3 本分より多く外)。" + what)
 
@@ -77,6 +114,13 @@ def compare(folder):
     L = U.lines_now(); L = L[L.type == "1"]; have = set(zip(L.side, L.tf, L.a_t, L.b_t))
     main = set(t2.id[t2.数える組 == "主の候補"])
     print("DU2 の主の候補のうち、線が今の場面の表にもある(抜けの時刻だけ違う)", sum(k in have for k, i in zip(line(new), new.id) if i in main), "DU では", sum(k in have for k, i in zip(line(old), old.id) if i in set(t.id[t.数える組 == "主の候補"])))
+
+
+def stopfix(folder):
+    E = pickle.loads((Path(folder) / "du_entry.pkl").read_bytes()).values()
+    ch = [o for o in E if "stop_old" in o and "stop" in o and abs(o["stop"] - o["stop_old"]) > 1e-6]
+    print("e2で入る", sum(o["e2_status"] in U.E2.ENTER for o in E), "うち損切りを直した", len(ch), "→ 直す前は2倍以上", sum(o["stage_old"] == "2倍以上" for o in ch),
+          "直して2倍に届かない", sum(o["stage_old"] == "2倍以上" and o["stage"] != "2倍以上" for o in ch), "2倍以上のまま", sum(o["stage"] == "2倍以上" for o in ch))
 
 
 def pics(folder):
@@ -122,11 +166,12 @@ def pics(folder):
 
 
 if __name__ == "__main__":
-    mode, folder = sys.argv[1], sys.argv[2]; a = sys.argv[3:]
+    mode, folder = sys.argv[1], sys.argv[2]; a = sys.argv[3:]; CUR["folder"] = folder
     if mode == "scan": SC.run(folder, "th", float(a[0]))
     elif mode == "follow": U.follow(folder, a[0], a[1], float(a[2]))
     elif mode == "stages": U.stages(folder, a[0], a[1], float(a[2]))
     elif mode == "table": U.table(folder)
     elif mode == "compare": compare(folder)
+    elif mode == "stopfix": stopfix(folder)
     elif mode == "cut": U.cut(folder, float(a[0]))
     elif mode == "pics": pics(folder)
