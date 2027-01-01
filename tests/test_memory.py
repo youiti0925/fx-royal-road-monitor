@@ -132,3 +132,12 @@ def test_almost_every_message_finds_something():
     late = [n for n in msgs if n >= 176 and n % 5 == 0]      # 抜き取り。全部だと 20 秒以上
     none = [n for n in late if not m.related(msgs[n], {k: v for k, v in msgs.items() if k < n})]
     assert len(none) < 0.05 * len(late)
+
+
+def test_every_experiment_can_be_pulled_out():
+    """結果の一覧に足したら、引き出す一覧も作り直してある(所有者 M727)。"""
+    spec2 = importlib.util.spec_from_file_location("exp", ROOT / "scripts/exp.py")
+    e = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(e)
+    with e.OUT.open(encoding="utf-8", newline="") as f:
+        assert [r["title"] for r in csv.DictReader(f)] == [t[:110] for _, t, _ in e.blocks()]

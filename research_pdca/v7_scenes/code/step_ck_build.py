@@ -419,7 +419,7 @@ def num(v):
 
 
 def all_row(C, i):
-    A, errs = one_row(C, i, True); mat, WY = C["last"]
+    A, errs = one_row(C, i, True); mat, WY = C["last"]; A["_sig"] = sig(C["rows"].loc[i])
     return A, errs, mat, WY
 
 

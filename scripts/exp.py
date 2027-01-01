@@ -1,0 +1,86 @@
+"""試した事をいつでも引き出す道具(所有者 M727「いつでも引き出せるのがすべて」)。
+
+元は docs/research/RESULTS_LEDGER.md(結果の一覧)。1 件ずつに分け、
+結果・原因・条件・プログラム・1 回ずつの表が今も git にあるかを付ける。写し間違いを作らないよう、文は書き直さない。
+  python3 -B scripts/exp.py make          一覧 docs/research/EXPERIMENTS.csv を作り直す
+  python3 -B scripts/exp.py find 言葉…     全部の言葉を含む回を出す
+  python3 -B scripts/exp.py show 番号      その回の全文・使ったプログラム・表
+"""
+import csv
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER = ROOT / "docs/research/RESULTS_LEDGER.md"
+OUT = ROOT / "docs/research/EXPERIMENTS.csv"
+COLS = ["id", "title", "line", "code", "tables", "result", "cause", "can_rerun"]
+SKIP = re.compile(r"流れ（|まとめ|読んだ|注意")
+
+
+def blocks():
+    """見出し(##・###)と「- 追記(…)」「- drideNNN(…)」「- r80(…)」を 1 件とする。"""
+    out, cur = [], None
+    for i, ln in enumerate(LEDGER.read_text(encoding="utf-8").splitlines(), 1):
+        m = re.match(r"#{2,4} (.*)", ln) or re.match(r"- ((?:追記[(（]|dride\d+[a-z]?[(（]|r\d\d[(（]|\(悪かった方).*)", ln)
+        if m:
+            cur = None if SKIP.match(m.group(1)) else [i, m.group(1), [ln]]
+            if cur:
+                out.append(cur)
+        elif cur:
+            cur[2].append(ln)
+    return out
+
+
+def files():
+    return set(subprocess.run(["git", "ls-files", "research_pdca"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n"))
+
+
+def row(n, i, title, text, have):
+    dirs = {d for d in re.findall(r"[a-z][a-z0-9_]+", title) if (ROOT / "research_pdca" / d).is_dir()} if i < 1400 else set()
+    code, tabs = set(), set()
+    for f in re.findall(r"([\w/]+\.(?:py|csv(?:\.gz)?|md))", text):
+        hit = [h for h in have if h == f or h.endswith("/" + f)]
+        (code if f.endswith(".py") else tabs if "csv" in f else set()).update(hit[:3])
+    keys = set(re.findall(r"(?:dride\d+b?|\br\d\d\b)", title)) | {f"r{k}" for k in re.findall(r"第 ?(\d+)", title) if "ボリンジャー" in title}
+    for h in have:
+        b = h.split("/")[-1]
+        if any(h.startswith(f"research_pdca/{d}/") for d in dirs) or any(re.match(k + r"(?!\d)", b) for k in keys):
+            (code if h.endswith(".py") else tabs if re.search(r"\.csv(\.gz)?$", h) else set()).add(h)
+    res = bool(re.search(r"(勝率|\d+ ?勝|pips|平均R)", text))
+    cause = bool(re.search(r"(原因|負けた理由|教訓|悪かった|結論：(?!.*書いていない))", text))
+    return {"id": f"E{n:03d}", "title": title[:110], "line": i, "code": ";".join(sorted(code)[:12]), "tables": ";".join(sorted(tabs)[:12]),
+            "result": "ある" if res else "無い", "cause": "ある" if cause else "無い",
+            "can_rerun": "プログラムと表" if code and tabs else "プログラムだけ" if code else "表だけ" if tabs else "見つからない"}
+
+
+def make():
+    have = files()
+    rows = [row(n, i, t, "\n".join(b), have) for n, (i, t, b) in enumerate(blocks(), 1)]
+    with OUT.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, COLS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
+def main(a):
+    if a[:1] == ["make"]:
+        from collections import Counter
+        r = make()
+        print(len(r), "件", *[Counter(x[k] for x in r) for k in ("result", "cause", "can_rerun")])
+    elif a[:1] in (["find"], ["show"]) and len(a) > 1:
+        rows = list(csv.DictReader(OUT.open(encoding="utf-8", newline="")))
+        for r, (_, _, b) in zip(rows, blocks()):
+            t = "\n".join(b)
+            if a[0] == "show" and r["id"] == a[1]:
+                print(t, "\n\nプログラム:", r["code"] or "見つからない", "\n表:", r["tables"] or "見つからない")
+            if a[0] == "find" and all(w in t for w in a[1:]):
+                print(r["id"], f"[結果{r['result']}・原因{r['cause']}・{r['can_rerun']}]", r["title"])
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
