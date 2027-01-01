@@ -84,7 +84,7 @@ def test():
     rs = np.random.RandomState(20270150); M = main.set_index("id", drop=False)
     slant = X[X.種類 == "斜め"].id.values; pick = list(rs.choice(slant, min(20, len(slant)), replace=False)) + list(rs.choice(X[X.種類 != "斜め"].id.values, 30 - min(20, len(slant)), replace=False))
     full = c.d; bad = []; t0 = time.time(); n_done = 0
-    for i in pick:
+    for i in pick[int(sys.argv[2]) if len(sys.argv) > 2 else 0:]:
         if time.time() - t0 > 40: break
         r = M.loc[i]; T = pd.Timestamp(r["入る時刻_utc"]); d2 = A.read.prep(A.read.v5.C(m1[m1.t < T].reset_index(drop=True), T))
         o = row_of(Z, c, L, d2, i, r["形"], r["向き"]); n = int(np.searchsorted(d2.end["M5"], NS(T), "right"))

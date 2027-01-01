@@ -3,6 +3,7 @@
 最初に必ず読む: @docs/LESSONS.md
 今の状態と次にやる事: @docs/HANDOFF.md(段階が進むたびに書き直す。足さない。9,000 字まで。所有者 M573)
 頼まれた事・後でやる事: @docs/PROMISES.csv(所有者 M725。「後で」と言われたら、その場でどの段階でやるかを書いて足す。`scripts/memory.py` が忘れを止める)
+失敗の履歴(所有者 M746「同じミスしないためにね」): `docs/research/MISTAKES.csv`。作る・直す前に `python3 -B scripts/mistakes.py find 言葉` で、前の同じ失敗を見る。失敗を見つけたら、その場で 1 行足す。数え方の間違いは、直す前に `tests/test_known_mistakes.py` へ手の答えを足し、落ちるのを見てから直す。
 
 ## 調査の決まり
 - お手本は所有者の資料と `research_pdca/materials/CORE.csv` だけ。設計の前に読む。
