@@ -3,3 +3,7 @@ docs/research/v7_scenes/step_cx3/CX3_X3460.png,half,15 項目の ○× は目と
 docs/research/v7_scenes/step_cx3/CX3_X5863.png,half,K56 は 2.29 倍なのに ×(場面の値段で付けた物)。K49 は線が ○ になる理由が文から読めない。平均線 20 本の傾きは目ではほぼ平らで、上向きと言えるか数字で確かめる。K41 の時刻だけ UTC
 docs/research/v7_scenes/step_cx3/CX3_X3460.png(直した後),yes,15 項目とも目と合う。古い文が消えた。線の名前も足に重ならない
 docs/research/v7_scenes/step_cx3/CX3_X5863.png(直した後),half,K56 の × だけ違う(2.29 倍)。平均線は 3 本で +0.4 pips とほぼ平らで ○。強さを別の列に残す
+docs/research/v7_scenes/step_cx3/CX3_X4335.png,yes,買い。下げの後の小さい三角の上抜け。× の理由(上の足が下・平均線の下)は絵と合う。K57 は古い列(小さい山谷でも ○)
+docs/research/v7_scenes/step_cx3/CX3_X2670.png,half,買い。K56 が 2.49 倍なのに ×(場面の時刻の値段)。入る時刻の表に替われば直る。ほかは合う
+docs/research/v7_scenes/step_cx3/CX3_X0596.png,half,買い。K30 は型が ○ と書きながら 0 個と数えている。K48 は × の項目が無く「分からない」が 1 つで ×
+docs/research/v7_scenes/step_cx3/CX3_X5599.png,half,買い。K48 は「分からない」が 2 つあるのに ○。X0596 と逆の答え。K56 は 2.33 倍なのに ×(古い値段)
