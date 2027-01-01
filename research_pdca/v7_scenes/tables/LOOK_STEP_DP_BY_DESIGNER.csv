@@ -1,0 +1,24 @@
+picture,match,note
+docs/research/v7_scenes/step_dp/DP_K30_R1235.png,half,中身は v2 と同じ。右の字が線と重なって読みにくい
+docs/research/v7_scenes/step_dp/DP_K30_R1235_v2.png,yes,大きい上げの半分まで戻した所に、前に何度も支えた帯が重なる。お手本に近い所。○ で合う
+docs/research/v7_scenes/step_dp/DP_K30_X2340.png,half,中身は v2 と同じ。右の字が線と重なって読みにくい
+docs/research/v7_scenes/step_dp/DP_K30_X2340_v2.png,yes,戻りの帯には数日前に届き、もう離れて 120 pips 下。今いる所は役割の線だけ。× で合う
+docs/research/v7_scenes/step_dp/DP_K30_R1806.png,half,役割の帯と首は同じ所にある。ただし二つの底は 20 pips ほどで、とても小さい。「抜けた足」「次の足」の字が重なる
+docs/research/v7_scenes/step_dp/DP_K30_R1806_v2.png,half,役割の帯と首は同じ所。二つの底は 20 pips ほどで小さい
+docs/research/v7_scenes/step_dp/DP_K30_X5863.png,half,中身は v2 と同じ。「抜けた足」「次の足」の字が重なる
+docs/research/v7_scenes/step_dp/DP_K30_X5863_v2.png,yes,大きい上げの半分まで戻した帯の上で、二つの底の首を抜けた。お手本に近い。○ で合う
+docs/research/v7_scenes/step_dp/DP_K30_R1361.png,half,中身は v2 と同じ。字が重なる
+docs/research/v7_scenes/step_dp/DP_K30_R1361_v2.png,yes,三尊の首から 98 pips も落ちた後に売っている。× で合う。首を割ったのは「抜けた足」の 1 本前の大きい陰線
+docs/research/v7_scenes/step_dp/DP_K30_X1101.png,half,戻りの帯と役割の帯が重なる所から落ち、帯を割った後に売り。戻りの帯から 36 pips。重なりの場所は良いが、入るのが遅い
+docs/research/v7_scenes/step_dp/DP_K33_X5587.png,no,二つの山は見えるが、首を 0.3 pips 出ただけで ○。資料の「普段の幅の 0.3 本分」に届かない
+docs/research/v7_scenes/step_dp/DP_K33_X0882.png,no,上げの途中の段で、二つの山に見えにくい。次の足で首の上に戻っているのに ○
+docs/research/v7_scenes/step_dp/DP_K33_X4802.png,yes,二つの底の首を大きい陽線で抜け、次の足も続いた。○ で合う
+docs/research/v7_scenes/step_dp/DP_K33_R1428.png,yes,V の形の戻り。二つの底は無い。× で合う
+docs/research/v7_scenes/step_dp/DP_K33_X2594.png,yes,買いなのに、はっきりした二つの山の後の落ちの中。× で合う
+docs/research/v7_scenes/step_dp/DP_K33_X0705.png,yes,売りなのに、見えるのは小さい二つの底。× で合う
+docs/research/v7_scenes/step_dp/DP_K34_X4126.png,yes,同じ深さの底が 2 つ、間に 20 pips の戻り。○ で合う
+docs/research/v7_scenes/step_dp/DP_K34_X3557.png,yes,大きく上げた後の高い所で、同じ深さの底が 2 つ。間の戻りもはっきり。○ で合う
+docs/research/v7_scenes/step_dp/DP_K34_R1187.png,yes,同じ高さの山が 2 つ、間の谷は浅いが見える。○ で合う
+docs/research/v7_scenes/step_dp/DP_K34_R0267.png,yes,上げの途中の横ばい。間の戻りがほとんど無い。× で合う
+docs/research/v7_scenes/step_dp/DP_K34_R2124.png,yes,下げの途中の小さい棚。山に見えない。× で合う(0.46 で境目)
+docs/research/v7_scenes/step_dp/DP_K34_R0772.png,yes,ひげの先が 2 つ同じ高さなだけで、間の谷が浅い。× で合う
