@@ -2,7 +2,7 @@
 勝ち負け・入った後の値動きは読まない。使うのは D(場面の時刻。三角は入る時刻)までに終わった5分足だけ。線は札(step_bp_cards)と同じ直線。
 
 決め方(数字と定義は AI の仮):
-  抜けた足 = 今の表の抜けの時刻を含む場面の足の中で、最初に終値が線の先へ出た5分足(無ければ抜けの時刻の足)。
+  抜けた足 = 今の表の抜けの時刻の足(場面の足の中で最初に終値が先へ出た5分足)から、終値が線の先にあり続ける間さかのぼった、最初の足(288本まで)。三角は表の抜けの足。
   A = 抜けた足から後ろへたどり、その前に 3本分(物差し)以上の高い所が出るまでの一番安い所(売りは上下を裏返す)。後ろへは288本まで。三角は一番広い所(抜けない側の線の1点目の足)。
   C = 戻りの時刻(表の after_touch_t)の足から D までで一番線に近い(線の向こうへ一番入った)所。  D = 今の終値。
   B = 抜けた足から C までの一番遠い所。三角は戻りの時刻が無いので、B = 抜けた足から D までの一番遠い所、C = B から D。
@@ -113,6 +113,10 @@ def scene_row(d, x, r):
     i_from = int(np.searchsorted(e5, brk - TF.get(r.tf, 5) * MIN, "right"))
     ic = next((i for i in range(i_from, i_brk + 1) if sg * (c[i] - line(i)) > 0), i_brk)
     notes = []
+    i0 = ic
+    while ic > max(i0 - BACK, 0) and sg * (c[ic - 1] - line(ic - 1)) > 0: ic -= 1          # 実際に線をまたいだ足まで戻る
+    o["table_break_ago_bars"] = e - i0
+    if ic < i0: notes.append("表の抜けの時刻より前にまたいでいた")
     ia, edge = wave_start(far, near, ic, u)
     if edge: notes.append("Aは後ろの端(288本か足の始まり)")
     if r.after_touch_t:
