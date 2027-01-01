@@ -21,7 +21,7 @@ def make(tmp, state="後で", when="見て数える", now="45項目を直す", c
     put(m.HANDOFF, handoff)
     put("plan.md", "x")
     put(m.PROMISES, f"id,state,when,what,msgs,quote,place\nP01,{state},{when},利確,M725,後で利確の事を考えて,plan.md\n")
-    put(m.CHECK, "msg,kind,promise,note\n" + ("M725,後で,P01,計画を書く\n" if check else ""))
+    put(m.CHECK, "msg,kind,promise,before,note\n" + ("M725,後で,P01,なし,計画を書く\n" if check else ""))
     return tmp
 
 
@@ -92,3 +92,43 @@ def test_hooks_are_registered_and_run():
 def test_later_rows_all_have_a_stage():
     for r in csv.DictReader((ROOT / m.PROMISES).open(encoding="utf-8", newline="")):
         assert r["state"] != "後で" or r["when"] in m.STAGES
+
+
+def add(tmp, before):
+    with (tmp / m.OWNER).open("a", encoding="utf-8") as f:
+        f.write("\n===== M726 | typed =====\nまた利確の話\n")
+    with (tmp / m.CHECK).open("a", encoding="utf-8") as f:
+        f.write(f"M726,感想,,{before},答えた\n")
+    return m.file_problems(tmp)
+
+
+def test_must_write_which_old_words_were_read(tmp_path):
+    for i, (b, ok) in enumerate((("", False), ("M999", False), ("M726", False), ("M725", True), ("なし", True))):
+        d = tmp_path / str(i)
+        d.mkdir()
+        assert (add(make(d), b) == []) is ok, b
+
+
+def test_rule_missing_from_build_cannot_hide(tmp_path):
+    make(tmp_path)
+    (tmp_path / m.RULES).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / m.RULES).write_text("1. 損切りは近く\n", encoding="utf-8")
+    assert any("決まり 1" in x for x in m.file_problems(tmp_path))
+    st = tmp_path / m.RULE_STATUS
+    for row, ok in (("1,無い,,まだ", False), ("1,無い,P01,まだ", True), ("1,入っている,,nofile.py", False), ("1,入っている,,plan.md", True)):
+        st.write_text("rule,state,promise,proof\n" + row + "\n", encoding="utf-8")
+        assert (m.file_problems(tmp_path) == []) is ok, row
+
+
+def test_stops_until_fixed_but_not_forever(tmp_path):
+    make(tmp_path, check=False)
+    assert m.stop({}, tmp_path) == 2
+    got = [m.stop({"stop_hook_active": True}, tmp_path) for _ in range(4)]
+    assert got == [2, 2, 0, 0]
+
+
+def test_almost_every_message_finds_something():
+    msgs = m.messages()
+    late = [n for n in msgs if n >= 176 and n % 5 == 0]      # 抜き取り。全部だと 20 秒以上
+    none = [n for n in late if not m.related(msgs[n], {k: v for k, v in msgs.items() if k < n})]
+    assert len(none) < 0.05 * len(late)
