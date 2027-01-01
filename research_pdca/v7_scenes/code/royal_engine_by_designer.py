@@ -60,7 +60,7 @@ class Engine:
             j = self.exit_bar(style, s, k0, line, self.t[k] if k is not None else self.t[-1])
             if j is not None:
                 q = int(np.searchsorted(self.t, self.e[j], 'left'))
-                if q < n and (k is None or q <= k): return '形', q, float(o[q]), j
+                if q < n and (k is None or q <= k): return '形', q, float(min(o[q], tp) if s > 0 else max(o[q], tp)), j   # 始値がもう利確を越えていても利確の値段(追記 7)
         if k is None: return 'まだ', n - 1, None, None
         if s * (bad[k] - stop) <= EPS: return '損切り', k, float(min(stop, o[k]) if s > 0 else max(stop, o[k])), None
         return '利確', k, float(tp), None

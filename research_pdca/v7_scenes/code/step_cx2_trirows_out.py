@@ -129,14 +129,17 @@ def table():
         print("後の足を消した", len(Z), "行で違い", len(diff), diff[:10])
 
 
-def pics():
+def pics(one=None):
     R = rd(OUTTAB.name); z = R[(R.印_最後の20 == NG)]
     pick = z.iloc[np.sort(np.random.RandomState(515).choice(len(z), 6, replace=False))]
+    if one:                                                           # 1 枚だけの描き直し(K36 は EA の K36_turn、矢印は K28 の外へ出た足の 1 つ)
+        z = rd("step_cx2_trirows2.csv.gz"); pick = z[z.id == one]; assert len(pick) == 1 and pick.iloc[0].印_最後の20 == NG
     src = (HERE / "code/step_cx2_tri_k33.py").read_text(encoding="utf-8")
     for a, b in (("CX2_TK_", "CX2_TF_"), ("top=.92", "top=.915"), ("抜けた足の終わり)", "確かめた次の足の終わり)"), ("三角は抜けた足の終わりで入る", "三角は確かめた次の足の終わりで入る")):
         assert a in src, a; src = src.replace(a, b)
-    n = 1
-    while any((HERE.parents[1] / "docs/research/v7_scenes/step_cx2").glob(f"CX2_TF_*{'' if n == 1 else f'_v{n}'}.png" if n > 1 else "CX2_TF_??.png")): n += 1      # 同じ名前で上書きしない
+    ea = rd("step_ea_k36.csv.gz").set_index("id")
+    n = 3 if one else 1
+    while not one and any((HERE.parents[1] / "docs/research/v7_scenes/step_cx2").glob(f"CX2_TF_*{'' if n == 1 else f'_v{n}'}.png" if n > 1 else "CX2_TF_??.png")): n += 1      # 同じ名前で上書きしない
     if n > 1: src = src.replace('f"CX2_TF_{no:02d}.png"', 'f"CX2_TF_{no:02d}_v%d.png"' % n); assert "_v%d" % n in src
     # 今の抜けが始まった足の矢印と、K42 の文(主=その足から入るまで。小数 3 桁)
     for a, b in (("            for j, word, col in marks:\n", """            bk = int(x["_bt5"])
@@ -147,6 +150,8 @@ def pics():
                  ('off = 42 if word.startswith("外へ出た足") else', 'off = 60 if word == "今の抜けが始まった足" else 42 if word.startswith("外へ出た足") else'),
                  ('K38=o["K38_why"], K42=o.get("K42_why", "") + f"(抜けた足から入るまでの一番大きい実体 ATRの {o.get(\'k42_max_body_atr\')} 倍)", K43=',
                   'K38=o["K38_why"], K42=f"今の抜けが始まった足 {x[\'brk_t\']} から入るまで。入る向きの一番大きい実体 = ATRの {float(x[\'K42_body\']):.3f} 倍。前の答え(最後の1本だけ)= {x[\'K42_lastbar\']}", K43='),
+                 ('assert k36["kept"] == k36r["K36_kept"]', 'assert k36["kept"] == k36r["K36_kept"]\n    if "turn" in k36r: k36 = dict(k36, kept=k36r["turn"], marks=[], stage="帯への1回の出入りで数える(EA の K36_turn)", text=k36r["turn_text"])'),
+                 ('K36="2回抑えられ、強く抜け、逆の役になった帯で入る。抜け返されたら×"', 'K36="帯への 1 回の出入りを 1 回と数える形(K36_turn)。' + "" + '"'),
                  ('if o.get(k) != x[k]]', 'if o.get(k) != x["K42_lastbar" if k == "K42" else k]]'),
                  ('K42="抜けの向きに実体 ATR×1.0 以上の足"', 'K42="今の抜けの足から入るまでに、抜けの向きの実体 ATR×1.000 以上(逆のひげが実体より長くない)の足"')):
         assert a in src, a; src = src.replace(a, b)
@@ -162,9 +167,14 @@ def pics():
         o = bn.one(d, c, y, order[int(i[2:]) - 1][1], new); bn.line_entry = real
         v = dict(y=y, o={a: str(b) for a, b in o.items()}, e=got["e"])
         why = "首の型が成立" if x["K33_step"] and o["K33"] == OK else x["K33_step"]
-        x["_bt5"] = d.n_at("M5", np.datetime64(x["brk_t"], "ns")) - 1
-        K["draw"](d, i, v, x, dict(K36_kept=x["K36"]), dict(K33_tri=x["K33"], 理由=why), no)
+        start = x.get("今の抜けの始まり") or x["brk_t"]; x["brk_t"] = start
+        x["_bt5"] = d.n_at("M5", np.datetime64(start, "ns")) - 1
+        r36 = dict(K36_kept=x["K36"])
+        if one:
+            e_ = ea.loc[x["id"]]; no = 4
+            r36.update(turn=e_.K36_turn, turn_text=f"帯への出入り {e_.出入り_全部} 回のうち数えた {e_.回_数えた} 回。{e_.reason}")
+        K["draw"](d, i, v, x, r36, dict(K33_tri=x["K33"], 理由=why), no)
 
 
 if __name__ == "__main__":
-    dict(table=table, pics=pics, k24=k24)[sys.argv[1]]()
+    dict(table=table, pics=pics, k24=k24)[sys.argv[1]](*sys.argv[2:])

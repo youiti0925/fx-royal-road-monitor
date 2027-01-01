@@ -2,7 +2,7 @@
 勝ち負け・到達は読まない。入る時刻より後の足は使わない。元の列は K20_anyloss として残す。線の作りは step_dq_k20(owner_lines)と同じ。
 そば = 入る時の線の値段が入る値段から 5分足ATR×2 以内。深さ・まだ抜けていない は 0.3 本分で測る: 主 = 線の足の ATR(その足ごと)、別 = 入る時の 5分足 ATR。
 両端の後だけ浅く割れた線も K28 ではまだ抜けていないので ×(理由「端の後」)。それを入れない前の答えは K20_need_v1。
-python -B step_dq2_k20.py table / pics"""
+python -B step_dq2_k20.py table 控えの場所 / pics"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -50,8 +50,12 @@ def pick(q, m, whys):
 
 
 def table():
-    X = C(); rows = []
+    # 1 回 1 分以内にするため、控え(DIR を渡した時)へ足しながら進む
+    import pickle, time
+    t0 = time.time(); X = C(); cache = Path(sys.argv[2]) / "dq2_k20.pkl"; done = pickle.loads(cache.read_bytes()) if cache.exists() else {}
     for i in X.main.id:
+        if i in done: continue
+        if time.time() - t0 > 40: break
         q, mm = X.cands(i); x = X.main.loc[i]; r = dict(id=i, 数える組=x.数える組, 形=x.形, K20_anyloss=x.K20)
         for m, sfx in (("tf", ""), ("m5", "_5分ATR")):
             v1 = pick(q, m, ("ア", "イ", "両方")); w = {z[f"why_{m}"] for z in v1}; aft = pick(q, m, ("端の後だけ浅い",)); got = v1 or aft
@@ -63,7 +67,10 @@ def table():
                 z = got[0] if got else None
                 r.update(線の足=mm["tf"] if z else "", 端1_t=z["a_t"] if z else "", 端1=z["a_px"] if z else "", 端2_t=z["b_t"] if z else "", 端2=z["b_px"] if z else "",
                          今の値段=z["line_now"] if z else "", 触れ=z["touches"] if z else "", 幅の中の山谷=z["within"] if z else "", 割れの深さ=z["depth_tf"] if z else "")
-        rows.append(r)
+        done[i] = r
+    cache.write_bytes(pickle.dumps(done))
+    if len(done) < len(X.main): print("途中", len(done), "/", len(X.main)); return
+    rows = [done[i] for i in X.main.id]
     T = pd.DataFrame(rows); T.to_csv(TAB / "step_dq2_k20.csv.gz", index=False, compression=GZ)
     for g, t in T.groupby("数える組"):
         for sfx in ("", "_5分ATR"):

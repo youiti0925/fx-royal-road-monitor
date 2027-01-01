@@ -45,7 +45,7 @@ def main():
     done = pickle.loads(WORK.read_bytes()) if WORK.exists() else {}
     R = rd("step_dw5_main.csv.gz")
     tf = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id").tf.to_dict()
-    tf.update(rd("step_bm3_items_tri.csv.gz").set_index("id").tf.to_dict())
+    tf.update(rd("step_cx2_tri_confirmed.csv.gz").set_index("id").tf.to_dict()); tf.update(rd("step_bm3_items_tri.csv.gz").set_index("id").tf.to_dict())
     W = rd("step_ck_reasons.csv.gz"); why = {k: g.set_index("id") for k, g in W.groupby("item")}
     bn = rd("step_bn_items.csv.gz").set_index("id"); bn2 = rd("step_bn_items2.csv.gz").set_index("id")
     I_ = rd("step_ck_items.csv.gz").set_index("id")

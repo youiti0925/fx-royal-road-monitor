@@ -103,19 +103,24 @@ def check(start, n):
     相手の場面の材料は表のまま(表し方の道具の後の足を消す試験は手順 DE・CO)。後の場面は終わりの時刻を渡さない事で消える。"""
     DE = _load("ebde", "step_de_build.py"); m1, _c, _d = DE.A.load(); Mn, C = DE.targets(); R = DE.read_table()
     RE = _load("ebre", "royal_engine_by_designer.py"); G = RE.Engine()
-    L, _t = main_rows(); rows = DE.CJ.lines_of(); cj = DE.Q.read("step_cj_points.csv.gz").set_index("id", drop=False); P = DE.Q.read("step_co_points.csv.gz").set_index("id", drop=False)
+    L, _t = main_rows(); lp = WORK / "lines.pkl"       # step_cj_build.lines_of は 1 分以上かかるので、選ぶ 20 行の分だけ控える
+    if not lp.exists():
+        from types import SimpleNamespace
+        a_ = DE.CJ.lines_of(); pk = np.random.RandomState(20270136).choice(main_rows()[0].id.values, 20, replace=False)
+        lp.write_bytes(pickle.dumps({i: SimpleNamespace(**a_[i][1]._asdict()) for i in pk}))
+    rows = pickle.loads(lp.read_bytes()); cj = DE.Q.read("step_cj_points.csv.gz").set_index("id", drop=False); P = DE.Q.read("step_co_points.csv.gz").set_index("id", drop=False)
     full = rd(OUT.name); e = rd(ENDS.name).set_index("id").終わった時刻
     pick = np.random.RandomState(20270136).choice(L.id.values, 20, replace=False)
     WORK.mkdir(parents=True, exist_ok=True); fm = dict(t=G.t, p=G.p)
     CS, S, _L = finder(); t0 = time.time()
     for i in pick[start:start + n]:
         if (WORK / f"check_{i}.pkl").exists(): continue
-        if time.time() - t0 > 20: break
+        if time.time() - t0 > 500: break
         T = pd.Timestamp(L.at[i, "入る時刻_utc"]); mc = m1[m1.t < T].reset_index(drop=True); d2 = DE.A.read.prep(DE.A.read.v5.C(mc, T))
         a = DE.one(d2, DE.Q.prep_m1(mc), DE.inputs(d2, Mn.loc[[i]], C), i)
         diff = [k for k in a if str(a[k]) != R.at[i, k]]
         Ts = pd.Timestamp(cj.at[i, "T"]); assert Ts <= T; ms = m1[m1.t < Ts].reset_index(drop=True); d3 = DE.A.read.prep(DE.A.read.v5.C(ms, Ts))
-        new = DE.CB.co_row(d3, rows[i][1], cj.loc[i].to_dict()); diff += ["骨組み:" + k for k in DE.CB.moved(P.loc[i].to_dict(), {k: new[k] for k in P.columns})]
+        new = DE.CB.co_row(d3, rows[i], cj.loc[i].to_dict()); diff += ["骨組み:" + k for k in DE.CB.moved(P.loc[i].to_dict(), {k: new[k] for k in P.columns})]
         # 1 分足を入る時刻で切って終わった時刻を出し直す(その時刻までに終わらない物は空)
         cut = int(np.searchsorted(fm["t"], np.datetime64(T), "left")); g = RE.Engine.__new__(RE.Engine); g.t = fm["t"][:cut]; g.p = {k: v[:cut] for k, v in fm["p"].items()}
         keep = L[pd.to_datetime(L.入る時刻_utc) <= T - pd.Timedelta("24h")]
@@ -124,6 +129,7 @@ def check(start, n):
         new_list = pd.DataFrame(lists(CS, S, L, i, pd.to_datetime(pd.Series(e2).replace("", np.nan))))
         a_ = pd.read_csv(__import__("io").StringIO(new_list.to_csv(index=False)), dtype=str, keep_default_na=False); b_ = full[full.今のid == i].reset_index(drop=True)
         same = a_.shape == b_.shape and (a_.values == b_[a_.columns].values).all()
+        print("行の秒", round(time.time() - t0), file=sys.stderr, flush=True)
         res = dict(id=i, 材料の違い=len(diff), 終わった時刻の違い=int(bad_end), 一覧の違い=0 if same else 1, 相手の元=len(keep))
         (WORK / f"check_{i}.pkl").write_bytes(pickle.dumps(res)); print(res, diff[:4], flush=True)
     got = [pickle.loads(p.read_bytes()) for p in WORK.glob("check_*.pkl")]

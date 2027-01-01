@@ -17,7 +17,7 @@ def _load(n, f):
 
 
 O = _load("tr2o", "step_cx2_trirows_out.py"); T, pd, rd = O.T, O.pd, O.rd
-X = rd("step_cx2_trirows.csv.gz"); N = O.merged("cf").set_index("id").reindex(X.id); o7 = T.load("s7", "cf"); s2 = T.load("s2", "cf")
+X = rd("step_cx2_trirows.csv.gz"); N = O.merged("cf").set_index("id").reindex(X["元のid"]); o7 = T.load("s7", "cf"); s2 = T.load("s2", "cf")
 base = list(X["元のid"])
 for k in ("K42", "K09", "K47", "K48", "K49", "K50"): X[k] = list(N[k])
 X["brk_t"] = [o7[i]["brk_t"] for i in base]; X["今の抜けの始まり"] = [o7[i]["out_t"] for i in base]
@@ -34,7 +34,8 @@ X["K25_why"] = SEL + "型(三角)の線を抜けた後で入る"
 X["K28_why"] = [SEL + "0.3ATR 外で閉じて次の足も同じ向き。" + s2[i]["K28_why"] for i in base]
 X["K33_why"] = [SEL + "首の型が無い行は K28 ○ で○になる(K33_step=" + o7[i]["K33_step"] + ")" for i in base]
 X["K38_why"] = SEL + "型の名前が付いた三角だけを場面にしている"
-assert len(X) == 89 and X.notna().all().all()
+bad = [k for k in X.columns if X[k].isna().any()]
+assert len(X) == 89 and not bad, bad
 head = "# 実験。観測専用 / READY通知不可 / 売買未使用。三角の確かめ後 89 行(直し版)。作り方 code/step_cx2_trirows2.py。勝ち負けは計算していない。数える組・held_main は古い(組は 組_dw5)。K36 は K36_kept、K36_turn は別の列(K47〜K50 は K36_kept のまま)。\n"
 (TAB / "step_cx2_trirows2.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
 old = rd("step_cx2_trirows.csv.gz").set_index("id"); Y = X.set_index("id")
