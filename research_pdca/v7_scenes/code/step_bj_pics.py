@@ -14,7 +14,8 @@ def _load(name, path):
 
 O = _load("v7bjop", HERE / "code/step_bj_out.py")
 AW = _load("v7bjaw", HERE / "code/step_aw_pics.py")
-plt, B, np, pd, TAB, gate = AW.plt, O.B, O.np, O.pd, O.TAB, O.gate
+plt, B, np, pd, TAB = AW.plt, O.B, O.np, O.pd, O.TAB
+picture_gate = _load("picture_gate_bj", HERE.parents[1] / "scripts/picture_gate.py")     # 見出しと入る所の文字(2倍に足りない物は「見送り」)
 OUT = HERE.parents[1] / "docs/research/v7_scenes/step_bj"
 J = np.timedelta64(9, "h")
 
@@ -29,7 +30,14 @@ def candles(ax, o, h, l, c):
         ax.vlines(i, l[i], h[i], color=col, lw=.6); ax.add_patch(plt.Rectangle((i - .35, min(o[i], c[i])), .7, max(abs(c[i] - o[i]), 2e-4), color=col, lw=0))
 
 
-def marks(r, e_list):
+def gate_text(sg, r, e, stop, tp, fn):
+    """入る値段がある物だけ picture_gate を通す。損切りが反対側に置けない時は None。"""
+    v = r.get(f"{e}_entry_px", "")
+    if v == "" or stop is None or tp is None or not sg * (float(v) - stop) > 0: return None
+    return fn(sg, float(v), stop, tp)
+
+
+def marks(r, e_list, sg, stop, tp):
     """-> [(時刻, 値段, 名前, 色, 形)]。同じ時刻と値段はまとめる。"""
     got = {}
     def add(t, px, name, col, mk):
@@ -37,7 +45,8 @@ def marks(r, e_list):
             k = (t, round(float(px), 3), col, mk); got.setdefault(k, []).append(name)
     for e in e_list:
         g = lambda k: r.get(f"{e}_{k}", "")
-        add(g("entry_t"), g("entry_px"), f"{e}入る" if r.get(f"{e}_status") == "確かめた" else f"{e}入れない(利確の先)", "#1a4fd0", "^" if r["side"] == "買い" else "v")
+        label = gate_text(sg, r, e, stop, tp, picture_gate.entry_label) or "入れない(損切りが置けない)"
+        add(g("entry_t"), g("entry_px"), f"{e} {label}", "#1a4fd0", "^" if r["side"] == "買い" else "v")
         for s in ("xA", "xB", "xC", "xD"):
             add(g(f"{s}_t"), g(f"{s}_px"), f"{e}:{s}", "#000000", "X")
             if g(f"{s}_re") == "入り直す":
@@ -47,14 +56,15 @@ def marks(r, e_list):
 
 
 def draw(c, y, r, no):
-    s = c.s; sg = s["sg"]; m = c.m; T = s["T"]; ms = marks(r, ("e0", "e1"))
+    s = c.s; sg = s["sg"]; m = c.m; T = s["T"]; ms = marks(r, ("e0", "e1"), sg, s["stop"], s["tp"])
     last = max(np.datetime64(t, "ns") for t, *_ in ms); first = np.datetime64(r["e0_entry_t"], "ns")
     fig = plt.figure(figsize=(18, 12))
     fig.text(.006, .992, f"実験・観測専用・入ってよいではない   {no}  {r['id']}  {r['side']}  {r['line']}  {jst(T, '%Y-%m-%d %H:%M')}(日本時間)   降り方の確かめ用(入った後の足も描く)", fontsize=13, va="top")
     for k, e in enumerate(("e0", "e1")):
-        if r.get(f"{e}_status") != "確かめた": txt, col = f"{e}: {r.get(e + '_status') or y[e + '_status']}", "#555"
+        head = gate_text(sg, r, e, s["stop"], s["tp"], picture_gate.headline)
+        if head is None: txt, col = f"{e}: {r.get(e + '_status') or y[e + '_status']}", "#555"
         else:
-            txt = f"{e}: " + gate.headline(sg, float(r[f"{e}_entry_px"]), s["stop"], s["tp"]); col = "#c00" if "見送り" in txt else "#0a6"
+            txt = f"{e}: {head}" + ("" if r.get(f"{e}_status") == "確かめた" else " 利確がもう手前なので確かめ無し"); col = "#c00" if head.startswith("見送り") else "#0a6"
         fig.text(.006 + .42 * k, .968, txt, fontsize=14, color=col, va="top")
     end5 = c.end
     for row, (tf, rect) in enumerate((("5分足", [.04, .52, .73, .41]), ("1分足", [.04, .05, .73, .41]))):
