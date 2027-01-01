@@ -7,7 +7,7 @@ def main():
     seen = ""
     for f in glob.glob(R + "research_pdca/**/LOOK*.csv", recursive=True): seen += open(f, encoding="utf-8", errors="ignore").read()
     out = []
-    for base, pat, first in (("docs/research/bb_playbook/", r"r(\d+)$", 59), ("docs/research/v9_maride/", r"dride(\d+)b?$", 35)):
+    for base, pat, first in (("docs/research/bb_playbook/", r"r(\d+)$", 59), ("docs/research/v9_maride/", r"dride(\d+)[a-z]?$", 35)):
         for d in sorted(glob.glob(R + base + "*/")):
             name = d.rstrip("/").split("/")[-1]; m = re.match(pat, name)
             if not m or int(m.group(1)) < first: continue
