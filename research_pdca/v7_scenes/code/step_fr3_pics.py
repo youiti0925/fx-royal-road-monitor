@@ -1,7 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順FR3: 直した後の絵を設計役がまだ見ていない不具合の絵。勝ち負けは読まない。
 答え・理由・印の時刻と値段は、答えを決めた表の列(step_fj3_pics の Book)から取る。描く時に答えを計算し直さない。
 python3 -B code/step_fr3_pics.py [--cache パス] [--only D01 D31]   置き場所 docs/research/v7_scenes/step_fr/FR3_NN.png(上書きしない)
-K29 K30 K47 K49 K50 はつないだ後に答えが出る。出た後にこの台本の LATER を回す(--later)。"""
+K29 K30 K47 K49 K50 はつないだ後に答えが出る。出た後に step_fj3_pics.py cell 項目:id で描く。"""
 import re, sys, tempfile
 from pathlib import Path
 sys.dont_write_bytecode = True
