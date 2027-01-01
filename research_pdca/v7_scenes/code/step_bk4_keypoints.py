@@ -6,6 +6,7 @@
   A = 抜けた足から後ろへたどり、その前に 3本分(物差し)以上の高い所が出るまでの一番安い所(売りは上下を裏返す)。後ろへは288本まで。三角は一番広い所(抜けない側の線の1点目の足)。
   C = 戻りの時刻(表の after_touch_t)の足から D までで一番線に近い(線の向こうへ一番入った)所。  D = 今の終値。
   B = 抜けた足から C までの一番遠い所。三角は戻りの時刻が無いので、B = 抜けた足から D までの一番遠い所、C = B から D。
+  B と C が同じ足になる時は、C はその足の終値か、後の足(足の中の順が分からないため)。
   大きさが物差し1本分に足りなくても落とさない(注に書く)。物差し = 直近72本の5分足の高値−安値のまん中。
   波の数 = B から D の底の数(3本分以上の折り返しで分ける)。傾き = 線が1時間に何本分動くか(入る向きが +)。
 
@@ -68,6 +69,13 @@ def wave_start(far, near, ic, u):
     return best, True
 
 
+def after_b(near, closes, ib, e):
+    """B と C が同じ足の時: 足の中の順は分からないので、その足は終値だけを B の後とする。-> (番号, 終値を使うか)"""
+    w = near[ib:e + 1].copy(); w[0] = closes[ib]
+    i = ib + int(np.argmin(w))
+    return i, i == ib
+
+
 def count_bottoms(far, near, b, e, u):
     falling, ext, n = True, near[b], 0
     peak = far[b]
@@ -82,10 +90,10 @@ def count_bottoms(far, near, b, e, u):
     return max(n, 1)
 
 
-def measure(d, sg, line, ia, ib, ic_, e, u, out):
+def measure(d, sg, line, ia, ib, ic_, e, u, out, c_close=False):
     """4点の番号から、値段・線からの距離・大きさ・角度・長さ。"""
     h, l, c = d.arr["M5"][1], d.arr["M5"][2], d.arr["M5"][3]; end = d.end["M5"]
-    pts = dict(A=(ia, l[ia] if sg > 0 else h[ia]), B=(ib, h[ib] if sg > 0 else l[ib]), C=(ic_, l[ic_] if sg > 0 else h[ic_]), D=(e, c[e]))
+    pts = dict(A=(ia, l[ia] if sg > 0 else h[ia]), B=(ib, h[ib] if sg > 0 else l[ib]), C=(ic_, c[ic_] if c_close else l[ic_] if sg > 0 else h[ic_]), D=(e, c[e]))
     y = {}
     for k, (i, px) in pts.items():
         L = line(i); y[k] = sg * (float(px) - L) / u
@@ -126,13 +134,15 @@ def scene_row(d, x, r):
     it = min(it, e)
     i_c = it + int(np.argmin(near[it:e + 1]))
     ib = ic + int(np.argmax(far[ic:i_c + 1]))
-    measure(d, sg, line, ia, ib, i_c, e, u, o)
+    c_close = False
+    if ib == i_c: i_c, c_close = after_b(near, sg * c, ib, e)
+    measure(d, sg, line, ia, ib, i_c, e, u, o, c_close)
     o["ok"] = "○"; o["break_ago_bars"] = e - ic
     n = count_bottoms(far, near, ib, e, u); o["bottoms"] = "一つ" if n == 1 else "二つ" if n == 2 else "三つ以上"
     if o["A_pos"] > -1: notes.append("Aが線の手前1本分に足りない")
     if o["B_pos"] < 1: notes.append("抜けの大きさが1本分に足りない")
     if i_c == e: notes.append("C=今の足")
-    if ib == i_c: notes.append("BとCが同じ足")
+    if c_close: notes.append("BとCが同じ足(Cはその足の終値)")
     o["note"] = " / ".join(notes)
     return o
 
@@ -161,11 +171,12 @@ def tri_row(d, y):
     if not a0 < a1 <= ic: o["reason"] = "一番広い所の5分足が無いか、抜けより後"; return o
     ia = a0 + int(np.argmin(near[a0:a1]))
     ib = ic + int(np.argmax(far[ic:e + 1]))
-    i_c = ib + int(np.argmin(near[ib:e + 1]))
-    measure(d, sg, line, ia, ib, i_c, e, u, o)
+    i_c, c_close = after_b(near, sg * c, ib, e)
+    measure(d, sg, line, ia, ib, i_c, e, u, o, c_close)
     o["ok"] = "○"; o["break_ago_bars"] = e - ic
     n = count_bottoms(far, near, ib, e, u); o["bottoms"] = "一つ" if n == 1 else "二つ" if n == 2 else "三つ以上"
     notes = ["入る時刻は抜けた直後(戻りがまだ無い)"]
+    if c_close: notes.append("BとCが同じ足(Cはその足の終値)")
     if y["c_after_apex"] == "○": notes.append("線が交わった後の抜け")
     if o["B_pos"] < 1: notes.append("抜けの大きさが1本分に足りない")
     o["note"] = " / ".join(notes)
@@ -232,7 +243,6 @@ def bk3():
     print("水平の線で両方取れた行", len(C), "同じ(A・B・Cの時刻)", int((C["diff"] == "同じ").sum()))
     print(C[C["diff"] != "同じ"].reason.value_counts().to_string())
     print("違う点の組", C[C["diff"] != "同じ"]["diff"].value_counts().to_dict())
-    m = min(len(bars), 10 ** 9); _ = m
     d = A.load()[2]; j = np.searchsorted(bt, d.end["M5"]); j = np.minimum(j, len(bt) - 1); same = bt[j] == d.end["M5"]
     print("5分足の突き合わせ", int(same.sum()), "/", len(same), "高値の違う本数", int((np.abs(bars.h.values[j[same]] - d.arr["M5"][1][same]) > 5e-4).sum()))
 
