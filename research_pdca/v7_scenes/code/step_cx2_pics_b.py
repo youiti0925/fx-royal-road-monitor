@@ -44,7 +44,7 @@ def idx(d, tf, t):
 def k36_info(d, T, sg):
     """表の k36_v8 と同じ関数で帯を読み、どの段で答えが決まったかの名前と、止め・抜け・戻り(・割れ)の1時間足を返す。"""
     new, _L, rp, *_ = AU.read_all(d, T, sg)
-    if rp is None: return dict(ans=new["k36_v8"], stage="帯の候補なし", text="今の値段の側に帯が無い", marks=[], band=None)
+    if rp is None: return dict(ans=new["k36_v8"], stage="帯の候補なし", text=("今の値段の下" if sg > 0 else "今の値段の上") + "で、4時間足ATR1本以内に帯が無い", marks=[], band=None)
     v = rp["v6"]; lo, hi = rp["lo"], rp["hi"]; atr4 = 100 * AU.read.atr_i(d, "H4", d.n_at("H4", T) - 1 - d.off.get("H4", 0))
     _o, h, l, c = d.arr["H1"]; n1 = d.n_at("H1", T); e1 = d.end["H1"]; Z, EPS = AU.Z, AU.EPS; bi = v["bi"]
     # 止めの足(step_aq_table.answer と同じ数え方。3本以内の続きは1回)
@@ -96,10 +96,11 @@ def text_rows(v, x, k36):
     nm = v["necks"]["bottoms" if v["side"] == "買い" else "tops"]
     n33 = (f"首の型={nm['name']}、首 {nm['neck_px']:.3f}。首がはっきり={'○' if neck.get('neck_is_extreme') == '○' and neck.get('neck_head_out') != '×' else '×'}"
            f"(型より外の値段が {neck.get('neck_extreme_excess_atr')}ATR ある。0 以下なら一番外)") if nm["name"] != "なし" else "入る向きの二つの山(底)・三尊が無い"
+    if x["K33"] == "まだ": n33 += "。首をまだ実体で抜けていないので「まだ」"
     bf = F.get("bf5", {})
     m = re.search(r"差([\d.]+)pips=.*?の([\d.]+)倍", one.get("K34_why", ""))
     n34 = f"2つの高さの差 {m[1]}pips = ATRの {m[2]} 倍。間の振れ(実体の端から)= ATRの {bf.get('k34_mid_body_atr')} 倍" if m else "二つの山(底)が無い"
-    n36 = (f"帯 {k36['band'][0]} {k36['band'][1]:.3f}〜{k36['band'][2]:.3f}。" if k36["band"] else "") + f"決まった段=「{k36['stage']}」: {k36['text']}。左の1時間足の絵に止め・抜け・戻りの印"
+    n36 = ((f"帯 {k36['band'][0]} {k36['band'][1]:.3f}〜{k36['band'][2]:.3f}。" if k36["band"] else "") + f"決まった段=「{k36['stage']}」: {k36['text']}。" + ("左の1時間足の絵に止め・抜け・戻りの印" if k36["band"] else ""))
     n38 = wy.get("K38", "") + (f"。首の型は首がはっきりの時だけ○(型より外 {neck.get('neck_extreme_excess_atr')}ATR)" if neck else "")
     if neck and float(neck.get("neck_extreme_excess_atr", 0)) > 0: n33 += "。その外の足は「型を見る足」の絵の赤い×"
     n39 = (f"数えたのは前のアプリが見た範囲の中だけ(橙の薄い色。直近{OLD_BARS.get(k39['scale'], '?')}本の中の、前のアプリの一番古い点から後): 同じ点 {k39['same']}・前のアプリだけ {k39['old_only']}・今の読みだけ {k39['new_only']}。前のアプリの型={k39['best'].get('kind', 'なし')}"
