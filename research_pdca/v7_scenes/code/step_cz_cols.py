@@ -30,6 +30,31 @@ def judge(old, side):
     return NG if old == OK and side == "逆だけ" else old
 
 
+def entry_names(R, reasons):
+    """入る時刻の表(CK)の確認の足の名前 {id: 名前}。CK の文の「K40の足の名前=」、無ければ(K40 が×の行)入る時刻の直近の5分足を読み直す。"""
+    I = _load("cz_i2", HERE.parent / "v7_items/code/items.py"); C = _load("cz_c2", HERE / "code/step_cx3_pics.py"); np = C.np
+    _m1, d, _ref = C.setup(); out = {}
+    for i, side, t in zip(R.id, R["向き"], R["入る時刻_utc"]):
+        got = reasons.get((i, "K41"))
+        if got is None: continue
+        name = got[1].split("K40の足の名前=", 1)[-1].strip() if "K40の足の名前=" in got[1] else ""
+        if not name: name = "/".join(I._last5(dict(d=d, sg=1 if side == "買い" else -1, tf="M5", R=dict(T=t[:16] + ":00")))["names"])
+        out[i] = name
+    return out
+
+
+def apply_k41(R, mode, reasons):
+    """まとめた表 R(id, 向き, K41)の主の K41 を付け直す。-> (新しい K41, 名前)。前の答えは呼ぶ側が K41_any に残す。"""
+    I = _load("cz_i3", HERE.parent / "v7_items/code/items.py"); import pandas as pd
+    rd = lambda f: pd.read_csv(HERE / "tables" / f, comment="#", dtype=str, keep_default_na=False).set_index("id").K41_name.to_dict()
+    names = {**rd("step_bm2_derived.csv.gz"), **rd("step_bm3_items_tri.csv.gz")}
+    if mode == "entry":
+        got = entry_names(R, reasons); lack = [i for i in R.id if i not in got]; assert not lack, ("CK の K41 の文が無い行", len(lack), lack[:5])
+        names = got
+    new = [judge(k, side_of(names.get(i, ""), 1 if s == "買い" else -1, I.NAME_SIDE)) for i, s, k in zip(R.id, R["向き"], R.K41)]
+    return new, [names.get(i, "") for i in R.id]
+
+
 def main():
     import time
     t0 = time.time()
@@ -67,7 +92,7 @@ def main():
         out.append(dict(id=r.id, 数える組=r.数える組, 形=r.形, 向き=r.向き, 時刻=str(times[r.id]),
                         K36=r.K36, K36_any1atr=near(AT.candidates(L, now, sg)), K36_any1atr_allbands=near(L),
                         K06=r.K06, K06_clock24=k06(T, sg, False), K06_open24=k06(T, sg, True),
-                        K41_any=r.K41, K41_name=nm, K41_side=side_of(nm, sg, I.NAME_SIDE), K41_new=judge(r.K41, side_of(nm, sg, I.NAME_SIDE))))
+                        K41_any=getattr(r, "K41_any", "") or r.K41, K41_name=nm, K41_side=side_of(nm, sg, I.NAME_SIDE), K41_new=judge(getattr(r, "K41_any", "") or r.K41, side_of(nm, sg, I.NAME_SIDE))))
     X = pd.DataFrame(out)
     X.to_csv(HERE / "tables/step_cz_cols.csv.gz", index=False, compression=dict(method="gzip", mtime=0))
     main_ = X[X.数える組 == "主"]

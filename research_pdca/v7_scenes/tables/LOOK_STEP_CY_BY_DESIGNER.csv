@@ -1,3 +1,13 @@
 picture,match,note
-docs/research/v7_scenes/step_cy/CY_01.png,yes,X4290 買い。新しい利確 139.388 は日足・週足の山谷で、前の利確 139.760 より手前。その間に別の壁は無い
-docs/research/v7_scenes/step_cy/CY_05.png,yes,X6034 売り。147.872 は直前の 1 時間に何度も止まっている所。ここを利確にすると 0.7 倍で見送り。落ちて正しい
+docs/research/v7_scenes/step_cy/CY_01.png,yes,X4290 買い。新しい利確 139.388 は日足・週足の山谷で前の 139.760 より手前。1 回目の絵で見た。間に別の壁は無い
+docs/research/v7_scenes/step_cy/CY_02.png,yes,X4469 売り。140.931 は 5 月の日足の山。直前の底 140.85 のすぐ上で手前の壁として正しい。5.0 倍
+docs/research/v7_scenes/step_cy/CY_03.png,yes,X2855 売り。131.734 は 12 月の日足の谷。1.7 pips 手前になっただけ。利確は 181 pips 先で遠い
+docs/research/v7_scenes/step_cy/CY_04.png,yes,X6034 売り。147.872 は直前の 1 時間に何度も止まった所。0.7 倍で見送り。落ちて正しい(1 回目の CY_05 と同じ場面)
+docs/research/v7_scenes/step_cy/CY_05.png,yes,R0636 売り。145.900 は 9 月の日足・週足の高値で、前の 145.598 より手前。1.2 倍で見送り。落ちて正しい
+docs/research/v7_scenes/step_cy/CY_06.png,yes,R0974 買い。146.786 は同じ日に 3 回止められた山。0.6 倍で見送り。入る値段が線から 26 pips 離れていて追いかけに見える
+docs/research/v7_scenes/step_cy/CY_07.png,yes,R0189 売り。143.000 の手前に 1 時間足の谷は無い。143.50 に 1 時間足の山があるが、売りの壁には谷だけを使う決まりなので入らない
+docs/research/v7_scenes/step_cy/CY_08.png,yes,BL0218 売り 三角。131.734 は日足の谷で前の 131.683 の手前。2.5 倍のまま残る
+docs/research/v7_scenes/step_cy/CY_09.png,yes,BL0349 売り 三角。147.016 は 2 回止まった底でキリ番の手前。変わらないのが正しい
+docs/research/v7_scenes/step_cy/CY_10.png,yes,X6804 売り。前の利確 147.872 を 4.2 pips 過ぎてから入る。次の壁 147.476 は正しい。入る所は線から 10 pips 下で少し追いかけ
+docs/research/v7_scenes/step_cy/CY_11.png,yes,R0992 買い。次の壁 147.567 は正しい。入る所は 2 本で 20 pips 上げた後で、線から 20 pips 上。追いかけに見える
+docs/research/v7_scenes/step_cy/CY_12.png,yes,R1163 売り。次の壁 139.388 は週足・日足の山で正しい。線のすぐ下で戻りを待ってから入っていて追いかけではない

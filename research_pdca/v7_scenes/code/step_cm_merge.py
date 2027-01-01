@@ -218,6 +218,13 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
         cc = rd(ccf).set_index("id"); col = next(c for c in ("K24_fix", "K24") if c in cc.columns)
         hit = [i for i in line_ids if i in cc.index]; put("K24", hit, cc.loc[hit, col], ccf); used["CC_K24"] = ccf
 
+    # ---- K41: 逆向きの名前だけの確認の足は ×(手順CZ。前の答えは K41_any) ----
+    sp = importlib.util.spec_from_file_location("cm_cz", HERE / "code/step_cz_cols.py"); CZ = importlib.util.module_from_spec(sp); sp.loader.exec_module(CZ)
+    R["K41_any"] = R["K41"]
+    if not only_facts:
+        k41, names = CZ.apply_k41(R, mode, ck_reasons() if mode == "entry" else {})
+        put("K41", ids, k41, "手順CZ(確認の足の向き)"); R["K41_name"] = names
+
     # ---- K47〜K50 を1回で作り直す ----
     before = R[RECOMPUTED].copy()
     it = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")

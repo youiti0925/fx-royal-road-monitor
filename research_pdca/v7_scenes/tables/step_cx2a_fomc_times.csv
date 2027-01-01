@@ -1,0 +1,14 @@
+# FOMC 議長の会見の時刻(米東部)。根拠は FRB 公式の議長の予定表(FOIA 公開)の『2:30 p.m. – 3:30 p.m. FOMC press conference』。月ごとのページを WebFetch で読んだ。元の記録の表は変えていない。
+date_local,time_local,time_end_local,tz,url
+2022-03-16,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-032022.htm
+2022-05-04,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-052022.htm
+2022-06-15,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-062022.htm
+2022-07-27,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-072022.htm
+2023-03-22,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-032023.htm
+2023-05-03,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-052023.htm
+2023-06-14,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-062023.htm
+2023-07-26,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-072023.htm
+2023-09-20,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-092023.htm
+2023-11-01,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-112023.htm
+2023-12-13,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-122023.htm
+2024-01-31,14:30,15:30,America/New_York,https://www.federalreserve.gov/foia/chair-powell-calendar-012024.htm

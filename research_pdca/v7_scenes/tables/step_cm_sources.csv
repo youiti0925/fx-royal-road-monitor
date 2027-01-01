@@ -7,9 +7,9 @@ kind,name,file,sha256_16,rows
 入力,4点,step_cj_points.csv.gz,78c17afa5d5ffbf3,
 コード,step_cd_final.py,step_cd_final.py,2ef66e2096db7c0f,
 コード,step_cl_build.py,step_cl_build.py,1c20c27499c62eef,
-コード,step_ck_build.py,step_ck_build.py,64d60394ce5c314c,
+コード,step_ck_build.py,step_ck_build.py,6bfd0cb2f349d7dd,
 コード,step_ct_materials.py,step_ct_materials.py,5cc63635e654ce27,
-コード,step_cm_merge.py,step_cm_merge.py,44d4766423031519,
+コード,step_cm_merge.py,step_cm_merge.py,4420efdc5ecd5390,
 項目の元,K01,step_cv_trades.csv.gz,,2744.0
 項目の元,K02,step_cv_trades.csv.gz,,2744.0
 項目の元,K03,step_cv_trades.csv.gz,,2744.0
@@ -46,7 +46,7 @@ kind,name,file,sha256_16,rows
 項目の元,K38,step_cl_items_tri.csv.gz,,106.0
 項目の元,K39,step_cv_trades.csv.gz,,2744.0
 項目の元,K40,step_cv_trades.csv.gz,,2744.0
-項目の元,K41,step_cv_trades.csv.gz,,2744.0
+項目の元,K41,手順CZ(確認の足の向き),,2744.0
 項目の元,K42,step_cv_trades.csv.gz,,2744.0
 項目の元,K43,step_cv_trades.csv.gz,,2744.0
 項目の元,K44,step_cv_trades.csv.gz,,2744.0

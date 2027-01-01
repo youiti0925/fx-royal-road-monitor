@@ -221,7 +221,7 @@ def draw(d, i, v, x, no):
 def pick(first=("X1684", "X0407")):
     """各項目の○と×が3つ(無ければある分)そろうまで、くじで場面を足す。最後の20は使わない。"""
     X = rd(FX.TRADES); ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", next(l for l in (HERE / "FINAL32.md").read_text(encoding="utf-8").splitlines() if "最後の 20(" in l))); assert len(ban) == 20
-    X = X[~X.id.isin(ban)].reset_index(drop=True); ks = [k for k in KS if k != "K39"]
+    X = X[~X.id.isin(ban) & (X["形"] == "e2")].reset_index(drop=True); ks = [k for k in KS if k != "K39"]
     need = {(k, m): min(3, int((X[k] == m).sum())) for k in ks for m in ("○", "×")}
     R = np.random.RandomState(20270123); got = list(first)
     have = {key: int((X[X.id.isin(got)][key[0]] == key[1]).sum()) for key in need}
