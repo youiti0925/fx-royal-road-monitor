@@ -114,6 +114,18 @@ def orders():
     return o | {i + "_cf": (rank[bl.at[i, "tf"]], t) for i, t in zip(cf.index, cf["次の足_終わり"])}
 
 
+def marks_table(tab=None):
+    """印の表。step_ee_marks に無い行は step_dw6_add4(縦持ち)から足して読む。元の表は書き換えない。列が足りない行があれば止まる(空で埋めない)。"""
+    tab = tab or TAB; M = read(tab / "step_ee_marks.csv.gz"); add = tab / "step_dw6_add4.csv"
+    if not add.exists(): return M
+    a = read(add); a = a[(a["元の表の名前"] == "step_ee_marks") & ~a["id"].isin(M["id"]) & (a["列"] != "id")]
+    if not len(a): return M
+    W = a.pivot(index="id", columns="列", values="値").reset_index()
+    lack = [c for c in M.columns if c != "利確が窓で飛んだ" and (c not in W or W[c].isna().any())]
+    stop_if(lack, f"増えた {len(W)} 行の印の列が足りない {len(lack)}列 {lack[:6]}")
+    return pd.concat([M, W], ignore_index=True).fillna("")
+
+
 def main():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
@@ -123,7 +135,7 @@ def main():
     sealed(M, names)
     D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
     m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names], m1)
-    R, out = count(T, M, read(TAB / "step_ee_marks.csv.gz"), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
+    R, out = count(T, M, marks_table(), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip"); (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体") for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 

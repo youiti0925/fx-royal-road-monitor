@@ -1,0 +1,3 @@
+picture,ok,why
+docs/research/v7_scenes/step_fq/FQ_01.png,no,作り物の結果。H8 と J7 の「良い側」と「悪い側」が同じ「低い」になっている
+docs/research/v7_scenes/step_fq/FQ_01_v2.png,yes,作り物の結果。18 個の良い側・悪い側・差・まぐれの線が読める。まぐれの線 19 点が高すぎて、10 点の差でも捨てる事が見て分かる(決め方を作り直させている)

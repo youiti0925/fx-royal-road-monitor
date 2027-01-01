@@ -1,0 +1,22 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_fj/FJ2_01.png,yes,K20 ○。R1073 売り。消えた斜めの線(橙)は 60 pips 下で、入る所のそばに無い。○ で合う
+docs/research/v7_scenes/step_fj/FJ2_02.png,half,K39 ×。型の点 3 つのうち骨組みの折れ目に乗るのは 1 つだけ。× は合う。売りなのに型の名前が「二つの底」
+docs/research/v7_scenes/step_fj/FJ2_03.png,yes,K40 ○。日足の線 139.388 に下から当たって、陰の包み足で線の下に閉じた。売りの反転の足で合う
+docs/research/v7_scenes/step_fj/FJ2_04.png,half,K45 ○。もみ合いで RSI は真ん中、MACD がシグナルの下。答えは決まりどおり。理由の文にどちらを使ったかが無い
+docs/research/v7_scenes/step_fj/FJ2_05.png,half,K53 ○。損切り 139.470 は根拠の線 139.460 の外 1 pip。合う。字が重なって読みにくい
+docs/research/v7_scenes/step_fj/FJ2_06.png,half,K57 ×。利確 138.795 は 1 時間足の小さい谷だけで、日足の線や節目ではない。× で合う。題が切れている
+docs/research/v7_scenes/step_fj/FJ2_07.png,yes,K40 ○。R1279 買い。日足の線 139.388 を下から戻って、陽の足が線の上 139.413 で閉じた。合う
+docs/research/v7_scenes/step_fj/FJ2_08.png,yes,K43 ○。R1279。線 139.31 を抜けた後、139.46 まで離れて、線ちょうどまで 1 回戻り、陽の足で返した。戻りの幅 16.7 pips は普段の足 1 本分。合う
+docs/research/v7_scenes/step_fj/FJ2_09.png,yes,K45 ○。15 分足で平均線 2 本とも上向き、MACD はシグナルの上でゼロより上。買いの味方で合う
+docs/research/v7_scenes/step_fj/FJ2_10.png,no,K57 ×。利確 139.976 は 1 時間足の小さい山だが、140.00 円の節目まで 2.4 pips。目で見ると「140 円の手前で利確」なので ○ の方が合う。線を帯で見るよう直させている
+docs/research/v7_scenes/step_fj/FJ2_11.png,yes,K45 ×。BL0177_cf。売りだが平均線は 2 本とも上向き、値段も平均の上。逆で合う
+docs/research/v7_scenes/step_fj/FJ2_12.png,half,K57 ×。利確 149.709 は 1 時間足の小さい谷だけで、日足の線も節目も遠い。× で合う。値幅測定の欄が空
+docs/research/v7_scenes/step_fj/FJ2_13.png,yes,K05 ×。R0348。入る 1 時間前に、大臣が「本日為替介入を実施した」と会見。その後の買い。× で合う
+docs/research/v7_scenes/step_fj/FJ2_02_v2.png,no,K39 ×・K38 ×。描き直しで、型の名前が「二つの底(売りと逆)」なのに、型の点と場面の線は「二つの山の首」と分かった。別の型を見て × にしている。首の型で答え直させている(D70)
+docs/research/v7_scenes/step_fj/FJ2_04_v2.png,yes,K45 ○。理由が「RSI は 30〜70 の間なので使わない。MACD がシグナルの下=売りの味方」と読める
+docs/research/v7_scenes/step_fj/FJ2_05_v2.png,yes,K53 ○。損切り 139.470 と根拠の線 139.460(06:35 の足の高値)の字が離れて読める
+docs/research/v7_scenes/step_fj/FJ2_06_v2.png,yes,K57 ×。題が 2 行で全部読める。利確は 1 時間足の小さい谷だけ。近い日足の線は 59 pips、節目は 20 pips 先
+docs/research/v7_scenes/step_fj/FJ2_09_v2.png,yes,K45 ○。平均線 2 本が上向き、MACD がシグナルとゼロの上。理由が文で読める
+docs/research/v7_scenes/step_fj/FJ2_10_v2.png,no,K57 ×。1 の絵と同じ。140 円の節目まで 2.4 pips。○ の方が目と合う(直し中)
+docs/research/v7_scenes/step_fj/FJ2_11_v2.png,yes,K45 ×。上がる流れの中の売り。平均線も MACD も逆。合う
+docs/research/v7_scenes/step_fj/FJ2_12_v2.png,yes,K57 ×。利確は 1 時間足の小さい谷だけ。日足の線は 380 pips 先、節目は 29 pips 先。合う

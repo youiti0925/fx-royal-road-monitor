@@ -183,6 +183,19 @@ def left_over(tab, P, got):
     return bad
 
 
+WORDS = "step_fr2_words"          # K36 の空の理由と K20 の記号だけの理由(id・項目・理由)。理由だけを書き換える。○× は変えない
+
+
+def words(tab, got, bad):
+    t = load(tab, WORDS)
+    if t is None:
+        if tab == TAB: bad.append(f"理由の表が無い {WORDS}")     # 自己点検の置き場には無い
+        return
+    item = next(c for c in ("項目", "item") if c in t)
+    for r in t.to_dict("records"):
+        if r["理由"] and r["id"] in got.get(r[item], {}): got.setdefault(f"{r[item]}_理由", {})[r["id"]] = r["理由"]
+
+
 def build(tab):
     P = plan(tab)
     bad, cache, ids = [], {}, {}
@@ -272,6 +285,7 @@ def build(tab):
         if other: bad.append(f"{k}/{shape}: 許していない言葉 {other}")
         got.setdefault(k, {}).update({i: a for i, (a, _) in res.items()}); got.setdefault(f"{k}_理由", {}).update({i: w for i, (_, w) in res.items()})
         moved[k, shape] = f"二段|{p['列']}"
+    words(tab, got, bad)
     for k, x in lost.items(): bad.append(f"{k}: 分からないの言葉が取れない {len(x)}行 {x[:3]}")
     for k in sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")}):
         d = [i for i, a in got.get(k, {}).items() if a == "分からない" and not got.get(f"{k}_理由", {}).get(i)]

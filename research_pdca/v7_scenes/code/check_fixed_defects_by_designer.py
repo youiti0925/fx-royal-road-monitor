@@ -132,8 +132,11 @@ def d40(T):
     return list(T.ids[(v == OK) & (pd.Series(wrong, index=T.ids).astype(bool) | (n == ""))])
 
 
-@check("D45 D21", "K24 ○ は、抜けた足の次の足が終値で外にいて、その後に帯へ戻った時だけ")
-def d45(T): return list(T.ids[(T("K24") == OK) & (T("K24_cross") == NG)])
+@check("D45 D21", "K24 ○ の線の行は、抜けを確かめた足の後、帯の外で終値が付いて離れ(離れた幅>0)、その後に帯へ戻り、返した足が戻りの始まり以後で入る時刻まで")
+def d45(T):                                       # K24_cross は「ひげが実体より長いか」の列で、離れたかどうかではない(2027-01-01 に読み違えを直した)
+    t = T.src("step_fd_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna("")
+    good = (q["K24_start_t"] > q["K24_dec_t"]) & (q["K24_dec_t"] != "") & (q["K24_bar_t"] >= q["K24_start_t"]) & (q["K24_bar_t"] <= T.base("入る時刻_utc")[ii].str[:16]) & (num(q["K24_away_pips"]) > 0)
+    return list(ii[~good.to_numpy()])
 
 
 @check("D52", "K33 ○ のうち首の型の抜けは、入る値段が首の外側にある")

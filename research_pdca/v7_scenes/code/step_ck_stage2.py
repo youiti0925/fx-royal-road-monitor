@@ -124,7 +124,7 @@ def todoke(r):
 
 def gyaku(r):
     """入る向きと逆の型の抜け。K33_fb2 と同じ読みの列(step_fb2_cols の K33_逆向きの型の抜け)が要る。無ければ作らない。"""
-    if r.get("K33_逆向き") not in (OK, NG): raise ValueError("step_fb2_cols に K33_逆向きの型の抜け(○×)が無い")
+    if r.get("K33_逆向き") not in (OK, NG, "まだ"): raise ValueError("step_fb7_gyaku に K33_逆向きの型の抜け(○×まだ)が無い")
     return r["K33_逆向き"], r.get("K33_逆向き_理由", "")
 
 

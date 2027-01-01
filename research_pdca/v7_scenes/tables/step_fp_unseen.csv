@@ -1,0 +1,24 @@
+番号,項目,理由
+D01,K17,K17: 今の列の表(step_fa_cols.csv.gz)より新しい LOOK の表に K17 が出ない
+D13,,項目の番号が無く、LOOK の表と結べない
+D19,K29 K30,K29: 今の列の表(未定)より新しい LOOK の表に K29 が出ない; K30: 今の列の表(未定)より新しい LOOK の表に K30 が出ない
+D22,K56,K56: 今の列の表(step_dw6_cols.csv.gz)より新しい LOOK の表に K56 が出ない
+D24,K27,K27: 今の列の表(未定)より新しい LOOK の表に K27 が出ない
+D28,K13,K13: 今の列の表(step_ck_items.csv.gz)より新しい LOOK の表に K13 が出ない
+D31,K31,K31: 今の列の表(step_fa2_cols.csv.gz)より新しい LOOK の表に K31 が出ない
+D33,K09,K09: 今の列の表(step_fa2_cols.csv.gz)より新しい LOOK の表に K09 が出ない
+D34,K09,K09: 今の列の表(step_fa2_cols.csv.gz)より新しい LOOK の表に K09 が出ない
+D37,K13 K47 K49 K50,K13: 今の列の表(step_ck_items.csv.gz)より新しい LOOK の表に K13 が出ない; K47: 今の列の表(未定)より新しい LOOK の表に K47 が出ない; K49: 今の列の表(未定)より新しい LOOK の表に K49 が出ない; K50: 今の列の表(未定)より新しい LOOK の表に K50 が出ない
+D40,K41,K41: 今の列の表(step_fd_cols.csv.gz)より新しい LOOK の表に K41 が出ない
+D42,K24 K29,K24: 今の列の表(step_fd_cols.csv.gz)より新しい LOOK の表に K24 が出ない; K29: 今の列の表(未定)より新しい LOOK の表に K29 が出ない
+D44,,項目の番号が無く、LOOK の表と結べない
+D46,,項目の番号が無く、LOOK の表と結べない
+D47,,項目の番号が無く、LOOK の表と結べない
+D53,K17,K17: 今の列の表(step_fa_cols.csv.gz)より新しい LOOK の表に K17 が出ない
+D54,K25,K25: 今の列の表(step_fa2_cols.csv.gz)より新しい LOOK の表に K25 が出ない
+D55,K06,K06: 今の列の表(step_fa_cols.csv.gz)より新しい LOOK の表に K06 が出ない
+D62,K27,K27: 今の列の表(未定)より新しい LOOK の表に K27 が出ない
+D63,K01,K01: 今の列の表(step_ck_items.csv.gz)より新しい LOOK の表に K01 が出ない
+D67,,項目の番号が無く、LOOK の表と結べない
+D68,,項目の番号が無く、LOOK の表と結べない
+D69,,項目の番号が無く、LOOK の表と結べない
