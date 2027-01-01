@@ -1,11 +1,14 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CM: 直した表をまとめて「数える時に使う表」tables/step_cm_trades.csv.gz を作る。
 行は減らさない。止める条件は足さない。勝ち負け・合計は計算しない。入った後の列は入れない。K の式は写さず、元の手順の関数を読み込む。
 python -B step_cm_merge.py [--time scene|entry] [--out NAME]   (何も付けなければ: CK の表があれば entry、無ければ scene)
-python -B step_cm_merge.py facts [行数]   entry の時だけ先に要る。入る時刻の事実を2本で作る(途中で止めても続きから)
+python -B step_cm_merge.py facts [行数]   entry の時だけ先に要る。入る時刻の事実を12に分けて3本同時で作る(途中で止めても続きから)
+三角・K09・型の抜けの文の材料は tables/step_ct_mat_*.csv.gz(code/step_ct_materials.py)。scratchpad の途中の物は要らない。
 scene は前の手順が作った事実の表をそのまま使う(数十秒)。"""
 import gzip
 import hashlib
 import importlib.util
+import json
+import os
 import multiprocessing as mp
 import pickle
 import sys
@@ -13,19 +16,19 @@ import time
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; TAB = HERE / "tables"
-SCR = Path("/tmp/claude-0/s/297670254253/scratchpad"); CACHE = SCR / "cm"
+SCR = Path(os.environ.get("CM_SCR", "/tmp/claude-0/s/297670254253/scratchpad")); CACHE = SCR / "cm"      # 空でも動く(無い控えは作る)
 
 # ---- 入力(ここ1か所)。左から順に、最初にある表を使う。 ----
 SPEC = {
     "CK_線": ["step_ck_items.csv.gz"],                                          # BQ 入る時刻で付け直した45項目
-    "CK_三角": ["step_ck_items_tri.csv.gz"],
+    "CK_三角": ["step_ck_items_tri.csv.gz", "step_ck_items.csv.gz"],           # BQ は線と三角を1つの表に出す
     "CL_線": ["step_cl_items.csv.gz", "step_cg_items.csv.gz"],                   # BM
     "CL_三角": ["step_cl_items_tri.csv.gz", "step_cg_items_tri.csv.gz"],
     "CC_K24": ["step_cc_k24_fix.csv.gz", "step_cc_k24_rebuild.csv.gz"],          # BI(rebuild は今の値と違い0)
     "勢い": ["step_ca_entry.csv.gz"],                                            # BP(step_cd_final の build() が読む)
     "4点": ["step_cj_points.csv.gz"],
 }
-PICKLES = dict(k09=SCR / "be/bm2", bm3=SCR / "be/bm3")                           # 三角の K47〜K50 を作り直す材料(前の手順の途中の物)
+FACTS = "step_ct_facts_entry.csv.gz"; NPART, NPROC = 12, 3                       # 入る時刻の事実は12に分け、同時は3つまで(4つだと3+1の2回になり速くならない)
 FROM_CL = ["K23", "K33", "K38"]            # この3つは BM の直しが勝つ(CK は前の決め方の式)
 CL_IF_CHANGED = ["K29", "K30"]             # BM の表が BM3 から変えた行だけ BM の答え。他は CK(CK が無い時は BM の表と同じ)
 RECOMPUTED = ["K47", "K48", "K49", "K50"]
@@ -56,21 +59,40 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
+MAT = _load("cmmat", "step_ct_materials.py")
+
+
 def ck_module():
     return _load("cmck", "step_ck_build.py")
 
 
-def facts_stage(rows, mode, nproc=2, limit=None):
-    """線の行ごとの事実(K47〜K50 の材料)を、BQ の step_ck の部品で T の時点で作る。scratchpad に置いて使い回す。
-    rows: id -> (T, sg, tf, K31)。"""
-    CACHE.mkdir(parents=True, exist_ok=True)
-    stamp = sha(HERE / "code/step_ck_build.py")[:8]
-    path = CACHE / f"facts_{mode}_{stamp}.pkl"
-    done = pickle.loads(path.read_bytes()) if path.exists() else {}
-    todo = [i for i, r in rows.items() if done.get(i, (None,))[0] != r][:limit]
+def facts_stamp():
+    return "".join(sha(HERE / "code" / f)[:4] for f in ("step_bn_items2.py", "step_bi_table.py", "step_by_k09.py", "step_be_table.py"))
+
+
+def read_facts():
+    """tables/ の事実の表と、途中の控え(scratchpad)を合わせて読む。"""
+    done = {}
+    if (TAB / FACTS).exists():
+        t = rd(FACTS)
+        for i, key, js in zip(t.id, t.key, t.json): done[i] = (tuple(json.loads(key)), *json.loads(js))
+    for part in sorted(CACHE.glob(f"part_{facts_stamp()}_*.pkl")): done.update(pickle.loads(part.read_bytes()))
+    return done
+
+
+def save_facts(done):
+    t = pd.DataFrame([dict(id=i, key=json.dumps(v[0], ensure_ascii=False), json=json.dumps(v[1:], ensure_ascii=False, default=MAT.plain)) for i, v in sorted(done.items())])
+    head = f"# 実験。観測専用。手順CT。K47〜K50 の材料を入る時刻の足で作った物(step_cm_merge.py facts)。作った時のコードの印 {facts_stamp()}\n"
+    (TAB / FACTS).write_bytes(gzip.compress((head + t.to_csv(index=False)).encode(), mtime=0))
+
+
+def facts_stage(rows, limit=None):
+    """線の行ごとの事実を、BQ の step_ck の部品で入る時刻の時点で作る。rows: id -> (T, sg, tf, K31)。"""
+    CACHE.mkdir(parents=True, exist_ok=True); (SCR / "be").mkdir(parents=True, exist_ok=True)
+    done = read_facts(); todo = [i for i, r in rows.items() if done.get(i, (None,))[0] != r][:limit]
     if not todo: return done
-    CK = ck_module(); F = CK.F
-    d = F.load(CK.BI.CACHE); F.targets_all(); src = dict(zip(F.both().id, F.both().src))
+    t0 = time.time(); CK = ck_module(); F = CK.F
+    d = F.load(SCR / "be"); F.targets_all(); src = dict(zip(F.both().id, F.both().src))
     yB, yP = CK.BY.load()[:2]; C = dict(yB=yB, yP=yP)
     it = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
 
@@ -86,19 +108,22 @@ def facts_stage(rows, mode, nproc=2, limit=None):
         return rows[i], f, raw, w
 
     def work(k):
-        part = CACHE / f"part_{mode}_{stamp}_{k}.pkl"; out = pickle.loads(part.read_bytes()) if part.exists() else {}; t1 = time.time()
-        for n, i in enumerate(todo[k::nproc]):
-            if out.get(i, (None,))[0] != rows[i]: out[i] = one(i)
-            if n % 50 == 49: part.write_bytes(pickle.dumps(out)); print("事実", k, n + 1, f"{time.time() - t1:.0f}秒", flush=True)
-        part.write_bytes(pickle.dumps(out))
-    t0 = time.time()
-    P = [mp.get_context("fork").Process(target=work, args=(k,)) for k in range(nproc)]
-    for x in P: x.start()
-    for x in P: x.join()
-    assert all(x.exitcode == 0 for x in P), [x.exitcode for x in P]
-    for k in range(nproc):
-        part = CACHE / f"part_{mode}_{stamp}_{k}.pkl"; done.update(pickle.loads(part.read_bytes())); part.unlink()
-    path.write_bytes(pickle.dumps(done)); print("事実を作った", len(todo), "行", f"{time.time() - t0:.0f}秒", flush=True)
+        part = CACHE / f"part_{facts_stamp()}_{k}.pkl"; out = pickle.loads(part.read_bytes()) if part.exists() else {}; t1 = time.time()
+        for n, i in enumerate(todo[k::NPART]):
+            out[i] = one(i)
+            if n % 25 == 24: part.write_bytes(pickle.dumps(out)); print("事実", k, n + 1, f"{time.time() - t1:.0f}秒", flush=True)
+        part.write_bytes(pickle.dumps(out)); print("終わり", k, f"{time.time() - t1:.0f}秒", flush=True)
+    ctx = mp.get_context("fork"); waiting, running, failed = list(range(NPART)), [], []
+    while waiting or running:
+        while waiting and len(running) < NPROC:
+            p = ctx.Process(target=work, args=(waiting.pop(0),)); p.start(); running.append(p)
+        time.sleep(1)
+        failed += [p.exitcode for p in running if p.exitcode not in (None, 0)]
+        running = [p for p in running if p.exitcode is None]
+    assert not failed, failed
+    done = read_facts(); save_facts(done)
+    for part in CACHE.glob(f"part_{facts_stamp()}_*.pkl"): part.unlink()
+    print("事実を作った", len(todo), "行", f"{time.time() - t0:.0f}秒", flush=True)
     return done
 
 
@@ -108,8 +133,8 @@ def recompute_all(R, line_ids, FS):
     o = rd(pick("CL_線")).set_index("id", drop=False)
     for k in ITEMS: o.loc[line_ids, k] = R.loc[line_ids, k].values
     o.loc[line_ids, "pattern_break"] = R.loc[line_ids, "pattern_break"].values
-    CL.WK = B2.pickles(PICKLES["k09"], "k09.pkl")
-    load, read_ = TB.load_facts, M3.read; IN = B2.pickles(PICKLES["bm3"], "in_*of4.pkl")
+    CL.WK = MAT.load_k09()
+    load, read_ = TB.load_facts, M3.read; IN = MAT.load_pb()
     unclear = {i for i, f, b in zip(o.id, o.line_name, o.K38_both2) if b not in ("", OK) and CL.isline(f)}
     text = lambda i, pb: "形がはっきりしないので型の抜けに数えない" if i in unclear else IN[i]["pb_text"]   # BM と同じ。文の「逆の型」を K47_型 が読む
     if FS:
@@ -174,10 +199,10 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
         T = R.at[i, "入る時刻_utc"][:16] if mode == "entry" else it.at[i, "time_utc"]
         rows[i] = (T, 1 if R.at[i, "向き"] == "買い" else -1, it.at[i, "tf"], R.at[i, "K31"])
     if only_facts:
-        facts_stage(rows, mode, limit=limit); return
+        facts_stage(rows, limit); return
     FS = None
     if mode == "entry":
-        FS = facts_stage(rows, mode, limit=0)
+        FS = read_facts()
         lack = [i for i in line_ids if FS.get(i, (None,))[0] != rows[i]]
         assert not lack, f"入る時刻の事実が無い行 {len(lack)}。先に python -B step_cm_merge.py facts"
     W = recompute_all(R, line_ids, FS)
@@ -185,7 +210,7 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     subs = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith(("_why", "_reason")) and not c.startswith("K47_リスク")]
     for c in subs: R.loc[line_ids, c] = W.loc[line_ids, c].values
     # 三角: BM の recompute_tri を読み込んで使う。他の入力の列は、まとめた表の値に差し替えてから渡す
-    IN = B2.pickles(PICKLES["bm3"], "in_*of4.pkl"); X = B2.pickles(PICKLES["k09"], "tri_*of2.pkl")
+    IN = MAT.load_pb(); X = MAT.load_tri(); CL.WK = MAT.load_k09()
     o = R.loc[tri_ids].reset_index(drop=True)
     b2t = rd("step_bn_items2.csv.gz").set_index("id")
     why = {i: M3.with_pb(rd_why, R.at[i, "pattern_break"], IN[i]["pb_text"] if IN[i]["pb"] == R.at[i, "pattern_break"] else "形がはっきりしないので型の抜けに数えない") for i, rd_why in zip(tri_ids, rd("step_bn_items.csv.gz").set_index("id").loc[tri_ids, "K33_why"])}
@@ -228,7 +253,7 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     head = f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CM。勝ち負けは計算していない。45項目の時刻={mode}。作り方 ../code/step_cm_merge.py\n"
     (TAB / out).write_bytes(gzip.compress((head + R.to_csv(index=False)).encode(), mtime=0))
     S = [dict(kind="入力", name=k, file=f, sha256_16=sha(TAB / f)) for k, f in used.items()]
-    S += [dict(kind="コード", name=f, file=f, sha256_16=sha(HERE / "code" / f)) for f in ("step_cd_final.py", "step_cl_build.py", "step_ck_build.py", "step_cm_merge.py")]
+    S += [dict(kind="コード", name=f, file=f, sha256_16=sha(HERE / "code" / f)) for f in ("step_cd_final.py", "step_cl_build.py", "step_ck_build.py", "step_ct_materials.py", "step_cm_merge.py")]
     for k in ITEMS:
         for lab, n in pd.Series(source[k]).value_counts().items(): S.append(dict(kind="項目の元", name=k, file=lab, sha256_16="", rows=int(n)))
     pd.DataFrame(S).to_csv(TAB / out.replace("trades.csv.gz", "sources.csv"), index=False)

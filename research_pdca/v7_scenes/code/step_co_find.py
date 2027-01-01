@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CO: step_cj_find をそのまま読み込み、線の点の表だけ step_co_points にする(三角は step_cj_tri のまま)。
-FINAL32 の 32 個は、今の場面にも相手の絵にも出さない。勝ち負けは計算しない・出さない。
+FINAL32.md の「最後の 20 個」は、今の場面にも相手の絵にも出さない(先に見る 12 個は使ってよい組)。勝ち負けは計算しない・出さない。
 python3 -B step_co_find.py <id>.. / --sample / --count"""
 import re
 import sys
@@ -12,14 +12,14 @@ for a, b in (('"step_cj_points.csv.gz"', '"step_co_points.csv.gz"'), ('"docs/res
     assert src.count(a) == 1, a; src = src.replace(a, b)
 CJF = dict(__name__="v7cofind", __file__=str(HERE / "code/step_cj_find.py")); exec(compile(src, "cj_find", "exec"), CJF)
 np, pd, read, TAB = CJF["np"], CJF["pd"], CJF["read"], CJF["TAB"]
-FINAL = set(re.findall(r"\b(?:X|R|BL)\d{4}\b", "\n".join(v for v in (HERE / "FINAL32.md").read_text().splitlines() if v.startswith(("- 最初の", "- 最後の")))))
+FINAL = set(re.findall(r"\b(?:X|R|BL)\d{4}\b", "\n".join(v for v in (HERE / "FINAL32.md").read_text().splitlines() if v.startswith("- 最後の"))))
 Book = CJF["Book"]
 SEED = 20270108                                   # くじの種。引く前に決めた
 
 
 class NoFinal(Book):
     def near(self, i, n=CJF["NEAR"]):
-        """FINAL32 と、A と B が同じ足(比べられない)の場面は相手に出さない。"""
+        """最後の 20 個と、A と B が同じ足(比べられない)の場面は相手に出さない。"""
         out = FINAL | self.same_ab()
         return [g for g in Book.near(self, i, n + len(out)) if g[0] not in out][:n]
 
@@ -42,7 +42,7 @@ def sample(bk):
     for label, ids, n in (("ずれていた", m, 6), ("ずれていない", same, 4)):
         z = [i for i in ids if i not in FINAL and i in bk.tr.index]
         got += [dict(id=z[k], kind=label) for k in rs.choice(len(z), n, replace=False)]
-    head = f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CO の絵のくじ。種 {SEED}。ずれていた {len(m)} 行から 6、抜けの足が同じ {len(same)} 行から 4。FINAL32 を外す。\n"
+    head = f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CO の絵のくじ。種 {SEED}。ずれていた {len(m)} 行から 6、抜けの足が同じ {len(same)} 行から 4。FINAL32.md の最後の 20 個を外す。\n"
     path = TAB / "step_co_sample.csv"; path.write_text(head); pd.DataFrame(got).to_csv(path, mode="a", index=False)
     return [g["id"] for g in got]
 

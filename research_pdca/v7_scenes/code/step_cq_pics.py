@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CQ の絵: 今の場面 1 つ、左=骨組みで似ている 3 つ、右=勢い(5分)で似ている 3 つ。
-入る時刻より後の足は描かない。相手は今の場面の入る時刻より 24 時間以上前・同じ日は 1 つ・FINAL32 と「比べられない」を出さない。勝ち負けは出さない。
+入る時刻より後の足は描かない。相手は今の場面の入る時刻より 24 時間以上前・同じ日は 1 つ・FINAL32.md の最後の 20 個と「比べられない」を出さない。勝ち負けは出さない。
 python3 -B step_cq_pics.py 1 2 ..(くじの何番目を描くか)"""
 import importlib.util
 import sys
@@ -68,7 +68,7 @@ def main(nos):
     final = CO.FINAL; ok_skel = (R.skel_ok == "○").values & ~np.isin(S.ids, list(final))
     z = sorted(S.ids[ok_skel & (S.t >= np.datetime64("2023-02-01"))]); picks = list(np.array(z)[np.random.RandomState(SEED).choice(len(z), 8, replace=False)])
     path = TAB / "step_cq_sample.csv"
-    path.write_text(f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CQ の絵のくじ。種 {SEED}。線の行・比べられる・2023-02-01 以後・FINAL32 を外す({len(z)} 行)から 8。\nid\n" + "\n".join(picks) + "\n")
+    path.write_text(f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CQ の絵のくじ。種 {SEED}。線の行・比べられる・2023-02-01 以後・FINAL32.md の最後の 20 個を外す({len(z)} 行)から 8。\nid\n" + "\n".join(picks) + "\n")
     comparable = R.skel_ok != "比べられない(AとBが同じ足)"
     for no in nos:
         i = picks[no - 1]; j = int(np.flatnonzero(S.ids == i)[0]); T = S.t[j]
