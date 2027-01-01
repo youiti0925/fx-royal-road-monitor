@@ -79,7 +79,7 @@ def setup():
     m1, c = P.S.load(MG.SCR / "be"); d = read.prep(c); P.B.fast_dtw(str(MG.SCR / "be"))
     cat = lambda *f: pd.concat([MG.rd(x) for x in f]).set_index("id")
     ref = dict(bz=MG.rd("step_bz_check.csv.gz").set_index("id"), k29=MG.rd("step_bm3_k29.csv.gz").set_index("id"),
-               ba=cat("step_ba_2y_extra.csv.gz", "step_ba_halfyear.csv.gz"))
+               ba=cat("step_ba_2y_extra.csv.gz", "step_ba_halfyear.csv.gz"), it=cat("items45_2y_extra.csv.gz", "items45_halfyear.csv.gz"))
     return m1, d, ref
 
 
@@ -93,10 +93,35 @@ def wrap(s, width):
     return out + [line]
 
 
+@functools.lru_cache(maxsize=None)
+def whys():
+    """線の行の K47〜K50 の理由を、今の表の答えから作り直して取る(前の表の文は答えと合わないことがある)。答えが表と違えば止まる。"""
+    M = table(); R = M.set_index("id", drop=False); ids = list(R.id[R["形"] != "c"])
+    W = MG.recompute_all(R, ids, None)
+    cols = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith("_why") and c in R.columns and not c.startswith("K47_リスク")]
+    bad = {c: int((W.loc[ids, c].astype(str) != R.loc[ids, c]).sum()) for c in cols}
+    assert len(cols) >= 19 and not any(bad.values()), {c: n for c, n in bad.items() if n}
+    return W
+
+
+def ma_text(d, v, sg):
+    """K45(トレンド)と K49 の平均線: 終値が SMA20 の入る側、かつ SMA20 が3本前より入る向き(items.ma_side)。場面の時刻・場面の足。"""
+    tf = v.get("tf"); x = P.B.C.bars(d, tf, np.datetime64(v["time_utc"], "ns")); I = MI.indicators(x); a = I["s20"]
+    c, s1, s4, s11 = float(x.c.iat[-1]), float(a.iat[-1]), float(a.iat[-4]), float(a.iat[-11])
+    return (f"{P.TFN[tf]}: 終値 {c:.3f} は SMA20 {s1:.3f} の{'上' if c > s1 else '下'}。傾き=3本前 {s4:.3f} → 今 {s1:.3f}({100 * (s1 - s4):+.1f}pips)。"
+            f"参考 10本前との差 {100 * (s1 - s11):+.1f}pips。決まり: 終値が入る側 かつ 3本前との差が入る向き(0より大きければ向きあり)")
+
+
+def k30_text(i, v, ref):
+    z = ref["it"].at[i, "K30_why"]; get = lambda k: re.search(rf"根拠{k}=([^\s。)]+)", z)[1]
+    return (f"戻り(50%到達)={v.get('k31C_reach50_fix') or '-'}(戻り{v.get('k31C_depth_fix') or '-'}) / 型(首か型の抜け)={get('B')} / 役割が変わった線={get('C')}"
+            f" → {v.get('k30C_n') or '-'}個(水平の線はこの数に入らない)")
+
+
 def k29_text(i, ref):
     z = ref["bz"].loc[i]; n, an, cn = int(z.K29_now_n), int(z.K29_now_Anear), int(z.K29_now_Cnear); a = z.K29_A_near or NG
     ok = a == OK and n - an - cn == 1 and cn == 1; why = ref["k29"].at[i, "why"]
-    return (f"A(帯が近い)={a} 帯{z.K29_A_lo or '無し'}〜{z.K29_A_hi} / B(首か型の線)={OK if n - an - cn == 1 else NG} / C(役割の帯が近い)={OK if cn else NG}"
+    return (f"戻り(A 帯が近い)={a} 帯{z.K29_A_lo or '無し'}〜{z.K29_A_hi} / 型(B 首か型の線)={OK if n - an - cn == 1 else NG} / 役割(C 帯が近い)={OK if cn else NG}"
             + (f" / 注: {why}" if ok and "首が" in why else ""))
 
 
@@ -111,12 +136,12 @@ def k53_text(row, ref, i):
     return f"物差し={name} {px:.3f}。損切り {st} はその{where}へ {100 * sg * (px - st):.1f}pips。0より大きければ○"
 
 
-def texts(i, row, v, e, q, ref):
+def texts(i, row, v, e, q, ref, d, sg):
     """項目 -> 測った数(元の表の値)。"""
     g = lambda k, d="-": v.get(k) or d
     t = {}
     t["K29"] = k29_text(i, ref) if i in ref["bz"].index else g("K29_why", "三角の行: 元の表に内訳の文が無い")
-    t["K30"] = f"型と役割の軸={g('k30_BC', '記録なし')} 戻り50%到達={g('k31C_reach50_fix', '記録なし')}(戻り{g('k31C_depth_fix')}) → {g('k30C_n')}個"
+    t["K30"] = k30_text(i, v, ref) if i in ref["it"].index else q["K30"]
     t["K40"] = re.sub(r"^.*?を見た(K24の線の帯とは別)。", "", q["K40"])
     t["K41"] = q["K41"]
     t["K44"] = g("K44_why", q["K44"])
@@ -124,14 +149,39 @@ def texts(i, row, v, e, q, ref):
     C = MG.TB.C
     t["K47"] = q["K47"]
     t["K48"] = q["K48"]
-    t["K49"] = " ".join(f"{k}{g('K49_' + k)}({g('K49_' + k + '_why', '')})" for k in C.AXES)
-    t["K50"] = " ".join(f"問{k[0]}{g('K50_' + k)}({g('K50_' + k + '_why', '')})" for k in C.QS)
+    W = whys(); w = W.loc[i] if i in W.index else None
+    why = lambda c: (w[c + "_why"] if w is not None and c + "_why" in W.columns else v.get(c + "_why")) or "-"
+    ma = ma_text(d, v, sg) if i in ref["it"].index else "三角の行: 元の表に内訳が無い"
+    line = f"線は{row['K49_線']}: {why('K49_線')}"
+    t["K45"] += " / 平均線 " + ma
+    t["K49"] = line + " || " + " ".join(f"{k}{row['K49_' + k]}({why('K49_' + k)})" for k in C.AXES if k not in ("線", "平均線")) + f" 平均線{row['K49_平均線']}({ma})"
+    t["K50"] = " ".join(f"問{k[0]}{row['K50_' + k]}({why('K50_' + k)})" for k in C.QS)
     for k in ("K52", "K53", "K54", "K56", "K57"): t[k] = q[k]
     if i in ref["ba"].index and row["損切り"]: t["K53"] = k53_text(row, ref, i)
     for k in t:      # 表の時刻はUTC。絵は日本時間にそろえる。K53の表が来る前の書き置きは今の答えに直す
         x = str(t[k]).replace("K53の表がまだ来ていない", f"K53の答え={row['K53']}")
         t[k] = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?", lambda m: str(np.datetime64(m[0], "m") + P.JST)[5:].replace("T", " "), x)
     return t
+
+
+def outside(fig, axs):
+    """足の上の字(線の名前・端の注)を枠の右の外へ、値段の順で重ならないように移す。"""
+    from matplotlib.text import Annotation
+    for ax in axs:
+        lo, hi = ax.get_ylim(); inv = ax.transAxes.inverted(); L = []
+        for t in list(ax.texts):
+            if isinstance(t, Annotation) or t.get_text() in ("抜け", "行の時刻"): continue
+            y = inv.transform(t.get_transform().transform(t.get_position()))[1]
+            L.append((min(max(y, 0), 1), wrap(t.get_text(), 34), t.get_color())); t.remove()
+        L.sort(key=lambda z: -z[0]); h = .036; pos = []; top = 1.0
+        for y, lines, col in L:
+            y1 = min(y + h * len(lines) / 2, top); pos.append(y1); top = y1 - h * len(lines) - .006
+        low = 0.0
+        for n in range(len(L) - 1, -1, -1):
+            pos[n] = max(pos[n], low + h * len(L[n][1])); low = pos[n] + .006
+        for (y, lines, col), y1 in zip(L, pos):
+            ax.plot([1.0, 1.015], [y, y1 - h / 2], color=col, lw=.6, transform=ax.transAxes, clip_on=False)
+            ax.text(1.018, y1, "\n".join(lines), transform=ax.transAxes, va="top", ha="left", fontsize=8, color=col, linespacing=1.1, clip_on=False)
 
 
 def draw(i):
@@ -146,7 +196,7 @@ def draw(i):
     T = np.datetime64(e["入る時刻_utc"], "ns"); Tr = np.datetime64(v["time_utc"], "ns"); sg = 1 if e["side"] == "買い" else -1
     num = lambda k: float(v[k]) if v.get(k) not in (None, "", "-") else None
     for k in ("D", "M1"): ax[k].set_visible(False)
-    for k, box in (("H4", [.028, .690, .275, .245]), ("H1", [.333, .690, .275, .245]), ("M15", [.028, .385, .275, .245]), ("M5", [.333, .385, .275, .245])):
+    for k, box in (("H4", [.028, .690, .196, .245]), ("H1", [.345, .690, .196, .245]), ("M15", [.028, .385, .196, .245]), ("M5", [.345, .385, .196, .245])):
         ax[k].set_position(box)
     # 根拠の印を足す
     lo, hi = num("C_lo"), num("C_hi")
@@ -174,8 +224,13 @@ def draw(i):
     b = fig.add_axes([.028, .055, .58, .125]); b.bar(x, his, color=np.where(his >= 0, "#c0392b", "#1a5fb4"), width=.7); b.plot(x, mac, color="#000", lw=1, label="MACD"); b.plot(x, sig, color="#e65100", lw=1, label="シグナル")
     b.axhline(0, color="#777", lw=.8); b.legend(fontsize=9, loc="upper left", ncol=2)
     for z in (a, b): z.tick_params(labelsize=9); z.set_xlim(-1, len(x) + 3)
+    outside(fig, [ax[k] for k in ("H4", "H1", "M15", "M5")])
+    for k in ("H4", "H1", "M15", "M5"):
+        tk = ax[k].get_xticklabels()
+        for lab in tk: lab.set_fontsize(8)
+        ax[k].set_xticks(ax[k].get_xticks()[::2])
     # 右の文
-    t = texts(i, row, v, e, q, ref); y = .945
+    t = texts(i, row, v, e, q, ref, d, sg); y = .945
     for k in ITEMS:
         ans = row[k]; color = {OK: "#006400", NG: "#b00000"}.get(ans, "#444")
         fig.text(.628, y, f"{k} {ans}", fontsize=13, va="top", color=color, fontweight="bold")

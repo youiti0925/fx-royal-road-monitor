@@ -19,6 +19,7 @@ A3, A, read, np, pd, TAB = J.A3, J.A, J.A.read, J.np, J.pd, J.TAB
 gate = _load("cvbn", "step_bn_events.py")
 G_ = gate.gate
 ENTER = ("入る", "e0 の前にそろっていた")
+Path(A.CACHE).mkdir(parents=True, exist_ok=True)        # 足の控え(c.pkl)は無ければ data/ から作り直される
 PIP, EPS, OK, NG = .01, 1e-9, "○", "×"
 NS = lambda v: np.datetime64(v, "ns")
 
@@ -130,8 +131,8 @@ def table():
     CG = _load("cvcg", "step_cg_build.py"); B2, M3 = CG.B2, CG.M3
     BI = _load("cvin", "step_bm3_inputs.py"); CA = _load("cvca", "step_ca_build.py"); BW = _load("cvbw", "step_bw_rebuild.py")
     CP = _load("cvcp", "step_bp_cards.py"); CF = _load("cvcf", "step_cf_held.py"); CD = _load("cvcd", "step_cd_final.py")
-    BE = Path("/tmp/claude-0/s/297670254253/scratchpad/be")
-    IN = B2.pickles(BE / "bm3", "in_*of4.pkl"); CG.WK = B2.pickles(BE / "bm2", "k09.pkl")
+    MT = _load("cvmt", "step_ct_materials.py")                       # 材料は repo の tables/(step_ct_mat_*)から読む
+    IN = MT.load_pb(); CG.WK = MT.load_k09()
     N = CF.N
     m1, c, d = A.load(); mt = m1.t.values.astype("datetime64[ns]")
     D = CP.Data.__new__(CP.Data); D.d, D.m = d, CP.B.arrays(m1); t = D.m["t"]
@@ -161,7 +162,7 @@ def table():
     old_sel, new_sel = pick("old"), pick("stop_s6")
     old_line = set(old.id[old["形"] == "e2"])
     assert set(old_sel) == old_line, (len(old_sel), len(old_line), list(set(old_sel) ^ old_line)[:6])
-    kept = [i for i in new_sel if i in old_line]; added = [i for i in new_sel if i not in old_line]; dropped = [i for i in old_line if i not in new_sel]
+    kept = [i for i in new_sel if i in old_line]; added = [i for i in new_sel if i not in old_line]; dropped = sorted(i for i in old_line if i not in new_sel)
     line_ids = kept + added + dropped
     print("線: 前から", len(kept), "増えた", len(added), "落ちた", len(dropped))
     assert set(line_ids) <= ids45

@@ -258,8 +258,9 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     bltab = rd("step_bn_items.csv.gz").set_index("id")
     stop_col = next((c for t in (bl, bltab) for c in ("BL_stop_px", "stop_px", "s6_px") if c in t.columns), None)
     seen = []
+    new_stop = "損切り_old" in R.columns
     for i, t in zip(ids, is_tri):
-        if ck[1 if t else 0]: seen.append(R.at[i, "損切り"])           # CK は数える表の行の損切りで付ける
+        if ck[1 if t else 0] or new_stop: seen.append(R.at[i, "損切り"])   # CK も CV(損切り_old の列がある表)も、その表の行の損切りで付けた
         elif not t: seen.append(ba3.at[i, "s6_px"])
         else: seen.append(next((tb.at[i, stop_col] for tb in (bl, bltab) if stop_col and stop_col in tb.columns), ""))
     R["答えが見た損切り"] = seen

@@ -60,7 +60,7 @@ class Data:
         self.br = one("step_br_check.csv.gz"); self.k9 = one("step_by_k09.csv.gz"); self.c31 = one("step_bi2_table.csv.gz")
         self.ba = pd.concat([rd("step_ba2_halfyear.csv.gz"), rd("step_ba2_2y_extra.csv.gz")]).set_index("id")
         self.it = pd.concat([rd("items45_halfyear.csv.gz"), rd("items45_2y_extra.csv.gz")]).set_index("id")
-        self.ann = rd("step_bg2_announced.csv"); self.k15 = one("step_bf3_table.csv.gz"); self.b3 = one("step_bi3_table.csv.gz")
+        self.ann = rd("step_bg2_kainyu_all.csv"); self.k15 = one("step_bf3_table.csv.gz"); self.b3 = one("step_bi3_table.csv.gz")
 
     def add_tri(self, i):
         """三角の行の右の数を、線の場面の表と同じ列名で足す。元: step_bn_items・step_bn_items2(線の場面と同じ式)と step_cx1_tri.csv(BM2 の作業ファイルの写し)。"""
@@ -70,7 +70,7 @@ class Data:
             setattr(self, name, pd.concat([T, row.reindex(columns=T.columns).fillna("")]))
         add("bi", {c: b[c] for c in b.index if c.startswith(("k13_", "k14_"))})
         add("bh", {c: b[c] for c in b.index if c.startswith(("k08_", "k01_"))})
-        add("bg", dict(K02_2y_why=b2.K02_why, K05_2y_why=b2.K05_why, announced_event=""))
+        add("bg", dict(K02_2y_why=t.K02_why, K05_2y_why=t.K05_why, announced_event=""))
         add("br", {c: t[c] for c in ("br_fall_atr", "br_rise_atr", "br_K06_fall_after_rise")})
         add("k9", dict(K09_fix_wide_name=t.K09_name, K09_fix_wide_px=t.K09_px, K09_fix_wide_bars_ago=t.K09_bars_ago))
         add("c31", {c: t[c] for c in ("k31C_start_px", "k31C_end_px", "k31C_depth", "k31C_state")})
@@ -151,7 +151,10 @@ def texts(D, i, q, sg):
         when.append(f"{e}=大臣会見 {a.date_local.iat[0]} {a.time_start.iat[0]}〜{a.time_end.iat[0]}(日本時間)" if len(a) else f"{e}=日時はこの表に無い")
     ann_txt = " / ".join(when) if when else "介入をした・したと言った会見: この行に当たる物は無い"
     k13 = " ".join(f"{w}={bi[f'k13_{k}']}" for k, w in (("w", "週"), ("d", "日"), ("h4", "4時間"), ("h1", "1時間"), ("m15", "15分"), ("m5", "5分")))
-    wall = f"先の壁 {ba.K10s_wall_src} {ba.K10s_wall_px}(入る値段から {ba.K10s_wall_pips}pips) / 場面の足ATR×3={3 * float(ba.K10s_atr_tf_pips):.1f}pips" if ba.K10s_wall_pips else "壁の数が無い"
+    wall = "壁の数が無い"
+    if ba.K10s_wall_pips:
+        E0 = float(ba.K10s_wall_px) - sg * float(ba.K10s_wall_pips) / 100; E = float(x["入る値段"]); side_of = "" if sg * (float(ba.K10s_wall_px) - E) > 0 else " ※壁は入る値段より後ろ"
+        wall = f"先の壁 {ba.K10s_wall_src} {ba.K10s_wall_px}(測った元の値段 {E0:.3f} から {ba.K10s_wall_pips}pips。入る値段 {E:.3f}){side_of} / 場面の足ATR×3={3 * float(ba.K10s_atr_tf_pips):.1f}pips"
     return [
         ("K01", f"入る向き{side}に 金利={bh.k01_rate} 中銀={bh.k01_cb} 通貨の強さ={bh.k01_fx} リスク={bh.k01_risk}(合う{bh.k01_agree_n}・逆{bh.k01_against_n}・不明{bh.k01_unknown_n})\n{it.K01_why}", "4つのうち合う数が逆より多ければ○"),
         ("K02", bg.K02_2y_why, "指標の予定と発言の記録がその日を覆っていれば○、覆っていなければ分からない"),
@@ -192,10 +195,26 @@ def tri():
         rows.append(o)
         for k, v in (("K06", t["K06_fix_after_rise_only"]), ("K09", w["K09"]), ("K14", t["k14_scene_held_fix"]), ("K31", t["k31C_in_zone_fix"])):
             if x[k] != v: bad.append((i, k, x[k], v))
+    # K02・K05 の理由は step_bg2_table の今の決まりを三角の時刻で呼び直す(step_bn の理由の文は前の答えの物)
+    sp = importlib.util.spec_from_file_location("v7cx1bg", HERE / "code/step_bg2_table.py"); B2 = importlib.util.module_from_spec(sp); sp.loader.exec_module(B2)
+    r, w, e, iv, ann = B2.new_data(); gap = B2.T1.mof_gap(pd.read_csv(TAB / "step_bg2_coverage.csv", comment="#", dtype=str)); G = B2.G
+    G.FIRST, G.LAST = B2.Y.FIRST, B2.Y.LAST = B2.A, B2.B
+    for o in rows:
+        x = X.loc[o["id"]]; Tm = pd.Timestamp(T[o["id"]]["time_utc"]); side = x["向き"]
+        a_ = G.d05(Tm, r, e); b_ = G.d06(Tm, side, float(x["入る値段"]), w, iv); k02, k02w = a_["k02"], a_["k02_why"]
+        if k02 != "×" and any(gap(G.local_date(t_, z)) for t_ in (Tm - G.H1, Tm + G.H1) for z in G.TZ): k02, k02w = "×", "大臣の会見を集めていない日がかかる(step_bg2_coverage.csv)"
+        k05, k05w = b_["k05"], b_["k05_why"].split("。財務官の発言")[0]
+        if k05 == "○" and side != "売り" and any(gap(d_) for d_ in {G.local_date(Tm - G.H24, "MOF"), G.local_date(Tm, "MOF")}): k05, k05w = "分からない", "大臣の会見を集めていない日が直近24時間にかかる"
+        k05, k05w, _ = B2.announced_at(Tm, side, k05, k05w, ann)
+        k02w = k02w.split("。覆っていない物")[0]; o.update(k02_2y=k02, K02_why=k02w, K05_why=k05w)
+        if k05 != x["K05"]: bad.append((o["id"], "K05", x["K05"], k05))
+    print("K02 今の決まりの答え(×=覆っていない)と表の組", pd.crosstab([o["k02_2y"] for o in rows], X.K02.values).to_dict())
     print("三角", len(rows), "行。表の ○× と違う", len(bad), bad[:8])
     pd.DataFrame(rows).to_csv(TAB / "step_cx1_tri.csv", index=False)
     ban = next(l for l in (HERE / "FINAL32.md").read_text(encoding="utf-8").splitlines() if "最後の 20(" in l); ban = set(re.findall(r"\bBL\d{4}\b", ban))
-    pool = [i for i in X.index if i not in ban]; got = list(np.random.RandomState(20270123).choice(pool, 2, replace=False))
+    pool = [i for i in X.index if i not in ban]; R = np.random.RandomState(20270123)          # 1つ目は K02 分からない かつ K31 ×、2つ目は K02 分からない(どちらも足りない組)
+    got = [R.choice([i for i in pool if X.K02[i] == "分からない" and X.K31[i] == "×"])]
+    got.append(R.choice([i for i in pool if X.K02[i] == "分からない" and i != got[0]]))
     P = rd("step_cx1_pick.csv"); P = P[P.no.astype(int) <= 10]; Q = X.loc[got, KS].reset_index(); Q.insert(0, "no", [11, 12])
     pd.concat([P, Q]).to_csv(TAB / "step_cx1_pick.csv", index=False); print(Q.to_string(index=False))
 

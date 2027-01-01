@@ -26,11 +26,24 @@ def main(name="step_cm_trades.csv.gz"):
     risk, gain = sg * (E - s), sg * (t - E)
     want = pd.Series([("置けない" if pd.isna(r + g) else OK if r > 0 and g / r >= 2 - 1e-9 else NG) for r, g in zip(risk, gain)], index=R.index)
     d = want != R.K56; add("c K56 を行の値段で計算し直す", "K56", not d.any(), int(d.sum()), f"表→計算 {pd.Series(list(zip(R.K56[d], want[d])), dtype=object).value_counts().to_dict()} 例 {list(R.index[d][:5])}")
-    # d
-    seen = pd.to_numeric(R["答えが見た損切り"], errors="coerce")
+    # d  数える表が CV の時は、別の表(step_cv_stops)の新しい損切りとも比べ、K52〜K54 を行の損切りから計算し直す
+    seen = pd.to_numeric(R["答えが見た損切り"], errors="coerce"); cv = basef.startswith("step_cv")
+    other = pd.to_numeric(rd("step_cv_stops.csv.gz").set_index("id").stop_s6.reindex(R.index), errors="coerce") if cv else s
     for k in ("K52", "K53", "K54"):
-        diff = seen.notna() & ((seen - s).abs() > 0.0005); none = seen.isna()
-        add("d 見た損切り=行の損切り", k, not diff.any() and not none.any(), int(diff.sum()), f"違う行{int(diff.sum())} 見た値段が分からない行{int(none.sum())}(三角{int((none & (R['形'] == 'c')).sum())})")
+        diff = seen.notna() & ((seen - s).abs() > 0.0005); none = seen.isna(); off = other.notna() & ((other - s).abs() > 0.0005)
+        add("d 見た損切り=行の損切り", k, not diff.any() and not none.any() and not off.any(), int(diff.sum()),
+            f"違う行{int(diff.sum())} 見た値段が分からない行{int(none.sum())}(三角{int((none & (R['形'] == 'c')).sum())}) 別の表(stops)と違う{int(off.sum())} stopsに無い{int(other.isna().sum())}")
+    if cv:
+        ba = pd.concat([rd(f"step_ba_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
+        bad = []; n = 0
+        for i in R.index[(R["形"] != "c") & (R.K53.isin([OK, NG]))]:
+            z = ba.loc[i]; g = 1 if R.at[i, "向き"] == "買い" else -1; st = float(R.at[i, "損切り"]); o = g * (float(z.line_now) - st); n += 1
+            if z.rep_type == "1": yes = o >= .5 * float(z.atr_m5_pips) / 100 - 6e-4
+            elif z.rep_type == "4": yes = o > 1e-6
+            elif z.rep_type == "2": yes = g * (float(R.at[i, "K54_swing_px"]) - st) > 1e-9
+            else: yes = g * (float(z.k53_right_px) - st) > 1e-6
+            if (OK if yes else NG) != R.at[i, "K53"]: bad.append(i)
+        add("d K53 を行の損切りで計算し直す", "K53", not bad, len(bad), f"{n}行を計算。違う{len(bad)} {bad[:5]}")
     # e
     it = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     scene = it.time_utc.reindex(R.index).str[:16]; m = scene.notna(); late = int((scene[m] > entry[m]).sum())
@@ -69,6 +82,7 @@ def main(name="step_cm_trades.csv.gz"):
         bad = g[g.result == "落ちる"]
         print(f"[{chk}] {'落ちる' if len(bad) else '通る'} ({len(g)}件中 落ち{len(bad)})")
         for r in (g if chk.startswith(("f", "e", "h 数")) else bad).itertuples(): print("   ", r.item, r.n, r.detail[:330])
+        if chk.startswith("d"): print("   ", [(r.item, r.n, r.detail) for r in g.itertuples()])
     return int((O.result == "落ちる").any())
 
 

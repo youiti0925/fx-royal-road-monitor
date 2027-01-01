@@ -1,7 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CK: 45項目を「入る時刻」までに閉じた足と、行の入る値段・損切り・利確で付け直す。
 元の手順の関数をそのまま呼ぶ(式は変えない)。行は減らさない。止める条件は足さない。勝ち負け・合計は計算しない。
-python -B step_ck_build.py part|mat|price DIR 並列数(順に3つ)→ step_ck_merge.py DIR → step_ck_check.py DIR
-表が変わった時(CK_ROWS=step_cv_trades.csv.gz): 同じ3つをもう一度。入る時刻が変わった行・新しい行だけ part と mat、値段・損切り・利確が変わった行は price だけ走る。"""
+python -B step_ck_build.py all DIR 並列数 → step_ck_merge.py DIR → step_ck_check.py DIR
+表が変わった時(CK_ROWS=…): all をもう一度(入る時刻が変わった行・新しい行だけ走る)→ price(値段・損切り・利確が変わった行だけ走る)。"""
 import gzip
 import os
 import importlib.util
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; TAB = HERE / "tables"
 
 # ---- 入力の表(ここ1か所)。係が直している表は、ここを差し替えて1回で作り直す ----
-IN_ROWS = os.environ.get("CK_ROWS", "step_cd_trades.csv.gz")   # 数える表。新しい表(step_cv_trades)は CK_ROWS=… で差し替える
+IN_ROWS = os.environ.get("CK_ROWS", "step_cv_trades.csv.gz")   # 数える表。新しい表(step_cv_trades)は CK_ROWS=… で差し替える
 IN_LINE = "step_bm3_items.csv.gz"          # 線の行の今の答え(場面の時刻)
 IN_TRI = "step_bm3_items_tri.csv.gz"
 # 後で差し替える列: 項目 -> (tables/ の表, 列)。空なら今の関数の答え。K47〜K50・K29・K30 の式の前に当たる。
@@ -74,15 +74,31 @@ def context():
     C["t10"] = rd("step_ba5_t10.csv.gz").set_index("id")
     C["override"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE.items()}
     C["override_mat"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE_MAT.items()}
+    C["swing"] = {r.id: r.swing_px for r in rd("step_cv_stops.csv.gz").itertuples()} if IN_ROWS.startswith("step_cv") else None
     return C
 
 
+def keyed(pos):
+    """F の場面の線の一覧は (時刻, 向き) で引く。入る時刻の鍵を一時的に足し、終わったら元に戻す。"""
+    def deco(f):
+        def w(*a, **k):
+            C, i, T_s = a[0], a[1], a[pos]
+            it = C["it"].loc[i]; tg = F.context.targets[C["src"][i]]; key = (T_s, it.side); prev = tg.get(key)
+            tg[key] = tg[(it.time_utc, it.side)] if T_s != it.time_utc else prev
+            try: return f(*a, **k)
+            finally:
+                if prev is None: del tg[key]
+                else: tg[key] = prev
+        return w
+    return deco
+
+
+@keyed(2)
 def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     """線の行 i を時刻 T_s で、値段 px・損切り stop・利確 tp で付け直す。-> (答え45, 控え)"""
     d = C["d"] if d is None else d
     it = C["it"].loc[i]; side = it.side; sg = 1 if side == "買い" else -1; src = C["src"][i]
-    scene_t = it.time_utc; targets = F.context.targets[src]; g = targets[(scene_t, side)]
-    targets[(T_s, side)] = g
+    targets = F.context.targets[src]; g = targets[(T_s, side)]
     T = np.datetime64(T_s, "ns")
     A, errs = {}, []
 
@@ -207,21 +223,38 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
         A["K43"] = NG if NG in (ro, dp) else OK if ro == OK and dp == OK else UNK
     A["K44"] = C["old"].at[i, "K44"]      # 指標を外しても同じ場面が出るか = 場面で決まる(付け直さない)
     # ---- 値段・損切り・利確を読む項目と K09・K47〜K50(後で行の値段が変わったら、ここだけ走らせ直せる)----
-    A.update(price_stage(C, i, A, T_s, px, stop, tp, bp_row, d))
-    if T_s != scene_t: del targets[(T_s, side)]
+    price = price_stage(C, i, A, T_s, px, stop, tp, bp_row, d); A.update(price[0])
+    WY = {k: why.get(f"{k}_why", "") for k in ITEMS}          # 元の45項目の関数の文(下で別の式に変えた項目は上書き)
+    WY.update(
+        K02=f"予定の表: K02_2y={q['K02_2y']}", K06=f"24時間の下げ {fall / Aw:.2f}ATR・上げ {rise / Aw:.2f}ATR(4時間足ATR {100 * Aw:.1f}pips)。1時間足の急な向き={state}",
+        K08=" / ".join(f"{j}{bh[f'k08_{k}_flow']}(形{bh[f'k08_{k}_shape']})" for j, k in (("週", "w"), ("日", "d"), ("4時間", "h4"), ("1時間", "h1"))),
+        K13="6つの足の並び: " + "・".join(words), K14=f"場面の足の押し安値/戻り高値 {rec['k14_scene_px']}(崩れていない={rec['k14_scene_held']})",
+        K15=why["K13_why"], K17=why["K17_why"], K34=str({k: v for k, v in (b5 or {}).items() if "mid" in k or "wick" in k}),
+        K20=f"消えた線(k20)={A['K20']}", K22=f"斜めの線が5分足ATR×2以内={k22n}、場面の線の種類={srep.type}、三角と同じ組={bool(hit)}",
+        K23="" if not o23 else str({k: v for k, v in o23.items() if "any4" in k and k.endswith("1_k05") or "lines_1_k05" in k}),
+        K24="" if not b6 else str({k: v for k, v in b6.items() if k.startswith("k24_reject3_wick05")}),
+        K25=f"型の名前={name or 'なし'}、入る向きの線の抜け={k25x}", K27=f"値幅の縮み・止まり・向き(step_bi k27)。抜けた足={str(srep.time_utc)[:16]}",
+        K31=str({k: v for k, v in k31.items() if k.startswith("k31C")}) + f" 4時間の波の戻り={bb['k31B_depth']}", K33=f"{why['K33_why']} / 今の首との比べ={bd3['k33_now_why'] or '前の答えのまま'} / 首がはっきり={'' if nk is None else nk['clear']}",
+        K36=f"役割が変わった帯 {row.k36v7_tf} {row.k36v7_lo}〜{row.k36v7_hi}(step_au k36_v8={k8})", K38=f"首の型={bin_}、線の型={name or 'なし'}",
+        K40=str({k: v for k, v in h.items() if k.startswith("K40_harami_")}), K41=f"K40の足の名前={h.get('K40_harami_candle_name', '')}", K42=str(A["K42"]) + f"(抜けた足={str(srep.time_utc)[:16]}から)",
+        K43="" if not bbt else f"戻って返した={bbt[0]['k43_returns_ok']}、深さ={bbt[1]['k43_depth_ok_movepre_scene']}", K44="場面で決まる(step_be_k44)",
+        K52=f"損切り {stop} 利確 {tp}", K54=f"損切り {stop}")
+    for k, v in (("K29", mat), ("K30", mat)):
+        WY[k] = " ".join(f"{a}={b}" for a, b in v.items() if a != "m_k33_why_old")
+    WY.update(price[1])
+    C["last"] = (mat, WY)
     return A, errs
 
 
+@keyed(2)
 def materials(C, i, T_s, d=None):
     """K29・K30 の式が読む材料を、時刻 T_s までの足で作る。"""
     d = C["d"] if d is None else d
-    it = C["it"].loc[i]; side = it.side; sg = 1 if side == "買い" else -1; g = F.context.targets[C["src"][i]][(it.time_utc, side)]
+    it = C["it"].loc[i]; side = it.side; sg = 1 if side == "買い" else -1; g = F.context.targets[C["src"][i]][(T_s, side)]
     T = np.datetime64(T_s, "ns")
     old = M.flat([M.one(d, T_s, side, g)]).iloc[0].to_dict(); tf = old["tf"]
     base = {k: str(old[k]) for k in ("K29", "K30", "K31", "K33", "K36")}; oldwhy = str(old["K33_why"])
-    F.context.targets[C["src"][i]][(T_s, side)] = g
     s = BI.setup(d, dict(src=C["src"][i], time_utc=T_s, side=side)); x = s["x"]
-    if T_s != it.time_utc: del F.context.targets[C["src"][i]][(T_s, side)]
     stf = s["tf"]
     q = read.pattern(d, T, stf); L = read.slants(d, T, stf); read.add_pattern_lines(d, T, stf, L, q)
     k38 = BI2.k38(d, T, stf, q, L, BI.k25_all(x)["k25a_pattern"])
@@ -287,11 +320,12 @@ def k29_of(m):
 PRICE_ITEMS = ("K05", "K09", "K10", "K47", "K48", "K49", "K50", "K52", "K53", "K54", "K56", "K57")
 
 
+@keyed(3)
 def price_stage(C, i, A_time, T_s, px, stop, tp, bp_row, d=None):
     """A_time = 時刻だけで決まる項目の答え。-> PRICE_ITEMS の答え。"""
     d = C["d"] if d is None else d
     it = C["it"].loc[i]; side = it.side; sg = 1 if side == "買い" else -1; src = C["src"][i]
-    targets = F.context.targets[src]; g = targets[(it.time_utc, side)]; targets[(T_s, side)] = g
+    targets = F.context.targets[src]; g = targets[(T_s, side)]
     T = np.datetime64(T_s, "ns"); A = {k: A_time[k] for k in ITEMS if k in A_time}
     old = M.flat([M.one(d, T_s, side, g)]).iloc[0].to_dict()
     base = {k: str(old[k]) for k in M.ORDER}; why = {f"{k}_why": str(old[f"{k}_why"]) for k in M.ORDER}; tf = old["tf"]
@@ -316,8 +350,10 @@ def price_stage(C, i, A_time, T_s, px, stop, tp, bp_row, d=None):
     for k in ("K10", "K53", "K54", "K56", "K57"): A[k] = mm[k]
     A["K52"] = OK if stop is not None and tp is not None else "置けない"
     ba3 = C["ba3"].loc[i]
-    if rep.type == "2" and stop is not None and ba3.s6_ok == "置ける":
-        A["K53"] = M3.yn(sg * (float(ba3.s6_swing_px) - stop) > 1e-9)
+    sw = C["swing"].get(i) if C.get("swing") else (ba3.s6_swing_px if ba3.s6_ok == "置ける" else "")
+    if rep.type == "2" and stop is not None and sw:
+        A["K53"] = M3.yn(sg * (float(sw) - stop) > 1e-9)
+        mm["K53_why"] = f"二つの山・底の首で入る形: 直近の5分足の山谷 {float(sw):.3f} の外に損切り {stop:.3f} があるか"
     for k, ser in C["override"].items():
         if i in ser.index: A[k] = ser[i]
     # K09・K47〜K50
@@ -335,8 +371,10 @@ def price_stage(C, i, A_time, T_s, px, stop, tp, bp_row, d=None):
     fx = {i: dict(F_, pattern_break=pb, facts=dict(B2.patched(F_["facts"], k01a, k45raw), risk=risk[:2], k09w=w09))}
     R = M3.recompute(pd.DataFrame([tab]), fx).iloc[0]
     for k in ("K47", "K48", "K49", "K50"): A[k] = R[k]
-    if T_s != it.time_utc: del targets[(T_s, side)]
-    return {k: A[k] for k in PRICE_ITEMS}
+    why_new = dict(K05=str(q5.get("K05_announced", "")) + f"(値段 {px})", K09=f"届いた線: " + ("、".join(f"{n} {v:.3f}" for n, v in w09["lines"]) or "無し"),
+                   K10=mm["K10_why"], K53=mm["K53_why"], K54=mm["K54_why"], K56=mm.get("K56_why", ""), K57=mm["K57_why"], K52=f"損切り {stop} 利確 {tp}",
+                   **{k: f"{R.get(k + '_why', '')} / {risk[1]}" for k in ("K47", "K48", "K49", "K50")})
+    return {k: A[k] for k in PRICE_ITEMS}, why_new
 
 
 def _k27(d, s, srep, T_s):
@@ -378,6 +416,11 @@ def num(v):
     return float(v) if v not in ("", None) else None
 
 
+def all_row(C, i):
+    A, errs = one_row(C, i, True); mat, WY = C["last"]
+    return A, errs, mat, WY
+
+
 def price_row(C, i, done):
     row = C["rows"].loc[i]
     return price_stage(C, i, done[i][0], row["入る時刻_utc"][:16], float(row["入る値段"]), num(row["損切り"]), num(row["利確"]), row.to_dict() if row["倍率"] else None)
@@ -399,14 +442,14 @@ if __name__ == "__main__":
     mode, folder = sys.argv[1], Path(sys.argv[2]); folder.mkdir(parents=True, exist_ok=True)
     C = context(); prepare(C)
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]
-    if mode in ("part", "repro", "mat", "price"):
+    if mode in ("all", "repro", "price"):
         import multiprocessing as mp, traceback
         nproc = int(sys.argv[3])
-        ids = lines if mode == "part" else [lines[int((j + .5) * len(lines) / 60)] for j in range(60)]
+        ids = lines if mode in ("all", "price") else [lines[int((j + .5) * len(lines) / 60)] for j in range(60)]
         if len(sys.argv) > 4: ids = ids[:int(sys.argv[4])]
 
-        need = lambda i: sig(C["rows"].loc[i]) if mode == "price" else sig(C["rows"].loc[i])[:1] if mode in ("part", "mat") else None
-        part = load_done(folder, "part") if mode == "price" else None
+        need = lambda i: sig(C["rows"].loc[i]) if mode == "price" else sig(C["rows"].loc[i])[:1] if mode == "all" else None
+        part = load_done(folder, "all") if mode == "price" else None
         have = load_done(folder, mode); SIG = load_done(folder, f"sig{mode}")
         ids = [i for i in ids if not (i in have and SIG.get(i) == need(i))]
         print("走らせる行", len(ids), "済み", len(have), flush=True)
@@ -419,8 +462,7 @@ if __name__ == "__main__":
                 (folder / f"{mode}_{run_id}_{k}.pkl").write_bytes(pickle.dumps(done)); (folder / f"sig{mode}_{run_id}_{k}.pkl").write_bytes(pickle.dumps(sigs))
             for i in ids[k::nproc]:
                 try:
-                    done[i] = (materials(C, i, C["rows"].at[i, "入る時刻_utc"][:16]) if mode == "mat" else (price_row(C, i, part), []) if mode == "price"
-                               else one_row(C, i, entry_time=mode == "part"))
+                    done[i] = all_row(C, i) if mode == "all" else price_row(C, i, part) if mode == "price" else one_row(C, i, entry_time=False)
                     sigs[i] = need(i)
                 except Exception: done[i] = ({}, ["ALL:" + traceback.format_exc()[-700:]])
                 if len(done) % 20 == 0: save(); print(k, len(done), f"{time.time() - t0:.0f}秒", flush=True)

@@ -23,14 +23,18 @@ import importlib.util
 sp = importlib.util.spec_from_file_location("ckb", HERE / "code/step_ck_build.py"); B = importlib.util.module_from_spec(sp); sp.loader.exec_module(B)
 cd = rd(B.IN_ROWS)
 line = cd[cd["形"] != "c"]
-full, mats, sp_, sm = (B.load_done(sys.argv[1], m) for m in ("part", "mat", "sigpart", "sigmat"))
-price, spr = (B.load_done(sys.argv[1], m) for m in ("price", "sigprice"))
-stale = [r["id"] for r in line.to_dict("records") if sp_.get(r["id"]) != B.sig(r)[:1] or sm.get(r["id"]) != B.sig(r)[:1] or spr.get(r["id"]) != B.sig(r)]
-assert not stale, ("走らせ直していない行", len(stale), stale[:5])
-assert all("m_who" in mats[i] for i in line.id)
-mats = {i: mats[i] for i in line.id}
+full, price, sa, spr = (B.load_done(sys.argv[1], m) for m in ("all", "price", "sigall", "sigprice"))
+stale = [r["id"] for r in line.to_dict("records") if sa.get(r["id"]) != B.sig(r)[:1]]
+assert not stale, ("走らせていない行", len(stale), stale[:5])
 C_ov = dict(override_mat={k: rd(f).set_index("id")[col] for k, (f, col) in B.OVERRIDE_MAT.items()})
-mats = {i: B.apply_mat(C_ov, i, m) for i, m in mats.items()}
+mats, ANS, WHY, ERR = {}, {}, {}, {}
+assert all(full[i][0] for i in line.id)
+for r in line.to_dict("records"):
+    i = r["id"]; A, errs, mat, WY = full[i]; A, WY = dict(A), dict(WY)
+    if A.get("_sig") != B.sig(r):                            # 値段・損切りだけ後で変わった行は price の答え
+        assert spr.get(i) == B.sig(r), ("price を走らせていない行", i)
+        A.update(price[i][0][0]); WY.update(price[i][0][1])
+    mats[i] = B.apply_mat(C_ov, i, mat); ANS[i], WHY[i], ERR[i] = A, WY, ";".join(errs)
 MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
 (TAB / "step_ck_k2930_materials.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。K29・K30 の式が読む材料(入る時刻まで)。式は step_ck_build.py の k29_of・k30_of。\n" + MT.to_csv(index=False)).encode(), mtime=0))
 rows, errs = [], {}
@@ -38,10 +42,7 @@ for r in cd.to_dict("records"):
     i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"])
     new = {k: r[k] for k in ITEMS}
     if r["形"] != "c":
-        a, e = full[i]
-        assert a, (i, e)
-        new.update({k: str(v) for k, v in a.items()}); errs[i] = ";".join(e)
-        new.update({k: str(v) for k, v in price[i][0].items()})            # 値段・損切り・利確を読む項目と K09・K47〜K50
+        new.update({k: str(v) for k, v in ANS[i].items() if k in ITEMS}); errs[i] = ERR[i]
         new["K29"], new["K30"] = B.k29_of(mats[i]), B.k30_of(mats[i])      # 材料の表から作る(差し替えはここで効く)
     else:                     # 三角: 場面の時刻=入る時刻。行の値段で変わる K52・K54・K56・K57 と K47〜K50 の軸は、K56 だけ行の値段で付け直す
         e, s, t = float(r["入る値段"]), float(r["損切り"]), float(r["利確"]); sg = 1 if r["向き"] == "買い" else -1
@@ -63,11 +64,24 @@ S = pd.DataFrame(S); S.to_csv(TAB / "step_ck_counts.csv", index=False)
 print(S.to_string(index=False))
 print("1項目でも変わった行", int((X.changed != "").sum()), "主", int(((X.changed != "") & main).sum()))
 print("関数の失敗がある行", int((X.errors != "").sum()), pd.Series([m.split(":")[0] + ":" + m.split(":")[1] for s in X.errors if s for m in s.split(";")]).value_counts().to_dict())
-same = [i for i in full if full[i][0]]
 late = dict(zip(cd.id, cd["入る時刻_utc"].str[:16]))
 sc = pd.concat([rd(f"items45_{p}.csv.gz")[["id", "time_utc"]] for p in ("halfyear", "2y_extra")]).set_index("id").time_utc
 z = X[(X["形"] != "c") & (X.id.map(late) == X.id.map(sc))]
 print("ずれ0の行", len(z), {k: int((z[k] != z[f"{k}_scene"]).sum()) for k in ITEMS if (z[k] != z[f"{k}_scene"]).any()})
+# ---- 理由の数(入る時刻で測った物)----
+RS = []
+for r in X.to_dict("records"):
+    i = r["id"]
+    for k in ITEMS:
+        t = WHY[i].get(k, "") if r["形"] != "c" else ""
+        if r["形"] == "c" and k == "K56":
+            c_ = cd.set_index("id").loc[i]; q = check(1 if c_["向き"] == "買い" else -1, float(c_["入る値段"]), float(c_["損切り"]), float(c_["利確"])); t = f"損切り {q[1]}pips 利確 {q[2]}pips = {q[3]:.2f}倍"
+        elif r["形"] == "c": t = "三角の抜けの行: 入る時刻=場面の時刻。前の表(step_bn_items2)の理由のまま"
+        RS.append((i, k, r[k], str(t)))
+(TAB / "step_ck_reasons.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。答えを出したのと同じ計算の、入る時刻で測った数・文。\n" + pd.DataFrame(RS, columns=["id", "item", "answer", "numbers"]).to_csv(index=False)).encode(), mtime=0))
+mada = X.melt(id_vars="id", value_vars=ITEMS); mada = mada[mada.value.isin(["まだ", "分からない", "付けられない"])]
+print("まだ・分からない・付けられない"); print(mada.groupby(["variable", "value"]).size().to_string())
+old = cd.set_index("id"); oc = X.set_index("id"); print("前の答え(表の列)で まだ の数", int((old[ITEMS] == "まだ").sum().sum()), "→ 新", int((oc[ITEMS] == "まだ").sum().sum()))
 # ---- 絵で確かめる計画: ○と×を1つずつ。少ない場面で(貪欲法、同点はくじ)----
 need = {(k, v) for k in ITEMS for v in (OK, NG) if (X[k] == v).any()}
 cand = X[~X.id.isin(BAN)]; cand = cand.iloc[np.random.RandomState(SEED_PLAN).permutation(len(cand))]

@@ -11,8 +11,7 @@ np, pd = B.np, B.pd
 SEED = 20270115
 
 if __name__ == "__main__":
-    full = B.load_done(sys.argv[1], "part"); pr = B.load_done(sys.argv[1], "price")
-    for i in pr: full[i][0].update(pr[i][0])
+    full = B.load_done(sys.argv[1], "all")
     C = B.context(); B.prepare(C)
     m1, c = B.BI.S.load(B.BI.CACHE); mins = B.BX.R.minutes()
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]
