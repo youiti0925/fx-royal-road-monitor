@@ -229,10 +229,11 @@ def stops(x, xl, rep, line_px, E, t7_pips):
         if not risk > 0: o.update({f"{head}_px": round(px, 3), f"{head}_pips": risk, f"{head}_rr_t7": "", f"{head}_2x": NA, f"{head}_note": "入る値段の損切り側に無い"}); return
         rr = t7_pips / risk
         o.update({f"{head}_px": round(px, 3), f"{head}_pips": risk, f"{head}_rr_t7": round(rr, 2), f"{head}_2x": yn(rr >= 2 - EPS), f"{head}_note": why})
-    if w["ok"] and w["dir"] == sg:
-        size = sg * (w["end_px"] - w["start_px"]); lv = w["end_px"] - sg * .786 * size
-        put("s786", lv - sg * PIP)
-    else: put("s786", None, "4時間足の波が無いか向きが逆")
+    # 3通りの波。s786=流れ全部B(4時間足。前の列のまま) / s786A=4時間足の最後の一区切りA / s786S=場面の足(s["tf"])の流れ
+    for head, wv, name in (("s786", w, "4時間足の流れ全部B"), ("s786A", I.wave_a(x), "4時間足の最後の一区切りA"), ("s786S", R["wave"][x["tf"]], f"場面の足{x['tf']}の流れ")):
+        if wv["ok"] and wv["dir"] == sg:
+            size = sg * (wv["end_px"] - wv["start_px"]); put(head, wv["end_px"] - sg * .786 * size - sg * PIP, f"{name} {wv['start_px']:.3f}→{wv['end_px']:.3f}")
+        else: put(head, None, f"{name}が無いか向きが逆")
     n = I._neck(x)
     if n["name"].split("(")[0] in ("三尊", "逆三尊"): put("sshoulder", n["b_px"] - sg * PIP)
     else: put("sshoulder", None, "三尊・逆三尊でない")
@@ -291,7 +292,7 @@ def base():
     A = F.both(); F.targets_all()
     rd = lambda p, cols: pd.concat([pd.read_csv(TAB / f"{p}_{s}.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=cols) for s in ("halfyear", "2y_extra")], ignore_index=True)
     A = A.merge(rd("step_ba", ["id", "entry", "entry_bar_utc"]), on="id", how="left", validate="one_to_one")
-    A = A.merge(rd("step_ba3", ["id", "t7_pips"]), on="id", how="left", validate="one_to_one")
+    A = A.merge(rd("step_ba3", ["id", "t7_pips", "entry_from_line_pips"]), on="id", how="left", validate="one_to_one")
     bh = pd.read_csv(TAB / "step_bh_table.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=["id", "K08_strict_fs"])
     return A.merge(bh, on="id", how="left", validate="one_to_one")
 

@@ -5,3 +5,10 @@ docs/research/v7_scenes/step_bg/BG_03.png,K02 K05 発言の記録,part,「分か
 docs/research/v7_scenes/step_bg/BG_04.png,K02 K05 発言の記録,yes,大臣会見を集めていない日で ×。値段は日銀の会見の日の急騰
 docs/research/v7_scenes/step_bg/BG_05.png,K02 K05 発言の記録,yes,為替の文は並みの言い方だけ。K05 ○
 docs/research/v7_scenes/step_bg/BG_06.png,K02 K05 発言の記録,no,前日 18:34 からの会見で「本日為替介入を実施いたしました」と言った翌日の買いなのに K05 ○。言葉の一覧に介入の発表が無い
+docs/research/v7_scenes/step_bg/BG_03.png,K02 K05 発言の記録(2 回目),yes,見出しを直した版。時刻不明の日銀の講演が同じ日にあるので K02 は「分からない」。合う
+docs/research/v7_scenes/step_bg/BG_07.png,K02 K05 発言の記録(2 回目),yes,介入の発表(18:34 の会見)の後の買い。もとの K05 は ○ のまま、announced は ×。× が正しい
+docs/research/v7_scenes/step_bg/BG_08.png,K02 K05 発言の記録(2 回目),yes,同じ会見の後 24 時間の中の買い。announced の × が正しい
+docs/research/v7_scenes/step_bg/BG_09.png,K02 K05 発言の記録(2 回目),yes,8/26 10:47 の大臣会見が線の位置に出る。為替の文は無い。○ でよい
+docs/research/v7_scenes/step_bg/BG_10.png,K02 K05 発言の記録(2 回目),yes,4/11 08:42 の会見の時刻が入り K02 が ○ に。売りなので K05 は当たらない
+docs/research/v7_scenes/step_bg/BG_11.png,K02 K05 発言の記録(2 回目),weak,「急速な円安、憂慮」と言った日の買い。もとの K05 は ○、憂慮の列は ×。どちらが効くかは数えて比べる
+docs/research/v7_scenes/step_bg/BG_12.png,K02 K05 発言の記録(2 回目),weak,時刻不明の日銀挨拶があるので K02 は「分からない」で合う。ただし 6/24 は大臣会見のページが無い日で、K05 の ○ は弱い

@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.family"] = "WenQuanYi Zen Hei"; plt.rcParams["axes.unicode_minus"] = False
 OUT = ROOT / "docs/research/v7_scenes/step_bi"
 JST = np.timedelta64(9, "h")
-ITEMS = dict(A="K53 損切りの3つの形", B="K31 戻りの帯 / K30 軸の数", C="K13 ダウの分類 / K14 押し安値・戻り高値", D="K22 線の種類 / K25 2本の線の内側 / K20 消えた線",
+ITEMS = dict(A="K53 損切りの置き方", B="K31 戻りの帯 / K30 軸の数", C="K13 ダウの分類 / K14 押し安値・戻り高値", D="K22 線の種類 / K25 2本の線の内側 / K20 消えた線",
              E="K40 上の足の帯の反転 / K42 1ATR・2ATRの足", F="K45 指標 / K38 型と流れ",
              G="K27 抜ける前の3つの印")
 
@@ -46,7 +46,7 @@ def seg(ax, d, tf, ln, a, n, **kw):
 
 
 def fig_one(h=7.4):
-    fig = plt.figure(figsize=(14, h), dpi=80); ax = fig.add_axes([.05, .30, .93, .58]); return fig, ax
+    fig = plt.figure(figsize=(14, h), dpi=80); ax = fig.add_axes([.05, .34, .93, .55]); return fig, ax
 
 
 def footer(fig, lines, y=.20):
@@ -64,12 +64,12 @@ def draw(d, name, typ, r, mode, x_t=None):
     n5 = d.n_at("M5", T); i0 = d.n_at("M5", np.datetime64(rep.time_utc, "ns")) - 1
     text = []
     if typ == "A":
-        fig, ax = fig_one(); a = max(0, min(i0 - 30, n5 - 120)); candles(ax, d, "M5", a, n5, "5分足(右端=場面の時刻。後の足は描かない)")
+        fig, ax = fig_one(9.2); ax.set_position([.05, .42, .93, .49]); a = max(0, min(i0 - 30, n5 - 120)); candles(ax, d, "M5", a, n5, "5分足(右端=場面の時刻。後の足は描かない)")
         ax.axhline(E, color="black", lw=1.2, label=f"入る値段 {E:.3f}")
         if rep.type != "1": ax.axhline(float(rep.line_px), color="gray", lw=1, ls=":", label=f"場面の線({B.M.CLS[rep.type]}) {float(rep.line_px):.3f}")
         if ans:
             ax.axhline(t7, color="#2e7d32", lw=1.4, label=f"利確 t7 {t7:.3f}")
-            for key, col, word in (("s786", "#c62828", "78.6%の外"), ("sshoulder", "#6a1b9a", "右肩の外"), ("cline", "#ef6c00", "水平線の終値で切る"), ("cline03", "#8d6e63", "線から0.3ATRの終値で切る")):
+            for key, col, word in (("s786", "#c62828", "78.6%の外 B(4時間足の流れ全部)"), ("s786A", "#ad1457", "78.6%の外 A(4時間足の一区切り)"), ("s786S", "#00838f", f"78.6%の外 場面の足{tf}の流れ"), ("sshoulder", "#6a1b9a", "右肩の外"), ("cline", "#ef6c00", "水平線の終値で切る"), ("cline03", "#8d6e63", "線から0.3ATRの終値で切る")):
                 if o[f"{key}_px"] != "":
                     ax.axhline(o[f"{key}_px"], color=col, lw=1.3, ls="--", label=f"{word} {o[f'{key}_px']:.3f}")
                     risk = o[f"{key}_pips"]
@@ -78,9 +78,9 @@ def draw(d, name, typ, r, mode, x_t=None):
                 else: text.append(f"{word}: 対象外({o[f'{key}_note']})")
         cl = [float(d.arr["M5"][2][a:n5].min()), float(d.arr["M5"][1][a:n5].max())]; span = cl[1] - cl[0]
         shown = [E, t7] if ans else [E]
-        shown += [o[f"{k}_px"] for k in ("s786", "sshoulder", "cline", "cline03") if ans and o[f"{k}_px"] != "" and abs(o[f"{k}_px"] - E) <= 2 * span]
+        shown += [o[f"{k}_px"] for k in ("s786", "s786A", "s786S", "sshoulder", "cline", "cline03") if ans and o[f"{k}_px"] != "" and abs(o[f"{k}_px"] - E) <= 2 * span]
         lo, hi = min(cl + shown), max(cl + shown); ax.set_ylim(lo - (hi - lo) * .08, hi + (hi - lo) * .12)
-        far = [f"{w} {o[k + '_px']:.3f}" for k, w in (("s786", "78.6%の外"), ("sshoulder", "右肩の外")) if ans and o[k + "_px"] != "" and abs(o[k + "_px"] - E) > 2 * span]
+        far = [f"{w} {o[k + '_px']:.3f}" for k, w in (("s786", "78.6%の外B"), ("s786A", "78.6%の外A"), ("s786S", "78.6%の外(場面の足)"), ("sshoulder", "右肩の外")) if ans and o[k + "_px"] != "" and abs(o[k + "_px"] - E) > 2 * span]
         if far: ax.text(.99, .97, "図の外: " + " / ".join(far), transform=ax.transAxes, ha="right", va="top", fontsize=11, color="#c62828")
     elif typ == "B":
         fig, ax = fig_one(); n = d.n_at("H4", T); a = max(0, n - 120)
@@ -189,11 +189,17 @@ def draw(d, name, typ, r, mode, x_t=None):
         if ans:
             text.append(f"K45 待ち={o['k45_wait'] or 'なし'} 状態で読んだ答え={o['k45_state_verdict']} / MACD ゼロライン={o['k45_macd_zero']} クロス={o['k45_macd_cross']} ヒストグラム={o['k45_macd_hist']}")
             text.append(f"K38 型={o['k38_name']}(型の向き={o['k38_pattern_dir']}) 4時間足の流れと同じ={o['k38_with_flow_h4']} 1時間足の流れと同じ={o['k38_with_flow_h1']}")
+    if typ != "A" and typ != "B":
+        for axx in (fig.axes if typ == "C" else fig.axes[:1]):
+            if typ == "F":                                     # 下の指標の段には描かない
+                axx.axhline(E, color="#000000", lw=1.2, ls="-."); axx.legend(*axx.get_legend_handles_labels(), fontsize=9, loc="upper left", ncol=3)
+            else: axx.axhline(E, color="#000000", lw=1.2, ls="-.", label=f"入る値段 {E:.3f}")
+    text.insert(0, f"入る値段 {E:.3f}({'黒い実線' if typ in 'AB' else '黒い一点鎖線'}) / 場面の線からの距離 {r['entry_from_line_pips']} pips(+は入る向きの側)")
     fig.suptitle(head, fontsize=13, x=.01, ha="left")
     if typ in "ABDEG":
         h, l = fig.axes[0].get_legend_handles_labels()
-        if h: fig.legend(h, l, loc="upper left", bbox_to_anchor=(.02, .255), ncol=5, fontsize=10, frameon=False)
-    footer(fig, text, y=.14 if typ in "ABDEG" else .15)
+        if h: fig.legend(h, l, loc="upper left", bbox_to_anchor=(.02, .375 if typ == "A" else .295), ncol=4 if typ == "A" else 5, fontsize=10, frameon=False)
+    footer(fig, text, y=.255 if typ == "A" else .18 if typ in "ABDEG" else .16)
     OUT.mkdir(parents=True, exist_ok=True); p = OUT / (f"{name}_q.png" if mode == "q" else f"{name}.png"); fig.savefig(p); plt.close(fig)
     assert p.stat().st_size <= 300_000, (p, p.stat().st_size)
 

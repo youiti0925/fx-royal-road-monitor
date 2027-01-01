@@ -31,7 +31,7 @@ def pick(R, r, w):
     ids = set(w[w.quote_ja.notna() & (w.quote_ja != "")].event_id)
     fxdays = set(r[(r.org == "MOF") & r.event_id.isin(ids) & r.event_id.str.startswith("N")].date_local)
     sets = (("K02○・近くに時刻の分かる発言", new & (R.K02_2y == "○") & timed), ("K02○・近くに発言なし", new & (R.K02_2y == "○") & ~timed),
-            ("K02分からない(大臣会見の時刻不明)", new & (R.K02_2y == "分からない") & (R.side == "買い") & R.K02_2y_why.str.contains("MOF")),
+            ("K02分からない(時刻不明の発言)", new & (R.K02_2y == "分からない") & (R.side == "買い") & R.K02_2y_why.str.contains("MOF")),
             ("K02×(大臣会見を集めていない)", new & (R.K02_2y == "×") & (R.mof_gap_k02 == 1)),
             ("K05○・為替の文あり", (R.side == "買い") & (R.K05_2y == "○") & (R.time_utc >= "2023-03-31") & (R.time_utc.str[:10].isin(fxdays))),
             ("憂慮で答えが変わる" if (R.K05_2y != R.K05_2y_yuryo).any() else "K05×(強い言葉)", (R.K05_2y != R.K05_2y_yuryo) if (R.K05_2y != R.K05_2y_yuryo).any() else (R.K05_2y == "×")))
@@ -50,14 +50,19 @@ def cut_at(q):
     return ("…" if a else "") + q[a:a + 70] + ("…" if len(q) > a + 70 else "")
 
 
-def main():
+def main(R=None, data=None, chooser=None, start=0, keyfile="step_bg_key.csv"):
+    ONLY = [a for a in sys.argv[1:] if a.startswith("BG_")]
     OUT.mkdir(parents=True, exist_ok=True)
     m1, c = S.load(CACHE); assert str(m1.t.max()) < BM.END; d = read.prep(c)
-    R = pd.read_csv(TAB / "step_bg_table.csv.gz", comment="#", keep_default_na=False)
-    _r0, _w0, r, w, e, _iv = BT.new_data()
+    if R is None:
+        R = pd.read_csv(TAB / "step_bg_table.csv.gz", comment="#", keep_default_na=False)
+        _r0, _w0, r, w, e, _iv = BT.new_data()
+    else:
+        r, w = data
     key = []
-    for k, (lab, i) in enumerate(pick(R, r, w)):
+    for k, (lab, i) in enumerate(chooser(R) if chooser else pick(R, r, w), start):
         x = R.iloc[i]; T = pd.Timestamp(x.time_utc); name = f"BG_{k + 1:02d}"
+        if ONLY and name not in ONLY: continue
         o, h, l, cl, end = G.bars(d, "M5", np.datetime64(T, "ns")); n = len(cl)
         t0 = T - 30 * H
         a = int(np.searchsorted(end, np.datetime64(t0, "ns"))); a = min(a, n - 150)
@@ -86,22 +91,32 @@ def main():
             if pd.notna(y.stop) and y.stop > T: continue
             quotes.append(f"{y.event_id}{'(時刻不明)' if pd.isna(y.stop) else ''}「{cut_at(y.quote_ja)}」")
         ax.set_title(f"5分足(日本時間) 場面の時刻まで。紫の点線=時刻の分かる発言の始まり", loc="left", fontsize=12)
-        fig.text(.02, .972, f"{name}  手順BG  実験・観測専用・入ってよいではない   {x.src} {x.id} {x.side}  場面 {str(T + pd.Timedelta('9h'))[:16]}(日本時間)   選んだ訳: {lab}", fontsize=14, color="#b00")
-        fig.text(.02, .950, f"K02 前={x.K02_old} → 新={x.K02_2y}     K05 前={x.K05_old} → 新={x.K05_2y}     憂慮を足した別の列={x.K05_2y_yuryo}", fontsize=15)
+        fig.text(.02, .972, f"{name}  手順BG  実験・観測専用・入ってよいではない   {x.src} {x.id} {x.side}  場面 {str(T + pd.Timedelta('9h'))[:16]}(日本時間)   選んだ訳: {lab}", fontsize=12, color="#b00")
+        if "K02_bg1" in R.columns:
+            fig.text(.02, .950, f"K02 元={x.K02_old}→1回目={x.K02_bg1}→今={x.K02_2y}   K05 元={x.K05_old}→1回目={x.K05_bg1}→今={x.K05_2y}   憂慮の列={x.K05_2y_yuryo}", fontsize=12)
+        else:
+            fig.text(.02, .950, f"K02 前={x.K02_old} → 新={x.K02_2y}     K05 前={x.K05_old} → 新={x.K05_2y}     憂慮を足した別の列={x.K05_2y_yuryo}", fontsize=15)
+        if "K05_announced" in R.columns:
+            fig.text(.78, .950, f"K05_announced={x.K05_announced}", fontsize=15, color="#b00")
         fig.text(.02, .930, textwrap.shorten("K02の訳: " + str(x.K02_2y_why), 112), fontsize=11)
         fig.text(.02, .915, textwrap.shorten("K05の訳: " + str(x.K05_2y_why), 112), fontsize=11)
         y = .455
+        if "K05_announced" in R.columns and x.announced_event:
+            fig.text(.02, y, textwrap.shorten("K05_announced の理由: " + x.K05_announced_why, 120), fontsize=12, color="#b00"); y -= .026
         fig.text(.02, y, "絵の中と、この日前後の時刻不明の発言:", fontsize=13); y -= .022
         for s in (lines or ["(集めた中には無い)"])[:8]:
             fig.text(.03, y, s, fontsize=11); y -= .019
         y -= .008; fig.text(.02, y, "引用(為替の文。場面より後に終わる会見の文は出さない):", fontsize=13); y -= .022
         for s in (quotes or ["(無い)"])[:10]:
             fig.text(.03, y, s, fontsize=11); y -= .019
+        if "K05_announced" in R.columns:
+            fig.text(.02, .012, "大臣会見の出典: 金融庁ウェブサイト(https://www.fsa.go.jp/common/conference/minister/)を加工して作成。各会見の URL は発言の表の url の列", fontsize=10)
         p = OUT / f"{name}.png"; fig.savefig(OUT / f"{name}.png", dpi=75); plt.close(fig)
         from PIL import Image
         Image.open(p).convert("RGB").quantize(96).save(p, optimize=True)
         key.append(dict(pic=name, why=lab, id=x.id, src=x.src, time_utc=x.time_utc, side=x.side, K02=x.K02_2y, K05=x.K05_2y)); print(name, x.id, lab, p.stat().st_size, len(lines), len(quotes))
-    pd.DataFrame(key).to_csv(TAB / "step_bg_key.csv", index=False)
+    if not ONLY:
+        pd.DataFrame(key).to_csv(TAB / keyfile, index=False)
 
 
 if __name__ == "__main__":
