@@ -1,8 +1,11 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BE の行ごとの計算(その時刻までの足だけ)。勝ち負けは計算しない。
 python -B step_be_rows.py DIR 期間(halfyear|2y_extra) 何本目 本数 [秒]   -> DIR/be_期間_kofn.pkl(途中で止まっても同じ命令で続き)
 中身: checks.facts(K47〜K50 の材料)、型の抜け、K18 の2つの印、K40 の前の形と端の離れ、K41 の向き、K39 前のアプリの波との比べ。"""
+import ctypes
 import importlib.util
+import os
 import pickle
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -31,25 +34,64 @@ def _cached_read(d, T):
 
 read.read_data = _cached_read
 _OLD = {}
+DTW_C = """#include <math.h>
+#include <stdlib.h>
+double dtw(const double *a,int n,const double *b,int m){double *p=malloc((m+1)*sizeof(double)),*q=malloc((m+1)*sizeof(double)),*t;int i,j;
+p[0]=0;for(j=1;j<=m;j++)p[j]=INFINITY;
+for(i=1;i<=n;i++){q[0]=INFINITY;for(j=1;j<=m;j++){double d=fabs(a[i-1]-b[j-1]),v=p[j];if(q[j-1]<v)v=q[j-1];if(p[j-1]<v)v=p[j-1];q[j]=d+v;}t=p;p=q;q=t;}
+double r=p[m]/(n+m);free(p);free(q);return r;}
+"""
+
+
+def fast_dtw(folder):
+    """前のアプリの似た度の計算(純 Python で遅い)を、同じ式の C に差し替える。作る時に 300 回、元の式と値が同じか確かめる。"""
+    so = Path(folder) / "dtw.so"
+    if not so.exists():
+        src = Path(folder) / f"dtw_{os.getpid()}.c"; src.write_text(DTW_C); tmp = src.with_suffix(".so")
+        subprocess.run(["gcc", "-O2", "-ffp-contract=off", "-shared", "-fPIC", str(src), "-o", str(tmp), "-lm"], check=True); tmp.replace(so)
+    f = ctypes.CDLL(str(so)).dtw; f.restype = ctypes.c_double
+    P = ctypes.POINTER(ctypes.c_double)
+    import src.fx.pattern_shape_matcher as psm                      # test_rr(d07_old が道を足している)
+    slow = psm._dtw_distance
+
+    def fast(a, b):
+        if len(a) == 0 or len(b) == 0: return float("inf")
+        a = np.ascontiguousarray(a, float); b = np.ascontiguousarray(b, float)
+        return f(a.ctypes.data_as(P), len(a), b.ctypes.data_as(P), len(b))
+    rng = np.random.default_rng(1)
+    for _ in range(300):
+        a, b = rng.random(int(rng.integers(1, 40))), rng.random(int(rng.integers(1, 40)))
+        assert fast(a, b) == slow(a, b)
+    psm._dtw_distance = fast
+
+
+def _summary(Q, piv):
+    same, oo, no = len(Q["same"]), len(Q["old_only"]), len(Q["new_only"])
+    last = []                                                       # 直近の山と直近の谷が同じ点か
+    for kind in "HL":
+        p = [q for q, s, _ in Q["piv"] if s == kind]; q2 = [q for q, s in piv if s == kind]
+        last.append(bool(p and q2 and max(p) == max(q2)))
+    best = Q["best"] or {}
+    return dict(same=same, old_only=oo, new_only=no, last2=all(last), old_kind=best.get("kind", ""),
+                old_name=OLD.OLDJ.get(best.get("kind"), best.get("kind", "型なし")), old_status=best.get("status", ""),
+                old_score=round(float(best.get("shape_score", 0) or 0), 2), scale=Q["scale"])
 
 
 def old_new(d, R, T, tf):
-    """前のアプリの波(test_rr)と新しい読みの山谷・型を、同じ閉じた足(最大1000本)で並べる(d07 と同じ作り)。"""
+    """前のアプリの波(test_rr)と新しい読みの山谷・型を、同じ閉じた足(最大1000本)で並べる(d07 と同じ作り)。
+    前のアプリの一番短い段に足が足りない時は None。"""
     n = d.n_at(tf, T); key = (tf, n)
     if key not in _OLD:
-        a = max(0, n - 1000); o, h, l, c = (x[a:n].copy() for x in d.arr[tf])
-        H, L = read.pivots(d, tf); k = read.WING[tf]
-        piv = sorted([(q - a, "H") for q in H if a <= q and q + k <= n - 1] + [(q - a, "L") for q in L if a <= q and q + k <= n - 1])
-        Q = OLD.compare(dict(o=o, h=h, l=l, c=c, end=d.end[tf][a:n].copy(), new=piv, wing=k, off=a))
-        same, oo, no = len(Q["same"]), len(Q["old_only"]), len(Q["new_only"])
-        last = []                                                   # 直近の山と直近の谷が同じ点か
-        for kind in "HL":
-            p = [q for q, s, _ in Q["piv"] if s == kind]; q2 = [q for q, s in piv if s == kind]
-            last.append(bool(p and q2 and max(p) == max(q2)))
-        best = Q["best"] or {}
-        _OLD[key] = dict(same=same, old_only=oo, new_only=no, last2=all(last), old_kind=best.get("kind", ""),
-                         old_name=OLD.OLDJ.get(best.get("kind"), best.get("kind", "型なし")), old_status=best.get("status", ""),
-                         old_score=round(float(best.get("shape_score", 0) or 0), 2), scale=Q["scale"])
+        a = max(0, n - 1000)
+        if n - a < OLD.SCALES["short"]:
+            _OLD[key] = None
+        else:
+            o, h, l, c = (x[a:n].copy() for x in d.arr[tf])
+            H, L = read.pivots(d, tf); k = read.WING[tf]
+            piv = sorted([(q - a, "H") for q in H if a <= q and q + k <= n - 1] + [(q - a, "L") for q in L if a <= q and q + k <= n - 1])
+            Q = OLD.compare(dict(o=o, h=h, l=l, c=c, end=d.end[tf][a:n].copy(), new=piv, wing=k, off=a))
+            _OLD[key] = _summary(Q, piv)
+    if _OLD[key] is None: return None
     got = dict(_OLD[key])
     pat = R["pattern"].get(tf); neck = R["neck"].get(tf); names = []
     if pat and pat["name"] not in ("なし", read.NO_NAME): names.append(pat["name"])
@@ -118,6 +160,7 @@ def main(folder, suffix, k, n, budget=1e9):
     todo = [r for r in list(T.itertuples(index=False))[k::n] if r.id not in K]
     print("残り", len(todo), flush=True)
     if not todo: return
+    fast_dtw(folder)
     _, c = S.load(folder); d = read.prep(c); daily = M.data()["daily"]
     start = last = time.time(); did = 0
     for r in todo:

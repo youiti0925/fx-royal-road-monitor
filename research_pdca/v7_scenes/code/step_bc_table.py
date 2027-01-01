@@ -3,7 +3,7 @@
 d=役割が替わった線(K36 の k36_v7 の帯。抜けた時刻があり、割れた でない行だけ。値段は帯のまん中)。斜めの線は対象外のまま。
 「今の値段」=時刻より前に閉じた最後の5分足の終値(入る値段がまだ無いので。AI の仮)。数える足=その線の足。日足・週足の山谷は4時間足、キリ番は1時間足(AI の仮)。
 壁・利確の線は抜けていないので「今の抜け」=今の時刻(そこまでの全部を数える)。d は抜けた時刻が「今の抜け」(AI の仮)。
-別の案の列: bc_bh1_*=壁を1時間足で数える / bc_dedge_*=役割の帯の手前の端(買いは上端・売りは下端)。この2つは「どれかの線」の答えに入れない。
+別の案の列: bc_bh1_*=壁を1時間足で数える / bc_dedge_*=役割の帯の手前の端(買いは上端・売りは下端)。bc_dnow_*=役割の線を今の時刻まで数える(絵 BC06 を見た後に足した。AI の仮)。この3つは「どれかの線」の答えに入れない。
 python -B step_bc_table.py time | part 名前 i n | merge | check"""
 import gzip
 import importlib.util
@@ -26,9 +26,9 @@ ST = AF.M.ST
 TAB = HERE / "tables"
 WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/step_bc")
 LINES = ("a", "b", "c1h", "c4h", "cyen", "d")
-ALT = ("bh1", "dedge")
+ALT = ("bh1", "dedge", "dnow")
 NAME = dict(a="場面の線", b="先の一番近い壁(K10)", c1h="利確の線の候補・1時間足の山谷(越えられていない)", c4h="利確の線の候補・4時間足の山谷(越えられていない)",
-            cyen="利確の線の候補・1円のキリ番", d="役割が替わった線(K36)", bh1="別の案: 壁を1時間足で数える", dedge="別の案: 役割の帯の手前の端")
+            cyen="利確の線の候補・1円のキリ番", d="役割が替わった線(K36)", bh1="別の案: 壁を1時間足で数える", dedge="別の案: 役割の帯の手前の端", dnow="別の案: 役割の線を今まで数える(抜けた後の行き来も入る)")
 NAMES = ("halfyear", "2y_extra")
 FIVE = np.timedelta64(5, "m")
 
@@ -61,6 +61,7 @@ def lines_of(d, T, sg, role):
     if brk and ans != "割れた":
         lo, hi, bt = float(lo), float(hi), np.datetime64(brk, "ns"); assert bt <= T
         out["d"] = (rtf, round((lo + hi) / 2, 4), bt, f"帯 {lo:.3f}〜{hi:.3f}"); out["dedge"] = (rtf, hi if sg > 0 else lo, bt, f"帯 {lo:.3f}〜{hi:.3f} の手前の端")
+        out["dnow"] = (rtf, out["d"][1], None, f"帯 {lo:.3f}〜{hi:.3f}")
     return out
 
 
