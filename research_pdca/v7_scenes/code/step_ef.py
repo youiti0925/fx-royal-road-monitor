@@ -143,10 +143,19 @@ def table():
                           line_key=[ev.line_key[i] for i in pool.index], src="行", e2_status="入る", e2_px=pool["入る値段"].values, stop=pool["損切り"].values, tp=pool["利確"].values))
     H = N.holding(m, U); lineonly = {i for i, h, o_ in zip(U.id, H.held_same_side, H.opens) if o_ == "○"}
     new_pass = set(X.index[X["2倍以上"] == OK]) - set(pool.index)
+    pk = D[(D["組_合わせ_K23数え"] != DROP)]
+    Uk = pd.DataFrame(dict(id=pk.index, side=pk["向き"].values, t=pk["入る時刻_utc"].str[:16].values, e2_t="", tf_rank=[N.TFRANK[ev.line_tf[i]] for i in pk.index], brk_t=[ev.brk_t[i] for i in pk.index],
+                           line_key=[ev.line_key[i] for i in pk.index], src="行", e2_status="入る", e2_px=pk["入る値段"].values, stop=pk["損切り"].values, tp=pk["利確_K23数え"].values))
+    Hk = N.holding(m, Uk); lk = {i for i, h, o_ in zip(Uk.id, Hk.held_same_side, Hk.opens) if o_ == "○"}
+    new_k = set(X.index[X["倍率_K23数え"].astype(float) >= 2 - 1e-9]) - set(pk.index)
+    print("K23数え: 線だけで付け直したdw5の主", len(lk), "三角を抜くと主になる", len(lk - main_k), "なくなる", len(main_k - lk), "dw5の表の外で2倍になる行", len(new_k), "今回の主と付け直しの差", len(gotk ^ lk),
+          "値の違う利確", int((np.abs(X.loc[both, "利確_K23数え"].astype(float) - D.loc[both, "利確_K23数え"].astype(float)) > 1e-6).sum()))
     why = dict(dw5の線だけで付け直した主=len(lineonly), 三角を抜くと主になる=len(lineonly - main_ids), 三角を抜くと主でなくなる=len(main_ids - lineonly), dw5の表の外で2倍になる行=len(new_pass),
                今回の主と付け直しの差=len(got ^ lineonly))
     for z in diffs:
-        i = z["id"]; z["訳"] = "dw5の表の外の行" if i in new_pass else "三角を抜いた分" if (i in lineonly) != (i in main_ids) else "表の外の行が先に持つ・持たない"
+        i = z["id"]
+        if z["比べ"] == "K23数え": z["訳"] = "dw5の表の外の行" if i in new_k else "三角を抜いた分" if (i in lk) != (i in main_k) else "表の外の行が先に持つ・持たない"; continue
+        z["訳"] = "dw5の表の外の行" if i in new_pass else "三角を抜いた分" if (i in lineonly) != (i in main_ids) else "表の外の行が先に持つ・持たない"
     pd.DataFrame(diffs).to_csv(TAB / "step_ef_main_diff.csv", index=False)
     print("主の形: 行", len(X), "主", len(got), "dw5の主", len(main_ids), "同じ", len(got & main_ids), "値が違う", val, "損切りs6が手順CVと違う", bad_s6, "K23数え", len(gotk), "/", len(main_k), why)
     counts = []

@@ -3,7 +3,8 @@
   study_gate(書類と所有者の OK)→ conditions_gate(45 項目)→ table_gate(古い値・調べていない列)→ looked_gate(数える回の絵を全部見た記録)
 その後:道具 2 つ(royal_engine_by_designer・step_ed_engine)で 1 回ずつたどり、1 つでも違えば止まる。持っている・いないも自分で当て直し、表と違えば止まる。
 出す物:tables/ROYAL1_TRADES.csv.gz(1 回 1 行)と ROYAL1_RESULT.json(数)。どちらかがもうあれば数えない(1 回だけの決まり)。
-並べる形:主/三角だけの主/K03・K05・K06・K08 の × を除いて当て直した物(追記 12)/1 円の節目の別の数え方(追記 14)。主を後から選び直さない。"""
+並べる形:主/三角だけの主/K03・K05・K06・K08 の × を除いて当て直した物(追記 12)。主を後から選び直さない。
+損切りの目印の山谷を、入る前にもう越えている場面が 1 つでもあれば止まる(D69。追記 17)。入り方・損切り・利確を変えた形は別の物(追記 16・17)で、ここでは数えない。"""
 import importlib.util
 import json
 import sys
@@ -23,7 +24,7 @@ import pandas as pd  # noqa: E402
 
 TAB = FOLDER / "tables"
 TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
-MAIN = TAB / "step_dw5_main.csv.gz"            # 場面・利確・組
+MAIN = TAB / "step_dw6_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
 EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
 EXEMPT = ("K59",)                              # 数えた後に書く(M703)
 SKIP4 = ("K03", "K05", "K06", "K08")           # 追記 12 で横に並べる形
@@ -84,12 +85,16 @@ def count(T, M, marks, order, G, B, E2, report, looked=None):
     tri = list(M.id[(M["形"] == "c_cf") & (M["組_三角だけ"] == "主")]); Rt = R.loc[[i for i in R.index if i.endswith("_cf")]]
     stop_if(set(hold(Rt, order)) != set(tri), "三角だけの組が表と違う")
     four = hold(R[~(items.loc[R.index, list(SKIP4)] == "×").any(axis=1)], order)
-    alt = M[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ_K23数え"].isin(["主", "重ね"])].assign(利確=lambda d: d["利確_K23数え"]); Ra = trades(alt, G, B, E2).set_index("id", drop=False)
-    main_a = list(alt.id[alt["組_合わせ_K23数え"] == "主"]); stop_if(set(hold(Ra, order)) != set(main_a), "節目の別の数え方の組が表と違う")
-    out = {"主": part(main, R), "三角だけの主": part(tri, R), "K03・K05・K06・K08 の × を除いて当て直した形": part(four, R), "1円の節目の別の数え方": part(main_a, Ra)}
+    out = {"主": part(main, R), "三角だけの主": part(tri, R), "K03・K05・K06・K08 の × を除いて当て直した形": part(four, R)}
     if looked is not None:
         yes = [i for i in main if looked[i] == "yes"]; out["絵を見て 入る とした回(主のうち)"] = part(yes, R); out["絵を見て 入らない とした回(主のうち)"] = part([i for i in main if looked[i] != "yes"], R)
     return R.assign(組=["主" if i in set(main) else "重ね" for i in R.id], 三角だけの主=["○" if i in set(tri) else "" for i in R.id]), out
+
+
+def fresh_stop(rows, m1):
+    """損切りの目印の 5 分足の山谷を、入る前にもう越えていたら止まる(入る足とその後は読まない)。"""
+    z = _load("rc_s6", "check_s6_broken_by_designer.py").broken(rows, m1); bad = z[z["目印"] != "越えていない"]
+    stop_if(len(bad), f"損切りの目印をもう越えている・見つからない場面が {len(bad)} {list(bad.id)[:5]}")
 
 
 def orders():
@@ -102,11 +107,12 @@ def orders():
 def main():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
-    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & ((M["組_合わせ"].isin(["主", "重ね"])) | (M["組_合わせ_K23数え"] == "主"))]); looked_gate.require(FOLDER, names)
+    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names)
     look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
     for a, b in (("利確", "利確"), ("損切り", "損切り"), ("入る値段", "入る値段"), ("入る時刻_utc", "入る時刻_utc"), ("数える組", "組_合わせ")): stop_if((T.set_index("id")[a] != M.set_index("id").loc[T.id, b]).any(), f"45 項目の表の {a} が場面の表と違う")
     D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
-    m1, _ = D.load(); R, out = count(T, M, read(TAB / "step_ee_marks.csv.gz"), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
+    m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names], m1)
+    R, out = count(T, M, read(TAB / "step_ee_marks.csv.gz"), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip"); (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体") for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 

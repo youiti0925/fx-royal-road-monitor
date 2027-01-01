@@ -38,7 +38,7 @@ def world(seed, n):
     def group(z):
         U = pd.DataFrame(dict(id=z.id, side=z["向き"], t=z["入る時刻_utc"], brk_t=z.brk, tf_rank=z.tf.map(BN.TFRANK), line_key=z.id, e2_px=z["入る値段"], stop=z["損切り"], tp=z["利確"], e2_t="", src="行", e2_status="入る")).reset_index(drop=True)
         return dict(zip(U.id, np.where(BN.holding(m, U).held_same_side == "×", "主", "重ね")))
-    g, t3 = group(M), group(M[M["形"] == "c_cf"]); M["組_合わせ"] = M.id.map(g); M["組_三角だけ"] = [t3.get(i, "") for i in M.id]; M["利確_K23数え"], M["組_合わせ_K23数え"] = M["利確"], M["組_合わせ"]
+    g, t3 = group(M), group(M[M["形"] == "c_cf"]); M["組_合わせ"] = M.id.map(g); M["組_三角だけ"] = [t3.get(i, "") for i in M.id]
     T = pd.DataFrame({"id": M.id, **{f"K{c:02d}": q.choice(["○", "×", "まだ"], n, p=[.45, .45, .1]) for c in (1, 3, 5, 6, 8, 59)}})
     mk = pd.DataFrame({"id": M.id, "形": M["形"], "根拠の数": "0", **{c: "" for c in REP.MARKS}}); order = {i: (BN.TFRANK[a], b) for i, a, b in zip(M.id, M.tf, M.brk)}
     REP.START, REP.MID = pd.Timestamp("2022-02-11"), pd.Timestamp("2023-02-01")
@@ -46,8 +46,20 @@ def world(seed, n):
     return G, E2.Bars(df), M, T, mk, order, small
 
 
+def fresh():
+    """手で作った 1 分足:谷 100.00 の後に 99.90 まで下げて戻り、100.10 で買う。谷の外(99.99)の損切りは止まり、99.89 なら通る。入る足の後の 99.50 は見ない。売りは上下を逆にした物。"""
+    t = pd.date_range("2022-03-01 00:00", periods=60, freq="min"); lo = np.full(60, 100.20); lo[10], lo[30], lo[50] = 100.00, 99.90, 99.50; n = 0
+    up = pd.DataFrame(dict(t=t, BidLow=lo, BidHigh=lo + .05, AskHigh=lo + .06)); dn = pd.DataFrame(dict(t=t, BidHigh=200 - lo, BidLow=200 - lo - .05, AskHigh=200 - lo + .01))
+    row = lambda side, px, st, at="00:43": pd.DataFrame([{"id": "SYN", "向き": side, "入る時刻_utc": f"2022-03-01T{at}", "入る値段": px, "損切り": st}])
+    for a, side, px, old, new in ((up, "買い", "100.100", "99.990", "99.890"), (dn, "売り", "99.900", "100.010", "100.110")):
+        n += stops(lambda: R.fresh_stop(row(side, px, old), a), "もう越えている"); R.fresh_stop(row(side, px, new), a); R.fresh_stop(row(side, px, old, "00:25"), a)      # まだ越えていない時は前のまま通る
+        n += stops(lambda: R.fresh_stop(row(side, px, "99.700"), a), "もう越えている") + 2
+    R.fresh_stop(row("買い", "100.100", "99.890", "00:33"), up)                  # 一番端が、入る時刻を含む 5 分足の中にある時
+    return n + 1
+
+
 def main():
-    assert STOPPED, "本物の門で止まらない"; n = 1
+    assert STOPPED, "本物の門で止まらない"; n = 1 + fresh()
     h = pd.DataFrame([dict(id=a, 向き=b, 入る時刻=c, 出た時刻=d) for a, b, c, d in (("A", "買い", "10:00", "10:30"), ("B", "買い", "10:30", "11:00"), ("C", "買い", "10:31", ""), ("D", "売り", "10:30", "12:00"), ("E", "買い", "23:00", "23:01"))])
     assert R.hold(h, dict.fromkeys("ABCDE", 0)) == ["A", "D", "C"]       # 出た分と同じ分は、まだ持っている。終わっていない回の後は入らない
     for seed in (20270201, 20270202):
@@ -61,7 +73,7 @@ def main():
             if want == "損切り": assert abs(float(z["出た値段"]) - (min(st, o[k]) if s > 0 else max(st, o[k]))) < 6e-4
             n += 1
         a = out["主"]["混ぜた"]["全体"]; assert a["回数"] == len(ids); y, z = (out[k]["混ぜた"]["全体"]["回数"] for k in ("絵を見て 入る とした回(主のうち)", "絵を見て 入らない とした回(主のうち)")); assert y + z == len(ids)
-        assert out["1円の節目の別の数え方"]["混ぜた"]["全体"] == a and out["三角だけの主"]["三角"]["全体"]["回数"] == (M["組_三角だけ"] == "主").sum()
+        assert out["三角だけの主"]["三角"]["全体"]["回数"] == (M["組_三角だけ"] == "主").sum()
         one = M.copy(); j = M.index[M["組_合わせ"] == "重ね"][0]; one.loc[j, "組_合わせ"] = "主"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "主の組が表と違う")
         one = M.copy(); one["id"] = one.id.str.replace("SYN", "R", regex=False); n += stops(lambda: R.trades(one, G, B, E2), "作り物の場面しか")
         one = M.copy(); one.loc[3, "入る値段"] = f"{float(one.loc[3, '入る値段']) + .002:.3f}"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "始値と違う")
