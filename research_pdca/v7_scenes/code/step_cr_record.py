@@ -35,9 +35,10 @@ class Bars:
             return c
         self.chart = frame("Bid"); self.ex = frame("Bid" if sg > 0 else "Ask")
         self.spread = m.AskOpen - m.BidOpen
-        g = self.chart.groupby(self.chart.index.floor("5min"))
-        f = g.agg(o=("o", "first"), h=("h", "max"), l=("l", "min"), c=("c", "last")); f["n"] = g.size()
-        self.five = f
+        key = self.chart.index.floor("5min")                                      # 5分足(numpy でまとめる。速さのため)
+        at = np.flatnonzero(np.r_[True, key[1:] != key[:-1]]); end = np.r_[at[1:], len(key)]
+        o, h, l, c = (self.chart[k].values for k in "ohlc")
+        self.five = pd.DataFrame(dict(o=o[at], h=np.maximum.reduceat(h, at), l=np.minimum.reduceat(l, at), c=c[end - 1], n=end - at), index=key[at])
 
     def missing(self, a, b):
         """[a, b) の分のうち、足が無い分の数(週末は数えない)。"""

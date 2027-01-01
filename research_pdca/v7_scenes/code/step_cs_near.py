@@ -88,12 +88,13 @@ class Near:
     def usable(self, method):
         if method == "骨組み": return self.no_ab
         if method.startswith("言葉"): return self.has_words
-        if method == "向き": return np.ones(len(self.ids), bool)
+        if method in ("向き", "新しい"): return np.ones(len(self.ids), bool)
         return ~np.isnan(self.X[method]).any(1)
 
     def scores(self, i, method):
         """骨組み・勢いは %、向きは 12 個のうち同じ数、言葉は 5 個のうち同じ数。"""
         j = self.pos[i]
+        if method == "新しい": return np.zeros(len(self.ids))     # 追記11: 似ているかを見ない(全部同点 → 新しい順)
         if method == "骨組み":
             L = self.L
             return sum(L.PW[n] * 100 * (1 - np.sqrt(((x - x[j]) ** 2 * L.W).sum(1)) / L.base[n]) for n, x in self.sk.items())

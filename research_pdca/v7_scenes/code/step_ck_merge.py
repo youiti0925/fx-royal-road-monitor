@@ -24,7 +24,8 @@ sp = importlib.util.spec_from_file_location("ckb", HERE / "code/step_ck_build.py
 cd = rd(B.IN_ROWS)
 line = cd[cd["形"] != "c"]
 full, mats, sp_, sm = (B.load_done(sys.argv[1], m) for m in ("part", "mat", "sigpart", "sigmat"))
-stale = [r["id"] for r in line.to_dict("records") if sp_.get(r["id"]) != B.sig(r) or sm.get(r["id"]) != B.sig(r)[:1]]
+price, spr = (B.load_done(sys.argv[1], m) for m in ("price", "sigprice"))
+stale = [r["id"] for r in line.to_dict("records") if sp_.get(r["id"]) != B.sig(r)[:1] or sm.get(r["id"]) != B.sig(r)[:1] or spr.get(r["id"]) != B.sig(r)]
 assert not stale, ("走らせ直していない行", len(stale), stale[:5])
 assert all("m_who" in mats[i] for i in line.id)
 mats = {i: mats[i] for i in line.id}
@@ -40,6 +41,7 @@ for r in cd.to_dict("records"):
         a, e = full[i]
         assert a, (i, e)
         new.update({k: str(v) for k, v in a.items()}); errs[i] = ";".join(e)
+        new.update({k: str(v) for k, v in price[i][0].items()})            # 値段・損切り・利確を読む項目と K09・K47〜K50
         new["K29"], new["K30"] = B.k29_of(mats[i]), B.k30_of(mats[i])      # 材料の表から作る(差し替えはここで効く)
     else:                     # 三角: 場面の時刻=入る時刻。行の値段で変わる K52・K54・K56・K57 と K47〜K50 の軸は、K56 だけ行の値段で付け直す
         e, s, t = float(r["入る値段"]), float(r["損切り"]), float(r["利確"]); sg = 1 if r["向き"] == "買い" else -1

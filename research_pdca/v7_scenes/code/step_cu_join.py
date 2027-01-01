@@ -41,13 +41,22 @@ def minutes():
 
 # ---------------- 線 ----------------
 class Lines:
-    """今ある道具(step_bk4 の行と線、step_bp の直線、step_ca の三角の線)で、5分足ごとの線の値を出す。"""
+    """今ある道具(step_bk4 の行、items45 の斜めの線、step_ca の三角の線)で、5分足ごとの線の値を出す。"""
 
     def __init__(self):
         self.K = _load("v7cuk", "step_bk4_keypoints.py"); self.A, self.read = self.K.A, self.K.A.read
         self.rows = {x.id: (x, r) for x, r in self.K.all_rows()}
         rd = lambda f: self.K.read(f).set_index("id", drop=False)
         self.bt, self.bl = rd("step_bt_tri.csv.gz"), rd("step_bl_tri.csv.gz")
+
+    def stepped(self, d, ln, tf):
+        """線の足の本数で伸ばした値(表の line_dist を作った道具と同じ読み: 1本前の5分足が閉じた時に出来ている線の足の番号)。"""
+        e5 = d.end["M5"]
+
+        def value(s):
+            k = int(np.searchsorted(e5, np.datetime64(s, "ns"), "right"))
+            return float(self.read.v6h.at(ln, d.n_at(tf, e5[k - 1])))
+        return value
 
     def trade(self, d, q):
         """q = step_cm の1行。-> (trade, 付け足し)"""
@@ -59,8 +68,8 @@ class Lines:
         if i in self.rows:
             x, r = self.rows[i]; scene_tf, decided = x.tf, x.time_utc
             if r.type == "1":
-                e, _w, ltf = self.K.M.row_line(d, np.datetime64(x.time_utc, "ns"), r, sg); ln = e["ln"]; end = d.end[ltf]
-                value = lambda s: self.K.BP.straight(ln, end, ltf, np.datetime64(s + FIVE, "ns")); line_tf = ltf
+                e, _w, ltf = self.K.M.row_line(d, np.datetime64(x.time_utc, "ns"), r, sg)
+                value = self.stepped(d, e["ln"], ltf); line_tf = ltf
             else:
                 value = lambda s, v=float(r.line_px): v; line_tf = r.tf
         else:
@@ -68,9 +77,7 @@ class Lines:
             ia, ib = (int(np.searchsorted(end, np.datetime64(y[f"{tag}_{k}_t"], "ns"), "left")) for k in "ab")
             pa, pb = float(y[f"{tag}_a_px"]), float(y[f"{tag}_b_px"]); ln = (ia, pa, ib, (pb - pa) / (ib - ia))
 
-            def value(s, ln=ln, tf=tf):                                  # step_ca と同じ:1本前の5分足が閉じた時の線の足の番号
-                k = int(np.searchsorted(e5, np.datetime64(s, "ns"), "right"))
-                return float(self.read.v6h.at(ln, d.n_at(tf, e5[k - 1])))
+            value = self.stepped(d, ln, tf)
             scene_tf, decided, line_tf = tf, t.brk_t, tf
         vals = pd.Series([float(value(s)) for s in starts], index=starts)
         E = float(q["入る値段"])

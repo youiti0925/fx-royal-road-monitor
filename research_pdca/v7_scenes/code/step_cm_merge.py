@@ -29,7 +29,7 @@ SPEC = {
     "勢い": ["step_ca_entry.csv.gz"],                                            # BP(step_cd_final の build() が読む)
     "4点": ["step_cj_points.csv.gz"],
 }
-FACTS = "step_ct_facts_entry.csv.gz"; NPART, NPROC = 12, 3                       # 入る時刻の事実は12に分け、同時は3つまで(4つだと3+1の2回になり速くならない)
+FACTS = "step_ct_facts_entry.csv.gz"; NPART, NPROC = 12, int(os.environ.get("CM_NPROC", "3"))                       # 入る時刻の事実は12に分け、同時は3つまで(4つだと3+1の2回になり速くならない)
 FROM_CL = ["K23", "K33", "K38"]            # この3つは BM の直しが勝つ(CK は前の決め方の式)
 CL_IF_CHANGED = ["K29", "K30"]             # BM の表が BM3 から変えた行だけ BM の答え。他は CK(CK が無い時は BM の表と同じ)
 RECOMPUTED = ["K47", "K48", "K49", "K50"]
