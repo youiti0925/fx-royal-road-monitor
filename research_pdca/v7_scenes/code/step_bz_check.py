@@ -41,7 +41,7 @@ def k10(ctx, T, sg, px, look_d, look_w):
 # ---------------- K33 ----------------
 def k33_one(ctx, tf, T, sg, gap3=4, fail=False, inside=False, tie=False):
     b = ctx["B"][tf]; n = br.n_at(b, T); m = -sg                        # 買い=底を裏返して山として読む
-    hi, lo, cl = (b["h"], b["l"], b["c"]) if m > 0 else (-b["l"], -b["h"], -b["c"])
+    hi, lo, cl = ctx["M"][(tf, m)]
     idx = ctx["PV"][(tf, m, tie)]; P = idx[(idx >= n - 210) & (idx <= n - 3)]; A = b["atr"][n - 1]; got = None
     if len(P) >= 3:
         a, q, e = P[-3:]
@@ -70,17 +70,18 @@ def k33(ctx, T, sg, tfs, **kw):
 
 
 # ---------------- K36 ----------------
-def k36(ctx, T, sg, tf, L, brk):
+def k36(ctx, T, sg, tf, L, brk, nobrk=False, nostop=False):
     """線 L(値段)・抜けの時刻 brk。-> (答え, 段, 抜けた足, 戻った足)"""
     b = ctx["B"][tf]; n = br.n_at(b, T); ib = br.n_at(b, brk - np.timedelta64(1, "ns")) if brk is not None else None
     if ib is None: return NG, "抜けの時刻が無い", None, None
     o, h, l, c, atr = (b[k] for k in ("o", "h", "l", "c", "atr")); bb = None
-    for i in range(max(1, ib - 1), min(n, ib + 3)):
+    if nobrk: bb = max(1, min(ib, n - 1))
+    for i in () if nobrk else range(max(1, ib - 1), min(n, ib + 3)):
         if abs(c[i] - o[i]) >= atr[i - 1] - 1e-9 and sg * (c[i] - L) > 0 and sg * (c[i - 1] - L) <= 1e-9: bb = i; break
     if bb is None: return NG, "②強い抜けの足が無い", None, None
     A = atr[bb - 1]; key = 0 if sg > 0 else 1; idx = ctx["P2"][tf][key]; x = h if sg > 0 else l
     idx = idx[(idx >= bb - 200) & (idx <= bb - 1) & (idx <= n - 3)]
-    if int((np.abs(x[idx] - L) <= .25 * A + 1e-9).sum()) < 2: return NG, "①抜ける前の止めが2回未満", bb, None
+    if not nostop and int((np.abs(x[idx] - L) <= .25 * A + 1e-9).sum()) < 2: return NG, "①抜ける前の止めが2回未満", bb, None
     if (sg * (c[bb + 1:n] - L) <= -.25 * A).any(): return NG, "抜けた後に反対側へ戻った", bb, None
     near = l if sg > 0 else h
     r = np.flatnonzero((sg * (near[bb + 1:n] - L) <= .25 * A) & (sg * (c[bb + 1:n] - L) > 0))
@@ -98,6 +99,7 @@ def context():
     ctx["P"] = {tf: (piv(B[tf]["h"], k), piv(-B[tf]["l"], k)) for tf, k in (("D", 5), ("W", 2))}
     ctx["P2"] = {tf: (piv(B[tf]["h"], 2), piv(-B[tf]["l"], 2)) for tf in ("M5", "M15", "H1", "H4", "D")}
     ctx["PV"] = {(tf, s, tie): piv(B[tf]["h"] if s > 0 else -B[tf]["l"], 2, tie) for tf in ("M5", "M15") for s in (1, -1) for tie in (False, True)}
+    ctx["M"] = {(tf, s): (B[tf]["h"], B[tf]["l"], B[tf]["c"]) if s > 0 else (-B[tf]["l"], -B[tf]["h"], -B[tf]["c"]) for tf in ("M5", "M15") for s in (1, -1)}
     return ctx
 
 
@@ -134,7 +136,8 @@ def main():
         o["K10_s3"] = NG if float(q.K10s_wall_pips) <= 3 * float(q.K10s_atr_tf_pips) + 1e-9 else OK
         o["K10_s2_wall_diff_pips"] = round(100 * s2 - float(q.K10s_wall_pips), 1)
         cur = r.K10
-        o["K10_cause"] = "" if o["K10_bz_tf"] == cur else ("山谷を見る本数(800・200本)" if o["K10_s1"] == cur else "測る値段(今の表は入る値段)" if o["K10_s2"] == cur else "ATRの出し方・値段(今の表の値を使うと合う)" if o["K10_s3"] == cur else "未確認")
+        o["K10_s4"] = NG if s2 <= 3 * float(q.K10s_atr_tf_pips) / 100 + 1e-9 else OK
+        o["K10_cause"] = "" if o["K10_bz_tf"] == cur else ("山谷を見る本数(800・200本)" if o["K10_s1"] == cur else "測る値段(今の表は入る値段)" if o["K10_s2"] == cur else "ATRの出し方(今の表のATRを使うと合う)" if o["K10_s4"] == cur else "壁の一覧の違い(今の表の壁とATRを使うと合う)" if o["K10_s3"] == cur else "未確認")
         for k in ("h1", "h4", "d"): o[f"K10_{k}_same"] = int(o[f"K10_bz_{k}"] == q[f"K10s_{k}"])
         # K33
         v, info, _ = k33(ctx, T, sg, ("M5", "M15")); o["K33_bz"] = v
@@ -163,15 +166,21 @@ def main():
             else:
                 v, stage, bb, back = k36(ctx, T, sg, ln.tf, L, dt(ln.time_utc)); b = ctx["B"][ln.tf]
                 o.update(K36_bz=v, K36_bz_stage=stage, K36_bz_brk="" if bb is None else str(b["end"][bb])[:16], K36_bz_back="" if back is None else str(b["end"][back])[:16])
-        v = o["K36_bz"]; cur = r.K36; raw = r.K36_raw; a = au.loc[r.id]; cause = ""; onband = ""
+        v = o["K36_bz"]; cur = r.K36; raw = r.K36_raw; a = au.loc[r.id]; cause = ""; on = {}
         if a.k36v7_tf:
-            L = float(a.k36v7_hi if sg > 0 else a.k36v7_lo); onband = k36(ctx, T, sg, a.k36v7_tf, L, dt(a.k36v7_brk_t))[0]
-        o["K36_on_band"] = onband
+            L = float(a.k36v7_hi if sg > 0 else a.k36v7_lo)
+            for key, kw in (("", {}), ("b", dict(nobrk=True)), ("s", dict(nostop=True)), ("bs", dict(nobrk=True, nostop=True))):
+                on[key] = k36(ctx, T, sg, a.k36v7_tf, L, dt(a.k36v7_brk_t), **kw)[0]
+        o["K36_on_band"] = on.get("", "")
         if v != cur:
-            if onband == cur: cause = "線の選び方(今の表は近い帯、こちらは場面の線)"
+            if on.get("") == cur: cause = "線の選び方(今の表は近い帯、こちらは場面の線)"
             elif raw in ("もみ合い", "広い"): cause = f"今の表だけの決まり({raw}は×)"
             elif raw == "○(離れた)": cause = "今の表だけの決まり(今の値段が離れていれば○にしない)"
             elif raw == "×(候補なし)": cause = "今の表は帯の候補なし"
+            elif raw == "割れた": cause = "割れたの決め方(今の表は×)"
+            elif on.get("b") == cur: cause = "強い抜けの決め方(帯で②を今の表の抜けにすると合う)"
+            elif on.get("s") == cur: cause = "止め2回の数え方(帯で①を今の表にすると合う)"
+            elif on.get("bs") == cur: cause = "①②の両方の決め方"
             else: cause = "未確認"
         o["K36_cause"] = cause
         o["K36_flip_only"] = OK if raw in (OK, "○(離れた)") else cur          # 別の読み(離れたも○)。主の列にはしない
@@ -185,6 +194,10 @@ def main():
         who = set(d.who_h4_h1) - {"B"}; c3 = bd3.loc[r.id]
         o.update(K29_now_Aok=int(d.K31 == OK), K29_now_Anear=int("A" in who), K29_now_Bok=int(c3.b_now == OK), K29_now_Cok=int(d.K36 == OK), K29_now_Cnear=int("C" in who), K29_now_n=int(c3.k30_now_h4), K29_now=c3.k29_now_h4)
         o["K29_cause"] = "" if o["K29_bz"] == r.K29 else ("今の表は近さ(1時間足ATR1つ以内)とBの型の線も使う" if r.K29 == OK else "今の表は近さ・現在の位置も見る" if r.K29 == NG else "未確認")
+        cn = int("C" in who); bn = int(c3.k30_now_h4) - int("A" in who) - cn
+        o["K29_fix"] = OK if r.K31 == OK and bn == 1 and cn == 1 else NG
+        o["K29_fix_nonear"] = OK if r.K31 == OK and c3.b_now == OK and d.K36 == OK else NG
+        o["K29_old_A"] = d.K31
         out.append(o)
     R = pd.DataFrame(out); assert len(R) == 9585
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順BZ の作り直し(決まりは notes/step_bz.md)。止める条件ではない。勝ち負けは計算していない。\n"
@@ -215,6 +228,10 @@ def main():
     A, An, Bq, C, Cn = (R[f"K29_now_{k}"] == 1 for k in ("Aok", "Anear", "Bok", "Cok", "Cnear"))
     for name, q in (("A(K31○)", A), ("A&近い", An), ("B(b_now○)", Bq), ("C(K36○)", C), ("C&近い", Cn), ("A&B&C(近さなし)", A & Bq & C), ("近い3つ=K29○", R.K29_now == OK), ("近い数2", R.K29_now_n == 2), ("近い数1", R.K29_now_n == 1), ("近い数0", R.K29_now_n == 0)):
         add("K29_今の表の段", name, q.sum())
+    for c in ("K29_fix", "K29_fix_nonear", "K29_old_A"):
+        for v, n in R[c].value_counts().items(): add(c, v, n)
+    for (a, b), n in pd.crosstab(R.K29_old_A, X.K31).stack().items(): add("K29が使うA×今の主のK31", f"{a}/{b}", n)
+    for (a, b), n in pd.crosstab(X.K33, X.tf).stack().items(): add("今のK33×行の足", f"{a}/{b}", n)
     for c in ("bz_K56", "bz_K56_スプレッド込み"):
         for (f, v), n in p.groupby(["形", c]).size().items(): add(f"K56 {f} {c}", v, n)
     add("K56 2倍以上だがスプレッド込みで割れる", "行", ((p.bz_K56 == OK) & (p["bz_K56_スプレッド込み"] == NG)).sum())
@@ -223,8 +240,11 @@ def main():
     add("K56 今の表×元の列", "違う", (ba5.K56_s6_t10.values != X.K56_raw.values).sum())
     rr = pd.to_numeric(ba5.rr_s6_t10, errors="coerce")
     add("K56 元の列の○×と倍率2.0", "違う", (rr.notna() & ((rr >= 2) != (ba5.K56_s6_t10 == OK))).sum())
+    for i in np.flatnonzero((rr.notna() & ((rr >= 2) != (ba5.K56_s6_t10 == OK))).values): add("K56 違いの行", f"{ba5.index[i]} 倍率{rr.iloc[i]} {ba5.K56_s6_t10.iloc[i]}", 1)
     pd.DataFrame(rows).to_csv(TAB / "step_bz_answers.csv", index=False)
-    print(pd.DataFrame(rows).to_string(index=False), round(time.time() - t0), "秒")
+    A = pd.DataFrame(rows); q = A[A.column.str.contains("cause|K29_fix|K29が|K29_old|今のK33×|K56 違|K36_bz×|K29_bz$")]
+    rows_ = q.to_dict("records")
+    print(pd.DataFrame(rows_).to_string(index=False), round(time.time() - t0), "秒")
 
 
 if __name__ == "__main__":
