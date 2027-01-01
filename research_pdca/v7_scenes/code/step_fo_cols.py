@@ -43,7 +43,7 @@ def k27_tri(d, C, r):
     assert brk and brk <= r["入る時刻_utc"][:16] and C["dn4"].at[i, "足"] == tf, (i, brk, tf)
     k = "upper" if sg > 0 else "lower"; end = d.end[tf]; ia, ib = (int(np.searchsorted(end, ns(q[f"{k}_{x}_t"]), "left")) for x in "ab")
     va, vb = float(q[f"{k}_a_px"]), float(q[f"{k}_b_px"]); ln = (ia, va, ib, (vb - va) / (ib - ia), [])
-    s = dict(xl=dict(d=d, tf=tf, sg=sg), e=dict(ln=ln), tf=tf, sg=sg, rep=types.SimpleNamespace(type="1"))
+    s = dict(xl=dict(d=d, tf=tf, sg=sg), e=dict(ln=ln), tf=tf, line_tf=tf, sg=sg, rep=types.SimpleNamespace(type="1"))
     o = BI.k27_cols(d, s, brk); st = KB.step10(d, tf, brk, sg)
     lv = float(va + ln[3] * (d.n_at(tf, ns(brk) - np.timedelta64(5, "m")) - ia))
     m = dict(K27_足=tf, K27_抜けた足=brk, K27_step10=st[3], K27_step10_差pips=st[4], K27_値幅の比=o["k27_squeeze_ratio_10"], K27_値幅が縮んだ=o["k27_squeeze_10"],
@@ -85,7 +85,7 @@ def k42(d, C, r, backs):
 def k09(d, C, r):
     i = r["id"]; T_s = r["入る時刻_utc"][:16]; Te = ns(T_s); side = r["向き"]; sg = 1 if side == "買い" else -1; E = float(r["入る値段"])
     k31, b31 = D5.k31_of(d, Te, sg); f = D5.facts(d, Te, sg, k31, b31)
-    q = read.read_data(d, Te)["pull_low" if sg > 0 else "rally_high"]; px, pt, _b, _o = D5.CK.base_point(d, Te, sg, q)
+    q = read.pull(d, Te, sg); px, pt, _b, _o = D5.CK.base_point(d, Te, sg, q)
     FT = {i: dict(sg=sg, extreme=None if px is None else float(px), extreme_t=None if pt is None else str(pt), close=f["close"], atr4=f["atr4"], h4_lines=f["h4_lines"], d_lines=f["d_lines"], dwave=f["dwave"])}
     cx = D5.BY.context(*C["BP"], FT, dict(id=i, time_utc=T_s, side=side, K31=k31)); v, got = D5.BY.answer(cx, set("acdef") | {"b"})
     main = C["fa2"].at[i, "K09_main"] if i in C["fa2"].index else ""
@@ -121,7 +121,7 @@ def part(i, n, sec):
         if r["id"] in done: continue
         if time.time() - T0 > sec: break
         done[r["id"]] = one(d, C, r, backs)
-        if k % 100 == 0: p.write_bytes(pickle.dumps(done))
+        if k % 40 == 0: p.write_bytes(pickle.dumps(done))
     p.write_bytes(pickle.dumps(done)); print("part", i, len(done), "/", len(R))
 
 
@@ -166,7 +166,8 @@ def check(i_, n_, sec):
         px = h if sg > 0 else l; w = read.WING[tf]; others = []
         for j in range(ref - 100, ref - w):
             side = px[j - w:j].tolist(); right = px[j + 1:j + w + 1].tolist()
-            peak = (px[j] > max(side) and px[j] >= max(right)) if sg > 0 else (px[j] < min(side) and px[j] <= min(right))
+            eq = tf in ("M5", "M15")                                   # read.pivots: 5分・15分は両隣2本、同じ値は両方
+            peak = (px[j] > max(side) or (eq and px[j] >= max(side))) and px[j] >= max(right) if sg > 0 else (px[j] < min(side) or (eq and px[j] <= min(side))) and px[j] <= min(right)
             if peak and abs(float(px[j]) - line) <= .5 * A + 1e-6 and j not in (ia, ib): others.append(j)
         up = D5.BI.BH.bar_cols(d, ns(r["K27_抜けた足"]), sg)["K08_strict_fs"]
         mine = (OK if st else NG, OK if sq else NG, OK if others else NG, up); table_ = (r["K27_step10"], r["K27_値幅が縮んだ"], r["K27_線の向こうに注文"], r["K27_上の足と同じ向き"])

@@ -1,0 +1,6 @@
+# 実験。観測専用 / 売買未使用。手順DW6(add4)。dw6 で増えた 4 行だけ。列名は元の表と同じ。作り方 code/step_dw6_add4.py。勝ち負けは読んでいない。
+id,数える組,W_shape,W_shape2,W_nearly_same,D_shape,D_shape2,D_nearly_same,H4_shape,H4_shape2,H4_nearly_same,H1_shape,H1_shape2,H1_nearly_same,M15_shape,M15_shape2,M15_nearly_same,M5_shape,M5_shape2,M5_nearly_same,K13_new
+R0625,主,上,上,False,上,上,False,レンジ,レンジを上へ抜けた,False,レンジ,レンジ,False,崩れた,崩れた,False,上,上,False,○
+R2444,主,崩れた,崩れた,False,レンジ,レンジ,False,崩れた,崩れた,True,上,上,False,レンジ,レンジ,False,下,下,False,○
+X5027,主,上,上,False,上,上,False,レンジ,レンジを上へ抜けた,False,上,上,False,崩れた,崩れた,False,上,上,False,○
+R2410,重ね,崩れた,崩れた,False,レンジ,レンジ,False,レンジ,レンジを下へ抜けた,True,下,下,False,下,下,False,下,下,False,○

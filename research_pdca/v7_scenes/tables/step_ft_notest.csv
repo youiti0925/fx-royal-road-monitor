@@ -1,0 +1,21 @@
+項目,段階,内容,足りない側,○_1年目,○_2年目,×_1年目,×_2年目,○でも×でもない
+K02,1,"A dated calendar of danger events (FOMC, BOJ/ECB/BOE, CPI, PCE, NFP, GDP, official speeches) from a named real source covers the whole study period; periods without calendar are excluded or flagged, never counted as clear.",×,831,653,0,0,209
+K03,1,No new entry when a high-impact release is within 60 minutes before or after.,×,909,739,28,17,0
+K05,1,"When officials use escalation wording or price is near the intervention band (USD/JPY 158-162), the yen-selling (long) side is forbidden; if statement data is not collected the study says so and flags yen pairs.",×,932,754,4,0,3
+K07,2,"Trend direction is judged on weekly, daily, 4-hour and 1-hour charts, top-down, before the entry timeframe is looked at; every layer gets a recorded answer (unknown allowed, skipping not allowed).",×,936,754,0,0,3
+K13,3,"Market structure is classified by Dow theory from confirmed swing highs and lows (HH, HL, LH, LL) into uptrend, downtrend or range on each timeframe, and the swings used are drawn.",×,936,754,0,0,3
+K17,4,"A slanted trendline follows the owner rule: it starts at the lowest low (or highest high) of the period, its two end points are at least 20 candles apart, and it has at least 2 touches not counting the two end points.",×,149,107,0,0,1437
+K18,4,"When several lines fit the same period, only the steepest one / the one from the most extreme start is kept.",×,121,84,28,23,1437
+K23,4,"A horizontal line is adopted only after the 4 filters: drawable on a higher timeframe, 3 or more touches (2 or fewer is weak), near a round number, and broken fewer than 3 times.",○,4,12,866,696,115
+K28,4,"A line or neckline counts as broken only by a candle body close beyond it of about ATR x0.3 or more, with the next candle continuing in the same direction.",×,936,754,0,0,3
+K29,5,"The triple confluence is tested exactly as written in the material: the three axes are (A) Fibonacci 50-61.8% zone, (B) lower-timeframe reversal pattern, (C) support/resistance flip line; generic substitutes are not allowed under that name.",○,0,1,913,741,38
+K30,5,"Axis count decides: 1 axis or fewer = stay out, 2 axes = candidate with smaller size, 3 axes = main entry; results are reported separately per axis count.",○,12,12,901,730,38
+K31,5,"Axis A: price has reached the 50-61.8% retracement zone of the latest trend leg; the Fibonacci is drawn low to high in an uptrend and high to low in a downtrend, never the other way.",○,28,12,447,348,858
+K44,7,"Indicators are support only: no entry may have an indicator (RSI, MACD, SMA/EMA, Bollinger) as its only or deciding reason, and direction must not come from an indicator vote.",×,936,754,0,0,3
+K47,8,"Before entry the eight items are each recorded as agree / disagree / unknown for the trade direction: higher-timeframe direction, Dow structure, support/resistance, chart pattern, candle reaction, indicators, fundamentals, risk position.",×,913,742,0,0,38
+K48,8,"If in doubt, stay out: when the signs are split the result is no entry (hold).",○,2,1,812,651,227
+K50,8,"The six checklist questions are answered for every entry (Dow trend clear, a supporting line can be drawn, higher and lower timeframe agree, moving average/Bollinger support the trend side, clear price action occurred, a clear stop point exists); a ""no"" means wait. The indicator question (4th) contradicts the owner rule that indicators are support only, so it is recorded but does not block until the owner decides.",○,24,19,889,723,38
+K52,9,"Stop and target are decided before the entry, recorded at signal time, and not moved afterwards.",×,937,756,0,0,0
+K54,9,"A stop that is only an ATR multiple or a fixed distance, and tuning the stop width as the main lever, are not the method.",×,937,756,0,0,0
+K56,9,"Reward is at least 2 times the risk (RR 1:2 or better), computed from the entry, stop and target fixed before entry; below 2.0 there is no trade.",×,937,756,0,0,0
+K59,10,"After results, every trade is reviewed with the owner questions: what was aligned on wins, what was missing on losses, conditions under which it should not have entered, stop position bad?, entry position bad?, against the higher timeframe?, against fundamentals?, no line or reason?",○と×,0,0,0,0,1693

@@ -62,7 +62,7 @@ def alt_k41(d, atrs, sg, T_s, k40, t40, tf40, k24, start):
         col = int(np.sign(c[j] - o[j])); pcol = int(np.sign(c[j - 1] - o[j - 1])); hi, lo = max(o[j], c[j]), min(o[j], c[j]); phi, plo = max(o[j - 1], c[j - 1]), min(o[j - 1], c[j - 1])
         long_ = int(round(wick * 1000)) > int(round(body * 1000))
         engulf = col == sg and pcol == -sg and hi >= phi - 1e-9 and lo <= plo + 1e-9 and body > pb and body >= .5 * A - 1e-9
-        harami = col == sg and hi <= phi + 1e-9 and lo >= plo - 1e-9
+        harami = col == sg and h[j] <= phi + 1e-9 and l[j] >= plo - 1e-9          # 足全部(高値・安値)が前の足の実体の中
         big = col == sg and body >= 2 * A
         if long_ or engulf or harami or big: hit.append(j)
     return (OK if hit else NG), (str(d.end[tf][hit[-1]])[:16] if hit else ""), len(hit)

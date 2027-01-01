@@ -1,0 +1,6 @@
+# 実験。観測専用 / 売買未使用。手順DW6(add4)。dw6 で増えた 4 行だけ。列名は元の表と同じ。作り方 code/step_dw6_add4.py。勝ち負けは読んでいない。
+id,K25_pair,K02_old,K02_fix,K25_fix,K25_src,K25_why_na,K25_shape,K25_tf,K25_brk_line,K25_brk_t,K25_both_valid,K25_cross_t,K25_upper_at_entry,K25_lower_at_entry
+R0625,対象外,分からない,分からない,対象外,,,,,,,,,,
+R2444,対象外,○,○,対象外,,,,,,,,,,
+X5027,対象外,分からない,分からない,対象外,,,,,,,,,,
+R2410,対象外,○,○,対象外,,,,,,,,,,
