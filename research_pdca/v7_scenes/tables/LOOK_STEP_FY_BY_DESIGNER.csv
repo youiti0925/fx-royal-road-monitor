@@ -42,3 +42,11 @@ docs/research/v7_scenes/step_fy/TRY_K18_v2.png,yes,○ の 2 本は始まりが�
 docs/research/v7_scenes/step_fy/TRY_K25_v6.png,half,○ の 2 つは狭くなる形が無く合う。R0420 は 2 本の間で × が合う。R1714 の × も合うが、理由の文が違う:132.350 は上 132.381 と下 132.103 の間にいるのに「逆の側の線を抜けている」と書いてある
 docs/research/v7_scenes/step_fy/TRY_K38.png,half,○ × は 4 場面とも目と合う。直す所:山谷に丸が無い。X0010 は文が「二つの山」、名前の欄が「三尊」
 docs/research/v7_scenes/step_fy/TRY_K20_v2.png,yes,○ 2 つは入る値段のそばに消えた線が無い。× 2 つは、入る値段から 6.3・4.7 pips の所に、条件だけで消えた線(赤)がある。赤い線の端は 2 つとも目に見える谷に乗っている
+docs/research/v7_scenes/step_fy/TRY_K13_v3.png,half,2 場面×6 つの足の山 2・谷 2 を値段で照らした。12 個とも答えの文(上・下・レンジ・抜けた)と合う。一番上の赤い注意書きが 1 つ目の場面の題と重なって読めない
+docs/research/v7_scenes/step_fy/TRY_K20_v3.png,yes,中身は v2 と同じで字だけ変わった。○ 2 つは近くに消えた線が無く、× 2 つは 6.3・4.7 pips の所に赤い線がある
+docs/research/v7_scenes/step_fy/TRY_K22_v2.png,half,○ 2 つは入る値段の 5.3・6.2 pips 下に斜めの線があり、端は目に見える山谷に乗る。× の 1 つ目は線が 19 pips 以上離れている。× の 2 つ目(X1095)は斜めの線が無いのに、文が「一番近い線は?本分」と書いてある
+docs/research/v7_scenes/step_fy/TRY_K23_v2.png,half,○× は文と合うが、「止まり 4 回」の止まった所が絵の外か印が無く、絵では数えられない。後ろの線・前の線という名前も分かりにくい
+docs/research/v7_scenes/step_fy/TRY_K25_v7.png,half,○ 2 つは狭くなる形が見えない。× 2 つは入る値段が 2 本の線の間。R1714 は線がすぼまって見えるのに、形の状態の欄が「収束なし」で文と合わない(値の欄が古い)
+docs/research/v7_scenes/step_fy/TRY_K27_v2.png,half,4 つとも文の ○× は絵の向きと合う(X5047 は抜ける前に安値が下がっている)。R1551 は前の大きい下げで縮み、高値の切り下げ 1.9 pips が見えない。抜けた足の札が 2 枚ずつ重なる
+docs/research/v7_scenes/step_fy/TRY_K38_v2.png,yes,X6401 は山 2 つが左 20 本で一番高く、R2638 は底 2 つが一番低い。X0010 は左の 20 本の中に 115.88 があり、型より外。X5047 に目に見える型は無い
+docs/research/v7_scenes/step_fy/TRY_K42.png,half,○ 2 つは確認の足が抜けた向きの大きい足。× 2 つは抜けた後に大きい足が見えない。本数が多くて足が細く、抜けた足の札が 2 枚ずつ重なる
