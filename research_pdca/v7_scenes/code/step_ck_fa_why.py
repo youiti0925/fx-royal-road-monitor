@@ -5,7 +5,12 @@ from pathlib import Path
 import pandas as pd
 TAB = Path(__file__).resolve().parents[1] / "tables"
 rd = lambda f: pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False)
-A = rd("step_fa_cols.csv.gz"); old = rd("step_ck_reasons.csv.gz").set_index(["item", "id"])
+A = rd("step_fa_cols.csv.gz"); W = rd("step_fa2_add4.csv.gz")     # 増えた 4 行(BI)
+A = A.set_index("id")     # 空の欄と無い行だけ埋める
+for r in W.to_dict("records"):
+    for c in [c for c in W.columns if c != "id" and not c.startswith("K09_main")]:
+        if r["id"] not in A.index or c not in A or A.at[r["id"], c] in ("", None): A.loc[r["id"], c] = r[c]
+A = A.reset_index().fillna(""); old = rd("step_ck_reasons.csv.gz").set_index(["item", "id"])
 T5 = rd("step_cx2_trirows5.csv.gz").set_index("id"); CX = rd("step_cx2b_cols.csv.gz").set_index("id")
 TR = rd("step_cx2_trireasons.csv.gz"); TR = TR.set_index(["id", "項目" if "項目" in TR else "item"])
 out = []
@@ -13,7 +18,7 @@ for r in A.to_dict("records"):
     i = r["id"]
     for k, w in (("K17", "K17_18_why"), ("K18", "K17_18_why"), ("K25", "K25_why")):
         a = r[k + "_new"]; why = r[w]
-        if not why and a == r[k + "_old"]:
+        if not why and a == r[k + "_old"] or not why and k == "K25" and not r[k + "_old"]:
             if k == "K25":
                 if r["K25_from"] == "三角の表" and i in T5.index: why = T5.at[i, "K25_why"]
                 elif r["K25_state"]: why = f"収束の状態={r['K25_state']}(出どころ {r['K25_from']})"

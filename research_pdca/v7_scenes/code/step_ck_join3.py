@@ -24,26 +24,63 @@ def load(tab, name):
     p = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None)
     if p is None: return None
     key = (str(p), p.stat().st_mtime_ns, p.stat().st_size)          # 同じ表は1回だけ読む
-    A = tab / ADD                                                   # 足りない行だけ足す表(元の表・列・id・値)
-    if A.exists(): key += (A.stat().st_mtime_ns, A.stat().st_size)
+    adds = add_paths(tab)                                           # 足りない行だけ足す表
+    for A in adds: key += (A.stat().st_mtime_ns, A.stat().st_size)
+    F = tab / PATCH.get(name, "-")                                  # 利確が変わった行だけの上書き(step_fe)
+    if F.exists(): key += (F.stat().st_mtime_ns, F.stat().st_size)
     if key not in _READ:
         t = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
-        _READ[key] = added(tab, name, t) if A.exists() else t
+        if adds: t = filled(tab, name, added(tab, name, t))
+        _READ[key] = patched(tab, name, t) if F.exists() else t
     return _READ[key]
 
 
 ADD = "step_dw6_add4.csv"
+ADD_WIDE = "step_fa2_add4.csv.gz"
+PATCH = {"step_dw6_cols": "step_fe_cols.csv"}     # 利確の 2 行は土台 step_dw7_main に入っている
+
+
+def patched(tab, name, t):
+    """利確を置き直した行だけ書き換える。書き換える前の値が「前」の値と違えば止める。"""
+    a = pd.read_csv(tab / PATCH[name], comment="#", dtype=str, keep_default_na=False)
+    t = t.set_index("id", drop=False).copy()
+    for r in a[a.id.isin(t.index) & (a["前"] != a["新"]) & a["項目"].isin(t.columns)].to_dict("records"):
+        i, k = r["id"], r["項目"]
+        assert t.at[i, k] in (r["前"], r["新"]), ("前の値が違う", i, k, t.at[i, k], r["前"])
+        t.at[i, k] = r["新"]
+        if r["理由"] and k + "_理由" in t: t.at[i, k + "_理由"] = r["理由"]
+    return t.reset_index(drop=True)
+
+
+def add_paths(tab):
+    return [p for p in (tab / ADD, tab / ADD_WIDE) if p.exists()]
 
 
 def add_rows(tab):
-    a = pd.read_csv(tab / ADD, comment="#", dtype=str, keep_default_na=False).rename(columns={"表": "元の表", "元の表の名前": "元の表"})
-    a["元の表"] = a["元の表"].str.replace(r"^.*/|\.csv(\.gz)?$", "", regex=True)
-    return a
+    """足りない行の表。ADD は縦持ち(元の表・列・id・値)、ADD_WIDE は横持ち(K09_main で始まる列は step_fa2_cols、ほかは step_fa_cols)。"""
+    rd = lambda p: pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+    out = []
+    if (tab / ADD).exists():
+        a = rd(tab / ADD).rename(columns={"表": "元の表", "元の表の名前": "元の表"})
+        a["元の表"] = a["元の表"].str.replace(r"^.*/|\.csv(\.gz)?$", "", regex=True); out.append(a)
+    if (tab / ADD_WIDE).exists():
+        w = rd(tab / ADD_WIDE).melt(id_vars="id", var_name="列", value_name="値")
+        w["元の表"] = ["step_fa2_cols" if c.startswith("K09_main") else "step_fa_cols" for c in w["列"]]; out.append(w)
+    return pd.concat(out, ignore_index=True).fillna("") if out else pd.DataFrame(columns=["元の表", "列", "id", "値"])
+
+
+def filled(tab, name, t):
+    """横持ちの足し表の行が元の表に空で有る時は、空の欄だけ埋める(空でない欄は変えない)。"""
+    if name not in ("step_fa_cols", "step_fa2_cols") or not (tab / ADD_WIDE).exists(): return t
+    t = t.set_index("id", drop=False).copy()
+    for r in add_rows(tab).to_dict("records"):
+        if r["元の表"] == name and r["id"] in t.index and r["列"] in t and t.at[r["id"], r["列"]] == "": t.at[r["id"], r["列"]] = r["値"]
+    return t.reset_index(drop=True)
 
 
 def added(tab, name, t):
     """表に無い id の行だけを足す(ある行は書き換えない)。項目が縦に並ぶ表は (id, 項目) で見る。"""
-    a = add_rows(tab); a = a[a["元の表"] == name]
+    a = add_rows(tab); a = a[a["元の表"].isin((name, "step_dw6_main" if name == "step_dw7_main" else name))]
     if not len(a): return t
     long = next((c for c in ("item", "項目") if c in t), "")
     new = {}
@@ -93,6 +130,9 @@ def module(tab, name):
     return _MOD[p]
 
 
+EARLY = ("損切りの位置", "ax_fib", "ax_pat_m162", "ax_flip", "axis_n", "K29", "K30", "届いた線", "逆の型", "線なしの答え")   # 後の二段が読む列
+
+
 def second(tab, P, ids, got, bad):
     """2段目: 1段目でつないだ列だけを行にして、設定の関数を呼ぶ。-> {(項目, 形): (答え, 理由)}"""
     out = {}
@@ -105,6 +145,8 @@ def second(tab, P, ids, got, bad):
             except (KeyError, ValueError) as ex: err.append(f"{i}:{ex}")
         if err: bad.append(f"{k}/{shape}: 2段目を作れない {len(err)}行 {err[0]}"); continue
         out[k, shape] = res
+        if k in EARLY:
+            got.setdefault(k, {}).update({i: v[0] for i, v in res.items()}); got.setdefault(f"{k}_理由", {}).update({i: v[1] for i, v in res.items()})          # 後の二段が読む
     return out
 
 
@@ -244,7 +286,7 @@ def build(tab):
                 if w: d.append(f"{i}:{w}")
             except (KeyError, ValueError): err += 1
         if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
-    A = set(add_rows(tab)["id"]) if (tab / ADD).exists() else set()
+    A = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
     bad += left_over(tab, P, got)
     return P, ids, got, moved, bad
@@ -299,7 +341,7 @@ def sources(tab, P, ids, got, text_made_rows=None):
     for c in cols:
         for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
             where = f"形={p['形']}"
-            if p["種類"] == "二段" or p["上書きの表"] or "+" in p["元の表"] or p["絞り"] or p["鍵の直し"]:
+            if p["種類"] == "二段" or p["上書きの表"] or "+" in p["元の表"] or p["絞り"] or p["鍵の直し"] or (tab / PATCH.get(p["元の表"], "-")).exists():
                 made.setdefault(c, {}).update({i: got[c][i] for i in ids[p["形"]]}); src, col = None, c
             else:
                 src = next(q for q in (tab / f"{p['元の表']}.csv.gz", tab / f"{p['元の表']}.csv") if q.exists()); col = p["列"]

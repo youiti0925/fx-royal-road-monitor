@@ -83,7 +83,8 @@ def cut(i):
     done = {"R0603", "R2015", "R1141", "X1951", "R1840", "X2603"}                  # 先に見た 6 行(違い 0)
     Y = X.set_index("id", drop=False).loc[sorted((q for q in X.id if q not in done), key=lambda q: hashlib.sha256(q.encode()).hexdigest())[:int(i)]]
     for q in Y.to_dict("records"):
-        x = T[q["id"]]; o_ = C.cut(x["時刻"][:16]); J0 = C.J
+        x = T[q["id"]]; t5 = np.datetime64(x["時刻"][:16], "m"); t5 = t5 - np.timedelta64(int(x["時刻"][14:16]) % 5, "m")   # 5分の区切りまでさかのぼって消す(途中の足を作らない)
+        o_ = C.cut(str(t5)); J0 = C.J
         o_.J.R = {x["id"]: J0.R[x["id"]]}; o_.J.one = type(J0).one.__get__(o_.J)
         o = one(o_, x); d = [k for k in o if str(o[k]) != q[k]]
         if d: bad.append((q["id"], d))

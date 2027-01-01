@@ -41,7 +41,7 @@ def dc_path(base):
 def changed(base):
     """dw5 と損切り・利確・利確の種類が違う id。"""
     A, B = rd(BASE).set_index("id"), rd(base).set_index("id")
-    assert set(A.index) == set(B.index), "行が違う"
+    assert set(A.index) <= set(B.index), "前の表の行が消えた"          # 増えた行は cols の add_new
     B = B.loc[A.index]
     return {i for i in A.index if any(A.at[i, c] != B.at[i, c] for c in ("利確の種類",)) or any(abs(float(A.at[i, c]) - float(B.at[i, c])) > 1e-6 for c in ("損切り", "利確"))}
 
@@ -89,6 +89,38 @@ def k53_new(text, rtype, right_px, sg, stop):
     return OK if k else NG
 
 
+def entry_data():
+    sp = importlib.util.spec_from_file_location("dw5db", HERE / "code/step_db_tri.py"); D = importlib.util.module_from_spec(sp); sp.loader.exec_module(D)
+    return D, D.A.load()[2]
+
+
+def atr5(d, t):
+    return float(d.X["atr"]["M5"][d.n_at("M5", np.datetime64(t, "ns")) - 1])
+
+
+def cf_k53(D, d, M, i, stop):
+    """確かめ後の三角の K53。step_db_tri の抜け(step_bl_table.trade)と同じ式: 抜けを確かめた線の値段が損切りより 5分ATR×0.5 以上内側。"""
+    b = rd("step_cx2_trirows.csv.gz").set_index("id").at[i, "元のid"]; y = rd("step_bl_tri.csv.gz").set_index("id", drop=False).loc[b]
+    sg = 1 if M.at[i, "向き"] == "買い" else -1; ln = D.line(d, y, "upper" if sg > 0 else "lower")
+    j = d.n_at("M5", D.NS(rd("step_cx2_tri_confirmed.csv.gz").set_index("id").at[b, "次の足_終わり"])) - 1
+    lp = float(D.at(ln, d.n_at(y["tf"], D.CY.read.prev5(d, j))))
+    return OK if sg * (lp - stop) >= .5 * atr5(d, M.at[i, "入る時刻_utc"]) - 5e-4 else NG
+
+
+def add_new(ids, M, ck, W, S0, ba, d):
+    """dw5 に無かった行(前は損切りが置けなかった)。ck に行が無いので、損切りを読む項目と K52・K57 をここで付ける。"""
+    e2 = rd("step_bj_e2.csv.gz").set_index("id"); bb = rd("step_bb_royal_rows.csv.gz").set_index("id")
+    for i in ids:
+        sg = 1 if M.at[i, "向き"] == "買い" else -1; stop = float(M.at[i, "損切り"])
+        assert M.at[i, "形"] == "e2" and ba.at[i, "rep_type"] == "1", i
+        o = sg * (float(e2.at[i, "e2_line_px"]) - stop); a5 = atr5(d, M.at[i, "入る時刻_utc"])
+        row = {c: "" for c in ck.columns}
+        row.update(K28=bb.at[i, "K28"], K52=OK, K53=OK if o >= .5 * a5 - 6e-4 else NG, K54=OK, K56=OK if two(M, i, stop, M.at[i, "利確"]) else NG,
+                   K57=OK if any(k != "1時間足の小さい山谷" for k in M.at[i, "利確の種類"].split("・")) else NG)
+        ck.loc[i] = pd.Series(row); W.loc[i, "利確_今"] = M.at[i, "利確"]; S0[i] = M.at[i, "損切り"]
+        print("増えた行", i, "線", e2.at[i, "e2_line_px"], "損切り", stop, "内側", round(100 * o, 2), "要る", round(50 * a5, 2))
+
+
 def cols(base=BASE, out="step_dw5_cols.csv.gz"):
     M = rd(base).set_index("id"); S0 = rd(BASE).set_index("id").損切り; W = rd("step_dw4_target3.csv.gz").set_index("id")
     if base != BASE:
@@ -103,14 +135,23 @@ def cols(base=BASE, out="step_dw5_cols.csv.gz"):
     verdict = lambda v: NG if NG in v else UNK if UNK in v else OK
     assert all(verdict([d3.at[i, c] for c in eight]) == d3.at[i, "K48_fix"] for i in d3.index)
     rows = []; note = dict(K56式と前が違う=0, K48式と前が違う=0)
+    added = [i for i in M.index if i not in S0.index]; D = d = None
+    if base != BASE:
+        tri = rd("step_bl_tri.csv.gz").set_index("id")
+        D, d = entry_data(); S0 = S0.copy(); add_new(added, M, ck, W, S0, ba, d)
     for i in M.index:
         iscf = i in cf.index; src = cf if iscf else ck; stop, tp0, tp1 = M.at[i, "損切り"], W.at[i, "利確_今"], M.at[i, "利確"]
         g = lambda k: src.at[i, k]
         moved = abs(float(stop) - float(S0[i])) > 1e-6; st0 = S0[i]
         k53_0 = g("K53"); k53 = k53_0
         if moved:
-            assert not iscf, (i, "確かめ後の三角の損切りが変わった。作り方が無い")
-            k53 = k53_new(why53[i], ba.at[i, "rep_type"], ba.at[i, "k53_right_px"], 1 if M.at[i, "向き"] == "買い" else -1, float(stop))
+            if iscf:
+                assert cf_k53(D, d, M, i, float(st0)) == k53_0, (i, "前の K53 が式と違う")
+                k53 = cf_k53(D, d, M, i, float(stop))
+            elif M.at[i, "形"] == "c":                                      # 三角の抜け: 抜けの線(c_line_px)が損切りより 5分ATR×0.5 以上内側
+                f = lambda st: OK if (1 if M.at[i, "向き"] == "買い" else -1) * (float(tri.at[i, "c_line_px"]) - float(st)) >= .5 * atr5(d, M.at[i, "入る時刻_utc"]) - 5e-4 else NG
+                assert f(st0) == k53_0, (i, "前の K53 が式と違う"); k53 = f(stop)
+            else: k53 = k53_new(why53[i], ba.at[i, "rep_type"], ba.at[i, "k53_right_px"], 1 if M.at[i, "向き"] == "買い" else -1, float(stop))
             assert k53, (i, "K53 を作り直せない")
         o = dict(id=i, 形=M.at[i, "形"], 組_合わせ=M.at[i, "組_合わせ"], 利確_前=tp0, 利確=tp1, 利確が変わった=OK if abs(float(tp0) - float(tp1)) > 1e-6 else NG)
         t0, t1 = two(M, i, st0, tp0), two(M, i, stop, tp1)
@@ -126,7 +167,7 @@ def cols(base=BASE, out="step_dw5_cols.csv.gz"):
         old48 = g("K48") if iscf else ck.at[i, "K48"]
         if old48 not in (OK, NG, UNK): v48 = old48          # まだ作っていない(落ちた行)
         elif pos_(k53, t1) == NG: v48 = NG
-        elif iscf: assert pos_(k53_0, t0) == pos_(k53, t1), i; v48 = old48
+        elif iscf: v48 = old48 if pos_(k53_0, t0) == pos_(k53, t1) else pos_(k53, t1)
         else:
             v = verdict([d3.at[i, c] for c in other] + [pos_(k53, t1)])
             if pos_(k53_0, t0) == pos_(k53, t1): note["K48式と前が違う"] += v != old48; v48 = old48      # 損切りの位置が同じ行は今の答えのまま
@@ -137,6 +178,9 @@ def cols(base=BASE, out="step_dw5_cols.csv.gz"):
         n = new.get(i)
         for c in ("利確の壁の種類", "K23_上で引ける", "K23_止め3回以上", "K23_キリ番", "K23_抜け3回未満", "K23_何個", "止めの回数", "利確と値幅測定", "K52_fix", "利確の壁が確定した時刻", "壁の時刻が出ない種類"):
             o["DC_" + c + "_前"] = DC.at[i, c] if i in DC.index else "無し"; o["DC_" + c] = str(n[c]) if n else "無し"
+        if i in added:
+            for c in o:
+                if c.endswith("_前") or c.endswith("_前") or c == "K47_損切りの位置_理由_前": o[c] = "無し"
         rows.append(o)
     X = pd.DataFrame(rows)
     put(X, out, "手順DW5: 利確を読む列を新しい利確で全行付け直し(前の答えは _前)。K47・K48 は参考(主は BQ で作り直す)。K10・K53・K54 は利確を読まないので同じ値。")

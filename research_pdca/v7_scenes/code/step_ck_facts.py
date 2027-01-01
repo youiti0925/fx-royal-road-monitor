@@ -43,6 +43,45 @@ def old_row(I_, why, i, o):
     return r
 
 
+def calc(d, daily, T_s, sg, s):
+    """入る時刻までの足だけから作る事実 1 行分。項目の答えは読まない(K09 の帯は渡さない)。"""
+    f = C.facts(d, T_s, sg, s, daily); a45, r45 = f["k45"]; st = r45["n"]["状態"]; osc = r45["n"].get("オシレーターの軸")
+    a09, _ = C.k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], NG, "戻りの帯B(K31)", "", f.get("dwave"), f.get("base_broken") == "yes")
+    return dict(ダウ=C.item_dow(sg, f["shape"][s], s)["a"], 上の同じ向き=OK if sg in (f["view"]["D"], f["view"]["H4"]) else NG,
+                平均線=UNK if f["ma"] is None else OK if f["ma"] else NG,
+                オシレーター=(OK if osc else NG) if osc is not None else "分からない(まだ)" if a45["reason"] == C.NOMAT or st in ("不明", "スクイーズ") else "分からない(決まらない)",
+                問1=OK if f["shape"][s] else NG, 戻りの先=OK if f["extreme"] is not None else NG,
+                線を終値で抜けた=OK if "届いたが終値で抜けた" in a09["why"] else NG, K45の状態=f"状態={st}")
+
+
+def all_rows():
+    """全行の事実を作り直す(前の回の理由の文は読まない)。python -B step_ck_facts.py all [秒](既定 50 秒で区切る。途中から続く)-> tables/step_ck_facts_all.csv.gz"""
+    p = WORK.parent / "ck_facts_all.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
+    R = rd(BASE); tf = tf_of()
+    todo = [r for r in R.to_dict("records") if r["id"] not in done]
+    if todo:
+        d = N1.F.load(N1.BI.CACHE); daily = N2.M.data()["daily"]
+        for r in todo:
+            if time.time() - t0 > float((sys.argv[2:] or ["50"])[0]): break
+            i = r["id"]
+            done[i] = calc(d, daily, r["入る時刻_utc"][:16], 1 if r["向き"] == "買い" else -1, tf[i[:-3] if i.endswith("_cf") else i])
+            if len(done) % 20 == 0: p.write_bytes(pickle.dumps(done))
+        p.write_bytes(pickle.dumps(done))
+    left = sum(i not in done for i in R.id)
+    print("残り", left, f"{time.time() - t0:.0f}秒")
+    if left: return
+    X = pd.DataFrame([dict(id=i, **done[i]) for i in R.id])
+    head = "# 実験。観測専用 / 売買未使用。手順CK。全行の事実を入る時刻の足から直に作った表。作り方 code/step_ck_facts.py all。勝ち負けは無い。\n"
+    (TAB / "step_ck_facts_all.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
+    print("書いた", len(X))
+
+
+def tf_of():
+    tf = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id").tf.to_dict()
+    tf.update(rd("step_cx2_tri_confirmed.csv.gz").set_index("id").tf.to_dict()); tf.update(rd("step_bm3_items_tri.csv.gz").set_index("id").tf.to_dict())
+    return tf
+
+
 def main():
     done = pickle.loads(WORK.read_bytes()) if WORK.exists() else {}
     R = rd(BASE)
@@ -60,13 +99,7 @@ def main():
         if i in done and ((r["形"] != "c_cf" or "逆の型の文" in done[i])): continue
         if time.time() - t0 > 600: break
         T_s = r["入る時刻_utc"][:16]; sg = 1 if r["向き"] == "買い" else -1; s = tf[i[:-3] if i.endswith("_cf") else i]
-        f = C.facts(d, T_s, sg, s, daily); a45, r45 = f["k45"]; st = r45["n"]["状態"]; osc = r45["n"].get("オシレーターの軸")
-        a09, _ = C.k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], NG, "戻りの帯B(K31)", "", f.get("dwave"), f.get("base_broken") == "yes")
-        done[i] = dict(ダウ=C.item_dow(sg, f["shape"][s], s)["a"], 上の同じ向き=OK if sg in (f["view"]["D"], f["view"]["H4"]) else NG,
-                       平均線=UNK if f["ma"] is None else OK if f["ma"] else NG,
-                       オシレーター=(OK if osc else NG) if osc is not None else "分からない(まだ)" if a45["reason"] == C.NOMAT or st in ("不明", "スクイーズ") else "分からない(決まらない)",
-                       問1=OK if f["shape"][s] else NG, 戻りの先=OK if f["extreme"] is not None else NG,
-                       線を終値で抜けた=OK if "届いたが終値で抜けた" in a09["why"] else NG, K45の状態=f"状態={st}")
+        done[i] = calc(d, daily, T_s, sg, s)
         if r["形"] == "c_cf":                                   # 線の行と同じ関数(items の k33・k42)を、入る時刻までの足で
             o = done[i]
             try:
@@ -169,4 +202,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    all_rows() if sys.argv[1:2] == ["all"] else main()

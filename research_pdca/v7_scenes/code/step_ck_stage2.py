@@ -30,8 +30,8 @@ def eight(r):
     k42_why = "(実体より長い)" if against else ""
     型 = C.item_pattern(r["K33"], "逆の型" if r["逆の型"] == OK else "", r["型の抜け"])
     足 = C.item_candle(r["K40"], r["K42"], k42_why)
-    if r["逆の型"] == UNK and 型["a"] == OK: 型 = A(UNK, "逆の型があるか計算できない: " + r.get("逆の材料の理由", ""), C.NOMAT)
-    if r["逆向きの足"] == UNK: 足 = A(UNK, "逆向きの足があるか計算できない: " + r.get("逆の材料の理由", ""), C.NOMAT)
+    if r["逆の型"] == UNK and 型["a"] == OK: 型 = A(UNK, "逆の型があるか計算できない: " + r.get("逆の材料の理由", r.get("逆の型_理由", "")), C.NOMAT)
+    if r["逆向きの足"] == UNK: 足 = A(UNK, "逆向きの足があるか計算できない: " + r.get("逆の材料の理由", r.get("逆の型_理由", "")), C.NOMAT)
     return {"上の足の向き": up, "ダウの形": A(r["ダウ"], f"場面の足の形={r['ダウ']}", C.NEITHER), "支え・抵抗": sr,
             "型": 型, "ローソク足": 足,
             "指標": A(r["K45"], "指標(K45)", C.NEITHER) if r["K45"] in (OK, NG, UNK) else A(UNK, "指標は待ち(スクイーズ)", C.PENDING), "ファンダ": A(r["K01"], "金利差・中銀(K01)", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
@@ -40,6 +40,7 @@ def eight(r):
 def facts_text(r):
     """型の抜けと逆の材料の事実(step_ck_facts の文)。K47〜K50 の理由の後ろに付ける。"""
     a = r.get("型の抜けの理由", ""); b = r.get("逆の材料の理由", "")
+    if not b and r.get("逆の型_理由"): b = f"逆の型={r['逆の型']}({r['逆の型_理由']})、逆向きの足={r.get('逆向きの足', '')}"
     return (f"。型の抜け: {a}" if a else "") + (f"。逆の材料: {b}" if b else "")
 
 
@@ -56,6 +57,86 @@ def _col(name):
 
 
 k47c0, k47c1, k47c2, k47c3, k47c4, k47c5, k47c6, k47c7 = (_col(n) for n in K47_COLS)
+
+
+def losspos(r):
+    """損切りの位置 = つないだ K53 が○ かつ 主の表の 2倍以上が○。K47・K48・K50 はこの後で作る。"""
+    need(r, "K53", "2倍以上", "入る値段", "損切り", "利確", "倍率")
+    a = OK if r["K53"] == OK and r["2倍以上"] == OK else NG
+    return a, f"損切りの置き方={r['K53']}、2倍以上={r['2倍以上']}(入る {r['入る値段']} 損切り {r['損切り']} 利確 {r['利確']} = {r['倍率']}倍)"
+
+
+def axes3(r):
+    """3つの根拠の軸(step_dp_axes の決まり: 軸○ = その項目が○ で、根拠が入る値段から1時間足ATR1本以内。K30=2個以上、K29=3個とも)。
+    距離はつなぎの列(戻りの帯は K31 を決めた表の帯、型は step_fb2 の ax_pat_fb2=M162 まで入れた近さ、役割の線は step_ea_axes)。"""
+    need(r, "K31", "K33", "K36", "軸_ATRpips", "軸_型の近さ")
+    atr = float(r["軸_ATRpips"])
+    def near(item, col, must):
+        if r[item] != OK: return NG
+        d = r.get(col, "")
+        if d == "":
+            if must: raise ValueError(f"{item}=○ なのに {col} が無い")
+            return NG
+        return OK if float(d) <= atr + 1e-9 else NG
+    return (near("K31", "軸_戻り距離pips", False),           # 空 = 帯が出せない(step_dp_axes も × にする)
+            OK if r["K33"] == OK and r["軸_型の近さ"] == OK else NG,
+            near("K36", "軸_役割の線距離pips", True))
+
+
+def _axis_why(r):
+    f, p, l = axes3(r); n = (f, p, l).count(OK)
+    return n, f"軸{n}/3(戻りの帯{f}・型{p}・役割の線{l}。項目○で入る値段から1時間足ATR {r['軸_ATRpips']}pips以内)"
+
+
+def ax_fib(r): return axes3(r)[0], _axis_why(r)[1]
+
+
+def ax_pat(r): return axes3(r)[1], _axis_why(r)[1]
+
+
+def ax_flip(r): return axes3(r)[2], _axis_why(r)[1]
+
+
+def axis_n(r):
+    n, w = _axis_why(r); return str(n), w
+
+
+def item_n(r):
+    need(r, "K31", "K33", "K36"); return str([r["K31"], r["K33"], r["K36"]].count(OK)), "K31・K33・K36 の○の数"
+
+
+def k29(r):
+    n, w = _axis_why(r); return (OK if n == 3 else NG), w
+
+
+def k30(r):
+    n, w = _axis_why(r); return (OK if n >= 2 else NG), w
+
+
+def todoke(r):
+    """届いた線 = つないだ K09_main の届いた物に線があるか(戻りの帯は線に数えない)。三角の行で名前が無く ○× が決まらない時は作らない。"""
+    need(r, "K09", "三角の線")                    # 届いた物は空でもよい(何にも届いていない)
+    names = [x for x in r["K09_main_届いた物"].split("、") if "の線" in x]
+    if names: return OK, "届いた線: " + "、".join(names)
+    if r["K09"] == NG or r["三角の線"] != OK or r["K09_main_届いた物"]: return NG, f"届いた線: 無し(K09={r['K09']} 届いた物={r['K09_main_届いた物'] or '無し'})"
+    raise ValueError("三角の行で K09=○ なのに、届いた線の名前が step_fa2_cols の K09_main_届いた物 に無い")
+
+
+def gyaku(r):
+    """入る向きと逆の型の抜け。K33_fb2 と同じ読みの列(step_fb2_cols の K33_逆向きの型の抜け)が要る。無ければ作らない。"""
+    if r.get("K33_逆向き") not in (OK, NG): raise ValueError("step_fb2_cols に K33_逆向きの型の抜け(○×)が無い")
+    return r["K33_逆向き"], r.get("K33_逆向き_理由", "")
+
+
+def nashi(r):
+    """届いた線が無い行の 支え・抵抗: 材料(入る時刻の足から。step_ck_facts_all)だけで決める。"""
+    need(r, "届いた線")
+    if r["届いた線"] == OK: return "", "届いた線があるので使わない"
+    for k in ("線を終値で抜けた", "戻りの先"):
+        if r.get(k) not in (OK, NG): raise ValueError(f"材料が無い: {k}")
+    if r["線を終値で抜けた"] == OK: return NG, "線に届いたが終値で抜けた"
+    if r["戻りの先"] == NG: return "分からない(材料が無い)", "戻りの先が無い"
+    return UNK, "届いた線が無く、終値で抜けた線も無い"
 
 
 def sr_with_tri(r):
