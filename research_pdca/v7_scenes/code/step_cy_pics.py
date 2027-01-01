@@ -28,8 +28,8 @@ def pick():
     t = rd("step_cy_trades.csv.gz")
     ban = set(re.findall(r"\b(?:BL|R|X)\d{4}\b", (HERE / "FINAL32.md").read_text())); rng = np.random.RandomState(SEED)
     ch = (t["利確"].astype(float) - pd.to_numeric(t["利確_old"], errors="coerce")).abs() > 1e-6; e2 = t["形"] == "e2"
-    groups = [("利確が近くなって残った(主)", 4, e2 & ch & (t.CY == "前から") & (t["数える組"] == "主")), ("利確が近くなって落ちた", 4, e2 & ch & (t.CY == "落ちた") & (t.CV != "落ちた")),
-              ("利確は変わらない", 2, e2 & ~ch & (t.CY == "前から")), ("三角(利確が変わった)", 1, ~e2 & ch), ("三角(変わらない)", 1, ~e2 & ~ch)]
+    groups = [("利確が近くなって残った(主)", 3, e2 & ch & (t.CY == "前から") & (t["数える組"] == "主")), ("利確が近くなって落ちた", 3, e2 & ch & (t.CY == "落ちた") & (t.CV != "落ちた")),
+              ("利確は変わらない", 1, e2 & ~ch & (t.CY == "前から")), ("三角(利確が変わった)", 1, ~e2 & ch), ("三角(変わらない)", 1, ~e2 & ~ch), ("増えた(前の利確を過ぎてから入る)", 3, t.CY == "増えた")]
     out = []
     for name, k, mask in groups:
         pool = sorted(set(t.id[mask]) - ban); out += [(name, pool[j]) for j in rng.permutation(len(pool))[:k]]
@@ -63,10 +63,14 @@ def main(only=None):
             if f == "M5": hs.append(ax.plot(range(m), [line(j) for j in range(a, n)], color="#ff7f0e", lw=1.3, label=f"見ている線({r['線の種類']})")[0])
             lo, hi = min(span + [l.min()]), max(span + [h.max()]); pad = (hi - lo) * .07; ax.set_ylim(lo - pad, hi + pad)
             shown = sorted({(p, s_) for p, s_ in W if lo - pad <= p <= hi + pad}, key=lambda q_: sg * q_[0])
+            if f != "M5":                                    # 下の足は近い6本(値段で数える)だけ
+                near = sorted({p for p, _s in W}, key=lambda p: sg * p)[:6]
+                lo, hi = min(span + near + [l.min()]), max(span + near + [h.max()]); pad = (hi - lo) * .07; ax.set_ylim(lo - pad, hi + pad)
+                shown = sorted({(p, s_) for p, s_ in W if p in near}, key=lambda q_: sg * q_[0])
             for p, _s in shown: ax.axhline(p, color="#aaaaaa", lw=.6, zorder=1)
-            hs.append(ax.plot([], [], color="#999999", lw=.9, label="壁(灰色)。近い順:")[0])
-            for p, s_ in shown[:7]: hs.append(ax.plot([], [], " ", label=f"  {p:.3f} {s_}")[0])
-            if len(shown) > 7: hs.append(ax.plot([], [], " ", label=f"  ほか {len(shown) - 7} 本")[0])
+            hs.append(ax.plot([], [], color="#999999", lw=.9, label="壁(灰色)。近い順:" if f == "M5" else "壁(灰色)。近い6本:")[0])
+            for p, s_ in shown[:7 if f == "M5" else 20]: hs.append(ax.plot([], [], " ", label=f"  {p:.3f} {s_}")[0])
+            if f == "M5" and len(shown) > 7: hs.append(ax.plot([], [], " ", label=f"  ほか {len(shown) - 7} 本")[0])
             hs.append(ax.axhline(px, color="#000000", lw=1.2, label=f"{gate.entry_label(sg, px, stop, tp)} {px:.3f}"))
             hs.append(ax.axhline(stop, color="#e60000", lw=1.2, label=f"損切り {stop:.3f}"))
             if old is not None: hs.append(ax.axhline(old, color="#2ca02c", lw=2.2, ls=":", label=f"前の利確 {old:.3f}", zorder=3))
@@ -77,6 +81,7 @@ def main(only=None):
             ax.legend(handles=hs, loc="center left", bbox_to_anchor=(1.005, .5), fontsize=9, frameon=False)
         axes[0].set_title(f"5分足(UTC・Bid・閉じた足だけ)  新しい利確: {gate.headline(sg, px, stop, tp)}", fontsize=11, loc="left")
         was = "" if old is None else ("前の利確だと: " + (gate.headline(sg, px, stop, old) if sg * (old - px) > 0 else "入る値段の後ろ"))
+        if r["CY"] == "増えた": was = f"前の利確 {old:.3f} を {r['前の利確を過ぎた_pips']} pips(5分ATRの {r['前の利確を過ぎた_ATR']} 倍)過ぎてから入る"
         axes[1].set_title(("日足" if tf == "D" else "1時間足") + "(入る時刻までに閉じた足)  " + was, fontsize=10, loc="left")
         fig.suptitle(f"実験・観測専用・入ってよいではない   CY{no:02d}  {i}  {r['向き']}  {group}  入る {r['入る時刻_utc']}", fontsize=12)
         fig.tight_layout(); p = OUT / f"CY_{no:02d}.png"; fig.savefig(p, dpi=85); plt.close(fig); print(p.name, i, group, p.stat().st_size)

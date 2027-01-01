@@ -115,6 +115,17 @@ def table():
     R["held_main_old"] = [o_.held_main.get(i, "") for i in R.id]
     R["held_main"] = [held.get(i, "") for i in R.id]
     R["数える組"] = ["落ちた(数えない)" if i not in held else "主" if held[i] == "×" else "重ね" for i in R.id]
+    # またいだ回数(記録だけ。外さない)と、増えた行が前の利確をどれだけ過ぎて入るか
+    d = A.load()[2]
+    R["利確_またぎ回数24h"] = [A.crossings(d, NS(t_), float(p_)) for t_, p_ in zip(R["入る時刻_utc"], R["利確"])]
+    past_p, past_a = [], []
+    for r_ in R.to_dict("records"):
+        if r_["CY"] != "増えた": past_p.append(""); past_a.append(""); continue
+        s_ = 1 if r_["向き"] == "買い" else -1; T_ = NS(r_["入る時刻_utc"]); g = s_ * (float(r_["入る値段"]) - float(r_["利確_old"]))
+        past_p.append(round(100 * g, 1)); past_a.append(round(g / float(d.X["atr"]["M5"][d.n_at("M5", T_) - 1]), 2))
+    R["前の利確を過ぎた_pips"], R["前の利確を過ぎた_ATR"] = past_p, past_a
+    x = pd.to_numeric(R["前の利確を過ぎた_ATR"], errors="coerce").dropna(); y = pd.to_numeric(R["前の利確を過ぎた_pips"], errors="coerce").dropna()
+    print("増えた行: 過ぎた pips まん中・最大", y.median(), y.max(), " ATR比 まん中・最大", x.median(), x.max())
     V.put(R, "step_cy_trades.csv.gz", "手順CY: step_cv_trades の列 + CY・利確_old・倍率_old2・利確の種類。利確は入る値段より先の一番近い壁。K47・K50・K56・K57 の列は作り直し前(増えた行は仮)。")
     chg = R[(R.CY != "前から") | (R["利確"].astype(float) != pd.to_numeric(R["利確_old"], errors="coerce")) | (R.held_main != R.held_main_old)]
     chg = chg[~((chg.CY == "落ちた") & (chg.CV == "落ちた"))]

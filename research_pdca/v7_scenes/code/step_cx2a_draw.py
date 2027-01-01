@@ -36,7 +36,7 @@ def draw(K, no):
     Ts = np.datetime64(F["T"], "ns"); Te = np.datetime64(x["入る時刻_utc"], "ns")
     E, stop, tp = (float(x[k]) for k in ("入る値段", "損切り", "利確"))
     rep = F["rep"]; ev = F["ev"]; ln = F["ln"]; ltf, stf = F["ltf"], F["stf"]; f = F["F"]
-    differ = [k for k in P.KS if F["A"].get(k) not in (None, x[k])]
+    differ = [k for k in P.KS if k != "K23" and F["A"].get(k) not in (None, x[k])]   # K23 の表は手順CL の決まり。下で作り直して比べる
     J = {"M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足", "D": "日足"}
     stamp = lambda t: str(np.datetime64(t, "ns") + JST)[5:16].replace("T", " ")
 
@@ -121,7 +121,8 @@ def draw(K, no):
             pl = e_["ln"]; z = int(np.searchsorted(d.end[itf], Ts, "right"))
             if itf == stf:
                 curve(ax, a, n, lambda k, pl=pl: float(read.v6h.at(pl, k)) if k >= pl[0] else np.nan, "#7b1fa2", 1.8, z=3.5)
-                ax.annotate(f"{w}: {e_['state']}", (n - a, float(read.v6h.at(pl, n))), (4, 12 if "上" in w else -16), textcoords="offset points", fontsize=8.5, color="#7b1fa2")
+                ax.annotate(f"{w}: {e_['state']}", (n - a, float(read.v6h.at(pl, n))), (-6, 12 if "上" in w else -16), textcoords="offset points", fontsize=8.5, color="#7b1fa2", ha="right")
+                lo_, hi_ = ax.get_ylim(); v_ = float(read.v6h.at(pl, n)); m_ = (hi_ - lo_) * .05; ax.set_ylim(min(lo_, v_ - m_), max(hi_, v_ + m_))
         mine = U_ if sg > 0 else D_
         k25t = f"{name25}({J[itf]}・{kinds})。上の線={U_['state']} 下の線={D_['state']} → 入る向き({'上' if sg > 0 else '下'})の線を{'抜けたので○' if mine['state'] not in ('抜けていない', '抜け失敗') else '抜けていないので×'}"
         if kinds.startswith("型なし"): k25t += "。型の読みは「なし」。今の斜めの上と下の線が狭まる組なので型として扱う(BM3)"
@@ -176,7 +177,7 @@ def draw(K, no):
     a, n, h, l = panel(ax, tf, a4, T0, f"4) {J[tf]}: 水平の線の4条件(K23)。丸=その線で止まった点")
     cols = dict(a="#c62828", b="#1565c0", c1h="#ef6c00", c4h="#2e7d32", cyen="#6a1b9a", d="#455a64")
     out_n = {}
-    name = dict(a="場面の水平の線", b="先の壁", c1h="1時間の山谷", c4h="4時間の山谷", cyen="キリ番", d="役割が変わった帯")
+    name = dict(a="場面の水平の線", b="参考:先の壁", c1h="参考:1時間の山谷", c4h="参考:4時間の山谷", cyen="参考:キリ番", d="役割が変わった帯")
     for g in got:
         col = cols[g["key"]]
         lab(ax, g["px"], f"{name[g['key']]}({J[g['tf']][:-1]}) {g['n']}/4", col, n - a, "-" if g["key"] == "a" else "--")
@@ -196,15 +197,22 @@ def draw(K, no):
     why = lambda k: K.it.at[i, k + "_why"]
     ends = "" if not slant else f"端1 {stamp(ev['a_t'])} {pa:.3f} / 端2 {stamp(ev['b_t'])} {pa + slope * (ib - ia):.3f} / 端の間 {ib - ia}本 / 間の触れ {len(touch)}回"
     na = "場面の線が水平・首の線なので対象外"
+    ga = next((g for g in got if g["key"] == "a"), None); gd = next((g for g in got if g["key"] == "d"), None)
+    dist, near = None, False
+    if gd is not None:
+        A1 = float(read.atr_i(d, "H1", d.n_at("H1", T0) - 1 - d.off.get("H1", 0))); dist = abs(E - gd["px"]) / A1; near = dist < 1 - 1e-9
+    calc23 = "対象外" if ga is None and not near else "○" if (ga is not None and ga["n"] == 4) or (near and gd["n"] == 4) else "×"
+    if calc23 != x["K23"]: differ.append(f"K23(作り直し{calc23})")
     K23t = " / ".join(f"{name[g['key']]} {g['px']:.3f}: {''.join('○' if t else '×' for t in g['f'])}(止め{g['stops']}回{'・うち画面の左の外に' + str(out_n[g['key']]) + '回' if g['key'] in out_n else ''}{'・丸は' + J[g['tf']] + 'なので描いていない' if g['tf'] != main_tf else ''} 抜け{g['breaks']}回)" for g in got)
+    K23head = ("" if ga is not None else "場面に水平の線は無い(斜めの線だけ)。") + ("役割が変わった帯は無い。" if gd is None else f"役割が変わった帯は入る値段から1時間足ATR{dist:.2f}本→{'数える' if near else '離れているので数えない'}。")
     if slant and any(g["key"] == "a" for g in got): K23t = "場面の線は斜めだが4条件は水平の線の決まりなので、同じ場面にある水平の線(別の線)で数える。" + K23t
     hit_t = "、".join(stamp(e5[j]) for j in hits["05"][:3]) or "なし"
     rows = [
         ("K17", na if x["K17"] == "対象外" else ends, "斜め: 窓の一番外の山谷から始まる(終わり側でもよい)・端の間20本以上・端を除く触れ2回以上で○"),
         ("K18", na if x["K18"] == "対象外" else why("K18"), "同じ窓で引ける線の中で、一番急か一番外から始まる線なら○(どちらか)"),
         ("K20", f"{stf} で引ける線 {len(real)}本: " + "、".join(f"{k} {v}本" for k, v in cnt.items()), "触れの間の決まりか、端の間の終値割れで消えた線が1本も無ければ○(後で割れた線は数えない)。K18 の本数と違うのは、K18 は場面の線の窓1つで触れ2回以上の線だけ、K20 は210・120・60本の窓を全部足し、間4本の決まりで消える線も数えるため"),
-        ("K22", f"{x.get('K22_by', '') or K.bm3.at[i, 'K22_by'] or ('斜め' if slant else '-')} / 斜めの線までの距離 {k22.get('k22_slant_dist_atr5', '') or '線が無い'}×5分足ATR({k22.get('k22_atr5_pips', '')}pips)", "場面の線が斜めなら○。ほかは今の斜めの線が2×5分足ATR以内なら○(2はAIの仮)"),
-        ("K23", f"印は順に 上の足で引ける・止め3回以上・キリ番・抜け3回未満。{K23t}", "4条件が全部そろう線が1本でもあれば○(bc5 any4・止めの数え方はひげ1倍)"),
+        ("K22", f"{x.get('K22_by', '') or K.bm3.at[i, 'K22_by'] or ('場面の線が斜め' if slant else '場面の線は水平・首')} / 斜めの線までの距離 {k22.get('k22_slant_dist_atr5', '') or '線が無い'}×5分足ATR({k22.get('k22_atr5_pips', '')}pips)", "場面の線が斜めなら○。ほかは今の斜めの線が2×5分足ATR以内なら○(2はAIの仮)"),
+        ("K23", f"{K23head}印は順に 上の足で引ける・止め3回以上・キリ番・抜け3回未満。{K23t}", "数える線は場面の水平の線(首)と、役割が変わった帯(入る値段から1時間足ATR1本より近い時)だけ。どちらかが4条件そろえば○。どちらも無ければ対象外。ほかの線は参考(手順CL)"),
         ("K24", f"帯=線±{100 * w:.1f}pips(0.25×場面の足ATR)。抜け {stamp(ee['brk_t'])} / 帯に戻った足 {stamp(e5[touch_j]) if touch_j is not None else 'なし'} / 反転の足 {hit_t}", "抜けた後、帯に戻り、終値が帯の外で、線の側のひげが実体の半分以上の足があれば○。まだ戻っていなければ「まだ」"),
         ("K25", k25t, "狭まる型の入る向きの線が抜けていれば○、中なら×。型が無ければ対象外"),
         ("K27", "抜けが無い" if not k27 else f"(1)ため: 抜ける前10本÷前の10本の値幅={k27['k27_squeeze_ratio_10']}→{k27['k27_squeeze_10']} (2)上の足と同じ向き={k27['k27_dir_brk']} (3)線の先の損切り(線の触れ以外の山谷){k27['k27_stops_other_n']}個→{k27['k27_stops_other']}", "3つ全部○なら○(10本はAIの仮)"),

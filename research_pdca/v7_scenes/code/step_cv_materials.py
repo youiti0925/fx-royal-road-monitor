@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CV(a): 増えた261行の45項目の付け直しに要る元の値(線・抜け・入る所)を1つの表にする。勝ち負けなし。
-python -B step_cv_materials.py"""
+python -B step_cv_materials.py [cy]  (cy = 手順CYで増えた55行)"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -9,11 +9,11 @@ sp = importlib.util.spec_from_file_location("cvm", HERE / "code/step_cv_build.py
 np, pd, rd, NS = V.np, V.pd, V.rd, V.NS
 
 
-def main():
-    m1, c, d = V.A.load(); e2, S = V.scenes(); t = rd("step_cv_trades.csv.gz").set_index("id")
+def main(cy=False):
+    m1, c, d = V.A.load(); e2, S = V.scenes(); t = rd("step_cy_trades.csv.gz" if cy else "step_cv_trades.csv.gz").set_index("id")
     ev = rd("step_bn_events.csv.gz").set_index("id"); pre = rd("step_bj_pre.csv.gz").set_index("id"); st = rd("step_cv_stops.csv.gz").set_index("id")
     out = []
-    for i in t.index[t.CV == "増えた"]:
+    for i in t.index[t["CY" if cy else "CV"] == "増えた"]:
         x, G, B3 = S[i]; s = V.J.scene(d, x, G, B3[x.id]); r = s["r"]
         at = lambda T: round(float(s["fn"](d.n_at("M5", NS(T)) - 1)), 3)
         v, q, y = ev.loc[i], e2.loc[i], pre.loc[i]
@@ -22,9 +22,11 @@ def main():
                         entry_t=q.e2_t, entry_px=q.e2_px, line_at_scene=at(y.time_utc), line_at_entry=at(q.e2_t), stop=st.stop_s6[i], stop_swing_t=st.swing_t[i],
                         stop_swing_px=st.swing_px[i], stop_old=y.stop_s6, target_t10=t["利確"][i], event_id=v.event_id))
     R = pd.DataFrame(out)
-    V.put(R, "step_cv_added_materials.csv.gz", "増えた行の元の値(線の値段・抜けの時刻・入る所)。作り方 code/step_cv_materials.py。")
+    if cy:
+        for k in ("利確_old", "利確の種類", "前の利確を過ぎた_pips", "前の利確を過ぎた_ATR", "利確_またぎ回数24h"): R[k] = [t[k][i] for i in R.id]
+    V.put(R, "step_cy_added_materials.csv.gz" if cy else "step_cv_added_materials.csv.gz", "増えた行の元の値(線の値段・抜けの時刻・入る所)。作り方 code/step_cv_materials.py。")
     print(len(R), (R == "").sum()[(R == "").sum() > 0].to_dict())
 
 
 if __name__ == "__main__":
-    main()
+    main("cy" in sys.argv[1:])

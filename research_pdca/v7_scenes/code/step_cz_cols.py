@@ -40,7 +40,7 @@ def main():
     H1, H4 = BR.bars(BR.minutes(), "H1"), BR.bars(BR.minutes(), "H4"); H4["w"] = BR.wilder(H4)
     R = MG.rd("step_cm_trades.csv.gz"); Y = MG.rd("step_cy_trades.csv.gz")
     A = pd.concat([R, Y[~Y.id.isin(R.id)]], ignore_index=True)
-    names = MG.rd("step_bm2_derived.csv.gz").set_index("id").K41_name
+    names = {**MG.rd("step_bm2_derived.csv.gz").set_index("id").K41_name.to_dict(), **MG.rd("step_bm3_items_tri.csv.gz").set_index("id").K41_name.to_dict()}
     times = {**dict(zip(it.index, it.time_utc)), **MG.rd("step_bm3_items_tri.csv.gz").set_index("id").time_utc.to_dict()}      # 三角は三角の表の場面の時刻
 
     def k06(T, sg, open24):
