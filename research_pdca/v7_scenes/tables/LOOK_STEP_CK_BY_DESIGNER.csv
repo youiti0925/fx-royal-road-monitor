@@ -23,3 +23,9 @@ docs/research/v7_scenes/step_ck/ck_5_X4098_v3.png,half,12:00 の陰線で 141.88
 docs/research/v7_scenes/step_ck/ck_5_X4098_v2.png,half,右の「抜けた線」の値段が切れて読めない(v3 で直った)。中身は v3 と同じ。12:00 の陰線で 141.888 を下へ抜け、12:20 に大きく返した。帯は 1 本右。線から 5 pips 下で売る
 docs/research/v7_scenes/step_ck/ck_6_R0203_v3.png,half,142.961 を下へ抜け、線の下 5 pips まで戻って 1 時間もみ合ってから売る。帯は 1 本右の大きい陰線に付いている
 docs/research/v7_scenes/step_ck/ck_6_R0203_v2.png,half,右の「抜けた線」の値段が切れて読めない(v3 で直った)。中身は v3 と同じ。142.961 を下へ抜け、線の下 5 pips まで戻って 1 時間もみ合ってから売る。帯は 1 本右の大きい陰線に付いている
+docs/research/v7_scenes/step_ck/ck_1_R0429_v4.png,half,印のずれは直った。ただし抜けた足は 05:50 の小さい陽線で、目で見える大きい抜けは 1 本前の 05:45(線の外へ 10.6 pips)。首の線が決まったのが後だったためか、確かめが要る
+docs/research/v7_scenes/step_ck/ck_2_R2165_v4.png,yes,抜けた足は 14:50 の大きい陽線、戻った足は線の下へ長いひげを出した 15:05 の足。目で見た物と合う
+docs/research/v7_scenes/step_ck/ck_3_R2003_v4.png,yes,抜けた足は 05:00 の大きい陰線、戻った足は線に上ひげで触れた 06:40 の足。合う
+docs/research/v7_scenes/step_ck/ck_4_R2715_v4.png,yes,印は 00:25 の足と 00:55 の大きく返した足。合う。線の上下を何度も行き来している所なのは前に書いたとおり
+docs/research/v7_scenes/step_ck/ck_5_X4098_v4.png,yes,抜けた足は 12:00 の陰線、戻った足は上ひげで線に触れた 12:20 の足。合う
+docs/research/v7_scenes/step_ck/ck_6_R0203_v4.png,yes,抜けた足は 13:05 の陰線、戻った足は線の下まで戻った 13:55 の足。合う
