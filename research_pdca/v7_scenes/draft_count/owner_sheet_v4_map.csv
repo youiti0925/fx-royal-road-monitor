@@ -1,0 +1,82 @@
+紙の行,紙の文,元の文書の行,プログラム,数の出どころ,手で書いた数
+3,してほしいこと:下の数字と決め方で、勝ち負けを1回だけ数えてよいか答えてください。直したい所があれば、その番号だけ言ってください。,draft_count/OWNER_SHEET_v3.md:4,,,
+4,言葉:「場面」は入るチャンス1回分。「普段の値幅」はろうそく足1本の平均の幅。1銭は0.01円。数字の多くは私(AI)が決めた物です。勝ち負けはまだ数えていません(同じ期間は、前の作りでは何度も数えています)。,draft_count/OWNER_SHEET_v3.md:8,,,1
+5,大事:資料どおりなら1回も入らない条件が1つあります(下の1番)。,draft_count/OWNER_SHEET_todo.md:16,,,
+9,1. 今の決め:資料の「サインが割れているなら見送り」は、8つの印が全部そろった時だけ合格。ただし入るのは止めず、記録して数える。,draft_count/OWNER_SHEET_todo.md:16,,,8
+10,"   変えると:文字どおり見送りにすると、試しに数えた1,621場面のうち入れるのは0場面。",draft_count/OWNER_SHEET_todo.md:16,,"k48n=1,621@step_k48_hist.csv 行の合計 k48=0@step_k48_hist.csv K48=○の合計(つなぐ前の試し)",
+11,2. 今の決め:水平の線の資料の4条件は、そろわなくても入り、いくつ満たしたかを記録して比べる。,draft_count/OWNER_SHEET_todo.md:13,,,4
+12,"   変えると:4つ全部を必須にすると、線の1,658場面のうち16場面だけになる(「抜かれたのが3回未満」を満たさない場面が1,191)。",draft_count/OWNER_SHEET_todo.md:13,,"line=1,658@step_dw7_main.csv.gz 形=e2 four=16@step_fb_cols.csv.gz K23=○(主) broke3=1,191@step_dl2_detail.csv.gz K23_場面の線_抜け3回未満=×(主)",3
+13,3. 今の決め:キリ番(ちょうどの値段)は、1円ごとに見る。,draft_count/OWNER_SHEET_v3.md:12,kiri_step=1@v7_scenes/code/step_dw6_k10.py:57,,
+14,"   変えると:50銭ごとにすると、1,693場面のうち496場面で答えが変わる。",draft_count/OWNER_SHEET_v3.md:12,,"a04n=1,693@step_as_numbers.csv A04(文の中の数) a04=496@step_as_numbers.csv A04(文の中の数)",50
+15,4. 今の決め:金利などの4つの材料で、味方と反対が同じ数なら「味方ではない」にする。,draft_count/OWNER_SHEET_v3.md:14,,,
+16,"   変えると:味方に数えると、1,693場面のうち369場面で答えが変わる。",draft_count/OWNER_SHEET_v3.md:14,,"a00n=1,693@step_as_numbers.csv A00(文の中の数) a00=369@step_as_numbers.csv A00(文の中の数)",
+17,5. 今の決め:線を抜けた後の戻りの深さは、抜けた後に一番離れた所から戻りの先までを、普段の値幅と比べる。,draft_count/OWNER_SHEET_v3.md:16,,,
+18,"   変えると:抜けた動きの高さに対する割合にすると、1,658場面のうち366場面で答えが変わる。",draft_count/OWNER_SHEET_v3.md:16,,"a20n=1,658@step_as_numbers.csv A20(文の中の数) a20=366@step_as_numbers.csv A20(文の中の数)",
+19,6. 今の決め:損切りは、直近の5分足の山(谷)の1銭外に置く。,draft_count/OWNER_SHEET_v3.md:18,,,1
+20,"   変えると:普段の値幅の半分だけ外にすると、1,693場面のうち273場面で「利確が損切りの2倍以上」に足りなくなる(この形も並べて作る)。",draft_count/OWNER_SHEET_v3.md:18,,"main=1,693@step_dw7_main.csv.gz 組_合わせ=主 stop=273@この道具が足から数える(損切り−(普段の値幅の半分−1銭))。主",2
+21,7. 今の決め:上の足の線に「届いた」と見る幅は、4時間足の普段の値幅の4分の1。,draft_count/OWNER_SHEET_v3.md:20,zone9=4分の1@v7_checks/code/checks.py:39,,
+22,"   変えると:半分まで広げると1,693場面のうち210場面、0.15倍に狭めると102場面で答えが変わる。",draft_count/OWNER_SHEET_v3.md:20,,"a03n=1,693@step_as_numbers.csv A03(文の中の数) a03w=210@step_as_numbers.csv A03(文の中の数) a03s=102@step_as_numbers.csv A03(文の中の数)",0.15
+23,8. 今の決め:斜めの線が「近くにある」と見る幅は、5分足の普段の値幅の2倍。,draft_count/OWNER_SHEET_v3.md:22,k22=2倍@v7_scenes/code/step_bm3_build.py:100,,
+24,"   変えると:1倍にすると1,655場面のうち179場面、3倍にすると149場面で答えが変わる。",draft_count/OWNER_SHEET_v3.md:22,,"a08n=1,655@step_as_numbers.csv A08(文の中の数) a08s=179@step_as_numbers.csv A08(文の中の数) a08w=149@step_as_numbers.csv A08(文の中の数)",1 3
+30,9. 自分で線を引く時は、山(谷)どうしを20本以上離し(あなたの言葉)、触れと触れの間は4本あける。「触れた」は普段の値幅の4分の1まで。,draft_count/OWNER_SHEET_v3.md:33,own_gap=20@v6/code/v6h.py:45 own_touch_gap=4@v6/code/v6h.py:50 own_tol=4分の1@v6/code/v6h.py:41,,
+31,10. 戻りが「浅い」は普段の値幅の0.3倍、線の「そば」は2倍。,draft_count/OWNER_SHEET_v3.md:34,,,0.3 2
+32,11. 役割が変わった線が「近い」は、1時間足の普段の値幅1本分まで。三つの根拠や戻りの帯が「同じ所」も1本分まで。,draft_count/OWNER_SHEET_v3.md:35,,,
+33,12. 支えと抵抗の入れ替わり:離れたは普段の値幅の1倍、帯は線の上下3銭、触れたは1銭、戻されたは0.1倍(抜けの0.3倍は資料)。,draft_count/OWNER_SHEET_v3.md:86,strong=1倍@v7_reading/code/read.py:20 z=3銭@v7_reading/code/read.py:20 touch=1銭@v7_reading/code/read.py:20 back=0.1倍@v7_reading/code/read.py:20 break=0.3倍@v7_reading/code/read.py:20,,
+34,13. 線の「止まった」は、6本以内に普段の値幅の1倍はね返る事。,draft_count/OWNER_SHEET_v3.md:53,touch_n=6@v5/code/v5.py:23 touch_out=1倍@v5/code/v5.py:23,,
+35,14. 型の点が「合う」は、普段の値幅の4分の1以内で前後2本まで。,draft_count/OWNER_SHEET_v3.md:45,k39_near=4分の1@v7_scenes/code/step_fb2.py:81 k39_bars=2@v7_scenes/code/step_fb2.py:81,,
+36,15. 抜けた後に戻ったと見る帯は、線の上下に普段の値幅の4分の1か1銭の大きい方。,draft_count/OWNER_SHEET_v3.md:40,gap_atr=4分の1@v7_scenes/code/step_fr5_brk.py:42 gap_min=1銭@v7_scenes/code/step_fr5_brk.py:42,,
+37,16. 反転の足を探す帯は、線の上下に普段の値幅の4分の1か3銭。見るのは5分足と15分足の新しい1本。帯の端の許しは3銭で、帯に戻っていない時は直近の2本を見る。,draft_count/OWNER_SHEET_v3.md:38,,,4 1 3 1 3
+38,17. 抜けた後の戻りの反転の足の決め方は4通り。,draft_count/OWNER_SHEET_v3.md:44,,,4
+39,18. 「同じ値段」と見る幅は普段の値幅の4分の1。役割の線は4時間足の普段の値幅1本分まで見て、線の幅は上下3銭。,draft_count/OWNER_SHEET_v3.md:41,,,4 1 3
+40,19. 利確の先で大きいと見る線は、1時間足の小さい山谷より大きい線、または利確の前後3銭にある大きい線。,draft_count/OWNER_SHEET_v3.md:39,,,3
+41,20. 支えと抵抗の入れ替わりは、出入りを3本あけて別と数える。,draft_count/OWNER_SHEET_v3.md:37,,,3
+45,21. 水平の線を拾うのは、4時間足60本・1時間足240本・15分足960本の中。,draft_count/OWNER_SHEET_v3.md:50,look_h4=60@v7_reading/code/read.py:19 look_h1=240@v7_reading/code/read.py:19 look_m15=960@v7_reading/code/read.py:19,,
+46,22. 大きい波の始まりは250本の中、押し安値(戻り高値)は直近の5分足500本の中で探す。,draft_count/OWNER_SHEET_v3.md:51,big=250@v7_reading/code/read.py:225 pull=500@v7_reading/code/read.py:287,,
+47,23. 斜めの線を引く範囲は210本・120本・60本。今の足から24本前までに引けた線も使う。,draft_count/OWNER_SHEET_v3.md:52,win1=210@v6/code/v6h.py:17 win2=120@v6/code/v6h.py:17 win3=60@v6/code/v6h.py:17 line_back=24@v7_reading/code/read.py:21,,
+48,24. 昔の山谷(利確の壁)は、日足800本・4時間足600本の中で探す。,draft_count/OWNER_SHEET_v3.md:55,lv_d=800@v7_stops/code/stops.py:37 lv_h4=600@v7_stops/code/stops.py:37,,
+49,25. 抜けて戻るのは5分足48本まで待つ。入る形ができるのは30分まで待つ。,draft_count/OWNER_SHEET_v3.md:54,wait48=48@v7_scenes/code/step_bl_table.py:16,,30
+50,26. 抜ける前の「ため」は直前の10本と、その前の10本を比べる。損切りのたまる所は直近100本の中で、普段の値幅の0.5倍を目安に見る。,draft_count/OWNER_SHEET_v3.md:49,,,10 10 100 0.5
+51,"27. 前に作った道具と同じ波の点は最大1,000本の中で取る。三角を抜けた後は5分足48本まで見る。",draft_count/OWNER_SHEET_v3.md:58,,,"1,000 48"
+52,28. 戻りの帯は、帯まで普段の値幅の半分以内、15分足24本以内に触れる、波の始まりは250本の中(深さ78.6%までは資料)。,draft_count/OWNER_SHEET_v3.md:65,,,24 250 78.6
+53,29. 斜めの線を読む範囲は24本、首の高さの差は普段の値幅の半分まで。型をゆるく読む時の幅は普段の値幅の半分。旗は、柱を全部より多く戻したら旗にしない。,draft_count/OWNER_SHEET_v3.md:67,,,24
+54,30. 「普段の値幅」は直近14本の値幅をならした物。三角は2本の線が10本以上重なる物だけ。,draft_count/OWNER_SHEET_v3.md:60,atr_n=14@v7_scenes/code/step_ed_engine.py:42 tri_n=10@v7_scenes/code/step_cx2b.py:78,,
+58,31. 二つの山(底)は4本以上離れ、高さの差が普段の値幅の半分以内(0.5倍は資料)。4本(5分足なら20分)は私の決め。,draft_count/OWNER_SHEET_todo.md:14,double_atr=半分@v7_reading/code/read.py:21,,4 0.5 4 20
+59,32. 二つの山の型は、間の振れが普段の値幅の1.5倍以上で「はっきりした型」(2倍にすると301場面のうち62場面、1倍なら39場面が変わる)。,draft_count/OWNER_SHEET_v3.md:26,,a14n=301@step_as_numbers.csv A14(文の中の数) a14w=62@step_as_numbers.csv A14(文の中の数) a14s=39@step_as_numbers.csv A14(文の中の数),1.5 2 1
+60,33. 波の6割1分8厘より深く戻したら「様子見」。,draft_count/OWNER_SHEET_v3.md:68,deep=6割1分8厘@v7_reading/code/read.py:22,,
+61,34. 型の「平ら」は、2本の線がそろった時から抜けた時までの動きが、そろった時の幅の1割以内。,draft_count/OWNER_SHEET_todo.md:9,flat_part=1割@v7_scenes/code/step_bu_neck.py:17,,
+62,35. 三角の線:幅が75%以下ならすぼまる、125%までは平行。旗は100本以内。,draft_count/OWNER_SHEET_v3.md:70,flag_w=75%@v6/code/v6h.py:71 par_w=125%@v6/code/v6h.py:71 flag_span=100@v6/code/v6h.py:18,,
+63,36. 三尊の「はっきりした形」は、頭が肩より普段の値幅の半分以上出て、直前20本の中で一番高い(安い)事。,draft_count/OWNER_SHEET_v3.md:73,head_atr=半分@v7_scenes/code/step_bu_neck.py:17 side_bars=20@v7_scenes/code/step_bu_neck.py:17,,
+64,37. ローソク足の形は、長いひげは実体の2倍、足の幅は普段の値幅の半分以上など(1倍と2倍の大きい足は資料)。二つの山は直近210本の中で探し、間の振れはひげでなく実体で測る。,draft_count/OWNER_SHEET_v3.md:71,,,2 1 2 210
+65,38. 抜けを確かめる大きい足は、抜けてから入るまでのどの足でもよい。,draft_count/OWNER_SHEET_v3.md:85,,,
+66,39. 反転の足は、ひげが実体の半分以上。逆向きの大きい足は、実体が普段の値幅の1倍以上。,draft_count/OWNER_SHEET_v3.md:75,wick=半分@v7_scenes/code/step_fd_cols.py:55 opp_body=1倍@v7_scenes/code/step_cx2_trirows5.py:102,,
+70,40. 週・日・4時間・1時間足は左右5本、15分・5分足は左右2本。15分足の左右2本の小さい山谷も線に使う(本数は私の決め)。,draft_count/OWNER_SHEET_todo.md:14,wing_s=5@v7_reading/code/read.py:18 wing_m=2@v7_reading/code/read.py:18,,4 15
+71,"41. 入る所の山と谷は、1分足の左右2本で決める。型の点も左右2本(3本にすると1,690場面のうち123場面が変わる)。",draft_count/OWNER_SHEET_v3.md:81,m1_wing=2@v7_scenes/code/step_bj_e2.py:24,"a17n=1,690@step_as_numbers.csv A17(文の中の数) a17=123@step_as_numbers.csv A17(文の中の数)",3
+75,"42. 5分足が線の外へ戻って閉じるまでは入らない。先に1分足の形がそろっていても待つ(同じ抜けの2回目以降も含む2,487場面のうち1,424場面)。",draft_count/OWNER_SHEET_todo.md:5,,"both_line=2,487@step_dw7_main.csv.gz 主+重ね の e2 early=1,424@step_bj_e2.csv.gz e2_status=e0 の前にそろっていた(主+重ね)",2
+76,"43. 山を越えた後に値段が山の下へ戻っていても入る(2,575場面のうち65場面。印を付けて分けて見る)。",draft_count/OWNER_SHEET_todo.md:4,,"both=2,575@step_dw7_main.csv.gz 主+重ね inside=65@step_fz_marks.csv.gz 山の内側へ戻っている=○(主+重ね)",
+77,44. 1分足が無い時は次にある足で入る(6場面、最大4分あと)。,draft_count/OWNER_SHEET_todo.md:6,,late=6@step_fz_marks.csv.gz 足が無くて遅れた分>0(主+重ね) late_max=4@同じ列の最大,
+78,45. 三角の「次の足も同じ向き」は、次の5分足の終値が1本目より外へ進む事(陽線か陰線かは見ない)。,draft_count/OWNER_SHEET_todo.md:7,,,1
+79,46. 流れの始まりは、途中でもっと先の値段が付いたら、そこを過ぎた後から取り直す。,draft_count/OWNER_SHEET_todo.md:8,,,
+80,"47. 押し安値を割ったかは、場面の足(5分か15分)で見る。5分足だけで見ると2,575場面のうち807場面で答えが変わる。",draft_count/OWNER_SHEET_todo.md:11,,"both=2,575@step_dw7_main.csv.gz 主+重ね k14=807@step_bt_k14.csv.gz k14_scene_held_fix と k14_m5_held_fix の違い(主+重ね)",5 15
+81,48. 型の首と、役割が変わった線が同じ線でも、根拠は2つと数える(違うのは1場面)。,draft_count/OWNER_SHEET_todo.md:3,,,2
+85,(この組は、今プログラムに入れている途中です。まだ照らせていません。),TWO_RULES_DECISIONS_BY_DESIGNER.csv:2,,,
+86,49. 戻りの帯は、終値で78.6%を超えて戻した時だけ無効(ひげだけでは無効にしない)。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:4,k36_void=78.6%@v7_items/code/items.py:468,,
+87,50. 上の足の線は、4時間足600本の中の、まだ越えられていない山谷と、役割が変わった線を見る。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:6,,,600
+88,51. 上の足の線が「越えられた」は、4時間足・日足の終値が1銭以上向こうへ出た時。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:36,,,1
+89,52. 型の首の抜けも、線と同じく5分足の終値と5分足の普段の値幅で見る。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:11,,,
+90,53. 役割が変わった線の「近い」は、入る値段から帯の端までで測る(帯の中なら0)。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:18,,,0
+91,54. 4時間足の山谷は左右5本。急な値動きは、取引のある1時間足24本で測る。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:20,,,5 24
+92,55. 間の深さは、型の完成や形の答えには入れない(深さは別の条件で見る。三つの山だけは入れる)。,TWO_RULES_DECISIONS_BY_DESIGNER.csv:26,,,
+96,56. 急落は、直近24時間の下げが普段の値幅の3倍以上(3倍は資料の「ATR×3以上の急落/急騰検出」(ATRは普段の値幅の事)、24時間は私)。3日・5日は72本・120本で2倍・3倍。,draft_count/OWNER_SHEET_v3.md:90,crash_h=24@v7_scenes/code/step_fa_cols.py:60 crash_mult=3倍@v7_scenes/code/step_fa_cols.py:64 days3=72@v7_scenes/code/step_bh_table.py:60 days5=120@v7_scenes/code/step_bh_table.py:60,,3 3 24 3 5 2 3
+97,57. キリ番までの近さは、場面の足の普段の値幅の3倍(3倍は資料)。,draft_count/OWNER_SHEET_v3.md:91,kiri_near=3倍@v7_scenes/code/step_dw6_k10.py:65,,3
+98,58. 指標は、直近120本の下2割なら「待ち」、48本の進みが0.2以下なら「行ったり来たり」、傾きは10本。,draft_count/OWNER_SHEET_v3.md:92,,,120 2 48 0.2 10
+99,59. 日足の大下げは普段の値幅の2倍・3倍、72本・120本で見る。,draft_count/OWNER_SHEET_v3.md:94,,,2 3 7 120
+100,60. 線は3回抜かれたら弱い(資料)。キリ番は20銭以内を「近い」にする。,draft_count/OWNER_SHEET_v3.md:93,,,3 20
+101,61. 終わりの時刻が分からない発言は、始まりから60分までと見る。,draft_count/OWNER_SHEET_v3.md:95,remark_min=60@v7_scenes/code/step_cx2b.py:114,,
+102,62. 平均線は20本と75本、勢いの目安は14本と9本、幅の帯は20本(資料の例の25本の平均線も並べる)。,draft_count/OWNER_SHEET_v3.md:96,,,20 75 14 9 20 25
+103,63. 世の中の怖がり具合は米国株の指数の20日の動きで見る(資料の不安の指数も並べる)。金利と通貨の強さも20日。,draft_count/OWNER_SHEET_v3.md:97,fund_days=20@v7_checks/code/checks.py:99,,20
+107,64. 水平の線は5分足で追う。線が1時間足・4時間足の時は15分足を使う。60分以内かつ10銭以内の抜けは、同じ1つの抜け。,draft_count/OWNER_SHEET_v3.md:101,,,60 10
+108,65. 入る所・損切り・利確・持ち方の組は、先に1つに決めて数える。同じ抜けで何度も入れる時は、先の1回だけ数える。,draft_count/OWNER_SHEET_v3.md:104,,,
+109,66. 時間が来ても降りない。同じ1分で損切りと利確の両方に届いたら損切り。,draft_count/OWNER_SHEET_v3.md:106,,,1
+110,67. 1回の損は元手の1%と2%の両方を並べる(あなたの返事の「2」の意味が確かめられていないため)。,draft_count/OWNER_SHEET_v3.md:107,,,1 2 2
+111,68. 日本の日付の2023-12-25・12-26・2024-01-02は、年末年始で足が抜けたため場面を探していない。入れるかは勝ち負けを見る前に決める。,draft_count/PREREG_clean.md:172,,,2023 12 25 12 26 2024 01 02
+113,この数字で 1 回数えてよいですか。,draft_count/OWNER_SHEET_v3.md:109,,,1

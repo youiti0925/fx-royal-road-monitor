@@ -62,3 +62,18 @@ docs/research/v7_scenes/step_fy/TRY_K28.png,half,線・抜けた足の帯は 5 �
 docs/research/v7_scenes/step_fy/TRY_K33.png,half,○×は目と合う(1 は上昇ウェッジを下へ割って戻り、2 は三角を下へ割って戻り、3 は型なし、4 は左にもっと高い山)。ただし三角・ウェッジなのに 2 本の線のうち 1 本しか引かれず、文の値段の横線が 6 本も重なって型が見えない。文に「15分足足」とある
 docs/research/v7_scenes/step_fy/TRY_K34.png,half,○×は目と合う(高さの差・間の深さ・実体)。3 つ目 X4757 の首の線が表の首と 3.2 pips 違う(絵は端の足を含めて取った疑い)。2 つ目は左にもっと高い山があるが、この項目は 2 点の高さだけを見るので ○ で合う
 docs/research/v7_scenes/step_fy/TRY_K36.png,no,役割が変わった線が 1 本も引かれておらず、理由も「まだ人の言葉になっていない」。この絵では ○×を確かめられない
+docs/research/v7_scenes/step_fy/TRY_K25_v8.png,yes,R0420 は 2 本の線の間で ×、R1714 は上の線を 1 度出てから間へ戻ったので × で、目と合う。○の 2 つは狭くなる形が無い場面。文の「2」と「本の線」の間の改行だけ直す
+docs/research/v7_scenes/step_fy/TRY_K33_v2.png,yes,BL0424 は上と下の 2 本の線と点が両方引かれ、入る前に下の線を抜けている。X6401 は首の線の下で入る。R1802 は左にもっと高い所があり、山らしくないので ×。4 つとも目と合う
+docs/research/v7_scenes/step_fy/TRY_K34_v2.png,yes,X4757 の首の線が 2 つの丸の間の一番低い安値に直った。X4757 と X3738 は間が浅くて ×、X1005 と X2553 は間がはっきり下がって ○ で目と合う
+docs/research/v7_scenes/step_fy/TRY_K44.png,half,4 つとも ○。指標を止めても同じ場面が出るという作り方の確かめで、絵では確かめられない。主に × が無い理由は下に書いてある
+docs/research/v7_scenes/step_fy/TRY_K45.png,no,RSI・MACD・ボリンジャーが 1 つも描かれておらず、文の数字(RSI59.9 など)が合うか見られない。3 つを下の段に描かせる
+docs/research/v7_scenes/step_fy/TRY_K52.png,yes,入る・損切り・利確の 3 本が入る前に決まっていて、利確は目の前の山・谷かキリ番。R1243 の 139.388 は直前の安値の所で目と合う
+docs/research/v7_scenes/step_fy/TRY_K53.png,half,X2481 と X4281 は損切りが線のすぐ外で、要る幅に足りず × は合う。ただ斜めの線を横の線で描いていて、文が数字だけ。斜めのまま引かせ、人の言葉に直させる
+docs/research/v7_scenes/step_fy/TRY_K54.png,half,損切りは 5 分足の直近の山・谷の外にあり ○ は合う。ただ理由の文が利確の話(131.734 日足の山谷)になっている。損切りをどの山・谷の外に置いたかを書かせ、印を付けさせる
+docs/research/v7_scenes/step_fy/TRY_K56.png,yes,損と得の幅の数字が 3 本の線の値段と合う。X5360 は 2 倍に足りず見送りと出ている。主に × が無い理由の文が空なので足させる
+docs/research/v7_scenes/step_fy/TRY_K29.png,no,根拠の数が 0 個とあるだけで、線の根拠が 1 つも描かれていない。○の場面も無い。元の表が直ってから描き直す
+docs/research/v7_scenes/step_fy/TRY_K30.png,no,根拠の軸 2 個とあるが、どの 2 つかが絵にも文にも無い。4 時間足だけで、線が無い。元の表が直ってから描き直す
+docs/research/v7_scenes/step_fy/TRY_K47.png,half,8 つの味方・逆・分からないの数はあるが、8 つそれぞれの答えが並んでいないので、目で照らせない。一覧で並べさせる
+docs/research/v7_scenes/step_fy/TRY_K48.png,no,X3395 は「8 項目とも○」なのに同じ文に「型の抜け: ×」とあり、食い違って読める。8 つの答えを並べ、どれが × で割れたかを印にさせる
+docs/research/v7_scenes/step_fy/TRY_K49.png,no,空の絵。元の列がまだ無いのに出力している。出さずに止まるよう直させる
+docs/research/v7_scenes/step_fy/TRY_K50.png,no,空の絵。元の列がまだ無いのに出力している。出さずに止まるよう直させる
