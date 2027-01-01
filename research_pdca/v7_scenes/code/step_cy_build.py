@@ -68,5 +68,64 @@ def cut():
     print("後の足を切って 200 行で違い", len(bad), bad[:6])
 
 
+def table():
+    W = rd("step_cy_walls.csv.gz").set_index("id"); old = rd("step_cv_trades.csv.gz"); o_ = old.set_index("id")
+    e2 = rd("step_bj_e2.csv.gz").set_index("id")
+    sg = W.side.map({"買い": 1, "売り": -1}); E = W.entry_px.astype(float); tp = W.target.astype(float); st = W.stop.astype(float)
+    risk = (100 * sg * (E - st)).round(1); gain = (100 * sg * (tp - E)).round(1); ok = (risk > 0) & (gain / risk >= 2 - 1e-9)
+    live = set(old.id[old.CV != "落ちた"]); added = sorted(set(W.index[ok]) - set(old.id))
+    print("新しく入る行", len(added), "落ちた行のうち戻る行", len(set(W.index[ok]) & (set(old.id) - live)))
+    assert not (set(W.index[ok]) & (set(old.id) - live)) and all(W.form[i] == "e2" for i in added)
+    # 増える行の訳: 前の利確が入る値段の後ろ(もう過ぎた値段)だったか
+    t10 = rd("step_ba5_t10.csv.gz").set_index("id")
+    behind = [i for i in added if t10.t10_px[i] != "" and sg[i] * (float(t10.t10_px[i]) - E[i]) <= 1e-9]
+    print("増える行のうち前の利確が入る値段の後ろ", len(behind), "/", len(added))
+    t10n = t10.copy()
+    for i in W.index[W.form == "e2"]: t10n.at[i, "t10_px"] = W.target[i]; t10n.at[i, "t10_src"] = W.target_kind[i]
+    new_rows = V.table(t10n).set_index("id", drop=False).loc[added]          # 増える行の列は手順CVと同じ作り方
+    new_rows["t10_src"] = t10.t10_src.reindex(added).values
+
+    R = pd.concat([old, new_rows[old.columns]], ignore_index=True)
+    R["利確_old"] = [o_["利確"].get(i, t10.t10_px.get(i, "")) for i in R.id]
+    R["倍率_old2"] = [o_["倍率"].get(i, "") for i in R.id]
+    cy, kind = [], []
+    for n, i in enumerate(R.id):
+        if i not in W.index:                                                    # 損切りが置けない等(表には無いはず)
+            raise AssertionError(i)
+        s = 1 if R.at[n, "向き"] == "買い" else -1; px = float(R.at[n, "入る値段"]); tpn = float(W.target[i]); sp = float(R.at[n, "スプレッド"])
+        assert abs(float(R.at[n, "損切り"]) - float(W.stop[i])) < 1e-6 and abs(px - E[i]) < 1e-6, i
+        rk, gn, rr = V.ratio(s, px, float(W.stop[i]), tpn)
+        R.at[n, "利確"] = str(tpn); R.at[n, "倍率"] = str(round(rr, 2)); R.at[n, "rr"] = str(float(np.round(rr, 2)))
+        spk = OK if gn > 0 and gn - sp >= 2 * (rk + sp) - 1e-9 else NG
+        R.at[n, "spread_rr"] = str(float(np.round((gn - sp) / (rk + sp), 3))) if gn > 0 else ""; R.at[n, "spread_K56"] = spk; R.at[n, "K56_spread"] = spk
+        R.at[n, "利確_pips"] = str(round(100 * s * (tpn - px), 1)); R.at[n, "利確100pips超"] = OK if round(100 * s * (tpn - px), 1) > 100 else NG
+        kind.append(W.target_kind[i]); cy.append("増えた" if i in added else "前から" if i in live and ok[i] else "落ちた")
+    R["利確の種類"] = kind; R["CY"] = cy
+
+    # 持っているか(残る行だけで作り直す)
+    CF = _load("cycf", HERE / "code/step_cf_held.py"); N = CF.N
+    ev = rd("step_bn_events.csv.gz").set_index("id"); m1 = A.load()[0]
+    q = R[R.CY != "落ちた"].merge(ev[["brk_t", "line_tf", "line_key", "entry_t"]], left_on="id", right_index=True, how="left", validate="1:1")
+    assert (q["入る時刻_utc"] == q.entry_t).all()
+    U = pd.DataFrame(dict(id=q.id, side=q["向き"], t=q.entry_t, e2_t="", tf_rank=q.line_tf.map(N.TFRANK), brk_t=q.brk_t, line_key=q.line_key, src="行",
+                          e2_status="入る", e2_px=q["入る値段"], stop=q["損切り"].astype(str), tp=q["利確"].astype(str))).reset_index(drop=True)
+    mm = dict(t=m1.t.values.astype("datetime64[ns]"), bl=m1.BidLow.values.astype(float), bh=m1.BidHigh.values.astype(float), ah=m1.AskHigh.values.astype(float), al=m1.AskLow.values.astype(float))
+    H = N.holding(mm, U); assert ((H.held_same_side == "○") | (H.opens == "○")).all()
+    held = dict(zip(U.id, H.held_same_side))
+    R["held_main_old"] = [o_.held_main.get(i, "") for i in R.id]
+    R["held_main"] = [held.get(i, "") for i in R.id]
+    R["数える組"] = ["落ちた(数えない)" if i not in held else "主" if held[i] == "×" else "重ね" for i in R.id]
+    V.put(R, "step_cy_trades.csv.gz", "手順CY: step_cv_trades の列 + CY・利確_old・倍率_old2・利確の種類。利確は入る値段より先の一番近い壁。K47・K50・K56・K57 の列は作り直し前(増えた行は仮)。")
+    chg = R[(R.CY != "前から") | (R["利確"].astype(float) != pd.to_numeric(R["利確_old"], errors="coerce")) | (R.held_main != R.held_main_old)]
+    chg = chg[~((chg.CY == "落ちた") & (chg.CV == "落ちた"))]
+    chg[["id", "形", "CY", "利確_old", "利確", "利確の種類", "倍率_old2", "倍率", "held_main_old", "held_main", "数える組"]].to_csv(V.TAB / "step_cy_changed.csv", index=False)
+    d = R[(R.CY == "前から")]; mv = (d["利確"].astype(float) - d["利確_old"].astype(float)) * d["向き"].map({"買い": 1, "売り": -1})
+    print("表", len(R), R.CY.value_counts().to_dict(), R["数える組"].value_counts().to_dict())
+    print(R.groupby(["CY", "形"]).size().to_dict()); print(R.groupby(["数える組", "形"]).size().to_dict())
+    print("残った行で利確が近く", int((mv < -1e-6).sum()), "同じ", int((mv.abs() <= 1e-6).sum()), "遠く", int((mv > 1e-6).sum()), "changed", len(chg))
+    h1 = W.index[W.target.astype(float) != W.target_h1_from_only.astype(float)]
+    print("古い1時間足で利確が変わる: 候補", len(h1), "表の行", R[R.id.isin(h1)].CY.value_counts().to_dict(), list(h1))
+
+
 if __name__ == "__main__":
-    dict(walls=run_walls, cut=cut)[sys.argv[1]]()
+    dict(walls=run_walls, cut=cut, table=table)[sys.argv[1]]()

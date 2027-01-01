@@ -127,7 +127,8 @@ def ratio(sg, E, stop, tp):
     return risk, gain, (gain / risk if risk > 0 else np.nan)
 
 
-def table():
+def table(t10_new=None):
+    """t10_new(手順CY): 新しい利確の表(index=id, t10_px・t10_src)。渡した時は書き出さずに表を返す。"""
     CG = _load("cvcg", "step_cg_build.py"); B2, M3 = CG.B2, CG.M3
     BI = _load("cvin", "step_bm3_inputs.py"); CA = _load("cvca", "step_ca_build.py"); BW = _load("cvbw", "step_bw_rebuild.py")
     CP = _load("cvcp", "step_bp_cards.py"); CF = _load("cvcf", "step_cf_held.py"); CD = _load("cvcd", "step_cd_final.py")
@@ -147,6 +148,7 @@ def table():
     items = rd("step_bm3_items.csv.gz"); itx = items.set_index("id"); ids45 = set(itx.index)
     it45 = pd.concat([M3.read("items45_{p}.csv.gz", p) for p in PER])
     brk = dict(zip(ev.index, ev.brk_t))
+    t10n = t10 if t10_new is None else t10_new
     used12 = set(rd("step_bj_used_for_check.csv").id)
 
     # ---- どの行が入るか ----
@@ -154,9 +156,10 @@ def table():
         out = {}
         for i in S.index:
             st = S.at[i, col] if col == "stop_s6" else pre.stop_s6[i]
-            if st == "" or t10.t10_px.get(i, "") == "": continue
+            tt = t10 if col == "old" else t10n
+            if st == "" or tt.t10_px.get(i, "") == "": continue
             sg = 1 if pre.side[i] == "買い" else -1
-            risk, gain, rr = ratio(sg, float(e2.e2_px[i]), float(st), float(t10.t10_px[i]))
+            risk, gain, rr = ratio(sg, float(e2.e2_px[i]), float(st), float(tt.t10_px[i]))
             if risk > 0 and rr >= 2 - 1e-9: out[i] = (float(st), risk, gain, rr)
         return out
     old_sel, new_sel = pick("old"), pick("stop_s6")
@@ -170,14 +173,15 @@ def table():
     print("落ちた行のうち置けない", len(nostop))
 
     # ---- 行の共通の値 ----
-    def basic(i, st=None):
-        st = S.stop_s6[i] if st is None else st; sg = 1 if pre.side[i] == "買い" else -1; E = float(e2.e2_px[i]); tp = float(t10.t10_px[i])
+    def basic(i, st=None, tt=None):
+        tt = t10n if tt is None else tt
+        st = S.stop_s6[i] if st is None else st; sg = 1 if pre.side[i] == "買い" else -1; E = float(e2.e2_px[i]); tp = float(tt.t10_px[i])
         sp = float(e2.e2_spread_pips[i]); te = NS(e2.e2_t[i])
         o = dict(id=i, 形="e2", 向き=pre.side[i], 入る時刻_utc=e2.e2_t[i], 入る値段=e2.e2_px[i], 損切り="" if st == "" else float(st), 利確=tp, スプレッド=e2.e2_spread_pips[i], 線の種類=pre.line_name[i])
         days = CP.hole_days(D, te); o["足の穴_日"] = f"{days:.1f}" if days else ""; o["足の穴"] = OK if days else NG
         o["利確_pips"] = round(100 * sg * (tp - E), 1); o["利確100pips超"] = OK if o["利確_pips"] > 100 else NG
         o["確かめに使った12行"] = OK if i in used12 else NG
-        o["e2_status"] = e2.e2_status[i]; o["t10_src"] = t10.t10_src[i]
+        o["e2_status"] = e2.e2_status[i]; o["t10_src"] = tt.t10_src[i]
         o["late"] = (pd.Timestamp(e2.e2_t[i]) - pd.Timestamp(e2.e2_break_t[i])).total_seconds() / 60
         if st == "":
             o.update(倍率="", risk="", rr="", t7_rr="", stop_inside="", stop_in_push="", spread_rr="", spread_K56=NG)
@@ -192,9 +196,9 @@ def table():
         o["spread_K56"] = OK if ok and gain - sp >= 2 * (risk + sp) - 1e-9 else NG
         return o
 
-    def stop_items(i, placed, stop, swing, te):
+    def stop_items(i, placed, stop, swing, te, tt=None):
         """損切りで変わる項目。te = 入る時刻。"""
-        sg = 1 if pre.side[i] == "買い" else -1; a = ba.loc[i]; tp = t10.t10_px[i]
+        sg = 1 if pre.side[i] == "買い" else -1; a = ba.loc[i]; tp = (t10n if tt is None else tt).t10_px[i]
         o = dict(K52=OK if placed and tp != "" else "置けない", K54=OK if placed else "置けない")
         o["K57"] = OK if tp != "" else "置けない"
         if not placed: o.update(K53="置けない", K53_second="置けない", K56="置けない", K54_swing_px="")
@@ -220,9 +224,9 @@ def table():
     oi = old.set_index("id")
     for i in sorted(old_line):
         E = float(e2.e2_px[i]); st = float(pre.stop_s6[i])
-        b = basic(i, str(st))
+        b = basic(i, str(st), t10)
         sw = ba3.s6_swing_px[i] if ba3.s6_ok[i] == "置ける" else ""
-        si = stop_items(i, ba3.s6_ok[i] == "置ける", st, float(sw) if sw else None, e2.e2_t[i])
+        si = stop_items(i, ba3.s6_ok[i] == "置ける", st, float(sw) if sw else None, e2.e2_t[i], t10)
         for k, v in list(b.items()) + [(k, v) for k, v in si.items() if k != "K54_swing_px"]:
             if k in oi.columns: cmp(k, v, oi.at[i, k])
         cmp("K56_spread", bz_spread(b), oi.at[i, "K56_spread"])
@@ -333,6 +337,7 @@ def table():
     empt = {c_: int((R.loc[R.CV == "増えた", c_].astype(str) == "").sum()) for c_ in cols}
     empo = {c_: float((old.loc[old["形"] == "e2", c_] == "").mean()) for c_ in cols}
     print("増えた行で空の列(前の表ではいつも埋まっている)", {k: v for k, v in empt.items() if v and empo[k] == 0})
+    if t10_new is not None: return R
     put(R, "step_cv_trades.csv.gz", "1行=1回の入る形。列は step_cd_trades と同じ+CV(前から/増えた/落ちた)・損切り_old・倍率_old・held_main_old・stop_at_open・stop_none。損切りは新しい s6。")
     print("表", len(R), R.CV.value_counts().to_dict(), R["数える組"].value_counts().to_dict())
 
