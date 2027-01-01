@@ -38,7 +38,7 @@ tris = {}
 for i, e in ev.items():
     if e["src"] == "三角": tris.setdefault((e["event_id"], e["side"]), []).append((e["brk_t"], i))
 old = load("step_bm2_items.csv.gz"); oldt = load("step_bm2_items_tri.csv.gz")
-CH = "K22 K25 K29 K30 K33 K38 K47 K48 K49 K50".split()
+CH = "K22 K25 K29 K30 K33 K38 K43 K53 K47 K48 K49 K50".split()
 NECKS = ("二つの山", "二つの底", "三尊", "逆三尊")
 bp = load("step_bp_main.csv"); recent = 0
 
@@ -71,6 +71,13 @@ for i, r in items.items():
     kk = load("step_bz_k56.csv").get(i)
     if r["K56_spread"] != (kk["bz_K56_スプレッド込み"] if kk else ""): ng("K56spread", i)
     if r["K29_bm2"] != o["K29"]: ng("K29_bm2", i)
+    b6 = load("step_bb6_rows.csv.gz")[i]; pair = (b6["k43_returns_ok"], b6["k43_depth_ok_movepre_scene"])
+    if r["K43"] != (NG if NG in pair else OK if pair == (OK, OK) else UNK) or r["K43_returned"] != o["K43"]: ng("K43", i)
+    s6 = load("step_ba3_{p}.csv.gz", p)[i]; want53 = o["K53"]
+    if bi["rep_type"] == "2" and s6["s6_ok"] == "置ける": want53 = OK if sg * (float(s6["s6_swing_px"]) - float(s6["s6_px"])) > 1e-9 else NG
+    if r["K53"] != want53 or r["K53_second"] != o["K53"]: ng("K53", i, r["K53"], want53)
+    v = load("step_bv_rows.csv.gz")[i]
+    if (r["K43_bv"], r["entry_strategy_bv"], r["K28_bv"]) != (v["K43_bv"], v["entry_strategy_bv"], v["K28_bv"]): ng("bv列", i)
     if r["K33"] != want33 or r["K33_name_only"] != o["K33"]: ng("K33", i, r["K33"], want33)
     if nk and nk["neck_name"] == bi["k38_name"] and nk["extreme"] != bu["neck_is_extreme"]: ng("neck_vs_bu", i)
     nm = bi["k38_name"]

@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
+sp0 = importlib.util.spec_from_file_location("v7cabl", HERE / "code/step_bl_table.py"); BL = importlib.util.module_from_spec(sp0); sp0.loader.exec_module(BL)
 sp = importlib.util.spec_from_file_location("v7cak", HERE / "code/step_bk4_keypoints.py"); K = importlib.util.module_from_spec(sp); sp.loader.exec_module(K)
 np, pd, TAB, NS, MIN, A, read = K.np, K.pd, K.TAB, K.NS, K.MIN, K.A, K.A.read
 WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/step_ca")
@@ -74,7 +75,16 @@ def row(d, m, I, rows, kind, i):
     elif all(j <= kn for j in range(v, ib)): cause = "A 線がまだ引けていない(遅いのが正しい)"
     elif lkind == "水平" and all(beyond(j) <= read.Z + 1e-9 for j in range(max(v, kn + 1), ib)): cause = "B 水平の帯±3pipsの内(元の決まり)"
     elif lkind == "斜め": cause = "C 斜めの線の足の途中の読み方"
-    elif lkind == "三角": cause = "D 三角: 見つけた足より前から線の先" if v <= kn else "未確認"
+    elif lkind == "三角":
+        # 元の決まり(step_bl_table): その時間足の終値が線±OVER の外。数え始めは形が出来た足(found の found_ago_bars 本前)
+        born = int(np.searchsorted(end, known, "right")) - int(y.found_ago_bars); why = set()
+        for j in range(v, ib):
+            z = int(np.searchsorted(end, e5[j], "left"))
+            if z >= len(end) or end[z] != e5[j]: why.add("足の途中(15分足の終値で数える)")
+            elif z < born: why.add("形がまだ出来ていない")
+            elif beyond(j) <= BL.OVER + 1e-9: why.add("帯の内")
+            else: why.add("未確認")
+        cause = "未確認" if "未確認" in why else "D 三角の元の決まり: " + "・".join(sorted(why))
     else: cause = "未確認"
     brk_fix = brk                                                          # 不具合で遅れた行が無いので表の時刻のまま
     o = dict(id=i, 形="三角" if tri else "e2", 線の種類=lkind, 主=yn(i in main.index), 向き="買い" if sg > 0 else "売り")

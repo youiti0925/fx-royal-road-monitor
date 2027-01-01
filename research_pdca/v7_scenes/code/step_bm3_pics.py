@@ -117,6 +117,15 @@ def notes(v, tri, e):
     q["K29"] = f"帯が近い(K31)・首(はっきりした形)か型の線・役割の帯が近いの3つ。前の答え={g('K29_bm2')}"
     q["K36"] = f"別の読み(比べる列): 場面の線だけ={g('K36_bz', 'なし')} 離れた物も○={g('K36_flip_only', 'なし')}"
     q["K56"] = f"2倍以上か。スプレッド込みの印={g('K56_spread', '主の行でない')}"
+    if not tri:
+        u = rows_of(v["id"], ["step_bb6_rows.csv.gz", "step_ba3_" + v["period"] + ".csv.gz"])
+        q["K43"] = f"戻り{u['k43_returns']}回 深さ{u['k43_depth_atr_movepre_scene']}ATR(1〜2回かつ0.3〜1.0で○)。前={g('K43_returned')} 別の係={g('K43_bv')}"
+        q["K53"] = (f"二つの山・底: 損切りが直近の5分足の山谷{u['s6_swing_px']}の外か。前={g('K53_second')}" if v.get("rep_type") == "2" else q.get("K53", "").split("】")[-1].split("印:")[0] or "損切りの置き方(s6。外に置けるか)")
+        q["K53"] += f" / 印:直近より内側={g('stop_inside_recent')}({g('stop_recent_ext')})"
+    for k in ("K24", "K28", "K43", "K53", "K54"):
+        q[k] = q.get(k, "").replace("【照らし中BV】", "【照らし中CC】" if k == "K24" else "")
+    if not tri: q["K28"] = f"線の足で見る別の答え={g('K28_bv')}。" + q["K28"]
+    q["K36"] = (why("K36", 40) + "。" if not tri else "") + q["K36"].replace("別の読み(比べる列): ", "別の読み ")
     return q
 
 

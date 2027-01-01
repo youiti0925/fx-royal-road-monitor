@@ -79,13 +79,14 @@ def lines(IN, DIR2):
     b3 = rd("step_bi3_table.csv.gz").set_index("id"); bd3 = rd("step_bd3_table.csv.gz").set_index("id"); bu = rd("step_bu_neck.csv.gz").set_index("id")
     k06 = rd("step_bs_k06.csv.gz").set_index("id"); bf2 = rd("step_bf2_table.csv.gz").set_index("id"); bp = B2.bp_main()
     k29t = rd("step_bm3_k29.csv.gz").set_index("id"); bz = rd("step_bz_check.csv.gz").set_index("id"); k56 = rd("step_bz_k56.csv").set_index("id")
+    bv = rd("step_bv_rows.csv.gz").set_index("id"); bb6 = rd("step_bb6_rows.csv.gz").set_index("id")
     frames, drows = [], []
     for p in PER:
         o = base[base.period == p].reset_index(drop=True); ids = list(o.id); prev = o.copy()
         it = read("items45_{p}.csv.gz", p).reindex(ids); ba3 = read("step_ba3_{p}.csv.gz", p).reindex(ids)
         T = TB.base_table(p); assert list(T.id) == ids
         pbs = {}
-        cols = {k: [] for k in ("K22", "K22_by", "K25", "K29", "K30", "K29_bm2", "K36_bz", "K36_flip_only", "K56_spread", "K33", "K33_name_only", "K38", "pattern_name", "K38_name_prev", "stop_inside_recent", "stop_recent_ext", "K54_swing_px", "K06_text", "K17_text")}
+        cols = {k: [] for k in ("K22", "K22_by", "K25", "K29", "K30", "K43", "K43_returned", "K43_bv", "entry_strategy_bv", "K53", "K53_second", "K28_bv", "K29_bm2", "K36_bz", "K36_flip_only", "K56_spread", "K33", "K33_name_only", "K38", "pattern_name", "K38_name_prev", "stop_inside_recent", "stop_recent_ext", "K54_swing_px", "K06_text", "K17_text")}
         why33 = []
         for n, i in enumerate(ids):
             x = IN[i]; hit = der.at[i, "tri_ids"].split(); rep = bi.at[i, "rep_type"]
@@ -99,6 +100,13 @@ def lines(IN, DIR2):
             cols["K33"].append(new33); cols["K33_name_only"].append(prevk33)
             bc, c30 = k30_new(bi.at[i, "k30B_n"], bi.at[i, "k31B_reach50"], oldwhy, nk, x["pb"], b3.at[i, "k31C_reach50_fix"])
             cols["K30"].append(yn(c30 >= 2))
+            ro, dp = bb6.at[i, "k43_returns_ok"], bb6.at[i, "k43_depth_ok_movepre_scene"]
+            cols["K43"].append(NG if NG in (ro, dp) else OK if ro == OK and dp == OK else UNK); cols["K43_returned"].append(prev.K43[n])
+            cols["K43_bv"].append(bv.at[i, "K43_bv"]); cols["entry_strategy_bv"].append(bv.at[i, "entry_strategy_bv"]); cols["K28_bv"].append(bv.at[i, "K28_bv"])
+            k53 = prev.K53[n]; cols["K53_second"].append(k53)
+            if bi.at[i, "rep_type"] == "2" and ba3.at[i, "s6_ok"] == "置ける":        # 二つの山・底の首: 直近の5分足の山谷の外なら○
+                k53 = yn((1 if prev.side[n] == "買い" else -1) * (float(ba3.at[i, "s6_swing_px"]) - float(ba3.at[i, "s6_px"])) > 1e-9)
+            cols["K53"].append(k53)
             cols["K29"].append(k29t.at[i, "K29"]); cols["K29_bm2"].append(prev.K29[n]); cols["K36_bz"].append(bz.at[i, "K36_bz"]); cols["K36_flip_only"].append(bz.at[i, "K36_flip_only"])
             cols["K56_spread"].append(k56.at[i, "bz_K56_スプレッド込み"] if i in k56.index else "")
             nm = bi.at[i, "k38_name"]; neck = nm.split("(")[0] in NECK
@@ -148,7 +156,7 @@ def triangles(IN, DIR2):
         if neck_ok(oldwhy): nk = y["neck"]
         bc, c30 = k30_new(q["k30B_n"], q["k31B_reach50"], oldwhy, nk, y["pb"], x["k31C_reach50_fix"])
         stop_ok = bl.at[i, "c_stop_ok"] == "置ける"; t10 = bl.at[i, "c_t10_px"]
-        o["K29_bm2"] = o["K29"]; o["K29"] = k29t.at[i, "K29"]; o["K36_bz"] = ""; o["K36_flip_only"] = ""; o["K56_spread"] = k56.at[i, "bz_K56_スプレッド込み"] if i in k56.index else ""
+        o["K43_returned"] = o["K43"]; o["K53_second"] = o["K53"]; o["K43_bv"] = o["entry_strategy_bv"] = o["K28_bv"] = ""; o["K29_bm2"] = o["K29"]; o["K29"] = k29t.at[i, "K29"]; o["K36_bz"] = ""; o["K36_flip_only"] = ""; o["K56_spread"] = k56.at[i, "bz_K56_スプレッド込み"] if i in k56.index else ""
         o["K33_name_only"] = o["K33"]; o["K25"] = y["k25"]; o["K38_name_prev"] = y["prev_name"]; o["pattern_name"] = y["name"]
         o["K38"] = yn(isline(y["name"])); o["K22"] = OK; o["K22_by"] = "三角の線"; o["K30"] = yn(c30 >= 2); o["k30C_n"] = c30
         o["K45"] = convert("k45", q["k45_state_verdict"]); o["K52"] = OK if stop_ok and t10 != "" else "置けない"
