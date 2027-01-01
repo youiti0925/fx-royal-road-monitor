@@ -5116,3 +5116,27 @@ dride108_tend,docs/research/v9_maride/dride108t/T021.png,入る前だけ(印 5 �
 dride108_tend,docs/research/v9_maride/dride108t/T022.png,入る前だけ(印 5 つがそろった時刻),no,売り。1 時間足は 3 日間 135.8〜137.8 の横ばいで、ここはその床。5 分足は朝に 80 pips 落ちて 2 時間並び、床を割りかけた足。下げの流れではなく横ばいの端
 dride108_tend,docs/research/v9_maride/dride108t/T023.png,入る前だけ(印 5 つがそろった時刻),no,売り。15 分で 400 pips 落ちた直後の底で 1 時間半、133.1〜133.6 を 1 分足が上下 20 pips ずつ振れている。損切り 20 pips はこの振れの中。安値 133.09 は 3 回止められている
 dride108_tend,docs/research/v9_maride/dride108t/T024.png,入る前だけ(印 5 つがそろった時刻),yes,売り。同じ日の夕方。133.7 まで戻して切り下げ、5 分足が山を下げながら安値 132.27 を付けて、20 pips 戻してまた下げ始めた足。損切り 132.57 は戻りの山
+dride109,docs/research/v9_maride/dride109/T001.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。前は 65 分後に 123.64 で切られたが、後は押し安値 123.59 の下で残った。その後は 124.22 まで行ってどちらの利確にも届かず。負けが消えて引き分け
+dride109,docs/research/v9_maride/dride109/T002.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。もみ合いを上へ抜けた足。後は押し安値が近く 11.9 pips で、前より近い損切りのまま 378 分で利確。勝ちは残る
+dride109,docs/research/v9_maride/dride109/T003.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。静かな所から出た足で、後は 15.0 pips。2 時間後に 126.98 まで戻され 1〜2 pips の差で助かって利確。勝ちは残る
+dride109,docs/research/v9_maride/dride109/T004.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。階段の上げ。押し安値が 3 時間前の 127.26 まで無く、損切りが 68.8 pips と遠い。勝ちだが近くの小さい押し(127.61)を拾えていない
+dride109,docs/research/v9_maride/dride109/T005.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。日銀の日。前は 10 分で 129.88 に刺さって負け、後は 43.9 pips 下で残り 204 分で利確。負けが勝ちに変わったが損切りは 2 倍遠い
+dride109,docs/research/v9_maride/dride109/T006.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。指標で 50 pips 跳ねた足の先。後は 61.7 pips 下で、137.10 まで 8 pips の所まで戻されてから翌日に利確。使った押し安値は指標の足で一度割れている
+dride109,docs/research/v9_maride/dride109/T007.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,売り。大きく下げた後。前は 18 分で戻りに刺され、後は戻り高値 134.90 の上 41.0 pips で残って翌朝に利確。負けが勝ちに変わった
+dride109,docs/research/v9_maride/dride109/T008.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,売り。300 分の下げの後の底もみ。前も後も負け。前の利確まであと 0〜2 pips まで 2 回行って戻された。置き方では消えない負け
+dride109,docs/research/v9_maride/dride109/T009.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,売り。底もみを下へ抜けたが 132.50 で 2 回止められて戻った。前も後も負け。後は損切りが遠い分だけ大きく負けた
+dride109,docs/research/v9_maride/dride109/T010.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,売り。下げた後に 130.39 まで行って戻した。前も後も負け。利確まであと 3〜10 pips で届かず。置き方では消えない負け
+dride109,docs/research/v9_maride/dride109/T011.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。前は 94 分で 137.645 に届いて勝ち。後は利確が 7.8 pips 遠くなり 137.70 で 2 回止められて翌日の急落で負け。勝ちが消えた
+dride109,docs/research/v9_maride/dride109/T012.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。講演の後の跳ね。押し安値が 105.8 pips 下で、利確が 211.6 pips 先になり届かず。損切りが遠すぎる形
+dride109,docs/research/v9_maride/dride109/T013.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。横ばいの上抜け。後は 11.1 pips で、途中 140.14 まで 2 pips の差で残って利確。前は利確が遠く、雇用統計の下ひげで負けた。負けが勝ちに変わった
+dride109,docs/research/v9_maride/dride109/T014.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。伸び切った所。前は 17 分で切られ、後は 64.8 pips 下で残って利確。後の損切りは 1 日の半分くらい遠い
+dride109,docs/research/v9_maride/dride109/T015.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。1 本の跳ねの先端。前は 2 分で切られ、後は 46.0 pips 下で残って利確。入る足が跳ねた足なのが原因で、損切りを広げて隠した形
+dride109,docs/research/v9_maride/dride109/T016.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。階段の上げ。前は 55 分で勝ち、後も 35.5 pips で残って 452 分で勝ち。勝ちは残る
+dride109,docs/research/v9_maride/dride109/T017.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。日銀の前。結果発表の 1 分足が上下に 100 pips 振れ、後はその上振れで先に利確。数分後には 143.5 まで落ちていて、たまたまの勝ち
+dride109,docs/research/v9_maride/dride109/T018.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,買い。天井のもみ合いの上の端。前も後もほぼ同じ 20 pips で負け。もみ合いの上の端で買った事が原因
+dride109,docs/research/v9_maride/dride109/T019.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。高値を抜け直した足。後は 35.3 pips で、前も後も勝ち。勝ちは残る
+dride109,docs/research/v9_maride/dride109/T020.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,買い。介入の日。前は 75 分で勝ち、後は利確が 91 pips 先で 151.95 までしか行かず、介入の急落で負け。勝ちが消えた
+dride109,docs/research/v9_maride/dride109/T021.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,売り。前は 16 分で 135.55 に届いて勝ち。後は利確が 10 pips 遠く 135.52 で戻され、136.21 で負け。その後に下がっている。勝ちが消えた
+dride109,docs/research/v9_maride/dride109/T022.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,売り。落ちた後の底で売り。前も後も負け。後は 45.0 pips と遠い分だけ大きく負けた
+dride109,docs/research/v9_maride/dride109/T023.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),no,売り。400 pips 落ちた直後の底。前も後も負け。戻り高値は T の前に一度越えられていて、線として効いていない
+dride109,docs/research/v9_maride/dride109/T024.png,前と後(結果つき。後から見た感想。enter は dride108_tend の先の答え),yes,売り。戻り高値が 134.6 pips 上で利確が 269 pips 先。24 時間で 180 pips 進んだのに届かず。損切りが遠すぎる形
