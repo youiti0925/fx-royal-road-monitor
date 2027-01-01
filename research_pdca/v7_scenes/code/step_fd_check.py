@@ -25,10 +25,11 @@ sha = lambda i: hashlib.sha256(i.encode()).hexdigest()
 def alt_one(J, i, T_s, why):
     y = J.R[i]["ev"]; sg = 1 if y["side"] == "買い" else -1; b = J.b5; T = np.datetime64(T_s, "ns"); n = int((b["end"] <= T).sum())
     atf = "M5" if y["type"] == "4" else y["tf"]; tfb = J.B[atf]; w = max(0.25 * float(tfb["w"][int((tfb["end"] <= T).sum()) - 1]), 0.01)
-    ln = J.line(y); line = np.array([np.nan] + [float(ln(j)) for j in range(1, n)])
-    brk = int((b["end"] < np.datetime64(re.search(F.K28_OUT, why)[1], "ns")).sum()); dec = int((b["end"] < np.datetime64(re.search(F.K28_DEC, why)[1], "ns")).sum())
+    ln = J.line(y)
     # K.one の抜けの足は、線の抜けを 5 分足で読み直した物。外へ出た足は J.one の _brk
-    brk = J.one(i, T_s)["_brk"]
+    brk = J.one(i, T_s)["_brk"]; dec = int((b["end"] < np.datetime64(re.search(F.K28_DEC, why)[1], "ns")).sum())
+    line = np.full(n, np.nan)
+    for j in range(brk, n): line[j] = float(ln(j))
     o, h, l, c = (b[k][:n] for k in "ohlc")
     inband = (l <= line + w + 1e-9) & (h >= line - w - 1e-9)
     out_ = sg * (c - line) > w + 1e-9
@@ -96,7 +97,7 @@ def cut(budget):
     ids = sorted(changed, key=sha)[:15]; ids += sorted((i for i in pool if i not in ids), key=sha)[:15]
     p = WORK / "cut.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
     E = F.Env(); J = F.judge_new(); G = F.K28(E, J); t0 = time.time()
-    keys = "K24_main K24_bar_t K24_bar_name K24_start_t K24_away_pips K24_away_atr K41_main K41_source K41_bar_t K41_name K41_本数 K41_ひげ対実体 k28_out_t k28_gap_pips k28_gap_atr".split()
+    keys = "K24_理由 K24_main K24_bar_t K24_bar_name K24_start_t K24_away_pips K24_away_atr K41_main K41_source K41_bar_t K41_name K41_本数 K41_ひげ対実体 k28_out_t k28_gap_pips k28_gap_atr".split()
     K40 = rd(F.K40_TABLE).set_index("id")
     for i in ids:
         if i in done: continue

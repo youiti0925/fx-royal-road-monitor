@@ -20,3 +20,12 @@ docs/research/v7_scenes/step_fj/FJ2_09_v2.png,yes,K45 ○。平均線 2 本が�
 docs/research/v7_scenes/step_fj/FJ2_10_v2.png,no,K57 ×。1 の絵と同じ。140 円の節目まで 2.4 pips。○ の方が目と合う(直し中)
 docs/research/v7_scenes/step_fj/FJ2_11_v2.png,yes,K45 ×。上がる流れの中の売り。平均線も MACD も逆。合う
 docs/research/v7_scenes/step_fj/FJ2_12_v2.png,yes,K57 ×。利確は 1 時間足の小さい谷だけ。日足の線は 380 pips 先、節目は 29 pips 先。合う
+docs/research/v7_scenes/step_fj/FJ3_01.png,half,K02 BL0001_cf ○・K03 R0171 ×(CPI の 7 分前)は答えが確かめられる。K01 は表だけ(チャートの物でない)。K06 R0120 は急落が見えるが、測った区間の印が無い
+docs/research/v7_scenes/step_fj/FJ3_02.png,half,K09 R0006 ○(日足の線 139.388 まで戻って触れた)・K10 R0009 ×(先の壁 139.000 まで ATR の 2.85 倍)は合う。K07・K08 は向きの文字だけで、山谷が見えない
+docs/research/v7_scenes/step_fj/FJ3_03.png,half,K14 R0007 ×(戻り高値 139.302 を 08:05 の終値で越えた)は合う。K13・K15 は山谷の印が無い。K17 は線が引けていない
+docs/research/v7_scenes/step_fj/FJ3_04.png,no,K18・K22 は線が無い。K24 は斜めの線を水平に描いていて、抜けた所が合わない。K23 は線は見えるが理由がファイル名
+docs/research/v7_scenes/step_fj/FJ3_05.png,no,K25 の 2 本が水平。K28 も斜めの線を水平に描いている。K29・K30 は表だけ
+docs/research/v7_scenes/step_fj/FJ3_06.png,yes,K31 R0006 ×(帯 133.94〜135.04 は 4 円以上下)・K33 R0017 ×(左にもっと深い底)・K34 R0018 ×(間 0.91ATR)・K36 R0138 ×(帯の出入りが 1 回だけ)。K36 の理由は列の名前のまま
+docs/research/v7_scenes/step_fj/FJ3_07.png,half,K38 R0267 ×(上げの途中の小さい谷 2 つ)は合う。K41 R0009 は 5 分足の足を 15 分足の絵に囲っていて、上ヒゲが見えない。K42 は 0.78 倍で × は合うが、注の「2 倍以上=×」が違う。K44 は印が無い
+docs/research/v7_scenes/step_fj/FJ3_08.png,half,K47〜K50 は表だけ。問 1〜6 の中身が書いていない。K48 はどれが割れたか表に無い
+docs/research/v7_scenes/step_fj/FJ3_09.png,half,K52・K56 は読める。K54 は損切りがどの山谷の外かが見えない(1 時間足で描いている)

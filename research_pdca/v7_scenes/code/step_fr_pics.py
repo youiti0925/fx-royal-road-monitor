@@ -3,7 +3,7 @@ python3 -B code/step_fr_pics.py"""
 import importlib.util, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-H = Path(__file__).resolve().parents[1]; ROOT = H.parents[1]; OUT = ROOT / "docs/research/v7_scenes/step_fr/FR_K57_01.png"
+H = Path(__file__).resolve().parents[1]; ROOT = H.parents[1]; OUT = ROOT / "docs/research/v7_scenes/step_fr/FR_K57_03.png"
 sys.path.insert(0, str(ROOT / "scripts"))
 import picture_gate as PG  # noqa: E402
 def L(n, f):
@@ -14,7 +14,7 @@ np, rd, plt, jst = F.np, F.rd, P.plt, P.jst
 X = rd("step_fr_cols.csv.gz"); M = rd("step_dw7_main.csv.gz").set_index("id"); d = F.CY.A.load()[2]
 m = X[(X.組 == "主") & (X.形 == "e2")]; f = m[(m.K57_前 != "○") & (m.K57_main == "○")]
 pick = lambda q: q.iloc[0].id
-ids = ["R1279", pick(f[f.K57_近い線の抜け == "抜かれた山谷だけ"]), pick(f[f.K57_近い線の抜け == "抜かれていない山谷あり"]), pick(m[m.K57_main == "×"])]
+ids = ["R1279", "R0208", pick(f[f.K57_近い線の種類 == "日足の山谷"]), pick(m[(m.K57_main == "×") & (m.id != "R0208")])]
 fig, axes = plt.subplots(4, 1, figsize=(13, 17))
 for ax, i in zip(axes, ids):
     r = X[X.id == i].iloc[0]; T = np.datetime64(r.入る時刻_utc[:16], "ns"); sg = 1 if r.向き == "買い" else -1
@@ -30,7 +30,7 @@ for ax, i in zip(axes, ids):
     if r.K57_近い線の値段: ax.axhline(float(r.K57_近い線の値段), color="#ff7f0e", lw=2, ls=":", label=f"{r.K57_近い線の種類} {float(r.K57_近い線の値段):.3f}(差 {r.K57_差pips}pips)")
     ax.plot([w], [E], marker="^" if sg > 0 else "v", color="black", ms=9)
     step = 12; ax.set_xticks(range(0, w, step)); ax.set_xticklabels([jst(e[k])[5:] for k in range(0, w, step)], fontsize=8); ax.set_xlim(-1, w + 2)
-    note = f" / 近い線: {r.K57_近い線の抜け}・{r.K57_線の側}" if r.K57_近い線の値段 else " / 帯の中に日足・週足・4時間足の山谷も1円の節目も無い"
+    note = f" / 近い線: {r.K57_近い線の抜け}・{r.K57_線の側}" if r.K57_近い線の値段 else " / 帯の中に数える線が無い(日足・週足の山谷、抜かれていない4時間足の山谷、1円の節目)"
     ax.set_title(f"{i} {r.向き} {jst(T)}  K57 前={r.K57_前} → {r.K57_main}{note}\n{PG.headline(sg, E, S, tp)}  利確の壁: {r.利確の種類}", loc="left", fontsize=10)
     ax.legend(loc="upper left", bbox_to_anchor=(1.005, 1), fontsize=9, frameon=False)
 fig.suptitle("K57 の見直し。1時間足の直近72本(入る時刻までに閉じた足だけ)。日本時間。勝ち負けは描いていない", fontsize=12, x=.01, ha="left")

@@ -94,7 +94,17 @@ def k24(J, i, T_s, prev, after=0):
     cross = ""
     if signs:
         j = signs[0][0]; op = b["o"]; body = abs(c[j] - op[j]); cross = OK if any(k == "p" for q_, k in signs if q_ == j) and min(min(op[j], c[j]) - l[j], h[j] - max(op[j], c[j])) > body + eps else NG
-    return dict(K24_main=ans, K24_bar_t=new_t, K24_bar_name="・".join(KIND[k] for q_, k in signs if q_ == signs[0][0]) if signs else "", K24_start_t="" if start is None else stamp(start),
+    names = "・".join(KIND[k] for q_, k in signs if q_ == signs[0][0]) if signs else ""
+    jt = lambda j: str(end[j] + np.timedelta64(9, "h"))[5:16].replace("T", " ")
+    px = float(line(start if start is not None else min(dec, n - 1)))
+    reason = f"線 {px:.3f} を {jt(brk)} に抜けて {jt(min(dec, n - 1))} に確かめた(日本時間)。"
+    if ans == WAIT:
+        reason += {"帯の外(入る側)で終値が付いていない": "帯の外(入る側)で終値が一度も付いていない(離れていない)",
+                   "抜けを確かめた足より後に帯へ届いた足が無い": f"{100 * far:.1f} pips 離れたが、確かめた後に帯(±{100 * w:.1f} pips)へ戻った足が無い",
+                   "帯の外で終値が付いた後の戻りが無い": f"{100 * far:.1f} pips 離れたが、離れた後に帯へ戻った足が無い"}[why] + " → まだ"
+    else:
+        reason += f"{100 * far:.1f} pips 離れ、{jt(start)} から戻り、" + (f"{jt(signs[0][0])} の{names}で返した → ○" if ans == OK else "入る時刻まで反転の足(ひげの返し・ピンバー・包み足・大きい足)が無い → ×")
+    return dict(K24_理由=reason, K24_main=ans, K24_bar_t=new_t, K24_bar_name="・".join(KIND[k] for q_, k in signs if q_ == signs[0][0]) if signs else "", K24_start_t="" if start is None else stamp(start),
                 K24_away_pips="" if far == "" else f"{100 * far:.1f}", K24_away_atr="" if far == "" else f"{far / atr:.2f}", K24_change=why, K24_cross=cross, K24_prev=prev["K24_sign2"],
                 K24_bar_t_prev=old_t, K24_dec_t=stamp(dec), K24_break_state=f["_st"])
 
@@ -181,7 +191,8 @@ class Env:
             o = k24(J, i, T_s, self.prev24.loc[i]); o["sg"] = 1 if J.R[i]["ev"]["side"] == "買い" else -1
         else:
             prev = self.tri5.at[i, "K24"] if shape == "c_cf" else self.items.at[i, "K24"]
-            o = dict(K24_main=prev, K24_bar_t="", K24_bar_name="", K24_start_t="", K24_away_pips="", K24_away_atr="", K24_cross="", K24_prev=prev, K24_bar_t_prev="", K24_dec_t="", K24_break_state="",
+            why_ = self.tri5.at[i, "K24_why"] if shape == "c_cf" else "三角の今の形は抜けた足で入るので、抜けを確かめた後の戻りがまだ無い → まだ"
+            o = dict(K24_理由=why_, K24_main=prev, K24_bar_t="", K24_bar_name="", K24_start_t="", K24_away_pips="", K24_away_atr="", K24_cross="", K24_prev=prev, K24_bar_t_prev="", K24_dec_t="", K24_break_state="",
                      K24_change="前の答えを写す(確かめた後の三角は抜けた足から見る決まり)" if shape == "c_cf" else "変わらない(三角の今の形は全部まだ)", sg=1 if x["向き"] == "買い" else -1)
             if shape == "c_cf" and prev == OK:
                 if not hasattr(self, "C"): self.C = _load("fd_tr3", "step_cx2_trirows3.py").Ctx()
@@ -246,6 +257,11 @@ def assemble():
         o.update(bars.k41(sg, T_s, k40, t40, g["足の分足"], o["K24_main"], o["K24_start_t"])); o["K41_全部○の版"] = all_ok; o["K41_K40"] = k40
         o["K41_prev"], o["K41_name_prev"] = E.prev41(i, shape)
         o.update(gap.one(i, shape, T_s, sg))
+        if shape == "e2":
+            full = k24(J, i, T_s, E.prev24.loc[i]); assert (full["K24_main"], full["K24_bar_t"]) == (o["K24_main"], o["K24_bar_t"]), i
+            o["K24_理由"] = full["K24_理由"]
+        else:
+            o["K24_理由"] = E.tri5.at[i, "K24_why"] if shape == "c_cf" else "三角の今の形は抜けた足で入るので、抜けを確かめた後の戻りがまだ無い → まだ"
         if shape == "e2":                          # 比べる列: 確かめた足 = 0.3ATR に届いた足の次の足(FIX 77・v7_items confirm_bar の数え方)
             v = k24(J, i, T_s, E.prev24.loc[i], after=1); o["K24_main_kc"], o["K24_bar_t_kc"] = v["K24_main"], v["K24_bar_t"]
         else: o["K24_main_kc"], o["K24_bar_t_kc"] = o["K24_main"], o["K24_bar_t"]

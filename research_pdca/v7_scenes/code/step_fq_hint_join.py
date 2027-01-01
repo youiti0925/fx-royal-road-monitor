@@ -236,6 +236,7 @@ def join(path, real, rule):
     if not real and is_real(path, head): sys.exit("止まる: 本物の結果の表に見える。--real を付けないと読まない")
     missing = {"id", "pips", "損切り幅", "勝ち負け", "先に得"} - set(head)
     if missing: sys.exit(f"止まる: 結果の表に列が無い {sorted(missing)}(「先に得」= 損切り幅と同じだけ先に得へ行ったか。利確・損切りの結果からは作れない)")
+    if real: sys.exit("止まる: これは前の決め方(FQ)。本物は step_fq2.py")
     if real:
         sys.path.insert(0, str(ROOT / "scripts"))
         import study_gate, conditions_gate, looked_gate  # noqa: E401
