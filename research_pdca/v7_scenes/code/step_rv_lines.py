@@ -22,7 +22,8 @@ class Scenes:
         sc = (P.scene_bl(self.D, base, "c") if bl else P.scene_bj(self.D, base, "e2"))
         Te, E = P.NS(r["入る時刻_utc"]), float(r["入る値段"])
         assert bl or sc["Te"] == Te, (i, "札の入る時刻が主の表と違う", sc["Te"], Te)
-        sg = 1 if r["向き"] == "買い" else -1; assert sg == sc["sg"], (i, "向きが違う")
+        sg = 1 if r["向き"] == "買い" else -1; assert bl or sg == sc["sg"], (i, "向きが違う")      # 三角は、確かめで向きが逆になる回がある(今の向きは主の表)
+        sc["sg"] = sg
         sc.update(Te=Te, E=E, stop=float(r["損切り"]), tp=float(r["利確"]), t7=None, stop2=None, other_entry=None)
         ln = sc["lines"][(0 if sg > 0 else 1) if bl else 0]; sc["main_line"] = ln
         if bl: sc["dist"] = round(100 * sg * (E - ln["at"](Te, Te)), 1)

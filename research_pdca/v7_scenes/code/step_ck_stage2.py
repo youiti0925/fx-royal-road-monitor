@@ -16,8 +16,12 @@ def need(r, *keys):
 
 def eight(r):
     """K47 の中の8項目。r = 1行(つないだ項目の列と事実の列)。"""
-    need(r, "K01", "K08", "K33", "K36", "K40", "K42", "K45", "損切りの位置", "ダウ", "三角の線", "型の抜け", "逆の型", "逆向きの足")
-    if r["K08"] == NG: up = A(NG, "K08=×")
+    need(r, "K01", "K08", "K33", "K36", "K40", "K42", "K45", "損切りの位置", "ダウ", "三角の線", "型の抜け", "逆の型", "逆向きの足",
+         "K47_上の逆", "K01_味方の数", "K01_逆の数")                 # 後の3列は step_k47_facts。無ければ止まる
+    if r["K47_上の逆"] not in ("有", "無"): raise ValueError("K47_上の逆 が 有・無 でない: " + r["K47_上の逆"])
+    friend, foe = int(r["K01_味方の数"]), int(r["K01_逆の数"])
+    if r["K08"] == NG and r["K47_上の逆"] == "無": up = A(UNK, "K08は×だが逆向きの上の足が無い(様子見だけ)", C.NEITHER)
+    elif r["K08"] == NG: up = A(NG, "K08=×")
     elif r["K08"] == OK: need(r, "上の同じ向き"); up = A(OK, "K08=○で同じ向き") if r["上の同じ向き"] == OK else A(UNK, "K08は○だが同じ向きの上の足が無い", C.NEITHER)
     else: up = A(UNK, f"K08={r['K08']}", C.NOMAT)
     if True:                                            # 三角も線の場面と同じ決まり(自分の線は数えない)
@@ -34,7 +38,7 @@ def eight(r):
     if r["逆向きの足"] == UNK: 足 = A(UNK, "逆向きの足があるか計算できない: " + r.get("逆の材料の理由", r.get("逆の型_理由", "")), C.NOMAT)
     return {"上の足の向き": up, "ダウの形": A(r["ダウ"], f"場面の足の形={r['ダウ']}", C.NEITHER), "支え・抵抗": sr,
             "型": 型, "ローソク足": 足,
-            "指標": A(r["K45"], "指標(K45)", C.NEITHER) if r["K45"] in (OK, NG, UNK) else A(UNK, "指標は待ち(スクイーズ)", C.PENDING), "ファンダ": A(r["K01"], "金利差・中銀(K01)", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
+            "指標": A(r["K45"], "指標(K45)", C.NEITHER) if r["K45"] in (OK, NG, UNK) else A(UNK, "指標は待ち(スクイーズ)", C.PENDING), "ファンダ": A(OK if friend > foe else NG, f"金利差・中銀: 味方{friend}・逆{foe}") if friend != foe else A(UNK, f"金利差・中銀: 味方と逆が同じ数({friend})", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
 
 
 def facts_text(r):
@@ -164,6 +168,25 @@ def axes(r):
     dow = A(NG, f"場面の足の形={d}、上の足の向き={u}") if NG in (d, u) else A(OK, "場面の足の形も上の足の向きも○") if d == u == OK else A(UNK, f"場面の足の形={d}、上の足の向き={u}", C.NEITHER)
     return {"ダウ": dow, "線": A(OK, "場面の線"), "平均線": A(m, "足が足りない" if m == UNK else "SMA20の側と傾き", C.NOMAT),
             "オシレーター": A(UNK, "相場の状態からは読めない", C.PENDING if "まだ" in o else C.NEITHER) if o.startswith(UNK) else A(o, "K45の読み"), "値動き": v["ローソク足"]}
+
+
+def _count(r, want):
+    v = eight(r); a = [x["a"] for x in v.values()]
+    return str(sum(x == want for x in a) if want else sum(x not in (OK, NG) for x in a)), "K47 の 8 項目の数(比べる列)"
+
+
+def k47_yes(r): return _count(r, OK)
+
+
+def k47_no(r): return _count(r, NG)
+
+
+def k47_unknown(r): return _count(r, "")
+
+
+def k48_no_against(r):
+    """比べる列: 反対が 1 つも無いか(分からない は残ってよい)。K48 の答えではない。"""
+    n = int(k47_no(r)[0]); return (OK if n == 0 else NG), f"反対の数 {n}"
 
 
 def k49_dow_scene(r):

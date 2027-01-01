@@ -140,20 +140,16 @@ def main(path):
         lack = []
         if not answered or blank == len(vals): lack.append("主の列が無い")
         elif blank: lack.append(f"主の{blank}行が空")
-        zero = []
         for a in (OK, NG):
             if have.get(a): continue
             if answered and blank < len(vals) and not vals.count(a):
                 ex = next((f"{i}({r.get('数える組', '')})" for i, r in new.items() if r.get(k) == a), "")
                 why = f"例は {ex}。この例の絵はまだ見ていない" if ex else ZERO.get((k, a), "この形で起きない理由はまだ書けていない")
-                zero.append(f"{a}は主に0行({why})")
-                if ex: lack.append(f"{a}は主に0行で、例の絵を見ていない")
-                else: lack.append(f"{a}は主に0行で、絵で確かめられない")
+                lack.append(f"{a}は主に0行({why})")
             else: lack.append(f"{a}の場面が合うと確かめた絵が無い")
         if k in open_: lack.append("直っていない不具合 " + " ".join(open_[k]))
         st = "no" if k == "K59" else "in" if not lack else "part"
         note = "数えた後に書く(所有者 M703)" if k == "K59" else "。".join(lack) or f"主の列あり、○×の絵あり、直っていない不具合に名前なし"
-        if zero and k != "K59": note += "。" + "。".join(zero)
         note += f"。主 ○{vals.count(OK)} ×{vals.count(NG)}"
         used.append(dict(id=k, in_reading=st, note=note, requirement=core[k]["requirement"]))
     state = {r["id"]: r for r in used}

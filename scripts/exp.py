@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "docs/research/RESULTS_LEDGER.md"
 OUT = ROOT / "docs/research/EXPERIMENTS.csv"
+FILL = ROOT / "docs/research/EXPERIMENTS_FILL.csv"    # 一覧の文に無い原因・結果・プログラム・表。文書の行とその引用つき。無い物は「書いていない」
 COLS = ["id", "title", "line", "code", "tables", "result", "cause", "can_rerun"]
 SKIP = re.compile(r"流れ（|まとめ|読んだ|注意")
 
@@ -55,6 +56,13 @@ def row(n, i, title, text, have):
             "can_rerun": "プログラムと表" if code and tabs else "プログラムだけ" if code else "表だけ" if tabs else "見つからない"}
 
 
+def fills(r):
+    """その回の足し。見出しの文が違えば(番号がずれた時)使わない。"""
+    if not FILL.exists():
+        return []
+    return [x for x in csv.DictReader(FILL.open(encoding="utf-8", newline="")) if x["id"] == r["id"] and x["title"] == r["title"]]
+
+
 def pictures(title):
     """回の番号が名前に入っている絵(git にある物だけ)。古い調査は番号が無く、つながらない。"""
     keys = re.findall(r"dride\d+|\br\d\d\b", title) + ["r" + k for k in re.findall(r"第 ?(\d+) ?回", title) if "ボリンジャー" in title]
@@ -65,6 +73,10 @@ def pictures(title):
 def make():
     have = files()
     rows = [row(n, i, t, "\n".join(b), have) for n, (i, t, b) in enumerate(blocks(), 1)]
+    for r in rows:
+        for x in fills(r):
+            if x["埋める列"] in ("result", "cause") and r[x["埋める列"]] == "無い":
+                r[x["埋める列"]] = "ある" if x["確かさ"] == "文書に書いてある" else "調べていない"
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, COLS, lineterminator="\n")
         w.writeheader()
@@ -83,6 +95,8 @@ def main(a):
             t = "\n".join(b)
             if a[0] == "show" and r["id"] == a[1]:
                 print(t, "\n\nプログラム:", r["code"] or "見つからない", "\n表:", r["tables"] or "見つからない")
+                for x in fills(r):
+                    print(f"足し({x['埋める列']}・{x['確かさ']}):", x["書く文"], f"[{x['根拠の文書']} {x['行']} 行]" if x["行"] else "")
                 pics = pictures(r["title"])
                 print("絵:", len(pics), "枚", *pics[:5])
             if a[0] == "find" and all(w in t for w in a[1:]):

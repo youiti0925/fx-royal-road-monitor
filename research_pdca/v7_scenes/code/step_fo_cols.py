@@ -61,7 +61,7 @@ def k01(C, i):
 
 def k42(d, C, r, backs):
     i = r["id"]; T_s = r["入る時刻_utc"][:16]; T = ns(T_s); side = r["向き"]; sg = 1 if side == "買い" else -1
-    if r["形"] == "c_cf": brk = C["tri"].at[i, "brk_t"]; now = C["tri"].at[i, "K42"]
+    if r["形"] == "c_cf": brk = C["dn4"].at[i, "抜けた足"]; now = C["tri"].at[i, "K42"]   # FO2: 三角も今の抜けの始まり(K27_抜けた足)から
     elif r["形"] == "c": brk = C["dn4"].at[i, "抜けた足"]; now = C["ck"].at[i, "K42"]
     else:
         tg = F.context.targets[C["src"][i]]; key = (T_s, side); prev = tg.get(key); t0 = C["it"].at[i, "time_utc"]
@@ -110,7 +110,7 @@ def one(d, C, r, backs):
                                  K27_step10=C["k27b"].at[r["id"], "k27_step10"], K27_step10_差pips=C["k27b"].at[r["id"], "差_pips"], K27_値幅の比=C["k27b"].at[r["id"], "値幅の比"],
                                  K27_値幅が縮んだ=C["k27b"].at[r["id"], "値幅が縮んだ"], K27_線の向こうに注文=C["k27b"].at[r["id"], "線の向こうに注文"], K27_上の足と同じ向き=C["k27b"].at[r["id"], "上の足と同じ向き"])
     else: o.update(k27_tri(d, C, r), K27_三角の前の答え=C["dn4"].at[r["id"], "ためる_a_今の内訳"])
-    o.update(k01(C, r["id"])); o.update(k42(d, C, r, backs)); o.update(k09(d, C, r))
+    o.update(k01(C, r["id"])); o.update(k42(d, C, r, backs)); o["K42_main"] = o["K42_作り直し"]; o.update(k09(d, C, r))
     return o
 
 

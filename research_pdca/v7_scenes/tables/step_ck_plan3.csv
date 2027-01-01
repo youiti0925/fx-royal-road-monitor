@@ -55,45 +55,45 @@ K22,答え,c_cf,step_cx2_trirows5,K22,,,,,,step_cx2_trirows5,K22_why,,step_dl2_d
 K23,答え,e2,step_cz_k23+step_cz_k23_add,K23_entry,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K23_場面の線_上の足で引ける+K23_場面の線_止め3回以上+K23_場面の線_キリ番+K23_場面の線_抜け3回未満+K23_場面の線_数+K23_役割の帯_上の足で引ける+K23_役割の帯_止め3回以上+K23_役割の帯_キリ番+K23_役割の帯_抜け3回未満+K23_役割の帯_数+K23_役割の帯が近い,,○|×|まだ|対象外,step_ck_items:K23,step_cz_k23+step_cz_k23_add|K23_entry|||,,
 K23,答え,c,step_cz_k23+step_cz_k23_add,K23_entry,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K23_場面の線_上の足で引ける+K23_場面の線_止め3回以上+K23_場面の線_キリ番+K23_場面の線_抜け3回未満+K23_場面の線_数+K23_役割の帯_上の足で引ける+K23_役割の帯_止め3回以上+K23_役割の帯_キリ番+K23_役割の帯_抜け3回未満+K23_役割の帯_数+K23_役割の帯が近い,,○|×|まだ|対象外,step_ck_items:K23,step_cz_k23+step_cz_k23_add|K23_entry|||,,
 K23,答え,c_cf,step_fb_cols,K23_fb,,,,,,step_fb_cols,K23_理由,K23_fb,,,,○|×|まだ|対象外,,,,
-K24,答え,e2,step_fd_cols,K24_main,,,,,,step_fd_cols,K24_bar_t+K24_bar_name+K24_start_t+K24_away_pips+K24_cross+K24_break_state+K24_dec_t,K24_main,,,,○|×|まだ|対象外,step_ck_items:K24,step_cz_k24t|K24_sign2|||,,251-253
-K24,答え,c,step_cz_k24_tri,K24_tri_main,組=今の形,,,,,step_cz_k24_tri,sign_kind,,step_cz_k24_tri,sign2_wick_atr,,○|×|まだ|対象外,step_ck_items:K24,step_cz_k24_tri|K24_tri_main|||,,251-253
-K24,答え,c_cf,step_cx2_trirows5,K24,,,,,,step_cx2_trirows5,K24_why,,step_cx2_trirows5,K24_tiny_wick,,○|×|まだ|対象外,,,,287
+K24,答え,e2,step_fd_cols,K24_main,,,,,,step_fd_cols,K24_理由,K24_main,,,,○|×|まだ|対象外,step_ck_items:K24,step_cz_k24t|K24_sign2|||,,251-253
+K24,答え,c,step_fp3_tri,K24_main,,,,,,step_fp3_tri,K24_理由,K24_main,,,,○|×|まだ|対象外,step_ck_items:K24,step_cz_k24_tri|K24_tri_main|||,,251-253
+K24,答え,c_cf,step_fp3_tri,K24_main,,,,,,step_fp3_tri,K24_理由,K24_main,,,,○|×|まだ|対象外,,,,287
 K25,答え,e2,step_fa2_cols,K25_main,,,,,,step_fa2_cols,K25_main_理由,K25_main,,,,○|×|まだ|対象外,step_ck_items:K25,step_cx2b_cols|K25_fix|||,○×の行はそのまま、対象外は線の場面の収束で。○でも間・逆なら×。理由: 上書きした行は収束の状態の文,"254,257"
 K25,答え,c,step_fa2_cols,K25_main,,,,,,step_fa2_cols,K25_main_理由,K25_main,,,,○|×|まだ|対象外,step_ck_items:K25,step_cx2b_cols|K25_fix|||,,"254,257"
 K25,答え,c_cf,step_fa2_cols,K25_main,,,,,,step_fa2_cols,K25_main_理由,K25_main,,,,○|×|まだ|対象外,,,,
-K27,答え,e2,step_fo_cols,K27_main,,,,,,step_fo_cols,K27_main_理由,K27_main,,,,○|×|まだ|対象外,step_ck_items:K27,step_ck_items|K27|||,抜ける前にためる 3 条件(線も三角も同じ)。BN の表,
+K27,答え,e2,step_fo_cols,K27_main,,,,,,step_fo_cols,K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27_足,K27_main,,,,○|×|まだ|対象外,step_ck_items:K27,step_ck_items|K27|||,抜ける前にためる 3 条件(線も三角も同じ)。BN の表,
 K27,答え,c,step_ck_items,K27,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K27_ため+K27_損切りがたまる+K27_上の足と同じ向き,,○|×|まだ|対象外,step_ck_items:K27,step_ck_items|K27|||,比べる行。dn5_k27b に無いので前の元のまま(K27_前 と同じ元 step_ck_items:K27),
-K27,答え,c_cf,step_fo_cols,K27_main,,,,,,step_fo_cols,K27_main_理由,K27_main,,,,○|×|まだ|対象外,,,抜ける前にためる 3 条件(線も三角も同じ)。BN の表,
+K27,答え,c_cf,step_fo_cols,K27_main,,,,,,step_fo_cols,K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27_足,K27_main,,,,○|×|まだ|対象外,,,抜ける前にためる 3 条件(線も三角も同じ)。BN の表,
 K28,答え,e2,step_ck_items,K28,,,,,,step_ck_reasons,numbers,answer,,,,○|×|まだ|対象外,step_ck_items:K28,step_ck_items|K28|||,,
 K28,答え,c,step_ck_items,K28,,,,,,step_ck_reasons,numbers,answer,,,,○|×|まだ|対象外,step_ck_items:K28,step_ck_items|K28|||,,
 K28,答え,c_cf,step_cx2_trirows5,K28,,,,,,step_cx2_trirows5,K28_why,,,,,○|×|まだ|対象外,,,,
 K31,答え,e2,step_fa2_cols,K31_main,,,,,,step_ck_fa2_why,理由,答え,,,,○|×|まだ|対象外,step_ck_items:K31,step_ck_items|K31|||,,
 K31,答え,c,step_fa2_cols,K31_main,,,,,,step_ck_fa2_why,理由,答え,,,,○|×|まだ|対象外,step_ck_items:K31,step_ck_items|K31|||,,
 K31,答え,c_cf,step_fa2_cols,K31_main,,,,,,step_ck_fa2_why,理由,答え,,,,○|×|まだ|対象外,,,,
-K33,答え,e2,step_fs_cols,K33_main,,,,,,step_fs_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,step_ck_items:K33,step_ck_items|K33|||,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
-K33,答え,c,step_fs_cols,K33_main,,,,,,step_fs_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,step_ck_items:K33,step_ck_items|K33|||,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
-K33,答え,c_cf,step_fs_cols,K33_main,,,,,,step_fs_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,,,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
-K34,答え,e2,step_fs_cols,K34_main,,,,,,step_fs_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,step_ck_items:K34,step_ck_items|K34|||,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
-K34,答え,c,step_fs_cols,K34_main,,,,,,step_fs_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,step_ck_items:K34,step_ck_items|K34|||,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
-K34,答え,c_cf,step_fs_cols,K34_main,,,,,,step_fs_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,,,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
+K33,答え,e2,step_fs4_cols,K33_main,,,,,,step_fs4_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,step_ck_items:K33,step_ck_items|K33|||,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
+K33,答え,c,step_fs4_cols,K33_main,,,,,,step_fs4_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,step_ck_items:K33,step_ck_items|K33|||,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
+K33,答え,c_cf,step_fs4_cols,K33_main,,,,,,step_fs4_cols,K33_理由,K33_main,,,,○|×|まだ|対象外,,,今の型か三つの山・底の完成で○。今の型の状態の文は値の列 K33_main_状態,"266,269"
+K34,答え,e2,step_fs4_cols,K34_main,,,,,,step_fs4_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,step_ck_items:K34,step_ck_items|K34|||,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
+K34,答え,c,step_fs4_cols,K34_main,,,,,,step_fs4_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,step_ck_items:K34,step_ck_items|K34|||,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
+K34,答え,c_cf,step_fs4_cols,K34_main,,,,,,step_fs4_cols,K34_理由,K34_main,,,,○|×|まだ|対象外,,,step_dn3_k34 の K34_mid15(間の深さ ATR1.5 以上)。二つの型でない対象外はそのまま、型でないのに○×の行は空で止まる(code/step_ck_k34.py),
 K36,答え,e2,step_ea_k36,K36_turn,,,,,,step_ea_k36,reason+band_tf+band_lo+band_hi+出入り_全部+回_数えた,,,,,○|×|まだ|対象外,step_ck_items:K36,step_cx2_k36|K36_kept|||,,269
 K36,答え,c,step_ea_k36,K36_turn,,,,,,step_ea_k36,reason+band_tf+band_lo+band_hi+出入り_全部+回_数えた,,,,,○|×|まだ|対象外,step_ck_items:K36,step_cx2_k36|K36_kept|||,,269
 K36,答え,c_cf,step_cx2_trirows5,K36,,,,,,step_ea_k36,reason+band_tf+band_lo+band_hi+出入り_全部+回_数えた,K36_turn,,,,○|×|まだ|対象外,,,,269
-K38,答え,e2,step_fs_cols,K38_main,,,,,,step_fs_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,step_ck_items:K38,step_ck_items|K38|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
-K38,答え,c,step_fs_cols,K38_main,,,,,,step_fs_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,step_ck_items:K38,step_ck_items|K38|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
-K38,答え,c_cf,step_fs_cols,K38_main,,,,,,step_fs_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,,,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
-K39,答え,e2,step_fs_cols,K39_main,,,,,,step_fs_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,step_ck_items:K39,step_ck_items|K39|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
-K39,答え,c,step_fs_cols,K39_main,,,,,,step_fs_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,step_ck_items:K39,step_ck_items|K39|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
-K39,答え,c_cf,step_fs_cols,K39_main,,,,,,step_fs_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,,,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K38,答え,e2,step_fs4_cols,K38_main,,,,,,step_fs4_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,step_ck_items:K38,step_ck_items|K38|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K38,答え,c,step_fs4_cols,K38_main,,,,,,step_fs4_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,step_ck_items:K38,step_ck_items|K38|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K38,答え,c_cf,step_fs4_cols,K38_main,,,,,,step_fs4_cols,K38_理由,K38_main,,,,○|×|まだ|対象外,,,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K39,答え,e2,step_fs4_cols,K39_main,,,,,,step_fs4_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,step_ck_items:K39,step_ck_items|K39|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K39,答え,c,step_fs4_cols,K39_main,,,,,,step_fs4_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,step_ck_items:K39,step_ck_items|K39|||,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
+K39,答え,c_cf,step_fs4_cols,K39_main,,,,,,step_fs4_cols,K39_理由,K39_main,,,,○|×|まだ|対象外,,,首の型の向きが逆・崩れた行は×。step_ds_cols・trirows の K38・K39 は使わない,289-
 K40,答え,e2,step_fg_k40,K40_side,,,,,,step_fg_k40,足の時刻+足の分足+足の種類+帯の名前+線の値段+理由_×,K40_side,step_cx3_k40s2,K40_s2+足の時刻+印の種類+帯+印の足の本数,部分:K40_今,○|×|まだ|対象外,step_ck_items:K40,step_ck_items|K40|||,,
 K40,答え,c,step_fg_k40,K40_side,,,,,,step_fg_k40,足の時刻+足の分足+足の種類+帯の名前+線の値段+理由_×,K40_side,step_cx3_k40s2,K40_s2+足の時刻+印の種類+帯+印の足の本数,部分:K40_今,○|×|まだ|対象外,step_ck_items:K40,step_ck_items|K40|||,,
 K40,答え,c_cf,step_fg_k40,K40_side,,,,,,step_fg_k40,足の時刻+足の分足+足の種類+帯の名前+線の値段+理由_×,K40_side,,,,○|×|まだ|対象外,,,,
 K41,答え,e2,step_fd_cols,K41_main,,,,,,step_fd_cols,K41_source+K41_bar_t+K41_name,K41_main,,,,○|×|まだ|対象外,step_ck_items:K41,step_ck_items|K41|||,,
-K41,答え,c,step_fd_cols,K41_main,,,,,,step_fd_cols,K41_source+K41_bar_t+K41_name,K41_main,,,,○|×|まだ|対象外,step_ck_items:K41,step_ck_items|K41|||,,
-K41,答え,c_cf,step_fd_cols,K41_main,,,,,,step_fd_cols,K41_source+K41_bar_t+K41_name,K41_main,,,,○|×|まだ|対象外,,,,
-K42,答え,e2,step_ck_items,K42,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K42_実体_ATR+K42_ATR2以上,,○|×|まだ|対象外,step_ck_items:K42,step_ck_items|K42|||,,
-K42,答え,c,step_ck_items,K42,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K42_実体_ATR+K42_ATR2以上,,○|×|まだ|対象外,step_ck_items:K42,step_ck_items|K42|||,,
-K42,答え,c_cf,step_cx2_trirows5,K42,,,,,,step_dl2_detail,K42_実体_ATR+K42_ATR2以上,,step_dl2_detail,K42_実体_ATR+K42_ATR2以上,,○|×|まだ|対象外,,,,
+K41,答え,c,step_fp3_tri,K41_main,,,,,,step_fp3_tri,K41_source+K41_bar_t+K41_name,K41_main,,,,○|×|まだ|対象外,step_ck_items:K41,step_ck_items|K41|||,,
+K41,答え,c_cf,step_fp3_tri,K41_main,,,,,,step_fp3_tri,K41_source+K41_bar_t+K41_name,K41_main,,,,○|×|まだ|対象外,,,,
+K42,答え,e2,step_fo_cols,K42_main,,,,,,step_fo_cols,K42_数え始めの足+K42_確認の足の時刻+K42_確認から入るまで_時間+K42_戻った足,K42_main,,,,○|×|まだ|対象外,step_ck_items:K42,step_ck_items|K42|||,,
+K42,答え,c,step_fo_cols,K42_main,,,,,,step_fo_cols,K42_数え始めの足+K42_確認の足の時刻+K42_確認から入るまで_時間+K42_戻った足,K42_main,,,,○|×|まだ|対象外,step_ck_items:K42,step_ck_items|K42|||,,
+K42,答え,c_cf,step_fo_cols,K42_main,,,,,,step_fo_cols,K42_数え始めの足+K42_確認の足の時刻+K42_確認から入るまで_時間+K42_戻った足,K42_main,,,,○|×|まだ|対象外,,,,
 K43,答え,e2,step_ck_items,K43,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K43_入り方+K43_回数+K43_回数が1か2+K43_深さ_ATR+K43_深さが範囲内,,○|×|まだ|対象外,step_ck_items:K43,step_ck_items|K43|||,,
 K43,答え,c,step_ck_items,K43,,,,,,step_ck_reasons,numbers,answer,step_dl2_detail,K43_入り方+K43_回数+K43_回数が1か2+K43_深さ_ATR+K43_深さが範囲内,,○|×|まだ|対象外,step_ck_items:K43,step_ck_items|K43|||,,
 K43,答え,c_cf,step_cx2_trirows5,K43,,,,,,step_dl2_detail,K43_入り方+K43_回数+K43_回数が1か2+K43_深さ_ATR+K43_深さが範囲内,,step_dl2_detail,K43_入り方+K43_回数+K43_回数が1か2+K43_深さ_ATR+K43_深さが範囲内,,○|×|まだ|対象外,,,,
@@ -463,9 +463,9 @@ K33_逆向き_理由,値,c_cf,step_fb7_gyaku,K33_逆向きの型の理由,,,,,,,
 線を終値で抜けた,値,c_cf,step_ck_facts_all,線を終値で抜けた,,,,,,,,,,,,,,,線なしの答えの材料。code/step_ck_facts.py all,
 K25_state,値,e2,step_fa_cols,K25_state,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
 K25_from,値,e2,step_fa_cols,K25_from,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
-K25_state,値,c,step_fa_cols,K25_state,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
+K25_state,値,c,step_fa_cols,K25_state,,,,,,,,,,,,,,,三角の行は空でよい: 元の表は線の場面だけの内訳・比べる列。K25・K49 の答えは別の列に入る(195 行。うち主35・重ね53・落ちた1・比べる106),
 K25_from,値,c,step_fa_cols,K25_from,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
-K25_state,値,c_cf,step_fa_cols,K25_state,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
+K25_state,値,c_cf,step_fa_cols,K25_state,,,,,,,,,,,,,,,三角の行は空でよい: 元の表は線の場面だけの内訳・比べる列。K25・K49 の答えは別の列に入る(195 行。うち主35・重ね53・落ちた1・比べる106),
 K25_from,値,c_cf,step_fa_cols,K25_from,,,,,,,,,,,,,,,記録の列(前の K25 の内訳),
 K33_逆向きの型の名前,値,e2,step_fb7_gyaku,型の名前,,,,,,,,,,,,,,,記録の列,
 K33_逆向きの抜けた足,値,e2,step_fb7_gyaku,抜けた足の時刻,,,,,,,,,,,,,,,記録の列,
@@ -473,3 +473,27 @@ K33_逆向きの型の名前,値,c,step_fb7_gyaku,型の名前,,,,,,,,,,,,,,,記
 K33_逆向きの抜けた足,値,c,step_fb7_gyaku,抜けた足の時刻,,,,,,,,,,,,,,,記録の列,
 K33_逆向きの型の名前,値,c_cf,step_fb7_gyaku,型の名前,,,,,,,,,,,,,,,記録の列,
 K33_逆向きの抜けた足,値,c_cf,step_fb7_gyaku,抜けた足の時刻,,,,,,,,,,,,,,,記録の列,
+K47_上の逆,値,e2,step_k47_facts,K47_上の逆,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_味方の数,値,e2,step_k47_facts,K01_味方の数,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_逆の数,値,e2,step_k47_facts,K01_逆の数,,,,,,,,,,,,,,,K47 の材料(BM),
+買値と売値の差,値,e2,step_k47_spread,買値と売値の差,,,,,,,,,,,,,,,印の列(○×に入れない),
+K47_賛成の数,二段,e2,step_ck_stage2,k47_yes,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_反対の数,二段,e2,step_ck_stage2,k47_no,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_分からない数,二段,e2,step_ck_stage2,k47_unknown,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K48_反対が0,二段,e2,step_ck_stage2,k48_no_against,,,,,,,,,,,,○|×,,,比べる列(45 項目の答えではない),
+K47_上の逆,値,c,step_k47_facts,K47_上の逆,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_味方の数,値,c,step_k47_facts,K01_味方の数,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_逆の数,値,c,step_k47_facts,K01_逆の数,,,,,,,,,,,,,,,K47 の材料(BM),
+買値と売値の差,値,c,step_k47_spread,買値と売値の差,,,,,,,,,,,,,,,印の列(○×に入れない),
+K47_賛成の数,二段,c,step_ck_stage2,k47_yes,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_反対の数,二段,c,step_ck_stage2,k47_no,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_分からない数,二段,c,step_ck_stage2,k47_unknown,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K48_反対が0,二段,c,step_ck_stage2,k48_no_against,,,,,,,,,,,,○|×,,,比べる列(45 項目の答えではない),
+K47_上の逆,値,c_cf,step_k47_facts,K47_上の逆,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_味方の数,値,c_cf,step_k47_facts,K01_味方の数,,,,,,,,,,,,,,,K47 の材料(BM),
+K01_逆の数,値,c_cf,step_k47_facts,K01_逆の数,,,,,,,,,,,,,,,K47 の材料(BM),
+買値と売値の差,値,c_cf,step_k47_spread,買値と売値の差,,,,,,,,,,,,,,,印の列(○×に入れない),
+K47_賛成の数,二段,c_cf,step_ck_stage2,k47_yes,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_反対の数,二段,c_cf,step_ck_stage2,k47_no,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K47_分からない数,二段,c_cf,step_ck_stage2,k47_unknown,,,,,,,,,,,,0|1|2|3|4|5|6|7|8,,,比べる列(45 項目の答えではない),
+K48_反対が0,二段,c_cf,step_ck_stage2,k48_no_against,,,,,,,,,,,,○|×,,,比べる列(45 項目の答えではない),

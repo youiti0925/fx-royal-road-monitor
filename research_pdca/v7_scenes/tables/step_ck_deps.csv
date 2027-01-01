@@ -16,21 +16,21 @@ K18,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列か
 K20,なし(線の点),step_bi3_table.k20; 新しい K20_need は BN,e2=step_dq2_k20+step_ck_k20_dropped:K20_need / c=step_dq2_k20:K20_need / c_cf=step_dq2_k20_tri:K20_need
 K22,なし(三角と同じ組か・斜めの線),step_ck_build.py:165-167,e2=step_ck_items:K22 / c=step_ck_items:K22 / c_cf=step_cx2_trirows5:K22
 K23,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_cz_k23+step_cz_k23_add:K23_entry / c=step_cz_k23+step_cz_k23_add:K23_entry / c_cf=step_fb_cols:K23_fb
-K24,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fd_cols:K24_main / c=step_cz_k24_tri:K24_tri_main / c_cf=step_cx2_trirows5:K24
+K24,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fd_cols:K24_main / c=step_fp3_tri:K24_main / c_cf=step_fp3_tri:K24_main
 K25,なし(三角と同じ組の行は三角の行の場面の答えを写す=項目の列ではない)。線の行は収束の状態で上書き,step_ck_build.py:175; plan,e2=step_fa2_cols:K25_main / c=step_fa2_cols:K25_main / c_cf=step_fa2_cols:K25_main
 K27,なし,step_ck_build.py:382-386,e2=step_fo_cols:K27_main / c=step_ck_items:K27 / c_cf=step_fo_cols:K27_main
 K28,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_ck_items:K28 / c=step_ck_items:K28 / c_cf=step_cx2_trirows5:K28
 K29,K31 K33 K36(軸=項目○かつ1時間足ATR1本以内)。二段,step_ck_stage2.axes3,e2=step_ck_stage2:k29 / c=step_ck_stage2:k29 / c_cf=step_ck_stage2:k29
 K30,K31 K33 K36(同上)。二段,step_ck_stage2.axes3,e2=step_ck_stage2:k30 / c=step_ck_stage2:k30 / c_cf=step_ck_stage2:k30
 K31,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fa2_cols:K31_main / c=step_fa2_cols:K31_main / c_cf=step_fa2_cols:K31_main
-K33,なし(首の確認は自分の前の答え),step_ck_build.py:178-192; K33 の主は step_dt_k33,e2=step_fs_cols:K33_main / c=step_fs_cols:K33_main / c_cf=step_fs_cols:K33_main
-K34,なし(同じ項目の前の答えだけ),step_bf5_table.py:41,e2=step_fs_cols:K34_main / c=step_fs_cols:K34_main / c_cf=step_fs_cols:K34_main
+K33,なし(首の確認は自分の前の答え),step_ck_build.py:178-192; K33 の主は step_dt_k33,e2=step_fs4_cols:K33_main / c=step_fs4_cols:K33_main / c_cf=step_fs4_cols:K33_main
+K34,なし(同じ項目の前の答えだけ),step_bf5_table.py:41,e2=step_fs4_cols:K34_main / c=step_fs4_cols:K34_main / c_cf=step_fs4_cols:K34_main
 K36,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_ea_k36:K36_turn / c=step_ea_k36:K36_turn / c_cf=step_cx2_trirows5:K36
-K38,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fs_cols:K38_main / c=step_fs_cols:K38_main / c_cf=step_fs_cols:K38_main
-K39,K38_main,step_ds_cols.py:157-178,e2=step_fs_cols:K39_main / c=step_fs_cols:K39_main / c_cf=step_fs_cols:K39_main
+K38,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fs4_cols:K38_main / c=step_fs4_cols:K38_main / c_cf=step_fs4_cols:K38_main
+K39,K38_main,step_ds_cols.py:157-178,e2=step_fs4_cols:K39_main / c=step_fs4_cols:K39_main / c_cf=step_fs4_cols:K39_main
 K40,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fg_k40:K40_side / c=step_fg_k40:K40_side / c_cf=step_fg_k40:K40_side
-K41,K40(○なら はらみの足の名前),step_ck_build.py:211-212; step_cz_k41.py(CK の K41 を向きで直す),e2=step_fd_cols:K41_main / c=step_fd_cols:K41_main / c_cf=step_fd_cols:K41_main
-K42,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_ck_items:K42 / c=step_ck_items:K42 / c_cf=step_cx2_trirows5:K42
+K41,K40(○なら はらみの足の名前),step_ck_build.py:211-212; step_cz_k41.py(CK の K41 を向きで直す),e2=step_fd_cols:K41_main / c=step_fp3_tri:K41_main / c_cf=step_fp3_tri:K41_main
+K42,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_fo_cols:K42_main / c=step_fo_cols:K42_main / c_cf=step_fo_cols:K42_main
 K43,なし,step_ck_build.py:219-225,e2=step_ck_items:K43 / c=step_ck_items:K43 / c_cf=step_cx2_trirows5:K43
 K44,なし(場面の時刻の答え),step_ck_build.py:226,e2=step_ck_items:K44 / c=step_ck_items:K44 / c_cf=step_cx2_trirows5:K44
 K45,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない),e2=step_ck_items:K45 / c=step_ck_items:K45 / c_cf=step_cx2_trirows5:K45

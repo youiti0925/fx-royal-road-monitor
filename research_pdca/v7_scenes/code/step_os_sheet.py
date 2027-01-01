@@ -2,12 +2,14 @@
 場面の選び方(良い所取りをしない): 主の行の id を sha256 の順に並べ、隠しの場面(FINAL32.md と最後の確かめ用)を除いた最初の 6 つ。
 その中に三角(形 c_cf)が無ければ、同じ順で最初の三角を 1 つ足す。
 python -B step_os_sheet.py --draft 下書き置き場 [--cache 答えの控え] [--first id ...]
-python -B step_os_sheet.py put 番号=id ... --draft 下書き置き場   (docs へ OS_DRAFT_番号.png。同じ名前は描き替えない)
+python -B step_os_sheet.py put 番号=id ... --draft 下書き置き場   (docs へ OS2_DRAFT_番号_A.png・_B.png。同じ名前は描き替えない)
+紙は 2 枚: A=題・損ともうけ・なぜここで入るのか・2 つのチャート、B=条件の一覧(付いた答えの文だけを出す)。
 答えは step_ck_items3 があればそこから。無い間は、つなぐ前の元の列(同じ設定の表)から。"""
 import argparse
 import hashlib
 import importlib.util
 import io
+import re
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -28,7 +30,8 @@ STEPS = ["大きな材料・危ない時間", "上の足の向き", "高値と�
 H9 = np.timedelta64(9, "h")
 LINE = "#8b2fc9"
 BASE = ("#000000", "#e0524a", "#3b6fd1", "#11803c", "#c81e1e", LINE, "#0b3a75", "#e8f0fb", "#fff1f1", "#777777")
-MARK = {"○": ("○", "#11803c"), "×": ("×", "#c81e1e"), "分からない": ("分からない", "#777777"), "まだ": ("まだ", "#777777"), "対象外": ("－", "#999999"), "": ("分からない", "#777777")}
+MARK = {"○": ("○", "#11803c"), "×": ("×", "#c81e1e"), "分からない": ("？", "#777777"), "まだ": ("…", "#777777"), "対象外": ("－", "#999999"), "": ("？", "#777777")}
+COL = {"○": "○の文", "×": "×の文", "まだ": "まだの文", "分からない": "分からないの文", "対象外": "当てはまらないの文", "": "分からないの文"}
 
 
 def load(n, p):
@@ -43,11 +46,30 @@ def pick(M, hid):
 
 
 def words():
-    w = pd.read_csv(H / "tables/step_os_words.csv", comment="#", dtype=str)
+    w = pd.read_csv(H / "tables/step_os_words.csv", comment="#", dtype=str, keep_default_na=False)
     core = pd.read_csv(H.parents[1] / "research_pdca/materials/CORE.csv", comment="#", dtype=str)
     must = core[core.kind.isin(["must", "forbid", "threshold"]) & (core.id < "K60")]
     assert list(w["項目"]) == list(must.id) and len(w) == 45, "言葉の一覧が必須の45項目と違う"
-    return [(k, int(s), t) for k, s, t in zip(w["項目"], must.step, w["絵に書く言葉"])]
+    return [(r["項目"], int(s), r) for r, s in zip(w.to_dict("records"), must.step)]
+
+
+def sentence(k, v, row, S, answers):
+    """付いた答えの文。言葉が用意していない答えが出たら止まる。"""
+    why = lambda n: str(answers.get(n + "_理由", {}).get(S.i, ""))
+    word = row[COL[v]]
+    assert word, ("この答えの言葉が無い", S.i, k, v)
+    if k == "K43" and v == "×":
+        word = "抜けた線まで戻っていない" if "戻って返した=×" in why(k) else "戻りの深さが合わない" if "深さ=×" in why(k) else word
+    buy = S.sg > 0
+    fill = dict(b="買い" if buy else "売り", u="上げ" if buy else "下げ", push="押し安値" if buy else "戻り高値", brk="割った" if buy else "越えた",
+                from_="天井" if buy else "床", to="床" if buy else "天井")
+    if "{name}" in word:
+        m = re.search(r"(?:名前=|場面の型=)([^)( ]+)", why("K38")) or re.match(r"(.+?)の入る向き", why(k))
+        assert m and m[1] != "無し", ("形の名前が分からない", S.i, k, why(k), why("K38"))
+        fill["name"] = m[1] + ("の線" if re.search("三角|ウェッジ|旗", m[1]) and k == "K33" else "の首の線" if k == "K33" else "")
+    if "{mt}" in word:
+        m = re.search("二つの(山|底)", why(k)); fill["mt"] = m[0] if m else "二つの山・底"
+    return word.format(**fill)
 
 
 def jst(t, day=False):
@@ -92,7 +114,7 @@ class Scene:
             self.stopword = f"直前の{'谷' if sg > 0 else '山'} {jst(q.c_stop_swing_t)} の少し{where}" if abs(float(q.c_stop_px) - st) < 1e-6 else ""
             self.first = min(t(x[1]) for x in self.lines)
 
-    def chart(self, ax, tf, F3, n_bars, title, marks):
+    def chart(self, ax, tf, F3, n_bars, marks):
         d = self.X.d; end = d.end[tf].astype("datetime64[ns]"); n = int(np.searchsorted(end, self.Te, "right")); a = max(0, n - n_bars)
         o, h, l, c = (v[a:n] for v in d.arr[tf]); ends = end[a:n]; assert ends[-1] <= self.Te, "入る後の足"
         if tf == "M5" and ends[-1] < self.Te:                   # 入る時刻が 5 分の途中: 入る時刻までの 1 分足だけで作りかけの足を足す
@@ -103,86 +125,62 @@ class Scene:
             col = "#e0524a" if c[j] >= o[j] else "#3b6fd1"; ax.plot([j, j], [l[j], h[j]], color=col, lw=1.2, zorder=2)
             ax.add_patch(plt.Rectangle((j - .34, min(o[j], c[j])), .68, max(abs(c[j] - o[j]), .003), color=col, zorder=2))
         vals = [l.min(), h.max(), self.E, self.st, self.tp]; lo, hi = min(vals), max(vals); pad = (hi - lo) * .09; ax.set_ylim(lo - pad, hi + pad)
-        N = len(o); ax.set_xlim(-1, N * 1.34)
+        N = len(o); ax.set_xlim(-1, N * 1.42)
         for ln in self.lines:
             sel = ends >= np.datetime64(ln[1], "ns")
             if abs(float(ln[2]) - float(ln[4])) < 1e-9: sel = np.ones(N, bool)
             if sel.any(): ax.plot(np.arange(N)[sel], F3.line_at(d, ln, ends[sel]), color=LINE, lw=2.6, zorder=3)
         labels = [(self.tp, f"利確 {px(self.tp)}", "#11803c"), (self.E, f"{gate.entry_label(self.sg, self.E, self.st, self.tp)} {px(self.E)}", "#111111"), (self.st, f"損切り {px(self.st)}", "#c81e1e")]
         for v, word, col in labels: ax.axhline(v, color=col, lw=1.8, ls="-" if col == "#111111" else "--", zorder=1.5)
-        gap = (hi - lo + 2 * pad) * .085; ys = [v for v, _, _ in labels]
+        gap = (hi - lo + 2 * pad) * (.105 if tf == "M5" else .145); ys = [v for v, _, _ in labels]
         order = sorted(range(3), key=lambda k: ys[k]); pos = dict(enumerate(ys))
         for a_, b_ in zip(order, order[1:]): pos[b_] = max(pos[b_], pos[a_] + gap)
         for k, (v, word, col) in enumerate(labels):
-            ax.annotate(word, (N + .5, v), (N * 1.33, pos[k]), ha="right", va="center", fontsize=17, color=col, bbox=dict(fc="white", ec=col, pad=.25), arrowprops=dict(arrowstyle="-", color=col, lw=1), zorder=6)
+            ax.annotate(word, (N + .5, v), (N * 1.41, pos[k]), ha="right", va="center", fontsize=21, color=col, bbox=dict(fc="white", ec=col, pad=.25), arrowprops=dict(arrowstyle="-", color=col, lw=1), zorder=6)
         for k, ln in enumerate(self.lines):
             flat = abs(float(ln[2]) - float(ln[4])) < 1e-9
             j = 0 if flat else int(np.searchsorted(ends, np.datetime64(ln[1], "ns")))
             if j >= N - 3: continue
             word = f"{self.linename} {px(float(ln[2]))}" if len(self.lines) == 1 else f"{self.linename}の{'上下'[k]}の線"
             v0 = float(F3.line_at(d, ln, ends[j:j + 1])[0])
-            ax.text(j, v0, word, fontsize=16, color=LINE, va="bottom" if k == 0 else "top", bbox=dict(fc="white", ec="none", alpha=.85, pad=1), zorder=6)
+            ax.text(j, v0, word, fontsize=20, color=LINE, va="bottom" if k == 0 else "top", bbox=dict(fc="white", ec="none", alpha=.85, pad=1), zorder=6)
         if marks:
             rng = hi - lo + 2 * pad
             for no, t, v in self.marks:
                 j = int(np.searchsorted(ends, t))                      # t を含む足
                 assert 0 <= j < N
                 low = (no == 2 and self.r["形"] == "e2") == (self.sg > 0)   # 戻りの底は下、抜け・越えは上に番号
-                ax.annotate("①②③"[no - 1], (j, v), (j + (N * .06 if no == 3 else -(3 - no) * N * .04), v + (-1 if low else 1) * rng * .17), fontsize=27, ha="center", va="center", color="#000000",
+                ax.annotate("①②③"[no - 1], (j, v), (j + (N * .06 if no == 3 else -(3 - no) * N * .04), v + (-1 if low else 1) * rng * .17), fontsize=32, ha="center", va="center", color="#000000",
                             arrowprops=dict(arrowstyle="->", color="#000000", lw=1.8), zorder=7)
-        tk = list(range(0, N, max(1, N // 5))); ax.set_xticks(tk); ax.set_xticklabels([jst(ends[k], True) for k in tk], fontsize=14)
-        ax.tick_params(axis="y", labelsize=14); ax.ticklabel_format(axis="y", useOffset=False); ax.grid(alpha=.18)
-        ax.set_title(title, loc="left", fontsize=20)
+        tk = [int(N * f) for f in (.06, .52, .98)]; tk[-1] = N - 1; ax.set_xticks(tk); ax.set_xticklabels([jst(ends[k], True) for k in tk], fontsize=20)
+        ax.tick_params(axis="y", labelsize=19); ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5)); ax.ticklabel_format(axis="y", useOffset=False); ax.grid(alpha=.18)
 
 
-def note(k, v, answers, i):
-    """× の中身が絵の上の ①②③ と食い違って見える所だけ、理由を短く足す(理由の列から)。"""
-    if v != "×": return ""
-    why = str(answers.get(k + "_理由", {}).get(i, ""))
-    if k == "K43" and "戻って返した=○" in why and "深さ=×" in why: return "(戻りはしたが、深さが合わない)"
-    if k == "K24" and "K24_bar_name= " in why and "戻って返した" in why: return "(戻ったが、決まった形の反発の足が無い)"
-    return ""
+WW = 1200
 
 
-def sheet(S, F3, answers, src, W):
-    got = {k: str(answers.get(k, {}).get(S.i, "") or "") for k, _, _ in W}
-    count = {k: sum(v == k for v in got.values()) for k in ("○", "×", "まだ", "分からない", "対象外", "")}
-    assert sum(count.values()) == 45, ("知らない答え", set(got.values()))
-    rows = sum(len([1 for _, s, _ in W if s == n]) for n in range(1, 11))
-    why_h, chart_h, cond_h = 300, 1560, rows * 44 + 10 * 58 + 190
-    head_h = 270; HH = head_h + why_h + chart_h + cond_h; WW = 1600
+def width(t):                                   # IPAGothic: 半角は全角の半分
+    return sum(.5 if ord(ch) < 0x2E80 and ch not in "○×①②③－…→" else 1 for ch in t)
+
+
+def wrap(t, px_, size):
+    em = size * 100 / 72; out, cur = [], ""
+    for tok in re.findall(r"[0-9A-Za-z./:()%-]+\s*|.", t):
+        if cur and tok.strip() not in ("、", "。", ")", "」", ")、") and width(cur + tok) * em > px_: out.append(cur.rstrip()); cur = ""
+        cur += tok
+    return out + [cur.rstrip()]
+
+
+def page(HH):
     fig = plt.figure(figsize=(WW / 100, HH / 100), dpi=100)
-    Y = lambda y: 1 - y / HH
-    def T(x, y, s, size, **kw): return fig.text(x / WW, Y(y), s, fontsize=size, va="top", **kw)
-    T(800, 16, "実験・観測専用・入ってよいではない", 27, ha="center", color="#c81e1e", bbox=dict(fc="#fff1f1", ec="#c81e1e"))
-    d = str(S.Te.astype("datetime64[m]") + H9)
-    T(40, 78, f"ドル円  {d[:4]}年{int(d[5:7])}月{int(d[8:10])}日 {jst(S.Te)}(日本時間)  {'買い' if S.sg > 0 else '売り'}の場面", 31)
-    T(40, 136, f"損 {S.risk} pips、もうけ {S.gain} pips(もうけは損の {S.rr:.1f} 倍{'' if S.ok else '。2 倍に足りないので見送り'})", 28, color="#111111" if S.ok else "#c81e1e")
-    other = count["まだ"] + count["分からない"] + count[""]
-    T(40, 198, f"条件 45 個: ○ が {count['○']} 個、× が {count['×']} 個(まだ・分からない {other} 個、当てはまらない {count['対象外']} 個)", 25)
-    y = head_h
-    T(40, y, "なぜここで入るのか", 27, color="#000000")
-    for k, line in enumerate(S.why): T(60, y + 58 + k * 52, line, 22)
-    hill = "山" if S.sg > 0 else "谷"
-    kind = "と".join(dict.fromkeys("きりのいい数字(1 円ごと)" if k == "1円のキリ番" else k.replace("の小さい山谷", "の前の" + hill).replace("の山谷", "の前の" + hill) for k in S.r["利確の種類"].split("・")))
-    extra = (f"損切り {px(S.st)} = {S.stopword}。" if S.stopword else f"損切り {px(S.st)}。") + f"利確 {px(S.tp)} = {kind}。"
-    T(60, y + 58 + 3 * 52 + 4, extra, 20, color="#333333")
-    y += why_h
-    def axes(top, h): return fig.add_axes([90 / WW, Y(top + h), (WW - 120) / WW, h / HH])
-    S.chart(axes(y + 50, 640), "H1", F3, 90, "1 時間足(流れ)。入る時刻までに出来上がった足だけ。紫の線 = 見ている線", False)
-    n = int(np.searchsorted(S.X.d.end["M5"].astype("datetime64[ns]"), S.Te, "right")); n1 = int(np.searchsorted(S.X.d.end["M5"].astype("datetime64[ns]"), S.marks[0][1]))
-    S.chart(axes(y + 790, 690), "M5", F3, max(80, n - n1 + 24), "5 分足(入る所)。右の端が入る時刻。その後は描いていない", True)
-    y += chart_h
-    T(40, y, f"資料の条件(手順の順)  ○ 満たす  × 満たさない  まだ 決められない  － 当てはまらない", 22)
-    y += 70
-    for n_, name in enumerate(STEPS, 1):
-        T(40, y, f"{n_}. {name}", 25, color="#0b3a75", bbox=dict(fc="#e8f0fb", ec="none", pad=.2)); y += 58
-        for k, s, word in W:
-            if s != n_: continue
-            m, col = MARK[got[k]]
-            T(170, y, m, 22 if len(m) > 1 else 27, color=col, ha="center"); T(270, y + 3, word + note(k, got[k], answers, S.i), 22, color="#111111" if m in "○×" else "#666666"); y += 44
-    T(40, y + 20, f"場面 {S.i}。答えは{'表をつないだ後のもの' if src == 'step_ck_items3' else '表をつなぐ前の試し(変わる事がある)'}。勝ち負けは見ていない。", 18, color="#555555")
-    assert y + 60 <= HH, (y, HH)
+    T = lambda x, y, t, size, **kw: fig.text(x / WW, 1 - y / HH, t, fontsize=size, va="top", **kw)
+    return fig, T
+
+
+def save(fig):
+    fig.canvas.draw(); r = fig.canvas.get_renderer()
+    for t in fig.texts:
+        b = t.get_window_extent(r); assert b.x0 >= 0 and b.x1 <= WW, ("字が紙からはみ出る", t.get_text(), b.x1)
     b = io.BytesIO(); fig.savefig(b, format="png", dpi=100); plt.close(fig); b.seek(0)
     im = Image.open(b).convert("RGB")
     rgb = [tuple(int(c[k:k + 2], 16) for k in (1, 3, 5)) for c in BASE]
@@ -190,7 +188,77 @@ def sheet(S, F3, answers, src, W):
     P_ = Image.new("P", (1, 1)); P_.putpalette(pal + [255] * (768 - len(pal)))
     o = io.BytesIO(); im.quantize(palette=P_, dither=Image.Dither.NONE).save(o, "PNG", optimize=True)
     assert o.tell() <= 300_000 and im.width <= 1600, (o.tell(), im.size)
-    return o.getvalue(), count
+    return o.getvalue()
+
+
+def sheet_a(S, F3):
+    d = str(S.Te.astype("datetime64[m]") + H9)
+    head = [(f"ドル円 {'買い' if S.sg > 0 else '売り'}の場面", 36, "#000000", 70), (f"{d[:4]}年{int(d[5:7])}月{int(d[8:10])}日 {jst(S.Te)}(日本時間)", 28, "#000000", 58),
+            (f"損 {S.risk} pips、もうけ {S.gain} pips", 36, "#000000", 70), (f"もうけは損の {S.rr:.1f} 倍" + ("" if S.ok else "。2倍に足りないので見送り"), 28, "#000000" if S.ok else "#c81e1e", 60)]
+    why = [wrap(t, WW - 60, 27) for t in S.why]
+    hill = "山" if S.sg > 0 else "谷"
+    kind = "と".join(dict.fromkeys("きりのいい数字(1円ごと)" if k == "1円のキリ番" else k.replace("の小さい山谷", "の前の" + hill).replace("の山谷", "の前の" + hill) for k in S.r["利確の種類"].split("・")))
+    extra = wrap(f"損切り {px(S.st)}" + (f" = {S.stopword}" if S.stopword else ""), WW - 60, 24) + wrap(f"利確 {px(S.tp)} = {kind}", WW - 60, 24)
+    why_h = 70 + sum(len(x) * 52 + 10 for x in why) + len(extra) * 46 + 20
+    h1, h5 = 330, 500
+    HH = 90 + sum(h for *_, h in head) + why_h + (60 + h1 + 60) + (60 + h5 + 60)
+    assert HH <= 1900, ("A が長すぎる", HH)
+    fig, T = page(HH)
+    T(WW / 2, 14, "実験・観測専用・入ってよいではない", 30, ha="center", color="#c81e1e", bbox=dict(fc="#fff1f1", ec="#c81e1e"))
+    y = 90
+    for t, size, col, h in head: T(30, y, t, size, color=col); y += h
+    T(30, y, "なぜここで入るのか", 32, color="#0b3a75", bbox=dict(fc="#e8f0fb", ec="none", pad=.2)); y += 70
+    for lines in why:
+        for k, t in enumerate(lines): T(30 if k == 0 else 70, y, t, 27); y += 52
+        y += 10
+    for t in extra: T(30, y, t, 24); y += 46
+    y += 20
+    axes = lambda top, h: fig.add_axes([110 / WW, 1 - (top + h) / HH, (WW - 130) / WW, h / HH])
+    T(30, y, "1時間足(流れ)  紫 = 見ている線", 26)
+    S.chart(axes(y + 60, h1), "H1", F3, 72, False); y += 60 + h1 + 60
+    T(30, y, "5分足(入る所)  右の端 = 入る時刻", 26)
+    n = int(np.searchsorted(S.X.d.end["M5"].astype("datetime64[ns]"), S.Te, "right")); n1 = int(np.searchsorted(S.X.d.end["M5"].astype("datetime64[ns]"), S.marks[0][1]))
+    S.chart(axes(y + 60, h5), "M5", F3, max(60, n - n1 + 20), True)
+    return save(fig)
+
+
+def sheet_b(S, answers, src, W):
+    got = {k: str(answers.get(k, {}).get(S.i, "") or "") for k, _, _ in W}
+    assert set(got.values()) <= set(COL), ("知らない答え", set(got.values()))
+    judge, rec = [x for x in W if x[2]["区分"] != "記録"], [x for x in W if x[2]["区分"] == "記録"]
+    for k, _, _ in rec: assert got[k] == ("まだ" if k == "K59" else "○"), ("記録の項目が○でない", S.i, k, got[k])
+    count = {k: sum(got[x[0]] == k for x in judge) for k in COL}
+    blocks = []
+    for n, name in enumerate(STEPS, 1):
+        rows = [(MARK[got[k]], sentence(k, got[k], row, S, answers)) for k, s, row in judge if s == n]
+        if rows: blocks.append((f"{n}. {name}", rows))
+    SIZE, LH, HD = 24, 47, 58
+    hs = [HD + LH * sum(len(wrap(t, 500, SIZE)) for _, t in rows) + 8 for _, rows in blocks]
+    cut = min(range(1, len(blocks)), key=lambda c: max(sum(hs[:c]), sum(hs[c:])))      # 手順の順のまま 2 列
+    body = max(sum(hs[:cut]), sum(hs[cut:]))
+    rec_words = [sentence(k, got[k], row, S, answers) for k, _, row in rec]
+    rec_lines = wrap("、".join(rec_words), WW - 60, 22)
+    top = 320; HH = top + body + 70 + 42 * len(rec_lines) + 90
+    assert HH <= 1900, ("B が長すぎる", HH)
+    fig, T = page(HH)
+    T(WW / 2, 14, "実験・観測専用・入ってよいではない", 30, ha="center", color="#c81e1e", bbox=dict(fc="#fff1f1", ec="#c81e1e"))
+    T(30, 88, f"条件の答え({'買い' if S.sg > 0 else '売り'}の場面)", 36)
+    other = count["まだ"] + count["分からない"] + count[""]
+    T(30, 160, f"○ {count['○']}個  × {count['×']}個  ほか {other + count['対象外']}個", 34)
+    T(30, 232, "○よい  ×よくない  ？分からない", 24); T(30, 274, "…まだ決められない  －当てはまらない", 24)
+    for col, part in enumerate((blocks[:cut], blocks[cut:])):
+        x, y = 20 + col * 600, top + 16
+        for name, rows in part:
+            T(x + 10, y, name, 26, color="#0b3a75", bbox=dict(fc="#e8f0fb", ec="none", pad=.2)); y += HD
+            for (m, mc), t in rows:
+                T(x + 30, y - 2, m, 28, color=mc, ha="center")
+                for line in wrap(t, 500, SIZE): T(x + 62, y, line, SIZE, color="#000000" if m in "○×" else "#777777"); y += LH
+            y += 8
+    y = top + 16 + body + 14
+    T(30, y, f"記録だけ(どの場面も同じ){len(rec)}個 ─ 上の数に入れていない", 22, color="#777777"); y += 48
+    for t in rec_lines: T(30, y, t, 22, color="#777777"); y += 42
+    T(30, y + 8, f"場面 {S.i}・" + ("" if src == "step_ck_items3" else "答えは表をつなぐ前の試し・") + "勝ち負けは見ていない", 20, color="#777777")
+    return save(fig), count
 
 
 def main():
@@ -201,7 +269,10 @@ def main():
         OUT.mkdir(parents=True, exist_ok=True)
         for x in A.cmd[1:]:
             no, i = x.split("="); assert i in sel
-            with open(OUT / f"OS_DRAFT_{int(no):02d}.png", "xb") as f: f.write((draft / f"{i}.png").read_bytes())
+            names = [(OUT / f"OS2_DRAFT_{int(no):02d}_{p}.png", draft / f"{i}_{p}.png") for p in "AB"]
+            assert not any(a.exists() for a, _ in names), ("同じ名前がある。描き替えない", no)
+            for a, b in names:
+                with open(a, "xb") as f: f.write(b.read_bytes())
             print("置いた", no, i)
         return
     F3 = load("os_fj3", H / "code/step_fj3_pics.py"); answers, src = F3.answers(A.cache); W = words(); X = P.Env()
@@ -211,8 +282,10 @@ def main():
     print("選んだ場面", sel)
     for i in (A.first or sel[:1]):
         assert i in sel
-        data, count = sheet(Scene(X, B, F3, i), F3, answers, src, W); (draft / f"{i}.png").write_bytes(data)
-        print(i, len(data), count)
+        S = Scene(X, B, F3, i); a = sheet_a(S, F3); b, count = sheet_b(S, answers, src, W)
+        (draft / f"{i}_A.png").write_bytes(a); (draft / f"{i}_B.png").write_bytes(b)
+        for p in "AB": im = Image.open(draft / f"{i}_{p}.png").convert("RGB"); im.resize((390, round(im.height * 390 / im.width)), Image.LANCZOS).save(draft / f"{i}_{p}_phone.png")
+        print(i, len(a), len(b), Image.open(draft / f"{i}_A.png").size, Image.open(draft / f"{i}_B.png").size, count)
 
 
 if __name__ == "__main__":
