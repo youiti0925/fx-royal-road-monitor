@@ -8,7 +8,7 @@ def ld(n, p):
 A = ld('a', H / 'code/step_ba_table.py'); m1, c, d = A.load()
 t = pd.read_csv(H / 'tables/step_cy_trades.csv.gz', comment='#', low_memory=False)
 old = pd.read_csv(H / 'tables/step_cv_trades.csv.gz', comment='#', low_memory=False).set_index('id')
-e5 = d.end['M5']; c5 = d.arr['M5'][3]; e1 = d.end['H1']; c1 = d.arr['H1'][3]
+e5 = d.end['M5']; c5 = d.arr['M5'][3]; e1 = d.end['H1']; c1 = d.arr['H1'][3]; eD = d.end['D']; cD = d.arr['D'][3]
 piv = {}
 for tf, k in (('D', 5), ('W', 2), ('H4', 5), ('H1', 5), ('H1', 2)):
     for s, j in ((1, 1), (-1, 2)):
@@ -21,6 +21,9 @@ def alive(tf, i, px, s, T):
     if te < e5[0]:
         a = np.searchsorted(e1, te, 'right'); b = np.searchsorted(e1, min(T, e5[0]), 'right')
         if b > a and (s * (c1[a:b] - px)).max() >= .01 - 1e-6: return False
+    if te < e1[0]:  # 1 時間足も無い昔は、日足の終値で越えたかを見る
+        a = np.searchsorted(eD, te, 'right'); b = np.searchsorted(eD, min(T, e1[0]), 'right')
+        if b > a and (s * (cD[a:b] - px)).max() >= .01 - 1e-6: return False
     return True
 bad = []; near = 0; side = 0
 for r in t.itertuples():
