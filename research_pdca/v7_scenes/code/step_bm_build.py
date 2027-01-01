@@ -108,6 +108,11 @@ def main(folder):
         o["K49_line_old"] = R1.K49.values
         for c in R.columns:
             if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith("_why"): o[c] = R[c].values
+        # 比べる列: K40 を場面の線の帯の版(h56)にした時の K48〜K50
+        T2 = T.copy(); T2["K40"] = read("step_bm_derived.csv.gz", p)["K40_h56"].reindex(ids).values
+        C.line_axis = lambda sr, k17, k17_why: C.A(OK, "m3")
+        R2 = TB.recompute(T2, facts); C.line_axis = old_axis
+        for k in ("K48", "K49", "K50"): o[f"{k}_if_K40_h56"] = R2[k].values
         frames.append(o)
     out = pd.concat(frames, ignore_index=True)
     assert len(out) == 9585 and out.id.nunique() == 9585
