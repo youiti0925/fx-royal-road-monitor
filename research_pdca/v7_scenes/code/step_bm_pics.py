@@ -16,7 +16,7 @@ def picks():
     d = pd.concat([TB.read_table(HERE / "tables/step_bm_derived.csv.gz")]).set_index("id")
     o = TB.read_table(HERE / "tables/step_bm_items.csv.gz").set_index("id")
     j = t.set_index("id").join(d[["K40_h5", "K40_h6", "K40_h56", "K40_h5_why", "K40_h6_why", "line_tf", "atr_line_pips", "atr_scene_pips", "k31_void"]])
-    j["K49_new"] = o.K49; j["K49_old_line"] = o.K49_line_old; j = j.reset_index()
+    j["K49_new"] = o.K49; j["K40_main"] = o.K40; j["K49_old_line"] = o.K49_line_old; j = j.reset_index()
     rng = np.random.default_rng(20270107); got, times = [], []
     for mask, n in ((j.K49_new != j.K49_old_line, 2), ((j.K40_h5 != j.K40) & (j.K40_h5 == "○"), 1), ((j.K40_h5 != j.K40) & (j.K40_h5 == "×"), 1),
                     ((j.K40_h6 != j.K40) & (j.K40_h6 == "×"), 2)):
@@ -35,7 +35,7 @@ def text(fig, row):
         f"K49 5軸: 前={row.K49_old_line} → 後(m3: 場面の線も線の軸に数える)={row.K49_new}",
         f"  前の軸: ダウ{row['K49_ダウ']} 線{row['K49_線']} 平均線{row['K49_平均線']} オシレーター{row['K49_オシレーター']} 値動き{row['K49_値動き']}",
         "",
-        f"K40 帯の中の反転の足: 前={row.K40}  h5={row.K40_h5}  h6={row.K40_h6}  h5とh6の両方={row.K40_h56}",
+        f"K40 帯の中の反転の足(表の主の答えは上の足だけの帯 k40_up_b={row.K40_main}。下は場面の線の帯の版): 前={row.K40}  h5={row.K40_h5}  h6={row.K40_h6}  h5とh6の両方={row.K40_h56}",
         f"  線の足={row.line_tf}(ATR {row.atr_line_pips}pips→帯±{.25 * float(row.atr_line_pips):.1f}) / 場面の足={row.tf}(ATR {row.atr_scene_pips}pips→帯±{.25 * float(row.atr_scene_pips):.1f})",
         f"  K31 の戻りの帯: {'失効(h6 は使わない)' if int(row.k31_void) else '失効していない'}",
         "", "  前の理由: " + row.K40_why, "", "  h5 の理由: " + row.K40_h5_why, "", "  h6 の理由: " + row.K40_h6_why,

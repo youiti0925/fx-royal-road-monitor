@@ -26,8 +26,15 @@ def col(spec_file, column, p, ids, missing=""):
     return t[column].reindex(ids).fillna(missing)
 
 
-CONVERT = {"": lambda v: v, "count2": lambda v: v.map(lambda x: OK if x not in ("", "0", "1") else NG if x in ("0", "1") else ""),
-           "k36": lambda v: v.map(lambda x: OK if x == "○" else "まだ" if x == "まだ" else NG if x else "")}
+def convert(kind, v):
+    if kind == "count2": return NG if v in ("0", "1") else OK if v != "" else ""
+    if kind == "k36": return OK if v == "○" else "まだ" if v == "まだ" else NG if v else ""
+    if kind == "k13": return OK if all(x in ("上げ", "下げ", "レンジ") for x in v.split("|")) else UNK
+    if kind == "k22": return OK if v == "5" else NG
+    if kind == "k38": return NG if v == "なし" else OK
+    if kind == "k45": return "まだ" if v == "待ち" else UNK if v == "決まらない" else v
+    assert kind == "", kind
+    return v
 
 
 def derived(folder):
@@ -71,13 +78,17 @@ def main(folder):
         o = pd.DataFrame(dict(id=ids, period=p, time_utc=base.time_utc.values, side=base.side.values, tf=base.tf.values))
         for m in MAP.itertuples():
             if m.file == "recompute": continue
-            raw = col(m.file, m.column, p, ids)
-            o[m.item] = CONVERT[m.convert](raw).values; o[f"{m.item}_raw"] = raw.values
+            parts = [col(m.file, c, p, ids) for c in m.column.split("|")]
+            raw = parts[0] if len(parts) == 1 else parts[0].str.cat(parts[1:], sep="|")
+            o[m.item] = [convert(m.convert, x) for x in raw]; o[f"{m.item}_raw"] = raw.values
+        bi = read("step_bi_table.csv.gz", p).reindex(ids)                 # BI の列は全部そのまま並べる
+        o = pd.concat([o, bi[[c for c in bi.columns if c not in ("time_utc", "side", "tf") and not c.endswith(("_why", "_swings"))]].add_prefix("bi_").reset_index(drop=True)], axis=1)
         # K47〜K50・K09: 対応表の K の答えを recompute に入れる
         T = TB.base_table(p)
         assert list(T.id) == list(ids)
         for k in ("K08", "K15", "K17", "K31", "K33", "K36", "K40", "K42", "K43", "K53"):
             new = o[k].values
+            if k in ("K31", "K36"): new = np.where(new == "対象外", NG, new)
             if k == "K31": T["K31_why"] = np.where(new != T[k].values, "(別の表の答え)", T["K31_why"].values)
             T[k] = np.where(new != "", new, T[k].values)
         T["K53_why"] = "損切り s6"

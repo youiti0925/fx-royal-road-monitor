@@ -27,9 +27,13 @@ for i in picks:
     for m in MAP:
         k = m["item"]
         if m["file"] != "recompute":
-            v = load(m["file"], p).get(i, {}).get(m["column"], "")
-            if m["convert"] == "count2": v = OK if int(v) >= 2 else NG
-            if m["convert"] == "k36": v = OK if v == "○" else "まだ" if v == "まだ" else NG
+            row = load(m["file"], p).get(i, {}); vs = [row.get(c, "") for c in m["column"].split("|")]; v = vs[0]; kind = m["convert"]
+            if kind == "count2": v = OK if int(v) >= 2 else NG
+            if kind == "k36": v = OK if v == "○" else "まだ" if v == "まだ" else NG
+            if kind == "k13": v = UNK if any(x not in ("上げ", "下げ", "レンジ") for x in vs) else OK
+            if kind == "k22": v = OK if v == "5" else NG
+            if kind == "k38": v = NG if v == "なし" else OK
+            if kind == "k45": v = {"待ち": "まだ", "決まらない": UNK}.get(v, v)
             if r[k] != v: bad.append((i, k, r[k], v))
     # 導いた列: K53・K52・K57 を元の表から
     a, b, t = load("step_ba_{p}.csv.gz", p)[i], load("step_ba3_{p}.csv.gz", p)[i], load("step_ba5_t10.csv.gz", p)[i]
