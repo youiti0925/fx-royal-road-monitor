@@ -236,6 +236,8 @@ def draw(K, no):
     jst = lambda t: str(t + JST)[:16].replace("T", " ")
     fig.text(.008, .975, f"CX2a_{no:02d}  {i}  {x['向き']}  {q.line_kind}  場面の足 {stf}・線の足 {ltf}  入る {jst(Te)}(日本時間) {E:.3f}   {PG.headline(sg, E, stop, tp)}", fontsize=15)
     fig.text(.008, .953, f"足は描く時刻までに閉じた物だけ(後の足は無い)。判定の時刻 {jst(Ts)}。○×の表: {C1.ITEMS}" + (f"  ※作り直した答えと表が違う項目: {differ}" if differ else ""), fontsize=10, color="#555555")
-    P.OUT.mkdir(parents=True, exist_ok=True); p = P.OUT / f"CX2a_{no:02d}.png"; fig.savefig(p); plt.close(fig)
+    P.OUT.mkdir(parents=True, exist_ok=True); p = P.OUT / f"CX2a_{no:02d}_k25v2.png"; fig.savefig(p); plt.close(fig)
+    from PIL import Image  # 300KB 以下にする(色の数を減らす。大きさは変えない)
+    Image.open(p).convert("RGB").quantize(96, dither=Image.Dither.NONE).save(p, optimize=True)
     print(p.name, i, p.stat().st_size, "違う項目", differ)
 

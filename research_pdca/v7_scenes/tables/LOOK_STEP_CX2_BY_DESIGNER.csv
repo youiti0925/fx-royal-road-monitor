@@ -41,3 +41,15 @@ docs/research/v7_scenes/step_cx2/CX2_TK_02.png,yes,(K33 の直し後)BL0142 売�
 docs/research/v7_scenes/step_cx2/CX2_TK_03.png,yes,(K33 の直し後)BL0023 売り。次の足が線の方へ戻ったので K33=×。合う。帯の上は 118.450 まで出た
 docs/research/v7_scenes/step_cx2/CX2_TK_04.png,yes,(K33 の直し後)BL0116 買い。抜けが確かで K33=○。合う。上の線の字が枠に少しかかる
 docs/research/v7_scenes/step_cx2/CX2_TK_05.png,yes,(K33 の直し後)BL0294 売り。抜けが確かで K33=○。合う。抜けた足の幅は 1.2 pips と小さい
+docs/research/v7_scenes/step_cx2/CX2_TC_01.png,yes,BL0014 買い。確かめた後の入る所は 5 分後・3.2 pips 上。線の外で 2 本目が続いている。損切り・利確は同じ線。三角は月曜の始まりの足から出来ている
+docs/research/v7_scenes/step_cx2/CX2_TC_02.png,yes,BL0105 売り。最初の抜けの後に線の中へ戻り、2 度目で確かになってから入る(25 分後)。利確が近く 2 倍に足りないので見送り。絵の通り
+docs/research/v7_scenes/step_cx2/CX2_TC_03.png,yes,BL0122 売り。確かめ後は 10 分後。どちらも 2 倍に足りず見送り。三角は上げの後の長い斜めの線で出来ている
+docs/research/v7_scenes/step_cx2/CX2_TC_04.png,half,BL0379 買い。確かめは 70 分後の大きい足の後で、線から 6 pips 以上離れて入る(伸びた後)。利確まで 0.8 pips で見送り。抜けが確かになる頃には値段が離れる事がある
+docs/research/v7_scenes/step_cx2/CX2_TC_05.png,yes,BL0429 買い。線の上をもんだ後、55 分後に確かになった。2 倍に足りず見送り
+docs/research/v7_scenes/step_cx2/CX2_TC_06.png,yes,BL0446 今の形は上へ買い、確かめ後は下へ売り。最初の上抜けは 2〜3 pips だけで戻り、下へ大きく抜けた。今の形がだましに乗る例。確かめ後は利確まで 3.1 pips で見送り
+docs/research/v7_scenes/step_cx2a/CX2a_02_k25v2.png,yes,K25 X4415 売り。下の線を 07:05 に抜け、2 本が交わるのは 07:35。○ は合う
+docs/research/v7_scenes/step_cx2a/CX2a_05_k25v2.png,half,K25 X5335 売り。○ だが上の線は枠の中では右の端でしか値段に触れていない。両側の形と言えるか係に触れた時刻を出させている
+docs/research/v7_scenes/step_cx2a/CX2a_07_k25v2.png,yes,K25 X2100 買い。上の線への触れが始まりの点しか無く対象外。合う
+docs/research/v7_scenes/step_cx2a/CX2a_12_k25v2.png,half,K25 R0370 買い。対象外の理由が「上の触れ 0」だが、目では 09-23 8 時ごろの山が上の線に届いて見える。触れの数え方を確かめる
+docs/research/v7_scenes/step_cx2a/CX2a_13_k25v2.png,yes,K25 R0241 売り。下の線を 07:55 に抜け、交わるのは 08:45。入るのは 2 時間半後。中で入っていないので ○ は合う
+docs/research/v7_scenes/step_cx2a/CX2a_14_k25v2.png,yes,K25 R0906 買い。下の線を一度割って戻り、上の線を 20:40 に抜けた。中で入っていないので ○ は合う。先に下へ割れた事は別に見る
