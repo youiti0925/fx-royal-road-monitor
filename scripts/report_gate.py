@@ -48,6 +48,26 @@ def picture_problems(message):
     return out
 
 
+NAMES = ("王道", "線と箱", "ボリンジャー", "1分スキャル", "そのほか")
+RESULT = re.compile(r"[+\-−]?[\d,.]+\s*pips|勝率|\d+\s*勝|\d+\s*敗")
+
+
+def name_problems(message):
+    """所有者 M730「見せる時もボリンジャーですよーとかいうべき」。
+    結果の数字がある段落・表には、【ボリンジャー】のように手法の名前を付けさせる。表は、すぐ上の段落に付けてもよい。"""
+    body = re.sub(r"「[^」]*」|^>.*$|`[^`]*`", "", message, flags=re.M)
+    out, before = [], ""
+    for part in re.split(r"\n\s*\n", body):
+        tag = any(f"【{n}】" in part for n in NAMES)
+        table = part.lstrip().startswith(("|", "-", "1."))
+        if re.search(r"\d", part) and RESULT.search(part) and not tag and not (table and any(f"【{n}】" in before for n in NAMES)):
+            out.append(f"どの手法の結果か書いていない:「{part.strip()[:40]}」。【ボリンジャー】のように、同じ段落か表のすぐ上に名前を付ける({'・'.join(NAMES)})。")
+        before = part
+    if "別ルート" in body:
+        out.append("「別ルート」は紛らわしい。「線と箱」と書く(所有者 M730)。")
+    return out
+
+
 def last_message(data):
     if data.get("last_assistant_message"):
         return data["last_assistant_message"]
@@ -67,7 +87,7 @@ def main():
     owner = (ROOT / "research_pdca/materials/owner_messages.txt").read_text(encoding="utf-8")
     n = (ROOT / "docs/research/DEFECTS.csv").read_text(encoding="utf-8").count(",open")
     msg = last_message(data)
-    bad = problems(msg, owner, n) + picture_problems(msg)
+    bad = problems(msg, owner, n) + picture_problems(msg) + name_problems(msg)
     if bad:
         print("\n".join(bad), file=sys.stderr)
         return 2

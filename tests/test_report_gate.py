@@ -40,3 +40,15 @@ def test_hook_blocks_once_and_is_registered(tmp_path):
     assert run(transcript_path=str(t)).returncode == 2
     hooks = json.loads((ROOT / ".claude/settings.json").read_text())["hooks"]
     assert "report_gate.py" in json.dumps(hooks["Stop"])
+
+
+def test_results_must_say_which_method():
+    """所有者 M730。名前の無い結果と、紛らわしい「別ルート」を止める。"""
+    from report_gate import name_problems as np
+    assert np("最初は +3,990 pips でした。")
+    assert np("| 期間 | 結果 |\n|---|---|\n| 前 | 21% +3,990 pips |")
+    assert np("【王道】の話です。\n\n確かめは −1,501 pips でした。")
+    assert np("別ルートは止めています。")
+    assert not np("【ボリンジャー】の結果です。\n\n| 前 | 21% +3,990 pips |")
+    assert not np("【線と箱】48 回で 32% +358 pips")
+    assert not np("45 項目は止めています。前の「別ルート」という名前をやめます。")
