@@ -4,7 +4,10 @@
 列(値は「入る向きが上」にそろえて読む。売りは安値・戻り高値):
  miss_since_new_high / miss_total  5分足の山(左右2本、右2本が閉じて確定)のうち、入った後のそれまでの山を越えなかった回数(越えた山で since は0に戻る)
  push_pips / prev_push_pips        確定した山の高値 − その前の山(無ければ入った足)からの一番安い値。1つ前の押し上げも
- wall_reject / wall_px             いま閉じた5分足が、入る値段と利確の間の線(入る前に確定した1時間足の山・1円ちょうど)に1pip以内まで届き、線の手前で終わり、線の側のひげ>=実体
+ wall_reject                       利確の線の手前で返された(M743 の直し): いま閉じた5分足(足の始まりが入った後)の先が利確から max(0.25×5分足ATR(Wilder14), 1pip) 以内、
+                                   利確に触れずに閉じ、利確の側のひげ>=実体の半分(K24 の決まり)
+ wall_reject_old / wall_px_old     前の決め方: 入る値段と利確の間の線(入る前に確定した1時間足の山・1円ちょうど)に1pip以内まで届き、線の手前で終わり、ひげ>=実体
+ last_body_pips                    いま一番新しい閉じた5分足の実体(入る向きがプラス、逆向きがマイナス)
  in_body_pips / against_body_pips  入った後の一番新しい「入る向きの5分足」と「逆向きの5分足」の実体
  dip_px / dip_broken_now / dip_broken_ever  直近の確定した5分足の谷(押し安値)。いまの5分足の終値がそれより下 / 一度でも下
  pl_R / best_R                     1分足の終値のもうけ・損 ÷ 入る値段から損切りまでの幅 / それまでの一番伸びた所
@@ -60,7 +63,8 @@ def motion(m1, r):
     """1件の行。時刻 T の行は、T までに閉じた1分足・5分足・1時間足だけから作る。"""
     s = 1 if r["向き"] == "買い" else -1
     t0 = pd.Timestamp(r["入る時刻_utc"]); entry, stop, tp = (s * float(r[k]) for k in ("入る値段", "損切り", "利確")); risk = entry - stop
-    q = side_frame(m1[(m1.t >= t0 - pd.Timedelta(days=12)) & (m1.t < t0 + pd.Timedelta(days=5))], s)
+    a, b_ = m1.t.searchsorted(t0 - pd.Timedelta(days=12)), m1.t.searchsorted(t0 + pd.Timedelta(days=5))
+    q = side_frame(m1.iloc[a:b_], s)
     five = bars(q, "5min"); hour = bars(q, "1h")
     H, L, O, C = (five[k].values for k in "hloc"); E5 = five.end.values
     hh = hour[hour.end <= t0].tail(WALL_H).h.values
@@ -68,17 +72,22 @@ def motion(m1, r):
     walls |= {float(s * y) for y in range(int(min(s * entry, s * tp)), int(max(s * entry, s * tp)) + 2)}
     walls = sorted(w for w in walls if entry < w < tp)
     first = int(np.searchsorted(E5, np.datetime64(t0), "right"))          # 入った時刻を含む5分足
+    pc = np.r_[C[:1], C[:-1]]
+    A5 = pd.Series(np.maximum(H, pc) - np.minimum(L, pc)).ewm(alpha=1 / 14, adjust=False).mean().values
     done = int(np.searchsorted(E5, np.datetime64(t0), "right"))
     dip = next((float(L[k]) for k in range(done - 1 - WING, WING - 1, -1) if is_peak(-L[:done], k)), None)
     peaks, since, total, push, prev_push, best, ever, last_peak = [], 0, 0, None, None, 0.0, False, first
-    inb = agb = None; reject, wall, broken = False, None, False; rows = []
+    inb = agb = last = None; reject, wall, broken = False, None, False; tp_reject = False; rows = []
     after = q[q.t >= t0].head(MAX_ROWS)
     for b in after.itertuples():
         if b.l <= stop or b.h >= tp: break
         T = b.t + pd.Timedelta("1min")
         while done < len(five) and E5[done] <= np.datetime64(T):           # 新しく閉じた5分足を順に読む
             j = done; done += 1
-            body = C[j] - O[j]
+            body = C[j] - O[j]; last = body
+            top = H[j] - max(O[j], C[j])
+            tp_reject = bool(E5[j] - np.timedelta64(5, "m") >= np.datetime64(t0) and H[j] >= tp - max(0.25 * A5[j], REACH) - 1e-9
+                             and H[j] < tp - 1e-9 and C[j] < tp and top > 1e-9 and top >= 0.5 * abs(body) - 1e-9)
             if body > 0: inb = body
             elif body < 0: agb = -body
             broken = dip is not None and C[j] < dip; ever = ever or broken
@@ -98,7 +107,7 @@ def motion(m1, r):
         pip = lambda v: "" if v is None else round(100 * float(v), 1)
         px = lambda v: "" if v is None else round(s * float(v), 3)
         rows.append(dict(id=r["id"], time_utc=str(T)[:16], miss_since_new_high=since, miss_total=total, push_pips=pip(push), prev_push_pips=pip(prev_push),
-                         wall_reject=int(reject), wall_px=px(wall), in_body_pips=pip(inb), against_body_pips=pip(agb), dip_px=px(dip),
+                         wall_reject=int(tp_reject), wall_reject_old=int(reject), wall_px_old=px(wall), in_body_pips=pip(inb), against_body_pips=pip(agb), last_body_pips=pip(last), dip_px=px(dip),
                          dip_broken_now=int(broken), dip_broken_ever=int(ever), pl_R=round(float(pl), 3), best_R=round(float(best), 3)))
     return rows, dict(s=s, t0=t0, entry=entry, stop=stop, tp=tp, walls=walls, five=five, first=first)
 
@@ -167,7 +176,7 @@ def pics():
             for q in seen.itertuples():
                 marks = []
                 if prev is not None and q.miss_total > prev.miss_total: marks.append(("届かず", "#7b2fbf"))
-                if q.wall_reject: marks.append(("ひげ", "#d2691e"))
+                if q.wall_reject_old: marks.append(("ひげ", "#d2691e"))
                 if q.dip_broken_now and (prev is None or not prev.dip_broken_now): marks.append(("割れ", "#c62828"))
                 for word, col in marks:
                     n = ("届かず", "ひげ", "割れ").index(word)

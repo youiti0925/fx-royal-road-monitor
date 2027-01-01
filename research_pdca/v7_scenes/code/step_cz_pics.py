@@ -90,25 +90,65 @@ def k23(ids):
 
 
 def k24(ids):
-    K24 = _load("czp_k24", HERE / "code/step_cc_k24.py")
+    Z = _load("czp_z24", HERE / "code/step_cz_k24.py"); K24 = Z.K; fix = Z.patched(True, True)
     B = K24.bars(K24.V.minutes()); R = {r["id"]: r for r in K24.inputs()}; b = B["M5"]
     X = pd.read_csv(HERE / "tables/step_cz_k24.csv.gz", dtype=str, keep_default_na=False).set_index("id")
     for i in ids:
         x = X.loc[i]; y = R[i]["ev"]; assert y["type"] in ("2", "3", "4"), "水平の線の行だけ描く"
-        o = K24.one(B, dict(R[i], time=x.entry)); lv = float(y["line_px"]); w = float(o["band_pips"]) / 100
-        fig, ax_, e, sg, T, trade = frame(i, 1, f"K24(線の帯へ戻ってひげで返された足): 入る時刻までの足で見ても「{o['K24']}」。線 {lv:.3f} の帯(±{o['band_pips']} pips)の外へ出た後、\n"
-                                          "確かめの足より後に帯へ戻る足が無い(戻り=線±1pipに触れた足は、帯の外へ出る前か確かめより前にある)")
-        ax = ax_; n = int(np.searchsorted(b["end"], T, "right")); s0 = int(np.searchsorted(b["end"], np.datetime64(o["brk_t"][:16], "ns"), "left")); a = max(0, s0 - 25)
+        o = fix(B, dict(R[i], time=x.time_used)); assert o["K24"] == x.K24_fix
+        lv = float(y["line_px"]); w = float(o["band_pips"]) / 100 if o["band_pips"] != "" else .01
+        why = {"○": "帯に戻ってひげで返された足がある", "×": "帯に戻ったが、ひげで返された足が無い", "まだ": x.wait_cause}[x.K24_fix]
+        fig, ax, e, sg, T, trade = frame(i, 1, f"K24(線の帯へ戻ってひげで返された足): 前 {x.K24_old} → 直した後 {x.K24_fix}\n帯=0.25ATR と 1pip の広い方(ここは±{100 * w:.2f} pips)。{why}")
+        n = int(np.searchsorted(b["end"], T, "right")); s0 = int(np.searchsorted(b["end"], np.datetime64(o["brk_t"][:16], "ns"), "left")); a = max(0, s0 - 12)
         O, H, L, Cl = (b[k][a:n] for k in ("o", "h", "l", "c")); xs = np.arange(n - a); col = np.where(Cl >= O, "#c0392b", "#1a5fb4")
         ax.vlines(xs, L, H, color=col, lw=.9); ax.bar(xs, np.maximum(np.abs(Cl - O), .002), bottom=np.minimum(O, Cl), color=col, width=.65)
-        at = np.linspace(0, n - a - 1, 6).astype(int); ax.set_xticks(at); ax.set_xticklabels([str(b["end"][a + j])[5:16].replace("T", " ") for j in at], fontsize=8); ax.set_xlim(-1, n - a + 1); ax.grid(alpha=.2)
-        ax.axhspan(lv - w, lv + w, color="#fbc02d", alpha=.25, label="線の帯"); price(ax, lv, "#ef6c00", "抜けた線", "--")
+        at = np.unique(np.linspace(0, n - a - 1, 6).astype(int)); ax.set_xticks(at); ax.set_xticklabels([str(b["end"][a + j])[5:16].replace("T", " ") for j in at], fontsize=8); ax.set_xlim(-1, n - a + 1); ax.grid(alpha=.2)
+        ax.axhspan(lv - w, lv + w, color="#fbc02d", alpha=.3, label="線の帯"); price(ax, lv, "#ef6c00", "抜けた線", "--")
         for px_, col_, t_ in trade: price(ax, px_, col_, t_, ":" if col_ != "#000" else "-", 1.2)
-        for t_, text, c_ in ((o["brk_t"], "抜けた足", "#555"), (o["back_t"], "返した足", "#000")):
-            j = int(np.searchsorted(b["end"], np.datetime64(t_[:16], "ns"), "left")) - a
-            ax.axvline(j, color=c_, lw=.8, alpha=.6); ax.text(j, .97, text, transform=ax.get_xaxis_transform(), fontsize=10, color=c_, va="top")
+        lo, hi = min(L.min(), lv - w, E_ := float(e["入る値段"])), max(H.max(), lv + w, E_); span = hi - lo
+        ax.set_ylim(lo - .08 * span, hi + .45 * span)      # 足が読める幅にする。画面の外の利確などは凡例の値段で読む
+        marks = {}
+        for t_, text in ((o["brk_t"], "抜けた足"), (o["touch_t"], "帯へ戻った足"), (o["first_t"], "ひげで返された足"), (o["back_t"], "返した足")):
+            if t_: marks.setdefault(int(np.searchsorted(b["end"], np.datetime64(t_[:16], "ns"), "left")) - a, []).append(text)
+        for k, (j, texts) in enumerate(sorted(marks.items())):
+            ax.axvline(j, color="#555", lw=.8, alpha=.5)
+            ax.text(j, .97 - .055 * k, "・".join(texts), transform=ax.get_xaxis_transform(), fontsize=10, va="top", ha="right" if j > (n - a) * .7 else "left", bbox=dict(fc="white", ec="none", alpha=.8, pad=.5))
         ax.set_title("5分足(抜ける少し前から入る直前まで)", fontsize=11, loc="left"); save(fig, f"K24_{i}.png")
 
 
+def k24s(ids):
+    S = _load("czp_s24", HERE / "code/step_cz_k24s.py"); J = S.Judge(); b = J.b5
+    F = pd.read_csv(HERE / "tables/step_cz_k24.csv.gz", dtype=str, keep_default_na=False).set_index("id")
+    for i in ids:
+        x = F.loc[i]; o = J.one(i, x.time_used); sg_ = 1 if J.R[i]["ev"]["side"] == "買い" else -1
+        brk, n, w, line, signs, touch = (o[k] for k in ("_brk", "_n", "_w", "_line", "_signs", "_touch"))
+        kinds = o["sign_kinds_all"] or "反転の足が無い"
+        fig, ax, e, sg, T, trade = frame(i, 1, f"K24: ひげの決まりだけ {x.K24_fix} → 反転の足(ひげ・包み足・パワームーブ)で {o['K24_sign']}。最初の足 {o['sign_t'][5:].replace('T', ' ') or '無し'} {o['sign_kind']}\n"
+                                          f"帯=±{100 * w:.2f} pips。帯に届いた後に出た型: {kinds}")
+        # 抜ける少し前から。帯に届いた後が長い行は全部入れる
+        a = max(0, brk - 10); O, H, L, Cl = (b[k][a:n] for k in ("o", "h", "l", "c")); xs = np.arange(n - a); col = np.where(Cl >= O, "#c0392b", "#1a5fb4")
+        ax.vlines(xs, L, H, color=col, lw=.9); ax.bar(xs, np.maximum(np.abs(Cl - O), .002), bottom=np.minimum(O, Cl), color=col, width=.65)
+        E = float(e["入る値段"]); Sp = float(e["損切り"]); Tp = float(e["利確"])
+        ln = np.array([line(j) for j in range(a, n)])
+        lo = min(L.min(), ln.min() - w, E, Sp); hi = max(H.max(), ln.max() + w, E, Sp); span = hi - lo
+        ax.set_ylim(lo - .16 * span, hi + .16 * span); ax.set_xlim(-1, n - a + 1)
+        ax.fill_between(xs, ln - w, ln + w, color="#fbc02d", alpha=.3, label="線の帯"); ax.plot(xs, ln, color="#ef6c00", ls="--", lw=1.4, label=f"抜けた線 {ln[-1]:.3f}")
+        for px_, col_, t_ in trade:
+            price(ax, px_, col_, t_, ":" if col_ != "#000" else "-", 1.2)
+        y0, y1 = ax.get_ylim()
+        if not y0 <= Tp <= y1:
+            up = Tp > y1; ax.annotate(f"利確 {Tp:.3f}(枠の{'上' if up else '下'})", xy=(.015, .995 if up else .005), xytext=(.015, .93 if up else .07), xycoords="axes fraction",
+                                      textcoords="axes fraction", fontsize=10, color="#2e7d32", va="center", arrowprops=dict(arrowstyle="->", color="#2e7d32"))
+        # 反転の足には丸(足の外側=買いは安値の下、売りは高値の上)。字は足に重ねず凡例で読む
+        style = dict(a=("#000000", "○=ひげで返された足", 13), b=("#8e24aa", "○=包み足", 19), c=("#00897b", "○=パワームーブ", 25)); used = set()
+        for j, kind in signs:
+            col_, name, size = style[kind]; tip = b["l"][j] - .06 * span if sg > 0 else b["h"][j] + .06 * span
+            ax.plot(j - a, tip, "o", ms=size * .8, mfc="none", mec=col_, mew=1.5, label=None if kind in used else name); used.add(kind)
+        if touch is not None: ax.axvline(touch - a, color="#f9a825", lw=1, alpha=.8, label=f"帯に届いた最初の足 {str(b['end'][touch])[5:16].replace('T', ' ')}")
+        ax.axvline(brk - a, color="#777", lw=1, alpha=.8, label=f"抜けた足 {str(b['end'][brk])[5:16].replace('T', ' ')}")
+        at = np.unique(np.linspace(0, n - a - 1, 8).astype(int)); ax.set_xticks(at); ax.set_xticklabels([str(b["end"][a + j])[5:16].replace("T", " ") for j in at], fontsize=8); ax.grid(alpha=.2)
+        ax.set_title("5分足(抜ける少し前から入る直前まで)", fontsize=11, loc="left"); save(fig, f"K24S_{i}.png")
+
+
 if __name__ == "__main__":
-    {"k23": k23, "k24": k24}[sys.argv[1]](sys.argv[2:])
+    {"k23": k23, "k24": k24, "k24s": k24s}[sys.argv[1]](sys.argv[2:])
