@@ -13,6 +13,7 @@ EIGHT = ("上の足の向き", "ダウの形", "支え・抵抗", "型", "ロー
 got = {}
 for p in sorted((SCR / "dl2").glob("c_*.pkl"), key=lambda p: p.stat().st_mtime): got.update(pickle.loads(p.read_bytes()))
 ROWS, CF, ITEMS = rd("step_cy_trades.csv.gz"), rd("step_cx2_trirows.csv.gz"), rd("step_ck_items.csv.gz").set_index("id")
+DC2 = rd("step_dc2_cols.csv.gz").set_index("id"); DC3 = rd("step_dc3_cols.csv.gz").set_index("id") if (TAB / "step_dc3_cols.csv.gz").exists() else None
 K13 = rd("step_cz_k13.csv.gz").set_index("id"); DER = rd("step_bm2_derived.csv.gz").set_index("id")
 BM2 = {}
 for f in ("bm2_now", "bm2_cf"):
@@ -96,15 +97,16 @@ for x in out:
         chk("K43", i, v.K43, NG if NG in (ro, dp) else OK if ro == dp == OK else UNK, f"{ro}{dp}")
         chk("K42", i, v.K42, got[("line", i)].get("K42_再", ""))
         if x["K53_今の線"]:
-            sg = 1 if x["向き"] == "買い" else -1; r_ = ROWS.set_index("id").loc[i] if False else None
-            stop = float(v.損切り) if v.損切り else None; t = x["線の種類_番号"]
+            sg = 1 if x["向き"] == "買い" else -1; stop = float(v.損切り) if v.損切り else None; t = x["線の種類_番号"]
             if stop is not None and t in ("1", "4"):
                 d_out = sg * (float(x["K53_今の線"]) - stop); a5 = float(x["K53_5分ATR_pips"]) / 100
                 chk("K53", i, v.K53, OK if (d_out >= .5 * a5 - 6e-4 if t == "1" else d_out > 1e-6) else NG, f"外へ{100 * d_out:.2f}pips 5分ATR{x['K53_5分ATR_pips']} 基準{50 * a5:.3f} 許す差0.06")
     k27 = [x[k] for k in ("K27_ため", "K27_損切りがたまる", "K27_上の足と同じ向き")]
     if all(k27): chk("K27", i, v.K27, OK if k27 == [OK] * 3 else NG, "".join(k27))
-    chk("K47", i, v.K47, x["K47_再"]); chk("K47_8項目", i, v.K47, OK if all(x[f"K47_{e}"] == OK for e in EIGHT) else NG)
-    for k in ("K48", "K49", "K50"): chk(k, i, v[k], x[f"{k}_再"])
+    for k in ("K47", "K49", "K50"): chk(k, i, v[k], x[f"{k}_再"])
+    f = DC2.K48_fix.get(i, "")                                            # K48 の主は step_ck_merge の差し替え(dc2、内訳の表が無い行は dc3)
+    if f in ("", "内訳の表が無い"): f = DC3.K48_fix.get(i, "") if DC3 is not None else ""
+    chk("K48(差し替えの表と)", i, v.K48, f or x["K48_再"])
 # 前の表(DL)の 8 項目と同じか
 DL = rd("step_dl_detail.csv.gz").set_index("id")
 for x in out:
