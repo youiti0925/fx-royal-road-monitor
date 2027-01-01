@@ -14,3 +14,4 @@ research_pdca/v7_scenes/tables/step_fz5_tri_dump.csv.gz,0eaca2af92e8e87d,2027-01
 research_pdca/v7_scenes/tables/step_tr_k23k22.csv.gz,6ba9df81d2b7941e,2027-01-01T20:42:51,"K22・K23 の新しい答え。作る係と文だけの係の 2 通りで 2,892 行とも同じ。後の足を切る確かめ 60 行で同じ"
 research_pdca/v7_scenes/tables/step_tr_k06k01.csv.gz,d853e323d947b9e5,2027-01-01T20:42:52,K06・K01。係 2 人の 2 通りで同じ。K06 の下げ・上げは AI(設計)も 1 分足から 265 行計算して違い 0
 research_pdca/v7_scenes/tables/step_tr_k57.csv.gz,292b528ca44526af,2027-01-01T20:42:52,"K57。係 2 人の 2 通りで 2,892 行とも同じ。替わったのは 6 行"
+research_pdca/v7_scenes/tables/step_tr2_k06k01.csv.gz,a3bf20ae6af21160,2027-01-01T20:47:37,step_tr_k06k01 に決め 43 の 3 行だけを足した版。ほかの列は同じ

@@ -83,3 +83,4 @@ docs/research/v7_scenes/step_fy/TRY_K56_v2.png,yes,3 本の線の幅と倍率の
 docs/research/v7_scenes/step_fy/TRY_K27_v4.png,yes,X1310 と X5058 は線の手前で値幅が縮み安値が上がってから抜けている。X5047 と X3965 は安値が上がらず × で目と合う。文の「step10=○」だけは人の言葉に直させる
 docs/research/v7_scenes/step_fy/TRY_K53_v2.png,yes,斜めの線が斜めのまま引かれ、2 つの点も見える。X2481 と X4281 は損切りが線のすぐ外で要る幅に足りず ×、X0607 は足りていて ○。R2656 は首の線の 1 pip 外で ○。4 つとも目と合う
 docs/research/v7_scenes/step_fy/TRY_K27_v5.png,yes,4 場面とも v4 と同じ所で、答えと目が合う。文は「安値切上げ○・値幅比0.35○・向こうの注文○・上の足○」と人の言葉になり、欄の名前は消えた
+docs/research/v7_scenes/step_fy/TRY_K42_v3.png,yes,○ 2 場面は、抜けた向きの大きい実体の足が抜けの始まりから入るまでにある。× 2 場面は一番大きい足でも普段の値幅の 0.96 本分で足りない。文は人の言葉になった

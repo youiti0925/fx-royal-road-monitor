@@ -85,7 +85,7 @@ def scene(m, t, mm, H1, H4, M, r):
 
 def chart(ax, s):
     o, h, l, c = s["o"], s["h"], s["l"], s["c"]; E = s["E"]; na, oa, ob = s["new_a"], s["old_a"], s["old_b"]
-    lo, hi = min(l.min(), E), max(h.max(), E); span = hi - lo; lo, hi = lo - .12 * span, hi + .24 * span
+    lo, hi = min(l.min(), E), max(h.max(), E); span = hi - lo; lo, hi = lo - .24 * span, hi + .34 * span
     ax.axvspan(na - .5, 59.5, color="#43a047", alpha=.13, lw=0)
     for p in range(60):
         pale = s["forming"] and p == 59
@@ -104,16 +104,16 @@ def chart(ax, s):
         gap = (s["starts"][p] - s["starts"][p - 1]) / H1h
         if gap > 1.5:
             ax.axvline(p - .5, color="#616161", lw=1.4, ls="--")
-            word = "週末の休み" if gap > 24 else "足の無い時間"
+            word = "足のデータが無い(週末だけではない)" if gap > 72 else "週末の休み" if gap > 24 else "足の無い時間"
             ax.text(p - .5, .02, f" {word} {gap - 1:.0f}時間", transform=ax.get_xaxis_transform(), fontsize=7.5, color="#424242", va="bottom",
                     ha="left" if p < 45 else "right", bbox=dict(fc="white", ec="none", pad=.5))
     ax.axhline(E, color="black", lw=.9, ls="--")
     ax.annotate(f"{PG.entry_label(s['sg'], E, s['st'], s['tp'])} {E:.3f}", (59.8, E), (1.015, (E - lo) / (hi - lo)), xycoords="data", textcoords="axes fraction",
                 fontsize=7.5, va="center", annotation_clip=False, arrowprops=dict(arrowstyle="-", lw=.6, shrinkA=0, shrinkB=0))
     # 窓の名前(上の空き)
-    ax.text((na + 59.5) / 2, .975, "今の測り方: 取引のある24本(薄い緑)", transform=ax.get_xaxis_transform(), fontsize=8, color="#1b5e20", ha="center", va="top")
+    ax.text((na + 59.5) / 2, .975, "今の測り方: 取引のある24本(薄い緑)", transform=ax.get_xaxis_transform(), fontsize=8, color="#1b5e20", ha="center", va="top", zorder=6, bbox=dict(fc="white", ec="none", pad=.5))
     mid = (oa + ob - 1) / 2
-    ax.text(min(max(mid, 12), 47), .905, f"点線の枠=前の測り方: 時計の24時間({ob - oa}本)", transform=ax.get_xaxis_transform(), fontsize=8, color="#212121", ha="center", va="top")
+    ax.text(min(max(mid, 12), 47), .905, f"点線の枠=前の測り方: 時計の24時間({ob - oa}本)", transform=ax.get_xaxis_transform(), fontsize=8, color="#212121", ha="center", va="top", zorder=6, bbox=dict(fc="white", ec="none", pad=.5))
     ax.set_xlim(-1, 60.5); ax.set_ylim(lo, hi)
     # 日付の目盛り(日本時間でその日の最初の足)
     ticks, labs, last = [], [], None
@@ -139,6 +139,7 @@ def text(tx, s, a_was, a_new):
     elif new["state"] == "急騰" and a_new == "×": why = "急騰の後に3本分以上の下げがあるので、買いは ×。"
     elif new["state"] == "急騰": why = ("3本分以上の上げがあるので「急騰」。その後の急落ではないので ○。" if s["buy"] else "3本分以上の上げがあるので「急騰」。急落ではないので ○。")
     else: why = "下げも上げも3本分より小さいので、急な動きは無い。○。"
+    if max(np.diff(s["starts"][na:]) / H1h) > 72: why += "ただし今の24本は、足のデータが無い約9日をまたいでいる。"
     wd = was
     if wd["state"] == "急落": old = "下げが3本分以上で下げの方が大きく「急落」→ ×"
     elif wd["state"] == "急騰": old = f"「急騰」→ {a_was}"
