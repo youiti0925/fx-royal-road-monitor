@@ -14,6 +14,17 @@ OK, NG, NA, UNK, YET = "○", "×", "対象外", "分からない", "まだ"
 
 
 def rd(name):
+    return _join().load(TAB, name).set_index("id")          # 足した 4 行(step_dw6_add4)・利確が変わった行の上書きも、つなぐ時と同じに読む
+
+
+def _join(box=[]):
+    if not box:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("cf_join", F / "code/step_ck_join3.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); box.append(m)
+    return box[0]
+
+
+def _rd_plain(name):
     p = next(q for q in (TAB / f"{name}.csv.gz", TAB / f"{name}.csv") if q.exists())
     return pd.read_csv(p, comment="#", dtype=str, keep_default_na=False).set_index("id")
 
@@ -67,8 +78,18 @@ def both(T, col):
     return [] if not miss or (col in ONESIDED and miss == [NG]) else [f"{col} {v.to_dict()}"]
 
 
-for d, c in (("D12", "K15"), ("D20", "K36"), ("D26", "K33"), ("D26", "K34"), ("D58", "K34"), ("D63", "K01"), ("D19", "K30"), ("D10", "K23"), ("D18", "K22"), ("D01", "K17"), ("D40", "K18"), ("D57", "K02"), ("D06", "K05"), ("D28", "K13"), ("D62", "K08"), ("D24", "K27"), ("D07", "K39"), ("D42", "K24"), ("D42", "K28"), ("D25", "K20"), ("D25", "K44"), ("D25", "K53"), ("D25", "K54")):
+for d, c in (("D12", "K15"), ("D20", "K36"), ("D26", "K33"), ("D26", "K34"), ("D58", "K34"), ("D63", "K01"), ("D19", "K30"), ("D10", "K23"), ("D18", "K22"), ("D01", "K17"), ("D40", "K18"), ("D57", "K02"), ("D06", "K05"), ("D28", "K13"), ("D62", "K08"), ("D24", "K27"), ("D07", "K39"), ("D42", "K24"), ("D42", "K28"), ("D25", "K20"), ("D25", "K53"), ("D25", "K54")):
     check(d, f"{c} の ○ と × が両方ある")(lambda T, c=c: both(T, c))
+
+
+@check("D25", "K44 は、指標(平均線・RSI・MACD・ボリンジャー)を呼んだら止まる形で 1 行ずつ作り直して、入る所・損切り・利確が今の表と同じ行だけ ○")
+def d25_k44(T):
+    """× が 1 つも無いのは、場面の探し方が指標を使わないため。書いた答えでなく、作り直した証拠の表(step_fi2_k44)と今の表を毎回 1 行ずつ照らす"""
+    e = T.src("step_fi2_k44"); miss = [i for i in T.ids if i not in e.index]
+    if miss: return [f"作り直しの表に無い {len(miss)} 行 {miss[:3]}"]
+    e = e.loc[T.ids]; same = (e["今の表と違う列"] == "無し") & (e["向き"] == T.base("向き")) & (e["入る時刻_utc"].str[:16] == T.base("入る時刻_utc").str[:16])
+    for c in ("入る値段", "損切り", "利確"): same &= (num(e[c]) - num(T.base(c))).abs() < 1e-6
+    return [f"{i} K44={a} だが作り直しと同じ={b}" for i, a, b in zip(T.ids, T("K44"), same) if (a == OK) != b]
 
 
 @check("D27 D60", "損切りが線(水平の線・谷・斜めの線)の外、要る幅だけ離れている時だけ K53 ○")
@@ -188,7 +209,7 @@ def d04(T):
 @check("全部", "数える行の 45 項目に空の答えが無い")
 def full(T):
     bad = []
-    for c in sorted({p["column"] for p in []} or [f"K{n:02d}" for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 13, 14, 15, 17, 18, 20, 22, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 36, 38, 39, 40, 41, 42, 43, 44, 45, 52, 53, 54, 56, 57)] + ([] if T.plan else ["K47", "K48", "K49", "K50", "K59"])):
+    for c in sorted({p["column"] for p in []} or [f"K{n:02d}" for n in (1, 2, 3, 5, 6, 7, 8, 9, 10, 13, 14, 15, 17, 18, 20, 22, 23, 24, 25, 27, 28, 31, 33, 34, 36, 38, 39, 40, 41, 42, 43, 44, 45, 52, 53, 54, 56, 57)] + ([] if T.plan else ["K29", "K30", "K47", "K48", "K49", "K50", "K59"])):
         try: e = T.ids[~T(c).isin([OK, NG, NA, UNK, YET])]
         except KeyError: bad.append(f"{c} の列が無い"); continue
         if len(e): bad.append(f"{c} {len(e)} 行 {list(e[:3])}")
