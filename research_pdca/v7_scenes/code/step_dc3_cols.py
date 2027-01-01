@@ -88,7 +88,7 @@ def merge():
         m = full_[i][2]; why = m["m_k33_why_old"]
         old_b = M3_neck(why) or M3_pb(why); new_b = (M3_neck(why) and m["m_neck_clear"] == OK) or m["m_pb"] == OK
         role = int(m["m_k30B_n"]) - (m["m_reach50_B"] == OK) - old_b; n = int(role + new_b + (m["m_reach50_C"] == OK))
-        return dict(K30_型=OK if new_b else NG, K30_役割=OK if role else NG, K30_戻り50=m["m_reach50_C"], K30_n=n, K30_fix=OK if n >= 2 else NG)
+        return dict(K30_型=OK if new_b else NG, K30_役割=OK if role else NG, K30_戻り50=m["m_reach50_C"], K30_n=str(n), K30_fix=OK if n >= 2 else NG)
     rows = []
     for r in Y.to_dict("records"):
         i = r["id"]; a = got.get(i, {}); v = [a.get(f"K47_{k}") for k in EIGHT]
@@ -111,14 +111,21 @@ def merge():
         print(f, "K48_fix(後)", z.K48_fix.value_counts().to_dict(), "手順DC2の版と違う", int(ch.sum()), (a[ch] + "→" + z.K48_fix[ch]).value_counts().to_dict())
     z = Z[Z.形 == "e2"]; a = d2.K30_fix.reindex(z.index).fillna(""); has = a != ""
     print("K30_fix(線)", z.K30_fix.value_counts().to_dict(), "手順DC2と違う", int((a[has] != z.K30_fix[has]).sum()), "DC2に無かった行の内訳", z.K30_fix[~has].value_counts().to_dict())
-    # 確かめ: CK の控え(all・price・ov)の K47〜K50 と比べる
-    load = lambda m: {k: v for p in sorted(CKDIR.glob(f"{m}_*.pkl"), key=lambda p: p.stat().st_mtime) for k, v in pickle.loads(p.read_bytes()).items()}
-    full, price, ov = load("all"), load("price"), load("ov")
-    sig = lambda r: (r["入る時刻_utc"][:16], r["入る値段"], r["損切り"], r["利確"])
+    Q = rd("step_cm_trades.csv.gz").set_index("id"); old = Q[(Q.形 == "e2") & Q.index.isin(Z.index)] if "形" in Q else Q[Q.index.isin(Z[Z.形 == "e2"].index)]
+    col = [c for c in Q.columns if c.startswith("K47_50")][0]
+    old = old[old[col].str[:16] != old["入る時刻_utc"].str[:16]]
+    print("cm で K47〜K50 が場面の時刻のままの線の行", len(old))
+    z = Z.loc[old.index]; anych = np_any = None
+    for k in ("K47", "K48", "K49", "K50"):
+        ch = old[k] != z[k]; np_any = ch if np_any is None else (np_any | ch)
+        print("  場面の時刻の行", k, "前(cm)→後", int(ch.sum()), (old[k][ch] + "→" + z[k][ch]).value_counts().to_dict())
+    print("  4つのどれかが変わる行", int(np_any.sum()))
+    # 確かめ: CK の控え(all・price・ov)の K47〜K50 と比べる(step_ck_merge と同じ重ね方)
+    B = build(); full, price, ov = (B.load_done(CKDIR, m) for m in ("all", "price", "ov"))
     diff = []
     for i, r in Y[Y["形"] == "e2"].iterrows():
-        A = dict(full[i][0]); 
-        if A.get("_sig") != sig(r) and i in price: A.update(price[i][0][0])
+        r = dict(r.to_dict(), id=i); A = dict(full[i][0])
+        if A.get("_sig") != B.sig(r): A.update(price[i][0])
         if i in ov: A.update(ov[i][0][0])
         diff += [(i, k) for k in ("K47", "K48", "K49", "K50") if str(A[k]) != Z.at[i, k]]
     print("CK の控えと違う(線)", len(diff), diff[:6])
