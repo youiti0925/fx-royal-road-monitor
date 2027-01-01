@@ -241,33 +241,59 @@ def newer(tab, P, ids, bad):
     old = [x for x in P if "step_fs4_cols" in (x["元の表"], x["理由の表"], x["内訳の表"])]
     need = {x["列"] for x in old if x["元の表"] == "step_fs4_cols"} | {c for x in old if x["理由の表"] == "step_fs4_cols" for c in x["理由の列"].split("+") if c}
     near = ("軸_型の値段", "軸_型_距離pips", "軸_型の近さ")
-    t, full = open_("step_fs5_cols", SHAPES, (*sorted(need), *near))
+    t, full = open_("step_fs6_cols", SHAPES, (*sorted(need), *near)) if old else (None, ())
+    if old and USED["step_fs6_cols"] is None: bad.append("新しい表 step_fs6_cols がまだ無い(K33・K34・K38・K39・軸_型の近さ)")
     if t is not None:
         for x in old:
             if x["形"] in full:
-                for c in ("元の表", "理由の表", "内訳の表"): x[c] = x[c].replace("step_fs4_cols", "step_fs5_cols")
-        odd = sorted(set(t["軸_型の近さ"]) - {"○", "×"})
-        if odd: bad.append(f"新しい表 step_fs5_cols: 軸_型の近さ の言葉が違う {odd[:3]}")
+                for c in ("元の表", "理由の表", "内訳の表"): x[c] = x[c].replace("step_fs4_cols", "step_fs6_cols")
+        odd = sorted(set(t["軸_型の近さ"]) - {"○", "×", "対象外"})
+        if odd: bad.append(f"新しい表 step_fs6_cols: 軸_型の近さ の言葉が違う {odd[:3]}")
         for sh in full:
-            for c in near: value(c, sh, "step_fs5_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
+            for c in near: value(c, sh, "step_fs6_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
 
     t, full = open_("step_fw_k36why", SHAPES, ("K36_turn", "理由"))
     if t is not None:
         for x in rows("K36", full): x.update(理由の表="step_fw_k36why", 理由の列="理由", 理由の答えの列="K36_turn")
 
-    want = (("K22", ("c", "c_cf")), ("K52", ("c",)), ("K54", ("c",)))
-    t, full = open_("step_rh3_tri4", ("c", "c_cf"))
+    name = "step_rh3_tri4"                                          # 縦持ち(id・項目・形・答え・理由)
+    f = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None); USED[name] = f
+    t = None if f is None else load(tab, name)
     if t is not None:
-        for k, shapes in want:
-            col = next((c for c in (f"{k}_main", k) if c in t), None)
-            if col is None or f"{k}_理由" not in t: bad.append(f"新しい表 step_rh3_tri4: 列が無い {k} か {k}_理由"); continue
-            for x in rows(k, [q for q in shapes if q in full]): x.update(元の表="step_rh3_tri4", 列=col, 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表="step_rh3_tri4", 理由の列=f"{k}_理由", 理由の答えの列=col)
+        miss = [c for c in ("id", "項目", "形", "答え", "理由") if c not in t]
+        if miss: bad.append(f"新しい表 {name}: 列が無い {miss}")
+        else:
+            for k, sh in (("K22", "c"), ("K22", "c_cf"), ("K52", "c"), ("K54", "c")):
+                if sh not in ids: continue
+                got = list(t[(t["項目"] == k) & (t["形"] == sh)]["id"])
+                if len(got) != len(set(got)) or set(got) != set(ids[sh]):
+                    bad.append(f"新しい表 {name}: 行が足りないか id が違う {k}/{sh} 足りない{len(set(ids[sh]) - set(got))} 余る{len(set(got) - set(ids[sh]))}"); continue
+                for x in rows(k, (sh,)): x.update(元の表=name, 列="答え", 絞り=f"項目={k}", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="理由", 理由の答えの列="答え")
 
     for name, cols in COMPARE.items():
         t, full = open_(name, SHAPES, cols)
         if t is not None:
             for sh in full:
                 for c in cols: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
+    # K31 の始点の直し(BD)。比べる列(step_fp3_k31)より後に当てる。無い時は止まる
+    if any(x["項目"] == "K31" and x["種類"] == "答え" for x in P):
+        deep = COMPARE["step_fp3_k31"]
+        for name, cols, extra in (("step_gb_k31", ("K31_main", "K31_理由", "K31_端", "K31_帯からの距離pips", *deep), ()),
+                                  ("step_gb_dep", ("K09_main", "K09_理由", "K09_main_届いた物"), ())):
+            t, full = open_(name, SHAPES, cols)
+            if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い(要る列 {'・'.join(cols)})")
+            if t is None: continue
+            items = sorted({c[:3] for c in t.columns if c.startswith("K") and c.endswith("_main") and len(c) == 8})
+            for k in items:                                              # dep にある K??_main は全部替える(理由 K??_理由 が要る)
+                if f"{k}_理由" not in t: bad.append(f"新しい表 {name}: 列が無い {k}_理由"); continue
+                for x in rows(k, full): x.update(元の表=name, 列=f"{k}_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列=f"{k}_理由", 理由の答えの列=f"{k}_main")
+            for sh in full:
+                if name == "step_gb_k31":
+                    value("軸_戻り距離pips", sh, name, "K31_帯からの距離pips", "軸の材料。K31 を決めた帯までの距離")
+                    value("K31_端", sh, name, "K31_端", "確かめ用")
+                    for c in deep: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
+                else: value("K09_main_届いた物", sh, name, "K09_main_届いた物", "届いた線の材料")
+        if USED.get("step_gb_k31"): P[:] = [x for x in P if not (x["項目"] == "K31" and x["種類"] == "照合")]   # 軸の古い表の K31 とは照らさない(軸は 2 段目で作る)
     return P
 
 

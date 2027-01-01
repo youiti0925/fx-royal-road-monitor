@@ -5,14 +5,17 @@
   items   … id + 項目の列(名前が K数字 で始まる列)。値は ○・×・まだ・分からない・対象外
   marks   … id・形(e2=線/c_cf=三角)・根拠の数 + 印の列 MARKS(○=付いた/空=付いていない)。あれば 始値との差_pips
   bars    … step_ed_engine.Bars(でたらめとの比べに使う)
-report(...) -> {"線": {...}, "三角": {...}, "混ぜた": {...}}(この順。混ぜた数は3番目)
+report(...) -> {"混ぜた": {...}, "線": {...}, "三角": {...}}(この順。各組の 呼び名 = 合わせた主・線だけ・主の中の三角。三角の行だけを渡した時は 三角だけで並べた主)
 読み(文に1つに決まらない所):
  - 勝率の分母は終わった回(勝ち+負け+0ちょうど)。
  - 元手の「その時までに終わった回」は、出た時刻が入る時刻より前の回(同じ分は含めない)。
  - 1日・1週の回数の分母は期間の月〜金の日数(514日)と、その5分の1。目標の数は呼ぶ側の文のまま出す。
  - 「2倍までの差」は 2 - 元手の倍。年ごとの元手は、その年に入った回だけで 1 から始める。
  - でたらめの一組は、主の終わった回の1回ごとに1つ。でたらめで期間の終わりまで終わらない分は、その組の平均から抜く。
- - 日を単位の選び直しの両側の確率は、差が0以下の割合と0以上の割合の小さい方の2倍(どちらも1を足して数える)。"""
+ - 日を単位の選び直しの両側の確率は、差が0以下の割合と0以上の割合の小さい方の2倍(どちらも1を足して数える)。
+ - 項目の90%の幅も、確率と同じ選び直し(日・10,000回・種20270102)の下から5%と95%。
+ - 分けて見る列は marks(step_ee_marks)と extra(step_ck_items3)から。extra にあればそちらが先。本物で列か値が足りなければ止まる。判定には使わない。
+ - extra と looked(id->yes/no)は呼ぶ側が渡す。本物で渡っていなければ止まる(作り物の門の時だけ、無い分は出さない)。"""
 import re
 import sys
 from pathlib import Path
@@ -33,10 +36,18 @@ MARKS = ["利確が窓で飛んだ", "入った瞬間に損切りの外", "確�
 VALUES = ("○", "×", "まだ", "分からない", "対象外")
 START, MID, END = (pd.Timestamp(x) for x in ("2022-02-11", "2023-02-01", "2024-02-01"))
 YEARS = (("2022年", START, MID), ("2023年", MID, END))
-GROUPS = (("線", "e2"), ("三角", "c_cf"), ("混ぜた", None))
+GROUPS = (("混ぜた", None), ("線", "e2"), ("三角", "c_cf"))      # 出す順:合わせた主 → 線だけ → 三角(追記 12)
+CALLED = {"混ぜた": "合わせた主", "線": "線だけ", "三角": "主の中の三角"}   # 鍵は前のまま。読む名前は 呼び名
 DRAWS, BOOT, SEED_RAND, SEED_BOOT = 200, 10000, 20270101, 20270102
 MIN_N = 30      # 30回以上
 TRADING_DAYS = int(np.busday_count("2022-02-11", "2024-02-01"))
+SPLIT = ["線からの離れ区分", "損切りが手数料の3倍に足りない", "損切りが直前の底の内側", "越えた足から5分より長い", "キリ番なら2倍に足りない",
+         "利確100pips超", "スプレッドで2倍を割る", "K38_dir", "K48_all8", "押しの大きさ"]                      # step_ee_marks にある列
+SPLIT_CK = ["K36_kept", "K25_内訳", "K38_side", "K38_main", "K38_kind", "K38_name", "K03_発表とFOMC会見", "K03_発表だけ", "K03_前", "K33_main_前", "K34_main_前",
+            "K33_main_状態", "K49_line2", "K38_型の向き", "K38_入る向きと型の向きが同じ", "問4", "K20_k28", "SMA20に触れて離れた_5分", "SMA20に触れて離れた_場面足",
+            "ダイバ_RSI", "ダイバ_MACD", "ダイバ_警戒", "K31_前", "K06_前", "K17_前", "K18_前", "K39_左右2本", "K39_左右3本", "K25_前", "K27_前", "K29_fb2", "K30_fb2"]  # step_ck_items3 の比べる列
+SPLIT_NOTE = "判定には使わない(並べて見るだけ)。列・値・回数・勝ち・負け・平均R。"
+THIN_PIPS, WIDE_SPREAD = 3, .3
 
 
 def stop_if(bad, message):
@@ -160,6 +171,7 @@ def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT):
             so, sx = (np.bincount(code, weights=np.where(m, z.R.values, 0), minlength=D) for m in (o_, x_)); co, cx = (np.bincount(code, weights=m.astype(float), minlength=D) for m in (o_, x_))
             NO, NX = W @ co, W @ cx; ok = (NO > 0) & (NX > 0); d = (W[ok] @ so) / NO[ok] - (W[ok] @ sx) / NX[ok]
             B = len(d); row["p"] = min(1.0, 2 * min((int((d <= 1e-12).sum()) + 1) / (B + 1), (int((d >= -1e-12).sum()) + 1) / (B + 1)))
+            row["幅下"], row["幅上"] = float(np.quantile(d, .05)), float(np.quantile(d, .95))
         row["2年で同じ向き"] = bool(all(x[2] is not None for x in diffs) and (diffs[0][2] > 0) == (diffs[1][2] > 0) and diffs[0][2] != 0 and diffs[1][2] != 0)
         row["30回以上"] = bool(all(x[0] >= MIN_N and x[1] >= MIN_N for x in diffs))
         out[c] = row
@@ -173,21 +185,82 @@ def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT):
     return dict(比べた項目の数=len(compared), 項目=out)
 
 
-def one_group(q, cols, bars, boot, draws):
+def split_table(X, ids, marks, extra):
+    """分けて見る列を id で並べる。-> (X の順の表, 列の名前)。本物で列・行・差_pips が足りなければ止まる。"""
+    fake = getattr(study_gate, "SYNTHETIC_ONLY", False); out = pd.DataFrame(index=X.id.values); names = []
+    src = [s.set_index("id") for s in (extra, marks) if s is not None]
+    for c in SPLIT + (SPLIT_CK if extra is not None else []) + ["差_pips", "差が損切り幅の3割超_印"]:
+        got = next((s for s in src if c in s.columns), None)
+        if got is None:
+            stop_if(not fake and c != "差が損切り幅の3割超_印", f"分けて見る列が無い {c}"); continue
+        stop_if(not set(X.id) <= set(got.index), f"分けて見る列 {c} の行が足りない {len(set(X.id) - set(got.index))}")
+        out[c] = got.loc[X.id.values, c].astype(str).values
+        if c in SPLIT + SPLIT_CK: names.append(c)
+    stop_if(not fake and extra is None, "分けて比べる列の表(step_ck_items3)が渡っていない")
+    return out, names
+
+
+def split_rows(q, W, names):
+    w = W.loc[q.id.values]; rows = []
+    for c in names:
+        v = w[c].replace("", "(空)").values
+        for val in sorted(set(v)):
+            b = basic(q[v == val]); rows.append({"列": c, "値": val, "回数": b["回数"], "勝ち": b["勝ち"], "負け": b["負け"], "平均R": b["平均R"]})
+    return rows
+
+
+def side_numbers(q, W):
+    """差が損切り幅の3割を超える回(追記21)と、損切り幅 3pips 未満の回(追記17)。数と、除いた時。主からは抜かない。"""
+    o = {}; risk = (100 * q.sg * (q["入る値段"] - q["損切り"])).values
+    thin = risk < THIN_PIPS - 1e-9
+    o["損切り3pips未満"] = dict(回数=int(thin.sum()), 除いた時=basic(q[~thin]))
+    w = W.loc[q.id.values]; wide = None
+    if "差が損切り幅の3割超_印" in w.columns: wide = (w["差が損切り幅の3割超_印"] == "○").values
+    elif "差_pips" in w.columns:
+        sp = pd.to_numeric(w["差_pips"].replace("", None), errors="raise").values.astype(float)
+        stop_if(np.isnan(sp).any(), "差_pips に空がある"); wide = sp > WIDE_SPREAD * risk + 1e-9
+    if wide is not None: o["差が損切り幅の3割超"] = dict(回数=int(wide.sum()), 除いた時=basic(q[~wide]))
+    return o
+
+
+def seen_cross(q, looked):
+    """先に結果の時期が写った・写っていない × 入る・入らない の 4 つ。"""
+    stop_if(not set(q.id) <= set(looked), "絵を見た記録が無い回がある")
+    yes = q.id.map(looked) == "yes"; leak = q["先に結果の時期が写った"] == "○"
+    return {f"{a}・{b}": basic(q[m & n]) for a, m in (("写っていない", ~leak), ("先に写った", leak)) for b, n in (("入る", yes), ("入らない", ~yes))}
+
+
+def one_line(results):
+    """項目も印も使わない 1 行(抜けた足で入る三角 c を別に出す)。results は RES の列だけ。"""
+    X = results[RES].copy(); open_ = X["理由"] == "まだ"
+    for c in ("入る値段", "損切り", "利確"): X[c] = pd.to_numeric(X[c], errors="raise")
+    X["t_in"] = pd.to_datetime(X["入る時刻"]); X["t_out"] = pd.to_datetime(X["出た時刻"].where(~open_, None)); X["sg"] = np.where(X["向き"] == "買い", 1, -1)
+    stop_if(X.id.duplicated().any(), "同じ id が2回ある"); stop_if(((X.t_in < START) | (X.t_in >= END)).any(), "入る時刻が期間の外")
+    risk = X.sg * (X["入る値段"] - X["損切り"]); stop_if((risk <= 0).any(), "損切りが反対側に無い")
+    X["done"] = ~open_; out = pd.to_numeric(X["出た値段"].where(~open_, None), errors="raise").astype(float)
+    X["pips"] = (100 * X.sg * (out - X["入る値段"])).round(4); X["R"] = X["pips"] / (100 * risk)
+    return main_numbers(X)
+
+
+def one_group(q, cols, bars, boot, draws, W=None, names=(), looked=None):
     o = dict(全体=main_numbers(q), 年ごと=years(q), でたらめ=random_compare(q, bars, draws), 項目ごと=item_compare(q, cols, boot))
     o["○の数ごと"] = {int(k): basic(g) for k, g in q.groupby((q[cols] == "○").sum(axis=1))}
     o["根拠の数ごと"] = {str(k): basic(g) for k, g in q.groupby(q["根拠の数"].astype(str))}
     o["印の付いた回"] = {m: basic(q[q[m] == "○"]) for m in MARKS}
     if "始値との差_pips" in q.columns:
         d = pd.to_numeric(q["始値との差_pips"].replace("", "0"), errors="raise"); o["印の付いた回"]["利確が窓で飛んだ"]["始値で数えた時との差pips"] = round(float(d[q["利確が窓で飛んだ"] == "○"].sum()), 1)
+    o.update(side_numbers(q, W)); o["分けて見る列"] = dict(注=SPLIT_NOTE, 行=split_rows(q, W, names))
+    if looked is not None: o["先に写った×入る"] = seen_cross(q, looked)
     return o
 
 
-def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS):
+def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS, extra=None, looked=None):
     X, cols = prepare(results, items, marks)
+    stop_if(looked is None and not getattr(study_gate, "SYNTHETIC_ONLY", False), "絵を見た記録(looked)が渡っていない")
+    W, names = split_table(X, cols, marks, extra)
     out = {}
     for name, form in GROUPS:
         q = X if form is None else X[X["形"] == form]
-        if len(q): out[name] = one_group(q.reset_index(drop=True), cols, bars, boot, draws)
+        if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked))
     out["目標(回数)"] = 目標; out["営業日の数"] = TRADING_DAYS
     return out

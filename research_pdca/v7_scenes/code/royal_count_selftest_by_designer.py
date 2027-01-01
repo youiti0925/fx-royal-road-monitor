@@ -42,7 +42,7 @@ def world(seed, n):
     T = pd.DataFrame({"id": M.id, **{f"K{c:02d}": q.choice(["○", "×", "まだ"], n, p=[.45, .45, .1]) for c in (1, 3, 5, 6, 8, 59)}})
     mk = pd.DataFrame({"id": M.id, "形": M["形"], "根拠の数": "0", **{c: "" for c in REP.MARKS}}); order = {i: (BN.TFRANK[a], b) for i, a, b in zip(M.id, M.tf, M.brk)}
     REP.START, REP.MID = pd.Timestamp("2022-02-11"), pd.Timestamp("2023-02-01")
-    small = lambda *a: REP.report(*a, boot=200, draws=5)
+    small = lambda *a, **k: REP.report(*a, boot=200, draws=5, **k)
     return G, E2.Bars(df), M, T, mk, order, small
 
 

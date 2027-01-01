@@ -80,7 +80,7 @@ def count(T, M, marks, order, G, B, E2, report, looked=None):
 
     def part(ids, res):
         q = res.loc[ids].reset_index(drop=True); m = mk.loc[ids].reset_index().merge(q[["id", "利確が窓で飛んだ", "始値との差_pips"]], on="id")
-        return report(q.drop(columns=["利確が窓で飛んだ", "始値との差_pips"]), items.loc[ids].reset_index(), m, B)
+        return report(q.drop(columns=["利確が窓で飛んだ", "始値との差_pips"]), items.loc[ids].reset_index(), m, B, extra=T, looked=looked)
 
     main = list(live.id[live["組_合わせ"] == "主"]); mine = hold(R, order); stop_if(set(mine) != set(main), f"持っている・いないを当て直すと、主の組が表と違う {len(set(mine) ^ set(main))} 回 {sorted(set(mine) ^ set(main))[:5]}")
     tri = list(M.id[(M["形"] == "c_cf") & (M["組_三角だけ"] == "主")]); Rt = R.loc[[i for i in R.index if i.endswith("_cf")]]
@@ -129,15 +129,23 @@ def marks_table(tab=None):
 def main():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
-    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names)
+    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]))
+    c = M[(M["形"] == "c") & (M["2倍以上"] == "○")]; look_c = list(c.id)   # 抜けた足で入る三角(比べるための参考の 1 行)。数えるなら、その絵も先に見る
     look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
     for a, b in (("利確", "利確"), ("損切り", "損切り"), ("入る値段", "入る値段"), ("入る時刻_utc", "入る時刻_utc"), ("数える組", "組_合わせ")): stop_if((T.set_index("id")[a] != M.set_index("id").loc[T.id, b]).any(), f"45 項目の表の {a} が場面の表と違う")
     sealed(M, names)
     D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
-    m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names], m1)
-    R, out = count(T, M, marks_table(), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
+    m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names + look_c], m1)
+    R, out = count(T, M, marks_table(), orders(), (G := D.Engine()), (B := E2.Bars(m1)), E2, S.report, look)
+    out["抜けた足で入る三角(参考の1行)"] = break_line(c, G, B, E2, S, look)
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip"); (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-    print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体") for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
+    print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
+
+
+def break_line(c, G, B, E2, S, look):
+    """抜けた足で入る三角(形 c)の 1 行。確かめ後の三角と並べるだけで、主の判定には使わない。持っている・いないは c の中だけで当てる。"""
+    R = trades(c, G, B, E2); tf = read(TAB / "step_bl_tri.csv.gz").set_index("id")["tf"]; rank = {"W": 0, "D": 1, "H4": 2, "H1": 3, "M15": 4, "M5": 5}
+    keep = hold(R, {i: (rank[tf[i]], "") for i in R.id}); return S.one_line(R[R.id.isin(keep)])
 
 
 def must():

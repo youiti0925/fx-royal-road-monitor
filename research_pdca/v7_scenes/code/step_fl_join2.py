@@ -1,5 +1,5 @@
 """手順FL: つなぐ表の「別の人の計算」。step_ck_build・step_ck_stage2・step_ck_join3 は読み込まない。
-1段目は tables/step_ck_plan3.csv の 項目・形・元の表・列・絞り(と種類)だけで引く。二段は RULES_STAGE2_BY_DESIGNER.md から。K33・K34・K38・K39 は step_fs4_cols。
+1段目は tables/step_ck_plan3.csv の 項目・形・元の表・列・絞り(と種類)だけで引く。二段は RULES_STAGE2_BY_DESIGNER.md から。K33・K34・K38・K39 は step_fs6_cols。
 値: 材料待ち = 表か列か行がまだ無い。未決 = 文から 1 つに決まらない。勝ち負けは読まない。
 使い方: python3 -B step_fl_join2.py            -> tables/step_fl_items.csv.gz
         python3 -B step_fl_join2.py --compare  -> tables/step_ck_items3.csv.gz との違い
@@ -10,6 +10,9 @@ import pandas as pd
 T = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tables")
 WAIT, UND, DK = "材料待ち", "未決", "分からない"
 _c = {}
+# 項目 -> (表, 列)。表と列がある時だけ差し替える。列の名前が違っていたらここを直す
+SWAP = {"K42": ("step_fr5_brk", "K42"), "K27": ("step_fr5_brk", "K27")}
+DROP = ("支え抵抗_三角の線も数える",)      # 比べる列。要らない(手順 FS5)
 
 
 def load(n):
@@ -61,8 +64,12 @@ def first_stage():
         if r["種類"] not in ("答え", "値"):
             continue
         item, f = r["項目"], r["形"]
-        t, col = r["元の表"].replace("step_fs3_cols", "step_fs4_cols"), r["列"]
+        t, col = r["元の表"].replace("step_fs3_cols", "step_fs6_cols").replace("step_fs4_cols", "step_fs6_cols"), r["列"]
         t = base_name if t == "@土台" else alias.get(t, t)
+        if item == "軸_型の近さ":                      # 軸B の近さは見る型の値段で測り直した列(手順 FS5)
+            t, col = "step_fs6_cols", "軸_型の近さ"
+        if item in SWAP and load(SWAP[item][0]) is not None and SWAP[item][1] in load(SWAP[item][0]).columns:
+            t, col = SWAP[item]                        # 抜けた足が遅い行の直し(BI)。表が出たら差し替わる
         look = lookup(t, col, r["絞り"])
         if item not in items:
             items.append(item)
@@ -93,7 +100,7 @@ def second_stage(x, base, fa2, fk):
     i = x["id"]
     a = lambda k: x.get(k, WAIT)          # 1段目で表の指定どおりに引いた値
     o = {}
-    A = f(a("軸_ATRpips")); near = lambda k: (d := f(a(k))) is not None and A is not None and d <= A
+    A = f(a("軸_ATRpips")); near = lambda k: (d := f(a(k))) is not None and A is not None and d <= A + 1e-9
     o["ax_fib"] = "○" if a("K31") == "○" and near("軸_戻り距離pips") else "×"
     o["ax_pat_m162"] = "○" if a("K33") == "○" and a("軸_型の近さ") == "○" else "×"
     o["ax_flip"] = "○" if a("K36") == "○" and near("軸_役割の線距離pips") else "×"
@@ -107,7 +114,6 @@ def second_stage(x, base, fa2, fk):
     nb = (WAIT if a("線を終値で抜けた") == WAIT else "×" if a("線を終値で抜けた") == "○" else DK)
     o["線なしの答え"] = WAIT if o["届いた線"] == WAIT else "" if o["届いた線"] == "○" else nb
     sr = "○" if "○" in (o["届いた線"], a("K36")) else WAIT if WAIT in (o["届いた線"], a("K36")) else nb
-    o["支え抵抗_三角の線も数える"] = "○" if "○" in (sr, a("三角の線")) else sr
     # 8 項目
     k08, same = a("K08"), a("上の同じ向き")
     r = fk.get(i, {}); opp = r.get("K47_上の逆", WAIT)
@@ -158,7 +164,7 @@ def build():
     rows, base, items = first_stage()
     fa2 = load("step_fa2_cols").set_index("id").to_dict("index")
     fk = load("step_k47_facts").set_index("id").to_dict("index")
-    two_items = [r["項目"] for r in plan() if r["種類"] == "二段" and r["形"] == "e2"]
+    two_items = [r["項目"] for r in plan() if r["種類"] == "二段" and r["形"] == "e2" and r["項目"] not in DROP]
     for i, x in rows.items():
         o = second_stage(x, base, fa2, fk)
         miss = [k for k in two_items if k not in o]
@@ -169,7 +175,7 @@ def build():
     D.to_csv(f"{T}/step_fl_items.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     P = plan()
     kind = {r["項目"]: r["種類"] for r in P if r["種類"] in ("答え", "値", "二段")}
-    print("行", len(D), "項目", len(cols) - 2)
+    print("行", len(D), "項目", len(cols) - 2, "差し替え", {k: load(v[0]) is not None and v[1] in load(v[0]).columns for k, v in SWAP.items()})
     for s in ("答え", "値", "二段"):
         ks = [k for k in cols[2:] if kind[k] == s]
         w = {k: int((D[k] == WAIT).sum()) for k in ks}

@@ -14,7 +14,7 @@ import step_go_need as N
 import step_rh_fake as RH
 
 FOLDER, TAB = N.FOLDER, N.TAB
-FRACTIONS, BOOT, SEED = N.FRACTIONS, 10000, 20270103
+FRACTIONS, BOOT, SEED = (0.01, 0.02), 10000, 20270103          # 1%(主)と 2% だけ
 GOAL_PIPS, GOAL_WIN, GOAL_YEN = 1100, 0.70, 5_000_000
 SCRATCH = Path("/tmp/claude-0/s/297670254253/scratchpad/go")
 

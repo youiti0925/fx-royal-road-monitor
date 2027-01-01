@@ -12,7 +12,8 @@ PASSWORD = "王道を1回数えた後"
 STOP4 = ("K03", "K05", "K06", "K08"); EXEMPT = ("K59",)
 START, MID, END = (pd.Timestamp(x) for x in ("2022-02-11", "2023-02-01", "2024-02-01"))
 YES, NOTYET, SHORT = "効いたと言える", "まだ言えない", "回数が足りず決められない"
-Z90, BOOT_W, SEED_W = 1.6449, 2000, 20270103
+BAD = "○ が多いほど悪い(×の方が良い)"       # 2 つの年とも悪い向き + (割り増し後)5%
+Z90 = 1.6449
 
 
 def steps():
@@ -75,7 +76,9 @@ def slope_row(z, items, name, order):
 
 
 def verdict(row, p):
-    return YES if p < .05 and row["値"] > 0 and row["値2022"] > 0 and row["値2023"] > 0 else NOTYET
+    if p < .05 and row["値"] > 0 and row["値2022"] > 0 and row["値2023"] > 0: return YES
+    if p < .05 and row["値"] < 0 and row["値2022"] < 0 and row["値2023"] < 0: return BAD
+    return NOTYET
 
 
 def needed(z, items):
@@ -91,18 +94,15 @@ def needed(z, items):
 
 
 def item_rows(z, cols, S):
-    res = S.item_compare(z, cols)["項目"]; w = weeks(z); nw = w.max() + 1
-    W = np.random.RandomState(SEED_W).multinomial(nw, np.full(nw, 1 / nw), size=BOOT_W).astype(float); out = []
+    res = S.item_compare(z, cols)["項目"]; out = []
     for c in cols:
         r = res[c]; o, x = (z[c] == "○").values, (z[c] == "×").values
         row = dict(順番="三番目", 名前=c, 項目=c, 回数=len(z), 回数まる=int(o.sum()), 回数ばつ=int(x.sum()), まる2022=r["2022年"]["ok"], まる2023=r["2023年"]["ok"],
                    ばつ2022=r["2022年"]["ng"], ばつ2023=r["2023年"]["ng"], 値=r["差(○-×)R"], 値2022=r["2022年"]["diff"], 値2023=r["2023年"]["diff"],
                    両年同じ向き=r["2年で同じ向き"], p=r["p"], 割り増しp=r["Holm"])
-        if o.any() and x.any():
-            so, sx = (np.bincount(w, np.where(m, z.R.values, 0), nw) for m in (o, x)); co, cx = (np.bincount(w, m.astype(float), nw) for m in (o, x))
-            NO, NX = W @ co, W @ cx; ok = (NO > 0) & (NX > 0); d = (W[ok] @ so) / NO[ok] - (W[ok] @ sx) / NX[ok]
-            row |= dict(幅下=float(np.quantile(d, .05)), 幅上=float(np.quantile(d, .95)), 向き="○の方が良い" if r["差(○-×)R"] > 0 else "×の方が良い")
-        row["判定"] = SHORT if not r["30回以上"] else (NOTYET if r["判断"] == "まだ分からない" else YES)
+        if o.any() and x.any():      # 幅は、確率と同じ「日をまとまりに 10,000 回、種 20270102」(item_compare の中)
+            row |= dict(幅下=r["幅下"], 幅上=r["幅上"], 向き="○の方が良い" if r["差(○-×)R"] > 0 else "×の方が良い")
+        row["判定"] = SHORT if not r["30回以上"] else (NOTYET if r["判断"] == "まだ分からない" else YES if r["差(○-×)R"] > 0 else BAD)
         out.append(row)
     return out
 
@@ -133,9 +133,9 @@ def draft(rows):
         return f"{r['名前']}:{r['判定']}。{unit} {f(r['値'])}R(90%の幅 {f(r.get('幅下'))}〜{f(r.get('幅上'))})、2022年 {f(r['値2022'])}、2023年 {f(r['値2023'])}、{r['回数']} 回"
     out.append("一番目 " + line(A[0], "○が1つ増えると"))
     out += ["二番目 " + line(r, "○が1つ増えると") for r in A if r["順番"] == "二番目"]
-    T = [r for r in A if r["順番"] == "三番目"]; yes = [r for r in T if r["判定"] == YES]
-    out.append(f"三番目 {len(T)} 項目:{YES} {len(yes)}、{NOTYET} {sum(r['判定'] == NOTYET for r in T)}、{SHORT} {sum(r['判定'] == SHORT for r in T)}")
-    out += [f"  {r['名前']}:{r['向き']}。○−× {f(r['値'])}R(○ {r['回数まる']}・× {r['回数ばつ']})" for r in yes]
+    T = [r for r in A if r["順番"] == "三番目"]; yes = [r for r in T if r["判定"] in (YES, BAD)]
+    out.append(f"三番目 {len(T)} 項目:{YES} {sum(r['判定'] == YES for r in T)}、{BAD} {sum(r['判定'] == BAD for r in T)}、{NOTYET} {sum(r['判定'] == NOTYET for r in T)}、{SHORT} {sum(r['判定'] == SHORT for r in T)}")
+    out += [f"  {r['名前']}:{r['判定']}。{r['向き']}。○−× {f(r['値'])}R(○ {r['回数まる']}・× {r['回数ばつ']})" for r in yes]
     n = [r for r in A if r["順番"] == "必要な数"][0]; out.append(f"必要な ○ の数:{n['判定']}。{n['備考']}" + (f"。後の年 {n['回数2023']} 回、平均 {f(n['値2023'])}R" if "回数2023" in n else ""))
     out.append(f"三角だけの主:{A[-1]['回数']} 回。傾きは出さず、絵だけ。")
     for m in ("xB", "xC", "xD"):

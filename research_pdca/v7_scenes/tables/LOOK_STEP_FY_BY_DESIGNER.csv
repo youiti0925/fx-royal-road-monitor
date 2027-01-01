@@ -1,0 +1,37 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_fy/TRY_K01.png,yes,4 場面とも右の文の 4 つ(金利・中銀・強さ・リスク)の味方と逆の数が答えと合う。X6801 は味方 3 で ○、R1669 は日銀の急落の後の買いで逆 3 の ×
+docs/research/v7_scenes/step_fy/TRY_K01_v2.png,yes,1 枚目と同じ 4 場面で字体だけ違う。答えと理由の数は同じ
+docs/research/v7_scenes/step_fy/TRY_K09.png,half,X0144 日足の線 115.523 に触れて返した売り、R0559 4 時間足の線 144.902 の下で合う。× の 2 場面も線が無い所。線の札が線と重なって読めない
+docs/research/v7_scenes/step_fy/TRY_K14.png,half,4 場面とも押し安値・戻り高値の足と割った足が合う。X6443 は 2 つの矢印の札が重なって読めない。値段の札も線に消されている
+docs/research/v7_scenes/step_fy/TRY_K25.png,half,○ の 2 場面は狭くなる形が無いので合う。× の R0420 は上昇ウェッジと書いてあるのに線が平らに引いてあり、R1714 も何の上下の線か分からない。斜めの線をそのまま引く必要がある
+docs/research/v7_scenes/step_fy/TRY_K31.png,half,○ 2・× 2 とも答えは合う。R1805 の始点 149.459 のすぐ左に 151.9 の山があり、探す本数で切れているのに端の印は × になっている
+docs/research/v7_scenes/step_fy/TRY_K57.png,yes,X4391 利確 139.988 は 140.000 のすぐ手前、R2231 130.026 は 130.000 の手前で ○。X6363 142.845 と R0058 140.114 の近くには大きい足の山谷も 1 円の節目も無い
+docs/research/v7_scenes/step_fy/TRY_K25_v2.png,yes,斜めの 2 本が入った。R1714 は上 132.38 と下 132.10 の間、R0420 は上がっていく 2 本の間に今の値段が居て × で合う。○ の 2 つは狭くなる 2 本が無い
+docs/research/v7_scenes/step_fy/TRY_K57_v2.png,half,答えは合う。左上に重ねた小さい図の目盛りが元の目盛りと重なって読めない。小さい図は幅が狭すぎて足がはみ出す
+docs/research/v7_scenes/step_fy/TRY_K57_v3.png,half,小さい図が入る前 3 時間の 5 分足になり、利確の前後 3 pips の帯が見える。ただし目盛りの数字がまだ重なる。図の外に出す方がよい
+docs/research/v7_scenes/step_fy/TRY_K31_v2.png,half,値段の札は読めるようになった。R1805 の始点のすぐ左に 151.9 の山があるのに端の印が × なのは前のまま(表の側の問題)
+docs/research/v7_scenes/step_fy/TRY_K14_v2.png,half,押し安値と割った足は合い、札も読める。X6443 の 2 つの矢印の札だけ、まだローソク足に重なる
+docs/research/v7_scenes/step_fy/TRY_K09_v2.png,yes,届いた線の札が読めるようになった。X0144 は 115.523 をひげで越えて返した売り、R0559 は 144.902 の下で止められた売り。× は近くに線が無い
+docs/research/v7_scenes/step_fy/TRY_K14_v3.png,yes,札が上と右の外に出て、どの足か・どの値段かが読める。X6443 の 2 つの札も分かれた。4 場面とも押し安値・戻り高値と割った足が答えと合う
+docs/research/v7_scenes/step_fy/TRY_K25_v3.png,yes,斜めの 2 本と線を決めた丸が入り、右端の値段も出た。R0420 は上がる 2 本の間、R1714 は上が下がり下が上がる 2 本の間で × が合う
+docs/research/v7_scenes/step_fy/TRY_K57_v4.png,yes,小さい図が右の空きに移り、利確の前後 3 pips の帯と 5 分足が読める。X4391 は 140.000、R2231 は 130.000 のすぐ手前、× の 2 つは帯の中に線が無い
+docs/research/v7_scenes/step_fy/TRY_K25_v4.png,yes,v3 と同じ 4 場面。斜め線の右端の値段が理由の文と 0.0 pips 差と書いてあり、答えを作った線だと分かる
+docs/research/v7_scenes/step_fy/TRY_K31_v3.png,half,50% と 61.8% の線の名前が付き、値動きと合う。R1805 だけ、始点の左に 151.9 のもっと高い所がある(探す本数で切れた印が無い)のが残る
+docs/research/v7_scenes/step_fy/TRY_K09_v3.png,yes,札が枠の外に出て読める。X0144 と R0559 は届いた線のすぐ下で売り、× の X6819・R2356 は帯にも線にも遠い
+docs/research/v7_scenes/step_fy/TRY_K02.png,half,答え ○ の場面だけ(× は出ない項目)。理由が「step_cx2b_cols の K02_fix」と表の名前だけで、その日のどの発表を何時と確かめたのかが分からない
+docs/research/v7_scenes/step_fy/TRY_K03.png,half,X2030 は ECB の発表と会見のすぐ近くで × が合う。X0963・X6562 は発表から 60 分より離れている。X4060 は会見の 80 分後で ×、なぜ 60 分を過ぎても × かが文に無い
+docs/research/v7_scenes/step_fy/TRY_K05.png,half,R0351 は介入の日の買い、R0507 は介入の値段の近くの買いで × は分かる。ただし理由の文が列の名前だけで、最後の介入の日と値段が書いていない
+docs/research/v7_scenes/step_fy/TRY_K06.png,yes,R0127 は 24 時間で 3.96 本分、X2715 は 3.12 本分落ちた後で ×。○ の 2 つは 1.1〜1.4 本分しか落ちていない。絵の下げの大きさと合う
+docs/research/v7_scenes/step_fy/TRY_K07.png,yes,4 つの足の流れが全部書いてある。R1795 は日足が 150 から 131 へ下げて戻り高値を越えていないので下、X3436 は上下していて様子見で合う
+docs/research/v7_scenes/step_fy/TRY_K25_v5.png,yes,v4 と同じ 4 場面で、英語の from・state が日本語になった。上の線の札も出た。答えと線は合う
+docs/research/v7_scenes/step_fy/TRY_K08.png,yes,日足と4時間足の流れと入る向きの並びが合う。BL0427 は日も4時間も上なのに売りで ×、R1957 は日も4時間も下なのに買いで ×
+docs/research/v7_scenes/step_fy/TRY_K10.png,half,手前の壁の線は合う。R1378 は日足の最後の足が138円台で終わり、入る値段135.421の日の途中の足が描かれていない。利確より遠い壁になる事(K10は日足・週足・節目だけを見る)の説明も無い
+docs/research/v7_scenes/step_fy/TRY_K13.png,half,6つの足の並びの文はあるが、絵は1時間足だけで、ほかの5つの足の山谷が見えない。どの足がどの答えかの名前も無い
+docs/research/v7_scenes/step_fy/TRY_K15.png,half,山谷の値段は4時間足の絵と合う(X5832 は山151.723→151.908、谷148.802→149.188で上)。どの足とどう比べて ○ × にしたかの決まりが文に無い
+docs/research/v7_scenes/step_fy/TRY_K17.png,half,斜めの線そのものが描いていない。X5832 は「一番外から始まる=×」なのに答えは ○ で、決まりが分からない
+docs/research/v7_scenes/step_fy/TRY_K18.png,half,本数と傾きの文はあるが、場面の線も、ほかに引ける線も描いていないので、絵で確かめられない
+docs/research/v7_scenes/step_fy/TRY_K20.png,half,理由が「0 / 0」「イ / 1 / 0」で読めない。数えた線も描いていない
+docs/research/v7_scenes/step_fy/TRY_K22.png,half,斜めの線が描いていない。「場面の線の種類=4」など番号のままで読めない
+docs/research/v7_scenes/step_fy/TRY_K23.png,half,理由が表の名前だけ。役割の変わった線の帯(a_px・d_px)が描いていない
+docs/research/v7_scenes/step_fy/TRY_K24.png,yes,抜けた足・戻りの始まり・返した足が色の帯で見える。○ の2つはひげで返した足があり、× の2つは返す足が無いまま入っている
+docs/research/v7_scenes/step_fy/TRY_K27.png,half,抜けた足の時刻は出るが、抜けた線が描いていない。理由が「0.645 / ○ / ○」で、step10 が何か分からない
