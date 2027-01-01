@@ -147,11 +147,12 @@ def scene_inputs():
     ids = read_csv(TAB / "step_bm_items.csv.gz", usecols=["id", "period", "time_utc", "side", "tf"])
     out = []
     for p in ("halfyear", "2y_extra"):
-        a = read_csv(TAB / f"items45_{p}.csv.gz", usecols=["id", "rep_line_id", "scene_ids"])
+        a = read_csv(TAB / f"items45_{p}.csv.gz", usecols=["id", "rep_line_id", "rep_type", "scene_ids"])
         L = read_csv(TAB / f"scene_lines_{p}.csv", usecols=["id", "time_utc", "line_id", "type", "tf", "a_t", "a_px", "b_t", "b_px", "line_px", "after_back_t"])
         L = {(r.id, r.line_id): r for r in L.itertuples(index=False)}
         for r in ids[ids.period == p].merge(a, on="id", how="left").itertuples(index=False):
             got = [L[(s, r.rep_line_id)] for s in r.scene_ids.split() if (s, r.rep_line_id) in L]
+            got = [g for g in got if g.type == r.rep_type] or got
             g = next((g for g in got if g.after_back_t == r.time_utc), got[0])
             out.append(dict(id=r.id, time=r.time_utc, sg=1 if r.side == "買い" else -1, type=g.type, tf=g.tf, a_t=g.a_t, a_px=g.a_px, b_t=g.b_t, b_px=g.b_px, line_px=g.line_px))
     return out

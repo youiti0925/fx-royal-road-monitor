@@ -73,6 +73,10 @@ for i, r in items.items():
     w50 = NG if NG in q else "まだ" if "まだ" in q else UNK if UNK in q else OK
     if r["K50"] != w50 or len(q) != 5: ng("K50", i, r["K50"], w50)
 assert n == 9585
+by = load("step_by_k09.csv.gz")
+for i, r in load("step_bm2_items.csv.gz").items():
+    if r["K09"] != by[i]["K09_fix_wide"]: ng("K09", i)
+    if "線" in r["K09_name"] and r["K47_支え・抵抗"] != OK: ng("K09支え", i, r["K09_name"], r["K47_支え・抵抗"])
 tri = load("step_bm2_items_tri.csv.gz"); prev = load("step_bn_items2.csv.gz")
 for i, r in tri.items():
     if r["K25"] != own[i]["K25_own"] or r["K33"] != own[i]["K33_own"]: ng("tri_K25K33", i)

@@ -23,7 +23,7 @@ put("K33", D2, "K33_main", "", "FIX_HISTORY 177・184。三角の抜けと同じ
 put("K38", D2, "K38_main", "", "FIX_HISTORY 183・184。首の型は neck_is_extreme=○ かつ neck_head_out が×でない時だけ○。線の型は今のまま", D2 + ":K38_name_only;" + D2 + ":K38_with_line;" + C("step_bu_neck.csv.gz", "neck_is_extreme", "neck_head_out"), "首の型の「はっきりした形」は新しい絵でまだ確かめていない(183)", "首の型が×でも線の型もある行(K38_with_line は○)")
 put("K40", "step_bs_k40.csv.gz", "K40_harami", "", "FIX_HISTORY 180・184。はらみ足も数える(所有者の手順6)", C(BI, "k40_up_b") + ";" + D + ":K40_h56;" + D2 + ":K40_candle_name;" + D2 + ":K40_zone_kind", "この列の違い0は設計者がまだ別に確かめていない(180)")
 put("K41", D2, "K41_main", "", "FIX_HISTORY 184。K40 が○の行は K40 の足の名前、×の行は今の5分足(前の決まり)", D2 + ":K41_source;" + D2 + ":K41_name;step_be_{p}.csv.gz:K41_k1_named", "", "")
-for k, t in (("K47", "ファンダ=K01_agree、指標=直した K45(k45_state_verdict)"), ("K48", ""), ("K49", ""), ("K50", ""), ("K09", "")):
+for k, t in (("K47", "ファンダ=K01_agree、指標=直した K45(k45_state_verdict)"), ("K48", ""), ("K49", ""), ("K50", "")):
     M.at[k, "basis"] = "手順BM2 で作り直し(K31・K33・K40 の新しい答え)。" + t; M.at[k, "compare"] = "step_bm_items.csv.gz:" + k
     M.at[k, "open_issue"] = "記録の項目なので ○ だけ" if k == "K47" else M.at[k, "open_issue"]
 M.at["K47", "unsure"] = ""
@@ -31,6 +31,6 @@ put("K13", "step_bx_fix.csv.gz", "K13_fix", "", "FIX_HISTORY 185。崩れも分�
 M.at["K47", "basis"] += "。リスク位置=K53 ○かつ利確2倍以上(FIX_HISTORY 185。step_bp_main にある行は e2 の値段)"
 M.at["K48", "basis"] += "。ファンダ=K01_agree(FIX_HISTORY 185)"
 M.at["K49", "compare"] += ";step_bx_fix.csv.gz:K49_line2"
-M.at["K09", "open_issue"] = "照らし中(手順BY)。" + M.at["K09", "open_issue"]
+put("K09", "step_by_k09.csv.gz", "K09_fix_wide", "", "FIX_HISTORY(手順BY)。届いた=戻りの先から場面の時刻までの5分足が線をまたぐか近い。届いた線は K47 の支え・抵抗にも渡す", C("step_by_k09.csv.gz", "K09_now", "K09_fix", "K09_fix24") + ";step_bm_items.csv.gz:K09", "", "戻りの先の後に初めて線を通り抜けた形も届いたに入る(資料では決まらない)")
 for k in ("K24", "K28", "K43", "K53", "K54"): M.at[k, "open_issue"] = "照らし中(手順BV)。" + M.at[k, "open_issue"]
 M.to_csv(T / "step_bm2_map.csv", index=False); print(len(M))

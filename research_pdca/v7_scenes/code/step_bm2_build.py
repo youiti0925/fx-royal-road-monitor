@@ -55,14 +55,27 @@ def risk_item(v, why, name):
 
 def recompute(T, facts):
     old = C.line_axis, C.indicator_item, C.item_from_table, C.assemble
+    old09 = C.k09
+    NEW = [None]
+
+    def k09(sg, extreme, close, atr, h4, dl, zone, zone_name, zone_why="", daily=None, broken=False):
+        a, reached = old09(sg, extreme, close, atr, h4, dl, zone, zone_name, zone_why, daily, broken)
+        if not zone_name.startswith("戻りの帯B"): return a, reached           # 比べる列の K09_A は今のまま
+        w = NEW[0]
+        got = ([zone_name] if zone == OK else []) + (["日足の戻りの帯"] if daily is not None and daily["ans"] == OK else []) + [f"{n} {px:.3f}" for n, px in w["lines"]]
+        why = f"K09_fix_wide(戻りの先から場面の時刻まで) / 届いた物: {'、'.join(got) or '無し'}"
+        if not w["lines"] and "届いたが終値で抜けた" in a["why"]: why += " / 上の足の線は届いたが終値で抜けた(戻りの先の端の値段で見る決まりのまま)"
+        if extreme is None: why += " / 戻りの先=無し"
+        return C.A(w["K09"], why), got
 
     def assemble(f, other):
-        CUR[0] = f["risk"]
+        CUR[0] = f["risk"]; NEW[0] = f["k09w"]
         return old[3](f, other)
+    C.k09 = k09
     C.line_axis = lambda sr, k17, k17_why: C.A(OK, "場面の線を線の軸に数える(m3)"); C.indicator_item = indicator
     C.item_from_table, C.assemble = risk_item, assemble
     try: return TB.recompute(T, facts)
-    finally: C.line_axis, C.indicator_item, C.item_from_table, C.assemble = old
+    finally: C.line_axis, C.indicator_item, C.item_from_table, C.assemble = old; C.k09 = old09
 
 
 def bp_main():
@@ -128,6 +141,7 @@ def derived(folder, match, own):
 
 
 def triangles(folder, MAP, own):
+    W = pickles(folder, "k09.pkl")
     X = pickles(folder, "tri_*of2.pkl"); tri = pd.read_csv(TAB / "step_bn_items2.csv.gz", comment="#", dtype=str, keep_default_na=False)
     old = read("step_bm_items_tri.csv.gz", "halfyear"); assert len(X) == len(tri) == 397
     rows, tab, facts, extra = [], [], {}, {}; bp = bp_main()
@@ -145,7 +159,8 @@ def triangles(folder, MAP, own):
         rows.append(o); extra[i] = e
         t = {k: b.get(k, "") for k in TB.OTHER}; t.update(id=i, K31=NG if o["K31"] == "対象外" else o["K31"], K33=o["K33"], K40=o["K40"], K31_why="(別の表の答え)", K53_why="損切り s6")
         tab.append(t); f = x["facts"]; rk = risk(i, t["K53"], o["K56"], bp)
-        facts[i] = dict(f, facts=dict(patched(f["facts"], q["K01_agree"], q["k45_state_verdict"]), risk=rk[:2]))
+        facts[i] = dict(f, facts=dict(patched(f["facts"], q["K01_agree"], q["k45_state_verdict"]), risk=rk[:2], k09w=W[i]))
+        o.update({c: W[i][c] for c in ("K09", "K09_name", "K09_px", "K09_bars_ago", "K09_now", "K09_fix", "K09_fix24")})
         e.update({"K47_損切りの位置": rk[0], "K47_リスク位置_old": t["K53"], "K47_リスク位置_basis": rk[2]})
     R = recompute(pd.DataFrame(tab), facts).set_index("id")
     for o in rows:
@@ -158,7 +173,7 @@ def main(folder):
     MAP = pd.read_csv(TAB / "step_bm2_map.csv", dtype=str, keep_default_na=False)
     own3 = pd.read_csv(TAB / "step_bn3_own.csv.gz", comment="#", dtype=str, keep_default_na=False)
     own = {r.id: dict(K25=r.K25_own, K33=r.K33_own) for r in own3.itertuples(index=False)}
-    match, later = same_break(); bp = bp_main()
+    match, later = same_break(); bp = bp_main(); W = pickles(folder, "k09.pkl")
     derived(folder, match, own)
     frames = []
     for p in PER:
@@ -181,8 +196,11 @@ def main(folder):
         facts = TB.load_facts(p); bh = read("step_bh_table.csv.gz", p); bi = read("step_bi_table.csv.gz", p)
         bx = read("step_bx_fix.csv.gz", p)
         k53 = dict(zip(T.id, T.K53)); risks = {i: risk(i, k53[i], o.K56.iat[n], bp) for n, i in enumerate(ids)}
-        facts = {i: dict(facts[i], facts=dict(patched(facts[i]["facts"], bh.at[i, "K01_agree"], bi.at[i, "k45_state_verdict"]), risk=risks[i][:2])) for i in ids}
+        facts = {i: dict(facts[i], facts=dict(patched(facts[i]["facts"], bh.at[i, "K01_agree"], bi.at[i, "k45_state_verdict"]), risk=risks[i][:2], k09w=W[i])) for i in ids}
         R = recompute(T, facts); assert list(R.id) == list(ids)
+        for c in ("name", "px", "bars_ago"): o[f"K09_{c}"] = read("step_by_k09.csv.gz", p)[f"K09_fix_wide_{c}"].reindex(ids).values
+        for c in ("K09_now", "K09_fix", "K09_fix24"): o[c] = read("step_by_k09.csv.gz", p)[c].reindex(ids).values
+        assert (R.K09.values == o.K09.values).all()
         o["K13"] = bx.K13_fix.reindex(ids).values; o["K13_raw"] = o["K13"]
         o["K49_line2"] = bx.K49_line2.reindex(ids).values
         o["K47_リスク位置_old"] = prev["K47_損切りの位置"].values; o["K47_リスク位置_basis"] = [risks[i][2] for i in ids]

@@ -74,7 +74,7 @@ def notes(v, tri, e):
     q["K05"] = f"K05_2y={g('K05_2y')} 発言の列={g('K05_announced')}"
     q["K06"] = f"24時間の下げ{g('br_fall_atr')}ATR・上げ{g('br_rise_atr')}ATR 上げ後の急落={g('br_K06_fall_after_rise')}(3倍以上が急変)" if "br_fall_atr" in v else why("K06")
     q["K07"] = why("K07"); q["K08"] = f"日足の流れ{g('k08_d_flow')}形{g('k08_d_shape')} 4時間の流れ{g('k08_h4_flow')}形{g('k08_h4_shape')}" if "k08_d_flow" in v else why("K08")
-    q["K09"] = "【照らし中BY】" + why("K09", 58)
+    q["K09"] = f"届いた線 {g('K09_name')} {g('K09_px', '')} ({g('K09_bars_ago')}本前の5分足)" if v.get("K09_name") else "戻りの先から今までに、上の足の線にも帯にも届いていない"
     q["K10"] = f"先の壁まで{g('K10s_wall_pips')}pips({g('K10s_wall_src')} {g('K10s_wall_px')}) 場面の足ATR{g('K10s_atr_tf_pips')}×3以内なら×" if "K10s_wall_pips" in v else why("K10")
     q["K13"] = "週{} 日{} 4h{} 1h{} 15分{} 5分{}".format(*(g("k13_" + k) for k in ("w", "d", "h4", "h1", "m15", "m5")))
     q["K14"] = f"場面の足の押し安値/戻り高値{g('k14_scene_px')} 終値で{g('k14_scene_dist_pips')}pips手前" if v.get("k14_scene_dist_pips") else f"場面の足の押し安値/戻り高値{g('k14_scene_px')}(終値で割ったら×)"
