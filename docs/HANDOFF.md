@@ -30,25 +30,25 @@
 **所有者 M739「45項目を再開」で再開した。** 係は下の「残り」を並列でしている。新しい直しは足さず、1 つの表にまとめるのが先。残りの一覧は `step_dk3_cover.csv`(297)と、資料の文の照らしの決め `clause_audit_by_designer.csv`(300)。
 **数える表は `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693=線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106。304)。** 形は「戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。三角だけを別に数える時の主は 65。
 
-**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜344 にある。
+**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜346 にある。
 
 **つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(46 件:直す 25・変えない 11)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | GB2 の仕上げ:K09・K31・K36・K29・K30 の内訳の列、K30 の 2 行(X2431・X5863)の違い(`step_gb2_cols`) | K09 K31 K40 K36 K29 K30 と軸 |
+| BD aefba7212e596130d | GB2 をもう 1 度:K36 は帯を 1 本ずつ判定(決め 47)、三角の K40 は まだ(決め 48)、K36 の決まりの書き起こし | K09 K31 K40 K36 K29 K30 と軸 |
 | BI aa52207ea3626fa59 | FR6 の仕上げ(決め 39)と内訳の列(`step_fr5_brk` `step_fr6_cols`) | K27 K42/K20 K24 K28 の文 K41 K43 |
 | BB a359b59f6e0e86037 | FS10 済み(322)→ FS11:型と収束(`step_fs11_cols`) | K25 K33 K34 K38 K39・逆の型・型の名前・軸_型の近さ |
-| ワークフロー wf_2ceb3ae7-0d7 | 替わった場面の絵は 4 項目とも見た(343・344)。残りは別の係の照らし | `docs/research/v7_scenes/step_tr/` |
+| ワークフロー wf_2ceb3ae7-0d7 | 済み:替わった場面の絵と照らし(343〜345) | `docs/research/v7_scenes/step_tr/` |
 | BQ a2dcf1cf54b5a9cea | K47 の数の違いの確かめ。印の部品 `step_marks.py` は出来た。「全部そろった」を待つ(344) | 元:K06・K01 = `step_tr2_k06k01`、K18・K45・平均線の軸 = `step_it3_cols` |
-| HN a494ca654f33793aa | K49 の平均線の軸と K50 の問 4 を決め 44 に | `step_it3_cols` |
-| BA ae02d203cc1ed091d | 済み:所有者に見せる紙(1 枚目 9 個 + 細かい一覧 164。仮 188)。つないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で作り直す(339) | `draft_count/OWNER_SHEET_v4.md`・`OWNER_SHEET_v4_list.md` |
+| HN a494ca654f33793aa | 抜け・戻りの表(FR5・FR6)を文だけから照らす(FRB) | `code/step_frb_blind.py` |
+| BA ae02d203cc1ed091d | 所有者に見せる紙 v5 の文(決め 39〜46、急に上がった直後の事)。数字はつないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順 | `draft_count/OWNER_SHEET_v5*.md` |
 | BM a9c32a2cc233f4ef1 | WD5:新しい表(GB2・FR6・FS11・FR5・TR)の理由に合う文の型を作る。表が固まったら全部作り直す(341) | `step_wd_words_v2` |
 | BC a26c4262641788e8f | 両側の計画(決め 45)と戻りの浅さ(決め 46)の作り直し。道具を 1 本の入口 `step_pm_all.py` に | `step_tw4_plans`・`step_ej_j5c` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
 | BN a97dc9adf7caf9d72 | 全部の場面を見る紙 FH2(471 枚)の並びが決まった。見本 2 枚は合格。描くのは「つないだ」の後:prep → plan → lookform → run(340) | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
 | FZ3 a06d8ca571626965f | 線の場面を文だけから作り直した(344)。今は 24 か月の走り直し・帯の端の足・残る 2 件・文の直し案 | `step_fz9b_blind_line`・`draft_count/PREREG_clean_fz9_patch.csv` |
-| BP a90f433ba9cb4f086 | 45 項目の絵の型。足りない列は BD・BI が足す。つないだ後に描く場面の一覧を作る | 「つないだ」を待つ |
+| BP a90f433ba9cb4f086 | 45 項目の絵の型。K05 は理由が切れていて描き直し。つないだ後に描く場面の一覧 | 「つないだ」を待つ |
 | ワークフロー wf_9eef9f4b-d98 | 値動きから確率で降りる形・両側・入る前の勢いの道具(作り物の足だけ。文は `MOMENTUM_EXIT_PLAN.md`) | 数えた後に比べる形 |
 K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
 
