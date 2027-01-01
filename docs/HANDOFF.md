@@ -32,7 +32,7 @@
 
 **列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜320 にある。
 
-**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(33 件:直す 22・変えない 11)。全部そろえてから 1 回だけつなぐ。
+**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(34 件:直す 23・変えない 11)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
