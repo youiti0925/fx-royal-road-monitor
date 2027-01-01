@@ -1,6 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CX-1: K01 K02 K03 K05 K06 K07 K08 K09 K10 K13 K14 K15 K31 の ○× を目で確かめる絵。
 1枚=1場面。足は入る時刻までに閉じた物だけ。入った後は描かない。勝ち負けは計算しない。
 python -B step_cx1_pics.py pick            くじで場面を選ぶ -> tables/step_cx1_pick.csv
+python -B step_cx1_pics.py tri               三角を2つ足す(11・12) -> step_cx1_tri.csv
 python -B step_cx1_pics.py draw 番号…      (1 から)
 項目の ○× は ITEMS の表。入る時刻の表(step_ck_items / step_cv_trades)が出たら ITEMS を差し替える。測った数は場面の時刻の表の物。"""
 import importlib.util
@@ -61,6 +62,24 @@ class Data:
         self.it = pd.concat([rd("items45_halfyear.csv.gz"), rd("items45_2y_extra.csv.gz")]).set_index("id")
         self.ann = rd("step_bg2_announced.csv"); self.k15 = one("step_bf3_table.csv.gz"); self.b3 = one("step_bi3_table.csv.gz")
 
+    def add_tri(self, i):
+        """三角の行の右の数を、線の場面の表と同じ列名で足す。元: step_bn_items・step_bn_items2(線の場面と同じ式)と step_cx1_tri.csv(BM2 の作業ファイルの写し)。"""
+        b = rd("step_bn_items.csv.gz").set_index("id").loc[i]; b2 = rd("step_bn_items2.csv.gz").set_index("id").loc[i]; t = rd("step_cx1_tri.csv").set_index("id").loc[i]
+        def add(name, row):
+            T = getattr(self, name); row = pd.DataFrame([row], index=pd.Index([i], name="id"))
+            setattr(self, name, pd.concat([T, row.reindex(columns=T.columns).fillna("")]))
+        add("bi", {c: b[c] for c in b.index if c.startswith(("k13_", "k14_"))})
+        add("bh", {c: b[c] for c in b.index if c.startswith(("k08_", "k01_"))})
+        add("bg", dict(K02_2y_why=b2.K02_why, K05_2y_why=b2.K05_why, announced_event=""))
+        add("br", {c: t[c] for c in ("br_fall_atr", "br_rise_atr", "br_K06_fall_after_rise")})
+        add("k9", dict(K09_fix_wide_name=t.K09_name, K09_fix_wide_px=t.K09_px, K09_fix_wide_bars_ago=t.K09_bars_ago))
+        add("c31", {c: t[c] for c in ("k31C_start_px", "k31C_end_px", "k31C_depth", "k31C_state")})
+        add("b3", {c: t[c] for c in ("k31C_depth_fix", "k31C_reach50_fix", "k31C_past618_fix")})
+        m = re.search(r"1円が先 ([\d.]+)pips\((.+) ([\d.]+)\)。場面の足のATR×3=([\d.]+)pips", b2.K10_why)
+        add("ba", dict(K10s_wall_pips=m[1], K10s_wall_src=m[2], K10s_wall_px=m[3], K10s_atr_tf_pips=str(float(m[4]) / 3)))
+        add("it", dict(K01_why=b.K01_why, K03_why=b.K03_why, K15_why=b.K15_why))
+        add("k15", dict(K15_shape=b.K15_shape))
+
     def bars(self, tf, T, count):
         """T までに閉じた足の最後の count 本。-> (始めの番号, o,h,l,c, end)"""
         d = self.d; o, h, l, c = d.arr[tf]; end = d.end[tf]
@@ -79,17 +98,21 @@ def candles(ax, o, h, l, c, end, fmt):
 
 def level(ax, v, word, col, n, ls="-", lw=1.1):
     """横線。図の範囲の外なら線は引かず、端に値段と矢印(↑↓)を書く。"""
-    lo, hi = ax.get_ylim(); gap = (hi - lo) * .07
-    inside = lo <= v <= hi
+    lo, hi = ax.get_ylim(); inside = lo <= v <= hi
     if inside: ax.plot([-1, n], [v, v], color=col, ls=ls, lw=lw, zorder=1.5)
-    y = min(max(v, lo), hi); used = ax.__dict__.setdefault("_used", [])
-    for _ in range(20):                                              # 右端の文字が重ならない所まで上下にずらす
-        near = [u for u in used if abs(u - y) < gap]
-        if not near: break
-        y = max(near) + gap if max(near) + gap <= hi else min(near) - gap
-    used.append(y)
-    ax.text(n + .8, y, f"{word} {v:.3f}" + ("" if inside else "↑" if v > hi else "↓"), color=col, fontsize=8, va="center")
+    ax.__dict__.setdefault("_lab", []).append((v, f"{word} {v:.3f}" + ("" if inside else "↑" if v > hi else "↓"), col, n))
     return inside
+
+
+def labels(ax):
+    """右端の文字を値段の順のまま、重ならないように置く。"""
+    L = sorted(ax.__dict__.get("_lab", []), key=lambda q: q[0])
+    if not L: return
+    lo, hi = ax.get_ylim(); gap = (hi - lo) * .07; y = [min(max(q[0], lo), hi) for q in L]
+    for i in range(1, len(y)): y[i] = max(y[i], y[i - 1] + gap)
+    top = hi
+    for i in range(len(y) - 1, -1, -1): y[i] = min(y[i], top); top = y[i] - gap
+    for (_v, t, col, n), yy in zip(L, y): ax.text(n + .8, yy, t, color=col, fontsize=8, va="center")
 
 
 def swings(ax, h, l, text):
@@ -121,10 +144,12 @@ def texts(D, i, q, sg):
     side = x["向き"]; scene = q.scene_tf
     flows = lambda: " ".join(f"{w}={bh[f'k08_{k}_flow']}(形{bh[f'k08_{k}_shape']})" for k, w in (("w", "週"), ("d", "日"), ("h4", "4時間"), ("h1", "1時間")))
     ann = bg.announced_event
-    ann_txt = "介入を言った文:なし(この行に当たる物)"
-    if ann:
-        a = D.ann[D.ann.event_id == ann.split()[0]]
-        ann_txt = "介入を言った文:" + (f"{a.date_local.iat[0]} {a.time_start.iat[0]}〜 {a.sentence.iat[0]}" if len(a) else ann)
+    ids = re.findall(r"R\d{4}", bg.K05_2y_why + " " + ann)
+    when = []
+    for e in dict.fromkeys(ids):
+        a = D.ann[D.ann.event_id == e]
+        when.append(f"{e}=大臣会見 {a.date_local.iat[0]} {a.time_start.iat[0]}〜{a.time_end.iat[0]}(日本時間)" if len(a) else f"{e}=日時はこの表に無い")
+    ann_txt = " / ".join(when) if when else "介入をした・したと言った会見: この行に当たる物は無い"
     k13 = " ".join(f"{w}={bi[f'k13_{k}']}" for k, w in (("w", "週"), ("d", "日"), ("h4", "4時間"), ("h1", "1時間"), ("m15", "15分"), ("m5", "5分")))
     wall = f"先の壁 {ba.K10s_wall_src} {ba.K10s_wall_px}(入る値段から {ba.K10s_wall_pips}pips) / 場面の足ATR×3={3 * float(ba.K10s_atr_tf_pips):.1f}pips" if ba.K10s_wall_pips else "壁の数が無い"
     return [
@@ -148,8 +173,37 @@ def chunks(text, n=60):
     return [text[k:k + n] for k in range(0, len(text), n)] or [""]
 
 
+def tri():
+    """三角の行をくじで 2 つ足す。右の数のうち表に無い物(K06・K09・K31)を作業ファイルから写し、106 行で ○× が表と合うか照らす。"""
+    import pickle
+    bm2 = Path("/tmp/claude-0/s/297670254253/scratchpad/be/bm2"); T = {}
+    for f in bm2.glob("tri_*of2.pkl"): T.update(pickle.loads(f.read_bytes()))
+    W = pickle.loads((bm2 / "k09.pkl").read_bytes())
+    sp = importlib.util.spec_from_file_location("v7cx1br", HERE / "code/step_br_check.py"); BR = importlib.util.module_from_spec(sp); sp.loader.exec_module(BR)
+    mm = BR.minutes(); H1, H4 = BR.bars(mm, "H1"), BR.bars(mm, "H4"); H4["w"] = BR.wilder(H4)
+    X = rd(ITEMS).set_index("id"); X = X[X["形"] == "c"]; rows = []; bad = []
+    for i, x in X.iterrows():
+        t = T[i]; Tm = np.datetime64(t["time_utc"], "ns"); nh = BR.n_at(H1, Tm); last = H1["end"][nh - 1]; a = int(np.searchsorted(H1["end"], last - np.timedelta64(24, "h"), "right"))
+        A = H4["w"][BR.n_at(H4, last - np.timedelta64(24, "h")) - 1]; hh, ll = H1["h"][a:nh], H1["l"][a:nh]
+        df = np.maximum.accumulate(hh) - ll; ri = hh - np.minimum.accumulate(ll); jf, jr = int(df.argmax()), int(ri.argmax()); fall, rise = float(df[jf]), float(ri[jr])
+        after = int(x["向き"] == "買い" and t["K06_fix_after_rise_only"] == "×" and rise >= 3 * A and rise > fall and fall >= 3 * A and jf > jr)
+        w = W[i]; o = dict(id=i, br_fall_atr=round(fall / A, 2), br_rise_atr=round(rise / A, 2), br_K06_fall_after_rise=after,
+                           K09_name=w["K09_name"] or "", K09_px=w["K09_px"] or "", K09_bars_ago=w["K09_bars_ago"], **{k: t[k] for k in ("k31C_start_px", "k31C_end_px", "k31C_depth", "k31C_state", "k31C_depth_fix", "k31C_reach50_fix", "k31C_past618_fix")})
+        rows.append(o)
+        for k, v in (("K06", t["K06_fix_after_rise_only"]), ("K09", w["K09"]), ("K14", t["k14_scene_held_fix"]), ("K31", t["k31C_in_zone_fix"])):
+            if x[k] != v: bad.append((i, k, x[k], v))
+    print("三角", len(rows), "行。表の ○× と違う", len(bad), bad[:8])
+    pd.DataFrame(rows).to_csv(TAB / "step_cx1_tri.csv", index=False)
+    ban = next(l for l in (HERE / "FINAL32.md").read_text(encoding="utf-8").splitlines() if "最後の 20(" in l); ban = set(re.findall(r"\bBL\d{4}\b", ban))
+    pool = [i for i in X.index if i not in ban]; got = list(np.random.RandomState(20270123).choice(pool, 2, replace=False))
+    P = rd("step_cx1_pick.csv"); P = P[P.no.astype(int) <= 10]; Q = X.loc[got, KS].reset_index(); Q.insert(0, "no", [11, 12])
+    pd.concat([P, Q]).to_csv(TAB / "step_cx1_pick.csv", index=False); print(Q.to_string(index=False))
+
+
 def draw(D, no):
-    P = rd("step_cx1_pick.csv"); i = P[P.no == str(no)].id.iat[0]; x = D.X.loc[i]; q = D.J.loc[i]
+    P = rd("step_cx1_pick.csv"); i = P[P.no == str(no)].id.iat[0]; x = D.X.loc[i]
+    if i not in D.bh.index: D.add_tri(i)
+    q = D.J.loc[i]
     sg = 1 if x["向き"] == "買い" else -1; Te = np.datetime64(x["入る時刻_utc"], "ns"); Ts = np.datetime64(q.decided_t, "ns")
     E, stop, tp = (float(x[k]) for k in ("入る値段", "損切り", "利確")); line = float(q.line_px_entry); scene = q.scene_tf
     bi, k9, c31, ba, br = (T.loc[i] for T in (D.bi, D.k9, D.c31, D.ba, D.br))
@@ -197,7 +251,7 @@ def draw(D, no):
         if tf == "D":
             y0, y1 = ax.get_ylim()
             if y1 > 158: ax.axhspan(158, min(162, y1), color="#e57373", alpha=.15, zorder=0); title += "\n赤い帯=K05の158〜162"
-        ax.set_title(title, fontsize=10.5, loc="left")
+        ax.set_title(title, fontsize=10.5, loc="left"); labels(ax)
     # 右の列
     y = .955
     for key, measured, rule in texts(D, i, q, sg):
@@ -221,6 +275,7 @@ def draw(D, no):
 
 if __name__ == "__main__":
     if sys.argv[1] == "pick": pick()
+    elif sys.argv[1] == "tri": tri()
     else:
         D = Data()
         for a in sys.argv[2:]: draw(D, int(a))

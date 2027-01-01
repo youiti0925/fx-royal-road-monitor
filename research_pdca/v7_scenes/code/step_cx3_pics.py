@@ -128,6 +128,9 @@ def texts(i, row, v, e, q, ref):
     t["K50"] = " ".join(f"問{k[0]}{g('K50_' + k)}({g('K50_' + k + '_why', '')})" for k in C.QS)
     for k in ("K52", "K53", "K54", "K56", "K57"): t[k] = q[k]
     if i in ref["ba"].index and row["損切り"]: t["K53"] = k53_text(row, ref, i)
+    for k in t:      # 表の時刻はUTC。絵は日本時間にそろえる。K53の表が来る前の書き置きは今の答えに直す
+        x = str(t[k]).replace("K53の表がまだ来ていない", f"K53の答え={row['K53']}")
+        t[k] = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?", lambda m: str(np.datetime64(m[0], "m") + P.JST)[5:].replace("T", " "), x)
     return t
 
 
