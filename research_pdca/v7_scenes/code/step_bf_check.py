@@ -396,6 +396,7 @@ def gaps():
     for tf, jp in (("M15", "15分"), ("M5", "5分")):
         sh = T.K13_why.str.extract(rf"(?<![0-9]){jp}=(上|下|レンジ|崩れた)")[0]; q = T[(T.tf == tf) & (T.K15 == "○")]
         print(f"K15 ○({jp})の形(山谷)", sh[q.index].value_counts().to_dict())
+        print(f"K15 ○({jp})で形が入る向きと逆", num(q[sh[q.index] == np.where(q.side == "買い", "下", "上")]))
     v = T.K07_why.str.contains("様子見"); print("K07 ○ で様子見の足がある", num(T[v]))
     print("K06 急騰の売りで×", num(T[(T.K06 == "×") & (T.side == "売り")]), "急落の買いで×", num(T[(T.K06 == "×") & (T.side == "買い")]))
     for s, l in L.items():

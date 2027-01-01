@@ -1,0 +1,13 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ba/BA01.png,K10 K53 K54 K56 K57,half,線と利確 149.000 は合う。損切り s2 は線の 0.3 pips 上だけで、11:00〜12:55 の揺れの中。s3・s4(4.4 pips)は資料の幅を満たす
+docs/research/v7_scenes/step_ba/BA02.png,K10 K53 K54 K56 K57,half,損切り 123.406 は線のすぐ下だが、50 分前の安値 123.10 より内側。利確 124.000 は 24 時間に 10 回またいだ値段で壁に見えない
+docs/research/v7_scenes/step_ba/BA03.png,K10 K53 K54 K56 K57,no,利確 145.000 の手前に、6 時間前の高値 144.616 がはっきり見える。飛ばして 8.6 倍と出ている
+docs/research/v7_scenes/step_ba/BA04.png,K10 K53 K54 K56 K57,half,線は合う。損切り 140.930 は 45 分前の安値 140.84 より内側。利確 141.844 の手前に 15 分足の山 141.22 と 141.43 がある。係は合うと書いた
+docs/research/v7_scenes/step_ba/BA05.png,K10 K53 K54 K56 K57,half,線は合う。損切りは 2 時間前の安値 133.24 より内側。利確 133.756 の手前に、1 時間前の高値 133.69 がある
+docs/research/v7_scenes/step_ba/BA06.png,K10 K53 K54 K56 K57,yes,売り。線の 7 pips 下で入り、損切りは線のすぐ上。利確 146.000 は 15 分足で 2 回止まった所
+docs/research/v7_scenes/step_ba/BA07.png,K10 K53 K54 K56 K57,no,線から 17 pips 落ちた後で入っている。戻りは 4 本だけ。1.0 倍で見送りなのは合う
+docs/research/v7_scenes/step_ba/BA08.png,K10 K53 K54 K56 K57,yes,利確 150.580 は目の前の高値。0.2 倍で見送りは合う
+docs/research/v7_scenes/step_ba/BA09.png,K10 K53 K54 K56 K57,yes,利確 144.902 は何度も止まった高値のすぐ上。0.3 倍で見送りは合う。s2 は資料の幅に足りず、s3 は足りる
+docs/research/v7_scenes/step_ba/BA10.png,K10 K53 K54 K56 K57,half,線・損切り・利確は合う。月曜の朝 7:55 で売り買いの差が約 7 pips あり、入る値段が足の終値より 7 pips 上
+docs/research/v7_scenes/step_ba/BA11.png,K10 K53 K54 K56 K57,yes,124.000 は 5 回止められた壁。0.8 倍で見送りは合う
+docs/research/v7_scenes/step_ba/BA12.png,K10 K53 K54 K56 K57,yes,線まで戻って返した形。損切りは線のすぐ上。136.000 まで 1.8 倍で見送りは合う

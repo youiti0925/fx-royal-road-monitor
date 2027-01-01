@@ -291,12 +291,17 @@ def cut(folder, k, n, budget):
         if rid in got or time.time() - start > budget: continue
         f = full[full.id == rid].iloc[0]; T = pd.Timestamp(f.time_utc)
         c2 = read.v5.C(m1[m1.t < T].reset_index(drop=True), T); d = read.prep(c2)
-        past = R[R.time_utc <= f.time_utc]
-        pev = ev[ev.time_utc <= f.time_utc]
-        Q, _ = rows_table(d, past, pev); q = Q[Q.id == rid].iloc[0]
+        # 何回目・時間・前の行からの分: 同じ線・向きの、この時刻までの行だけで作り直す
+        past = R[(R.time_utc <= f.time_utc) & (R.lk == f.line_key) & (R.side == f.side)]
+        Q, _ = rows_table(d, past, ev[(ev.time_utc <= f.time_utc) & (ev.lk == f.line_key) & (ev.side == f.side)]); q = Q[Q.id == rid].iloc[0]
+        # 組: この時刻までの全部の行を、同じ順で分け直す(過去の行の nth_k28 は表の値、ATR は打ち切ったデータ)
+        P = full[full.time_utc <= f.time_utc].rename(columns={"line_key": "lk"})
+        atr = [float(d.X["atr"]["M5"][d.n_at("M5", np.datetime64(a, "ns")) - 1]) for a in P.time_utc]
+        j = list(P.id).index(rid)
+        G = {f"group_{n}": f"{n}{g[j]:05d}" for n, g in zip("ABC", grouping(P, atr))}
         bad = [c for c in ("nth_close", "nth_k28", "first_close_break_t", "first_k28_break_t", "min_from_prev_row_same_line") if str(q[c]) != f[c]]
         # 組の番号は時刻順の通し番号なので、同じ番号か
-        bad += [c for c in ("group_A", "group_B", "group_C") if str(q[c]) != f[c]]
+        bad += [c for c in G if G[c] != f[c]]
         r = ev[(ev.lk == f.line_key) & (ev.side == f.side) & (ev.time_utc == f.brk_t)].iloc[0]
         x = {m["moment"]: m for m in follow(d, r)}
         for mo, col in (("確かめた足", "confirm_t"), ("戻った足", "touch_t"), ("返した足", "back_t")):
