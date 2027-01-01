@@ -1,2 +1,26 @@
 picture,match,note
 docs/research/v7_scenes/step_dg/DG_sample.png,yes,6 場面が 1 枚で読める。線・入る・損切り・利確・抜けた足・戻った足が見える。直す所:横の日付が隣とくっつく、戻った足の色が説明と違う(茶→灰)
+docs/research/v7_scenes/step_dg/DG_0001.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0002.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0003.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 4・入らない 2。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0004.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0005.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 4・入らない 2。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0006.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 0・入らない 6。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0007.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0008.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 1・入らない 5。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0009.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0010.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0011.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0012.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0013.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0014.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0015.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 1・入らない 5。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0016.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0017.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0018.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0019.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 3・入らない 3。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0020.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 1・入らない 5。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0021.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 6・入らない 0。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0022.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 4・入らない 2。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0023.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv
+docs/research/v7_scenes/step_dg/DG_0024.png,yes,6 場面とも線・入る・損切り・利確が読める。入る 2・入らない 4。理由は LOOKED_STEP_DG_PART0.csv

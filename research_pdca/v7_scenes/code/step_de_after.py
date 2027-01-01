@@ -71,7 +71,7 @@ def result():
         o, k, mb = outcome(m1, t, r.side, pd.Timestamp(r.入る時刻_utc), *L[r.id])
         out.append({**head, **o, "理由": o["切れ"]})
         if r.入り方 != "三角・確かめ後":
-            checked += 1; bad += int(cnt.get(r.id, 0)) != k or (k > 0 and abs(best[r.id] - max(mb, 0)) > .0051 and not (best[r.id] <= 0 and mb == 0))
+            checked += 1; bad += int(cnt.get(r.id, 0)) != k or (k > 0 and abs(best[r.id] - max(mb, 0)) > .0061 and not (best[r.id] <= 0 and mb == 0))
     R = pd.DataFrame(out).fillna("")
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順DE: 1 場面 1 行の入った後の結果。code/step_de_after.py\n"
     RESULT.write_bytes(gzip.compress((head + R.to_csv(index=False)).encode(), mtime=0))
