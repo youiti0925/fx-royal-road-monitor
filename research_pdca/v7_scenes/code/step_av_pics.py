@@ -1,4 +1,4 @@
-"""実験。観測専用 / READY通知不可 / 売買未使用。手順AV: 利確の線の候補を目で確かめる絵(記録だけ。売買の線は描いていない。損切りの線は無い)。
+"""実験。観測専用 / READY通知不可 / 売買未使用。手順AV: 利確の線の候補を目で確かめる絵(記録だけ。売買の線は描いていない)。
 場面と番号は手順AR〜AU の見本と同じ(AV01 = AR01 と同じ行)。
 python -B step_av_pics.py DIR AV01 ..."""
 import importlib.util
@@ -58,7 +58,7 @@ def draw(d, folder, name, m):
         step = max(1, w // 8); a_.set_xticks(range(0, w, step))
         a_.set_xticklabels([str(e[a + i] + JST)[:10] if tf == "D" else jst(e[a + i]) for i in range(0, w, step)], fontsize=10)
         a_.set_title(f"{ja}足 {w}本(日本時間)", loc="left", fontsize=13)
-    fig.text(.02, .984, f"{name}(= AR{name[2:]} と同じ場面)  手順AV   {m.src} {m.id} {m.side} {str(T + JST)[:16].replace('T', ' ')}(日本時間)   記録だけ。売買の線は描いていない(損切りも無い)", fontsize=16, color="#b00")
+    fig.text(.02, .984, f"{name}(= AR{name[2:]} と同じ場面)  手順AV   {m.src} {m.id} {m.side} {str(T + JST)[:16].replace('T', ' ')}(日本時間)   記録だけ。売買の線は描いていない", fontsize=16, color="#b00")
     fig.text(.02, .969, f"利確の線の候補({'買いなので今より上の山' if sg > 0 else '売りなので今より下の谷'})。今の値段 {now:.3f}。△▽=その線を作った山谷の足(絵の中にある時)", fontsize=15, color="#00506a")
     y = .096
     for k, (key, (kn, col, ls, lw)) in enumerate(STYLE.items()):
