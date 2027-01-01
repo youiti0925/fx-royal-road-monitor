@@ -32,7 +32,7 @@ AFTER = {   # 入った後の道(Bid)。入る値段は Ask = 150.040、損切�
     "win": [(12, 150.075), (6, 150.055), (20, 150.130), (8, 150.110), (20, 150.215), (120, 150.230)],
     "quick": [(8, 149.950), (60, 149.930), (100, 149.920)],
     "up_back": [(15, 150.110), (10, 150.080), (10, 150.120), (10, 150.065), (10, 150.085), (25, 149.960), (150, 149.950)],
-    "then_target": [(12, 149.965), (12, 150.230), (100, 150.220)],
+    "then_target": [(24, 149.960), (9, 150.230), (100, 150.220)],
     "gap": [(10, 150.045), ("gap", 149.940), (60, 149.930), (100, 149.930)],
     "hole_post": [(12, 150.075), (6, 150.055), (20, 150.130), (8, 150.110), (20, 150.215), (120, 150.230)],
     "hole_pre": [(12, 150.075), (6, 150.055), (20, 150.130), (8, 150.110), (20, 150.215), (120, 150.230)],
@@ -79,7 +79,7 @@ def case(name, spread=SPREAD):
         side = "売り"; n = m.copy()
         for a, b in (("Open", "Open"), ("High", "Low"), ("Low", "High"), ("Close", "Close")):
             n["Bid" + a] = 300 - m["Ask" + b]; n["Ask" + a] = 300 - m["Bid" + b]
-        m = n; line, stop, target = 300 - line - spread, 300 - stop - spread, 300 - target - spread
+        m = n; line, stop, target = 300 - line - spread, 300 - stop, 300 - target      # 線は Bid の足、損切り・利確は出る側の値段
     if name == "hole_post": m = m[~m.t.between(ENTRY + pd.Timedelta("20min"), ENTRY + pd.Timedelta("24min"))]
     if name == "hole_pre": m = m[~m.t.between(ENTRY - pd.Timedelta("9min"), ENTRY - pd.Timedelta("7min"))]
     m = m.reset_index(drop=True)

@@ -21,6 +21,16 @@ assert len(BAN) == 20 and len(ITEMS) == 45
 full = {}
 for f in glob.glob(f"{sys.argv[1]}/part_*.pkl"): full.update(pickle.loads(Path(f).read_bytes()))
 cd = rd("step_cd_trades.csv.gz"); assert len(cd) == 2483
+sys.path.insert(0, str(HERE / "code"))
+import importlib.util
+sp = importlib.util.spec_from_file_location("ckb", HERE / "code/step_ck_build.py"); B = importlib.util.module_from_spec(sp); sp.loader.exec_module(B)
+mats = {}
+for f in glob.glob(f"{sys.argv[1]}/mat_*.pkl"): mats.update(pickle.loads(Path(f).read_bytes()))
+assert len(mats) == int((cd["形"] != "c").sum()) and all("m_who" in m for m in mats.values()), len(mats)
+C_ov = dict(override_mat={k: rd(f).set_index("id")[col] for k, (f, col) in B.OVERRIDE_MAT.items()})
+mats = {i: B.apply_mat(C_ov, i, m) for i, m in mats.items()}
+MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
+(TAB / "step_ck_k2930_materials.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。K29・K30 の式が読む材料(入る時刻まで)。式は step_ck_build.py の k29_of・k30_of。\n" + MT.to_csv(index=False)).encode(), mtime=0))
 rows, errs = [], {}
 for r in cd.to_dict("records"):
     i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"])
@@ -29,6 +39,7 @@ for r in cd.to_dict("records"):
         a, e = full[i]
         assert a, (i, e)
         new.update({k: str(v) for k, v in a.items()}); errs[i] = ";".join(e)
+        new["K29"], new["K30"] = B.k29_of(mats[i]), B.k30_of(mats[i])      # 材料の表から作る(差し替えはここで効く)
     else:                     # 三角: 場面の時刻=入る時刻。行の値段で変わる K52・K54・K56・K57 と K47〜K50 の軸は、K56 だけ行の値段で付け直す
         e, s, t = float(r["入る値段"]), float(r["損切り"]), float(r["利確"]); sg = 1 if r["向き"] == "買い" else -1
         new["K56"] = OK if check(sg, e, s, t)[0] else NG; errs[i] = ""

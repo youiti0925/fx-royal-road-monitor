@@ -66,7 +66,7 @@ class Near:
         P = Q.read("step_cs_words.csv.gz") if pre is None else pre
         W = W[W.形 == "線"].reset_index(drop=True); P = P.set_index("id").loc[W.id]
         self.ids = W.id.values.astype(str); self.pos = {v: k for k, v in enumerate(self.ids)}
-        self.t = W.入る時刻_utc.values.astype("datetime64[m]"); self.day = self.t.astype("datetime64[D]")
+        self.t = pd.to_datetime(W.入る時刻_utc).values.astype("datetime64[m]"); self.day = self.t.astype("datetime64[D]")
         self.X = {"勢い": W[Q.M5C].replace("", "nan").values.astype(float), "勢い1分": W[Q.M1C].replace("", "nan").values.astype(float)}
         self.X["勢い重み"] = self.X["勢い"]
         self.weight = {"勢い": np.ones(Q.N5), "勢い重み": np.r_[np.ones(Q.N5 - 6), 2 * np.ones(6)], "勢い1分": np.ones(Q.N1)}
@@ -109,7 +109,7 @@ class Near:
             self._ends = ends; self._e = pd.to_datetime(ends.reindex(self.ids)).values.astype("datetime64[m]")
         e = self._e
         ok = self.usable(method) & (self.t <= self.t[j] - H24) & ~np.isnat(e) & (e <= self.t[j])
-        k = np.flatnonzero(ok); v = self.scores(i, method)[k]
+        k = np.flatnonzero(ok); v = np.round(self.scores(i, method)[k], 6)           # 丸めるのは、足し算の最後の桁の差で同じ点の順が変わるため
         order = np.lexsort((self.ids[k], -self.t[k].astype(np.int64), -v))           # 点が高い順、同じ点は新しい方
         _u, first = np.unique(self.day[k][order], return_index=True)                 # 同じ日は一番上の 1 つ
         take = order[np.sort(first)][:n]
@@ -160,7 +160,7 @@ def check():
     ids = lambda g: None if g is None else [a for a, _ in g]
     # (1) 後の場面を全部消す(0%の基準の数は固定のまま)
     W = Q.read("step_cq_ways.csv.gz"); P = Q.read("step_cs_words.csv.gz"); bad = 0
-    t = W.入る時刻_utc.values.astype("datetime64[m]"); early = {}
+    early = {}
     for i in lines:
         ti = S.t[S.pos[i]]
         C = Near.__new__(Near); C.__dict__.update(S.__dict__); C.__dict__.pop("_ends", None)
@@ -237,7 +237,7 @@ def other(lines, full, ends):
         i = str(i)
         for m in METHODS:
             if not ok[m](i): bad += full[i, m] is not None; continue
-            cand = [(-score[m](i, j), -t[j].value, j) for j in t if t[j] <= t[i] - h24 and e[j] <= t[i] and ok[m](j)]
+            cand = [(-round(score[m](i, j), 6), -t[j].value, j) for j in t if t[j] <= t[i] - h24 and e[j] <= t[i] and ok[m](j)]
             got, days = [], set()
             for _s, _t, j in sorted(cand):
                 if t[j].date() in days: continue

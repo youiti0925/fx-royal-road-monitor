@@ -40,7 +40,7 @@ def pick():
 def candles(ax, t, o, h, l, c, fmt):
     for i in range(len(t)):
         col = "#d62728" if c[i] >= o[i] else "#1f77b4"; ax.plot([i, i], [l[i], h[i]], color=col, lw=.7); ax.add_patch(plt.Rectangle((i - .35, min(o[i], c[i])), .7, max(abs(c[i] - o[i]), 2e-4), color=col))
-    step = max(1, len(t) // 8); ax.set_xticks(range(0, len(t), step)); ax.set_xticklabels([str(t[i])[5:16].replace("T", " ") for i in range(0, len(t), step)], fontsize=8)
+    step = max(1, -(-len(t) // 6)); ax.set_xticks(range(0, len(t), step)); ax.set_xticklabels([str(t[i])[5:16].replace("T", " ") for i in range(0, len(t), step)], fontsize=8)
 
 
 def main():
@@ -87,10 +87,14 @@ def main():
             else:
                 for fn, nm in zip(fns, ("上の線", "下の線")):
                     ax.plot(range(n), [fn(q + C.ONE) for q in key], color="#ff7f0e", lw=1.2); ax.text(0, fn(key[0] + C.ONE), nm, color="#ff7f0e", fontsize=9)
-            for w, name in marks:
+            if not five and r["形"] == "e2" and e.at[i, "cause"] and e.at[i, "mine"].startswith("("):
+                k = int(np.searchsorted(tt, np.datetime64(e.at[i, "mine"].split("'")[1], "ns")))
+                if k < n: ax.axvline(k, color="#d62728", lw=1.4, ls="-."); ax.text(k + .4, hi, "私が入る分", color="#d62728", fontsize=9)
+            for q_, (w, name) in enumerate(marks):
                 k = int(np.searchsorted(tt, w, "right" if five else "left"))
-                if 0 < k < n: ax.axvline(k - .5, color="#888888", lw=.9, ls=":"); ax.text(k - .4, lo - pad * .7, name, fontsize=8, color="#555555", rotation=0 if "線" in name else 0)
+                if 0 < k < n: ax.axvline(k - .5, color="#888888", lw=.9, ls=":"); ax.text(k - .4, lo - pad * (.75 if q_ == 0 else .2), name, fontsize=8, color="#555555")
             ax.axvline(n - 1, color="#000000", lw=.6, ls="--"); ax.set_xlim(-2, n + max(18, n * .28))
+        if group.startswith("入った瞬間"): extra.append(f"入る分の始値 Bid {df.BidOpen.iat[-1]:.3f} / Ask {df.AskOpen.iat[-1]:.3f}。売りは Ask で出るので、始値がもう損切りの外")
         a5.set_title(f"5分足(時刻は足の終わり・UTC・Bid)  {gate.headline(sg, px, stop, tp)}", fontsize=11, loc="left")
         a1.set_title("1分足(時刻は足の始まり)。右端の点線が入る分(始値だけ)  " + " / ".join(extra), fontsize=10, loc="left")
         fig.suptitle(f"実験・観測専用・入ってよいではない   CP{no}  {i}  {r['向き']}  {group}  入る {r['入る時刻_utc']}", fontsize=12)

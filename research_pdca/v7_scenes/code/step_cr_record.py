@@ -10,7 +10,7 @@ ex = 出る側の足(買いは Bid、売りは Ask を返した物)。"""
 import numpy as np
 import pandas as pd
 
-OK, NG, UNK, NA = "○", "×", "分からない", "対象外"
+OK, NG, UNK, NA, NONE = "○", "×", "分からない", "対象外", "出ていない"
 MIN = pd.Timedelta(minutes=1); FIVE = pd.Timedelta(minutes=5); EPS = 1e-7; PIP = .01
 yn = lambda v: OK if v else NG
 pips = lambda v: round(float(v) / PIP, 1) + 0.0
@@ -186,7 +186,7 @@ def post(trade, b):
     for k, name in (("low", "break_swing"), ("ma", "below_ma20"), ("line", "inside_line"), ("line_deep", "inside_line_atr025")):
         j = first.get(k)
         if j is not None and whole(ends[j]): o.update({f"post_{name}_bar": j - a + 1, f"post_{name}_min": int((ends[j] - T) / MIN)})
-        else: o.update({f"post_{name}_bar": NA if j is None and whole(X) else UNK, f"post_{name}_min": NA if j is None and whole(X) else UNK})
+        else: o.update({f"post_{name}_bar": NONE if j is None and whole(X) else UNK, f"post_{name}_min": NONE if j is None and whole(X) else UNK})
     if whole(X):
         best, n = E, 0
         for j in range(a, z):
@@ -195,6 +195,8 @@ def post(trade, b):
         for k in ("up", "down"):
             m_ = ex[f"{k}_min"]; o[f"post_{k}_bar5"] = NA if m_ == NA else int(((T + m_ * MIN).floor("5min") - T.floor("5min")) / FIVE) + 1
     else: o.update(post_new_high_count=UNK, post_body_pips=UNK, post_up_bar5=UNK, post_down_bar5=UNK)
+    hv = b.win(T, X); hl = pd.Series(L, index=f.index).reindex(hv.index.floor("5min")).values
+    o["post_touched_line_hold"] = OK if (hv.l.values <= hl + EPS).any() else UNK if miss else NG
     # 出た後:持った時間と同じ長さ
     keys = ("post_after_up_pips", "post_after_reached_target", "post_after_back_above_entry", "post_after_touched_line")
     if not done: o.update({k: NA for k in keys}); return o
@@ -221,8 +223,8 @@ def cand(trade, p, q):
     def all_of(*v):
         return NG if NG in v else UNK if UNK in v else OK
     # 1: 損切りの後に利確の方へ行き、もっと良い所(入った値段より安く、線)で入れた
-    better = OK if q["post_inside_line_bar"] not in (NA, UNK) else q["post_after_touched_line"]
-    if p["pre_line_pips"] <= 0: better = NG
+    got = (q["post_touched_line_hold"], q["post_after_touched_line"])
+    better = NG if p["pre_line_pips"] <= 0 else OK if OK in got else UNK if UNK in got else NG
     o["cand_timing_target"] = all_of(q["post_after_reached_target"], better)
     o["cand_timing_entry"] = all_of(q["post_after_back_above_entry"], better)
     # 2: 一度伸びて、その後、損切りの前に弱った印が出た
@@ -230,7 +232,7 @@ def cand(trade, p, q):
     for key, name in (("swing", "break_swing"), ("ma20", "below_ma20"), ("line", "inside_line")):
         at = q[f"post_{name}_min"]
         if up == UNK: v = UNK
-        elif up <= 0 or at == NA: v = NG
+        elif up <= 0 or at == NONE: v = NG
         elif at == UNK: v = UNK
         else:
             ups = q["post__up_first"]; v = yn(ups is not None and at > ups)

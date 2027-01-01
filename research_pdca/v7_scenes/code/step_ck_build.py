@@ -18,6 +18,8 @@ IN_TRI = "step_bm3_items_tri.csv.gz"
 # 後で差し替える列: 項目 -> (tables/ の表, 列)。空なら今の関数の答え。K47〜K50・K29・K30 の式の前に当たる。
 # CG(K23・K33・K38)、CC(K24)。その表が「場面の時刻」の物なら入れない(入る時刻で作った表だけ)。
 OVERRIDE = {}
+# K29・K30 の材料(式が読む列。名前は下の materials の m_)の差し替え: 材料 -> (tables/ の表, 列)。式の前に当たる。表に無い行は今の材料のまま。
+OVERRIDE_MAT = {}
 
 
 def _load(name, f):
@@ -42,6 +44,7 @@ BB3 = _load("ckbb3", "step_bb3_table.py")
 BB6 = _load("ckbb6", "step_bb6_table.py")
 BBR = _load("ckbbr", "step_bb_royal_table.py")
 BC5 = _load("ckbc5", "step_bc5_table.py")
+K29M = _load("ckbm3k", "step_bm3_k29.py")
 AU = N2.AU
 OK, NG, UNK, NA, WAIT = "○", "×", "分からない", "対象外", "まだ"
 ITEMS = ("K01 K02 K03 K05 K06 K07 K08 K09 K10 K13 K14 K15 K17 K18 K20 K22 K23 K24 K25 K27 K28 K29 K30 K31 K33 K34 K36 K38 K39 K40 K41 K42 K43 K44 K45 "
@@ -69,6 +72,7 @@ def context():
     C["t10"] = rd("step_ba5_t10.csv.gz").set_index("id")
     C["bp"] = B2.bp_main()
     C["override"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE.items()}
+    C["override_mat"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE_MAT.items()}
     return C
 
 
@@ -180,20 +184,9 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     b31.update(k31C_depth=str(b2i.get("k31C_depth", "")), k31C_state=str(b2i.get("k31C_state", "")), k31C_start_px=str(b2i["k31C_start_px"]))
     k31 = BI3.k31(d, T, sg, b31)
     A["K31"] = k31["k31C_in_zone_fix"]
-    bc, c30 = M3.k30_new(str(BI.k30_counts(x)["k30B_n"]), bb["k31B_reach50"], oldwhy, nk if M3.neck_ok(oldwhy) else None, pb, k31["k31C_reach50_fix"])
-    A["K30"] = M3.yn(c30 >= 2)
-    # K29(bz の K29_fix と bm3_k29 の首の決まり)
-    now = BD.now_px(d, T); a1 = BD.atr(d, "H1", T)
-    lo = hi = None
-    if b2i["k31C_start_px"] != "" and b2i["k31C_end_px"] != "":
-        s_, e_ = float(b2i["k31C_start_px"]), float(b2i["k31C_end_px"]); lo, hi = sorted((e_ + .5 * (s_ - e_), e_ + .618 * (s_ - e_)))
-    anear = lo is not None and bdr["K31"] == OK and 100 * max(lo - now, now - hi, 0) <= a1 + 1e-9
-    who = set(bdr["who_h4_h1"]) - {"B"}; cn = int("C" in who); bn = int(bd3["k30_now_h4"]) - int("A" in who) - cn
-    k29 = OK if anear and bn == 1 and cn == 1 else NG
-    if k29 == OK and nk and not (nk["extreme"] == OK and nk["head"] != NG):
-        e2, _ = _load("ckbm3k", "step_bm3_k29.py").BM.pattern_line(d, T, sg, tf)
-        if e2 is None or sg * (now - e2["now_px"]) < 0 or 100 * abs(now - e2["now_px"]) > a1: k29 = NG
-    A["K29"] = k29
+    # K30・K29 は材料を作ってから式(差し替えは式の前)
+    mat = apply_mat(C, i, materials(C, i, T_s, d))
+    A["K30"], A["K29"] = k30_of(mat), k29_of(mat)
     # ---- K40・K41 ----
     h = K40.one(d, dict(id=i, src=src, time_utc=T_s, side=side)); A["K40"] = h["K40_harami"]
     if h["K40_harami"] == OK: A["K41"] = OK if h["K40_harami_candle_name"] else NG
@@ -244,6 +237,78 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     return A, errs
 
 
+def materials(C, i, T_s, d=None):
+    """K29・K30 の式が読む材料を、時刻 T_s までの足で作る。"""
+    d = C["d"] if d is None else d
+    it = C["it"].loc[i]; side = it.side; sg = 1 if side == "買い" else -1; g = F.context.targets[C["src"][i]][(it.time_utc, side)]
+    T = np.datetime64(T_s, "ns")
+    old = M.flat([M.one(d, T_s, side, g)]).iloc[0].to_dict(); tf = old["tf"]
+    base = {k: str(old[k]) for k in ("K29", "K30", "K31", "K33", "K36")}; oldwhy = str(old["K33_why"])
+    F.context.targets[C["src"][i]][(T_s, side)] = g
+    s = BI.setup(d, dict(src=C["src"][i], time_utc=T_s, side=side)); x = s["x"]
+    if T_s != it.time_utc: del F.context.targets[C["src"][i]][(T_s, side)]
+    stf = s["tf"]
+    q = read.pattern(d, T, stf); L = read.slants(d, T, stf); read.add_pattern_lines(d, T, stf, L, q)
+    k38 = BI2.k38(d, T, stf, q, L, BI.k25_all(x)["k25a_pattern"])
+    ur = dict(id=i, time_utc=T_s, side=side, tf=stf, k38_name_slope=k38["k38_name_slope"], k38_lines=k38["k38_lines"])
+    try:
+        name = BU.flat_name(d, ur) if k38["k38_name_slope"] else ""
+        ur["k38_name_flat_height"] = name
+        pb = (IN3.line_pattern(d, ur, k38["k38_lines"], name) if name else IN3.breaks("", sg, None, None))[1]
+    except Exception: pb = NG
+    nk = None
+    if base["K33"] == OK:
+        try: nk = IN3.neck_clear(d, ur)
+        except Exception: nk = None
+    bb = BI.k31_split(x, x["R"]["wave"]["H4"], "k31B")
+    b2i = BI2.k31(d, T, sg, str(bb["k31B_depth"]))
+    k31 = BI3.k31(d, T, sg, dict(k31B_depth=str(bb["k31B_depth"]), k31B_state=str(bb.get("k31B_state", "")), k31C_depth=str(b2i.get("k31C_depth", "")),
+                                 k31C_state=str(b2i.get("k31C_state", "")), k31C_start_px=str(b2i["k31C_start_px"])))
+    # bd の行と bd3(K29 の A・B・C)
+    new7 = AU.A.read_all(d, T, sg)[0]; k8 = AU.read_all(d, T, sg)[0]["k36_v8"]
+    pxB = ""; pat_ok = base["K33"] == OK or "型の抜け(M162)=○" in oldwhy
+    if base["K33"] == OK: pxB = N2.re.search(r"首([\d.]+)", oldwhy)[1]
+    elif pat_ok:
+        B_ = I._axis_prices(dict(R=read.read_data(d, T), d=d, tf=tf, sg=sg))[1]; pxB = "" if B_ is None else f"{B_:.3f}"
+    sv = lambda v: "" if v is None else str(v)
+    row = SimpleNamespace(id=i, src="線", time_utc=T_s, side=side, tf=tf, K31=base["K31"], k29_h="", k31_h=BD.a_axis(d, T, sg, "H4")["h"], k29_pattern=OK if pat_ok else NG,
+                          k29_pxB=pxB, k36_v8=k8, k36v7_lo=sv(new7["k36v7_lo"]), k36v7_hi=sv(new7["k36v7_hi"]), k36v7_tf=sv(new7["k36v7_tf"]), k36v7_brk_t=sv(new7["k36v7_brk_t"])[:16])
+    w = SimpleNamespace(**base, K30_why=str(old["K30_why"]), K33_why=oldwhy)
+    bdr = BD.row(d, row, w, None); bd3 = N2.BD3.one(d, SimpleNamespace(**bdr))
+    now = BD.now_px(d, T); a1 = BD.atr(d, "H1", T); lo = hi = ""
+    if b2i["k31C_start_px"] != "" and b2i["k31C_end_px"] != "":
+        s_, e_ = float(b2i["k31C_start_px"]), float(b2i["k31C_end_px"]); lo, hi = sorted((e_ + .5 * (s_ - e_), e_ + .618 * (s_ - e_)))
+    e2, _ = K29M.BM.pattern_line(d, T, sg, tf)
+    line_ok = not (e2 is None or sg * (now - e2["now_px"]) < 0 or 100 * abs(now - e2["now_px"]) > a1)
+    return dict(m_k33_why_old=oldwhy, m_neck_clear="" if nk is None else nk["clear"], m_pb=pb, m_k30B_n=str(BI.k30_counts(x)["k30B_n"]),
+                m_reach50_B=bb["k31B_reach50"], m_reach50_C=k31["k31C_reach50_fix"], m_A=b2i.get("k31C_in_zone", NA), m_band_lo=str(lo), m_band_hi=str(hi),
+                m_now=str(now), m_atr_h1=str(a1), m_who=str(bdr["who_h4_h1"]), m_k30_now=str(bd3["k30_now_h4"]), m_line_ok=OK if line_ok else NG)
+
+
+def apply_mat(C, i, m):
+    m = dict(m)
+    for k, ser in C["override_mat"].items():
+        assert k in m, k
+        if i in ser.index: m[k] = ser[i]
+    return m
+
+
+def k30_of(m):
+    """step_bm3_build.k30_new の式。"""
+    nk = dict(clear=m["m_neck_clear"]) if m["m_neck_clear"] else None
+    _bc, c30 = M3.k30_new(m["m_k30B_n"], m["m_reach50_B"], m["m_k33_why_old"], nk, m["m_pb"], m["m_reach50_C"])
+    return M3.yn(c30 >= 2)
+
+
+def k29_of(m):
+    """step_bz_check の K29_fix と step_bm3_k29 の首の決まり。"""
+    now, a1 = float(m["m_now"]), float(m["m_atr_h1"]); who = set(m["m_who"]) - {"B"}; cn = int("C" in who); bn = int(m["m_k30_now"]) - int("A" in who) - cn
+    anear = m["m_A"] == OK and m["m_band_lo"] != "" and 100 * max(float(m["m_band_lo"]) - now, now - float(m["m_band_hi"]), 0) <= a1 + 1e-9
+    if not (anear and bn == 1 and cn == 1): return NG
+    if m["m_neck_clear"] == NG and m["m_line_ok"] != OK: return NG
+    return OK
+
+
 def _k27(d, s, srep, T_s):
     o = BI.k27_cols(d, s, srep.time_utc); o["k27_dir_bhrow"] = ""
     for N in (10,):
@@ -287,7 +352,7 @@ if __name__ == "__main__":
     mode, folder = sys.argv[1], Path(sys.argv[2]); folder.mkdir(parents=True, exist_ok=True)
     C = context(); prepare(C)
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]
-    if mode in ("part", "repro"):
+    if mode in ("part", "repro", "mat"):
         import multiprocessing as mp, traceback
         nproc = int(sys.argv[3])
         ids = lines if mode == "part" else [lines[int((j + .5) * len(lines) / 60)] for j in range(60)]
@@ -297,7 +362,7 @@ if __name__ == "__main__":
             p = folder / f"{mode}_{k}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}; t0 = time.time()
             for i in ids[k::nproc]:
                 if i in done: continue
-                try: done[i] = one_row(C, i, entry_time=mode == "part")
+                try: done[i] = materials(C, i, C["rows"].at[i, "入る時刻_utc"][:16]) if mode == "mat" else one_row(C, i, entry_time=mode == "part")
                 except Exception: done[i] = ({}, ["ALL:" + traceback.format_exc()[-700:]])
                 if len(done) % 20 == 0: p.write_bytes(pickle.dumps(done)); print(k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
             p.write_bytes(pickle.dumps(done)); print("終わり", k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
