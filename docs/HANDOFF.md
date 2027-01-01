@@ -32,13 +32,13 @@
 
 | 係(Sonnet) | した事 | 残り |
 |---|---|---|
-| BQ a2dcf1cf54b5a9cea | 2 回目のつなぎ(2,799 行。`step_ck_items`)は済み。最後の 3 回目は、設定の表 `step_ck_plan3.csv` だけを見て `step_ck_join3.py --join` でつなぐ | 動いている:3 回目の準備。ほかの項目から作る K47〜K50 を、つないだ後に作り直す 2 段目(279)。**AI が「全部そろった」と言うまでつながない。そろう物:dw6_cols(BD)・増えた 4 行の全項目 `step_dw6_add4`(BC)・K27 と K40 の直し(BN。絵で主を決める)・45 項目の資料の文の照らし(299。見つかった物)。出来ている:dw6・dw6_k10・`step_dw6_k03`(K03 は入る時刻で付け直した。298)・`step_dn3_*`(K33_all・K34_mid15・軸)・trirows5・trireasons。つないだ後は `table_gate` と `step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)** |
-| BI aa52207ea3626fa59 | K25 を「抜けた時刻」で見る 2 回目の直し(表は完成)、K02_fix・K03_fix | 絵 02 05 07 12 13 14 の描き直し、BQ・BM へ列を渡す |
+| BQ a2dcf1cf54b5a9cea | 2 回目のつなぎ(2,799 行。`step_ck_items`)は済み。最後の 3 回目は、設定の表 `step_ck_plan3.csv` だけを見て `step_ck_join3.py --join` でつなぐ | 動いている:3 回目の準備。ほかの項目から作る K47〜K50 を、つないだ後に作り直す 2 段目(279)。**AI が「全部そろった」と言うまでつながない。そろう物:dw6_cols(BD)・増えた 4 行の全項目 `step_dw6_add4`(BC)・K27 と K40 の直し(BN。絵で主を決める)・**資料の文を 1 句ずつ照らして見つかった 16 個の直し(300。決めは `tables/clause_audit_by_designer.csv`):`step_fa_cols`(BI:K31 K06 K25 K17 K18 K01・K14 の 28 行)・`step_fb_cols`(BB:K33 K29 K30 K34 K39 K23 K38)・`step_fc_cols`(BD:K48 の足・K50 問 4・K20_k28)。K47・K49・K50 の式は BQ**。「直った」不具合 60 件が戻っていないかの点検も走らせた(300)。出来ている:dw6・dw6_k10・`step_dw6_k03`(K03 は入る時刻で付け直した。298)・`step_dn3_*`(K33_all・K34_mid15・軸)・trirows5・trireasons。つないだ後は `table_gate` と `step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)** |
+| BI aa52207ea3626fa59(今は手順 FA。300) | K25 を「抜けた時刻」で見る 2 回目の直し(表は完成)、K02_fix・K03_fix | 絵 02 05 07 12 13 14 の描き直し、BQ・BM へ列を渡す |
 | BP a90f433ba9cb4f086 | 三角の主は「抜けを確かめてから入る」形(242。89 行)。その 89 行の 45 項目(`step_cx2_trirows`。絵 6 枚は AI が見た) | `step_cx2_trirows4` は K40・K59 が間違い(291)。`step_cx2_trirows5` を作り直し中。比べる列 K40_s2(線は `step_cx3_k40s2`)も作る。三角の K24 の絵 8 枚は見た |
 | BN a97dc9adf7caf9d72 | K23_entry、K24_sign2、K13 の「レンジを抜けた」、三角の K24 の主(○ 56・× 2・まだ 31。AI の計算と一致)、反転の足の大きさの列(FIX_HISTORY 251・253) | K20_need は線(`step_dq2_k20`)も三角(`step_dq2_k20_tri`)も出来た(287・288)。捨てていた線の場面は取り直した(`step_du2_*`。**別の組**。294)。K25・K31・K42 の確かめは閉じた。今は K27(切り上げ・切り下げも見る)と K40(近さを K09 にそろえる)の直し(299) |
 | BM a9c32a2cc233f4ef1 | `step_db_join`、三角の両側の記録(`step_db_tri_both`。反対側は `_after` でわざと開いていない)、K44(263)。**K36 は K36_turn(`step_ea_k36`)、3 つの根拠は `step_ea_axes`(281)** | 比べる形の組 EF は出来た。主の表 dw6 は出来た(298)。比べる形 `step_ef2_*` も出来た(299)。**数える道具 2 つ(`royal_engine_by_designer`・`step_ed_engine`)は作り物で違い 0、数える側 `step_ed_report` も出来た(284。本物では動かしていない)。** **本物の入口 `code/royal_count.py` も書いた(289。門で止まる。作り物の試験は合った)。** 残り:まとめが出来たら `step_db_join` をつなぎ直す |
-| BB a359b59f6e0e86037 | 入った後の動きの記録、先を隠した確かめ(どちらも不合格。246・247・250)、K39(DR)、K38_main(267)、所有者の決まり 6 つの列の一覧(277)、新しい利確での作り直し(DZ2。絵 8 枚は AI が見た) | 手が空いている(降りる印の直しは `step_dz2b_cols`。282)。まとめの 3 回目が出来たら `step_di_join.py` をもう 1 度 |
-| BD aefba7212e596130d | K57_fix・K52_fix・K48_fix、K33_main(DT。266)、AI が決めた事の一覧 72 件(聞く物は 0。PREREG 追記 12〜14)。**場面・組・利確は `step_dw5_main` だけを見る(280)。** 三角の K52・K54・K57 は `step_dw5b_tri`(281) | 似ている波形の一覧 `step_eb_similar` は出来た(286。勝ち負けなし)。数える側に渡す印の表 `step_ee_marks` と線の値段 `step_ee_line` も出来た(288。AI の別計算で違い 0)。**絵で分かっている答え 155 件と照らす `step_eg_check.py`(289)**。手が空いている |
+| BB a359b59f6e0e86037 | 入った後の動きの記録、先を隠した確かめ(どちらも不合格。246・247・250)、K39(DR)、K38_main(267)、所有者の決まり 6 つの列の一覧(277)、新しい利確での作り直し(DZ2。絵 8 枚は AI が見た) | 今は手順 FB(300)。降りる印の直しは `step_dz2b_cols`(282)。まとめの 3 回目が出来たら `step_di_join.py` をもう 1 度 |
+| BD aefba7212e596130d | K57_fix・K52_fix・K48_fix、K33_main(DT。266)、AI が決めた事の一覧 72 件(聞く物は 0。PREREG 追記 12〜14)。**場面・組・利確は `step_dw5_main` だけを見る(280)。** 三角の K52・K54・K57 は `step_dw5b_tri`(281) | 似ている波形の一覧 `step_eb_similar` は出来た(286。勝ち負けなし)。数える側に渡す印の表 `step_ee_marks` と線の値段 `step_ee_line` も出来た(288。AI の別計算で違い 0)。**絵で分かっている答え 155 件と照らす `step_eg_check.py`(289)**。今は手順 FC(300) |
 | BC a26c4262641788e8f | 似た波形の 24 場面(まだ使えない。FIX_HISTORY 249)、同じ線で何度も入る場面の列 `step_dh_sameline`(AI の確かめで違い 0。252) | 残りの表 `step_dk_cover` は出来た(254)。内訳の表 `step_dl_detail` も出来た(255)。内訳の表 `step_dl2_detail` は AI の照らしで合格(K38 の列だけ古い土台。291)。K38・K39 の主の答えは `step_dl2d_k38`(型の向きが逆なら ×。292)。絵 30 場面は見た。K33・K34 の直しは済み(298)。今は増えた 4 行。**45 項目の残りの一覧は `step_dk3_cover.csv`(297)** |
 | BA ae02d203cc1ed091d | 1 枚に 6 場面の絵の型。最初の 24 枚(144 場面)は AI が全部見た(入る 61・入らない 83。結果は見ていない) | 残り 391 枚は、45 項目の表が決まってから描く |
 
@@ -47,7 +47,7 @@
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。658 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。666 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。
