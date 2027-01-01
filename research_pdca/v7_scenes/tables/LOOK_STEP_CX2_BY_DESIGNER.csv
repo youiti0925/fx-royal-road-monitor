@@ -81,3 +81,5 @@ docs/research/v7_scenes/step_cx2/CX3_K40_01.png,yes,三角の上の線を 03:20 
 docs/research/v7_scenes/step_cx2/CX3_K40_02.png,yes,抜けた 13:25 の後は小さい足 2 本だけで、戻って反転する足はまだ出ていない。まだ で合う
 docs/research/v7_scenes/step_cx2/CX3_K40_03.png,no,題は 04-27 の X0818 なのに、ローソク足が前の場面(10-19、150 円)の物。描き直し
 docs/research/v7_scenes/step_cx2/CX3_K40_04.png,no,題は 06-06 の X3930 なのに、ローソク足が前の場面(10-19、150 円)の物。帯の文字も重なって読めない。描き直し
+docs/research/v7_scenes/step_cx2/CX3_K40_03_v2.png,yes,描き直し後。足は 04-27 で題と合う。13:45 の足は下ひげが線に届いて戻ったが、ひげは短い(普段の値幅の 0.38 倍)。反転の足と呼ぶには弱く、× で合う
+docs/research/v7_scenes/step_cx2/CX3_K40_04_v2.png,half,描き直し後。足は 06-06 で題と合う。18:50 の足は日足の山谷の帯に上ひげで当たって戻り、次の足も下げた。ひげは 0.41 倍で決めた 0.5 倍に届かないので × だが、目では弱い反転に見える

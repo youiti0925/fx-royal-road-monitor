@@ -1,7 +1,8 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。勝ち負けは計算しない。線の行の K40_s2(反転の足 = K24 の印の足 step_cz_k24t.one の _signs、帯 = step_bs_k40 と同じ)。
 対象 = step_dw5_main の 形=e2 で 組_合わせ か 組_合わせ_K23数え が 主・重ね の行。今の K40 = step_ck_items の K40。今の表は書き換えない。
-python -B code/step_cx3_k40s2.py run i n(途中を保存・続きから) / merge n / cut i n"""
+python -B code/step_cx3_k40s2.py run i n(途中を保存・続きから) / merge n / cut 行数"""
 import gzip
+import hashlib
 import importlib.util
 import pickle
 import sys
@@ -76,11 +77,12 @@ def merge(n):
         print("  印ごと(重なる印・1行に複数あり)", {k: int(c.重なる印の種類.str.contains(k).sum()) for k in K24.KIND.values()}, "名前の付く反転の足", c.名前の付く反転の足がある.value_counts().to_dict())
 
 
-def cut(i, n):
-    """入る時刻より後の分足を消して 10 行。"""
+def cut(i):
+    """入る時刻より後の分足を消して i 行(id の sha256 の順)。1 本で走らせる。"""
     X = rd("step_cx3_k40s2.csv.gz"); C = R3.Ctx(); bad = []; T = {x["id"]: x for x in targets()}
-    Y = X.iloc[np.sort(np.random.RandomState(515).choice(len(X), 10, replace=False))]
-    for q in Y.to_dict("records")[int(i)::int(n)]:
+    done = {"R0603", "R2015", "R1141", "X1951", "R1840", "X2603"}                  # 先に見た 6 行(違い 0)
+    Y = X.set_index("id", drop=False).loc[sorted((q for q in X.id if q not in done), key=lambda q: hashlib.sha256(q.encode()).hexdigest())[:int(i)]]
+    for q in Y.to_dict("records"):
         x = T[q["id"]]; o_ = C.cut(x["時刻"][:16]); J0 = C.J
         o_.J.R = {x["id"]: J0.R[x["id"]]}; o_.J.one = type(J0).one.__get__(o_.J)
         o = one(o_, x); d = [k for k in o if str(o[k]) != q[k]]
