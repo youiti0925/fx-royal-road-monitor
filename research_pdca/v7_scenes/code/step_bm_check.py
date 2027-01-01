@@ -32,9 +32,13 @@ for i in picks:
             if kind == "k36": v = OK if v == "○" else "まだ" if v == "まだ" else NG
             if kind == "k13": v = UNK if any(x not in ("上げ", "下げ", "レンジ") for x in vs) else OK
             if kind == "k22": v = OK if v == "5" else NG
+            if kind == "all": v = OK if all(x == OK for x in vs) else NG
             if kind == "k38": v = NG if v == "なし" else OK
             if kind == "k45": v = {"待ち": "まだ", "決まらない": UNK}.get(v, v)
             if r[k] != v: bad.append((i, k, r[k], v))
+    nm = load("step_bi_table.csv.gz", p)[i]["k38_name"]; sl = load("step_bi2_table.csv.gz", p)[i]["k38_name_slope"]
+    main_name = sl if sl and (nm == "なし" or "三角" in nm or "ウェッジ" in nm) else nm
+    if r["K38"] != (NG if main_name == "なし" else OK): bad.append((i, "K38s", r["K38"], main_name))
     # 導いた列: K53・K52・K57 を元の表から
     a, b, t = load("step_ba_{p}.csv.gz", p)[i], load("step_ba3_{p}.csv.gz", p)[i], load("step_ba5_t10.csv.gz", p)[i]
     sg = 1 if r["side"] == "買い" else -1
@@ -61,5 +65,7 @@ for i in picks:
     q = [r[c] for c in r if c.startswith("K50_") and c[4:5].isdigit() and c[4] != "4" and not c.endswith("_reason")]
     w50 = NG if NG in q else "まだ" if "まだ" in q else UNK if UNK in q else OK
     if r["K50"] != w50: bad.append((i, "K50r", r["K50"], w50, q))
+tri = load("step_bm_items_tri.csv.gz", ""); src = load("step_bn_items2.csv.gz", "")
+print("三角の表", len(tri), "違い", sum(tri[i][m["item"]] != src[i][m["item"]] for i in tri for m in MAP))
 print("行", len(items), "id重複", len(items) - len(set(items)), "読み直した行", len(picks), "違い", len(bad))
 print(bad[:15])

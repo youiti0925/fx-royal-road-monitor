@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bn3/BN3_01.png,この三角の線で答える,yes,下の線を 0.7 pips だけ割った、は目でも線すれすれ。利確までに越えていない底が 8 個、印も底の所
+docs/research/v7_scenes/step_bn3/BN3_02.png,飛び越える山谷,yes,169 pips 先の利確までに、越えていない底が 15 個。印は全部 目で見える底にある。この利確は遠すぎる
+docs/research/v7_scenes/step_bn3/BN3_03.png,この三角の線で答える,half,0.2 pips 出ただけで「抜けた=○」。目では三角の先っぽの中。抜けたかより、どれだけ抜けたかの列で見る方がよい
+docs/research/v7_scenes/step_bn3/BN3_04.png,この三角の線で答える,yes,下の線を 0.3 pips 割った。利確 5.5 pips で 2 倍に足りず 見送り と出る
+docs/research/v7_scenes/step_bn3/BN3_05.png,飛び越える山谷,yes,下降くさびを上に抜けた買い。手前に越えていない山が 9 個並び、印の所と合う
+docs/research/v7_scenes/step_bn3/BN3_06.png,抜けの確かめ,yes,14 pips 大きく抜けて、次の足も続いている。ただし線から離れて追いかける形で、1.1 倍の 見送り

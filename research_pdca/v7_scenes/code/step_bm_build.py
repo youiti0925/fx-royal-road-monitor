@@ -33,6 +33,7 @@ def convert(kind, v):
     if kind == "k22": return OK if v == "5" else NG
     if kind == "k38": return NG if v == "なし" else OK
     if kind == "k45": return "まだ" if v == "待ち" else UNK if v == "決まらない" else v
+    if kind == "all": return OK if all(x == OK for x in v.split("|")) else NG
     assert kind == "", kind
     return v
 
@@ -62,6 +63,8 @@ def derived(folder):
             k = K40[i]
             assert k["K40_h3"] == base.at[i, "K40"], (i, k["K40_h3"], base.at[i, "K40"])
             o.update({n: k[n] for n in ("line_tf", "scene_tf", "atr_line_pips", "atr_scene_pips", "k31_void", "K40_h5", "K40_h6", "K40_h56", "K40_h5_why", "K40_h6_why")})
+            nm = read("step_bi_table.csv.gz", p).at[i, "k38_name"]; sl = read("step_bi2_table.csv.gz", p).at[i, "k38_name_slope"]
+            o["K38_name_main"] = sl if sl and (nm == "なし" or "三角" in nm or "ウェッジ" in nm) else nm
             out.append(o)
     d = pd.DataFrame(out)
     (TAB / "step_bm_derived.csv.gz").unlink(missing_ok=True); d.to_csv(TAB / "step_bm_derived.csv.gz", index=False, compression="gzip")
@@ -83,6 +86,8 @@ def main(folder):
             o[m.item] = [convert(m.convert, x) for x in raw]; o[f"{m.item}_raw"] = raw.values
         bi = read("step_bi_table.csv.gz", p).reindex(ids)                 # BI の列は全部そのまま並べる
         o = pd.concat([o, bi[[c for c in bi.columns if c not in ("time_utc", "side", "tf") and not c.endswith(("_why", "_swings"))]].add_prefix("bi_").reset_index(drop=True)], axis=1)
+        b2 = read("step_bi2_table.csv.gz", p).reindex(ids)
+        o = pd.concat([o, b2[[c for c in b2.columns if c not in ("time_utc", "side", "tf") and not c.endswith(("_why", "_swings"))]].add_prefix("bi2_").reset_index(drop=True)], axis=1)
         # K47〜K50・K09: 対応表の K の答えを recompute に入れる
         T = TB.base_table(p)
         assert list(T.id) == list(ids)
@@ -107,9 +112,12 @@ def main(folder):
     out = pd.concat(frames, ignore_index=True)
     assert len(out) == 9585 and out.id.nunique() == 9585
     (TAB / "step_bm_items.csv.gz").unlink(missing_ok=True); out.to_csv(TAB / "step_bm_items.csv.gz", index=False, compression="gzip")
+    # 三角の抜け(step_bn_items2)は別の表。行の場面の 9,585 行には混ぜない
+    tri = pd.read_csv(TAB / "step_bn_items2.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    tri = tri[["id", "time_utc", "side", "tf", "name", "name_b"] + list(MAP["item"])]
+    (TAB / "step_bm_items_tri.csv.gz").unlink(missing_ok=True); tri.to_csv(TAB / "step_bm_items_tri.csv.gz", index=False, compression="gzip")
     rows = []
-    for p in PER:
-        g = out[out.period == p]
+    for p, g in [(p, out[out.period == p]) for p in PER] + [("sankaku", tri)]:
         for m in MAP.itertuples():
             v = g[m.item]; n = dict(maru=int((v == OK).sum()), batsu=int((v == NG).sum()), wakaranai=int((v == UNK).sum()), taishougai=int((v == "対象外").sum()),
                                     mada=int((v == "まだ").sum()), okenai=int((v == "置けない").sum()), tsukerarenai=int((v == "付けられない").sum()))
