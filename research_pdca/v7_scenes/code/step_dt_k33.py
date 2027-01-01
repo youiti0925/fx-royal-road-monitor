@@ -2,6 +2,7 @@
 K33_k28: 型の足(首が出ている 5分/15分/1時間足)の終値と ATR で、read.state_of(K28 の関数)をそのまま使う。山(底)を作った足そのものから読む。
   ○=抜けて確かめた / まだ=型はあるが(0.3に届かない・次の足が戻った・次の足がまだ・抜けていない) / ×=型が無い・逆の型・首を抜けた後に山(底)を超えて型が消えた
   三角: 首の型が上で○、または三角の線の抜け(step_bn の K28 の文)が○なら○、それ以外は まだ。確かめ後の三角(c_cf)は線の抜けを数で確かめて○。
+K33_main(主の列)= 線の行は今の決まり「首がはっきり=×は×」と K28 の両方、三角は K33_k28。
 K33_k28_首がはっきり は、今の決まり「首がはっきり=×は×」を残した版(比べる列)。K33_k28_m5 は同じ首を 5分足と 5分ATR で読んだ版(比べる列)。
 python -B code/step_dt_k33.py build / cut 始め 終わり(30行のうち) """
 import gzip
@@ -128,10 +129,13 @@ def build():
     main_cf = rd("step_cx2_trirows.csv.gz").set_index("id")["数える組"].to_dict()
     for o in cf: o.update(数える組=main_cf[o["id"]], K33_old=OK)
     X = pd.DataFrame(rows + cf).fillna("")
+    X["K33_main"] = [NG if f == "e2" and nk.get(i) else v for i, f, v in zip(X.id, X.形, X.K33_k28)]
     head = "# 実験。観測専用 / 売買未使用。手順DT。K28 を K33 の首に当てた列。作り方 code/step_dt_k33.py。勝ち負けは計算していない。\n"
     (TAB / "step_dt_k33.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
     axes(X, d)
     m = X[(X["数える組"] == "主") & (X.形 != "c_cf")]
+    mm = X["数える組"] == "主"
+    print("K33_main 主", X[mm].groupby("形").K33_main.value_counts().to_dict(), "空欄", int((X.K33_main == "").sum()))
     print("行", len(X), "首が引き直せない", len(miss), miss[:5])
     for name, z in (("主", m), ("全部", X[(X["数える組"] != "落ちた(数えない)") & (X.形 != "c_cf")])):
         print(name, len(z), "今", z.K33_old.value_counts().to_dict(), "→k28", z.K33_k28.value_counts().to_dict(), "首がはっきりを残す版○", int((z["K33_k28_首がはっきり"] == OK).sum()), "5分足版○", int((z.K33_k28_m5 == OK).sum()))
@@ -141,24 +145,50 @@ def build():
     same_line(d, X, I, k28)
 
 
+def cf_axes(d):
+    """確かめ後の三角の行を、step_dp_axes と同じ測り方で(戻りの帯・役割の帯の距離)。"""
+    BI2 = _load("dtbi2", "step_bi2_table.py"); BD = _load("dtbd", "step_bd_table.py"); R = rd("step_cx2_trirows.csv.gz"); rows = {}
+    for r in R.to_dict("records"):
+        T = np.datetime64(r["入る時刻_utc"][:16], "ns"); sg = 1 if r["向き"] == "買い" else -1; px = float(r["入る値段"]); atr = float(BD.atr(d, "H1", T))
+        o = dict(形="c_cf", 数える組=r["数える組"], 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], atr_h1_pips=str(round(atr, 1)), K31=r["K31"], K33=r["K33"], K36=r["K36"])
+        for a, item in (("fib", "K31"), ("flip", "K36")):
+            lo = hi = None; src = ""
+            if r[item] == OK:
+                if a == "fib":
+                    w = read.wave_big(d, "H4", T)
+                    if w["dir"] != 0 and w["ok"]:
+                        q = BI2.k31(d, T, sg, f"{w['depth']:.3f}")
+                        if q["k31C_start_px"] != "":
+                            s, e = float(q["k31C_start_px"]), float(q["k31C_end_px"]); lo, hi = sorted((e + .5 * (s - e), e + .618 * (s - e))); src = "戻りの50〜61.8%"
+                else:
+                    k = K.kept(d, T, sg)["rp"]; lo, hi, src = float(k["lo"]), float(k["hi"]), k["tf"] + "の帯"
+            dist = None if lo is None else 100 * max(lo - px, px - hi, 0.0); near = dist is not None and dist <= atr + 1e-9
+            o.update({"ax_" + a: OK if near else NG, a + "_dist_pips": "" if dist is None else str(round(dist, 1)), a + "_dist_atr": "" if dist is None else str(round(dist / atr, 2)), a + "_src": src})
+        o.update(DPのaxis_n="", DPのK30_axes="", DPのK29_axes="")
+        rows[r["id"]] = o
+    P = pd.DataFrame.from_dict(rows, orient="index"); P.index.name = "id"
+    return P.drop(columns=["DPのaxis_n", "DPのK30_axes", "DPのK29_axes"])
+
+
 def axes(X, d):
-    P = rd("step_dp_axes.csv.gz").set_index("id"); bl = rd("step_bl_tri.csv.gz").set_index("id"); cy = rd("step_cy_trades.csv.gz").set_index("id")
+    P = rd("step_dp_axes.csv.gz").set_index("id"); P = pd.concat([P, cf_axes(d)]); bl = rd("step_bl_tri.csv.gz").set_index("id"); cy = rd("step_cy_trades.csv.gz").set_index("id")
     V = X.set_index("id"); rows = []
     for i, p in P.iterrows():
-        v = V.loc[i]; px = float(p.入る値段); atr = float(p.atr_h1_pips); ans = v.K33_k28; lv = None; src = ""
+        v = V.loc[i]; px = float(p.入る値段); atr = float(p.atr_h1_pips); ans = v.K33_main; lv = None; src = ""
         if ans == OK:
             if v.首 != "" and v.状態 != "三角の線の抜けが○": lv, src = float(v.首), "首"
-            elif p.形 == "c": lv, src = float(bl.at[i, "c_line_px"]), "三角の抜けた線"
+            elif p.形 in ("c", "c_cf"): lv, src = float(bl.at[i[:-3] if p.形 == "c_cf" else i, "c_line_px"]), "三角の抜けた線"
         dist = None if lv is None else 100 * abs(px - lv); near = dist is not None and dist <= atr + 1e-9
         o = p.to_dict(); o.update(id=i, K33=ans, ax_pat=OK if near else NG, pat_dist_pips="" if dist is None else round(dist, 1), pat_dist_atr="" if dist is None else round(dist / atr, 2), pat_src=src)
         n = sum(o["ax_" + a] == OK for a in ("fib", "pat", "flip"))
         o.update(axis_n=n, K30_axes=OK if n >= 2 else NG, K29_axes=OK if n == 3 else NG, item_n=sum(o[k] == OK for k in ("K31", "K33", "K36")),
                  DPのaxis_n=p.axis_n, DPのK30_axes=p.K30_axes, DPのK29_axes=p.K29_axes)
         rows.append(o)
-    A = pd.DataFrame(rows); A = A[["id"] + [c for c in A.columns if c != "id"]].rename(columns={"K33": "K33_k28"})
-    head = "# 実験。観測専用 / 売買未使用。手順DT。step_dp_axes の型の軸だけを K33_k28 に替えた表。item_n は距離を見ない ○ の数。勝ち負けは計算していない。\n"
+    A = pd.DataFrame(rows); A = A[["id"] + [c for c in A.columns if c != "id"]].rename(columns={"K33": "K33_main"})
+    head = "# 実験。観測専用 / 売買未使用。手順DT。step_dp_axes の型の軸だけを K33_main(首がはっきりと K28 の両方)に替え、確かめ後の三角 89 行(c_cf)を足した表。前の版は step_dt_axes_v1。item_n は距離を見ない ○ の数。勝ち負けは計算していない。\n"
     (TAB / "step_dt_axes.csv.gz").write_bytes(gzip.compress((head + A.to_csv(index=False)).encode(), mtime=0))
-    for name, z in (("主", A[A["数える組"] == "主"]), ("全部", A[A["数える組"] != "落ちた(数えない)"])):
+    mm = A["数える組"] == "主"
+    for name, z in (("主(線+確かめ後の三角)", A[mm & (A.形 != "c")]), ("主(線+前の形の三角)", A[mm & (A.形 != "c_cf")])):
         print("軸", name, len(z), "axis_n", z.axis_n.value_counts().sort_index().to_dict(), "K30○", int((z.K30_axes == OK).sum()), f"(DP {int((z['DPのK30_axes'] == OK).sum())})", "K29○", int((z.K29_axes == OK).sum()), f"(DP {int((z['DPのK29_axes'] == OK).sum())})",
               "item_n", z.item_n.value_counts().sort_index().to_dict())
 
