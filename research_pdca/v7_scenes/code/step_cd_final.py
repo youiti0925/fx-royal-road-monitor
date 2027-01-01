@@ -81,7 +81,8 @@ def build():
     ev = read("step_bn_events.csv.gz").set_index("id").loc[ids]                                          # code/step_bn_events.py
     assert (ev.event_id.values == P.event_id.values).all()
     R["event_id"] = ev.event_id.values; R["held_same_side_with_tri"] = ev.held_same_side_with_tri.values
-    R["数える組"] = ["主" if v == "×" else "重ね" for v in R.held_same_side_with_tri]
+    R["held_main"] = read("step_cf_held.csv").set_index("id").held_main.loc[ids].values                    # code/step_cf_held.py(数える表の行だけで作った)
+    R["数える組"] = ["主" if v == "×" else "重ね" for v in R.held_main]     # held_same_side_with_tri は前の列(比べるだけ)
     line, tri = read("step_bm3_items.csv.gz").set_index("id"), read("step_bm3_items_tri.csv.gz").set_index("id")
     is_tri = P["形"].values == "c"
     assert set(P.id[~is_tri]) <= set(line.index) and set(P.id[is_tri]) <= set(tri.index)

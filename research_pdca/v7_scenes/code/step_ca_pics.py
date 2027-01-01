@@ -15,7 +15,8 @@ np, pd, NS, MIN, K, read = CA.np, CA.pd, CA.NS, CA.MIN, CA.K, CA.read
 m1, m5, panel, F = P.m1, P.m5, P.panel, P.F
 OUT = HERE.parents[1] / "docs/research/v7_scenes/step_ca"
 GOLD, BLACK, GREY, RED, BLUE, PURPLE = P.GOLD, P.BLACK, P.GREY, P.RED, P.BLUE, (122, 60, 160)
-KEEP = set(re.findall(r"[RX]\d{4}|BL\d{4}", (HERE / "FINAL32.md").read_text().split("最後の 20")[-1].split("\n")[0]))
+_ln = next(v for v in (HERE / "FINAL32.md").read_text().split("\n") if v.startswith("- 最後の 20"))
+KEEP = set(re.findall(r"[RX]\d{4}|BL\d{4}", _ln))
 jst = lambda t: str(pd.Timestamp(t) + pd.Timedelta(hours=9))[5:16]
 e5 = m5["e"]
 at5 = lambda t: int(np.searchsorted(e5, NS(t), "left"))
@@ -49,6 +50,8 @@ def main(nos):
             if 5 < span <= 300: tp.append((name, a, b))
     picks += [tp[k] for k in rs.choice(len(tp), 2, replace=False)]
     R = R.set_index("id", drop=False)
+    de = d.end["M5"]
+    di = lambda f: (lambda j: f(int(np.searchsorted(de, e5[j], "left"))))      # 絵の足の番号 -> 計算の足の番号
     for no in nos:
         z = picks[no - 1]
         if no <= 4:
@@ -61,9 +64,10 @@ def main(nos):
                 name = f"三角の{'上' if sg > 0 else '下'}の線({tf})"
             else:
                 x, r = rows[i]; _k, line, _s = K.row_line(d, NS(x.time_utc), r, sg); name = r.name
+            line = di(line)
         if no <= 3:
             ic, ib, kn = at5(q.cross_t), at5(q.brk), at5(q.line_known_t)
-            mk = [(ic, float(m5["c"][ic]), "終値が線の先(ここから続く)", BLUE, sg > 0), (ib, float(m5["c"][ib]), "表の抜け(brk)", RED, sg < 0)]
+            mk = [(ic, float(m5["c"][ic]), "線の先の最初", BLUE, sg > 0), (ib, float(m5["c"][ib]), "表の抜け(brk)", RED, sg < 0)]
             lines = [(GOLD, line)]
             if q.late_cause.startswith("B"):
                 L = line(ib); lines.append((GREY, L + sg * read.Z))
@@ -78,7 +82,7 @@ def main(nos):
         elif no == 4:
             k5 = I["k5"].loc[i]; ic_, eD = at5(k5.C_t), at5(k5.D_t); far = m5["h"] if sg > 0 else m5["l"]
             seg = far[ic_ + 1:eD + 1] * sg; j = ic_ + 1 + int(np.argmax(seg))
-            mk = [(at5(k5[f"{k}_t"]), float(k5[f"{k}_px"]), k, BLUE, (k == "B") == (sg > 0)) for k in "ABCD"] + [(j, float(far[j]), "C の後に B より先", RED, sg > 0)]
+            mk = [(at5(k5[f"{k}_t"]), float(k5[f"{k}_px"]), k, BLUE, ((k == "B") == (sg > 0)) and k != "D") for k in "ABCD"] + [(j, float(far[j]), "C の後に B より先(一番先)", RED, sg > 0)]
             heads = [f"CA 4  {i}  {q['向き']}  {name}", f"C の後に B より先へ {q.ext_after_c_unit} 本分({q.ext_after_c_pips}pips)。4点は場面の時刻まで", "B は C の足より前までの一番遠い所なので、この伸びは B に入らない"]
             save(4, heads, dict(i0=max(0, at5(k5.A_t) - 8), i1=n5, title="5分足(日本時間。入る時刻まで)", marks=mk, lines=[(GOLD, line)]),
                  dict(i0=max(at1(k5.B_t) - 20, n1 - 240), i1=n1, title="1分足", marks=[], lines=[(GOLD, float(line(eD)))]))
@@ -90,7 +94,7 @@ def main(nos):
                 for tag in ("upper", "lower"):
                     ia, ib = (int(np.searchsorted(end, NS(y[f"{tag}_{k}_t"]), "left")) for k in "ab"); pa, pb = float(y[f"{tag}_a_px"]), float(y[f"{tag}_b_px"]); ln = (ia, pa, ib, (pb - pa) / (ib - ia))
                     key = (tf, y[f"{tag}_a_t"], y[f"{tag}_b_t"])
-                    if key not in seen: seen.add(key); lines.append((col, lambda j, ln=ln, tf=tf: float(read.v6h.at(ln, d.n_at(tf, read.prev5(d, j))))))
+                    if key not in seen: seen.add(key); lines.append((col, di(lambda j, ln=ln, tf=tf: float(read.v6h.at(ln, d.n_at(tf, read.prev5(d, j)))))))
                     lo5 = min(lo5, int(np.searchsorted(e5, end[ia], "left")))
                 j = at5(q.brk); mk.append((j, float(m5["c"][j]), f"{word} {i} {q['向き']}", col, sg > 0))
                 heads.append(f"{word}: {i} {q['向き']} {jst(q.brk)} 見つけた {jst(y.found_t)}  {'青' if col == BLUE else '赤'}の線(2本が同じ線は青だけ)")
