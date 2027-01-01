@@ -22,7 +22,8 @@ def main():
     plan = flags + [line[i] for i in rng.permutation(len(line))[:12]] + [tri[i] for i in rng.permutation(len(tri))[:15]]
     for r in plan:
         T = np.datetime64(r["入る時刻_utc"][:16], "ns"); x, x2 = T_.cut(d, T), T_.cut(d2, T)
-        a = (C.k38(d, r), C.DR.one(d, d2, r)["K39_zz_match"]); b = (C.k38(x, r), C.DR.one(x, x2, r)["K39_zz_match"])
+        L = lambda z: (lambda q: None if q is None else (q["ok"], q["up_n"], q["dn_n"]))(C.loose(z, r))
+        a = (C.k38(d, r), C.DR.one(d, d2, r)["K39_zz_match"], L(d)); b = (C.k38(x, r), C.DR.one(x, x2, r)["K39_zz_match"], L(x))
         n += 1; bad += a != b; got[r["形"]] = got.get(r["形"], 0) + 1
         if a != b: print("違う", r["id"], a, b)
         if time.time() - t0 > 60: break
