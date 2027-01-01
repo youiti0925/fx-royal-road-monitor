@@ -1,8 +1,8 @@
 # 数える前に門が止める物(手順 CI、2027-01-01)
 
 確かめ方:下書きを作業用の場所に写して study_gate.check と conditions_gate.check を動かした。勝ち負け・合計は計算していない。
-今の数:study_gate 125 件(前 125)、conditions_gate 44 件(前 44)。中身は良くなったが、門が数える物はまだ同じ。
-- study_gate の内訳:FIDELITY の missing 69、ASSUMPTIONS の未決 → 下の数、ほかに PREREG.md・SOURCES.md・OWNER_APPROVAL.md が無い、git の中でない、where が調査の外。
+今の数:study_gate 150 件(前 125)、conditions_gate 44 件(前 44)。SOURCES.md に CORE.csv を書くと引用の 13 件は消えて 137 件。増えたのは、仮の数字を前より多く書き出したから(未決 40 → 63)。
+- study_gate の内訳:FIDELITY の missing 69、ASSUMPTIONS の未決 63、引用 13、ほかに PREREG.md・SOURCES.md・OWNER_APPROVAL.md が無い、git の中でない、where が調査の外。
 - conditions_gate:in 1(K07)・part 42・no 2(K39・K59)。
 
 ## A. プログラムで直せる
