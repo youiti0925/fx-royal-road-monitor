@@ -18,6 +18,7 @@ sys.path.insert(0, str(H / "code")); sys.path.insert(0, str(H.parents[1] / "scri
 import picture_gate as gate
 import step_fb_common as C
 import step_fj_pics as P
+import step_fs9_read as NR
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -64,9 +65,10 @@ def sentence(k, v, row, S, answers):
     fill = dict(b="買い" if buy else "売り", u="上げ" if buy else "下げ", push="押し安値" if buy else "戻り高値", brk="割った" if buy else "越えた",
                 from_="天井" if buy else "床", to="床" if buy else "天井")
     if "{name}" in word:
-        m = re.search(r"(?:名前=|場面の型=)([^)( ]+)", why("K38")) or re.match(r"(.+?)の入る向き", why(k))
+        m = re.search(r"(?:名前=|場面の型=|見る型=)([^)( ]+)", why("K38")) or re.match(r"(.+?)の入る向き", why(k))
         assert m and m[1] != "無し", ("形の名前が分からない", S.i, k, why(k), why("K38"))
-        fill["name"] = m[1] + ("の線" if re.search("三角|ウェッジ|旗", m[1]) and k == "K33" else "の首の線" if k == "K33" else "")
+        name = NR.seen(S.i, m[1])                              # 三角・ウェッジは FS8 の新しい名前
+        fill["name"] = name + ("の線" if re.search("三角|ウェッジ|旗", name) and k == "K33" else "の首の線" if k == "K33" else "")
     if "{mt}" in word:
         m = re.search("二つの(山|底)", why(k)); fill["mt"] = m[0] if m else "二つの山・底"
     return word.format(**fill)
@@ -91,7 +93,7 @@ class Scene:
             e, v = C.tab("step_bj_e2").set_index("id").loc[i], C.tab("step_bn_events").set_index("id").loc[i]
             assert str(e.e2_t)[:16] == r["入る時刻_utc"][:16] and abs(float(e.e2_px) - E) < 1e-6, ("入る所が表と違う", i)
             self.level = float(v.line_px); self.line, info = F3.scene_line(B, i); self.lines = [self.line]
-            self.linename = str(info["name"]).split("(")[0]
+            self.linename = NR.scene(i, str(info["name"]).split("(")[0])
             bt, bp = t(e.e2_bottom_t), float(e.e2_bottom_px); kt, kp = t(e.e2_peak_t), float(e.e2_peak_px); ct = t(e.e2_break_t)
             assert t(v.brk_t) <= bt <= kt <= ct <= self.Te, ("順番が違う", i)
             self.marks = [(1, t(v.brk_t), self.level), (2, bt, bp), (3, ct, kp)]
@@ -103,7 +105,7 @@ class Scene:
             self.first = t(v.brk_t)
         else:
             q = C.tab("step_bl_tri").set_index("id").loc[i[:-3]]
-            self.lines, _ = F3.tri_lines(B, i); self.linename = str(q["name"])
+            self.lines, _ = F3.tri_lines(B, i); self.linename = NR.tri(i)
             brk = t(q.c_break_t); self.level = float(q.c_line_px); close = float(q.c_break_close)
             o, h, l, c = X.d.arr["M5"]; end = X.d.end["M5"].astype("datetime64[ns]"); n = int(np.searchsorted(end, self.Te))
             assert end[n] == self.Te and -.001 <= sg * (E - c[n]) <= .03 and end[n - 1] == brk and sg * (c[n] - c[n - 1]) > 0, ("確かめの足が表と違う", i)

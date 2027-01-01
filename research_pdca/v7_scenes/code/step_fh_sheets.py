@@ -19,6 +19,8 @@ def _load(n, p):
 
 
 picture_gate = _load("fhpg", ROOT / "scripts/picture_gate.py"); CHK = _load("fhck", HERE / "code/check_fixed_defects_by_designer.py")
+sys.path.insert(0, str(HERE / "code"))
+import step_fs9_read as NR
 import numpy as np, pandas as pd
 rd = CHK.rd
 OUT = ROOT / "docs/research/v7_scenes/step_fh"; W = Path("/tmp/claude-0/s/297670254253/scratchpad/fh/v4")
@@ -43,7 +45,7 @@ def prep_key():
     """控え(線・足)を作った元の指紋。元の表が変わると違う値になり、控えは使わせない。○×の答えは控えに入れない。"""
     M = main_rows()[["形", "向き", "入る時刻_utc"]]
     rows = hashlib.sha256(M.to_csv().encode()).hexdigest()[:8]
-    return rows + sha(*[TAB / f"{n}.csv.gz" for n in ("step_cy_trades", "step_bl_tri", "step_cx2_tri_confirmed", "step_bj_pre", "step_bj_e2")], Path(C_D65))
+    return rows + sha(*[TAB / f"{n}.csv.gz" for n in ("step_cy_trades", "step_bl_tri", "step_cx2_tri_confirmed", "step_bj_pre", "step_bj_e2", "step_fs8_names", "step_fs9_scene_names")], Path(C_D65))
 
 
 def answer_key():
@@ -155,16 +157,17 @@ def prep(k, n):
     if k == 0:
         (W / "bars.tmp").write_bytes(pickle.dumps({tf: (tuple(np.asarray(v) for v in d.arr[tf]), np.asarray(d.end[tf])) for tf in MIN})); (W / "bars.tmp").replace(W / "bars.pkl"); hi_bars(d)
     M = main_rows(); _ = c.S
-    cy = c.T.set_index("id")["線の種類"]; tri = rd("step_cx2_tri_confirmed"); e5 = d.end["M5"]; out = {}
+    cy = c.T.set_index("id")["線の種類"]; e5 = d.end["M5"]; out = {}
     for i, r in M.iloc[k::n].iterrows():
         T = NS(r["入る時刻_utc"]); back = None; name = ""
         if r["形"] == "c_cf":
-            j = i[:-3]; fns = [c.tri_fn(j, True), c.tri_fn(j, False)]; name = f"三角の線({tri.at[j, 'name']}・上下2本)"; q = c.bl.loc[j]
+            j = i[:-3]; fns = [c.tri_fn(j, True), c.tri_fn(j, False)]; name = f"三角の線({NR.tri(i)}・上下2本)"; q = c.bl.loc[j]
             anchors = [(q.tf, q[f"{u}_{x}_t"], float(q[f"{u}_{x}_px"])) for u in ("upper", "lower") for x in "ab"]
         else:
             x, G, B3 = c.S[i]; s = C.J.scene(d, x, G, B3[i]); fns = [s["fn"]]; back = NS(s["r"].after_touch_t); z = s["r"]
             name = cy.get(i, "") or c.pre.at[i, "line_name"]
             if name == "型の線:型なしの線": name = "線(型なし)"
+            name = NR.scene(i, name)                                              # 三角・ウェッジは FS8 の新しい名前
             anchors = [(z.tf, str(t)[:16], float(v)) for t, v in ((z.a_t, z.a_px), (z.b_t, z.b_px)) if str(t) and str(v)]
         lines = {}
         for tf, nb in (("H1", 60), ("M5", 330), ("M15", 330)):
