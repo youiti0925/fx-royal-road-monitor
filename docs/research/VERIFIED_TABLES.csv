@@ -1,0 +1,5 @@
+table,sha,when_utc,what
+research_pdca/v7_scenes/tables/step_fs6_cols.csv.gz,7f9b2ac4f7d6f645,2027-01-01T17:41:01,K33 K34 K38 K39 と軸B。別計算 check_step_fs5_by_designer で説明できない違い 0
+research_pdca/v7_scenes/tables/step_gb_k31.csv.gz,5cfa39846c59d258,2027-01-01T17:41:02,流れの始点を取り直した 73 行が別計算 k31over と同じ。×→○ は 12 行だけ
+research_pdca/v7_scenes/tables/step_rh3_tri4.csv.gz,38559b1a1c976c43,2027-01-01T17:41:02,三角 407 行。線の値段は作り直して違い 0(作業役の照らし)。損切りの目印は AI が 106 行見て越え 0
+research_pdca/v7_scenes/tables/step_dw7_main.csv.gz,9304709a0b33c084,2027-01-01T17:41:02,"主と重ね 2,575 行。入る値段・損切りは文だけからの作り直し(FZ)と全部一致"
