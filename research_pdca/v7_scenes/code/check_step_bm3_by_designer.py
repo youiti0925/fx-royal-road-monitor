@@ -1,0 +1,32 @@
+"""実験。観測専用。AI(設計)が、係のコードを読み込まずに BM3 の変わった列を元の表から作り直して比べる。勝ち負けは数えない。"""
+import pandas as pd
+D='research_pdca/v7_scenes/tables/'
+R=lambda f:pd.read_csv(D+f,comment='#',dtype=str,keep_default_na=False).set_index('id')
+b=R('step_bm3_items.csv.gz');g=R('step_bb6_rows.csv.gz').reindex(b.index);n=R('step_bu_neck.csv.gz').reindex(b.index);old=R('step_bm2_items.csv.gz').reindex(b.index)
+def cmp(k,w,base=b):
+    d=base.index[base[k]!=w];print(k,'○',int((base[k]=='○').sum()),'違い',len(d),[(i,base.at[i,k],w[i]) for i in d[:4]])
+def ox(s):return s.map(lambda v:{'True':'○','False':'×','1':'○','0':'×'}.get(v,v))
+ok,dp=ox(g.k43_returns_ok),ox(g.k43_depth_ok_movepre_scene)
+print('値の種類',ok.value_counts().to_dict(),dp.value_counts().to_dict())
+cmp('K43',pd.Series(['×' if '×' in p else '○' if p==('○','○') else '分からない' for p in zip(ok,dp)],b.index))
+x=pd.to_numeric(g.k43_depth_atr_movepre_scene);r=pd.to_numeric(g.k43_returns)
+cmp('K43',pd.Series(['○' if 1<=q<=2 and .3<=z<=1 else '×' for q,z in zip(r,x)],b.index))
+print('深さ',x.describe().round(2).to_dict(),'戻り回数',r.value_counts().sort_index().head(6).to_dict())
+sl=pd.to_numeric(b.bi2_k22_slant_dist_atr5,errors='coerce')
+cmp('K22',pd.Series(['○' if t=='1' or d<=2 else '×' for t,d in zip(b.bi_rep_type,sl)],b.index))
+nk=b.bi_rep_type=='2';print('K53 変わった行',int((b.K53!=old.K53).sum()),'首の行だけか',bool(nk[b.K53!=old.K53].all()),(old.K53+'→'+b.K53)[b.K53!=old.K53].value_counts().to_dict())
+E8=['上の足の向き','ダウの形','支え・抵抗','型','ローソク足','指標','ファンダ','損切りの位置']
+k8=b[['K47_'+e for e in E8]];print('8項目の答え',k8.stack().value_counts().to_dict())
+print('K48 ○ の行の「分からない」の数',(k8[b.K48=='○']=='分からない').sum(axis=1).value_counts().to_dict())
+cmp('K48',pd.Series(['×' if (q=='×').any() else b.K48[i] if (q=='分からない').any() else '○' for i,q in k8.iterrows()],b.index))
+c=lambda k:b[k].value_counts().to_dict()
+q=[z for z in b.columns if z.startswith('K50_') and z[4:5] in '12356' and not z.endswith('_reason')];print(q)
+cmp('K50',pd.Series(['×' if (v=='×').any() else '分からない' if (v!='○').any() else '○' for _,v in b[q].iterrows()],b.index))
+ch=pd.Series(['○' if not ('×' in (h,e)) else '×' for h,e in zip(n.neck_head_out,n.neck_is_extreme)],b.index)
+print('K33',c('K33'),'K38',c('K38'));m=b.K33=='○';print('K33 ○ で形がはっきりしない行',int((ch[m]=='×').sum()),'前が○でない行',int((b.K33_name_only[m]!='○').sum()));print('K47',c('K47'),'K49',c('K49'))
+print('変わった項目',{k:int((b[k]!=old[k]).sum()) for k in b.columns if len(k)==3 and k[0]=='K' and (b[k]!=old[k]).any()})
+w=pd.Series(['○' if 1<=q<=2 and .3<=z<=1 else '×' for q,z in zip(r,x)],b.index);print('K43 違いの深さ',sorted(set(x[w!=b.K43])),'回数',sorted(set(r[w!=b.K43])))
+w=pd.Series(['○' if t=='1' or d<=2 else '×' for t,d in zip(b.bi_rep_type,sl)],b.index);print('K22 違いの距離',sorted(set(sl[w!=b.K22])))
+bad=b.index[(b.K33=='○')&(ch=='×')];print(b.loc[bad,['bi_rep_type','K33_raw','K38_name_prev','pattern_name','K25','K38']].to_string())
+why=pd.concat([b.loc[(b.K48=='○')&(b['K47_'+e]=='分からない'),'K47_'+e+'_reason'].map(lambda s,e=e:e+':'+s[:26]) for e in E8]);print(why.value_counts().head(20).to_string())
+P=R('step_bp_main.csv').index;P=[i for i in P if i in b.index];print('主の線の行',len(P),{k:int((b.loc[P,k]=='○').sum()) for k in('K22','K29','K30','K33','K38','K43','K48','K49','K50','K53')},'8つ全部○',int((k8.loc[P]=='○').all(axis=1).sum()))
