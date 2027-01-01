@@ -86,7 +86,7 @@ class Book:
 
     def sheet(self, ids, path, no):
         fig = plt.figure(figsize=(18, 12), dpi=100)
-        outer = fig.add_gridspec(2, 3, left=.035, right=.995, top=.915, bottom=.028, wspace=.13, hspace=.2)
+        outer = fig.add_gridspec(2, 3, left=.035, right=.975, top=.915, bottom=.028, wspace=.13, hspace=.2)
         drawn = {}
         for slot, i in enumerate(ids):
             r = self.T.loc[i].to_dict(); sg = 1 if r["向き"] == "買い" else -1; px, stop, tp = (float(r[k]) for k in ("入る値段", "損切り", "利確"))
@@ -105,7 +105,7 @@ class Book:
         fig.suptitle(f"実験・観測専用(入ってよいではない)  DG {no}   橙=線  黒=入る値段  赤=損切り  緑=利確  紫の三角=抜けた足  茶の丸=戻った足  時刻は日本時間・入る時刻まで", fontsize=13, y=.988)
         fig.canvas.draw(); hit = overlaps(fig)
         buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=100); plt.close(fig)
-        Image.open(buf).convert("RGB").quantize(64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+        Image.open(buf).convert("RGB").save(path, optimize=True)
         return drawn, hit
 
 
@@ -118,13 +118,13 @@ def overlaps(fig):
                 if not min(lim) <= tk.get_loc() <= max(lim): texts = [t for t in texts if t is not tk.label1 and t is not tk.label2]
     box = [(t.get_text(), t.get_window_extent(rend)) for t in texts]
     pairs = [(a[:20], b[:20]) for n, (a, p) in enumerate(box) for b, q in box[n + 1:] if min(p.x1, q.x1) - max(p.x0, q.x0) > 1 and min(p.y1, q.y1) - max(p.y0, q.y0) > 1]
-    out = sum(p.x0 < -1 or p.y0 < -1 or p.x1 > fig.bbox.width + 1 or p.y1 > fig.bbox.height + 1 for _t, p in box)
-    return pairs, int(out), len(box)
+    gone = [t[:20] for t, p in box if p.x0 < -1 or p.y0 < -1 or p.x1 > fig.bbox.width + 1 or p.y1 > fig.bbox.height + 1]; out = (len(gone), gone)
+    return pairs, out, len(box)
 
 
 def plan(book):
     """-> 表(id, 紙, 場所, 後の値動きが先に写る)。写る = 前か同じ紙の後の場面の窓に、この場面の入った後 24 時間の足がある。"""
-    T = book.T.assign(t=book.T["入る時刻_utc"]).sort_values(["t", "id"]); ids = T.id.tolist(); size = -(-len(ids) // N)
+    T = book.T.reset_index(drop=True); T = T.assign(t=T["入る時刻_utc"]).sort_values(["t", "id"]); ids = T.id.tolist(); size = -(-len(ids) // N)
     rows = [dict(id=i, 紙=k % size + 1, 場所=k // size + 1) for k, i in enumerate(ids)]
     P = pd.DataFrame(rows); when = np.array([NS(t) for t in T.t]); d = book.c.d
     start = np.array([min(d.end[tf][max(0, d.n_at(tf, t) - nb)] - np.timedelta64(5 if tf == "M5" else 60, "m") for tf, nb in BARS) for t in when])
@@ -153,6 +153,6 @@ if __name__ == "__main__":
         else:
             other = f"手順BJの表 {E.e2_line_px[i]}"; got = [round(drawn[(i, tf)][0], 3) for tf in ("M5", "H1")]
         print(i, "描いた線(5分の右端, 1時間の右端)", got, "表", tab, other, "差", [round(g - tab, 3) for g in got], "抜け", r["brk_fix"], "入る", r["入る時刻_utc"], "値段", r["入る値段"], r["損切り"], r["利確"])
-    t0 = time.time(); P = plan(book); P.to_csv(OUT.parents[3] / "research_pdca/v7_scenes/tables/step_dg_plan.csv", index=False)
+    t0 = time.time(); P = plan(book); P.to_csv(HERE / "tables/step_dg_plan.csv", index=False)
     n = len(book.T); sheets = -(-n // N)
     print("全部", n, "場面", sheets, "枚  描く時間", round(sheets * sec / 60, 1), "分  大きさ", round(sheets * p.stat().st_size / 1e6, 1), "MB  後の値動きが先に写る行", int((P["後の値動きが先に写る"] == "○").sum()), "plan", round(time.time() - t0, 1), "秒")
