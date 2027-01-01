@@ -1,0 +1,9 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bn/BN_01.png,三角の名前,yes,上の線も下の線も上がっている。上昇くさびで合う
+docs/research/v7_scenes/step_bn/BN_02.png,三角の名前,yes,上の線も下の線も下がっている。下降くさびで合う
+docs/research/v7_scenes/step_bn/BN_03.png,三角の名前,yes,上の線はゆるく下がり、下の線は上がる。対称三角で合う
+docs/research/v7_scenes/step_bn/BN_04.png,同じ抜けのまとめ,yes,ほぼ同じ 2 本の下向きの線。同じ抜けで合う
+docs/research/v7_scenes/step_bn/BN_05.png,同じ抜けのまとめ,yes,ほぼ同じ 2 本の上向きの線。同じ抜けで合う。持っている間 ○
+docs/research/v7_scenes/step_bn/BN_06.png,同じ抜けのまとめ,yes,同じ足で 5 つの三角を一度に抜けている。1 回で合う
+docs/research/v7_scenes/step_bn/BN_07.png,三角の45項目,half,○× の理由は合う。入る値段・損切り・利確を使う K10 K53 K54 K56 K57 が「まだ」のまま
+docs/research/v7_scenes/step_bn/BN_08.png,三角の45項目,half,○× の理由は合う(0.6 pips しか抜けていないので K28 ×)。K10 K53 K54 K56 K57 が「まだ」のまま

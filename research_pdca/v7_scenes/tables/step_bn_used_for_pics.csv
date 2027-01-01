@@ -1,0 +1,10 @@
+# 手順BN の絵。乱数の種 20270113(6枚目だけは一番行の多い組)。選ぶのに入った後の事は使っていない。
+no,kind,key
+BN_01,name,BL0413
+BN_02,name,BL0010
+BN_03,name,BL0304
+BN_04,event,E30_03383
+BN_05,event,E30_04894
+BN_06,event,E30_05780
+BN_07,items,BL0208
+BN_08,items,BL0164
