@@ -36,11 +36,11 @@ def candles(ax, o, h, l, c, end, title):
 
 def room(ax, lo, hi):
     """上に文字の段を作る。-> 段の y"""
-    span = hi - lo; ax.set_ylim(lo - span * .06, hi + span * .26); return lambda k: hi + span * (.07 + .075 * k)
+    span = hi - lo; ax.set_ylim(lo - span * .06, hi + span * .34); return lambda k: hi + span * (.07 + .065 * k)
 
 
 def tag(ax, i, row, word, col, top):
-    ax.axvline(i, color=col, ls=":", lw=1, ymax=.80); ax.text(i, top(row), word, color=col, fontsize=10, ha="center", va="bottom", bbox=dict(fc="white", ec="none", pad=.5))
+    ax.axvline(i, color=col, ls=":", lw=1, ymax=.77, zorder=.5); ax.text(i, top(row), word, color=col, fontsize=10, ha="center", va="bottom", bbox=dict(fc="white", ec="none", pad=.5))
 
 
 def finish(fig, name, head, lines):
@@ -64,8 +64,8 @@ def pic_k24(B, R, want, no):
     tag(ax, brk - a, 2, "抜けた足", "#6a1b9a", top)
     if got["touch_t"]: tag(ax, ix(got["touch_t"]) - a, 1, "帯に戻った足", "#b35c00", top)
     if got["first_t"]: tag(ax, ix(got["first_t"]) - a, 0, "ひげの足", "#c62828", top)
-    ax.text(ix(got["back_t"]) - a, top(2), "返した足=行", fontsize=10, ha="right", bbox=dict(fc="white", ec="none", pad=.5))
-    ax.legend(loc="lower left" if sg > 0 else "upper left", fontsize=10, framealpha=.9) if False else fig.legend(loc="lower right", bbox_to_anchor=(.995, .10), fontsize=10)
+    ax.text(ix(got["back_t"]) - a, top(3), "返した足=行", fontsize=10, ha="right", bbox=dict(fc="white", ec="none", pad=.5))
+    fig.legend(loc="lower right", bbox_to_anchor=(.995, .10), fontsize=10)
     finish(fig, f"CC_{no:02d}", f"CC_{no:02d}  {i}  {y['side']}  K24(水平の線。線は15分足の山谷)  今の列: {got['K24']}",
            ["帯の幅をどの足で測るか", "", "コード: 水平の線は 5分足の ATR", f"  → 帯 ±{100 * w:.1f}pips、答え {got['K24']}", "私の前の作り直し: 線の足の ATR", f"  → 帯 ±{100 * w15:.1f}pips、答え {U.set_index('id').bv_rebuild[i]}", "",
             f"帯に戻った足 {got['touch_t'][11:] or 'なし'}(UTC)", f"ひげの足 {got['first_t'][11:] or 'なし'}", f"返した足 {got['back_t'][11:]}"])
@@ -107,9 +107,9 @@ def pic_name(d, changed, no):
     for ln, col, word in ((U, "#b8860b", "上の線"), (Dn, "#6a1b9a", "下の線")):
         xs = np.arange(ln[0], n); ys = [float(at(ln, j)) for j in xs]; vals += ys; ax.plot(xs - a, ys, color=col, lw=1.6, label=word)
         ax.plot([ln[0] - a, ln[2] - a], [float(at(ln, ln[0])), float(at(ln, ln[2]))], "o", color=col, ms=7)
-    ax.plot([left - a, left - a], [float(at(Dn, left)), float(at(U, left))], color="#00695c", lw=3, label=f"型の高さ {x.height_pips}pips")
+    ax.plot([left - a - 2.5] * 2, [float(at(Dn, left)), float(at(U, left))], color="#00695c", lw=2, zorder=.5, label=f"型の高さ {x.height_pips}pips(足を隠さないよう横にずらして描く)")
     top = room(ax, min(l.min(), min(vals)), max(h.max(), max(vals)))
-    tag(ax, left - a, 0, "高さを測る所", "#00695c", top)
+    tag(ax, left - a - 2.5, 0, "高さを測る所", "#00695c", top)
     fig.legend(loc="lower right", bbox_to_anchor=(.995, .10), fontsize=10)
     H = float(x.height_pips)
     finish(fig, f"CC_{no:02d}", f"CC_{no:02d}  {i}  線の型の名前  ATR の決め方: {r.k38_name_slope} → 高さの10%: {x.k38_name_flat_height}",

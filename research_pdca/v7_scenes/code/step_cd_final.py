@@ -17,6 +17,51 @@ def read(f):
 
 
 # ---- 45項目の主の答え(列ごとの元。対応表は tables/step_bm3_map.csv)----
+# K01 大きい向き(金利ほか)を記録 : step_bm3_items(_tri).K01 ← 線の行は step_bh_table.csv.gz の K01_agree / code/step_bh_table.py
+# K02 指標と発言の予定表がある : step_bm3_items(_tri).K02 ← 線の行は step_bg2_table.csv.gz の K02_2y / code/step_bg2_table.py
+# K03 前後60分に強い指標がない : step_bm3_items(_tri).K03 ← 線の行は items45_{p}.csv.gz の K03 / code/items45.py
+# K05 口先介入の言葉・介入帯 : step_bm3_items(_tri).K05 ← 線の行は step_bg2_table.csv.gz の K05_2y / code/step_bg2_table.py
+# K06 急落・急騰の逆張りをしない : step_bm3_items(_tri).K06 ← 線の行は step_bs_k06.csv.gz の K06_fix_after_rise_only / code/step_bs_k06.py
+# K07 週・日・4時間・1時間の向き : step_bm3_items(_tri).K07 ← 線の行は items45_{p}.csv.gz の K07 / code/items45.py
+# K08 上の足に逆らわない : step_bm3_items(_tri).K08 ← 線の行は step_bh_table.csv.gz の K08_strict_fs / code/step_bh_table.py
+# K09 上の足の帯か線に届いた : step_bm3_items(_tri).K09 ← 線の行は step_by_k09.csv.gz の K09_fix_wide / code/step_by_k09.py
+# K10 先の壁が遠い : step_bm3_items(_tri).K10 ← 線の行は step_ba2_{p}.csv.gz の K10s_tf / code/step_ba2_table.py
+# K13 ダウの形を分類 : step_bm3_items(_tri).K13 ← 線の行は step_bx_fix.csv.gz の K13_fix / code/step_bx_fix.py
+# K14 押し安値・戻り高値が生きている : step_bm3_items(_tri).K14 ← 線の行は step_bt_k14.csv.gz の k14_scene_held_fix / code/step_bt_k14.py
+# K15 入る足の流れと同じ向き : step_bm3_items(_tri).K15 ← 線の行は step_bf3_table.csv.gz の K15_big / code/step_bf3_table.py
+# K17 斜めの線が所有者の引き方 : step_bm3_items(_tri).K17 ← 線の行は step_bf2_table.csv.gz の K17_both / code/step_bf2_table.py
+# K18 一番急か一番外の線 : step_bm3_items(_tri).K18 ← 線の行は step_be_{p}.csv.gz の K18_j1_either / code/step_be_table.py
+# K20 足した条件で線が消えない : step_bm3_items(_tri).K20 ← 線の行は step_bi3_table.csv.gz の k20_no_loss_true / code/step_bi3_table.py
+# K22 斜めの線を使っている : step_bm3_items(_tri).K22 ← 線の行は step_bm3_items.csv.gz の K22 / code/step_bm3_build.py
+# K23 水平の線の4条件 : step_bm3_items(_tri).K23 ← 線の行は step_bc5_{p}.csv.gz の bc5_K23_any4_1_k05 / code/step_bc5_table.py
+# K24 帯に戻って反転 : step_bm3_items(_tri).K24 ← 線の行は step_bb6_rows.csv.gz の k24_reject3_wick05 / code/step_bb6_table.py
+# K25 狭まる型の中ではない : step_bm3_items(_tri).K25 ← 線の行は step_bm3_items.csv.gz の K25 / code/step_bm3_build.py
+# K27 抜けの3つのしるし : step_bm3_items(_tri).K27 ← 線の行は step_bi_table.csv.gz の K27_strict_10 / code/step_bi_table.py
+# K28 終値の実体で抜けた : step_bm3_items(_tri).K28 ← 線の行は items45_{p}.csv.gz の K28 / code/items45.py
+# K29 3つの根拠がそろう : step_bm3_items(_tri).K29 ← 線の行は step_bm3_items.csv.gz の K29 / code/step_bm3_k29.py → step_bm3_build.py
+# K30 根拠が2つ以上 : step_bm3_items(_tri).K30 ← 線の行は step_bm3_items.csv.gz の K30 / code/step_bm3_build.py
+# K31 50〜61.8%の戻りの帯 : step_bm3_items(_tri).K31 ← 線の行は step_bi3_table.csv.gz の k31C_in_zone_fix / code/step_bi3_table.py
+# K33 下の足の反転の型 : step_bm3_items(_tri).K33 ← 線の行は step_bm3_items.csv.gz の K33 / code/step_bm3_build.py
+# K34 二つの山(底)の高さがそろう : step_bm3_items(_tri).K34 ← 線の行は step_bf5_table.csv.gz の K34_body05 / code/step_bf5_table.py
+# K36 役割が変わった線 : step_bm3_items(_tri).K36 ← 線の行は step_bd_table.csv.gz の K36 / code/step_bd_table.py
+# K38 どの型か認識した : step_bm3_items(_tri).K38 ← 線の行は step_bm3_items.csv.gz の K38 / code/step_bm3_build.py
+# K39 波形を形として認識 : step_bm3_items(_tri).K39 ← 線の行は items45_{p}.csv.gz の K39 / code/items45.py
+# K40 帯の中の反転の足 : step_bm3_items(_tri).K40 ← 線の行は step_bs_k40.csv.gz の K40_harami / code/step_bs_k40.py
+# K41 確認の足の名前 : step_bm3_items(_tri).K41 ← 線の行は step_bm2_derived.csv.gz の K41_main / code/step_bm2_build.py
+# K42 実体がATR1倍以上 : step_bm3_items(_tri).K42 ← 線の行は step_bi_table.csv.gz の k42_from_break_1atr / code/step_bi_table.py
+# K43 戻って返した(2つ目の波) : step_bm3_items(_tri).K43 ← 線の行は step_bm3_items.csv.gz の K43 / code/step_bm3_build.py
+# K44 指標だけで入らない : step_bm3_items(_tri).K44 ← 線の行は step_be_{p}.csv.gz の K44 / code/step_be_table.py
+# K45 指標を状態に合わせて読む : step_bm3_items(_tri).K45 ← 線の行は step_bi_table.csv.gz の k45_state_verdict / code/step_bi_table.py
+# K47 8項目を記録 : step_bm3_items(_tri).K47 ← 線の行は 作り直し(step_bm3_build.py の中で、ほかの項目から) / code/step_bm3_build.py
+# K48 割れていない : step_bm3_items(_tri).K48 ← 線の行は 作り直し(step_bm3_build.py の中で、ほかの項目から) / code/step_bm3_build.py
+# K49 5軸の数 : step_bm3_items(_tri).K49 ← 線の行は 作り直し(step_bm3_build.py の中で、ほかの項目から) / code/step_bm3_build.py
+# K50 6つの問い : step_bm3_items(_tri).K50 ← 線の行は 作り直し(step_bm3_build.py の中で、ほかの項目から) / code/step_bm3_build.py
+# K52 決めた値を後で動かさない : step_bm3_items(_tri).K52 ← 線の行は step_bm_derived.csv.gz の K52_s6t10 / code/step_bm_build.py
+# K53 損切りは根拠が崩れる所 : step_bm3_items(_tri).K53 ← 線の行は step_bm3_items.csv.gz の K53 / code/step_bm3_build.py
+# K54 損切りが固定幅だけでない : step_bm3_items(_tri).K54 ← 線の行は step_bm_derived.csv.gz の K54_s6 / code/step_bm_build.py
+# K56 利確が損切りの2倍以上 : step_bm3_items(_tri).K56 ← 線の行は step_ba5_t10.csv.gz の K56_s6_t10 / code/check_step_ba4_by_designer.py
+# K57 利確が目に見える目標 : step_bm3_items(_tri).K57 ← 線の行は step_bm_derived.csv.gz の K57_t10 / code/step_bm_build.py
+# K59 結果の後の振り返り : step_bm3_items(_tri).K59 ← 線の行は items45_{p}.csv.gz の K59 / code/items45.py
 
 ITEMS = [l for l in pd.read_csv(HERE / "items45.csv", comment="#", dtype=str).id]
 COMPARE = ("K22_by K43_returned K43_bv entry_strategy_bv K53_second K28_bv K29_bm2 K36_bz K36_flip_only K56_spread K33_name_only pattern_name K38_name_prev "
@@ -25,7 +70,7 @@ FLAGS = "risk rr t7_rr late stop_inside stop_in_push e2_status t10_src".split() 
 # 勢い: step_ca_entry(code/step_ca_build.py)。主の j5 は j5b_fix(FIX_HISTORY 188)。入った後の列(ext_*・xBCD・xD・exit_window・reentry)は持ってこない
 CA = "j1 j2 j3 j4 j4r j5b_fix j5b_ca j5_fix j2_strict j6 ok_count brk_fix".split()
 VOCAB = {"○", "×", "まだ", "対象外", "分からない", "付けられない", "数えた後"}
-AFTER = re.compile(r"出た|出る時|伸び|勝|負け|損益|結果|exit|ext_|after_entry|reentry|xB|xC|xD|result|win|loss|pnl|t_new|first_cond|held_from|event_n$|_out$", re.I)
+AFTER = re.compile(r"出た|出る時|伸び|勝|負け|損益|結果|exit|ext_|after_entry|reentry|xB|xC|xD|result|(?<![a-z])win(?![a-z])|loss|pnl|t_new|first_cond|held_from|event_n$|_out$", re.I)
 STAMP = re.compile(r"20\d\d-\d\d-\d\d[T ]\d\d:\d\d")
 
 
