@@ -106,11 +106,15 @@ class Scene:
         else:
             q = C.tab("step_bl_tri").set_index("id").loc[i[:-3]]
             self.lines, _ = F3.tri_lines(B, i); self.linename = NR.tri(i)
-            brk = t(q.c_break_t); self.level = float(q.c_line_px); close = float(q.c_break_close)
+            # 三角の確かめ後: 足は step_cx2_tri_confirmed(0.3ATR に届いた足 → 次の足 → 入る)。step_bl_tri の c_break_t は最初に外で終わった足で、直前の足とは限らない
+            b = C.tab("step_cx2_tri_confirmed").set_index("id").loc[i[:-3]]
+            brk = t(b["届いた足_終わり"]); assert t(b["次の足_終わり"]) == self.Te and (b["確かめ_向き"] == up), ("確かめの表と入る時刻・向きが違う", i)
             o, h, l, c = X.d.arr["M5"]; end = X.d.end["M5"].astype("datetime64[ns]"); n = int(np.searchsorted(end, self.Te))
             assert end[n] == self.Te and -.001 <= sg * (E - c[n]) <= .03 and end[n - 1] == brk and sg * (c[n] - c[n - 1]) > 0, ("確かめの足が表と違う", i)
+            close = float(c[n - 1]); self.level = float(F3.line_at(X.d, self.lines[0 if sg > 0 else 1], end[n - 1:n])[0])
+            assert sg * (close - self.level) > 0, ("届いた足の終値が線の外でない", i, close, self.level)
             self.marks = [(1, brk, close), (2, self.Te, float(c[n])), (3, self.Te, E)]
-            self.why = [f"① {jst(brk, True)}  {self.linename}の{up}の線 {px(self.level)} を、5 分足の終わりで{up}に抜けた",
+            self.why = [f"① {jst(brk, True)}  5 分足の終わりが、{self.linename}の{up}の線 {px(self.level)} より{up}で終わった",
                         f"② {jst(self.Te)}  次の 5 分足もさらに{up}で終わった(だましでない確かめ)",
                         f"③ その終わりの値段 {px(E)}({'買値' if sg > 0 else '売値'})で{buy}"]
             self.stopword = f"直前の{'谷' if sg > 0 else '山'} {jst(q.c_stop_swing_t)} の少し{where}" if abs(float(q.c_stop_px) - st) < 1e-6 else ""
@@ -228,7 +232,7 @@ def sheet_b(S, answers, src, W):
     got = {k: str(answers.get(k, {}).get(S.i, "") or "") for k, _, _ in W}
     assert set(got.values()) <= set(COL), ("知らない答え", set(got.values()))
     judge, rec = [x for x in W if x[2]["区分"] != "記録"], [x for x in W if x[2]["区分"] == "記録"]
-    for k, _, _ in rec: assert got[k] == ("まだ" if k == "K59" else "○"), ("記録の項目が○でない", S.i, k, got[k])
+    for k, _, _ in rec: assert got[k] == ("まだ" if k == "K59" else "○") or (k == "K56" and got[k] == "×" and not S.ok), ("記録の項目が○でない", S.i, k, got[k])   # 2倍に足りない行は K56 が × で正しい
     count = {k: sum(got[x[0]] == k for x in judge) for k in COL}
     blocks = []
     for n, name in enumerate(STEPS, 1):

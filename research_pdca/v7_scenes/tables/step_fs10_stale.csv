@@ -1,0 +1,41 @@
+# 実験。観測専用 / 売買未使用。手順FS10(code/step_fs10_stale.py)。値の欄と答え・理由の食い違い。勝ち負けは無い。
+項目,値の列,答えの元,今の元,正しい元,食い違い行数,うち主,例,新しい方,注,数えた後に読む
+K36,K36_kept,e2=step_ea_k36 c=step_ea_k36 c_cf=step_cx2_trirows5,e2=step_ea_k36:K36_kept c=step_ea_k36:K36_kept c_cf=step_ea_k36:K36_kept,(前の決め方の答え。残すなら列名に前),446,271,R0014(まだ/今×) R0111(まだ/今×) R0114(まだ/今×),答え・理由の側,今の K36 と違うのは決め方が替わったため,step_ed_report
+K38,K38_name,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dl2d_k38:K38_name c=step_dl2d_k38:K38_name c_cf=step_dl2d_k38:K38_name,step_fs9_cols:K38_name,441,221,R0017(上昇三角→二つの底) R0039(空→三つの底) R0045(空→二つの底),答え・理由の側,,step_ed_report
+K38,K38_side,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dl2d_k38:K38_side c=step_dl2d_k38:K38_side c_cf=step_dl2d_k38:K38_side,作り直しが要る(型から。首の型=同じ・逆・崩れた、線=どちらへも),407,203,R0017(どちらへも抜ける型→同じ) R0039(型なし→同じ) R0045(型なし→同じ),答え・理由の側,,step_ed_report
+K38,K38_dir,step_fs9_cols(設定の表はまだ step_fs4_cols),step_ee_marks:K38_dir(数える時の印の表),step_fs9_cols:K38_dir,391,192,R0039(対象外→○) R0045(対象外→○) R0211(対象外→○),答え・理由の側,,step_ed_report
+K38,K38_型の向き,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb_cols:K38_型の向き c=step_fb_cols:K38_型の向き c_cf=step_fb_cols:K38_型の向き,step_fs9_cols:K38_型の向き,380,185,R0039(型が無い→買い) R0045(型が無い→買い) R0211(型が無い→売り),答え・理由の側,,step_ed_report
+K38,K38_入る向きと型の向きが同じ,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb_cols:K38_入る向きと型の向きが同じ c=step_fb_cols:K38_入る向きと型の向きが同じ c_cf=step_fb_cols:K38_入る向きと型の向きが同じ,step_fs9_cols:K38_入る向きと型の向きが同じ,377,182,R0039(型が無い→○) R0045(型が無い→○) R0211(型が無い→○),答え・理由の側,,step_ed_report
+K38,K38_kind,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dl2d_k38:K38_kind c=step_dl2d_k38:K38_kind c_cf=step_dl2d_k38:K38_kind,作り直しが要る(step_fs9_cols:K38_理由 の型から),335,166,R0017(線の型→首の型) R0039(型なし→首の型) R0045(型なし→首の型),答え・理由の側,,step_ed_report
+K38,K38_main,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dl2d_k38:K38_main c=step_dl2d_k38:K38_main c_cf=step_dl2d_k38:K38_main,step_fs9_cols:K38_main,303,158,R0009(○→×) R0047(○→×) R0124(○→×),答え・理由の側,,step_ed_report
+K33,K33_main_状態,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dt_k33:状態 c=step_dt_k33:状態 c_cf=step_cx2_trirows5:K33_why,作り直しが要る(step_fs9_cols:K33_理由 の抜けの状態),301,159,R0007(型なし→戻って返した) R0018(はっきり抜けた→抜けた後に線へ戻った) R0021(型なし→抜けていない),答え・理由の側,理由に抜けの状態が無い行(形が弱い・逆の型)は数えない,step_ed_report
+K29/K30,軸_型の近さ,step_ck_stage2,e2=step_fb2_cols:ax_pat_fb2 c=step_fb2_cols:ax_pat_fb2 c_cf=step_fb2_cols:ax_pat_fb2,step_fs9_cols:軸_型の近さ(見る型の値段),145,83,R0096(○→対象外) R0244(×→○) R0397(○→対象外),答え・理由の側,K29・K30 の二段の入力。○かどうかの違いだけ数えた,
+K47,型の抜けの理由,step_ck_stage2,e2=step_ck_facts:型の抜けの理由 c=step_ck_facts:型の抜けの理由 c_cf=step_ck_facts:型の抜けの理由,名前は step_fs8_names から,107,35,R0470(対称三角→上昇三角) R0472(対称三角→上昇三角) R0559(対称三角→上昇三角),答え・理由の側,型の名前だけ,
+K29/K30,軸B(K33○かつ近い),step_ck_stage2,軸_型の近さ(今)×K33(fs9),step_fs9_cols,97,59,R0244 R0429 R0561,答え・理由の側,K29・K30・axis_n の軸の数が変わりうる行,
+K38,型の線までATR,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb_cols:型の線までATR c=step_fb_cols:型の線までATR c_cf=step_fb_cols:型の線までATR,作り直しが要る(見る型の線から測る),54,30,R0306(三尊→上昇ウェッジ) R0380(二つの底→対称三角) R0440(三尊→対称三角),答え・理由の側,数字そのものは理由に無いので、型の名前が違う行を数えた,
+K41,K41_name,e2=step_fd_cols c=step_fp3_tri c_cf=step_fp3_tri,e2=step_fd_cols:K41_name c=step_fd_cols:K41_name c_cf=step_fd_cols:K41_name,c・c_cf は step_fp3_tri:K41_name,15,6,BL0037_cf(上ヒゲピンバー→空) BL0042_cf(長い上ヒゲ→空) BL0128_cf(上ヒゲピンバー→空),答え・理由の側,,
+K47,逆向きの足,step_ck_stage2,e2=step_fc2_cols:逆向きの足_line c=step_fc2_cols:逆向きの足_line c_cf=step_fc2_cols:逆向きの足_line,値は今のまま。逆向きの足_line_理由(step_fc_cols)を作り直す,12,7,R0111(無し/理由有) R0209(無し/理由有) R0640(無し/理由有),値の欄,値(fc2)が直した後で、古いのは理由の方,
+K25,K25_from,e2=step_fa2_cols c=step_fa2_cols c_cf=step_fa2_cols,e2=step_fa_cols:K25_from c=step_fa_cols:K25_from c_cf=step_fa_cols:K25_from,step_fa2_cols の決め方(K25_fix か K25_line のどちらかが×なら×),8,7,R0588(K25_line=○/今まだ) X0313(K25_line=○/今まだ) X0405(K25_fix=○/今×),答え・理由の側,今の決まり(どちらか×なら×・抜け無しはまだ)では欄の表だけで答えが決まらない行,
+K24,K24_cross,e2=step_fd_cols c=step_fp3_tri c_cf=step_fp3_tri,e2=step_fd_cols:K24_cross c=step_fd_cols:K24_cross c_cf=step_fd_cols:K24_cross,c・c_cf は作り直し(step_fp3_tri に同じ列が無い),0,0,,答え・理由の側,元の表どうしの K24 の答えが違う行を数えた,
+K28,k28_gap_pips,e2=step_ck_items c=step_ck_items c_cf=step_cx2_trirows5,e2=step_fd_cols:k28_gap_pips c=step_fd_cols:k28_gap_pips c_cf=step_fd_cols:k28_gap_pips,差し替え不要(理由と並べる幅は step_fd_cols:k28_dec_gap_pips),0,0,,同じ,古いのではなく別の足: 欄は外へ出た足の幅、理由は決めた足の幅(k28_dec_gap_pips)。欄の値と理由の値が違う行 1152,
+K25,K25_内訳,e2=step_fa2_cols c=step_fa2_cols c_cf=step_fa2_cols,e2=step_dn_cols:K25_line_state,step_fa2_cols:K25_main_理由 の状態,0,0,,答え・理由の側,両方ある 2497 行を照らした,step_ed_report
+K25,K25_state,e2=step_fa2_cols c=step_fa2_cols c_cf=step_fa2_cols,e2=step_fa_cols:K25_state c=step_fa_cols:K25_state c_cf=step_fa_cols:K25_state,step_fa2_cols:K25_main_理由 の状態,0,0,,答え・理由の側,両方ある 2497 行を照らした,
+K01,K01_味方の数,e2=step_ck_items c=step_ck_items c_cf=step_cx2_trirows5,e2=step_k47_facts:K01_味方の数 c=step_k47_facts:K01_味方の数 c_cf=step_k47_facts:K01_味方の数,同じ(step_k47_facts),0,0,,答え・理由の側,味方>逆=○ が今の答えと合うか,
+K01,K01_逆の数,e2=step_ck_items c=step_ck_items c_cf=step_cx2_trirows5,e2=step_k47_facts:K01_逆の数 c=step_k47_facts:K01_逆の数 c_cf=step_k47_facts:K01_逆の数,同じ(step_k47_facts),0,0,,答え・理由の側,味方>逆=○ が今の答えと合うか,
+K03,K03_前,e2=step_dw6_k03 c=step_dw6_k03 c_cf=step_dw6_k03,e2=step_dw6_k03:K03_前 c=step_dw6_k03:K03_前 c_cf=step_dw6_k03:K03_前,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K33,K33_main_前,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_dn3_k33:K33_main c=step_dn3_k33:K33_main c_cf=step_dn3_k33:K33_main,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K34,K34_main_前,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_ck_k34:K34_main c=step_ck_k34:K34_main c_cf=step_ck_k34:K34_main,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K20,K20_k28,e2=step_dq2_k20+step_ck_k20_dropped c=step_dq2_k20 c_cf=step_dq2_k20_tri,e2=step_fc_cols:K20_k28 c=step_fc_cols:K20_k28 c_cf=step_fc_cols:K20_k28,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K20,K20_k28_理由,e2=step_dq2_k20+step_ck_k20_dropped c=step_dq2_k20 c_cf=step_dq2_k20_tri,e2=step_fc_cols:K20_k28_理由 c=step_fc_cols:K20_k28_理由 c_cf=step_fc_cols:K20_k28_理由,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,
+K31,K31_前,e2=step_fa2_cols c=step_fa2_cols c_cf=step_fa2_cols,e2=step_fa_cols:K31_old c=step_fa_cols:K31_old c_cf=step_fa_cols:K31_old,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K06,K06_前,e2=step_fa_cols c=step_fa_cols c_cf=step_fa_cols,e2=step_fa_cols:K06_old c=step_fa_cols:K06_old c_cf=step_fa_cols:K06_old,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K17,K17_前,e2=step_fa_cols c=step_fa_cols c_cf=step_fa_cols,e2=step_fa_cols:K17_old c=step_fa_cols:K17_old c_cf=step_fa_cols:K17_old,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K18,K18_前,e2=step_fa_cols c=step_fa_cols c_cf=step_fa_cols,e2=step_fa_cols:K18_old c=step_fa_cols:K18_old c_cf=step_fa_cols:K18_old,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K39,K39_左右2本,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb2_cols:K39_左右2本 c=step_fb2_cols:K39_左右2本 c_cf=step_fb2_cols:K39_左右2本,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K39,K39_左右2本_合った点,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb2_cols:K39_左右2本_合った点 c=step_fb2_cols:K39_左右2本_合った点 c_cf=step_fb2_cols:K39_左右2本_合った点,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,
+K39,K39_左右3本,step_fs9_cols(設定の表はまだ step_fs4_cols),e2=step_fb2_cols:K39_fb2 c=step_fb2_cols:K39_fb2 c_cf=step_fb2_cols:K39_fb2,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K29,K29_fb2,step_ck_stage2,e2=step_fb2_cols:K29_fb2 c=step_fb2_cols:K29_fb2 c_cf=step_fb2_cols:K29_fb2,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K30,K30_fb2,step_ck_stage2,e2=step_fb2_cols:K30_fb2 c=step_fb2_cols:K30_fb2 c_cf=step_fb2_cols:K30_fb2,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+axis_n,axis_n_fb2,step_ck_stage2,e2=step_fb2_cols:axis_n_fb2 c=step_fb2_cols:axis_n_fb2 c_cf=step_fb2_cols:axis_n_fb2,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,
+K25,K25_前,e2=step_fa2_cols c=step_fa2_cols c_cf=step_fa2_cols,e2=step_fa_cols:K25_new c=step_fa_cols:K25_new c_cf=step_fa_cols:K25_new,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
+K27,K27_前,e2=step_fo_cols c=step_ck_items c_cf=step_fo_cols,e2=step_dn5_k27b:K27_今 c=step_ck_items:K27 c_cf=step_dn5_k27b:三角のためる_今,(わざと別の値: 前の答え・比べる列),照らさない,,,,照らさない,step_ed_report
