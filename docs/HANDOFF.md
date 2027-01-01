@@ -32,7 +32,7 @@
 
 | 係(Sonnet) | した事 | 残り |
 |---|---|---|
-| BQ a2dcf1cf54b5a9cea | 2 回目のつなぎ(2,799 行。`step_ck_items`)は済み。最後の 3 回目は、設定の表 `step_ck_plan3.csv` だけを見て `step_ck_join3.py --join` でつなぐ | 動いている:3 回目の準備。ほかの項目から作る K47〜K50 を、つないだ後に作り直す 2 段目(279)。**AI が「全部そろった」と言うまでつながない。そろう物(EA・K20 は済み):dw6(BM)・DU2(BN)・DL2(BC)。三角は trirows5(BP)を待つ。K25 の設定も直す(291)。つないだ後は `table_gate` と `step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)** |
+| BQ a2dcf1cf54b5a9cea | 2 回目のつなぎ(2,799 行。`step_ck_items`)は済み。最後の 3 回目は、設定の表 `step_ck_plan3.csv` だけを見て `step_ck_join3.py --join` でつなぐ | 動いている:3 回目の準備。ほかの項目から作る K47〜K50 を、つないだ後に作り直す 2 段目(279)。**AI が「全部そろった」と言うまでつながない。そろう物(EA・K20・K38 は済み):dw6(BM)・dw6_k10 と dw6_cols(BD)・DU2(BN)・DL2(BC)。三角は trirows5(BP)を待つ。K25 の設定も直す(291)。つないだ後は `table_gate` と `step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)** |
 | BI aa52207ea3626fa59 | K25 を「抜けた時刻」で見る 2 回目の直し(表は完成)、K02_fix・K03_fix | 絵 02 05 07 12 13 14 の描き直し、BQ・BM へ列を渡す |
 | BP a90f433ba9cb4f086 | 三角の主は「抜けを確かめてから入る」形(242。89 行)。その 89 行の 45 項目(`step_cx2_trirows`。絵 6 枚は AI が見た) | `step_cx2_trirows4` は K40・K59 が間違い(291)。`step_cx2_trirows5` を作り直し中。比べる列 K40_s2(線は `step_cx3_k40s2`)も作る。三角の K24 の絵 8 枚は見た |
 | BN a97dc9adf7caf9d72 | K23_entry、K24_sign2、K13 の「レンジを抜けた」、三角の K24 の主(○ 56・× 2・まだ 31。AI の計算と一致)、反転の足の大きさの列(FIX_HISTORY 251・253) | K20_need は線(`step_dq2_k20`)も三角(`step_dq2_k20_tri`)も出来た(287・288)。捨てていた線の場面(DU。**別の組**。2 年で場面 301・候補 79)は出来たが、抜けの決め方が混ざっていたので取り直し中(DU2。285) |
