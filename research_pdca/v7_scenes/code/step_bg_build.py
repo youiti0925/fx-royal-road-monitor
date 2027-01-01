@@ -66,6 +66,28 @@ def fed_rows():
         yield row("FED", speaker, "testimony" if sec == "Testimony" else "speech", title, date, time, "America/New_York", url)
 
 
+def fed_list_rows(have):
+    """年ごとの講演・証言の一覧(公式)。予定表に無い物だけを時刻不明で足す(元の作りの old-only と同じ扱い)。"""
+    base = "https://www.federalreserve.gov"
+    last = lambda n: re.sub(r",? (Jr|III)\.?$", "", n.strip()).split()[-1]
+    seen = {(r["date_local"], last(r["speaker"])) for r in have}
+    for d, kind in (("speech", "speech"), ("testimony", "testimony")):
+        for y in (2022, 2023, 2024):
+            s = C.read(F.get(f"{base}/newsevents/{d}/{y}-{'speeches' if d == 'speech' else d}.htm")[1])
+            for part in s.split("<time>")[1:]:
+                m = re.match(r"\s*(\d+)/(\d+)/(\d{4})", part)
+                a = re.search(r'href="(/newsevents/%s/[^"]+\.htm)"[^>]*>(.*?)</a>' % d, part, re.S)
+                who = re.search(r"news__speaker['\"]>(.*?)</p>", part, re.S)
+                if not (m and a and who):
+                    continue
+                date = "%s-%02d-%02d" % (m[3], int(m[1]), int(m[2]))
+                speaker = html.unescape(re.sub(r"<[^>]+>|\s+", " ", who[1])).strip()
+                if not new_period(date) or (date, last(speaker)) in seen:
+                    continue
+                title = html.unescape(re.sub(r"<[^>]+>|\s+", " ", a[2])).strip()
+                yield row("FED", speaker, kind, title, date, "", "America/New_York", base + a[1])
+
+
 def boj_time(url):
     f = F.get(url)[1]
     if url.endswith(".pdf"):
@@ -139,6 +161,9 @@ if __name__ == "__main__":
     mof = list(mof_rows())
     missing = [r for r in mof if r.get("missing")]
     rows = [r for r in mof if not r.get("missing")] + list(fed_rows()) + list(boj_rows())
+    extra = list(fed_list_rows([r for r in rows if r["org"] == "FED"]))
+    print("予定表に無く一覧にある FED", len(extra), [(r["date_local"], r["speaker"][-12:]) for r in extra])
+    rows += extra
     rows.sort(key=lambda r: (r["date_local"], r["datetime_utc"] or r["date_local"], r["org"], r["speaker"]))
     for n, r in enumerate(rows, 1):
         r["event_id"] = f"N{n:04d}"
@@ -170,7 +195,7 @@ if __name__ == "__main__":
         for r in missing:
             w.writerow(["MOF", r["date"], r["date"], "集めていない", f"目次にあるがリンクが無く 404(2027-01-01): {r['title']}"])
         w.writerow(["MOF", "2023-03-01", C.B, "集めた(下の日を除く)", "会見の開始時刻はページに無い=全部 時刻不明"])
-        for o, a in (("FED", "予定表の講演・議会証言・FOMC会見(会見は時刻不明)。地区連銀・議事要旨は集めていない"), ("BOJ", "総裁ほかの会見と講演の一覧(講演は時刻不明)。理事の講演・国会答弁は集めていない")):
+        for o, a in (("FED", "予定表の講演・議会証言・FOMC会見(会見は時刻不明)と、年ごとの一覧にだけある講演・証言(時刻不明)。地区連銀・議事要旨は集めていない"), ("BOJ", "総裁ほかの会見と講演の一覧(講演は時刻不明)。理事の講演・国会答弁は集めていない")):
             for a0, b0 in ((C.A, "2022-08-31"), ("2023-03-01", C.B)):
                 w.writerow([o, a0, b0, "集めた", a])
         for k, v in sorted(n.items()):

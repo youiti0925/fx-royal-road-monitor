@@ -1,0 +1,25 @@
+picture,program_matches_eye,note
+docs/research/v7_scenes/step_bf/BF3_01_R0385.png,yes,線の点は 6 本おきに固まる。底の間は 6pips で浅く ×。2 本は交わった後で ×。4 つとも目と合う
+docs/research/v7_scenes/step_bf/BF3_02_X1362.png,half,132.35 から 132.89 へ上がった後の買い。流れは上に見えるが K15_big は ×(山谷はレンジ)
+docs/research/v7_scenes/step_bf/BF3_03_X0978.png,half,131.2 から 130.5 へ大きく落ちた所の売り。目では下。K15_big は ×(山谷はレンジ)
+docs/research/v7_scenes/step_bf/BF3_04_R0506.png,half,144.2 から上がってきた途中の買い。目では上寄り。K15 の流れが × なので K15_big も ×
+docs/research/v7_scenes/step_bf/BF3_05_X6309.png,yes,145.0 から落ち続けた所の買い。K15_shape だけなら ○ だが、K15_big で × になった。斜めの線は目では良い線
+docs/research/v7_scenes/step_bf/BF3_06_X5231.png,yes,148.4 まで上がった後の売り。山谷はレンジ。三角はまだ線の中で ×。K34 の間は 2.19ATR で見える
+docs/research/v7_scenes/step_bf/BF3_07_X3844.png,yes,139.85 から落ちた所の売り ○。二つの山の間は 0.63ATR で、見えないほど浅く ×
+docs/research/v7_scenes/step_bf/BF3_08_X3683.png,yes,大きく上がって押した所。山谷はレンジ。底の間 0.98ATR は小さな横ばいで ×
+docs/research/v7_scenes/step_bf/BF3_09_R1257.png,yes,141.6 から 138.1 へ落ちた後の小さい戻りの買い。前は形だけで ○、今は ×。所有者 M450 と合う
+docs/research/v7_scenes/step_bf/BF3_10_R2529.png,yes,129.8 から 131.6 へ戻した後の売り。今は ×
+docs/research/v7_scenes/step_bf/BF3_11_X4260.png,yes,142.5 から落ち続けた所の売り ○
+docs/research/v7_scenes/step_bf/BF3_12_R2016.png,yes,131.4 から上がってきた所の買い ○
+docs/research/v7_scenes/step_bf/BF3_13_R0764.png,half,10/22 と 10/24 の大きな上下の後の横ばい。底の間 0.47ATR は × で合う。三角(下降ウェッジ)は形に見えない
+docs/research/v7_scenes/step_bf/BF3_14_R0004.png,yes,山も谷も上がる買い ○。底の間 0.66ATR は × で合う。斜めの線は目では使える線で、間隔 20 本の列では ×
+docs/research/v7_scenes/step_bf/BF3_15_X0125.png,no,二つの底の間の足はひげ 1 本分。終値ではほとんど戻していない。1.57ATR と出て ○
+docs/research/v7_scenes/step_bf/BF3_16_X0048.png,half,二つの底の間は 3 本。ひげで 1.47ATR。1.0 なら ○、1.5 なら ×
+docs/research/v7_scenes/step_bf/BF3_17_X0391.png,yes,上がり続けた後の押しの買い ○。底の間 0.28ATR は ×。線の点は右端に固まる
+docs/research/v7_scenes/step_bf/BF3_18_X2282.png,yes,135.4 から落ちた後の横ばいの買い ×。線の点は 4 本おきで固まる
+docs/research/v7_scenes/step_bf/BF3_19_R0344.png,half,143 から 146 へ上がり、1 本で 3 円落ちた所の売り。斜めの線は離れた 4 点で良い。K15 は × で、急落の直後はどちらとも言える
+docs/research/v7_scenes/step_bf/BF3_20_X5144.png,yes,上がり続けた後の売り ×。斜めの線は離れた 4 点で良い
+docs/research/v7_scenes/step_bf/BF3_21_R0908.png,yes,2 本が交わった後の三角は × で合う
+docs/research/v7_scenes/step_bf/BF3_22_X4209.png,half,三角は交わった後で × と合う。144.2 を試す買いで、目では上寄りだが K15_big は ×
+docs/research/v7_scenes/step_bf/BF3_23_X5919.png,no,二つの底はひげ 2 本、間の足は 1〜2 本。2.14ATR と出て ○。三角も先の一点で、抜けたとは言いにくい
+docs/research/v7_scenes/step_bf/BF3_24_X1842.png,yes,下がる 2 本の上側を 7/6 夜に大きく抜けた後の買い。K25_clean ○ で合う

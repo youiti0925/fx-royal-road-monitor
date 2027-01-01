@@ -67,10 +67,14 @@ def xof(d, tf, a, n, t):
     return j - a if a <= j < n else None
 
 
-def hline(ax, px, n, text, color, lw=.9, ls="--"):
+def hline(ax, px, n, text, color, used, lw=.9, ls="--", left=False):
+    """横線と名前。名前が近くの名前と重なる時は、横にずらす。"""
     lo, hi = ax.get_ylim()
     if not lo <= px <= hi: return False
-    ax.axhline(px, color=color, lw=lw, ls=ls); ax.text(n + 8.5, px, f"{text} {px:.3f}", fontsize=8, color=color, ha="right", va="bottom")
+    ax.axhline(px, color=color, lw=lw, ls=ls)
+    slots = (2, n * .22, n * .44) if left else (n + 8.5, n * .68, n * .48, n * .28)
+    x = next((x for x in slots if all(abs(px - q) > (hi - lo) * .045 or x != y for q, y in used)), slots[-1]); used.append((px, x))
+    ax.text(x, px, f"{text} {px:.3f}", fontsize=8, color=color, ha="left" if left else "right", va="bottom", bbox=dict(fc="white", ec="none", alpha=.7, pad=0))
     return True
 
 
@@ -85,7 +89,8 @@ def draw(d, daily, name, row):
     panes = [(fig.add_axes([.035, .70, .585, .255]), "H1", 150), (fig.add_axes([.035, .385, .585, .255]), "M15", 110), (fig.add_axes([.035, .06, .585, .265]), "M5", 96)]
     for ax, t, count in panes:
         n = d.n_at(t, T); a = n - count
-        _x, h, l, c = candles(ax, d, t, a, n); w = n - a
+        _x, h, l, c = candles(ax, d, t, a, n); w = n - a; used = []
+        reached = [float(q.split("(")[0].split()[-1]) for q in TB._reached(row.K09_why) if "の線" in q]
         ax.set_title({"H1": "1時間足", "M15": "15分足", "M5": "5分足"}[t], fontsize=11, loc="left")
         # 場面の線(K44・K40)
         ln = e["ln"]; times = d.end[line_tf]; j0 = max(int(ln[0]), int(np.searchsorted(times, d.end[t][a], "left")) - 1); j1 = d.n_at(line_tf, T)
@@ -94,15 +99,18 @@ def draw(d, daily, name, row):
             vals = np.array([float(read.v6h.at(ln, int(j))) for j in js]) if rep.type == "1" else np.full(len(js), float(ln[1]))
             xs = np.interp(times[js].astype("int64"), d.end[t][a:n].astype("int64"), np.arange(w), left=np.nan)
             ax.plot(xs, vals, color="#8e24aa", lw=1.6)
-            ax.text(w + 8.5, vals[-1], f"場面の線({M.CLS[rep.type]}) {vals[-1]:.3f}", fontsize=8, color="#8e24aa", ha="right", va="top")
+            ax.text(w * .6, vals[int(np.nanargmin(np.abs(np.nan_to_num(xs, nan=1e9) - w * .6)))] if np.isfinite(xs).any() and np.nanmax(xs) >= w * .6 else vals[-1],
+                    f"場面の線({M.CLS[rep.type]}) 今{vals[-1]:.3f}", fontsize=8, color="#8e24aa", ha="left", va="top")
         brk, back = xof(d, t, a, n, rep.time_utc), xof(d, t, a, n, row.time_utc)
         if brk is not None: ax.annotate("抜けた足", (brk, l[brk] if sg > 0 else h[brk]), (brk - 6, ax.get_ylim()[0 if sg > 0 else 1]), fontsize=8, va="bottom" if sg > 0 else "top", arrowprops=dict(arrowstyle="->", lw=.8))
         if back is not None: ax.annotate(f"返した足=この時刻({row.side})", (back, h[back] if sg > 0 else l[back]), (back - 22, ax.get_ylim()[1 if sg > 0 else 0]), fontsize=8, va="top" if sg > 0 else "bottom", arrowprops=dict(arrowstyle="->", lw=.8))
         # K09 上の足の線・戻りの先・戻りの帯
         if t in ("H1", "M15"):
-            for px in f["h4_lines"]: hline(ax, px, w, "K09 4時間足の線", "#2e7d32", .8)
-            for px in f["d_lines"]: hline(ax, px, w, "K09 日足の線", "#8d6e63", 1.2, "-.")
-            if f["extreme"] is not None: hline(ax, f["extreme"], w, "K09 戻りの先" + ("(割れた後の一番深い所)" if f["base_broken"] == "yes" else ""), "#ef6c00", 1.0, ":")
+            for lines, nm, color, lw, ls in ((f["h4_lines"], "K09 4時間足の線", "#2e7d32", .8, "--"), (f["d_lines"], "K09 日足の線", "#8d6e63", 1.2, "-.")):
+                for px in lines:
+                    hit = any(abs(px - q) < .0006 for q in reached)
+                    hline(ax, px, w, nm + ("◀届いた" if hit else ""), color, used, lw * (2.4 if hit else 1), ls)
+            if f["extreme"] is not None: hline(ax, f["extreme"], w, "K09 戻りの先" + ("(割れた後の一番深い所)" if f["base_broken"] == "yes" else ""), "#ef6c00", used, 1.0, ":", left=True)
         wv = R["wave"]["H4"]
         if wv["ok"] and wv["dir"] == sg:
             lo, hi = ax.get_ylim()
@@ -129,7 +137,8 @@ def draw(d, daily, name, row):
             j = int(np.searchsorted(d.end[t], np.datetime64(mark["t"], "ns"), "left")) - a
             if 0 <= j < w:
                 ax.plot(j, mark["tip"], "*", color="#ffb300", ms=17, mec="#000000")
-                ax.text(j, mark["tip"], f"  K40の足 {row.K41_why.split(':', 2)[-1][:14]}", fontsize=8, va="top" if sg > 0 else "bottom")
+                ax.annotate(f"K40の足・K41={row.K41_why.split(':', 2)[-1].split('(')[0].strip()}", (j, mark["tip"]), (min(j, w * .7), ax.get_ylim()[0 if sg > 0 else 1]),
+                            fontsize=8.5, color="#8d6200", ha="right", va="bottom" if sg > 0 else "top", arrowprops=dict(arrowstyle="->", lw=.8, color="#8d6200"))
         # K02 指標の時刻(T 以前だけ)
         ev = TB.events_named()
         for q in ev[(ev.group == "named_in_K02") & (ev.t <= pd.Timestamp(T)) & (ev.t >= pd.Timestamp(d.end[t][a]))].itertuples():
@@ -162,7 +171,8 @@ def draw_text(fig, row):
         ("K49 5軸", f"m1={row.K49_m1} m2={row.K49_m2_supporting_line}", " ".join(f"{k}{row[f'K49_{k}']}" for k in C.AXES) + "。" + row.K49_why),
         ("K50 6問", f"m1={row.K50_m1} m2={row.K50_m2_q1_same}", " / ".join(f"{q}={row[f'K50_{q}']}" for q in C.QS)),
     ]
-    y = .962
+    fig.text(.635, .968, "(理由の文の中の時刻は UTC。絵の横軸と題は日本時間)", fontsize=9, va="top", color="#616161")
+    y = .950
     for title, ans, why in items:
         fig.text(.635, y, f"{title}: {ans}", fontsize=10.5, va="top", color="#0d1b4c")
         y -= .0155

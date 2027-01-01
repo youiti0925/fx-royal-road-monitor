@@ -48,7 +48,8 @@ def stripped(d):
 
 
 def same(e, r):
-    return (e["type"] == int(r.type) and e["tf"] == r.tf and str(e["a_t"]) == str(r.a_t) and str(e["b_t"]) == str(r.b_t) and S.SIDE[e["sg"]] == r.side)
+    return (e["type"] == int(r.type) and e["tf"] == r.tf and str(e["a_t"]) == str(r.a_t) and str(e["b_t"]) == str(r.b_t) and S.SIDE[e["sg"]] == r.side
+            and abs(e["a_px"] - float(r.a_px)) < .0005)           # 同じ足の山と谷の線を取り違えない
 
 
 def one_time(d2, fake, T, rows):

@@ -55,11 +55,11 @@ def columns(d, r, t, scene_tf):
         for den in ("scene", "m5"):
             for c_ in (f"k43_depth_atr_{kind}_{den}", f"k43_depth_ok_{kind}_{den}"): out[c_] = two[c_]
     m5 = N.atr_tf(d, "M5", end[back])
-    before = [] if touch is None else list(range(i, touch))                  # 抜けた足から、帯に触れた足の前まで
+    t0 = int(np.searchsorted(end, np.datetime64(e["touch_t"], "ns"), "left"))   # K43 の戻り(線の読みの触れた足。全行にある。movepre と同じ)
+    before = list(range(i, t0))                                              # 抜けた足から、線に触れた足の前まで
     dist = [float(sg * (c[j] - line(j))) for j in before]
-    out.update(k43_left_bars="" if touch is None else sum(v > w + I.EPS for v in dist),
-               k43_left_atr="" if touch is None else round(max(dist + [0.0]) / m5, 2))
-    return out, dict(two=two, more=more, hits=hits, touch=touch, back=back, before=before)
+    out.update(k43_left_bars=sum(v > w + I.EPS for v in dist), k43_left_atr=round(max(dist + [0.0]) / m5, 2))
+    return out, dict(two=two, more=more, hits=hits, touch=touch, back=back, before=before, t0=t0)
 
 
 def run(folder, k, n, budget):
