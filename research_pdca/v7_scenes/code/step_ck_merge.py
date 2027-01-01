@@ -37,6 +37,9 @@ for r in line.to_dict("records"):
     mats[i] = B.apply_mat(C_ov, i, mat); ANS[i], WHY[i], ERR[i] = A, WY, ";".join(errs)
 MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
 (TAB / "step_ck_k2930_materials.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。K29・K30 の式が読む材料(入る時刻まで)。式は step_ck_build.py の k29_of・k30_of。\n" + MT.to_csv(index=False)).encode(), mtime=0))
+OVM = {k: rd(f).set_index("id")[col] for k, (f, col) in B.OVERRIDE_MERGE.items()}
+assert all(set(cd.id) <= set(v.index) for v in OVM.values())
+W25 = rd("step_cx2b_cols.csv.gz").set_index("id")
 rows, errs = [], {}
 for r in cd.to_dict("records"):
     i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"], CY=r.get("CY", ""), 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], 損切り=r["損切り"], 利確=r["利確"])
@@ -47,6 +50,7 @@ for r in cd.to_dict("records"):
     else:                     # 三角: 場面の時刻=入る時刻。行の値段で変わる K52・K54・K56・K57 と K47〜K50 の軸は、K56 だけ行の値段で付け直す
         e, s, t = float(r["入る値段"]), float(r["損切り"]), float(r["利確"]); sg = 1 if r["向き"] == "買い" else -1
         new["K56"] = OK if check(sg, e, s, t)[0] else NG; errs[i] = ""
+    for k, ser in OVM.items(): new[k] = ser[i]          # 他の手順の列(K02・K03・K25)。三角の行にも当てる
     for k in ITEMS: o[k] = new[k]
     for k in ITEMS: o[f"{k}_scene"] = r[k]
     o["changed"] = " ".join(k for k in ITEMS if new[k] != r[k]); o["errors"] = errs[i]
@@ -77,6 +81,8 @@ for r in X.to_dict("records"):
         if r["形"] == "c" and k == "K56":
             c_ = cd.set_index("id").loc[i]; q = check(1 if c_["向き"] == "買い" else -1, float(c_["入る値段"]), float(c_["損切り"]), float(c_["利確"])); t = f"損切り {q[1]}pips 利確 {q[2]}pips = {q[3]:.2f}倍"
         elif r["形"] == "c": t = "三角の抜けの行: 入る時刻=場面の時刻。前の表(step_bn_items2)の理由のまま"
+        if k in B.OVERRIDE_MERGE:
+            f, col = B.OVERRIDE_MERGE[k]; t = f"{f} の {col}(入る時刻。code/step_cx2b.py)" + (f" 対象外の理由: {W25.at[i, 'K25_why_na']}" if k == "K25" and W25.at[i, "K25_why_na"] else "")
         RS.append((i, k, r[k], str(t)))
 (TAB / "step_ck_reasons.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。答えを出したのと同じ計算の、入る時刻で測った数・文。\n" + pd.DataFrame(RS, columns=["id", "item", "answer", "numbers"]).to_csv(index=False)).encode(), mtime=0))
 mada = X.melt(id_vars="id", value_vars=ITEMS); mada = mada[mada.value.isin(["まだ", "分からない", "付けられない"])]

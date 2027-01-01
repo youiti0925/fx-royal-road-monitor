@@ -22,6 +22,8 @@ IN_TRI = "step_bm3_items_tri.csv.gz"
 OVERRIDE = {}
 # K29・K30 の材料(式が読む列。名前は下の materials の m_)の差し替え: 材料 -> (tables/ の表, 列)。式の前に当たる。表に無い行は今の材料のまま。
 OVERRIDE_MAT = {}
+# まとめ(step_ck_merge.py)で最後に差し替える列: 項目 -> (tables/ の表, 新しい列)。入る時刻で作った他の手順の答え。K47〜K50 の式には入らない項目だけ。
+OVERRIDE_MERGE = {"K02": ("step_cx2b_cols.csv.gz", "K02_fix"), "K03": ("step_cx2b_cols.csv.gz", "K03_fix"), "K25": ("step_cx2b_cols.csv.gz", "K25_fix")}
 
 
 def _load(name, f):
