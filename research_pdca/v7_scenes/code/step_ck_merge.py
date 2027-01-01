@@ -18,15 +18,16 @@ rd = lambda f: pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=Fals
 BAN = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", next(l for l in (HERE / "FINAL32.md").read_text(encoding="utf-8").splitlines() if "最後の 20(" in l)))
 assert len(BAN) == 20 and len(ITEMS) == 45
 
-full = {}
-for f in glob.glob(f"{sys.argv[1]}/part_*.pkl"): full.update(pickle.loads(Path(f).read_bytes()))
-cd = rd("step_cd_trades.csv.gz"); assert len(cd) == 2483
 sys.path.insert(0, str(HERE / "code"))
 import importlib.util
 sp = importlib.util.spec_from_file_location("ckb", HERE / "code/step_ck_build.py"); B = importlib.util.module_from_spec(sp); sp.loader.exec_module(B)
-mats = {}
-for f in glob.glob(f"{sys.argv[1]}/mat_*.pkl"): mats.update(pickle.loads(Path(f).read_bytes()))
-assert len(mats) == int((cd["形"] != "c").sum()) and all("m_who" in m for m in mats.values()), len(mats)
+cd = rd(B.IN_ROWS)
+line = cd[cd["形"] != "c"]
+full, mats, sp_, sm = (B.load_done(sys.argv[1], m) for m in ("part", "mat", "sigpart", "sigmat"))
+stale = [r["id"] for r in line.to_dict("records") if sp_.get(r["id"]) != B.sig(r) or sm.get(r["id"]) != B.sig(r)[:1]]
+assert not stale, ("走らせ直していない行", len(stale), stale[:5])
+assert all("m_who" in mats[i] for i in line.id)
+mats = {i: mats[i] for i in line.id}
 C_ov = dict(override_mat={k: rd(f).set_index("id")[col] for k, (f, col) in B.OVERRIDE_MAT.items()})
 mats = {i: B.apply_mat(C_ov, i, m) for i, m in mats.items()}
 MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
@@ -47,7 +48,7 @@ for r in cd.to_dict("records"):
     for k in ITEMS: o[f"{k}_scene"] = r[k]
     o["changed"] = " ".join(k for k in ITEMS if new[k] != r[k]); o["errors"] = errs[i]
     rows.append(o)
-X = pd.DataFrame(rows); assert len(X) == 2483 and X.id.is_unique
+X = pd.DataFrame(rows); assert len(X) == len(cd) and X.id.is_unique
 head = "# 実験。観測専用 / 売買未使用。手順CK。項目=入る時刻までの足と行の値段で付け直した答え。項目_scene=前の答え(場面の時刻)。勝ち負けは計算していない。\n"
 (TAB / "step_ck_items.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
 main = X.数える組 == "主"

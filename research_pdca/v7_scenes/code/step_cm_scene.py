@@ -10,9 +10,10 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 sp = importlib.util.spec_from_file_location("cmpics", HERE / "code/step_bm3_pics.py"); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+sp = importlib.util.spec_from_file_location("cmsm", HERE / "code/step_cm_merge.py"); MG = importlib.util.module_from_spec(sp); sp.loader.exec_module(MG)
 picture_gate, plt, np, pd, read = P.picture_gate, P.plt, P.np, P.pd, P.read
 from PIL import Image
-SCR = Path("/tmp/claude-0/s/297670254253/scratchpad")
+SCR = MG.SCR
 
 
 def last20():
@@ -92,7 +93,7 @@ def main(ids, out):
     assert not set(ids) & last20(), "最後の20は描かない"
     t0 = time.time()
     M = pd.read_csv(HERE / "tables/step_cm_trades.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
-    old = pd.read_csv(HERE / "tables/step_cd_trades.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
+    old = pd.read_csv(HERE / "tables" / MG.pick("数える表"), comment="#", dtype=str, keep_default_na=False).set_index("id")
     CLT = {f: P.table(f).set_index("id") for f in ("step_cl_items.csv.gz", "step_cl_items_tri.csv.gz")}
     MAP = pd.read_csv(P.TAB / "step_bm3_map.csv", dtype=str, keep_default_na=False)
     _m1, c = P.S.load(SCR / "be"); d = read.prep(c); P.B.fast_dtw(str(SCR / "be"))

@@ -1,6 +1,5 @@
 """実験。観測専用 / 売買未使用。手順CK の点検: 入る時刻より後の足を消して30行作り直し、45項目の答えが同じか。勝ち負けは計算しない。
 python -B step_ck_check.py DIR  (DIR = step_ck_build.py part の出力)"""
-import glob
 import importlib.util
 import pickle
 import sys
@@ -12,8 +11,7 @@ np, pd = B.np, B.pd
 SEED = 20270115
 
 if __name__ == "__main__":
-    full = {}
-    for f in glob.glob(f"{sys.argv[1]}/part_*.pkl"): full.update(pickle.loads(Path(f).read_bytes()))
+    full = B.load_done(sys.argv[1], "part")
     C = B.context(); B.prepare(C)
     m1, c = B.BI.S.load(B.BI.CACHE); mins = B.BX.R.minutes()
     lines = [i for i, f in zip(C["rows"].index, C["rows"]["形"]) if f != "c"]

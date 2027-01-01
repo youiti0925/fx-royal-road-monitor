@@ -2,6 +2,7 @@
 元の手順の関数をそのまま呼ぶ(式は変えない)。行は減らさない。止める条件は足さない。勝ち負け・合計は計算しない。
 python -B step_ck_build.py part DIR i n / merge DIR n / cut DIR"""
 import gzip
+import os
 import importlib.util
 import pickle
 import sys
@@ -12,7 +13,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; TAB = HERE / "tables"
 
 # ---- 入力の表(ここ1か所)。係が直している表は、ここを差し替えて1回で作り直す ----
-IN_ROWS = "step_cd_trades.csv.gz"          # 数える表
+IN_ROWS = os.environ.get("CK_ROWS", "step_cd_trades.csv.gz")   # 数える表。新しい表(step_cv_trades)は CK_ROWS=… で差し替える
 IN_LINE = "step_bm3_items.csv.gz"          # 線の行の今の答え(場面の時刻)
 IN_TRI = "step_bm3_items_tri.csv.gz"
 # 後で差し替える列: 項目 -> (tables/ の表, 列)。空なら今の関数の答え。K47〜K50・K29・K30 の式の前に当たる。
@@ -70,7 +71,6 @@ def context():
     C["ba3"] = pd.concat([rd(f"step_ba3_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     C["ba"] = pd.concat([rd(f"step_ba_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     C["t10"] = rd("step_ba5_t10.csv.gz").set_index("id")
-    C["bp"] = B2.bp_main()
     C["override"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE.items()}
     C["override_mat"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE_MAT.items()}
     return C
@@ -333,6 +333,17 @@ def prepare(C):
     R_, _ev = C["ev"]; C["bbr"] = {r.id: r for r in R_.itertuples(index=False)}
 
 
+def sig(row):
+    """付け直しの答えを決める入力。これが変わった行だけ走らせ直す。"""
+    return (row["入る時刻_utc"][:16], row["入る値段"], row["損切り"], row["利確"])
+
+
+def load_done(folder, mode):
+    out = {}
+    for p in sorted(Path(folder).glob(f"{mode}_*.pkl"), key=lambda p: p.stat().st_mtime): out.update(pickle.loads(p.read_bytes()))
+    return out
+
+
 def num(v):
     return float(v) if v not in ("", None) else None
 
@@ -341,10 +352,11 @@ def one_row(C, i, entry_time=True, d=None):
     """数える表の線の行1つ。entry_time=False は場面の時刻・元の値段(s6・t10)で、今の表を作り直せるかの確かめ。"""
     row = C["rows"].loc[i]; it = C["it"].loc[i]
     if entry_time:
-        T_s, px, stop, tp = row["入る時刻_utc"][:16], float(row["入る値段"]), num(row["損切り"]), num(row["利確"]); bp = C["bp"].get(i)
+        T_s, px, stop, tp = row["入る時刻_utc"][:16], float(row["入る値段"]), num(row["損切り"]), num(row["利確"])
+        bp = row.to_dict() if row["倍率"] else None      # K47 の損切りの位置は行の値段(数える表)で読む
     else:
         T_s = it.time_utc; px = float(C["ba"].loc[i].entry); q = C["ba3"].loc[i]
-        stop = float(q.s6_px) if q.s6_ok == "置ける" else None; tp = num(C["t10"].loc[i].t10_px); bp = C["bp"].get(i)
+        stop = float(q.s6_px) if q.s6_ok == "置ける" else None; tp = num(C["t10"].loc[i].t10_px); bp = B2.bp_main().get(i)
     return run_line(C, i, T_s, px, stop, tp, bp, d)
 
 
@@ -358,14 +370,22 @@ if __name__ == "__main__":
         ids = lines if mode == "part" else [lines[int((j + .5) * len(lines) / 60)] for j in range(60)]
         if len(sys.argv) > 4: ids = ids[:int(sys.argv[4])]
 
+        need = lambda i: sig(C["rows"].loc[i]) if mode == "part" else sig(C["rows"].loc[i])[:1] if mode == "mat" else None
+        have = load_done(folder, mode); SIG = load_done(folder, f"sig{mode}")
+        ids = [i for i in ids if not (i in have and SIG.get(i) == need(i))]
+        print("走らせる行", len(ids), "済み", len(have), flush=True)
+        run_id = int(time.time())
+
         def work(k):
-            p = folder / f"{mode}_{k}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}; t0 = time.time()
+            done, sigs = {}, {}; t0 = time.time()
+
+            def save():
+                (folder / f"{mode}_{run_id}_{k}.pkl").write_bytes(pickle.dumps(done)); (folder / f"sig{mode}_{run_id}_{k}.pkl").write_bytes(pickle.dumps(sigs))
             for i in ids[k::nproc]:
-                if i in done: continue
-                try: done[i] = materials(C, i, C["rows"].at[i, "入る時刻_utc"][:16]) if mode == "mat" else one_row(C, i, entry_time=mode == "part")
+                try: done[i] = materials(C, i, C["rows"].at[i, "入る時刻_utc"][:16]) if mode == "mat" else one_row(C, i, entry_time=mode == "part"); sigs[i] = need(i)
                 except Exception: done[i] = ({}, ["ALL:" + traceback.format_exc()[-700:]])
-                if len(done) % 20 == 0: p.write_bytes(pickle.dumps(done)); print(k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
-            p.write_bytes(pickle.dumps(done)); print("終わり", k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
+                if len(done) % 20 == 0: save(); print(k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
+            save(); print("終わり", k, len(done), f"{time.time() - t0:.0f}秒", flush=True)
         P = [mp.get_context("fork").Process(target=work, args=(k,)) for k in range(nproc)]
         for x in P: x.start()
         for x in P: x.join()

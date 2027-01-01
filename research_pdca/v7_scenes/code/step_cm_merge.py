@@ -20,6 +20,7 @@ SCR = Path(os.environ.get("CM_SCR", "/tmp/claude-0/s/297670254253/scratchpad"));
 
 # ---- 入力(ここ1か所)。左から順に、最初にある表を使う。 ----
 SPEC = {
+    "数える表": ["step_cv_trades.csv.gz", "step_cd_trades.csv.gz"],             # 行・値段・損切り・利確・数える組。左の表が来れば自動でそれ
     "CK_線": ["step_ck_items.csv.gz"],                                          # BQ 入る時刻で付け直した45項目
     "CK_三角": ["step_ck_items_tri.csv.gz", "step_ck_items.csv.gz"],           # BQ は線と三角を1つの表に出す
     "CL_線": ["step_cl_items.csv.gz", "step_cg_items.csv.gz"],                   # BM
@@ -60,6 +61,15 @@ def sha(path):
 
 
 MAT = _load("cmmat", "step_ct_materials.py")
+
+
+def trades():
+    """数える表を読む(SPEC の1か所)。勢いの列は step_ca_entry の今の値に差し替える(表に無い行は数える表の値のまま)。"""
+    f = pick("数える表"); R = rd(f); assert R.id.is_unique
+    ca = rd(pick("勢い")); ca = ca[ca["主"] == "○"].set_index("id"); hit = R.id.isin(ca.index).values
+    for c in CD.CA: R.loc[hit, c] = ca.loc[R.id[hit], c].values
+    for c, k in (("線からの離れ_pips", "line_dist_pips"), ("線からの離れ_ATR", "line_dist_atr")): R.loc[hit, c] = ca.loc[R.id[hit], k].values
+    return f, R, int((~hit).sum())
 
 
 def ck_module():
@@ -148,20 +158,26 @@ def recompute_all(R, line_ids, FS):
                     t = t.copy(); hit = [i for i in line_ids if i in t.index]; t.loc[hit, col] = [val(i) for i in hit]
             return t
         M3.read = read_at
+    bp_main = B2.bp_main
+    def bp_rows():                       # K47_損切りの位置 は、数える表の今の値段・損切り・利確で見る
+        bp = bp_main()
+        for i in line_ids: bp[i] = {**bp.get(i, {}), **{k: R.at[i, k] for k in ("id", "形", "入る値段", "損切り", "利確", "倍率")}}
+        return bp
+    CL.B2.bp_main = bp_rows
     out = []
     try:
         for p in CL.PER:
             g = o[o.period == p]; ids = list(g.id)
             why = {i: M3.with_pb(w, pb, text(i, pb)) for i, w, pb in zip(ids, read_("items45_{p}.csv.gz", p).reindex(ids).K33_why, g.pattern_break)}
             out.append(CL.recompute_lines(g.reset_index(drop=True), p, dict(zip(ids, g.pattern_break)), why, dict(zip(ids, g.K33))))
-    finally: TB.load_facts, M3.read = load, read_
+    finally: TB.load_facts, M3.read, CL.B2.bp_main = load, read_, bp_main
     return pd.concat(out).set_index("id")
 
 
 def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
-    R = CD.build(); ids = list(R.id); R = R.set_index("id", drop=False)
+    basef, R, no_ca = trades(); ids = list(R.id); R = R.set_index("id", drop=False)
     is_tri = (R["形"] == "c").values; line_ids = [i for i, t in zip(ids, is_tri) if not t]; tri_ids = [i for i, t in zip(ids, is_tri) if t]
-    source = {k: ["step_cd_final の作り(BM3)"] * len(ids) for k in ITEMS}
+    source = {k: [basef] * len(ids) for k in ITEMS}
     pos = {i: n for n, i in enumerate(ids)}
 
     def put(col, idlist, values, label):
@@ -171,7 +187,8 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
 
     ck = (pick("CK_線", False), pick("CK_三角", False))
     mode = mode or ("entry" if all(ck) else "scene")
-    used = dict(勢い=pick("勢い"))
+    used = dict(数える表=basef, 勢い=pick("勢い"))
+    if no_ca: print("勢いの表に無い行(数える表の値のまま)", no_ca)
     for sec, idl, ckf in (("線", line_ids, ck[0]), ("三角", tri_ids, ck[1])):
         if ckf:
             t = rd(ckf).set_index("id"); miss = [k for k in ITEMS if k not in t.columns]; assert not miss, (ckf, miss)
@@ -242,7 +259,7 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     stop_col = next((c for t in (bl, bltab) for c in ("BL_stop_px", "stop_px", "s6_px") if c in t.columns), None)
     seen = []
     for i, t in zip(ids, is_tri):
-        if ck[1 if t else 0]: seen.append(R.at[i, "損切り"])
+        if ck[1 if t else 0]: seen.append(R.at[i, "損切り"])           # CK は数える表の行の損切りで付ける
         elif not t: seen.append(ba3.at[i, "s6_px"])
         else: seen.append(next((tb.at[i, stop_col] for tb in (bl, bltab) if stop_col and stop_col in tb.columns), ""))
     R["答えが見た損切り"] = seen

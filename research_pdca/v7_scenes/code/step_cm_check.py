@@ -11,7 +11,7 @@ VOCAB = M.CD.VOCAB
 
 
 def main(name="step_cm_trades.csv.gz"):
-    R = rd(name).set_index("id", drop=False); old = rd("step_cd_trades.csv.gz").set_index("id", drop=False)
+    R = rd(name).set_index("id", drop=False); basef = M.pick("数える表"); old = rd(basef).set_index("id", drop=False)
     entry = R["入る時刻_utc"].str[:16]; out = []
 
     def add(check, item, ok, n, detail=""):
@@ -53,22 +53,22 @@ def main(name="step_cm_trades.csv.gz"):
     for k in ITEMS:
         d = R[k] != old[k]
         if d.any():
-            why = " ; ".join(f"{r.file}({r.rows})" for r in src[(src.name == k) & ~src.file.str.startswith("step_cd")].itertuples())
+            why = " ; ".join(f"{r.file}({r.rows})" for r in src[(src.name == k) & (src.file != basef)].itertuples())
             tr = pd.Series([f"{a or '空'}→{b or '空'}" for a, b in zip(old[k][d], R[k][d])]).value_counts().to_dict()
-            add("f 前の表との違い", k, True, int(d.sum()), f"{tr} / 元: {why}")
+            add("f 数える表との違い", k, True, int(d.sum()), f"{tr} / 元: {why}")
     # g
     for k in ITEMS:
         v = R[k].value_counts()
         if len(v) == 1 or set(v.index) <= {OK} or set(v.index) <= {NG}: add("g 1種類の答えだけ", k, False, int(v.sum()), str(v.to_dict()))
     # h
-    v = R["数える組"].value_counts().to_dict(); add("h 主1564・重ね919", "数える組", v == {"主": 1564, "重ね": 919}, len(R), str(v))
+    v = R["数える組"].value_counts().to_dict(); w = old["数える組"].value_counts().to_dict(); add("h 数が数える表と同じ", "数える組", v == w, len(R), f"{basef} 行{len(R)} {v}")
     for c in ("id", "入る時刻_utc", "入る値段", "損切り", "利確", "数える組"):
-        n = int((R[c] != old[c]).sum()); add("h 行と値段が前の表と同じ", c, n == 0, n)
+        n = int((R[c] != old[c]).sum()); add("h 行と値段が数える表と同じ", c, n == 0, n)
     O = pd.DataFrame(out); O.to_csv(TAB / "step_cm_check.csv", index=False)
     for chk, g in O.groupby("check", sort=False):
         bad = g[g.result == "落ちる"]
         print(f"[{chk}] {'落ちる' if len(bad) else '通る'} ({len(g)}件中 落ち{len(bad)})")
-        for r in (g if chk.startswith(("f", "e")) else bad).itertuples(): print("   ", r.item, r.n, r.detail[:330])
+        for r in (g if chk.startswith(("f", "e", "h 数")) else bad).itertuples(): print("   ", r.item, r.n, r.detail[:330])
     return int((O.result == "落ちる").any())
 
 
