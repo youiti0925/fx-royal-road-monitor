@@ -184,8 +184,9 @@ def stop_part(ctx):
                 v = newest(sg, u, fn, P2); o[nm] = "" if v is None else v[1]
         else:
             v = newest(sg, entry); o["入るまで・線を見ない"] = "" if v is None else v[1]
-            lp = float(bl.at[r["id"], "c_line_px"])
-            v = newest(sg, entry, lambda j: lp, P2); o["同じ値も山谷(入るまで)"] = "" if v is None else v[1]
+            q = bl.loc[r["id"]]; k = "upper" if sg > 0 else "lower"; end = d.end[q.tf]          # 抜けた線(斜め)を2点から引く
+            ia, ib = (int(np.searchsorted(end, np.datetime64(q[f"{k}_{x}_t"], "ns"), "left")) for x in "ab"); va, vb = float(q[f"{k}_a_px"]), float(q[f"{k}_b_px"])
+            v = newest(sg, entry, lambda j: va + (vb - va) / (ib - ia) * (int(np.searchsorted(end, d.end["M5"][j], "left")) - ia), P2); o["同じ値も山谷(入るまで)"] = "" if v is None else v[1]
         out.append(o)
     return pd.DataFrame(out)
 
