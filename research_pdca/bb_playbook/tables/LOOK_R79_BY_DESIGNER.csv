@@ -1,0 +1,247 @@
+# 実験(1 回だけの確かめ、PREREG_r79_confirm.md)。r79 の絵 245 枚のうち 245 枚を開いた。降りた足まで描いてある絵なので「後から見た感想」。drawn_ok=絵の作り(入り・損切り・利確・降りた所)が読めたか
+name,picture,drawn_ok,note
+G001,docs/research/bb_playbook/r79/G001.png,yes,買い 1 回目。40 pips 上げて全部戻した後の小さい戻りで入った。+6.5 pips まで行って 2 時間もみ、損切り 11.5 pips に掛かった
+G002,docs/research/bb_playbook/r79/G002.png,yes,買い。12 pips を一気に上げた足の頭で入り、次の足で 5 pips 落ちた。30 分で勝っていないので −7 pips ほどで降りた
+G003,docs/research/bb_playbook/r79/G003.png,yes,G002 の入り直し。高値を越えた 1 分足で入って +5 pips、1 時間後に陰線 3 本で落ちて損切り 10.7 pips
+G004,docs/research/bb_playbook/r79/G004.png,yes,買い。入ってすぐ +30、26 時間後に +57 pips まで行ったが利確 61.5 に 5 pips 届かず、10 時間で全部戻して損切り 20.8 pips
+G005,docs/research/bb_playbook/r79/G005.png,yes,買い。60 pips 落ちた後の戻りで入った。+8 pips まで行って陰線 1 本で戻り、30 分の所で −0.5 pips ほどで降りた
+G006,docs/research/bb_playbook/r79/G006.png,yes,買い。損切り 44.4 pips と遠い。1 日で +108 pips まで行ったが利確 124.5 に届かず、6 日かけて下げて損切り
+G007,docs/research/bb_playbook/r79/G007.png,yes,売り。130 pips 上げた流れの高値圏での売り。2 時間で +33 pips まで行って戻し、20 時間上下してから最後の 1 本で損切り 18.1 pips
+G008,docs/research/bb_playbook/r79/G008.png,yes,売り。G007 と同じ高値圏。陰線の底で入って 2 pips 戻され、30 分で勝っていないので −2 pips ほどで降りた
+G009,docs/research/bb_playbook/r79/G009.png,yes,G008 の入り直し。安値を割った 1 分足で入り +11 pips まで行ったが、2 時間後に陽線 3 本で戻して損切り 6.7 pips
+G010,docs/research/bb_playbook/r79/G010.png,yes,売り。上ひげ 35 pips の後の陰線の底で入った。直後に陽線 5 本で 36 pips 上げて、20 分ほどで損切り 36.2 pips
+G011,docs/research/bb_playbook/r79/G011.png,yes,売り。3 日上げた後の横ばいの上の端。+23 pips のひげは出たが 17 時間 ±15 pips を上下しただけで、最後に上へ抜けて損切り 17.3 pips
+G012,docs/research/bb_playbook/r79/G012.png,yes,売り。20 pips 上げた後の陰線の底で入り、6 pips 戻された。30 分の所で −1.5 pips ほどで降りた
+G013,docs/research/bb_playbook/r79/G013.png,yes,売り。1 日で 150 pips 上げた流れの頭での売り。+9 pips まで行って 15 分で全部戻し、2 時間で損切り 17.4 pips
+G014,docs/research/bb_playbook/r79/G014.png,yes,買い。急落の後の底で入り、36 時間で +185 pips(損切りの 9 倍半)まで行ったが利確 410 は遠く、最後に 1 本の急落で全部戻して損切り 19.4 pips
+G015,docs/research/bb_playbook/r79/G015.png,yes,買い。450 pips 落ちた後の下げの途中。入って 15 分で +43 pips、2 時間もんでから陰線続きで落ちて損切り 28.3 pips
+G016,docs/research/bb_playbook/r79/G016.png,yes,買い。G015 と同じ下げの途中の 2 回目。+8 pips の後に陰線 2 本で落ち、30 分の所で −22 pips ほどで降りた
+G017,docs/research/bb_playbook/r79/G017.png,yes,G016 の入り直し。損切りが 159.4 pips と遠い。入った後は 7 日かけて +250 pips まで上げ、10 日の期限で +230 pips ほどで終わった
+G018,docs/research/bb_playbook/r79/G018.png,yes,買い。120 pips 下げた流れの底での買い。45 分で +13 pips まで行き、その後 50 分で全部戻して損切り 10.6 pips
+G019,docs/research/bb_playbook/r79/G019.png,yes,買い。発表の足で上下 80 pips 振れた後の高値越えで入った。+25 pips の後 1 時間半かけてじりじり落ちて損切り 32.3 pips
+G020,docs/research/bb_playbook/r79/G020.png,yes,買い。下げた後の戻りの途中で入り、2 時間半で +37 pips。5 時間横ばいの後に 2 時間で全部戻して損切り 21.3 pips
+G021,docs/research/bb_playbook/r79/G021.png,yes,買い。入った後 51 時間で +112 pips まで上げたが利確 125.6 に 14 pips 届かず、68 時間目の 1 本で 200 pips 落ちて損切り 23.0 pips
+G022,docs/research/bb_playbook/r79/G022.png,yes,買い。G021 の 1 時間後の入りで損切り 8.2 pips。+104 pips(損切りの 12 倍)まで行って、同じ急落の 1 本で損切り
+G023,docs/research/bb_playbook/r79/G023.png,yes,買い。小さい高値を越えた足で入った。+2 pips の後に戻り、30 分の所でほぼ ±0 で降りた
+G024,docs/research/bb_playbook/r79/G024.png,yes,G023 の入り直し。上ひげの先で入って損切りが 3.6 pips しかない。同じ 5 分足の中で落ちて損切り
+G025,docs/research/bb_playbook/r79/G025.png,yes,買い。陽線 2 本で 9 pips 上げた頭で入った。次の陰線で 5 pips 落ち、30 分の所で −5 pips ほどで降りた
+G026,docs/research/bb_playbook/r79/G026.png,yes,G025 の入り直し。入って 1 時間半で +25 pips、山を 2 つ作ってから 5 時間かけて全部戻し、損切り 10.3 pips
+G027,docs/research/bb_playbook/r79/G027.png,yes,買い。300 pips の急落の後の横ばいから入り、3 時間半で +62 pips まで行ったが、次の 1 本で 140 pips 落ちて損切り 11.7 pips
+G028,docs/research/bb_playbook/r79/G028.png,yes,買い。急落の後で損切りが 75.1 pips と遠い。入った後の 30 分は 2 pips しか動かず、−1 pips ほどで降りた
+G029,docs/research/bb_playbook/r79/G029.png,yes,G028 の入り直し。200 pips 急落した後の戻りの途中。入って 2 本目の 5 分足のひげで損切り 12.5 pips。利確は 262 pips 先
+G030,docs/research/bb_playbook/r79/G030.png,yes,売り。3 日横ばいの上の端の近く。入って 30 分で 8 pips 上へ行き、約 −8 pips で降りた。利確は 197 pips 先
+G031,docs/research/bb_playbook/r79/G031.png,yes,売り。G030 と同じ場面の 2 回目の試し。入って 15 分で 8 pips 上のひげ、30 分後に約 −4.5 pips で降りた
+G032,docs/research/bb_playbook/r79/G032.png,yes,G030 の入り直し(5 時間半後)。入って 1 時間で +24 pips まで行き、次の 1 時間で全部戻して損切り 24.3 pips。行って戻された回
+G033,docs/research/bb_playbook/r79/G033.png,yes,G031 の入り直し(G032 と同じ足で入る)。1 時間で +24 pips、その後 1 時間で戻して損切り 24.3 pips。同じ場面から 2 本の入り直しが同じ負けになる
+G034,docs/research/bb_playbook/r79/G034.png,yes,売り。100 pips 上げた後の山の下り。損切り 44.1 pips と遠い。30 分後は入った値段の 4 pips 上で、降りた
+G035,docs/research/bb_playbook/r79/G035.png,yes,G034 の入り直し。損切り 50.0 pips。入って 30 分は 5 pips の幅で横ばい、約 −2 pips で降りた
+G036,docs/research/bb_playbook/r79/G036.png,yes,同じ場面の 3 回目の入り直し。損切り 26.1 pips。入った足が一番安く、30 分後は 6 pips 上で降りた。下げの勢いが消えた所で入っている
+G037,docs/research/bb_playbook/r79/G037.png,yes,売り。損切り 32.0 pips。8 時間で +170 pips まで行ったが利確は 551 pips 先。12 時間後に 100 pips の急騰で全部戻して損切り
+G038,docs/research/bb_playbook/r79/G038.png,yes,売り。損切り 26.0 pips。入って 1 時間は +6 pips まで、その後 3 時間かけて上げ、急な陽線で損切り
+G039,docs/research/bb_playbook/r79/G039.png,yes,売り。損切り 40.8 pips。1 日半で +118 pips まで行ったが利確は 575 pips 先。その後 2 日かけてじわじわ戻り、入って 84 時間後に損切り
+G040,docs/research/bb_playbook/r79/G040.png,yes,売り。3 日続いたじり上げの山の下り 1 本目。入った足から 5 本続けて上げ、30 分後に約 −10 pips で降りた
+G041,docs/research/bb_playbook/r79/G041.png,yes,売り。損切り 23.0 pips。36 時間で +165 pips まで行ったが、戻りを 3 回はさんで、68 時間後の 1 本の急騰(100 pips)で損切り
+G042,docs/research/bb_playbook/r79/G042.png,yes,G040 の入り直し。途中に 100 pips の山が出来たので損切りが 100.4 pips と遠い。入って 30 分は 5 pips の幅、約 −2 pips で降りた
+G043,docs/research/bb_playbook/r79/G043.png,yes,同じ場面の 3 回目の入り直し。損切り 13.3 pips。入った後 30 分横ばい、次の 30 分で 13 pips 上げて損切り
+G044,docs/research/bb_playbook/r79/G044.png,yes,売り。2 日の山を 2 つ作った後の下り。入った足の下ひげが一番安く、30 分後は 2 pips 上で降りた
+G045,docs/research/bb_playbook/r79/G045.png,yes,G044 の入り直し。損切り 8.7 pips と近い。入って 15 分で +10 pips、その後 1 時間で戻して損切り
+G046,docs/research/bb_playbook/r79/G046.png,yes,売り。損切り 34.2 pips。入った足で下ひげ 10 pips、30 分後は入った値段の 1 pips 上で降りた。降りた足は下から戻った陽線
+G047,docs/research/bb_playbook/r79/G047.png,yes,G046 の入り直し。損切り 23.6 pips。入って 30 分で +55 pips のひげまで行き、次の 1 時間半で全部戻して損切り。1 倍以上行って戻された回
+G048,docs/research/bb_playbook/r79/G048.png,yes,売り。発表のような 80 pips のひげの後。損切り 51.7 pips。1 時間で +37 pips、その後 10 時間かけてじわじわ上げて損切り
+G049,docs/research/bb_playbook/r79/G049.png,yes,売り。3 日横ばいの上半分。入った足の次が 7 pips の陽線で、30 分後に約 −11 pips で降りた
+G050,docs/research/bb_playbook/r79/G050.png,yes,売り。損切り 19.0 pips。2 時間半で +35 pips、その後 6 時間もみ合い、9 時間後の 1 本の急騰(100 pips)で損切り。損切りの値段より大きく飛んだ足
+G051,docs/research/bb_playbook/r79/G051.png,yes,G049 の入り直し。損切り 45.0 pips。入って 30 分で +17 pips、7 時間横ばいの後、G050 と同じ急騰の足で損切り
+G052,docs/research/bb_playbook/r79/G052.png,yes,売り。損切り 25.9 pips、利確 162 pips。3 時間半で +27 pips(損切りと同じ幅)まで行き、次の 2 時間で 50 pips 戻して損切り
+G053,docs/research/bb_playbook/r79/G053.png,yes,売り。損切り 31.1 pips、利確 173 pips。入ってすぐ下げ始め、戻りは 30 pips 以内で、16 時間半後の急落で利確。初めての利確の絵
+G054,docs/research/bb_playbook/r79/G054.png,yes,売り。損切り 14.7 pips、利確 271 pips。6 時間で +105 pips、20 時間目に +185 pips まで急落したが利確に届かず、同じ 1 時間で全部戻して損切り
+G055,docs/research/bb_playbook/r79/G055.png,yes,売り。100 pips 上げた山から 2 番目の山の下り。入って 15 分は 4 pips 下、30 分後は 6 pips 上で降りた
+G056,docs/research/bb_playbook/r79/G056.png,yes,売り。1 本で 140 pips 落ちた足(G054 の急落と同じ足)のすぐ後に入る。損切り 82.2 pips。25 分で +80 pips、次の 50 分で全部戻して損切り。急落の足を追って入った回
+G057,docs/research/bb_playbook/r79/G057.png,yes,売り。3 日上げ続けた先の山の下り。1 時間で +72 pips、次の 1 時間半で全部戻して損切り 24.1 pips。1 倍の 3 倍まで行って戻された
+G058,docs/research/bb_playbook/r79/G058.png,yes,売り。損切り 51.8 pips。64 時間で +80 pips まで 2 回行ったが、利確は 442 pips 先。86 時間後に上へ抜けて損切り
+G059,docs/research/bb_playbook/r79/G059.png,yes,買い。損切り 28.8 pips、利確 86 pips(3.0 倍)。入った後 2 回 −25 pips まで押されたが切られず、50 時間後の 1 本の急騰で利確。押しが深い勝ち
+G060,docs/research/bb_playbook/r79/G060.png,yes,買い。損切り 21.3 pips、利確 64 pips。入って 2 時間で +45 pips、14 時間目に −10 pips まで戻り、24 時間後に G059 と同じ急騰の足で利確
+G061,docs/research/bb_playbook/r79/G061.png,yes,買い。損切り 20.0 pips、利確 105 pips。2 日下げた後の底から。入って 1 時間半は横ばい、その後 9 時間ほぼ一直線に上げて利確。きれいな勝ち
+G062,docs/research/bb_playbook/r79/G062.png,yes,買い。損切り 20.5 pips、利確 91 pips。13 時間で +62 pips まで行ったが届かず、15 時間目の急落で全部戻して 18 時間後に損切り
+G063,docs/research/bb_playbook/r79/G063.png,yes,買い。急落の後の戻りで入る。損切り 43.6 pips。3 時間で +37 pips まで行き、次の 1 時間半で 80 pips 落ちて損切り。下げの流れの途中の買い
+G064,docs/research/bb_playbook/r79/G064.png,yes,買い。G063 と同じ急落の後、戻りの山の下で入る。損切り 40.1 pips。入った足が山で、1 時間半下げ続けて損切り。一度も得にならない
+G065,docs/research/bb_playbook/r79/G065.png,yes,買い。損切り 26.2 pips、利確 232 pips(8.9 倍)。1 日半下げた後の底から。入って 4 日かけて階段のように上げて利確。大きい勝ち
+G066,docs/research/bb_playbook/r79/G066.png,yes,買い。250 pips 下げた直後の戻りで入る。損切り 37.9 pips。30 分後は 8 pips 下で降りた
+G067,docs/research/bb_playbook/r79/G067.png,yes,G066 の入り直し。損切り 20.7 pips。入った次の足で +6 pips、その次の足で戻り、30 分後に約 −4 pips で降りた
+G068,docs/research/bb_playbook/r79/G068.png,yes,同じ場面の 3 回目の入り直し。損切り 12.2 pips。入って 10 分後の 1 本の陰線で損切り。3 回とも同じ高さで押し返されている
+G069,docs/research/bb_playbook/r79/G069.png,yes,買い。3 日下げた後の底の横ばい。損切り 29.0 pips。入った次の足で 15 pips 下げてすぐ戻り、30 分後は入った値段とほぼ同じ(−0.5 pips ほど)で降りた
+G070,docs/research/bb_playbook/r79/G070.png,yes,買い。損切り 36.8 pips、利確 209 pips。6 時間で +70 pips まで行ったが、その後 12 時間かけてじり下げ、18 時間後に損切り。2 倍近くまで行って戻された
+G071,docs/research/bb_playbook/r79/G071.png,yes,G070 と同じ場面の入り直し(2 時間半後)。損切り 46.9 pips。5 時間半で +58 pips、その後 12 時間のじり下げで損切り。G070 と同じ動きで 2 本負け
+G072,docs/research/bb_playbook/r79/G072.png,yes,買い。2 日じり下げた後の小さい戻りの山で入る。入った足が陰線で、30 分後は 5.5 pips 下で降りた
+G073,docs/research/bb_playbook/r79/G073.png,yes,G072 の入り直し。損切り 14.8 pips。入って 30 分は +5 pips まで、その後 4 本続けて下げて損切り
+G074,docs/research/bb_playbook/r79/G074.png,yes,買い。損切り 43.1 pips、利確 289 pips。1 時間半で +35 pips、その後 1 時間で 80 pips 落ちて損切り。1 時間足の大きい陰線の後の戻りで入っている
+G075,docs/research/bb_playbook/r79/G075.png,yes,売り。100 pips 上げた山から 80 pips 落ちた後で入る。損切り 53.4 pips。入って 10 分は +7 pips、30 分後は 3 pips 上で降りた。下げ切った後の売り
+G076,docs/research/bb_playbook/r79/G076.png,yes,G075 の入り直し。損切り 19.9 pips。入った後 20 分は 3 pips の幅、30 分後に 17 pips 上で降りた(損切りのすぐ下)
+G077,docs/research/bb_playbook/r79/G077.png,yes,売り。損切り 32.4 pips、利確 183 pips。38 時間目に +110 pips まで行ったが届かず、4 日半かけて戻り 110 時間後に損切り
+G078,docs/research/bb_playbook/r79/G078.png,yes,売り。損切り 19.9 pips、利確 160 pips。3 時間で +58 pips(損切りの 3 倍)、その後 4 時間で全部戻して損切り
+G079,docs/research/bb_playbook/r79/G079.png,yes,売り。損切り 40.5 pips。前の日の山より 40 pips 低い 2 番目の山の下り。入った足の後 2 本で 19 pips 上げ、30 分後に約 −9 pips で降りた
+G080,docs/research/bb_playbook/r79/G080.png,yes,売り。G079 の次の試しの入り直し。損切り 21.1 pips。12 時間かけて +50 pips までじり下げ、次の 6 時間で全部戻して損切り
+G081,docs/research/bb_playbook/r79/G081.png,yes,売り。損切り 25.7 pips。下げの 8 本目で入り、入った足が底。30 分後は 12.5 pips 上で降りた。下げ切った所で入っている
+G082,docs/research/bb_playbook/r79/G082.png,yes,G081 の入り直し。入ってすぐ 1 本で 100 pips 急落(+100)したが利確は 172 pips 先。3 日近く横ばいの後、じり上げで損切り 24.1 pips
+G083,docs/research/bb_playbook/r79/G083.png,yes,売り。3 日じり上げた先の小さい山。損切り 9.6 pips と近い。入った足で +4 pips、30 分後は入った値段とほぼ同じ(0.3 pips 上)で降りた
+G084,docs/research/bb_playbook/r79/G084.png,yes,G083 の入り直し。損切り 11.6 pips。入って 20 分で +4 pips、30 分後は 2 pips 上で降りた。5 分足が 3 pips 幅で、動きが無い場面
+G085,docs/research/bb_playbook/r79/G085.png,yes,売り。損切り 19.9 pips。じり上げの途中の小さい押し。入った足から 5 本続けて陽線、20 分後の 1 本で 13 pips 上げて損切り
+G086,docs/research/bb_playbook/r79/G086.png,yes,売り。G085 と同じじり上げの上。損切り 25.6 pips。4 時間で +40 pips、次の 2 時間で全部戻して損切り。上げの流れに逆らった売り
+G087,docs/research/bb_playbook/r79/G087.png,yes,G083 の場面の 3 回目の入り直し(6 時間後)。損切り 42.3 pips。3 時間半で +22 pips、その後 2 時間で 60 pips 上げて損切り。じり上げの中の売り
+G088,docs/research/bb_playbook/r79/G088.png,yes,買い。損切り 25.6 pips。3 時間かけて +20 pips まで上げ、4 時間目の 1 本(60 pips の陰線、発表のような足)で損切り
+G089,docs/research/bb_playbook/r79/G089.png,yes,買い。1 時間足の大きい陰線(80 pips)の後の戻り。損切り 39.0 pips。入って 20 分は +5 pips、次の足で落ちて 30 分後に約 −10 pips で降りた
+G090,docs/research/bb_playbook/r79/G090.png,yes,G089 の入り直し。損切り 33.4 pips。入った足が山で、ひげの多い足が続き、30 分後に約 −15 pips で降りた
+G091,docs/research/bb_playbook/r79/G091.png,yes,買い。損切り 19.1 pips。80 pips 落ちた後の底の横ばい(15 pips 幅)。入って 2 時間、幅の中で上下してから下へ抜けて損切り
+G092,docs/research/bb_playbook/r79/G092.png,yes,買い。損切り 19.2 pips、利確 227 pips。5 時間で +45 pips、その後 1 時間で全部戻し、発表のような上下 50 pips の足の後に損切り
+G093,docs/research/bb_playbook/r79/G093.png,yes,買い。250 pips 下げの途中の戻り。損切り 35.2 pips。入って 15 分で +6 pips、その後 1 時間下げ続けて損切り。下げの流れの途中の買い
+G094,docs/research/bb_playbook/r79/G094.png,yes,買い。損切り 15.3 pips。入った足は +6 pips の陽線、その後 4 本続けて下げ、30 分後に 2 pips 下で降りた
+G095,docs/research/bb_playbook/r79/G095.png,yes,買いの入り直し(2 日後)。損切り 70.3 pips と遠い。入って 1 時間で +25 pips、その後 2 時間で 95 pips 落ちて損切り。70 pips 急上昇した直後の高値で入っている
+G096,docs/research/bb_playbook/r79/G096.png,yes,買い。損切り 40.0 pips、利確 409.6 pips。1 日目に +190 pips(損切りの 4.7 倍)、6 日目にも +175 pips。利確に届かず 8 日半後に損切り。行って戻された代表
+G097,docs/research/bb_playbook/r79/G097.png,yes,買い。損切り 22.6 pips、利確 298 pips。5 時間で +30 pips、横ばい 3 時間の後 1 時間で 50 pips 落ちて損切り
+G098,docs/research/bb_playbook/r79/G098.png,yes,買い。損切り 29.5 pips。入った足が陰線、30 分の間ずっと入った値段の下で、約 −6 pips で降りた
+G099,docs/research/bb_playbook/r79/G099.png,yes,G098 の入り直し。損切り 11.4 pips と近い。2 時間で +17 pips、その後 3 時間横ばい、最後の 20 分で落ちて損切り
+G100,docs/research/bb_playbook/r79/G100.png,yes,買い。損切り 29.1 pips。40 pips 落ちた後の戻りの先で入る。30 分の間 5 pips 幅で動かず、約 −4 pips で降りた
+G101,docs/research/bb_playbook/r79/G101.png,yes,G100 の入り直し。損切り 39.4 pips。1 本で 30 pips 上げた足(発表のような上下ひげ)の先で入り、すぐ戻して 5 時間じり下げで損切り
+G102,docs/research/bb_playbook/r79/G102.png,yes,買い。損切り 24.3 pips、利確 362.8 pips。入って 2 時間は ±15 pips の上下、5 時間目に下へ抜けて損切り。じり下げの流れの中の買い
+G103,docs/research/bb_playbook/r79/G103.png,yes,売り。損切り 20.6 pips、利確 118.9 pips。2 時間で +38 pips(ひげ)まで下げ、その後 1 時間で全部戻して損切り。100 pips 上げた山のすぐ下で入る
+G104,docs/research/bb_playbook/r79/G104.png,yes,売り。3 日じり上げた先の山。損切り 43.0 pips。入った足で +23 pips、次の 3 本で全部戻し、30 分後に約 −11 pips で降りた
+G105,docs/research/bb_playbook/r79/G105.png,yes,G104 の入り直し。損切り 59.5 pips と遠い。入った足が底で、5 本続けて 30 pips 戻し、30 分後に約 −32 pips で降りた(30 分の降りで一番大きい負けの 1 つ)
+G106,docs/research/bb_playbook/r79/G106.png,yes,売り。じり上げの上の小さい下げ。損切り 42.5 pips。40 pips 落ちた後の底で入り、30 分後に約 −9 pips で降りた。下げ切った所の売り
+G107,docs/research/bb_playbook/r79/G107.png,yes,G106 の入り直し。損切り 21.8 pips。入った足が底、その後 6 本で 22 pips 戻して 30 分で損切り
+G108,docs/research/bb_playbook/r79/G108.png,yes,G106 の場面の 3 回目(66 時間後)。損切り 80.7 pips、利確 166 pips で 2.1 倍しかない。+27 pips の後 2 時間で 110 pips 上げて損切り。1 回で 80 pips の負け
+G109,docs/research/bb_playbook/r79/G109.png,yes,売り。3 日ぶりの高値の山のすぐ下、損切り 21.0 pips。1 時間半で −70、6 時間目にもう 1 段、22 時間で利確 254.5 pips。勝ち。入ってすぐ伸び、戻りが浅い
+G110,docs/research/bb_playbook/r79/G110.png,yes,売り。G109 と似た高値の山の下。損切り 23.9 pips。入った足で +6 pips、その後 5 本が 5 pips 幅で、30 分後に約 −2 pips で降りた
+G111,docs/research/bb_playbook/r79/G111.png,yes,売り。損切り 40.8 pips、利確 196 pips。1 時間で +23 pips、その後 2 日半 ±40 pips の上下を 3 往復して損切り。向きが出ない横ばいで入っている
+G112,docs/research/bb_playbook/r79/G112.png,yes,売り。300 pips 上げた先の高い所、損切り 48.2 pips。入った足の前後で上下 15 pips、30 分後に約 −10 pips で降りた
+G113,docs/research/bb_playbook/r79/G113.png,yes,G112 の入り直し。損切り 28.3 pips。入った足が底、次の 1 本で 22 pips 戻し、10 分で損切り。1 回目と同じ底売り
+G114,docs/research/bb_playbook/r79/G114.png,yes,売り。G112 と同じ高い所、損切り 39.9 pips。入って 10 分は動かず、次の 1 本が 27 pips の陽線、30 分後に約 −21 pips で降りた
+G115,docs/research/bb_playbook/r79/G115.png,yes,G114 の入り直し。損切り 48.4 pips。高値の横ばいから下へ離れ、38 時間かけて階段で下げて利確 309.4 pips。勝ち。戻りが毎回前の段を越えない
+G116,docs/research/bb_playbook/r79/G116.png,yes,売り。150 pips 急騰して戻した後。損切り 20.8 pips、利確 217 pips。3 時間で +50 pips(損切りの 2.4 倍)、6 時間かけて戻し、最後は 1 本 50 pips の陽線で損切り
+G117,docs/research/bb_playbook/r79/G117.png,yes,売り。2 日上げ続けた先、損切り 23.8 pips。入った足から 6 本続けて陽線で、30 分後に約 −14 pips で降りた。上げの勢いが残ったまま入った
+G118,docs/research/bb_playbook/r79/G118.png,yes,G117 の入り直し。損切り 38.2 pips、利確 331 pips。18 時間で +90 pips(損切りの 2.4 倍)、その後 14 時間で全部戻し、最後 2 本で 45 pips 上げて損切り
+G119,docs/research/bb_playbook/r79/G119.png,yes,売り。2 日で 350 pips 上げた山の下り。損切り 41.7 pips、利確 305 pips。13 時間で +65 pips(損切りの 1.6 倍)、残り 13 時間で全部戻して損切り
+G120,docs/research/bb_playbook/r79/G120.png,yes,売り。G119 の山の後の戻り。損切り 21.4 pips。1 時間 5 pips 幅で動かず(30 分の時は少し勝っていて持った)、1 時間 15 分後の 1 本(25 pips の陽線)で損切り
+G121,docs/research/bb_playbook/r79/G121.png,yes,売り。3 日上げ続けた一番上、損切り 23.2 pips。直前に 40 pips の急騰。入った足から 5 本続けて陽線で 25 分で損切り
+G122,docs/research/bb_playbook/r79/G122.png,yes,売り。3 日間 60 pips 幅の横ばいの中。損切り 24.3 pips、利確 375 pips は横ばいの幅の 6 倍で遠すぎる。2 時間で +33 pips、次の 2 時間で全部戻して損切り
+G123,docs/research/bb_playbook/r79/G123.png,yes,売り。G122 と同じ横ばいの中。損切り 27.5 pips。入って 30 分、±5 pips で動かず、約 −5 pips で降りた
+G124,docs/research/bb_playbook/r79/G124.png,yes,G123 の入り直し。損切り 16.2 pips、利確 366 pips。12 時間で +150 pips(損切りの 9 倍)まで落ちたが届かず、2 日半かけて戻して損切り。行って戻された一番大きい例
+G125,docs/research/bb_playbook/r79/G125.png,yes,売り。G124 と同じ下げを別の試しで入った物。損切り 16.4 pips、利確 351 pips。+140 pips まで行って、同じく 2 日半後に損切り。同じ動きで 2 本負け
+G126,docs/research/bb_playbook/r79/G126.png,yes,買い。2 日半で 250 pips 下げた底の戻り。損切り 23.5 pips。入った足が 12 pips の陽線の先で、その後 4 本続けて陰線、30 分後に約 −6 pips で降りた
+G127,docs/research/bb_playbook/r79/G127.png,yes,G126 の入り直し。損切り 51.4 pips。1 本で 27 pips 上げた陽線の先で入り、次の足から 4 本で 50 pips 落ちて 20 分で損切り。下げの流れの中の買い
+G128,docs/research/bb_playbook/r79/G128.png,yes,買い。G127 と同じ 1 本(別の試し)。損切り 52.4 pips。同じ足で入り、同じ 20 分で損切り。同じ動きで 2 本、合わせて 100 pips の負け
+G129,docs/research/bb_playbook/r79/G129.png,yes,買い。横ばいの下の方、損切り 26.1 pips。入って 15 分で +17 pips、次の 2 本で 30 pips 落ち、30 分後に約 −13 pips で降りた
+G130,docs/research/bb_playbook/r79/G130.png,yes,買い。3 日 100 pips 幅の横ばいの中。損切り 23.1 pips。入った足から 5 本続けて陰線で −11 pips、最後に戻して約 −5 pips で降りた
+G131,docs/research/bb_playbook/r79/G131.png,yes,買い。じり下げの底の横ばい。損切り 22.1 pips、利確 374 pips。13 時間目に 1 本で +58 pips の急騰(ひげ)、すぐ全部戻し、17 時間後に損切り
+G132,docs/research/bb_playbook/r79/G132.png,yes,買いの入り直し(20 時間後)。損切り 69.1 pips。1 本で 35 pips 急騰した先で入り、その足が山。30 分後に約 −6 pips で降りた
+G133,docs/research/bb_playbook/r79/G133.png,yes,買いの入り直し(25 時間後)。G132 と同じ急騰の先、損切り 80.1 pips と遠い。入った足が山で、30 分後に約 −17 pips で降りた
+G134,docs/research/bb_playbook/r79/G134.png,yes,買い。300 pips 急落した後の底の横ばい。損切り 23.6 pips。20 分で +7 pips、その後 1 時間下げ続けて損切り
+G135,docs/research/bb_playbook/r79/G135.png,yes,買い。G134 と同じ急落後の底。損切り 32.6 pips。1 時間半で +24 pips、その後 2 時間半で下げ続けて損切り。急落の後の戻りが弱い場面
+G136,docs/research/bb_playbook/r79/G136.png,yes,買い。損切り 29.3 pips、利確 401.6 pips。7 日目に +160 pips(損切りの 5.5 倍)まで上げたが利確に届かず、9 日後に損切り。G096 と同じ負け方
+G137,docs/research/bb_playbook/r79/G137.png,yes,買い。3 日 100 pips 幅の横ばいの中。損切り 15.0 pips、利確 347 pips は幅の 3 倍以上。4 時間で +44 pips(損切りの 3 倍)、次の 4 時間で全部戻して損切り
+G138,docs/research/bb_playbook/r79/G138.png,yes,買い。G137 と同じ横ばいの上の方。損切り 24.2 pips。40 分で +12 pips、その後 2 時間で下げて損切り
+G139,docs/research/bb_playbook/r79/G139.png,yes,買い。同じ横ばいの中。損切り 18.8 pips。入った足から 5 本続けて陰線で −17 pips、最後の 1 本で戻して約 −8 pips で降りた
+G140,docs/research/bb_playbook/r79/G140.png,yes,G139 の入り直し。損切り 17.9 pips。上ひげ 16 pips の足の先で入り、次の 2 本で落ちて 15 分で損切り
+G141,docs/research/bb_playbook/r79/G141.png,yes,買い。同じ横ばいの中。損切り 20.4 pips、利確 357 pips。1 時間半で +30 pips、3 時間目に +36 pips、その後 3 時間で全部戻して損切り
+G142,docs/research/bb_playbook/r79/G142.png,yes,買い。損切り 32.0 pips、利確 391.6 pips。5 日目に +150 pips(損切りの 4.7 倍)、その後 2 日で全部戻して損切り。G136 と同じ上げを別の試しで入った物
+G143,docs/research/bb_playbook/r79/G143.png,yes,買い。90 pips じり下げた底の横ばい、損切り 14.2 pips。入った足から 6 本続けて陰線で、30 分後に約 −10 pips で降りた
+G144,docs/research/bb_playbook/r79/G144.png,yes,買い。G143 と同じ底の横ばい(6 pips 幅)。損切り 8.8 pips と近い。入った足が山で、30 分後に約 −5.5 pips で降りた
+G145,docs/research/bb_playbook/r79/G145.png,yes,G144 の入り直し。損切り 10.6 pips。入って 2 本目に 9 pips の陰線、30 分後に約 −8 pips で降りた。底の横ばいで上へ抜けきれない
+G146,docs/research/bb_playbook/r79/G146.png,yes,同じ底の横ばいの入り直し(4 時間後)。損切り 17.4 pips。入った次の足が 8 pips の陰線、30 分後に約 −7 pips で降りた
+G147,docs/research/bb_playbook/r79/G147.png,yes,同じ横ばいの 3 回目(5 時間後)。損切り 8.5 pips。入った足の後は 3 pips 幅で動かず、30 分後に約 −2 pips で降りた。同じ場面で 3 回小さく負け
+G148,docs/research/bb_playbook/r79/G148.png,yes,同じ横ばいの 3 回目(別の試し)。損切り 9.8 pips。入った足が山、30 分後に約 −2 pips で降りた。幅 10 pips の横ばいの上の端で買っている
+G149,docs/research/bb_playbook/r79/G149.png,yes,買い。3 日で 250 pips じり下げた底の戻り。損切り 12.1 pips。入って 30 分、陰線 3 本で約 −3.5 pips で降りた
+G150,docs/research/bb_playbook/r79/G150.png,yes,G149 の入り直し。損切り 8.1 pips と近い。入って 10 分後の陰線から 4 本続けて下げ、30 分後に約 −8 pips で降りた(損切りの線の上)
+G151,docs/research/bb_playbook/r79/G151.png,yes,買い。3 日 250 pips 下げた底の戻り。損切り 12.1 pips。入って 15 分で +20 pips、その後 1 時間で全部戻して損切り。利確 285 pips は遠い
+G152,docs/research/bb_playbook/r79/G152.png,yes,同じ底の 3 回目(4 時間半後)。損切り 17.8 pips。入った足から 2 本で +12 pips、40 分横ばいの後 1 時間下げて損切り。G151 と同じ形の負け
+G153,docs/research/bb_playbook/r79/G153.png,yes,買い。2 日じり下げの途中の小さい戻り。損切り 19.4 pips。4 時間 ±6 pips で上下し、最後に 5 本続けて下げて損切り。下げの流れの中の買い
+G154,docs/research/bb_playbook/r79/G154.png,yes,買い。100 pips 下げた直後の戻り。損切り 14.4 pips。45 分で +7 pips まで、その後 1 本 10 pips の陰線 2 本で損切り
+G155,docs/research/bb_playbook/r79/G155.png,yes,買い。3 日 230 pips のじり下げの安値近く。損切り 19.7 pips。1 時間で +13 pips、次の 1 時間半で下げて損切り。下げの流れは変わっていない
+G156,docs/research/bb_playbook/r79/G156.png,yes,買い。3 日 200 pips じり下げた安値から 40 pips 戻した所。損切り 47.5 pips と遠い。30 分 ±5 pips で動かず約 −7 pips で降りた
+G157,docs/research/bb_playbook/r79/G157.png,yes,G156 の入り直し。損切り 32.2 pips、利確 335 pips。入ってすぐ上へ離れ、浅い押しを挟んで階段で 7 日上げ続け、10 日の期限で約 +295 pips で終了。大勝ち
+G158,docs/research/bb_playbook/r79/G158.png,yes,買い。急落の底から戻した後の 1 日横ばい、損切り 47.2 pips。1 日目は ±20 で横ばい、2 日目から上へ。6 日目に +250、130 pips 押した後、9 日半で利確 254 pips
+G159,docs/research/bb_playbook/r79/G159.png,yes,買い。1 日 40 pips 幅の横ばいの中。損切り 15.4 pips。2 時間で +18 pips、6 時間 +5〜+18 で横ばい、7 時間半目に 1 本 30 pips の陰線で落ちて損切り
+G160,docs/research/bb_playbook/r79/G160.png,yes,買い。G158 と同じ上げを 1 日横ばいの終わりで入った物。損切り 28.2 pips。入ってすぐ上へ離れ、6 日目 +250、130 pips 押した後、9 日で利確 253 pips
+G161,docs/research/bb_playbook/r79/G161.png,yes,買い。1 日で 120 pips 下げた直後の底。損切り 23.1 pips。17 時間 ±25 pips の横ばい(最高 +38)、最後に 1 本で 30 pips 落ちて損切り
+G162,docs/research/bb_playbook/r79/G162.png,yes,買い。G161 と同じ下げの底。損切り 22.7 pips。入った次の足から陰線 3 本で −16 pips、戻して 30 分後に約 −10 pips で降りた
+G163,docs/research/bb_playbook/r79/G163.png,yes,買い。同じ底の横ばい。損切り 21.1 pips。1 時間半で +35 pips(損切りの 1.7 倍)、後は ±15 の横ばい、12 時間後に 1 本 35 pips の陰線で損切り
+G164,docs/research/bb_playbook/r79/G164.png,yes,G162 の入り直し(2 時間半後)。損切り 28.9 pips。1 時間で +25 pips、後は横ばい、14 時間後に G163 と同じ急落の足で損切り。同じ足で 3 本負け
+G165,docs/research/bb_playbook/r79/G165.png,yes,買い。120 pips 下げた後の底、安値をひげで付けて戻した所。損切り 34.9 pips。入ってすぐ上へ離れ、押しは入った値段まで 1 回、29 時間で利確 138 pips
+G166,docs/research/bb_playbook/r79/G166.png,yes,買い。下げた後の 1 日半横ばい(70 pips 幅)の中。損切り 24.1 pips。1 本 15 pips の陽線の先で入り、30 分 −7〜0 で動かず約 −2 pips で降りた
+G167,docs/research/bb_playbook/r79/G167.png,yes,G166 の入り直し。損切り 6.9 pips と近すぎる。入って 3 本目から陰線 2 本で 15 分後に損切り。横ばいの中で損切りが足 1 本分しかない
+G168,docs/research/bb_playbook/r79/G168.png,yes,買い。3 日 60 pips 幅の横ばいの下の方。損切り 13.3 pips。9 時間で +55 pips(損切りの 4 倍)、利確 127 pips に届かず、26 時間後に全部戻して損切り
+G169,docs/research/bb_playbook/r79/G169.png,yes,買い。25 pips 急に下げた直後の戻り。損切り 17.9 pips。入った足から陰線が続き、30 分後に約 −10 pips で降りた
+G170,docs/research/bb_playbook/r79/G170.png,yes,G169 の入り直し(1 時間後)。損切り 11.7 pips。30 分で +11 pips、2 時間そこで横ばい、次の 1 時間半で下げて損切り
+G171,docs/research/bb_playbook/r79/G171.png,yes,買い。1 日じり下げの途中の戻り。損切り 23.7 pips。1 時間で +15 pips、次の 1 時間で戻し、陰線 5 本で損切り。下げの流れの中の買い
+G172,docs/research/bb_playbook/r79/G172.png,yes,買い。同じじり下げの安値近く。損切り 26.3 pips。1 時間で +17 pips、次の 1 本が 23 pips の陰線、そのまま 20 分で損切り
+G173,docs/research/bb_playbook/r79/G173.png,yes,買い。3 日 100 pips 下げた後の底。損切り 25.3 pips。3 時間で +34 pips、1 日半 +15〜+35 で横ばい(ひげ +52)、じり下げて 3 日後に損切り。利確 184 は遠い
+G174,docs/research/bb_playbook/r79/G174.png,yes,買い。2 日 80 pips 幅の横ばいの中。損切り 21.3 pips。1 本 13 pips の陽線の先で入り、次の足で +20、すぐ戻して 1 時間半で損切り
+G175,docs/research/bb_playbook/r79/G175.png,yes,買い。1 日 20 pips 幅の狭い横ばいの中。損切り 13.6 pips、利確 158 pips は幅の 8 倍。1 時間半で +12 pips まで、5 時間上下した後に下げて 6 時間半で損切り
+G176,docs/research/bb_playbook/r79/G176.png,yes,買い。3 日 80 pips 幅の横ばいの中。損切り 24.2 pips。入った足の次で +18 pips、すぐ 40 pips 落ちて戻り、2 日じり下げて損切り
+G177,docs/research/bb_playbook/r79/G177.png,yes,買い。1 日半じり下げの途中の狭い横ばい。損切り 9.1 pips。1 本 6 pips の陽線の先で入り、次の足で全部戻して 30 分後に約 −2 pips で降りた
+G178,docs/research/bb_playbook/r79/G178.png,yes,買い。戻りの後のじり下げの途中。損切り 13.7 pips、利確 216 pips。入った足で +7 pips、そこが山で 4 時間かけて下げて損切り
+G179,docs/research/bb_playbook/r79/G179.png,yes,買い。G178 と同じじり下げの途中。損切り 14.3 pips。45 分で +11 pips、その後 2 時間半で下げ続けて損切り。下げの流れの中の買い
+G180,docs/research/bb_playbook/r79/G180.png,yes,買い。2 日 60 pips 幅の横ばいを下へ抜けた直後の戻り。損切り 17.3 pips。2 時間で +18 pips(損切りと同じ幅)、次の 1 時間半で 35 pips 落ちて損切り
+G181,docs/research/bb_playbook/r79/G181.png,yes,買い。2 日じり下げた安値近く。損切り 11.2 pips。20 分で +5 pips、そこから陰線で下げて 1 時間半で損切り。下げの流れの中の買い
+G182,docs/research/bb_playbook/r79/G182.png,yes,買い。G181 と同じ下げの安値から 30 pips 戻した先。損切り 31.9 pips。入った足で +8 pips、次の 2 本で全部戻して 30 分後に約 −7 pips で降りた
+G183,docs/research/bb_playbook/r79/G183.png,yes,買い。1 日半 40 pips 幅の横ばいの中。損切り 14.7 pips。1 本 10 pips の陽線の先で入り、その足が山。1 時間上下した後に下げて 1 時間半で損切り
+G184,docs/research/bb_playbook/r79/G184.png,yes,買い。2 日 50 pips 幅の横ばいの中。損切り 20.4 pips。1 日 +30 までの横ばい、23 時間目に +65 pips(損切りの 3 倍)、すぐ 80 pips 急落して 25 時間で損切り
+G185,docs/research/bb_playbook/r79/G185.png,yes,買い。同じ横ばいの中、G184 と同じ動き。損切り 13.0 pips。階段で 9 時間かけて +30 pips、その後 1 本で 35 pips の急落が出て損切り
+G186,docs/research/bb_playbook/r79/G186.png,yes,買い。同じ横ばいの中。損切り 13.5 pips。入った足で +3 pips、上ひげ 2 本の後に戻して 30 分後に約 −2 pips で降りた
+G187,docs/research/bb_playbook/r79/G187.png,yes,G186 の入り直し(1 時間 20 分後)。損切り 15.3 pips。1 時間で +48 pips(損切りの 3 倍)、次の 1 時間半で全部戻して損切り。G184 と同じ山
+G188,docs/research/bb_playbook/r79/G188.png,yes,買い。65 pips 急落した直後の戻り。損切り 31.1 pips。3 時間 −16〜+6 で上下し、最後に 1 本 40 pips の陰線(長いひげ)で損切り
+G189,docs/research/bb_playbook/r79/G189.png,yes,買い。G188 と同じ急落の後、長い下ひげの足から戻した先。損切り 32.3 pips。30 分 ±5 pips で動かず約 −6 pips で降りた
+G190,docs/research/bb_playbook/r79/G190.png,yes,買い。同じ急落の後の横ばい。損切り 20.8 pips。入った足から陰線 4 本で −18 pips、30 分後にそのまま降りた(損切りの手前)
+G191,docs/research/bb_playbook/r79/G191.png,yes,G190 の入り直し(2 時間 20 分後)。損切り 19.2 pips。1 時間で +25 pips、6 時間 +5〜+23 で上下、8 時間半目から陰線が続いて 9 時間で損切り
+G192,docs/research/bb_playbook/r79/G192.png,yes,買いの入り直し(4 時間後)。損切り 27.0 pips。17 時間 −25〜+15 pips の横ばいで一度も損切りの 1 倍に届かず、じり下げて損切り。利確 133 は遠い
+G193,docs/research/bb_playbook/r79/G193.png,yes,買い。3 日 60 pips 幅の横ばいの中。損切り 14.2 pips。40 分で +12 pips、次の 2 時間で下げ続けて損切り
+G194,docs/research/bb_playbook/r79/G194.png,yes,買い。横ばいの下の端から。損切り 19.7 pips、利確 150.7 pips。17 時間で +90、41 時間目に +127 pips(損切りの 6 倍、利確まであと 24)、次の 1 本で 150 pips 急落して損切り
+G195,docs/research/bb_playbook/r79/G195.png,yes,売り。3 日かけて 170 pips 戻した上げの高値近く。損切り 17.3 pips。1 本 12 pips の陰線の下で入り、次の足から陽線 4 本で 20 分後に損切り。上げの流れの中の売り
+G196,docs/research/bb_playbook/r79/G196.png,yes,売り。同じ上げの高値近く。損切り 22.4 pips。入った後 30 分 ±3 pips で動かず、約 −1 pips で降りた
+G197,docs/research/bb_playbook/r79/G197.png,yes,G196 の入り直し。損切り 9.4 pips。絵では入った値段が足の下ひげの先で、同じ 5 分足の中で損切りに届いている。入って数分で損切り(数える時に 1 分足で確かめる)
+G198,docs/research/bb_playbook/r79/G198.png,yes,売り。同じ上げの高値から 50 pips 落ちた先。損切り 55.2 pips と遠い。入った後 20 分 −4 まで、最後の足で戻して 30 分後に約 −10 pips で降りた
+G199,docs/research/bb_playbook/r79/G199.png,yes,売り。2 日かけて 150 pips 上げた高値で 1 日横ばいの下の端。損切り 28.7 pips。入った足で −5 まで、戻して 30 分後に約 −4 pips で降りた。上げの流れの中の売り
+G200,docs/research/bb_playbook/r79/G200.png,yes,G199 と同じ高値の入り直し(2 時間半後)。損切り 25.4 pips。20 分で +18 pips、次の 1 時間半で 40 pips 戻して損切り
+G201,docs/research/bb_playbook/r79/G201.png,yes,売り。3 日上げ続けた高値近く。損切り 19.2 pips、利確 335 pips は遠い。入った足が谷で、30 分後に約 −4 pips で降りた
+G202,docs/research/bb_playbook/r79/G202.png,yes,売りの入り直し(9 時間後)。損切り 39.2 pips。9 時間じり下げた安値の先で入り、そこが谷。30 分後に約 −14 pips で降りた
+G203,docs/research/bb_playbook/r79/G203.png,yes,同じ高値圏の 3 回目(11 時間後)。損切り 19.2 pips。安値の先で入り、入った足で −7 のひげ、すぐ戻して 30 分後に約 −3 pips で降りた。同じ場面で 3 回負け
+G204,docs/research/bb_playbook/r79/G204.png,yes,売り。2 日 80 pips 上げた高値から 20 pips 落ちた所。損切り 18.6 pips。30 分 ±3 pips で動かず、約 −0.5 pips で降りた
+G205,docs/research/bb_playbook/r79/G205.png,yes,売り。3 日じり上げの高値の横ばい(10 pips 幅)の下の端。損切り 12.7 pips。1 本 6 pips の陰線の下で入り、そこが谷。30 分後に約 −5 pips で降りた
+G206,docs/research/bb_playbook/r79/G206.png,yes,G205 の入り直し(2 時間半後)。損切り 7.6 pips と近い。同じ安値の線で入り、また谷。30 分後に約 −5 pips で降りた。じり上げの高値で売り続けている
+G207,docs/research/bb_playbook/r79/G207.png,yes,同じじり上げ高値の 3 回目の売り(6 時間後)。損切り 32.7 pips、利確 135 pips。9 時間で −70 pips(損切りの 2.1 倍)まで下げ、次の 6 時間半で 100 pips 戻して損切り。利確が遠くて取れず
+G208,docs/research/bb_playbook/r79/G208.png,yes,売りの入り直し(10 時間半後)。上ひげで +52 まで跳ねてから 45 pips 急落した先。損切り 52.0 pips と遠い。入った所が谷で 30 分後に約 −8 pips で降りた
+G209,docs/research/bb_playbook/r79/G209.png,yes,G208 と同じ急落の 3 回目の売り。損切り 25.1 pips。急落の安値の下で入り、−8 まで行って戻し、30 分後に約 −4 pips で降りた
+G210,docs/research/bb_playbook/r79/G210.png,yes,売り。2 日上げた後の高値から落ちた所。損切り 11.9 pips と近い。3 時間半 ±4 pips の横ばい、−21 pips(1.8 倍)まで落ちて 1 時間で全部戻して損切り
+G211,docs/research/bb_playbook/r79/G211.png,yes,売り。横ばいの上の端から 1 本 8 pips の陰線の下で入った。損切り 11.2 pips。55 分で −12 pips(1 倍)、そこから陽線 7 本で 1 時間半で損切り
+G212,docs/research/bb_playbook/r79/G212.png,yes,買い。2 日下げ続けた安値圏。損切り 12.8 pips。2 時間 −2〜+5 pips で上に伸びず、陰線が続いて 2 時間 45 分で損切り。下げの流れの中の買い
+G213,docs/research/bb_playbook/r79/G213.png,yes,買い。1 時間じり下げた後、陽線 3 本で 25 pips 戻した先で入った。損切り 23.9 pips。+11 まで行って戻し、30 分後に約 −3 pips で降りた。伸びた後の入り
+G214,docs/research/bb_playbook/r79/G214.png,yes,買い。2 日下げた安値で小さく切り返した所。損切り 20.9 pips、利確 97.8 pips。入ってすぐ離れ、6 時間で +83、5 時間横ばいの後 12 時間で利確。勝ち。戻りは浅い
+G215,docs/research/bb_playbook/r79/G215.png,yes,買い。2 日下げた後の 1 日横ばいの中。損切り 18.1 pips。35 分で +9 pips、1 時間後に 1 本 13 pips のひげの足が出て、陰線 3 本で 1 時間 10 分で損切り
+G216,docs/research/bb_playbook/r79/G216.png,yes,買い。2 日下げ続けて直前 1 時間に 40 pips 急落した後の戻りの先。損切り 29.4 pips。15 分横ばいの後、陰線 2 本で 30 pips 落ちて 20 分で損切り。下げの流れの中の買い
+G217,docs/research/bb_playbook/r79/G217.png,yes,売り。1 日で 130 pips 戻した上げの高値から。損切り 51.3 pips と遠い、利確 128.9 pips。+35 まで逆行、24 時間目に −93 pips(1.8 倍)まで落ち、3 日かけて全部戻して損切り
+G218,docs/research/bb_playbook/r79/G218.png,yes,売り。上げの高値から落ち始めた所。損切り 9.2 pips と近い、利確 145.9 pips。30 分で −36 pips(損切りの 4 倍)、1 時間で全部戻し、5 時間後に損切り。利確が遠くて取れず
+G219,docs/research/bb_playbook/r79/G219.png,yes,売り。2 日上げた高値近く、45 分で 18 pips 落ちた先。損切り 19.1 pips。−8 まで 2 回行って届かず、1 時間 50 分目から陽線 2 本 20 pips で損切り
+G220,docs/research/bb_playbook/r79/G220.png,yes,売り。同じ高値圏で 1 時間じり下げた先。損切り 26.8 pips。入った足が −7 のひげ、30 分 ±3 pips で動かず約 −2 pips で降りた
+G221,docs/research/bb_playbook/r79/G221.png,yes,G220 の入り直し(1 時間 25 分後)。損切り 13.0 pips。横ばいの下を 1 本抜けた所で入り、そこが谷。陽線 4 本で 20 分後に損切り
+G222,docs/research/bb_playbook/r79/G222.png,yes,売り。2 日じり上げ続けた高値。損切り 10.8 pips と近い。4 時間 ±9 pips の横ばいで −8 まで、5 時間目に 1 本 12 pips の陽線で損切り。上げの流れの中の売り
+G223,docs/research/bb_playbook/r79/G223.png,yes,売り。3 日で 200 pips 上げた高値の横ばいの中。損切り 14.8 pips。50 分で −17 pips(1.1 倍)、2 時間半 −10 前後の横ばい、最後に上下 50 pips の足 1 本(ひげ)で損切り
+G224,docs/research/bb_playbook/r79/G224.png,yes,売り。G223 と同じ横ばい、同じ 1 本の足。損切り 16.2 pips。1 本 10 pips の陰線の下で入り、同じ 5 分足が上に 30 pips 跳ねて損切り。入って数分
+G225,docs/research/bb_playbook/r79/G225.png,yes,売り。1 本で 100 pips 跳ねた直後の高値から。損切り 18.7 pips、利確 335 pips は遠い。15 時間で −88 pips(損切りの 4.7 倍)まで落ち、14 時間かけて全部戻して 29 時間で損切り
+G226,docs/research/bb_playbook/r79/G226.png,yes,売り。G225 と同じ高値(少し後)。損切り 18.8 pips、利確 321 pips。9 時間で −75 pips(4 倍)、12 時間で全部戻して損切り。勝ちを全部返した回
+G227,docs/research/bb_playbook/r79/G227.png,yes,売り。同じ高値圏の 10 pips 幅の横ばいの下。損切り 8.6 pips と近い。20 分で −8 pips(ほぼ 1 倍)、次の 2 本で全部戻して 30 分後に ±0 で降りた
+G228,docs/research/bb_playbook/r79/G228.png,yes,売り。同じ高値圏、1 時間 10 pips じり下げた先。損切り 15.6 pips。20 分 ±3 pips の後、1 本 42 pips の陽線で損切り。上げの流れの中の売り
+G229,docs/research/bb_playbook/r79/G229.png,yes,買い。1 時間で 70 pips 急落した後、35 pips 戻した先。損切り 41.8 pips と遠い。30 分 ±3 pips でほとんど動かず約 −5 pips で降りた
+G230,docs/research/bb_playbook/r79/G230.png,yes,G229 の入り直し(4 時間半後)。損切り 20.3 pips、利確 107 pips。1 時間で +15 pips、1 時間横ばいの後じり下げて 2 時間半で損切り。一度も 1 倍に届かず
+G231,docs/research/bb_playbook/r79/G231.png,yes,買い。2 日じり下げた安値で、1 時間下げた後に 15 pips 戻した先。損切り 18.7 pips。入った足 +4 が山で、30 分後に約 −5 pips で降りた
+G232,docs/research/bb_playbook/r79/G232.png,yes,買い。同じ 2 日じり下げの安値圏。損切り 18.7 pips、利確 66.5 pips。1 時間で +16 pips(ほぼ 1 倍)、8 時間 ±12 の横ばい、じり下げて 14 時間半で損切り。下げの流れの中の買い
+G233,docs/research/bb_playbook/r79/G233.png,yes,G232 と同じ場面の入り直し(3 時間半後)。損切り 26.3 pips。+8 pips まで、14 時間 −22〜+5 の横ばいでじり下げ、損切り。一度も半分にも届かず
+G234,docs/research/bb_playbook/r79/G234.png,yes,買い。2 日じり下げた安値圏で 1 時間半 5 pips 幅の横ばいを 1 本で抜けた先。損切り 10.8 pips。+3 pips まで、30 分後に約 −1 pips で降りた
+G235,docs/research/bb_playbook/r79/G235.png,yes,G234 の入り直し(55 分後)。損切り 7.6 pips と近い。1 本 4 pips の陽線の先で入り、+4 のひげまで、30 分後に約 −0.5 pips で降りた
+G236,docs/research/bb_playbook/r79/G236.png,yes,同じ場面の 3 回目。損切り 4.6 pips と近すぎる。15 分で +7 pips(1.5 倍)、次の 1 時間で戻して損切り。5 pips の損切りは普通の揺れで届く
+G237,docs/research/bb_playbook/r79/G237.png,yes,買い。3 日 60 pips 幅の横ばいの下の方から。損切り 12.3 pips、利確 83.8 pips。17 時間で +62 pips(損切りの 5 倍、利確まであと 22)、12 時間で全部戻して 31 時間で損切り
+G238,docs/research/bb_playbook/r79/G238.png,yes,買い。1 本 70 pips の急落(1 時間足)の後の安値の横ばい。損切り 17.0 pips。入った所が戻りの山で、30 分後に約 −6 pips で降りた
+G239,docs/research/bb_playbook/r79/G239.png,yes,G238 の入り直し(1 時間 25 分後)。同じ急落後の安値の横ばい。損切り 13.9 pips。入って +3 pips まで、戻して 30 分後に約 −1.5 pips で降りた
+G240,docs/research/bb_playbook/r79/G240.png,yes,同じ急落後の 3 回目(3 時間 15 分後)。損切り 10.3 pips。じり上げの先で入り、そこで止まって 30 分後に約 −2 pips で降りた。同じ場面で 3 回小さく負け
+G241,docs/research/bb_playbook/r79/G241.png,yes,買い。1 日じり下げ続けた安値で 1 本 10 pips の陽線の先。損切り 10.2 pips。1 時間半 −7〜+7 で上下、陰線 2 本で 1 時間 55 分後に損切り。下げの流れの中の買い
+G242,docs/research/bb_playbook/r79/G242.png,yes,買い。G241 と同じじり下げの安値の横ばい。損切り 11.6 pips。4 時間半 −4〜+7 pips の横ばいで伸びず、最後に 1 本 14 pips の陰線で損切り
+G243,docs/research/bb_playbook/r79/G243.png,yes,買い。同じ安値で 20 時間 20 pips 幅の横ばいを 1 本 8 pips の陽線で抜けた先。損切り 17.8 pips。入った足 +4 が山で、30 分後に約 −3 pips で降りた
+G244,docs/research/bb_playbook/r79/G244.png,yes,G243 の入り直し(1 時間半後)。損切り 9.7 pips、利確 100.7 pips。2 時間で +16 pips(1.6 倍)、次の 1 時間半で全部戻して 3 時間半で損切り
+G245,docs/research/bb_playbook/r79/G245.png,yes,買い。1 日横ばいの底から切り返して高値を抜いた所。損切り 7.7 pips、利確 88.8 pips。入ってすぐ離れ、戻りは浅く階段で上げて 31 時間で利確。勝ち
