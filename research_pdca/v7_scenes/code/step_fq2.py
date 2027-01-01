@@ -171,7 +171,7 @@ def join(path, real):
         row = {"順": rank, "列": COLS[a], "前の年の差_点": round(100 * d1[a], 2), "前の年の値": round(float(z1[a]), 2), "残した": "○" if rank <= K else "×"}
         if rank <= K: row |= {"後の年の差_点": round(100 * d2[a], 2), "後の年の値(向きそろえ)": round(float(v[a]), 2), "線": round(lines[K], 2), "合格": "○" if int(a) in out[K] else "×"}
         rows.append(row)
-    o = pd.DataFrame(rows)
+    o = pd.DataFrame(rows); o.insert(0, "組", "主(1,693)")
     if real: o.to_csv(TAB / "step_fq2_hints_real.csv", index=False, encoding="utf-8")
     print(o.to_string(index=False))
 

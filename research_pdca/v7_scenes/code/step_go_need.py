@@ -92,6 +92,7 @@ def picture(m, per_year, RANDOM):
 def main():
     o, m, per_year = table()
     if "--絵" in sys.argv: return picture(m, per_year, o["でたらめな時の1回の平均"].iat[0])
+    o.insert(0, "組", "主(1,693)")
     o.to_csv(TAB / "step_go_need.csv", index=False, encoding="utf-8"); print(o.T.to_string())
 
 

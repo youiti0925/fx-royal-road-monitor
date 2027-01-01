@@ -16,6 +16,7 @@ import step_rv_lines as L  # noqa: E402
 OUT = ROOT / "docs/research/v7_scenes/step_rv"
 P = L.P
 WR, HC, HT, HEAD = 820, 760, 130, 90
+LIMIT = 90_000
 BLACK, RED, GREEN, BLUE, GREY = (0, 0, 0), (221, 0, 0), (0, 128, 0), (26, 79, 208), (110, 110, 110)
 
 
@@ -67,13 +68,14 @@ def wrap(g, text, font, width):
 
 
 def page(no, rows, paths, S, words, fake):
-    W = P.W + WR; im = Image.new("RGB", (W, HEAD + 4 * (HC + HT)), (255, 255, 255)); g = ImageDraw.Draw(im); F = P.F
+    W = P.W + WR; im = Image.new("RGB", (W, HEAD + len(rows) * (HC + HT)), (255, 255, 255)); g = ImageDraw.Draw(im); F = P.F
     title = "作り物の値動き(右側と勝ち負けは乱歩。本物ではない)" if fake else f"王道の振り返り {no}"
     g.text((W // 2, 35), title, font=F[40], fill=RED if fake else BLACK, anchor="mm")
     g.text((W // 2, 72), "左 = 本物の場面の、入る時刻より前まで。右 = 入った後。実験・観測専用・入ってよいではない", font=F[16], fill=BLACK, anchor="mm")
     for k, r in enumerate(rows):
         y = HEAD + k * (HC + HT); sc = S.scene(r["id"])
         im.paste(S.card(k + 1, r["id"]), (0, y)); im.paste(after_panel(r, paths[r["id"]], sc), (P.W, y))
+        g.text((W - 8, y + HC + HT - 20), f"組: {r['数える組の名前']}", font=F[16], fill=BLACK, anchor="ra")
         yy = y + HC + 4
         for label, key in (("そろっていた", "aligned"), ("足りなかった", "missing")):
             ls = wrap(g, f"{label}: {words[r['id']][key]}", F[13], W - 16)
@@ -84,23 +86,36 @@ def page(no, rows, paths, S, words, fake):
     return im
 
 
+def save(im, p):
+    """縮めない(縮めると字が読めず、大きさもかえって増える)。色を 32、LIMIT を超えたら 16。-> 大きさ"""
+    for colors in (32, 16):
+        im.quantize(colors=colors, dither=Image.Dither.NONE).save(p, optimize=True)
+        if p.stat().st_size <= LIMIT: break
+    return p.stat().st_size
+
+
 def main():
-    a = R.mode()
+    argv, part = sys.argv[1:], None
+    per = 1 if "--1枚1回" in argv else 4; argv = [x for x in argv if x != "--1枚1回"]      # 90KB 以下にできるのは 1 枚 1 回だけ(4 回は約 230KB)
+    if "--ページ" in argv: i = argv.index("--ページ"); part = tuple(map(int, argv[i + 1].split("-"))); argv = argv[:i] + argv[i + 2:]
+    a = R.mode(argv); out = a.place or OUT
     files, _ = R.tables(True) if a.fake else ((R.FOLDER / f"TRADES_{R.ROUND}.csv", R.FOLDER / f"REVIEW_{R.ROUND}_下書き.csv"), None)
     T, paths = R.trades(a.fake); words = R.read(files[1]).set_index("name").to_dict("index")
     order = T.assign(_k=T["勝ち負け"].map({"負け": 0, "勝ち": 1, "まだ": 2})).sort_values(["_k", "入る時刻", "id"]).to_dict("records")
-    S = L.Scenes([r["id"] for r in order], a.fake); OUT.mkdir(parents=True, exist_ok=True)
-    pages = [order[i:i + 4] for i in range(0, len(order), 4)]
-    if a.fake:      # 1 枚だけ。三角を 1 つ、勝ちを 1 つ入れて、描き方を確かめる
+    pages = [order[i:i + per] for i in range(0, len(order), per)]; total = len(pages)
+    if a.fake and not a.place:      # 1 枚だけ。三角を 1 つ、勝ちを 1 つ入れて、描き方を確かめる
         losses = [r for r in order if r["勝ち負け"] == "負け"]; win = next(r for r in order if r["勝ち負け"] == "勝ち"); tri = next(r for r in order if r["id"].endswith("_cf"))
         first = [r for r in losses if r["id"] != tri["id"]][:2] + [tri, win]
         pages = [first]
-    for no, rows in enumerate(pages, 1):
-        stem = f"RV_FAKE_{no:02d}" if a.fake else f"RV_{no:03d}"; p = OUT / f"{stem}.png"; v = 2
+    todo = [(no, rows) for no, rows in enumerate(pages, 1) if part is None or part[0] <= no <= part[1]]
+    S = L.Scenes([r["id"] for _n, rows in todo for r in rows], a.fake); out.mkdir(parents=True, exist_ok=True)
+    for no, rows in todo:
+        stem = f"RV_FAKE_{'T' if per == 1 else ''}{no:0{4 if per == 1 else 3}d}" if a.place else f"RV_FAKE_{no:02d}" if a.fake else f"RV_T{no:04d}" if per == 1 else f"RV_{no:03d}"; p = out / f"{stem}.png"; v = 2
         if p.exists() and not a.fake: continue
-        while p.exists(): p = OUT / f"{stem}_v{v}.png"; v += 1
-        page(no, rows, paths, S, words, a.fake).quantize(colors=128, dither=Image.Dither.NONE).save(p, optimize=True)
-        print(p, p.stat().st_size, [r["id"] for r in rows])
+        while p.exists(): p = out / f"{stem}_v{v}.png"; v += 1
+        if a.place: p = R.RH.out(a.place, p.name)
+        size = save(page(no, rows, paths, S, words, a.fake), p)
+        print(p.name, f"{no}/{total}", size, [r["id"] for r in rows], flush=True)
 
 
 if __name__ == "__main__":

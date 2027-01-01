@@ -123,6 +123,7 @@ def spread():
                                  "損切り幅_pips": risk, "入る足の始まり_一致": "○" if t[k] == T else "×", "入る値段_始値との差_pips": round(100 * (E - open_), 1),
                                  "入る時に損切りの値段に触れている": "○" if (exit_side <= st if buy else exit_side >= st) else "×"}))
     X = pd.DataFrame(out)
+    X["差が損切り幅の3割超_印"] = ["○" if float(r) > 0.3 else "×" for r in X["差_損切り幅の割合"]]   # 印だけ。止めない。数える時は除いた数も並べる
     save("step_k47_spread.csv.gz", X, "入る時刻の1分足の始値の Ask−Bid(記録。止める条件ではない)。入る値段 = 買いは Ask・売りは Bid の始値。出る側 = 買いは Bid・売りは Ask。")
     Y = X[X.id.isin(M.index[M["組_合わせ"] == "主"])]
     v = Y["差_pips"]; ratio = Y["差_損切り幅の割合"].astype(float)

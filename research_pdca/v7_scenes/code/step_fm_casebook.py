@@ -45,6 +45,20 @@ RULE = (f"相手が「良い」= 相手の 1 回の平均(もうけ÷損切り�
         f"「まだ分からない」= 相手が {NEED_DAYS} 日分未満(良い時・悪い時の欄は {NEED_N} 回未満も)。")
 
 
+def use_place(argv):
+    """--作り物置き場 DIR: 作り物の表を読み書きする場所と絵の出し先を DIR にする(リポジトリの外だけ)。本物の門は同じ。-> 残りの argv"""
+    global WORK, PICS
+    import step_rh_fake as RH
+    d, rest = RH.place(argv)
+    if d: WORK = PICS = d
+    return rest
+
+
+def group_label(name):
+    """組の名前。似た相手の表の「主」は線の場面だけ(三角は入れない: PREREG 追記 16)。"""
+    return "主(1,693)のうち線の場面" if name == "主" else "主+重ね(横に並べる物)"
+
+
 def is_fake(p):
     p = Path(p).resolve()
     if p.parent != WORK.resolve() or not p.name.startswith("FAKE_"):
@@ -183,7 +197,7 @@ def run(path):
         for name, groups in POOLS:
             if name != "主" and way != MAIN_WAY: continue
             out.append(band_table(Way(P, g, groups)).assign(対象=name, **dict(zip(WAY, way))))
-    T = pd.concat(out)
+    T = pd.concat(out); T.insert(0, "組", [group_label(v) for v in T.対象])
     fake = is_fake(path); p = (WORK / f"bands_{Path(path).stem}.csv") if fake else TAB / "step_fm_bands.csv"
     head = (MARK + "(形だけの見本)。" if fake else "# 実験。観測専用。") + " 手順FM。作り方 code/step_fm_casebook.py\n"
     p.write_text(head + T.to_csv(index=False), encoding="utf-8")
@@ -357,7 +371,7 @@ def pics(path=None):
         if flip: ax.invert_yaxis()
 
     x = M.loc[i]; sg = 1 if x.向き == "買い" else -1
-    head = f"場面の札  {i}  {x.向き}  入る時刻 {str(times[i])[:16]} UTC  {headline(sg, x.入る値段, x.損切り, x.利確)}"
+    head = f"場面の札(組: {group_label('主')})  {i}  {x.向き}  入る時刻 {str(times[i])[:16]} UTC  {headline(sg, x.入る値段, x.損切り, x.利確)}"
     fig = plt.figure(figsize=(16, 11)); G = fig.add_gridspec(3, 5, height_ratios=[2.2, 1.7, 1.8], hspace=.42, wspace=.3)
     fig.suptitle(f"{tag}\n{head}", fontsize=14)
     ax = fig.add_subplot(G[0, :3]); draw(ax, i); ax.set_title("入る前の絵(5分足 72 本。入る時刻より後は描かない)", fontsize=10, loc="left")
@@ -396,7 +410,7 @@ def pics(path=None):
     T = band_table(w)
     cols = ["表し方", "帯", "相手\n回", "相手\n日分", "相手\n勝-負", "相手\npips", "相手の平均\n(全体との差)", "相手が良い時の今の場面\n回・勝-負・pips", "平均の差", "相手が悪い時の今の場面\n回・勝-負・pips", "平均の差", "30日分\nそろう場面"]
     fig, axes = plt.subplots(2, 1, figsize=(16, 13))
-    fig.suptitle(f"{tag}\n似ている度合いの帯ごと(主のやり方: すぐ・今・持つ・入り直し無し。主の場面。平均 = もうけ÷損切り幅)" + ("\nにせには「骨組みが似ていると勝つ」仕掛けを入れてある" if fk else ""), fontsize=13)
+    fig.suptitle(f"{tag}\n似ている度合いの帯ごと(主のやり方: すぐ・今・持つ・入り直し無し。組: 主(1,693)のうち線の場面。平均 = もうけ÷損切り幅)" + ("\nにせには「骨組みが似ていると勝つ」仕掛けを入れてある" if fk else ""), fontsize=13)
     for ax, (half, _a, _z) in zip(axes, HALF):
         q = T[T.半分 == half]; f = q.iloc[0]; cell = []
         for r in q.to_dict("records"):
@@ -451,6 +465,8 @@ def save(plt, fig, name):
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE / "code"))
+    sys.argv[1:] = use_place(sys.argv[1:])
     cmd = sys.argv[1]
     if cmd == "run": run(sys.argv[2])
     elif cmd == "pics": pics(*sys.argv[2:3])

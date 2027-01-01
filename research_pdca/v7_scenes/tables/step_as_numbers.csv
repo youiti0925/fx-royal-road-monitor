@@ -1,0 +1,97 @@
+# 実験。観測専用 / 売買未使用。手順AS。87行の下書き(AI の数字86行)と、コードで見つけた漏れ(M01〜)。作り方 code/step_as_numbers.py(分けは手で照らした)。勝ち負けは読まない。
+id,項目,数字,分け,引用,ファイル:行,変わる行数,作るプログラム:行,まとめ,備考
+A00,K01,味方と逆が同じ数は×,エ,,,同じ数は○: 369行(×→○ 369、○→× 0、比べた主 1693),v7_scenes/code/step_cx2_trirows5.py(行は未確認),ファンダ・指標・急落・キリ番の切り方,同じ数の扱いは資料に無い
+A01,K03,前後60分,ア,60分以内の高インパクト指標,research_pdca/materials/CORE.csv:4,前後30分: 18行(×→○ 18、○→× 0、比べた主 1693),v7_scenes/code/step_dw6_k03_by_designer.py:1,,資料内に30分もある(K04 未決)
+A02,K06,ATR の3倍・24時間,エ,ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76,2倍: 327行(×→○ 0、○→× 327、比べた主 1693) / 4倍: 167行(×→○ 167、○→× 0、比べた主 1693),v7_scenes/code/step_fa_cols.py:100,ファンダ・指標・急落・キリ番の切り方,3倍は資料、24時間はAI(行数は倍率を変えた時)
+A03,K09,線の幅=4時間足ATR の0.25倍,エ,,,0.15倍: 102行(×→○ 0、○→× 102、比べた主 1693) / 0.5倍: 210行(×→○ 210、○→× 0、比べた主 1693),v7_scenes/code/step_fa2_cols.py:1,近い・触れた・そばの幅(ATRの何倍),
+A04,K10,1円刻みのキリ番,エ,"1.10000, 160.00 等への近接",docs/doctrine_v7.md:164,2倍: 241行(×→○ 241、○→× 0、比べた主 1693) / 4倍: 251行(×→○ 0、○→× 251、比べた主 1693) / 50銭刻み: 496行(×→○ 0、○→× 496、比べた主 1693),v7_scenes/code/step_dw6_k10.py:1,ファンダ・指標・急落・キリ番の切り方,例の値はあるが刻みは無い
+A05,K10,場面の足(5分・15分)の ATR,エ,,,2倍: 241行(×→○ 241、○→× 0、比べた主 1693) / 4倍: 251行(×→○ 0、○→× 251、比べた主 1693) / 50銭刻み: 496行(×→○ 0、○→× 496、比べた主 1693),v7_scenes/code/step_dw6_k10.py:1,ファンダ・指標・急落・キリ番の切り方,ATR×3は資料、どの足かは無い
+A06,K17・K18,触れの幅0.25倍・間4本,エ,,,数えていない(比べる列が無い),v7_scenes/code/step_fa_cols.py:45,近い・触れた・そばの幅(ATRの何倍),
+A07,K20,浅い=0.3倍・そば=2倍,エ,,,1倍: 42行(×→○ 42、○→× 0、比べた主 1655) / 3倍: 43行(×→○ 0、○→× 43、比べた主 1655),v7_scenes/code/step_dq2_k20.py:1; v7_scenes/code/step_dq2_k20_tri.py:1,近い・触れた・そばの幅(ATRの何倍),
+A08,K22,5分足ATR の2倍,エ,,,1倍: 179行(×→○ 0、○→× 179、比べた主 1655) / 3倍: 149行(×→○ 149、○→× 0、比べた主 1655),v7_scenes/code/step_cx2_trirows5.py(行は未確認),近い・触れた・そばの幅(ATRの何倍),
+A09,K23,役割の線の近さ=1時間足ATR1本,エ,,,0.5倍: 16行(×→○ 0、○→× 1、比べた主 1655) / 2倍: 20行(×→○ 5、○→× 0、比べた主 1655),未確認(表の名前からはたどれない),近い・触れた・そばの幅(ATRの何倍),
+A10,K27,10本ずつ,エ,,,山と谷の並びで見る: 60行(○が+21 -39、比べた主 1658),v7_scenes/code/step_fo_cols.py:1,さかのぼる本数・待つ本数,
+A11,K29・K30,1時間足ATR1本以内で重なる,エ,,,0.5倍: K29 0行・K30 1行 / 2倍: 0行(距離のある2軸だけ),v7_scenes/code/step_ck_stage2.py:108,近い・触れた・そばの幅(ATRの何倍),K29・K30
+A12,K31,78.6%・帯まで0.5倍・24本・250本,エ,最終ライン. その先 = トレンド失効,docs/doctrine_v7.md:125,数えていない(表に比べる列が無い),v7_scenes/code/step_fa2_cols.py:1,型と足の形の倍率,78.6%だけ資料
+A13,K33,山の差0.5倍・間4本・210本,エ,2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35,数えていない(表に比べる列が無い),未確認(表の名前からはたどれない),型と足の形の倍率,0.5倍は資料、4本・210本はAI
+A14,K34,間の振れ1.5倍,エ,,,1.0倍: 39行(○が+39 -0、比べた主 301) / 2.0倍: 62行(○が+0 -62、比べた主 301),未確認(表の名前からはたどれない),型と足の形の倍率,
+A15,K36,離れた=1倍・3本・3pips,エ,,,数えていない(表に比べる列が無い),v7_scenes/code/step_ea_k36.py:1; v7_scenes/code/step_cx2_trirows5.py(行は未確認),近い・触れた・そばの幅(ATRの何倍),
+A16,K38,ゆるい幅0.5倍・旗の戻り100%,エ,,,数えていない(表に比べる列が無い),未確認(表の名前からはたどれない),型と足の形の倍率,
+A17,K39,4分の3・左右2本,エ,,,左右3本: 123行(○が+1 -122、比べた主 1690),未確認(表の名前からはたどれない),型と足の形の倍率,
+A18,K40,±3pips・直近2本,エ,,,前の数え方: 78行(○が+78 -0、比べた主 1693) / 5pips: 43行(×→○ 43、○→× 0、比べた主 1693),v7_scenes/code/step_fg_k40.py:1,近い・触れた・そばの幅(ATRの何倍),
+A19,K42,抜けてから入るまでのどの足でもよい,エ,ATR×1.0以上,research_pdca/materials/CORE.csv:43,数えていない(表に比べる列が無い),v7_scenes/code/step_fo_cols.py:113,抜け・戻りの測り方,1倍は資料、いつの足かはAI
+A20,K43,深さを抜けた後の端から測る,エ,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44,深さ÷抜けた動きの高さ(線から一番離れた所まで)が0.3〜1.0倍: 366行(×→○ 132、○→× 234、比べた主 1658) / 深さ÷抜けた後に進んだ幅(抜けた足の終値から)が0.3〜1.0倍: 311行(×→○ 8、○→× 303、比べた主 1658) / 深さ÷5分足のATR が0.3〜1.0倍(場面の足のATRは今の形そのもの): 276行(×→○ 1、○→× 275、比べた主 1658),v7_scenes/code/step_cx2_trirows5.py:121,抜け・戻りの測り方,幅は資料、測り始めはAI
+A21,K45,120本・20%・48本・0.2・10本,エ,,,数えていない(表に比べる列が無い),v7_scenes/code/step_cx2_trirows5.py(行は未確認),ファンダ・指標・急落・キリ番の切り方,指標の状態の分け方
+A22,K57,主な=1時間足の小さい山谷以外、または利確の前後3pipsに大きい線(4時間足は抜かれていない物だけ),エ,,,抜かれた山も数える: 46行(○が+46 -0、比べた主 1693) / 5pips: 19行(×→○ 19、○→× 0、比べた主 1693),v7_scenes/code/step_fr_cols.py:1,近い・触れた・そばの幅(ATRの何倍),主な線の線引き
+A23,K41,片側のひげは実体より長い物だけ,ア,片側のヒゲが実体より明確に長い足。,research_pdca/materials/CORE.csv:42,反対のひげより長ければよい: 150行(×→○ 150、○→× 0、比べた主 1693),v7_scenes/code/step_fd_cols.py:4,,
+A24,山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,エ,スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義。,research_pdca/materials/CORE.csv:17,数えていない,v7_reading/code/read.py:18,山谷の左右の本数と足の割り当て,本数の組は資料、足への割り当てはAI
+A25,水平の線を拾う本数,H4 60/H1 240/M15 960,エ,,,数えていない,v7_reading/code/read.py:18;v7_reading/code/read.py:19,さかのぼる本数・待つ本数,
+A26,強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,エ,実体抜けの幅は ATR×0.3 以上を目安。,research_pdca/materials/CORE.csv:29,数えていない,v7_reading/code/read.py:20,抜け・戻りの測り方,0.3倍だけ資料
+A27,様子見にする戻りの深さ,61.8%(DEEP),エ,,,数えていない,v7_reading/code/read.py:22,型と足の形の倍率,61.8%は帯の数字で別の使い方
+A28,斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,エ,2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35,数えていない,v7_reading/code/read.py:21,型と足の形の倍率,0.5倍は資料
+A29,大きい波の始点を探す本数,250本(別に500・1000),エ,,,数えていない,v7_reading/code/read.py:225;v7_reading/code/read.py:228,さかのぼる本数・待つ本数,
+A30,線の窓,210・120・60本,エ,,,数えていない,v6/code/v6h.py:17,さかのぼる本数・待つ本数,
+A31,持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,エ,最小値がろうそくの本数20以上離れていてタッチ数が2回,research_pdca/materials/owner_messages.txt:242,数えていない,v6/code/v6h.py:45;v6/code/v6h.py:41,近い・触れた・そばの幅(ATRの何倍),20本・2回は所有者、0.25倍・4本はAI
+A32,型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,エ,,,数えていない,v6/code/v6h.py:71,型と足の形の倍率,
+A33,触れ(止めた)の定義,6本以内・ATR×1.0,エ,,,数えていない,v5/code/v5.py:23,さかのぼる本数・待つ本数,
+A34,ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,エ,ATR×1.0以上,research_pdca/materials/CORE.csv:43,数えていない,missing_items/code/items.py:180;missing_items/code/items.py:211,型と足の形の倍率,1倍・2倍は資料、ほかはAI
+A35,場面の期間,2022-02-11〜2024-01-31,イ,,,数えていない,v7_scenes/code/scenes.py:22,,数える期間
+A36,場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,エ,ドル円、5分足,research_pdca/materials/owner_messages.txt:717,数えていない,v7_scenes/code/scenes.py:28,入り方の組と数え方,5分足は所有者、15分に上げる所はAI
+A37,返しを待つ長さ,48本(5分足),エ,,,数えていない,v7_scenes/code/scenes.py:219,さかのぼる本数・待つ本数,
+A38,戻って返したの帯,±0.25ATR,エ,,,数えていない,v7_scenes/code/scenes.py:219,近い・触れた・そばの幅(ATRの何倍),
+A39,同じ抜けのまとめ,60分以内・10pips以内,エ,,,数えていない,v7_scenes/code/scenes.py:237,入り方の組と数え方,主/重ねが変わる
+A40,K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,エ,ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76,数えていない,v7_scenes/code/scenes.py:156;v7_scenes/code/step_bh_table.py:60,ファンダ・指標・急落・キリ番の切り方,行2と同じ話
+A41,K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,エ,,,数えていない,v7_checks/code/checks.py:39,近い・触れた・そばの幅(ATRの何倍),行3と同じ話
+A42,K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,エ,,,数えていない,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,さかのぼる本数・待つ本数,
+A43,K14 押し安値を探す範囲,直近500本の5分足,エ,,,数えていない,v7_reading/code/read.py:283,さかのぼる本数・待つ本数,
+A44,K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,エ,3回以上ブレイクされた線は信頼度大幅低下,docs/doctrine_v7.md:165,数えていない,v7_reading/code/read.py:333,ファンダ・指標・急落・キリ番の切り方,3回は資料、20pipsはAI
+A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,エ,,,数えていない,v7_items/code/items.py:376;v7_scenes/code/step_bi_table.py:250,さかのぼる本数・待つ本数,
+A46,K29/K30 軸,2つ以上で○・値段の差は記録だけ,ア,`2軸`: ダブル根拠 = 候補(ロット控えめ),research_pdca/materials/CORE.csv:31,数えていない,v7_items/code/items.py:551;v7_items/code/items.py:546,,
+A47,K30/K29 同じ値段の幅(step_bd3),0.25ATR,エ,,,数えていない,v7_scenes/code/step_bd3_table.py:19,近い・触れた・そばの幅(ATRの何倍),
+A48,K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,エ,,,数えていない,v7_items/code/items.py:597;v7_items/code/items.py:760,近い・触れた・そばの幅(ATRの何倍),
+A49,K40 帯,場面の線±0.25ATR・K36±3pips・見る足は5分と15分の最新1本,エ,,,数えていない,v7_items/code/items.py:706;v7_items/code/items.py:788,近い・触れた・そばの幅(ATRの何倍),
+A50,K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,エ,,,数えていない,v7_items/code/items.py:711;v7_scenes/code/step_bb6_table.py:35,近い・触れた・そばの幅(ATRの何倍),
+A51,K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),エ,,,数えていない,v7_scenes/code/step_be_rows.py:80;v7_scenes/code/step_be_table.py:205,さかのぼる本数・待つ本数,
+A52,K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,ウ,[移動平均線]25 EMAに上からタッチして反発,research_pdca/materials/drive/masterclass_technical/READING.md:20,数えていない(比べる列が無い),v7_checks/code/checks.py:209;v7_checks/code/checks.py:223,ファンダ・指標・急落・キリ番の切り方,資料の例は25 EMA、主はSMA20/75。70/30・12/26・±2σは資料、14・9・20期間・下位20%はAI
+A53,K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),ア,`見送り`: 2軸以下 / `採用候補`: 3-4軸,research_pdca/materials/CORE.csv:50,数えていない,v7_checks/code/checks.py:322;v7_checks/code/checks.py:350,,8項目・5軸は資料。軸の中身はAI
+A54,K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,ウ,VIX,research_pdca/materials/drive/owner_10steps_テキスト.txt:23,数えていない(VIXの列が無い),v7_checks/code/checks.py:93,ファンダ・指標・急落・キリ番の切り方,資料はVIX・DXY、主はS&P500(VIX・DXYは集めていない)。20日はAI
+A55,K08 日足の大下げ,日足ATR×2/×3・72/120本,エ,,,数えていない,v7_scenes/code/step_bh_table.py:31,ファンダ・指標・急落・キリ番の切り方,主の列で使うか未確認
+A56,入る位置 e2 の待ち時間,30分,エ,,,来ないで落とした e2 は 567 行(重ねも含む),v7_scenes/code/step_bj_table.py:16,入り方の組と数え方,
+A57,e2 の山谷,1分足の左右2本,エ,,,数えていない,v7_scenes/code/step_bj_e2.py:23,山谷の左右の本数と足の割り当て,
+A58,主な組,e2×s6×t10×持つ(xA),エ,5分足で合ってる,research_pdca/materials/owner_messages.txt:1661,組を替えると主の入り方が全部変わる,v7_scenes/PREREG_ROYAL1.md,入り方の組と数え方,
+A59,降り方 xC,20本平均線の逆,イ,,,数えていない,v7_scenes/code/royal_engine_by_designer.py:24,,降り方xC(比べる列)
+A60,入り直し,1回だけ,イ,,,数えていない,v7_scenes/code/royal_engine_by_designer.py:94,,入り直しの列(xB〜xD)
+A61,三角の抜けた後を見る長さ,5分足48本,エ,,,数えていない,v7_scenes/code/step_bl_table.py:16,さかのぼる本数・待つ本数,三角の行
+A62,でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md,,結果を見分ける基準
+A63,口座の計算,1回の損=元手の1%・1万通貨,ウ,2じゃない？,research_pdca/materials/owner_messages.txt:1605,0(お金の計算だけ),v7_scenes/PREREG_ROYAL1.md,入り方の組と数え方,所有者の返事は「2」(元手2%か未確認)、PREREGは1%。○×は変わらない
+A64,主に数える組み合わせ,e2×s6×t10×持つ(xA),エ,5分足で合ってる,research_pdca/materials/owner_messages.txt:1661,行58と同じ,v7_scenes/PREREG_ROYAL1.md:17,入り方の組と数え方,行58と同じ
+A65,同じ抜けは先に入った1回,event_id,エ,,,重ね 882 行の分け方,v7_scenes/PREREG_ROYAL1.md:55,入り方の組と数え方,
+A66,時計では降りない・同じ1分で両方なら損切り,M496,エ,,,0(結果の数え方),v7_scenes/PREREG_ROYAL1.md:19,入り方の組と数え方,結果の数え方(○×は変わらない)
+A67,損切りが手数料の3倍未満の印,3倍,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:45,,印
+A68,線から入る値段の離れの区切り,5分足ATRの1倍・2倍,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:45,,印
+A69,足の穴の区切り,1日以上・1時間足60本の中,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:46,,印
+A70,押しの大きさの区切り,1分足2本分,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:23,,印
+A71,入るまでが長い印,5分,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:50,,印
+A72,利確が遠い印,100 pips,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:58,,印
+A73,でたらめとの比べ・効いたの基準,200個/30回以上/2つの年で同じ向き/Holm 5%,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:31,,結果を見分ける基準
+A74,年の分け方,2022-02-11〜01-31 と 02-01〜01-31,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:13,,数え方
+A75,数える期間(PREREG),2022-02-11〜2024-01-31,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:12,,数える期間
+A76,元手の計算,1回の損=元手の1%・1万通貨,ウ,2じゃない？,research_pdca/materials/owner_messages.txt:1605,0(お金の計算だけ),v7_scenes/PREREG_ROYAL1.md:27,入り方の組と数え方,行63と同じ
+A77,上位の勝ちを抜く数,上位5回,イ,,,数えていない,v7_scenes/PREREG_ROYAL1.md:30,,結果の見方
+A78,K22 斜めの線が近い幅,ATR×2,エ,,,行8と同じ,v7_scenes/code/step_bm3_build.py:99,近い・触れた・そばの幅(ATRの何倍),行8と同じ
+A79,型の「平ら」,型の高さの10%以内,エ,,,数えていない,v7_scenes/code/step_bu_neck.py:61,型と足の形の倍率,
+A80,首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,エ,,,数えていない,v7_scenes/code/step_bu_neck.py:29,型と足の形の倍率,
+A81,K29 戻りの帯が近い幅,1時間足ATR×1,エ,,,行11と同じ,v7_scenes/code/step_bm3_k29.py:20,近い・触れた・そばの幅(ATRの何倍),行11と同じ
+A82,K53 二つの山・底の損切り,直近の5分足の山谷の外なら○,ア,5分足で合ってる,research_pdca/materials/owner_messages.txt:1661,数えていない,v7_scenes/code/step_bm3_build.py:109,,「少し外」の幅は追加の M01
+A83,損切りが直前の値より内側の印,直前の5分足12本,イ,,,数えていない,v7_scenes/code/step_bm3_build.py:79,,印
+A84,K34 の主の列の幅,body05(0.5ATR),エ,2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35,数えていない,v7_scenes/code/step_bf5_table.py:40,型と足の形の倍率,実体で測るのはAI
+A85,線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,イ,,,数えていない,v7_scenes/CASEBOOK_PLAN.md,,似た場面(比べる列)
+M01,K55・K53,損切り=5分足の山谷の1pip外,ウ,「少し」は: ATRの0.5倍,research_pdca/materials/owner_messages.txt:727,"主 1,693 行を ATR(5分)の0.5倍外にすると 2倍以上 ○→× 273 行・×→○ 0",v7_scenes/code/step_bj_e2.py:102; v7_scenes/code/step_bl_table.py:45,抜け・戻りの測り方,所有者の選んだ答えは0.5倍(M428で「記憶にない」)。斜めの線の資料(0.5倍以上)とも違う(D27)
+M02,全部の ATR,期間14(ならし1/14),エ,,,全部の ATR の答え(数えていない),v7_scenes/code/step_ed_engine.py:58,さかのぼる本数・待つ本数,
+M03,K24,反転の足=ひげが実体の0.5倍以上,エ,,,数えていない,v7_scenes/code/step_fd_cols.py:55; v7_scenes/code/step_fp3.py:74,型と足の形の倍率,
+M04,ローソク足(逆向きの足),逆向きの大きい足=実体 ATR の1倍以上,エ,,,数えていない,v7_scenes/code/step_cx2_trirows5.py:102; v7_scenes/code/step_fc2.py:67,型と足の形の倍率,確かめの足の1倍は資料、逆の足の数字は無い
+M05,K39,点が合う=ATR の0.25倍・前後2本,エ,,,数えていない,v7_scenes/code/step_fb2.py:81,近い・触れた・そばの幅(ATRの何倍),
+M06,K38・K25 三角,重なりが10本以上,エ,,,三角の行だけ(数えていない),v7_scenes/code/step_cx2b.py:78,さかのぼる本数・待つ本数,
+M07,K57 近い線,利確と線の差6pips以内=同じ,イ,,,記録の列(K57_線の側),v7_scenes/code/step_fr_cols.py:92,,
+M08,K02,終わりの時刻が無い発言は始まり+60分まで,エ,,,数えていない,v7_scenes/code/step_cx2b.py:105,ファンダ・指標・急落・キリ番の切り方,
+M09,K05,158円以上・24時間,ア,USD/JPY 158-162帯等,research_pdca/materials/CORE.csv:6,,missing_items/code/d05_06.py:104,,

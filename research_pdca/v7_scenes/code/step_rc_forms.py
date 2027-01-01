@@ -30,8 +30,8 @@ class _At:
     def __getitem__(self, j): return self.f(self.end[j])
 
 
-def forms(rows, G, B, E2, lines, trades=None):
-    """rows: id・向き・入る時刻_utc・入る値段・損切り・利確。G = royal_engine_by_designer.Engine、B = step_ed_engine.Bars、E2 = step_ed_engine。"""
+def forms(rows, G, B, E2, lines, trades=None, only=None):
+    """only = たどる形(形の名前の並び。無ければ全部)。rows: id・向き・入る時刻_utc・入る値段・損切り・利確。G = royal_engine_by_designer.Engine、B = step_ed_engine.Bars、E2 = step_ed_engine。"""
     stop_if(len(G.t) != B.n or not (G.t == B.t).all(), "2 つの道具の足が違う")
     F = E2.five(B); ix = pd.Index(G.t); out, bad = [], []
     for r in rows.to_dict("records"):
@@ -41,7 +41,7 @@ def forms(rows, G, B, E2, lines, trades=None):
         stop_if(i not in lines, f"{i}: 線の値段が無い")
         f = lines[i]; risk = s * (entry - st); stop_if(not risk > 0, f"{i}: 損切りが反対側に無い")
         gl = lambda j, ends, f=f: np.array([f(x) for x in ends], dtype=float); el = _At(f, F["end"])
-        for mode, name, re_ in FORMS:
+        for mode, name, re_ in (FORMS if only is None else [k for k in FORMS if k[0] in only]):
             # 1 つ目の道具(設計者)
             def leg1(k, px_in, stop, x):
                 why, q, px, _j = x
@@ -103,18 +103,21 @@ def compare(X, marks, boot=10000, seed=20270102, total=None):
     width = (100 * (base["入った値段"].astype(float) - base["損切り"].astype(float)).abs())
     def scene(g):
         z = g.groupby("id").R.agg(lambda v: np.nan if v.isna().any() else v.sum()); return z.dropna()
+    def wide(g):                                                      # 場面の 1 回目の損切り幅(pips)
+        z = g.drop_duplicates("id").set_index("id"); return 100 * (z["入った値段"].astype(float) - z["損切り"].astype(float)).abs()
     main = scene(a); keys = [k for k in X[["形", "入り直し"]].drop_duplicates().itertuples(index=False, name=None) if k[0] != "xA"]
     m = total or len(keys); rows = []
     for form, name in keys:
-        other = scene(X[(X["形"] == form) & (X["入り直し"] == name)]); k = main.index.intersection(other.index)
+        og = X[(X["形"] == form) & (X["入り直し"] == name)]; other = scene(og); k = main.index.intersection(other.index)
         d = other[k] - main[k]; when = pd.to_datetime(base.loc[k, "入った時刻"])
         days, code = np.unique(when.dt.strftime("%Y-%m-%d").values, return_inverse=True); D = len(days)
         row = dict(形=form, 入り直し=name, 同じ場面=len(k), 主の平均R=float(main[k].mean()) if len(k) else None, その形の平均R=float(other[k].mean()) if len(k) else None,
                    差R=float(d.mean()) if len(k) else None, 違う場面=int((d.abs() > 1e-9).sum()), 比べた形の数=m)
         ys = [((when >= p) & (when < q)).values for p, q in ((START, MID), (MID, END))]
         for lab, mask in zip(("2022", "2023"), ys): row[f"場面{lab}"] = int(mask.sum()); row[f"差{lab}"] = float(d.values[mask].mean()) if mask.any() else None
-        narrow = (width.loc[k] < 3 - 1e-9).values
-        row.update(損切り3pips未満の場面=int(narrow.sum()), それを除いた差R=float(d.values[~narrow].mean()) if (~narrow).any() else None, p=None, 幅下=None, 幅上=None)
+        narrow = ((width.loc[k] < 3 - 1e-9).values) | ((wide(og).loc[k] < 3 - 1e-9).values)      # 主か、その形の損切りが 3pips 未満
+        row.update(損切り3pips未満の場面=int(narrow.sum()), それを除いた差R=float(d.values[~narrow].mean()) if (~narrow).any() else None,
+                   それを除いた主の平均R=float(main[k].values[~narrow].mean()) if (~narrow).any() else None, それを除いたその形の平均R=float(other[k].values[~narrow].mean()) if (~narrow).any() else None, p=None, 幅下=None, 幅上=None)
         if D:
             W = np.random.RandomState(seed).multinomial(D, np.full(D, 1 / D), size=boot).astype(float)
             b = (W @ np.bincount(code, d.values, D)) / (W @ np.bincount(code, minlength=D).astype(float))

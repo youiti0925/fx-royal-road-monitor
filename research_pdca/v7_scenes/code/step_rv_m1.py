@@ -28,8 +28,8 @@ def measure(r, m, line):
 
 def main():
     a = R.mode(); T, paths = R.trades(a.fake); S = L.Scenes(list(T.id), a.fake)
-    o = pd.DataFrame([measure(r, paths[r["id"]], S.line(r["id"])) for r in T.to_dict("records")])
-    out = R.SCRATCH / "rv_m1_fake.csv" if a.fake else R.TAB / "step_rv_m1_real.csv"
+    o = pd.DataFrame([measure(r, paths[r["id"]], S.line(r["id"])) for r in T.to_dict("records")]); o.insert(1, "数える組の名前", list(T["数える組の名前"]))
+    out = R.RH.out(a.place, "step_rv_m1.csv") if a.place else R.SCRATCH / "rv_m1_fake.csv" if a.fake else R.TAB / "step_rv_m1_real.csv"
     if not a.fake and out.exists(): sys.exit(f"止まる: もうある {out}")
     out.parent.mkdir(parents=True, exist_ok=True); o.to_csv(out, index=False, encoding="utf-8"); print(out, o.shape); print(o.head(3).T.to_string())
 

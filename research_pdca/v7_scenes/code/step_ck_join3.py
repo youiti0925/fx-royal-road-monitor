@@ -196,12 +196,88 @@ def words(tab, got, bad):
         if r["理由"] and r["id"] in got.get(r[item], {}): got.setdefault(f"{r[item]}_理由", {})[r["id"]] = r["理由"]
 
 
+# 後から来る表。あれば新しい元、無ければ設定の元のまま。どちらを使ったかは TABLE_SOURCES.csv の「入力:」の行と 1 行目の文に書く
+USED = {}                                                           # 表の名前 -> 使ったファイル(None = まだ無い)
+SHAPES = ("e2", "c", "c_cf")
+COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
+           "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
+           "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX")}
+WHY27 = "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27の足"
+WHY42 = "抜けの始まり+前に外で閉じた本数+K42_確認の足の時刻"
+
+
+def newer(tab, P, ids, bad):
+    """後から来る表を設定に差し込む。行が足りない・id が違う・列が無い・言葉が違う時は bad に足す(つながない)。"""
+    USED.clear(); P = [dict(x) for x in P]; base = {i for v in ids.values() for i in v}
+
+    def open_(name, must, cols=()):
+        f = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None); USED[name] = f
+        if f is None: return None, ()
+        t = load(tab, name)
+        if "id" not in t or t["id"].duplicated().any(): bad.append(f"新しい表 {name}: id が無いか重なる"); return None, ()
+        odd = sorted(set(t["id"]) - base)
+        if odd: bad.append(f"新しい表 {name}: id が違う {len(odd)}行 {odd[:3]}")
+        full = []
+        for sh in SHAPES:
+            if sh not in ids: continue
+            n = len(set(ids[sh]) - set(t["id"]))
+            if not n: full.append(sh)
+            elif sh in must or n < len(ids[sh]): bad.append(f"新しい表 {name}: 行が足りない {sh} {n}行")
+        miss = [c for c in cols if c not in t]
+        if miss: bad.append(f"新しい表 {name}: 列が無い {miss}"); return None, ()
+        return t, full
+
+    def rows(k, shapes, kind="答え"): return [x for x in P if x["項目"] == k and x["種類"] == kind and x["形"] in shapes]
+
+    def value(k, sh, table, col, note):
+        P[:] = [x for x in P if not (x["項目"] == k and x["形"] == sh and x["種類"] == "値")]
+        P.append({**{c: "" for c in P[0]}, "項目": k, "種類": "値", "形": sh, "元の表": table, "列": col, "決まり": note})
+
+    t, full = open_("step_fr5_brk", ("e2",), ("K27_main", "K42_main", *WHY27.split("+"), *WHY42.split("+")))
+    if t is not None:
+        for k, why in (("K27", WHY27), ("K42", WHY42)):
+            for x in rows(k, full): x.update(元の表="step_fr5_brk", 列=f"{k}_main", 理由の表="step_fr5_brk", 理由の列=why, 理由の答えの列=f"{k}_main")
+
+    old = [x for x in P if "step_fs4_cols" in (x["元の表"], x["理由の表"], x["内訳の表"])]
+    need = {x["列"] for x in old if x["元の表"] == "step_fs4_cols"} | {c for x in old if x["理由の表"] == "step_fs4_cols" for c in x["理由の列"].split("+") if c}
+    near = ("軸_型の値段", "軸_型_距離pips", "軸_型の近さ")
+    t, full = open_("step_fs5_cols", SHAPES, (*sorted(need), *near))
+    if t is not None:
+        for x in old:
+            if x["形"] in full:
+                for c in ("元の表", "理由の表", "内訳の表"): x[c] = x[c].replace("step_fs4_cols", "step_fs5_cols")
+        odd = sorted(set(t["軸_型の近さ"]) - {"○", "×"})
+        if odd: bad.append(f"新しい表 step_fs5_cols: 軸_型の近さ の言葉が違う {odd[:3]}")
+        for sh in full:
+            for c in near: value(c, sh, "step_fs5_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
+
+    t, full = open_("step_fw_k36why", SHAPES, ("K36_turn", "理由"))
+    if t is not None:
+        for x in rows("K36", full): x.update(理由の表="step_fw_k36why", 理由の列="理由", 理由の答えの列="K36_turn")
+
+    want = (("K22", ("c", "c_cf")), ("K52", ("c",)), ("K54", ("c",)))
+    t, full = open_("step_rh3_tri4", ("c", "c_cf"))
+    if t is not None:
+        for k, shapes in want:
+            col = next((c for c in (f"{k}_main", k) if c in t), None)
+            if col is None or f"{k}_理由" not in t: bad.append(f"新しい表 step_rh3_tri4: 列が無い {k} か {k}_理由"); continue
+            for x in rows(k, [q for q in shapes if q in full]): x.update(元の表="step_rh3_tri4", 列=col, 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表="step_rh3_tri4", 理由の列=f"{k}_理由", 理由の答えの列=col)
+
+    for name, cols in COMPARE.items():
+        t, full = open_(name, SHAPES, cols)
+        if t is not None:
+            for sh in full:
+                for c in cols: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
+    return P
+
+
 def build(tab):
     P = plan(tab)
     bad, cache, ids = [], {}, {}
     for p in (x for x in P if x["種類"] == "行"):
         t = pick(tab, p, [], bad, "元", cache)
         if t is not None: ids[p["形"]] = list(t.index)
+    P = newer(tab, P, ids, bad)
     got, moved = {}, {}
     for p in (x for x in P if x["種類"] in ("答え", "値")):
         k, shape = p["項目"], p["形"]
@@ -236,6 +312,13 @@ def build(tab):
                 for long in ("item", "項目"):
                     if long in s: s = s[s[long] == k]
                 s = s.set_index("id", drop=False); ans = p[what + "の答えの列"]
+                if ans == "味方>逆":                # K01 の理由の表は答えの列を持たない。味方の数 > 逆の数 = ○ が答えと全行で合う事を見る
+                    d = [i for i, a in zip(need, v) if i not in s.index or ("○" if int(s.at[i, "K01_味方の数"]) > int(s.at[i, "K01_逆の数"]) else "×") != a]
+                    if d: bad.append(f"{k}/{shape} {what}: ○× と違う元 {name} {len(d)}行 {d[:3]}"); continue
+                    ans = ""
+                    cols = p[what + "の列"].split("+")
+                    if any(c not in s for c in cols): bad.append(f"{k}/{shape} {what}: 列が無い {name}"); continue
+                    got.setdefault(f"{k}_{what}", {}).update({i: " / ".join(str(s.at[i, c]) for c in cols) for i in need}); continue
                 if ans.startswith("部分"):          # 古い内訳の表: 入る時刻と答えが今と合う行だけつなぐ。合わない行は空にして数える
                     tc = "入る時刻_utc" if "入る時刻_utc" in s else "時刻"
                     m = load(tab, next(x["元の表"] for x in P if x["項目"] == "入る時刻_utc" and x["形"] == shape)).set_index("id", drop=False)
@@ -325,7 +408,7 @@ def run(tab, join):
     rows = [dict(id=i, 形=s) for s in ("e2", "c", "c_cf") for i in ids.get(s, [])]
     for r in rows: r.update({k: v.get(r["id"], "") for k, v in got.items()})
     X = pd.DataFrame(rows); assert X.id.is_unique
-    head = "# 実験。観測専用 / 売買未使用。手順CK 3回目。作り方 code/step_ck_join3.py と tables/step_ck_plan3.csv。勝ち負けは読んでいない。\n"
+    head = "# 実験。観測専用 / 売買未使用。手順CK 3回目。作り方 code/step_ck_join3.py と tables/step_ck_plan3.csv。勝ち負けは読んでいない。" + " / ".join(f"{n}={'使った' if f else 'まだ無い(元のまま)'}" for n, f in USED.items()) + "\n"
     text = head + X.to_csv(index=False)
     n = verify(tab, pd.read_csv(io.StringIO(text), comment="#", dtype=str, keep_default_na=False))
     if n: return [f"つないだ後の表から作り直すと違う {n}件"]
@@ -344,13 +427,26 @@ def run(tab, join):
 ROOT = Path(__file__).resolve().parents[3]
 ONE = "step_ck_one_answer.csv"          # column,where,one_answer_reason(コードの行を確かめて書いた物だけ)
 MADE = "step_ck_made"
+ONE_HN = ("step_rh2_one_answer", "step_rh2_same")   # 全部同じ答えの理由(HN)と、その時の答え
+
+
+def reasons(tab):
+    """-> {(列, where): (理由, その理由を書いた時の答え or None)}。「調べていない」の行は HN が理由の表に入れていないので、門で止まる。"""
+    one = load(tab, ONE[:-4]); why = {} if one is None else {(r.column, r.where): (r.one_answer_reason, None) for r in one.itertuples()}
+    a, b = (load(tab, n) for n in ONE_HN)
+    if a is not None and b is not None:
+        ans = {(c, w): v for c, w, v in zip(b["列"], b["形"], b["答え"])}
+        why.update({(r.column, r.where): (r.one_answer_reason, ans.get((r.column, r.where))) for r in a.itertuples() if (r.column, r.where) in ans})
+    c = load(tab, "step_rh3_one_answer")                              # 三角の作り直し(rh3)の分
+    if c is not None: why.update({(r.column, r.where): (r.one_answer_reason, None) for r in c.itertuples()})
+    return why
 
 
 def sources(tab, P, ids, got, text_made_rows=None):
     """門(scripts/table_gate.py)の TABLE_SOURCES.csv を書く。そのまま写した列は元の表、道具の中で作った列(2段目・上書き・2表の足し合わせ・鍵の直し)は made の表。"""
     allk = sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")})
     cols = allk + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組") if c in got]
-    one = load(tab, ONE[:-4]); why = {} if one is None else {(r.column, r.where): r.one_answer_reason for r in one.itertuples()}
+    why = reasons(tab); added = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     rows, made = [], {}
     for c in cols:
         for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
@@ -359,7 +455,13 @@ def sources(tab, P, ids, got, text_made_rows=None):
                 made.setdefault(c, {}).update({i: got[c][i] for i in ids[p["形"]]}); src, col = None, c
             else:
                 src = next(q for q in (tab / f"{p['元の表']}.csv.gz", tab / f"{p['元の表']}.csv") if q.exists()); col = p["列"]
-            rows.append(dict(column=c, where=where, source=src, source_column=col, key="id", one_answer_reason=why.get((c, where), "")))
+                y = pd.read_csv(src, comment="#", dtype=str, keep_default_na=False); v = dict(zip(y["id"], y[col]))
+                ng = {i for i in ids[p["形"]] if v.get(i) != got[c][i]}
+                if ng and ng <= added:                 # 違うのが足した行だけの時は、作った表を元にする。ほかの違いは隠さず門で止める
+                    made.setdefault(c, {}).update({i: got[c][i] for i in ids[p["形"]]}); src, col = None, c
+            text, then = why.get((c, where), ("", None))
+            if then is not None and {got[c][i] for i in ids[p["形"]]} != {then}: text = ""   # 理由を書いた時と答えが違えば使わない
+            rows.append(dict(column=c, where=where, source=src, source_column=col, key="id", one_answer_reason=text))
     allid = [i for s in ("e2", "c", "c_cf") for i in ids.get(s, [])]
     m = tab / f"{MADE}.csv.gz"
     M = pd.DataFrame(dict(id=allid, **{c: [v.get(i, "") for i in allid] for c, v in made.items()}))
@@ -368,6 +470,10 @@ def sources(tab, P, ids, got, text_made_rows=None):
         f = r["source"] or m
         r["sha256"] = hashlib.sha256(f.read_bytes()).hexdigest()
         r["source"] = str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
+    for n, f in USED.items():                                          # 門は見ない行。どの表を使ったかの記録
+        src = "" if f is None else str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
+        rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った", key="id",
+                         sha256="" if f is None else hashlib.sha256(f.read_bytes()).hexdigest(), one_answer_reason=""))
     out = (tab.parent if tab.name == "tables" else tab) / "TABLE_SOURCES.csv"
     pd.DataFrame(rows, columns="column,where,source,source_column,key,sha256,one_answer_reason".split(",")).to_csv(out, index=False)
     return out
@@ -375,7 +481,9 @@ def sources(tab, P, ids, got, text_made_rows=None):
 
 def gate(folder, table):
     """門を動かして、出た文をそのまま返す。"""
-    r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(folder), str(table)], capture_output=True, text=True, cwd=ROOT)
+    head = pd.read_csv(table, comment="#", nrows=0).columns      # 見る列は royal_count と同じ: 45 項目(K59 は数えた後に書く M703)と、数える時に使う 5 列
+    must = [c for c in head if len(c) == 3 and c[0] == "K" and c[1:].isdigit() and c != "K59"] + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組") if c in head]
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(folder), str(table), *must], capture_output=True, text=True, cwd=ROOT)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -417,6 +525,14 @@ def selftest():
         code, said = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(d), str(t), "Z", "Y"], capture_output=True, text=True, cwd=ROOT).returncode, ""; assert code == 0
         bytes_ = (d / "a.csv").read_bytes(); (d / "a.csv").write_bytes(bytes_ + b"3,x\n")
         assert subprocess.run([sys.executable, "-B", str(ROOT / "scripts/table_gate.py"), str(d), str(t), "Z"], capture_output=True, cwd=ROOT).returncode == 1, "元が変わっても門が止まらない"
+        k = row(**{**base, "項目": "K36", "上書きの表": "", "上書きの列": "", "上書きの規則": "", "理由の表": "a", "理由の列": "x"})
+        W(PLAN[:-4], [row(項目="行", 種類="行", 形="e2", 元の表="a"), k]); W("old", dict(id=["1", "2"], x=["○", "×"]))
+        def new(**c): W("step_fw_k36why", c); return run(d, False)
+        W("a", dict(id=["1", "2"], x=["○", "×"]))
+        assert new(id=["1", "2"], K36_turn=["○", "×"], 理由=["p", "q"]) == [] and USED["step_fw_k36why"] and USED["step_fr5_brk"] is None, "新しい表を使わない"
+        for word, c in (("行が足りない", dict(id=["1"], K36_turn=["○"], 理由=["p"])), ("id が違う", dict(id=["1", "2", "9"], K36_turn=["○", "×", "×"], 理由=list("pqr"))),
+                        ("違う元", dict(id=["1", "2"], K36_turn=["×", "×"], 理由=["p", "q"])), ("列が無い", dict(id=["1", "2"], 理由=["p", "q"]))):
+            assert any(word in b for b in new(**c)), word + " で止まらない"
     print("selftest OK")
 
 

@@ -1,3 +1,9 @@
 picture,match,what_i_saw
 docs/research/v7_scenes/step_fh/FH_SAMPLE_01_v3.png,yes,6 場面とも線・損切り・利確・抜けた足・戻った足が分かる。X1405 は 15 分足の終値で押し安値 134.273 を大きく割った後の買いで K14 × と合う。X4692 は 0.4 pips だけの超えで ×(数字で分かる)。BL0175_cf は三角の下の線を抜けた直後の売り
 docs/research/v7_scenes/step_fh/FH_SAMPLE_02_v3.png,yes,R2410 は増えた行で、ほとんどの項目がまだ空(材料待ち)。X5313 は損切りが近く K53 ×。X4078 は大きい上げの後の戻りで、線まで戻った所の買い。線の種類の名前は 6 場面とも目の線と合う
+docs/research/v7_scenes/step_fh/FH_SAMPLE_03_v4.png,yes,6 つの問いに絵だけで答えられる。R1584 は 1 時間足で大きく伸びた後の押しの買い。X5453 と X3936 は戻り高値を越えた後の売りで K14 × が絵でも分かる。R1751 は急に上がって戻った所。字は読める。1 枚 71KB
+docs/research/v7_scenes/step_fh/FH_SAMPLE_04_v4.png,yes,X1958 は三角の下の線のすぐ下で、損切りが線の裏 0.8 pips と近く K53 ×。X4567 は高い所の小さい二つの底の首で、伸びた後に見える。X0775 は支えた線が目と合う。R0146 は直前の安値 142.55 が利確 142.33 の手前にある
+docs/research/v7_scenes/step_fh/FH_SAMPLE_03_v4.png,yes,(描き直し後にもう一度開いた)6 場面とも線・線の元・入る所・損切り・利確・抜けた足・戻った足が読める。R1042 は線の上で小さく返した所を買う形
+docs/research/v7_scenes/step_fh/FH_SAMPLE_04_v4.png,yes,(描き直し後にもう一度開いた)6 場面とも読める。X4567 は紫の印(抜けた足)が本当に線を越えた足より右にある
+docs/research/v7_scenes/step_fh/FH_SAMPLE_03_v5.png,yes,6場面とも、線・入る値段・損切り・利確・抜けた足・戻った足が読める。役割の線(K36)の × の理由が題に出て、X5453 は「もみ合い」、R1584 は「止めが1回」と分かる。買値と売値の差も出た
+docs/research/v7_scenes/step_fh/FH_SAMPLE_04_v5.png,yes,X4964 は「抜けた後に終値で戻された」、R0146・X0775・X5285 は「止めが0回」と理由が読める。X4567 は首の線を越えた後に戻って入る形が見える。紫の三角(抜けた足)は直し中の遅い足のまま

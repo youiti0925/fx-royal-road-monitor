@@ -12,6 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
+import step_rh_fake as RH
 
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
@@ -65,9 +66,23 @@ def test():
     sys.exit(f"違い {ng}" if ng else 0)
 
 
+def rows_of(sc, m):
+    rows = []
+    for r in sc.to_dict("records"):
+        w = abs(float(r["入る値段"]) - float(r["損切り"])); res, sp, at, why = first(m, r["入る時刻_utc"], r["向き"], float(r["入る値段"]), w)
+        rows.append({"id": r["id"], "組": RH.MAIN_NAME, "先に得": res, "差_pips": sp, "損切り幅": round(100 * w, 3), "着いた時刻": at, "分からない理由": why})
+    return pd.DataFrame(rows)
+
+
 def main():
+    d, argv = RH.place(sys.argv[1:])
+    if d:      # 場面の表と 1 分足の両方が作り物の時だけ。本物の 1 分足は開かない
+        sc = RH.read(d, "fake_main.csv"); m = RH.read(d, "fake_m1.csv.gz"); m["t"] = pd.to_datetime(m["t"])
+        for c in m.columns.drop("t"): m[c] = m[c].astype(float)
+        o = rows_of(sc, m); p = RH.out(d, "step_fq_first_fake.csv"); p.write_text(RH.MARK + "\n" + o.to_csv(index=False), encoding="utf-8")
+        print("組", RH.MAIN_NAME, "の形", len(o), "回", o["先に得"].value_counts().to_dict(), p); return
     ap = argparse.ArgumentParser(); ap.add_argument("--試し", action="store_true", dest="t"); ap.add_argument("--許し", dest="p")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     if a.t: return test()
     if a.p != PASSWORD: sys.exit("止まる: 本物の値動きは、王道を 1 回数えた後だけ。--許し の言葉が要る")
     if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")
@@ -77,11 +92,7 @@ def main():
     out = TAB / "step_fq_first_real.csv"
     if out.exists(): sys.exit(f"止まる: もうある {out}")
     sc = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#", dtype=str); sc = sc[sc["組_合わせ"] == "主"]
-    m = load(); rows = []
-    for r in sc.to_dict("records"):
-        w = abs(float(r["入る値段"]) - float(r["損切り"])); res, sp, at, why = first(m, r["入る時刻_utc"], r["向き"], float(r["入る値段"]), w)
-        rows.append({"id": r["id"], "先に得": res, "差_pips": sp, "損切り幅": round(100 * w, 3), "着いた時刻": at, "分からない理由": why})
-    pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8"); print(out, len(rows))
+    o = rows_of(sc, load()); o.to_csv(out, index=False, encoding="utf-8"); print("組", RH.MAIN_NAME, out, len(o))
 
 
 if __name__ == "__main__":

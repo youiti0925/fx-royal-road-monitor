@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
 import step_go_need as N
+import step_rh_fake as RH
 
 FOLDER, TAB = N.FOLDER, N.TAB
 FRACTIONS, BOOT, SEED = N.FRACTIONS, 10000, 20270103
@@ -73,7 +74,8 @@ def report(q):
                "勝率": round(float((q.pips > 0).mean()), 4), "勝率_幅90%": ci(a[:, 2] / a[:, 0]),
                "月の平均pips(端の月も1か月)": round(float(mo.pips.mean()), 1), "1100pips以上の月": f"{int((mo.pips >= GOAL_PIPS).sum())}/{len(mo)}",
                "注": "2022-02 は 11 日から。過去の値の選び直しは先の保証ではない"}
-    return pd.DataFrame(rows), mo, summary
+    t = pd.DataFrame(rows); t.insert(0, "組", RH.MAIN_NAME); mo.insert(0, "組", RH.MAIN_NAME)
+    return t, mo, {"組": RH.MAIN_NAME} | summary
 
 
 def from_trades(T):
@@ -109,6 +111,11 @@ def fake():
 
 
 def main():
+    d, argv = RH.place(sys.argv[1:])
+    if d:
+        T = RH.read(d, "ROYAL1_TRADES.csv.gz"); q, open_n = from_trades(T); o, mo, sm = report(q)
+        o.to_csv(RH.out(d, "step_go_money.csv"), index=False); mo.to_csv(RH.out(d, "step_go_money_month.csv"))
+        print(sm | {"まだ終わらない回(入れていない)": open_n}); print(o[["組", "1回に賭ける割合", "期間", "回数", "元手の倍", "勝率"]].to_string(index=False)); return
     if "--試し" in sys.argv: return test()
     if "--作り物" in sys.argv: return fake()
     import step_rv_tables as R
