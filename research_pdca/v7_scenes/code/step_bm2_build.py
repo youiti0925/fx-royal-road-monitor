@@ -43,11 +43,43 @@ def patched(f, funda, verdict):
     return dict(f, k01=(total, parts, why), k45=(a45, dict(r45, fix=verdict)))
 
 
+CUR = [None]
+
+
+def risk_item(v, why, name):
+    """K47 のリスク位置(FIX_HISTORY 185): 損切りが置けて(今の決まり=K53 ○)、かつ利確が2倍以上の時だけ○。"""
+    ans, text = CUR[0]
+    if ans == UNK: return C.A(UNK, text, C.NOMAT)
+    return C.A(ans, text)
+
+
 def recompute(T, facts):
-    old_axis, old_ind = C.line_axis, C.indicator_item
+    old = C.line_axis, C.indicator_item, C.item_from_table, C.assemble
+
+    def assemble(f, other):
+        CUR[0] = f["risk"]
+        return old[3](f, other)
     C.line_axis = lambda sr, k17, k17_why: C.A(OK, "場面の線を線の軸に数える(m3)"); C.indicator_item = indicator
+    C.item_from_table, C.assemble = risk_item, assemble
     try: return TB.recompute(T, facts)
-    finally: C.line_axis, C.indicator_item = old_axis, old_ind
+    finally: C.line_axis, C.indicator_item, C.item_from_table, C.assemble = old
+
+
+def bp_main():
+    m = pd.read_csv(TAB / "step_bp_main.csv", comment="#", dtype=str, keep_default_na=False)
+    assert m.id.is_unique
+    return {r["id"]: r for r in m.to_dict("records")}
+
+
+def risk(i, k53, k56, bp):
+    """-> (答え, 文, どちらの値段で測ったか)。k56 = 行の値段の s6×t10 の2倍(○/×/置けない)。"""
+    r = bp.get(i)
+    if r is not None and r["倍率"]:
+        two, basis, rr = float(r["倍率"]) >= 2 - 1e-9, f"step_bp_main の {r['形']}", f"入る {r['入る値段']} 損切り {r['損切り']} 利確 {r['利確']} = {r['倍率']}倍"
+    elif k56 in (OK, NG): two, basis, rr = k56 == OK, "行の値段", "行の値段(s6・t10)"
+    else: return UNK, "損切りか利確の値段が無い", "値段が無い"
+    if k53 not in (OK, NG): return UNK, "損切りが置けない: " + rr, basis
+    return yn(k53 == OK and two), f"損切りの置き方={k53}、2倍以上={yn(two)}({rr})", basis
 
 
 def same_break():
@@ -98,7 +130,7 @@ def derived(folder, match, own):
 def triangles(folder, MAP, own):
     X = pickles(folder, "tri_*of2.pkl"); tri = pd.read_csv(TAB / "step_bn_items2.csv.gz", comment="#", dtype=str, keep_default_na=False)
     old = read("step_bm_items_tri.csv.gz", "halfyear"); assert len(X) == len(tri) == 397
-    rows, tab, facts, extra = [], [], {}, {}
+    rows, tab, facts, extra = [], [], {}, {}; bp = bp_main()
     for b in tri.to_dict("records"):
         i = b["id"]; x = X[i]; q = x["run1"]
         o = old.loc[i].to_dict(); o = dict(id=i, **o)
@@ -112,7 +144,9 @@ def triangles(folder, MAP, own):
                  K40_zone_hi=x["K40_harami_zone_hi"], K41_source="K40の足" if got else "今の5分足(K40が×)", K41_name=x["K40_harami_candle_name"] if got else x["k41_name"])
         rows.append(o); extra[i] = e
         t = {k: b.get(k, "") for k in TB.OTHER}; t.update(id=i, K31=NG if o["K31"] == "対象外" else o["K31"], K33=o["K33"], K40=o["K40"], K31_why="(別の表の答え)", K53_why="損切り s6")
-        tab.append(t); f = x["facts"]; facts[i] = dict(f, facts=patched(f["facts"], q["K01_agree"], q["k45_state_verdict"]))
+        tab.append(t); f = x["facts"]; rk = risk(i, t["K53"], o["K56"], bp)
+        facts[i] = dict(f, facts=dict(patched(f["facts"], q["K01_agree"], q["k45_state_verdict"]), risk=rk[:2]))
+        e.update({"K47_損切りの位置": rk[0], "K47_リスク位置_old": t["K53"], "K47_リスク位置_basis": rk[2]})
     R = recompute(pd.DataFrame(tab), facts).set_index("id")
     for o in rows:
         for m in MAP[MAP.file == "recompute"].itertuples(): o[m.item] = R.at[o["id"], m.column]
@@ -124,7 +158,7 @@ def main(folder):
     MAP = pd.read_csv(TAB / "step_bm2_map.csv", dtype=str, keep_default_na=False)
     own3 = pd.read_csv(TAB / "step_bn3_own.csv.gz", comment="#", dtype=str, keep_default_na=False)
     own = {r.id: dict(K25=r.K25_own, K33=r.K33_own) for r in own3.itertuples(index=False)}
-    match, later = same_break()
+    match, later = same_break(); bp = bp_main()
     derived(folder, match, own)
     frames = []
     for p in PER:
@@ -145,8 +179,13 @@ def main(folder):
             T[k] = np.where(new != "", new, T[k].values)
         T["K53_why"] = "損切り s6"
         facts = TB.load_facts(p); bh = read("step_bh_table.csv.gz", p); bi = read("step_bi_table.csv.gz", p)
-        facts = {i: dict(facts[i], facts=patched(facts[i]["facts"], bh.at[i, "K01_agree"], bi.at[i, "k45_state_verdict"])) for i in ids}
+        bx = read("step_bx_fix.csv.gz", p)
+        k53 = dict(zip(T.id, T.K53)); risks = {i: risk(i, k53[i], o.K56.iat[n], bp) for n, i in enumerate(ids)}
+        facts = {i: dict(facts[i], facts=dict(patched(facts[i]["facts"], bh.at[i, "K01_agree"], bi.at[i, "k45_state_verdict"]), risk=risks[i][:2])) for i in ids}
         R = recompute(T, facts); assert list(R.id) == list(ids)
+        o["K13"] = bx.K13_fix.reindex(ids).values; o["K13_raw"] = o["K13"]
+        o["K49_line2"] = bx.K49_line2.reindex(ids).values
+        o["K47_リスク位置_old"] = prev["K47_損切りの位置"].values; o["K47_リスク位置_basis"] = [risks[i][2] for i in ids]
         for m in MAP[MAP.file == "recompute"].itertuples():
             o[m.item] = R[m.column].values; o[f"{m.item}_raw"] = R[m.column].values
         for c in R.columns:
@@ -154,6 +193,7 @@ def main(folder):
         frames.append(o)
     out = pd.concat(frames, ignore_index=True); assert len(out) == 9585 and out.id.nunique() == 9585
     save("step_bm2_items.csv.gz", out)
+    print("K47 損切りの位置 前", out["K47_リスク位置_old"].value_counts().to_dict(), "後", out["K47_損切りの位置"].value_counts().to_dict(), out["K47_リスク位置_basis"].value_counts().to_dict())
     tri = triangles(folder, MAP, own)
     rows, ch = [], []
     old_tri = read("step_bm_items_tri.csv.gz", "halfyear")

@@ -58,7 +58,12 @@ for i, r in items.items():
     if r["K47_ファンダ"] != load("step_bh_table.csv.gz")[i]["K01_agree"]: ng("K47ファンダ", i)
     v = bi["k45_state_verdict"]
     if r["K47_指標"] != (v if v in (OK, NG) else UNK): ng("K47指標", i, r["K47_指標"], v)
-    eight = [(c[4:], r[c]) for c in r if c.startswith("K47_") and not c.endswith("_reason") and r[c]]
+    q = load("step_bp_main.csv").get(i); k53 = r["K53"]; k56 = r["K56"]
+    two = float(q["倍率"]) >= 2 if q and q["倍率"] else (k56 == OK if k56 in (OK, NG) else None)
+    wr = UNK if two is None or k53 not in (OK, NG) else OK if k53 == OK and two else NG
+    if r["K47_損切りの位置"] != wr: ng("K47リスク", i, r["K47_損切りの位置"], wr)
+    if r["K13"] != load("step_bx_fix.csv.gz")[i]["K13_fix"] or r["K49_line2"] != load("step_bx_fix.csv.gz")[i]["K49_line2"]: ng("bx", i)
+    eight = [(c[4:], r[c]) for c in r if c.startswith("K47_") and c != "K47_raw" and not c.startswith("K47_リスク") and not c.endswith("_reason") and r[c]]
     w48 = NG if any(x == NG for _k, x in eight) else UNK if any(x == UNK and r.get(f"K47_{c}_reason") != "どちらでもない" for c, x in eight) else OK
     if r["K48"] != w48 or len(eight) != 8: ng("K48", i, r["K48"], w48)
     ax = ["K49_ダウ", "K49_線", "K49_平均線", "K49_オシレーター", "K49_値動き"]
@@ -73,6 +78,6 @@ for i, r in tri.items():
     if r["K25"] != own[i]["K25_own"] or r["K33"] != own[i]["K33_own"]: ng("tri_K25K33", i)
     for m in MAP:
         k = m["item"]
-        if k not in "K06 K09 K14 K20 K22 K25 K30 K31 K33 K40 K41 K47 K48 K49 K50".split() and r[k] != prev[i][k]: ng("tri_" + k, i, r[k], prev[i][k])
+        if k not in "K06 K09 K13 K14 K20 K22 K25 K30 K31 K33 K40 K41 K47 K48 K49 K50".split() and r[k] != prev[i][k]: ng("tri_" + k, i, r[k], prev[i][k])
 print("行", n, "id重複", n - len(set(items)), "三角", len(tri), "違いのある項目", {k: len(v) for k, v in bad.items()})
 for k, v in bad.items(): print(k, v[:3])

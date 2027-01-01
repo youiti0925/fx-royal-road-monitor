@@ -1,5 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BM2 の材料。勝ち負けは計算しない。時刻より後の足は使わない。
 python -B step_bm2_inputs.py tri DIR i n   … 三角の抜け 397 に、直した列を同じ決まりで付ける -> DIR/tri_{i}of{n}.pkl
+python -B step_bm2_inputs.py cut DIR i n   … 三角30行で後の足を消して作り直し
 python -B step_bm2_inputs.py k41 DIR i n   … 9,585 行の「今の5分足」の名前(K41 の前の決まり) -> DIR/k41_{i}of{n}.pkl"""
 import gzip
 import importlib.util
@@ -29,7 +30,7 @@ def k41_part(folder, i, n):
     (Path(folder) / f"k41_{i}of{n}.pkl").write_bytes(pickle.dumps(out)); print(len(out), f"{time.time() - t0:.0f}秒")
 
 
-def tri_part(folder, i, n):
+def tri_part(folder, i, n, cut=False):
     T2 = _load("bm2items2", HERE / "code/step_bn_items2.py"); N1 = T2.N1
     Q3 = _load("bm2bi3", HERE / "code/step_bi3_table.py"); Q2, BI = Q3.Q, Q3.B
     K14 = _load("bm2bt", HERE / "code/step_bt_k14.py")
@@ -43,10 +44,9 @@ def tri_part(folder, i, n):
         orig = M.row_line
         M.row_line = lambda d_, T_, r, sg, orig=orig: (LINES[r.line_id], "型の線", r.tf) if getattr(r, "line_id", None) in LINES else orig(d_, T_, r, sg)
     minutes = BR.minutes(); H1, H4 = BR.bars(minutes, "H1"), BR.bars(minutes, "H4"); H4["w"] = BR.wilder(H4)
-    path = Path(folder) / f"tri_{i}of{n}.pkl"; out = pickle.loads(path.read_bytes()) if path.exists() else {}; t0 = time.time()
-    for idx in range(len(R))[i::n]:
+
+    def one(d, H1, H4, idx):
         y = R.iloc[idx].to_dict(); tid = y["id"]
-        if tid in out: continue
         t = y["c_break_t"]; Tm = np.datetime64(t, "ns"); side = "買い" if y["c_side"] == "上" else "売り"; sg = 1 if side == "買い" else -1
         g = order[int(tid[2:]) - 1][1]; e, _N = N1.line_entry(d, Tm, g, sg); LINES[tid] = e
         b = run1.loc[tid].to_dict(); tf = b["tf"]; ltf = y["tf"]; o = dict(id=tid, time_utc=t, side=side, tf=tf)
@@ -78,10 +78,29 @@ def tri_part(folder, i, n):
         o.update(K41_now5=I.yn(bool(k5["names"])), k41_name=I.cname(k5) if k5["names"] else "どれでもない", k41_t=str(np.datetime64(k5["time"], "m")))
         o["facts"] = T2.facts_of(d, t, sg, tf)
         o["run1"] = {k: b[k] for k in ("k30B_n", "k30A_n", "k31B_reach50", "k31A_reach50", "k45_state_verdict", "K01_agree", "k38_name")}
-        out[tid] = o; path.write_bytes(pickle.dumps(out))
-        if time.time() - t0 > float(sys.argv[5]) if len(sys.argv) > 5 else False: break
+        return o
+    t0 = time.time()
+    if cut:                                                   # 後の1分足を消して作り直し30行
+        full = {}
+        for f in Path(folder).glob("tri_*of2.pkl"): full.update(pickle.loads(f.read_bytes()))
+        bad = []; todo = [int((j + .5) * len(R) / 30) for j in range(30)][i::n]
+        for idx in todo:
+            y = R.iloc[idx].to_dict(); t = pd.Timestamp(y["c_break_t"])
+            c2 = read.v5.C(m1[m1.t < t].reset_index(drop=True), t); d2 = read.prep(c2)
+            mm = minutes[minutes.t < t]; h1, h4 = BR.bars(mm, "H1"), BR.bars(mm, "H4"); h4["w"] = BR.wilder(h4)
+            got = one(d2, h1, h4, idx); want = full[y["id"]]
+            diff = [k for k in want if pickle.dumps(want[k]) != pickle.dumps(got[k]) and str(want[k]) != str(got[k])]
+            if diff: bad.append((y["id"], diff))
+            print(y["id"], "違い" if diff else "同じ", diff, flush=True)
+        print("確かめた", len(todo), "違う行", len(bad), flush=True); return
+    path = Path(folder) / f"tri_{i}of{n}.pkl"; out = pickle.loads(path.read_bytes()) if path.exists() else {}
+    for idx in range(len(R))[i::n]:
+        tid = R.id.iat[idx]
+        if tid in out: continue
+        out[tid] = one(d, H1, H4, idx); path.write_bytes(pickle.dumps(out))
     print(len(out), f"{time.time() - t0:.0f}秒", flush=True)
 
 
 if __name__ == "__main__":
-    (k41_part if sys.argv[1] == "k41" else tri_part)(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+    if sys.argv[1] == "cut": tri_part(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), cut=True)
+    else: (k41_part if sys.argv[1] == "k41" else tri_part)(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))

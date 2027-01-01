@@ -27,5 +27,10 @@ for k, t in (("K47", "ファンダ=K01_agree、指標=直した K45(k45_state_ve
     M.at[k, "basis"] = "手順BM2 で作り直し(K31・K33・K40 の新しい答え)。" + t; M.at[k, "compare"] = "step_bm_items.csv.gz:" + k
     M.at[k, "open_issue"] = "記録の項目なので ○ だけ" if k == "K47" else M.at[k, "open_issue"]
 M.at["K47", "unsure"] = ""
+put("K13", "step_bx_fix.csv.gz", "K13_fix", "", "FIX_HISTORY 185。崩れも分類の1つ", C(BI, "k13_w", "k13_d", "k13_h4", "k13_h1", "k13_m15", "k13_m5"), "記録の項目で全部○。見分けに使うのは足ごとの向きの列", "")
+M.at["K47", "basis"] += "。リスク位置=K53 ○かつ利確2倍以上(FIX_HISTORY 185。step_bp_main にある行は e2 の値段)"
+M.at["K48", "basis"] += "。ファンダ=K01_agree(FIX_HISTORY 185)"
+M.at["K49", "compare"] += ";step_bx_fix.csv.gz:K49_line2"
+M.at["K09", "open_issue"] = "照らし中(手順BY)。" + M.at["K09", "open_issue"]
 for k in ("K24", "K28", "K43", "K53", "K54"): M.at[k, "open_issue"] = "照らし中(手順BV)。" + M.at[k, "open_issue"]
 M.to_csv(T / "step_bm2_map.csv", index=False); print(len(M))
