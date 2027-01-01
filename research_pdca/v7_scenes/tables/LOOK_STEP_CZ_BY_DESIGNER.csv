@@ -2,3 +2,7 @@ picture,match,reason
 docs/research/v7_scenes/step_cz/K23_X3088.png,yes,買い。1 時間足の 132.884 に 4 回止まった所が見える。入る値段はその 4 pips 上。K23 ○ は合う
 docs/research/v7_scenes/step_cz/K23_X2742.png,yes,買い。136.101 は何度も上下に抜かれ、止まりは 2 回だけ。K23 × は合う
 docs/research/v7_scenes/step_cz/K24_X3056.png,no,売り。132.731 を下に抜けて、線の 1 pip 手前まで戻って返している。「まだ」は目と合わない。帯が 0.96 pips で、戻りの数え方 1 pip より狭いのが原因
+docs/research/v7_scenes/step_cz/K24_R0220.png,no,買い。143.519 の帯に戻り、07:40 に長い下ひげ、07:45 に帯から上へ閉じた足が出た。目では帯での反転が出ている。× は合わない。「帯の外で閉じたひげの足」しか反転と認めないのが原因
+docs/research/v7_scenes/step_cz/K24_R2021.png,yes,買い。20:00 の足がひげで 132.395 まで戻り、次の足が大きく返した。○ は合う。入る値段は線から 11 pips 上
+docs/research/v7_scenes/step_cz/K24_X3231.png,half,売り。線を抜けた後、帯から離れずにもみ、133.715 まで戻って大きい陰線で包んだ。戻りの形としては「まだ」だが、帯で反転の足を見た、という K24 の要求なら ○
+docs/research/v7_scenes/step_cz/K24_X3056.png,half,(直し後)○ になった。でも字「帯へ戻った足・ひげで返された足」が肝心の足に重なって見えない。利確までの幅で縦がつぶれている。描き直し
