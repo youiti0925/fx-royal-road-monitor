@@ -150,7 +150,7 @@ def draw(d, name, typ, r, mode, x_t=None):
             lo, hi = float(d.arr["M5"][2][a:n5].min()), float(d.arr["M5"][1][a:n5].max()); pad = (hi - lo) * .15
             w = x["R"]["wave"]["H4"]; q = I._role(xl)[0]
             if w["ok"] and w["dir"] == sg: ax.axhspan(w["band_lo_px"], w["band_hi_px"], color="#1565c0", alpha=.12, label="4時間足の戻りの帯(a・b)")
-            if q is not None: ax.axhspan(q["px"] - read.Z, q["px"] + read.Z, color="#c62828", alpha=.25, label="役割の線±3pips(a)")
+            if q is not None: ax.axhspan(q["px"] - read.Z, q["px"] + read.Z, color="#c62828", alpha=.25, label="役割の線±3pips(a。下の足の線のことも)")
             lines = [float(v["px"]) for v in x["R"]["levels_raw"] if v["tf"] == "H4"] + [float(v) for v in read.upper_swings(d, T, "H4")[0]]
             k = 0
             for p in lines:
@@ -159,7 +159,7 @@ def draw(d, name, typ, r, mode, x_t=None):
             for j, kk in zip(range(i0, n5), bars):
                 if B.MI.confirm(kk, sg): ax.plot(j, d.arr["M5"][2 if sg > 0 else 1][j], "*" , ms=14 if kk["body"] >= 2 else 9, color="#ff8f00")
             ax.set_ylim(lo - pad, hi + pad)
-            text.append(f"K40 上の足の帯の中の反転の足: a(戻りの帯+役割の線)={o['k40_up_a']} / b(戻りの帯+4時間足・日足の線)={o['k40_up_b']}")
+            text.append(f"K40 上の足の帯の中の反転の足: a(戻りの帯+役割の線。15分・1時間の線も入る)={o['k40_up_a']} / b(上の足だけ: 戻りの帯+4時間足・日足の線)={o['k40_up_b']}")
             text.append(f"K42 抜けた足から(★大=2ATR以上): 1ATR={o['k42_from_break_1atr']} 2ATR={o['k42_from_break_2atr']} / 抜けた足を除く: 1ATR={o['k42_after_break_1atr']} 2ATR={o['k42_after_break_2atr']}")
     elif typ == "G":
         ltf = s["line_tf"]; n = d.n_at(ltf, T); brk = np.datetime64(rep.time_utc, "ns"); ref = d.n_at(ltf, brk - np.timedelta64(5, "m"))

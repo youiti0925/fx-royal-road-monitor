@@ -307,7 +307,7 @@ def merge(folder, n):
     order = {v: k for k, v in enumerate(F.both().id)}; rows.sort(key=lambda x: order[x["id"]])
     T = pd.DataFrame(rows); assert len(T) == 9585 and T.id.is_unique
     (TAB / "step_bi_table.csv.gz").write_bytes(gzip.compress((HEAD + T.to_csv(index=False)).encode("utf-8"), mtime=0))
-    skip = ("_swings", "_px", "_pips", "_rr_t7", "_depth", "keep_line", "max_body", "_ratio_10", "_ratio_20", "k27_brk")
+    skip = ("_swings", "_px", "_pips", "_rr_t7", "_depth", "keep_line", "max_body_atr", "_ratio_10", "_ratio_20", "k27_brk", "_note")
     cols = [c for c in T.columns[5:] if not c.endswith(skip)]
     out = [dict(column=c, value=v if v != "" else "(空)", rows=int(k)) for c in cols for v, k in T[c].astype(str).value_counts().sort_index().items()]
     pd.DataFrame(out).to_csv(TAB / "step_bi_counts.csv", index=False)

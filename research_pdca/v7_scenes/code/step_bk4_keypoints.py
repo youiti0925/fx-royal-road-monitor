@@ -4,10 +4,10 @@
 決め方(数字と定義は AI の仮):
   抜けた足 = 今の表の抜けの時刻を含む場面の足の中で、最初に終値が線の先へ出た5分足(無ければ抜けの時刻の足)。
   A = 抜けた足から後ろへたどり、その前に 3本分(物差し)以上の高い所が出るまでの一番安い所(売りは上下を裏返す)。後ろへは288本まで。三角は一番広い所(抜けない側の線の1点目の足)。
-  B = 抜けた足から、戻りの時刻(表の after_touch_t)の足までの一番遠い所。三角は抜けた足から D まで。
-  C = B から D までで一番線に近い(線の向こうへ一番入った)所。  D = 今の終値。
+  C = 戻りの時刻(表の after_touch_t)の足から D までで一番線に近い(線の向こうへ一番入った)所。  D = 今の終値。
+  B = 抜けた足から C までの一番遠い所。三角は戻りの時刻が無いので、B = 抜けた足から D までの一番遠い所、C = B から D。
   大きさが物差し1本分に足りなくても落とさない(注に書く)。物差し = 直近72本の5分足の高値−安値のまん中。
-  波の数 = B から D の底の数(1.5本分以上の折り返しで分ける)。傾き = 線が1時間に何本分動くか(入る向きが +)。
+  波の数 = B から D の底の数(3本分以上の折り返しで分ける)。傾き = 線が1時間に何本分動くか(入る向きが +)。
 
 python3 -B step_bk4_keypoints.py part i n / tri / merge / bk3 / cut i n / pics"""
 import gzip
@@ -30,7 +30,7 @@ WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/step_bk4")
 OUT = ROOT / "docs/research/v7_scenes/step_bk4"
 TF = BP.TF_MINUTES
 MIN = np.timedelta64(1, "m")
-BACK, REV, WAVE = 288, 3.0, 1.5
+BACK, REV, WAVE = 288, 3.0, 3.0
 TABLE = TAB / "step_bk4_points.csv.gz"
 NS = lambda v: np.datetime64(v, "ns")
 
@@ -120,8 +120,8 @@ def scene_row(d, x, r):
         if it < ic: it = e; notes.append("戻りの時刻が抜けの足より前なので今までで見た")
     else: it = e; notes.append("戻りの時刻が無いので今までで見た")
     it = min(it, e)
-    ib = ic + int(np.argmax(far[ic:it + 1]))
-    i_c = ib + int(np.argmin(near[ib:e + 1]))
+    i_c = it + int(np.argmin(near[it:e + 1]))
+    ib = ic + int(np.argmax(far[ic:i_c + 1]))
     measure(d, sg, line, ia, ib, i_c, e, u, o)
     o["ok"] = "○"; o["break_ago_bars"] = e - ic
     n = count_bottoms(far, near, ib, e, u); o["bottoms"] = "一つ" if n == 1 else "二つ" if n == 2 else "三つ以上"
@@ -215,7 +215,7 @@ def bk3():
         if times[0] >= ic_t: reason = "BK3は後でもう一度線をまたいだ波を拾っている"
         elif times[1] < ic_t: reason = "BK3は今の表の抜けより前の波を拾っている"
         elif "A" in diff and diff == ["A"]: reason = "Aだけ違う(3本分の折り返しの数え方)"
-        elif "B" in diff: reason = "Bが違う(BK4は戻りの時刻の足まで。BK3は骨組みの山)"
+        elif "B" in diff: reason = "Bが違う(BK4は戻りより前の足の一番遠い所。BK3は骨組みの山)"
         elif "C" in diff: reason = "Cが違う(BK4は1本ずつの一番深い所。BK3は骨組みの後の最小)" if "A" not in diff else "AとCが違う(折り返しの数え方)"
         else: reason = "その他"
         cmp_.append((q.id, "・".join(diff), reason))

@@ -71,7 +71,8 @@ def straight(ln, end, tf, t_end):
     """時刻 t_end の線の値段。足の終わりでは今のコードの at(ln, i) と同じで、途中は直線。"""
     i = int(np.searchsorted(end, t_end, "left"))
     back = 0.0
-    if i < len(end): back = min(1.0, max(0.0, float((end[i] - t_end) / MIN) / TF_MINUTES[tf]))
+    if 0 < i <= len(end):            # 足の途中: 前の足の終わりからの分だけで決める(後の足が有るか無いかで変わらない)
+        back = (float((end[i - 1] - t_end) / MIN) % TF_MINUTES[tf]) / TF_MINUTES[tf]
     return float(at(ln, i - back))
 
 
