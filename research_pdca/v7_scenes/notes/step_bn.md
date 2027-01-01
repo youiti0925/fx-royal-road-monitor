@@ -31,3 +31,20 @@
 - 後の1分足を消して作り直し: まとめ 30 行、45項目 30 行で違い 0。
 - 別書き(step_bn_check.py): name_b 446、組30分、斜めの回数 1,869、持っている間(同じ向き)9,982 で違い 0。45項目の別書きはしていない(関数をそのまま呼んだ)。
 - tests/test_picture_gate.py 通過。絵 8 枚中 8 枚を作業役が開いた。
+
+## 2回目(三角397の45項目を線の場面の関数で)
+コード code/step_bn_items2.py(part/k44/merge/check/cut)、code/step_bn_pics2.py。表 tables/step_bn_items2.csv.gz(397行、_run1=1回目の答え)、step_bn_items2_summary.csv。
+
+決め方
+- K10・K53・K54・K56・K57: step_ba_table.one と step_ba2_table.more。入る値段=次の1分足の始値、損切り=s6、利確=t10。K53 は step_bm_build の式(BL の K53 と違い0行)。
+- K29・K30・K31・K33・K36: step_au → step_bd.row → step_bd3.one。関数に三角の線は渡らない(K33 と K29 の B は read が抜けた時刻に自分で読む型)。read の型の抜け ○342・まだ50・×4。
+- K09・K45・K47〜K50: step_be の recompute(直した K を入れ、m3 の線の軸)。K40: step_bm_k40.one の h56(BM の表は未作成)。
+- K44: 指標の関数6個を止めて同じ三角と同じ抜けた足が出るか(この形は作業役の決め方)。
+- K23: 抜けた側が平らな7行だけ step_bc5.count5(5分足の三角は15分足、線の始まり=型が見つかった時刻。AIの仮定)。斜めは対象外。
+- K24: CORE は全部の入り方に掛かるので対象外にせず items の K24。K43: 対象外、entry_strategy=breakout。
+- K39 付けられない、K52・K59 まだ(理由は列)。
+
+確かめ
+- 線の場面100行で、K10・line_now・K53_s2・K53_s5・K56・K29・K30・K31・K33・K36・K40(h3)・K09・K47〜K50 が今の表と違い0。count5 は bc5 の表60行で違い0。K40 h56・K53 の式・K24・K44 は比べる表が無く未確認。
+- 後の1分足を消して作り直し30行、違い0(K44を除く)。
+- 絵 docs/research/v7_scenes/step_bn2/BN2_01〜06、6枚中6枚を見た(注の誤りを直した後の物)。

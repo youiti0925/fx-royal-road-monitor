@@ -22,7 +22,7 @@ for k, i in enumerate(ids, 1):
     fig = plt.figure(figsize=(21, 12.5))
     fig.text(.006, .993, f"{P.TITLE}   {no}  {i}  {n.tf} の{n.name_b}(今の名前 {n['name']})  抜けた足の終わり {P.jst(y.c_break_t, '%Y-%m-%d %H:%M')}(日本時間)の45項目(記録だけ)", fontsize=13, va="top")
     ax = fig.add_axes([.045, .385, .465, .53]); o, tf = P.triangle_panel(x, ax, i, None)
-    h, col, _ = P.verdict(o); fig.text(.006, .967, f"終値で抜けた次の足・損切り s6・利確 t10: {h}", fontsize=12, color=col, va="top")
+    h, col, _ = P.verdict(o); assert h == P.picture_gate.headline(1 if o["sg"] > 0 else -1, o["E"], o["stop"], o["tp"]); fig.text(.006, .967, f"終値で抜けた次の足・損切り s6・利確 t10: {h}", fontsize=12, color=col, va="top")
     ax.text(0, 1.006, f"{'15分足' if tf == 'M15' else '5分足'}(入る時刻までに終わった足)", transform=ax.transAxes, fontsize=10)
     a2 = fig.add_axes([.045, .045, .465, .29]); d = x.d
     a, b, lo, hi = P.axes_bars(a2, d, "H1", o["t"], o["t"] - np.timedelta64(96, "h"), most=80)
@@ -36,7 +36,7 @@ for k, i in enumerate(ids, 1):
         c_ = {"○": "#0a6", "×": "#c00"}.get(v, "#666")
         fig.text(.535 + .235 * (j // 23), .925 - .0378 * (j % 23), f"{key} {v}  {M.NAMES[key]}", fontsize=10.5, color=c_, va="top")
     fig.text(.535, .958, "  ".join(f"{a_} {b_}個" for a_, b_ in count.items()) + f"   合わせて {sum(count.values())}", fontsize=12, va="top")
-    fig.text(.535, .045, f"まだ=抜けた足の時点では次の足が閉じていない(K24 K28 K33 K36)、または数える時・後に書く(K52 K59)\n対象外・付けられないの理由は tables/step_bn_items2.csv.gz の _why の列", fontsize=10.5, va="top")
+    fig.text(.535, .06, "まだの意味: K24=帯にまだ戻っていない(抜けがまだ確かめられていない)  K28=次の足がまだ閉じていない\nK33=首をまだ抜けていない  K36=役割が変わった線の判定がまだ  K52=数える時に封をする  K59=数えた後に書く\n対象外・付けられないの理由は tables/step_bn_items2.csv.gz の _why の列", fontsize=10.5, va="top")
     p = OUT / f"{no}.png"; fig.savefig(p, dpi=72); plt.close(fig)
     if p.stat().st_size > 300_000:
         from PIL import Image
