@@ -10,3 +10,4 @@ research_pdca/v7_scenes/tables/step_fr_cols.csv.gz,2bbab20e2001b6f3,2027-01-01T1
 research_pdca/v7_scenes/tables/step_fz_marks.csv.gz,5743fd7af8718037,2027-01-01T17:53:52,山の内側へ戻っている 65 と、合図の後に内側で閉じた足がある 382 を、足から別計算して同じ数
 research_pdca/v7_scenes/tables/step_fs7_flat.csv.gz,76adf4eb16285489,2027-01-01T17:53:52,絵 FS_09 の 4 場面で新しい名前が目と合う。答えの変わる行 0 は係の数え
 research_pdca/v7_scenes/tables/step_fs9_cols.csv.gz,49bdd4d98e6f2a36,2027-01-01T18:15:51,fs6 と答え・文の違いは型の名前だけ(0)。名前の欄と理由の型の違い 0(check_step_fs9_by_designer.py)
+research_pdca/v7_scenes/tables/step_fz5_tri_dump.csv.gz,0eaca2af92e8e87d,2027-01-01T18:53:15,文だけから別の係が作り直した三角と 446 個全部一致。数える表の三角 89 行も入る時刻・損切り・利確まで違い 0(check_step_fz7_by_designer.py)
