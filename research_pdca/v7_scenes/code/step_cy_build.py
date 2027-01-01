@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CY: 利確 = 入る値段より先の壁のうち一番近い物、で表を作り直す。入る所・損切りは変えない。勝ち負けは計算しない。
-壁(入る時刻までに右側の足が閉じて決まった物だけ): 日足・週足の山谷(stops.dw_swings。K10 と同じ一覧)、越えられていない1時間足・4時間足・日足の山谷と1時間足の小さい山谷
+壁(入る時刻までに右側の足が閉じて決まった物だけ): 日足・週足の山谷(stops.dw_swings。K10 と同じ一覧)、越えられていない1時間足・4時間足・日足の山谷(日足は持っている全部の期間)と1時間足の小さい山谷
 (step_ba3.pivots_alive。1時間足は 2022-02-11 より前の足も使う)、1円のキリ番(入る値段より先で、24時間の越えが2回未満の一番近い物)。
 python -B step_cy_build.py walls / cut / table"""
 import importlib.util
@@ -16,12 +16,12 @@ def _load(n, p):
 V = _load("cyv", HERE / "code/step_cv_build.py"); ST = _load("cyst", HERE.parent / "v7_stops/code/stops.py")
 np, pd, rd, NS, A, A3 = V.np, V.pd, V.rd, V.NS, V.A, V.A3
 OK, NG, EPS = V.OK, V.NG, 5e-4
-AV = A3.V; START = AV.start_of
+AV = A3.V; START = AV.start_of; read = V.read
 
 
-def walls(d, T, sg, E, old_h1=True):
+def walls(d, T, sg, E, old_h1=True, old_d=True):
     """-> [(値段, 種類)] 入る値段 E より先の壁。old_h1=False は比べる用(1時間足を 2022-02-11 より後だけ)。"""
-    if old_h1: AV.start_of = lambda d_, tf, n: 0 if tf == "H1" else START(d_, tf, n)
+    AV.start_of = lambda d_, tf, n: 0 if (tf == "H1" and old_h1) or (tf == "D" and old_d) else START(d_, tf, n)   # D: 持っている日足の全部(終値で越えられていない物)
     try: got = [(p, src) for p, src, gone in A3.pivots_alive(d, T, sg) if not gone]
     finally: AV.start_of = START
     got += [(m["px"], m["name"]) for m in ST.dw_swings(d, T)]
@@ -35,6 +35,16 @@ def nearest(W, sg):
     """-> (利確, 種類)。同じ値段の壁は種類を全部書く。"""
     p = min((w for w, _s in W), key=lambda w: sg * w)
     return p, "・".join(sorted({s for w, s in W if abs(w - p) < 1e-9}))
+
+
+def old_daily(d, T, sg, E):
+    """日足800本の窓より昔の、終値でまだ越えられていない日足の山谷(入る向きの先)。"""
+    n = d.n_at("D", T); P = np.array(sorted(read.pivots(d, "D")[0 if sg > 0 else 1]), int); P = P[P < n - AV.LOOK["D"]]
+    px = d.arr["D"][1 if sg > 0 else 2][P]; ok = sg * (px - E) > EPS; P, px = P[ok], px[ok]
+    if not len(P): return []
+    keep = ~AV.broken_mask(d, "D", T, P, px, sg); P, px = P[keep], px[keep]
+    gone = A3.beyond_after(d, T, sg, "D", P, px, d.end["M5"][0]) if len(P) else []
+    return [float(p) for p, g in zip(px, gone) if not g]
 
 
 def candidates():
@@ -51,21 +61,23 @@ def run_walls():
     m1, c, d = A.load(); out = []
     for q in candidates():
         sg = 1 if q["side"] == "買い" else -1; T = NS(q["t"]); E = q["E"]
-        W = walls(d, T, sg, E); tp, kind = nearest(W, sg); tp_cut, _k = nearest(walls(d, T, sg, E, old_h1=False), sg)
-        out.append(dict(id=q["id"], form=q["form"], side=q["side"], entry_t=q["t"], entry_px=E, stop=q["stop"], target=tp, target_kind=kind, target_h1_from_only=tp_cut))
+        W = walls(d, T, sg, E); tp, kind = nearest(W, sg); tp_cut, _k = nearest(walls(d, T, sg, E, old_h1=False), sg); tp_d, _k = nearest(walls(d, T, sg, E, old_d=False), sg)
+        out.append(dict(id=q["id"], form=q["form"], side=q["side"], entry_t=q["t"], entry_px=E, stop=q["stop"], target=tp, target_kind=kind, target_h1_from_only=tp_cut, target_old_d_none=tp_d))
     R = pd.DataFrame(out)
     V.put(R, "step_cy_walls.csv.gz", "手順CY: 候補すべての新しい利確。作り方 code/step_cy_build.py。")
-    print("候補", len(R), R.form.value_counts().to_dict(), "古い1時間足で利確が変わる行", int((R.target.astype(float) != R.target_h1_from_only.astype(float)).sum()))
+    print("候補", len(R), R.form.value_counts().to_dict(), "古い1時間足で利確が変わる行", int((R.target.astype(float) != R.target_h1_from_only.astype(float)).sum()),
+          "昔の日足で利確が変わる行", int((R.target.astype(float) != R.target_old_d_none.astype(float)).sum()))
 
 
 def cut():
     m1, c, d = A.load(); R = rd("step_cy_walls.csv.gz"); bad = []
-    for j in range(200):
-        r = R.iloc[int((j + .5) * len(R) / 200)]; sg = 1 if r.side == "買い" else -1; T = NS(r.entry_t)
+    pick = [R.iloc[int((j + .5) * len(R) / 200)] for j in range(200)] + [R.iloc[k] for k in np.flatnonzero(R.target_old_d_none != R.target)]
+    for r in pick:
+        sg = 1 if r.side == "買い" else -1; T = NS(r.entry_t)
         dc = V.cut_d(d, T); assert all(dc.end[tf][-1] <= T for tf in ("M5", "H1", "H4", "D", "W"))
         tp, kind = nearest(walls(dc, T, sg, float(r.entry_px)), sg)
         if abs(tp - float(r.target)) > 1e-6 or kind != r.target_kind: bad.append((r.id, tp, r.target))
-    print("後の足を切って 200 行で違い", len(bad), bad[:6])
+    print("後の足を切って", len(pick), "行(200+昔の日足で利確が変わる行)で違い", len(bad), bad[:6])
 
 
 def table():
@@ -115,6 +127,17 @@ def table():
     R["held_main_old"] = [o_.held_main.get(i, "") for i in R.id]
     R["held_main"] = [held.get(i, "") for i in R.id]
     R["数える組"] = ["落ちた(数えない)" if i not in held else "主" if held[i] == "×" else "重ね" for i in R.id]
+    # K10_old: K10(場面の値段から 3ATR の中に壁が無い)に、800本より昔のまだ越えられていない日足の山谷を足すと答えが変わる行だけ ×
+    d = A.load()[2]; ba = pd.concat([rd(f"step_ba_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
+    pre = rd("step_bj_pre.csv.gz").set_index("id"); bl = rd("step_bl_tri.csv.gz").set_index("id"); k10old = []
+    for r_ in R.to_dict("records"):
+        i = r_["id"]; s_ = 1 if r_["向き"] == "買い" else -1
+        if r_["形"] == "e2": T_, E_, tf = NS(pre.time_utc[i]), float(ba.entry[i]), ba.tf[i]
+        else: T_, E_, tf = NS(r_["入る時刻_utc"]), float(r_["入る値段"]), bl.tf[i]
+        w = old_daily(d, T_, s_, E_); a = float(d.X["atr"][tf][d.n_at(tf, T_) - 1 - d.off.get(tf, 0)])
+        k10old.append(NG if r_["K10"] == OK and w and min(s_ * (p - E_) for p in w) <= 3 * a + 1e-9 else "")
+    R["K10_old"] = k10old
+    print("K10_old で答えが変わる行", sum(v != "" for v in k10old))
     # またいだ回数(記録だけ。外さない)と、増えた行が前の利確をどれだけ過ぎて入るか
     d = A.load()[2]
     R["利確_またぎ回数24h"] = [A.crossings(d, NS(t_), float(p_)) for t_, p_ in zip(R["入る時刻_utc"], R["利確"])]

@@ -64,7 +64,7 @@ def main():
     m1, d, ref = C.setup(); it = ref["it"]; BR = IN3.BR
     H1, H4 = BR.bars(BR.minutes(), "H1"), BR.bars(BR.minutes(), "H4"); H4["w"] = BR.wilder(H4)
     R = MG.rd("step_cm_trades.csv.gz"); Y = MG.rd("step_cy_trades.csv.gz")
-    A = pd.concat([R, Y[~Y.id.isin(R.id)]], ignore_index=True)
+    A = pd.concat([R, Y[~Y.id.isin(R.id)]], ignore_index=True).fillna("")
     names = {**MG.rd("step_bm2_derived.csv.gz").set_index("id").K41_name.to_dict(), **MG.rd("step_bm3_items_tri.csv.gz").set_index("id").K41_name.to_dict()}
     times = {**dict(zip(it.index, it.time_utc)), **MG.rd("step_bm3_items_tri.csv.gz").set_index("id").time_utc.to_dict()}      # 三角は三角の表の場面の時刻
 

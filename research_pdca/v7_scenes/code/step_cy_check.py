@@ -27,7 +27,7 @@ def main():
 
     def walls(T, sg, px):
         got = []; n5 = n_("M5", T); first5 = E_["M5"][0]
-        for key, tf, wing, last in (("H1", "H1", 5, None), ("H4", "H4", 5, 600), ("D", "D", 5, 800), ("H1s", "H1", 2, 500)):
+        for key, tf, wing, last in (("H1", "H1", 5, None), ("H4", "H4", 5, 600), ("D", "D", 5, None), ("H1s", "H1", 2, 500)):
             n = n_(tf, T); P = piv[key, sg]; P = P[(P <= n - 1 - wing) & (P >= (0 if last is None else n - last))]
             val = H[tf][1 if sg > 0 else 2][P]; P, val = P[sg * (val - px) > 5e-4], val[sg * (val - px) > 5e-4]
             cl = sg * H[tf][3][:n]; sm = np.r_[np.maximum.accumulate(cl[::-1])[::-1], -np.inf]
