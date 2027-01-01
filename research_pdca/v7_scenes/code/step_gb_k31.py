@@ -1,7 +1,7 @@
 """手順GB: K31 の流れの始点の直し。始点と端の間に、端より 3pips(read.Z)を越えて先の値段があれば、最後に越えた足の後ろの一番反対の端を始点に取り直す
 (step_bi2_table.k31 の past/seg と同じ。ただし幅は bi2 の OVER=0.11pips でなく 3pips)。その後の決まりは step_fa_cols の K31(step_bd_table.a_axis、今の値段=入る値段)
 と step_fa2_cols の 3 通りをそのまま使う。勝ち負けは読まない。
-python -B code/step_gb_k31.py part 秒 | merge | dep | check 秒 | pics"""
+python -B code/step_gb_k31.py part 秒 | merge | k40 秒 | dep | check 秒 | pics"""
 import gzip
 import importlib.util
 import pickle
@@ -116,6 +116,8 @@ def merge():
     print("直す前の作り直しと今の表(fa・fa2)の違い", len(bad), bad[:5])
     nr = X[X.K31_取り直した == NG]
     print("取り直さない行", len(nr), "今の表と答え・理由・端の違い", int(sum(a != F2.at[i, "K31_main"] or b != F2.at[i, "K31_main_理由"] or c != F2.at[i, "K31_端"] for i, a, b, c in zip(nr.id, nr.K31_main, nr.K31_main_理由, nr.K31_端))))
+    X["K31_理由"] = X.K31_main_理由; X["K31_帯からの距離pips"] = X["軸_戻り距離pips"]                       # つなぐ側(step_ck_join3)が読む列名
+    X["K31_61_8超_入る時刻"] = X.K31_61_8超; X["K31_78_6超_入る時刻"] = X.K31_78_6超
     put(X[[c for c in X.columns if not c.startswith("_")]], "step_gb_k31.csv.gz", "手順GB。K31 の始点を、端より 3pips を越えて先の値段があれば取り直した答え。時刻は UTC。K31_前=直す前の主。切れた_N=始点を探す本数を N にすると始点が変わる(主は 250 本のまま)。")
     for nm, use in (("主+重ね(2575)", np.isin(G, ["主", "重ね"])), ("主", G == "主"), ("重ね", G == "重ね")):
         Y = X[use]; r = Y[Y.K31_取り直した == OK]; ch = Y[Y.K31_main != Y.K31_前]
@@ -169,6 +171,10 @@ def dep():
     X = rd("step_gb_k31.csv.gz").set_index("id"); M = rd("step_dw7_main.csv.gz").set_index("id"); fl = rd("step_fl_items.csv.gz").set_index("id")
     F2 = rd("step_fa2_cols.csv.gz").set_index("id"); F1 = rd("step_fa_cols.csv.gz").set_index("id"); out = {}
     import importlib
+    AD = rd("step_fa2_add4.csv.gz").set_index("id")                  # fa2 で K09 が空の行はつなぐ側と同じ足し表で埋める
+    for i in F2.index:
+        if F2.at[i, "K09_main"] == "" and i in AD.index:
+            for c in ("K09_main", "K09_main_届いた物"): F2.at[i, c] = AD.at[i, c]
     A2 = _load("gbfa2", "step_fa2_cols.py")
     why = {r["id"]: (r["K09"], r["K09_why"]) for r in A2.base()}
     def put_(i, col, old, new):
@@ -195,38 +201,95 @@ def dep():
         put_(i, "ax_fib", fl.at[i, "ax_fib"], fib); put_(i, "axis_n", fl.at[i, "axis_n"], str(n)); put_(i, "K30", fl.at[i, "K30"], OK if n >= 2 else NG)
         put_(i, "K29_軸3つ", OK if fl.at[i, "axis_n"] == "3" else NG, OK if n == 3 else NG)
         put_(i, "item_n", fl.at[i, "item_n"], str([r.K31_main, fl.at[i, "K33"], fl.at[i, "K36"]].count(OK)))
-    # K40: 戻りの帯を使う(step_fg_k40.zones)。取り直した行だけ、同じ関数で前と後を作り直す
-    FG = _load("gbfg", "step_fg_k40.py"); cur = rd("step_fg_k40.csv.gz").set_index("id"); T1 = time.time()
-    FG.read.wave_big = wave
-    todo = [i for i in X.index if X.at[i, "K31_取り直した"] == OK and X.at[i, "K31_main"] != NA]
-    envs = {}; p = WORK / "k40.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
-    main = {r["id"]: r for r in FG.main_rows()}
-    for i in todo:
-        if i in done: continue
-        if time.time() - T1 > 45: break
-        form = main[i]["形"]
-        if form not in envs: envs[form] = FG.env_of([form])
-        env = envs[form]; d = env["C"].d if form == "c_cf" else env["d"]
-        MODE.update(look=read.BIG_LOOK, retake=False); a = FG.one(d, main[i], env); MODE.update(retake=True); b = FG.one(d, main[i], env); done[i] = (a, b)
-    WORK.mkdir(parents=True, exist_ok=True); p.write_bytes(pickle.dumps(done))
-    if len(done) < len(todo): print("K40 の作り直し", len(done), "/", len(todo), "(もう一度 dep)"); return
-    bad40 = [i for i in todo if done[i][0]["K40_side"] != cur.at[i, "K40_side"]]
-    barch = []
-    for i in todo:
-        a, b = done[i]
-        put_(i, "K40_side", a["K40_side"], b["K40_side"])
-        keys = ("足の時刻", "足の分足", "帯の名前", "帯_下", "帯_上", "理由_×")
-        if any(a.get(k, "") != b.get(k, "") for k in keys):
-            barch.append(i)
-            for k in keys: out.setdefault(i, {})[k] = b.get(k, "")
-    K41 = rd("step_fd_cols.csv.gz").set_index("id")
-    k41 = [i for i in barch if i in K41.index and K41.at[i, "K41_source"] == "K40の足" and (done[i][0].get("足の時刻", ""), done[i][0].get("足の分足", "")) != (done[i][1].get("足の時刻", ""), done[i][1].get("足の分足", ""))]
-    D = pd.DataFrame([dict(id=i, 組=M.at[i, "組_合わせ"], **v) for i, v in sorted(out.items())]).fillna("")
-    put(D, "step_gb_dep.csv.gz", "手順GB。K31 を直すと値が変わる項目だけ(列名は今の列名。K29_軸3つ=軸が3つそろうか。空=変わらないか、その値が空)。")
-    for c in D.columns[2:]:
-        ids = [i for i in out if c in out[i]]; print(c, "変わる行", len(ids), "主", int(sum(M.at[i, "組_合わせ"] == "主" for i in ids)), "重ね", int(sum(M.at[i, "組_合わせ"] == "重ね" for i in ids)))
-    print("K40 直す前の作り直しと今の表の違い", len(bad40), bad40[:5], "| 足か帯が変わる", len(barch), "| K41 がその足を使っていて足が変わる(要作り直し)", len(k41), k41[:8])
+    k40p = WORK / "k40side2.pkl"; k40 = pickle.loads(k40p.read_bytes())
+    # つなぐ側(step_ck_join3)は K09 の 3 列を全行ぶん読むので、K09 だけは 2,892 行そろえる。K31 の答え・理由は step_gb_k31 にあるのでここには置かない
+    rows_ = []
+    why9 = rd("step_ck_fa2_why.csv.gz"); why9 = why9[why9["item"] == "K09"].set_index("id")["理由"]
+    for i in M.index:
+        v = {k: x for k, x in out.get(i, {}).items() if not k.startswith("K31_main")}
+        k31_new = X.at[i, "K31_main"] == OK; dist = X.at[i, "軸_戻り距離pips"]; A = f(fl.at[i, "軸_ATRpips"])          # 全行そろえる列
+        v.update(軸_戻り距離pips=dist, ax_fib=OK if k31_new and f(dist) is not None and A is not None and f(dist) <= A + 1e-9 else NG)
+        a9, r9, n9 = F2.at[i, "K09_main"], why9.at[i], F2.at[i, "K09_main_届いた物"]
+        if F2.at[i, "K31_main"] != OK and X.at[i, "K31_main"] == OK:              # ○になる行: 今の届いた物に 4時間足の戻りの帯を足す
+            band = f"{float(X.at[i, 'K31_帯下']):.3f}〜{float(X.at[i, 'K31_帯上']):.3f}"; item = f"4時間足の戻りの帯({band})"
+            had = a9 == OK and "4時間足の戻りの帯" in n9
+            n9 = n9 if had else "、".join(q for q in (n9 if a9 == OK else "", "4時間足の戻りの帯") if q)
+            r9 = r9 if had else (r9 + "、" + item if a9 == OK and r9 else "届いた物: " + item); a9 = OK
+        B4 = "4時間足の戻りの帯"                  # 決まりを 1 つに: K09 の 4時間足の戻りの帯は K31 ○(始点・失効・触れて返した15分足24本)の行だけ
+        if X.at[i, "K31_main"] != OK and (B4 in n9 or B4 in r9):
+            n9 = "、".join(q for q in n9.split("、") if q and not q.startswith(B4))
+            left = [q for q in r9.replace("届いた物: ", "").split("、") if q and not q.startswith(B4)] if r9.startswith("届いた物: ") else []
+            a9, r9 = (OK, "届いた物: " + "、".join(left)) if left else (NG, "4時間足・日足の線にも戻りの帯にも届いていない")
+            if a9 == NG: n9 = ""
+        changed = a9 != F2.at[i, "K09_main"] or n9 != F2.at[i, "K09_main_届いた物"] or bool(set(out.get(i, {})) - {"K09_main", "K09_main_届いた物"}) or F2.at[i, "K31_main"] != X.at[i, "K31_main"]
+        v.update(K09_main=a9, K09_理由=r9, K09_main_届いた物=n9, K09_main_前=F2.at[i, "K09_main"])
+        q = dict(k40[i]); q["K40_side_前"] = q.pop("K40_side"); v.update(q); changed = changed or q["K40_side2"] != q["K40_side_前"]
+        rows_.append(dict(id=i, 組=M.at[i, "組_合わせ"], 変わる=OK if changed else "", **v))
+    D = pd.DataFrame(rows_).fillna("")
+    bad = [(q.id, q.K09_main, X.at[q.id, "K31_main_理由"]) for q in D.itertuples() if X.at[q.id, "K31_main"] == OK and q.K09_main != OK]
+    left4 = [q.id for q in D.itertuples() if X.at[q.id, "K31_main"] != OK and "4時間足の戻りの帯" in (q.K09_理由 + q.K09_main_届いた物)]
+    print("K31○なのにK09が○でない", len(bad), bad[:10], "| K31が○でないのに4時間足の戻りの帯が残る", len(left4))
+    for a, b in (("K09_main_前", "K09_main"), ("K40_side_前", "K40_side2")):
+        for x_, y_ in ((OK, NG), (NG, OK)):
+            ids = D[(D[a] == x_) & (D[b] == y_) & D.組.isin(["主", "重ね"])]
+            print(b, x_, "→", y_, len(ids), "主", int((ids.組 == "主").sum()), "重ね", int((ids.組 == "重ね").sum()), list(ids.id))
+    empty = {c: int((D[c] == "").sum()) for c in ("K09_main", "K09_理由", "K40_side2", "K40_side2_理由")}
+    print("行", len(D), "id の重なり", int(D.id.duplicated().sum()), "空の数", empty); assert len(D) == 2892 and not D.id.duplicated().any() and not any(empty.values())
+    put(D, "step_gb_dep.csv.gz", "手順GB。K31 を直すと値が変わる項目(列名は今の列名。K29_軸3つ=軸が3つそろうか)。K09 の 3 列・K40 の列・軸_戻り距離pips・ax_fib は全行(変わらない行は今の値)、ほかの列は変わる行だけ。K40_side=前の答え、K40_side2=K31 と同じ始点・失効(終値で78.6%超)の帯だけを使う答え(空=変わらないか値が空)。変わる=どれかが変わる行。")
+    for c in [c for c in D.columns if c not in ("id", "組", "変わる", "軸_戻り距離pips", "ax_fib", "K09_main_前") and not c.startswith("K40")]:
+        ids = [i for i in out if c in out[i]] if not c.startswith("K09") else [i for i in M.index if str(D.set_index("id").at[i, c]) != str(why9.at[i] if c == "K09_理由" else F2.at[i, c])]
+        print(c, "変わる行", len(ids), "主", int(sum(M.at[i, "組_合わせ"] == "主" for i in ids)), "重ね", int(sum(M.at[i, "組_合わせ"] == "重ね" for i in ids)))
     print("今の fl の K31 が fa2 と違う行", stale["K31"], "| fl の ax_fib が自分の列の作り直しと違う行", mism["ax_fib"])
+
+
+def k40(budget):
+    """K40_side2: step_fg_k40 の帯のうち 4時間足の戻りの帯だけを、K31 と同じ始点(取り直し)・同じ失効(I.void_at)の物に替える。足の列(bars_for)は今のまま。"""
+    FG = _load("gbfg", "step_fg_k40.py"); cur = rd("step_fg_k40.csv.gz").set_index("id"); G = rd("step_gb_k31.csv.gz").set_index("id")
+    orig_zones = FG.zones; NAME = "4時間足の戻りの帯"; info = {}
+
+    def new_band(d, Te, sg):
+        MODE.update(look=read.BIG_LOOK, retake=True); w = wave(d, "H4", Te); took = bool(SEEN); MODE.update(retake=False)
+        if not (w["dir"] == sg and w.get("ok")): return None, None, took
+        v = BD.I.void_at(dict(d=d, R=dict(T=str(Te)[:19])), w, "H4")
+        return (None if v is not None else (float(w["band_lo_px"]), float(w["band_hi_px"]), NAME, None)), v, took
+
+    def zones(d, Te, sg):
+        b = new_band(d, Te, sg)[0]
+        return ([b] if b else []) + [z for z in orig_zones(d, Te, sg) if z[2] != NAME]
+
+    p = WORK / "k40side2.pkl"; q = WORK / "k40part.pkl"; got = pickle.loads(q.read_bytes()) if q.exists() else {}
+    main = FG.main_rows(); envs = {}; d0 = data(); MODE.update(retake=False)
+    for r in main:
+        i = r["id"]
+        if i in got: continue
+        if time.time() - T0 > budget: break
+        sg = 1 if r["向き"] == "買い" else -1; Te = np.datetime64(r["入る時刻_utc"][:16], "ns"); before = cur.at[i, "K40_side"]
+        had = [z for z in orig_zones(d0, Te, sg) if z[2] == NAME]; b, void, took = new_band(d0, Te, sg)
+        same = (not had and b is None) or (had and b is not None and abs(had[0][0] - b[0]) < 1e-9 and abs(had[0][1] - b[1]) < 1e-9)
+        o = dict(K40_side=before, K40_side2=before, K40_side2_理由="戻りの帯は前と同じ", K40_side2_足の時刻=cur.at[i, "足の時刻"], K40_side2_帯の名前=cur.at[i, "帯の名前"], K40_side2_帯_下=cur.at[i, "帯_下"], K40_side2_帯_上=cur.at[i, "帯_上"])
+        if not same:
+            why = "失効した波の帯を外した" if void is not None else "取り直した始点の帯に替えた" if took else "帯が変わった"
+            form = r["形"]
+            if form not in envs: envs[form] = FG.env_of([form])
+            env = envs[form]; d = env["C"].d if form == "c_cf" else env["d"]
+            FG.zones = orig_zones; assert FG.one(d, r, env)["K40_side"] == before, ("前の答えが作り直せない", i)
+            FG.zones = zones; x = FG.one(d, r, env); FG.zones = orig_zones
+            o.update(K40_side2=x["K40_side"], K40_side2_足の時刻=x.get("足の時刻", ""), K40_side2_帯の名前=x.get("帯の名前", ""), K40_side2_帯_下=x.get("帯_下", ""), K40_side2_帯_上=x.get("帯_上", ""),
+                     K40_side2_理由=why + ("" if x["K40_side"] != NG else "。" + x["理由_×"]))
+        o["_"] = ("" if same else "void" if void is not None else "retake" if took else "other")
+        got[i] = o
+    WORK.mkdir(parents=True, exist_ok=True); q.write_bytes(pickle.dumps(got)); print("k40", len(got), "/", len(main), f"{time.time() - T0:.0f}秒")
+    if len(got) < len(main): return
+    M = rd("step_dw7_main.csv.gz").set_index("id"); use = [i for i in M.index if M.at[i, "組_合わせ"] in ("主", "重ね")]
+    for t in ("void", "retake", "other"):
+        ids = [i for i in use if got[i]["_"] == t]; ch = [i for i in ids if got[i]["K40_side"] != got[i]["K40_side2"]]
+        print(t, "帯が変わる(主+重ね)", len(ids), "答えが変わる", len(ch), {(got[i]["K40_side"], got[i]["K40_side2"]): sum((got[j]["K40_side"], got[j]["K40_side2"]) == (got[i]["K40_side"], got[i]["K40_side2"]) for j in ch) for i in ch}, ch[:40])
+    ch = [i for i in use if got[i]["K40_side"] != got[i]["K40_side2"]]
+    foot = [i for i in use if got[i]["K40_side2_足の時刻"] != cur.at[i, "足の時刻"]]
+    k41 = rd("step_fd_cols.csv.gz").set_index("id"); k42 = rd("step_fo_cols.csv.gz").set_index("id").K42_main
+    print("答えが変わる 主+重ね", len(ch), "主", sum(M.at[i, "組_合わせ"] == "主" for i in ch), "| 当たる足が変わる", len(foot), "そのうち K41 がその足を使う", sum(k41.at[i, "K41_source"] == "K40の足" for i in foot if i in k41.index),
+          "| K40○→× で K42 も○でない", sum(got[i]["K40_side"] == OK and got[i]["K40_side2"] != OK and k42.get(i, "") != OK for i in ch))
+    p.write_bytes(pickle.dumps({i: {k: v for k, v in o.items() if k != "_"} for i, o in got.items()}))
 
 
 def pics():
@@ -273,5 +336,5 @@ def pics():
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[0] in ("part", "check"): {"part": part, "check": check}[a[0]](float(a[1]))
+    if a[0] in ("part", "check", "k40"): {"part": part, "check": check, "k40": k40}[a[0]](float(a[1]))
     else: {"merge": merge, "dep": dep, "pics": pics}[a[0]]()

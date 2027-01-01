@@ -66,7 +66,7 @@ SPEC = {
     "K31": S("H4", val=[("step_fa2_cols", ["K31_端"])], parse=False, span=120),
     "K33": S("@tf", t=[("step_dt_k33", "抜けた足_外へ出た", "抜けた足"), ("step_dt_k33", "抜けた足_決めた", "決めた足")], px=[("step_dt_k33", "首", "首の線")], val=[("step_dt_k33", "型 型の足 抜け幅_pips 抜け幅_ATR 状態".split())]),
     "K34": S("@tf"), "K36": S("@K36足", px=[("step_ea_k36", "band_lo", "帯の下"), ("step_ea_k36", "band_hi", "帯の上")], val=[("step_ea_k36", "band_tf 出入り_全部 回_数えた".split())]),
-    "K38": S("@tf", val=[("step_dl2d_k38", "K38_name K38_kind K38_side".split())]), "K39": S("@tf"),
+    "K38": S("@tf", parse=False), "K39": S("@tf"),
     "K40": S("@K40足", px=[("step_fg_k40", "線の値段", "支えの線"), ("step_fg_k40", "帯_下", "帯の下"), ("step_fg_k40", "帯_上", "帯の上")], t=[("step_fg_k40", "足の時刻", "反転の足")],
              val=[("step_fg_k40", "足の分足 足の種類 帯の名前 先からの距離_pips".split())], parse=False),
     "K41": S("M5", t=[("step_fd_cols", "K41_bar_t", "数えた足")], val=[("step_fd_cols", "K41_source K41_name K41_本数 K41_ひげ対実体".split())]),
@@ -116,6 +116,16 @@ SCENE_LINE = "K17 K18 K20 K22 K27 K28 K42 K43".split()
 NO_WORDS = "(この行の理由は、まだ人の言葉になっていない)"
 
 
+def plain(t):
+    """画面の字からプログラム・表の名前と置き場を消す。"""
+    for _ in range(3): t = re.sub(r"[((][^()()]*(?:\.py|\.csv|step_|v7_scenes)[^()()]*[))]", "", t)
+    t = re.sub(r"[((]?[A-Za-z0-9_./]*(?:step_|v7_scenes|\.py|\.csv)[A-Za-z0-9_.:/]*[))]?", "", t)
+    return re.sub(r"\s+([/。、])", r"\1", t).strip(" /・、")
+
+
+SHAPE = re.compile(r"見る型=([^((]+)[((](M5|M15|H1|H4)足[))] (山|底|線の点) ((?:\d\d-\d\d \d\d:\d\d \d+\.\d+・?)+)")
+
+
 def clean(t):
     """出どころの表の名前・列の名前・記号だけの字を画面から外す。"""
     t = re.sub(r"\{.*?(\}|$)", "", t)
@@ -135,7 +145,7 @@ class Tool:
         txt = (HERE / "FINAL32.md").read_text(encoding="utf-8"); ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", txt)); assert len(ban) >= 32
         ban |= set(rd("step_bj_used_for_check").id); self.ban = ban | {i + "_cf" for i in ban}
         self.seen = set(rd("step_fr4_cover")["場面"])
-        w = rd("step_wd_words"); self.words = {} if w is None else {(r["id"], r["項目"]): r["理由_言葉"] for r in w.to_dict("records")}
+        w = rd("step_wd_words"); self.words = {} if w is None else {(r["id"], r["項目"]): (r["理由_言葉"], r["答え"]) for r in w.to_dict("records")}
         self.I = _load("fy_ba", "step_ba_table.py").M.I; self.ck = None; self.sc = {}
         self.names = {}                                      # 三角・ウェッジの新しい名前(step_fs8_names。○× は変わらない)
         t = rd("step_fs8_names")
@@ -168,7 +178,9 @@ class Tool:
             return {i: (a, w) for i, a, w in zip(self.I3.index, self.I3[k], self.I3[f"{k}_理由"] if f"{k}_理由" in self.I3 else [""] * len(self.I3))}
         out = {}
         for p in (x for x in self.P if x["項目"] == k and x["種類"] == "答え"):
-            ids = self.B.index[self.B["形"] == p["形"]]; t = self.table(p["元の表"]).drop_duplicates("id").set_index("id", drop=False)
+            src = p["元の表"]; why_tab = p["理由の表"]
+            if k in ("K33", "K34", "K38", "K39") and rd("step_fs6_cols") is not None: src = src.replace("step_fs4_cols", "step_fs6_cols"); why_tab = why_tab.replace("step_fs4_cols", "step_fs6_cols")
+            ids = self.B.index[self.B["形"] == p["形"]]; t = self.table(src).drop_duplicates("id").set_index("id", drop=False)
             if p["絞り"]: c, v = p["絞り"].split("="); t = t[t[c] == v]
             if p["鍵の直し"]: t = t.set_axis(t.id + p["鍵の直し"].lstrip("+"))
             u = self.table(p["上書きの表"]).drop_duplicates("id").set_index("id") if p["上書きの表"] else None; R = J3.rules_of(p["上書きの規則"]) if u is not None else {}
@@ -176,7 +188,7 @@ class Tool:
                 if i not in t.index: continue
                 a = t.at[i, p["列"]]
                 if u is not None and i in u.index: a = R.get(a, {}).get(u.at[i, p["上書きの列"]], a)
-                name = p["理由の表"]; why = ""
+                name = why_tab; why = ""
                 if name and p["理由の列"]: why = " / ".join(x for x in (self.cell(name, i, c, k) for c in p["理由の列"].split("+")) if x)
                 out[i] = (a, why)
         return out
@@ -348,7 +360,36 @@ class Tool:
                 shape = [(q["U"], "上の線"), (q["Dn"], "下の線")]
                 notes.append(f"紫の斜め線=答えを作った2本の線(丸が線を決めた2点。右端の値段が理由の文と{gap:.1f}pips以内)。型の名前: {self.rename(i, 'K25', q['name'])}")
             else: notes.append("理由の文に上下の線の値段が無いので、線は描かない")
+        marks, neck = [], None
+        if k == "K38" and (m_ := SHAPE.search(why)):
+            tf = m_[2]; o, h, l, c = self.d.arr[tf]; end = np.asarray(self.d.end[tf], "datetime64[ns]"); n = self.d.n_at(tf, T)
+            for md, hm_, v in re.findall(r"(\d\d-\d\d) (\d\d:\d\d) (\d+\.\d+)", m_[4]):
+                v = float(v); ts = np.datetime64(f"{T.astype('datetime64[Y]')}-{md}T{hm_}", "ns")
+                if ts > T: ts = np.datetime64(f"{T.astype('datetime64[Y]').astype(int) + 1969}-{md}T{hm_}", "ns")
+                j0 = int(np.searchsorted(end, ts, "left")); near = [(min(abs(h[j] - v), abs(l[j] - v)), abs(j - j0), j) for j in range(max(0, j0 - 2), min(n, j0 + 3))]
+                if near and min(near)[0] <= .0015: marks.append((min(near)[2], v))
+                else: notes.append(f"点 {v:.3f} の足が見つからない")
+            low = m_[3] == "底" or "底" in m_[1] or m_[1] == "逆三尊"
+            if m_[3] != "線の点" and len(marks) >= 2:
+                px = h if low else l; f_ = np.argmax if low else np.argmin
+                mids = [(a_ + int(f_(px[a_:b_ + 1])), float(px[a_ + int(f_(px[a_:b_ + 1]))])) for (a_, _v), (b_, _w) in zip(marks, marks[1:])]
+                neck = mids if "三尊" in m_[1] and len(mids) == 2 else [(mids[0][0], (max if low else min)(v for _j, v in mids))]
+                t_ = self.table("step_dt_k33"); same = ""
+                if t_ is not None and self.cell("step_dt_k33", i, "型") == m_[1] and self.cell("step_dt_k33", i, "首"):
+                    d_ = 100 * min(abs(v - float(self.cell("step_dt_k33", i, "首"))) for _j, v in neck); same = f"。表の首の値段との差 {d_:.1f}pips"
+                notes.append("緑の点線=首(点と点の間の一番外を絵で取った値)" + same)
+            elif m_[3] == "線の点": notes.append("丸=型の線を決めた点(三角・ウェッジは首の線が無い)")
+        broke = None
+        if shape:
+            first = max(int(ln[2]) for ln, _n in shape) + 1
+            for j in range(first, n):
+                u_, d_ = (ln[1] + ln[3] * (j - ln[0]) for ln, _n in shape)
+                if c[j] > u_ + 1e-9 or c[j] < d_ - 1e-9: broke = j; break
+            if broke is None: notes.append("まだ 2 本の線の間(終値で抜けた足は無い)")
+            else:
+                times.append((end[broke], "線を抜けた足")); notes.append(f"緑=終値が初めて2本の線の外に出た足 {jst(end[broke])}")
         a0 = max(0, n - spec["span"])
+        for j, _v in marks: a0 = max(0, min(a0, j - 5))
         for ln, _n in shape: a0 = max(0, min(a0, max(int(ln[0]) - 3, n - 260)))
         for t, _lab in times:
             j = int(np.searchsorted(end, t, "left"))
@@ -398,6 +439,17 @@ class Tool:
         if E is not None: hline(E, "入る", "black", .9, "--")
         if st is not None and k in ("K20", "K28", "K47", "K52", "K53", "K54", "K56"): hline(st, "損切り", "#6a1b9a", 1.4, ":")
         if tp is not None and k in ("K10", "K47", "K52", "K56", "K57"): hline(tp, "利確", "#2471a3", 1.4, "--")
+        for r_, (j, v) in enumerate(marks):
+            if j >= a0:
+                up = abs(h[j] - v) <= abs(l[j] - v); ax.plot([j - a0], [v], "o", ms=11, mfc="none", mec="#e65100", mew=1.8, zorder=4)
+                ax.annotate(str(r_ + 1), (j - a0, v), (0, 9 if up else -15), textcoords="offset points", fontsize=10, color="#e65100", ha="center", bbox=dict(fc="white", ec="none", pad=.1))
+                lo, hi = min(lo, v - .06 * (hi - lo)), max(hi, v + .06 * (hi - lo))
+        if neck:
+            if len(neck) == 2:
+                (j1, v1), (j2, v2) = neck; slope = (v2 - v1) / (j2 - j1); jj = np.array([j1, n]); yy = v1 + slope * (jj - j1)
+                ax.plot(jj - a0, yy, color="#2e7d32", lw=1.8, ls="--")
+                if lo < yy[-1] < hi: labels.append([(yy[-1] - lo) / (hi - lo), f"首の線(右端) {yy[-1]:.3f}", "#2e7d32"])
+            else: hline(neck[0][1], "首の線", "#2e7d32", 1.8, "--")
         for v, lab, bold in lines: hline(v, lab, "#e67e22" if bold else "#8d6e63", 2.4 if bold else 1.3, "-")
         gap = .072; labels.sort(); ys = [max(0.0, q[0]) for q in labels]
         for q in range(1, len(ys)): ys[q] = max(ys[q], ys[q - 1] + gap)
@@ -446,10 +498,11 @@ class Tool:
         spec = SPEC[k]; wrap = lambda s, w=34: "\n".join(textwrap.wrap(s, w, break_long_words=True, break_on_hyphens=False)) or s
         word = lambda v: TFW.get(v, HOW.get(v, human(k, v)))
         vals = [f"{LABEL[col]}: {self.rename(i, k, word(self.cell(name, i, col)))}" for name, cols in spec["val"] for col in cols if col in LABEL and self.cell(name, i, col)]
-        said = self.words.get((i, k)) or clean(human(k, why)) or NO_WORDS
-        body = [("答え " + a, 15, {"○": "#1b5e20", "×": "#b71c1c"}.get(a, "#6d4c41")), ("理由(文の中の時刻は UTC=日本時間−9時間):", 8, "gray"), (wrap(self.rename(i, k, said)), 9, "black")]
+        w_ = self.words.get((i, k)); said = (w_[0] if w_ and w_[1] == a else "") or clean(human(k, why)) or NO_WORDS
+        if k == "K38" and (m_ := SHAPE.search(why)): vals.insert(0, f"型の名前: {self.rename(i, k, m_[1])}")
+        body = [("答え " + a, 15, {"○": "#1b5e20", "×": "#b71c1c"}.get(a, "#6d4c41")), ("理由(文の中の時刻は UTC=日本時間−9時間):", 8, "gray"), (wrap(plain(self.rename(i, k, said))), 9, "black")]
         if vals: body.append(("\n".join(wrap(v) for v in vals), 8.5, "#263238"))
-        if measured or notes: body.append(("\n".join(wrap(v) for v in list(measured) + list(notes)), 8.5, "#4a148c"))
+        if measured or notes: body.append(("\n".join(wrap(plain(v)) for v in list(measured) + list(notes)), 8.5, "#4a148c"))
         tx.axis("off"); y = 1.04
         hpt = tx.get_position().height * tx.figure.get_figheight() * 72
         total = sum((s.count("\n") + 1) * z * 1.35 + 5 for s, z, _c in body)
@@ -473,9 +526,9 @@ class Tool:
                     total += 1; found += f"{px[j]:.3f}" in why
             ax.margins(y=.16); ax.set_title(f"{TFJ[tf]}", fontsize=8.5, loc="left"); ax.tick_params(labelsize=6.5)
             ax.set_xticks([0, len(bars) - 1]); ax.set_xticklabels([jst(end[a0])[:5], jst(end[n - 1])[:5]], fontsize=6.5)
-            if q == 0:
-                sg = 1 if m["向き"] == "買い" else -1; num = lambda v: float(v) if v else None
-                ax.set_title(f"週足    {i} {m['向き']} 入る {jst(T)}(日本時間) {PG.headline(sg, num(m['入る値段']), num(m['損切り']), num(m['利確']))}", fontsize=8.5, loc="left")
+        sg = 1 if m["向き"] == "買い" else -1; num = lambda v: float(v) if v else None
+        box = cell.get_position(cell.get_gridspec().figure); fig = cell.get_gridspec().figure
+        fig.text(box.x0, box.y1 + .3 / fig.get_figheight(), f"{i}  {m['向き']}  入る {jst(T)}(日本時間)  {PG.headline(sg, num(m['入る値段']), num(m['損切り']), num(m['利確']))}", fontsize=10)
         notes = ["丸=確定した山2つ(橙)・谷2つ(緑)。山1・谷1が古い方。右端の薄い足は作りかけ"]
         if yen.search(why): notes.append(f"理由の文に同じ値段がある丸 {found}/{total}")
         self.text(tx, k, i, a, why, (), notes)
@@ -483,12 +536,12 @@ class Tool:
     def draw(self, k, rows, note, path):
         six = k in ("K13", "K15"); rows = [rows[0], rows[2] if k == "K15" and len(rows) > 2 else rows[-1]] if six and len(rows) > 2 else rows
         nr = max(len(rows), 1); H = (6.4 if six else 4.1) * nr + 1.2
-        fig = plt.figure(figsize=(15, H), dpi=88); g = fig.add_gridspec(nr, 3, width_ratios=[2.0, .4, 1], left=.045, right=.985, top=1 - 1.0 / H, bottom=.35 / H, hspace=.32, wspace=.02)
+        fig = plt.figure(figsize=(15, H), dpi=88); g = fig.add_gridspec(nr, 3, width_ratios=[2.0, .4, 1], left=.045, right=.985, top=1 - 1.0 / H, bottom=.35 / H, hspace=.2 if six else .32, wspace=.02)
         for r, (i, a, why) in enumerate(rows):
             if six: self.six(g[r, 0:2], fig.add_subplot(g[r, 2]), k, i, a, why)
             else: self.panel(fig.add_subplot(g[r, 0]), fig.add_subplot(g[r, 2]), k, i, a, why)
         fig.text(.045, 1 - .22 / H, f"{k}  実験・観測専用(入ってよいではない)。右端が入る時(後の足は描かない)。" + ("試し: つなぐ前の元の列" if self.plan_mode else "つないだ後の表 step_ck_items3"), fontsize=12, va="top")
-        if note: fig.text(.045, 1 - .52 / H, "\n".join(textwrap.wrap(note, 105)[:2]), fontsize=9, color="#b71c1c", va="top")
+        if note: fig.text(.045, 1 - .52 / H, "\n".join(textwrap.wrap(plain(note), 105)[:2]), fontsize=9, color="#b71c1c", va="top")
         buf = io.BytesIO(); fig.savefig(buf, format="png"); plt.close(fig); data = buf.getvalue(); q = 256
         while len(data) > 300000 and q >= 8:
             t = io.BytesIO(); Image.open(io.BytesIO(buf.getvalue())).convert("RGB").quantize(q).save(t, "PNG", optimize=True); data = t.getvalue(); q //= 2
