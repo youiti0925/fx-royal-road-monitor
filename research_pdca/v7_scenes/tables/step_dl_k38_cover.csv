@@ -1,0 +1,9 @@
+型,状態,コード,K33の型の軸,K30の型の軸,主の行で名前が出た数,うちK38が丸
+二つの山・二つの底,見分ける,v7_reading/code/read.py:528 necks,数える(首を終値で抜けた時),数える(首がはっきりした抜け),525,196
+三尊・逆三尊,見分ける,v7_reading/code/read.py:528 necks,数える(首を終値で抜けた時),数える(首がはっきりした抜け),170,58
+三つの山・三つの底(CORE K33 の triple),見分けるプログラムはあるが、主の K38 の材料に入っていない(step_db_k38_list は別の表で 159 行),code/step_cg_facts.py・step_cg_build.py,数える(首を終値で抜けた時),数える(首がはっきりした抜け),0,0
+上昇・下降フラッグ,見分ける,v7_reading/code/read.py:513・v6/code/v6h.py:63(2本の斜めの線の組),数えない,数える(型の抜け pattern_break、形がはっきりした時),2,2
+上昇・下降・対称三角,見分ける,v7_reading/code/read.py:513・v6/code/v6h.py:63(2本の斜めの線の組)・code/step_bl_scan.py,三角の行だけ数える(step_cx2_k33tri)。線の行は数えない,数える(型の抜け pattern_break、形がはっきりした時),150,124
+ウェッジ,見分ける,v7_reading/code/read.py:513・v6/code/v6h.py:63(2本の斜めの線の組),数えない,数える(型の抜け pattern_break、形がはっきりした時),102,80
+抜けて戻る形(break-and-return),型の名前としては作っていない(入り方として K43 の列で見る。CORE K43 が retest=second wave),step_ck_build.py:225(step_bb2/bb3_table.py),数えない,数えない,K43が丸 309,
+第2波の入り,型の名前としては作っていない(入り方として K43 の列で見る。CORE K43 が retest=second wave),step_ck_build.py:225(step_bb2/bb3_table.py),数えない,数えない,K43が丸 309,
