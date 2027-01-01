@@ -42,6 +42,10 @@ def idx(d, tf, t):
     return int(np.searchsorted(d.end[tf], np.datetime64(t, "ns"), "left"))
 
 
+CK_necks = lambda d, T, tf: AU.read.necks(d, T, tf)
+CK_prev5 = lambda d, j: AU.read.prev5(d, j)
+
+
 def k36_info(d, T, sg):
     """表の k36_v8 と同じ関数で帯を読み、どの段で答えが決まったかの名前と、止め・抜け・戻り(・割れ)の1時間足を返す。"""
     kp = K36F.kept(d, T, sg); new, rp = dict(k36_v8=kp["v8"]), kp["rp"]
@@ -96,6 +100,19 @@ def neck_outer(d, v, nm):
     got = (sg * y - ext) / float(d.X["atr"][tf][n - 1])
     assert abs(got - ex) < .02, ("型より外の値段が合わない", got, ex)
     return j, y
+
+
+def k36_marks(ax, d, k36, a, sg):
+    """K36 の止め・抜け・戻り・抜け返し(1時間足の絵)。"""
+    _o, h1, l1, c1 = d.arr["H1"]; out_left = []
+    for j, word, kind in k36["marks"]:
+        if j < a: out_left.append(word); continue
+        up = (sg > 0) == (kind in ("stop", "brk"))          # 買い: 止めは上から抑えた足、戻りは下で支えた足
+        y = {"brk": c1[j], "broke": c1[j]}.get(kind, h1[j] if up else l1[j])
+        mk = {"stop": "v" if up else "^", "brk": "*", "ret": "^" if not up else "v", "broke": "X"}[kind]
+        ax.plot(j - a, y, mk, ms=12 if kind == "brk" else 8, mfc="#6c3483", mec="white", zorder=6)
+        ax.annotate(word, (j - a, y), textcoords="offset points", xytext=(0, 9 if up else -16), ha="center", fontsize=9, color="#4a235a", fontweight="bold", zorder=7)
+    if out_left: ax.text(.01, .02, "絵の左の外: " + "・".join(out_left), transform=ax.transAxes, fontsize=9, color="#4a235a")
 
 
 def text_rows(v, x, k36):
@@ -160,16 +177,7 @@ def draw(d, i, v, x, no):
             b0, b1 = wy_band[1], wy_band[2]
             if b1 >= lo and b0 <= hi:
                 ax.axhspan(max(b0, lo), min(b1, hi), color="#8e44ad", alpha=.16, zorder=0); ax.text(0, min(b1, hi), "役割の帯(K36)", fontsize=8, color="#6c3483", va="top")
-        if tf == "H1" and k36["marks"]:                            # K36 の止め・抜け・戻り
-            _o, h1, l1, c1 = d.arr["H1"]; out_left = []
-            for j, word, kind in k36["marks"]:
-                if j < a: out_left.append(word); continue
-                up = (sg > 0) == (kind in ("stop", "brk"))          # 買い: 止めは上から抑えた足、戻りは下で支えた足
-                y = {"brk": c1[j], "broke": c1[j]}.get(kind, h1[j] if up else l1[j])
-                mk = {"stop": "v" if up else "^", "brk": "*", "ret": "^" if not up else "v", "broke": "X"}[kind]
-                ax.plot(j - a, y, mk, ms=12 if kind == "brk" else 8, mfc="#6c3483", mec="white", zorder=6)
-                ax.annotate(word, (j - a, y), textcoords="offset points", xytext=(0, 9 if up else -16), ha="center", fontsize=9, color="#4a235a", fontweight="bold", zorder=7)
-            if out_left: ax.text(.01, .02, "絵の左の外: " + "・".join(out_left), transform=ax.transAxes, fontsize=9, color="#4a235a")
+        if tf == "H1" and k36["marks"]: k36_marks(ax, d, k36, a, sg)
         if tf == ltf and v["ln"] is not None:                      # 場面の線と触れた点
             ia, pa, ib, sl, tc = v["ln"]; xs = np.arange(max(ia, a), n)
             ax.plot(xs - a, pa + sl * (xs - ia), color="#b8860b", lw=1.6, zorder=3)

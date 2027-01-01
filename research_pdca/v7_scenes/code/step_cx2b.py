@@ -56,18 +56,42 @@ def k25():
             again = M.breaks(name, sg, u if sg > 0 else l, l if sg > 0 else u)[0]
             assert again == x.K25, (i, again, x.K25)          # 前の答えを作り直せる
             U, D = u["ln"], l["ln"]; src = "型なしの組" if kind.startswith("型なし") else "型の2本"
+        # K25 の2回目の決まり: 入る時刻までの抜けが、交わる前かどうか
         width = lambda n: float(at(U, n) - at(D, n))
-        ne = d.n_at(tf, Te); why = []; shape = ""
+        ne = d.n_at(tf, Te); end = d.end[tf]; left = max(U[0], D[0]); brks = {}
+        if src.startswith("三角"):                           # 三角の表の抜け(終値で外)
+            t = np.datetime64(q.c_break_t, "ns"); assert t <= Te and q.c_side in ("上", "下"), (i, q.c_break_t, q.c_side)
+            brks[q.c_side] = (t, int(np.searchsorted(end, t)))
+        else:                                                # 線の状態(K25 の今の決まり)を入る時刻で読む
+            for tag, ln, s_ in (("上", U, 1), ("下", D, -1)):
+                st = read.state_of(d, Te, tf, ln, s_, int(ln[2]) + read.WING[tf] + 1)
+                if st["state"] not in ("抜けていない", "抜け失敗"):
+                    t = np.datetime64(st["brk_t"], "ns"); brks[tag] = (t, d.n_at(tf, t - np.timedelta64(5, "m")))
+        valid = {k: v for k, v in brks.items() if width(v[1]) > 0}
+        mine, other = ("上", "下") if sg > 0 else ("下", "上")
+        pick = mine if mine in valid else other if other in valid else None
+        first = min(brks.values(), key=lambda v: v[0]) if brks else None
+        why = []; shape = ""; n = valid[pick][1] if pick else first[1] if first else ne
         if src == "型なしの組":
-            n = d.n_at(tf, T); left = max(U[0], D[0]); shape = v6h.classify(d, tf, U, D, n)[0]
-            if width(n) <= 0: why.append("場面の時刻でもう交わっている")
-            elif shape == "なし":
-                w0 = width(left)
-                why.append("重なりが10本未満" if n - left < 10 else "左端で上下が逆" if w0 <= 0 else "幅が左端の75%より広い" if width(n) > .75 * w0 + v6h.EPS else "傾きの組が三角でもくさびでもない")
-            tu, td = read.shared(U, left), read.shared(D, left)
-            if min(tu, td) < 1: why.append(f"左端から後の触れが片方に無い(上{tu} 下{td})")
-        if width(ne) <= 0: why.append("入る時刻には2本が交わった後")
-        done[i] = dict(id=i, K25_pair=x.K25, K25_fix=NA if why else x.K25, K25_src=src, K25_why_na="・".join(why), K25_shape=shape, K25_tf=tf,
+            shape = v6h.classify(d, tf, U, D, n)[0]
+            if shape == "なし" and width(n) > 0:
+                why.append("重なりが10本未満" if n - left < 10 else "左端で上下が逆" if width(left) <= 0 else "幅が左端の75%より広い" if width(n) > .75 * width(left) + v6h.EPS else "傾きの組が三角でもくさびでもない")
+            tu, td = (sum(left <= int(k) <= n for k in (ln[0], ln[2], *ln[4])) for ln in (U, D))
+            if min(tu, td) < 1: why.append(f"左端から抜けた時刻までの触れが片方に無い(上{tu} 下{td})")
+        if pick is None:
+            if brks: why.append("抜ける前に2本が交わった")
+            elif width(ne) <= 0: why.append("抜けないまま入る時刻に交わっている")
+        ans = NA if why else OK if pick == mine else NG
+        cross = ""
+        gap = D[3] - U[3]
+        if width(left) <= 0: cross = str(end[left])[:16]
+        elif gap > 0:
+            k = int(np.ceil(left + width(left) / gap - 1e-9))
+            cross = str(end[k - 1])[:16] if k - 1 < len(end) else ""
+        bt = (valid.get(pick) or first)
+        done[i] = dict(id=i, K25_pair=x.K25, K25_fix=ans, K25_src=src, K25_why_na="・".join(why), K25_shape=shape, K25_tf=tf,
+                       K25_brk_line="" if not brks else pick or min(brks, key=lambda k: brks[k][0]), K25_brk_t="" if bt is None else str(bt[0])[:16],
+                       K25_both_valid=OK if len(valid) == 2 else "", K25_cross_t=cross,
                        K25_upper_at_entry=round(float(at(U, ne)), 3), K25_lower_at_entry=round(float(at(D, ne)), 3))
         if time.time() - t0 > 55: break
     WORK.mkdir(parents=True, exist_ok=True); p.write_bytes(pickle.dumps(done))
@@ -107,21 +131,23 @@ def news():
 
 
 def merge():
-    X = rd("step_cy_trades.csv.gz"); K = pickle.loads((WORK / "k25.pkl").read_bytes()); N = rd_w()
-    K = pd.DataFrame(list(K.values()))
+    X = rd("step_cy_trades.csv.gz"); K = pd.DataFrame(list(pickle.loads((WORK / "k25.pkl").read_bytes()).values())); N = rd_w()
+    F1 = pd.read_csv(WORK / "cols_fix1.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id").K25_fix   # 1回目の答え
     out = X[["id", "K25"]].rename(columns={"K25": "K25_pair"}).merge(K.drop(columns="K25_pair"), on="id", how="left").merge(N, on="id", validate="one_to_one")
-    out["K25_fix"] = out.K25_fix.fillna(out.K25_pair)
-    assert len(out) == len(X) and (out[out.K25_pair == NA].K25_fix == NA).all()
+    out["K25_fix"] = out.K25_fix.fillna(out.K25_pair); out.insert(2, "K25_fix1", out.id.map(F1))
+    assert len(out) == len(X) and (out[out.K25_pair == NA].K25_fix == NA).all() and out.K25_fix1.notna().all()
     out = out.fillna("")
     import gzip
-    head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順CX-2b。元の表 step_cy_trades は変えていない。K25_pair=前の答え / K25_fix=三角の決まりを当てた後。K02_fix・K03_fix=FOMC 会見の時刻を入れた後。勝ち負けは計算していない。\n"
+    head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順CX-2b。step_cy_trades は変えていない。K25_pair=元の答え / K25_fix1=1回目の直し / K25_fix=2回目の直し(入る時刻までの抜けが交わる前か)。K25 の時刻は UTC。K02_fix・K03_fix=FOMC 会見の時刻を入れた後。勝ち負けは計算していない。\n"
     (TAB / "step_cx2b_cols.csv.gz").write_bytes(gzip.compress((head + out.to_csv(index=False)).encode(), mtime=0))
-    m = out[out.K25_pair != out.K25_fix]
-    print("行", len(out), "K25 変わる行", len(m), m.groupby(["K25_src", "K25_pair"]).size().to_dict())
+    j = out[out.K25_src != ""]
+    for a in ("K25_fix1", "K25_pair"):
+        m = out[out[a] != out.K25_fix]; print(a, "→ K25_fix 変わる行", len(m), m.groupby([a, "K25_fix"]).size().to_dict())
     print("K25_fix", out.K25_fix.value_counts().to_dict())
-    j = out[out.K25_src != ""]; print(pd.crosstab([j.K25_src, j.K25_pair], j.K25_fix).to_string())
-    print("理由", m.K25_why_na.value_counts().to_dict())
-    print(out[out.id.isin(["X2100", "X5240", "X4415", "X5335"])][["id", "K25_pair", "K25_fix", "K25_why_na", "K25_shape", "K25_upper_at_entry", "K25_lower_at_entry"]].to_string(index=False))
+    print(pd.crosstab([j.K25_src, j.K25_fix1], j.K25_fix).to_string())
+    print("対象外の理由", j[j.K25_fix == NA].K25_why_na.str.replace(r"\(上.*?\)", "", regex=True).value_counts().to_dict())
+    print("両方の線を交わる前に抜けた", int((j.K25_both_valid == OK).sum()))
+    print(out[out.id.isin(["X2100", "X5240", "X4415", "X5335", "X6026", "R0370"])][["id", "K25_fix1", "K25_fix", "K25_brk_line", "K25_brk_t", "K25_cross_t", "K25_why_na"]].to_string(index=False))
 
 
 def rd_w():
