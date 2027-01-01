@@ -83,18 +83,19 @@ def facts_stage(rows, mode, nproc=2):
         if added: del targets[(T, side)]
         return rows[i], f, raw, w
 
-    def work(k, q):
-        out = {}
+    def work(k):
+        part = CACHE / f"part_{mode}_{stamp}_{k}.pkl"; out = pickle.loads(part.read_bytes()) if part.exists() else {}; t1 = time.time()
         for n, i in enumerate(todo[k::nproc]):
-            out[i] = one(i)
-            if n % 100 == 99: print("事実", k, n + 1, flush=True)
-        (CACHE / f"part_{k}.pkl").write_bytes(pickle.dumps(out))
+            if out.get(i, (None,))[0] != rows[i]: out[i] = one(i)
+            if n % 50 == 49: part.write_bytes(pickle.dumps(out)); print("事実", k, n + 1, f"{time.time() - t1:.0f}秒", flush=True)
+        part.write_bytes(pickle.dumps(out))
     t0 = time.time()
-    P = [mp.get_context("fork").Process(target=work, args=(k, None)) for k in range(nproc)]
+    P = [mp.get_context("fork").Process(target=work, args=(k,)) for k in range(nproc)]
     for x in P: x.start()
     for x in P: x.join()
     assert all(x.exitcode == 0 for x in P), [x.exitcode for x in P]
-    for k in range(nproc): done.update(pickle.loads((CACHE / f"part_{k}.pkl").read_bytes())); (CACHE / f"part_{k}.pkl").unlink()
+    for k in range(nproc):
+        part = CACHE / f"part_{mode}_{stamp}_{k}.pkl"; done.update(pickle.loads(part.read_bytes())); part.unlink()
     path.write_bytes(pickle.dumps(done)); print("事実を作った", len(todo), "行", f"{time.time() - t0:.0f}秒", flush=True)
     return done
 
