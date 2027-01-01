@@ -47,6 +47,11 @@ def all_bars(m):
     return {tf: bars(m, tf) for tf in ("M5", "M15", "H1", "H4")}
 
 
+def now_i(b, T):
+    """T の時の線の足の番号(1本前の5分足が閉じた時の本数 = 今できている足)。"""
+    return int(np.searchsorted(b["end"], T, "left"))
+
+
 def n_at(b, T):
     return int(np.searchsorted(b["end"], T, "right"))
 
@@ -76,7 +81,7 @@ def k24(B, ln, tf, T, sg):
     b5, b15 = B["M5"], B["M15"]; n5, n15 = n_at(b5, T), n_at(b15, T); z = Z * b15["atr"][n15 - 1]
     idx = np.arange(n5 - 12, n5); lv = ln.at(np.searchsorted(ln.b["end"], b5["end"][idx], "left")) * np.ones(len(idx))
     hit = np.flatnonzero((b5["l"][idx] <= lv + z) & (b5["h"][idx] >= lv - z))
-    now = float(ln.at(n_at(ln.b, T) - 1)); o = dict(k24_zone_lo=round(now - z, 3), k24_zone_hi=round(now + z, 3))
+    now = float(ln.at(now_i(ln.b, T))); o = dict(k24_zone_lo=round(now - z, 3), k24_zone_hi=round(now + z, 3))
     o.update(k24_reach_t="", k24_sign="", k24_sign_t="")
     if len(hit):
         i = int(idx[hit[0]]); o["k24_reach_t"] = str(b5["end"][i])[:16]
@@ -152,9 +157,15 @@ def scene_inputs():
     return out
 
 
+def line_of(B, r):
+    """首(種類2・3)は a・b が型の山谷なので、線は場面の表の line_px の水平。ほかは a〜b。"""
+    flat = r["type"] in ("2", "3")
+    return Line(B[r["tf"]], r["a_t"], r["line_px"] if flat else r["a_px"], r["b_t"], r["line_px"] if flat else r["b_px"])
+
+
 def scene_one(B, r):
-    T = np.datetime64(r["time"], "ns"); sg = r["sg"]; ln = Line(B[r["tf"]], r["a_t"], r["a_px"], r["b_t"], r["b_px"])
-    o = dict(id=r["id"], line_type=r["type"], line_tf=r["tf"], line_diff_pips=round(100 * float(float(ln.at(n_at(ln.b, T) - 1)) - float(r["line_px"])), 1))
+    T = np.datetime64(r["time"], "ns"); sg = r["sg"]; ln = line_of(B, r)
+    o = dict(id=r["id"], line_type=r["type"], line_tf=r["tf"], line_diff_pips=round(100 * (float(ln.at(now_i(ln.b, T))) - float(r["line_px"])), 1))
     o.update(k24(B, ln, r["tf"], T, sg))
     if r["type"] == "5":
         o.update(K28_bv=NA, K43_bv=NA, entry_strategy_bv=NA)
@@ -170,17 +181,17 @@ def main_inputs():
     for x in M.to_dict("records"):
         o = dict(id=x["id"], form=x["形"], kind=x["線"], sg=1 if x["side"] == "買い" else -1, time=x["入る時刻_utc"], entry=float(x["入る値段"]), stop=float(x["損切り"]))
         if x["id"] in R:
-            o.update({k: R[x["id"]][k] for k in ("tf", "a_t", "a_px", "b_t", "b_px")})
+            o.update({k: R[x["id"]][k] for k in ("tf", "a_t", "a_px", "b_t", "b_px", "type", "line_px")})
         else:
             y = tri.loc[x["id"]]; s = "upper" if y.c_side == "上" else "lower"
-            o.update(tf=y.tf, **{k: y[f"{s}_{k}"] for k in ("a_t", "a_px", "b_t", "b_px")})
+            o.update(tf=y.tf, type="三角", line_px="", **{k: y[f"{s}_{k}"] for k in ("a_t", "a_px", "b_t", "b_px")})
         out.append(o)
     return out
 
 
 def main_one(B, r):
-    T = np.datetime64(r["time"], "ns"); sg = r["sg"]; stop, E = r["stop"], r["entry"]; ln = Line(B[r["tf"]], r["a_t"], r["a_px"], r["b_t"], r["b_px"])
-    b, b5 = ln.b, B["M5"]; n, n5 = n_at(b, T), n_at(b5, T); lv = float(ln.at(n - 1)); atr = b["atr"][n - 1]
+    T = np.datetime64(r["time"], "ns"); sg = r["sg"]; stop, E = r["stop"], r["entry"]; ln = line_of(B, r)
+    b, b5 = ln.b, B["M5"]; n, n5 = n_at(b, T), n_at(b5, T); lv = float(ln.at(now_i(b, T))); atr = b["atr"][n - 1]
     P = b5["plo" if sg > 0 else "phi"]; P = P[(P <= n5 - 3) & (P >= n5 - 2000)]
     px = (b5["l"] if sg > 0 else b5["h"])[P]; below = px[sg * (E - px) > 1e-9]
     dow = float(below[-1]) if len(below) else None
@@ -189,10 +200,8 @@ def main_one(B, r):
              out_of_line_atr=round(float(sg * (lv - stop) / atr), 2), k53_dow=mk(beyond(dow)), k53_line=mk(beyond(lv)), k53_line05=mk(sg * (lv - stop) >= 0.5 * atr - 1e-9), shoulder_px="")
     kind = r["kind"]
     if "三尊" in kind:
-        kb = break_bar(ln, T, sg); lim = n if kb is None else kb
-        Q = b["plo" if sg > 0 else "phi"]; Q = Q[(Q < lim) & (Q <= n - 3)]
-        sh = float((b["l"] if sg > 0 else b["h"])[Q[-1]]) if len(Q) else None
-        o.update(shoulder_px="" if sh is None else round(sh, 3), k53_need="右肩の外", K53_bv=mk(beyond(sh)))
+        sh = float(r["b_px"])                               # b = 型の後の方の点 = 右肩
+        o.update(shoulder_px=round(sh, 3), k53_need="右肩の外", K53_bv=mk(beyond(sh)))
     elif "二つの" in kind: o.update(k53_need="ダウの外", K53_bv=o["k53_dow"])
     elif kind.startswith("水平"): o.update(k53_need="線の外", K53_bv=o["k53_line"])
     else: o.update(k53_need="線から0.5ATR以上外", K53_bv=o["k53_line05"])
