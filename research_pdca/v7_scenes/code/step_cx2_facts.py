@@ -4,6 +4,7 @@ python3 -B step_cx2_facts.py id.. -> scratchpad/cx2/facts_<時刻の版>.pkl に
 import importlib.util
 import os
 import pickle
+import re
 import sys
 import time
 from pathlib import Path
@@ -11,8 +12,21 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 OUTDIR = Path(os.environ.get("CX2_DIR", "/tmp/claude-0/s/297670254253/scratchpad/cx2"))   # 同時に使う時は CX2_DIR を分ける
 # ---- 読む表はここだけ(BQ・BM の表が出たら差し替える) ----
-TRADES = "step_cm_trades.csv.gz"        # ○× を見せる表
-TIME = "scene"                          # "scene" = 場面の時刻(step_cm_trades の今の版) / "entry" = 入る時刻(step_ck_items の版)
+TRADES = os.environ.get("CX2_TRADES", "step_cm_trades.csv.gz")   # 値段・時刻・○× を読む表。数える表は CX2_TRADES=step_cy_trades.csv.gz
+TIME = os.environ.get("CX2_TIME", "scene")                       # "scene" = 場面の時刻 / "entry" = TRADES の入る時刻
+ITEMS = os.environ.get("CX2_ITEMS", "")                          # CK の表(入る時刻の○×)が出たら CX2_ITEMS=step_ck_items.csv.gz。K の列を id で上書きする
+
+
+def table():
+    """TRADES に ITEMS の K 列を id で重ねた表(index=id)。"""
+    import pandas as pd
+    rd = lambda f: pd.read_csv(HERE / "tables" / f, comment="#", dtype=str, keep_default_na=False).set_index("id")
+    X = rd(TRADES)
+    if ITEMS:
+        I = rd(ITEMS); assert set(X.index) <= set(I.index), f"{ITEMS} に無い行がある"
+        for c in I.columns:
+            if re.fullmatch(r"K\d\d", c): X[c] = I[c].reindex(X.index)
+    return X
 
 
 def _load(n, f):
@@ -27,7 +41,7 @@ def main(ids):
     T0 = time.time(); CK = _load("cx2ck", "step_ck_build.py"); pd, np = CK.pd, CK.np
     C = CK.context(); CK.prepare(C) if "r23" not in C else None
     bp = {r["id"]: r for r in CK.rd("step_bp_main.csv").to_dict("records")}
-    got = {}
+    got = {}; X_in = table() if TIME == "entry" else None
 
     def spy(mod, name, tag, keep_args=False):
         f = getattr(mod, name)
@@ -42,8 +56,10 @@ def main(ids):
     d = C["d"]; BE = _load("cx2be", "step_be_rows.py")
     for i in ids:
         got.clear(); q = C["rows"].loc[i] if i in C["rows"].index else None; q = bp[i] if q is None else q; it = C["it"].loc[i]
-        T_s = q["入る時刻_utc"] if TIME == "entry" else it.time_utc
-        A, errs = CK.run_line(C, i, T_s, float(q["入る値段"]), float(q["損切り"]), float(q["利確"]), bp[i])
+        if TIME == "entry":                                   # step_ck_build.one_row(入る時刻)と同じ渡し方
+            q = X_in.loc[i]; T_s = q["入る時刻_utc"][:16]; bp_row = q.to_dict() if q.get("倍率") else None
+        else: T_s, bp_row = it.time_utc, bp[i]
+        A, errs = CK.run_line(C, i, T_s, float(q["入る値段"]), float(q["損切り"]), float(q["利確"]), bp_row)
         src = C["src"][i]; g = CK.F.context.targets[src][(it.time_utc, it.side)]
         T = np.datetime64(T_s, "ns"); sg = 1 if it.side == "買い" else -1
         rep = CK.M.ranked(d, T, g, sg, CK.M.RANK)[0]; e, word, ltf = CK.M.row_line(d, T, rep, sg)

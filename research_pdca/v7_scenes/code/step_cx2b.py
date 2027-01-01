@@ -29,23 +29,29 @@ def k25():
     kinds = rd("step_bi2_table.csv.gz").set_index("id").k38_lines
     it = pd.concat([rd("items45_halfyear.csv.gz"), rd("items45_2y_extra.csv.gz")]).set_index("id")
     bl = rd("step_bl_tri.csv.gz").set_index("id")
+    tri = rd("step_bm2_derived.csv.gz").set_index("id").tri_ids
+    own = rd("step_bn3_own.csv.gz").set_index("id").K25_own
     p = WORK / "k25.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
     t0 = time.time()
     for _, x in X.iterrows():
         i = x.id
         if x.K25 == NA or i in done: continue
         Te = np.datetime64(x["入る時刻_utc"][:16], "ns"); sg = 1 if x["向き"] == "買い" else -1
-        if x["形"] == "c":                                   # 三角の行: 三角の表の2本
-            q = bl.loc[i]; tf = q.tf; end = d.end[tf]
+        hit = [] if x["形"] == "c" else tri.get(i, "").split()
+        if x["形"] == "c" or hit:                            # 三角の行・三角の線を使った行: 三角の表の2本
+            if hit: assert own[hit[0]] == x.K25, (i, hit, own[hit[0]], x.K25)
+            q = bl.loc[hit[0] if hit else i]; tf = q.tf; end = d.end[tf]
             def line(tag):
                 ia, ib = (int(np.searchsorted(end, np.datetime64(q[f"{tag}_{e}_t"], "ns"))) for e in "ab")
                 a, b = float(q[f"{tag}_a_px"]), float(q[f"{tag}_b_px"]); return (ia, a, ib, (b - a) / (ib - ia))
-            U, D = line("upper"), line("lower"); src = "三角の行"; T = None; kind = ""
+            U, D = line("upper"), line("lower"); src = "三角の線" if hit else "三角の行"; T = None; kind = ""
         else:
             T = np.datetime64(it.at[i, "time_utc"], "ns"); tf = it.at[i, "tf"]; kind = kinds[i]; name = names[i]
             pq = read.pattern(d, T, tf)
             L = dict(upper=[], lower=[]) if kind.startswith("型の2本") else read.slants(d, T, tf)
-            read.add_pattern_lines(d, T, tf, L, pq); u, l = L["upper"][0], L["lower"][0]
+            read.add_pattern_lines(d, T, tf, L, pq)
+            assert L["upper"] and L["lower"], (i, kind, name, pq["name"], x.K25, str(T), tf)
+            u, l = L["upper"][0], L["lower"][0]
             if "フラッグ" not in name: assert M.flat_of(d, tf, u["ln"], l["ln"]) == name, (i, name)
             again = M.breaks(name, sg, u if sg > 0 else l, l if sg > 0 else u)[0]
             assert again == x.K25, (i, again, x.K25)          # 前の答えを作り直せる

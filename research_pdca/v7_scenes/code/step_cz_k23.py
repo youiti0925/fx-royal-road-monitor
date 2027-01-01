@@ -80,7 +80,8 @@ if __name__ == "__main__":
         bm = pd.read_csv(HERE / "tables/step_bm3_items_tri.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
         diff = [i for i, t in zip(tri.id, tri.入る時刻_utc) if bm.time_utc[i][:16] != t[:16]]
         print("三角", len(tri), "場面の時刻と入る時刻が違う", len(diff), diff[:4])
-        out = [dict(id=r.id, 数える組=r.数える組, 形=r.形, K23=r.K23, **(done[r.id] if r.形 != "c" else dict(K23_entry=r.K23 if r.id not in diff else "未計算"))) for r in R.itertuples()]
+        assert all(R.set_index("id").K23[i] == NA for i in diff), "時刻が違う三角で K23 を数えた行がある"
+        out = [dict(id=r.id, 数える組=r.数える組, 形=r.形, K23=r.K23, **(done[r.id] if r.形 != "c" else dict(K23_entry=r.K23))) for r in R.itertuples()]
         X = pd.DataFrame(out).fillna("")
         X.to_csv(HERE / "tables/step_cz_k23.csv.gz", index=False, compression=dict(method="gzip", mtime=0))
         for name, z in (("全部", X), ("主", X[X.数える組 == "主"])):

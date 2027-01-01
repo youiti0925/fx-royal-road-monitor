@@ -22,6 +22,7 @@ import picture_gate as PG
 CX = _load("cx2bcx1", "step_cx1_pics.py"); FX = _load("cx2bfx", "step_cx2_facts.py")
 np, pd, plt, rd, JST = CX.np, CX.pd, CX.plt, CX.rd, CX.JST
 AU = _load("cx2bau", "step_au_table.py")                   # K36 の帯は表と同じ関数で読む(作り直さない)
+K36F = _load("cx2bk36", "step_cx2_k36.py")                  # 抜け返しの直し(K36_kept)
 OUT = ROOT / "docs/research/v7_scenes/step_cx2"
 OLD_BARS = dict(micro=30, short=100, medium=300, long=1000)          # 前のアプリ chart_reconstruction.SCALES
 KS = "K28 K33 K34 K36 K38 K39 K42 K43".split()
@@ -43,8 +44,8 @@ def idx(d, tf, t):
 
 def k36_info(d, T, sg):
     """表の k36_v8 と同じ関数で帯を読み、どの段で答えが決まったかの名前と、止め・抜け・戻り(・割れ)の1時間足を返す。"""
-    new, _L, rp, *_ = AU.read_all(d, T, sg)
-    if rp is None: return dict(ans=new["k36_v8"], stage="帯の候補なし", text=("今の値段の下" if sg > 0 else "今の値段の上") + "で、4時間足ATR1本以内に帯が無い", marks=[], band=None)
+    kp = K36F.kept(d, T, sg); new, rp = dict(k36_v8=kp["v8"]), kp["rp"]
+    if rp is None: return dict(ans=new["k36_v8"], kept="×", stage="帯の候補なし", text=("今の値段の下" if sg > 0 else "今の値段の上") + "で、4時間足ATR1本以内に帯が無い", marks=[], band=None)
     v = rp["v6"]; lo, hi = rp["lo"], rp["hi"]; atr4 = 100 * AU.read.atr_i(d, "H4", d.n_at("H4", T) - 1 - d.off.get("H4", 0))
     _o, h, l, c = d.arr["H1"]; n1 = d.n_at("H1", T); e1 = d.end["H1"]; Z, EPS = AU.Z, AU.EPS; bi = v["bi"]
     # 止めの足(step_aq_table.answer と同じ数え方。3本以内の続きは1回)
@@ -70,8 +71,17 @@ def k36_info(d, T, sg):
     elif v["base"] == "まだ": stage, text = "戻りの段(まだ)", "抜けた後、帯まで戻って止まった足がまだ無い"
     elif new["k36_v8"] != "○": stage, text = "帯からの距離の段", f"戻りはあるが今の値段が帯から1時間足ATR1本より離れた({v['dist_now']}pips)"
     else: stage, text = "全部通った", f"止め{v['stops']}回→抜け→戻り"
+    word = K36F.table_word(kp["kept"])
+    if kp["rev"] is not None:
+        marks.append((kp["rev"][0], "抜け返し", "broke")); g = kp["again"]
+        if g is not None:
+            marks += [(g["bi"], "再抜け", "brk")] + [(j, f"再止{k}", "stop") for k, j in enumerate(g["stops"], 1)]
+            if g["kr"] is not None: marks.append((int(g["kr"]), "再戻", "ret"))
+        stage = "抜け返された段" if word == "×" else "抜け返された後、もう一度そろった"
+        text = f"抜けた後 {jst(kp['rev'][1])} に帯の反対側へ抜け返された(抜けと同じ決まり:{kp['rev'][2]})" + ("" if g is None else f"。その後の抜けは {jst(g['t'])}、止め{len(g['stops'])}回、戻り={g['base']}")
+    text += f"。今の答え K36_v8={new['k36_v8']} → 直した K36_kept={word}"
     if stage == "逆に割れた段" and broke_at is not None: marks.append((broke_at, "割れ", "broke"))
-    return dict(ans=new["k36_v8"], stage=stage, text=text, marks=marks, band=(rp["tf"], float(lo), float(hi)), stops=len(stops))
+    return dict(ans=new["k36_v8"], kept=word, stage=stage, text=text, marks=marks, band=(rp["tf"], float(lo), float(hi)), stops=len(stops))
 
 
 def neck_outer(d, v, nm):
@@ -125,9 +135,13 @@ def text_rows(v, x, k36):
 
 
 def draw(d, i, v, x, no):
+    entry = FX.TIME == "entry"
+    if entry and not FX.ITEMS:                                     # CK の表が出るまで: ○× は入る時刻で作り直した値
+        x = x.copy()
+        for k in KS: x[k] = v["A"].get(k, x[k])
     T = np.datetime64(v["T"], "ns"); sg = 1 if v["side"] == "買い" else -1; stf, ltf = v["stf"], v["ltf"]
     fig = plt.figure(figsize=(21, 12.5)); gs = fig.add_gridspec(3, 3, width_ratios=[1, 1, 1.15], hspace=.22, wspace=.16, left=.035, right=.99, top=.92, bottom=.04)
-    k36 = k36_info(d, T, sg); wy_band = k36["band"]
+    k36 = k36_info(d, T, sg); wy_band = k36["band"]; x = x.copy(); x["K36"] = k36["kept"]
     nm = v["necks"]["bottoms" if sg > 0 else "tops"]; outer = neck_outer(d, v, nm)
     for k, (tf, name, _key, count) in enumerate(CX.TFS):
         ax = fig.add_subplot(gs[k // 2, k % 2])
@@ -206,13 +220,14 @@ def draw(d, i, v, x, no):
         for line in textwrap.wrap("決まり: " + rule, 47):
             axt.text(.02, y, line, fontsize=10, va="top", color="#555555"); y -= .0178
         y -= .012
-    diff = [k for k in KS if k != "K39" and v["A"].get(k) != x[k]]
+    diff = [k for k in KS if k not in ("K36", "K39") and v["A"].get(k) != x[k]]
     if f"k36_v8={k36['ans']})" not in v["wy"].get("K36", ""):
         print("K36 控えと違う", i, k36["ans"], v["wy"].get("K36"))
     if diff: axt.text(0, y, "作り直した答えが表と違う: " + " ".join(f"{k}={v['A'].get(k)}" for k in diff), fontsize=11, color="#c0392b", va="top")
     head = PG.headline(sg, float(x["入る値段"]), float(x["損切り"]), float(x["利確"]))
-    fig.suptitle(f"実験・観測専用   {i}  {v['side']}  入る {jst(v['T'])}(日本時間)   {head}\n足は入る時刻までに閉じた物だけ。緑の点線=5分足の出来事(①外へ出た ②抜けた ③戻った ④返した)、金色=場面の線と触れた点、紫=首と役割の帯", fontsize=13)
-    OUT.mkdir(parents=True, exist_ok=True); p = OUT / f"CX2_B_{no:02d}.png"; fig.savefig(p, dpi=85); plt.close(fig)
+    note = "" if not entry else ("○×は CK の表" if FX.ITEMS else "○×は入る時刻で作り直した値(CK の表はまだ)") + "。K36 は直した K36_kept。"
+    fig.suptitle(f"実験・観測専用   {note}{i}  {v['side']}  入る {jst(v['T'])}(日本時間)   {head}\n足は入る時刻までに閉じた物だけ。緑の点線=5分足の出来事(①外へ出た ②抜けた ③戻った ④返した)、金色=場面の線と触れた点、紫=首と役割の帯", fontsize=13)
+    OUT.mkdir(parents=True, exist_ok=True); p = OUT / f"CX2_B{'K' if entry else ''}_{no:02d}.png"; fig.savefig(p, dpi=85); plt.close(fig)
     if p.stat().st_size > 500_000:
         from PIL import Image
         Image.open(p).convert("RGB").quantize(colors=96).save(p, optimize=True)
@@ -237,12 +252,21 @@ def pick(first=("X1684", "X0407")):
     print("場面", len(got), " ".join(got))
 
 
+def pick_k36():
+    """K36 が直しで変わる行から 3、変わらない○から 2 をくじで。X3540 は必ず入れる。最後の 20 は使わない。線の場面だけ。"""
+    R = rd("step_cx2_k36.csv.gz"); ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", next(l for l in (HERE / "FINAL32.md").read_text(encoding="utf-8").splitlines() if "最後の 20(" in l))); assert len(ban) == 20
+    R = R[(R["形"] == "e2") & ~R.id.isin(ban | {"X3540"})]; r = np.random.RandomState(20270124)
+    ch = R[(R.K36_v8 == "○") & (R.K36_kept == "×")].id.tolist(); same = R[(R.K36_v8 == "○") & (R.K36_kept == "○")].id.tolist()
+    got = ["X3540"] + [str(i) for i in r.choice(ch, 3, replace=False)] + [str(i) for i in r.choice(same, 2, replace=False)]
+    print("変わる", len(ch), "変わらない○", len(same), "引いた", " ".join(got))
+
+
 def main(ids):
-    store = pickle.loads(FX.cache().read_bytes()); X = rd(FX.TRADES).set_index("id"); d = CX.Data().d
+    store = pickle.loads(FX.cache().read_bytes()); X = FX.table(); d = CX.Data().d
     ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", next(l for l in (HERE / "FINAL32.md").read_text().splitlines() if "最後の 20(" in l))); assert len(ban) == 20
     for no, i in enumerate(ids, 1):
         assert i not in ban; draw(d, i, store[i], X.loc[i], no)
 
 
 if __name__ == "__main__":
-    pick() if sys.argv[1:] == ["pick"] else main(sys.argv[1:])
+    pick() if sys.argv[1:] == ["pick"] else pick_k36() if sys.argv[1:] == ["pick_k36"] else main(sys.argv[1:])

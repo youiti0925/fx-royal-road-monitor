@@ -17,7 +17,7 @@ class Ctx:
         self.I, self.read = self.BB6.I, self.BI3.read
         one = lambda f: rd(f).set_index("id")
         self.M = P._load("cx2abm3", "step_bm3_inputs.py"); self.bi2 = one("step_bi2_table.csv.gz")
-        self.X = one(C1.ITEMS); self.join = one("step_cu_join.csv.gz"); self.bm3 = one("step_bm3_items.csv.gz")
+        self.X = one(C1.ITEMS); self.c2b = one("step_cx2b_cols.csv.gz"); self.join = one("step_cu_join.csv.gz"); self.bm3 = one("step_bm3_items.csv.gz")
         self.it = P.pd.concat([rd("items45_halfyear.csv.gz"), rd("items45_2y_extra.csv.gz")]).set_index("id")
         self.bc = P.pd.concat([rd("step_bc_halfyear.csv.gz"), rd("step_bc_2y_extra.csv.gz")]).set_index("id")
         self.rows = {}
@@ -207,6 +207,11 @@ def draw(K, no):
     K23head = ("" if ga is not None else "場面に水平の線は無い(斜めの線だけ)。") + ("役割が変わった帯は無い。" if gd is None else f"役割が変わった帯は入る値段から1時間足ATR{dist:.2f}本→{'数える' if near else '離れているので数えない'}。")
     if slant and any(g["key"] == "a" for g in got): K23t = "場面の線は斜めだが4条件は水平の線の決まりなので、同じ場面にある水平の線(別の線)で数える。" + K23t
     hit_t = "、".join(stamp(e5[j]) for j in hits["05"][:3]) or "なし"
+    c2 = K.c2b.loc[i]
+    x = x.copy(); x["K25"] = c2.K25_fix
+    if c2.K25_src:
+        k25t += f"。入る時刻の値は上の線 {float(c2.K25_upper_at_entry):.3f}・下の線 {float(c2.K25_lower_at_entry):.3f}"
+        if c2.K25_fix != c2.K25_pair: k25t = f"対象外(前の答え {c2.K25_pair})。理由: {c2.K25_why_na}。" + k25t.split(" → 入る向き")[0] + f"。入る時刻の値は上の線 {float(c2.K25_upper_at_entry):.3f}・下の線 {float(c2.K25_lower_at_entry):.3f}"
     rows = [
         ("K17", na if x["K17"] == "対象外" else ends, "斜め: 窓の一番外の山谷から始まる(終わり側でもよい)・端の間20本以上・端を除く触れ2回以上で○"),
         ("K18", na if x["K18"] == "対象外" else why("K18"), "同じ窓で引ける線の中で、一番急か一番外から始まる線なら○(どちらか)"),
@@ -214,7 +219,7 @@ def draw(K, no):
         ("K22", f"{x.get('K22_by', '') or K.bm3.at[i, 'K22_by'] or ('場面の線が斜め' if slant else '場面の線は水平・首')} / 斜めの線までの距離 {k22.get('k22_slant_dist_atr5', '') or '線が無い'}×5分足ATR({k22.get('k22_atr5_pips', '')}pips)", "場面の線が斜めなら○。ほかは今の斜めの線が2×5分足ATR以内なら○(2はAIの仮)"),
         ("K23", f"{K23head}印は順に 上の足で引ける・止め3回以上・キリ番・抜け3回未満。{K23t}", "数える線は場面の水平の線(首)と、役割が変わった帯(入る値段から1時間足ATR1本より近い時)だけ。どちらかが4条件そろえば○。どちらも無ければ対象外。ほかの線は参考(手順CL)"),
         ("K24", f"帯=線±{100 * w:.1f}pips(0.25×場面の足ATR)。抜け {stamp(ee['brk_t'])} / 帯に戻った足 {stamp(e5[touch_j]) if touch_j is not None else 'なし'} / 反転の足 {hit_t}", "抜けた後、帯に戻り、終値が帯の外で、線の側のひげが実体の半分以上の足があれば○。まだ戻っていなければ「まだ」"),
-        ("K25", k25t, "狭まる型の入る向きの線が抜けていれば○、中なら×。型が無ければ対象外"),
+        ("K25", k25t, "狭まる型の入る向きの線が抜けていれば○、中なら×。型が無ければ対象外。型の名前の無い2本の組は、三角の表の形の決まり(狭まる形・両方の線に触れ・交わる前)を満たす時だけ型。どの組も入る時刻に交わった後なら対象外"),
         ("K27", "抜けが無い" if not k27 else f"(1)ため: 抜ける前10本÷前の10本の値幅={k27['k27_squeeze_ratio_10']}→{k27['k27_squeeze_10']} (2)上の足と同じ向き={k27['k27_dir_brk']} (3)線の先の損切り(線の触れ以外の山谷){k27['k27_stops_other_n']}個→{k27['k27_stops_other']}", "3つ全部○なら○(10本はAIの仮)"),
     ]
     y = .94
