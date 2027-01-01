@@ -140,9 +140,24 @@ def k53_text(row, ref, i):
     return f"物差し={name} {px:.3f}。損切り {st} はその{where}へ {100 * sg * (px - st):.1f}pips。0より大きければ○"
 
 
+def jst(t, row):
+    for k in t:      # 表の時刻はUTC。絵は日本時間にそろえる。K53の表が来る前の書き置きは今の答えに直す
+        x = str(t[k]).replace("K53の表がまだ来ていない", f"K53の答え={row['K53']}")
+        t[k] = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?", lambda m: str(np.datetime64(m[0], "m") + P.JST)[5:].replace("T", " "), x)
+    return t
+
+
 def texts(i, row, v, e, q, ref, d, sg):
     """項目 -> 測った数(元の表の値)。"""
     g = lambda k, d="-": v.get(k) or d
+    CKR = MG.ck_reasons()
+    if CKR:      # 入る時刻の数が出ていれば、文は全部そこから。場面の時刻の文は混ぜない
+        t = {}
+        for k in ITEMS:
+            a, n = CKR.get((i, k), ("", ""))
+            t[k] = n or "CK の表に数が無い"
+            if a != row[k]: t[k] += f" (注: この数は CK の答え {a or '無し'} の時の物。表の答えは {row[k]})"
+        return jst(t, row)
     t = {}
     t["K29"] = k29_text(i, ref) if i in ref["bz"].index else g("K29_why", "三角の行: 元の表に内訳の文が無い")
     t["K30"] = k30_text(i, v, ref) if i in ref["it"].index else q["K30"]
@@ -162,10 +177,7 @@ def texts(i, row, v, e, q, ref, d, sg):
     t["K50"] = " ".join(f"問{k[0]}{row['K50_' + k]}({why('K50_' + k)})" for k in C.QS)
     for k in ("K52", "K53", "K54", "K56", "K57"): t[k] = q[k]
     if i in ref["ba"].index and row["損切り"]: t["K53"] = k53_text(row, ref, i)
-    for k in t:      # 表の時刻はUTC。絵は日本時間にそろえる。K53の表が来る前の書き置きは今の答えに直す
-        x = str(t[k]).replace("K53の表がまだ来ていない", f"K53の答え={row['K53']}")
-        t[k] = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?", lambda m: str(np.datetime64(m[0], "m") + P.JST)[5:].replace("T", " "), x)
-    return t
+    return jst(t, row)
 
 
 def outside(fig, axs):
@@ -244,9 +256,9 @@ def draw(i):
         fig.text(.668, y, "\n".join(rule), fontsize=9.5, va="top", color="#555", linespacing=1.15)
         y -= .0125 * len(rule) + .0045
     head = picture_gate.headline(sg, *(float(e[k]) for k in ("入る値段", "損切り", "利確")))
-    base = MG.pick("数える表")
+    base = MG.pick("数える表"); when = "入る時刻(手順CK)" if MG.ck_reasons() else "場面の時刻"
     fig.set_size_inches(23, 15)
-    fig.suptitle(f"CX3 {i} {str(np.datetime64(T, 'm') + P.JST).replace('T', ' ')}(日本時間)に {e['side']}で入る形  {head}\n実験・観測専用・入ってよいではない。入る前に閉じた足だけ。数える表={base}。測った数は場面の時刻の表の値。", fontsize=14)
+    fig.suptitle(f"CX3 {i} {str(np.datetime64(T, 'm') + P.JST).replace('T', ' ')}(日本時間)に {e['side']}で入る形  {head}\n実験・観測専用・入ってよいではない。入る前に閉じた足だけ。数える表={base}。測った数は{when}の表の値。", fontsize=14)
     OUT.mkdir(parents=True, exist_ok=True); path = OUT / f"CX3_{i}.png"
     fig.savefig(path, dpi=75); close(fig); P.shrink(path)
     while path.stat().st_size > 300_000:

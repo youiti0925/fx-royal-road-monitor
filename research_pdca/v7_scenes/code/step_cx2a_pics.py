@@ -49,7 +49,20 @@ def ids(nos):
 
 
 def facts(nos):
-    F = _load("cx2af", "step_cx2_facts.py"); F.OUTDIR = WORK
+    F = _load("cx2af", "step_cx2_facts.py"); F.OUTDIR = WORK; load = F._load
+
+    def patched(n, f):
+        m = load(n, f)
+        if f == "step_ck_build.py":
+            orig = m.rd
+            def rd2(name):
+                X = orig(name)
+                if name == "step_bp_main.csv":                    # 増えた行はこの表に無い。私の8項目は値段を使わないので cm の行で足す
+                    Y = orig(C1.ITEMS); X = pd.concat([X, Y[~Y.id.isin(X.id)].reindex(columns=X.columns).fillna("").assign(**{c: Y[~Y.id.isin(X.id)][c].values for c in ("入る値段", "損切り", "利確")})])
+                return X
+            m.rd = rd2
+        return m
+    F._load = patched
     F.main([i for i in ids(nos) if not i.startswith("BL")])
 
 

@@ -84,7 +84,7 @@ def main(ids):
         Q = BE.OLD.compare(dict(o=o_, h=h_, l=l_, c=c_, end=d.end[stf][a_:n_].copy(), new=piv, wing=w_, off=a_))
         k39 = dict(off=a_, new=[(a_ + int(q_), s_) for q_, s_ in piv], old=[(a_ + int(t[0]), t[1]) for t in Q["piv"]], same=len(Q["same"]), old_only=len(Q["old_only"]), new_only=len(Q["new_only"]),
                    scale=str(Q.get("scale", "")), best={k: str(v)[:60] for k, v in (Q.get("best") or {}).items() if k in ("kind", "status", "shape_score")})
-        store[i] = dict(neckc=neck, k39=k39, T=T_s, side=it.side, A={k: str(v) for k, v in A.items()}, errs=errs, F=F, rep=rep._asdict(), ln=e["ln"] if "ln" in e else None,
+        store[i] = dict(wy=dict(C.get("last", (None, {}))[1]), neckc=neck, k39=k39, T=T_s, side=it.side, A={k: str(v) for k, v in A.items()}, errs=errs, F=F, rep=rep._asdict(), ln=e["ln"] if "ln" in e else None,
                         ev={k: e[k] for k in e if k != "ln"}, ltf=ltf, stf=stf, pattern=pat, necks=necks, k34=w5, lost=lost, owner_n=len(have))
         print(i, T_s, "errs", errs, f"{time.time() - T0:.0f}秒", flush=True)
         OUTDIR.mkdir(parents=True, exist_ok=True); cache().write_bytes(pickle.dumps(store))

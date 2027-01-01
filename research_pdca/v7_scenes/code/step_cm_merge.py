@@ -23,6 +23,7 @@ SPEC = {
     "数える表": ["step_cv_trades.csv.gz", "step_cd_trades.csv.gz"],             # 行・値段・損切り・利確・数える組。左の表が来れば自動でそれ
     "CK_線": ["step_ck_items.csv.gz"],                                          # BQ 入る時刻で付け直した45項目
     "CK_三角": ["step_ck_items_tri.csv.gz", "step_ck_items.csv.gz"],           # BQ は線と三角を1つの表に出す
+    "CK_理由": ["step_ck_reasons.csv.gz"],                                          # BQ。列 id,item,answer,numbers(入る時刻で測った数・文)
     "CL_線": ["step_cl_items.csv.gz", "step_cg_items.csv.gz"],                   # BM
     "CL_三角": ["step_cl_items_tri.csv.gz", "step_cg_items_tri.csv.gz"],
     "CC_K24": ["step_cc_k24_fix.csv.gz", "step_cc_k24_rebuild.csv.gz"],          # BI(rebuild は今の値と違い0)
@@ -135,6 +136,15 @@ def facts_stage(rows, limit=None):
     for part in CACHE.glob(f"part_{facts_stamp()}_*.pkl"): part.unlink()
     print("事実を作った", len(todo), "行", f"{time.time() - t0:.0f}秒", flush=True)
     return done
+
+
+def ck_reasons():
+    """(id, 項目) -> (CK の答え, 数)。表が無ければ空。絵の理由の文は、これがあれば作り直さずにここから取る。"""
+    f = pick("CK_理由", False)
+    if not f: return {}
+    t = rd(f); assert {"id", "item", "answer", "numbers"} <= set(t.columns), (f, list(t.columns))
+    assert not t.duplicated(["id", "item"]).any(), f
+    return {(i, k): (a, n) for i, k, a, n in zip(t.id, t["item"], t.answer, t.numbers)}
 
 
 def recompute_all(R, line_ids, FS):
