@@ -221,6 +221,7 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     ba3 = C["ba3"].loc[i]
     if rep.type == "2" and stop is not None and ba3.s6_ok == "置ける":
         A["K53"] = M3.yn(sg * (float(ba3.s6_swing_px) - stop) > 1e-9)
+    A["K44"] = C["old"].at[i, "K44"]      # 指標を外しても同じ場面が出るか = 場面で決まる(付け直さない)
     for k, ser in C["override"].items():
         if i in ser.index: A[k] = ser[i]
     # ---- K09・K47〜K50 ----
