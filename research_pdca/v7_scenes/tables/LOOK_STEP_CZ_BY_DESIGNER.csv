@@ -28,3 +28,17 @@ docs/research/v7_scenes/step_cz/K24_R0220.png(描き直し後),no,開き直し�
 docs/research/v7_scenes/step_cz/K24_R2021.png(描き直し後),yes,開き直し。20:00 の足がひげで帯へ戻り、次の足が返した。○ は合う。字が足に重ならなくなった
 docs/research/v7_scenes/step_cz/K24_X3056.png(描き直し後),yes,開き直し。字が上へ移って、帯の端まで戻った上ひげの足が見える。○ は合う
 docs/research/v7_scenes/step_cz/K24_X3231.png(描き直し後),half,開き直し。帯から出る前に大きい陰線で包んで落ちた。目では帯での反転。答えは「まだ」
+docs/research/v7_scenes/step_cz/K13_X1447_v2.png,yes,日足が「レンジを上へ抜けた(山か谷がほぼ同じ)」に変わった。終値は山より 3 円上で合う。ほかの 5 つの足の山谷も絵のとおり
+docs/research/v7_scenes/step_cz/K13_X3313_v2.png,yes,6 つの足とも前の絵と同じ答え。4 時間は広がるレンジで、終値は山の下。合う
+docs/research/v7_scenes/step_cz/K13_X5483_v2.png,yes,1 時間足が「レンジを上へ抜けた」。終値 149.80 は山 149.323 より上で合う。5 分足は山の差 0.3 pips で「ほぼ同じ」と出た
+docs/research/v7_scenes/step_cz/K13_X5637_v2.png,yes,1 時間足は山が上がり谷が下がる広がるレンジ。値段は谷 149.458 より上なので「レンジ」で合う
+docs/research/v7_scenes/step_cz/K13_X6067_v2.png,yes,日・4 時間・1 時間の 3 つが「レンジを下へ抜けた」。1 時間足は谷 147.603 より 1 円下で合う
+docs/research/v7_scenes/step_cz/K13_X6820_v2.png,yes,1 時間足は「レンジ」のまま。低い方の谷 147.399 より下で閉じた足が無い(ひげだけ)。決まりどおりで合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0010.png,no,20:35 に大きい陽線で線を抜け、線まで戻って止まり、21:30 に強く上がった。目では帯での反転。答えは「まだ」。抜けた足が入る直前の 1 本になっているため
+docs/research/v7_scenes/step_cz/K24TRI_BL0072.png,half,下の線が枠の外。答え × は合う(10:50 に抜けた後、線の下へ戻された。11:55 の抜け直しの後は戻りが無い)
+docs/research/v7_scenes/step_cz/K24TRI_BL0072_v2.png,yes,2 本の線が見える。× は合う。10:50 の抜けは一度だめになった抜け
+docs/research/v7_scenes/step_cz/K24TRI_BL0267.png,half,上の線が枠の外。× は合う(10:50 の抜けは 11:10 に戻された。12:40 の抜けの後、反転の足が無い)
+docs/research/v7_scenes/step_cz/K24TRI_BL0267_v2.png,yes,2 本の線が見える。× は合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0394.png,yes,04:50 に抜け、05:05 に帯の下まで突いて 05:10 の包み足で戻した。○ は合う。丸は次の足に付いている
+docs/research/v7_scenes/step_cz/K24TRI_BL0407.png,yes,04:40 に抜けて、そのまま上がった。線へ戻っていない。「まだ」は合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0415.png,half,04:25 の大きい陽線で抜け、次の 2 本が帯の上の端で止まった。○ でもよいが、反転の足の下ひげは 0.2 pips と小さく、兆しと言うには弱い
