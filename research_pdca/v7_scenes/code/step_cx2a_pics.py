@@ -70,5 +70,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "pick": pick()
     elif sys.argv[1] == "facts": facts(sys.argv[2:])
     else:
-        D = _load("cx2ad", "step_cx2a_draw.py") if False else None
-        for a in sys.argv[2:]: draw(int(a))
+        M = _load("cx2adraw", "step_cx2a_draw.py"); K = M.Ctx(sys.modules[__name__])
+        for a in sys.argv[2:]: M.draw(K, int(a))
