@@ -84,3 +84,7 @@ docs/research/v7_scenes/step_fy/TRY_K27_v4.png,yes,X1310 と X5058 は線の手�
 docs/research/v7_scenes/step_fy/TRY_K53_v2.png,yes,斜めの線が斜めのまま引かれ、2 つの点も見える。X2481 と X4281 は損切りが線のすぐ外で要る幅に足りず ×、X0607 は足りていて ○。R2656 は首の線の 1 pip 外で ○。4 つとも目と合う
 docs/research/v7_scenes/step_fy/TRY_K27_v5.png,yes,4 場面とも v4 と同じ所で、答えと目が合う。文は「安値切上げ○・値幅比0.35○・向こうの注文○・上の足○」と人の言葉になり、欄の名前は消えた
 docs/research/v7_scenes/step_fy/TRY_K42_v3.png,yes,○ 2 場面は、抜けた向きの大きい実体の足が抜けの始まりから入るまでにある。× 2 場面は一番大きい足でも普段の値幅の 0.96 本分で足りない。文は人の言葉になった
+docs/research/v7_scenes/step_fy/TRY_K01_v3.png,yes,4 場面とも、金利・中銀・通貨の強さ・リスクの向きの味方と逆の数が、文の中身と数で合う。中銀がどちらでもない時は数えていない。足の絵だけでは確かめられない項目なので、文の日付と値を見た
+docs/research/v7_scenes/step_fy/TRY_K06_v2.png,yes,× の 2 場面は、24 本の中に 4 本分前後の急な下げがある。○ の X5062 は 2.78 本分で 3 本分に少し足りない。長い下ひげの 2 時間後の買いで、際どい
+docs/research/v7_scenes/step_fy/TRY_K23_v6.png,yes,○ の 2 場面は線の所で 3 回止まっている。× の 2 場面は止まった後に何度も突き抜けている。理由の文の「左右2本では1」は人に分からないので、言葉の版に替える
+docs/research/v7_scenes/step_fy/TRY_K57_v5.png,yes,○ の 2 場面は利確が 140.00・130.00 の 1.2・2.6 pips 手前。× の 2 場面は利確の所に大きい足の山谷もキリ番も無く、5 分足の小さい山だけ
