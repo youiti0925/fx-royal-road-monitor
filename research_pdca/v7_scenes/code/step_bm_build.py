@@ -1,0 +1,112 @@
+"""実験。観測専用 / READY通知不可 / 売買未使用。手順BM(D61): 1場面1行の45項目の表。答えは tables/step_bm_map.csv の指す列だけから作る。
+python -B step_bm_build.py DIR   (DIR に k40_*.pkl)。勝ち負けは数えない。行は減らさない。"""
+import importlib.util
+import pickle
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parents[1]
+sp = importlib.util.spec_from_file_location("step_be_table_bm", HERE / "code/step_be_table.py"); TB = importlib.util.module_from_spec(sp); sp.loader.exec_module(TB)
+pd, np, C = TB.pd, TB.np, TB.C
+TAB = HERE / "tables"
+PER = ("halfyear", "2y_extra")
+OK, NG, UNK = "○", "×", "分からない"
+_c = {}
+
+
+def read(name, p):
+    """ファイル名の {p} は期間。id で引ける形にする。"""
+    f = name.replace("{p}", p)
+    if f not in _c: _c[f] = pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False).set_index("id")
+    return _c[f]
+
+
+def col(spec_file, column, p, ids, missing=""):
+    t = read(spec_file, p)
+    return t[column].reindex(ids).fillna(missing)
+
+
+CONVERT = {"": lambda v: v, "count2": lambda v: v.map(lambda x: OK if x not in ("", "0", "1") else NG if x in ("0", "1") else ""),
+           "k36": lambda v: v.map(lambda x: OK if x == "○" else "まだ" if x == "まだ" else NG if x else "")}
+
+
+def derived(folder):
+    K40 = {}
+    for f in Path(folder).glob("k40_*.pkl"): K40.update(pickle.loads(f.read_bytes()))
+    out = []
+    for p in PER:
+        base = read("items45_{p}.csv.gz", p); ids = base.index
+        ba = read("step_ba_{p}.csv.gz", p).reindex(ids); b3 = read("step_ba3_{p}.csv.gz", p).reindex(ids)
+        t10 = read("step_ba5_t10.csv.gz", p).reindex(ids); be = read("step_be_{p}.csv.gz", p).reindex(ids)
+        for i in ids:
+            a, b, t = ba.loc[i], b3.loc[i], t10.loc[i]; sg = 1 if base.at[i, "side"] == "買い" else -1
+            o = dict(id=i, period=p)
+            if b.s6_ok != "置ける": o.update(K53_s6="置けない", K54_s6="置けない")
+            else:
+                v = float(b.s6_px); line = float(a.line_now); a5 = float(a.atr_m5_pips) / 100; out_line = sg * (line - v)
+                if a.rep_type == "1": k = out_line >= .5 * a5 - 6e-4
+                elif a.rep_type == "4": k = out_line > 1e-6
+                else: k = sg * (float(a.k53_right_px) - v) > 1e-6
+                o.update(K53_s6=OK if k else NG, K54_s6=OK)
+            have = b.s6_ok == "置ける" and t.t10_px != ""
+            o["K52_s6t10"] = OK if have else "置けない"
+            o["K57_t10"] = OK if t.t10_px != "" else "置けない"
+            o["K57_t10_major"] = "置けない" if t.t10_px == "" else NG if t.t10_src == "1時間足の小さい山谷" else OK
+            k = K40[i]
+            assert k["K40_h3"] == base.at[i, "K40"], (i, k["K40_h3"], base.at[i, "K40"])
+            o.update({n: k[n] for n in ("line_tf", "scene_tf", "atr_line_pips", "atr_scene_pips", "k31_void", "K40_h5", "K40_h6", "K40_h56", "K40_h5_why", "K40_h6_why")})
+            out.append(o)
+    d = pd.DataFrame(out)
+    (TAB / "step_bm_derived.csv.gz").unlink(missing_ok=True); d.to_csv(TAB / "step_bm_derived.csv.gz", index=False, compression="gzip")
+    return d
+
+
+def main(folder):
+    derived(folder)
+    MAP = pd.read_csv(TAB / "step_bm_map.csv", dtype=str, keep_default_na=False)
+    old_axis = C.line_axis
+    frames = []
+    for p in PER:
+        base = read("items45_{p}.csv.gz", p); ids = base.index
+        o = pd.DataFrame(dict(id=ids, period=p, time_utc=base.time_utc.values, side=base.side.values, tf=base.tf.values))
+        for m in MAP.itertuples():
+            if m.file == "recompute": continue
+            raw = col(m.file, m.column, p, ids)
+            o[m.item] = CONVERT[m.convert](raw).values; o[f"{m.item}_raw"] = raw.values
+        # K47〜K50・K09: 対応表の K の答えを recompute に入れる
+        T = TB.base_table(p)
+        assert list(T.id) == list(ids)
+        for k in ("K08", "K15", "K17", "K31", "K33", "K36", "K40", "K42", "K43", "K53"):
+            new = o[k].values
+            if k == "K31": T["K31_why"] = np.where(new != T[k].values, "(別の表の答え)", T["K31_why"].values)
+            T[k] = np.where(new != "", new, T[k].values)
+        T["K53_why"] = "損切り s6"
+        facts = TB.load_facts(p)
+        C.line_axis = lambda sr, k17, k17_why: C.A(OK, "場面の線(抜けて戻って返した線)を線の軸に数える(m3)")
+        R = TB.recompute(T, facts)
+        C.line_axis = old_axis
+        R1 = TB.recompute(T, facts)                       # 線の軸が前の形(比べる列)
+        assert list(R.id) == list(ids)
+        for m in MAP[MAP.file == "recompute"].itertuples():
+            o[m.item] = R[m.column].values; o[f"{m.item}_raw"] = R[m.column].values
+        o["K49_line_old"] = R1.K49.values
+        for c in R.columns:
+            if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith("_why"): o[c] = R[c].values
+        frames.append(o)
+    out = pd.concat(frames, ignore_index=True)
+    assert len(out) == 9585 and out.id.nunique() == 9585
+    (TAB / "step_bm_items.csv.gz").unlink(missing_ok=True); out.to_csv(TAB / "step_bm_items.csv.gz", index=False, compression="gzip")
+    rows = []
+    for p in PER:
+        g = out[out.period == p]
+        for m in MAP.itertuples():
+            v = g[m.item]; n = dict(maru=int((v == OK).sum()), batsu=int((v == NG).sum()), wakaranai=int((v == UNK).sum()), taishougai=int((v == "対象外").sum()),
+                                    mada=int((v == "まだ").sum()), okenai=int((v == "置けない").sum()), tsukerarenai=int((v == "付けられない").sum()))
+            n["other"] = len(g) - sum(n.values())
+            rows.append(dict(period=p, item=m.item, rows=len(g), **n, one_side=int(n["maru"] == 0 or n["batsu"] == 0)))
+    cnt = pd.DataFrame(rows); cnt.to_csv(TAB / "step_bm_counts.csv", index=False)
+    print(cnt.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
