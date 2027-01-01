@@ -80,3 +80,4 @@ docs/research/v7_scenes/step_fy/TRY_K50.png,no,空の絵。元の列がまだ無
 docs/research/v7_scenes/step_fy/TRY_K45_v2.png,half,RSI・MACD・ボリンジャーが判定に使った足で描かれ、右端の値は文と同じ。X0210 は行ったり来たりの相場で RSI が真ん中、MACD が合図線の上なので買いの味方で合う。ただ文は「ボリンジャー上端に沿う」と書いていて、決めた理由と違う。文を直させる
 docs/research/v7_scenes/step_fy/TRY_K54_v2.png,yes,4 つとも、丸を付けた直近の 5 分足の山・谷の 1 pip 外に損切りがある。値幅だけで決めた損切りではない。目と合う
 docs/research/v7_scenes/step_fy/TRY_K56_v2.png,yes,3 本の線の幅と倍率の数字が合い、主に × が無い理由の文も入った。X5360 は 2 倍に足りず見送りと出ている
+docs/research/v7_scenes/step_fy/TRY_K27_v4.png,yes,X1310 と X5058 は線の手前で値幅が縮み安値が上がってから抜けている。X5047 と X3965 は安値が上がらず × で目と合う。文の「step10=○」だけは人の言葉に直させる
