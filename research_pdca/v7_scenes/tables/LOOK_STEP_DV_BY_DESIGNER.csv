@@ -27,3 +27,10 @@ docs/research/v7_scenes/step_dv/DV_K36_X1792_v2.png,half,前の絵と同じ答�
 docs/research/v7_scenes/step_dv/DV_K36_X1799_v2.png,yes,前の絵と同じ答え。3 回とも下から来て押し返された
 docs/research/v7_scenes/step_dv/DV_K36_X4144_v2.png,no,前の絵と同じ答え。1 度も抑えられていないのに ○
 docs/research/v7_scenes/step_dv/DV_K36_X4212_v2.png,yes,前の絵と同じ答え。下から来て止まり、抜けて、戻って支えられた
+docs/research/v7_scenes/step_dv/DV2_K36_X0986.png,half,もみ合いの端で軽く触れただけの所も 1 回に数えている。上から落ちた足は外れた。見出しの字が右で切れている
+docs/research/v7_scenes/step_dv/DV2_K36_X0986_v2.png,half,同じ絵の描き直し。字の切れは直った。もみ合いの端を 9 回と数えるのは多い
+docs/research/v7_scenes/step_dv/DV2_K36_R2390.png,yes,上から来て 3 回、同じ値段で押し返され、強く抜け、戻って抑えられた。○ で合う
+docs/research/v7_scenes/step_dv/DV2_K36_R0389.png,half,3 点目は本物。1 点目はそのすぐ後に下へ抜けているので、押し返されたとは言えない
+docs/research/v7_scenes/step_dv/DV2_K36_X5015.png,yes,帯の中のもみ合いだけで、押し返された所が無い。× で合う
+docs/research/v7_scenes/step_dv/DV2_K36_X3900.png,half,× は合う。でも数えた 1 点は抜けた直後の足で、本物の押し返し(05-30 の昼)を落としている
+docs/research/v7_scenes/step_dv/DV2_K36_X4057.png,yes,帯の中を行き来していて、抑えられた所は 1 回だけ。× で合う
