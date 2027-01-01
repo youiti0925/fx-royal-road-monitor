@@ -10,6 +10,7 @@ cur = r("step_bf2_table.csv.gz")[["id", "K06_now"]]
 X = X.merge(cur, on="id", validate="one_to_one"); assert len(X) == 9585 and (X.cur_K06 == X.K06_now).all()
 hit = (X.side == "買い") & (pd.to_numeric(X.br_fall_atr) >= 3)
 X["K06_fix"] = X.K06_now.where(~hit, "×")
+# K06 の主の列
 X["K06_fix_after_rise_only"] = X.K06_now.where(X.br_K06_fall_after_rise != "1", "×")          # 上げの後に下げた行だけ×にする読み
 X = X.drop(columns="cur_K06")
 (TAB / "step_bs_k06.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用 / READY通知不可 / 売買未使用。手順BS(2)。K06_fix=買いで下げ>=3×ATR なら×、他は K06_now。\n" + X.to_csv(index=False)).encode(), mtime=0))

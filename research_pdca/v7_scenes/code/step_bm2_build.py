@@ -109,6 +109,7 @@ def same_break():
     return got, later
 
 
+# K41 の主の列
 def derived(folder, match, own):
     k41 = pickles(folder, "k41_*of2.pkl"); assert len(k41) == 9585
     out = []

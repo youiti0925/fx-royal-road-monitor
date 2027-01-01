@@ -25,6 +25,8 @@ def pick(folder, pat):
     return B2.pickles(folder, pat)
 
 
+# K47 K48 K49 を作り直す
+# K50 を作り直す
 def recompute(T, facts):
     """bm2 と同じ付け直し。facts に tri があれば、三角の線を支え・抵抗の線として数える。"""
     old_sr, old_as = C.item_sr, C.assemble
@@ -50,6 +52,7 @@ def pb_ok(why): return "型の抜け(M162)=○" in why
 def with_pb(why, pb, text): return why.split(" / 型の抜け")[0] + f" / 型の抜け(M162)={pb}: {text}"
 
 
+# K30 の答え
 def k30_new(bk, reach_b, why, neck, pb, reach_c):
     """bk = k30B_n。-> (B と C の数, K30 の数)。前の B = 首の答え○か型の抜け○。C = 残り。"""
     old_b = neck_ok(why) or pb_ok(why); c = int(bk) - (reach_b == OK) - old_b
@@ -92,6 +95,7 @@ def lines(IN, DIR2):
             x = IN[i]; hit = der.at[i, "tri_ids"].split(); rep = bi.at[i, "rep_type"]
             name = x["name"]; nk = x.get("neck"); oldwhy = it.at[i, "K33_why"]; why = with_pb(oldwhy, x["pb"], x["pb_text"])
             why33.append(why); pbs[i] = x["pb"]
+            # K22 K25 の答え
             slant = rep == "1"; cols["K22"].append(OK if slant or hit else b2t.at[i, "k22_slant_near_2"])
             cols["K22_by"].append("三角の線" if hit else "場面の線が斜め" if slant else "斜めが2ATR以内" if b2t.at[i, "k22_slant_near_2"] == OK else "")
             cols["K25"].append(own3.at[hit[0], "K25_own"] if hit else x["k25"])
@@ -101,6 +105,7 @@ def lines(IN, DIR2):
             bc, c30 = k30_new(bi.at[i, "k30B_n"], bi.at[i, "k31B_reach50"], oldwhy, nk, x["pb"], b3.at[i, "k31C_reach50_fix"])
             cols["K30"].append(yn(c30 >= 2))
             ro, dp = bb6.at[i, "k43_returns_ok"], bb6.at[i, "k43_depth_ok_movepre_scene"]
+            # K43 K53 の答え
             cols["K43"].append(NG if NG in (ro, dp) else OK if ro == OK and dp == OK else UNK); cols["K43_returned"].append(prev.K43[n])
             cols["K43_bv"].append(bv.at[i, "K43_bv"]); cols["entry_strategy_bv"].append(bv.at[i, "entry_strategy_bv"]); cols["K28_bv"].append(bv.at[i, "K28_bv"])
             k53 = prev.K53[n]; cols["K53_second"].append(k53)

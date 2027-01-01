@@ -27,6 +27,7 @@ def pattern_crossed(d, T, tf):
     return "交わった後" if float(F.v6h.at(q["U"], i)) <= float(F.v6h.at(q["Dn"], i)) else "交わる前"
 
 
+# K17 の主の列(K17_both)
 def derive(r, brk, d, c):
     """r = 表の1行(K と K_why、tf、side、time_utc)。brk = 渡した線の抜けた足の時刻。-> 新しい列"""
     T = np.datetime64(r["time_utc"], "ns"); sg = 1 if r["side"] == "買い" else -1; tf = r["tf"]; o = {}

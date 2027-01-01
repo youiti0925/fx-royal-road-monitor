@@ -68,6 +68,7 @@ def touch(win, lv, tol, sg):
     return None
 
 
+# K09 の答え
 def answer(c, on):
     """on = 今の表の決まりに合わせた原因の集合。-> (答え, 届いた物の並び(名前, 値段, 何本前))"""
     f, sg = c["f"], c["sg"]

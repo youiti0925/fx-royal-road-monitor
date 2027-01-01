@@ -41,6 +41,7 @@ def touches(ln):
     return dict(a=a, b=b, t=t, gaps=[y - x for x, y in zip(seq, seq[1:])])
 
 
+# K15 の主の列(K15_big)
 def derive(y, d, ctx):
     """y = 2回目の列(と tf, side, time_utc)。ctx() = その行の場面の線(斜めの線の行だけ呼ぶ)。"""
     T = np.datetime64(y["time_utc"], "ns"); sg = 1 if y["side"] == "買い" else -1; o = {}

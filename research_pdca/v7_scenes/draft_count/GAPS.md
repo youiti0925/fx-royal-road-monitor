@@ -1,63 +1,43 @@
-# 数える前に門が止める物(下書き。手順BQ、2027-01-01)
+# 数える前に門が止める物(手順 CI、2027-01-01)
 
-確かめ方:下書きを作業用の場所に写して `study_gate.check` と `conditions_gate.check` を動かした。looked_gate は空の場所で動かした。review_gate は中身を読んだ。勝ち負けは計算していない。
-分け方:【プ】プログラムで直せる /【AI】設計した AI が書く・見る /【所】所有者の言葉が要る
+確かめ方:下書きを作業用の場所に写して study_gate.check と conditions_gate.check を動かした。勝ち負け・合計は計算していない。
+今の数:study_gate 125 件(前 125)、conditions_gate 44 件(前 44)。中身は良くなったが、門が数える物はまだ同じ。
+- study_gate の内訳:FIDELITY の missing 69、ASSUMPTIONS の未決 → 下の数、ほかに PREREG.md・SOURCES.md・OWNER_APPROVAL.md が無い、git の中でない、where が調査の外。
+- conditions_gate:in 1(K07)・part 42・no 2(K39・K59)。
 
-## 1. study_gate.py(今は 125 件で止まる。王道の調査フォルダがまだ無いので、写した下書きでの数)
-1. 【AI】調査フォルダ(名前は英小文字・数字・_ で 4 字以上)が無い。git の中に作る。この draft_count の下書きを中に置くと「結果の先に置いた物」に数えられうるので、正式版は書き直して置く。
-2. 【AI】PREREG.md が無い。`v7_scenes/PREREG_ROYAL1.md` は下地になる。結果より先に commit。文の中の数字は全部 ASSUMPTIONS の value に要る。
-3. 【AI】SOURCES.md が無い(SOURCES_draft.md の「正式版に要る行」。LEDGER.md は読んでから)。
-4. 【AI】FIDELITY.csv:下書きは 69 行が missing(70 行中 K07 だけ implemented)。
-5. 【プ】where が指すコードが調査フォルダの外。PREREG.md にそのパスを書くか、中に置く。
-6. 【プ】各関数の中か 3 行上の `#` コメントに K 番号が要る(docstring は数えない)。1 か所に 3 個まで。一部のファイルにはあるが、下書きの where の関数に付いているかは項目ごとに確かめていない。
-7. 【プ】missing の中身を作る(下の 2 の表の「足りない」)。
-8. 【所】「見せる」項目 17 個(K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K60 K66 K70)。implemented か waived にするには、その番号を名指しした所有者の発言の行がそのまま要る。今の owner_messages.txt には K 番号を含む発言が 1 つも無い。
-9. 【所】OWNER_APPROVAL.md。見本のチャート(400×300 以上、commit 済み)を所有者に見せ、その後の発言で、調査フォルダの名前を含む承認が要る。チャートと PREREG より新しい発言。
-10. 【所】または【AI】ASSUMPTIONS.csv:54 行のうち ai_assumption が 40 行で、1 つでもあれば止まる。
-    - material にできる物は、資料(SOURCES に書いた物)の 6 字以上の文をそのまま引く。無い物は、所有者がその値を言った発言の行が要る。
-    - material と書いた 11 行と owner と書いた 3 行は、SOURCES に CORE.csv を書いた状態で試して引用の不一致は出なかった(文が値を本当に支えるかは門は見ない)。
-    - owner と書いた 3 行は、行全体の引用。値の一部(1pip、週足、壁の定義)は言葉に無いので ai_assumption に分け直す必要がある。
-11. 【AI】PREREG の数字と ASSUMPTIONS の value の突き合わせ(PREREG が無いので未試験)。
+## A. プログラムで直せる
+1. part の 42 項目と K39:CONDITIONS_USED_draft.csv の need_for_in の列。直し中は K23 K33 K38(手順CG)と K24(手順CC)。
+2. **K56 の列が、主の入り方(e2)の値段で付けられていない。** 主 1,564 のうち 12 行は倍率 2 以上なのに K56=×(例 R2234:表の倍率 2.4、K56 を付けた step_ba5_t10 の倍率は 1.69)。K56 を e2 の値段で付け直す。
+3. `# Kxx` のコメントが無い関数(FIDELITY の where の中)。下の一覧。
+4. 封:step_cb_seal は試しだけ。表が決まってから本番を 1 回(K52)。
+5. 数えるプログラムが 4 つの門を呼ぶ(study・conditions・looked・review)。
 
-## 2. conditions_gate.py(今は 44 件で止まる。入っている 1・半分 43・入っていない 1)
-- 【プ・AI】半分 43:`CONDITIONS_USED_draft.csv` の note が足りない物。直す→1 枚の表に入れる→絵に描く→AI が開いて確かめる、の順。
-  - 作業中の物:K13 K14 K20 K22 K25 K27 K30 K31 K38 K40 K42 K45 K53(手順BI)、1 枚の表への戻し(手順BM)、三角の抜け(手順BN)。
-  - プログラムを直すだけでは終わらない物(決め方が未決):K08 K10 K18 K23 K24 K29 K31 K39 K43 K53 K57。
-- 【所】入れられない物を外すなら `OWNER_EXEMPT.csv`(id, message, quote)。所有者がその項目を外してよいと言った文がそのまま要る。
-- K59(入っていない):【AI】数えた後に書くのは M703「振り返りは数えた後でいいよ」がある。王道の調査フォルダの OWNER_EXEMPT.csv に `K59,M703,振り返りは数えた後でいいよ` を書けば、この門は K59 を通せる(v6_three_ways に同じ行がある。下書き係は作っていない)。
-  - study_gate の方は K59 も「implemented」か、K59 を名指しした発言が要る。M703 には番号が無い。
-- 注意:conditions_gate は「入っている」の中身を確かめない。自分の入れた理由が本当かは人が読む。
+### コメントが無い関数(足していない)
+- research_pdca/v7_stops/code/stops.py k03(K03)
+- research_pdca/v7_items/code/items.py k07(K07)、k18(K18)
+- research_pdca/v7_reading/code/read.py levels(K28)
+- research_pdca/v7_scenes/code/step_bc5_table.py one(K23。CG が直し中)
+- research_pdca/v7_scenes/code/step_bm3_build.py lines の K33・K38(CG が直し中)
+- research_pdca/v7_scenes/code/step_bb6_table.py columns(K24。CC が照らし中)
+- research_pdca/v7_scenes/code/items45.py one(K39・K59。固定の値を入れるだけ)
+- research_pdca/v7_scenes/code/check_step_ba4_by_designer.py 34 行(K56)
+- step_* のうち動いていない物には、今回コメントを足した(コメントの行だけ。bh・bs_k06・by・bx・bf3・bf2・bf5・bi3・bm3・bd・be_k44・bm2・bm)。
+- コメントは「どこか」を示すだけで、正しい事の証拠ではない。
 
-## 3. looked_gate.py(LOOKED.csv が無いので止まる)
-- 【AI】数える回の 1 回ずつに `name,picture,sha256,enter,reason`。理由は 20 字以上で使い回し不可。絵が変われば見直し。
-- 数:場面の行は 9,585、K56_s6_t10 が ○ の行は 3,580。同じ抜けをまとめた数(PREREG は約 2,000)は下書き係は確かめていない。どれを「数える回」にするかを先に決める(三角 446 個も別にある)。
-- 【プ】1 回ごとの入る前の絵(入る値段・損切り・利確、picture_gate の見送り表示)を作る。
-- 【所】enter=no が 1 枚でもあると止まる。通すには `OWNER_COUNT_NO.csv`(message, quote)。前の回には M497「良いよ全部出せばいいよ」がある。この発言は「プログラムがまともになってから」と続くので、この回に使えるかは所有者に確かめる。
+## B. 設計の AI が書く・見る
+1. 調査フォルダ(仮の名前 royal1)を git の中に作り、FIDELITY.csv・PREREG.md・SOURCES.md・ASSUMPTIONS.csv を置く。コードがフォルダの外なら、PREREG.md にそのパスを書く。
+2. PREREG.md:門は文の中の全部の数を ASSUMPTIONS の value に求める。今の PREREG_ROYAL1 には、決まりでない実測の数(2,377、1,564、103 行など)が多い。正式版は決まりの数だけを書き、実測の数は別の紙にする(別の紙は調査フォルダの外か DESIGN.md)。
+3. ASSUMPTIONS:82 行(material 13・owner 6・AI の仮 63)。AI の仮 63 のうち、比べる列がある(M626)44、無い 19。**M626 の印があっても、今の門は通さない。** material の引用が値を本当に支えるかは人が読む。
+4. 全部の回の絵を開いて LOOKED.csv(主 1,564 と重ね 919 のどこまでを数えるかを先に書く)。
+5. 45 項目の絵の記録が項目別でない。in にするには、項目ごとに ○ と × の絵を開いた記録が要る。
+6. FIDELITY の K56・K06・K13 の where は行番号(関数でない)。門の形には合う。
+7. 別の目の点検(M601)。
+8. 確かめの足りない所:K40・K39 の別計算、首の型の列(FIX_HISTORY 183)。
 
-## 4. review_gate.py
-- 1 回目は、調査フォルダに TRADES_*.csv が無ければ prev_round=None で通る。今は止まらない。
-- 【プ】数えるプログラムから `require(folder, prev_round)` を呼ぶ(まだ王道の数えるプログラムに付いていない)。
-- 【AI】2 回目の前に TRADES_<回>.csv の全部の行を REVIEW_<回>.csv の全部の欄で埋める。
-
-## 5. 門の外(CLAUDE.md の決まり。門は見ない)
-- 【プ】成績のスクリプトの最初で study_gate・conditions_gate・looked_gate を呼ぶ。`code/royal_engine_by_designer.py` は損切り・利確をたどる計算を持つので、数える形にする前に呼ぶ。
-- 【AI】見本を 6 枚以上開く(§17)、別の目の点検(M601)、RESULTS_LEDGER を読んで PREREG に「前の回との違い」。
-- 【所】所有者に見本チャートを見せる。
-
-## 6. 今回見つけた食い違い(数える前に決める)
-1. 損切りの「少し外」:主案 s6 は 1pip 外。所有者の M164 は「ATRの0.5倍」(型の端の損切り)。M431 は「5分足で合ってる」。どちらを使うか所有者の確認が要る。
-2. K31:資料は 50〜61.8% の帯。今の答えは 50% 以上なら深くても○。
-3. K53 の斜めの線:資料は ATR×0.5 以上外。主案 s6 は 5 分足の山谷の 1pip 外。
-4. 時計で降りない(M496)と、`step_bl_table.py` の「戻ったかを見る 48 本」は別の物だが、数える形に 48 本が残らないかを確かめる。
-
-## 所有者の言葉が要る物(まとめ)
-| 何 | どんな言葉があれば足りるか |
-|---|---|
-| 「見せる」17 項目 | 項目ごとに、番号を名指しした発言(例の文は作らない。所有者が自分の言葉で、その番号の決め方を言う) |
-| 見本チャートの承認 | チャートを見た後に、調査フォルダの名前を挙げて、この形でよいと言う発言 |
-| ai_assumption の値 | その値や決め方を所有者が言った発言。資料の文で置けるなら不要 |
-| 半分・入っていないを外す | その項目を外してよいと言う発言(外さず直すなら不要) |
-| 「入らない」の絵も数える | この回についても全部数えてよいと言う発言 |
-| 損切りの 0.5ATR と 5 分足 | どちらを使うか |
-
-M626・M627 は「答えを待たず、全部の形を列にしてデータで決める」という言葉。ただし今の門は、この言葉では ai_assumption を通さない。
+## C. 所有者の言葉が要る(まとめて聞く紙:OWNER_SHEET_draft.md)
+1. 見本チャートの承認(調査の名前を含む発言)。見本を先に選んで描く。
+2. 「見せる」17 項目と K59(study_gate は番号を名指しした発言を求める)。
+3. 損切りの幅(1 pips か、値幅の半分か)。
+4. AI の仮の数字。1 つの返事で足りるのは、返事がその一覧を指している時だけ。指していない返事を根拠に書かない。
+5. 「入らない」の回も数えるか(looked_gate の OWNER_COUNT_NO)。
+- 聞かない物:part の項目を外す話(直せる見込みがある間は聞かない)。

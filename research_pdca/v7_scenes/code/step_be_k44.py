@@ -68,6 +68,7 @@ def one_time(d2, fake, T, rows):
     return out
 
 
+# K44 の確かめ
 def table(suffix):
     L = pd.read_csv(HERE / f"tables/scene_lines_{suffix}.csv", comment="#", keep_default_na=False, dtype=str)
     return L[L.after_outcome == "戻って返した"]

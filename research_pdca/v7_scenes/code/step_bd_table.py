@@ -117,6 +117,7 @@ def count(axes, now, a15, a1):
     return out
 
 
+# K36 の答え
 def row(d, r, w, a):
     """r=step_au の行、w=step_af の行(前の答えと文)、a=step_ag の k29_pxB がある行は r に入っている。"""
     T = np.datetime64(r.time_utc, "ns"); sg = 1 if r.side == "買い" else -1; now = now_px(d, T); a15, a1 = atr(d, "M15", T), atr(d, "H1", T)

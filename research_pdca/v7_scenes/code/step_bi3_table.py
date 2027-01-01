@@ -57,6 +57,7 @@ def pull_back_raw(d, T, w):
     return pb
 
 
+# K31 の主の列
 def k31(d, T, sg, r):
     o = dict(k31_fix=NA, k31B_depth_fix=r["k31B_depth"], k31C_depth_fix=r["k31C_depth"])
     w = read.wave_big(d, "H4", T); x = dict(d=d, sg=sg, R=dict(T=str(T)[:19]))
@@ -132,6 +133,7 @@ def why_lost(q):
     return "端の間を終値で割った" if q["cross"] else "後で割れた" if q["dead"] else ""
 
 
+# K20 の主の列
 def k20(d, T, tf, sg, rep_type, g):
     rep = M.ranked(d, T, g, sg, M.RANK)[0]; assert rep.type == rep_type
     e, _word, ltf = M.row_line(d, T, rep, sg); up = sg > 0; brk = np.datetime64(rep.time_utc, "ns")

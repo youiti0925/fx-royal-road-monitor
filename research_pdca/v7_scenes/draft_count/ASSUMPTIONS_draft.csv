@@ -1,55 +1,83 @@
-item,value,basis,quote,where_used,compare_column,note
-山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,ai_assumption,,research_pdca/v7_reading/code/read.py:18,無し,CORE K16 は micro2-2/swing5-5/major10-10 を挙げるが、足ごとの割り当ては未決(K16)
-水平の線を拾う本数,H4 60/H1 240/M15 960,ai_assumption,,research_pdca/v7_reading/code/read.py:18;research_pdca/v7_reading/code/read.py:19,無し,
-強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,ai_assumption,,research_pdca/v7_reading/code/read.py:20,"一部(幅の別案: K43 depth, sN)",0.3ATR だけ資料あり(次の行)
-実体抜けの幅,0.3ATR,material,実体抜けの幅は ATR×0.3 以上を目安,research_pdca/v7_reading/code/read.py:20,無し,
-様子見にする戻りの深さ,61.8%(DEEP),ai_assumption,,research_pdca/v7_reading/code/read.py:22,flow/shape の別列,
-斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,ai_assumption,,research_pdca/v7_reading/code/read.py:21,無し,0.5ATR は CORE K34 の文(二山の高値差)
-大きい波の始点を探す本数,250本(別に500・1000),ai_assumption,,research_pdca/v7_reading/code/read.py:225;research_pdca/v7_reading/code/read.py:228,有り(500/1000を記録),
-線の窓,210・120・60本,ai_assumption,,research_pdca/v6/code/v6h.py:17,無し,K17
-持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,ai_assumption,,research_pdca/v6/code/v6h.py:45;research_pdca/v6/code/v6h.py:41,K17_spread(20/10本),20本と2回は M039(タッチ2回・20本以上は例と言っている)。0.25ATRと4本はAIの仮
-型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,ai_assumption,,research_pdca/v6/code/v6h.py:71,無し,
-触れ(止めた)の定義,6本以内・ATR×1.0,ai_assumption,,research_pdca/v5/code/v5.py:23,K23 の別列,
-ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,ai_assumption,,research_pdca/missing_items/code/items.py:180;research_pdca/missing_items/code/items.py:211,K41/K42 の別列,1ATR・2ATR は CORE K42 の文にある。ひげ2倍と0.5ATRは無い
-確認足の大きさ,実体 ATR×1.0 以上(2ATRは強い),material,中型実体足(ATR×1.0以上),research_pdca/missing_items/code/items.py:211,k42_1atr/2atr,
-場面の期間,2022-02-11〜2024-01-31,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:22,無し(何度も使った期間),PREREG_ROYAL1 に書いてある
-場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:28,after_outcome_m15,
-返しを待つ長さ,48本(5分足),ai_assumption,,research_pdca/v7_scenes/code/scenes.py:219,無し,
-戻って返したの帯,±0.25ATR,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:219,K24/K40 の ±3pips・15分ATR の別列,
-同じ抜けのまとめ,60分以内・10pips以内,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:237,group_px5/px20,数え方は step_bn の event_id
-K02 指標の時間幅・K03,前後60分,material,60分以内の高インパクト指標,research_pdca/v7_stops/code/stops.py:209;research_pdca/v7_guard/code/d05_06.py:48,無し,M061は幅を決めていない。K04未決
-K05 言葉を見る範囲・帯,直近24時間・158円,material,介入リスク水準への近接度 (USD/JPY 158-162帯等),research_pdca/v7_guard/code/d05_06.py:104,K05_announced,24時間はAIの仮
-K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:156;research_pdca/v7_scenes/code/step_bh_table.py:60,有り(3日・5日の列),
-K09 届いた幅,4時間足ATR×0.25,ai_assumption,,research_pdca/v7_checks/code/checks.py:39,K09 g1/g2,
-K10 壁の近さ,ATR×3,material,ATR×3 以内なら強制 HOLD,research_pdca/v7_stops/code/stops.py:35;research_pdca/v7_scenes/code/step_ba2_table.py:95,有り(場面の足/H1/H4/日の4通り。どの足か未決),足はAIの仮
-K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,ai_assumption,,research_pdca/v7_stops/code/stops.py:37;research_pdca/v7_scenes/code/step_ba_table.py:38,t7/t9/t10,
-K14 押し安値を探す範囲,直近500本の5分足,ai_assumption,,research_pdca/v7_reading/code/read.py:283,"k14_{h4,d}",
-K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,ai_assumption,,research_pdca/v7_reading/code/read.py:333,K23_v2、bc の列(窓60/240/960、k=0.5/1.0),
-K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,ai_assumption,,research_pdca/v7_items/code/items.py:376;research_pdca/v7_scenes/code/step_bi_table.py:250,k27_squeeze_10/20,
-K29/K30 軸,2つ以上で○・値段の差は記録だけ,ai_assumption,,research_pdca/v7_items/code/items.py:551;research_pdca/v7_items/code/items.py:546,k30B_n/k30A_n、k29_now_h4,
-K30/K29 同じ値段の幅(step_bd3),0.25ATR,ai_assumption,,research_pdca/v7_scenes/code/step_bd3_table.py:19,k29 の列,
-K31 プライムゾーン,50〜61.8%(答えは50%以上),material,フィボナッチ 50-61.8% プライムゾーン,research_pdca/v7_items/code/items.py:531,past618,61.8%を超えても○は資料と違う
-K31 失効,78.6%,material,78.6% を実体で抜けた外側,research_pdca/v7_items/code/items.py:468,無し,
-K34 高さの差,0.5ATR(中の深さは1.0/1.5ATRの別列),material,2山の高値差はATRの0.5倍以内が目安,research_pdca/v7_items/code/items.py:588,K34_body05/body10、mid10/15,
-K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,ai_assumption,,research_pdca/v7_items/code/items.py:597;research_pdca/v7_items/code/items.py:760,k36 の版(v8まで),
-K40 帯,場面の線±0.25ATR・K36±3pips・見る足は5分と15分の最新1本,ai_assumption,,research_pdca/v7_items/code/items.py:706;research_pdca/v7_items/code/items.py:788,"K40_h56/k40_up_a,b",
-K43 深さ・戻り回数,0.3〜1.0ATR/1〜2回(条件にしない),material,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想,research_pdca/v7_items/code/items.py:924,"k43_depth_ok_*,k43_returns_ok",どの足のATRかはAIの仮
-K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,ai_assumption,,research_pdca/v7_items/code/items.py:711;research_pdca/v7_scenes/code/step_bb6_table.py:35,reject/reject2/wick05,
-K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),ai_assumption,,research_pdca/v7_scenes/code/step_be_rows.py:80;research_pdca/v7_scenes/code/step_be_table.py:205,v1/v2/v3,
-K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,ai_assumption,,research_pdca/v7_checks/code/checks.py:209;research_pdca/v7_checks/code/checks.py:223,無し,70/30 だけ CORE K45 の文。K46は所有者待ち
-K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),ai_assumption,,research_pdca/v7_checks/code/checks.py:322;research_pdca/v7_checks/code/checks.py:350,K49_lo/hi,3以上/2以下は CORE K49 の趣旨(文の引用は要確認)。軸の中身はAIの仮
-K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,ai_assumption,,research_pdca/v7_checks/code/checks.py:93,K01_rates/stance/strength/risk,
-K08 上の足の決め方,D・H4の流れと形/レンジ日足はH4の向き,owner,Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める,research_pdca/v7_items/code/items.py:141;research_pdca/v7_scenes/code/step_bh_table.py:54,strict_fs/strict_flow/w_fs/w_flow,M164。レンジの時だけ所有者の言葉。週足・形を入れるかはAIの仮
-K08 日足の大下げ,日足ATR×2/×3・72/120本,ai_assumption,,research_pdca/v7_scenes/code/step_bh_table.py:31,有り,
-入る位置 e2 の待ち時間,30分,ai_assumption,,research_pdca/v7_scenes/code/step_bj_table.py:16,e0/e1,決まり29・30(M515/M516)は確かめを待つ事。30分は無い
-e2 の山谷,1分足の左右2本,ai_assumption,,research_pdca/v7_scenes/code/step_bj_e2.py:23,押しの大きさ 2本未満/以上,
-損切り s6,直近の5分足の山谷の1pip外,owner,5分足で合ってる,research_pdca/v7_scenes/code/step_ba3_table.py:34,s5/s6b/s7,M431。5分足の所は所有者の言葉。1pipはAIの仮(M164はATRの0.5倍と言う=食い違い)
-損切り s の斜めの線の外,ATR×0.5,material,ラインの明確な外側 (ATR×0.5以上の距離),research_pdca/v7_stops/code/stops.py:34,s5〜s7,
-利確 t10 の壁,手前の日足・週足の壁,owner,Q7 利確の目標: 直近の主要な線,research_pdca/v7_scenes/code/check_step_ba4_by_designer.py:1,t7/t9,M162。「直近の主要な線」。何を主要とするかはAIの仮
-利確÷損切り,2.0倍以上,material,RR 1:2以上,scripts/picture_gate.py:5,無し,決まり33(M347)も
-主な組,e2×s6×t10×持つ(xA),ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,比べる列あり,PREREG_ROYAL1.md「主な組」。AIが決めた(FIX_HISTORY 167)
-降り方 xC,20本平均線の逆,ai_assumption,,research_pdca/v7_scenes/code/royal_engine_by_designer.py:24,xA/xB/xD,決まり25は平均線で乗る/降りる。20本はAIの仮
-入り直し,1回だけ,ai_assumption,,research_pdca/v7_scenes/code/royal_engine_by_designer.py:94,あり/なし,SPEC_BJ_D65 §4
-三角の抜けた後を見る長さ,5分足48本,ai_assumption,,research_pdca/v7_scenes/code/step_bl_table.py:16,無し,scenes の48本と同じ
-でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,—,PREREG_ROYAL1.md の文。行番号はプログラムに無い(未実装)
-口座の計算,1回の損=元手の1%・1万通貨,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,—,PREREG_ROYAL1.md の文。未実装
+item,value,basis,quote,where_used,compare_column,note,M626
+山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,ai_assumption,,research_pdca/v7_reading/code/read.py:18,無し,CORE K16 は micro2-2/swing5-5/major10-10 を挙げるが、足ごとの割り当ては未決(K16),
+水平の線を拾う本数,H4 60/H1 240/M15 960,ai_assumption,,research_pdca/v7_reading/code/read.py:18;research_pdca/v7_reading/code/read.py:19,無し,,
+強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,ai_assumption,,research_pdca/v7_reading/code/read.py:20,"一部(幅の別案: K43 depth, sN)",0.3ATR だけ資料あり(次の行),比べる列
+実体抜けの幅,0.3ATR,material,実体抜けの幅は ATR×0.3 以上を目安,research_pdca/v7_reading/code/read.py:20,無し,,
+様子見にする戻りの深さ,61.8%(DEEP),ai_assumption,,research_pdca/v7_reading/code/read.py:22,flow/shape の別列,,比べる列
+斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,ai_assumption,,research_pdca/v7_reading/code/read.py:21,無し,0.5ATR は CORE K34 の文(二山の高値差),
+大きい波の始点を探す本数,250本(別に500・1000),ai_assumption,,research_pdca/v7_reading/code/read.py:225;research_pdca/v7_reading/code/read.py:228,有り(500/1000を記録),,比べる列
+線の窓,210・120・60本,ai_assumption,,research_pdca/v6/code/v6h.py:17,無し,K17,
+持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,ai_assumption,,research_pdca/v6/code/v6h.py:45;research_pdca/v6/code/v6h.py:41,K17_spread(20/10本),20本と2回は M039(タッチ2回・20本以上は例と言っている)。0.25ATRと4本はAIの仮,比べる列
+型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,ai_assumption,,research_pdca/v6/code/v6h.py:71,無し,,
+触れ(止めた)の定義,6本以内・ATR×1.0,ai_assumption,,research_pdca/v5/code/v5.py:23,K23 の別列,,比べる列
+ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,ai_assumption,,research_pdca/missing_items/code/items.py:180;research_pdca/missing_items/code/items.py:211,K41/K42 の別列,1ATR・2ATR は CORE K42 の文にある。ひげ2倍と0.5ATRは無い,比べる列
+確認足の大きさ,実体 ATR×1.0 以上(2ATRは強い),material,中型実体足(ATR×1.0以上),research_pdca/missing_items/code/items.py:211,k42_1atr/2atr,,
+場面の期間,2022-02-11〜2024-01-31,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:22,無し(何度も使った期間),PREREG_ROYAL1 に書いてある,
+場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:28,after_outcome_m15,,比べる列
+返しを待つ長さ,48本(5分足),ai_assumption,,research_pdca/v7_scenes/code/scenes.py:219,無し,,
+戻って返したの帯,±0.25ATR,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:219,K24/K40 の ±3pips・15分ATR の別列,,比べる列
+同じ抜けのまとめ,60分以内・10pips以内,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:237,group_px5/px20,数え方は step_bn の event_id,比べる列
+K02 指標の時間幅・K03,前後60分,material,60分以内の高インパクト指標,research_pdca/v7_stops/code/stops.py:209;research_pdca/v7_guard/code/d05_06.py:48,無し,M061は幅を決めていない。K04未決,
+K05 言葉を見る範囲・帯,直近24時間・158円,material,介入リスク水準への近接度 (USD/JPY 158-162帯等),research_pdca/v7_guard/code/d05_06.py:104,K05_announced,24時間はAIの仮,
+K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,ai_assumption,,research_pdca/v7_scenes/code/scenes.py:156;research_pdca/v7_scenes/code/step_bh_table.py:60,有り(3日・5日の列),,比べる列
+K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,ai_assumption,,research_pdca/v7_checks/code/checks.py:39,K09_now / K09_fix / K09_fix24,FIX_HISTORY 186,比べる列
+K10 壁の近さ,ATR×3,material,ATR×3 以内なら強制 HOLD,research_pdca/v7_stops/code/stops.py:35;research_pdca/v7_scenes/code/step_ba2_table.py:95,有り(場面の足/H1/H4/日の4通り。どの足か未決),足はAIの仮,
+K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,ai_assumption,,research_pdca/v7_stops/code/stops.py:37;research_pdca/v7_scenes/code/step_ba_table.py:38,t7/t9/t10,,比べる列
+K14 押し安値を探す範囲,直近500本の5分足,ai_assumption,,research_pdca/v7_reading/code/read.py:283,"k14_{h4,d}",,比べる列
+K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,ai_assumption,,research_pdca/v7_reading/code/read.py:333,K23_v2、bc の列(窓60/240/960、k=0.5/1.0),,比べる列
+K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,ai_assumption,,research_pdca/v7_items/code/items.py:376;research_pdca/v7_scenes/code/step_bi_table.py:250,k27_squeeze_10/20,,比べる列
+K29/K30 軸,2つ以上で○・値段の差は記録だけ,ai_assumption,,research_pdca/v7_items/code/items.py:551;research_pdca/v7_items/code/items.py:546,k30B_n/k30A_n、k29_now_h4,,比べる列
+K30/K29 同じ値段の幅(step_bd3),0.25ATR,ai_assumption,,research_pdca/v7_scenes/code/step_bd3_table.py:19,k29 の列,,比べる列
+K31 プライムゾーン,50〜61.8%の帯の中(主の列 k31C_in_zone_fix),material,フィボナッチ 50-61.8% プライムゾーン,research_pdca/v7_items/code/items.py:531,k31C_reach50_fix / k31B_in_zone_fix,帯の中か届いたか、流れの区切りはAIの決め,
+K31 失効,78.6%,material,78.6% を実体で抜けた外側,research_pdca/v7_items/code/items.py:468,無し,,
+K34 高さの差,0.5ATR(中の深さは1.0/1.5ATRの別列),material,2山の高値差はATRの0.5倍以内が目安,research_pdca/v7_items/code/items.py:588,K34_body05/body10、mid10/15,,
+K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,ai_assumption,,research_pdca/v7_items/code/items.py:597;research_pdca/v7_items/code/items.py:760,k36 の版(v8まで),,比べる列
+K40 帯,場面の線±0.25ATR・K36±3pips・見る足は5分と15分の最新1本,ai_assumption,,research_pdca/v7_items/code/items.py:706;research_pdca/v7_items/code/items.py:788,"K40_h56/k40_up_a,b",,比べる列
+K43 深さ・戻り回数,0.3〜1.0ATR/1〜2回(条件にしない),material,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想,research_pdca/v7_items/code/items.py:924,"k43_depth_ok_*,k43_returns_ok",どの足のATRかはAIの仮,
+K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,ai_assumption,,research_pdca/v7_items/code/items.py:711;research_pdca/v7_scenes/code/step_bb6_table.py:35,reject/reject2/wick05,,比べる列
+K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),ai_assumption,,research_pdca/v7_scenes/code/step_be_rows.py:80;research_pdca/v7_scenes/code/step_be_table.py:205,v1/v2/v3,,比べる列
+K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,ai_assumption,,research_pdca/v7_checks/code/checks.py:209;research_pdca/v7_checks/code/checks.py:223,無し,70/30 だけ CORE K45 の文。K46は所有者待ち,
+K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),ai_assumption,,research_pdca/v7_checks/code/checks.py:322;research_pdca/v7_checks/code/checks.py:350,K49_lo/hi,3以上/2以下は CORE K49 の趣旨(文の引用は要確認)。軸の中身はAIの仮,比べる列
+K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,ai_assumption,,research_pdca/v7_checks/code/checks.py:93,K01_rates/stance/strength/risk,,比べる列
+K08 上の足の決め方,D・H4の流れと形/レンジ日足はH4の向き,owner,Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める,research_pdca/v7_items/code/items.py:141;research_pdca/v7_scenes/code/step_bh_table.py:54,strict_fs/strict_flow/w_fs/w_flow,M164。レンジの時だけ所有者の言葉。週足・形を入れるかはAIの仮,
+K08 日足の大下げ,日足ATR×2/×3・72/120本,ai_assumption,,research_pdca/v7_scenes/code/step_bh_table.py:31,有り,,比べる列
+入る位置 e2 の待ち時間,30分,ai_assumption,,research_pdca/v7_scenes/code/step_bj_table.py:16,e0/e1,決まり29・30(M515/M516)は確かめを待つ事。30分は無い,比べる列
+e2 の山谷,1分足の左右2本,ai_assumption,,research_pdca/v7_scenes/code/step_bj_e2.py:23,押しの大きさ 2本未満/以上,,比べる列
+損切り s6,直近の5分足の山谷の1pip外,owner,5分足で合ってる,research_pdca/v7_scenes/code/step_ba3_table.py:34,s5/s6b/s7,M431。5分足の所は所有者の言葉。1pipはAIの仮(M164はATRの0.5倍と言う=食い違い),
+損切り s の斜めの線の外,ATR×0.5,material,ラインの明確な外側 (ATR×0.5以上の距離),research_pdca/v7_stops/code/stops.py:34,s5〜s7,,
+利確 t10 の壁,手前の日足・週足の壁,owner,Q7 利確の目標: 直近の主要な線,research_pdca/v7_scenes/code/check_step_ba4_by_designer.py:1,t7/t9,M162。「直近の主要な線」。何を主要とするかはAIの仮,
+利確÷損切り,2.0倍以上,material,RR 1:2以上,scripts/picture_gate.py:5,無し,決まり33(M347)も,
+主な組,e2×s6×t10×持つ(xA),ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,比べる列あり,PREREG_ROYAL1.md「主な組」。AIが決めた(FIX_HISTORY 167),比べる列
+降り方 xC,20本平均線の逆,ai_assumption,,research_pdca/v7_scenes/code/royal_engine_by_designer.py:24,xA/xB/xD,決まり25は平均線で乗る/降りる。20本はAIの仮,比べる列
+入り直し,1回だけ,ai_assumption,,research_pdca/v7_scenes/code/royal_engine_by_designer.py:94,あり/なし,SPEC_BJ_D65 §4,比べる列
+三角の抜けた後を見る長さ,5分足48本,ai_assumption,,research_pdca/v7_scenes/code/step_bl_table.py:16,無し,scenes の48本と同じ,
+でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,—,PREREG_ROYAL1.md の文。行番号はプログラムに無い(未実装),
+口座の計算,1回の損=元手の1%・1万通貨,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md,—,PREREG_ROYAL1.md の文。未実装,
+切り替わりを待って入る(主の入り方e2),e2(底→山→高い押し→山越え),owner,少なくとも切り替わったこと確認しないとおかしいと思うけど,research_pdca/v7_scenes/PREREG_ROYAL1.md:17,e0・e1,M515。形の細かい決め方はAIの仮,
+利確÷損切り(PREREG),2倍以上だけ入る,owner,利確が損切りの 2 倍以上ある時だけ入る,research_pdca/v7_scenes/PREREG_ROYAL1.md:17,K56_spread,M347。資料(RR 1:2以上)もある,
+目標(PREREG に出す数),1年で元手2倍,owner,毎年とりあえず元手2倍にしよう,research_pdca/v7_scenes/PREREG_ROYAL1.md:26,—,M244,
+目標の勝率,70%,material,損益分岐70%になるまでやり続けろ,research_pdca/v7_scenes/PREREG_ROYAL1.md:28,—,70%の意味はK66(所有者に未確認),
+主に数える組み合わせ,e2×s6×t10×持つ(xA),ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:17,"e0,e1/s5,s6b/t7,t9/xB,xC,xD",追記6まで。比べる列は1つずつ,比べる列
+前から持っている向きは主に数えない,"主1,564・重ね919",ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:65,重ねの919行を別に数える,,比べる列
+同じ抜けは先に入った1回,event_id,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:55,無し,,
+時計では降りない・同じ1分で両方なら損切り,M496,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:19,無し,M496は「これ意味ある?」という質問で、決まりの文ではない,
+損切りが手数料の3倍未満の印,3倍,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:45,止めない印の列,,比べる列
+線から入る値段の離れの区切り,5分足ATRの1倍・2倍,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:45,線からの離れ_ATR の列,,比べる列
+足の穴の区切り,1日以上・1時間足60本の中,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:46,足の穴の列,,比べる列
+押しの大きさの区切り,1分足2本分,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:23,step_bj3_e2_size,,比べる列
+入るまでが長い印,5分,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:50,late の列,,比べる列
+利確が遠い印,100 pips,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:58,利確100pips超 の列,,比べる列
+でたらめとの比べ・効いたの基準,200個/30回以上/2つの年で同じ向き/Holm 5%,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:31,無し,,
+年の分け方,2022-02-11〜01-31 と 02-01〜01-31,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:13,無し,,
+数える期間(PREREG),2022-02-11〜2024-01-31,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:12,無し,何度も使った期間,
+元手の計算,1回の損=元手の1%・1万通貨,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:27,無し,,
+上位の勝ちを抜く数,上位5回,ai_assumption,,research_pdca/v7_scenes/PREREG_ROYAL1.md:30,無し,,
+K22 斜めの線が近い幅,ATR×2,ai_assumption,,research_pdca/v7_scenes/code/step_bm3_build.py:99,near_1/near_4,,比べる列
+型の「平ら」,型の高さの10%以内,ai_assumption,,research_pdca/v7_scenes/code/step_bu_neck.py:61,k38_name_slope,,比べる列
+首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,ai_assumption,,research_pdca/v7_scenes/code/step_bu_neck.py:29,K38_name_prev / K33_name_only,手順CGで直し中,比べる列
+K29 戻りの帯が近い幅,1時間足ATR×1,ai_assumption,,research_pdca/v7_scenes/code/step_bm3_k29.py:20,K29_bm2,作りは step_bz_check.py の K29_fix,比べる列
+K43 戻りの深さと回数,0.3〜1.0ATR・1〜2回を条件にする,material,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想,research_pdca/v7_scenes/code/step_bm3_build.py:109,K43_returned / K43_bv,資料は「理想」。条件にしたのはAI(FIX_HISTORY 190)。深さの測り方もAIの読み,
+K53 二つの山・底の損切り,直近の5分足の山谷の外なら○,ai_assumption,,research_pdca/v7_scenes/code/step_bm3_build.py:109,K53_second,FIX_HISTORY 190,比べる列
+損切りが直前の値より内側の印,直前の5分足12本,ai_assumption,,research_pdca/v7_scenes/code/step_bm3_build.py:79,stop_inside_recent,,比べる列
+K34 の主の列の幅,body05(0.5ATR),ai_assumption,,research_pdca/v7_scenes/code/step_bf5_table.py:40,K34_close05 / K34_body10,0.5ATRは資料にあるが、実体で測るのはAIの決め,比べる列
+線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,ai_assumption,,research_pdca/v7_scenes/CASEBOOK_PLAN.md,無し,数える前の決まりには入らない。M709,

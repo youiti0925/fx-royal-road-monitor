@@ -67,7 +67,7 @@ def main(nos):
             line = di(line)
         if no <= 3:
             ic, ib, kn = at5(q.cross_t), at5(q.brk), at5(q.line_known_t)
-            mk = [(ic, float(m5["c"][ic]), "線の先の最初", BLUE, sg > 0), (ib, float(m5["c"][ib]), "表の抜け(brk)", RED, sg < 0)]
+            mk = [(ic, float(m5["h" if sg > 0 else "l"][ic]), "線の先の最初", BLUE, sg > 0), (ib, float(m5["l"][ic:ib + 1].min() if sg > 0 else m5["h"][ic:ib + 1].max()), "表の抜け(brk)", RED, sg < 0)]
             lines = [(GOLD, line)]
             if q.late_cause.startswith("B"):
                 L = line(ib); lines.append((GREY, L + sg * read.Z))
@@ -82,7 +82,7 @@ def main(nos):
         elif no == 4:
             k5 = I["k5"].loc[i]; ic_, eD = at5(k5.C_t), at5(k5.D_t); far = m5["h"] if sg > 0 else m5["l"]
             seg = far[ic_ + 1:eD + 1] * sg; j = ic_ + 1 + int(np.argmax(seg))
-            mk = [(at5(k5[f"{k}_t"]), float(k5[f"{k}_px"]), k, BLUE, ((k == "B") == (sg > 0)) and k != "D") for k in "ABCD"] + [(j, float(far[j]), "C の後に B より先(一番先)", RED, sg > 0)]
+            mk = [(at5(k5[f"{k}_t"]), float(k5[f"{k}_px"]), k, BLACK if k == "D" else BLUE, ((k == "B") == (sg > 0)) and k != "D") for k in "ABCD"] + [(j, float(far[j]), "C の後に B より先(一番先)", RED, sg > 0)]
             heads = [f"CA 4  {i}  {q['向き']}  {name}", f"C の後に B より先へ {q.ext_after_c_unit} 本分({q.ext_after_c_pips}pips)。4点は場面の時刻まで", "B は C の足より前までの一番遠い所なので、この伸びは B に入らない"]
             save(4, heads, dict(i0=max(0, at5(k5.A_t) - 8), i1=n5, title="5分足(日本時間。入る時刻まで)", marks=mk, lines=[(GOLD, line)]),
                  dict(i0=max(at1(k5.B_t) - 20, n1 - 240), i1=n1, title="1分足", marks=[], lines=[(GOLD, float(line(eD)))]))

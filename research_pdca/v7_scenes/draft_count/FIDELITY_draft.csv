@@ -1,63 +1,63 @@
 id,status,where,note,state,table_column,missing_parts,where_also
-K01,missing,research_pdca/v7_checks/code/checks.py:k01,一部。items45のK01は「集めた」の意味の○(逆向きでも○)。向きの答えK01_agreeは2対2・材料不足の扱いがAIの仮。1枚の表に未反映,一部,step_bh_table:K01_agree(前の列 items45:K01),items45のK01は「集めた」の意味の○(逆向きでも○)。向きの答えK01_agreeは2対2・材料不足の扱いがAIの仮。1枚の表に未反映,research_pdca/v7_scenes/code/step_bh_table.py:text_cols
-K02,missing,research_pdca/v7_guard/code/d05_06.py:d05,一部。要人発言が足りない(ECB/BOE発言・地区連銀総裁・議事要旨・理事講演・財務官の単独発言)。期間全部は覆っていない(分からないが残る),一部,step_bg2_table:K02_2y,要人発言が足りない(ECB/BOE発言・地区連銀総裁・議事要旨・理事講演・財務官の単独発言)。期間全部は覆っていない(分からないが残る),research_pdca/v7_scenes/code/step_bg2_table.py:announced_at
-K03,missing,research_pdca/v7_stops/code/stops.py:k03,一部。K02が名前を挙げた指標だけを見る。他の指標が60分以内でも○(米小売・日本CPI/GDP・短観・ISM),一部,items45:K03,K02が名前を挙げた指標だけを見る。他の指標が60分以内でも○(米小売・日本CPI/GDP・短観・ISM),
+K01,missing,research_pdca/v7_scenes/code/step_bh_table.py:text_cols,一部。向きの答えの「中立は分からない」扱いはAIの仮。今の列(K01_agree)だけの絵は少ない,一部,step_cd_trades:K01,向きの答えの「中立は分からない」扱いはAIの仮。今の列(K01_agree)だけの絵は少ない,
+K02,missing,research_pdca/v7_scenes/code/step_bg2_table.py:main,一部。地区連銀などの発言・金融庁の無い日が未収集(分からない257),一部,step_cd_trades:K02,地区連銀などの発言・金融庁の無い日が未収集(分からない257),
+K03,missing,research_pdca/v7_stops/code/stops.py:k03,一部。ISM・米小売を強い指標に入れていない,一部,step_cd_trades:K03,ISM・米小売を強い指標に入れていない,
 K04,missing,,所有者の答えが要る(K04を名指しした言葉が無い)。所有者の決め待ち:発表の前後の幅(30分/60分)。今のプログラムは60分だけ。近い言葉: M061はファンダが大事という言葉で幅は決めていない,所有者待ち,,所有者の決め待ち:発表の前後の幅(30分/60分)。今のプログラムは60分だけ,
-K05,missing,research_pdca/v7_guard/code/d05_06.py:d06,一部。発言の記録が無い行は分からない。円の組に印を付ける列が無い(K05_yen_flagは分からない行だけ),一部,step_bg2_table:K05_2y(別案 K05_announced),発言の記録が無い行は分からない。円の組に印を付ける列が無い(K05_yen_flagは分からない行だけ),research_pdca/v7_scenes/code/step_bg2_table.py:announced_at
-K06,missing,research_pdca/v7_scenes/code/items45.py:one,一部。急落は24時間の1時間足の下げだけ(長さ・大きさはAIの仮)。急落中でも他の項目は普通に○×(無効の印が無い)。急騰の売り×は資料に無いAIの決め,一部,step_bf2_table:K06_now,急落は24時間の1時間足の下げだけ(長さ・大きさはAIの仮)。急落中でも他の項目は普通に○×(無効の印が無い)。急騰の売り×は資料に無いAIの決め,research_pdca/v7_scenes/code/step_bf2_table.py:derive
-K07,implemented,research_pdca/v7_items/code/items.py:k07,入っている。自分の項目の指摘は無い。流れ4つが読めれば○(記録の項目なので×は出にくい)。同じ絵の半分4枚はK13〜K15の指摘,入っている,items45:K07,,
-K08,missing,research_pdca/v7_items/code/items.py:k08,一部。週足を入れるか・流れだけか形もかが未決。1時間足を見ない。どれを答えにするか未決,一部,"step_bh_table:K08_strict_fs(別案 strict_flow,w_fs,w_flow)",週足を入れるか・流れだけか形もかが未決。1時間足を見ない。どれを答えにするか未決,research_pdca/v7_scenes/code/step_bh_table.py:row
-K09,missing,research_pdca/v7_checks/code/checks.py:k09,一部。中の足(1時間足の線・形)の段が無い。×でも止めない。別の根拠として下の足の合図だけが残る,一部,step_be K09(g1/g2の作り直し),中の足(1時間足の線・形)の段が無い。×でも止めない。別の根拠として下の足の合図だけが残る,
-K10,missing,research_pdca/v7_scenes/code/step_ba_table.py:levels,一部。items45は全部まだ。どの足のATRかが未決(4通り)。線の集め方が2通り,一部,"step_ba2_table:K10s_tf(h1,h4,d の4通り)",items45は全部まだ。どの足のATRかが未決(4通り)。線の集め方が2通り,research_pdca/v7_scenes/code/step_ba2_table.py:more
+K05,missing,research_pdca/v7_scenes/code/step_bg2_table.py:main,一部。介入を言った日の買い9行がK05_2yでは○(K05_announcedは×),一部,step_cd_trades:K05,介入を言った日の買い9行がK05_2yでは○(K05_announcedは×),
+K06,missing,research_pdca/v7_scenes/code/step_bs_k06.py:14,一部。急落の大きさはATR3倍(AIの仮)。BR_01は急落の直後の買いが○。直した列(K06_fix_after_rise_only)を新しい絵で確かめていない,一部,step_cd_trades:K06,急落の大きさはATR3倍(AIの仮)。BR_01は急落の直後の買いが○。直した列(K06_fix_after_rise_only)を新しい絵で確かめていない,
+K07,implemented,research_pdca/v7_items/code/items.py:k07,入っている。自分の項目の指摘は無い。流れが読めれば○の記録の項目で、×は出ない,入っている,step_cd_trades:K07,,
+K08,missing,research_pdca/v7_scenes/code/step_bh_table.py:row,一部。strict_fsとstrict_flowのどちらか、週足を入れるかが未決,一部,step_cd_trades:K08,strict_fsとstrict_flowのどちらか、週足を入れるかが未決,
+K09,missing,research_pdca/v7_scenes/code/step_by_k09.py:answer,一部。BYの後に広げた列(K09_fix_wide)だけの絵が無い。戻りの先の後の通り抜けも「届いた」,一部,step_cd_trades:K09,BYの後に広げた列(K09_fix_wide)だけの絵が無い。戻りの先の後の通り抜けも「届いた」,
+K10,missing,research_pdca/v7_scenes/code/step_ba2_table.py:more,一部。線と見る足のATRが資料に無く4通り。K10の○でも目では壁が近い絵がある(BM3),一部,step_cd_trades:K10,線と見る足のATRが資料に無く4通り。K10の○でも目では壁が近い絵がある(BM3),
 K11,missing,,所有者の答えが要る(K11を名指しした言葉が無い)。上の足がレンジの時:v7の決めはM162/M164の4時間足の向き。M164の言葉はあるがK11と書いていない。近い言葉: M164,所有者待ち,,上の足がレンジの時:v7の決めはM162/M164の4時間足の向き。M164の言葉はあるがK11と書いていない,
 K12,missing,,所有者の答えが要る(K12を名指しした言葉が無い)。どの足が上の足で、食い違いの時どれが勝つか:週足・1時間足の扱い未決。M164はレンジの場合だけ。近い言葉: M164,所有者待ち,,どの足が上の足で、食い違いの時どれが勝つか:週足・1時間足の扱い未決。M164はレンジの場合だけ,
-K13,missing,research_pdca/v7_items/code/items.py:k13,作業中。作業中(手順BI・未確認)。items45のK13は山谷2つがあるかだけで×が出ない,作業中,items45:K13/step_bi k13_*,作業中(手順BI・未確認)。items45のK13は山谷2つがあるかだけで×が出ない,research_pdca/v7_reading/code/read.py:shape
-K14,missing,research_pdca/v7_items/code/items.py:k14,作業中。作業中(手順BI・未確認)。items45は5分足の押し安値・戻り高値だけ,作業中,items45:K14/step_bi k14_*,作業中(手順BI・未確認)。items45は5分足の押し安値・戻り高値だけ,research_pdca/v7_items/code/items.py:k14_break
-K15,missing,research_pdca/v7_items/code/items.py:k15,一部。比べる相手が「流れ」でダウの形ではない。直した列でも4枚外れ(FIX_HISTORY 149)。×でも止めない,一部,step_bf3_table:K15_big,比べる相手が「流れ」でダウの形ではない。直した列でも4枚外れ(FIX_HISTORY 149)。×でも止めない,research_pdca/v7_scenes/code/step_bf3_table.py:derive
+K13,missing,research_pdca/v7_scenes/code/step_bx_fix.py:15,一部。全行○の記録の項目。見分けは足ごとの向きの列で、1時間の「レンジ」が目と違う絵がある,一部,step_cd_trades:K13,全行○の記録の項目。見分けは足ごとの向きの列で、1時間の「レンジ」が目と違う絵がある,
+K14,missing,research_pdca/v7_scenes/code/step_bt_k14.py:row,一部。どの足の崩れを答えにするかはAIの決め。古すぎる線の絵がある,一部,step_cd_trades:K14,どの足の崩れを答えにするかはAIの決め。古すぎる線の絵がある,
+K15,missing,research_pdca/v7_scenes/code/step_bf3_table.py:derive,一部。3枚で目と合わない(BF3_02・03・22),一部,step_cd_trades:K15,3枚で目と合わない(BF3_02・03・22),
 K16,missing,,所有者の答えが要る(K16を名指しした言葉が無い)。ダウの山谷の大きさ:read.WING=週日4h1h 5本・15分5分 2本。AIの仮。近い言葉: なし,所有者待ち,,ダウの山谷の大きさ:read.WING=週日4h1h 5本・15分5分 2本。AIの仮,
-K17,missing,research_pdca/v7_items/code/items.py:k17,一部。直した列は×が0(確かめられない)。線の端を左右どちらでも良いか未決。斜めの線以外は対象外,一部,"step_bf2_table:K17_both(別 K17,K17_spread)",直した列は×が0(確かめられない)。線の端を左右どちらでも良いか未決。斜めの線以外は対象外,research_pdca/v6/code/v6h.py;research_pdca/v7_scenes/code/step_bf2_table.py:derive
-K18,missing,research_pdca/v7_items/code/items.py:k18,一部。「一番急」か「一番外」のどちらかで○。両方を求めるかは未決,一部,step_be_table:K18_j1_either(別 j2_both),「一番急」か「一番外」のどちらかで○。両方を求めるかは未決,
+K17,missing,research_pdca/v7_scenes/code/step_bf2_table.py:derive,一部。斜め以外は対象外(主1322)。×が出ない(触れが端に固まる),一部,step_cd_trades:K17,斜め以外は対象外(主1322)。×が出ない(触れが端に固まる),
+K18,missing,research_pdca/v7_items/code/items.py:k18,一部。「どちらか」か「両方」かが未決,一部,step_cd_trades:K18,「どちらか」か「両方」かが未決,
 K19,missing,,所有者の答えが要る(K19を名指しした言葉が無い)。触れたと見る近さ・急と外が食い違う時:±0.25ATR。所有者M039は「ある程度近くても」。近い言葉: M039(数字なし),所有者待ち,,触れたと見る近さ・急と外が食い違う時:±0.25ATR。所有者M039は「ある程度近くても」,
-K20,missing,research_pdca/v7_items/code/items.py:k20,作業中。作業中(手順BI・未確認)。足した条件で持ち主の線が消える行が×,作業中,items45:K20/step_bi k20_*,作業中(手順BI・未確認)。足した条件で持ち主の線が消える行が×,
+K20,missing,research_pdca/v7_scenes/code/step_bi3_table.py:k20,一部。×が主1418/1564。持ち主の線の条件で消える形,一部,step_cd_trades:K20,×が主1418/1564。持ち主の線の条件で消える形,
 K21,missing,,所有者の答えが要る(K21を名指しした言葉が無い)。ろうそくの体を横切る線を線にするか:終値で割らない(足した条件)。未決。近い言葉: なし,所有者待ち,,ろうそくの体を横切る線を線にするか:終値で割らない(足した条件)。未決,
-K22,missing,research_pdca/v7_items/code/items.py:k22,作業中。作業中(手順BI・未確認)。斜めの線の場面だけ○。×が出ない,作業中,items45:K22/step_bi k22_*,作業中(手順BI・未確認)。斜めの線の場面だけ○。×が出ない,
-K23,missing,research_pdca/v7_items/code/items.py:k23,一部。どの線・どのkを答えにするか未決。items45のK23は古い。斜め・首は対象外,一部,step_bc5_table:bc5_K23_any4_1_k05,どの線・どのkを答えにするか未決。items45のK23は古い。斜め・首は対象外,research_pdca/v7_scenes/code/step_bc5_table.py:count5
-K24,missing,research_pdca/v7_items/code/items.py:k24,一部。帯は場面の線±0.25ATRだけ(フィボ帯・役割の線の帯は答えに使わない)。反転の合図の決め方が4通りで未決,一部,step_bb6_rows:k24_reject3_wick05,帯は場面の線±0.25ATRだけ(フィボ帯・役割の線の帯は答えに使わない)。反転の合図の決め方が4通りで未決,research_pdca/v7_scenes/code/step_bb6_table.py:columns
-K25,missing,research_pdca/v7_items/code/items.py:k25,作業中。作業中(手順BI・未確認)。items45はどちらに抜けても○,作業中,step_bf3_table:K25_clean/step_bi k25a_*,作業中(手順BI・未確認)。items45はどちらに抜けても○,research_pdca/v7_scenes/code/step_bf3_table.py:derive
+K22,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,一部。斜めが2ATR以内を近いとする倍率はAIの仮。水平はほぼいつも近くにあり見分けない,一部,step_cd_trades:K22,斜めが2ATR以内を近いとする倍率はAIの仮。水平はほぼいつも近くにあり見分けない,
+K23,missing,research_pdca/v7_scenes/code/step_bc5_table.py:one,作業中。手順CGで直し中。どの線の答えかが一覧で分からない,作業中,step_cd_trades:K23,手順CGで直し中。どの線の答えかが一覧で分からない,
+K24,missing,research_pdca/v7_scenes/code/step_bb6_table.py:columns,作業中。手順CCで照らし中。書いた決まりと作り直しが合わない行が573。反転の合図が弱い○の絵がある,作業中,step_cd_trades:K24,手順CCで照らし中。書いた決まりと作り直しが合わない行が573。反転の合図が弱い○の絵がある,
+K25,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,一部。三角以外は前の決め。10%平らはAIの仮。K38と違う名前が出る絵がある,一部,step_cd_trades:K25,三角以外は前の決め。10%平らはAIの仮。K38と違う名前が出る絵がある,
 K26,missing,,所有者の答えが要る(K26を名指しした言葉が無い)。チャネル線の抜けの判定と「売り圧力」:チャネルの項目がプログラムに無い。近い言葉: なし,所有者待ち,,チャネル線の抜けの判定と「売り圧力」:チャネルの項目がプログラムに無い,
-K27,missing,research_pdca/v7_items/code/items.py:k27,作業中。作業中(手順BI・未確認)。×でも抜けただけの場面が残る,作業中,items45:K27/step_bi k27_*,作業中(手順BI・未確認)。×でも抜けただけの場面が残る,research_pdca/v7_items/code/items.py:k27_cluster
-K28,missing,research_pdca/v7_reading/code/read.py:levels,一部。ATRが線の足でなく5分足(AIの仮)。作り方から全行○で×の確かめができない,一部,items45:K28,ATRが線の足でなく5分足(AIの仮)。作り方から全行○で×の確かめができない,
-K29,missing,research_pdca/v7_items/code/items.py:k29,一部。3つ(戻り・首/型・役割の線)が同じ値段かを答えに使わない(K37未決)。列が何通りもあって未決,一部,step_bd3_table:k29_now_h4,3つ(戻り・首/型・役割の線)が同じ値段かを答えに使わない(K37未決)。列が何通りもあって未決,research_pdca/v7_scenes/code/step_bd3_table.py:one
-K30,missing,research_pdca/v7_items/code/items.py:k30,作業中。作業中(手順BI・未確認)。2軸と3軸が同じ○(ロットを小さくする印はstep_bi側)。×でも行は残る,作業中,step_bd3_table:k30_now_h4,作業中(手順BI・未確認)。2軸と3軸が同じ○(ロットを小さくする印はstep_bi側)。×でも行は残る,research_pdca/v7_scenes/code/step_bd3_table.py:one
-K31,missing,research_pdca/v7_items/code/items.py:k31,作業中。作業中(手順BI・未確認)。61.8%を超えても○。流れ全部(B)か最後の一区切り(A)かは所有者の決め(M164/M167/M168)の範囲確認が要る,作業中,step_bd_table:K31/step_bi k31A_*・k31B_*,作業中(手順BI・未確認)。61.8%を超えても○。流れ全部(B)か最後の一区切り(A)かは所有者の決め(M164/M167/M168)の範囲確認が要る,research_pdca/v7_items/code/items.py:wave_a
+K27,missing,research_pdca/v7_scenes/code/step_bi_table.py:k27_cols,一部。急落が前の箱に入ると○。元の比か実体の比か未決,一部,step_cd_trades:K27,急落が前の箱に入ると○。元の比か実体の比か未決,
+K28,missing,research_pdca/v7_reading/code/read.py:levels,一部。5分足では抜け、15分足ではうろうろの○がある。比べる列K28_bv,一部,step_cd_trades:K28,5分足では抜け、15分足ではうろうろの○がある。比べる列K28_bv,
+K29,missing,research_pdca/v7_scenes/code/step_bm3_k29.py:main,一部。○は主2行だけ。近さ1時間ATR1つはAIの仮,一部,step_cd_trades:K29,○は主2行だけ。近さ1時間ATR1つはAIの仮,
+K30,missing,research_pdca/v7_scenes/code/step_bm3_build.py:k30_new,一部。Bの首の決めがK33と一緒に直し中の影響を受ける。○の軸の数の絵が少ない,一部,step_cd_trades:K30,Bの首の決めがK33と一緒に直し中の影響を受ける。○の軸の数の絵が少ない,
+K31,missing,research_pdca/v7_scenes/code/step_bi3_table.py:k31,一部。帯の中か届いたかが未決。対象外が主818,一部,step_cd_trades:K31,帯の中か届いたかが未決。対象外が主818,
 K32,missing,,所有者の答えが要る(K32を名指しした言葉が無い)。フィボの波と足:M164で流れの始点→端、4時間足。足はM164に書いていない。近い言葉: M164,所有者待ち,,フィボの波と足:M164で流れの始点→端、4時間足。足はM164に書いていない,
-K33,missing,research_pdca/v7_items/code/items.py:k33,一部。型の抜けを見たのはk33_now。前に首を抜けていれば戻っても○の列が別にある。軸に数えないだけで×の行も残る,一部,step_bd3_table:k33_now,型の抜けを見たのはk33_now。前に首を抜けていれば戻っても○の列が別にある。軸に数えないだけで×の行も残る,research_pdca/v7_scenes/code/step_bd3_table.py:one
-K34,missing,research_pdca/v7_items/code/items.py:k34,一部。型を作る式と同じで×が出にくい。間の戻りの深さを見ない。三尊は対象外,一部,step_bf5_table:K34_body05,型を作る式と同じで×が出にくい。間の戻りの深さを見ない。三尊は対象外,research_pdca/v7_scenes/code/step_bf5_table.py:derive
+K33,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,作業中。手順CGで直し中。三つの山・三つの底を読んでいない(FIX_HISTORY 194),作業中,step_cd_trades:K33,手順CGで直し中。三つの山・三つの底を読んでいない(FIX_HISTORY 194),
+K34,missing,research_pdca/v7_scenes/code/step_bf5_table.py:derive,一部。下げの後の横ばいが○(BF5_14・17)。body05かclose05かが未決,一部,step_cd_trades:K34,下げの後の横ばいが○(BF5_14・17)。body05かclose05かが未決,
 K35,missing,,所有者の答えが要る(K35を名指しした言葉が無い)。三尊の数字(頭の高さ・肩の対称):首の型は0.5ATR以内など。見本を所有者に見せていない。近い言葉: なし,所有者待ち,,三尊の数字(頭の高さ・肩の対称):首の型は0.5ATR以内など。見本を所有者に見せていない,
-K36,missing,research_pdca/v7_items/code/items.py:k36,一部。もみ合いを区別できない(FIX_HISTORY 125〜131)。「同じ値段」の幅は4時間足ATR(AIの仮),一部,step_bd_table:K36(=k36_v8),もみ合いを区別できない(FIX_HISTORY 125〜131)。「同じ値段」の幅は4時間足ATR(AIの仮),research_pdca/v7_scenes/code/step_bd_table.py:row
+K36,missing,research_pdca/v7_scenes/code/step_bd_table.py:row,一部。割れ・広い・もみ合いを×にまとめた。作り直しと合わない理由不明が1543行,一部,step_cd_trades:K36,割れ・広い・もみ合いを×にまとめた。作り直しと合わない理由不明が1543行,
 K37,missing,,所有者の答えが要る(K37を名指しした言葉が無い)。同じ値段の帯の幅:K29で値段の離れを記録するだけ。未決。近い言葉: M162は「帯の少し外でもよい」だけ,所有者待ち,,同じ値段の帯の幅:K29で値段の離れを記録するだけ。未決,
-K38,missing,research_pdca/v7_items/code/items.py:k38,作業中。作業中(手順BI・未確認)。名前が付いたかだけ。向き・流れと合わせる式が無い(step_bi k38_with_flow_*は未確認),作業中,items45:K38/step_bi k38_*,作業中(手順BI・未確認)。名前が付いたかだけ。向き・流れと合わせる式が無い(step_bi k38_with_flow_*は未確認),
-K39,missing,research_pdca/v7_scenes/code/step_be_table.py:k39_cols,一部。items45は「付けられない」。比べる列は3通りで、使う・使わないの答えが無い。所有者が比べた印が無い,一部,"step_be K39_v1/v2/v3,K39_same",items45は「付けられない」。比べる列は3通りで、使う・使わないの答えが無い。所有者が比べた印が無い,research_pdca/v7_scenes/code/step_be_rows.py:old_new
-K40,missing,research_pdca/v7_items/code/items.py:k40,作業中。作業中(手順BI・未確認)・1枚の表への戻し(手順BM)は作業中。帯に場面の線±0.25ATRも入る。×の行も残る,作業中,"step_bm_derived:K40_h56/step_bi k40_up_a,b",作業中(手順BI・未確認)・1枚の表への戻し(手順BM)は作業中。帯に場面の線±0.25ATRも入る。×の行も残る,research_pdca/v7_scenes/code/step_bm_k40.py:one
-K41,missing,research_pdca/v7_items/code/items.py:k41,一部。名前ごとの全部の印ではない。入る向きと逆の名前だけでも○の列がある,一部,step_be_table:K41_k1_named,名前ごとの全部の印ではない。入る向きと逆の名前だけでも○の列がある,research_pdca/missing_items/code/items.py:candle
-K42,missing,research_pdca/v7_items/code/items.py:k42,作業中。作業中(手順BI・未確認)。items45は最新の5分足1本だけ。2ATRの列が無い,作業中,items45:K42/step_bi k42_*,作業中(手順BI・未確認)。items45は最新の5分足1本だけ。2ATRの列が無い,research_pdca/missing_items/code/items.py:confirm
-K43,missing,research_pdca/v7_items/code/items.py:k43,一部。行がK43○の場面だけで全部○。深さ・回数の測り方が6通りで未決。3回以上でも○,一部,items45:K43/step_bb_royal・step_bb2,行がK43○の場面だけで全部○。深さ・回数の測り方が6通りで未決。3回以上でも○,research_pdca/v7_scenes/code/step_bb2_table.py:reject
-K44,missing,research_pdca/v7_checks/code/checks.py:k44_rule,一部。items45は「付けられない」。追加2年の表の値は1枚の表に未反映。指標を外して出し直した照合は設計者の別計算が未,一部,step_be_table:K44,items45は「付けられない」。追加2年の表の値は1枚の表に未反映。指標を外して出し直した照合は設計者の別計算が未,research_pdca/v7_scenes/code/step_be_k44.py:block
-K45,missing,research_pdca/v7_checks/code/checks.py:k45,作業中。作業中(手順BI・未確認)。スクイーズでも○。×が出ない。設定値はK46(所有者),作業中,items45:K45/step_bi k45_*,作業中(手順BI・未確認)。スクイーズでも○。×が出ない。設定値はK46(所有者),research_pdca/missing_items/code/items.py:candle
+K38,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,作業中。手順CGで直し中。名前は合っても型に見えない物がある。三つの山・底を読まない,作業中,step_cd_trades:K38,手順CGで直し中。名前は合っても型に見えない物がある。三つの山・底を読まない,
+K39,missing,research_pdca/v7_scenes/code/items45.py:one,無し。全行「付けられない」。○×を付けていない(比べる列はある),無し,step_cd_trades:K39,全行「付けられない」。○×を付けていない(比べる列はある),
+K40,missing,research_pdca/v7_scenes/code/step_bs_k40.py:one,一部。どの帯の何の足かを残した列の違い0は設計者が別に確かめていない(FIX_HISTORY 180),一部,step_cd_trades:K40,どの帯の何の足かを残した列の違い0は設計者が別に確かめていない(FIX_HISTORY 180),
+K41,missing,research_pdca/v7_scenes/code/step_bm2_build.py:derived,一部。K40と足をそろえた列だけの項目別の絵の記録が無い,一部,step_cd_trades:K41,K40と足をそろえた列だけの項目別の絵の記録が無い,
+K42,missing,research_pdca/v7_scenes/code/step_bi_table.py:k42_since,一部。今の列(抜けた足からの1ATR)だけを見た絵は3枚。抜けた足を含むかはAIの読み,一部,step_cd_trades:K42,今の列(抜けた足からの1ATR)だけを見た絵は3枚。抜けた足を含むかはAIの読み,
+K43,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,一部。深さの測り方はAIの読み。直した後は一覧の絵だけで確かめた,一部,step_cd_trades:K43,深さの測り方はAIの読み。直した後は一覧の絵だけで確かめた,
+K44,missing,research_pdca/v7_scenes/code/step_be_k44.py:table,一部。全行○の記録。指標を外して同じ場面が出る事だけ確かめた,一部,step_cd_trades:K44,全行○の記録。指標を外して同じ場面が出る事だけ確かめた,
+K45,missing,research_pdca/v7_scenes/code/step_bi_table.py:k45_cols,一部。指標の読み方と設定はAIの仮(K46は所有者)。×が主572だが項目別の絵の記録が無い,一部,step_cd_trades:K45,指標の読み方と設定はAIの仮(K46は所有者)。×が主572だが項目別の絵の記録が無い,
 K46,missing,,所有者の答えが要る(K46を名指しした言葉が無い)。指標の設定:SMA20/75・RSI14・MACD12-26-9・BB20 2σ(AIの仮)。近い言葉: なし,所有者待ち,,指標の設定:SMA20/75・RSI14・MACD12-26-9・BB20 2σ(AIの仮),
-K47,missing,research_pdca/v7_checks/code/checks.py:k47,一部。8項目の一部は古い答え(K09・K33・K36・K40・K42)を使う。ファンダは金利差だけ。K47の答えは記録できたかで常に○。K53が渡っていない行がある。1枚の表に8列が無い,一部,step_be K47_*,8項目の一部は古い答え(K09・K33・K36・K40・K42)を使う。ファンダは金利差だけ。K47の答えは記録できたかで常に○。K53が渡っていない行がある。1枚の表に8列が無い,research_pdca/v7_scenes/code/step_be_table.py:recompute
-K48,missing,research_pdca/v7_checks/code/checks.py:k48,一部。×でも止めない。分からないは見送りにしない。1枚の表に未反映,一部,step_be K48,×でも止めない。分からないは見送りにしない。1枚の表に未反映,
-K49,missing,research_pdca/v7_checks/code/checks.py:k49,一部。古いK40・K42・K17を使う。「線」軸が場面の線を数えず分からないになる絵5/12。同じ値段の帯で重なるかを見ない,一部,step_be K49_*,古いK40・K42・K17を使う。「線」軸が場面の線を数えず分からないになる絵5/12。同じ値段の帯で重なるかを見ない,
-K50,missing,research_pdca/v7_checks/code/checks.py:k50,一部。場面の線が必ずあるので問2は常に○。6番はK53待ちで分からない行がある。×でも行は残る,一部,step_be K50_*,場面の線が必ずあるので問2は常に○。6番はK53待ちで分からない行がある。×でも行は残る,
+K47,missing,research_pdca/v7_scenes/code/step_bm3_build.py:recompute,一部。材料の項目の直し(K33・K23・K38)の後に作り直しが要る,一部,step_cd_trades:K47,材料の項目の直し(K33・K23・K38)の後に作り直しが要る,
+K48,missing,research_pdca/v7_scenes/code/step_bm3_build.py:recompute,一部。同上。8つ全部○は一部,一部,step_cd_trades:K48,同上。8つ全部○は一部,
+K49,missing,research_pdca/v7_scenes/code/step_bm3_build.py:recompute,一部。線の軸が全行○で見分けない,一部,step_cd_trades:K49,線の軸が全行○で見分けない,
+K50,missing,research_pdca/v7_scenes/code/step_bm3_build.py:recompute,一部。問2が全行○。K33・K43の直し待ち,一部,step_cd_trades:K50,問2が全行○。K33・K43の直し待ち,
 K51,missing,,所有者の答えが要る(K51を名指しした言葉が無い)。3軸・5軸・8項目の関係:3つとも別の列で出している。近い言葉: なし,所有者待ち,,3軸・5軸・8項目の関係:3つとも別の列で出している,
-K52,missing,research_pdca/v7_guard/code/freeze.py:freeze,一部。主な組s6×t10は数える前の決まり(PREREG_ROYAL1)にあるが、入った後に動かせない封(freeze)をその組に掛けていない。1枚の表はまだ,一部,step_bm_derived:K52_s6t10,主な組s6×t10は数える前の決まり(PREREG_ROYAL1)にあるが、入った後に動かせない封(freeze)をその組に掛けていない。1枚の表はまだ,research_pdca/v7_scenes/code/step_ba_table.py:one
-K53,missing,research_pdca/v7_scenes/code/step_ba_table.py:one,作業中。作業中(手順BI・未確認)(右肩・78.6%・実体抜けの列)。入り方ごとに1つ選ぶ答えが無い。主案s6はAIの決め,作業中,step_ba K53_s6 (step_bm_map),作業中(手順BI・未確認)(右肩・78.6%・実体抜けの列)。入り方ごとに1つ選ぶ答えが無い。主案s6はAIの決め,research_pdca/v7_scenes/code/step_ba2_table.py:more
-K54,missing,research_pdca/v7_scenes/code/step_ba_table.py:one,一部。作り方から常に○。ATR倍数/固定幅でないかを確かめる×の道が無い,一部,step_ba K54_s6 (step_bm_map),作り方から常に○。ATR倍数/固定幅でないかを確かめる×の道が無い,research_pdca/v7_stops/code/stops.py:k54
+K52,missing,research_pdca/v7_scenes/code/step_bm_build.py:derived,一部。値段があれば○。封は試しだけで本番はまだ(step_cb_seal),一部,step_cd_trades:K52,値段があれば○。封は試しだけで本番はまだ(step_cb_seal),
+K53,missing,research_pdca/v7_scenes/code/step_bm3_build.py:lines,一部。二つ目の山の扱いを直した後、直近の値より内側の損切りの絵がある(印の列),一部,step_cd_trades:K53,二つ目の山の扱いを直した後、直近の値より内側の損切りの絵がある(印の列),
+K54,missing,research_pdca/v7_scenes/code/step_bm_build.py:derived,一部。構造で置くので作り方から○。×が出ない,一部,step_cd_trades:K54,構造で置くので作り方から○。×が出ない,
 K55,missing,,所有者の答えが要る(K55を名指しした言葉が無い)。損切りの「少し外」:s6は1pip外。M164はATRの0.5倍と言っている(食い違い。所有者に確認が要る)。近い言葉: M164,所有者待ち,,損切りの「少し外」:s6は1pip外。M164はATRの0.5倍と言っている(食い違い。所有者に確認が要る),
-K56,missing,research_pdca/v7_scenes/code/check_step_ba4_by_designer.py,一部。t10を作るプログラムが「確かめ」のスクリプトの中にある。利確・損切りの組が1つに固定されたのはPREREGの文だけ。1枚の表はまだ,一部,step_ba5_t10:K56_s6_t10,t10を作るプログラムが「確かめ」のスクリプトの中にある。利確・損切りの組が1つに固定されたのはPREREGの文だけ。1枚の表はまだ,scripts/picture_gate.py:check
-K57,missing,research_pdca/v7_scenes/code/step_ba_table.py:one,一部。RR2以上を満たさない行が多い(その行は見送り)。型の高さの利確は型がある行だけ。「主要」の決め方はAIの仮(1円のキリ番を含む),一部,step_bm_derived:K57_t10,RR2以上を満たさない行が多い(その行は見送り)。型の高さの利確は型がある行だけ。「主要」の決め方はAIの仮(1円のキリ番を含む),research_pdca/v7_scenes/code/step_ba3_table.py:more
+K56,missing,research_pdca/v7_scenes/code/check_step_ba4_by_designer.py:34,一部。主1564のうち12行がK56=×(倍率は2倍以上)。この列は入り方e2の値段で付け直されていない,一部,step_cd_trades:K56,主1564のうち12行がK56=×(倍率は2倍以上)。この列は入り方e2の値段で付け直されていない,
+K57,missing,research_pdca/v7_scenes/code/step_bm_build.py:derived,一部。利確は必ず線に置くので×が出ない。遠い利確が途中の山を飛ばす絵がある,一部,step_cd_trades:K57,利確は必ず線に置くので×が出ない。遠い利確が途中の山を飛ばす絵がある,
 K58,missing,,所有者の答えが要る(K58を名指しした言葉が無い)。値幅と支え抵抗が食い違う時・利確:主な組はt10(手前の壁)。M162「直近の主要な線」。近い言葉: M162(3点のうち1点),所有者待ち,,値幅と支え抵抗が食い違う時・利確:主な組はt10(手前の壁)。M162「直近の主要な線」,
-K59,missing,,無し。1回ごとの振り返りの列・値が無い。数えた後に書く(M703)。scripts/review_gate.py は次の回を止める仕組みで、王道の数える回はまだ無い,無し,(列なし。items45はまだ),1回ごとの振り返りの列・値が無い。数えた後に書く(M703)。scripts/review_gate.py は次の回を止める仕組みで、王道の数える回はまだ無い,
+K59,missing,research_pdca/v7_scenes/code/items45.py:one,無し。全行「まだ」。数えた後に書く(M703),無し,step_cd_trades:K59,全行「まだ」。数えた後に書く(M703),
 K60,missing,,所有者の答えが要る(K60を名指しした言葉が無い)。数える前に見本チャートを所有者に見せて所有者のOK:まだ見せていない。近い言葉: なし,所有者待ち,,数える前に見本チャートを所有者に見せて所有者のOK:まだ見せていない,
 K61,missing,,AIが見本を開いた記録はLOOK_STEPに項目ごとでなくある。数える全部の絵(LOOKED.csv)はまだ,進め方の項目,,AIが見本を開いた記録はLOOK_STEPに項目ごとでなくある。数える全部の絵(LOOKED.csv)はまだ,
 K62,missing,,この下書き自体が答案。コードの#Kxxコメントと資料の行の引用がまだ,進め方の項目,,この下書き自体が答案。コードの#Kxxコメントと資料の行の引用がまだ,

@@ -74,6 +74,7 @@ def base():
     return A.merge(bg, on="id", how="left", validate="one_to_one").merge(bf, on="id", how="left", validate="one_to_one")
 
 
+# K01 の答え(向き)を作る
 def text_cols(r):
     """前の列の文から作る列(K01・K05・K06の24時間の印)"""
     o = {}

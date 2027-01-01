@@ -38,6 +38,7 @@ def convert(kind, v):
     return v
 
 
+# K52 K54 K57 の主の列
 def derived(folder):
     K40 = {}
     for f in Path(folder).glob("k40_*.pkl"): K40.update(pickle.loads(f.read_bytes()))

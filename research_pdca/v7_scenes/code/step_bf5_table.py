@@ -36,6 +36,7 @@ def measure(d, y):
     return dict(w, near=near, val=val, wick=wick)
 
 
+# K34 の主の列(K34_body05)
 def derive(y, d):
     if y["K34"] not in ("○", "×"): return dict(k34_mid_body_atr="", K34_body05=y["K34"], K34_body10=y["K34"], k34_wick_atr="", k34_wick_only=y["K34"])
     w = measure(d, y)
