@@ -17,8 +17,10 @@ def _load(n, f):
     sp = importlib.util.spec_from_file_location(n, HERE / "code" / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+sys.path.insert(0, str(ROOT / "scripts"))
+import picture_gate as PG
 CX = _load("cx2bcx1", "step_cx1_pics.py"); FX = _load("cx2bfx", "step_cx2_facts.py")
-np, pd, plt, PG, rd, JST = CX.np, CX.pd, CX.plt, CX.PG, CX.rd, CX.JST
+np, pd, plt, rd, JST = CX.np, CX.pd, CX.plt, CX.rd, CX.JST
 OUT = ROOT / "docs/research/v7_scenes/step_cx2"
 KS = "K28 K33 K34 K36 K38 K39 K42 K43".split()
 

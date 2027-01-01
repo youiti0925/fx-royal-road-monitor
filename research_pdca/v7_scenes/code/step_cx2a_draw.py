@@ -1,8 +1,11 @@
 """手順CX-2a の絵(線の場面)。step_cx2a_pics.py draw から呼ぶ。勝ち負けは計算しない。"""
 import pickle
-import textwrap
+import re
+import sys
 from collections import namedtuple
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import picture_gate as PG  # noqa: E402  入る・損切り・利確の門
 
 
 class Ctx:
@@ -13,6 +16,7 @@ class Ctx:
         self.d = P._load("cx2ak", "step_bk4_keypoints.py").A.load()[2]
         self.I, self.read = self.BB6.I, self.BI3.read
         one = lambda f: rd(f).set_index("id")
+        self.M = P._load("cx2abm3", "step_bm3_inputs.py"); self.bi2 = one("step_bi2_table.csv.gz")
         self.X = one(C1.ITEMS); self.join = one("step_cu_join.csv.gz"); self.bm3 = one("step_bm3_items.csv.gz")
         self.it = P.pd.concat([rd("items45_halfyear.csv.gz"), rd("items45_2y_extra.csv.gz")]).set_index("id")
         self.bc = P.pd.concat([rd("step_bc_halfyear.csv.gz"), rd("step_bc_2y_extra.csv.gz")]).set_index("id")
@@ -20,13 +24,12 @@ class Ctx:
         for name in ("halfyear", "2y_extra"):
             A, V = self.BC5.B.rows_of(name)
             for r, v in zip(A.itertuples(), V.itertuples()): self.rows[r.id] = (r, v)
-        import sys
         sys.modules.setdefault("read", self.read)
         self.facts = pickle.loads((P.WORK / "facts_scene.pkl").read_bytes())
 
 
 def draw(K, no):
-    P = K.P; np, plt, PG, C1, JST = P.np, P.plt, P.PG, P.C1, P.JST
+    P = K.P; np, plt, C1, JST = P.np, P.plt, P.C1, P.JST
     d, I, read = K.d, K.I, K.read
     i = P.ids([no])[0]; x = K.X.loc[i]; F = K.facts[i]; q = K.join.loc[i]
     sg = 1 if x["向き"] == "買い" else -1; up = sg > 0
@@ -87,7 +90,7 @@ def draw(K, no):
             for z0, z1, col, w in ((ref - 20, ref - 10, "#90a4ae", "前の10本"), (ref - 10, ref, "#0288d1", "抜ける前10本")):
                 lo, hi = ll[z0:z1].min(), hh[z0:z1].max()
                 ax.add_patch(plt.Rectangle((z0 - a - .5, lo), z1 - z0, hi - lo, fill=False, ec=col, lw=1.6, zorder=3.5))
-                ax.text(z0 - a, lo, f"K27 {w} {100 * (hi - lo):.1f}p", fontsize=8.5, color=col, va="top")
+                ax.text(z1 - a, lo if z1 == ref else hi, f"K27 {w} {100 * (hi - lo):.1f}p", fontsize=8.5, color=col, va="top" if z1 == ref else "bottom", ha="right")
 
     # ---- 2: 引ける線の全部(場面の足) ----
     ax = axes[1]
@@ -102,15 +105,24 @@ def draw(K, no):
     cnt = {}
     for (ka, kb), v in sorted(real.items()):
         why = K.BI3.why_lost(v); cnt[why or "残った"] = cnt.get(why or "残った", 0) + 1
-        col, ls, lw = ("#2e7d32", "-", 1.1) if not why else ("#c9a227", ":", 1.1) if why == "後で割れた" else ("#9e9e9e", "--", .9)
+        col, ls, lw = ("#2e7d32", "-", 1.8) if not why else ("#c9a227", ":", 1.1) if why == "後で割れた" else ("#9e9e9e", "--", .9)
         price = lambda k, ka=ka, v=v: float(base[ka] + sg * v["slope"] * (k - ka))
-        xs = np.arange(ka, n); ax.plot(xs - a, [price(k) for k in xs], color=col, ls=ls, lw=lw, zorder=1.5)
+        xs = np.arange(ka, n); ax.plot(xs - a, [price(k) for k in xs], color=col, ls=ls, lw=lw, zorder=3.8 if not why else 1.5)
         ax.plot([ka - a, kb - a], [base[ka], base[kb]], ".", color=col, ms=6, zorder=2)
-    pat = F["pattern"]
-    if pat.get("name", "なし") != "なし" and "U" in pat:
-        for key, w in (("U", "型の上の線"), ("Dn", "型の下の線")):
-            pl = pat[key]; curve(ax, a, n, lambda k, pl=pl: float(read.v6h.at(pl, k)) if k >= pl[0] else np.nan, "#7b1fa2", 1.8)
-            ax.text(n - a + 1.2, float(read.v6h.at(pl, n)), w, fontsize=8.5, color="#7b1fa2", va="center")
+    # K25: 数える表と同じ2本(step_bm3_inputs.line_pattern と同じ作り方)
+    k25t = "場面の足に狭まる型の2本が無い"
+    name25 = K.bm3.at[i, "pattern_name"]
+    if name25 and K.M.isline(name25) and i in K.rows:
+        r25, _v = K.rows[i]; itf = K.it.at[i, "tf"]; T25 = np.datetime64(r25.time_utc, "ns"); M_ = K.M
+        pq = M_.read.pattern(d, T25, itf); kinds = K.bi2.at[i, "k38_lines"]
+        LL = dict(upper=[], lower=[]) if kinds.startswith("型の2本") else M_.read.slants(d, T25, itf)
+        M_.read.add_pattern_lines(d, T25, itf, LL, pq); U_, D_ = LL["upper"][0], LL["lower"][0]
+        for e_, w in ((U_, "K25 上の線"), (D_, "K25 下の線")):
+            pl = e_["ln"]; z = int(np.searchsorted(d.end[itf], Ts, "right"))
+            if itf == stf:
+                curve(ax, a, n, lambda k, pl=pl: float(read.v6h.at(pl, k)) if k >= pl[0] else np.nan, "#7b1fa2", 1.8, z=3.5)
+                ax.text(n - a + 1.2, float(read.v6h.at(pl, n)), f"{w}\n{e_['state']}", fontsize=8.5, color="#7b1fa2", va="bottom" if "上" in w else "top")
+        k25t = f"{name25}({J[itf]}・{kinds})。上の線={U_['state']} 下の線={D_['state']}"
     Sl = read.slants(d, Ts, stf)
     A5 = float(d.X["atr"]["M5"][d.n_at("M5", Ts) - 1]); now = float(d.arr["M5"][3][d.n_at("M5", Ts) - 1])
     for e in Sl["upper"] + Sl["lower"]:
@@ -156,11 +168,12 @@ def draw(K, no):
     got = [g for g in got if g["key"] in want]
     main = next((g for g in got if g["key"] == "a"), got[0])
     tf = main["tf"]; firsts = [t[0]["first"] for g in got if g["tf"] == tf for t in g["g"]]
-    n4 = d.n_at(tf, T0); a4 = max(0, n4 - 160, min(firsts + [n4 - 80]) - 5)
+    n4 = d.n_at(tf, T0); a4 = max(0, n4 - 600, min(firsts + [n4 - 80]) - 5)
     a, n, h, l = panel(ax, tf, a4, T0, f"4) {J[tf]}: 水平の線の4条件(K23)。丸=その線で止まった点")
-    cols = ("#1565c0", "#ef6c00", "#2e7d32", "#6a1b9a", "#455a64", "#c62828")
+    cols = dict(a="#c62828", b="#1565c0", c1h="#ef6c00", c4h="#2e7d32", cyen="#6a1b9a", d="#455a64")
     name = dict(a="場面の線", b="先の壁", c1h="1時間の山谷", c4h="4時間の山谷", cyen="キリ番", d="役割が変わった帯")
-    for g, col in zip(got, cols):
+    for g in got:
+        col = cols[g["key"]]
         lab(ax, g["px"], f"{name[g['key']]}({J[g['tf']][:-1]}) {g['n']}/4", col, n - a, "-" if g["key"] == "a" else "--")
         if g["tf"] == tf:
             for t in g["g"]:
@@ -168,7 +181,7 @@ def draw(K, no):
                 if a <= k < n: ax.plot(k - a, g["px"], "o", ms=7, mfc="none", mec=col, mew=1.5, zorder=4)
         if g["key"] == "d":
             m_ = re.search(r"帯 ([\d.]+)〜([\d.]+)", g["name"])
-            if m_: ax.axhspan(float(m_[1]), float(m_[2]), color="#c62828", alpha=.18, zorder=0)
+            if m_: ax.axhspan(float(m_[1]), float(m_[2]), color=col, alpha=.18, zorder=0)
     C1.labels(ax)
     for ax_ in (axes[0], axes[1]): C1.labels(ax_)
 
@@ -186,7 +199,7 @@ def draw(K, no):
         ("K22", f"{x.get('K22_by', '') or K.bm3.at[i, 'K22_by'] or ('斜め' if slant else '-')} / 斜めの線までの距離 {k22.get('k22_slant_dist_atr5', '') or '線が無い'}×5分足ATR({k22.get('k22_atr5_pips', '')}pips)", "場面の線が斜めなら○。ほかは今の斜めの線が2×5分足ATR以内なら○(2はAIの仮)"),
         ("K23", f"印は順に 上の足で引ける・止め3回以上・キリ番・抜け3回未満。{K23t}", "4条件が全部そろう線が1本でもあれば○(bc5 any4・止めの数え方はひげ1倍)"),
         ("K24", f"帯=線±{100 * w:.1f}pips(0.25×場面の足ATR)。抜け {stamp(ee['brk_t'])} / 帯に戻った足 {stamp(e5[touch_j]) if touch_j is not None else 'なし'} / 反転の足 {hit_t}", "抜けた後、帯に戻り、終値が帯の外で、線の側のひげが実体の半分以上の足があれば○。まだ戻っていなければ「まだ」"),
-        ("K25", na if x["K25"] == "対象外" else f"型={K.bm3.at[i, 'pattern_name']}。{why('K25')}", "狭まる型の入る向きの線が抜けていれば○、中なら×。型が無ければ対象外"),
+        ("K25", k25t, "狭まる型の入る向きの線が抜けていれば○、中なら×。型が無ければ対象外"),
         ("K27", "抜けが無い" if not k27 else f"(1)ため: 抜ける前10本÷前の10本の値幅={k27['k27_squeeze_ratio_10']}→{k27['k27_squeeze_10']} (2)上の足と同じ向き={k27['k27_dir_brk']} (3)線の先の損切り(線の触れ以外の山谷){k27['k27_stops_other_n']}個→{k27['k27_stops_other']}", "3つ全部○なら○(10本はAIの仮)"),
     ]
     y = .94
@@ -203,5 +216,3 @@ def draw(K, no):
     P.OUT.mkdir(parents=True, exist_ok=True); p = P.OUT / f"CX2a_{no:02d}.png"; fig.savefig(p); plt.close(fig)
     print(p.name, i, p.stat().st_size, "違う項目", differ)
 
-
-import re

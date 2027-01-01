@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; TAB = HERE / "tables"
 
 # ---- 入力の表(ここ1か所)。係が直している表は、ここを差し替えて1回で作り直す ----
-IN_ROWS = os.environ.get("CK_ROWS", "step_cv_trades.csv.gz")   # 数える表。新しい表(step_cv_trades)は CK_ROWS=… で差し替える
+IN_ROWS = os.environ.get("CK_ROWS", "step_cy_trades.csv.gz")   # 数える表。新しい表(step_cv_trades)は CK_ROWS=… で差し替える
 IN_LINE = "step_bm3_items.csv.gz"          # 線の行の今の答え(場面の時刻)
 IN_TRI = "step_bm3_items_tri.csv.gz"
 # 後で差し替える列: 項目 -> (tables/ の表, 列)。空なら今の関数の答え。K47〜K50・K29・K30 の式の前に当たる。
@@ -74,7 +74,7 @@ def context():
     C["t10"] = rd("step_ba5_t10.csv.gz").set_index("id")
     C["override"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE.items()}
     C["override_mat"] = {k: rd(f).set_index("id")[col] for k, (f, col) in OVERRIDE_MAT.items()}
-    C["swing"] = {r.id: r.swing_px for r in rd("step_cv_stops.csv.gz").itertuples()} if IN_ROWS.startswith("step_cv") else None
+    C["swing"] = {r.id: r.swing_px for r in rd("step_cv_stops.csv.gz").itertuples()} if IN_ROWS.startswith(("step_cv", "step_cy")) else None
     return C
 
 
@@ -452,6 +452,7 @@ if __name__ == "__main__":
         part = load_done(folder, "all") if mode == "price" else None
         have = load_done(folder, mode); SIG = load_done(folder, f"sig{mode}")
         ids = [i for i in ids if not (i in have and SIG.get(i) == need(i))]
+        if mode == "price": ids = [i for i in ids if part[i][0].get("_sig") != need(i)]      # 値段・損切り・利確が変わった行だけ
         print("走らせる行", len(ids), "済み", len(have), flush=True)
         run_id = int(time.time())
 

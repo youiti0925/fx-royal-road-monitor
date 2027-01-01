@@ -39,7 +39,7 @@ MT = pd.DataFrame([dict(id=i, **mats[i]) for i in cd.id if i in mats])
 (TAB / "step_ck_k2930_materials.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順CK。K29・K30 の式が読む材料(入る時刻まで)。式は step_ck_build.py の k29_of・k30_of。\n" + MT.to_csv(index=False)).encode(), mtime=0))
 rows, errs = [], {}
 for r in cd.to_dict("records"):
-    i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"])
+    i = r["id"]; o = dict(id=i, 形=r["形"], 数える組=r["数える組"], CY=r.get("CY", ""), 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], 損切り=r["損切り"], 利確=r["利確"])
     new = {k: r[k] for k in ITEMS}
     if r["形"] != "c":
         new.update({k: str(v) for k, v in ANS[i].items() if k in ITEMS}); errs[i] = ERR[i]
@@ -54,7 +54,7 @@ for r in cd.to_dict("records"):
 X = pd.DataFrame(rows); assert len(X) == len(cd) and X.id.is_unique
 head = "# 実験。観測専用 / 売買未使用。手順CK。項目=入る時刻までの足と行の値段で付け直した答え。項目_scene=前の答え(場面の時刻)。勝ち負けは計算していない。\n"
 (TAB / "step_ck_items.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
-main = X.数える組 == "主"
+main = (X.数える組 == "主") & (X.CY != "落ちた")
 S = []
 for k in ITEMS:
     a, b = X[f"{k}_scene"], X[k]; d = a != b
