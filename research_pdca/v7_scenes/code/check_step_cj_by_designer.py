@@ -16,3 +16,12 @@ n=0
 for i,b,k,_ in bad:
     T=np.datetime64(p['T'][i],'m'); br=t[np.searchsorted(t,T)-int(float(p.break_ago_bars[i]))]; n+=np.datetime64(k)<br
 print('そのうち、もっと遠い足が「抜けた足」より前にある(前のだまし抜け)',n,'/',len(bad))
+for i,b,k,v in bad:
+    T=np.datetime64(p['T'][i],'m'); br=t[np.searchsorted(t,T)-int(float(p.break_ago_bars[i]))]
+    if not np.datetime64(k)<br: print(i,p.side[i],'抜けた足',br,'表のB',b,'もっと遠い',k,'差pips',v,'C',p.C_t[i],'T',T)
+# 週末をまたぐ線は、時計の時間でなく足の本数で進む。上の 3 行を足の本数で見直す
+for i,b,k,v in bad:
+    T=np.datetime64(p['T'][i],'m'); e=np.searchsorted(t,T); ic=e-int(float(p.break_ago_bars[i]))
+    if np.datetime64(k)<t[ic]: continue
+    f=lambda x:int(np.searchsorted(t,np.datetime64(x,'m'))); a,c=f(p.A_t[i]),f(p.C_t[i]); la,lc=float(p.A_line_px[i]),float(p.C_line_px[i]); sg=1 if p.side[i]=='買い' else -1
+    j=np.arange(ic,c); d=sg*((z['h'] if sg>0 else z['l'])[j]-(la+(lc-la)*(j-a)/(c-a))); print('足の本数で見直し',i,'一番遠い',t[j[int(np.argmax(d))]],'表のB',b)

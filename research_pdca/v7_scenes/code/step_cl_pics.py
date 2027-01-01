@@ -86,7 +86,7 @@ def draw(d, cg, sheets):
             v = A.loc[r["id"]]; o = scene(d, r, v, FX[r["id"]]); tf, n, P = o["tf"], o["n"], o["points"]
             first = min([p for p, _v, _k in P], default=n - 120); a = max(0, min(first - max(15, (n - first) // 5), n - 60))
             k23 = []
-            if r["group"] == "K23○" or (str(r["no"]).startswith(("CE", "CG")) and v.get("K23", "") != v.get("K23_cg", v.get("K23", ""))):
+            if r["group"] == "K23○" or (not r["id"].startswith("BL") and str(r["no"]).startswith(("CE", "CG")) and v.get("K23", "") != v.get("K23_cg", v.get("K23", ""))):
                 for k, nm in (("a", "場面の線"), ("d", "役割が変わった線")):
                     cnt = bc5.at[r["id"], f"bc5_{k}_n_1_k05"]
                     far = k == "d" and v["K23_role_dist_atr"] != "" and float(v["K23_role_dist_atr"]) >= 1
