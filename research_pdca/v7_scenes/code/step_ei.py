@@ -226,4 +226,4 @@ if __name__ == "__main__":
     elif a[0] == "table": table()
     elif a[0] == "table2": table(True)
     elif a[0] == "cut": cut(int(a[1]), int(a[2]))
-    else: _load("eipics", "step_ei_pics.py").main()
+    else: _load("eipics", "step_ei_pics.py").main()      # pics [番号…]
