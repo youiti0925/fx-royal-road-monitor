@@ -63,7 +63,7 @@ def main(only=None):
             if f == "M5": hs.append(ax.plot(range(m), [line(j) for j in range(a, n)], color="#ff7f0e", lw=1.3, label=f"見ている線({r['線の種類']})")[0])
             lo, hi = min(span + [l.min()]), max(span + [h.max()]); pad = (hi - lo) * .07; ax.set_ylim(lo - pad, hi + pad)
             shown = sorted({(p, s_) for p, s_ in W if lo - pad <= p <= hi + pad}, key=lambda q_: sg * q_[0])
-            for p, _s in shown: ax.axhline(p, color="#999999", lw=.9, zorder=1)
+            for p, _s in shown: ax.axhline(p, color="#aaaaaa", lw=.6, zorder=1)
             hs.append(ax.plot([], [], color="#999999", lw=.9, label="壁(灰色)。近い順:")[0])
             for p, s_ in shown[:7]: hs.append(ax.plot([], [], " ", label=f"  {p:.3f} {s_}")[0])
             if len(shown) > 7: hs.append(ax.plot([], [], " ", label=f"  ほか {len(shown) - 7} 本")[0])

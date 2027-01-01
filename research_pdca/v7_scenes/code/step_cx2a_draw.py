@@ -121,8 +121,11 @@ def draw(K, no):
             pl = e_["ln"]; z = int(np.searchsorted(d.end[itf], Ts, "right"))
             if itf == stf:
                 curve(ax, a, n, lambda k, pl=pl: float(read.v6h.at(pl, k)) if k >= pl[0] else np.nan, "#7b1fa2", 1.8, z=3.5)
-                ax.text(n - a + 1.2, float(read.v6h.at(pl, n)), f"{w}\n{e_['state']}", fontsize=8.5, color="#7b1fa2", va="bottom" if "上" in w else "top")
-        k25t = f"{name25}({J[itf]}・{kinds})。上の線={U_['state']} 下の線={D_['state']}"
+                ax.annotate(f"{w}: {e_['state']}", (n - a, float(read.v6h.at(pl, n))), (4, 12 if "上" in w else -16), textcoords="offset points", fontsize=8.5, color="#7b1fa2")
+        mine = U_ if sg > 0 else D_
+        k25t = f"{name25}({J[itf]}・{kinds})。上の線={U_['state']} 下の線={D_['state']} → 入る向き({'上' if sg > 0 else '下'})の線を{'抜けたので○' if mine['state'] not in ('抜けていない', '抜け失敗') else '抜けていないので×'}"
+        if kinds.startswith("型なし"): k25t += "。型の読みは「なし」。今の斜めの上と下の線が狭まる組なので型として扱う(BM3)"
+        if "型の線:" in str(q.line_kind) and name25 not in str(q.line_kind): k25t += "。見出しの型の名前は前の付け方で、K25 は線の傾きで付け直した名前"
     Sl = read.slants(d, Ts, stf)
     A5 = float(d.X["atr"]["M5"][d.n_at("M5", Ts) - 1]); now = float(d.arr["M5"][3][d.n_at("M5", Ts) - 1])
     for e in Sl["upper"] + Sl["lower"]:
@@ -166,12 +169,14 @@ def draw(K, no):
         got.append(dict(key=key, tf=tf, px=px, n=o["n_1_k05"], f=(sc["f"][0], len(g) >= 3, sc["f"][2], ball < 3), stops=len(g), breaks=ball, g=g, name=item[3] if len(item) > 3 else ""))
     want = ["a", "b", "c1h", "c4h", "cyen", "d"]
     got = [g for g in got if g["key"] in want]
+    main_tf = (next((g for g in got if g["key"] == "a"), got[0]))["tf"]
     main = next((g for g in got if g["key"] == "a"), got[0])
     tf = main["tf"]; firsts = [t[0]["first"] for g in got if g["tf"] == tf for t in g["g"]]
     n4 = d.n_at(tf, T0); a4 = max(0, n4 - 600, min(firsts + [n4 - 80]) - 5)
     a, n, h, l = panel(ax, tf, a4, T0, f"4) {J[tf]}: 水平の線の4条件(K23)。丸=その線で止まった点")
     cols = dict(a="#c62828", b="#1565c0", c1h="#ef6c00", c4h="#2e7d32", cyen="#6a1b9a", d="#455a64")
-    name = dict(a="場面の線", b="先の壁", c1h="1時間の山谷", c4h="4時間の山谷", cyen="キリ番", d="役割が変わった帯")
+    out_n = {}
+    name = dict(a="場面の水平の線", b="先の壁", c1h="1時間の山谷", c4h="4時間の山谷", cyen="キリ番", d="役割が変わった帯")
     for g in got:
         col = cols[g["key"]]
         lab(ax, g["px"], f"{name[g['key']]}({J[g['tf']][:-1]}) {g['n']}/4", col, n - a, "-" if g["key"] == "a" else "--")
@@ -179,6 +184,7 @@ def draw(K, no):
             for t in g["g"]:
                 k = t[0]["first"]
                 if a <= k < n: ax.plot(k - a, g["px"], "o", ms=7, mfc="none", mec=col, mew=1.5, zorder=4)
+                else: out_n[g["key"]] = out_n.get(g["key"], 0) + 1
         if g["key"] == "d":
             m_ = re.search(r"帯 ([\d.]+)〜([\d.]+)", g["name"])
             if m_: ax.axhspan(float(m_[1]), float(m_[2]), color=col, alpha=.18, zorder=0)
@@ -190,12 +196,13 @@ def draw(K, no):
     why = lambda k: K.it.at[i, k + "_why"]
     ends = "" if not slant else f"端1 {stamp(ev['a_t'])} {pa:.3f} / 端2 {stamp(ev['b_t'])} {pa + slope * (ib - ia):.3f} / 端の間 {ib - ia}本 / 間の触れ {len(touch)}回"
     na = "場面の線が水平・首の線なので対象外"
-    K23t = " / ".join(f"{name[g['key']]} {g['px']:.3f}: {''.join('○' if t else '×' for t in g['f'])}(止め{g['stops']}回 抜け{g['breaks']}回)" for g in got)
+    K23t = " / ".join(f"{name[g['key']]} {g['px']:.3f}: {''.join('○' if t else '×' for t in g['f'])}(止め{g['stops']}回{'・うち画面の左の外に' + str(out_n[g['key']]) + '回' if g['key'] in out_n else ''}{'・丸は' + J[g['tf']] + 'なので描いていない' if g['tf'] != main_tf else ''} 抜け{g['breaks']}回)" for g in got)
+    if slant and any(g["key"] == "a" for g in got): K23t = "場面の線は斜めだが4条件は水平の線の決まりなので、同じ場面にある水平の線(別の線)で数える。" + K23t
     hit_t = "、".join(stamp(e5[j]) for j in hits["05"][:3]) or "なし"
     rows = [
         ("K17", na if x["K17"] == "対象外" else ends, "斜め: 窓の一番外の山谷から始まる(終わり側でもよい)・端の間20本以上・端を除く触れ2回以上で○"),
         ("K18", na if x["K18"] == "対象外" else why("K18"), "同じ窓で引ける線の中で、一番急か一番外から始まる線なら○(どちらか)"),
-        ("K20", f"{stf} で引ける線 {len(real)}本: " + "、".join(f"{k} {v}本" for k, v in cnt.items()), "触れの間の決まりか、端の間の終値割れで消えた線が1本も無ければ○(後で割れた線は数えない)"),
+        ("K20", f"{stf} で引ける線 {len(real)}本: " + "、".join(f"{k} {v}本" for k, v in cnt.items()), "触れの間の決まりか、端の間の終値割れで消えた線が1本も無ければ○(後で割れた線は数えない)。K18 の本数と違うのは、K18 は場面の線の窓1つで触れ2回以上の線だけ、K20 は210・120・60本の窓を全部足し、間4本の決まりで消える線も数えるため"),
         ("K22", f"{x.get('K22_by', '') or K.bm3.at[i, 'K22_by'] or ('斜め' if slant else '-')} / 斜めの線までの距離 {k22.get('k22_slant_dist_atr5', '') or '線が無い'}×5分足ATR({k22.get('k22_atr5_pips', '')}pips)", "場面の線が斜めなら○。ほかは今の斜めの線が2×5分足ATR以内なら○(2はAIの仮)"),
         ("K23", f"印は順に 上の足で引ける・止め3回以上・キリ番・抜け3回未満。{K23t}", "4条件が全部そろう線が1本でもあれば○(bc5 any4・止めの数え方はひげ1倍)"),
         ("K24", f"帯=線±{100 * w:.1f}pips(0.25×場面の足ATR)。抜け {stamp(ee['brk_t'])} / 帯に戻った足 {stamp(e5[touch_j]) if touch_j is not None else 'なし'} / 反転の足 {hit_t}", "抜けた後、帯に戻り、終値が帯の外で、線の側のひげが実体の半分以上の足があれば○。まだ戻っていなければ「まだ」"),
@@ -206,7 +213,7 @@ def draw(K, no):
     for key, measured, rule in rows:
         val = x[key]; colr = "#1b5e20" if val == "○" else "#c62828" if val == "×" else "#6d4c41"
         fig.text(.638, y, f"{key} {val}", fontsize=13, color=colr, va="top", fontweight="bold")
-        for t in C1.chunks(str(measured), 58)[:8]: fig.text(.69, y, t, fontsize=9.5, va="top"); y -= .0125
+        for t in C1.chunks(str(measured), 58)[:10]: fig.text(.69, y, t, fontsize=9.5, va="top"); y -= .0125
         for t in C1.chunks("決: " + rule, 58): fig.text(.69, y, t, fontsize=9, va="top", color="#555555"); y -= .0118
         y -= .012
     assert y > 0, y
