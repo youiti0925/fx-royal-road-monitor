@@ -10,7 +10,8 @@ Z, np, pd, rd, OK = C.Z, C.np, C.pd, C.rd, C.OK
 ROOT = HERE.parents[1]; OUT = ROOT / "docs/research/v7_scenes/step_dz"
 
 
-def main():
+def main(only=None, suffix=""):
+    v2 = suffix == "_v2"
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -23,6 +24,7 @@ def main():
     pick = lambda z, n: list(z.id.iloc[rng.permutation(len(z))[:n]])
     plan = [(s, i) for s in ("xB", "xC", "xD") for i in pick(main_[main_[f"後_{s}_時刻"] != ""], 2)]
     plan += [("TRI", pick(main_[(main_["形"] == "cf") & (main_["後_反対の線を終値で抜けた"] == OK)], 1)[0]), ("J", pick(main_[main_["形"] == "cf"], 1)[0])]
+    if only: plan = only
     x = Z.Ctx(); G = x.G; R = {r["id"]: r for r in C.rows()}; OUT.mkdir(parents=True, exist_ok=True)
     m1 = Z.D65.A.load()[0]; t1 = m1.t.values.astype("datetime64[ns]")
     five = m1.set_index("t").resample("5min", label="right", closed="left").agg({"BidOpen": "first", "BidHigh": "max", "BidLow": "min", "BidClose": "last"}).dropna()
@@ -42,7 +44,11 @@ def main():
         elif tag == "TRI":
             other = C.Z.line_idx(x.c, x.c.tri_fn(base, s < 0))
             a = int(np.searchsorted(G.e, G.t[k0], "right")); b = int(np.searchsorted(G.e, upto, "right")); jj = np.arange(a, b)
-            j = int(jj[s * (G.c[jj] - other(jj, G.e[jj])) < -1e-6][0]); cut = G.e[j]
+            ref = other(jj, G.e[jj])
+            if v2:                                  # 2本が交わった後は、抜けた線の中へ戻った時
+                up_, dn_ = (C.Z.line_idx(x.c, x.c.tri_fn(base, u))(jj, G.e[jj]) for u in (True, False))
+                ref = np.where(up_ <= dn_, up_ if s > 0 else dn_, ref)
+            j = int(jj[s * (G.c[jj] - ref) < -1e-6][0]); cut = G.e[j]
         end5 = int(np.searchsorted(e5, cut, "right")); ent5 = int(np.searchsorted(e5, T, "right"))
         a5 = max(0, min(ent5 - 48, end5 - 120)); f = five.iloc[a5:end5]; te = f.index.values.astype("datetime64[ns]")
         a1 = int(np.searchsorted(t1, max(T - np.timedelta64(30, "m"), cut - np.timedelta64(120, "m")))); b1 = int(np.searchsorted(t1, cut, "left"))
@@ -54,7 +60,11 @@ def main():
             for n_, (oo, hh, ll, cc) in enumerate(zip(o, h, l, c)):
                 col = "#e0524a" if cc >= oo else "#3b6fd1"
                 ax.plot([n_, n_], [ll, hh], color=col, lw=.8); ax.add_patch(plt.Rectangle((n_ - .32, min(oo, cc)), .64, max(abs(cc - oo), .002), color=col))
-            N = len(o); xe = int(np.searchsorted(ts, T, "right"))
+            N = len(o)
+            if v2 and title == "1分足":
+                for n_ in np.flatnonzero(np.diff(ts) > np.timedelta64(1, "m")):
+                    ax.axvline(n_ + .5, color="#888", lw=1, ls=":"); ax.text(n_ + .6, .03, f"空き {int(np.diff(ts)[n_] / np.timedelta64(1, 'm')) - 1}分", transform=ax.get_xaxis_transform(), fontsize=9, color="#555")
+            xe = int(np.searchsorted(ts, T, "right"))
             if 0 <= xe <= N: ax.axvline(xe - .5, color="black", lw=.8)
             ys = list(l) + list(h) + [E]; pad = .08 * (max(ys) - min(ys)); y0, y1 = min(ys) - pad, max(ys) + pad
             for v, label, col in ((E, gate.entry_label(s, E, sl, tp), "black"), (sl, "損切り", "#c62828"), (tp, "利確", "#2e7d32")):
@@ -81,10 +91,15 @@ def main():
             other = C.Z.line_idx(x.c, x.c.tri_fn(base, s < 0)); up = x.c.tri_fn(base, True); dn = x.c.tri_fn(base, False)
             ax5.plot(range(N), C.Z.line_idx(x.c, up)(gi, G.e[gi]), color="#7b2fbf", lw=1.2, label="三角の上の線"); ax5.plot(range(N), C.Z.line_idx(x.c, dn)(gi, G.e[gi]), color="#b26b00", lw=1.2, label="三角の下の線"); ax5.legend(fontsize=9, loc="upper left")
             ov = float(other(np.array([j]), G.e[[j]])[0]); note = f"根拠: 5分足の終値 {G.c[j]:.3f} が反対の{'下' if s > 0 else '上'}の線 {ov:.3f} を抜けた"
+            u_, d_ = (float(C.Z.line_idx(x.c, f_)(np.array([j]), G.e[[j]])[0]) for f_ in (up, dn))
+            if v2 and u_ <= d_: note = f"根拠: 2本の線は交わった後。5分足の終値 {G.c[j]:.3f} が抜けた{'上' if s > 0 else '下'}の線 {u_ if s > 0 else d_:.3f} の中へ戻った"
         else:
             up = x.c.tri_fn(base, True); dn = x.c.tri_fn(base, False)
             ax5.plot(range(N), C.Z.line_idx(x.c, up)(gi, G.e[gi]), color="#7b2fbf", lw=1.2, label="三角の上の線"); ax5.plot(range(N), C.Z.line_idx(x.c, dn)(gi, G.e[gi]), color="#b26b00", lw=1.2, label="三角の下の線"); ax5.legend(fontsize=9, loc="upper left")
-            n1 = len(m1.iloc[a1:b1]); ax1.plot(range(n1), C.Z.line_idx(x.c, fn)(None, t1[a1:b1] + np.timedelta64(1, "m")), color="#7b2fbf", lw=1.2, label="抜けた線"); ax1.legend(fontsize=9, loc="upper left")
+            n1 = len(m1.iloc[a1:b1]); lx, ly = np.arange(n1, dtype=float), np.array(C.Z.line_idx(x.c, fn)(None, t1[a1:b1] + np.timedelta64(1, "m")), dtype=float)
+            if v2:                                  # 空いた所で線をつながない
+                br = np.flatnonzero(np.diff(t1[a1:b1]) > np.timedelta64(1, "m")) + 1; lx, ly = np.insert(lx, br, np.nan), np.insert(ly, br, np.nan)
+            ax1.plot(lx, ly, color="#7b2fbf", lw=1.2, label="抜けた線"); ax1.legend(fontsize=9, loc="upper left")
             row = X.set_index("id").loc[i]
             note = "入る前の1分足の印: " + "  ".join(f"{n}={row['pre_' + k]}" for k, n in (("j1", "j1線の外5本中4本"), ("j2", "j2山越え"), ("j3", "j3実体の向き"), ("j4", "j4進み"), ("j5", "j5戻り半分未満"), ("j6", "j6ひげ<実体")))
         if tag != "J":
@@ -96,13 +111,17 @@ def main():
             ax1.text(len(m1.iloc[a1:b1]) + 1, re[1], "入り直し", color="#00897b", va="top", fontsize=10)
         fig.text(.01, .968, f"DZ2_{tag} {i} 実験・観測専用・入ってよいではない  {r['向き']}  入る時刻 {str(T)[:16]}UTC  絵の終わり {str(cut)[:16]}UTC({'入り直しの足' if re is not None else '入る時刻' if tag == 'J' else '合図の足'}。その先は描かない)", fontsize=12)
         fig.text(.01, .935, gate.headline(s, E, sl, tp) + "  足は Bid。黒い縦線=入る時刻", fontsize=10)
+        if v2 and tag == "J":
+            row = X.set_index("id").loc[i]; w_ = rd("step_dz2b_cols.csv.gz").set_index("id").loc[i]
+            note += f"   直近の1分足の空き(j で使う範囲)最長 {w_['pre_直近の1分足の空き_分']}分"
         fig.text(.01, .905, note + ("" if tag == "J" else "  入り直し " + ("あり(緑★)" if re is not None else "なし")), fontsize=11)
         for ax in (ax5, ax1): ax.ticklabel_format(axis="y", useOffset=False, style="plain")
-        path = OUT / f"DZ2_{tag}_{i}{'_b' if tag == 'J' else ''}.png"; assert not path.exists(), path
+        path = OUT / f"DZ2_{tag}_{i}{suffix}.png"; assert not path.exists(), path
         fig.savefig(path); plt.close(fig)
         Image.open(path).convert("RGB").quantize(128).save(path, optimize=True)
         print(path.name, path.stat().st_size // 1000, "KB 入り直し", re is not None)
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["v2"]: main([("TRI", "BL0014_cf"), ("J", "BL0045_cf")], "_v2")
+    else: main()

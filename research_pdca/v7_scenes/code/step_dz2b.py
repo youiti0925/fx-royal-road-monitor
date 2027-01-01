@@ -32,6 +32,12 @@ def main():
     m1 = Z.D65.A.load()[0]; assert str(m1.t.max()) < "2024-02-01"
     t1 = m1.t.values.astype("datetime64[ns]"); ac = m1.AskClose.values.astype(float); bc = m1.BidClose.values.astype(float)
     one = np.timedelta64(1, "m"); out = []
+    f = type(G).__init__.__globals__["load"]()[1]          # engine と同じ 5分足
+    assert np.array_equal(f.index.values.astype("datetime64[ns]"), G.e)
+    pivot_x = {1: f.BidLow.values, -1: -f.BidHigh.values}; pivot_ok = {}
+    for k, a in pivot_x.items():
+        ok = np.zeros(len(a), bool); q = np.arange(2, len(a) - 2)
+        ok[q] = (a[q] < a[q - 1]) & (a[q] < a[q - 2]) & (a[q] <= a[q + 1]) & (a[q] <= a[q + 2]); pivot_ok[k] = ok
     for z in X.to_dict("records"):
         i = z["id"]; r = R[i]; w = W.loc[i]; s = 1 if r["向き"] == "買い" else -1; stop, tp = float(r["損切り"]), float(r["利確"]); tri = r["形"] in ("c", "cf")
         assert abs(float(w["利確"]) - tp) < 5e-4 and abs(float(w["損切り"]) - stop) < 5e-4, i
@@ -51,6 +57,14 @@ def main():
                 fn = x.c.tri_fn(i.replace("_cf", ""), s > 0) if tri else x.fn(i, r["向き"])
                 v = float(Z.line_idx(x.c, fn)(np.array([j]), G.e[[j]])[0])
             marks[sty] = (j, v)
+        o["後_xB_割った谷は入る前か後か"] = o["後_xB_割った谷が入る値段より得の側か"] = ""
+        if "xB" in marks:                                   # 谷の足は engine の _swing と同じ決まりで探し直す
+            j, v = marks["xB"]
+            p = j - 3
+            while p >= 2 and not (pivot_ok[s][p]): p -= 1
+            assert abs(s * pivot_x[s][p] - v) < 1e-9, i
+            o["後_xB_割った谷は入る前か後か"] = "入る前" if G.e[p] <= T else "入った後"
+            o["後_xB_割った谷が入る値段より得の側か"] = OK if s * (v - float(r["入る値段"])) > EPS else NG
         o["後_反対の線を終値で抜けた_前の形"] = o.pop("後_反対の線を終値で抜けた", "")
         for c in ("後_反対の線の印_時刻_前の形", "後_2本が交わった後か_前の形", "後_三角の印", "後_三角の印_時刻", "後_2本が交わった後か"): o[c] = ""
         if tri:
@@ -86,6 +100,9 @@ def main():
     for n in ("xB", "xC", "xD", "三角の印"):
         m = Y[Y["組_合わせ"] == "主"]; d = pd.to_numeric(m[f"後_{n}_抜けた幅pips"]).dropna(); q = pd.to_numeric(m[f"後_{n}_損切りまでpips"]).dropna()
         print(n, len(d), d.median(), q.median(), int((q < 1).sum()), "抜けた幅0.5未満", int((d < .5).sum()))
+    for g_, m in (("全行", Y), ("主", Y[Y["組_合わせ"] == "主"])):
+        k = m[m["後_xB_割った谷は入る前か後か"] != ""]
+        print(g_, "xB の谷", len(k), k.groupby(["後_xB_割った谷は入る前か後か", "後_xB_割った谷が入る値段より得の側か"]).size().to_dict())
     print(Y.set_index("id").loc[["BL0014_cf", "BL0045_cf", "X5395", "R1434"]].filter(regex="空き|抜けた幅|損切りまで|三角の印|交わった|前の形").T.to_string())
 
 
