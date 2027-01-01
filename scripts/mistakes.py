@@ -5,6 +5,8 @@ kinds: python3 -B scripts/mistakes.py kinds             … 種類ごとの数�
 kind : python3 -B scripts/mistakes.py kind 決め打ち      … その種類を全部
 add  : python3 -B scripts/mistakes.py add kind=決め打ち route=王道 what=… effect=… found_by=… cause=… fix=… guard=無い ref="FIX 288" quote=…   … 1 行足す(番号は自動。足りない所があれば足さない)
 hook : 係に仕事を渡す直前に動く(PreToolUse)。渡す文に近い昔の失敗を 5 つまで出す。止めはしない
+code : プログラムを書く・直す直前に動く(PreToolUse)。AI 本人にも係にも、近い昔の失敗と、前に試した似た事を出す(M748「次からは有利な時は見るの？」)。
+       見るかどうかを AI の気分に任せないため。同じファイルは 6 時間に 1 度だけ。止めはしない
 中身が正しいかは機械では分からない。書き忘れは tests/test_mistakes.py がコミットの前に止める。
 """
 import csv
@@ -12,6 +14,7 @@ import json
 import math
 import re
 import sys
+import time
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -42,6 +45,7 @@ KINDS = {  # 種類: 仕事の前に確かめる事(1 文)
 NO_GUARD = "無い"
 SINCE = 288                          # この番号からの直しは、失敗の一覧とのつながりを必ず書く
 WORD = re.compile(r"間違|誤り|見落と|漏れ|決め打ち|食い違|混じって|ずれて")
+ROUTE_WORDS = {"線と箱": r"別ルート|線と箱|dride|v8_timing|v9_maride", "ボリンジャー": r"ボリンジャー|bb_|バンド", "1分スキャル": r"スキャル|scalp"}   # 直しの記録にこの言葉が無ければ、手法の名前が違う
 LINK = re.compile(r"失敗の一覧[::]\s*((?:F\d+[、,・\s]*)+|なし)")
 
 
@@ -66,15 +70,19 @@ def problems(root=ROOT):
         if r["route"] not in ROUTES: out.append(f"{i}: 手法「{r['route']}」が決まりに無い")
         if r["guard"] != NO_GUARD:
             out += [f"{i}: 止める物 {g} が無い" for g in r["guard"].split() if not (root / g).exists()]
-    h = root / HISTORY
+    h, text = root / HISTORY, {}
     for part in re.split(r"(?m)^(?=## \d+\.)", h.read_text(encoding="utf-8") if h.exists() else "")[1:]:
-        n = int(re.match(r"## (\d+)", part)[1])
+        n = int(re.match(r"## (\d+)", part)[1]); text[n] = part
         if n < SINCE: continue
         m = LINK.search(part)
         if not m and WORD.search(part):
             out.append(f"直しの記録 {n}: 間違いの話があるのに「失敗の一覧: F番号」か「失敗の一覧: なし」が無い")
         if m and m[1] != "なし":
             out += [f"直しの記録 {n}: {f} が一覧に無い" for f in re.findall(r"F\d+", m[1]) if f not in ids]
+    for r in R:
+        m = re.match(r"FIX (\d+)", r["ref"])
+        if m and r["route"] in ROUTE_WORDS and not re.search(ROUTE_WORDS[r["route"]], text.get(int(m[1]), "")):
+            out.append(f"{r['id']}: 手法が「{r['route']}」だが、直しの記録 {m[1]} にその手法の話が無い")
     return out
 
 
@@ -119,6 +127,55 @@ def hook():
     return 0
 
 
+SEEN = ".claude/state/code_seen.json"        # どのファイルで、いつ出したか
+AGAIN = 6 * 3600
+
+
+def target(name, d):
+    """書く・直す相手の .py と、中身。読むだけの命令なら ("", "")"""
+    if name in ("Write", "Edit"):
+        p = str(d.get("file_path") or "")
+        return (p, str(d.get("content") or d.get("new_string") or "")) if p.endswith(".py") else ("", "")
+    c = str(d.get("command") or "")
+    m = re.search(r">>?\s*[\"']?([\w./~-]+\.py)\b", c) or re.search(r"\bsed\s+-i\b.*?([\w./~-]+\.py)\b", c)
+    if not m and re.search(r"write_text\(|open\([^)]*,\s*[\"'][wa]", c): m = re.search(r"=\s*[\"']([\w./~-]+\.py)[\"']", c)
+    return (m[1], c) if m else ("", "")
+
+
+def words(path, body):
+    """説明の文と注だけを見る(変数の名前で似ているとしない)。"""
+    return Path(path).stem.replace("_", " ") + " " + " ".join(re.findall(r"[^\x00-\x7f][^\n\"']*", body))
+
+
+def code(root=ROOT, now=None):
+    try:
+        x = json.load(sys.stdin); path, body = target(x.get("tool_name", ""), x.get("tool_input", {}))
+    except (ValueError, AttributeError):
+        return 0
+    if not path or "scratchpad" in path or path.startswith("/tmp"): return 0
+    now, f, name = now or time.time(), Path(root) / SEEN, Path(path).name
+    try: seen = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError): seen = {}
+    if now - seen.get(name, 0) < AGAIN: return 0
+    got = near(words(path, body), rows(root), 3)
+    if not got: return 0
+    f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps({k: v for k, v in seen.items() if now - v < AGAIN} | {name: now}), encoding="utf-8")
+    text = f"{name} を書く前に見る。前にあった近い失敗:\n" + "\n".join(line(r)[:220] for r in got) + "\n確かめ方: " + " / ".join(dict.fromkeys(KINDS[r["kind"]] for r in got if r["kind"] in KINDS))
+    past = tried(words(path, body), root) if "research_pdca" in path else []      # 道具や試験には、試した事は関係ない
+    if past: text += "\n前に試した似た事(開く: python3 -B scripts/exp.py show 番号):\n" + "\n".join(f"{r['id']} {r['title'][:110]}" for r in past)
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}}, ensure_ascii=False))
+    return 0
+
+
+def tried(text, root=ROOT, top=2):
+    """結果の一覧の題で近い物。題に 2 つ以上の同じ言葉がある物だけ。"""
+    p = Path(root) / "docs/research/EXPERIMENTS.csv"
+    R = list(csv.DictReader(p.open(encoding="utf-8", newline=""))) if p.exists() else []
+    docs = [grams(r["title"]) for r in R]; df = Counter(g for d in docs for g in d); q = grams(text)
+    score = sorted(((sum(math.log(len(R) / df[g]) for g in q & d) / (4 + len(d)) ** .5, k) for k, d in enumerate(docs) if len(q & d) >= 2), reverse=True)
+    return [R[k] for s, k in score[:top] if s > 0]
+
+
 def add(pairs, root=ROOT):
     R = rows(root)
     r = dict.fromkeys(COLS, "") | dict(x.split("=", 1) for x in pairs)
@@ -135,6 +192,7 @@ def main(a):
     R = rows()
     if a[:1] == ["add"]: return add(a[1:])
     if a[:1] == ["hook"]: return hook()
+    if a[:1] == ["code"]: return code()
     if a[:1] == ["check"]:
         p = problems(); print("\n".join(p) if p else f"よい({len(R)} 件)"); return 1 if p else 0
     if a[:1] == ["find"]:

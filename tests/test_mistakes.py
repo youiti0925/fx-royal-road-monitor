@@ -66,3 +66,35 @@ def test_add_gives_the_next_number_and_refuses_empty(tmp_path):
 
 def test_hook_is_connected():
     assert "scripts/mistakes.py" in (ROOT / ".claude/settings.json").read_text(encoding="utf-8")
+
+
+def code(tmp_path, name, **tool):
+    import io, contextlib
+    old, sys.stdin = sys.stdin, io.StringIO(json.dumps({"tool_name": name, "tool_input": tool})); out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out): assert M.code(tmp_path) == 0
+    finally: sys.stdin = old
+    return json.loads(out.getvalue())["hookSpecificOutput"]["additionalContext"] if out.getvalue() else ""
+
+
+def test_old_mistakes_come_out_before_code_is_written(tmp_path):
+    """M748: 見るかどうかを AI の気分に任せない。書く前に必ず出る。読むだけの命令では出ない。同じファイルは 6 時間に 1 度"""
+    make(tmp_path); (tmp_path / M.LIST).write_text((ROOT / M.LIST).read_text(encoding="utf-8"), encoding="utf-8"); what = "利確の値段を始値で数える道具を直す"
+    assert "前にあった近い失敗" in code(tmp_path, "Write", file_path="a/new1.py", content=f'"""{what}"""')
+    assert code(tmp_path, "Write", file_path="a/new1.py", content=f'"""{what}"""') == ""
+    assert "前にあった近い失敗" in code(tmp_path, "Bash", command=f"cat > a/new2.py <<'E'\n# {what}\nE")
+    assert "前にあった近い失敗" in code(tmp_path, "Bash", command=f"python3 - <<'E'\np='a/new3.py'; s=open(p).read()\nopen(p,'w').write(s + '# {what}')\nE")
+    assert "前にあった近い失敗" in code(tmp_path, "Edit", file_path="a/new4.py", old_string="x", new_string=f"# {what}")
+    for c in (f"cat a/new5.py | grep {what}", f"python3 -B a/new5.py > out.txt # {what}", f"echo {what} >> notes.md"): assert code(tmp_path, "Bash", command=c) == "", c
+    assert code(tmp_path, "Write", file_path="a/memo.md", content=what) == ""
+
+
+def test_wrong_method_name_is_caught(tmp_path):
+    R = {"route": "線と箱", "ref": "FIX 12"}
+    assert any("その手法の話が無い" in p for p in M.problems(make(tmp_path / "a", R, history="## 12. 王道の三角を直した\n- 何か\n")))
+    assert M.problems(make(tmp_path / "b", R, history="## 12. 線と箱の絵を直した\n- 何か\n")) == []
+
+
+def test_code_hook_is_connected():
+    H = json.loads((ROOT / ".claude/settings.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"]
+    assert any("mistakes.py\" code" in h["command"] or "mistakes.py code" in h["command"] for x in H if x["matcher"] == "Write|Edit|Bash" for h in x["hooks"])
