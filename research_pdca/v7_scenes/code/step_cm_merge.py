@@ -1,6 +1,8 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順CM: 直した表をまとめて「数える時に使う表」tables/step_cm_trades.csv.gz を作る。
 行は減らさない。止める条件は足さない。勝ち負け・合計は計算しない。入った後の列は入れない。K の式は写さず、元の手順の関数を読み込む。
-python -B step_cm_merge.py [--time scene|entry] [--out NAME]   (何も付けなければ: CK の表があれば entry、無ければ scene)"""
+python -B step_cm_merge.py [--time scene|entry] [--out NAME]   (何も付けなければ: CK の表があれば entry、無ければ scene)
+python -B step_cm_merge.py facts [行数]   entry の時だけ先に要る。入る時刻の事実を2本で作る(途中で止めても続きから)
+scene は前の手順が作った事実の表をそのまま使う(数十秒)。"""
 import gzip
 import hashlib
 import importlib.util
@@ -58,14 +60,14 @@ def ck_module():
     return _load("cmck", "step_ck_build.py")
 
 
-def facts_stage(rows, mode, nproc=2):
+def facts_stage(rows, mode, nproc=2, limit=None):
     """線の行ごとの事実(K47〜K50 の材料)を、BQ の step_ck の部品で T の時点で作る。scratchpad に置いて使い回す。
     rows: id -> (T, sg, tf, K31)。"""
     CACHE.mkdir(parents=True, exist_ok=True)
     stamp = sha(HERE / "code/step_ck_build.py")[:8]
     path = CACHE / f"facts_{mode}_{stamp}.pkl"
     done = pickle.loads(path.read_bytes()) if path.exists() else {}
-    todo = [i for i, r in rows.items() if done.get(i, (None,))[0] != r]
+    todo = [i for i, r in rows.items() if done.get(i, (None,))[0] != r][:limit]
     if not todo: return done
     CK = ck_module(); F = CK.F
     d = F.load(CK.BI.CACHE); F.targets_all(); src = dict(zip(F.both().id, F.both().src))
@@ -100,7 +102,36 @@ def facts_stage(rows, mode, nproc=2):
     return done
 
 
-def main(mode=None, out="step_cm_trades.csv.gz"):
+def recompute_all(R, line_ids, FS):
+    """線の行の K47〜K50 を BM の recompute_lines で1回で作り直す。表は全 9,585 行を渡す決まりなので、BM の表に数える表の行の
+    まとめた答えを差し込む。FS があれば(entry)、事実・K09・K45・K01 を入る時刻の物に差し替える。"""
+    o = rd(pick("CL_線")).set_index("id", drop=False)
+    for k in ITEMS: o.loc[line_ids, k] = R.loc[line_ids, k].values
+    o.loc[line_ids, "pattern_break"] = R.loc[line_ids, "pattern_break"].values
+    CL.WK = B2.pickles(PICKLES["k09"], "k09.pkl")
+    load, read_ = TB.load_facts, M3.read
+    if FS:
+        CL.WK = {**CL.WK, **{i: FS[i][3] for i in line_ids}}
+        TB.load_facts = lambda p: {**load(p), **{i: FS[i][1] for i in line_ids if i in load(p)}}
+
+        def read_at(name, p):
+            t = read_(name, p)
+            for table, col, val in (("step_bi_table.csv.gz", "k45_state_verdict", lambda i: FS[i][2]), ("step_bh_table.csv.gz", "K01_agree", lambda i: R.at[i, "K01"])):
+                if name == table:
+                    t = t.copy(); hit = [i for i in line_ids if i in t.index]; t.loc[hit, col] = [val(i) for i in hit]
+            return t
+        M3.read = read_at
+    out = []
+    try:
+        for p in CL.PER:
+            g = o[o.period == p]; ids = list(g.id)
+            why = {i: M3.with_pb(w, pb, "(まとめの表)") for i, w, pb in zip(ids, read_("items45_{p}.csv.gz", p).reindex(ids).K33_why, g.pattern_break)}
+            out.append(CL.recompute_lines(g.reset_index(drop=True), p, dict(zip(ids, g.pattern_break)), why, dict(zip(ids, g.K33))))
+    finally: TB.load_facts, M3.read = load, read_
+    return pd.concat(out).set_index("id")
+
+
+def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     R = CD.build(); ids = list(R.id); R = R.set_index("id", drop=False)
     is_tri = (R["形"] == "c").values; line_ids = [i for i, t in zip(ids, is_tri) if not t]; tri_ids = [i for i, t in zip(ids, is_tri) if t]
     source = {k: ["step_cd_final の作り(BM3)"] * len(ids) for k in ITEMS}
@@ -140,25 +171,18 @@ def main(mode=None, out="step_cm_trades.csv.gz"):
     for i in line_ids:
         T = R.at[i, "入る時刻_utc"][:16] if mode == "entry" else it.at[i, "time_utc"]
         rows[i] = (T, 1 if R.at[i, "向き"] == "買い" else -1, it.at[i, "tf"], R.at[i, "K31"])
-    FS = facts_stage(rows, mode)
-    bp = B2.bp_main(); tab, fx = [], {}
-    for i in line_ids:
-        _key, f, raw, w = FS[i]; A = {k: R.at[i, k] for k in ITEMS}
-        pb = R.at[i, "pattern_break"]
-        t = {k: str(it.at[i, k]) if k in it.columns else "" for k in TB.OTHER}; t["id"] = i
-        for k in ("K08", "K15", "K17", "K31", "K33", "K36", "K40", "K42", "K43", "K53"):
-            v = NG if k in ("K31", "K36") and A[k] == NA else A[k]
-            if v != "": t[k] = v
-        for k in ("K31", "K42", "K43"): t[f"{k}_why"] = it.at[i, f"{k}_why"] if A[k] == it.at[i, k] else "(別の表の答え)"
-        t["K33_why"] = M3.with_pb(it.at[i, "K33_why"], pb, "(まとめの表)"); t["K53_why"] = "損切り s6"
-        risk = B2.risk(i, A["K53"], A["K56"], bp)
-        tab.append(t); fx[i] = dict(f, pattern_break=pb, facts=dict(B2.patched(f["facts"], A["K01"], raw), risk=risk[:2], k09w=w))
-    W = M3.recompute(pd.DataFrame(tab), fx).set_index("id")
+    if only_facts:
+        facts_stage(rows, mode, limit=limit); return
+    FS = None
+    if mode == "entry":
+        FS = facts_stage(rows, mode, limit=0)
+        lack = [i for i in line_ids if FS.get(i, (None,))[0] != rows[i]]
+        assert not lack, f"入る時刻の事実が無い行 {len(lack)}。先に python -B step_cm_merge.py facts"
+    W = recompute_all(R, line_ids, FS)
     for k in RECOMPUTED: put(k, line_ids, W.loc[line_ids, k], f"作り直し({mode})")
-    subs = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith("_why") and not c.startswith("K47_リスク")]
+    subs = [c for c in W.columns if c.startswith(("K47_", "K49_", "K50_")) and not c.endswith(("_why", "_reason")) and not c.startswith("K47_リスク")]
     for c in subs: R.loc[line_ids, c] = W.loc[line_ids, c].values
     # 三角: BM の recompute_tri を読み込んで使う。他の入力の列は、まとめた表の値に差し替えてから渡す
-    CL.WK = B2.pickles(PICKLES["k09"], "k09.pkl")
     IN = B2.pickles(PICKLES["bm3"], "in_*of4.pkl"); X = B2.pickles(PICKLES["k09"], "tri_*of2.pkl")
     o = R.loc[tri_ids].reset_index(drop=True)
     b2t = rd("step_bn_items2.csv.gz").set_index("id")
@@ -197,7 +221,8 @@ def main(mode=None, out="step_cm_trades.csv.gz"):
     R["答えが見た損切り"] = seen
     R["K47_50の時刻"] = [R.at[i, "入る時刻_utc"][:16] if mode == "entry" or t else it.at[i, "time_utc"] for i, t in zip(ids, is_tri)]
     R = R.reset_index(drop=True)
-    assert list(R.id) == ids and not [c for c in R.columns if CD.AFTER.search(c)], [c for c in R.columns if CD.AFTER.search(c)]
+    late = [c for c in R.columns if CD.AFTER.search(c) and not c.startswith("K50_")]   # K50 の問いの名前「足が出た」は入る前の事
+    assert list(R.id) == ids and not late, late
     head = f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CM。勝ち負けは計算していない。45項目の時刻={mode}。作り方 ../code/step_cm_merge.py\n"
     (TAB / out).write_bytes(gzip.compress((head + R.to_csv(index=False)).encode(), mtime=0))
     S = [dict(kind="入力", name=k, file=f, sha256_16=sha(TAB / f)) for k, f in used.items()]
@@ -213,4 +238,5 @@ def main(mode=None, out="step_cm_trades.csv.gz"):
 if __name__ == "__main__":
     a = sys.argv[1:]
     get = lambda k, v: a[a.index(k) + 1] if k in a else v
-    main(get("--time", None), get("--out", "step_cm_trades.csv.gz"))
+    if a[:1] == ["facts"]: main("entry", only_facts=True, limit=int(a[1]) if len(a) > 1 else None)
+    else: main(get("--time", None), get("--out", "step_cm_trades.csv.gz"))
