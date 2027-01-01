@@ -55,6 +55,13 @@ def row(n, i, title, text, have):
             "can_rerun": "プログラムと表" if code and tabs else "プログラムだけ" if code else "表だけ" if tabs else "見つからない"}
 
 
+def pictures(title):
+    """回の番号が名前に入っている絵(git にある物だけ)。古い調査は番号が無く、つながらない。"""
+    keys = re.findall(r"dride\d+|\br\d\d\b", title) + ["r" + k for k in re.findall(r"第 ?(\d+) ?回", title) if "ボリンジャー" in title]
+    have = subprocess.run(["git", "ls-files", "*.png"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+    return [h for h in have if any(re.search(r"(?<![a-z0-9])" + k + r"(?!\d)", h) for k in keys)]
+
+
 def make():
     have = files()
     rows = [row(n, i, t, "\n".join(b), have) for n, (i, t, b) in enumerate(blocks(), 1)]
@@ -76,6 +83,8 @@ def main(a):
             t = "\n".join(b)
             if a[0] == "show" and r["id"] == a[1]:
                 print(t, "\n\nプログラム:", r["code"] or "見つからない", "\n表:", r["tables"] or "見つからない")
+                pics = pictures(r["title"])
+                print("絵:", len(pics), "枚", *pics[:5])
             if a[0] == "find" and all(w in t for w in a[1:]):
                 print(r["id"], f"[結果{r['result']}・原因{r['cause']}・{r['can_rerun']}]", r["title"])
     else:
