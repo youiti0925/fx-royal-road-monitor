@@ -1,0 +1,5 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。手順BG 2回目。出典: 金融庁ウェブサイト(url の列)を加工して作成。ほかは mof.go.jp / boj.or.jp / federalreserve.gov を加工。
+event_id,date_local,time_start,time_end,tz,datetime_end_utc,url,sentence
+R0014,2022-09-22,18:34,19:03,Asia/Tokyo,2022-09-22 10:03,https://www.fsa.go.jp/common/conference/minister/2022b/20220922-1.html,このような考え方から、本日為替介入を実施いたしました。
+R0014,2022-09-22,18:34,19:03,Asia/Tokyo,2022-09-22 10:03,https://www.fsa.go.jp/common/conference/minister/2022b/20220922-1.html,よその国のことですから、それについては申し上げませんけれども、我が国として今日この為替介入を行ったということでございます。
+R0014,2022-09-22,18:34,19:03,Asia/Tokyo,2022-09-22 10:03,https://www.fsa.go.jp/common/conference/minister/2022b/20220922-1.html,最近のこの急激な動きですね、特に投機筋の動きを背景にして、これだけ急激な動きがあるということですので、為替介入というのは目的があってするわけですから、その目的の効果を高らしめるという意味において、今日こうして時間外でありますけれども皆様方に

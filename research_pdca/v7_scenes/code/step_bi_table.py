@@ -20,6 +20,7 @@ def _load(name, path):
 
 F = _load("v7biF", HERE / "code/step_bf_check.py")
 S, read, np, pd, M, I, C = F.S, F.read, F.np, F.pd, F.M, F.I, F.C
+BH = _load("v7bibh", HERE / "code/step_bh_table.py")
 MI = _load("v7bimissing", HERE.parent / "missing_items/code/items.py")
 CACHE = "/tmp/claude-0/s/297670254253/scratchpad/stepl"          # 1分足の控え(読むだけ)
 OK, NG, NA, UNK = "○", "×", "対象外", "決まらない"
@@ -82,9 +83,9 @@ def pull_tf(d, T, tf, sg):
 
 
 # ---------------- K20 ----------------
-def k20_all(d, T, tf, sg):
-    """どの種類の場面でも: 今の足から3つの窓で、所有者の決まりだけの線と、足した条件で消える数。消さない場合に今の値段に一番近い線。"""
-    up = sg > 0; born = d.n_at(tf, T); got = {}
+def k20_all(d, T, tf, sg, born):
+    """どの種類の場面でも: 抜けた足の手前(born。AIの仮。抜けた足そのものは「割れた」に数えない)から3つの窓で、所有者の決まりだけの線と、足した条件で消える数。消さない場合に今の値段に一番近い線。"""
+    up = sg > 0; got = {}
     for N in I.v6h.WINDOWS:
         for q in I.owner_lines(d, tf, up, born, N, pairs=True)[1]: got.setdefault((q["a"], q["b"]), q)
     P = list(got.values())
@@ -244,6 +245,32 @@ def stops(x, xl, rep, line_px, E, t7_pips):
     return o
 
 
+# ---------------- K27 ----------------
+def k27_cols(d, s, brk):
+    """抜けた足を含まない、それより前に閉じた足だけ(向きは抜けた足が閉じた時刻まで)。N=10・20 は AI の仮。"""
+    xl, e, tf, sg, rep = s["xl"], s["e"], s["line_tf"], s["sg"], s["rep"]
+    brk = np.datetime64(brk, "ns"); ref = d.n_at(tf, brk - np.timedelta64(5, "m")); h, l = d.arr[tf][1], d.arr[tf][2]
+    o = dict(k27_line_tf=tf, k27_brk=str(brk)[:16])
+    for N in (10, 20):
+        a = float(h[ref - N:ref].max() - l[ref - N:ref].min()); b = float(h[ref - 2 * N:ref - N].max() - l[ref - 2 * N:ref - N].min())
+        o[f"k27_squeeze_ratio_{N}"] = round(a / b, 3); o[f"k27_squeeze_{N}"] = yn(a / b < 1)
+    _lv, _A, near, other = I.k27_cluster(xl, e, ref)
+    if rep.type == "4":                                    # 水平の線は触れた点の番号を持たないので、線を作った山谷(a_t の足の中)を除く
+        k = S.pivot_i(d, rep.tf, rep.a_t); end = d.end[rep.tf][k]; start = d.end[rep.tf][k - 1]
+        other = [q for q in near if not (start < d.end[tf][q] <= end)]
+    o.update(k27_stops_all_n=len(near), k27_stops_other_n=len(other), k27_stops_other=yn(bool(other)))
+    o["k27_dir_brk"] = BH.bar_cols(d, brk, sg)["K08_strict_fs"]
+    return o
+
+
+def k27_sum(o):
+    """3つのうち何個そろったか。向きは抜けた時の K08_strict_fs(主)と、BH の列そのまま(行の時刻)の2通り。"""
+    for N in (10, 20):
+        for head, col in (("", "k27_dir_brk"), ("_bhrow", "k27_dir_bhrow")):
+            n = sum(v == OK for v in (o[f"k27_squeeze_{N}"], o["k27_stops_other"], o[col]))
+            o[f"k27{head}_n{N}"] = n; o[f"K27_strict{head}_{N}"] = yn(n == 3)
+
+
 def row(d, r):
     s = setup(d, r); T, sg, x, xl, rep = s["T"], s["sg"], s["x"], s["xl"], s["rep"]
     o = dict(id=r["id"], time_utc=r["time_utc"], side=r["side"], tf=s["tf"], rep_type=rep.type)
@@ -252,10 +279,11 @@ def row(d, r):
         got = pull_tf(d, T, tf, sg)
         o[f"k14_{k}_px"] = "" if got is None else round(got[0], 3)
         o[f"k14_{k}_held"] = UNK if got is None else yn(not got[1])                   # ○=実体で崩れていない
-    o.update(k20_all(d, T, s["tf"], sg)); o.update(k22_all(x)); o.update(k25_all(x))
+    o.update(k20_all(d, T, s["tf"], sg, d.n_at(s["tf"], np.datetime64(rep.time_utc, "ns") - np.timedelta64(5, "m")))); o.update(k22_all(x)); o.update(k25_all(x))
     o.update(k31_split(x, x["R"]["wave"]["H4"], "k31B")); o.update(k31_split(x, I.wave_a(x), "k31A"))
     o.update(k30_counts(x)); o.update(k38_cols(x)); o.update(k40_upper(x, xl)); o.update(k42_since(xl, rep.time_utc)); o.update(k45_cols(x))
     o.update(stops(x, xl, rep, float(rep.line_px), float(r["entry"]), float(r["t7_pips"])))
+    o.update(k27_cols(d, s, rep.time_utc)); o["K27_orig"] = r["K27"]; o["k27_dir_bhrow"] = r["K08_strict_fs"]; k27_sum(o)
     return o
 
 
@@ -263,7 +291,9 @@ def base():
     A = F.both(); F.targets_all()
     rd = lambda p, cols: pd.concat([pd.read_csv(TAB / f"{p}_{s}.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=cols) for s in ("halfyear", "2y_extra")], ignore_index=True)
     A = A.merge(rd("step_ba", ["id", "entry", "entry_bar_utc"]), on="id", how="left", validate="one_to_one")
-    return A.merge(rd("step_ba3", ["id", "t7_pips"]), on="id", how="left", validate="one_to_one")
+    A = A.merge(rd("step_ba3", ["id", "t7_pips"]), on="id", how="left", validate="one_to_one")
+    bh = pd.read_csv(TAB / "step_bh_table.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=["id", "K08_strict_fs"])
+    return A.merge(bh, on="id", how="left", validate="one_to_one")
 
 
 def part(folder, i, n):
@@ -276,7 +306,7 @@ def merge(folder, n):
     order = {v: k for k, v in enumerate(F.both().id)}; rows.sort(key=lambda x: order[x["id"]])
     T = pd.DataFrame(rows); assert len(T) == 9585 and T.id.is_unique
     (TAB / "step_bi_table.csv.gz").write_bytes(gzip.compress((HEAD + T.to_csv(index=False)).encode("utf-8"), mtime=0))
-    skip = ("_swings", "_px", "_pips", "_rr_t7", "_depth", "keep_line", "max_body")
+    skip = ("_swings", "_px", "_pips", "_rr_t7", "_depth", "keep_line", "max_body", "_ratio_10", "_ratio_20", "k27_brk")
     cols = [c for c in T.columns[5:] if not c.endswith(skip)]
     out = [dict(column=c, value=v if v != "" else "(空)", rows=int(k)) for c in cols for v, k in T[c].astype(str).value_counts().sort_index().items()]
     pd.DataFrame(out).to_csv(TAB / "step_bi_counts.csv", index=False)

@@ -24,7 +24,8 @@ plt.rcParams["font.family"] = "WenQuanYi Zen Hei"; plt.rcParams["axes.unicode_mi
 OUT = ROOT / "docs/research/v7_scenes/step_bi"
 JST = np.timedelta64(9, "h")
 ITEMS = dict(A="K53 損切りの3つの形", B="K31 戻りの帯 / K30 軸の数", C="K13 ダウの分類 / K14 押し安値・戻り高値", D="K22 線の種類 / K25 2本の線の内側 / K20 消えた線",
-             E="K40 上の足の帯の反転 / K42 1ATR・2ATRの足", F="K45 指標 / K38 型と流れ")
+             E="K40 上の足の帯の反転 / K42 1ATR・2ATRの足", F="K45 指標 / K38 型と流れ",
+             G="K27 抜ける前の3つの印")
 
 
 def candles(ax, d, tf, a, n, title):
@@ -75,6 +76,12 @@ def draw(d, name, typ, r, mode, x_t=None):
                     say = gate.headline(sg, E, o[f"{key}_px"], t7) if risk > 0 else "入る値段の損切り側に無い"
                     text.append(f"{word}: {say}")
                 else: text.append(f"{word}: 対象外({o[f'{key}_note']})")
+        cl = [float(d.arr["M5"][2][a:n5].min()), float(d.arr["M5"][1][a:n5].max())]; span = cl[1] - cl[0]
+        shown = [E, t7] if ans else [E]
+        shown += [o[f"{k}_px"] for k in ("s786", "sshoulder", "cline", "cline03") if ans and o[f"{k}_px"] != "" and abs(o[f"{k}_px"] - E) <= 2 * span]
+        lo, hi = min(cl + shown), max(cl + shown); ax.set_ylim(lo - (hi - lo) * .08, hi + (hi - lo) * .12)
+        far = [f"{w} {o[k + '_px']:.3f}" for k, w in (("s786", "78.6%の外"), ("sshoulder", "右肩の外")) if ans and o[k + "_px"] != "" and abs(o[k + "_px"] - E) > 2 * span]
+        if far: ax.text(.99, .97, "図の外: " + " / ".join(far), transform=ax.transAxes, ha="right", va="top", fontsize=11, color="#c62828")
     elif typ == "B":
         fig, ax = fig_one(); n = d.n_at("H4", T); a = max(0, n - 120)
         wB, wA = x["R"]["wave"]["H4"], I.wave_a(x)
@@ -122,12 +129,13 @@ def draw(d, name, typ, r, mode, x_t=None):
                 if nk["name"] != "なし": ax.axhline(nk["neck_px"], color="#6a1b9a", lw=1, ls="-.", label=f"首 {nk['name']}")
             got = {}
             up = sg > 0
+            born = d.n_at(tf, np.datetime64(rep.time_utc, "ns") - np.timedelta64(5, "m"))
             for N in I.v6h.WINDOWS:
-                for q in I.owner_lines(d, tf, up, n, N, pairs=True)[1]: got.setdefault((q["a"], q["b"]), q)
+                for q in I.owner_lines(d, tf, up, born, N, pairs=True)[1]: got.setdefault((q["a"], q["b"]), q)
             lost = [q for q in got.values() if (q["touches"] >= 2 and (q["cross"] or q["dead"])) or (q["touches"] < 2 and q["within"] >= 2)]
             px = d.arr[tf][1 if up else 2]
-            for k, q in enumerate(sorted(lost, key=lambda q: abs(float(px[q["a"]]) + (1 if up else -1) * q["slope"] * (n - q["a"]) - now))[:2]):
-                seg(ax, d, tf, (q["a"], float(px[q["a"]]), q["b"], (1 if up else -1) * q["slope"]), a, n, color="#ef6c00", lw=1.2, ls="--", label="足した条件で消えた線(2本まで)" if not k else None)
+            for k, q in enumerate(sorted(lost, key=lambda q: abs(float(px[q["a"]]) + (1 if up else -1) * q["slope"] * (born - q["a"]) - now))[:2]):
+                seg(ax, d, tf, (q["a"], float(px[q["a"]]), q["b"], (1 if up else -1) * q["slope"]), a, n, color="#ef6c00", lw=5, ls="-", alpha=.45, zorder=0, label="足した条件で消えた線(2本まで。太い橙)" if not k else None)
             ax.set_ylim(lo - (hi - lo) * .08, hi + (hi - lo) * .08)
             text.append("K22 有った: " + " ".join(f"{w}={o['k22_' + k]}" for k, w in (("horizontal", "水平"), ("slant", "斜め"), ("neck", "首"), ("support", "支え"), ("resistance", "抵抗"))))
             text.append(f"K25 名前の付く型({o['k25a_pattern']}): {o['k25a_state']} 入る向きに抜けた={o['k25a_dir']} / 狭くなる上下2本の外にいる={o['k25b_outside']}")
@@ -153,6 +161,23 @@ def draw(d, name, typ, r, mode, x_t=None):
             ax.set_ylim(lo - pad, hi + pad)
             text.append(f"K40 上の足の帯の中の反転の足: a(戻りの帯+役割の線)={o['k40_up_a']} / b(戻りの帯+4時間足・日足の線)={o['k40_up_b']}")
             text.append(f"K42 抜けた足から(★大=2ATR以上): 1ATR={o['k42_from_break_1atr']} 2ATR={o['k42_from_break_2atr']} / 抜けた足を除く: 1ATR={o['k42_after_break_1atr']} 2ATR={o['k42_after_break_2atr']}")
+    elif typ == "G":
+        ltf = s["line_tf"]; n = d.n_at(ltf, T); brk = np.datetime64(rep.time_utc, "ns"); ref = d.n_at(ltf, brk - np.timedelta64(5, "m"))
+        fig, ax = fig_one(); a = max(0, min(ref - 60, n - 100)); candles(ax, d, ltf, a, n, f"線の足 {ltf}")
+        ax.axvline(ref, color="gray", lw=1, ls=":", label="抜けた足")
+        seg(ax, d, ltf, s["e"]["ln"] if rep.type != "4" else (a, float(rep.line_px), a, 0.0, []), a, n, color="black", lw=1.2, label="場面の線")
+        if ans:
+            h_, l_ = d.arr[ltf][1], d.arr[ltf][2]
+            for z0, col, word in ((ref - 20, "#9e9e9e", "その前の10本の高安"), (ref - 10, "#ff8f00", "抜ける直前10本の高安")):
+                ax.add_patch(plt.Rectangle((z0 - .5, l_[z0:z0 + 10].min()), 10, h_[z0:z0 + 10].max() - l_[z0:z0 + 10].min(), fill=False, ec=col, lw=2, label=word))
+            _lv, _A, near, other = I.k27_cluster(xl, s["e"], ref)
+            if rep.type == "4":
+                k = B.S.pivot_i(d, rep.tf, rep.a_t); other = [q for q in near if not (d.end[rep.tf][k - 1] < d.end[ltf][q] <= d.end[rep.tf][k])]
+            px = d.arr[ltf][1 if sg > 0 else 2]
+            for group, mk, word in (([q for q in near if q not in other and q >= a], "x", "線を作った点(数えない)"), ([q for q in other if q >= a], "o", "たまる所の山谷")):
+                if group: ax.plot(group, [px[q] for q in group], mk, ms=9, color="#6a1b9a", mfc="none", label=word)
+            text.append(f"(1)幅が縮んだ: 10本 {o['k27_squeeze_ratio_10']}倍={o['k27_squeeze_10']} / 20本 {o['k27_squeeze_ratio_20']}倍={o['k27_squeeze_20']}  (2)線に触れた点を除く山谷 {o['k27_stops_other_n']}個={o['k27_stops_other']}")
+            text.append(f"(3)抜けた時の上の足と同じ向き={o['k27_dir_brk']}(行の時刻の BH の列={o['k27_dir_bhrow']})  そろった数 10本で{o['k27_n10']} 20本で{o['k27_n20']}  元の K27={o['K27_orig']}")
     else:
         bars = B.C.bars(d, tf, T); Iv = B.MI.indicators(bars); m = len(bars); a = max(0, m - 120)
         fig = plt.figure(figsize=(14, 8), dpi=80)
@@ -165,10 +190,10 @@ def draw(d, name, typ, r, mode, x_t=None):
             text.append(f"K45 待ち={o['k45_wait'] or 'なし'} 状態で読んだ答え={o['k45_state_verdict']} / MACD ゼロライン={o['k45_macd_zero']} クロス={o['k45_macd_cross']} ヒストグラム={o['k45_macd_hist']}")
             text.append(f"K38 型={o['k38_name']}(型の向き={o['k38_pattern_dir']}) 4時間足の流れと同じ={o['k38_with_flow_h4']} 1時間足の流れと同じ={o['k38_with_flow_h1']}")
     fig.suptitle(head, fontsize=13, x=.01, ha="left")
-    if typ in "ABDE":
+    if typ in "ABDEG":
         h, l = fig.axes[0].get_legend_handles_labels()
         if h: fig.legend(h, l, loc="upper left", bbox_to_anchor=(.02, .255), ncol=5, fontsize=10, frameon=False)
-    footer(fig, text, y=.14 if typ in "ABDE" else .15)
+    footer(fig, text, y=.14 if typ in "ABDEG" else .15)
     OUT.mkdir(parents=True, exist_ok=True); p = OUT / (f"{name}_q.png" if mode == "q" else f"{name}.png"); fig.savefig(p); plt.close(fig)
     assert p.stat().st_size <= 300_000, (p, p.stat().st_size)
 
@@ -178,10 +203,10 @@ def pick(folder):
     rng = np.random.RandomState(20270108); used, out = [], []
     flat = T.cline_px != ""
     pools = [("A", T[T.sshoulder_px != ""]), ("B", T[(T.k31B_past618 == "○")]), ("C", T[(T.k14_h4_held == "×")]), ("D", T[T.k25a_state != "型なし"]),
-             ("E", T[T.k42_from_break_2atr == "○"]), ("F", T[T.k45_wait != ""]),
-             ("A", T[flat & (T.s786_px != "")]), ("B", T[T.k31B_in_zone == "○"]), ("C", T[T.k14_h4_held == "○"]), ("D", T[T.k20_no_loss == "×"]),
-             ("E", T[T.k40_up_a == "○"]), ("F", T[T.k38_with_flow_h4 == "×"]),
-             ("A", T[flat & (T.cline_2x == "×")]), ("B", T[T.k30B_n == "2"]), ("C", T[T.k13_d == "レンジ"]), ("D", T[T.k25b_outside == "×"])]
+             ("E", T[T.k42_from_break_2atr == "○"]), ("F", T[T.k45_wait != ""]), ("G", T[T.K27_strict_10 == "○"]),
+             ("A", T[flat & (T.s786_px != "")]), ("B", T[T.k30B_n == "2"]), ("C", T[T.k13_d == "レンジ"]), ("D", T[T.k20_no_loss == "×"]),
+             ("E", T[T.k40_up_a == "○"]), ("G", T[(T.K27_orig == "○") & (T.K27_strict_10 == "×")]),
+             ("A", T[flat & (T.cline_2x == "×")]), ("B", T[T.k31B_in_zone == "○"]), ("G", T[(T.k27_squeeze_10 == "×") & (T.rep_type == "1")])]
     for i, (typ, pool) in enumerate(pools):
         for j in rng.permutation(len(pool)):
             r = pool.iloc[j]; t = np.datetime64(r.time_utc, "ns")
