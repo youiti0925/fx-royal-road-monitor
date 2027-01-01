@@ -1,0 +1,16 @@
+source,column,rows,maru,batsu,other
+halfyear,bc_K23_v6,2736,40,2490,206
+halfyear,bc_K23_old,2736,18,2512,206
+halfyear,bc_K23_a3,2736,749,1781,206
+halfyear,bc_K23_any4,2736,386,2350,0
+halfyear,bc_K23_any4_noyen,2736,287,2449,0
+2y_extra,bc_K23_v6,6849,158,6068,623
+2y_extra,bc_K23_old,6849,101,6125,623
+2y_extra,bc_K23_a3,6849,2139,4087,623
+2y_extra,bc_K23_any4,6849,940,5909,0
+2y_extra,bc_K23_any4_noyen,6849,690,6159,0
+both,bc_K23_v6,9585,198,8558,829
+both,bc_K23_old,9585,119,8637,829
+both,bc_K23_a3,9585,2888,5868,829
+both,bc_K23_any4,9585,1326,8259,0
+both,bc_K23_any4_noyen,9585,977,8608,0
