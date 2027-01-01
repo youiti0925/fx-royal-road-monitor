@@ -277,23 +277,28 @@ def newer(tab, P, ids, bad):
                 for c in cols: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
     # K31 の始点の直し(BD)。比べる列(step_fp3_k31)より後に当てる。無い時は止まる
     if any(x["項目"] == "K31" and x["種類"] == "答え" for x in P):
-        deep = COMPARE["step_fp3_k31"]
-        for name, cols, extra in (("step_gb_k31", ("K31_main", "K31_理由", "K31_端", "K31_帯からの距離pips", *deep), ()),
-                                  ("step_gb_dep", ("K09_main", "K09_理由", "K09_main_届いた物"), ())):
-            t, full = open_(name, SHAPES, cols)
-            if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い(要る列 {'・'.join(cols)})")
-            if t is None: continue
-            items = sorted({c[:3] for c in t.columns if c.startswith("K") and c.endswith("_main") and len(c) == 8})
-            for k in items:                                              # dep にある K??_main は全部替える(理由 K??_理由 が要る)
-                if f"{k}_理由" not in t: bad.append(f"新しい表 {name}: 列が無い {k}_理由"); continue
-                for x in rows(k, full): x.update(元の表=name, 列=f"{k}_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列=f"{k}_理由", 理由の答えの列=f"{k}_main")
+        words = ("○", "×", "まだ", "対象外")
+        deep = (("K31_深さ_入る時刻", "K31_深さ_入る時刻"), ("K31_61_8超_入る時刻", "K31_61_8超"), ("K31_78_6超_入る時刻", "K31_78_6超"))
+        name = "step_gb_k31"                                           # 全行
+        cols = ("K31_main", "K31_main_理由", "K31_端", "軸_戻り距離pips", "K31_始点", "K31_帯下", "K31_帯上", *(c for _, c in deep))
+        t, full = open_(name, SHAPES, cols)
+        if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い(要る列 {'・'.join(cols)})")
+        if t is not None:
+            for x in rows("K31", full): x.update(元の表=name, 列="K31_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K31_main_理由", 理由の答えの列="K31_main")
             for sh in full:
-                if name == "step_gb_k31":
-                    value("軸_戻り距離pips", sh, name, "K31_帯からの距離pips", "軸の材料。K31 を決めた帯までの距離")
-                    value("K31_端", sh, name, "K31_端", "確かめ用")
-                    for c in deep: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
-                else: value("K09_main_届いた物", sh, name, "K09_main_届いた物", "届いた線の材料")
-        if USED.get("step_gb_k31"): P[:] = [x for x in P if not (x["項目"] == "K31" and x["種類"] == "照合")]   # 軸の古い表の K31 とは照らさない(軸は 2 段目で作る)
+                value("軸_戻り距離pips", sh, name, "軸_戻り距離pips", "軸の材料。K31 を決めた帯までの距離")
+                value("K31_端", sh, name, "K31_端", "確かめ用")
+                for c in ("K31_始点", "K31_帯下", "K31_帯上"): value(c, sh, name, c, "記録の列")
+                for k, c in deep: value(k, sh, name, c, "比べる列。○×の数・判定に入れない")
+            P[:] = [x for x in P if not (x["項目"] == "K31" and x["種類"] == "照合")]   # 軸の古い表の K31 とは照らさない(軸は 2 段目で作る)
+        name = "step_gb_dep"          # K09 の 3 列と K40 の列は全行。K40 の主は K40_side2(K31 と同じ始点・失効の帯)
+        cols = ("K09_main", "K09_理由", "K09_main_届いた物", "K40_side2", "K40_side2_理由")
+        t, full = open_(name, SHAPES, cols)
+        if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い(要る列 {'・'.join(cols)})")
+        if t is not None:
+            for x in rows("K09", full): x.update(元の表=name, 列="K09_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K09_理由", 理由の答えの列="K09_main")
+            for x in rows("K40", full): x.update(元の表=name, 列="K40_side2", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K40_side2_理由", 理由の答えの列="K40_side2")
+            for sh in full: value("K09_main_届いた物", sh, name, "K09_main_届いた物", "届いた線の材料")
     return P
 
 
@@ -565,6 +570,10 @@ def selftest():
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest()
     else:
+        if "--join" in sys.argv:                                        # AI が照らした表が替わっていたら、つながない(F706)
+            r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/verified_tables.py"), "check"], capture_output=True, text=True, cwd=ROOT)
+            if r.returncode: sys.exit("つながない(照らした表の指紋)\n" + r.stdout + r.stderr)
+            print(r.stdout.strip())
         bad = run(TAB, "--join" in sys.argv)
         print("問題", len(bad)); print("\n".join(bad))
         sys.exit(1 if bad else 0)

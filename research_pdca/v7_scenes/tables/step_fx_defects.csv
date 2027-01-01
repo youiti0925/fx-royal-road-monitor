@@ -1,17 +1,17 @@
 不具合,条件,調べ方,結果,行の数,例,足りない物
 D03,端の足から戻り高値を取る行は、1 分足で戻りが先・端が後,機械: step_fp3_d03 の行の端の足の中の 1 分足,○,0/52,,
-D03,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,固定の 12 枚(B 番号の古い場面)は今の表に無い。代わりに FX_01(K14 ○2 ×2)を見て書く
+D03,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,固定の 12 枚(B 番号の古い場面)は今の表に無い。代わりに FX_01_v2(K14 ○2 ×2)を見て書く
 D03,固定の 12 枚の代わり,決め(設計者): FY の最後の組の K14 の絵,決め,,,
 D14,K14× の行に越えた幅の数字がある,機械: step_fa2_cols K14_抜けた幅pips,○,0/990,,
 D14,越えた幅で止めていない(0.2pips 未満で割った行も ×),機械: 同じ列と K14,○,0/2,,
-D14,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,FX_01 を見て書く(done_when は列だけ)
+D14,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,FX_01_v2 を見て書く(done_when は列だけ)
 D15,K01,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×2,○ LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K01.png × LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K01.png,
 D15,K02,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×0,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_01_v3.png, 列に × が無い
 D15,K03,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
 D15,K05,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ2_13.png,○ の絵
 D15,K06,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○2 ×1,○ LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K06.png × LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K06.png,
 D15,K07,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×0,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_02_v2.png, 列に × が無い
-D15,K08,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_02_v2.png,○ の絵
+D15,K08,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×2,× LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K08.png,○ の絵
 D15,K09,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×2,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_02_v2.png × LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K09_v3.png,
 D15,K10,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_02_v2.png,○ の絵
 D15,K13,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×0,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_03_v2.png, 列に × が無い
@@ -22,13 +22,13 @@ D15,K18,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の
 D15,K20,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○2 ×1,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ2_01.png × LOOK_STEP_CX2_BY_DESIGNER.csv:CX2a_10.png,
 D15,K22,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
 D15,K23,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
-D15,K24,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png,○ の絵
+D15,K24,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×2,○ LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png × LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png,
 D15,K25,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○1 ×3,○ LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K25_v2.png × LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K25_v3.png,
 D15,K27,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
 D15,K28,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
 D15,K29,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_BZ_BY_DESIGNER.csv:BZ_02_K29.png,○ の絵
 D15,K30,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○2 ×2,○ LOOK_STEP_DP_BY_DESIGNER.csv:DP_K30_X5863_v2.png × LOOK_STEP_DP_BY_DESIGNER.csv:DP_K30_R1361_v2.png,
-D15,K31,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_06.png,○ の絵
+D15,K31,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×0,,○・× の絵
 D15,K33,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○1 ×0,○ LOOK_STEP_FS_BY_DESIGNER.csv:FS_03.png,× の絵
 D15,K34,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×1,× LOOK_STEP_FS_BY_DESIGNER.csv:FS_03.png,○ の絵
 D15,K36,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),×,○0 ×5,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_06.png,○ の絵
@@ -52,30 +52,30 @@ D15,K57,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の
 D15,K59,絵: 項目ごとの固定の絵(今の列の表より新しい LOOK の yes),○,○0 ×0,, 列に ○・× が無い
 D21,K24○ は確かめの足より後に戻りがあり、反転の足がある,機械: K24_start_t・K24_dec_t・K24_bar_t(三角は fp3),○,0/2418,,
 D21,K43○ は線まで戻る形(retest)だけ,機械: step_dl2_detail K43_入り方,○,0/551,,
-D21,絵: K24・K43 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○1 ×1,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ2_08.png / × LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png,中身が done_when の通りかは私の絵の見直し
+D21,絵: K24・K43 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○2 ×2,○ LOOK_STEP_FJ_BY_DESIGNER.csv:FJ2_08.png LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png / × LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png,中身が done_when の通りかは私の絵の見直し
 D35,K40○ の行に、帯からの距離(pips・ATR)がある,機械: step_fg_k40 先からの距離,○,0/376,,
 D35,絵: K40 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○4 ×1,○ LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_01.png LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png / × LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png,中身が done_when の通りかは私の絵の見直し
 D35,帯から遠い足の ○ の決め方,決め(設計者): 今のまま ○。距離の列で比べる,決め,,,
 D35,帯からの距離が絵の文に出る,絵: 絵を作ったコード(step_fg_k40.py の絵)の文,×,,FG_K40_01/02 の文に距離が無い,距離を題に書いた K40 の絵 1 枚(4 場面)。今回の 6 枚には入れていない
 D36,K14× の行に、割った足(絵の印の元)がある,機械: step_fa2_cols K14_割った足,○,0/990,,
-D36,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,FX_01(割った足の印・型なしの札「線」)を見て書く
+D36,絵: K14 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×3,× LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_01_v3.png LOOK_STEP_FH_BY_DESIGNER.csv:FH_SAMPLE_03_v4.png,FX_01_v2(割った足の印・型なしの札「線」)を見て書く
 D39,範囲の端で切れた行は全部「端」と出る(2 つの作りが同じ),機械: K31_端 と step_fp2 D39_端_今,○,0/91,,
 D39,端の行に、広げた始点が並んでいる,機械: step_fp2 D39_始点_広げた,○,0/91,,
 D39,始点と端の間に、端より先の値段が無い,機械: 4 時間足の高値(安値)を始点から端の手前まで見る,×,4/1406,X0007 X0017 X0030,K31 の波の直し(BD の step_gb_k31)
-D39,絵: K31 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×1,× LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_06.png,FX_02〜04(始点と帯)を見て書く
+D39,絵: K31 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×0,,FX_02・03・04_v2(始点と帯)を見て書く
 D39,始点の範囲,決め(設計者): 今の 250 本。広げた時の答えは比べる列(BD が足す),決め,,,
 D45,K24○ の離れた幅が帯の幅より大きい,機械: K24_away_pips(線は 1pips、三角は帯の幅と比べる),○,0/2418,,
-D45,絵: K24 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×1,× LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png,FX_05(線の ○4)+FP_K24TRI_01(三角の ○2)で 6 例
+D45,絵: K24 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○1 ×2,○ LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png / × LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png LOOK_STEP_FY_BY_DESIGNER.csv:TRY_K24.png,中身が done_when の通りかは私の絵の見直し
 D45,情報: 離れた幅が帯の幅の 1.5 倍以下の K24○(答えは変えない),K24_away_pips と帯の幅(1 倍より大きいのは決まり),情報,72/2418,R0028 R0101 R0202,帯の幅が出ない行 0
 D48,K24○・K40○ で足が違う行は、理由の文がある,機械: step_fp2 D48_理由,○,0/275,,
 D48,K41 が使った K40 の答えが今の K40 と同じ,機械: fd_cols K41_K40 / fp3 K40_side,○,0/2892,,
 D48,同じ帯で足が違う行は、選び方の違いが理由の文にある(設計者の決め: X3530 は今のまま),機械: D48_理由 の「同じ帯」,○,0/1,,
-D48,絵: K24・K40 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○4 ×2,○ LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_01.png LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png / × LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png,中身が done_when の通りかは私の絵の見直し
+D48,絵: K24・K40 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),○,○5 ×3,○ LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_01.png LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png / × LOOK_STEP_FG_BY_DESIGNER.csv:FG_K40_02.png LOOK_STEP_FP_BY_DESIGNER.csv:FP_K24TRI_01.png,中身が done_when の通りかは私の絵の見直し
 D48,X3530(同じ帯で足が違う),決め(設計者): 足の違いの理由の文があるので今のまま,決め,,,
 D50,始点と端の間に、端より先の値段が無い,機械: 同じ,×,4/1406,X0007 X0017 X0030,K31 の波の直し(BD の step_gb_k31)
-D50,K31○ は、入る値段が帯の中か、帯に触れて返した,機械: step_fa_cols の帯と 15 分足 24 本,○,0/55,,
+D50,K31○ は、入る値段が帯の中か、帯に触れて返した,機械: step_fa_cols の帯と 15 分足 24 本,○,0/67,,
 D50,K29○ は K31 も ○(今の値段の近く),機械: K29 と K31,○,0/1,,
-D50,絵: K31・K29 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×2,× LOOK_STEP_BZ_BY_DESIGNER.csv:BZ_02_K29.png LOOK_STEP_FJ_BY_DESIGNER.csv:FJ3_06.png,FX_02(○4)・FX_03(○2 ×2)・FX_04(×4)で K31 の ○6 ×6。K29 の ○ は 1 行だけ
+D50,絵: K31・K29 の ○ と × を yes と書いた行,絵: LOOK の表(今の列の表より新しい行。文から番号と ○× を拾う=中身の判定ではない),×,○0 ×1,× LOOK_STEP_BZ_BY_DESIGNER.csv:BZ_02_K29.png,FX_02(○4)・FX_03(○2 ×2)・FX_04_v2(×4)で K31 の ○6 ×6。K29 の ○ は 1 行だけ
 D61,45 項目に空の答えが無い,機械: 45 項目の列,○,0/2892,,
 D61,K47・K48・K50 に ○ と × の両方がある,機械: 45 項目の列,×,1/3,K47,項目の作り直しか、片方しか出ない理由
 D61,K56 が入る値段・損切り・利確の 2 倍と合う,機械: step_dw7_main の値段と K56,○,0/2892,,

@@ -66,14 +66,15 @@ def k14():
 def k31():
     d = load_d(); X = rd("step_fa2_cols.csv.gz"); F = rd("step_fa_cols.csv.gz"); P = X.loc[POOL.index]; o_, h, l, c = d.arr["H4"]; end = d.end["H4"]
     BD = L("fxbd", "step_bd_table.py"); yes = spread(list(P[P.K31_main == "○"].index), 6); no = spread(list(P[P.K31_main == "×"].index), 6)
-    for name, pick in (("FX_02.png", yes[:4]), ("FX_03.png", yes[4:] + no[:2]), ("FX_04.png", no[2:])):
+    G = rd("step_gb_k31.csv.gz")                       # BD の波の直し(手順 GB)。X3111 の帯が変わったので 04 だけ描き直す(場面は同じ)
+    for name, pick in (("FX_04_v2.png", no[2:]),):
         fig, axs = plt.subplots(4, 1, figsize=(12, 14))
         for ax, i in zip(axs, pick):
-            Tn = ns(M.at[i, "入る時刻_utc"][:16]); n = int((end <= Tn).sum()); w = BD.read.wave_big(d, "H4", Tn); s = int(np.searchsorted(end, ns(w["start_t"]), "left")); e = int(np.searchsorted(end, ns(w["end_t"]), "left"))
-            a = max(0, s - 8); candles(ax, d.arr["H4"], end, a, n); lo, hi = float(F.at[i, "K31_帯下"]), float(F.at[i, "K31_帯上"]); px = float(M.at[i, "入る値段"])
+            Tn = ns(M.at[i, "入る時刻_utc"][:16]); n = int((end <= Tn).sum()); g = G.loc[i]; s = int(np.searchsorted(end, ns(g.K31_始点_t[:16]), "left")); e = int(np.searchsorted(end, ns(g.K31_端_t[:16]), "left")); w = dict(start_px=float(g.K31_始点), end_px=float(g.K31_端の値段))
+            a = max(0, s - 8); candles(ax, d.arr["H4"], end, a, n); lo, hi = float(g.K31_帯下), float(g.K31_帯上); px = float(M.at[i, "入る値段"])
             ax.axhspan(lo, hi, color="#ffd54f", alpha=.35); ax.text((n - a) * 1.01, hi, f"帯 {lo:.3f}〜{hi:.3f}", fontsize=8, va="bottom"); level(ax, n - a, px, f"入る値段 {px:.3f}", "#000")
             mark(ax, s - a, w["start_px"], "波の始点", -18 if M.at[i, "向き"] == "買い" else 18, "#1b5e20"); mark(ax, min(e, n - 1) - a, w["end_px"], "波の端", 18 if M.at[i, "向き"] == "買い" else -18, "#c0392b")
-            pad(ax); ax.set_title(f"{i}  {M.at[i, '向き']}  入る {jst(str(Tn))}  K31 {X.at[i, 'K31_main']}: {X.at[i, 'K31_main_理由']}", fontsize=9.5, loc="left")
+            pad(ax); ax.set_title(f"{i}  {M.at[i, '向き']}  入る {jst(str(Tn))}  K31 {g.K31_main}: {g.K31_main_理由}" + ("  (波の始点を取り直した)" if g.K31_取り直した == "○" else ""), fontsize=9.5, loc="left")
         save(fig, name, "K31: 4 時間足の波の戻りの帯(黄=50〜61.8%)。緑=始点、赤=端")
 
 def k24():

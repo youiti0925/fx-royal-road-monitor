@@ -3,3 +3,9 @@ research_pdca/v7_scenes/tables/step_fs6_cols.csv.gz,7f9b2ac4f7d6f645,2027-01-01T
 research_pdca/v7_scenes/tables/step_gb_k31.csv.gz,5cfa39846c59d258,2027-01-01T17:41:02,流れの始点を取り直した 73 行が別計算 k31over と同じ。×→○ は 12 行だけ
 research_pdca/v7_scenes/tables/step_rh3_tri4.csv.gz,38559b1a1c976c43,2027-01-01T17:41:02,三角 407 行。線の値段は作り直して違い 0(作業役の照らし)。損切りの目印は AI が 106 行見て越え 0
 research_pdca/v7_scenes/tables/step_dw7_main.csv.gz,9304709a0b33c084,2027-01-01T17:41:02,"主と重ね 2,575 行。入る値段・損切りは文だけからの作り直し(FZ)と全部一致"
+research_pdca/v7_scenes/tables/step_fa2_cols.csv.gz,f23bc8b65b2c77c4,2027-01-01T17:45:33,"K14 を 2,575 行で別計算し違い 0(check_step_fa2_by_designer)"
+research_pdca/v7_scenes/tables/step_fd_cols.csv.gz,56ad7dc6f6282465,2027-01-01T17:45:33,"線の場面の K24・K41 を 2,697 行で別計算し違い 0(check_step_fd_by_designer)"
+research_pdca/v7_scenes/tables/step_fp3_tri.csv.gz,8d71c135306d65e4,2027-01-01T17:45:34,三角の K24・K41 を 195 行で別計算し違い 0(check_step_fp3_by_designer)
+research_pdca/v7_scenes/tables/step_fr_cols.csv.gz,2bbab20e2001b6f3,2027-01-01T17:45:34,"K57 を 2,892 行で別計算し、違いは X0007 の 1 行だけ(check_step_fr_by_designer)"
+research_pdca/v7_scenes/tables/step_fz_marks.csv.gz,5743fd7af8718037,2027-01-01T17:53:52,山の内側へ戻っている 65 と、合図の後に内側で閉じた足がある 382 を、足から別計算して同じ数
+research_pdca/v7_scenes/tables/step_fs7_flat.csv.gz,76adf4eb16285489,2027-01-01T17:53:52,絵 FS_09 の 4 場面で新しい名前が目と合う。答えの変わる行 0 は係の数え

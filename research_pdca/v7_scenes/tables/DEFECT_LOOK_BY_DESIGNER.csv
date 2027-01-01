@@ -1,0 +1,12 @@
+defect,picture,item,scenes_ok,scenes_ng,match,what_i_saw
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,戻り高値・押し安値の緑の線が、端より前の戻り(押し)の先に引かれている。谷を付けた足そのものの高値ではない
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,割った幅が絵の題に pips で出る(31.0・89.8)。止めていない
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,× の 2 場面に、最初に割った足と一番大きく割った足の印がある。型なしの場面の線の札は「線」
+D39,docs/research/v7_scenes/step_fx/FX_02.png,K31,4 場面,,yes,始点と端が目で見た波の端。始点と端の間に、端より先の値段は無い
+D39,docs/research/v7_scenes/step_fx/FX_03.png,K31,X3530 X5906,R1417 X0322,yes,同上。始点の札と帯が合う
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,K31,,X1616 X3111 X4713 X6505,yes,X3111 の始点が 3/24 の谷に直った。ほかの 3 場面も間に端より先の値段は無い
+D50,docs/research/v7_scenes/step_fx/FX_02.png,K31,4 場面,,yes,今の値段が帯の中か、帯に触れて返した所
+D50,docs/research/v7_scenes/step_fx/FX_03.png,K31,X3530 X5906,R1417 X0322,yes,○ は帯に触れて返した所、× は帯から遠い・帯の端に居ない
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,K31,,X1616 X3111 X4713 X6505,yes,× は帯に届いていない、または戻し切って失効
+D45,docs/research/v7_scenes/step_fx/FX_05.png,K24,X2430 R1878,R1746 X0097,half,R1746 と X0097 は離れた幅が 1.1 pips で、目では離れたと言えない。決まり(帯の幅より大きい)には合う。離れた幅の列で分けて見る
+D70,docs/research/v7_scenes/step_fx/FX_06.png,K33 K38,X1645 X4713,X1312 X4585,yes,首の線の場面が、その首を作った型で答えている
