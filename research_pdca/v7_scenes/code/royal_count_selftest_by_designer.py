@@ -74,6 +74,9 @@ def main():
             n += 1
         a = out["主"]["混ぜた"]["全体"]; assert a["回数"] == len(ids); y, z = (out[k]["混ぜた"]["全体"]["回数"] for k in ("絵を見て 入る とした回(主のうち)", "絵を見て 入らない とした回(主のうち)")); assert y + z == len(ids)
         assert out["三角だけの主"]["三角"]["全体"]["回数"] == (M["組_三角だけ"] == "主").sum()
+        five = tuple(M.id[20:25]); less = M[~M.id.isin(five)].reset_index(drop=True); v = R.plus_line(less, M, five, {k: w for k, w in order.items() if k not in five}, G, B, E2, REP)
+        same = X[X.id.isin(R.hold(X, order | {i: (9, "") for i in five}))]; assert v["合計"] == REP.one_line(same) and v["合計"]["回数"] == len(same) and set(v["そのうち入る回"]) == set(same.id) & set(five); n += 1
+        n += stops(lambda: R.plus_line(less, M, five[:4], order, G, B, E2, REP), "足す場面が決めた物と違う"); bad = M.copy(); bad.loc[0, "損切り"] = "1.000"; n += stops(lambda: R.plus_line(less, bad, five, order, G, B, E2, REP), "前からある行が違う")
         one = M.copy(); j = M.index[M["組_合わせ"] == "重ね"][0]; one.loc[j, "組_合わせ"] = "主"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "主の組が表と違う")
         one = M.copy(); one["id"] = one.id.str.replace("SYN", "R", regex=False); n += stops(lambda: R.trades(one, G, B, E2), "作り物の場面しか")
         one = M.copy(); one.loc[3, "入る値段"] = f"{float(one.loc[3, '入る値段']) + .002:.3f}"; n += stops(lambda: R.count(T, one, mk, order, G, B, E2, rep), "始値と違う")

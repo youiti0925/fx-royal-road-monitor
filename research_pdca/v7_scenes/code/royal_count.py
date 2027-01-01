@@ -5,6 +5,7 @@
 出す物:tables/ROYAL1_TRADES.csv.gz(1 回 1 行)と ROYAL1_RESULT.json(数)。どちらかがもうあれば数えない(1 回だけの決まり)。
 並べる形:主/三角だけの主/K03・K05・K06・K08 の × を除いて当て直した物(追記 12)。主を後から選び直さない。
 損切りの目印の山谷を、入る前にもう越えている場面が 1 つでもあれば止まる(D69。追記 17)。入り方・損切り・利確を変えた形は別の物(追記 16・17)で、ここでは数えない。"""
+import hashlib
 import importlib.util
 import json
 import os
@@ -27,6 +28,9 @@ import pandas as pd  # noqa: E402
 TAB = FOLDER / "tables"
 TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
 MAIN = TAB / "step_dw7_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
+PLUS = TAB / "step_dw8_main.csv.gz"            # 流し忘れた 3 日の 5 場面を足した物(FIX 335・336)。「5 場面を足した時の合計」の 1 行だけに使う
+PLUS_SHA = "a0614ad6503693fa6f5e20ba09574462260c47bf7ba821a207f910da0a855bc8"     # 数える前に git に入れた物。中身が変われば止まる
+PLUS_IDS = ("X6850", "X6851", "X6852", "X6853", "X6854")
 FROZEN = TAB / "royal1_frozen.csv"             # 入る前に決めた損切り・利確の封(K52・D08。royal_freeze_by_designer.py が作る)
 EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
 EXEMPT = ("K59",)                              # 数えた後に書く(M703)
@@ -131,15 +135,17 @@ def marks_table(tab=None):
 def main():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
-    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]))
+    names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS))
+    stop_if(hashlib.sha256(PLUS.read_bytes()).hexdigest() != PLUS_SHA, "流し忘れた 5 場面の表が、数える前に決めた物と違う"); W = read(PLUS)
     c = M[(M["形"] == "c") & (M["2倍以上"] == "○")]; look_c = list(c.id)   # 抜けた足で入る三角(比べるための参考の 1 行)。数えるなら、その絵も先に見る
     look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
     for a, b in (("利確", "利確"), ("損切り", "損切り"), ("入る値段", "入る値段"), ("入る時刻_utc", "入る時刻_utc"), ("数える組", "組_合わせ")): stop_if((T.set_index("id")[a] != M.set_index("id").loc[T.id, b]).any(), f"45 項目の表の {a} が場面の表と違う")
     sealed(M, names)
     D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
-    m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names + look_c], m1)
+    m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names + look_c], m1); fresh_stop(W[W.id.isin(PLUS_IDS)], m1)
     R, out = count(T, M, marks_table(), orders(), (G := D.Engine()), (B := E2.Bars(m1)), E2, S.report, look)
     out["抜けた足で入る三角(参考の1行)"] = break_line(c, G, B, E2, S, look)
+    out["流し忘れた5場面を足した時の合計(参考の1行)"] = plus_line(M, W, PLUS_IDS, orders(), G, B, E2, S)
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip"); (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 
@@ -148,6 +154,14 @@ def break_line(c, G, B, E2, S, look):
     """抜けた足で入る三角(形 c)の 1 行。確かめ後の三角と並べるだけで、主の判定には使わない。持っている・いないは c の中だけで当てる。"""
     R = trades(c, G, B, E2); tf = read(TAB / "step_bl_tri.csv.gz").set_index("id")["tf"]; rank = {"W": 0, "D": 1, "H4": 2, "H1": 3, "M15": 4, "M5": 5}
     keep = hold(R, {i: (rank[tf[i]], "") for i in R.id}); return S.one_line(R[R.id.isin(keep)])
+
+
+def plus_line(M, W, ids, order, G, B, E2, S):
+    """流し忘れた場面を足して、持っている・いないを当て直した時の合計(1 行)。主の判定には使わない。条件の列は無いので項目の比べにも入れない。"""
+    extra = W[~W.id.isin(M.id)]; stop_if(sorted(extra.id) != sorted(ids), f"足す場面が決めた物と違う {list(extra.id)[:6]}")
+    stop_if(not W.set_index("id").loc[M.id].equals(M.set_index("id")), "足した表の、前からある行が違う")
+    live = W[W["形"].isin(["e2", "c_cf"]) & W["組_合わせ"].isin(["主", "重ね"])]; R = trades(live, G, B, E2); keep = hold(R, order | {i: (9, "") for i in ids})
+    return {"足した id": list(ids), "そのうち入る回": [i for i in keep if i in ids], "合計": S.one_line(R[R.id.isin(keep)])}
 
 
 def must():
