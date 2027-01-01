@@ -18,3 +18,13 @@ docs/research/v7_scenes/step_cz/K24T_R2513.png,yes,売り。線に届いた後�
 docs/research/v7_scenes/step_cz/K24T_R0414.png,yes,売り。右上がりの線の帯で陽線と陰線が交互。包み足・長い上ひげは無い。× は合う
 docs/research/v7_scenes/step_cz/K24T_R1104.png,no,売り。○ の足は上下のひげがほぼ同じ十字(上 11・下 8 pips)。資料の「片側のヒゲが実体より明確に長い足」とは言いにくい。○ は疑わしい。何行あるか数えさせる
 docs/research/v7_scenes/step_cz/K24T_R1659.png,yes,買い。帯に届いた足は上ひげの方が長く、下ひげの足も包み足も無い。× は合う
+docs/research/v7_scenes/step_cz/K13_X3313.png,yes,6 つの足とも、印の付いた山谷と答えが目と合う。週 下・日 上・4 時間 レンジ・1 時間 上・15 分 レンジ・5 分 下
+docs/research/v7_scenes/step_cz/K13_X5637.png,yes,6 つの足とも合う。1 時間は山が上がり谷が下がる広がった形でレンジ。4 時間は谷 149.816 を割って「崩れた」と出ている
+docs/research/v7_scenes/step_cz/K13_X1447.png,half,日足が「レンジ」だが、値段は山 131.347 を 3 円近く上へ抜けた後。人の目なら上げ。印の山谷は正しく、その後に抜けた事が答えに出ない
+docs/research/v7_scenes/step_cz/K13_X5483.png,half,1 時間足が「レンジ」だが、値段は山 149.323 を 40 pips 以上、上へ抜けた後。5 分足の山 2 つの差は 0.3 pips で、上がったとは言えない
+docs/research/v7_scenes/step_cz/K13_X6067.png,half,1 時間足が「レンジ」だが、値段は谷 147.603 を 1 円近く下へ抜けた後。15 分足の谷の差は 0.4 pips でほぼ同じ高さ
+docs/research/v7_scenes/step_cz/K13_X6820.png,half,1 時間足が「レンジ」だが、値段は谷 147.708 を下へ抜けた後。ほかの 5 つの足は目と合う
+docs/research/v7_scenes/step_cz/K24_R0220.png(描き直し後),no,開き直し。答えは × のまま。07:40 の長い下ひげの足が帯に届いて上で閉じているのに「返された足が無い」と出る。直した列 K24_sign2 の前の版の絵
+docs/research/v7_scenes/step_cz/K24_R2021.png(描き直し後),yes,開き直し。20:00 の足がひげで帯へ戻り、次の足が返した。○ は合う。字が足に重ならなくなった
+docs/research/v7_scenes/step_cz/K24_X3056.png(描き直し後),yes,開き直し。字が上へ移って、帯の端まで戻った上ひげの足が見える。○ は合う
+docs/research/v7_scenes/step_cz/K24_X3231.png(描き直し後),half,開き直し。帯から出る前に大きい陰線で包んで落ちた。目では帯での反転。答えは「まだ」

@@ -48,6 +48,17 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"$CLAUDE_PROJECT_DIR\"/scripts/pic_seen.py"
+          }
+        ]
+      }
     ]
   }
 }

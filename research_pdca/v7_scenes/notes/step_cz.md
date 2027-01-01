@@ -106,3 +106,9 @@
 
 ## 三角の行の K24(判断は設計者)
 - CORE K24: "the zone must be reached and then a reversal sign must appear" / 「ゾーン到達 + ローソク足の反転兆し確認後にエントリー」。対象外の書き方は無い →「抜けた線の帯に届いてから」が合う。
+
+## sign2_cross・三角の K24・K13 の絵(2027-01-01 追記)
+- code/step_cz_k24x.py cross: tables/step_cz_k24t.csv.gz に列 sign2_cross。線の行 ○2343 のうち 37、主 ○1490 のうち 23。R1104=True。規則は変えていない。
+- code/step_cz_k24x.py tri -> tables/step_cz_k24_tri.csv.gz。今の形 106: まだ 106(入る時刻=抜けた足の終わり)。確かめ後 89: ○35/×6/まだ48(抜けた足=「届いた足」。後ろは次の足 1 本だけ)。別の列 K24_tri_firstclose(終値が初めて線の外)だと ○71/×5/まだ13。どちらを抜けた足にするかは未決(AI の仮定)。三角の K24 の絵は描いていない。
+- step_cx2_trirows.csv.gz は置き場に無いので、89 行は step_cx2_tri_confirmed.csv.gz の 確かめ_2倍以上=○ から取った。
+- K13 の絵 6 枚 docs/research/v7_scenes/step_cz/K13_<id>.png(X6820 X6067 X5637 X5483 X3313 X1447)。短い足は山どうし・谷どうしが 2 pips 以内の事がある(X5483 5分の山 149.799/149.802、X1447 5分の谷 134.411/134.397)。
