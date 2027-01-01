@@ -1,0 +1,46 @@
+項目,頼る項目,作る関数と行
+K01,K05_yen_flag・K06_now_state は印だけ。答えは K01 の理由の4材料(項目に頼らない),step_bh_table.py:78-92
+K02,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K03,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K05,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K06,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K07,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K08,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K09,K31(○なら届いた物に入る),"step_ck_build.py:363,389-394; step_by_k09.py:90"
+K10,なし(値段と線),step_bn_items2.money:53-75
+K13,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K14,なし(場面の足の押し安値),step_ck_build.py:158
+K15,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K17,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K18,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K20,なし(線の点),step_bi3_table.k20; 新しい K20_need は BN
+K22,なし(三角と同じ組か・斜めの線),step_ck_build.py:165-167
+K23,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K24,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K25,なし(三角と同じ組の行は三角の行の場面の答えを写す=項目の列ではない)。線の行は収束の状態で上書き,step_ck_build.py:175; plan
+K27,なし,step_ck_build.py:382-386
+K28,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K29,K31 K33 K36(軸=項目○かつ1時間足ATR1本以内),step_dp_axes.py/step_ea_axes; 照合 plan
+K30,K31 K33 K36(同上),同上
+K31,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K33,なし(首の確認は自分の前の答え),step_ck_build.py:178-192; K33 の主は step_dt_k33
+K34,なし(同じ項目の前の答えだけ),step_bf5_table.py:41
+K36,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K38,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K39,K38_main,step_ds_cols.py:157-178
+K40,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K41,K40(○なら はらみの足の名前),step_ck_build.py:211-212; step_cz_k41.py(CK の K41 を向きで直す)
+K42,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K43,なし,step_ck_build.py:219-225
+K44,なし(場面の時刻の答え),step_ck_build.py:226
+K45,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)
+K47,K01 K08 K33 K36 K40 K42 K45 K53(損切りの位置=dw6_cols),"checks.assemble/k47 :405,:540-575; step_bm2_build.py:49-70"
+K48,K47の8項目(K01 K08 K33 K36 K40 K42 K45 損切りの位置),step_dc2 K48_fix の決まり; checks.py:409
+K49,K40 K42(値動き)+事実(ダウ・平均線・オシレーター)。線=○固定,checks.k49 :400; step_bm2_build.py:62
+K50,K08 K15 K36 K40 K42 K43 損切りの位置+事実(問1・線なしの答え)。K30・K29は読まない,"checks.questions :365-395, k50 :414, q_line :364"
+K52,なし(損切り・利確の値段),step_ck_build.py:353
+K53,なし(損切りと線),step_ck_build.py:352-358
+K54,なし,step_bn_items2.money:66
+K56,なし(損切り・利確の値段),step_bn_items2.money:68-74
+K57,なし(利確の値段と壁),step_dw5_cols / step_dw5b_tri
+K59,なし,step_ck_build.py run_line:99-240(足・指標・ほかの表の列から。項目の答えを読まない)

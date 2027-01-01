@@ -11,6 +11,8 @@ t0 = time.time()
 H = Path(__file__).resolve().parent; TAB = H.parent / "tables"
 WORKDIR = Path("/tmp/claude-0/s/297670254253/scratchpad")
 UNK = "分からない"
+# 土台の表の名前は設定の表の「土台」の行(1か所)
+BASE = next(x for x in (TAB / "step_ck_plan3.csv").read_text().splitlines() if x.startswith("土台,")).split(",")[3] + ".csv.gz"
 
 
 def _load(n, f):
@@ -23,7 +25,7 @@ def main(k, n):
     rd = lambda f: pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False)
     work = WORKDIR / f"ck_pb_{k}.pkl"
     done = pickle.loads(work.read_bytes()) if work.exists() else {}
-    R = rd("step_dw5_main.csv.gz"); R = R[R["形"] == "e2"]
+    R = rd(BASE); R = R[R["形"] == "e2"]
     R = R.assign(o=R["組_合わせ"].map({"主": 0, "重ね": 1}).fillna(2)).sort_values(["o", "id"]).iloc[k::n]
     src = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     d = BI.F.load(BI.CACHE)

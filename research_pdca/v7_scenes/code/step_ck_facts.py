@@ -20,6 +20,8 @@ def _load(n, f):
 N2 = _load("ckf_n2", H / "step_bn_items2.py"); pd, np, C, N1 = N2.pd, N2.np, N2.C, N2.N1
 rd = lambda f: pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False)
 OK, NG, UNK = "○", "×", "分からない"
+# 土台の表の名前は設定の表の「土台」の行(1か所)
+BASE = next(x for x in (TAB / "step_ck_plan3.csv").read_text().splitlines() if x.startswith("土台,")).split(",")[3] + ".csv.gz"
 
 
 def fomc_news():
@@ -43,19 +45,20 @@ def old_row(I_, why, i, o):
 
 def main():
     done = pickle.loads(WORK.read_bytes()) if WORK.exists() else {}
-    R = rd("step_dw5_main.csv.gz")
+    R = rd(BASE)
     tf = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id").tf.to_dict()
     tf.update(rd("step_cx2_tri_confirmed.csv.gz").set_index("id").tf.to_dict()); tf.update(rd("step_bm3_items_tri.csv.gz").set_index("id").tf.to_dict())
     W = rd("step_ck_reasons.csv.gz"); why = {k: g.set_index("id") for k, g in W.groupby("item")}
     bn = rd("step_bn_items.csv.gz").set_index("id"); bn2 = rd("step_bn_items2.csv.gz").set_index("id")
     I_ = rd("step_ck_items.csv.gz").set_index("id")
     # 線の行と前の形の三角は、CK の理由の文(入る時刻)から。計算が要るのは、届いた線が無く前の K36=○ の線の行と、確かめ後の三角だけ。
-    need = [r for r in R.to_dict("records") if r["形"] == "c_cf" or r["形"] == "e2" and I_.at[r["id"], "K36"] == OK and why["K09"].numbers[r["id"]].startswith("届いた線: 無し")]
-    d = N1.F.load(N1.BI.CACHE) if any(r["id"] not in done for r in need) else None; daily = N2.M.data()["daily"] if d is not None else None
+    R = R[(R["形"] == "c_cf") | R.id.isin(why["K49"].index)]          # dw6 で増えた行は前の回の文が無い(step_dw6_add4.csv が出す)
+    need = [r for r in R.to_dict("records") if r["形"] in ("c", "c_cf") or r["形"] == "e2" and I_.at[r["id"], "K36"] == OK and why["K09"].numbers[r["id"]].startswith("届いた線: 無し")]
+    d = N1.F.load(N1.BI.CACHE) if any(r["id"] not in done or r["形"] == "c_cf" and "逆の型の文" not in done[r["id"]] for r in need) else None; daily = N2.M.data()["daily"] if d is not None else None
     for r in need:
         i = r["id"]
-        if i in done: continue
-        if time.time() - t0 > 48: break
+        if i in done and ((r["形"] != "c_cf" or "逆の型の文" in done[i])): continue
+        if time.time() - t0 > 600: break
         T_s = r["入る時刻_utc"][:16]; sg = 1 if r["向き"] == "買い" else -1; s = tf[i[:-3] if i.endswith("_cf") else i]
         f = C.facts(d, T_s, sg, s, daily); a45, r45 = f["k45"]; st = r45["n"]["状態"]; osc = r45["n"].get("オシレーターの軸")
         a09, _ = C.k09(sg, f["extreme"], f["close"], f["atr4"], f["h4_lines"], f["d_lines"], NG, "戻りの帯B(K31)", "", f.get("dwave"), f.get("base_broken") == "yes")
@@ -64,6 +67,14 @@ def main():
                        オシレーター=(OK if osc else NG) if osc is not None else "分からない(まだ)" if a45["reason"] == C.NOMAT or st in ("不明", "スクイーズ") else "分からない(決まらない)",
                        問1=OK if f["shape"][s] else NG, 戻りの先=OK if f["extreme"] is not None else NG,
                        線を終値で抜けた=OK if "届いたが終値で抜けた" in a09["why"] else NG, K45の状態=f"状態={st}")
+        if r["形"] == "c_cf":                                   # 線の行と同じ関数(items の k33・k42)を、入る時刻までの足で
+            o = done[i]
+            try:
+                x = dict(R=N2.read.read_data(d, np.datetime64(T_s, "ns")), d=d, tf=s, sg=sg)
+                w = C.I.k33(x)[1].split(" / 型の抜け")[0]          # 型の抜けの部分は三角の抜けに替わる(ck_tri の with_pb と同じ)
+                o.update(逆の型=OK if "逆の型" in w or "抜け失敗" in w else NG, 逆向きの足="有" if C.against_candle(C.I.k42(x)[1]) else "無し", 逆の材料の理由="", 逆の型の文=w)
+            except Exception as ex:
+                o.update(逆の型=UNK, 逆向きの足=UNK, 逆の型の文="", 逆の材料の理由=f"items の k33・k42 を計算できない({type(ex).__name__}: {ex})"[:200])
     WORK.write_bytes(pickle.dumps(done))
     left = [r["id"] for r in need if r["id"] not in done]
     print("計算した行", len(need) - len(left), "/", len(need), f"{time.time() - t0:.0f}秒")
@@ -71,11 +82,17 @@ def main():
     pbd = {}                                                    # step_ck_pb.py(入る時刻の型の抜け)。2本が別々に書く
     for PB in sorted(WORK.parent.glob("ck_pb_[0-9].pkl")): pbd.update(pickle.loads(PB.read_bytes()))
     K02 = I_.K02.to_dict(); new = fomc_news(); out = []
+    tri4 = rd("step_cx2_trirows5.csv.gz").set_index("id"); K02.update(tri4.K02.to_dict())
+    PBT = pickle.loads((WORK.parent / "ck_pbt.pkl").read_bytes())          # step_ck_pbt.py(抜けた足の時刻。入る時刻まで)
+    BL = rd("step_bl_tri.csv.gz").set_index("id"); T5 = rd("step_cx2_trirows5.csv.gz").set_index("id"); CF = rd("step_cx2_tri_confirmed.csv.gz").set_index("id")
+    DL = rd("step_dl2_detail.csv.gz").set_index("id")          # 三角の 届いた線 は上の足の線の列(線の行 2,693 で 届いた線 と一致を確かめた)
+    FC = rd("step_fc_cols.csv.gz").set_index("id")              # 逆向きの足は線の場面も三角も同じ決まり(入る直前の足)
     for r in R.to_dict("records"):
         i, shape = r["id"], r["形"]; c = done.get(i, {}); o = dict(id=i, 形=shape, 三角の線=OK if shape != "e2" else NG)
-        o.update(戻りの先=c.get("戻りの先", ""), 線を終値で抜けた=c.get("線を終値で抜けた", ""), 型の抜けの理由="")
+        o.update(戻りの先=c.get("戻りの先", ""), 線を終値で抜けた=c.get("線を終値で抜けた", ""), 型の抜けの理由="", 逆の材料の理由="")
+        p = {}; w33 = ""
         if shape == "c_cf":
-            o.update({k: c[k] for k in ("ダウ", "上の同じ向き", "平均線", "オシレーター", "問1", "K45の状態")}, 届いた線=NG, 型の抜け=OK, 逆の型="", 逆向きの足="")
+            o.update({k: c[k] for k in ("ダウ", "上の同じ向き", "平均線", "オシレーター", "問1", "K45の状態", "逆の型", "逆の材料の理由")}, 型の抜け=OK, 逆向きの足="")      # 三角の逆向きの足は BP の trirows5
         else:
             t49, t50 = why["K49"].numbers[i], why["K50"].numbers[i]
             g = dict(re.findall(r"(ダウ|平均線|オシレーター|値動き)(○|×|分からない)", t49.split("。")[0]))
@@ -96,8 +113,31 @@ def main():
                 o.update(届いた線=NG if lines == "無し" else OK, 型の抜け=p.get("pb", ""), 型の抜けの理由=p.get("error", ""))
                 w33 = w33.split(" / 型の抜け")[0] + " " + p["text"] if "text" in p else None
             else:
-                w33 = bn.at[i, "K33_why"]; o.update(届いた線=NG, 型の抜け=OK)
+                w33 = bn.at[i, "K33_why"].split(" / 型の抜け")[0]; o.update(型の抜け=OK)
             o["逆の型"] = "" if w33 is None else OK if "逆の型" in w33 or "抜け失敗" in w33 else NG
+        if shape != "e2": o["届いた線"] = OK if DL.at[i, "K09_4時間の線"] or DL.at[i, "K09_日足の線"] else NG
+        # 型の抜けと逆の材料の理由(○×まだ の行にも短く書く。分からない行は上の error の文のまま)
+        gyaku = ""
+        if shape == "e2":
+            if not o["型の抜けの理由"] and "text" in p:
+                t_ = p["text"].split(": ", 1)[1]
+                when = f"。抜けた足 {PBT[i]['brk_t']}" if i in PBT else "。抜けた足は無し" if p["name"] else ""
+                o["型の抜けの理由"] = f"{o['型の抜け']}: {t_}{when}"
+            gyaku = (w33 or "").split(" / 型の抜け")[0]
+        else:
+            if shape == "c_cf":          # 確かめ後は、確かめた表の足(step_bl_tri の抜けの時刻は 2 行で入る時刻より後になる)
+                b = CF.loc[i[:-3]]
+                assert b["次の足_終わり"] <= r["入る時刻_utc"][:16], (i, b["次の足_終わり"], r["入る時刻_utc"])
+                o["型の抜けの理由"] = f"○: {b['name']}: {b['確かめ_向き']}の線を抜けた。0.3ATR に届いた足 {b['届いた足_終わり']}、次の足 {b['次の足_終わり']} で確かめ"
+            else:
+                b = BL.loc[i]
+                assert b.c_status == "抜けた" and b.c_break_t <= r["入る時刻_utc"][:16], (i, b.c_status, b.c_break_t)
+                o["型の抜けの理由"] = f"○: {b['name']}: {b.c_side}の線を終値で抜けた。抜けた足 {b.c_break_t}"
+            gyaku = c.get("逆の型の文", "") if shape == "c_cf" else bn.at[i, "K33_why"].split(" / 型の抜け")[0]
+        if not o["逆の材料の理由"]:
+            hit = next((s_ for s_ in gyaku.split(" / ") if "逆の型" in s_ or "抜け失敗" in s_), "")
+            足 = f"{FC.at[i, '逆向きの足_line']}({FC.at[i, '逆向きの足_line_理由'][:70]})"
+            o["逆の材料の理由"] = f"逆の型={o['逆の型']}" + (f"({hit[:60]})" if hit else "(K33 の文に逆の型・抜け失敗の語なし)" if o["逆の型"] == NG else "") + f"、逆向きの足={足}"
         o["K02の材料"] = ""
         if K02.get(i, UNK) == UNK:                      # 分からない行だけ、足りない物の言葉を作る
             o["K02の材料"] = N1.BG.G.d05(pd.Timestamp(r["入る時刻_utc"][:16]), new[0], new[2])["k02_why"].split("。覆っていない物")[0]
@@ -106,7 +146,11 @@ def main():
     S2 = _load("ckf_s2", H / "step_ck_stage2.py")
     for o in out:
         i = o["id"]; o["線なしの答え"] = ""
-        if o["形"] != "e2" or o["届いた線"] == OK or "" in (o["型の抜け"], o["逆の型"]): continue
+        if o["届いた線"] == OK: continue
+        if o["形"] != "e2":
+            c = done[i]; o["線なしの答え"] = NG if c["線を終値で抜けた"] == OK else "分からない(材料が無い)" if c["戻りの先"] == NG else UNK
+            continue
+        if "" in (o["型の抜け"], o["逆の型"]): continue
         if i in done:
             c = done[i]; o["線なしの答え"] = NG if c["線を終値で抜けた"] == OK else "分からない(材料が無い)" if c["戻りの先"] == NG else UNK
             continue

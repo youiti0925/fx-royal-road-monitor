@@ -24,8 +24,36 @@ def load(tab, name):
     p = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None)
     if p is None: return None
     key = (str(p), p.stat().st_mtime_ns, p.stat().st_size)          # 同じ表は1回だけ読む
-    if key not in _READ: _READ[key] = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+    A = tab / ADD                                                   # 足りない行だけ足す表(元の表・列・id・値)
+    if A.exists(): key += (A.stat().st_mtime_ns, A.stat().st_size)
+    if key not in _READ:
+        t = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+        _READ[key] = added(tab, name, t) if A.exists() else t
     return _READ[key]
+
+
+ADD = "step_dw6_add4.csv"
+
+
+def add_rows(tab):
+    a = pd.read_csv(tab / ADD, comment="#", dtype=str, keep_default_na=False).rename(columns={"表": "元の表", "元の表の名前": "元の表"})
+    a["元の表"] = a["元の表"].str.replace(r"^.*/|\.csv(\.gz)?$", "", regex=True)
+    return a
+
+
+def added(tab, name, t):
+    """表に無い id の行だけを足す(ある行は書き換えない)。項目が縦に並ぶ表は (id, 項目) で見る。"""
+    a = add_rows(tab); a = a[a["元の表"] == name]
+    if not len(a): return t
+    long = next((c for c in ("item", "項目") if c in t), "")
+    new = {}
+    for r in a.to_dict("records"):
+        col, v = r["列"], r["値"]
+        k = (r["id"], r.get(long, "") if long else "")
+        new.setdefault(k, {"id": r["id"], **({long: k[1]} if long else {})})[col] = v
+    have = set(zip(t["id"], t[long])) if long else {(i, "") for i in t["id"]}
+    rows = [v for k, v in new.items() if k not in have]
+    return pd.concat([t, pd.DataFrame(rows)], ignore_index=True).fillna("") if rows else t
 
 
 def pick(tab, p, need, bad, what, cache):
@@ -80,8 +108,41 @@ def second(tab, P, ids, got, bad):
     return out
 
 
-def build(tab):
+LEFT = {}             # 場面の時刻の答えのまま(主)の数
+PARTIAL = {}          # 内訳の (項目, 形): (つないだ行, 合わなくて空の行)
+
+
+def plan(tab):
+    """設定の表。土台の行の表名で @土台 を置き換える。"""
     P = pd.read_csv(tab / PLAN, comment="#", dtype=str, keep_default_na=False).to_dict("records")
+    base = [x["元の表"] for x in P if x["種類"] == "土台"]
+    alias = {x["項目"]: x["元の表"] for x in P if x["種類"] == "別名"}
+    P = [x for x in P if x["種類"] not in ("土台", "別名")]
+    for x in P:
+        for c in ("元の表", "上書きの表", "理由の表", "内訳の表"):
+            if base: x[c] = x[c].replace("@土台", base[0])
+            x[c] = alias.get(x[c], x[c])
+    return P
+
+
+def left_over(tab, P, got):
+    """場面の時刻の答えが残っていないか: 主の行が step_ck_items の 項目_scene と同じで 項目_ck と違う。設定の「残り」の行に理由が無い項目は止める。"""
+    old = load(tab, "step_ck_items")
+    if old is None or "数える組" not in got: return []
+    old = old.set_index("id"); why = {x["項目"]: x["決まり"] for x in P if x["種類"] == "残り" and x["決まり"]}
+    main = [i for i, g in got["数える組"].items() if g == "主" and i in old.index]
+    bad = []
+    for c in old.columns:
+        k = c[:-3]
+        if not c.endswith("_ck") or f"{k}_scene" not in old or k not in got: continue
+        n = [i for i in main if got[k].get(i) == old.at[i, f"{k}_scene"] != old.at[i, c]]
+        LEFT[k] = len(n)
+        if n and k not in why: bad.append(f"{k}: 場面の時刻の答えが残る(主) {len(n)}行 {n[:3]}。設定に理由が無い")
+    return bad
+
+
+def build(tab):
+    P = plan(tab)
     bad, cache, ids = [], {}, {}
     for p in (x for x in P if x["種類"] == "行"):
         t = pick(tab, p, [], bad, "元", cache)
@@ -117,10 +178,25 @@ def build(tab):
                 if "?" in name: bad.append(f"{k}/{shape} {what}: 表が未定"); continue
                 s = load(tab, name)
                 if s is None: bad.append(f"{k}/{shape} {what}: 表が無い {name}"); continue
-                if "item" in s: s = s[s["item"] == k]
+                for long in ("item", "項目"):
+                    if long in s: s = s[s[long] == k]
                 s = s.set_index("id", drop=False); ans = p[what + "の答えの列"]
-                if ans not in s: bad.append(f"{k}/{shape} {what}: 答えの列が無い({name}) ので同じ元か確かめられない"); continue
-                d = [i for i, a in zip(need, v) if not (what == "理由" and i in over) and (i not in s.index or s.at[i, ans] != a)]      # 上書きした行の理由は上書きの文
+                if ans.startswith("部分"):          # 古い内訳の表: 入る時刻と答えが今と合う行だけつなぐ。合わない行は空にして数える
+                    tc = "入る時刻_utc" if "入る時刻_utc" in s else "時刻"
+                    m = load(tab, next(x["元の表"] for x in P if x["項目"] == "入る時刻_utc" and x["形"] == shape)).set_index("id", drop=False)
+                    was = load(tab, "step_ck_items").set_index("id")[k] if ans == "部分旧" else s[ans.split(":")[1]]
+                    good = [i in s.index and s.at[i, tc][:16] == m.at[i, "入る時刻_utc"][:16] and i in was.index and was[i] == a for i, a in zip(need, v)]
+                    cols = p[what + "の列"].split("+")
+                    if any(c not in s for c in cols): bad.append(f"{k}/{shape} {what}: 列が無い {name}"); continue
+                    got.setdefault(f"{k}_{what}", {}).update({i: " ".join(f"{c}={s.at[i, c]}" for c in cols) if g else "" for i, g in zip(need, good)})
+                    PARTIAL[k, shape] = (sum(good), len(need) - sum(good))
+                    continue
+                if not ans and name == "step_dl2_detail":   # 答えの列が無い内訳の表は、土台の表と同じ場面・同じ入る時刻かを見る
+                    m = load(tab, next(x["元の表"] for x in P if x["項目"] == "入る時刻_utc" and x["形"] == shape)).set_index("id", drop=False)
+                    d = [i for i in need if i not in s.index or i not in m.index or s.at[i, "入る時刻_utc"][:16] != m.at[i, "入る時刻_utc"][:16]]
+                    if d: bad.append(f"{k}/{shape} {what}: 時刻が違う {name} {len(d)}行 {d[:3]}"); continue
+                elif ans not in s: bad.append(f"{k}/{shape} {what}: 答えの列が無い({name}) ので同じ元か確かめられない"); continue
+                if ans: d = [i for i, a in zip(need, v) if not (what == "理由" and i in over) and (i not in s.index or s.at[i, ans] != a)]      # 上書きした行の理由は上書きの文
                 if d: bad.append(f"{k}/{shape} {what}: ○× と違う元 {name} {len(d)}行 {d[:3]}"); continue
             col = p[what + "の列"]
             cols = col.split("+") if col else []
@@ -168,6 +244,9 @@ def build(tab):
                 if w: d.append(f"{i}:{w}")
             except (KeyError, ValueError): err += 1
         if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
+    A = set(add_rows(tab)["id"]) if (tab / ADD).exists() else set()
+    got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
+    bad += left_over(tab, P, got)
     return P, ids, got, moved, bad
 
 
@@ -246,7 +325,7 @@ def gate(folder, table):
 
 def verify(tab, X):
     """試験: つないだ後の表の列だけから、頼る項目を作り直して数える。-> 違う数"""
-    P = pd.read_csv(tab / PLAN, comment="#", dtype=str, keep_default_na=False).to_dict("records")
+    P = plan(tab)
     ids = {s: list(g.id) for s, g in X.groupby("形")}; got = {c: dict(zip(X.id, X[c])) for c in X.columns if c not in ("id", "形")}
     bad = []; res = second(tab, P, ids, got, bad)
     n = sum(got[k][i] != a for (k, _), r in res.items() for i, (a, _w) in r.items())

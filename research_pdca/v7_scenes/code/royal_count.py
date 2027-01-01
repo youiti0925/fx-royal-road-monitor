@@ -25,6 +25,7 @@ import pandas as pd  # noqa: E402
 TAB = FOLDER / "tables"
 TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
 MAIN = TAB / "step_dw6_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
+FROZEN = TAB / "royal1_frozen.csv"             # 入る前に決めた損切り・利確の封(K52・D08。royal_freeze_by_designer.py が作る)
 EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
 EXEMPT = ("K59",)                              # 数えた後に書く(M703)
 SKIP4 = ("K03", "K05", "K06", "K08")           # 追記 12 で横に並べる形
@@ -91,6 +92,15 @@ def count(T, M, marks, order, G, B, E2, report, looked=None):
     return R.assign(組=["主" if i in set(main) else "重ね" for i in R.id], 三角だけの主=["○" if i in set(tri) else "" for i in R.id]), out
 
 
+def sealed(M, names, table=None):
+    """損切り・利確・入る値段・入る時刻・向きが、数える前に git に入れた封と同じか。違う・無い・作り直した時は止まる(K52)。"""
+    z = _load("rc_freeze", "../../v7_guard/code/freeze.py").load_frozen(table or FROZEN); q = M.set_index("id").loc[names]
+    stop_if(set(z) != set(names), f"封の場面と数える場面が違う {len(set(z) ^ set(names))}")
+    bad = [i for i, r in zip(q.index, q.to_dict("records")) if r["向き"] != z[i]["side"] or r["入る時刻_utc"][:16] != z[i]["entry_bar_utc"][:16].replace(" ", "T")
+           or any(abs(float(r[a]) - z[i][b]) > EPS for a, b in (("入る値段", "entry"), ("損切り", "stop"), ("利確", "target")))]
+    stop_if(bad, f"封の値段と違う場面 {len(bad)} {bad[:5]}")
+
+
 def fresh_stop(rows, m1):
     """損切りの目印の 5 分足の山谷を、入る前にもう越えていたら止まる(入る足とその後は読まない)。"""
     z = _load("rc_s6", "check_s6_broken_by_designer.py").broken(rows, m1); bad = z[z["目印"] != "越えていない"]
@@ -110,6 +120,7 @@ def main():
     names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names)
     look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
     for a, b in (("利確", "利確"), ("損切り", "損切り"), ("入る値段", "入る値段"), ("入る時刻_utc", "入る時刻_utc"), ("数える組", "組_合わせ")): stop_if((T.set_index("id")[a] != M.set_index("id").loc[T.id, b]).any(), f"45 項目の表の {a} が場面の表と違う")
+    sealed(M, names)
     D, E2, S = _load("rc_eng1", "royal_engine_by_designer.py"), _load("rc_eng2", "step_ed_engine.py"), _load("rc_rep", "step_ed_report.py")
     m1, _ = D.load(); fresh_stop(M.set_index("id", drop=False).loc[names], m1)
     R, out = count(T, M, read(TAB / "step_ee_marks.csv.gz"), orders(), D.Engine(), E2.Bars(m1), E2, S.report, look)
