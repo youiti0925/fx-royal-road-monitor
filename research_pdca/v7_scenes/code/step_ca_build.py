@@ -184,7 +184,9 @@ def check():
     pd.DataFrame(rows).to_csv(MAP, index=False)
     # 対応表を読み直して、写しの列を全行で照らす
     M = pd.read_csv(MAP, dtype=str, keep_default_na=False); cache = {}
-    tab = lambda f: cache.setdefault(f, rd(f).set_index("id"))
+    def tab(f):
+        if f not in cache: cache[f] = rd(f).set_index("id")
+        return cache[f]
     main = set(tab("step_bp_main.csv").index); bad = n = 0
     for q in M[M.how == "写し"].itertuples():
         for x in R.itertuples():
