@@ -2,7 +2,7 @@
 import pandas as pd,numpy as np,glob
 b=pd.read_csv('research_pdca/v7_scenes/tables/step_bf2_table.csv.gz',comment='#',low_memory=False)
 m=pd.concat([pd.read_csv(f) for f in sorted(glob.glob('data/ohlc/fxcm_m1/USDJPY_m1_202[1234]*.csv.gz')+glob.glob('data/ohlc/fxcm_m1_gapfill/USDJPY_m1_202[1234]*.csv.gz'))]);c=m.columns[0]
-m=m[m[c].astype(str)<'2024-02-01'];m[c]=pd.to_datetime(m[c],utc=True,format='mixed');m=m.drop_duplicates(c).sort_values(c).set_index(c)
+m[c]=pd.to_datetime(m[c],utc=True,format='%m/%d/%Y %H:%M:%S.%f');m=m[m[c]<'2024-02-01'];m=m.drop_duplicates(c).sort_values(c).set_index(c)
 def bars(r):
     H=m.groupby(m.index.floor(r)).agg(h=('BidHigh','max'),l=('BidLow','min'),c=('BidClose','last'));H['atr']=pd.concat([H.h-H.l,(H.h-H.c.shift()).abs(),(H.l-H.c.shift()).abs()],axis=1).max(axis=1).ewm(alpha=1/14,adjust=False).mean();return H
 h1,h4=bars('1h'),bars('4h');same=0;out=[]

@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ba3/BA3_01.png,K53 K57 損切りと利確の線(s6・t7),weak,利確 124.000 は直前に何度もまたいだ 1 円ちょうど。損切り s6 123.285 は落ちた底 123.10 の内側
+docs/research/v7_scenes/step_ba3/BA3_02.png,K53 K57 損切りと利確の線(s6・t7),weak,利確 144.616 は直近の高値で合う。s6 144.260 は抜ける前の底 144.12 の内側。1.97 倍を 2.0 倍と表示
+docs/research/v7_scenes/step_ba3/BA3_03.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は下ひげ 140.84 の内側。s6b は外。下げ続けた直後の買いで、線から 16 pips 離れて入る
+docs/research/v7_scenes/step_ba3/BA3_04.png,K53 K57 損切りと利確の線(s6・t7),weak,利確は越えられた 133.756 の先の 133.828 で合う。s6 は底 133.24 の内側、s6b は外
+docs/research/v7_scenes/step_ba3/BA3_05.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 146.601 は抜ける前の高値 146.79 の内側で、途中の小さい山を使っている
+docs/research/v7_scenes/step_ba3/BA3_06.png,K53 K57 損切りと利確の線(s6・t7),no,利確が 0.7 pips 先。見送りになるのは正しいが、上ひげで越えた線を利確に使っている
+docs/research/v7_scenes/step_ba3/BA3_07.png,K53 K57 損切りと利確の線(s6・t7),weak,利確 140.714 は合う。s6 は首のすぐ下で浅い。右の底の外の s5 が形に合う
+docs/research/v7_scenes/step_ba3/BA3_08.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は返しの途中の上ひげの外。抜ける前の高値 135.045 は s6b だけが外
+docs/research/v7_scenes/step_ba3/BA3_09.png,K53 K57 損切りと利確の線(s6・t7),weak,返した大陰線の後で線から 16.5 pips 離れて入る。s5・s6 とも直前の高値 136.84 の内側
+docs/research/v7_scenes/step_ba3/BA3_10.png,K53 K57 損切りと利確の線(s6・t7),weak,137.428 を除いた後、途中の日足の壁 137.657 を飛ばして 64 pips 先を利確にしている
+docs/research/v7_scenes/step_ba3/BA3_11.png,K53 K57 損切りと利確の線(s6・t7),yes,145.000 まで 3.2 pips で見送り。t8 は急なひげの先に飛ぶので使わない
+docs/research/v7_scenes/step_ba3/BA3_12.png,K53 K57 損切りと利確の線(s6・t7),weak,利確 116.338 は合う。s6 は 07:05 の下ひげ 116.076 の内側
+docs/research/v7_scenes/step_ba3/BA3_13.png,K53 K57 損切りと利確の線(s6・t7),yes,s6 は抜ける前の高値の外、利確は左の安値。線のすぐ下で入る
+docs/research/v7_scenes/step_ba3/BA3_14.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は抜けた足の上ひげの外で浅い。右の山の外の s5 だと 0.9 倍で見送り
+docs/research/v7_scenes/step_ba3/BA3_15.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は途中の押しの外で、底 143.29・143.22 の内側。どちらも見送り
+docs/research/v7_scenes/step_ba3/BA3_16.png,K53 K57 損切りと利確の線(s6・t7),weak,線を行き来するもみ合い。入る所は線から 14.6 pips 下で遅い。見送り
+docs/research/v7_scenes/step_ba3/BA3_17.png,K53 K57 損切りと利確の線(s6・t7),yes,急騰の高値の外に s6。利確 133.000 が 3.5 pips 先で見送り
+docs/research/v7_scenes/step_ba3/BA3_18.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は返しの下ひげの外、底 140.65 の内側。見送り
+docs/research/v7_scenes/step_ba3/BA3_19.png,K53 K57 損切りと利確の線(s6・t7),weak,136.000 は 5 分足で何度もまたいだ所。もみ合いで見送り
+docs/research/v7_scenes/step_ba3/BA3_20.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は落ちる途中の小さい山で、高値 139.99 の内側。利確は左の安値で合う
+docs/research/v7_scenes/step_ba3/BA3_21.png,K53 K57 損切りと利確の線(s6・t7),no,上げ続けて押しが無く、s6 は 37 pips 下の古い底。s5 は 6.1 pips
+docs/research/v7_scenes/step_ba3/BA3_22.png,K53 K57 損切りと利確の線(s6・t7),yes,s6 は落ちた底の外。26 pips になり見送り
+docs/research/v7_scenes/step_ba3/BA3_23.png,K53 K57 損切りと利確の線(s6・t7),yes,s6 は直前の底の外、利確は戻りの高値
+docs/research/v7_scenes/step_ba3/BA3_24.png,K53 K57 損切りと利確の線(s6・t7),weak,s6 は抜けた足の直前の小さい山で、高値 138.79 の内側

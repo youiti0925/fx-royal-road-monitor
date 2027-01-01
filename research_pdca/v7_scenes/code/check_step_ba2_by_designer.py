@@ -7,7 +7,7 @@ d=b.line_class.str.contains('斜め');o=sg*(a.line_now-b.s5_px)*100;print('斜�
 for k in('t5','t6'):
     r=sg*(b[k+'_px']-ent)*100;q=r/w;print(k,'2倍以上',int((q>=2).sum()),'表',int((b['K56_s5_'+k]=='○').sum()),'食い違い',int(((q>=2)!=(b['K56_s5_'+k]=='○')).sum()),'3pips 未満',int((r<3).sum()))
 m=pd.concat([pd.read_csv(f) for f in sorted(glob.glob('data/ohlc/fxcm_m1/USDJPY_m1_202[234]*.csv.gz')+glob.glob('data/ohlc/fxcm_m1_gapfill/USDJPY_m1_202[234]*.csv.gz'))]);c=m.columns[0]
-m=m[m[c].astype(str)<'2024-02-01'];m[c]=pd.to_datetime(m[c],utc=True,format='mixed');m=m.drop_duplicates(c).sort_values(c).set_index(c)
+m[c]=pd.to_datetime(m[c],utc=True,format='%m/%d/%Y %H:%M:%S.%f');m=m[m[c]<'2024-02-01'];m=m.drop_duplicates(c).sort_values(c).set_index(c)
 C=m.groupby(m.index.floor('5min')).BidClose.last();E=C.index+pd.Timedelta(minutes=5);v=C.values;T=pd.to_datetime(a.time_utc,utc=True);j=E.searchsorted(T,side='right');i0=E.searchsorted(T-pd.Timedelta(hours=3),side='right')
 for k in('t5','t6'):
     x=np.array([((v[i:n]-p)*s>=.01-1e-9).any() if n>i and p==p else False for i,n,p,s in zip(i0,j,b[k+'_px'],sg)]);g=(b['K56_s5_'+k]=='○').values

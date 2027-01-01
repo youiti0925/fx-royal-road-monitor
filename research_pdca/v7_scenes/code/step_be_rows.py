@@ -154,10 +154,19 @@ def rep_line(groups, r):
     return next(g.itertuples(index=False))
 
 
+def save(p, K):
+    tmp = p.with_suffix(".tmp"); tmp.write_bytes(pickle.dumps(K)); tmp.replace(p)
+
+
 def main(folder, suffix, k, n, budget=1e9):
     T, groups = table(suffix)
     p = Path(folder) / f"be_{suffix}_{k}of{n}.pkl"; K = pickle.loads(p.read_bytes()) if p.exists() else {}
-    todo = [r for r in list(T.itertuples(index=False))[k::n] if r.id not in K]
+    done = set(K)                                                   # 分け方を変えて続ける時は、ほかの控えにある行も飛ばす
+    for q in Path(folder).glob(f"be_{suffix}_*.pkl"):
+        if q != p:
+            try: done |= set(pickle.loads(q.read_bytes()))
+            except (EOFError, pickle.UnpicklingError): pass
+    todo = [r for r in list(T.itertuples(index=False))[k::n] if r.id not in done]
     print("残り", len(todo), flush=True)
     if not todo: return
     fast_dtw(folder)
@@ -167,8 +176,8 @@ def main(folder, suffix, k, n, budget=1e9):
         if time.time() - start > budget: break
         K[r.id] = one(d, daily, r, rep_line(groups, r)); did += 1
         if time.time() - last > 120:
-            p.write_bytes(pickle.dumps(K)); last = time.time(); print(did, "/", len(todo), f"{(last - start) / did:.2f}秒/行", flush=True)
-    p.write_bytes(pickle.dumps(K)); print("終わり", did, f"{time.time() - start:.0f}秒", flush=True)
+            save(p, K); last = time.time(); print(did, "/", len(todo), f"{(last - start) / did:.2f}秒/行", flush=True)
+    save(p, K); print("終わり", did, f"{time.time() - start:.0f}秒", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bg/BG_01.png,K02 K05 発言の記録,yes,講演の線の位置と時刻が合う。売りなので K05 は当たらない
+docs/research/v7_scenes/step_bg/BG_02.png,K02 K05 発言の記録,yes,前後に発言なし
+docs/research/v7_scenes/step_bg/BG_03.png,K02 K05 発言の記録,part,「分からない」は合うが、見出しは大臣会見、訳の先頭は日銀の講演の時刻不明
+docs/research/v7_scenes/step_bg/BG_04.png,K02 K05 発言の記録,yes,大臣会見を集めていない日で ×。値段は日銀の会見の日の急騰
+docs/research/v7_scenes/step_bg/BG_05.png,K02 K05 発言の記録,yes,為替の文は並みの言い方だけ。K05 ○
+docs/research/v7_scenes/step_bg/BG_06.png,K02 K05 発言の記録,no,前日 18:34 からの会見で「本日為替介入を実施いたしました」と言った翌日の買いなのに K05 ○。言葉の一覧に介入の発表が無い

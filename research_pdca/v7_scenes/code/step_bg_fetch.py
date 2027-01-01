@@ -1,6 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BG: 公式の公開ページだけを取る。
-取ってよい所: www.mof.go.jp・www.boj.or.jp・www.federalreserve.gov。robots.txt で禁じられた所は取らない。1回ごとに1.1秒以上。
-転送(3xx)は、行き先が同じ3つの中の時だけ追う。403・429・認証が出たら止まる。控えは SPEECH_CACHE(リポジトリの外)。
+取ってよい所: www.mof.go.jp・www.boj.or.jp・www.federalreserve.gov(2回目に www.fsa.go.jp を足した。調整役の指示 2027-01-01)。robots.txt で禁じられた所は取らない。1回ごとに1.1秒以上。
+転送(3xx)は、行き先が同じ4つの中の時だけ追う。403・429・認証が出たら止まる。控えは SPEECH_CACHE(リポジトリの外)。
 python3 -I -B step_bg_fetch.py URL [URL ...]"""
 import os
 import re
@@ -10,7 +10,7 @@ import time
 import urllib.parse
 import urllib.robotparser
 
-HOSTS = ("www.mof.go.jp", "www.boj.or.jp", "www.federalreserve.gov")
+HOSTS = ("www.mof.go.jp", "www.boj.or.jp", "www.federalreserve.gov", "www.fsa.go.jp")
 UA = "Mozilla/5.0"
 CACHE = os.environ.get("SPEECH_CACHE", "/tmp/claude-0/s/297670254253/scratchpad/speech_bg")
 _ROBOTS = {}

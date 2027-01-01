@@ -88,8 +88,8 @@ def main():
         ax.set_title(f"5分足(日本時間) 場面の時刻まで。紫の点線=時刻の分かる発言の始まり", loc="left", fontsize=12)
         fig.text(.02, .972, f"{name}  手順BG  実験・観測専用・入ってよいではない   {x.src} {x.id} {x.side}  場面 {str(T + pd.Timedelta('9h'))[:16]}(日本時間)   選んだ訳: {lab}", fontsize=14, color="#b00")
         fig.text(.02, .950, f"K02 前={x.K02_old} → 新={x.K02_2y}     K05 前={x.K05_old} → 新={x.K05_2y}     憂慮を足した別の列={x.K05_2y_yuryo}", fontsize=15)
-        fig.text(.02, .930, textwrap.shorten("K02の訳: " + str(x.K02_2y_why), 150), fontsize=11)
-        fig.text(.02, .915, textwrap.shorten("K05の訳: " + str(x.K05_2y_why), 150), fontsize=11)
+        fig.text(.02, .930, textwrap.shorten("K02の訳: " + str(x.K02_2y_why), 112), fontsize=11)
+        fig.text(.02, .915, textwrap.shorten("K05の訳: " + str(x.K05_2y_why), 112), fontsize=11)
         y = .455
         fig.text(.02, y, "絵の中と、この日前後の時刻不明の発言:", fontsize=13); y -= .022
         for s in (lines or ["(集めた中には無い)"])[:8]:

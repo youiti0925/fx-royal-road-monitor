@@ -2,7 +2,7 @@
 import pandas as pd, numpy as np, glob
 t=pd.concat([pd.read_csv(f'research_pdca/v7_scenes/tables/step_bc3_{s}.csv.gz',comment='#',low_memory=False) for s in('halfyear','2y_extra')],ignore_index=True)
 m=pd.concat([pd.read_csv(f) for f in sorted(glob.glob('data/ohlc/fxcm_m1/USDJPY_m1_202[1234]*.csv.gz')+glob.glob('data/ohlc/fxcm_m1_gapfill/USDJPY_m1_202[1234]*.csv.gz'))]);c=m.columns[0]
-m=m[m[c].astype(str)<'2024-02-01'];m[c]=pd.to_datetime(m[c],utc=True,format='mixed');m=m.drop_duplicates(c).sort_values(c).set_index(c);print(list(m.columns))
+m[c]=pd.to_datetime(m[c],utc=True,format='%m/%d/%Y %H:%M:%S.%f');m=m[m[c]<'2024-02-01'];m=m.drop_duplicates(c).sort_values(c).set_index(c);print(list(m.columns))
 g=lambda w:[q for q in m.columns if q.lower() in(f'bid{w}',f'bid_{w}',f'bid_{w[0]}',w)][0]
 H=m.groupby(m.index.floor('h')).agg(h=(g('high'),'max'),l=(g('low'),'min'),c=(g('close'),'last'))
 H['atr']=pd.concat([H.h-H.l,(H.h-H.c.shift()).abs(),(H.l-H.c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()

@@ -12,7 +12,7 @@ for s in('s1','s2','s3','s4'):
     print()
 print('線の種類',t.rep_type.value_counts().to_dict());print('K53×の内訳 s4',t[t.K53_s4=='×'].rep_type.value_counts().to_dict(),'s2',t[t.K53_s2=='×'].rep_type.value_counts().to_dict())
 fs=[f for f in sorted(glob.glob('data/ohlc/fxcm_m1/USDJPY_m1_202[234]*.csv.gz')+glob.glob('data/ohlc/fxcm_m1_gapfill/USDJPY_m1_202[234]*.csv.gz'))]
-m=pd.concat([pd.read_csv(f) for f in fs]);c=m.columns[0];m=m[m[c].astype(str)<'2024-02-01'];m[c]=pd.to_datetime(m[c],utc=True,format='mixed');m=m.drop_duplicates(c).sort_values(c)
+m=pd.concat([pd.read_csv(f) for f in fs]);c=m.columns[0];m[c]=pd.to_datetime(m[c],utc=True,format='%m/%d/%Y %H:%M:%S.%f');m=m[m[c]<'2024-02-01'];m=m.drop_duplicates(c).sort_values(c)
 print(list(m.columns));x=t.sample(400,random_state=7).copy();x['T']=pd.to_datetime(x.time_utc,utc=True)
 j=pd.merge_asof(x.sort_values('T'),m.assign(k=m[c]+pd.Timedelta(minutes=1)).sort_values('k'),left_on='T',right_on='k')
 ac=[q for q in m.columns if 'ask' in q.lower() and 'close' in q.lower() or q.lower() in('askclose','ask_c')];bc=[q for q in m.columns if 'bid' in q.lower() and 'close' in q.lower() or q.lower() in('bidclose','bid_c')]

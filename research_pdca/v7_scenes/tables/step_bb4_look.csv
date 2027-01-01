@@ -1,0 +1,21 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB4_01.png,K24,weak,横ばいで下ひげ。○だが後で戻る○
+docs/research/v7_scenes/step_bb/BB4_02.png,K24,weak,横ばいの小さい足で0.5倍○。ひげ÷ATR 0.15で分かる
+docs/research/v7_scenes/step_bb/BB4_03.png,K24,yes,線で抑えられた形。後で戻る○
+docs/research/v7_scenes/step_bb/BB4_04.png,K24,weak,もみ合いで足の多くが○
+docs/research/v7_scenes/step_bb/BB4_05.png,K24,yes,陰線の長い下ひげを拾う
+docs/research/v7_scenes/step_bb/BB4_06.png,K24,yes,陰線の下ひげを拾う
+docs/research/v7_scenes/step_bb/BB4_07.png,K24,yes,陰線の下ひげを拾う
+docs/research/v7_scenes/step_bb/BB4_08.png,K24,yes,陽線の上ひげを拾う
+docs/research/v7_scenes/step_bb/BB4_09.png,K24,yes,線の帯に下ひげで触れて反発
+docs/research/v7_scenes/step_bb/BB4_10.png,K24,yes,線の下で上ひげ
+docs/research/v7_scenes/step_bb/BB4_11.png,K24,yes,線の下で小さい上ひげ2本
+docs/research/v7_scenes/step_bb/BB4_12.png,K24,yes,上ひげで線に届いて下げた
+docs/research/v7_scenes/step_bb/BB4_13.png,K24,yes,下ひげで線の帯に届いて反発
+docs/research/v7_scenes/step_bb/BB4_14.png,K24,weak,値動きが大きい。1倍の○は同時線だけ、後で戻る○
+docs/research/v7_scenes/step_bb/BB4_15.png,K24,yes,線の側のひげが無いので×
+docs/research/v7_scenes/step_bb/BB4_16.png,K24,yes,ひげが短いので×
+docs/research/v7_scenes/step_bb/BB4_17.png,K24,weak,線の上の同時線は終値が帯の中なので拾わない
+docs/research/v7_scenes/step_bb/BB4_18.png,K24,yes,ひげが短いので×
+docs/research/v7_scenes/step_bb/BB4_19.png,K24,yes,線を抜けて戻る形で×
+docs/research/v7_scenes/step_bb/BB4_20.png,K24,weak,線の所の同時線は終値が帯の中なので拾わない

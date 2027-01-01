@@ -10,7 +10,7 @@ for k in('a','b','c1h','c4h','cyen','d'):
         r[z]=f"○の数の違い{int((n!=q[p+'_n_'+z]).sum())} 4つ全部{int((n==4).sum())}"
     print(k,r)
 m=pd.concat([pd.read_csv(f) for f in sorted(glob.glob('data/ohlc/fxcm_m1/USDJPY_m1_202[1234]*.csv.gz')+glob.glob('data/ohlc/fxcm_m1_gapfill/USDJPY_m1_202[1234]*.csv.gz'))]);c=m.columns[0]
-m=m[m[c].astype(str)<'2024-02-01'];m[c]=pd.to_datetime(m[c],utc=True,format='mixed');m=m.drop_duplicates(c).sort_values(c).set_index(c);print(list(m.columns))
+m[c]=pd.to_datetime(m[c],utc=True,format='%m/%d/%Y %H:%M:%S.%f');m=m[m[c]<'2024-02-01'];m=m.drop_duplicates(c).sort_values(c).set_index(c);print(list(m.columns))
 g=lambda w:[q for q in m.columns if q.lower() in(f'bid{w}',f'bid_{w}',f'bid_{w[0]}',w)][0]
 H=m.groupby(m.index.floor('h')).agg(h=(g('high'),'max'),l=(g('low'),'min'),c=(g('close'),'last'))
 H['atr']=pd.concat([H.h-H.l,(H.h-H.c.shift()).abs(),(H.l-H.c.shift()).abs()],axis=1).max(axis=1).rolling(14).mean()
