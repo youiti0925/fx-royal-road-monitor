@@ -53,7 +53,7 @@ def k36_info(d, T, sg):
     q = (near(l[i0:end]) & (c[i0:end] > hi + EPS)) if sg < 0 else (near(h[i0:end]) & (c[i0:end] < lo - EPS))
     ix = np.flatnonzero(q) + i0; stops = [int(j) for k, j in enumerate(ix) if k == 0 or j - ix[k - 1] >= 3]
     assert len(stops) == v["stops"], ("止めの数が合わない", len(stops), v["stops"])
-    marks = [(j, f"止め{k}", "stop") for k, j in enumerate(stops, 1)]
+    marks = [(j, f"止{k}", "stop") for k, j in enumerate(stops, 1)]
     if bi is not None and bi < n1: marks.append((bi, "抜け", "brk"))
     if v["kr"] is not None: marks.append((int(v["kr"]), "戻り", "ret"))
     width = (hi - lo) * 100 / atr4; broke_at = None
@@ -61,7 +61,7 @@ def k36_info(d, T, sg):
         a = (v["kr"] + 1) if v["kr"] is not None else bi + 1
         back = np.flatnonzero((c[a:n1] > hi + Z + EPS) if sg < 0 else (c[a:n1] < lo - Z - EPS))
         if len(back): broke_at = a + int(back[0])
-    if bi is None: stage, text = "抜けの段(強い抜けが無い)", "帯を強く抜けた足が無い"
+    if bi is None: stage, text = "抜けの段(強い抜けが無い)", "一番後で帯の反対側にいた後に、強く抜けた足が無い(それより前の抜けは数えない)"
     elif v["stops"] < 2: stage, text = "止め2回の段", f"抜ける前の止めが {v['stops']} 回"
     elif v["cross_zone"] >= 4:                                  # MOMI=4 / WIDE=1(step_ar_table と同じ)
         stage, text = "もみ合いの段", f"直近120本で帯±1時間足ATRの外から外へ {v['cross_zone']} 回往復(4回以上で×)"
@@ -194,7 +194,7 @@ def draw(d, i, v, x, no):
             if k39["old"]:
                 first = min(p for p, _ in k39["old"])
                 ax.axvspan(max(first - a, 0) - .5, n - a - .5, color="#e67e22", alpha=.10, zorder=0)
-                ax.text(max(first - a, 0), .985, "点を数えた範囲(K39)", transform=ax.get_xaxis_transform(), fontsize=8, color="#a04000", va="top")
+                ax.text(max(first - a, 0), .17, "点を数えた範囲(K39)", transform=ax.get_xaxis_transform(), fontsize=8, color="#a04000", va="bottom")
         CX.labels(ax)
     axt = fig.add_subplot(gs[:, 2]); axt.axis("off"); y = 1.0
     for item, mark, num, rule in text_rows(v, x, k36):
@@ -206,7 +206,7 @@ def draw(d, i, v, x, no):
             axt.text(.02, y, line, fontsize=10, va="top", color="#555555"); y -= .0178
         y -= .012
     diff = [k for k in KS if k != "K39" and v["A"].get(k) != x[k]]
-    if k36["ans"] != v["wy"].get("K36", "").split("k36_v8=")[-1].rstrip(")"):
+    if f"k36_v8={k36['ans']})" not in v["wy"].get("K36", ""):
         print("K36 控えと違う", i, k36["ans"], v["wy"].get("K36"))
     if diff: axt.text(0, y, "作り直した答えが表と違う: " + " ".join(f"{k}={v['A'].get(k)}" for k in diff), fontsize=11, color="#c0392b", va="top")
     head = PG.headline(sg, float(x["入る値段"]), float(x["損切り"]), float(x["利確"]))
