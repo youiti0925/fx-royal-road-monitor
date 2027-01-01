@@ -30,24 +30,24 @@
 **所有者 M739「45項目を再開」で再開した。** 係は下の「残り」を並列でしている。新しい直しは足さず、1 つの表にまとめるのが先。残りの一覧は `step_dk3_cover.csv`(297)と、資料の文の照らしの決め `clause_audit_by_designer.csv`(300)。
 **数える表は `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693=線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106。304)。** 形は「戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。三角だけを別に数える時の主は 65。
 
-**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜343 にある。
+**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜344 にある。
 
-**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(43 件:直す 25・変えない 11)。全部そろえてから 1 回だけつなぐ。
+**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(46 件:直す 25・変えない 11)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | GB2 の最後の版:日足の役割が変わった帯も入れる(決め 37。334)。出来たら BI が FR6 の K41 を流す | K09 K31 K40 K36 K29 K30 と軸 |
-| BI aa52207ea3626fa59 | FR5 の帯の幅を直す → FR6:始まりと「戻った」を全項目で 1 つに(`step_fr5_brk` `step_fr6_cols`) | K27 K42/K20 K24 K28 の文 K41 K43 |
+| BD aefba7212e596130d | GB2 の仕上げ:K09・K31・K36・K29・K30 の内訳の列、K30 の 2 行(X2431・X5863)の違い(`step_gb2_cols`) | K09 K31 K40 K36 K29 K30 と軸 |
+| BI aa52207ea3626fa59 | FR6 の仕上げ(決め 39)と内訳の列(`step_fr5_brk` `step_fr6_cols`) | K27 K42/K20 K24 K28 の文 K41 K43 |
 | BB a359b59f6e0e86037 | FS10 済み(322)→ FS11:型と収束(`step_fs11_cols`) | K25 K33 K34 K38 K39・逆の型・型の名前・軸_型の近さ |
-| ワークフロー wf_2ceb3ae7-0d7 | 替わった場面の絵。K57・K22・K06 は見た(343)。残りは K23 と、別の係の照らし | `docs/research/v7_scenes/step_tr/` |
-| BQ a2dcf1cf54b5a9cea | 表の印を「使った列だけ」にする部品 `step_marks.py` と、K47 の数の違いの確かめ。「全部そろった」を待つ(343) | K06・K01 の元は `step_tr2_k06k01`。土台は dw7。つないだ後は `step_fn5_all.py` |
-| HN a494ca654f33793aa | IT2:K18(割れた線と比べない。決め 41)・K45(逆のトレンドの平均線は味方でない。決め 42)・K44 の理由・K14 K15 の照らし(337) | `step_it2_cols` |
+| ワークフロー wf_2ceb3ae7-0d7 | 替わった場面の絵は 4 項目とも見た(343・344)。残りは別の係の照らし | `docs/research/v7_scenes/step_tr/` |
+| BQ a2dcf1cf54b5a9cea | K47 の数の違いの確かめ。印の部品 `step_marks.py` は出来た。「全部そろった」を待つ(344) | 元:K06・K01 = `step_tr2_k06k01`、K18・K45・平均線の軸 = `step_it3_cols` |
+| HN a494ca654f33793aa | K49 の平均線の軸と K50 の問 4 を決め 44 に | `step_it3_cols` |
 | BA ae02d203cc1ed091d | 済み:所有者に見せる紙(1 枚目 9 個 + 細かい一覧 164。仮 188)。つないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で作り直す(339) | `draft_count/OWNER_SHEET_v4.md`・`OWNER_SHEET_v4_list.md` |
 | BM a9c32a2cc233f4ef1 | WD5:新しい表(GB2・FR6・FS11・FR5・TR)の理由に合う文の型を作る。表が固まったら全部作り直す(341) | `step_wd_words_v2` |
-| BC a26c4262641788e8f | 両側の計画と降り方の道具を 1 本の入口 `step_pm_all.py` にまとめる。表 2 つは別の係が文だけから照らしている(ワークフロー wf_57d878b0-7d7) | `step_tw3_plans`・`step_ej_j5` |
+| BC a26c4262641788e8f | 両側の計画(決め 45)と戻りの浅さ(決め 46)の作り直し。道具を 1 本の入口 `step_pm_all.py` に | `step_tw4_plans`・`step_ej_j5c` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
 | BN a97dc9adf7caf9d72 | 全部の場面を見る紙 FH2(471 枚)の並びが決まった。見本 2 枚は合格。描くのは「つないだ」の後:prep → plan → lookform → run(340) | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
-| FZ3 a06d8ca571626965f | FZ9:線の場面を文だけから作り直して照らす(2022-09 と 2023-10) | `step_fz9_blind_line` |
+| FZ3 a06d8ca571626965f | 線の場面を文だけから作り直した(344)。今は 24 か月の走り直し・帯の端の足・残る 2 件・文の直し案 | `step_fz9b_blind_line`・`draft_count/PREREG_clean_fz9_patch.csv` |
 | BP a90f433ba9cb4f086 | 45 項目の絵の型。足りない列は BD・BI が足す。つないだ後に描く場面の一覧を作る | 「つないだ」を待つ |
 | ワークフロー wf_9eef9f4b-d98 | 値動きから確率で降りる形・両側・入る前の勢いの道具(作り物の足だけ。文は `MOMENTUM_EXIT_PLAN.md`) | 数えた後に比べる形 |
 K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
@@ -61,7 +61,7 @@ K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。734 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。737 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。

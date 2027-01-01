@@ -5,3 +5,5 @@ docs/research/v7_scenes/step_tr/K22_x_to_o.png,yes,4 場面とも、入る値段
 docs/research/v7_scenes/step_tr/K22_o_to_x.png,yes,4 場面とも、入る値段からは 2 倍を少し超える(2.09〜2.87 倍)。前は 1 本前の終値から測って近いとしていた。入る値段で測る方が、入る人の目と合う
 docs/research/v7_scenes/step_tr/TR_K06_1_maru_batsu.png,half,X0010・R1952・R0135 は、週末の前の急落(約 115・346・224 pips)が 24 本の中に入り × が目と合う。X4252 は、足のデータが無い 9 日をまたいだ差を急落と数えていた。測れていないので「分からない」に直した(決め 43)
 docs/research/v7_scenes/step_tr/TR_K06_2_batsu_maru.png,yes,4 場面とも、急な下げが 24 本の外に出たか、普段の値幅の 3 本分に少し届かない。X5832 は 2 時間で約 100 pips 上がった所の買い。急に上げた後の決まりは資料に無いので ○ のまま、急騰の印を列に残す
+docs/research/v7_scenes/step_tr/K23_maru_batsu.png,yes,4 場面とも、上の足の左右 5 本で数えると、線の近くに大きい山谷が無くなる(赤×は左右 2 本なら山谷だった所)。4 条件のうち 1 つ外れて × は目と合う。許す幅の帯と山谷の丸が見えて分かりやすい
+docs/research/v7_scenes/step_tr/K23_taishougai_batsu.png,yes,4 場面とも、役割が変わった帯の端が入る値段のすぐ近くにあり、前の「遠いので対象外」は目と合わなかった。帯に 4 条件がそろわないので × で合う。X0607 と BL0233_cf の帯は幅が 40〜70 pips と太い

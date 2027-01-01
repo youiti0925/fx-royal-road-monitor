@@ -122,16 +122,18 @@ def xticks(ax, e, step):
 
 def side_labels(ax, items):
     """右端の札。items=[(値段, 字, 色)]。重ならないように縦にずらす。"""
-    lo, hi = ax.get_ylim(); items = sorted(items); gap = .036 * 4.1 / (ax.get_position().height * ax.figure.get_figheight()) * .72
+    lo, hi = ax.get_ylim(); items = sorted(items); gap = .044 * 4.1 / (ax.get_position().height * ax.figure.get_figheight()) * .72
     hs = [gap * (1 + q[1].count("\n")) for q in items]
     ys = [(q[0] - lo) / (hi - lo) for q in items]
+    want = list(ys)
     for j in range(1, len(ys)): ys[j] = max(ys[j], ys[j - 1] + (hs[j] + hs[j - 1]) / 2)
+    shift = sum(b - a for a, b in zip(want, ys)) / max(len(ys), 1); ys = [y - shift for y in ys]      # 込み合う時は上下に均す
     if ys and ys[-1] > 1:
         ys[-1] = 1
         for j in range(len(ys) - 2, -1, -1): ys[j] = min(ys[j], ys[j + 1] - (hs[j] + hs[j + 1]) / 2)
     for (v, s, col), y in zip(items, ys):
         ax.annotate(s, (1.0, (v - lo) / (hi - lo)), (1.015, y), xycoords="axes fraction", textcoords="axes fraction", fontsize=7.5, color=col, va="center",
-                    annotation_clip=False, arrowprops=dict(arrowstyle="-", color=col, lw=.6, shrinkA=0, shrinkB=0))
+                    annotation_clip=False, arrowprops=dict(arrowstyle="-", color=col, lw=.6, shrinkA=0, shrinkB=0, relpos=(0, .5)))
 
 
 def words(S):
@@ -149,7 +151,7 @@ def words(S):
     for k, name in (("d", "役割が変わった帯"), ("a", "場面の線")):
         if k not in L: body.append(("場面の水平の線は無い。", 8.5, "#263238")); continue
         q = L[k]
-        t = f"{name}({TFJ[q['tf']]}) {q['px']:.3f}  満たした条件: 前 {sum(q['old'])}個 → 新 {sum(q['new'])}個(4個で合格)\n"
+        t = f"{name}({TFJ[q['tf']]})  {'まん中 ' if k == 'd' else ''}{q['px']:.3f}\n満たした条件: 前 {sum(q['old'])}個 → 新 {sum(q['new'])}個(4個で合格)\n"
         for j, c in enumerate(COND):
             a, b = ("○" if q["old"][j] else "×"), ("○" if q["new"][j] else "×")
             extra = f"({q['stops']}回)" if j == 1 else ""
@@ -167,7 +169,7 @@ def words(S):
 def text(tx, body):
     tx.axis("off"); y = 1.02
     hpt = tx.get_position().height * tx.figure.get_figheight() * 72
-    body = [(wrap(s, 36 * 9 / z), z, c) for s, z, c in body]
+    body = [(wrap(s, 33 * 9 / z), z, c) for s, z, c in body]
     total = sum((s.count("\n") + 1) * z * 1.35 + 5 for s, z, _c in body); scale = min(1.0, hpt * 1.04 / total)
     for s, z, col in body:
         tx.text(0, y, s, transform=tx.transAxes, fontsize=z * scale, va="top", color=col, linespacing=1.25); y -= ((s.count("\n") + 1) * z * 1.35 + 5) * scale / hpt
@@ -229,11 +231,12 @@ def panel4(Z, ax, S):
     k = next(k for k in ("d", "a") if k in S["lines"] and sum(S["lines"][k]["old"]) == 4 and sum(S["lines"][k]["new"]) < 4)
     q = S["lines"][k]; U = q["up"]; px, W = q["px"], U["W"]; T = S["T"]
     n4 = Z.d.n_at("H4", T); first = min(j for _p, j in U["hit2"])
-    count = min(600, max(150, n4 - first + 20))
+    count = min(600, max(100, n4 - first + 20))
     o, h, l, c, e, part = Z.bars("H4", T, count + 1)
     end = np.asarray(Z.d.end["H4"], "datetime64[ns]"); a = int(np.searchsorted(end, e[0], "left")); n = len(c)
     candles(ax, o, h, l, c, part)
-    y0, y1 = min(float(l.min()), px - W), max(float(h.max()), px + W); pad = .08 * (y1 - y0); ax.set_ylim(y0 - pad, y1 + pad); ax.set_xlim(-1, n + 3.5)
+    p5, j5 = U["near5"]; half = max(1.25 * abs(p5 - px), 1.0)       # 線の近くだけを大きく(遠い足と丸は上下に切れる)
+    ax.set_ylim(px - half, px + half); ax.set_xlim(-1, n + 3.5)
     ax.axhspan(px - W, px + W, color="#e67e22", alpha=.22, lw=0); ax.axhline(px, color="#e67e22", lw=1.0)
     for p, j in U["P5"]:
         if j >= a: ax.plot([j - a], [p], "o", ms=7, mfc="none", mec="black", mew=1.1, zorder=5)
@@ -242,21 +245,20 @@ def panel4(Z, ax, S):
         ax.plot([j - a], [p], "x", ms=10, color="#b71c1c", mew=2.0, zorder=6)
     assert not U["hit5"]
     xticks(ax, e, max(1, n // 7))
-    p5, j5 = U["near5"]
-    side_labels(ax, [(px, f"{'帯のまん中' if k == 'd' else '場面の線'} {px:.3f}\n許す幅 ±{100 * W:.1f}pips", "#a04000")])
-    seen = "絵の中" if j5 >= a else "絵の左より前"
+    side_labels(ax, [(px, f"{'帯のまん中' if k == 'd' else '場面の線'} {px:.3f}\n許す幅(帯)\n±{100 * W:.1f}pips", "#a04000")])
+    seen = "絵の中" if j5 >= a else "絵の左より前"; cut = "線の近くだけを拡大"
     ax.set_title(f"上の足(4時間足)の確かめ: 丸=山谷(左右5本)  赤×=左右2本なら幅の中だった山谷 {len(U['hit2'])}個。"
-                 f"丸の一番近い物は {100 * abs(p5 - px):.1f}pips 離れ({seen})", fontsize=8, loc="left")
+                 f"丸の一番近い物は {100 * abs(p5 - px):.1f}pips 離れ({seen})。{cut}", fontsize=7.8, loc="left")
 
 
 def draw(Z, scenes, head, two):
-    nr = len(scenes); unit = 6.6 if two else 4.1; H = unit * nr + 1.2
+    nr = len(scenes); unit = 7.0 if two else 4.1; H = unit * nr + 1.2
     fig = plt.figure(figsize=(15, H), dpi=88)
     g = fig.add_gridspec(nr, 3, width_ratios=[2.0, .4, 1], left=.045, right=.985, top=1 - 1.0 / H, bottom=.4 / H, hspace=.2 if two else .28, wspace=.02)
     for r, S in enumerate(scenes):
         role, body = words(S)
         if two:
-            sub = g[r, 0].subgridspec(2, 1, height_ratios=[1.75, 1], hspace=.32); panel(Z, fig.add_subplot(sub[0]), S, role); panel4(Z, fig.add_subplot(sub[1]), S)
+            sub = g[r, 0].subgridspec(2, 1, height_ratios=[1.45, 1], hspace=.32); panel(Z, fig.add_subplot(sub[0]), S, role); panel4(Z, fig.add_subplot(sub[1]), S)
         else: panel(Z, fig.add_subplot(g[r, 0]), S, role)
         text(fig.add_subplot(g[r, 2]), body)
     fig.text(.045, 1 - .22 / H, head, fontsize=12, va="top")
