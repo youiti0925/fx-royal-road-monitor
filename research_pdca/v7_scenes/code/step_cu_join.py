@@ -25,7 +25,7 @@ def _load(name, f):
 
 
 def trades():
-    return pd.read_csv(TAB / "step_cm_trades.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    return pd.read_csv(TAB / "step_cv_trades.csv.gz", comment="#", dtype=str, keep_default_na=False)
 
 
 def minutes():
@@ -47,7 +47,7 @@ class Lines:
         self.K = _load("v7cuk", "step_bk4_keypoints.py"); self.A, self.read = self.K.A, self.K.A.read
         self.rows = {x.id: (x, r) for x, r in self.K.all_rows()}
         rd = lambda f: self.K.read(f).set_index("id", drop=False)
-        self.bt, self.bl = rd("step_bt_tri.csv.gz"), rd("step_bl_tri.csv.gz")
+        self.bt, self.bl = rd("step_bt_tri.csv.gz"), rd("step_bl_tri.csv.gz"); self.scene = rd("step_bn_items.csv.gz").tf
 
     def stepped(self, d, ln, tf):
         """線の足の本数で伸ばした値(表の line_dist を作った道具と同じ読み: 1本前の5分足が閉じた時に出来ている線の足の番号)。"""
@@ -78,7 +78,7 @@ class Lines:
             pa, pb = float(y[f"{tag}_a_px"]), float(y[f"{tag}_b_px"]); ln = (ia, pa, ib, (pb - pa) / (ib - ia))
 
             value = self.stepped(d, ln, tf)
-            scene_tf, decided, line_tf = tf, t.brk_t, tf
+            scene_tf, decided, line_tf = self.scene[i], t.brk_t, tf        # 場面の足は項目の表(step_bn_items)の足。線の足は tf
         vals = pd.Series([float(value(s)) for s in starts], index=starts)
         E = float(q["入る値段"])
         trade = dict(id=i, side=q["向き"], entry_t=T, entry_px=E, stop=float(q["損切り"]), target=float(q["利確"]), line=dict(values=vals),
@@ -112,12 +112,12 @@ def casebook(q, add):
 
 
 def main():
-    mode = sys.argv[1]; WORK.mkdir(parents=True, exist_ok=True); Q = trades(); rows = Q.to_dict("records"); assert len(rows) == 2483 and Q.id.is_unique
+    mode = sys.argv[1]; WORK.mkdir(parents=True, exist_ok=True); Q = trades(); rows = Q.to_dict("records"); assert len(rows) >= 2483 and Q.id.is_unique
     if mode == "join":
         L = Lines(); _m1, _c, d = L.A.load(); got = [L.trade(d, q) for q in rows]
         (WORK / "trades.pkl").write_bytes(pickle.dumps(got))
         J = pd.DataFrame([a for _t, a in got])
-        head = "# 実験。観測専用。手順CU: step_cm の 2,483 行に線の値段・抜けの時刻・場面の足。勝ち負けは読んでいない。dist_pips = 向き×(入る値段 − 入る前の最後の5分足の線)\n"
+        head = f"# 実験。観測専用。手順CU: step_cv の {len(J)} 行に線の値段・抜けの時刻・場面の足。勝ち負けは読んでいない。dist_pips = 向き×(入る値段 − 入る前の最後の5分足の線)\n"
         (TAB / "step_cu_join.csv.gz").write_bytes(gzip.compress((head + J.to_csv(index=False)).encode(), mtime=0))
         df = pd.to_numeric(J.dist_diff, errors="coerce"); bad = J[df.abs() > .15]
         J["kind"] = J.line_kind.str.replace(r"\(.*|:.*", "", regex=True)
@@ -132,8 +132,8 @@ def main():
         n = int(sys.argv[2]); got = pickle.loads((WORK / "trades.pkl").read_bytes())
         P = {r["id"]: r for k in range(n) for r in pickle.loads((WORK / f"pre_{k}_{n}.pkl").read_bytes())}
         out = [dict(**P[t["id"]], **casebook(q, a)) for (t, a), q in zip(got, rows)]
-        X = pd.DataFrame(out); assert len(X) == 2483 and all(c in ("id", "side") or c.startswith("pre_") for c in X.columns)
-        head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順CU: 入る前の列だけ(2,483行)。入った後の値動き・勝ち負けは無い。決め方は PREREG_ROYAL1 追記9。code/step_cu_join.py\n"
+        X = pd.DataFrame(out); assert len(X) == len(rows) and all(c in ("id", "side") or c.startswith("pre_") for c in X.columns)
+        head = f"# 実験。観測専用 / READY通知不可 / 売買未使用。手順CU: 入る前の列だけ({len(X)}行)。入った後の値動き・勝ち負けは無い。決め方は PREREG_ROYAL1 追記9。code/step_cu_join.py\n"
         (TAB / "step_cu_pre.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
         own = [c for c in X.columns if c.startswith("pre_") and not c.startswith("pre_K")]
         cnt = [dict(column=c, unknown=int((X[c].astype(str) == R.UNK).sum()), ok=int((X[c].astype(str) == R.OK).sum()), ng=int((X[c].astype(str) == R.NG).sum())) for c in X.columns if c != "id"]

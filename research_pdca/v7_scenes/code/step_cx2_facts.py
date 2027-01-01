@@ -26,7 +26,7 @@ def cache():
 def main(ids):
     T0 = time.time(); CK = _load("cx2ck", "step_ck_build.py"); pd, np = CK.pd, CK.np
     C = CK.context(); CK.prepare(C) if "r23" not in C else None
-    bp = CK.rd("step_bp_main.csv").set_index("id")
+    bp = {r["id"]: r for r in CK.rd("step_bp_main.csv").to_dict("records")}
     got = {}
 
     def spy(mod, name, tag, keep_args=False):
@@ -41,9 +41,9 @@ def main(ids):
     store = pickle.loads(cache().read_bytes()) if cache().exists() else {}
     d = C["d"]
     for i in ids:
-        got.clear(); q = C["rows"].loc[i] if i in C["rows"].index else bp.loc[i]; it = C["it"].loc[i]
+        got.clear(); q = C["rows"].loc[i] if i in C["rows"].index else None; q = bp[i] if q is None else q; it = C["it"].loc[i]
         T_s = q["入る時刻_utc"] if TIME == "entry" else it.time_utc
-        A, errs = CK.run_line(C, i, T_s, float(q["入る値段"]), float(q["損切り"]), float(q["利確"]), bp.loc[i])
+        A, errs = CK.run_line(C, i, T_s, float(q["入る値段"]), float(q["損切り"]), float(q["利確"]), bp[i])
         src = C["src"][i]; g = CK.F.context.targets[src][(it.time_utc, it.side)]
         T = np.datetime64(T_s, "ns"); sg = 1 if it.side == "買い" else -1
         rep = CK.M.ranked(d, T, g, sg, CK.M.RANK)[0]; e, word, ltf = CK.M.row_line(d, T, rep, sg)

@@ -7,7 +7,7 @@ import functools
 import importlib.util
 import re
 import sys
-import textwrap
+import unicodedata
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; TAB = HERE / "tables"
@@ -26,7 +26,7 @@ ITEMS = "K29 K30 K40 K41 K44 K45 K47 K48 K49 K50 K52 K53 K54 K56 K57".split()
 SEED, MAXN, NEED = 20270117, 10, 3
 OK, NG = "○", "×"
 RULE = dict(
-    K29="A=戻りの帯(50〜61.8%)が1時間足ATR1本以内、B=はっきりした首か型の線の抜け、C=役割が変わった帯が近い。3つとも○で○",
+    K29="A=戻りの帯(50〜61.8%)が今の値段から1時間足ATR1本以内、B=首(はっきりした形)か型の線、C=役割が変わった帯が近い。3つそろえば○",
     K30="根拠の軸(型・役割の帯)と「戻り50%に届いた」の数が2個以上で○",
     K40="上の足の帯(4時間の戻りの帯・4時間の線・日足の山谷)に重なる、入る向きの反転の足があれば○",
     K41="確認の足に名前(ピン・包み・大陽線など)が付けば○",
@@ -37,7 +37,7 @@ RULE = dict(
     K49="ダウ・線・平均線・オシレーター・値動きの5軸で○が3つ以上なら○",
     K50="問1・2・3・5・6 が全部○なら○(問4は記録だけ)",
     K52="入る前に損切りと利確の値段が両方決まっていれば○",
-    K53="損切りが根拠の崩れる所(使った山谷の外)にあれば○",
+    K53="根拠が崩れる所より外か。線の型で物差しが違う(左の「数」に書く)",
     K54="固定の幅でなく、山谷の外に置いていれば○",
     K56="利確の幅が損切りの幅の2倍以上で○",
     K57="利確が目に見える目標(山谷・キリ番・上の足の線)なら○")
@@ -77,33 +77,62 @@ def last20():
 def setup():
     (MG.SCR / "be").mkdir(parents=True, exist_ok=True)
     m1, c = P.S.load(MG.SCR / "be"); d = read.prep(c); P.B.fast_dtw(str(MG.SCR / "be"))
-    bz = MG.rd("step_bz_check.csv.gz").set_index("id")
-    return m1, d, bz
+    cat = lambda *f: pd.concat([MG.rd(x) for x in f]).set_index("id")
+    ref = dict(bz=MG.rd("step_bz_check.csv.gz").set_index("id"), k29=MG.rd("step_bm3_k29.csv.gz").set_index("id"),
+               ba=cat("step_ba_2y_extra.csv.gz", "step_ba_halfyear.csv.gz"))
+    return m1, d, ref
 
 
-def texts(i, row, v, e, q, bz):
+def wrap(s, width):
+    """全角を2、半角を1と数えて折る(右端で切れないように)。"""
+    out, line, w = [], "", 0
+    for ch in s:
+        n = 2 if unicodedata.east_asian_width(ch) in "WFA" else 1
+        if w + n > width: out.append(line); line, w = "", 0
+        line += ch; w += n
+    return out + [line]
+
+
+def k29_text(i, ref):
+    z = ref["bz"].loc[i]; n, an, cn = int(z.K29_now_n), int(z.K29_now_Anear), int(z.K29_now_Cnear); a = z.K29_A_near or NG
+    ok = a == OK and n - an - cn == 1 and cn == 1; why = ref["k29"].at[i, "why"]
+    return (f"A(帯が近い)={a} 帯{z.K29_A_lo or '無し'}〜{z.K29_A_hi} / B(首か型の線)={OK if n - an - cn == 1 else NG} / C(役割の帯が近い)={OK if cn else NG}"
+            + (f" / 注: {why}" if ok and "首が" in why else ""))
+
+
+def k53_text(row, ref, i):
+    """表の K53 と同じ式(step_cv_build.k53_rule / rep_type 2 は使った山谷)。"""
+    z = ref["ba"].loc[i]; sg = 1 if row["向き"] == "買い" else -1; st = float(row["損切り"]); ln = float(z.line_now); need = .5 * float(z.atr_m5_pips)
+    out = 100 * sg * (ln - st); where = "下" if sg > 0 else "上"
+    if z.rep_type == "1": return f"物差し=線。損切り {st} は線 {ln:.3f} の{where}へ {out:.1f}pips。必要 {need:.1f}pips(5分足ATRの半分)以上"
+    if z.rep_type == "4": return f"物差し=線。損切り {st} は線 {ln:.3f} の{where}へ {out:.1f}pips。0より大きければ○"
+    px = float(row["K54_swing_px"]) if z.rep_type == "2" else float(z.k53_right_px)
+    name = "使った5分足の山谷" if z.rep_type == "2" else "型の右の山谷"
+    return f"物差し={name} {px:.3f}。損切り {st} はその{where}へ {100 * sg * (px - st):.1f}pips。0より大きければ○"
+
+
+def texts(i, row, v, e, q, ref):
     """項目 -> 測った数(元の表の値)。"""
     g = lambda k, d="-": v.get(k) or d
     t = {}
-    if i in bz.index:
-        z = bz.loc[i]; t["K29"] = f"A(帯)={z.K29_A} 帯{z.K29_A_lo or '無し'}〜{z.K29_A_hi} 近い={z.K29_A_near or '-'} / B(型)={z.K29_B} / C(役割)={z.K29_C} 帯{g('C_lo', '無し')}〜{g('C_hi', '')}"
-    else: t["K29"] = g("K29_why", "三角の行: 元の表に内訳の文が無い")
+    t["K29"] = k29_text(i, ref) if i in ref["bz"].index else g("K29_why", "三角の行: 元の表に内訳の文が無い")
     t["K30"] = f"型と役割の軸={g('k30_BC', '記録なし')} 戻り50%到達={g('k31C_reach50_fix', '記録なし')}(戻り{g('k31C_depth_fix')}) → {g('k30C_n')}個"
     t["K40"] = re.sub(r"^.*?を見た(K24の線の帯とは別)。", "", q["K40"])
-    t["K41"] = g("K41_why", q["K41"])
+    t["K41"] = q["K41"]
     t["K44"] = g("K44_why", q["K44"])
     t["K45"] = g("K45_why", q["K45"]) + f" / MACD3点 ゼロの側{g('k45_macd_zero')} 交差{g('k45_macd_cross')} 棒{g('k45_macd_hist')}"
     C = MG.TB.C
     t["K47"] = q["K47"]
     t["K48"] = q["K48"]
-    t["K49"] = " ".join(f"{k}{g('K49_' + k)}({g('K49_' + k + '_why', '')[:34]})" for k in C.AXES)
-    t["K50"] = " ".join(f"問{k[0]}{g('K50_' + k)}({g('K50_' + k + '_why', '')[:30]})" for k in C.QS)
+    t["K49"] = " ".join(f"{k}{g('K49_' + k)}({g('K49_' + k + '_why', '')})" for k in C.AXES)
+    t["K50"] = " ".join(f"問{k[0]}{g('K50_' + k)}({g('K50_' + k + '_why', '')})" for k in C.QS)
     for k in ("K52", "K53", "K54", "K56", "K57"): t[k] = q[k]
+    if i in ref["ba"].index and row["損切り"]: t["K53"] = k53_text(row, ref, i)
     return t
 
 
 def draw(i):
-    m1, d, bz = setup()
+    m1, d, ref = setup()
     row, v, e, q = RS.reasons(i)
     got = {}; close, shrink = plt.close, P.shrink
     plt.close, P.shrink = (lambda fig: got.update(fig=fig)), (lambda path: None)
@@ -127,6 +156,10 @@ def draw(i):
     for px, color, name in ((num("B_lo"), "#ef6c00", "型の首(K29のB)"), (num("K54_swing_px") or num("s6_swing_px"), "#795548", "使った山谷(K53・K54)"), (num("stop_recent_ext"), "#9e9e9e", "直近の端(K53の印)")):
         if px is not None:
             for k in ("M15", "M5"): P.hline(ax[k], px, color, name, ":", 1.4, 0)
+    if "今の5分足" in q["K41"]:      # K41 が見た足 = 入る前に閉じた最後の5分足
+        m5 = ax["M5"]; xx = max(b_.get_x() + b_.get_width() / 2 for b_ in m5.patches if abs(b_.get_width() - .65) < 1e-6)
+        bar = P.B.C.bars(d, "M5", T).iloc[-1]
+        m5.annotate("K41が見た足", (xx, float(bar.l)), xytext=(-75, -28), textcoords="offset points", fontsize=9, color="#000", arrowprops=dict(arrowstyle="->", lw=1))
     # 指標の段(K45)。場面の足
     tf = v.get("tf") if v.get("tf") in ("M5", "M15", "H1") else "M15"
     bars = P.B.C.bars(d, tf, T); I = MI.indicators(bars); n = 110
@@ -139,16 +172,14 @@ def draw(i):
     b.axhline(0, color="#777", lw=.8); b.legend(fontsize=9, loc="upper left", ncol=2)
     for z in (a, b): z.tick_params(labelsize=9); z.set_xlim(-1, len(x) + 3)
     # 右の文
-    t = texts(i, row, v, e, q, bz); y = .945
+    t = texts(i, row, v, e, q, ref); y = .945
     for k in ITEMS:
         ans = row[k]; color = {OK: "#006400", NG: "#b00000"}.get(ans, "#444")
         fig.text(.628, y, f"{k} {ans}", fontsize=13, va="top", color=color, fontweight="bold")
-        body = textwrap.wrap("数: " + str(t[k]), 55)
-        if len(body) > 4: body = body[:4]; body[-1] = body[-1][:-1] + "…"
-        rule = textwrap.wrap("決まり: " + RULE[k], 55)
-        fig.text(.682, y, "\n".join(body), fontsize=10.5, va="top", linespacing=1.15)
+        body = wrap("数: " + str(t[k]), 96); rule = wrap("決まり: " + RULE[k], 106)
+        fig.text(.668, y, "\n".join(body), fontsize=10.5, va="top", linespacing=1.15)
         y -= .0134 * len(body)
-        fig.text(.682, y, "\n".join(rule), fontsize=9.5, va="top", color="#555", linespacing=1.15)
+        fig.text(.668, y, "\n".join(rule), fontsize=9.5, va="top", color="#555", linespacing=1.15)
         y -= .0125 * len(rule) + .0045
     head = picture_gate.headline(sg, *(float(e[k]) for k in ("入る値段", "損切り", "利確")))
     base = MG.pick("数える表")
