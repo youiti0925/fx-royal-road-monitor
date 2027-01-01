@@ -44,7 +44,7 @@ def main():
     want = [("K24", "bm2(今の列)", "×", "ア"), ("K24", "bm2(今の列)", "○", "未確認"), ("K28", "royal=bm2", "○", "ウ"), ("K43", "royal=bm2", "○", "ウ"), ("K53", "bm2", "×", "ウ"), ("K54", "bm2", "○", "ウ")]
     rs = np.random.RandomState(20270117); OUT.mkdir(parents=True, exist_ok=True)
     for no, (item, table, cur, cls) in enumerate(want, 1):
-        q = D[(D["item"] == item) & (D["table"] == table) & (D.current == cur) & (D.cls == cls)]; x = q.iloc[rs.randint(len(q))]; i = x.id
+        q = D[(D["item"] == item) & (D["table"] == table) & (D.current == cur) & (D.cls == cls) & ~D.id.str.startswith("BL")]; x = q.iloc[rs.randint(len(q))]; i = x.id
         main_ = item in ("K53", "K54"); r = M[i] if main_ else S[i]; T = np.datetime64(r["time"], "ns"); sg = r["sg"]; ln = V.line_of(B, r); y = bb.loc[i]
         fig = plt.figure(figsize=(16, 9), dpi=72); a5 = fig.add_axes([.045, .53, .65, .40]); a2 = fig.add_axes([.045, .06, .65, .39])
         n5 = V.n_at(b5, T); ib = int(np.searchsorted(b5["end"], np.datetime64(y.brk_t, "ns"), "left"))

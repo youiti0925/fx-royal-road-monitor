@@ -187,15 +187,21 @@ def main():
         # K29
         A = r.K31 == OK; o.update(K29_A=r.K31, K29_B=o["K33_bz"], K29_C=o["K36_bz"])
         o["K29_bz"] = OK if A and o["K33_bz"] == OK and o["K36_bz"] == OK else NG
-        d = bd.loc[r.id]; zone = ""
-        if A and o["K36_bz_line"] != "" and d.A_lo:
-            w = .25 * atr["h1"]; zone = OK if float(d.A_lo) - w <= o["K36_bz_line"] <= float(d.A_hi) + w else NG
+        d = bd.loc[r.id]; zone = ""; anear = ""
+        lo = hi = None
+        if r.bi2_k31C_start_px and r.bi2_k31C_end_px:
+            s_, e_ = float(r.bi2_k31C_start_px), float(r.bi2_k31C_end_px); lo, hi = sorted((e_ + .5 * (s_ - e_), e_ + .618 * (s_ - e_)))
+        o["K29_A_lo"], o["K29_A_hi"] = ("" if lo is None else round(lo, 3)), ("" if hi is None else round(hi, 3))
+        if A and lo is not None:
+            anear = OK if max(lo - px, px - hi, 0) <= atr["h1"] + 1e-9 else NG
+            if o["K36_bz_line"] != "": zone = OK if lo - .25 * atr["h1"] <= o["K36_bz_line"] <= hi + .25 * atr["h1"] else NG
+        o["K29_A_near"] = anear
         o["K29_C_in_A"] = zone
         who = set(d.who_h4_h1) - {"B"}; c3 = bd3.loc[r.id]
         o.update(K29_now_Aok=int(d.K31 == OK), K29_now_Anear=int("A" in who), K29_now_Bok=int(c3.b_now == OK), K29_now_Cok=int(d.K36 == OK), K29_now_Cnear=int("C" in who), K29_now_n=int(c3.k30_now_h4), K29_now=c3.k29_now_h4)
         o["K29_cause"] = "" if o["K29_bz"] == r.K29 else ("今の表は近さ(1時間足ATR1つ以内)とBの型の線も使う" if r.K29 == OK else "今の表は近さ・現在の位置も見る" if r.K29 == NG else "未確認")
         cn = int("C" in who); bn = int(c3.k30_now_h4) - int("A" in who) - cn
-        o["K29_fix"] = OK if r.K31 == OK and bn == 1 and cn == 1 else NG
+        o["K29_fix"] = OK if anear == OK and bn == 1 and cn == 1 else NG
         o["K29_fix_nonear"] = OK if r.K31 == OK and c3.b_now == OK and d.K36 == OK else NG
         o["K29_old_A"] = d.K31
         out.append(o)
@@ -223,7 +229,7 @@ def main():
     for (a, b), n in pd.crosstab(R.K36_bz_stage, X.K36_raw).stack().items():
         if n: add("K36_段×今のraw", f"{a}/{b}", n)
     A, Bq, C = R.K29_A == OK, R.K29_B == OK, R.K29_C == OK
-    for name, q in (("全部", A | True), ("A", A), ("B", Bq), ("C", C), ("A&B", A & Bq), ("A&C", A & C), ("B&C", Bq & C), ("A&B&C", A & Bq & C), ("A&B&C&同じ帯", A & Bq & C & (R.K29_C_in_A == OK))):
+    for name, q in (("全部", A | True), ("A", A), ("B", Bq), ("C", C), ("A&B", A & Bq), ("A&C", A & C), ("B&C", Bq & C), ("A&B&C", A & Bq & C), ("A&B&C&同じ帯", A & Bq & C & (R.K29_C_in_A == OK)), ("A&今の値段が帯から1ATR以内", R.K29_A_near == OK), ("A近&B&C", (R.K29_A_near == OK) & Bq & C)):
         add("K29_作り直しの段", name, q.sum())
     A, An, Bq, C, Cn = (R[f"K29_now_{k}"] == 1 for k in ("Aok", "Anear", "Bok", "Cok", "Cnear"))
     for name, q in (("A(K31○)", A), ("A&近い", An), ("B(b_now○)", Bq), ("C(K36○)", C), ("C&近い", Cn), ("A&B&C(近さなし)", A & Bq & C), ("近い3つ=K29○", R.K29_now == OK), ("近い数2", R.K29_now_n == 2), ("近い数1", R.K29_now_n == 1), ("近い数0", R.K29_now_n == 0)):

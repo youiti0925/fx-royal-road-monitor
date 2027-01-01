@@ -230,7 +230,7 @@ def chart_picture(i, v, e, d, m1, path):
             for tf in intraday:
                 en = bars[tf][0]; ys = np.array([pa + (pb - pa) * (d.n_at(ltf, t) - na) / max(nb - na, 1) for t in en]); ys[en < a_t] = np.nan
                 ax[tf].plot(np.arange(len(en)), ys, color="#8e24aa", lw=1.4, scaley=False)
-        for tf in intraday: label(ax[tf], 0, ax[tf].get_ylim()[1], f"紫=三角の上下の線({v['name']})", "#8e24aa")
+        for tf in intraday: label(ax[tf], 0, ax[tf].get_ylim()[1], f"紫=三角の上下の線({v.get("pattern_name") or "名前なし"})", "#8e24aa")
         brk = v["tri_c_break_t"]
     else:
         T0, groups = B.table("halfyear" if i.startswith("R") else "2y_extra"); r = next(T0[T0.id == i].itertuples(index=False)); rep = B.rep_line(groups, r)

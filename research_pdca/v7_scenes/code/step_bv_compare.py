@@ -106,7 +106,7 @@ def main():
             else: add(i, "K53", "bm2", c.K53, m.K53_bv, "ウ", "斜めの線: 今は行の時刻の線と5分ATR、私は入る時刻の線と線の足のATR。どちらも資料に無い")
         if c.K54 != m.K54_bv: add(i, "K54", "bm2", c.K54, m.K54_bv, "ウ", "山谷の定義で同じ値を認めるか(認めると一致)。資料に定義が無い")
     D = pd.DataFrame(out)
-    # ---- (ア) 私の K24: 線を突き抜けた足(始値と終値が線の両側)を反転の足に数えた。その足を除くと反転の足が無い行 ----
+    # ---- (ア) 私の K24: 抜けた足・確かめた足そのもの(を含む15分足)を反転の足に数えた。その足を除くと反転の足が無い行 ----
     byid = {r["id"]: r for r in S}; cache = {}
 
     def own_left(i):
@@ -118,13 +118,14 @@ def main():
                     b_ = B[tfk]
                     a = int(np.searchsorted(b_["end"], first if tfk == "M5" else first - np.timedelta64(1, "ns"), "left" if tfk == "M5" else "right"))
                     for j in range(a, V.n_at(b_, T)):
-                        level = float(ln.at(int(np.searchsorted(ln.b["end"], b_["end"][j], "left"))))
-                        if V.reversal(b_, j, sg) and not (sg * (b_["o"][j] - level) < 0 < sg * (b_["c"][j] - level)): found = True
+                        span = np.timedelta64(5 if tfk == "M5" else 15, "m")
+                        itself = any(b_["end"][j] - span < np.datetime64(bb.loc[i][k], "ns") <= b_["end"][j] for k in ("brk_t", "confirm_t"))      # 抜けた足・確かめた足そのもの(を含む15分足)
+                        if V.reversal(b_, j, sg) and not itself: found = True
             cache[i] = found
         return cache[i]
     wrong = (D["item"] == "K24") & (D.mine == OK)
     wrong &= pd.Series([bool(w) and not own_left(i) for i, w in zip(D.id, wrong)], index=D.index)
-    D.loc[wrong, "cls"] = "ア"; D.loc[wrong, "why"] = "私の読み違い: 反転の足に、線を突き抜けた足そのものを数えた(除くと反転の足が無い)"
+    D.loc[wrong, "cls"] = "ア"; D.loc[wrong, "why"] = "私の読み違い: 反転の足に、抜けた足・確かめの足そのものを数えた(除くと反転の足が無い)"
     fixed = [i for i in mine.index if mine.loc[i].K24_bv == OK and not own_left(i)]
     V.save("step_bv_k24_fix.csv.gz", pd.DataFrame(dict(id=mine.index, K24_bv_fix=[NG if i in set(fixed) else mine.loc[i].K24_bv for i in mine.index])))
     print("私の K24 ○→× に直す行", len(fixed))

@@ -56,17 +56,17 @@ hline(ax, px + sg * 3 * atr, "ATR×3の端", "#ff7f0e", "--")
 ax.axvline(max(0, 420 - 250), color="gray", ls=":"); ax.text(max(0, 420 - 250), ax.get_ylim()[0], "←作り直しは右の250本だけ", fontsize=9)
 save(f, "BZ_01_K10")
 # 2,3 K29
-for no, i, what in ((2, "X2304", "今の表×・直した列○(Aを今の主のK31にする)"), (3, "X1104", "作り直し○(3軸)・今の表×")):
+for no, i, what in ((2, "X2304", "Aを今の主のK31にするだけだと○(帯は今の値段から遠い)"), (3, "X1104", "作り直し○(3軸)・今の表×")):
     r, T, sg = row(i); d = bd.loc[i]; ln = next((g for g in LN[i] if g.after_back_t == r.time_utc), LN[i][0])
     f, ax = fig(f"BZ{no} K29 {i} {r.side}  {what}", [
         f"作り直し A(今の主のK31)={r.K29_A} B(反転型+首抜け)={r.K29_B} C(役割が変わった線)={r.K29_C} → K29={r.K29_bz} / 同じ帯にCがあるか={r.K29_C_in_A or '分からない'}",
-        f"今の表 K29={X.K29[i]}(使っているA=前の4時間の波の答え={d.K31}) 直した列 K29_fix={r.K29_fix}",
-        f"A の帯(表の値)={d.A_lo}〜{d.A_hi}  B の首={r.K33_bz_neck}({r.K33_bz_tf} {r.K33_bz_name})  C の線={r.K36_bz_line}"])
+        f"今の表 K29={X.K29[i]}(使っているA=前の4時間の波の答え={d.K31}) 直した列 K29_fix(帯が近い条件つき)={r.K29_fix} / 近さ条件なし={r.K29_fix_nonear}",
+        f"今の主のK31の帯={r.K29_A_lo}〜{r.K29_A_hi}(今の値段が1ATR以内={r.K29_A_near or "—"})  B の首={r.K33_bz_neck}({r.K33_bz_tf} {r.K33_bz_name})  C の線={r.K36_bz_line}"])
     px = ctx["B"]["M5"]["c"][br.n_at(ctx["B"]["M5"], T) - 1]
     a, n_, lo, hi = candles(ax, "M15", T, 220); hline(ax, px, "今", "black", ":")
-    if d.A_lo:
-        ax.axhspan(float(d.A_lo), float(d.A_hi), color="#9467bd", alpha=.18); ax.text(0, float(d.A_hi), f"前の表のAの帯 {d.A_lo}〜{d.A_hi}", fontsize=8, color="#9467bd")
-        lo, hi = min(lo, float(d.A_lo)), max(hi, float(d.A_hi))
+    if r.K29_A_lo:
+        ax.axhspan(float(r.K29_A_lo), float(r.K29_A_hi), color="#9467bd", alpha=.18); ax.text(0, float(r.K29_A_hi), f"今の主のK31の帯 {r.K29_A_lo}〜{r.K29_A_hi}", fontsize=8, color="#9467bd")
+        lo, hi = min(lo, float(r.K29_A_lo)), max(hi, float(r.K29_A_hi))
     if r.K33_bz_neck: hline(ax, float(r.K33_bz_neck), "B 首", "#2ca02c"); lo, hi = min(lo, float(r.K33_bz_neck)), max(hi, float(r.K33_bz_neck))
     if r.K36_bz_line: hline(ax, float(r.K36_bz_line), "C 線", "#ff7f0e", "--"); lo, hi = min(lo, float(r.K36_bz_line)), max(hi, float(r.K36_bz_line))
     ax.set_ylim(lo - .1, hi + .1); save(f, f"BZ_0{no}_K29")
