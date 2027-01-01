@@ -15,7 +15,10 @@ def _load(n, f):
 C = _load("dw5bdc", "step_dc_cols.py"); D = _load("dw5bdb", "step_db_tri.py")
 np, pd, rd = C.np, C.pd, C.rd
 OK, NG = "○", "×"
-M = rd("step_dw5_main.csv.gz").set_index("id"); T = rd("step_cx2_trirows.csv.gz"); conf = rd("step_cx2_tri_confirmed.csv.gz").set_index("id")
+BASE = sys.argv[1] if len(sys.argv) > 1 else "step_dw5_main.csv.gz"                # python step_dw5b.py [土台の表 出す道 比べる cols の表]
+OUT = sys.argv[2] if len(sys.argv) > 2 else "step_dw5b_tri.csv.gz"; COLS = sys.argv[3] if len(sys.argv) > 3 else "step_dw5_cols.csv.gz"
+assert BASE == "step_dw5_main.csv.gz" or OUT != "step_dw5b_tri.csv.gz"
+M = rd(BASE).set_index("id"); T = rd("step_cx2_trirows.csv.gz"); conf = rd("step_cx2_tri_confirmed.csv.gz").set_index("id")
 B = rd("step_bl_tri.csv.gz").set_index("id", drop=False)
 _m1, _c, d = D.A.load(); rows = []
 for x in T.to_dict("records"):
@@ -36,13 +39,13 @@ for x in T.to_dict("records"):
                      K57_前=x["K57"], K57=n["K57_fix"], K57_理由=f"利確 {tp} の壁は「{m.利確の種類}」。" + ("1時間足の小さい山谷だけなので×" if n["K57_fix"] == NG else "1時間足の小さい山谷より大きい壁があるので○"),
                      参考_K52_時刻=n["K52_fix"], 参考_損切りの山谷が確定した時刻=n["損切りの山谷が確定した時刻"], 参考_利確の壁が確定した時刻=n["利確の壁が確定した時刻"]))
 X = pd.DataFrame(rows); assert len(X) == 89 and X.id.is_unique
-(TAB / "step_dw5b_tri.csv.gz").write_bytes(gzip.compress(("# 実験。観測専用。手順DW5b。確かめ後の三角の K52・K54・K57(主)。作り方 code/step_dw5b.py。勝ち負けは読まない。\n" + X.to_csv(index=False)).encode(), mtime=0))
+(TAB / OUT).write_bytes(gzip.compress(("# 実験。観測専用。手順DW5b。確かめ後の三角の K52・K54・K57(主)。作り方 code/step_dw5b.py。勝ち負けは読まない。\n" + X.to_csv(index=False)).encode(), mtime=0))
 F = "step_cx2_trirows.py"; G = "step_bn_items2.py"
 H = [("K52", f"{F}:203(183 も)", "○", "決め打ち(調べずに○)", "DW5b で計算"), ("K54", f"{F}:203", "○", "決め打ち", "DW5b で計算"), ("K57", f"{F}:203", "○", "決め打ち", "DW5b で計算"),
      ("K22", f"{F}:183", "○", "166 で付けた値を ○ で上書き(三角の線で入るから)。線の行の式(step_ck_build.py:168)でも斜めの線なら○", "直していない"),
      ("K23", f"{G}:160", "対象外", "斜めの線は4条件を調べず対象外(平らな線だけ:158)。線の行は K23_entry で○×", "直していない"),
      ("K43", f"{G}:161", "対象外", "抜けで入る形なので一律に対象外。確かめ後の形でも調べ直していない。線の行は○×", "直していない"),
      ("K39", f"{G}:164", "付けられない", "線の行も同じ(所有者未決の線引き)", "直していない"), ("K59", f"{G}:163", "まだ", "線の行も同じ(数えた後に書く)", "直していない")]
-pd.DataFrame(H, columns=["項目", "ファイル:行", "入る答え", "決め打ちの理由", "今回"]).to_csv(TAB / "step_dw5b_hard.csv", index=False)
+if BASE == "step_dw5_main.csv.gz" and OUT == "step_dw5b_tri.csv.gz": pd.DataFrame(H, columns=["項目", "ファイル:行", "入る答え", "決め打ちの理由", "今回"]).to_csv(TAB / "step_dw5b_hard.csv", index=False)
 for k in ("K52", "K54", "K57", "参考_K52_時刻"): print(k, X[k].value_counts().to_dict())
-Z = rd("step_dw5_cols.csv.gz").set_index("id"); print("K57 が DW5 の式と違う", int((X.set_index("id").K57 != Z.loc[X.id, "K57_線の行の式"]).sum()))
+Z = rd(COLS).set_index("id"); print("K57 が DW5 の式と違う", int((X.set_index("id").K57 != Z.loc[X.id, "K57_線の行の式"]).sum()))
