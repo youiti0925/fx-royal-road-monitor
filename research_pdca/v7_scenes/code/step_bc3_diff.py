@@ -27,6 +27,7 @@ he = H.index.tz_localize(None).values + np.timedelta64(1, "h")
 def count(T, px, o):
     """o: cand=v5(係の止まった触れ)/all(帯に重なる足)、atr=d/sma、back=窓の前も見る、cut=反対側へ抜けた所で幅を切る。-> 止めの数"""
     C = AT.count(d, T, "H1", px, 1, T + B.FIVE); a, n = C["a"], C["n"]; _, h, l, c = d.arr["H1"]
+    if o["full"]: a = max(0, n - read.LEVEL_LOOK["H1"])
     base = max(0, a - (read.LEVEL_LOOK["H1"] if o["back"] else 0))
     if o["atr"] == "sma":
         j = np.searchsorted(he, d.end["H1"][:n]); atr_at = lambda i: float(H.atr.values[j[i]])
@@ -59,19 +60,20 @@ for col in ("bc2_cyen_stops_k05", "bc2_cyen_breaks", "bc3_cyen_breaks_all", "bc2
 x = x.sample(600, random_state=11)
 times = [np.datetime64(t, "ns") for t in x.time_utc]; px = x.bc_cyen_px.astype(float).values
 R = np.array([mine(pd.Timestamp(t, tz="UTC"), p, .03) for t, p in zip(x.time_utc, px)])
-theirs = dict(cand="all", atr="sma", back=False, cut=False); ours = dict(cand="v5", atr="d", back=True, cut=True)
+theirs = dict(cand="all", atr="sma", back=False, cut=False, full=True); ours = dict(cand="v5", atr="d", back=True, cut=True, full=False)
 steps = [("点検役の数え方", theirs)]
 cur = dict(theirs)
-for label, key in (("ATR の作り方を係に", "atr"), ("数え始め(窓の前の足も見る)を係に", "back"), ("反対側へ抜けた後の幅を数えないを係に", "cut"), ("止めの候補(v5: ATR×1.0 を6本で離れた触れだけ)を係に", "cand")):
+for label, key in (("数え始め(期間の初めは係の窓が240本より短い)を係に", "full"), ("ATR の作り方を係に", "atr"), ("数え始め(窓の前の足も見る)を係に", "back"), ("反対側へ抜けた後の幅を数えないを係に", "cut"), ("止めの候補(v5: ATR×1.0 を6本で離れた触れだけ)を係に", "cand")):
     cur = dict(cur, **{key: ours[key]}); steps.append((label, dict(cur)))
 V = {label: np.array([count(t, p, o) for t, p in zip(times, px)]) for label, o in steps}
 ST = x.bc2_cyen_stops_k05.values
 assert (V[steps[-1][0]] == ST).all(), int((V[steps[-1][0]] != ST).sum())
+off = d.off["H1"]; nn = np.array([d.n_at("H1", t) for t in times]); print("600行のうち窓が240本より短い行", int((nn - off < 240).sum()), "全9585行では", int(sum(d.n_at("H1", np.datetime64(t, "ns")) - off < 240 for t in X.time_utc)))
 print("点検役の関数を同じ作りで写した物と、元の関数の違う行", int((V["点検役の数え方"] != R[:, 0]).sum()))
 rows = []; prev = R[:, 0]
 for label, _ in steps:
     v = V[label]; rows.append(dict(step=label, count_changed_from_prev=int((v != prev).sum()), ge3_changed_from_prev=int(((v >= 3) != (prev >= 3)).sum()), count_differs_from_ours=int((v != ST).sum()), ge3_differs_from_ours=int(((v >= 3) != (ST >= 3)).sum()), rows_ge3=int((v >= 3).sum()))); prev = v
-for label, key in (("これ1つだけ係に: ATR", "atr"), ("これ1つだけ係に: 数え始め", "back"), ("これ1つだけ係に: 抜けた後の幅", "cut"), ("これ1つだけ係に: 候補", "cand")):
+for label, key in (("これ1つだけ係に: 短い窓", "full"), ("これ1つだけ係に: ATR", "atr"), ("これ1つだけ係に: 数え始め", "back"), ("これ1つだけ係に: 抜けた後の幅", "cut"), ("これ1つだけ係に: 候補", "cand")):
     v = np.array([count(t, p, dict(theirs, **{key: ours[key]})) for t, p in zip(times, px)])
     rows.append(dict(step=label, count_changed_from_prev=int((v != R[:, 0]).sum()), ge3_changed_from_prev=int(((v >= 3) != (R[:, 0] >= 3)).sum()), count_differs_from_ours=int((v != ST).sum()), ge3_differs_from_ours=int(((v >= 3) != (ST >= 3)).sum()), rows_ge3=int((v >= 3).sum())))
 al = x.bc3_cyen_breaks_all.values; since = x.bc2_cyen_breaks.values

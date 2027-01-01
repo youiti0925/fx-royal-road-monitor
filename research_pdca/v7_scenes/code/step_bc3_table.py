@@ -1,5 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順BC の3回目(D41 K23)。勝ち負けは計算しない。止める条件は足さない。行は減らさない。bc_ と bc2_ の列は全部そのまま。
 breaks_since=2回目の抜け(最初に止まった所の後から)。breaks_all=数える窓(15分足960本・1時間足240本・4時間足60本)の中で終値が帯の反対側へ移った回数の全部(2時間で1つ。窓の前の足とは比べない)。窓の終わりは2回目と同じ。
+期間の初めの約2週間は、止めの窓(ATR がある足から)が短いが、breaks_all は本数どおり前の足まで数える。止めは2回目のまま。
 4時間足は int(2×0.25)=0 なので、またぎ1回ずつを1つと数える(前からの形)。n_all_*=4条件の○の数(抜けは breaks_all)。n_since_* は bc2_ の n と同じ。
 over_*=数えた止めで、ひげが線を向こうへ通り過ぎた幅÷ATR の一番大きい値(固まりの最初の触れから、終値が元の側の帯の外に戻って帯に触れない足の前まで。数だけで基準は無い。AI の仮)。
 python -B step_bc3_table.py part 名前 i n / merge / check"""
@@ -26,7 +27,7 @@ LINES, ALT, KS = N.LINES, N.ALT, N.KS
 
 def breaks_all(d, tf, px, C):
     """-> {足番号: 何回目の抜けか} と回数。"""
-    cl = d.arr[tf][3]; a, to = C["a"], C["to"]; x = cl[a:max(a, to)] - px
+    cl = d.arr[tf][3]; a, to = max(0, C["n"] - read.LEVEL_LOOK[tf]), C["to"]; x = cl[a:max(a, to)] - px
     side = np.where(x > read.Z, 1, np.where(x < -read.Z, -1, 0)); at = np.flatnonzero(side != 0); s = side[at]
     start, k, num = None, 0, {}
     for j in range(1, len(s)):

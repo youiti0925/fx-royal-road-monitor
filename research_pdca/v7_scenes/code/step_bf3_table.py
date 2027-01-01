@@ -61,6 +61,16 @@ def derive(y, d, ctx):
     return o
 
 
+def line_of(d, r):
+    """F.context の中の「場面の線」の所だけ(読みを作らないので速い)。"""
+    T = np.datetime64(r["time_utc"], "ns"); sg = 1 if r["side"] == "買い" else -1
+    g = F.context.targets[r["src"]][(r["time_utc"], r["side"])]
+    rep = M.ranked(d, T, g, sg, M.RANK)[0]
+    assert rep.type == "1", r["id"]
+    e, _, _ = M.row_line(d, T, rep, sg)
+    return dict(e=e)
+
+
 def prev():
     Y = pd.read_csv(HERE / "tables/step_bf2_table.csv.gz", skiprows=2, dtype=str, keep_default_na=False)
     assert len(Y) == 9585
@@ -71,7 +81,7 @@ def run(folder):
     d = F.load(folder); F.targets_all(); T = F.both().set_index("id", drop=False); start = time.time(); rows = []
     for y in prev().to_dict("records"):
         o = dict(id=y["id"], src=y["src"], time_utc=y["time_utc"], side=y["side"], tf=y["tf"], **{k: y[k] for k in BASE})
-        o.update(derive(y, d, lambda: F.context(d, type("R", (), T.loc[y["id"]].to_dict())()))); rows.append(o)
+        o.update(derive(y, d, lambda: line_of(d, T.loc[y["id"]]))); rows.append(o)
         if len(rows) % 1000 == 0: print(len(rows), f"{time.time() - start:.0f}秒", flush=True)
     Y = pd.DataFrame(rows); assert len(Y) == 9585 and Y.id.is_unique
     buf = io.StringIO(); buf.write(HEAD); Y.to_csv(buf, index=False)
@@ -108,8 +118,8 @@ def cut(folder):
         for k, (a, why) in got["A"].items(): q[k], q[f"{k}_why"] = a, why
         whole = F.context.c; F.context.c = c2
         z = dict(q); z.update(B.derive(q, B.rep_brk(q, Q), d2, c2))
-        rr = type("R", (), r.to_dict())()
-        new = derive(z, d2, lambda: F.context(d2, rr)); F.context.c = whole
+        rr = r.to_dict()
+        new = derive(z, d2, lambda: line_of(d2, rr)); F.context.c = whole
         diff = [(x, y[x], str(new[x])) for x in NEW if str(new[x]) != y[x]]
         bad += bool(diff); print("cut", n, y.id, "違い" if diff else "同じ", diff, flush=True)
         if time.time() - start > 540: break
