@@ -1,0 +1,206 @@
+id,clause_no,requirement,code,column,answer,gap,rows,known_defect
+K01,1,each candidate records the fundamental big direction (rates,v7_checks/code/checks.py:93,"K01 / K01_rates,stance,strength,risk",yes,,,
+K01,2,central-bank stance,v7_checks/code/checks.py:93,"K01 / K01_rates,stance,strength,risk",yes,,,
+K01,3,currency strength,v7_checks/code/checks.py:93,"K01 / K01_rates,stance,strength,risk",yes,,,
+K01,4,risk-on/off,v7_checks/code/checks.py:93,"K01 / K01_rates,stance,strength,risk",yes,,,
+K01,5,"uses it as environment, not only as a stop switch",v7_checks/code/checks.py:93;v7_checks/code/checks.py:247,K01,part,K01 は 4 つ集められたら○で、向きが合うかを見ない。2 つ以上が逆でも○(判断の材料にも条件にもなっていない),5452,
+K01,6,"""not collected"" must be written as such, never treated as ""no problem""",v7_checks/code/checks.py:93,K01 / K01_why,part,「集めていない」(VIX・要人発言など)と文に書くが、K01 は○のまま,9356,
+K02,1,"A dated calendar of danger events (FOMC, BOJ/ECB/BOE, CPI, PCE, NFP, GDP",v7_guard/code/d05_06.py:48;v7_scenes/code/items45.py:172,K02 / step_bg K02_2y,part,items45 の追加 2 年は全部×(覆っていない)。新しい列 K02_2y でも○は一部,6856,D57
+K02,2,official speeches) from a named real source,v7_guard/code/d05_06.py:48,K02_why,part,ECB・BOE の発言、地区連銀総裁、議事要旨、理事の講演、財務官の単独発言などが無い(K02_why に自分で書いている),9585,D57
+K02,3,covers the whole study period,v7_scenes/code/step_bg_table.csv.gz,K02_2y,part,期間全部を覆っていない(新しい列でも分からない 3139・×2880),6019,D57
+K02,4,"periods without calendar are excluded or flagged, never counted as clear",v7_guard/code/d05_06.py:48,K02,yes,,,
+K03,1,No new entry when a high-impact release is within 60 minutes before,v7_stops/code/stops.py:219,K03,part,K02 が名前を挙げた指標だけ見る。ほかの指標が 60 分以内でも○(D38 は fixed 扱いだが残っている),240,D38
+K03,2,or after,v7_stops/code/stops.py:219,K03,part,後の 60 分も同じ式。名前を挙げていない指標は後でも○(行数は前の行に含む)(D38 は fixed 扱いだが残っている),,D38
+K05,1,When officials use escalation wording,v7_guard/code/d05_06.py:104;step_bg,K05 / K05_2y,part,items45 の追加 2 年は発言の記録が無く分からない(新しい列でも分からない 1576),3680,D57
+K05,2,"or price is near the intervention band (USD/JPY 158-162), the yen-selling (long) side is forbidden",v7_guard/code/d05_06.py:104,K05,yes,158 以上の買いは×(上の端は見ない)。この期間の買いの最高値は 151.8 で当たる行は無い,0,
+K05,3,if statement data is not collected the study says so,v7_guard/code/d05_06.py:104,K05_why,yes,,,
+K05,4,and flags yen pairs,v7_guard/code/d05_06.py:104,(列なし),no,円の組に印を付ける列が無い,9585,
+K06,1,"During a sharp fall (crisis), no counter-trend buy on the first rebound (""do not catch the falling knife"")",v7_scenes/code/items45.py:174;upper_fix/code/upper.py:94,K06 / step_bf2 K06_now,part,items45 は抜けた時刻の状態で決める。戻って返した時刻で取り直すと答えが変わる行がある(K06_now は別の列)(D55 は fixed 扱いだが残っている),528,D55
+K06,2,"""do not catch the falling knife""",upper_fix/code/upper.py:94,K06_state,part,急落は「24 時間の 1 時間足の下げ」だけ(長さ・大きさは AI の仮)。何日も続く大下げの後の戻りは急落にならないことがある,,
+K06,3,normal technical judgement is switched off,v7_scenes/code/items45.py:153,(列なし),no,急落中でもほかの項目は普通に○×を付ける。止める形も「無効」の印も無い,750,
+K06,4,What applies after a sharp spike upward is not written,v7_scenes/code/items45.py:175,K06,part,資料に無いのに急騰の売りを×にしている(資料に無い。AI の仮)(D55 は fixed 扱いだが残っている),432,D55
+K07,1,"Trend direction is judged on weekly, daily, 4-hour and 1-hour charts",v7_items/code/items.py:135,K07,yes,,,
+K07,2,"top-down, before the entry timeframe is looked at",v7_items/code/items.py:135,K07_why,yes,順番は列では確かめられないが、4 つの足は入る足と別に出している,,
+K07,3,"every layer gets a recorded answer (unknown allowed, skipping not allowed)",v7_items/code/items.py:135,K07_why,yes,,,
+K08,1,Never enter against the higher-timeframe direction,v7_items/code/items.py:141,K08,part,週足と 1 時間足を見ない。週足が逆でも○(1 時間足が逆で○は 1248),1197,
+K08,2,higher timeframe up means buys only,v7_items/code/items.py:141,K08,part,日足か 4 時間足の流れ・形の一部が下でも買いが○になる行がある,347,
+K08,3,down means sells only,v7_items/code/items.py:141,K08,part,日足も 4 時間足も様子見(上とも下とも言えない)でも○になる(買い・売りを合わせた数),239,
+K09,1,The flow is higher -> middle -> lower timeframe,v7_checks/code/checks.py:183,"K09 / K09_g1,g2",part,中の足(1 時間足の線・形)の段が無い。4 時間足と日足の帯・線だけ,,
+K09,2,the lower-timeframe pattern is searched only where the higher timeframe has reached its own pullback zone or support/resistance,v7_checks/code/checks.py:183;v7_scenes/code/scenes.py,K09,part,場面は上の足が届いていない所でも拾う(届いたかは後から○×),5770,
+K09,3,a lower-timeframe signal alone is not a reason,v7_checks/code/checks.py:264,K09,part,×でも行は残り、まとめ(K47〜K50)以外で止まらない。所有者の決まり(全部出して比べる)なら印だけで良いが、理由の数に下の足だけの合図が入る,5770,
+K10,1,"If a major daily/weekly support, resistance or round number lies directly ahead",v7_scenes/code/step_ba_table.py:151;v7_scenes/code/step_ba2_table.py:80,items45 K10(まだ)/ K10_tf / K10s_*,part,items45 は全部まだ。後の列は線の集め方が 2 通りで 1 つに決まっていない(K10_tf の方は日足・週足以外の線も混ざる),9585,
+K10,2,within ATR x3,v7_scenes/code/step_ba2_table.py:95,"K10s_tf,h1,h4,d",part,どの足の ATR かは資料に無い。AI の仮。4 通り並べただけで答えが無い(日足 ATR だと全部×),9585,
+K10,3,do not enter (hidden wall),v7_scenes/code/items45.py:31,K10,no,入る・見送るに使う答えが無い(items45 はまだ),9585,
+K13,1,"Market structure is classified by Dow theory from confirmed swing highs and lows (HH, HL, LH, LL)",v7_reading/code/read.py:580,K13_why / shape,yes,,,
+K13,2,"into uptrend, downtrend or range on each timeframe",v7_items/code/items.py:149,K13,part,K13 の答えは「確定した山と谷が 2 つあるか」だけで×が出ない(分類の中身は K13_why の文),9584,
+K13,3,and the swings used are drawn,v7_items/code/items.py:149,K13_why,part,使った山谷の値段は文にあるが、描いたかを答える列が無い,9585,
+K14,1,A trend continues until the last pullback low (or last rally high) is broken by a candle body close,v7_items/code/items.py:159;v7_reading/code/read.py:283,K14,part,5 分足の押し安値・戻り高値だけ見る。場面の足・上の足の崩れは答えに入らない,,
+K14,2,a wick alone is not a break,v7_items/code/items.py:159,K14,yes,,,
+K15,1,"Dow structure is a reason for the trade direction, not only a label",v7_items/code/items.py:175,K15,part,×でも行は残る。理由として数える所が「流れ」で、ダウの形(K15_shape)ではない,4755,D56
+K15,2,entry direction must equal the Dow direction of the stated timeframe,v7_items/code/items.py:175,K15 / step_bf2 K15_shape,part,山谷の形でなく別の「流れ」と比べる。形が逆でも K15 が○の行がある(形がレンジ・崩れで○は 2506),296,D56
+K17,1,it starts at the lowest low (or highest high) of the period,v7_items/code/items.py:190;v6/code/v6h.py:32,K17 / K17_both,part,線を引く方は端がどちら側でも良い(AI の読み)。K17 は始まりに限るので×、K17_both は○。どちらが答えか決まっていない。K17_both の方は斜めの 1472 行が全部○で×が出ない(D53 は fixed 扱いだが残っている),534,D53
+K17,2,its two end points are at least 20 candles apart,v6/code/v6h.py:45,K17,yes,,,
+K17,3,it has at least 2 touches not counting the two end points,v6/code/v6h.py:49,K17,yes,触れの幅 0.25ATR・4 本あけるは資料に無い。AI の仮,,
+K18,1,only the steepest one / the one from the most extreme start is kept,v7_items/code/items.py:209;v6/code/v6h.py:54,"K18 / K18_j1,j2",part,「一番急」か「一番外」のどちらかに当たれば○。片方が×でも○(両方を求める列 j2 は答えに使っていない)(D40 は fixed 扱いだが残っている),848,D40
+K20,1,Added conditions must not delete the owner line rule,v7_items/code/items.py:220,K20,part,足した条件(終値で割らない等)で持ち主の決まりの線が消えていて×,1196,
+K20,2,or make needed lines disappear,v7_items/code/items.py:220,K20,part,水平・首の場面は対象外で、その時に要る斜めの線が消えていないかを見ない,8113,
+K22,1,Slanted lines must actually be drawn and used,v7_items/code/items.py:239,K22,part,斜めの線の場面だけ○。×が出る道が無く、水平の場面で斜めの線を引いて使ったかは見ない(対象外),8113,
+K22,2,"support, resistance, horizontal lines, trendlines and necklines are all part of the line analysis, not horizontal levels only",v7_items/code/items.py:239,K22,part,1 つの場面は 1 本の線だけ。5 種類を全部調べたかを答える列が無い,9585,
+K23,1,A horizontal line is adopted only after the 4 filters,v7_items/code/items.py:288;v7_scenes/code/step_bc2_table.py,"K23 / step_bc, bc2, bc3",part,通らない線も場面に使う。items45 の K23 は古いまま、直しの案が何列もあって答えが 1 つに決まっていない,8637,D41
+K23,2,drawable on a higher timeframe,v7_items/code/items.py:288,K23,part,斜め・首の場面は対象外で、首の水平の線は 4 つの確かめを受けない,829,D41
+K23,3,3 or more touches (2 or fewer is weak),v7_items/code/items.py:288;step_bc2,K23,part,触れの数え方が列ごとに違う(止めた回数/反転を足すなど)。どれが答えか未決(D51 は fixed 扱いだが残っている),,D51
+K23,4,near a round number,v7_items/code/items.py:288,K23,part,何 pips を近いとするか(20)は資料に無い。AI の仮,,
+K23,5,and broken fewer than 3 times,v7_items/code/items.py:288;step_bc3,K23 / breaks_all,part,抜けの数え方が 2 通りで未決。数える期間は資料に無い。AI の仮(D51 は fixed 扱いだが残っている),,D51
+K24,1,"Wait in a zone, not on a line",v7_items/code/items.py:740,K24,part,帯は場面の線の±0.25ATR だけ。フィボ帯・役割の線の帯は答えに使わない,,
+K24,2,the zone must be reached and then a reversal sign must appear,v7_items/code/items.py:740;v7_scenes/code/step_bb2_table.py:36,K24 / k24_reject*,part,K24 が×の行も残る。反転の合図の決め方が K24・k24_reject・reject2(4 通り)で未決,2148,D59
+K25,1,Inside a converging formation (between an upper and a lower line) there is no entry,v7_items/code/items.py:364,K25,part,斜めの線の場面だけ調べる。水平・首の場面で 2 本の線の内側にいても対象外,8770,
+K25,2,direction is judged only after one of the two lines is broken,v7_items/code/items.py:364;step_bf2,K25 / K25_side,part,どちら側に抜けても○。入る向きと逆に抜けた形でも○,123,D54
+K27,1,"""It broke, so buy/sell"" is forbidden",v7_items/code/items.py:394,K27,part,×でも行は残り、抜けただけの場面も出る(印だけ),8176,
+K27,2,build-up before the break,v7_items/code/items.py:394,K27,part,直近の山(谷)2 つが 1 段寄っただけで○。エネルギー蓄積(幅が縮む)は見ない,,
+K27,3,same direction as the higher timeframe,v7_items/code/items.py:394;v7_items/code/items.py:141,K27,part,K08 と同じ式なので、週足・1 時間足が逆でも○になる,,
+K27,4,stops piled beyond the line,v7_items/code/items.py:376,K27,part,線そのものに触れた点も数える。それを除くと 0 個でも「たまる所=○」(D44 は fixed 扱いだが残っている),203,D44
+K28,1,broken only by a candle body close beyond it,v7_reading/code/read.py:400,K28,yes,行は抜けを確かめた後だけなので表では全部○(×の道は step_bb_royal で出る),,
+K28,2,of about ATR x0.3 or more,v7_reading/code/read.py:400,K28,part,ATR が線の足でなく 5 分足(どの足かは資料に無い。AI の仮),,
+K28,3,with the next candle continuing in the same direction,v7_reading/code/read.py:400,K28,yes,,,
+K29,1,the three axes are (A) Fibonacci 50-61.8% zone,v7_items/code/items.py:486,K31,part,A は K31 の抜けをそのまま持つ(4 時間足だけ・61.8% より深くても○)(D50 は fixed 扱いだが残っている),,D50
+K29,2,(B) lower-timeframe reversal pattern,v7_items/code/items.py:583;v7_items/code/items.py:615,K33,part,B は首の抜けか型の線の抜け。K33 の抜け(首の内側に戻っても○)を持つ(D52 は fixed 扱いだが残っている),206,D52
+K29,3,(C) support/resistance flip line,v7_items/code/items.py:605,K36,part,C は K36 の抜けを持つ(広い「同じ値段」),,
+K29,4,generic substitutes are not allowed under that name,v7_items/code/items.py:645,K29,yes,3 つ全部○の時だけ○,,
+K29,5,The triple confluence is tested exactly as written in the material,"v7_items/code/items.py:645;step_av,bd,bd3","K29 / k29_h,k29_now",part,3 つが同じ値段かを答えに使わない。K29 の列が何通りもあって未決(D50 は fixed 扱いだが残っている),3,D50
+K30,1,1 axis or fewer = stay out,v7_items/code/items.py:626,K30,part,×でも行は残る,9356,
+K30,2,2 axes = candidate with smaller size,v7_items/code/items.py:626,K30,no,2 つと 3 つを同じ○にして、ロットを小さくする印が無い,229,
+K30,3,3 axes = main entry,v7_items/code/items.py:626;v7_items/code/items.py:645,K29,yes,K29 で分かる,,
+K30,4,results are reported separately per axis count,v7_items/code/items.py:626,K30_why,part,軸の数は文の中だけで、数の列が無い,9585,
+K31,1,price has reached the 50-61.8% retracement zone,v7_items/code/items.py:486,K31,part,一番深い戻りが 50% 以上なら○。61.8% を超えて通り過ぎても○,109,
+K31,2,of the latest trend leg,v7_items/code/items.py:486,K31 / K31_A,part,流れ全部(B)か最後の一区切り(A)かが未決。4 時間足だけで答える,,
+K31,3,"the Fibonacci is drawn low to high in an uptrend and high to low in a downtrend, never the other way",v7_reading/code/read.py:185,K31,yes,,,
+K33,1,a lower-timeframe reversal pattern (double top/bottom,v7_items/code/items.py:583;v7_reading/code/read.py:528,K33,yes,,,
+K33,2,"triple top/bottom, head-and-shoulders, inverse head-and-shoulders",v7_reading/code/read.py:528,K33,yes,山の幅などの数字は資料に無い。AI の仮,,
+K33,3,counts only when it is completed by a body close through its neckline,v7_items/code/items.py:583;step_bd3,K33 / k33_now,part,前に首を抜けていれば、今の値段が首の内側に戻っていても○(k33_now は別の列)(D52 は fixed 扱いだが残っている),206,D52
+K33,4,a pattern candidate without the neckline break is not an axis and not an entry,v7_items/code/items.py:583;v7_items/code/items.py:615,K33,part,軸には数えないが、まだ・×の行も入る場面に残る,7749,
+K34,1,"the two peaks (bottoms) are at almost the same level, within about 0.5 ATR",v7_items/code/items.py:588;v7_reading/code/read.py:528,K34,part,型を作る時と同じ式で見直すので×が出ない,2012,D58
+K34,2,with a clear opposite swing between them,"v7_reading/code/read.py:528;step_bf2,bf3",K34 / k34_mid_atr,part,間の戻りの深さを見ない(4 本離れていれば良い)。深さ 1.0ATR 未満でも○,245,D58
+K36,1,a past support or resistance that was broken and now works in the opposite role,v7_items/code/items.py:605;v7_reading/code/read.py:333,K36 / k36_v8,part,items45 の K36 は古いまま。後の列(k36_v8)は別で、K29/K30/K47 に使っていない,,
+K36,2,at the same price area,v7_items/code/items.py:605,K36,part,4 時間足 ATR の幅まで「同じ値段」(幅は資料に無い。AI の仮),,
+K36,3,held twice,v7_reading/code/read.py:333,K36,yes,,,
+K36,4,broken strongly,v7_reading/code/read.py:333,K36,yes,「強く」=0.3ATR は資料に無い。AI の仮,,
+K36,5,then the old ceiling acts as floor,v7_items/code/items.py:605,K36,yes,○は成立の時だけ。まだは○にしない,,
+K38,1,The study states which of the owner setups it recognises and which it does not,v7_items/code/items.py:432,K38,part,K38 は「型か首の名前が付いたか」だけ。認識する・しないの一覧が表に無い,,
+K38,2,double top/bottom,v7_reading/code/read.py:528;v7_scenes/code/scenes.py,K38,yes,,,
+K38,3,head-and-shoulders and inverse,v7_reading/code/read.py:528;v7_scenes/code/scenes.py,K38,yes,,,
+K38,4,break-and-return,v7_reading/code/read.py:528;v7_scenes/code/scenes.py,K38,yes,,,
+K38,5,rising/falling flag,v7_reading/code/read.py:513;v6/code/v6h.py:63,K38,part,2 本の斜めの線の組だけで呼ぶ(旗の前の棒の部分などは見ない)。見本で確かめた列は無い,,
+K38,6,ascending/descending/symmetrical triangle,v7_reading/code/read.py:513;v6/code/v6h.py:63,K38,part,2 本の斜めの線の組だけで呼ぶ(旗の前の棒の部分などは見ない)。見本で確かめた列は無い,,
+K38,7,wedge,v7_reading/code/read.py:513;v6/code/v6h.py:63,K38,part,2 本の斜めの線の組だけで呼ぶ(旗の前の棒の部分などは見ない)。見本で確かめた列は無い,,
+K38,8,second-wave entry,v7_items/code/items.py:960,K43,part,第 2 波という形の判定は無く、線への戻りだけ,,
+K38,9,patterns are judged knowing the current trend,v7_items/code/items.py:432,K38,no,型の名前を今の流れと合わせて評価する式が無い(K38 は向きを見ない),,
+K39,1,The waveform must be recognised as a shape,v7_scenes/code/items45.py:31;step_be_table,"K39(付けられない)/ K39_v1,v2,v3",part,items45 は全部付けられない。後の列は 3 通りで未決(D07 は fixed 扱いだが残っている),9585,D07
+K39,2,the method of the old app must be checked and reused where usable,v7_scenes/code/step_be_table.py,K39_old_name / K39_same,part,比べる列はあるが、使う・使わないの答えが無い(D07 は fixed 扱いだが残っている),9585,D07
+K39,3,and recognition is proven on charts the owner can see,v7_scenes/code/items45.py:31,(列なし),no,所有者が見て確かめた印が無い(D07 は fixed 扱いだが残っている),9585,D07
+K40,1,Entry needs a lower-timeframe reversal candle,v7_items/code/items.py:832,K40,part,×の行も残る,2991,
+K40,2,that appears inside the higher-timeframe reason zone,v7_items/code/items.py:832,K40 / K40_why,part,「帯」に入る足の線(場面の線±0.25ATR)も入る。○の大半は上の足の根拠でなくこの線の帯を含む,6262,
+K40,3,reaching the zone alone is not an entry,v7_items/code/items.py:832,K40,yes,,,
+K41,1,The confirmation candles recognised are stated with their definitions,missing_items/code/items.py:180,K41 / K41_why,yes,数字(ヒゲ 2 倍・実体 2ATR など)は資料に無い。AI の仮,,
+K41,2,pin bar,v7_items/code/items.py:884;missing_items/code/items.py:180,K41,yes,,,
+K41,3,engulfing,v7_items/code/items.py:884;missing_items/code/items.py:180,K41,yes,,,
+K41,4,inside bar (harami),v7_items/code/items.py:884;missing_items/code/items.py:180,K41,yes,,,
+K41,5,large bullish/bearish candle,v7_items/code/items.py:884;missing_items/code/items.py:180,K41,yes,,,
+K41,6,upper/lower wick,v7_items/code/items.py:884;missing_items/code/items.py:180,K41,yes,,,
+K41,7,The confirmation candles recognised,v7_items/code/items.py:884;step_be,K41 / K41_k2_same_side,part,入る向きと逆の名前の足だけでも K41 は○(D40 は fixed 扱いだが残っている),178,D40
+K42,1,The confirmation candle is a body of ATR x1.0 or more in the break direction,v7_items/code/items.py:890,K42,part,戻って返した時の最新の 5 分足 1 本だけ見る。その前の足に出ていても×,,
+K42,2,(ATR x2 or more is a power move),v7_items/code/items.py:890,K42_why,part,2ATR 以上は文に書くだけで列が無い,,
+K42,3,a long wick against the direction does not count as confirmation,v7_items/code/items.py:890;missing_items/code/items.py:211,K42,yes,,,
+K43,1,"after the break, price returns to the neckline and bounces",v7_items/code/items.py:960,K43,part,行は K43○の場面だけなので表では全部○(×は step_bb_royal の別の表)(D42 は fixed 扱いだが残っている),9585,D42
+K43,2,depth ATR x0.3 to 1.0,v7_items/code/items.py:924;v7_scenes/code/step_bb2_table.py:51,K43_back / k43_depth_ok_*,part,答えに使わない。測り方が 6 通りで未決(一番多く通る測り方でも×6516),6516,D59
+K43,3,one or two returns,v7_items/code/items.py:936;v7_scenes/code/step_bb2_table.py:51,k43_returns_ok,part,3 回以上でも K43 は○,1076,D59
+K43,4,"the study states for every entry whether it is a ""breakout"" or a ""retest"" entry",v7_scenes/code/step_bb2_table.py:51,entry_strategy,yes,step_bb2 の列(全部 retest)。items45 には無い,,
+K44,1,"no entry may have an indicator (RSI, MACD, SMA/EMA, Bollinger) as its only or deciding reason",v7_checks/code/checks.py:360;step_be,items45 K44(付けられない)/ step_be K44,part,items45 は付けられない。step_be の K44 は追加 2 年に無い,9585,
+K44,2,and direction must not come from an indicator vote,v7_scenes/code/scenes.py,(列なし),yes,向きは線の抜けで決まり、指標の多数決を使っていない,,
+K45,1,RSI 70/30 counter-trend only in a range and not in a trend,v7_checks/code/checks.py:215,K45,yes,,,
+K45,2,Bollinger as squeeze / expansion / band walk (not position only,missing_items/code/items.py:450,K45_why,yes,,,
+K45,3,wait during a squeeze,v7_checks/code/checks.py:215,K45,part,スクイーズでも K45 は○になる(文だけ「決まらない」),1754,
+K45,4,"MACD as zero line, cross and histogram change (not sign only)",missing_items/code/items.py:479,K45,part,レンジではクロスだけで決め、ゼロラインとヒストグラムの変化を使わない,2541,
+K45,5,"If indicators are used they are read by market state, not uniformly",v7_checks/code/checks.py:223,K45,part,×は RSI をレンジ外で使った時だけで、実際には×が出ない,9282,
+K47,1,higher-timeframe direction,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_上の足の向き,part,K08 の抜け(週足・1 時間足を見ない)を持つ,,
+K47,2,Dow structure,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_ダウの形,yes,,,
+K47,3,support/resistance,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_支え・抵抗,part,古い K09・K36 を使う(後の列は入らない),,
+K47,4,chart pattern,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_型,part,古い K33 を使う,,
+K47,5,candle reaction,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_ローソク足,part,古い K40・K42 を使う,,
+K47,6,indicators,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_指標,yes,,,
+K47,7,fundamentals,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_ファンダ,part,金利差だけで○×を決める(中銀・通貨の強さ・リスクは答えに入らない),,
+K47,8,risk position,v7_checks/code/checks.py:322;v7_checks/code/checks.py:563,K47 / step_be K47_損切りの位置,part,K53 が渡っていないので全部分からない,9585,
+K47,9,each recorded as agree / disagree / unknown for the trade direction,v7_checks/code/checks.py:322,K47,part,K47 の答えは記録できたかだけで常に○。items45 の表には 8 項目の列が無い,9585,
+K47,10,Before entry,v7_checks/code/checks.py:322,K47,part,値は戻って返した時刻の物だが、損切りを入る前に決める仕組みと繋がっていない,9585,
+K48,1,when the signs are split the result is no entry (hold),v7_checks/code/checks.py:329,K48,part,×でも行は残る(印だけ)。K53 が無いので○は 1 行も出ない,9585,
+K48,2,"If in doubt, stay out",v7_checks/code/checks.py:329,K48,part,分からないが混じる時は「分からない」で、見送りにしていない,2042,
+K49,1,Dow,v7_checks/code/checks.py:350;v7_checks/code/checks.py:563,step_be K49_ダウ,yes,,,
+K49,2,line analysis,v7_checks/code/checks.py:350;v7_checks/code/checks.py:563,step_be K49_線,part,古い支え・抵抗と K17 を使う,,
+K49,3,moving average,v7_checks/code/checks.py:350;v7_checks/code/checks.py:563,step_be K49_平均線,yes,SMA20 だけ(期間は資料に無い。AI の仮),,
+K49,4,oscillator,v7_checks/code/checks.py:350;v7_checks/code/checks.py:563,step_be K49_オシレーター,yes,,,
+K49,5,price action,v7_checks/code/checks.py:350;v7_checks/code/checks.py:563,step_be K49_値動き,part,古い K40・K42 を使う,,
+K49,6,2 or fewer = stay out,v7_checks/code/checks.py:350,K49,part,分からないがあって数が決まらない行は見送りにならない,733,
+K49,7,"3-4 = candidate, 5 = main entry",v7_checks/code/checks.py:350,K49,part,候補も本命も同じ○で、列で分けていない(K49_lo/hi はある),4731,
+K49,8,Five-axis count,v7_checks/code/checks.py:350,K49,part,根拠欄の「同じ値段の帯で重なる」を確かめていない(引用の条件),4731,
+K50,1,Dow trend clear,v7_checks/code/checks.py:392,step_be K50_*,yes,,,
+K50,2,a supporting line can be drawn,v7_checks/code/checks.py:392,step_be K50_*,part,場面の線が必ずあるので常に○,9585,
+K50,3,higher and lower timeframe agree,v7_checks/code/checks.py:392,step_be K50_*,yes,,,
+K50,4,moving average/Bollinger support the trend side,v7_checks/code/checks.py:392,step_be K50_*,yes,,,
+K50,5,clear price action occurred,v7_checks/code/checks.py:392,step_be K50_*,yes,,,
+K50,6,a clear stop point exists,v7_checks/code/checks.py:392,step_be K50_*,part,K53 が渡っていないので全部分からない,9585,
+K50,7,The six checklist questions are answered for every entry,v7_checks/code/checks.py:414,K50,part,6 番が全部分からないので○は 1 行も出ない,9585,
+K50,8,"a ""no"" means wait",v7_checks/code/checks.py:414,K50,part,×でも行は残る(印だけ),8876,
+K50,9,it is recorded but does not block until the owner decides,v7_checks/code/checks.py:414,K50,yes,,,
+K52,1,Stop and target are decided before the entry,v7_scenes/code/items45.py:31;v7_scenes/code/step_ba_table.py:77;v7_scenes/code/step_ba2_table.py:37;v7_scenes/code/step_ba3_table.py:76,items45 K52(まだ)/ s1〜s6・t1〜t8,part,損切り・利確の案が何通りも並ぶだけで、1 つに決まっていない(D08 は fixed 扱いだが残っている),9585,D08
+K52,2,recorded at signal time,v7_scenes/code/items45.py:31,items45 K52,part,items45 は全部まだ。合図の時刻に 1 組を記録していない(D08 は fixed 扱いだが残っている),9585,D08
+K52,3,and not moved afterwards,v7_scenes/tables/step_ba_freeze_rows.csv.gz,(列なし),part,後の足を切っても同じ値になる試しはあるが、入った後に動かさない仕組み・列が無い(D08 は fixed 扱いだが残っている),9585,D08
+K53,1,"The stop sits where the reason for the trade breaks, according to the entry method",v7_scenes/code/step_ba2_table.py:37,items45 K53(まだ)/ K53_s1〜s5,part,入り方ごとに 1 つ選ぶ答えが無い(s5 は線の種類で選ぶ案),9585,
+K53,2,beyond the last pullback low/rally high (Dow),v7_scenes/code/step_ba_table.py:77,s2 / K53_s2,yes,案の 1 つとしてある,,
+K53,3,beyond the right shoulder (head-and-shoulders),v7_scenes/code/step_ba_table.py:77;v7_scenes/code/step_ba2_table.py:37,s5,part,三尊の右肩を選ぶ専用の列が無い(線の種類での選び方の中),,
+K53,4,at least ATR x0.5 beyond the trendline,v7_scenes/code/step_ba_table.py:77,s4 / K53_s4,part,0.5ATR 足りない案も混ざる(D27 は fixed 扱いだが残っている),1287,D27
+K53,5,beyond the body break of the horizontal line,v7_scenes/code/step_ba_table.py:77,"s4,s5",part,「実体で抜けたら」切る形でなく、値段を置くだけ,,
+K53,6,beyond a body break of 78.6% (Fibonacci),v7_scenes/code/step_ba_table.py:77,(列なし),no,78.6% の損切りの案が無い,9585,
+K54,1,A stop that is only an ATR multiple or a fixed distance,v7_scenes/code/step_ba_table.py:77,items45 K54(まだ)/ K54_s*,part,step_ba の K54 は作り方から常に○。items45 は全部まだ(D25 は fixed 扱いだが残っている),9585,D25
+K54,2,"tuning the stop width as the main lever, are not the method",v7_scenes/code/step_ba3_table.py:76,s1〜s6b,part,損切りの案を 8 通り並べている。数える前に 1 つ選ぶ理由が書かれていない,9585,
+K56,1,Reward is at least 2 times the risk (RR 1:2 or better),v7_scenes/code/step_ba2_table.py:37,K56_s*_t*,part,組が何通りもあって答えが 1 つに決まらない(例 s2×t5 の×),5146,
+K56,2,"computed from the entry, stop and target fixed before entry",v7_scenes/code/step_ba_table.py:77,K56_*,part,入る値段は直前の 1 分足の終値。損切り・利確は固定した 1 組が無い,9585,
+K56,3,below 2.0 there is no trade,v7_scenes/code/items45.py:31,items45 K56(まだ),no,2 倍に足りない行を見送りにする列・処理が無い(D22 は fixed 扱いだが残っている),9585,D22
+K57,1,The target is a real chart objective,v7_scenes/code/step_ba_table.py:77;v7_scenes/code/step_ba2_table.py:37;v7_scenes/code/step_ba3_table.py:76,t1〜t8 / K57_t*,part,1 円のキリ番や 1 時間足の小さい山谷も利確にする(t7 はそれが大半),9441,D23
+K57,2,the measured move of the pattern,v7_scenes/code/step_ba_table.py:77,t4,part,型の高さの利確は型がある行だけ。置けない行がある,8363,
+K57,3,or the nearest major opposite support/resistance,v7_scenes/code/step_ba_table.py:77;v7_scenes/code/step_ba2_table.py:37,"t1,t2,t3,t5〜t8",part,「主要」の決め方が何通りもあって未決(資料に無い。AI の仮),9585,D23
+K57,4,it is not placed at an arbitrary distance just to reach 2.0,v7_scenes/code/step_ba2_table.py:37,t1〜t8,yes,どの案も 2 倍から逆算していない,,
+K59,1,what was aligned on wins,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,2,what was missing on losses,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,3,conditions under which it should not have entered,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,4,stop position bad?,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,5,entry position bad?,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,6,against the higher timeframe?,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,7,against fundamentals?,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+K59,8,no line or reason?,v7_scenes/code/items45.py:31;missing_items/code/items.py:638,items45 K59(まだ),no,1 回ごとのこの問いの列が無い(数えた後に書く。所有者 M703),9585,D09
+R01,1,損切りは近く。下に置きすぎない,v7_scenes/code/step_ba_table.py:77,s1〜s6b,part,損切りの案が 1 つに決まらず、近さの上限が無い,9585,
+R01,2,間違っていたらすぐ切る,(なし),(列なし),no,入った後に早く切る決まりが王道のプログラムに無い,9585,
+R02,1,損切りの「直近の押し安値・戻り高値」は 5 分足で見る,v7_scenes/code/step_ba_table.py:77;v7_scenes/code/step_ba3_table.py:34,s2,part,5 分足の案はあるが、ほかの足の案と並んだままで未決。損切りが入る値段の反対側に無い行がある(s6),15,D60
+R03,1,線の所で入る。追いかけない,v7_scenes/code/step_ba3_table.py:76,entry_from_line_atr,part,入る値段が線から 5 分 ATR の 2 倍より離れた行がある。見送りの印が無い,1250,
+R04,1,逆に行ったら引く。勢いがなければ撤退。後から勢いが出たら入り直してよい,(なし),(列なし),no,勢いの判定・撤退・入り直しが王道のプログラムに無い,9585,
+R05,1,利確と損切りの位置は関係ない。チャートで決める。同じ幅はおかしい,v7_scenes/code/step_ba_table.py:77,"s*,t*",part,別々にチャートから出すが、1 組に決まっていない,9585,
+R06,1,フィボナッチは参考。それだけで決めない,v7_items/code/items.py:832;v7_items/code/items.py:645,K40/K29,yes,,,
+R07,1,大きく落ちた後の小さい戻りは、まだ「下」,v7_reading/code/read.py:127;upper_fix/code/upper.py:94,view / K06,part,戻りが 61.8% を超えると様子見になり、K08 が止めないことがある。急落は 24 時間だけ,,
+R14,1,どちらかの線を抜けたら強い方が分かる。どっちに行ってもいいように仕掛けてよい(利確・損切りも置く),v7_scenes/code/items45.py:153,(列なし),no,両側の注文・損切り・利確を置く形が無い(抜けて戻って返した片側だけ),9585,
+R15,1,旗なども反転の型に数える,v7_items/code/items.py:583;v7_items/code/items.py:615,K33 / K33_why,part,旗・三角の抜けが○でも K33 は○にならない(D19 は fixed 扱いだが残っている),332,D19
+R17,1,斜めの線は実際にある。所有者の引き方(山谷が 20 本以上離れ、間に 2 回触れる)を消さない,v6/code/v6h.py:32,K17/K20,part,終値で割らない等の足した条件で消える線がある,1196,
+R18,1,割れた線は流れが変わる証明。少し戻って触れてすぐ下がるなら、下へ行く根拠,v7_items/code/items.py:141;v7_scenes/code/scenes.py,(列なし),part,戻りの場面は拾うが、割れた線を向き(K08・K15)の根拠に入れる式が無い,,
+R19,1,だましをかわす,v7_items/code/items.py:394;v7_reading/code/read.py:400,K27/K28,part,首の内側に戻った後も型の○が残る(だましを消さない)(D52 は fixed 扱いだが残っている),206,D52
+R20,1,「みんながここで待っている」注文のデータも意識する,v7_items/code/items.py:376,K27,part,注文のデータは無く山谷からの推定だけ。所有者に推定と伝える必要がある,9585,
+R21,1,前のアプリの波形の認識を使う,v7_scenes/code/step_be_table.py,K39_old_name,part,比べただけで、答えには使っていない(D07 は fixed 扱いだが残っている),9585,D07
+R22,1,ファンダメンタルも重要,v7_checks/code/checks.py:93,K01,part,向きが逆でも K01 は○,5452,
+R23,1,利確の目標は直近の主要な線,v7_scenes/code/step_ba2_table.py:37,t1〜t8,part,直近の主要な線の案が何通りもあって未決,9585,D23
+R23,2,入り方は 2 つを別々に記録,v7_scenes/code/step_bb2_table.py:51,entry_strategy,part,行は全部 retest。抜けで入る方の行が無い,9585,
+R23,3,フィボは流れの始点から直近の端まで,v7_reading/code/read.py:185,K31,yes,,,
+R23,4,日足がレンジで 4 時間足だけ一方向なら 4 時間足に従う,v7_items/code/items.py:141,K08,yes,,,
+R25,1,平均線で「乗って降りて」を続ける見方、勢いがない時の見分け方,v7_checks/code/checks.py:350,K49_平均線,no,平均線で降りる・勢いが無いと見分ける列が無い(入る時の SMA20 の側だけ),9585,
+R29,1,合図が出てすぐ入らない。切り替わった事を確かめてから入る,v7_items/code/items.py:740;v7_items/code/items.py:890,K24/K42,part,反転の合図が×の場面も同じ行に並ぶ(印はある),2148,
+R30,1,1 分足は、細かい動きを見て一番いい位置から入るための足,v7_scenes/code/step_ba_table.py:77,(列なし),no,入る値段は直前の 1 分足の終値だけで、1 分足で位置を選ぶ式が無い,9585,
+R32,1,斜めの線から、ひげがはみ出していてもよい,v6/code/v6h.py:53,K17/K22,yes,,,
+R33,1,利確が損切りの 2 倍に届かない所では入らない,v7_scenes/code/items45.py:31;scripts/picture_gate.py:10,K56_*,part,絵の門はあるが、表に「見送り」の列が無い(D22 は fixed 扱いだが残っている),9585,D22
+R33,2,損切りや利確をずらして 2 倍に見せない,v7_scenes/code/step_ba2_table.py:37,"s*,t*",part,18 以上の組があり、数える前に 1 組に固定していないので都合の良い組を選べる,9585,
+R34,1,勢いのヒントはそこにある,(なし),(列なし),no,王道の行に「入る前の状況・勢い・負けの分け」の列が無い(数える時に要る),9585,
+R35,1,考えられる形を全部、列にして並べて記録し,v7_scenes/tables,step_*,part,1 通りしか無い仮の数字がある(急落の 24 時間、K10 以外の ATR の足、K27 の±0.5ATR、K09 の 0.25ATR など),,

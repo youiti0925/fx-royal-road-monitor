@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB3_01.png,K24 K43,weak,横ばい。0.5倍×は目と合う。ひげ少しでも○の後に線の元の側(後で戻る○)
+docs/research/v7_scenes/step_bb/BB3_02.png,K24 K43,yes,戻った後の大きい陰線を大きい実体○が拾う。ひげ0.5倍は×
+docs/research/v7_scenes/step_bb/BB3_03.png,K24 K43,yes,ひげ○、後で戻る○で下抜けが分かる。深さは理想の外
+docs/research/v7_scenes/step_bb/BB3_04.png,K24 K43,yes,返した大陰線を大きい実体○が拾う。ひげは×
+docs/research/v7_scenes/step_bb/BB3_05.png,K24 K43,weak,介入の夜。ひげ○は同時線。後で戻る○
+docs/research/v7_scenes/step_bb/BB3_06.png,K24 K43,yes,帯の外の終値0本で離れていない横ばいが分かる。K43○は元のまま
+docs/research/v7_scenes/step_bb/BB3_07.png,K24 K43,weak,大きい実体○は返した足だけ。線からほとんど離れていない
+docs/research/v7_scenes/step_bb/BB3_08.png,K24 K43,yes,返した足がひげ少しでも○・大きい実体○
+docs/research/v7_scenes/step_bb/BB3_09.png,K24 K43,weak,横ばいの小さい足でひげ0.5倍○
+docs/research/v7_scenes/step_bb/BB3_10.png,K24 K43,yes,線の上の下ひげで○。後の大陽線は大きい実体○
+docs/research/v7_scenes/step_bb/BB3_11.png,K24 K43,yes,線の下で抑えられた形。ひげ○・大きい実体○
+docs/research/v7_scenes/step_bb/BB3_12.png,K24 K43,weak,ひげ1倍○は同時線。後で戻る○。大きい実体○は返した足
+docs/research/v7_scenes/step_bb/BB3_13.png,K24 K43,yes,返した大陰線で○。0.5倍は×
+docs/research/v7_scenes/step_bb/BB3_14.png,K24 K43,yes,線の下の小さい足と返した足で○
+docs/research/v7_scenes/step_bb/BB3_15.png,K24 K43,weak,線の周りのもみ合いなのに4列とも○
+docs/research/v7_scenes/step_bb/BB3_16.png,K24 K43,yes,返した足で○。0.5倍は×
+docs/research/v7_scenes/step_bb/BB3_17.png,K24 K43,yes,線まで戻って大陽線。大きい実体だけが拾う
+docs/research/v7_scenes/step_bb/BB3_18.png,K24 K43,yes,線で止まり陰線2本。大きい実体○
+docs/research/v7_scenes/step_bb/BB3_19.png,K24 K43,weak,触れた足の長い下ひげは陰線なのでひげの列は×。大きい実体○は後の足
+docs/research/v7_scenes/step_bb/BB3_20.png,K24 K43,weak,触れた足の長い下ひげは陰線なのでひげの列は×
+docs/research/v7_scenes/step_bb/BB3_21.png,K24 K43,weak,触れた足の下ひげは陰線なので拾わない。4列とも×
+docs/research/v7_scenes/step_bb/BB3_22.png,K24 K43,no,線まで上ひげで届いて戻された足が陽線なので4列とも×
+docs/research/v7_scenes/step_bb/BB3_23.png,K24 K43,yes,帯の外の終値0本。離れていないことが分かる。押し返し○は返した足
+docs/research/v7_scenes/step_bb/BB3_24.png,K24 K43,yes,帯の外の終値0本。帯に触れた足が無く押し返しはまだ
