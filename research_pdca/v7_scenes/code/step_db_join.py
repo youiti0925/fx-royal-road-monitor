@@ -29,7 +29,9 @@ join("k27_dir_brk", "k27_dir_brk", bi, bn)
 join("K25_side", "K25_side", bf2, bn)
 bc = pd.concat([rd(f"step_bc5_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
 for c, n in zip("bc_a_c1 bc_a_c2 bc_a_c3 bc_a_c4".split(), "K23_f1_上の足 K23_f2_3回 K23_f3_キリ番 K23_f4_抜け3未満".split()): join(n, c, bc)
-for f, c in (("step_cz_k23.csv.gz", "K23_entry"), ("step_cx2b_cols.csv.gz", "K25_fix"), ("step_cx2_k36.csv.gz", "K36_kept")):
+k23 = [T(f) for f in ("step_cz_k23.csv.gz", "step_cz_k23_add.csv.gz") if (TAB / f).exists()]
+out["K23_entry"] = pd.concat(k23).K23_entry.reindex(ids).fillna("")
+for f, c in (("step_cx2b_cols.csv.gz", "K25_fix"), ("step_cx2_k36.csv.gz", "K36_kept")):
     out[c] = T(f)[c].reindex(ids).fillna("")
 # ---- 2) 列が無かった物。今ある値を分けて書くだけ ----
 out["K05_円の組"] = "○"                                   # この表は全部ドル円
@@ -38,8 +40,19 @@ out["K06_急落中"] = out["K06_急落中"].map({"急落中": "○", "": "×"})
 out["K06_通常の判定"] = out["K06_急落中"].map({"○": "無効(急落中)", "×": "有効"})       # 印だけ。行は残す
 join("K38_第2波(=K43)", "K43", cy, cy)                  # CORE K43「Retest (second wave)」
 
+# K45 の RSI: 今の K45_why の文に書いてある値と読み方をそのまま列に分けるだけ(場面の時刻)。期間14は AI の仮(missing_items A23)、レンジの読みは A25
+why = pd.concat([pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id").K45_why.reindex(ln), bn.K45_why.reindex(tr)]).reindex(ids).fillna("")
+v = why.str.extract(r"RSI([\d.]+) MACD")[0].astype(float); st = why.str.extract(r"状態=(\S+)")[0]; buy = cy["向き"] == "買い"
+unk = why.str.startswith("状態が決まらない"); st[unk] = "決まらない"
+vote = pd.Series("", index=ids, dtype=object)
+rng = (st == "レンジ") & v.notna(); vote[st.notna() & (st != "レンジ")] = "対象外"; vote[unk] = "分からない"; vote[rng] = "中間"
+vote[rng & (((v <= 30) & buy) | ((v >= 70) & ~buy))] = "○"; vote[rng & (((v >= 70) & buy) | ((v <= 30) & ~buy))] = "×"
+out["K45_RSI値"] = v.map(lambda z: "" if pd.isna(z) else f"{z:.1f}"); out["K45_状態"] = st.fillna(""); out["K45_RSI逆張り"] = vote
+# ---- 列名の終わりに時刻の印。_入=入る時刻 / _場=場面の時刻(CK が出たら置き換える) ----
+still = {"形", "向き", "数える組", "K05_円の組"}
+out = out.rename(columns={c: (c if c in still else c + "_入" if c.endswith(("_entry", "_kept")) else c + "_場") for c in out.columns})
 head = ("# 実験。観測専用。手順DB。別の表の列を step_cy_trades の全行へつないだだけ。勝ち負けは計算していない。"
-        "時刻: K23_entry・K36_kept は入る時刻。他は場面の時刻。空=元の表にその行が無い。\n")
+        "列名の終わり _入=入る時刻 / _場=場面の時刻。空=元の表にその行が無い。AI の仮の数字は step_db_assumptions.csv。\n")
 assert len(out) == len(cy) and list(out.index) == list(cy.index)
 (TAB / "step_db_join.csv.gz").write_bytes(gzip.compress((head + out.reset_index().to_csv(index=False)).encode(), mtime=0))
 m = out[out["数える組"] == "主"]
@@ -47,6 +60,10 @@ C = [dict(列=c, 主の行=len(m), 丸=int((m[c] == "○").sum()), ばつ=int((m
      for c in out.columns if c not in ("形", "向き", "数える組")]
 pd.DataFrame(C).to_csv(TAB / "step_db_counts.csv", index=False)
 
+pd.DataFrame([("K45_RSI値_場・K45_RSI逆張り_場", "RSI の期間 14", "AI の仮(missing_items/code/items.py の A23)。70/30 とレンジだけで使う事は資料"),
+    ("K45_状態_場", "レンジ・トレンド・スクイーズの分け方(20本平均・2σ ほか)", "AI の仮(同 A23・A25)"),
+    ("K06_急落中_場・K06_通常の判定_場", "24時間の下げが4時間足ATRの3倍", "AI の仮(step_bf2_table の今の決まり)")],
+    columns=["列", "数字", "印"]).to_csv(TAB / "step_db_assumptions.csv", index=False)
 names = pd.concat([T("step_cl_items.csv.gz").K38_name, T("step_cl_items_tri.csv.gz").K38_name]).reindex(m.index).fillna("")
 n = lambda *a: int(names.isin(a).sum())
 K33, BRK = "K33(首を終値で抜けた時)", "型の抜け pattern_break(M162)。形がはっきりした時だけ K30・K29 へ。K33 には数えない"

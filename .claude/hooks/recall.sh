@@ -11,5 +11,7 @@ t = open(sys.argv[1], encoding="utf-8").read()
 parts = re.split(r"(?m)^(?====== M\d+)", t)
 print("".join(parts[-40:])[-9000:])
 PY
+echo "== 終わっていない事(docs/PROMISES.csv) =="
+python3 -B scripts/memory.py open
 echo "== 決まり: 忘れた・分からない時は、推測せず、$F 全文と docs/LESSONS.md、会話の記録(~/.claude/projects/ の .jsonl)を開いて確かめる =="
 exit 0

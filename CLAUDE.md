@@ -1,7 +1,8 @@
 # 作業の決まり
 
 最初に必ず読む: @docs/LESSONS.md
-今の状態と次にやる事: @docs/HANDOFF.md(段階が進むたびに書き直す。所有者 M573)
+今の状態と次にやる事: @docs/HANDOFF.md(段階が進むたびに書き直す。足さない。9,000 字まで。所有者 M573)
+頼まれた事・後でやる事: @docs/PROMISES.csv(所有者 M725。「後で」と言われたら、その場でどの段階でやるかを書いて足す。`scripts/memory.py` が忘れを止める)
 
 ## 調査の決まり
 - お手本は所有者の資料と `research_pdca/materials/CORE.csv` だけ。設計の前に読む。

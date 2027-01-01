@@ -1,6 +1,15 @@
 #!/bin/bash
 # Runs every time the owner sends a message. Puts the order of work in front of the AI each turn,
 # so the rule does not depend on the AI remembering it.
+IN="$(cat)"
+M="$(dirname "$0")/../../scripts/memory.py"
+# 係やシステムの知らせには出さない(所有者の言葉の時だけ。同じ長い文が何十回も流れて、読み飛ばす元になっていた)
+OUT="$(printf '%s' "$IN" | python3 -B "$M" hook 2>/dev/null)"
+if [ $? -eq 0 ] && [ -z "$OUT" ]; then
+  echo "(所有者の言葉ではない知らせ。決まりは前と同じ。終わっていない事:python3 -B scripts/memory.py open)"
+  exit 0
+fi
+printf '%s\n' "$OUT"
 cat <<'TXT'
 == 毎回の確認(所有者 M385・M386。答える前に、今の作業がこの順を守っているか見る) ==
 1. 作る前に、所有者の条件と資料の必須項目を全部並べたか。

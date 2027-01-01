@@ -72,3 +72,6 @@ research_pdca/v8_timing116/tables/by_size_halfyear.csv
 research_pdca/v8_timing116/tables/wave_halfyear.csv
 research_pdca/v8_timing116/tables/after_entry_halfyear.csv
 research_pdca/v7_scenes/tables/items45_halfyear.csv
+
+# 所有者の言葉の控え(記録は owner_messages.txt)
+.claude/state/

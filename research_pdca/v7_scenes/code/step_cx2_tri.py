@@ -18,8 +18,10 @@ def _load(n, f):
     sp = importlib.util.spec_from_file_location(n, HERE / "code" / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+import picture_gate as PG                                        # 見出しと入る所の文字は必ずここから
 B = _load("cx2tb", "step_cx2_pics_b.py")
-np, pd, plt, rd, CX, PG, jst, idx, panel, ROOT = B.np, B.pd, B.plt, B.rd, B.CX, B.PG, B.jst, B.idx, B.panel, B.ROOT
+np, pd, plt, rd, CX, jst, idx, panel, ROOT = B.np, B.pd, B.plt, B.rd, B.CX, B.jst, B.idx, B.panel, B.ROOT
 OUT = B.OUT
 KS = "K28 K33 K34 K36 K38 K42 K43".split()
 NAMES = dict(K28="終値の実体で抜けた", K33="下の足の反転の型", K34="二つの山(底)の高さ", K36="役割が変わった線", K38="どの型か認識した", K42="実体がATR1倍以上", K43="戻って返した")
@@ -84,13 +86,15 @@ def draw(d, i, v, x, k36r, no):
                 i0, p0, i1, p1 = ends[w]; sl = (p1 - p0) / (i1 - i0)
                 ax.plot(np.arange(n - a), [p0 + sl * (d.n_at(tf, B.CK_prev5(d, j)) - i0) for j in range(a, n)], color="#b8860b", lw=1.4, zorder=3)
         if t in ("M5", tf) and brk is not None:                   # 抜けた足・状態を決めた足・次の足
-            for j, word, col in ((brk, "外へ出た足", "#000000"), (dec, "決めた足", "#1b5e20"), (dec + 1, "次の足", "#c0392b")):
+            marks = [(brk, "外へ出た足", "#000000"), (dec, "決めた足", "#1b5e20"), (dec + 1, "次の足", "#c0392b")]
+            if "届いた足は無い" in o["K28_why"]: marks = [(brk, "外へ出た足", "#000000")] + ([(dec, "線の外の最後の足", "#1b5e20")] if dec != brk else [])
+            for j, word, col in marks:
                 if j >= n5: continue
                 jj = j if t == "M5" else idx(d, t, str(d.end["M5"][j])[:16])
                 if a <= jj < n:
                     yy = d.arr[t][1][jj] if sg > 0 else d.arr[t][2][jj]
                     if t == "M5" or word == "外へ出た足":
-                        off = {"外へ出た足": 34, "決めた足": 20, "次の足": 6}[word]
+                        off = {"外へ出た足": 34, "次の足": 6}.get(word, 20)
                         ax.annotate(word, (jj - a, yy), textcoords="offset points", xytext=(-26 if word != "次の足" else 12, off * sg), ha="center", fontsize=9, color=col, fontweight="bold",
                                     arrowprops=dict(arrowstyle="->", color=col, lw=1), zorder=8)
         if t == tf and nm["name"] != "なし":
@@ -104,10 +108,12 @@ def draw(d, i, v, x, k36r, no):
         CX.labels(ax)
     has_next = dec is not None and dec + 1 < n5
     num = dict(K28=o["K28_why"] + ("" if has_next else "。次の足は入る時刻より後なので描いていない"),
-               K33=o.get("K33_why", "").split(" / 型の抜け")[0], K34=("二つの山(底)が無い" if x["K34"] == "対象外" else o.get("K34_why", "")),
+               K33="首の型: " + o.get("K33_why", "").split(" / 型の抜け")[0] + "。数える表の答えは、首の型か、三角の抜けそのもの(型の抜け M162。step_bm3_build.with_pb)のどちらかで○", K34=("二つの山(底)が無い" if x["K34"] == "対象外" else o.get("K34_why", "")),
                K36=(f"帯 {k36['band'][0]} {k36['band'][1]:.3f}〜{k36['band'][2]:.3f}。" if k36["band"] else "") + f"{k36['stage']}: {k36['text']}",
                K38=o["K38_why"], K42=o.get("K42_why", "") + f"(抜けた足から入るまでの一番大きい実体 ATRの {o.get('k42_max_body_atr')} 倍)", K43="三角は抜けた足の終わりで入る(戻りを待たない)ので対象外")
-    rules = dict(K28="実体の終値で ATR×0.3 以上外へ+次の足も同じ向き", K33="二つの山(底)・三尊が首を実体で抜けて成立", K34="高さの差 ATR×0.5 以内", K36="2回抑えられ、強く抜け、逆の役になった帯で入る。抜け返されたら×", K38="型の名前が付く", K42="抜けの向きに実体 ATR×1.0 以上の足", K43="線まで戻り、返す")
+    local = lambda m: str(np.datetime64(m[0], "m") + CX.JST)[5:].replace("T", " ")      # 数の中の時刻(UTC)を日本時間に
+    num = {k_: re.sub(r"(?:\d{4}-)?\d\d-\d\dT\d\d:\d\d", lambda m: local(m) if len(m[0]) > 11 else local(["2022-" + m[0]]), t_) for k_, t_ in num.items()}
+    rules = dict(K28="実体の終値で ATR×0.3 以上外へ+次の足も同じ向き", K33="二つの山(底)・三尊が首を実体で抜けて成立。三角の行は三角の抜けも反転の型に数える", K34="高さの差 ATR×0.5 以内", K36="2回抑えられ、強く抜け、逆の役になった帯で入る。抜け返されたら×", K38="型の名前が付く", K42="抜けの向きに実体 ATR×1.0 以上の足", K43="線まで戻り、返す")
     axt = fig.add_subplot(gs[:, 2]); axt.axis("off"); yy = 1.0
     for item in KS:
         mark = k36["kept"] if item == "K36" else x[item]; col = {"○": "#1e8449", "×": "#c0392b"}.get(mark, "#555555")
@@ -115,15 +121,17 @@ def draw(d, i, v, x, k36r, no):
         for line in textwrap.wrap("数: " + num[item], 47): axt.text(.02, yy, line, fontsize=10.5, va="top"); yy -= .0185
         for line in textwrap.wrap("決まり: " + rules[item], 47): axt.text(.02, yy, line, fontsize=10, va="top", color="#555555"); yy -= .0178
         yy -= .012
-    diff = [k for k in ("K28", "K33", "K38", "K42") if o.get(k) != x[k]]
+    diff = [k for k in ("K28", "K38", "K42") if o.get(k) != x[k]]
     if diff: axt.text(0, yy, "呼び直した答えが表と違う: " + " ".join(f"{k}={o.get(k)}" for k in diff), fontsize=11, color="#c0392b", va="top")
     head = PG.headline(sg, float(x["入る値段"]), float(x["損切り"]), float(x["利確"]))
     fig.suptitle(f"実験・観測専用   三角   {i}  {x['向き']}  入る {jst(x['入る時刻_utc'])}(日本時間、抜けた足の終わり)   {head}\n足は入る時刻までに閉じた物だけ。金色=三角の2本の線と元の2点、紫=首と役割の帯", fontsize=13)
     p = OUT / f"CX2_T_{no:02d}.png"; fig.savefig(p, dpi=85); plt.close(fig)
-    if p.stat().st_size > 500_000:
-        from PIL import Image
-        Image.open(p).convert("RGB").quantize(colors=96).save(p, optimize=True)
-    print(p.name, i, p.stat().st_size, "表と違う", diff)
+    from PIL import Image
+    for colors in (96, 64, 48, 32, 24):                           # 1 枚 300KB 以下
+        if p.stat().st_size <= 300_000: break
+        Image.open(p).convert("RGB").quantize(colors=colors).save(p, optimize=True)
+    assert p.stat().st_size <= 300_000, (p.name, p.stat().st_size)
+    print(p.name, i, p.stat().st_size, "表と違う", diff, "見出し", head)
 
 
 def main(ids):
