@@ -70,3 +70,17 @@ def k50(r):
     q = questions(r); x = C.k50(q)
     un = [f"{k}: {v['why']}" for k, v in q.items() if v["a"] == UNK]
     return x["a"], x["why"] + (("。分からない問: " + "、".join(un)) if un else "")
+
+
+# ---- つないだ後の表の食い違いの確かめ(返すのは違いの文。無ければ空) ----
+def chk_axes(r):
+    n = int(r["axis_n"]); bad = []
+    if (r["K30"] == OK) != (n >= 2): bad.append(f"K30={r['K30']} と軸の数{n}")
+    if (r["K29"] == OK) != (n == 3): bad.append(f"K29={r['K29']} と軸の数{n}")
+    return "、".join(bad)
+
+
+def chk_k39(r): return f"K38={r['K38']} なのに K39={r['K39']}" if r["K38"] != OK and r["K39"] not in (NG, C.NA if hasattr(C, "NA") else "対象外") else ""
+
+
+def chk_k09(r): return "K31=○ なのに K09 が○でない" if r["K31"] == OK and r["K09"] != OK else ""

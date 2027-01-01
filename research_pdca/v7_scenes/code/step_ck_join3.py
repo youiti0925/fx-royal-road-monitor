@@ -4,6 +4,8 @@ python -B step_ck_join3.py --join     問題が0の時だけ step_ck_items3.csv.
 python -B step_ck_join3.py --selftest 理由・内訳が ○× と別の元だと止まる事などを、仮の小さい表で確かめる
 表の名前・列の名前はこのプログラムに書かない(設定の表の列の見出しと id だけを知っている)。"""
 import gzip
+import importlib.util
+import io
 import sys
 import tempfile
 from pathlib import Path
@@ -46,6 +48,26 @@ def rules_of(text):
     return {a: dict(x.split("=") for x in b.split("|")) for a, b in (r.split(">") for r in text.split(";") if r)}
 
 
+def module(tab, name):
+    p = next(q for q in (tab / f"{name}.py", Path(__file__).resolve().parent / f"{name}.py") if q.exists())
+    sp = importlib.util.spec_from_file_location(name, p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def second(tab, P, ids, got, bad):
+    """2段目: 1段目でつないだ列だけを行にして、設定の関数を呼ぶ。-> {(項目, 形): (答え, 理由)}"""
+    out = {}
+    for p in (x for x in P if x["種類"] == "二段"):
+        k, shape = p["項目"], p["形"]
+        if shape not in ids: continue
+        f = getattr(module(tab, p["元の表"]), p["列"]); res = {}; err = []
+        for i in ids[shape]:
+            try: res[i] = f({c: v.get(i, "") for c, v in got.items()})
+            except (KeyError, ValueError) as ex: err.append(f"{i}:{ex}")
+        if err: bad.append(f"{k}/{shape}: 2段目を作れない {len(err)}行 {err[0]}"); continue
+        out[k, shape] = res
+    return out
+
+
 def build(tab):
     P = pd.read_csv(tab / PLAN, comment="#", dtype=str, keep_default_na=False).to_dict("records")
     bad, cache, ids = [], {}, {}
@@ -53,7 +75,7 @@ def build(tab):
         t = pick(tab, p, [], bad, "元", cache)
         if t is not None: ids[p["形"]] = list(t.index)
     got, moved = {}, {}
-    for p in (x for x in P if x["種類"] != "行"):
+    for p in (x for x in P if x["種類"] in ("答え", "値")):
         k, shape = p["項目"], p["形"]
         if shape not in ids: continue
         need = ids[shape]
@@ -61,16 +83,19 @@ def build(tab):
         t = pick(tab, p, need, bad, "元", cache)
         if t is None: continue
         if p["列"] not in t: bad.append(f"{k}/{shape}: 列が無い {p['元の表']}:{p['列']}"); continue
-        v = t.loc[need, p["列"]].tolist()
+        v = t.loc[need, p["列"]].tolist(); over = {}
         if p["上書きの表"]:
             u = pick(tab, p, need, bad, "上書き", cache)
             if u is None: continue
-            R = rules_of(p["上書きの規則"]); v = [R.get(a, {}).get(b, a) for a, b in zip(v, u.loc[need, p["上書きの列"]])]
+            R = rules_of(p["上書きの規則"])
+            for n, (a, b) in enumerate(zip(v, u.loc[need, p["上書きの列"]])):
+                if b in R.get(a, {}): v[n] = R[a][b]; over[need[n]] = f"上書き: {p['上書きの表']}:{p['上書きの列']}={b}({a}→{v[n]})"
         if p["種類"] == "答え":
             allow = set(p["許す言葉"].split("|")); other = sorted({a for a in v if a not in allow})
             if other: bad.append(f"{k}/{shape}: 許していない言葉 {other} {sum(a not in allow for a in v)}行")
         got.setdefault(k, {}).update(zip(need, v))
         moved[k, shape] = "|".join((p["元の表"], p["列"], p["上書きの表"], p["上書きの列"], p["上書きの規則"]))
+        if p["種類"] == "答え" and not p["理由の表"]: bad.append(f"{k}/{shape}: 理由の元が無い")
         # 理由・内訳は、○× と同じ元から来ている事を確かめる: 同じ表の列か、答えの列が付いた表(行ごとに一致)
         for what in ("理由", "内訳"):
             name = p[what + "の表"]
@@ -86,17 +111,60 @@ def build(tab):
                 d = [i for i, a in zip(need, v) if i not in s.index or s.at[i, ans] != a]
                 if d: bad.append(f"{k}/{shape} {what}: ○× と違う元 {name} {len(d)}行 {d[:3]}"); continue
             col = p[what + "の列"]
-            if col and col not in s: bad.append(f"{k}/{shape} {what}: 列が無い {name}:{col}"); continue
-            if col: got.setdefault(f"{k}_{what}", {}).update(zip(need, s.loc[need, col]))
+            cols = col.split("+") if col else []
+            if any(c not in s for c in cols): bad.append(f"{k}/{shape} {what}: 列が無い {name}:{col}"); continue
+            if cols:
+                w = s.loc[need, cols].values.tolist()
+                text = [r[0] if len(cols) == 1 else " ".join(f"{c}={x}" for c, x in zip(cols, r)) for r in w]
+                got.setdefault(f"{k}_{what}", {}).update({i: over.get(i, x) if what == "理由" else x for i, x in zip(need, text)})
+    for p in (x for x in P if x["種類"] == "照合"):
+        k, shape = p["項目"], p["形"]
+        if shape not in ids or k not in got: continue
+        t = pick(tab, p, ids[shape], bad, "元", cache)
+        if t is None: continue
+        if p["列"] not in t: bad.append(f"{k}/{shape} 照合: 列が無い {p['元の表']}:{p['列']}"); continue
+        d = [i for i in ids[shape] if i in got[k] and t.at[i, p["列"]] != got[k][i]]
+        if d: bad.append(f"{k}/{shape}: {p['元の表']}:{p['列']} と食い違う {len(d)}行 {d[:3]}")
+    # 「分からない」の行の理由は、足りない物の言葉にする
+    lost = {}
+    for p in (x for x in P if x["種類"] == "言葉"):
+        k, shape = p["項目"], p["形"]
+        if shape not in ids or k not in got: continue
+        t = pick(tab, p, ids[shape], bad, "元", cache)
+        if t is None: continue
+        for i in ids[shape]:
+            if got[k].get(i) != "分からない": continue
+            if t.at[i, p["列"]]: got.setdefault(f"{k}_理由", {})[i] = t.at[i, p["列"]]
+            else: lost.setdefault(k, []).append(i)
+    for (k, shape), res in second(tab, P, ids, got, bad).items():
+        p = next(x for x in P if x["種類"] == "二段" and x["項目"] == k and x["形"] == shape)
+        allow = set(p["許す言葉"].split("|")); other = sorted({a for a, _ in res.values() if a not in allow})
+        if other: bad.append(f"{k}/{shape}: 許していない言葉 {other}")
+        got.setdefault(k, {}).update({i: a for i, (a, _) in res.items()}); got.setdefault(f"{k}_理由", {}).update({i: w for i, (_, w) in res.items()})
+        moved[k, shape] = f"二段|{p['列']}"
+    for k, x in lost.items(): bad.append(f"{k}: 分からないの言葉が取れない {len(x)}行 {x[:3]}")
+    for k in sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")}):
+        d = [i for i, a in got.get(k, {}).items() if a == "分からない" and not got.get(f"{k}_理由", {}).get(i)]
+        if d and k not in lost: bad.append(f"{k}: 分からないのに理由の言葉が無い {len(d)}行 {d[:3]}")
+    for p in (x for x in P if x["種類"] == "確かめ"):
+        shape = p["形"]
+        if shape not in ids: continue
+        f = getattr(module(tab, p["元の表"]), p["列"]); d, err = [], 0
+        for i in ids[shape]:
+            try:
+                w = f({c: v.get(i, "") for c, v in got.items()})
+                if w: d.append(f"{i}:{w}")
+            except (KeyError, ValueError): err += 1
+        if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
     return P, ids, got, moved, bad
 
 
 def diff(tab, P, ids, got):
     """前の回との違いを項目ごとに「元を替えた」「それ以外」に分ける。"""
     out = []
-    for p in (x for x in P if x["種類"] == "答え" and x["前の回の列"] and x["項目"] in got and x["形"] in ids):
+    for p in (x for x in P if x["種類"] in ("答え", "二段") and x["前の回の列"] and x["項目"] in got and x["形"] in ids):
         tname, col = p["前の回の列"].split(":"); old = load(tab, tname).set_index("id")
-        now = "|".join((p["元の表"], p["列"], p["上書きの表"], p["上書きの列"], p["上書きの規則"])); changed_src = now != p["前の回の元"]
+        now = f"二段|{p['列']}" if p["種類"] == "二段" else "|".join((p["元の表"], p["列"], p["上書きの表"], p["上書きの列"], p["上書きの規則"])); changed_src = now != p["前の回の元"]
         d = [i for i in ids[p["形"]] if i in old.index and old.at[i, col] != got[p["項目"]][i]]
         out.append(dict(項目=p["項目"], 形=p["形"], 元を替えた=len(d) if changed_src else 0, それ以外=0 if changed_src else len(d), 新しい行=sum(i not in old.index for i in ids[p["形"]]), 例=" ".join(d[:3])))
     return pd.DataFrame(out)
@@ -111,10 +179,22 @@ def run(tab, join):
     for r in rows: r.update({k: v.get(r["id"], "") for k, v in got.items()})
     X = pd.DataFrame(rows); assert X.id.is_unique
     head = "# 実験。観測専用 / 売買未使用。手順CK 3回目。作り方 code/step_ck_join3.py と tables/step_ck_plan3.csv。勝ち負けは読んでいない。\n"
-    (tab / "step_ck_items3.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
+    text = head + X.to_csv(index=False)
+    n = verify(tab, pd.read_csv(io.StringIO(text), comment="#", dtype=str, keep_default_na=False))
+    if n: return [f"つないだ後の表から作り直すと違う {n}件"]
+    (tab / "step_ck_items3.csv.gz").write_bytes(gzip.compress(text.encode(), mtime=0))
     D.to_csv(tab / "step_ck_diff3.csv", index=False)
     print("書いた行", len(X))
     return bad
+
+
+def verify(tab, X):
+    """試験: つないだ後の表の列だけから、頼る項目を作り直して数える。-> 違う数"""
+    P = pd.read_csv(tab / PLAN, comment="#", dtype=str, keep_default_na=False).to_dict("records")
+    ids = {s: list(g.id) for s, g in X.groupby("形")}; got = {c: dict(zip(X.id, X[c])) for c in X.columns if c not in ("id", "形")}
+    bad = []; res = second(tab, P, ids, got, bad)
+    n = sum(got[k][i] != a for (k, _), r in res.items() for i, (a, _w) in r.items())
+    return n + len(bad)
 
 
 def selftest():
@@ -133,6 +213,13 @@ def selftest():
         W("a", dict(id=["1"], x=["○"])); W("a2", dict(id=["1", "2"], x=["○", "○"]))
         assert any("行が足りない" in b for b in go(元の表="a+a2")) or any("重なる" in b for b in go(元の表="a+a2"))
         W("a", dict(id=["1", "2"], x=["○", "○"])); assert any("元を替えていない" in b for b in go(理由の表="", 上書きの表="", 上書きの列="", 上書きの規則="")), "それ以外の違いで止まらない"
+        (d / "fn.py").write_text('def f(r): return ("○" if r["Z"] == "○" else "×"), "w"\n')
+        W("a", dict(id=["1", "2"], x=["○", "×"])); W("old", dict(id=["1", "2"], x=["○", "×"]))
+        plain = row(**{**base, "上書きの表": "", "上書きの列": "", "上書きの規則": "", "理由の表": "a", "理由の列": "x"})
+        two = row(項目="Y", 種類="二段", 形="e2", 元の表="fn", 列="f", 許す言葉="○|×")
+        W(PLAN[:-4], [row(項目="行", 種類="行", 形="e2", 元の表="a"), plain, two]); assert run(d, False) == [], run(d, False)
+        X = pd.DataFrame(dict(id=["1", "2"], 形=["e2", "e2"], Z=["○", "×"], Y=["○", "×"])); assert verify(d, X) == 0
+        assert verify(d, X.assign(Y=["×", "×"])) == 1, "2段目の違いで止まらない"
     print("selftest OK")
 
 

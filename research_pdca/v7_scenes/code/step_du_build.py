@@ -232,7 +232,7 @@ def check(folder, budget):
         L = lines_now(); q = L[L.after_outcome == "戻って返した"]; m1, c, d = load_all(); m = B.arrays(m1)
         for i in todo:
             if time.time() - START0 > budget: break
-            x = I_.loc[i]; t = TT(x.time_utc); g = q[(q.after_back_t == t) & (q.side == x.side)]; r = g[g.line_id == x.rep_line_id].sort_values(["after_touch_t", "time_utc"]).iloc[0]
+            x = I_.loc[i]; t = TT(x.time_utc); g = q[(q.after_back_t == t) & (q.side == x.side)]; r = next(g[g.line_id == x.rep_line_id].sort_values(["after_touch_t", "time_utc"], kind="stable").itertuples(index=False))
             bad = []
             got = [z for z in scene_rows(c, d, r.time_utc) if (z["tf"], z["side"], z["a_t"], z["b_t"]) == (r.tf, r.side, r.a_t, r.b_t)]
             if len(got) != 1: bad.append(("抜けが出ない", len(got)))

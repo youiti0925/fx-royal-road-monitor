@@ -6,6 +6,7 @@ import gzip
 import importlib.util
 import pickle
 import sys
+import time
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]; TAB = HERE / "tables"
@@ -54,7 +55,9 @@ def finder(ids=None):
     L, _n = main_rows(); assert set(L.id) <= set(W.id)
     W = W[W.id.isin(L.id if ids is None else ids)].reset_index(drop=True)
     assert (W.set_index("id").入る時刻_utc.str[:16] == L.loc[W.id, "入る時刻_utc"].str[:16]).all()
-    return CS, CS.Near(ways=W, pre=W, base=CS.Near().base), L
+    bp = WORK / "base.pkl"                       # 基準は前の表から一度だけ計算して控える
+    if not bp.exists(): WORK.mkdir(parents=True, exist_ok=True); bp.write_bytes(pickle.dumps(CS.Near().base))
+    return CS, CS.Near(ways=W, pre=W, base=pickle.loads(bp.read_bytes())), L
 
 
 def lists(CS, S, L, i, e):
@@ -74,9 +77,17 @@ def ends_series():
     E = rd(ENDS.name); return pd.to_datetime(E.set_index("id").終わった時刻.replace("", np.nan))
 
 
-def build():
-    CS, S, L = finder(); e = ends_series(); _l, tri = main_rows()
-    X = pd.DataFrame([r for i in L.id for r in lists(CS, S, L, i, e)])
+def build(sec=22):
+    """時間で区切って、途中を控えに置く(同じ命令を終わるまで繰り返す)。"""
+    CS, S, L = finder(); e = ends_series(); _l, tri = main_rows(); t0 = time.time()
+    WORK.mkdir(parents=True, exist_ok=True); p = WORK / "build.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
+    for i in L.id:
+        if i in done: continue
+        if time.time() - t0 > sec: break
+        done[i] = lists(CS, S, L, i, e)
+    p.write_bytes(pickle.dumps(done)); print(len(done), "/", len(L))
+    if len(done) < len(L): return
+    X = pd.DataFrame([r for i in L.id for r in done[i]])
     put(X, OUT, f"手順EB: 主の線 1,661 の似ている相手。相手は線の主で、今の 24 時間以上前に入り今の入る時刻までに終わった物、同じ日は 1 つ。度合い: 骨組み・勢い=%、向き=12 個中、言葉=5 個中の同じ数。三角の主 {tri} は一覧に入れていない。")
     print("行", len(X), "三角の主(入れていない)", tri)
     one = X.drop_duplicates(["今のid", "表し方"]); print(one.groupby(["表し方", "足りない"]).size().to_string())
@@ -88,14 +99,18 @@ def build():
 
 
 def check(start, n):
-    """試験1: 20 行。後の足と後の場面(入る時刻より後)を消して、今の場面の材料・骨組み・終わった時刻・一覧を作り直して違いを数える。"""
+    """試験1: 20 行。後の足と後の場面(入る時刻より後)を消して、今の場面の材料・骨組み・終わった時刻・一覧を作り直して違いを数える。
+    相手の場面の材料は表のまま(表し方の道具の後の足を消す試験は手順 DE・CO)。後の場面は終わりの時刻を渡さない事で消える。"""
     DE = _load("ebde", "step_de_build.py"); m1, _c, _d = DE.A.load(); Mn, C = DE.targets(); R = DE.read_table()
     RE = _load("ebre", "royal_engine_by_designer.py"); G = RE.Engine()
     L, _t = main_rows(); rows = DE.CJ.lines_of(); cj = DE.Q.read("step_cj_points.csv.gz").set_index("id", drop=False); P = DE.Q.read("step_co_points.csv.gz").set_index("id", drop=False)
     full = rd(OUT.name); e = rd(ENDS.name).set_index("id").終わった時刻
     pick = np.random.RandomState(20270136).choice(L.id.values, 20, replace=False)
     WORK.mkdir(parents=True, exist_ok=True); fm = dict(t=G.t, p=G.p)
+    CS, S, _L = finder(); t0 = time.time()
     for i in pick[start:start + n]:
+        if (WORK / f"check_{i}.pkl").exists(): continue
+        if time.time() - t0 > 20: break
         T = pd.Timestamp(L.at[i, "入る時刻_utc"]); mc = m1[m1.t < T].reset_index(drop=True); d2 = DE.A.read.prep(DE.A.read.v5.C(mc, T))
         a = DE.one(d2, DE.Q.prep_m1(mc), DE.inputs(d2, Mn.loc[[i]], C), i)
         diff = [k for k in a if str(a[k]) != R.at[i, k]]
@@ -106,7 +121,6 @@ def check(start, n):
         keep = L[pd.to_datetime(L.入る時刻_utc) <= T - pd.Timedelta("24h")]
         e2 = {r.id: end_time(g, r.向き, r.入る時刻_utc, r.損切り, r.利確) for r in keep.itertuples()}
         bad_end = sum(v != (e[k] if e[k] and pd.Timestamp(e[k]) <= T else "") for k, v in e2.items())
-        CS, S, _L = finder(list(keep.id) + [i])
         new_list = pd.DataFrame(lists(CS, S, L, i, pd.to_datetime(pd.Series(e2).replace("", np.nan))))
         a_ = pd.read_csv(__import__("io").StringIO(new_list.to_csv(index=False)), dtype=str, keep_default_na=False); b_ = full[full.今のid == i].reset_index(drop=True)
         same = a_.shape == b_.shape and (a_.values == b_[a_.columns].values).all()
