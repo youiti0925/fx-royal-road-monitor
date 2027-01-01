@@ -122,6 +122,13 @@ def row(d, m, I, rows, kind, i):
         after = float(far[ic_ + 1:eD + 1].max() - B) if eD > ic_ else -1.0
         incl = float(far[ic_:eD + 1].max() - B)
         o.update(ext_after_c_unit=round(max(after, 0) / u, 2), ext_after_c_pips=round(100 * max(after, 0), 1), ext_incl_c_unit=round(max(incl, 0) / u, 2), ext_mark=yn(after > 1e-9))
+    k4 = I["k4"].loc[i]; o["bk4_late_cause"] = ""
+    if not tri and k4.break_ago_bars != "" and k4.table_break_ago_bars != "" and int(k4.table_break_ago_bars) < int(k4.break_ago_bars):
+        i4 = int(np.searchsorted(e5, TS, "right")) - 1 - int(k4.break_ago_bars)
+        b = [(j, beyond(j)) for j in range(i4, ib)]; thr = read.Z if r.type == "4" else 0.0
+        if all(w > 0 for _j, w in b): o["bk4_late_cause"] = cause
+        elif any(j > kn and w > thr + 1e-9 for j, w in b): o["bk4_late_cause"] = "一度出て戻った(前の出は線が引けた後で帯の外。表の抜けは出し直し)"
+        else: o["bk4_late_cause"] = "一度出て戻った(前の出は線が引ける前か帯の内だけ)"
     o["xBCD_cond"] = "同じ式(Ctx.cond)"
     o["xD_line"] = "固定の値段" if lkind in ("水平", "首") else "足ごとの線(作りかけの足の番号)"
     o["exit_window"] = "合図の表なし(最初に成り立った時。損切り・利確は見ない)" if tri else "持っている間だけ(損切り・利確まで。計算は確かめの12行)"
@@ -163,6 +170,7 @@ def merge():
         fx = I["fx"].loc[g.id]; print("  j5_fix が BW の j5_fix と違う", int((g.j5_fix.values != fx.j5_fix_mark.values).sum()))
         print("  ○の数", g.ok_count.value_counts().sort_index().to_dict())
         print("  C の後に B より先", int((g.ext_mark == "○").sum()), "1本分超", int((pd.to_numeric(g.ext_after_c_unit, errors="coerce") > 1).sum()), "BK4の始まりの足が違う", int((g.bk4_start_ng == "○").sum()))
+    print("bk4 の遅い行(主)", R[(R["主"] == "○") & (R.bk4_late_cause != "")].bk4_late_cause.value_counts().to_dict(), "全体", int((R.bk4_late_cause != "").sum()))
     print("tri_pair 組", len(names), "つながり", len(links), "行", int((R.tri_pair != "").sum()), "同じ三角(2本とも同じ)で両側の行", int(I["bl"].loc[I["bt"].index].duplicated(["tf", "upper_a_t", "upper_b_t", "lower_a_t", "lower_b_t"]).sum()))
 
 
@@ -183,7 +191,7 @@ def check():
             "cross_t": "足から: 抜けの足まで続けて線の先の最初の足", "late_bars": "足から", "late_cause": "足から", "brk_line": "足から: 線が分かった次の足以後で続けて線の先の最初", "j5_now_repro": "足から", "j5b_now_repro": "足から",
             "j5b_ca": "足から: brk_fix、高値より前を戻しに数えない", "j5b_line": "足から: 同じ式で brk_line", "j5_fix": "足から: j5 の式、高値より前を戻しに数えない", "j2_strict": "step_bw_rebuild j2_alt_cross が空でない",
             "ok_count": "j1 j2 j3 j4 j5b_ca j6 の○の数", "line_dist_atr": "主: step_bj_e2 e2_line_atr / 三角: pips÷5分ATR", "min_from_brk": "入る時刻−brk(分)",
-            "bk4_start_ng": "BK4 の数え始めの足が cross_t と違う", "ext_after_c_unit": "足から+step_bk5(C,D,物差し)。C の足の次から", "ext_after_c_pips": "同じ", "ext_incl_c_unit": "C の足を含む", "ext_mark": "ext_after_c>0",
+            "bk4_start_ng": "BK4 の数え始めの足が cross_t と違う", "bk4_late_cause": "step_bk4 の break_ago_bars が table より大きい行だけ。BK4 の足から brk までを足で見る", "ext_after_c_unit": "足から+step_bk5(C,D,物差し)。C の足の次から", "ext_after_c_pips": "同じ", "ext_incl_c_unit": "C の足を含む", "ext_mark": "ext_after_c>0",
             "xBCD_cond": "step_bj_out.Ctx.cond を step_bt_tri も使う(コードを読んだ)", "xD_line": "コードを読んだ", "exit_window": "コードを読んだ", "reentry": "コードを読んだ", "tri_pair": "step_bl_tri: 片方の線が同じで抜けた側が反対"}
     rows = []
     for c in R.columns:

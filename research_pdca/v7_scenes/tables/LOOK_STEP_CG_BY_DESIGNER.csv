@@ -1,0 +1,17 @@
+picture,answer_matches_eye,note
+docs/research/v7_scenes/step_cg/CG_01.png,half,1 は高値の小さい横ばいで、山 3 つと言えるが小さい。2 は×で合う
+docs/research/v7_scenes/step_cg/CG_02.png,half,3 は上げの途中で山が少しずつ高い。4 は下げの底の 3 つの谷と首の抜けで、よく合う
+docs/research/v7_scenes/step_cg/CG_03.png,yes,5・6 は一番安い所でない小さい谷で、×が合う
+docs/research/v7_scenes/step_cg/CG_04.png,yes,7・8 は大きい上げの後の三角で合う
+docs/research/v7_scenes/step_cg/CG_05.png,yes,9 の下降ウェッジ、10 の対称三角とも目と合う
+docs/research/v7_scenes/step_cg/CG_06.png,yes,11 は平行に近いが狭まる。12 は上昇ウェッジで合う
+docs/research/v7_scenes/step_cg/CG_07.png,yes,13・14 とも 2 本の線が交互に触れて狭まる
+docs/research/v7_scenes/step_cg/CG_08.png,half,15 は合う。16 は 4 番より後だけ見れば狭まって見えるのに×
+docs/research/v7_scenes/step_cg/CG_09.png,no,17・18 は右側で上下に何度も触れて狭まる本物の三角なのに×。重なりの決まりが悪い
+docs/research/v7_scenes/step_cg/CG_10.png,no,20 は大きい上げの後の三角で目と合うのに×。19 は平行に近く迷う
+docs/research/v7_scenes/step_cg/CG_11.png,half,21 は下の線が右側で 1 回しか触れず迷う。22 の線は値段のすぐ上で、4 条件の線として合う
+docs/research/v7_scenes/step_cg/CG_12.png,half,23 は○の元の線が入る所から 25pips 離れている。24 は入る所の線で合う
+docs/research/v7_scenes/step_cg/CG_CE_01.png,half,CE10 は上が平らな三角で合うのに×。CE11 は×で合う
+docs/research/v7_scenes/step_cg/CG_CE_02.png,half,CE12 は右側だけ見れば上昇ウェッジ。CE15 は×で合う
+docs/research/v7_scenes/step_cg/CG_CE_03.png,yes,CE17 は下の線が右側で 1 回だけ、×で合う。CE18 も×で合う
+docs/research/v7_scenes/step_cg/CG_CE_04.png,half,CE22 は下の線が右側で 1 回だけで迷う。CE23 は×で合う

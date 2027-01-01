@@ -38,6 +38,7 @@ ext_after_c_unit,,,,,,"足から+step_bk5(C,D,物差し)。C の足の次から"
 ext_after_c_pips,,,,,,同じ
 ext_incl_c_unit,,,,,,C の足を含む
 ext_mark,,,,,,ext_after_c>0
+bk4_late_cause,,,,,,step_bk4 の break_ago_bars が table より大きい行だけ。BK4 の足から brk までを足で見る
 xBCD_cond,,,,,,step_bj_out.Ctx.cond を step_bt_tri も使う(コードを読んだ)
 xD_line,,,,,,コードを読んだ
 exit_window,,,,,,コードを読んだ

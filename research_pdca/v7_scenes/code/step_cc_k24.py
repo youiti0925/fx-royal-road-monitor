@@ -147,7 +147,8 @@ def cut(i, n):
     m = V.minutes(); B = bars(m); R = inputs(); bad = []
     pick = [R[j] for j in np.sort(np.random.RandomState(20270118).choice(len(R), 200, replace=False))][i::n]
     for r in pick:
-        T = pd.Timestamp(r["time"]); m2 = m[(m.t < T) & (m.t > T - pd.Timedelta(days=400))] if T > pd.Timestamp("2023-06-01") else m[m.t < T]
+        T = pd.Timestamp(r["time"]); old = [pd.Timestamp(r["ev"][k]) for k in ("a_t",) if r["ev"][k]]
+        m2 = m[(m.t < T) & (m.t > min([T - pd.Timedelta(days=90)] + [t - pd.Timedelta(days=30) for t in old]))]      # 線の起点と ATR に要る分だけ残す
         if one(B, r) != one(bars(m2), r): bad.append(r["id"])
     print("分け", i, "確かめた", len(pick), "違う行", len(bad), bad[:5])
 
