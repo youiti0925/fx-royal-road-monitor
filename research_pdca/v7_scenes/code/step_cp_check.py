@@ -184,12 +184,14 @@ def stop_part(ctx):
                 v = newest(sg, u, fn, P2); o[nm] = "" if v is None else v[1]
         else:
             v = newest(sg, entry); o["入るまで・線を見ない"] = "" if v is None else v[1]
+            lp = float(bl.at[r["id"], "c_line_px"])
+            v = newest(sg, entry, lambda j: lp, P2); o["同じ値も山谷(入るまで)"] = "" if v is None else v[1]
         out.append(o)
     return pd.DataFrame(out)
 
 
 def target_part(ctx):
-    e0px = pd.to_numeric(rd("step_bj_pre.csv.gz").set_index("id").e0_px, errors="coerce").to_dict()
+    pre = rd("step_bj_pre.csv.gz").set_index("id"); e0px = pd.to_numeric(pre.e0_px, errors="coerce").to_dict(); e0t = pre.time_utc.to_dict()
     """利確: 文で作り直せる所だけ。(1) キリ番=1円ちょうどか (2) 山谷=その足の種類の左右2本以上の高値(安値)にその値段があるか (3) 入る値段と利確の間に、1時間足の越えられていない山谷(左右5本)が残っていないか。"""
     d, T = ctx["d"], ctx["T"]; bp = {}
     for tf, w in (("H1", 2), ("H4", 2), ("D", 2), ("H1w5", 5)):
@@ -209,9 +211,12 @@ def target_part(ctx):
             tf = name[src][0]; n = int(np.searchsorted(d.end[tf], entry, "right"))
             hit = lambda sd: (np.abs(d.arr[tf][1 if sd > 0 else 2][bp[(tf, sd)][bp[(tf, sd)] <= n - 3]] - tp) < 6e-4).any()
             o["exists"] = "○" if hit(sg) or (src == "日足の山谷" and hit(-sg)) else "×"
-        n = int(np.searchsorted(d.end["H1"], entry, "right")); p = bp[("H1w5", sg)]; p = p[(p <= n - 6) & (p >= n - 500)]
+        T0 = np.datetime64(e0t[r["id"]], "ns") if r["id"] in e0t else entry; assert T0 <= entry          # 表が壁を決める時刻(線は返した足)
+        n = int(np.searchsorted(d.end["H1"], T0, "right")); p = bp[("H1w5", sg)]; p = p[(p <= n - 6) & (p >= n - 500)]
         h = d.arr["H1"][1 if sg > 0 else 2][p]; c = d.arr["H1"][3]
-        between = [float(v) for q, v in zip(p, h) if sg * (v - px) > 5e-4 and sg * (tp - v) > 5e-4 and not (sg * (c[q + 1:n] - v) > PIP).any()]
+        c5 = d.arr["M5"][3]; b5 = np.searchsorted(d.end["M5"], T0, "right")   # 表と同じ: 山谷の足の後の5分足の終値が1pip以上先へ出たら越えた
+        gone = lambda q, v: (sg * (c[q + 1:n] - v) > PIP - EPS).any() or (sg * (c5[np.searchsorted(d.end["M5"], d.end["H1"][q], "right"):b5] - v) >= PIP - EPS).any()
+        between = [float(v) for q, v in zip(p, h) if sg * (v - px) > 5e-4 and sg * (tp - v) > 5e-4 and not gone(q, v)]
         o["nearer"] = len(between)
         q = e0px.get(r["id"]); o["nearer_ahead_of_e0"] = "" if q is None or np.isnan(q) else sum(sg * (v - q) > 5e-4 for v in between); rows.append(o)
     return pd.DataFrame(rows)

@@ -19,7 +19,13 @@ SEED = 20270108                                   # くじの種。引く前に�
 
 class NoFinal(Book):
     def near(self, i, n=CJF["NEAR"]):
-        return [g for g in Book.near(self, i, n + len(FINAL)) if g[0] not in FINAL][:n]
+        """FINAL32 と、A と B が同じ足(比べられない)の場面は相手に出さない。"""
+        out = FINAL | self.same_ab()
+        return [g for g in Book.near(self, i, n + len(out)) if g[0] not in out][:n]
+
+    def same_ab(self):
+        p = self.lines.pts
+        return set(p.id[(p.src == "行") & (p.ok == "○") & (p.A_t == p.B_t)])
 
 
 def moved_ids():

@@ -1,0 +1,7 @@
+picture,match,note
+docs/research/v7_scenes/step_cc/CC_01.png,yes,線のすぐ上までひげを出して、下で終えている。○で合う。帯を広くすると終値が帯の中に入り×になる
+docs/research/v7_scenes/step_cc/CC_02.png,yes,帯に戻った足も返した足も、下のひげがほとんど無い。×で合う
+docs/research/v7_scenes/step_cc/CC_03.png,yes,頭が左右の肩より高く、範囲の中で一番外。○で合う。左肩は小さめ
+docs/research/v7_scenes/step_cc/CC_04.png,yes,二つの山の前にもっと高い山がある。×で合う
+docs/research/v7_scenes/step_cc/CC_05.png,half,上の線はほぼ平らに見えるので三角の名は合う。ただ上の線は抜けた後に何度もまたがれている
+docs/research/v7_scenes/step_cc/CC_06.png,half,上下とも上がって狭まるのでウェッジの名は合う。下の線の左半分には値段が無く、線が遅れて始まる

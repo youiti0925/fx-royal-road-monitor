@@ -109,7 +109,9 @@ def recompute_all(R, line_ids, FS):
     for k in ITEMS: o.loc[line_ids, k] = R.loc[line_ids, k].values
     o.loc[line_ids, "pattern_break"] = R.loc[line_ids, "pattern_break"].values
     CL.WK = B2.pickles(PICKLES["k09"], "k09.pkl")
-    load, read_ = TB.load_facts, M3.read
+    load, read_ = TB.load_facts, M3.read; IN = B2.pickles(PICKLES["bm3"], "in_*of4.pkl")
+    unclear = {i for i, f, b in zip(o.id, o.line_name, o.K38_both2) if b not in ("", OK) and CL.isline(f)}
+    text = lambda i, pb: "形がはっきりしないので型の抜けに数えない" if i in unclear else IN[i]["pb_text"]   # BM と同じ。文の「逆の型」を K47_型 が読む
     if FS:
         CL.WK = {**CL.WK, **{i: FS[i][3] for i in line_ids}}
         TB.load_facts = lambda p: {**load(p), **{i: FS[i][1] for i in line_ids if i in load(p)}}
@@ -125,7 +127,7 @@ def recompute_all(R, line_ids, FS):
     try:
         for p in CL.PER:
             g = o[o.period == p]; ids = list(g.id)
-            why = {i: M3.with_pb(w, pb, "(まとめの表)") for i, w, pb in zip(ids, read_("items45_{p}.csv.gz", p).reindex(ids).K33_why, g.pattern_break)}
+            why = {i: M3.with_pb(w, pb, text(i, pb)) for i, w, pb in zip(ids, read_("items45_{p}.csv.gz", p).reindex(ids).K33_why, g.pattern_break)}
             out.append(CL.recompute_lines(g.reset_index(drop=True), p, dict(zip(ids, g.pattern_break)), why, dict(zip(ids, g.K33))))
     finally: TB.load_facts, M3.read = load, read_
     return pd.concat(out).set_index("id")
@@ -186,7 +188,7 @@ def main(mode=None, out="step_cm_trades.csv.gz", only_facts=False, limit=None):
     IN = B2.pickles(PICKLES["bm3"], "in_*of4.pkl"); X = B2.pickles(PICKLES["k09"], "tri_*of2.pkl")
     o = R.loc[tri_ids].reset_index(drop=True)
     b2t = rd("step_bn_items2.csv.gz").set_index("id")
-    why = {i: M3.with_pb(rd_why, R.at[i, "pattern_break"], "(まとめの表)") for i, rd_why in zip(tri_ids, rd("step_bn_items.csv.gz").set_index("id").loc[tri_ids, "K33_why"])}
+    why = {i: M3.with_pb(rd_why, R.at[i, "pattern_break"], IN[i]["pb_text"] if IN[i]["pb"] == R.at[i, "pattern_break"] else "形がはっきりしないので型の抜けに数えない") for i, rd_why in zip(tri_ids, rd("step_bn_items.csv.gz").set_index("id").loc[tri_ids, "K33_why"])}
     orig = M3.recompute
 
     def with_merged(T, facts):
