@@ -52,3 +52,20 @@ def test_results_must_say_which_method():
     assert not np("【ボリンジャー】の結果です。\n\n| 前 | 21% +3,990 pips |")
     assert not np("【線と箱】48 回で 32% +358 pips")
     assert not np("45 項目は止めています。前の「別ルート」という名前をやめます。")
+
+
+def test_inside_words_and_unread_results_are_stopped(tmp_path):
+    """所有者 M731。"""
+    import os
+    from report_gate import care_problems as cp
+    for bad in ("D61 を直しました", "K25 は終わり", "手順 CK が終わった", "dride85 の結果"):
+        assert cp(bad, tmp_path), bad
+    st = tmp_path / ".claude/state"
+    st.mkdir(parents=True)
+    (st / "inbox.jsonl").write_text("x")
+    res = "【王道】10 回で 3 勝 7 敗"
+    assert cp(res, tmp_path)
+    (st / "reader_ok").write_text("x")
+    os.utime(st / "inbox.jsonl", (1, 1))
+    assert not cp(res, tmp_path)
+    assert not cp("45 項目は止めています。", tmp_path)

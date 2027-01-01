@@ -68,6 +68,22 @@ def name_problems(message):
     return out
 
 
+INSIDE = re.compile(r"(?<![A-Za-z])(?:[KDP]\d{2}|dride\d+|r\d{2}|e2|s6|xA)(?![A-Za-z0-9])|手順 ?[A-Z]{2}|FIX_HISTORY|HANDOFF|RESULTS_LEDGER")
+
+
+def care_problems(message, root=ROOT):
+    """所有者 M731「配慮がない」。作業の番号を出さない。結果は、中身を知らない係に読ませてから出す。"""
+    body = re.sub(r"「[^」]*」|^>.*$|`[^`]*`", "", message, flags=re.M)
+    out = []
+    got = sorted(set(INSIDE.findall(body)))
+    if got:
+        out.append(f"所有者に分からない作業の番号・名前がある:{'、'.join(got)}。普通の言葉に直す。")
+    ok, last = root / ".claude/state/reader_ok", root / ".claude/state/inbox.jsonl"
+    if RESULT.search(body) and re.search(r"\d", body) and last.exists() and (not ok.exists() or ok.stat().st_mtime < last.stat().st_mtime):
+        out.append("結果の数字があるのに、中身を知らない係に読ませていない(docs/READER_CHECK.md)。読ませて直してから出す。")
+    return out
+
+
 def last_message(data):
     if data.get("last_assistant_message"):
         return data["last_assistant_message"]
@@ -87,7 +103,7 @@ def main():
     owner = (ROOT / "research_pdca/materials/owner_messages.txt").read_text(encoding="utf-8")
     n = (ROOT / "docs/research/DEFECTS.csv").read_text(encoding="utf-8").count(",open")
     msg = last_message(data)
-    bad = problems(msg, owner, n) + picture_problems(msg) + name_problems(msg)
+    bad = problems(msg, owner, n) + picture_problems(msg) + name_problems(msg) + care_problems(msg)
     if bad:
         print("\n".join(bad), file=sys.stderr)
         return 2
