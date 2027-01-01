@@ -50,7 +50,9 @@ if __name__=='__main__':
     fig.suptitle('見本・実験・観測専用・入ってよいではない  「この波形の時」を過去から探す(5分足6時間。黒い線=抜けて戻った線。右端=場面の時刻。後の足は描いていない。勝ち負けはまだ数えていない)',fontsize=11,x=.01,ha='left')
     fig.tight_layout(rect=(0,0,1,.96));import os;o='docs/research/v7_scenes/step_bk';os.makedirs(o,exist_ok=True);fig.savefig(o+'/BK_sample.png')
     print('場面',len(I),'今',I.id[q],'基準のずれ',round(float(base),2),[(I.id[k],round(float(s),1)) for k,s in show])
-    n=[];qs=rng.choice(np.where(I.t>=pd.Timestamp('2022-08-01'))[0],200,replace=False)
+    day=I.t.dt.floor('D').values.astype('datetime64[D]').astype(int);T=I.t.values
+    qs=rng.choice(np.where(I.t>=pd.Timestamp('2023-02-01'))[0],200,replace=False);n=[]
     for z in qs:
-        s=np.array([v for _,v in near(int(z))]);n.append([(s>=t).sum() for t in(80,70,60,50,40)])
-    print('1つの場面に、違う日で似た物がいくつあるか(まん中) 80/70/60/50/40%以上',np.median(n,0),'0個の割合',(np.array(n)==0).mean(0).round(2))
+        ok=T<T[z]-np.timedelta64(24,'h');sc=100*(1-np.sqrt(((X[ok]-X[z])**2).mean(1))/base);dd=day[ok]
+        n.append([len(np.unique(dd[sc>=t])) for t in(80,70,60,50,40)])
+    n=np.array(n);print('1つの場面に、24時間以上前の違う日で似た物がいくつあるか 80/70/60/50/40%以上 まん中',np.median(n,0),'0個の割合',(n==0).mean(0).round(2),'30個以上の割合',(n>=30).mean(0).round(2))
