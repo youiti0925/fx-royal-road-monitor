@@ -195,7 +195,7 @@ def random_part():
             k0 = int(R.randint(300, b.n - 3000)); line_off = R.uniform(-.08, .08)
             for side in (1, -1):
                 entry = float(b.entry_px(side, "o")[k0]); d_s = R.uniform(.008, .3); d_t = R.uniform(.02, .9)
-                stop = round(entry - side * d_s, 3); tp = round(entry + side * d_t, 3); line = np.full(len(F["c"]), round(float(b.bo[k0]) - side * abs(line_off), 3))
+                stop = round(entry - side * d_s, 3); tp = round(entry + side * d_t, 3); line = round(float(b.bo[k0]) - side * abs(line_off), 3) + (k0 % 5 - 2) * .002 * (np.arange(len(F["c"])) - np.searchsorted(F["end"], b.t[k0], "right"))   # 斜めの線も混ぜる
                 o, h, l = (b.exit_px(side, k) for k in "ohl"); kinds["入った足の始値が損切りの外"] += int(side * (o[k0] - stop) <= 0)
                 k = E.exit_xA(b, side, k0, stop, tp)[0]
                 if k is not None:
