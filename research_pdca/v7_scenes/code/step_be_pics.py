@@ -116,7 +116,7 @@ def draw(d, daily, name, row):
             lo, hi = ax.get_ylim()
             if wv["band_hi_px"] >= lo and wv["band_lo_px"] <= hi:
                 ax.axhspan(wv["band_lo_px"], wv["band_hi_px"], color="#90caf9", alpha=.18); ax.set_ylim(lo, hi)
-                ax.text(0, min(hi, wv["band_hi_px"]), "K09・K40 4時間足の戻りの帯(K31)", fontsize=8, color="#0d47a1", va="top")
+                ax.text(0, min(hi, wv["band_hi_px"]), ("K40が使う4時間足の戻りの帯(K31の文では失効)" if "戻りの帯B(K31): 失効" in row.K09_why else "K09・K40 4時間足の戻りの帯(K31)"), fontsize=8, color="#0d47a1", va="top")
         # K39 山谷: ○=新しい読み、×=前のアプリ
         if t in (tf, "H1"):
             m = max(0, n - 1000); o_, h_, l_, c_ = (v[m:n] for v in d.arr[t]); H, L = read.pivots(d, t); k = read.WING[t]
@@ -152,6 +152,16 @@ def draw(d, daily, name, row):
     print(name, row.id, p.stat().st_size // 1024, "KB", flush=True)
 
 
+_K53 = {}
+
+
+def k53_line(row, k):
+    """手順BAの K53 の案(s1〜s5)を差し込んで付け直した答え。値段・線は出さない。"""
+    if row.period not in _K53: _K53[row.period] = TB.read_table(HERE / f"tables/step_be_k53_{row.period}.csv.gz").set_index("id")
+    r = _K53[row.period].loc[row.id]
+    return "別の係の K53(入る前の決め)を差し込んだ案: " + " ".join(f"{n}={r[f'{k}_{n}_今']}" for n in ("s1", "s2", "s3", "s4", "s5"))
+
+
 def draw_text(fig, row):
     def short(s, n):
         s = str(s).replace("〔渡せていない項目: K53〕", "")
@@ -167,9 +177,9 @@ def draw_text(fig, row):
         ("K45 指標は状態で読む", f"今={row.K45} 案v2={row.K45_v2_range_walk}", row.K45_why),
         ("K47 8項目の記録", f"{row.K47}(○{row.K47_agree} ×{row.K47_disagree} 分からない{row.K47_unknown})",
          " ".join(f"{k}{row[f'K47_{k}']}" for k in C.EIGHT) + "。" + "".join(f" [{k}]{short(row[f'K47_{k}_why'], 44)}" for k in C.EIGHT if row[f'K47_{k}'] != "○")),
-        ("K48 割れたら入らない", f"今={row.K48} 案v2(分からないが1つでも)={row.K48_v2_any_unknown}", row.K48_why),
+        ("K48 割れたら入らない", f"今={row.K48} 案v2(分からないが1つでも)={row.K48_v2_any_unknown}", row.K48_why + "\n" + k53_line(row, "K48")),
         ("K49 5軸", f"m1={row.K49_m1} m2={row.K49_m2_supporting_line}", " ".join(f"{k}{row[f'K49_{k}']}" for k in C.AXES) + "。" + row.K49_why),
-        ("K50 6問", f"m1={row.K50_m1} m2={row.K50_m2_q1_same}", " / ".join(f"{q}={row[f'K50_{q}']}" for q in C.QS)),
+        ("K50 6問", f"m1={row.K50_m1} m2={row.K50_m2_q1_same}", " / ".join(f"{q}={row[f'K50_{q}']}" for q in C.QS) + "\n" + k53_line(row, "K50")),
     ]
     fig.text(.635, .968, "(理由の文の中の時刻は UTC。絵の横軸と題は日本時間)", fontsize=9, va="top", color="#616161")
     y = .950
