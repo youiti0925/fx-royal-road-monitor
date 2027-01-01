@@ -127,6 +127,7 @@ def scene_row(d, x, r):
     if ic < i0: notes.append("表の抜けの時刻より前にまたいでいた")
     ia, edge = wave_start(far, near, ic, u)
     if edge: notes.append("Aは後ろの端(288本か足の始まり)")
+    if e - ic >= BACK: notes.append("抜けが288本より前(Aは抜ける前ではない)")
     if r.after_touch_t:
         it = int(np.searchsorted(e5, NS(r.after_touch_t), "right")) - 1
         if it < ic: it = e; notes.append("戻りの時刻が抜けの足より前なので今までで見た")
@@ -139,6 +140,7 @@ def scene_row(d, x, r):
     measure(d, sg, line, ia, ib, i_c, e, u, o, c_close)
     o["ok"] = "○"; o["break_ago_bars"] = e - ic
     n = count_bottoms(far, near, ib, e, u); o["bottoms"] = "一つ" if n == 1 else "二つ" if n == 2 else "三つ以上"
+    if o["A_pos"] > 0: notes.append("Aが線の先側にある(抜ける前の形が無い)")
     if o["A_pos"] > -1: notes.append("Aが線の手前1本分に足りない")
     if o["B_pos"] < 1: notes.append("抜けの大きさが1本分に足りない")
     if i_c == e: notes.append("C=今の足")
@@ -313,7 +315,7 @@ def pics():
             g.ellipse([px_ - 4, py_ - 4, px_ + 4, py_ + 4], fill=BP.BLACK)
             up = (k == "B") == (sg > 0)
             if k == "D": up = sg > 0
-            for off, dx in [(o_, d_) for d_ in (0, 1, -1, 2) for o_ in (20, 40, -20, -40)]:
+            for off, dx in [(o_, d_) for d_ in (0, 1, -1, -2, -3) for o_ in (20, 40, -20, -40)]:
                 cx = min(max(px_ + dx * 24, x0 + 12), x1 - 12); cy = min(max(py_ - off if up else py_ + off, y0 + 12), y1 - 12)
                 if all(abs(cx - a_) > 22 or abs(cy - b_) > 22 for a_, b_ in placed): break
             placed.append((cx, cy)); g.line([(px_, py_), (cx, cy)], fill=BP.RED, width=1)
