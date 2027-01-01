@@ -2,7 +2,7 @@
 対象: 数える表の主と重ね(三角の行も)。使うのは入る時刻までに閉じた足だけ。
 今の型の点: 首の型(首の行: read.necks の山谷と間の首の点) / 三角の行(step_bl_tri の2本の端と間の触れ) / 線の型(pattern_name がある行: 2本の端と触れ)。型の点は場面の時刻の読み。
 骨格: 前のアプリの写し wave2/code/old_port.py の swings(左右3本)→ zigzag(0.8ATR・間3本)。直近12個の打ち切りと未確定の先端は使わない(AI の仮)。
-K39_zz_match = 型の点のうち骨格にもある数/全部(同じ山谷の別、±2本、値段 0.25ATR 以内=AI の仮)。K39 = 全部合う○ / 1つでも合わない× / 型が無い 対象外。
+K39_zz_match = 型の点のうち骨格にもある数/全部(同じ山谷の別、±2本、値段 0.25ATR 以内=AI の仮)。K39 = 型の点の4分の3以上が骨格にある○ / 未満× / 型が無い 対象外(AI(設計)の決め)。K39_all = 全部合う○(前の K39)。
 K39_big_name = 1つ上の足(M5→M15、M15→H1)の線の型と首の型の名前と向き。
 K39_rsi_div / K39_macd_weak: 入る向きの側(売り=山、買い=谷)の最後の2点で、値段は同じか伸びた(0.25ATR まで同じ扱い)のに RSI(14) / MACD(12,26,9)ヒストが弱くなった=○、そうでない=×、2点無い=対象外。
   型がある行は型の点、無い行は場面の足の最後の2つの確定した山谷(入る時刻)。
@@ -157,10 +157,10 @@ def one(d, d2, r):
     if pts:
         zz, atr = skeleton(d, tf, n, min(p[0] for p in pts))
         hit = [any(k == kk and abs(i - j) <= 2 and abs(p - pp) <= .25 * atr + 1e-9 for j, pp, kk in zz) for i, p, k in pts]
-        o.update(K39=OK if all(hit) else NG, K39_zz_match=f"{sum(hit)}/{len(hit)}", K39_name=name, K39_points=" ".join(f"{str(d.end[tf][i])[:16]}:{k}:{p:.3f}:{int(m)}" for (i, p, k), m in zip(pts, hit)))
+        o.update(K39=OK if 4 * sum(hit) >= 3 * len(hit) else NG, K39_all=OK if all(hit) else NG, K39_zz_match=f"{sum(hit)}/{len(hit)}", K39_name=name, K39_points=" ".join(f"{str(d.end[tf][i])[:16]}:{k}:{p:.3f}:{int(m)}" for (i, p, k), m in zip(pts, hit)))
         use = pts
     else:
-        o.update(K39=NA, K39_zz_match="", K39_name=name, K39_points="")
+        o.update(K39=NA, K39_all=NA, K39_zz_match="", K39_name=name, K39_points="")
         H, L = read.pivots(d, tf); _, h, l, _ = d.arr[tf]; w = read.WING[tf]
         use = [(q, float(h[q]), "H") for q in sorted(H) if q + w <= n - 1][-2:] + [(q, float(l[q]), "L") for q in sorted(L) if q + w <= n - 1][-2:]
     o["K39_rsi_div"], o["K39_macd_weak"], o["K39_div_points"] = weak(d, tf, use, sg, n, {})
@@ -184,11 +184,15 @@ def chunk():
 def table():
     done = pickle.loads((WORK / "done.pkl").read_bytes()); R = rows(); assert {r["id"] for r in R} == set(done)
     X = pd.DataFrame([dict({k: r[k] for k in ("id", "形", "数える組", "向き", "入る時刻_utc", "線の種類")}, **done[r["id"]]) for r in R])
+    m = X.K39_zz_match.str.split("/", expand=True)                       # 控えが前の決まりでも、点の数から付け直す
+    has = X.K39_zz_match != ""; hit, tot = m[0][has].astype(int), m[1][has].astype(int)
+    X["K39_all"] = NA; X.loc[has, "K39_all"] = np.where(hit == tot, OK, NG)
+    X["K39"] = NA; X.loc[has, "K39"] = np.where(4 * hit >= 3 * tot, OK, NG)
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順DR。K39 の比べる列(止めに使わない)。入る時刻までの足だけ。勝ち負けは無い。作り方 code/step_dr_cols.py。\n"
     (TAB / "step_dr_cols.csv.gz").write_bytes(__import__("gzip").compress((head + X.to_csv(index=False)).encode(), mtime=0))
     for nm, z in (("全部", X), ("主", X[X["数える組"] == "主"])):
         print(nm, len(z), z.K39_src.value_counts().to_dict())
-        for c in ("K39", "K39_rsi_div", "K39_macd_weak", "K39_big_side"): print("  ", c, z[c].value_counts().to_dict())
+        for c in ("K39", "K39_all", "K39_rsi_div", "K39_macd_weak", "K39_big_side"): print("  ", c, z[c].value_counts().to_dict())
         a = z[z.K39 != NA]; m = a.K39_zz_match.str.split("/", expand=True).astype(int)
         print("   型の点", int(m[1].sum()), "骨格にもある", int(m[0].sum()), f"({100 * m[0].sum() / m[1].sum():.1f}%)", "型の出どころ別の合った割合", {k: f"{100 * m.loc[g.index, 0].sum() / m.loc[g.index, 1].sum():.0f}%" for k, g in a.groupby("K39_src")})
     print("型を作り直せない(対象外になった型の行)", X[(X.K39 == NA) & (X.K39_src != "型なし")].K39_name.value_counts().to_dict())
