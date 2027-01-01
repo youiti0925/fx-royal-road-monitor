@@ -1,0 +1,19 @@
+picture,matches_eye,note
+docs/research/v7_scenes/step_cl/CL_01.png,yes,1 は上がりながら狭まる形、2 は大きい三角。どちらも線に乗る
+docs/research/v7_scenes/step_cl/CL_02.png,half,3 は目で見て三角。4 は上の線の前の 2 点が横ばいの所で、ウェッジとしては弱い
+docs/research/v7_scenes/step_cl/CL_03.png,half,5 はきれい。6 は下の 2 点が同じ 1 つの底で、2 回触れたとは言えない
+docs/research/v7_scenes/step_cl/CL_04.png,half,7 は×で合う。8 は目では上が平らな三角に見えるのに×
+docs/research/v7_scenes/step_cl/CL_05.png,yes,9・10 とも片側 1 点だけ。×で合う
+docs/research/v7_scenes/step_cl/CL_06.png,half,11 は後半が狭まる形に見えるが上は 1 点。12 は×で合う
+docs/research/v7_scenes/step_cl/CL_07.png,yes,13・14 とも目で見て分かる
+docs/research/v7_scenes/step_cl/CL_08.png,yes,15・16 とも目で見て分かる
+docs/research/v7_scenes/step_cl/CL_09.png,half,17・18 の線は値段の所にある。4 条件の中身はこの絵だけでは確かめられない
+docs/research/v7_scenes/step_cl/CL_10.png,half,20 の線は何度も触れていて合う。19 は 4 条件の中身が絵で分からない
+docs/research/v7_scenes/step_cl/CL_OLD_01.png,yes,CE4・CE8 とも線に 3 回以上触れて狭まる
+docs/research/v7_scenes/step_cl/CL_OLD_02.png,yes,旗も、大きい上げの後の三角も見える。離れた役割の線を数えないのも合う
+docs/research/v7_scenes/step_cl/CL_OLD_03.png,half,CE11 は×で合う。CE12 は上の線の前の 2 点が型の始まる前の所
+docs/research/v7_scenes/step_cl/CL_OLD_04.png,yes,CE17 は下が 1 点で×。CE19 は平行な旗
+docs/research/v7_scenes/step_cl/CL_OLD_05.png,yes,CE20 は下が平らな三角。CG5 の遠い線を数えないのは合う
+docs/research/v7_scenes/step_cl/CL_OLD_06.png,yes,CG10 も、前に×になっていた CG17 も三角に見える
+docs/research/v7_scenes/step_cl/CL_OLD_07.png,yes,CG18・CG19 とも線に乗っている
+docs/research/v7_scenes/step_cl/CL_OLD_08.png,half,CG20 は三角に見える。CG21 は小さい三角に見えるのに下が 1 点で×
