@@ -12,3 +12,5 @@ D45,docs/research/v7_scenes/step_fx/FX_05.png,K24,X2430 R1878,R1746 X0097,half,R
 D70,docs/research/v7_scenes/step_fx/FX_06.png,K33 K38,X1645 X4713,X1312 X4585,yes,首の線の場面が、その首を作った型で答えている
 D35,docs/research/v7_scenes/step_fx/FX_07.png,K40,4 場面,,yes,反転の足の先から帯までの幅が題に出る(0.0・0.0・28.8・29.9 pips と、4 時間足の普段の値幅の何本分か)
 D70,docs/research/v7_scenes/step_fx/FX_08.png,K33 K38,2 場面(1 段目・3 段目),2 場面(2 段目・4 段目),yes,首の線の場面が、その首を作った型で答えている。FX_06 と合わせて ○ 4・× 4
+D21,docs/research/v7_scenes/step_fx/FX_09.png,K24 K43,X2603 X3369,X1735 X2794,yes,戻りの後に小さいひげの足で返して ○、戻ったが型の足が無く ×。戻り 1 回目で浅い物は ○、3 回目で深い物は ×。矢印の足は全部、線の帯に掛かっている
+D45,docs/research/v7_scenes/step_fx/FX_11.png,K24,X3912 X4346 R1867 R1708 X3273 X3027,,yes,6 場面とも、線から 5.6〜28.6 pips 離れた後に帯へ戻り、触れて返している。離れた終値の矢印も線からの幅も合う
