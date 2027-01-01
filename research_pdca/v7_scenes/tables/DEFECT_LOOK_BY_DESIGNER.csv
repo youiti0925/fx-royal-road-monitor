@@ -10,3 +10,5 @@ D50,docs/research/v7_scenes/step_fx/FX_03.png,K31,X3530 X5906,R1417 X0322,yes,�
 D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,K31,,X1616 X3111 X4713 X6505,yes,× は帯に届いていない、または戻し切って失効
 D45,docs/research/v7_scenes/step_fx/FX_05.png,K24,X2430 R1878,R1746 X0097,half,R1746 と X0097 は離れた幅が 1.1 pips で、目では離れたと言えない。決まり(帯の幅より大きい)には合う。離れた幅の列で分けて見る
 D70,docs/research/v7_scenes/step_fx/FX_06.png,K33 K38,X1645 X4713,X1312 X4585,yes,首の線の場面が、その首を作った型で答えている
+D35,docs/research/v7_scenes/step_fx/FX_07.png,K40,4 場面,,yes,反転の足の先から帯までの幅が題に出る(0.0・0.0・28.8・29.9 pips と、4 時間足の普段の値幅の何本分か)
+D70,docs/research/v7_scenes/step_fx/FX_08.png,K33 K38,2 場面(1 段目・3 段目),2 場面(2 段目・4 段目),yes,首の線の場面が、その首を作った型で答えている。FX_06 と合わせて ○ 4・× 4

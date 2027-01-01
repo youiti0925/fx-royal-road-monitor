@@ -35,3 +35,9 @@ docs/research/v7_scenes/step_fy/TRY_K22.png,half,斜めの線が描いていな�
 docs/research/v7_scenes/step_fy/TRY_K23.png,half,理由が表の名前だけ。役割の変わった線の帯(a_px・d_px)が描いていない
 docs/research/v7_scenes/step_fy/TRY_K24.png,yes,抜けた足・戻りの始まり・返した足が色の帯で見える。○ の2つはひげで返した足があり、× の2つは返す足が無いまま入っている
 docs/research/v7_scenes/step_fy/TRY_K27.png,half,抜けた足の時刻は出るが、抜けた線が描いていない。理由が「0.645 / ○ / ○」で、step10 が何か分からない
+docs/research/v7_scenes/step_fy/TRY_K10_v2.png,yes,4 場面とも、入る値段から先で一番近い日足・週足の山谷か 1 円の所に橙の線。37.4・86.3 は ○、26.4・42.1 は ×(普段の値幅 3 本分が境目)で文と絵が合う。作りかけの日足も薄く出る
+docs/research/v7_scenes/step_fy/TRY_K13_v2.png,half,中身は合う:2 場面 12 枚とも、山 2 つ・谷 2 つの並びを目で読んだ形(上・下・レンジ)と文が同じ。直す所:週足と日足の題が重なって読めない、上の赤い文にプログラムの名前が出ている
+docs/research/v7_scenes/step_fy/TRY_K17_v2.png,yes,4 本とも線の端が一番外の山谷で、両端は 20 本以上離れ、間でも触れている。R2407 は 1 か所だけヒゲが線を 5 pips 突き抜けるが、終値は抜けていない
+docs/research/v7_scenes/step_fy/TRY_K18_v2.png,yes,○ の 2 本は始まりがその窓で一番外。× の 2 本は灰色の線の方が外で急。X3638 は右端だけ見ると灰色の 1 本がわずかに外(始まりは同じ点)
+docs/research/v7_scenes/step_fy/TRY_K25_v6.png,half,○ の 2 つは狭くなる形が無く合う。R0420 は 2 本の間で × が合う。R1714 の × も合うが、理由の文が違う:132.350 は上 132.381 と下 132.103 の間にいるのに「逆の側の線を抜けている」と書いてある
+docs/research/v7_scenes/step_fy/TRY_K38.png,half,○ × は 4 場面とも目と合う。直す所:山谷に丸が無い。X0010 は文が「二つの山」、名前の欄が「三尊」

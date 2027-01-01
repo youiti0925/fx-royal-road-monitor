@@ -1,4 +1,4 @@
-"""実験・観測専用。手順FX の足りない絵 6 枚(1 枚 4 場面)。入る足の後は描かない。値段の決め(出る所・取る所)は描かない。python3 -B step_fx_pics.py k14|k31|k24|d70"""
+"""実験・観測専用。手順FX の足りない絵 6 枚(1 枚 4 場面)。入る足の後は描かない。値段の決め(出る所・取る所)は描かない。python3 -B step_fx_pics.py k14|k31|k24|d70|k40|d70b(後の 2 枚は右の三角=入る足の始値まで)"""
 import re, sys, importlib.util
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -109,5 +109,37 @@ def d70():
         pad(ax); typ = re.search(r"場面の型=(\S+?)\(", why)[1]
         ax.set_title(f"{i}  {M.at[i, '向き']}  {tf}  入る {jst(str(Tn))}  場面の型={typ}  K33 {X.at[i, 'K33_main']} K34 {X.at[i, 'K34_main']} K38 {X.at[i, 'K38_main']} K39 {X.at[i, 'K39_main']}\n" + why.split("。", 1)[1][:90], fontsize=9, loc="left")
     save(fig, "FX_06.png", "首の線の場面: その首を作った型。紫=首、点=型の山(谷)。上 2 つは × → ○、下 2 つは ×")
+
+def k40():
+    d = load_d(); G = rd("step_fg_k40.csv.gz"); P = G.loc[POOL.index]; q = P[P.K40_side == "○"]; dist = q.先からの距離_pips.astype(float).sort_values(kind="stable")
+    pick = spread(list(dist[dist == dist.iloc[0]].index), 2) + list(dist.index[-2:])
+    fig, axs = plt.subplots(4, 1, figsize=(12, 14))
+    for ax, i in zip(axs, pick):
+        r = q.loc[i]; Tn = ns(M.at[i, "入る時刻_utc"][:16]); tf = {"5分足": "M5", "15分足": "M15"}[r.足の分足]; n = d.n_at(tf, Tn); end = d.end[tf]
+        j = int(np.searchsorted(end, ns(r.足の時刻), "left")); a = max(0, min(j - 30, n - 60)); candles(ax, d.arr[tf], end, a, n); buy = M.at[i, "向き"] == "買い"
+        lo, hi = float(r.帯_下), float(r.帯_上); ax.axhspan(lo, hi, color="#ffd54f", alpha=.4); ax.text(0, hi, f"帯 {lo:.3f}〜{hi:.3f}", fontsize=8, va="bottom")
+        px = float(M.at[i, "入る値段"]); ax.plot([n - a], [px], "k>", ms=7); ax.text((n - a) * 1.01, px, f"入る値段 {px:.3f}", fontsize=8, va="top")
+        tip = d.arr[tf][2 if buy else 1][j]; mark(ax, j - a, tip, "反転の足", -22 if buy else 22, "#c0392b"); pad(ax)
+        ax.set_title(f"{M.at[i, '向き']}  {r.足の分足}  入る {jst(str(Tn))}  {r.帯の名前}  {r.足の種類}\n反転の足の先から帯まで {float(r.先からの距離_pips):.1f}pips(4 時間足の普段の値幅の {float(r.先からの距離_ATR4h):.2f} 本分)", fontsize=10, loc="left")
+    save(fig, "FX_07.png", "帯の中の反転の足 ○: 上 2 つは先が帯に近い、下 2 つは遠い。黄=帯。右の三角=入る足の始値")
+
+def d70b():
+    d = load_d(); X = rd("step_fs_cols.csv.gz"); P = X.loc[POOL.index]; P = P[P.首の線の場面 == "○"]
+    used = {"X1645", "X4713", "X1312", "X4585"}        # FX_06 に出した場面
+    up = [i for i in P[(P.K38_main == "○") & (P.K38_根拠 == "場面の型")].index if i not in used]; no = [i for i in P[P.K38_main == "×"].index if i not in used]
+    u, v = spread(up, 2), spread(no, 2); pick = [u[0], v[0], u[1], v[1]]
+    fig, axs = plt.subplots(4, 1, figsize=(12, 14))
+    for ax, i in zip(axs, pick):
+        why = X.at[i, "K38_理由"]; tf = re.search(r"\((\w+?)足\)", why)[1]; neck = float(re.search(r"首([\d.]+)", why)[1]); Tn = ns(M.at[i, "入る時刻_utc"][:16]); n = d.n_at(tf, Tn); end = d.end[tf]; h, l = d.arr[tf][1], d.arr[tf][2]
+        pts = []
+        for md, hm, px in re.findall(r"(\d\d-\d\d) (\d\d:\d\d) (\d+\.\d{3})", why):
+            px = float(px); hit = [j for j in range(max(0, n - 600), n) for off in (0, 9) if str(end[j] + np.timedelta64(off, "h"))[5:16] == f"{md}T{hm}" and min(abs(h[j] - px), abs(l[j] - px)) < 6e-4]
+            if not hit: hit = [j for j in range(max(0, n - 600), n) if min(abs(h[j] - px), abs(l[j] - px)) < 6e-4][-1:]
+            if hit: pts.append((hit[-1], px))
+        a = max(0, min([j for j, _ in pts] + [n - 40]) - 20); candles(ax, d.arr[tf], end, a, n); level(ax, n - a, neck, f"首 {neck:.3f}", "#6a1b9a")
+        for k, (j, px) in enumerate(pts): top = abs(h[j] - px) <= abs(l[j] - px); mark(ax, j - a, px, f"点{k + 1}", 16 if top else -16, "#000")
+        entry = float(M.at[i, "入る値段"]); ax.plot([n - a], [entry], "k>", ms=7); pad(ax); typ = re.search(r"場面の型=(\S+?)\(", why)[1]
+        ax.set_title(f"{M.at[i, '向き']}  { {"M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足"}.get(tf, tf)}  入る {jst(str(Tn))}  首を作った型={typ}\n下の足の反転の型 {X.at[i, 'K33_main']}  高さがそろう {X.at[i, 'K34_main']}  どの型か認識 {X.at[i, 'K38_main']}  形として認識 {X.at[i, 'K39_main']}", fontsize=10, loc="left")
+    save(fig, "FX_08.png", "首の線の場面: その首を作った型で答える。紫=首、点=型の山(谷)。右の三角=入る足の始値")
 
 globals()[sys.argv[1]]()

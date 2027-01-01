@@ -199,6 +199,10 @@ def words(tab, got, bad):
 # 後から来る表。あれば新しい元、無ければ設定の元のまま。どちらを使ったかは TABLE_SOURCES.csv の「入力:」の行と 1 行目の文に書く
 USED = {}                                                           # 表の名前 -> 使ったファイル(None = まだ無い)
 SHAPES = ("e2", "c", "c_cf")
+RECORD = {"step_fz_marks": ("足が無くて遅れた分", "理由_足欠け", "合図の足から入るまでの分", "理由_分", "山の内側へ戻っている", "理由_戻り", "入る値段と山の差pips", "理由_値段差", "戻った1分足の数", "理由_戻り足数")}
+NAMES = "step_fs8_names"          # 型の名前(縦持ち: id・型を見る項目・前の名前・新しい名前)。記録の列。○× は変わらない
+EXTRA = {}                        # 表の行をそのまま 1 id 1 欄にまとめた記録の列
+BEFORE = {}                       # 前の値の列
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
            "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX")}
@@ -208,7 +212,7 @@ WHY42 = "抜けの始まり+前に外で閉じた本数+K42_確認の足の時�
 
 def newer(tab, P, ids, bad):
     """後から来る表を設定に差し込む。行が足りない・id が違う・列が無い・言葉が違う時は bad に足す(つながない)。"""
-    USED.clear(); P = [dict(x) for x in P]; base = {i for v in ids.values() for i in v}
+    USED.clear(); BEFORE.clear(); P = [dict(x) for x in P]; base = {i for v in ids.values() for i in v}
 
     def open_(name, must, cols=()):
         f = next((q for q in (tab / f"{name}.csv.gz", tab / f"{name}.csv") if q.exists()), None); USED[name] = f
@@ -241,16 +245,31 @@ def newer(tab, P, ids, bad):
     old = [x for x in P if "step_fs4_cols" in (x["元の表"], x["理由の表"], x["内訳の表"])]
     need = {x["列"] for x in old if x["元の表"] == "step_fs4_cols"} | {c for x in old if x["理由の表"] == "step_fs4_cols" for c in x["理由の列"].split("+") if c}
     near = ("軸_型の値段", "軸_型_距離pips", "軸_型の近さ")
-    t, full = open_("step_fs6_cols", SHAPES, (*sorted(need), *near)) if old else (None, ())
-    if old and USED["step_fs6_cols"] is None: bad.append("新しい表 step_fs6_cols がまだ無い(K33・K34・K38・K39・軸_型の近さ)")
+    names = ("K38_name", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_dir")        # fs9 で型の名前が新しくなる値の列。前の値は _前 に残す
+    t, full = open_("step_fs9_cols", SHAPES, (*sorted(need), *near, *names)) if old else (None, ())
+    if old and USED["step_fs9_cols"] is None: bad.append("新しい表 step_fs9_cols がまだ無い(K33・K34・K38・K39・軸_型の近さ)")
     if t is not None:
+        six = load(tab, "step_fs6_cols")                              # 型の名前が替わるだけ。答えは fs6 と全部の行で同じでなければ止まる
+        if six is None: bad.append("新しい表 step_fs9_cols: 照らす step_fs6_cols が無い")
+        else:
+            a, b = t.set_index("id"), six.set_index("id")
+            if set(a.index) != set(b.index): bad.append(f"新しい表 step_fs9_cols: fs6 と行が違う {len(set(a.index) ^ set(b.index))}行")
+            for c in ("K33_main", "K34_main", "K38_main", "K39_main", "軸_型の近さ"):
+                ii = a.index.intersection(b.index); d = list(ii[a.loc[ii, c] != b.loc[ii, c]])
+                if d: bad.append(f"新しい表 step_fs9_cols: 答えが fs6 と違う {c} {len(d)}行 {d[:3]}")
         for x in old:
             if x["形"] in full:
-                for c in ("元の表", "理由の表", "内訳の表"): x[c] = x[c].replace("step_fs4_cols", "step_fs6_cols")
+                for c in ("元の表", "理由の表", "内訳の表"): x[c] = x[c].replace("step_fs4_cols", "step_fs9_cols")
         odd = sorted(set(t["軸_型の近さ"]) - {"○", "×", "対象外"})
-        if odd: bad.append(f"新しい表 step_fs6_cols: 軸_型の近さ の言葉が違う {odd[:3]}")
+        if odd: bad.append(f"新しい表 step_fs9_cols: 軸_型の近さ の言葉が違う {odd[:3]}")
         for sh in full:
-            for c in near: value(c, sh, "step_fs6_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
+            for c in near: value(c, sh, "step_fs9_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
+            for c in names:
+                for x in rows(c, (sh,), "値"): value(c + "_前", sh, x["元の表"], x["列"], "前の名前の値")
+                value(c, sh, "step_fs9_cols", c, "型の名前が新しい方")
+        f = next((q for q in (tab / "step_ee_marks.csv.gz", tab / "step_ee_marks.csv") if q.exists()), None)
+        if f is not None:                                             # K38_dir の前の値(つないだ事が無い列。無い行は空)
+            e = load(tab, "step_ee_marks"); v = dict(zip(e["id"], e["K38_dir"])); BEFORE["K38_dir_前"] = {i: v.get(i, "") for i in base}
 
     t, full = open_("step_fw_k36why", SHAPES, ("K36_turn", "理由"))
     if t is not None:
@@ -275,6 +294,25 @@ def newer(tab, P, ids, bad):
         if t is not None:
             for sh in full:
                 for c in cols: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
+    for name, cols in RECORD.items():
+        t, full = open_(name, SHAPES, cols)
+        if t is not None:
+            for sh in full:
+                for c in cols: value(c, sh, name, c, "記録の列。○×の数・判定に入れない")
+
+    EXTRA.clear(); f = next((q for q in (tab / f"{NAMES}.csv.gz", tab / f"{NAMES}.csv") if q.exists()), None); USED[NAMES] = f
+    t = None if f is None else load(tab, NAMES)                      # まだ無い間は何も足さない
+    if t is not None:
+        miss = [c for c in ("id", "型を見る項目", "前の名前", "新しい名前") if c not in t]
+        odd = [] if miss else sorted(set(t["id"]) - base)
+        if miss: bad.append(f"新しい表 {NAMES}: 列が無い {miss}")
+        elif odd: bad.append(f"新しい表 {NAMES}: id が違う {len(odd)}行 {odd[:3]}")
+        else:
+            for col, src in (("型の名前_前", "前の名前"), ("型の名前_新", "新しい名前")):
+                v = {}
+                for i, place, n in zip(t["id"], t["型を見る項目"], t[src]): v.setdefault(i, []).append(f"{place}={n}")
+                EXTRA[col] = {i: " / ".join(v.get(i, [])) for i in base}
+
     # K31 の始点の直し(BD)。比べる列(step_fp3_k31)より後に当てる。無い時は止まる
     if any(x["項目"] == "K31" and x["種類"] == "答え" for x in P):
         words = ("○", "×", "まだ", "対象外")
@@ -414,6 +452,7 @@ def build(tab):
                 if w: d.append(f"{i}:{w}")
             except (KeyError, ValueError): err += 1
         if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
+    got.update(EXTRA); got.update(BEFORE)
     A = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
     bad += left_over(tab, P, got)
@@ -503,7 +542,7 @@ def sources(tab, P, ids, got, text_made_rows=None):
         r["source"] = str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
     for n, f in USED.items():                                          # 門は見ない行。どの表を使ったかの記録
         src = "" if f is None else str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
-        rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った", key="id",
+        rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った(記録の列。○×に入れない)" if n in RECORD or n == NAMES or n in COMPARE else "使った", key="id",
                          sha256="" if f is None else hashlib.sha256(f.read_bytes()).hexdigest(), one_answer_reason=""))
     out = (tab.parent if tab.name == "tables" else tab) / "TABLE_SOURCES.csv"
     pd.DataFrame(rows, columns="column,where,source,source_column,key,sha256,one_answer_reason".split(",")).to_csv(out, index=False)
