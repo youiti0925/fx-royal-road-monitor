@@ -59,7 +59,7 @@ def main():
     have = {f.name for f in font_manager.fontManager.ttflist}
     plt.rcParams["font.family"] = [f for f in ("Noto Sans CJK JP", "IPAGothic", "IPAexGothic", "WenQuanYi Zen Hei") if f in have] or ["sans-serif"]
     g = importlib.util.spec_from_file_location("picture_gate", ROOT / "scripts/picture_gate.py"); gate = importlib.util.module_from_spec(g); g.loader.exec_module(gate)
-    X = C.rd("step_ds_cols.csv.gz"); ids = list(X.id[(X["形"] == "cf") & (X.K38_entry == C.NG)]); assert len(ids) == 36
+    X = C.rd("step_ds_cols.csv.gz"); ids = list(X.id[(X["形"] == "cf") & (X.K38_strict == C.NG)]); assert len(ids) == 36
     conf = C.rd("step_cx2_tri_confirmed.csv.gz").set_index("id")
     d, _d2 = C.DN.load(); R = {r["id"]: r for r in C.rows()}; OUT.mkdir(parents=True, exist_ok=True)
     for p in range(6):

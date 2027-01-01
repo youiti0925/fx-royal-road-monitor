@@ -172,20 +172,15 @@ def table():
         o = done[r["id"]]; q = loose(d, r)
         if q: x.update(K38_loose=OK if q["ok"] else NG, K38_loose_up_n=q["up_n"], K38_loose_dn_n=q["dn_n"]); assert q["ok"] or o["K38_entry"] == NG, r["id"]
         else: x.update(K38_loose=NG if o["K38_kind"] in ("線の型", "三角の行") else "", K38_loose_up_n="", K38_loose_dn_n="")
+    for r, x in zip(R, out):                                  # 手順DX(1): 型の主は ±0.5ATR の答え。±0.25 は K38_strict
+        x["K38_strict"] = x.pop("K38_entry"); x["K38_main"] = x["K38_loose"] or x["K38_strict"]
+        x["K39_strict"] = x["K39"]; x["K39"] = NG if x["K39_pt34"] != NA and x["K38_main"] != OK else x["K39_pt34"]
     X = pd.DataFrame(out).rename(columns=dict(both_t="K38_both_t"))
     head = "# 実験。観測専用 / READY通知不可 / 売買未使用。手順DS。K38 を入る時刻で付け直した列と K39(止めに使わない)。入る時刻までの足だけ。勝ち負けは無い。作り方 code/step_ds_cols.py。\n"
     (TAB / "step_ds_cols.csv.gz").write_bytes(__import__("gzip").compress((head + X.to_csv(index=False)).encode(), mtime=0))
-    print(len(X), "K38_entry", X.K38_entry.value_counts().to_dict(), "前", X.K38_old.value_counts().to_dict())
-    for k, g in X.groupby("K38_kind"):
-        print(k, len(g), "○→×", int(((g.K38_old == OK) & (g.K38_entry == NG)).sum()), "×→○", int(((g.K38_old != OK) & (g.K38_entry == OK)).sum()), "○", int((g.K38_old == OK).sum()), "→", int((g.K38_entry == OK).sum()))
-    ch = X[X.K38_old != X.K38_entry]; print("違う行の 形", ch["形"].value_counts().to_dict(), "数える組", ch["数える組"].value_counts().to_dict())
-    f = X[X.flag_back != ""]; print("旗", len(f), "100%超", int((f.flag_back.astype(int) > 100).sum()), f[["id", "flag_back", "K38_old", "K38_entry", "K38_up_n", "K38_dn_n", "数える組"]].to_string(index=False))
-    print("線を作り直せない", int((X.K38_both_t == "線を作り直せない").sum()))
-    print("K39", X.K39.value_counts().to_dict(), "前", X.K39_pt34.value_counts().to_dict())
-    print("K39○→×", int(((X.K39_pt34 == OK) & (X.K39 == NG)).sum()))
-    z = X[(X.K38_entry == NG) & (X.K38_loose == OK)]
-    print("K38_loose ×→○", z.K38_kind.value_counts().to_dict(), "形", z["形"].value_counts().to_dict(), "数える組", z["数える組"].value_counts().to_dict())
-    print("BL0023", X[X.id.str.startswith("BL0023")][["id", "K38_entry", "K38_up_n", "K38_dn_n", "K38_loose", "K38_loose_up_n", "K38_loose_dn_n"]].to_string(index=False))
+    print(len(X), "K38_main", X.K38_main.value_counts().to_dict(), "strict", X.K38_strict.value_counts().to_dict(), "前(CK)", X.K38_old.value_counts().to_dict())
+    for k, g in X.groupby("K38_kind"): print(k, "○ CK", int((g.K38_old == OK).sum()), "strict", int((g.K38_strict == OK).sum()), "main", int((g.K38_main == OK).sum()))
+    print("K39", X.K39.value_counts().to_dict(), "strict", X.K39_strict.value_counts().to_dict())
 
 
 if __name__ == "__main__":

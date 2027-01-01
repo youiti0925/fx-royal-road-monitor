@@ -20,7 +20,7 @@ def main():
     g = importlib.util.spec_from_file_location("picture_gate", ROOT / "scripts/picture_gate.py"); gate = importlib.util.module_from_spec(g); g.loader.exec_module(gate)
     X = pd.read_csv(TAB / "step_ds_cols.csv.gz", comment="#", dtype=str, keep_default_na=False)
     rng = np.random.RandomState(20270108)
-    ch = X.id[(X.K38_old == "○") & (X.K38_entry == "×") & (X.flag_back == "")]; fl = X.id[X.flag_back != ""]
+    ch = X.id[(X.K38_old == "○") & (X.K38_strict == "×") & (X.flag_back == "")]; fl = X.id[X.flag_back != ""]
     ids = list(ch.iloc[rng.permutation(len(ch))[:4]]) + list(fl.iloc[rng.permutation(len(fl))[:2]])
     d, _d2 = C.DN.load(); R = {r["id"]: r for r in C.rows()}; OUT.mkdir(parents=True, exist_ok=True)
     for i in ids:
@@ -61,11 +61,11 @@ def main():
         ax.set_xticks(ticks); ax.set_xticklabels([str(d.end[tf][a + j])[5:16].replace("T", " ") for j in ticks], fontsize=9)
         fig.text(.01, .965, f"DS_K38 {i} 実験・観測専用・入ってよいではない  {r['向き']}  入る時刻 {str(T)[:16]}UTC  {tf}(閉じた足。入った後は描かない)", fontsize=13)
         fig.text(.01, .925, gate.headline(sg, px, sl, tp), fontsize=11)
-        fig.text(.01, .89, f"型={name}  K38 前 {r['K38_old']} → 今 {o['K38_entry']}  そろった後の点 上{up_n}・下{dn_n}(2以上ずつ)" + (f"  旗の戻り {o['flag_back']}%(100超は×)" if flag else ""), fontsize=11)
+        fig.text(.01, .89, f"型={name}  K38 前 {r['K38_old']} → 今 {o['K38_strict']}  そろった後の点 上{up_n}・下{dn_n}(2以上ずつ)" + (f"  旗の戻り {o['flag_back']}%(100超は×)" if flag else ""), fontsize=11)
         path = OUT / f"DS_K38_{i}.png"; assert not path.exists(), path
         fig.savefig(path); plt.close(fig)
         Image.open(path).convert("RGB").quantize(128).save(path, optimize=True)
-        print(path.name, path.stat().st_size // 1000, "KB", o["K38_entry"], up_n, dn_n, o["flag_back"])
+        print(path.name, path.stat().st_size // 1000, "KB", o["K38_strict"], up_n, dn_n, o["flag_back"])
 
 
 if __name__ == "__main__":
