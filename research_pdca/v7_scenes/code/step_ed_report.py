@@ -5,15 +5,21 @@
   items   … id + 項目の列(名前が K数字 で始まる列)。値は ○・×・まだ・分からない・対象外
   marks   … id・形(e2=線/c_cf=三角)・根拠の数 + 印の列 MARKS(○=付いた/空=付いていない)。あれば 始値との差_pips
   bars    … step_ed_engine.Bars(でたらめとの比べに使う)
-report(...) -> {"混ぜた": {...}, "線": {...}, "三角": {...}}(この順。各組の 呼び名 = 合わせた主・線だけ・主の中の三角。三角の行だけを渡した時は 三角だけで並べた主)
+report(..., judge=False) -> {"混ぜた": {...}, "線": {...}, "三角": {...}}(この順。各組の 呼び名 = 合わせた主・線だけ・主の中の三角。三角の行だけを渡した時は 三角だけで並べた主)
 読み(文に1つに決まらない所):
  - 勝率の分母は終わった回(勝ち+負け+0ちょうど)。
  - 元手の「その時までに終わった回」は、出た時刻が入る時刻より前の回(同じ分は含めない)。
- - 1日・1週の回数の分母は期間の月〜金の日数(514日)と、その5分の1。目標の数は呼ぶ側の文のまま出す。
- - 「2倍までの差」は 2 - 元手の倍。年ごとの元手は、その年に入った回だけで 1 から始める。
+ - 1日・1週の回数の分母は、その行の期間の月〜金の日数と、その5分の1(全期間514日・2022年253日・2023年261日)。目標の数は呼ぶ側の文のまま出す。
+ - お金(追記25):1回に賭ける割合 = min(f, 25 × 損切り幅(円) ÷ 入る値段)。持つ量は1回ごとに元手の25倍まで(同時に持つ分は合わせて見ない)。「上限なし」の数を横に並べる。抑えた回は終わった回で数える。
+ - 同じ分に終わった回は、まとめて足してから山と落ち込みを見る。
+ - 年ごとの元手は、その年に入った回だけで 1 から始め、「2倍までの差」は 2 - 元手の倍。全期間の行は「1年あたりの倍」= 元手の倍 ** (365 / 期間の日数) と「1年で2倍までの差」= 2 - それ。
  - でたらめの一組は、主の終わった回の1回ごとに1つ。でたらめで期間の終わりまで終わらない分は、その組の平均から抜く。
- - 日を単位の選び直しの両側の確率は、差が0以下の割合と0以上の割合の小さい方の2倍(どちらも1を足して数える)。
- - 項目の90%の幅も、確率と同じ選び直し(日・10,000回・種20270102)の下から5%と95%。
+ - 選び直しの両側の確率は、差が0以下の割合と0以上の割合の小さい方の2倍(どちらも1を足して数える)。
+ - 項目の確率(追記25):日を選び直した p_日(10,000回・種20270102)と、4週のまとまり(2022-02-11 の週の月曜から28日ずつ)を選び直した p_4週(10,000回・種20270104 = 日の種+2)の大きい方が p。Holm はこの p で。
+ - 項目の90%の幅は、2つの選び直しの下から5%の小さい方と、95%の大きい方。
+ - 「効いた・まだ分からない」の言葉は、judge=True を渡した時の「混ぜた」だけ。ほかは「並べるだけ」(追記25)。
+ - 「○の数ごと」の項目(追記20・25):K03 K05 K06 K08 K59 と、○か×が1つも無い項目を除く。その有る無しは、その report() に渡した回全部(混ぜた)の終わった回で決め、線・三角の組も同じ項目を使う。
+   主の report() では step_ft_judge.judge の count と同じになる。三角だけの主・×を除いた形・絵の入る/入らないは、その形の回で決める。
  - 分けて見る列は marks(step_ee_marks)と extra(step_ck_items3)から。extra にあればそちらが先。本物で列か値が足りなければ止まる。判定には使わない。
  - extra と looked(id->yes/no)は呼ぶ側が渡す。本物で渡っていなければ止まる(作り物の門の時だけ、無い分は出さない)。"""
 import re
@@ -40,10 +46,12 @@ GROUPS = (("混ぜた", None), ("線", "e2"), ("三角", "c_cf"))      # 出す�
 CALLED = {"混ぜた": "合わせた主", "線": "線だけ", "三角": "主の中の三角"}   # 鍵は前のまま。読む名前は 呼び名
 DRAWS, BOOT, SEED_RAND, SEED_BOOT = 200, 10000, 20270101, 20270102
 MIN_N = 30      # 30回以上
+LEVERAGE = 25   # 持つ量は元手の25倍まで(追記25)
+NOT_COUNTED = ("K03", "K05", "K06", "K08", "K59")      # 「○の数」に入れない(追記20)。step_ft_judge の STOP4・EXEMPT と同じ
 TRADING_DAYS = int(np.busday_count("2022-02-11", "2024-02-01"))
 SPLIT = ["線からの離れ区分", "損切りが手数料の3倍に足りない", "損切りが直前の底の内側", "越えた足から5分より長い", "キリ番なら2倍に足りない",
          "利確100pips超", "スプレッドで2倍を割る", "K38_dir", "K48_all8", "押しの大きさ"]                      # step_ee_marks にある列
-SPLIT_CK = ["K36_kept", "K25_内訳", "K38_side", "K38_main", "K38_kind", "K38_name", "K03_発表とFOMC会見", "K03_発表だけ", "K03_前", "K33_main_前", "K34_main_前",
+SPLIT_CK = ["K36_前", "K25_内訳", "K38_side", "K38_main", "K38_kind", "K38_name", "K03_発表とFOMC会見", "K03_発表だけ", "K03_前", "K33_main_前", "K34_main_前",
             "K33_main_状態", "K49_line2", "K38_型の向き", "K38_入る向きと型の向きが同じ", "問4", "K20_k28", "SMA20に触れて離れた_5分", "SMA20に触れて離れた_場面足",
             "ダイバ_RSI", "ダイバ_MACD", "ダイバ_警戒", "K31_前", "K06_前", "K17_前", "K18_前", "K39_左右2本", "K39_左右3本", "K25_前", "K27_前", "K29_fb2", "K30_fb2"]  # step_ck_items3 の比べる列
 SPLIT_NOTE = "判定には使わない(並べて見るだけ)。列・値・回数・勝ち・負け・平均R。"
@@ -92,9 +100,14 @@ def basic(q):
                 勝率=w / n if n else None, pips=round(float(z.pips.sum()), 1), 平均R=float(z.R.mean()) if n else None)
 
 
-def money(q, f):
-    """元手1から。1回の損 = 入る時の元手の f。-> (元手の倍, 一番大きい落ち込み(割合))"""
-    z = q[q.done]; events = []
+def cap_ratio(z):
+    """持つ量が元手の25倍になる時の、1回に賭ける割合(1回ごと)。"""
+    return (LEVERAGE * (z["入る値段"] - z["損切り"]).abs() / z["入る値段"]).values
+
+
+def money(q, f, cap=True):
+    """元手1から。1回の損 = 入る時の元手の f(cap の時は25倍までに抑える)。-> (元手の倍, 一番大きい落ち込み(割合))"""
+    z = q[q.done]; events = []; share = np.minimum(f, cap_ratio(z)) if cap else np.full(len(z), f)
     for k, r in enumerate(z.itertuples()):
         events.append((r.t_out, k, r.R)); events.append((r.t_in, k, None))
     # 同じ時刻では「入る」を先に(その分に終わる回はまだ元手に入れない)。入った分に終わる回も、入ってから終わる。
@@ -102,28 +115,34 @@ def money(q, f):
     eq = peak = 1.0; worst = 0.0; bet = {}; i = 0
     while i < len(events):
         t = events[i][0]
-        while i < len(events) and events[i][0] == t and events[i][2] is None: bet[events[i][1]] = f * eq; i += 1
+        while i < len(events) and events[i][0] == t and events[i][2] is None: bet[events[i][1]] = share[events[i][1]] * eq; i += 1
         moved = False
         while i < len(events) and events[i][0] == t and events[i][2] is not None: eq += bet[events[i][1]] * events[i][2]; i += 1; moved = True
         if moved: peak = max(peak, eq); worst = max(worst, 1 - eq / peak)
     return eq, worst
 
 
-def main_numbers(q):
+def main_numbers(q, days=(END - START).days, weekdays=TRADING_DAYS, year_row=False):
+    """days = 期間の暦の日数、weekdays = その月〜金の日数。year_row でなければ全期間の行(1年あたりで出す)。"""
     o = basic(q); z = q[q.done]
     for f, name in ((.01, "1%"), (.02, "2%")):
-        m, dd = money(q, f); o[f"元手の倍({name})"] = m; o[f"一番大きい落ち込み({name})"] = dd; o[f"2倍までの差({name})"] = 2 - m
+        m, dd = money(q, f); o[f"元手の倍({name})"] = m; o[f"一番大きい落ち込み({name})"] = dd
+        o[f"元手の倍({name})_上限なし"], o[f"一番大きい落ち込み({name})_上限なし"] = money(q, f, cap=False)
+        o[f"25倍で抑えた回数({name})"] = int((cap_ratio(z) < f - 1e-12).sum())
+        if year_row: o[f"2倍までの差({name})"] = 2 - m
+        else:
+            per = max(m, 0.0) ** (365 / days); o[f"1年あたりの倍({name})"] = per; o[f"1年で2倍までの差({name})"] = 2 - per
     o["円(1万通貨)"] = round(o["pips"] * 100)
     o["70%までの差"] = None if o["勝率"] is None else .70 - o["勝率"]
     o["平均の得pips"] = float(z.pips[z.pips > 0].mean()) if (z.pips > 0).any() else None
     o["平均の損pips"] = float(z.pips[z.pips < 0].mean()) if (z.pips < 0).any() else None
     o["上位5回を抜いたpips"] = round(float(z.pips.sort_values(ascending=False).iloc[5:].sum()), 1)
-    o["1日の回数"] = len(q) / TRADING_DAYS; o["1週の回数"] = len(q) / (TRADING_DAYS / 5)
+    o["1日の回数"] = len(q) / weekdays; o["1週の回数"] = len(q) / (weekdays / 5)
     return o
 
 
 def years(q):
-    return {name: main_numbers(q[(q.t_in >= a) & (q.t_in < b)]) for name, a, b in YEARS}
+    return {name: main_numbers(q[(q.t_in >= a) & (q.t_in < b)], (b - a).days, int(np.busday_count(a.date(), b.date())), True) for name, a, b in YEARS}
 
 
 def random_compare(q, bars, draws=DRAWS, seed=SEED_RAND):
@@ -153,10 +172,14 @@ def holm(p):
     return [float(v) for v in out]
 
 
-def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT):
-    """項目ごとの ○・×・まだ・分からない・対象外と、○と×の平均Rの差(日を単位に選び直し、Holm)。"""
+def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT, judge=True):
+    """項目ごとの ○・×・まだ・分からない・対象外と、○と×の平均Rの差(日と4週のまとまりを選び直して大きい方の確率、Holm)。
+    step_ft_power がこの関数だけを取り出して動かすので、外の名前は basic・holm と上の定数だけ。judge でなければ言葉は「並べるだけ」。"""
     z = q[q.done].reset_index(drop=True); days, code = np.unique(z.t_in.dt.strftime("%Y-%m-%d").values, return_inverse=True); D = len(days)
     W = np.random.RandomState(seed).multinomial(D, np.full(D, 1 / D), size=boot).astype(float) if D else None
+    monday = z.t_in.dt.normalize() - pd.to_timedelta(z.t_in.dt.weekday, unit="D")
+    blocks4, code4 = np.unique(((monday - (START - pd.Timedelta(days=START.weekday()))).dt.days // 28).values, return_inverse=True); D4 = len(blocks4)
+    W4 = np.random.RandomState(seed + 2).multinomial(D4, np.full(D4, 1 / D4), size=boot).astype(float) if D4 else None     # 既定の種は 20270104
     out = {}
     for c in cols:
         row = {v: basic(q[q[c] == v]) for v in VALUES}
@@ -168,10 +191,14 @@ def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT):
             row[name] = dict(ok=no, ng=nx, diff=d); diffs.append((no, nx, d))
         if o_.any() and x_.any():
             row["差(○-×)R"] = float(z.R[o_].mean() - z.R[x_].mean())
-            so, sx = (np.bincount(code, weights=np.where(m, z.R.values, 0), minlength=D) for m in (o_, x_)); co, cx = (np.bincount(code, weights=m.astype(float), minlength=D) for m in (o_, x_))
-            NO, NX = W @ co, W @ cx; ok = (NO > 0) & (NX > 0); d = (W[ok] @ so) / NO[ok] - (W[ok] @ sx) / NX[ok]
-            B = len(d); row["p"] = min(1.0, 2 * min((int((d <= 1e-12).sum()) + 1) / (B + 1), (int((d >= -1e-12).sum()) + 1) / (B + 1)))
-            row["幅下"], row["幅上"] = float(np.quantile(d, .05)), float(np.quantile(d, .95))
+            lows, highs = [], []
+            for unit, codes, weights, size in (("p_日", code, W, D), ("p_4週", code4, W4, D4)):
+                so, sx = (np.bincount(codes, weights=np.where(m, z.R.values, 0), minlength=size) for m in (o_, x_)); co, cx = (np.bincount(codes, weights=m.astype(float), minlength=size) for m in (o_, x_))
+                NO, NX = weights @ co, weights @ cx; ok = (NO > 0) & (NX > 0); d = (weights[ok] @ so) / NO[ok] - (weights[ok] @ sx) / NX[ok]
+                B = len(d); row[unit] = min(1.0, 2 * min((int((d <= 1e-12).sum()) + 1) / (B + 1), (int((d >= -1e-12).sum()) + 1) / (B + 1)))
+                if B: lows.append(float(np.quantile(d, .05))); highs.append(float(np.quantile(d, .95)))
+            row["p"] = max(row["p_日"], row["p_4週"])
+            row["幅下"], row["幅上"] = (min(lows), max(highs)) if lows else (None, None)
         row["2年で同じ向き"] = bool(all(x[2] is not None for x in diffs) and (diffs[0][2] > 0) == (diffs[1][2] > 0) and diffs[0][2] != 0 and diffs[1][2] != 0)
         row["30回以上"] = bool(all(x[0] >= MIN_N and x[1] >= MIN_N for x in diffs))
         out[c] = row
@@ -181,7 +208,7 @@ def item_compare(q, cols, boot=BOOT, seed=SEED_BOOT):
     for c in cols:
         r = out[c]; r.setdefault("Holm", None)
         won = r["Holm"] is not None and r["Holm"] < .05 and r["2年で同じ向き"] and r["30回以上"]
-        r["判断"] = ("効いた(○の方が良い)" if r["差(○-×)R"] > 0 else "効いた(×の方が良い)") if won else "まだ分からない"
+        r["判断"] = "並べるだけ" if not judge else ("効いた(○の方が良い)" if r["差(○-×)R"] > 0 else "効いた(×の方が良い)") if won else "まだ分からない"
     return dict(比べた項目の数=len(compared), 項目=out)
 
 
@@ -242,9 +269,16 @@ def one_line(results):
     return main_numbers(X)
 
 
-def one_group(q, cols, bars, boot, draws, W=None, names=(), looked=None):
-    o = dict(全体=main_numbers(q), 年ごと=years(q), でたらめ=random_compare(q, bars, draws), 項目ごと=item_compare(q, cols, boot))
-    o["○の数ごと"] = {int(k): basic(g) for k, g in q.groupby((q[cols] == "○").sum(axis=1))}
+def counted_items(q, cols):
+    """「○の数」に入れる項目(step_ft_judge.judge の count と同じ決め方)。q = その report() の回全部。"""
+    z = q[q.done]
+    return [c for c in sorted(cols) if c not in NOT_COUNTED and (z[c] == "○").any() and (z[c] == "×").any()]
+
+
+def one_group(q, cols, bars, boot, draws, W=None, names=(), looked=None, count=(), judge=False):
+    o = dict(全体=main_numbers(q), 年ごと=years(q), でたらめ=random_compare(q, bars, draws), 項目ごと=item_compare(q, cols, boot, judge=judge))
+    o["○の数ごと"] = {int(k): basic(g) for k, g in q.groupby((q[list(count)] == "○").sum(axis=1))}
+    o["○の数ごと_数えた項目"] = list(count)
     o["根拠の数ごと"] = {str(k): basic(g) for k, g in q.groupby(q["根拠の数"].astype(str))}
     o["印の付いた回"] = {m: basic(q[q[m] == "○"]) for m in MARKS}
     if "始値との差_pips" in q.columns:
@@ -254,13 +288,13 @@ def one_group(q, cols, bars, boot, draws, W=None, names=(), looked=None):
     return o
 
 
-def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS, extra=None, looked=None):
+def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS, extra=None, looked=None, judge=False):
     X, cols = prepare(results, items, marks)
     stop_if(looked is None and not getattr(study_gate, "SYNTHETIC_ONLY", False), "絵を見た記録(looked)が渡っていない")
     W, names = split_table(X, cols, marks, extra)
-    out = {}
+    out = {}; count = counted_items(X, cols)
     for name, form in GROUPS:
         q = X if form is None else X[X["形"] == form]
-        if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked))
+        if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked, count, judge and name == "混ぜた"))
     out["目標(回数)"] = 目標; out["営業日の数"] = TRADING_DAYS
     return out

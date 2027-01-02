@@ -73,7 +73,7 @@ ok("下書きにも出る", f"{J.BAD} 1、" in J.draft(rows) and f"K09:{J.BAD}" 
 
 # ---- お金は 1% と 2% だけ ----
 tm = pd.to_datetime(["2023-03-01 10:00", "2023-03-01 11:00"])
-o, _mo, _sm = M.report(pd.DataFrame({"in": tm, "out": tm + pd.Timedelta(minutes=5), "R": [2.0, -1.0], "pips": [20.0, -10.0]}))
+o, _mo, _sm = M.report(pd.DataFrame({"in": tm, "out": tm + pd.Timedelta(minutes=5), "R": [2.0, -1.0], "pips": [20.0, -10.0], "入る値段": 150.0, "損切り": 149.0}))
 g = o[o["期間"].str.startswith("全")].set_index("1回に賭ける割合")["元手の倍"].to_dict()
 ok("賭けは1%と2%だけ。元手 1.02×0.99=1.0098、1.04×0.98=1.0192", g == {0.01: 1.01, 0.02: 1.019})
 print("違い", ng)

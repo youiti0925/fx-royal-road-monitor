@@ -27,6 +27,8 @@ rd, JST, MIN, N, NR = FH.rd, FH.JST, FH.MIN, FH.N, FH.NR
 OUT = Path(os.environ.get("FH2_OUT", ROOT / "docs/research/v7_scenes/step_fh")); W = Path("/tmp/claude-0/s/297670254253/scratchpad/fh2")
 MIN["H4"] = 240                                  # 水平の線が 4 時間足の場面もある
 CUT = 30                                          # 時期の境目を動かせる幅(件)。紙の数と、先が見える主の数を比べて選んだ
+BAND_TABLE = "step_gb2_cols"                       # 今の K36 の帯の表。替わる時はここだけ
+BAND_COLS = ("K36_帯の下端", "K36_帯の上端", "K36_帯の足")
 ADD = [f"X{6850 + k}" for k in range(5)]
 DAY = np.timedelta64(1, "D"); GAP = 94 * DAY
 TFJ = dict(M5="5分足", M15="15分足", H1="1時間足", H4="4時間足", D="日足", W="週足")
@@ -44,7 +46,7 @@ def finals():
 
 
 def key_of():
-    names = ("step_dw8_main", "step_ea_k36", "step_fs8_names", "step_fs9_scene_names", "step_fo_cols", "step_fr5_brk", "step_bl_tri", "step_cy_trades", "step_bj_pre")
+    names = ("step_dw8_main", BAND_TABLE, "step_fs8_names", "step_fs9_scene_names", "step_fo_cols", "step_fr5_brk", "step_bl_tri", "step_cy_trades", "step_bj_pre")
     return hashlib.sha256(b"".join((TAB / f"{n}.csv.gz").read_bytes() for n in names if (TAB / f"{n}.csv.gz").exists())).hexdigest()[:16]
 
 
@@ -56,13 +58,12 @@ def sheet_key(b, ids):
 
 def prep():
     C = FH._load("fh2d65", HERE / "code/step_d65_cols.py"); c = C.Ctx(); d, NS = c.d, C.NS; W.mkdir(parents=True, exist_ok=True)
-    K36 = FH._load("fh2k36", HERE / "code/step_cx2_k36.py"); kd = None
     FZ = Path("/tmp/claude-0/s/297670254253/scratchpad/fz/6/mine.pkl"); mine = pickle.loads(FZ.read_bytes())[1]
     G = FH._load("fh2fz6", HERE / "code/step_fz6_line.py")
     days = pd.concat([pd.read_csv(TAB / f"days/{x}_lines.csv", comment="#", dtype=str, keep_default_na=False) for x in ("2023-12-25", "2023-12-26", "2024-01-02")])
     M = main_rows(); _ = c.S; e5 = d.end["M5"]; out = {}
     (W / "bars.tmp").write_bytes(pickle.dumps({tf: (tuple(np.asarray(v) for v in d.arr[tf]), np.asarray(d.end[tf])) for tf in ("M5", "M15", "H1", "H4", "D", "W")})); (W / "bars.tmp").replace(W / "bars.pkl")
-    brk = FH.breaks(); band = rd("step_ea_k36"); cy = c.T.set_index("id")["線の種類"]
+    brk = FH.breaks(); band = rd(BAND_TABLE); cy = c.T.set_index("id")["線の種類"]
     three = rd("step_fz8_3days") if (TAB / "step_fz8_3days.csv.gz").exists() else pd.read_csv(TAB / "step_fz8_3days.csv", comment="#", dtype=str, keep_default_na=False)
     for i, r in M.iterrows():
         T = NS(r["入る時刻_utc"]); back = None; name = ""; kind = ""; b_ = brk.get(i, "")
@@ -91,12 +92,11 @@ def prep():
         for t_ in dict.fromkeys((tf, "H1")):
             n_ = d.n_at(t_, T); end = d.end[t_][max(0, n_ - 140):n_]
             lines[t_] = [np.array([float(fn(int(np.searchsorted(e5, t, "right")) - 1)) if t >= e5[0] else np.nan for t in end]) for fn in fns]
-        if i in band.index:
-            q = band.loc[i]; bd = (float(q.band_lo), float(q.band_hi), q.band_tf) if q.band_lo else None
-        else:                                                   # 帯の表に無い行は、その表を作った関数(step_cx2_k36.kept)
-            kd = kd or K36.context(); o = K36.kept(kd, T, 1 if r["向き"] == "買い" else -1); rp = o["rp"]
-            bd = None if rp is None else (float(rp["lo"]), float(rp["hi"]), rp["tf"])
-        out[i] = dict(tf=tf, name=name, kind=kind, back=back, brk=b_, lines=lines, anchors=anchors, band=bd)
+        bd = None; in_band = i in band.index
+        if in_band:
+            lo_, hi_, tf_ = (band.at[i, c_] for c_ in BAND_COLS)
+            if lo_: bd = (float(lo_), float(hi_), tf_)
+        out[i] = dict(tf=tf, name=name, kind=kind, back=back, brk=b_, lines=lines, anchors=anchors, band=bd, in_band=in_band)
         if len(out) % 300 == 0: print(len(out), round(time.time() - T0), "秒", flush=True)
     (W / "scene.tmp").write_bytes(pickle.dumps(dict(key=key_of(), scenes=out))); (W / "scene.tmp").replace(W / "scene.pkl")
     print("prep", len(out), round(time.time() - T0), "秒")
@@ -170,7 +170,7 @@ class Book(FH.Book):
         ax.set_xticks(ticks); ax.set_xticklabels([pd.Timestamp(end[k] + JST).strftime("%m/%d %H:%M") for k in ticks], fontsize=8)
         for lab, ha in zip(ax.get_xticklabels(), ("left", "center", "right")): lab.set_horizontalalignment(ha)
         ax.tick_params(axis="y", labelsize=8); ax.yaxis.set_major_formatter(self.mpl.ticker.FormatStrFormatter("%.2f"))
-        note = TFJ[tf] + ("" if side_no == 0 else ("  帯なし" if not s["band"] else f"  戻りの帯 {min(s['band'][:2]):.2f}〜{max(s['band'][:2]):.2f}" + ("(絵の外)" if max(s["band"][:2]) < lo or min(s["band"][:2]) > hi else "")))
+        note = TFJ[tf] + ("" if side_no == 0 else (("  帯なし" if s["in_band"] else "  帯なし(帯の表に無い場面)") if not s["band"] else f"  戻りの帯 {min(s['band'][:2]):.2f}〜{max(s['band'][:2]):.2f}" + ("(絵の外)" if max(s["band"][:2]) < lo or min(s["band"][:2]) > hi else "")))
         ax.text(.005, .99, note, transform=ax.transAxes, va="top", ha="left", fontsize=9.5, bbox=dict(fc="white", ec="none", alpha=.75, pad=1))
 
     def outside2(self, ax, i):
@@ -184,7 +184,8 @@ class Book(FH.Book):
             else: words.append(f"◀{TFJ[wtf]} {day}")
         words += ["1円のキリ番"] if "キリ番" in r["利確の種類"] else []
         lo, hi = ax.get_ylim(); y = tp - sg * (hi - lo) * .02
-        ax.text(.99, y, "利確の壁: " + "・".join(dict.fromkeys(words)), color="#1a6e1a", fontsize=8.5, ha="right", va="top" if sg > 0 else "bottom", transform=ax.get_yaxis_transform(), bbox=dict(fc="white", ec="none", pad=.5), zorder=6)
+        u = list(dict.fromkeys(words))
+        ax.text(.99, y, "利確の壁: " + "\n".join("・".join(u[k:k + 2]) for k in range(0, len(u), 2)), color="#1a6e1a", fontsize=8.5, ha="right", va="top" if sg > 0 else "bottom", transform=ax.get_yaxis_transform(), bbox=dict(fc="white", ec="none", pad=.5), zorder=6)
 
     def sheet(self, ids, path, title):
         plt = self.plt; fig = plt.figure(figsize=(22, 14), dpi=90)

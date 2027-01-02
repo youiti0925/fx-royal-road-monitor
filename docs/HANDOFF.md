@@ -37,21 +37,21 @@
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | K09・K40 の直し(決め 51・52)。表と絵は出来た。残り:止まりの前に突き抜けられた帯の数え方(354) | 新しい表 `step_gb3_cols`(K09 K31 K40 K36 K29 K30 と軸) |
+| BD aefba7212e596130d | K09・K40 の直し(決め 51・52)。表と絵は出来た。FZ3 が文だけで作り直し、○× の違い 0(355)。残り:止まりの前に突き抜けられた帯の行の数・文の足し 3 つ | 新しい表 `step_gb3_cols`(K09 K31 K40 K36 K29 K30 と軸) |
 | BI aa52207ea3626fa59 | 済み:K27 の違い 39 行は文の穴だけ(表は正しい)。文を直した | K27 K42 = `step_fr5_brk`、K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 型の選び方・収束・逆の型の直し(決め 53〜55・60)。その後、別のつなぎの照らし(FL) | 新しい表 `step_fs12_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | 新しい 4 表で、写しの中でつなぐ練習中(K54 の理由の文も直す)。上の新しい表がそろい、替わった所を別の係が照らしたら「全部そろった」を送る | `code/step_ck_join3.py`・K40 の距離 = `step_ck_extra` |
-| HN a494ca654f33793aa | K23・K57・K20 の直しは出来た(決め 56〜58)。残り:最後の 20 場面にも今の決まりを当てる(354) | 新しい表 `step_tr3_cols` |
+| HN a494ca654f33793aa | 済み:K23・K57・K20 の直し(決め 56〜58)。最後の 20 場面にも今の決まりを当てた(355) | 新しい表 `step_tr3_cols` |
 | HA a9896050afb68029e | 済み:ヒント探しの後ろ半分(入った後、勢いが無くなった時の印 5 つ × 2 つの時点)。固定した(`HINT_PLAN.md` 直し 3)。勝ち負けは開いていない | `tables/step_ha_after.csv.gz` |
 | BA ae02d203cc1ed091d | 済み:所有者に見せる紙 v5(1 枚目 10 個・細かい 169 個。仮の数は全部で 193、うち AI 188)。数字はつないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で入れ直す | `draft_count/OWNER_SHEET_v5*.md` |
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
-| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(207 枚・1,222 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
-| FZ3 a06d8ca571626965f | 済み:K57・K36・K20・K23 は文だけで作り直して ○× の違い 0。K09 と K40 の日足の帯は文が足りず、BD が文を足したら作り直す(決め 62) | `step_tr4_k06k01`(理由の文)・`assumptions_add_350.csv` |
+| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(236 枚・1,393 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
+| FZ3 a06d8ca571626965f | 済み:K57・K36・K20・K23・K09・K40・K31 は文だけで作り直して ○× の違い 0(355) | `step_tr4_k06k01`(理由の文)・`assumptions_add_350.csv` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
 | 済み:ワークフロー wf_b24394b4-884・wf_1fc426a6-3aa | 文だけから作り直して裁いた。表の間違いは決め 51〜58(350) | `draft_count/items_text_{pattern,line,big}.csv` |
-| ワークフロー wf_30c12675-b62(済み)→ wf_c8bf1d49-c73(直し中) | 数えるプログラムの、数える前の点検(M601 の 2 つ目の区切り。Fable 2 人)。指摘 13 個の決めは PREREG 追記 25(353)。直した後、別の係が作り物で確かめる | 通ったら封をする |
+| 済み:ワークフロー wf_30c12675-b62・wf_c8bf1d49-c73 | 数えるプログラムの、数える前の点検(Fable 2 人)と直し 13 個、別の係の作り物での確かめ(353・355)。残る弱い所は PREREG 追記 26 | 45 項目をつないだ後に封をする |
 | ワークフロー wf_9eef9f4b-d98 | 値動きから確率で降りる形・両側・入る前の勢いの道具(作り物の足だけ。文は `MOMENTUM_EXIT_PLAN.md`) | 数えた後に比べる形 |
 K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
 

@@ -1,5 +1,5 @@
 """実験。観測専用 / 売買未使用。手順TR3: 決め56(K23 割れた帯を先に外す・三角の抜けで入る形も役割の帯)・57(K57 1時間足の山谷)・58(K20 隣り合う2本の山谷は1回の触れ)。
-勝ち負けは読まない。入る時刻より後の足は使わない。今の表は変えない。最後の20(FINAL32.md)は今の表の値を写すだけ。
+勝ち負けは読まない。入る時刻より後の足は使わない。今の表は変えない。最後の20(FINAL32.md)もほかの行と同じ決まりで計算する(中身は画面に出さない)。
 python -B step_tr3_cols.py k23|k57|k20 秒 / write / check k23|k57|k20 秒 / cut 秒     控え: scratchpad/tr3/"""
 import gzip, importlib.util, pickle, re, sys, time
 from pathlib import Path
@@ -29,12 +29,26 @@ EX = {i for i in M.id if i.replace("_cf", "") in last20()}
 TR = rd("step_tr_k23k22.csv.gz").set_index("id"); TK = rd("step_tr_k57.csv.gz").set_index("id"); F6 = rd("step_fr6_cols.csv.gz").set_index("id")
 
 
+def hidden(i, fn, *a):
+    """最後の20の行で止まった時は、id と値を画面に出さない。"""
+    try: return fn(*a)
+    except Exception as ex:
+        if i in EX: raise SystemExit(f"最後の20の1行で止まった: {type(ex).__name__}(id と値は出さない)") from None
+        raise
+
+
+def shown(ids):
+    """画面に出す id。最後の20は数だけ。"""
+    rest = [i for i in ids if i not in EX]; n = len(ids) - len(rest)
+    return rest[:10] + ([f"ほかに最後の20の {n} 行"] if n else [])
+
+
 def run(name, ids, fn, sec):
     W.mkdir(parents=True, exist_ok=True); p = W / f"{name}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
     for k, i in enumerate(ids):
         if i in done: continue
         if time.time() - T0 > sec: break
-        done[i] = fn(i)
+        done[i] = hidden(i, fn, i)
         if k % 20 == 0: p.write_bytes(pickle.dumps(done))
     p.write_bytes(pickle.dumps(done)); print(name, len(done), "/", len(ids), f"{time.time() - T0:.0f}秒")
     return done
@@ -46,11 +60,31 @@ def TS(r):
 
 # ---------------- K23 ----------------
 def k23_ids():
-    return [i for i in M.id if i not in EX and (M.at[i, "形"] == "c" or TR.at[i, "K23_帯下"] != "")]
+    return list(M.id)
 
 
 def k23_env():
-    K = _load("tr3_k", "step_tr_k23k22.py"); return K, K.Env()
+    K = _load("tr3_k", "step_tr_k23k22.py"); E = K.Env(); patch_tie(E.AU.A.P); return K, E
+
+
+def patch_tie(P):
+    """決め61: 帯の並び。今の値段から帯の中心までの距離は 0.0001 円の整数(上端+下端の 2 倍のまま)で比べ、同じなら値段の低い帯が先。"""
+    orig = P.read_all
+
+    def f(d, T, sg):
+        out = list(orig(d, T, sg)); now = float(d.arr["M5"][3][d.n_at("M5", T) - 1])
+        P.before = out[1]
+        out[1] = sorted(out[1], key=lambda s: (s["dist_pips"], abs(round(s["lo"] * 1e4) + round(s["hi"] * 1e4) - 2 * round(now * 1e4)), s["lo"], s["tf"] != "H4"))
+        return tuple(out)
+    P.read_all = f
+
+
+def tie_changed(E, d, r):
+    """決め61 で今の代表の帯が前と替わるか。"""
+    T, sg = TS(r); AT = E.AU.A
+    L = AT.read_all(d, T, sg)[1]; now = float(d.arr["M5"][3][d.n_at("M5", T) - 1])
+    key = lambda C: (C[0]["tf"], C[0]["lo"], C[0]["hi"]) if C else None
+    return key(AT.candidates(AT.P.before, now, sg)) != key(AT.candidates(L, now, sg))
 
 
 def broken_of(E, d, r, mine=False):
@@ -84,8 +118,11 @@ def broken_of(E, d, r, mine=False):
 
 def k23_one(K, E, d, i, mine=False):
     r = M.loc[i].to_dict()
-    o = dict(band=broken_of(E, d, r, mine))
-    if r["形"] == "c" and not mine: o["z"] = E.k23(d, r, dict(k23_tf="", k23_px="", k23_line_t=""))
+    o = dict(tie=tie_changed(E, d, r))
+    if r["形"] != "c" and TR.at[i, "K23_帯下"] == "" and not o["tie"]: return dict(o, band=None)      # 前から役割の帯が無い行
+    o["band"] = broken_of(E, d, r, mine)
+    if (r["形"] == "c" or o["tie"]) and not mine:
+        o["z"] = E.k23(d, r, E.recs[i] if r["形"] == "e2" else dict(k23_tf="", k23_px="", k23_line_t=""))
     return o
 
 
@@ -93,14 +130,17 @@ def k23_new(i, g):
     """-> 表の K23 の列"""
     K = None; x = TR.loc[i].to_dict(); sh = M.at[i, "形"]; out = {c: v for c, v in x.items() if c.startswith("K23")}
     old = x["K23_新"]; out["K23_前"] = old
-    if i in EX: return out
     flat = ""
     if sh == "c_cf": flat = NG if "平らな辺の4条件=×" in x["K23_理由"] else ""
     if sh == "c": flat = NG if old == NG else ""
     b = g.get("band") if g else None
-    if sh == "c":
+    tie = bool(g and g.get("tie")); usez = sh == "c" or tie
+    if usez:
         z = g["z"]; has = z["d_n"] != ""
-        near, dn, an = bool(z["near_edge"]) if has else False, z["d_n5"], ""
+        near, dn, an = bool(z["near_edge"]) if has else False, z["d_n5"], "" if sh == "c" else x["K23_場面の条件数_新"]
+        if tie and not has:
+            for c in ("K23_役割の線_まん中", "K23_役割の線の足", "K23_帯下", "K23_帯上", "K23_役割の条件数_前", "K23_役割の条件数_新", "K23_距離ATR_まん中", "K23_距離ATR_端"): out[c] = ""
+            out["K23_近い_前"] = out["K23_近い_新"] = "False"
         if has: out.update(K23_役割の線_まん中=str(z["d_px"]), K23_役割の線の足=z["d_tf"], K23_帯下=str(z["lo"]), K23_帯上=str(z["hi"]), K23_役割の条件数_前=str(z["d_n"]), K23_役割の条件数_新=str(z["d_n5"]),
                            K23_距離ATR_まん中=str(z["mid_atr"]), K23_距離ATR_端=str(z["edge_atr"]), K23_近い_前=str(z["near"]), K23_近い_新=str(z["near_edge"]))
         has_d = has
@@ -118,24 +158,29 @@ def k23_new(i, g):
         out["K23_近い_前"] = out["K23_近い_新"] = "False"
     if sh == "e2": new = NA if not an and not near else OK if an == "4" or (near and dn == "4") else NG
     else: new = OK if flat == OK or (near and dn == "4") else NG if flat or near else NA
-    if not broke and sh != "c": assert new == old, ("今の答えが作れない", i, old, new)
+    if not broke and not usez: assert new == old, ("今の答えが作れない", i, old, new)
     out["K23_新"] = new
     why = x["K23_理由"]
     if sh == "c":
         why = "平らな辺の4条件=×" if flat else "抜けた辺は平らでない"
         if has_d and not broke: why += f"。役割が変わった帯 {out['K23_帯下']}〜{out['K23_帯上']}({out['K23_役割の線の足']})の端まで 1時間足ATR の {out['K23_距離ATR_端']} 倍({'1本以内' if near else '遠いので数えない'})、4条件中{dn}(決め56)"
         elif not has_d: why += "。役割が変わった線は無い(決め56)"
+    elif tie:
+        why = re.split(r"。役割が変わった", why)[0]
+        if has_d and not broke: why += f"。役割が変わった帯 {out['K23_帯下']}〜{out['K23_帯上']}({out['K23_役割の線の足']})の端まで 1時間足ATR の {out['K23_距離ATR_端']} 倍({'1本以内' if near else '遠いので数えない'})、4条件中{dn}(決め61: 同じ距離の帯は値段の低い方)"
+        elif not has_d: why += "。役割が変わった線は無い(決め61)"
     elif broke:
         why = re.split(r"。役割が変わった帯", why)[0]
     if gone: why += "。" + gone
     out["K23_理由"] = why
     if new != old or broke: out["K23_決め"] = (x["K23_決め"] + "+56").strip("+")
+    if tie: out["K23_決め"] = (out["K23_決め"] + "+61").strip("+")
     return out
 
 
 # ---------------- K57 ----------------
 def k57_ids():
-    return [i for i in M.id if i not in EX and TK.at[i, "K57"] == NG]
+    return [i for i in M.id if TK.at[i, "K57"] == NG]
 
 
 def k57_env():
@@ -172,7 +217,7 @@ def k57_new(i, near):
     cols = ("K57_近い線の種類", "K57_近い線の値段", "K57_差pips", "K57_線の側", "K57_近い線の全部")
     out["K57_前"] = x["K57"]
     for c in cols: out[c + "_前"] = x[c]
-    if i in EX or x["K57"] != NG or not near: return out
+    if x["K57"] != NG or not near: return out
     sg = TS(M.loc[i])[1]; tp = float(M.at[i, "利確"]); dist, p = near[0]
     side = "同じ" if dist <= .06 else "利確が線の手前" if sg * (p - tp) > 0 else "利確が線を越えた先"
     out.update(K57=OK, K57_近い線の種類="1時間足の山谷", K57_近い線の値段=f"{p:.3f}", K57_差pips=str(dist), K57_線の側=side, K57_近い線の全部=" / ".join(f"1時間足の山谷 {q:.3f}" for _, q in near),
@@ -182,14 +227,26 @@ def k57_new(i, near):
 
 # ---------------- K20 ----------------
 def k20_ids():
-    return [i for i in M.id if i not in EX and F6.at[i, "K20"] != "数えない"]
+    return [i for i in M.id if F6.at[i, "K20"] != "数えない"]
 
 
 def k20_env():
     F = _load("tr3_f", "step_fr6_cols.py")       # F.env() は約 1 分かかるので、K20 に要る 3 つの表だけ読む
     E = dict(br=rd("step_fr5_brk.csv.gz").set_index("id"), dl=rd("step_dl2_detail.csv.gz").set_index("id"), M=M)
     A = _load("tr3_20", "step_dq2_k20.py").C(); TA = _load("tr3_20t", "step_dq2_k20_tri.py").C()
+    patch_int(type(A)); patch_int(type(TA).__mro__[1])
     return F, E, A, TA
+
+
+def patch_int(cls):
+    """決め61: ちょうど 0.001 円の差を小数の誤差で「超えた」にしない(遊び 1e-9。step_dq2_k20 の cands の比べる所だけ替える)。
+    差を 0.0001 円に丸めてから比べると 0.00103 円のような本当に超えた物まで「超えない」になる(X6660・X6662・X6663)ので、丸めない。"""
+    import inspect, textwrap
+    src = textwrap.dedent(inspect.getsource(cls.cands))
+    old = "cross = bool((ob > .001).any()); aft = bool((oa > .001).any() or ol > .001)"; assert src.count(old) == 1
+    src = src.replace(old, "cross = bool((ob > .001 + 1e-9).any()); aft = bool((oa > .001 + 1e-9).any() or ol > .001 + 1e-9); "
+                           "z['k61'] = (cross, aft) != (bool((ob > .001).any()), bool((oa > .001).any() or ol > .001))")
+    g = cls.cands.__globals__; ns = {}; exec(src, g, ns); cls.cands = ns["cands"]
 
 
 def within_n(hit, gap):
@@ -230,7 +287,7 @@ def k20_one(env, i, mine=False):
             if q["touches"] >= 2 or n >= 2: keep.append(q)
         lost = [q for q in keep if q["why_tf"] and q["near"]]; alive = [q for q in keep if not q["why_tf"] and q["depth_tf"] < .3 and q["after_tf"] < .3]
         pts = lambda q: f"{tf} {str(d.end[tf][q['a']])[:16]}@{(d.arr[tf][1 if up else 2])[q['a']]:.3f}→{str(d.end[tf][q['b']])[:16]}@{(d.arr[tf][1 if up else 2])[q['b']]:.3f}"
-        res[name] = dict(n=len(keep), lost=len([q for q in keep if q["why_tf"]]), near=len(lost), ans=NA if not keep else NG if lost else OK,
+        res[name] = dict(k61=any(q["k61"] for q in keep), n=len(keep), lost=len([q for q in keep if q["why_tf"]]), near=len(lost), ans=NA if not keep else NG if lost else OK,
                          消=";".join(pts(q) + f"(理由 {q['why_tf']})" for q in lost) or "無し", 残=";".join(pts(q) for q in alive) or "無し")
     return res
 
@@ -241,10 +298,12 @@ def k20_new(i, g):
     if g is None: return out
     now, new = g["今"], g["新"]
     m = re.search(r"引ける線 (\d+) 本、消えた線 (\d+) 本のうち入る値段のそば (\d+) 本", x["K20_理由"])
-    assert now["ans"] == x["K20"] and m and tuple(map(int, m.groups())) == (now["n"], now["lost"], now["near"]), ("今の表が作れない", i, x["K20"], x["K20_理由"], now)
-    if (new["n"], new["lost"], new["near"]) == (now["n"], now["lost"], now["near"]): return out
+    assert now["ans"] == x["K20"] and m, ("今の表が作れない", i, x["K20"], x["K20_理由"], now)
+    was = tuple(map(int, m.groups()))
+    if (new["n"], new["lost"], new["near"]) == was: return out
     out["K20"] = new["ans"]
-    out["K20_理由"] = (f"数えた結果: 引ける線 {new['n']} 本、消えた線 {new['lost']} 本のうち入る値段のそば {new['near']} 本(隣り合う 2 本の足の山谷は 1 回の触れと数える。決め58。前は {now['n']}・{now['lost']}・{now['near']})")
+    out["K20_理由"] = (f"数えた結果: 引ける線 {new['n']} 本、消えた線 {new['lost']} 本のうち入る値段のそば {new['near']} 本(隣り合う 2 本の足の山谷は 1 回の触れと数える。決め58。前は {was[0]}・{was[1]}・{was[2]})")
+    if new["k61"] and (new["lost"], new["near"]) != was[1:]: out["K20_理由"] += "。終値と線の差がちょうど 0.001 円の時は超えたにしない(決め61)"
     out["K20_消えた線"] = new["消"] if new["ans"] == NG else ""; out["K20_残った線"] = new["残"] if new["ans"] == NG else ""
     return out
 
@@ -279,7 +338,7 @@ def build():
     rows = []
     for i in M.id:
         o = dict(id=i, 形=M.at[i, "形"], 組_合わせ=M.at[i, "組_合わせ"])
-        o.update(k23_new(i, a.get(i))); o.update(k57_new(i, b.get(i))); o.update(k20_new(i, c.get(i)))
+        o.update(hidden(i, k23_new, i, a.get(i))); o.update(hidden(i, k57_new, i, b.get(i))); o.update(hidden(i, k20_new, i, c.get(i)))
         rows.append(o)
     return pd.DataFrame(rows).fillna("")
 
@@ -287,11 +346,11 @@ def build():
 def write():
     X = build()
     head = ("# 実験・観測専用 / 売買未使用。手順TR3。決め56(K23 割れた帯は近い線に入れない・三角の抜けで入る形も役割の帯)・57(K57 1時間足の山谷)・58(K20 隣り合う2本の山谷は1回)。"
-            "_前 は K23=step_tr_k23k22 の K23_新、K57=step_tr_k57、K20=step_fr6_cols。最後の20は前の値のまま。作り方 code/step_tr3_cols.py。勝ち負けは無い。\n")
+            "_前 は K23=step_tr_k23k22 の K23_新、K57=step_tr_k57、K20=step_fr6_cols。最後の20も同じ決まりで計算。作り方 code/step_tr3_cols.py。勝ち負けは無い。\n")
     OUT.write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
     for k, new, old in (("K23", "K23_新", "K23_前"), ("K57", "K57", "K57_前"), ("K20", "K20", "K20_前")):
         src = {"K23": TR.K23_新, "K57": TK.K57, "K20": F6.K20}[k].reindex(X.id).values
-        ch = X[X[new] != src]
+        ch = X[(X[new] != src) & ~X.id.isin(EX)]       # 数は最後の20を除いて出す
         print(k, "替わる", len(ch), "主", int((ch.組_合わせ == "主").sum()), (ch[old] + "→" + ch[new]).value_counts().to_dict(), "組", ch.組_合わせ.value_counts().to_dict(), "形", ch.形.value_counts().to_dict())
 
 
@@ -303,21 +362,22 @@ def compare(kind):
         bad = [i for i in b if a[i] != b[i]]
     else:
         bad = [i for i in b if a[i]["新"] != b[i]["新"]]
-    print("別の書き方", kind, len(b), "行 違う", len(bad), bad[:10])
+    print("別の書き方", kind, len(b), "行 違う", len(bad), shown(bad))
 
 
 def cut(sec):
-    """40 行で、入る時刻より後の足を消して作り直す。"""
+    """40 行と最後の20の行で、入る時刻より後の足を消して作り直す。"""
     X = rd(OUT.name).set_index("id")
     rng = np.random.RandomState(58)
     def pick(ids, changed, n):
         ch = [i for i in ids if changed(i)]; un = [i for i in ids if not changed(i)]
         a = min(len(ch), n // 2 + 1); return list(rng.choice(ch, a, replace=False)) + list(rng.choice(un, n - a, replace=False))
-    sets = dict(k23=pick(k23_ids(), lambda i: "56" in X.at[i, "K23_決め"], 14), k57=pick(k57_ids(), lambda i: X.at[i, "K57"] != NG, 13), k20=pick(k20_ids(), lambda i: X.at[i, "K20"] != X.at[i, "K20_前"] or "決め58" in X.at[i, "K20_理由"], 13))
+    sets = dict(k23=pick(k23_ids(), lambda i: "56" in X.at[i, "K23_決め"] or "61" in X.at[i, "K23_決め"], 14), k57=pick(k57_ids(), lambda i: X.at[i, "K57"] != NG, 13), k20=pick(k20_ids(), lambda i: X.at[i, "K20"] != X.at[i, "K20_前"] or "決め58" in X.at[i, "K20_理由"] or "決め61" in X.at[i, "K20_理由"], 13))
+    for k, ids in (("k23", k23_ids()), ("k57", k57_ids()), ("k20", k20_ids())): sets[k] += [i for i in ids if i in EX and i not in sets[k]]      # 最後の20は全部
     p = W / "cut.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
     todo = [(k, i) for k, v in sets.items() for i in v if (k, i) not in done]
     if not todo:
-        print("後の足を消した", len(done), "行 違う", [k for k, v in done.items() if v]); return
+        print("後の足を消した", len(done), "行 違う", shown([k[1] for k, v in done.items() if v])); return
     kind = todo[0][0]; ids = [i for k, i in todo if k == kind]
     if kind == "k57":
         K, d = k57_env()
@@ -343,7 +403,7 @@ def cut(sec):
                 finally: A.d, A.J, A.b, TA.d, TA.J, TA.b = keep
                 done[kind, i] = str(full) != str(got)
             p.write_bytes(pickle.dumps(done))
-    p.write_bytes(pickle.dumps(done)); print("後の足を消した", len(done), "/ 40 違う", [k for k, v in done.items() if v])
+    p.write_bytes(pickle.dumps(done)); print("後の足を消した", len(done), "/", sum(map(len, sets.values())), "違う", shown([k[1] for k, v in done.items() if v]))
 
 
 if __name__ == "__main__":

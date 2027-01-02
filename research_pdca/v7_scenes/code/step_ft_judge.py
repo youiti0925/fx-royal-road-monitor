@@ -1,11 +1,14 @@
-"""手順FT3:王道を 1 回数えた後に「どれが効いたと言えるか」を出す(決まりは PREREG_ROYAL1.md の追記 19・20)。
+"""手順FT3:王道を 1 回数えた後に「どれが効いたと言えるか」を出す(決まりは PREREG_ROYAL1.md の追記 19・20・25)。
+追記 25:傾きの確率は「週でまとめた正規」と「4 週でまとめた t(自由度 = まとまりの数 − 1)」の大きい方、幅は広い方。
+週が 20 に足りないか、どちらかの年が 30 回に足りなければ出さない。数えた時の表の指紋(ROYAL1_RESULT.json)が違えば止まる。
 一番目 = ○ の数の傾き、二番目 = 資料の段階ごとの ○ の数の傾き(Holm)、三番目 = 1 項目ずつ(step_ed_report.item_compare をそのまま)。必要な数も出す。
 判定は主の降り方 xA の「主」の組だけ。三角だけの主は傾きを出さない。xB・xC・xD は 1 回ずつの表(tables/ROYAL1_TRADES_xB.csv.gz など)がある時だけ並べる。
 使い方:python -B step_ft_judge.py --許し <言葉>(本物。ROYAL1_RESULT.json が要る)/ --試し hand|null|five(作り物だけ。先に step_ft_power.py load)"""
-import argparse, importlib.util, pickle, sys, types
+import argparse, hashlib, importlib.util, io, json, sys, tempfile, types
 from pathlib import Path
 import numpy as np, pandas as pd
 from math import erfc, ceil
+from scipy.stats import t as student
 
 FOLDER = Path(__file__).resolve().parents[1]; ROOT = FOLDER.parents[1]; TAB = FOLDER / "tables"
 PASSWORD = "王道を1回数えた後"
@@ -14,6 +17,10 @@ START, MID, END = (pd.Timestamp(x) for x in ("2022-02-11", "2023-02-01", "2024-0
 YES, NOTYET, SHORT = "効いたと言える", "まだ言えない", "回数が足りず決められない"
 BAD = "○ が多いほど悪い(×の方が良い)"       # 2 つの年とも悪い向き + (割り増し後)5%
 Z90 = 1.6449
+BLOCK0 = START - pd.Timedelta(days=START.weekday())      # 2022-02-07(月)。ここから 28 日ずつが 4 週のまとまり
+BLOCK_DAYS = 28
+MIN_WEEKS, MIN_YEAR = 20, 30                             # 追記 25(20 は AI の決め)
+PRINTED = ("step_ck_items3.csv.gz", "ROYAL1_TRADES.csv.gz")      # royal_count が指紋を書く 2 つ
 
 
 def steps():
@@ -49,13 +56,27 @@ def weeks(z):
     d = z.t_in.values.astype("datetime64[D]").astype(int); return np.unique((d + 3) // 7, return_inverse=True)[1]
 
 
-def slope(R, n, w):
-    """平均 R を n で見る直線。週でまとめた標準誤差。-> (傾き, 切片, se, 両側p)。n がそろっている時は None"""
+def blocks(z):
+    d = z.t_in.values.astype("datetime64[D]"); return np.unique((d - np.datetime64(BLOCK0.date())).astype(int) // BLOCK_DAYS, return_inverse=True)[1]
+
+
+def beta(R, n):
+    """傾きだけ(年ごとの向きを見る)。n がそろっている時は None"""
     if len(R) < 3 or np.ptp(n) == 0: return None
-    x = n - n.mean(); b = float(R @ x / (x @ x)); res = R - R.mean() - b * x
-    se = float(np.sqrt((np.bincount(w, res * x) ** 2).sum()) / (x @ x))
-    p = erfc(abs(b) / se / np.sqrt(2)) if se > 1e-12 else (0.0 if abs(b) > 1e-12 else 1.0)
-    return b, float(R.mean() - b * n.mean()), se, p
+    x = n - n.mean(); return float(R @ x / (x @ x))
+
+
+def slope(R, n, w, m):
+    """平均 R を n で見る直線。w = 週、m = 4 週のまとまり。確率は 2 つの大きい方、幅(90%)は広い方。週が MIN_WEEKS に足りない時と、n がそろっている時は None"""
+    b = beta(R, n)
+    if b is None or len(np.unique(w)) < MIN_WEEKS or len(np.unique(m)) < 2: return None
+    x = n - n.mean(); res = R - R.mean() - b * x
+    def se(g): return float(np.sqrt((np.bincount(g, res * x) ** 2).sum()) / (x @ x))
+    def p(s, tail): return float(tail(abs(b) / s)) if s > 1e-12 else (0.0 if abs(b) > 1e-12 else 1.0)
+    sw, s4, df = se(w), se(m), len(np.unique(m)) - 1
+    pw = p(sw, lambda z: erfc(z / np.sqrt(2))); p4 = p(s4, lambda z: 2 * student.sf(z, df))
+    half = max(Z90 * sw, float(student.ppf(.95, df)) * s4)      # どちらも b が中心なので、広い方 = 半分の幅が大きい方
+    return dict(b=b, a=float(R.mean() - b * n.mean()), se週=sw, se4週=s4, p週=pw, p4週=p4, p=max(pw, p4), lo=b - half, hi=b + half)
 
 
 def holm(p):
@@ -65,13 +86,13 @@ def holm(p):
 
 
 def slope_row(z, items, name, order):
-    n = (z[items] == "○").sum(axis=1).values.astype(float); R = z.R.values; w = weeks(z)
+    n = (z[items] == "○").sum(axis=1).values.astype(float); R = z.R.values
     ys = [((z.t_in >= a) & (z.t_in < b)).values for a, b in ((START, MID), (MID, END))]
-    got = slope(R, n, w); yy = [slope(R[m], n[m], w[m]) for m in ys]
+    got = slope(R, n, weeks(z), blocks(z)); yy = [beta(R[m], n[m]) for m in ys]
     row = dict(順番=order, 名前=name, 項目=" ".join(items), 回数=len(z), 回数2022=int(ys[0].sum()), 回数2023=int(ys[1].sum()))
-    if got is None or None in yy: return row | dict(判定=SHORT)
-    b, _a, se, p = got
-    return row | dict(判定=None, 値=b, 幅下=b - Z90 * se, 幅上=b + Z90 * se, 値2022=yy[0][0], 値2023=yy[1][0], 両年同じ向き=(yy[0][0] > 0) == (yy[1][0] > 0), p=p,
+    if got is None or None in yy or min(m.sum() for m in ys) < MIN_YEAR: return row | dict(判定=SHORT)
+    b = got["b"]
+    return row | dict(判定=None, 値=b, 幅下=got["lo"], 幅上=got["hi"], 値2022=yy[0], 値2023=yy[1], 両年同じ向き=(yy[0] > 0) == (yy[1] > 0), p=got["p"], p_週=got["p週"], p_4週=got["p4週"],
                       向き="多いほど良い" if b > 0 else "多いほど悪い")
 
 
@@ -84,9 +105,13 @@ def verdict(row, p):
 def needed(z, items):
     """前の年の傾きが良い向きで 5% の時だけ、直線が 0 を越える数。後の年で 1 回だけ見る。"""
     n = (z[items] == "○").sum(axis=1).values.astype(float); R = z.R.values; y1 = (z.t_in < MID).values
-    got = slope(R[y1], n[y1], weeks(z)[y1]); row = dict(順番="必要な数", 名前="前の年で決めて後の年で見る", 判定="まだ決められない")
+    row = dict(順番="必要な数", 名前="前の年で決めて後の年で見る", 判定="まだ決められない", 項目=" ".join(items))
+    w = weeks(z)[y1]
+    if y1.sum() < MIN_YEAR or len(np.unique(w)) < MIN_WEEKS: return row | dict(判定=SHORT, 備考=f"前の年が {int(y1.sum())} 回・{len(np.unique(w))} 週({MIN_YEAR} 回・{MIN_WEEKS} 週が要る)")
+    if (~y1).sum() < MIN_YEAR: return row | dict(判定=SHORT, 備考=f"後の年が {int((~y1).sum())} 回({MIN_YEAR} 回が要る)")      # 追記 26
+    got = slope(R[y1], n[y1], w, blocks(z)[y1])
     if got is None: return row | dict(備考="前の年の傾きが出ない")
-    b, a, _se, p = got; row |= dict(値2022=b, p=p)
+    b, a, p = got["b"], got["a"], got["p"]; row |= dict(値2022=b, p=p, p_週=got["p週"], p_4週=got["p4週"])
     if not (b > 0 and p < .05): return row | dict(備考="前の年の傾きが良い向きの 5% でない")
     k = max(0, int(ceil(-a / b - 1e-9))); m = ~y1 & (n >= k)
     return row | dict(判定=f"数は {k}", 値=k, 回数2022=int((y1 & (n >= k)).sum()), 回数2023=int(m.sum()), 値2023=float(R[m].mean()) if m.any() else None,
@@ -100,7 +125,8 @@ def item_rows(z, cols, S):
         row = dict(順番="三番目", 名前=c, 項目=c, 回数=len(z), 回数まる=int(o.sum()), 回数ばつ=int(x.sum()), まる2022=r["2022年"]["ok"], まる2023=r["2023年"]["ok"],
                    ばつ2022=r["2022年"]["ng"], ばつ2023=r["2023年"]["ng"], 値=r["差(○-×)R"], 値2022=r["2022年"]["diff"], 値2023=r["2023年"]["diff"],
                    両年同じ向き=r["2年で同じ向き"], p=r["p"], 割り増しp=r["Holm"])
-        if o.any() and x.any():      # 幅は、確率と同じ「日をまとまりに 10,000 回、種 20270102」(item_compare の中)
+        row |= {k: r[k] for k in ("p_日", "p_4週") if k in r}      # 追記 25 の 2 つの確率(item_compare が出す時だけ残す)
+        if o.any() and x.any():      # 幅も確率も item_compare の中で出す
             row |= dict(幅下=r["幅下"], 幅上=r["幅上"], 向き="○の方が良い" if r["差(○-×)R"] > 0 else "×の方が良い")
         row["判定"] = SHORT if not r["30回以上"] else (NOTYET if r["判断"] == "まだ分からない" else YES if r["差(○-×)R"] > 0 else BAD)
         out.append(row)
@@ -136,12 +162,29 @@ def draft(rows):
     T = [r for r in A if r["順番"] == "三番目"]; yes = [r for r in T if r["判定"] in (YES, BAD)]
     out.append(f"三番目 {len(T)} 項目:{YES} {sum(r['判定'] == YES for r in T)}、{BAD} {sum(r['判定'] == BAD for r in T)}、{NOTYET} {sum(r['判定'] == NOTYET for r in T)}、{SHORT} {sum(r['判定'] == SHORT for r in T)}")
     out += [f"  {r['名前']}:{r['判定']}。{r['向き']}。○−× {f(r['値'])}R(○ {r['回数まる']}・× {r['回数ばつ']})" for r in yes]
-    n = [r for r in A if r["順番"] == "必要な数"][0]; out.append(f"必要な ○ の数:{n['判定']}。{n['備考']}" + (f"。後の年 {n['回数2023']} 回、平均 {f(n['値2023'])}R" if "回数2023" in n else ""))
+    n = [r for r in A if r["順番"] == "必要な数"][0]; used = n["項目"].split()
+    out.append(f"必要な ○ の数:{n['判定']}。{n['備考']}" + (f"。後の年 {n['回数2023']} 回、平均 {f(n['値2023'])}R" if "回数2023" in n else "") + f"。数えた項目 {len(used)} 個:{' '.join(used)}")
     out.append(f"三角だけの主:{A[-1]['回数']} 回。傾きは出さず、絵だけ。")
     for m in ("xB", "xC", "xD"):
         g = [r for r in rows if r["降り方"] == m]
         out.append(f"降り方 {m}:" + (f"一番目の傾き {f(g[0].get('値'))}R(並べるだけ)" if g else "1 回ずつの結果の表が無いので出していない"))
     return "\n".join(out) + "\n"
+
+
+def sha_bytes(b): return hashlib.sha256(b).hexdigest()
+
+
+def fingerprints(result):
+    """ROYAL1_RESULT.json の「指紋」だけを取り出す(数は読まない・出さない)。無ければ止まる。"""
+    try: got = json.loads(Path(result).read_text(encoding="utf-8"))["指紋"]; return {k: str(got[k]) for k in PRINTED}
+    except (OSError, ValueError, KeyError, TypeError): sys.exit(f"止まる: {Path(result).name} に指紋が無い({'、'.join(PRINTED)})")
+
+
+def read_table(p, want=None):
+    """指紋を確かめた、その中身をそのまま表にする(読み直さない)。"""
+    b = Path(p).read_bytes()
+    if want is not None and sha_bytes(b) != want: sys.exit(f"止まる: 数えた時と指紋が違う {Path(p).name}")
+    return pd.read_csv(io.BytesIO(b), compression="gzip", dtype=str, keep_default_na=False, comment="#")
 
 
 def main(password):
@@ -152,14 +195,14 @@ def main(password):
     study_gate.require(FOLDER)
     out, txt = TAB / "JUDGE_ROYAL1.csv", TAB / "JUDGE_ROYAL1.txt"
     if out.exists(): sys.exit(f"止まる: もうある {out}")
-    read = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False, comment="#")
-    T = read(TAB / "step_ck_items3.csv.gz"); S = report_module(); rows = []
+    want = fingerprints(TAB / "ROYAL1_RESULT.json")
+    T = read_table(TAB / PRINTED[0], want[PRINTED[0]]); S = report_module(); rows = []
     for mode in ("xA", "xB", "xC", "xD"):
         p = TAB / ("ROYAL1_TRADES.csv.gz" if mode == "xA" else f"ROYAL1_TRADES_{mode}.csv.gz")
         if not p.exists():
             if mode == "xA": sys.exit(f"止まる: 無い {p}")
             continue
-        q, cols = join(T, read(p)); rows += judge(q, cols, S, mode)
+        q, cols = join(T, read_table(p, want.get(p.name))); rows += judge(q, cols, S, mode)
     pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8"); txt.write_text(draft(rows), encoding="utf-8"); print(draft(rows))
 
 
@@ -179,23 +222,69 @@ def fake_tables(ans, t, rr, win):
     return T, tr
 
 
-def test_hand(S):
-    """4 項目の ○× の全部の組み合わせ(16 行)を 2 年。R = −1.25 + 0.5 × ○の数。手の答え:傾き 0.5、段階2 0.5、段階3 0.5、必要な数 = 2.5 を越える 3。"""
-    bits = np.array([[(i >> k) & 1 for k in range(4)] for i in range(16)] * 2); n = bits.sum(1)
+def hand_rows(S, times):
+    """4 項目の ○× の全部の組み合わせ(16 行)を、1 年に times 回ずつ 2 年。1 回 = 1 週。R = −1.25 + 0.5 × ○の数。"""
+    one = [[(i >> k) & 1 for k in range(4)] for i in range(16)]; bits = np.array(one * (2 * times)); n = bits.sum(1); N = len(n); half = N // 2
     ans = {c: np.where(bits[:, k] == 1, "○", "×").astype(object) for k, c in enumerate(("K09", "K10", "K14", "K15"))}
-    off = np.where(ans["K09"] == "×")[0]
-    for i, v in zip(off[[0, 1, 2, 8, 9, 10]], ["まだ", "分からない", "対象外"] * 2): ans["K09"][i] = v      # ○でない答えは数えない
-    ans["K01"] = np.array(["○"] * 32, dtype=object)                                                          # × が無い → ○の数に入れない
+    off = np.where(ans["K09"] == "×")[0]      # 16 行の組ごとに 8 個。前の年の 1 組目の 3 つと、後の年の 1 組目の 3 つを ○ でない答えにする(times 回ぶん同じ所)
+    for c0 in range(times):
+        idx = [off[8 * c0 + i] for i in (0, 1, 2)] + [off[8 * (times + c0) + i] for i in (0, 1, 2)]
+        for i, v in zip(idx, ["まだ", "分からない", "対象外"] * 2): ans["K09"][i] = v
+    ans["K01"] = np.array(["○"] * N, dtype=object)                                                          # × が無い → ○の数に入れない
     ans["K03"] = ans["K10"].copy()                                                                           # 止める条件 → 入れない
-    t = [pd.Timestamp("2022-03-07") + pd.Timedelta(weeks=i) for i in range(16)] + [pd.Timestamp("2023-03-06") + pd.Timedelta(weeks=i) for i in range(16)]
+    t = [pd.Timestamp(d) + pd.Timedelta(weeks=i) for d in ("2022-03-07", "2023-03-06") for i in range(half)]
     R = -1.25 + .5 * n
-    T, tr = fake_tables(ans, t, np.ones(32), np.ones(32, bool)); tr["出た値段"] = [f"{150 + .1 * r:.6f}" for r in R]
-    q, cols = join(T, tr); rows = judge(q, cols, S); one = rows[0]; g = {r["名前"]: r for r in rows if r["順番"] == "二番目"}; need = [r for r in rows if r["順番"] == "必要な数"][0]
+    T, tr = fake_tables(ans, t, np.ones(N), np.ones(N, bool)); tr["出た値段"] = [f"{150 + .1 * r:.6f}" for r in R]
+    q, cols = join(T, tr); return judge(q, cols, S)
+
+
+def test_slope_hand():
+    """手で出した答え。24 週(2022-02-07 の週から)に n=0 と n=1 を 1 行ずつ。R = n × (0.5 + d)、d は始めの 3 まとまり +0.2・後の 3 まとまり −0.2。
+    傾き 0.5。残り = n=1 の行だけ d、x = ±0.5、x の二乗の和 12。週の和 ±0.1 が 24 個 → se = √0.24 ÷ 12。4 週の和 ±0.4 が 6 個 → se = √0.96 ÷ 12(週の 2 倍)。t の表:自由度 5 の両側 10% = 2.015048。"""
+    t = [pd.Timestamp("2022-02-07") + pd.Timedelta(weeks=i, days=4) for i in range(24) for _ in range(2)]
+    n = np.array([0., 1.] * 24); d = np.repeat([.2] * 3 + [-.2] * 3, 8); R = n * (.5 + d); z = pd.DataFrame(dict(t_in=t))
+    g = slope(R, n, weeks(z), blocks(z)); s4 = np.sqrt(.96) / 12; sw = np.sqrt(.24) / 12
+    short = slope(R[:38], n[:38], weeks(z)[:38], blocks(z)[:38]); just = slope(R[:40], n[:40], weeks(z)[:40], blocks(z)[:40])
+    return [("t 自由度5 両側10% = 2.015048", abs(2 * student.sf(2.015048, 5) - .10) < 1e-6), ("t 自由度10 両側5% = 2.228139", abs(2 * student.sf(2.228139, 10) - .05) < 1e-6),
+            ("t 自由度25 両側10% = 1.708141", abs(2 * student.sf(1.708141, 25) - .10) < 1e-6),
+            ("4週のまとまりは 6 個(8 行ずつ)", list(np.bincount(blocks(z))) == [8] * 6), ("手の傾き 0.5", abs(g["b"] - .5) < 1e-9),
+            ("手の se 週", abs(g["se週"] - sw) < 1e-9), ("手の se 4週", abs(g["se4週"] - s4) < 1e-9), ("p は大きい方(4週)", g["p"] == g["p4週"] > g["p週"]),
+            ("p_4週 = t(5)", abs(g["p4週"] - 2 * student.sf(.5 / s4, 5)) < 1e-12),
+            ("幅は広い方 0.5 ± 2.015048×se4", abs(g["lo"] - (.5 - 2.015048 * s4)) < 1e-6 and abs(g["hi"] - (.5 + 2.015048 * s4)) < 1e-6),
+            ("19 週は出さない", short is None), ("20 週は出す", just is not None)]
+
+
+def test_print_hand():
+    """指紋:同じなら読める。中身が 1 字違う・指紋が無い・結果の表が無い時は止まる。"""
+    def stops(job):
+        try: job()
+        except SystemExit as e: return str(e).startswith("止まる")
+        return False
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / PRINTED[0]; r = Path(d) / "R.json"; pd.DataFrame(dict(id=["SYN0000"], K01=["×"])).to_csv(p, index=False, compression="gzip"); h = sha_bytes(p.read_bytes())
+        r.write_text(json.dumps({"指紋": {k: h for k in PRINTED}}, ensure_ascii=False), encoding="utf-8")
+        checks = [("指紋が同じなら読める", read_table(p, fingerprints(r)[PRINTED[0]]).K01.tolist() == ["×"])]
+        pd.DataFrame(dict(id=["SYN0000"], K01=["○"])).to_csv(p, index=False, compression="gzip")
+        checks.append(("書き換えた表は止まる", stops(lambda: read_table(p, h))))
+        for name, body in (("指紋の欄が無いと止まる", "{}"), ("指紋が片方だけでも止まる", json.dumps({"指紋": {PRINTED[0]: h}})), ("壊れた結果は止まる", "x")):
+            r.write_text(body, encoding="utf-8"); checks.append((name, stops(lambda: fingerprints(r))))
+        checks.append(("結果が無いと止まる", stops(lambda: fingerprints(Path(d) / "none.json"))))
+    return checks
+
+
+def test_hand(S):
+    """手の答え:1 年 32 回(16 行を 2 回ずつ)で 傾き 0.5、段階2 0.5、段階3 0.5、必要な数 = 2.5 を越える 3。1 年 16 回の時は全部「回数が足りず決められない」。"""
+    rows = hand_rows(S, 2); one = rows[0]; g = {r["名前"]: r for r in rows if r["順番"] == "二番目"}; need = [r for r in rows if r["順番"] == "必要な数"][0]
+    few = hand_rows(S, 1); few_need = [r for r in few if r["順番"] == "必要な数"][0]
     checks = [("○の数の項目", one["項目"] == "K09 K10 K14 K15"), ("傾き 0.5", abs(one["値"] - .5) < 1e-6), ("一番目の判定", one["判定"] == YES),
               ("段階2 0.5", abs(g["段階2"]["値"] - .5) < 1e-6), ("段階3 0.5", abs(g["段階3"]["値"] - .5) < 1e-6), ("段階は 2 つ", len(g) == 2),
-              ("必要な数 3", need["値"] == 3), ("後の年の回数 5(○が3以上)", need["回数2023"] == 5), ("後の年の平均 0.35", abs(need["値2023"] - .35) < 1e-6),
-              ("K09 の ○16・×10(まだ等6は別)", [(r["回数まる"], r["回数ばつ"]) for r in rows if r["名前"] == "K09"] == [(16, 10)]),
-              ("30回に足りない", all(r["判定"] == SHORT for r in rows if r["順番"] == "三番目"))]
+              ("必要な数 3", need["値"] == 3), ("後の年の回数 10(○が3以上)", need["回数2023"] == 10), ("後の年の平均 0.35", abs(need["値2023"] - .35) < 1e-6),
+              ("K09 の ○32・×20(まだ等12は別)", [(r["回数まる"], r["回数ばつ"]) for r in rows if r["名前"] == "K09"] == [(32, 20)]),
+              ("30回に足りない", all(r["判定"] == SHORT for r in rows if r["順番"] == "三番目")),
+              ("一番目は p も p_週 も p_4週 も 0(残りが無い)", max(one["p"], one["p_週"], one["p_4週"]) < 1e-12), ("幅 0.5〜0.5", abs(one["幅下"] - .5) < 1e-6 and abs(one["幅上"] - .5) < 1e-6),
+              ("1年16回は一番目・二番目が決められない", all(r["判定"] == SHORT for r in few if r["順番"] in ("一番目", "二番目"))), ("1年16回は必要な数も決められない", few_need["判定"] == SHORT),
+              ("下書きに数えた項目", "数えた項目 4 個:K09 K10 K14 K15" in draft(rows))]
+    checks += test_slope_hand() + test_print_hand()
     for name, ok in checks: print("合" if ok else "違", name)
     print("違い", sum(not ok for _n, ok in checks))
 
