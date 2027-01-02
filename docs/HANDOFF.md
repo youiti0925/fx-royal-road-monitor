@@ -48,9 +48,10 @@
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
 | BN a97dc9adf7caf9d72 | 全部の場面を見る紙 FH2(471 枚)の並びが決まった。見本 2 枚は合格。描くのは「つないだ」の後:prep → plan → lookform → run(340) | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
-| FZ3 a06d8ca571626965f | K06・K01・K47 の理由の文の直し(○× は変えない) | 新しい表 `step_tr4_k06k01` |
+| FZ3 a06d8ca571626965f | 理由の文の直しは出来た(残り K06 の 3 行)。次は AI の仮の一覧への追加 `assumptions_add_350.csv` | 新しい表 `step_tr4_k06k01` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
 | 済み:ワークフロー wf_b24394b4-884・wf_1fc426a6-3aa | 文だけから作り直して裁いた。表の間違いは決め 51〜58(350) | `draft_count/items_text_{pattern,line,big}.csv` |
+| ワークフロー wf_30c12675-b62 | 数えるプログラムの、数える前の点検(M601 の 2 つ目の区切り。Fable 2 人 → 作り物の足で確かめ)。本物の勝ち負けは開かせていない | 指摘を見て直してから封をする |
 | ワークフロー wf_9eef9f4b-d98 | 値動きから確率で降りる形・両側・入る前の勢いの道具(作り物の足だけ。文は `MOMENTUM_EXIT_PLAN.md`) | 数えた後に比べる形 |
 K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
 
