@@ -96,9 +96,10 @@ def make_lines(rows):
     return out
 
 
-def compare(X, marks, boot=10000, seed=20270102, total=None):
+def compare(X, marks, boot=10000, seed=20270102):
     """追記 16(イ)・17:主(xA)にもその形にもある同じ場面だけ。1 場面の R = その場面の全部の回の R の和(どれかが「まだ」なら、その場面は数えない)。
-    marks: id の列(「組」「数える組」があれば「主」だけ)。total = 割り増しに使う形の数(無ければ、この表にある主以外の形の数)。"""
+    marks: id の列(「組」「数える組」があれば「主」だけ)。
+    追記 27:差と幅を並べるだけ(確率・割り増し・良し悪しの判定は出さない)。幅(90%)は日と 4 週のまとまりの広い方。全体 20 週・各年 30 場面に足りなければ「足りない」。"""
     ids = set(marks.id)
     for c in ("組", "数える組"):
         if c in marks.columns: ids = set(marks.id[marks[c] == "主"]); break
@@ -109,31 +110,21 @@ def compare(X, marks, boot=10000, seed=20270102, total=None):
     def wide(g):                                                      # 場面の 1 回目の損切り幅(pips)
         z = g.drop_duplicates("id").set_index("id"); return 100 * (z["入った値段"].astype(float) - z["損切り"].astype(float)).abs()
     main = scene(a); keys = [k for k in X[["形", "入り直し"]].drop_duplicates().itertuples(index=False, name=None) if k[0] != "xA"]
-    m = total or len(keys); rows = []
+    rows = []
     for form, name in keys:
         og = X[(X["形"] == form) & (X["入り直し"] == name)]; other = scene(og); k = main.index.intersection(other.index)
         d = other[k] - main[k]; when = pd.to_datetime(base.loc[k, "入った時刻"])
         row = dict(形=form, 入り直し=name, 同じ場面=len(k), 主の平均R=float(main[k].mean()) if len(k) else None, その形の平均R=float(other[k].mean()) if len(k) else None,
-                   差R=float(d.mean()) if len(k) else None, 違う場面=int((d.abs() > 1e-9).sum()), 比べた形の数=m)
+                   差R=float(d.mean()) if len(k) else None, 違う場面=int((d.abs() > 1e-9).sum()))
         ys = [((when >= p) & (when < q)).values for p, q in ((START, MID), (MID, END))]
         for lab, mask in zip(("2022", "2023"), ys): row[f"場面{lab}"] = int(mask.sum()); row[f"差{lab}"] = float(d.values[mask].mean()) if mask.any() else None
         narrow = ((width.loc[k] < 3 - 1e-9).values) | ((wide(og).loc[k] < 3 - 1e-9).values)      # 主か、その形の損切りが 3pips 未満
         row.update(損切り3pips未満の場面=int(narrow.sum()), それを除いた差R=float(d.values[~narrow].mean()) if (~narrow).any() else None,
-                   それを除いた主の平均R=float(main[k].values[~narrow].mean()) if (~narrow).any() else None, それを除いたその形の平均R=float(other[k].values[~narrow].mean()) if (~narrow).any() else None, p=None, 幅下=None, 幅上=None)
-        q = dict(p_日=None, p_4週=None, p=None, 幅下=None, 幅上=None)          # 追記 27:日と 4 週のまとまりの大きい方。足りなければ出さない
-        if all(m_.sum() >= B2.MIN_N for m_ in ys) and B2.weeks(when.values) >= B2.MIN_WEEKS:
-            q = B2.two(d.values.astype(float), np.ones(len(d), bool), None, when.values, reps=boot, seed=seed)
-        row.update(q)
+                   それを除いた主の平均R=float(main[k].values[~narrow].mean()) if (~narrow).any() else None, それを除いたその形の平均R=float(other[k].values[~narrow].mean()) if (~narrow).any() else None)
+        enough = all(m_.sum() >= B2.MIN_N for m_ in ys) and B2.weeks(when.values) >= B2.MIN_WEEKS
+        q = B2.two(d.values.astype(float), np.ones(len(d), bool), None, when.values, reps=boot, seed=seed) if enough else dict(幅下=None, 幅上=None)
+        row.update(幅下=q["幅下"], 幅上=q["幅上"], 足りない="" if enough else "足りない")
         rows.append(row)
-    # Holm:比べる形の数 m で割り増す
-    order = sorted((i for i in range(len(rows)) if rows[i].get("p") is not None), key=lambda i: rows[i]["p"]); run = 0.0
-    for rank, i in enumerate(order): run = max(run, (m - rank) * rows[i]["p"]); rows[i]["割り増しp"] = min(1.0, run)
-    for row in rows:
-        enough = row["場面2022"] >= 30 and row["場面2023"] >= 30
-        same = enough and row["差2022"] * row["差2023"] > 0
-        row["判定"] = "回数が足りず決められない" if not enough else ("効いたと言える" if same and row.get("割り増しp", 1) < .05 else "まだ言えない")
-        row["向き"] = "" if row["差R"] is None else ("主より良い" if row["差R"] > 0 else "主より悪い" if row["差R"] < 0 else "同じ")
-        row["扱い"] = "次の決めた期間で確かめる候補(結果として出さない)" if row["判定"] == "効いたと言える" and row["差R"] > 0 else ""
     return pd.DataFrame(rows)
 
 
@@ -246,13 +237,13 @@ def test():
     # compare:40+40 場面。形 xD はいつも主より 0.5R 良い / xB は同じ / xC は 2023 年が 20 場面だけ
     F = []
     for k in range(80):
-        t = (pd.Timestamp("2022-03-01 10:00") if k < 40 else pd.Timestamp("2023-03-01 10:00")) + pd.Timedelta(days=k % 40)
+        t = (pd.Timestamp("2022-03-01 10:00") if k < 40 else pd.Timestamp("2023-03-01 10:00")) + pd.Timedelta(days=(k % 40) * 4)      # 追記 27:週が 20 以上要る
         for form, r, use in (("xA", -1.0 + 2 * (k % 2), True), ("xD", -.5 + 2 * (k % 2), True), ("xB", -1.0 + 2 * (k % 2), True), ("xC", 0.0, k < 60)):
             if use: F.append(dict(id=f"SYN{k}", 形=form, 入り直し="無し", R=r, 入った時刻=str(t), 入った値段=100.0, 損切り=99.9))
     C = compare(pd.DataFrame(F), pd.DataFrame(dict(id=[f"SYN{k}" for k in range(80)])), boot=2000).set_index("形")
-    for label, ok in (("xD 差 +0.5・効いた", abs(C.at["xD", "差R"] - .5) < 1e-9 and C.at["xD", "判定"] == "効いたと言える" and C.at["xD", "同じ場面"] == 80),
-                      ("xB 差 0・まだ", C.at["xB", "差R"] == 0 and C.at["xB", "判定"] == "まだ言えない"), ("xC 回数が足りない", C.at["xC", "判定"] == "回数が足りず決められない"),
-                      ("割り増しの数 3", C.at["xD", "比べた形の数"] == 3)):
+    for label, ok in (("xD 差 +0.5・幅 0.5〜0.5", abs(C.at["xD", "差R"] - .5) < 1e-9 and (C.at["xD", "幅下"], C.at["xD", "幅上"]) == (.5, .5) and C.at["xD", "同じ場面"] == 80),
+                      ("xB 差 0", C.at["xB", "差R"] == 0 and C.at["xB", "足りない"] == ""), ("xC 足りない(幅なし)", C.at["xC", "足りない"] == "足りない" and pd.isna(C.at["xC", "幅下"])),
+                      ("判定・確率・割り増しの列が無い", not [c for c in C.columns if c.startswith("p") or "判定" in c or "割り増し" in c or c in ("扱い", "向き", "比べた形の数")])):
         ng += not ok; print("合" if ok else "違", "比べ", label)
     print("違い", ng)
 

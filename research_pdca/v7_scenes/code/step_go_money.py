@@ -7,7 +7,8 @@
   同じ分に終わった回は、まとめて足してから一番高い所と減りを見る(step_ed_report と同じ)。
   「2倍までの差」は年ごとの行だけ。全期間の行は「1年あたりの倍」= 元手の倍 ** (365 / 期間の日数) と「1年で2倍までの差」。
   年は 2022-02-11〜2023-01-31 と 2023-02-01〜2024-01-31。年ごとに元手 1 から。減り = 終わった回で見た元手の、一番高い所からの下がり。
-  週を選び直す幅と 2 倍に届いた割合は、週ごとの Σln(1+f·R) を 52 週ぶん選び直して作る(重ねて持つ分の順番は見ない)。過去の選び直しで、先の保証ではない。"""
+  幅(90%)は週を選び直した物と 4 週のまとまりを選び直した物の広い方(追記 27 の足し)。30 回・20 週に足りなければ「足りない」。2 倍に届いた割合は週と 4 週を並べる。週ごとの Σln(1+f·R) を 52 週ぶん選び直して作る(重ねて持つ分の順番は見ない)。過去の選び直しで、先の保証ではない。"""
+import importlib.util
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -21,6 +22,21 @@ FRACTIONS, BOOT, SEED = (0.01, 0.02), 10000, 20270103          # 1%(主)と 2% �
 LEVERAGE = 25                                                 # 追記25
 GOAL_PIPS, GOAL_WIN, GOAL_YEN = 1100, 0.70, 5_000_000
 SCRATCH = Path("/tmp/claude-0/s/297670254253/scratchpad/go")
+_sp = importlib.util.spec_from_file_location("go_boot2", Path(__file__).resolve().parent / "step_boot2.py")
+B2 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B2)          # 4 週の分け方・20 週 30 回の線
+
+
+def enough(times):
+    """30 回と 20 週がそろい、4 週のまとまりが 2 つ以上に割れる時だけ、幅を出す。"""
+    return len(times) >= B2.MIN_N and B2.weeks(times) >= B2.MIN_WEEKS and len(np.unique(four(times))) >= 2
+
+
+def four(times):
+    return B2.FT.blocks(pd.DataFrame({"t_in": pd.to_datetime(np.asarray(times))}))
+
+
+def wider(a, b):
+    return min(a[0], b[0]), max(a[1], b[1])
 
 
 def cap_ratio(q):
@@ -58,12 +74,18 @@ def losses(q):
 
 
 def boot(q, f, rng):
-    """-> (52 週を選び直した 1 年の倍率の 5%・50%・95%, 2 倍に届いた割合)"""
+    """-> (52 週を選び直した 1 年の倍率の 5%・50%・95%, 2 倍に届いた割合(週), 同(4 週のまとまり))。
+    幅(5%・95%)は週と 4 週のまとまりの広い方。まん中は週。足りない・割れない時は全部 None。"""
+    if not enough(q["in"].values): return (None, None, None), None, None
     weeks = pd.date_range(N.START - pd.Timedelta(days=N.START.weekday()), N.END, freq="W-MON", inclusive="left")
     g = np.log1p(np.maximum(shares(q, f) * q["R"], -0.999999)).groupby((q["in"] - pd.to_timedelta(q["in"].dt.weekday, unit="D")).dt.normalize()).sum()
     w = g.reindex(weeks, fill_value=0.0).to_numpy()
     s = np.exp(w[rng.integers(0, len(w), (BOOT, 52))].sum(1))
-    return np.quantile(s, [0.05, 0.5, 0.95]), float((s >= 2).mean())
+    code = four(weeks.values); blocks = [w[code == k] for k in range(code.max() + 1)]      # 最後のまとまりは 4 週より短い事がある
+    picks = np.random.default_rng(SEED + 1).integers(0, len(blocks), (BOOT, 20))           # 52 週になるまでつなぐ
+    s4 = np.exp(np.array([np.concatenate([blocks[k] for k in row])[:52].sum() for row in picks]))
+    lo, hi = wider(np.quantile(s, [0.05, 0.95]), np.quantile(s4, [0.05, 0.95]))
+    return (lo, float(np.quantile(s, 0.5)), hi), float((s >= 2).mean()), float((s4 >= 2).mean())
 
 
 def report(q):
@@ -72,7 +94,8 @@ def report(q):
     parts = [("2022-02〜2023-01", q[q["in"] < "2023-02-01"]), ("2023-02〜2024-01", q[q["in"] >= "2023-02-01"]), ("全期間(約2年)", q)]
     rows = []
     for f in FRACTIONS:
-        (lo, mid, hi), reach = boot(q, f, rng)
+        (lo, mid, hi), reach, reach4 = boot(q, f, rng)
+        r3 = lambda v, d=3: "足りない" if v is None else round(float(v), d)
         for name, p in parts:
             p = p.reset_index(drop=True); eq, dd, most, risk, over = run(p, f)
             row = {"1回に賭ける割合": f, "期間": name, "回数": len(p), "元手の倍": round(eq, 3), "一番大きい減り": round(dd, 3), "負けが続いた最大": losses(p),
@@ -83,7 +106,7 @@ def report(q):
             if name.startswith("全"):
                 per = max(eq, 0.0) ** (365 / (N.END - N.START).days); row |= {"1年あたりの倍": round(per, 3), "1年で2倍までの差": round(2 - per, 3)}
             else: row["2倍までの差"] = round(2 - eq, 3)
-            if name.startswith("全"): row |= {"週を選び直した1年の倍_下5%": round(float(lo), 3), "同_まん中": round(float(mid), 3), "同_上95%": round(float(hi), 3), "2倍に届いた割合(過去の選び直し。先の保証ではない)": round(reach, 4)}
+            if name.startswith("全"): row |= {"週を選び直した1年の倍_下5%": r3(lo), "同_まん中": r3(mid), "同_上95%": r3(hi), "2倍に届いた割合(過去の選び直し。先の保証ではない)": r3(reach, 4), "同_4週のまとまりで": r3(reach4, 4)}
             else: row["年500万円に要る元手_円"] = int(round(GOAL_YEN / (eq - 1))) if eq > 1 else "増えていないので届かない"
             rows.append(row)
     months = pd.period_range(N.START, N.END - pd.Timedelta(days=1), freq="M")
@@ -91,10 +114,17 @@ def report(q):
     mo["目安1100との差"] = (GOAL_PIPS - mo.pips).round(1); mo["pips"] = mo.pips.round(1); mo.index.name = "月"
     w = (q["in"] - pd.to_timedelta(q["in"].dt.weekday, unit="D")).dt.normalize()
     ws = q.groupby(w).agg(n=("R", "size"), R=("R", "sum"), win=("pips", lambda v: int((v > 0).sum())), pips=("pips", "sum"))
-    ix = rng.integers(0, len(ws), (BOOT, len(ws))); a = ws.to_numpy(float)[ix].sum(1)
-    ci = lambda v: [round(float(x), 4) for x in np.quantile(v, [0.05, 0.95])]
-    summary = {"回数": len(q), "1回の平均(損切り幅の倍)": round(float(q.R.mean()), 4), "同_週を選び直した幅90%": ci(a[:, 1] / a[:, 0]),
-               "勝率": round(float((q.pips > 0).mean()), 4), "勝率_幅90%": ci(a[:, 2] / a[:, 0]),
+    if enough(q["in"].values):
+        def ratio(a, r):                                                       # a = まとまりごとの [回数, R, 勝ち, pips]
+            x = a[r.integers(0, len(a), (BOOT, len(a)))].sum(1); return x[:, 1] / x[:, 0], x[:, 2] / x[:, 0]
+        a = ws.to_numpy(float); code = four(ws.index.values); a4 = np.array([a[code == k].sum(0) for k in np.unique(code)])
+        got = [ratio(a, rng), ratio(a4, np.random.default_rng(SEED + 2))]
+        ci = lambda j: [round(float(x), 4) for x in wider(*(np.quantile(g[j], [0.05, 0.95]) for g in got))]
+        ci_r, ci_w = ci(0), ci(1)
+    else:
+        ci_r = ci_w = "足りない"
+    summary = {"回数": len(q), "1回の平均(損切り幅の倍)": round(float(q.R.mean()), 4), "同_週と4週の広い方の幅90%": ci_r,
+               "勝率": round(float((q.pips > 0).mean()), 4), "勝率_幅90%": ci_w,
                "月の平均pips(端の月も1か月)": round(float(mo.pips.mean()), 1), "1100pips以上の月": f"{int((mo.pips >= GOAL_PIPS).sum())}/{len(mo)}",
                "注": "2022-02 は 11 日から。過去の値の選び直しは先の保証ではない"}
     t = pd.DataFrame(rows); t.insert(0, "組", RH.MAIN_NAME); mo.insert(0, "組", RH.MAIN_NAME)
@@ -130,6 +160,13 @@ def test():
     s = pd.DataFrame({"in": t(["10:00", "10:05"]), "out": t(["10:30", "10:30"]), "R": [2.0, -1.0], "pips": [20.0, -10.0], "入る値段": 150.0, "損切り": 149.0})
     got = [tuple(round(v, 8) for v in run(x, 0.01)[:2]) for x in (s, s.iloc[::-1].reset_index(drop=True))]
     print("同じ分の出の例", "合" if got == [(1.01, 0.0)] * 2 else f"違 {got}")
+    # 幅の手の例:5 回では足りない。40 回(1 週に 1 回、4 週のまとまり 10 個)で前の 20 回が +2、後の 20 回が 0。
+    # 4 週で選び直すと +2 のまとまりが 10 個中 2〜8 個 → 平均 0.4〜1.6(週だけの約 0.74〜1.26 より広い)
+    w = pd.date_range("2023-02-06 10:00", periods=40, freq="7D"); b = pd.DataFrame({"in": w, "out": w + pd.Timedelta("1h"), "R": [2.0] * 20 + [0.0] * 20, "入る値段": 150.0, "損切り": 149.0})
+    b["pips"] = 10 * b.R
+    o40, _, s40 = report(b)
+    got = (sm["同_週と4週の広い方の幅90%"], s40["同_週と4週の広い方の幅90%"])
+    print("幅の手の例", "合" if got == ("足りない", [0.4, 1.6]) and o40["同_上95%"].notna().any() else f"違 {got}")
     # 必要な勝率の手の例:利確÷損切り=2、1 年 100 回、1% → p = (ln2/100 − ln0.99) / (ln1.02 − ln0.99)
     p = N.need_p(np.full(100, 2.0), 100, 0.01); mu, wr = N.need_mu(np.full(100, 2.0), 100, 0.01)
     print("必要な勝率の手の例", "合" if abs(p - 0.5688) < 5e-4 and abs(wr - p) < 1e-9 and abs(mu - (3 * p - 1)) < 1e-9 else f"違 {p} {mu} {wr}")

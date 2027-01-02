@@ -9,7 +9,7 @@
 58,隣り合う2本,v7_scenes/code/step_tr3_cols.py:275,1,1,合う
 61,0.001円,v7_scenes/code/step_tr3_cols.py:247,.001,.001,合う
 65,3本より近い,v7_scenes/code/step_gb4_roleD.py:33,3,3,合う
-A25,25倍,v7_scenes/code/step_go_money.py:21,25,25,合う
+A25,25倍,v7_scenes/code/step_go_money.py:22,25,25,合う
 A4週,4週,v7_scenes/code/step_ft_judge.py:21,28,28,合う
 A20週,20週,v7_scenes/code/step_ft_judge.py:22,20,20,合う
 A30回,30回,v7_scenes/code/step_ft_judge.py:22,30,30,合う
@@ -23,3 +23,13 @@ add6,入る時刻より前なら同じ日も,v7_checks/code/checks.py:106,<,<,�
 add7,帯の中なら0,v7_scenes/code/step_tr_k23k22.py:142,0.0,0.0,合う
 add8,隣り合う2本,v7_scenes/code/step_tr3_cols.py:275,1,1,合う
 add9,帯の外に出た量が0より大,v7_scenes/code/step_fr7_cols.py:42,EPS,EPS,合う
+K23帯,3 pips未満は±1.5 pips,v7_scenes/code/step_ap_table.py:45,Z,Z,合う
+K23帯,4時間足60本,v7_scenes/code/step_as_table.py:89,60,60,合う
+K23帯,1時間足240本,v7_reading/code/read.py:19,240,240,合う
+K23抜け値段,0.0006円,v7_scenes/code/step_af_table.py:90,6e-4,6e-4,合う
+K23触れ,6時間(4時間足は2本),v7_scenes/code/step_af_table.py:28,2,2,合う
+K23離れ,2倍,v7_scenes/code/step_bc5_table.py:43,2.0,2.0,合う
+K23抜け回数,2時間,v7_scenes/code/step_bc3_table.py:36,2,2,合う
+旗の柱,170本,v7_scenes/code/step_ds_cols.py:94,150,150,合う
+旗の柱,170本,v7_scenes/code/step_dr_cols.py:108,20,20,合う
+K39骨組み,0.8倍,wave2/code/old_port.py:92,0.8,0.8,合う

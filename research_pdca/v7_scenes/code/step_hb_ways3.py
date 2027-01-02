@@ -2,7 +2,7 @@
 決まり HINT_PLAN_3.md。数字は全部 AI の仮。勝ち負け・入った後の損得は読まない。
 全部、その時点までに閉じた足(始まり+足の長さ <= 時点)だけ。1分足は 2022-02-11 〜 2024-01-31 の USDJPY の Bid。
 決まりの文に無くて AI が決めた所:
- ・B1: 「直前20日」= 入る日より前の、1分足が600本以上ある日の後ろ20日。5日以上あれば出す。順位 = (今より狭い本数 + 同じ本数/2) ÷ 全本数。
+ ・B1: 「直前20日」= 入る日より前の、1分足が600本以上ある日の後ろ20日。5日以上あれば出す。順位 = (今より狭い本数 + 同じ本数/2) ÷ 全本数。4日を超える穴をまたぐ帯は、今の側も比べる側も使わない。
  ・足が途中で欠けていても1本と数え、週末は飛ばして並べる。使う窓が4日を超える穴をまたぐ時、直前の1分足が3分より古い時は「分からない」。
  ・B4 の各足は、その足で終わる20本の帯と比べる。線ちょうどは外に数えない。
 python3 -B step_hb_ways3.py build / check i n / break / stats"""
@@ -53,6 +53,7 @@ class Book:
                 w = np.lib.stride_tricks.sliding_window_view(cc, 20); mid[19:] = w.mean(axis=1); sd[19:] = w.std(axis=1)
             self.bars[m] = (s, cc, mid, sd)
         d, n = np.unique(t // 1440, return_counts=True); self.days = d[n >= 600]
+        big = np.r_[0, np.cumsum(np.diff(self.bars[15][0]) > HOLE)]; i = np.arange(len(big)); self.cross15 = big != big[np.maximum(i - 19, 0)]  # 15分足の20本の窓が穴をまたぐか
 
     def at(self, m, T, back):
         """T までに閉じた最後の m 分足の番号。その back 本前の帯まで使えなければ None と理由。"""
@@ -85,7 +86,7 @@ def entry(bk, T, sg, E):
         if len(d) < 5: why.append("B1:前の日が5日に足りない")
         else:
             a, b = np.searchsorted(s, [d[0] * 1440, (d[-1] + 1) * 1440])
-            ref = 4 * sd[a:b][np.isin(s[a:b] // 1440, d)]; ref = ref[~np.isnan(ref)]; o["B1_比べた本数"] = len(ref)
+            ref = 4 * sd[a:b][np.isin(s[a:b] // 1440, d) & ~bk.cross15[a:b]]; ref = ref[~np.isnan(ref)]; o["B1_比べた本数"] = len(ref)  # 4日を超える穴をまたぐ帯は、比べる側からも除く(F774)
             r = np.round(ref, 9); n0 = round(float(now), 9)
             o["B1"] = round(float(((r < n0).sum() + (r == n0).sum() / 2) / len(r)), 4)
     # B2

@@ -198,14 +198,14 @@ def s_own(d):
     own = C.own_groups(A, X, {"s6_old": (old, legs(old))}, R.orders(), R.hold)
     F_ = pd.read_csv(d / "rc_fake.csv"); F_["R"] = F_.R.astype(float); forms = load("rh4frm", "step_rc_forms.py")
     text, Cm = C.report(forms, F_, pd.DataFrame(dict(id=F_.id.unique())), None, fake=True, boot=2000, own=own)
-    assert (Cm["比べた形の数"] == 18).all() and "s6_old" in set(Cm["形"]) and "その形だけで組んだ組" in text and len(own) == 18, (len(own), Cm["比べた形の数"].unique())
+    assert (len(Cm) == 18) and "判定" not in Cm.columns and "s6_old" in set(Cm["形"]) and "その形だけで組んだ組" in text and len(own) == 18, (len(own), Cm["比べた形の数"].unique())
     RH.out(d, "SYN_COMPARE_with_own.txt").write_text(text, encoding="utf-8"); print("18 形・s6_old・その形だけの組", len(own), "行")
 
 
 def s_check(d):
     """出る物がそろっているか。"""
     go = rd(d / "step_go_money.csv"); bets = sorted(set(go["1回に賭ける割合"].astype(float))); assert bets == [.01, .02], bets
-    C = rd(d / "rc" / "SAKUMONO_COMPARE.csv"); assert set(C["比べた形の数"].astype(int)) == {18} and "s6_old" in set(C["形"]) and len(C) == 18, len(C)
+    C = rd(d / "rc" / "SAKUMONO_COMPARE.csv"); assert "判定" not in C.columns and "s6_old" in set(C["形"]) and len(C) == 18, len(C)
     rep = [json.loads((d / f"SYN_ROYAL1_REPORT_{p}.json").read_text(encoding="utf-8")) for p in range(3)]
     n = sum(len(x) for x in rep); assert n == 6, n
     pics = list(d.glob("RV_FAKE_*.png")); assert len(pics) == rv_pages(), (len(pics), rv_pages())

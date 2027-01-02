@@ -286,7 +286,7 @@ def compare(a, b):
     A, B = scene(a), scene(b); ids = A.index.intersection(B.index); A, B = A.loc[ids], B.loc[ids]
     d = (B.R - A.R).values
     if not len(d): return dict(n=0)
-    times = A.t.values.astype("datetime64[D]")          # 確率と幅は追記 27(日と 4 週のまとまり)
+    times = pd.to_datetime(A.t).values.astype("datetime64[D]")          # 確率と幅は追記 27(日と 4 週のまとまり)
     q = B2.two(d, np.ones(len(d), bool), None, times) if len(d) >= B2.MIN_N and B2.weeks(times) >= B2.MIN_WEEKS else dict(p=None, 幅下=None, 幅上=None)
     def one(g):
         w, l = g.pips[g.pips > EPS], g.pips[g.pips < -EPS]

@@ -23,7 +23,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 TABLE_FORMS = ("s5", "s6b", "s6h", "t7", "t9", "円の節目", "e0", "e1")      # step_rc2_forms・step_rc3_s6h の表にある形
 PRICE_FORMS = TABLE_FORMS + ("s6_old",)                                       # s6_old は主の表の 損切り_前 から作る
 EXIT_FORMS = [(m, n) for m in ("xB", "xC", "xD") for n in ("無し", "hold", "same")]
-TOTAL = len(PRICE_FORMS) + len(EXIT_FORMS)
 NEED = ["id", "形", "入り直し", "何回目", "入った時刻", "入った値段", "損切り", "R"]
 
 
@@ -116,17 +115,17 @@ def check_X(X):
 
 def report(R, X, marks, info, fake, boot=10000, own=None):
     check_X(X)
-    C = R.compare(X, marks, boot=boot, total=TOTAL)
+    C = R.compare(X, marks, boot=boot)
     have = set(zip(C.形, C.入り直し)); missing = [k for k in EXIT_FORMS + [(f, "無し") for f in PRICE_FORMS] if k not in have]
     n = lambda v, f="{:+.3f}": "-" if v is None or pd.isna(v) else f.format(v)
     L = ([] if not fake else ["##########  作り物  ##########  本物の勝ち負けではない  ##########", ""])
-    L += ["比べる形(追記 16(イ)・17・22)。主と同じ場面だけ。1 場面の R の差。日をまとまりに選び直し。",
-          f"形の数 {TOTAL} で割り増し(Holm)。2022・2023 が同じ向きで、どちらも 30 場面以上で、割り増し後 5% を切る物だけ「効いた」。",
-          "どれが主より良くても、結果として出さない(次の決めた期間で確かめる候補)。",
+    L += ["比べる形(追記 16(イ)・17・22・27)。主と同じ場面だけ。1 場面の R の差。差と幅を並べるだけで、良い形を選んで主にしない。",
+          "幅(90%)は日と 4 週のまとまりを選び直した広い方。全体 20 週・各年 30 場面に足りなければ「足りない」。",
           "入り直し 3 通り:無し/hold = 入り直した後は損切り・利確まで持つ/same = 入り直した後も同じ形で降りる。", ""]
     for r in C.to_dict("records"):
+        width = "足りない" if r["足りない"] else f"{n(r['幅下'])}〜{n(r['幅上'])}"
         L.append(f"[{r['形']} {r['入り直し']}] 同じ場面 {r['同じ場面']}(2022 {r['場面2022']} / 2023 {r['場面2023']}) 平均R 主 {n(r['主の平均R'])} → {n(r['その形の平均R'])} 差 {n(r['差R'])}"
-                 f"(2022 {n(r['差2022'])} / 2023 {n(r['差2023'])}) 割り増しp {n(r.get('割り増しp'), '{:.3f}')} 判定: {r['判定']} {r['扱い']}")
+                 f"(2022 {n(r['差2022'])} / 2023 {n(r['差2023'])}) 差の90%幅 {width}")
         L.append(f"    損切り 3pips 未満 {r['損切り3pips未満の場面']} 場面。除くと 主 {n(r['それを除いた主の平均R'])} → {n(r['それを除いたその形の平均R'])} 差 {n(r['それを除いた差R'])}")
     L += [f"[{a} {b}] 比べる場面が無い" for a, b in missing]
     if info: L += ["", "値段の形の行の数(主の場面の中):", pd.DataFrame(info).to_string(index=False)]
@@ -242,12 +241,12 @@ def test():
     d = Path(tempfile.mkdtemp(dir="/tmp/claude-0/s/297670254253/scratchpad"))
     rows = []
     for k in range(80):
-        when = (pd.Timestamp("2022-03-01 10:00") if k < 40 else pd.Timestamp("2023-03-01 10:00")) + pd.Timedelta(days=k % 40)
+        when = (pd.Timestamp("2022-03-01 10:00") if k < 40 else pd.Timestamp("2023-03-01 10:00")) + pd.Timedelta(days=(k % 40) * 4)      # 追記 27:週が 20 以上要る
         for f, r in (("xA", -1.0 + 2 * (k % 2)), ("s6h", -.5 + 2 * (k % 2)), ("t7", -1.0 + 2 * (k % 2))):
             rows.append(dict(id=f"SYN{k}", 形=f, 入り直し="無し", 何回目=1, 入った時刻=str(when), 入った値段=100.0, 損切り=99.98 if k < 3 else 99.9, R=r))
     F = pd.DataFrame(rows); F.to_csv(d / "x.csv", index=False); run_fake(d / "x.csv", d / "out")
     C = pd.read_csv(d / "out/SAKUMONO_COMPARE.csv").set_index("形")
-    ok = C.at["s6h", "判定"] == "効いたと言える" and C.at["t7", "判定"] == "まだ言えない" and C.at["s6h", "比べた形の数"] == 18 and C.at["s6h", "損切り3pips未満の場面"] == 3
+    ok = abs(C.at["s6h", "差R"] - .5) < 1e-9 and abs(C.at["s6h", "幅下"] - .5) < 1e-9 and abs(C.at["s6h", "幅上"] - .5) < 1e-9 and C.at["t7", "差R"] == 0 and "判定" not in C.columns and C.at["s6h", "損切り3pips未満の場面"] == 3
     ng += not ok; print("合" if ok else "違", "作り物の手の答え")
     must_stop("作り物が repo の中", lambda: run_fake(TAB / "step_rc_sources.csv", d / "o"))
     must_stop("出力が repo の中", lambda: run_fake(d / "x.csv", TAB / "x"))

@@ -95,7 +95,7 @@ def test():
             other = base.assign(R=q.R.values, pips=q.pips.values)
             rc = RC.compare(pd.concat([base.assign(形="xA", 入り直し="無し"), other.assign(形="xB", 入り直し="無し")]), q[["id"]]).iloc[0]
             four = PM.holm_four(base, {k: other for k in "abcd"})[0]; c = PM.compare(base, other); c2 = PM2.compare(base, other)
-            return [rc[k] for k in K], [four[k] for k in K], [c["差R下"], c["差R上"]], [c2["p"], c2["下"], c2["上"]]
+            return [rc["幅下"], rc["幅上"]], [four[k] for k in K], [c["差R下"], c["差R上"]], [c2["p"], c2["下"], c2["上"]]
 
         checked = 0
         for seed in (3, 4, 5):
@@ -103,7 +103,7 @@ def test():
             for got in ej_rows(q):
                 assert np.allclose(np.array(got, float), want, atol=1e-12), (got, want); checked += 1
             want = main_tool(paired_as_item(q)); rc, four, pm, pm2 = forms(q)
-            for got, w in ((rc, want), (four, want), (pm, want[3:]), (pm2, want[2:])):
+            for got, w in ((rc, want[3:]), (four, want), (pm, want[3:]), (pm2, want[2:])):
                 assert np.allclose(np.array(got, float), w, atol=1e-12), (got, w); checked += 1
             assert want[0] != want[1]
         print(f"(a) 主の判定の道具と同じ確率・幅: {checked} 通り全部合った")

@@ -38,6 +38,16 @@ LINKS = [
     ("add7", "帯の中なら0", S + "step_tr_k23k22.py", r"edge = max\(lo - px, px - hi, (0\.0)\)", "0.0"),
     ("add8", "隣り合う2本", S + "step_tr3_cols.py", r'for name, gap in \(\("今", 0\), \("新", (\d+)\)', "1"),
     ("add9", "帯の外に出た量が0より大", S + "step_fr7_cols.py", r"if out\(j\) > w \+ (EPS)\), None\) if ok", "EPS"),
+    ("K23帯", "3 pips未満は±1.5 pips", S + "step_ap_table.py", r"if hi - lo < (Z): m = \(lo \+ hi\) / 2", "Z"),
+    ("K23帯", "4時間足60本", S + "step_as_table.py", r'for tf, look in \(\("H4", (\d+)\)', "60"),
+    ("K23帯", "1時間足240本", "v7_reading/code/read.py", r"^LEVEL_LOOK = dict\(H4=60, H1=(\d+)", "240"),
+    ("K23抜け値段", "0.0006円", S + "step_af_table.py", r"abs\(\) < (6e-4)\)", "6e-4"),
+    ("K23触れ", "6時間(4時間足は2本)", S + "step_af_table.py", r'^W6 = \{"M15": 24, "H1": 6, "H4": (\d+)\}', "2"),
+    ("K23離れ", "2倍", S + "step_bc5_table.py", r"merge_sep\(d, tf, px, now, stf, (2\.0)\)", "2.0"),
+    ("K23抜け回数", "2時間", S + "step_bc3_table.py", r"i - start > int\((\d+) \* AF\.PERH", "2"),
+    ("旗の柱", "170本", S + "step_ds_cols.py", r"DR\.skeleton\(d, tf, n, top - (\d+)\)", "150"),
+    ("旗の柱", "170本", S + "step_dr_cols.py", r"s = max\(0, first - (\d+)\)", "20"),
+    ("K39骨組み", "0.8倍", "wave2/code/old_port.py", r"def zigzag\(merged, atr, rev=(0\.8)", "0.8"),
 ]
 # 番号 -> 紙の本文の文(その一部)。無い番号は書かない
 WHERE = {
@@ -56,6 +66,7 @@ WHERE = {
     18: "斜めの線の近さは、今の足の終値でなく", 32: "帯の中か外かを見る「今の値段」", 34: "流れが明確かは、流れと山谷の形", 49: "帯の端ちょうどの終値は", 51: "日足の役割が変わった帯にも",
     58: "隣り合う2本の足の山谷は", 61: "0.001円ちょうどの差は", 62: "プログラムにだけあった細かい決め", 63: "帯の前の抜けは", 64: "線から離れたは、確かめた足か後の足", 65: "止まりは3本より近い触れ",
     66: "使う抜けも、見る本数の初めから", 67: "場面の足が2つある時は", "add4": "中央銀行は、米の利上げは円安", "add8": "隣り合う2本の足の山谷は", "add9": "抜けた後、帯の外で1本閉じれば", "A27": "比べる形も、日ごとと4週ごと",
+    "K23帯": "線の帯は4時間足60本", "K23抜け値段": "値段の差が0.0006円未満", "K23触れ": "線の触れは、6時間ぶん", "K23離れ": "離れた幅が普段の値幅の2倍に届かなければ", "K23抜け回数": "線の抜けは、2時間以内", "旗の柱": "旗の柱は、普段の値幅の0.8倍", "K39骨組み": "型の点を確かめる折れ線は",
 }
 # items_text の数のうち、仮の数でない物(理由つき)
 NOT_ASSUMP = [
@@ -65,6 +76,7 @@ NOT_ASSUMP = [
     (r"100倍", "円から pips への書き直し"),
     (r"0\.000000001円?|0\.000001円", "計算の誤差の遊び"),
     (r"1度", "確かめた回数"),
+    (r"0\.75|1\.25|0\.1|158\.000", "一覧に別の書き方がある(75%・125%・10%・158円)"),
     (r"800|200|600|2\.0|0\.01|0\.03円?|0本|2個|23本|499本|35分|11本|0\.3本", "一覧に別の書き方がある(800本・200本・2倍・1pip・3pips・24本・500本・5〜35分・左右5本・0.3)か、条件の向きの数"),
 ]
 # 文で読んで、一覧に無かった決め: (items_text の名前, 行, 何の数, 一覧にあれば当たる言葉)
@@ -74,7 +86,8 @@ BY_HAND = [
     ("line", 23, "触れのまとまりは6時間ぶん", r"6時間"),
     ("line", 25, "2.0×ATR 離れないと同じ1回", r"離れ.{0,20}(2倍|2本分)"),
     ("line", 26, "抜けの回数は2時間ぶんで1回", r"抜け.{0,30}2時間"),
-    ("pattern", 31, "旗の柱は 0.8ATR の骨組み・170本前から", r"0\.8|170本"),
+    ("pattern", 31, "旗の柱は 0.8ATR の骨組み・170本前から", r"旗の柱.{0,30}0\.8.{0,30}170本"),
+    ("pattern", 36, "型の点を照らす骨組みは 0.8ATR", r"型の点.{0,30}折れ線.{0,30}0\.8"),
 ]
 UNIT = r"(pips?|%|円|本|回|週|日分|日|年|倍|か月|時間|分|点|度|個|場面|分の\d+)"
 
@@ -91,7 +104,8 @@ def items_check(paper):
     for f in sorted(D.glob("items_text_*.csv")):
         name = f.stem[len("items_text_"):]; files[name] = list(csv.DictReader(f.open(encoding="utf-8-sig")))
         for i, r in enumerate(files[name], 1):
-            for t in sorted(tok(r["文"]) - have):
+            bare = {re.match(r"[\d.]+", h)[0] for h in have}
+            for t in sorted(x for x in tok(r["文"]) - have if not (x.replace(".", "").isdigit() and x in bare)):
                 why = next((w for pat, w in NOT_ASSUMP if re.fullmatch(pat, t)), "")
                 out.append(dict(表=name, 行=i, 項目=r["項目"], 数=t, 分け="仮の数でない" if why else "一覧に無い", 理由=why))
     for name, i, what, pat in BY_HAND:
@@ -161,7 +175,7 @@ def main():
     rows, bad = check_links(links)
     where = []
     new_id = {n: f"V{j:02d}" for j, (n, *_x) in enumerate(V6.NEW, 10)}
-    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回"]:
+    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回", "K23帯", "K23抜け値段", "K23触れ", "K23離れ", "K23抜け回数", "旗の柱", "K39骨組み"]:
         a = WHERE.get(key)
         hit = [(i, s) for i, s in enumerate(T, 1) if a and a in s]
         assert not a or hit, ("紙にこの文が無い", key, a)
