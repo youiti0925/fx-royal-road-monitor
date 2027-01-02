@@ -18,7 +18,7 @@ K01,docs/research/v7_scenes/step_cx1/CX1_09.png,0,1,01-01 08:48 UTC の記録・
 K01,docs/research/v7_scenes/step_cx1/CX1_10.png,0,1,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K01,docs/research/v7_scenes/step_fj/FJ3_01_v2.png,1,3,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K01,docs/research/v7_scenes/step_fj/FJ3_01_v3.png,1,2,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
-K01,docs/research/v7_scenes/step_fr/FR3_13.png,1,1,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
+K01,docs/research/v7_scenes/step_fr/FR3_13.png,1,1,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
 K01,docs/research/v7_scenes/step_fy/TRY_K01.png,1,1,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K02,docs/research/v7_scenes/step_bg/BG_02.png,1,0,01-01 03:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K02,docs/research/v7_scenes/step_bg/BG_07.png,1,0,01-01 03:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
@@ -103,8 +103,10 @@ K06,docs/research/v7_scenes/step_cx1/CX1_08.png,1,0,01-01 08:48 UTC の記録・
 K06,docs/research/v7_scenes/step_cx1/CX1_09.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K06,docs/research/v7_scenes/step_cx1/CX1_10.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K06,docs/research/v7_scenes/step_fj/FJ3_01_v3.png,2,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
-K06,docs/research/v7_scenes/step_fr/FR3_13.png,1,1,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
+K06,docs/research/v7_scenes/step_fr/FR3_13.png,1,1,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
 K06,docs/research/v7_scenes/step_fy/TRY_K06.png,0,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K06,docs/research/v7_scenes/step_fy/TRY_K06_v2.png,1,0,01-01 20:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K06,docs/research/v7_scenes/step_tr/TR_K06_2_batsu_maru.png,0,0,01-01 20:49 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K07,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K07,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K07,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -144,8 +146,8 @@ K08,docs/research/v7_scenes/step_cx1/CX1_09.png,0,1,01-01 08:48 UTC の記録・
 K08,docs/research/v7_scenes/step_cx1/CX1_10.png,0,1,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K08,docs/research/v7_scenes/step_dv/DV_K08_X0969.png,0,1,01-01 12:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K08,docs/research/v7_scenes/step_fj/FJ3_02_v2.png,1,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
-K08,docs/research/v7_scenes/step_fr/FR3_04.png,0,2,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
-K08,docs/research/v7_scenes/step_fr/FR3_05.png,0,1,01-01 19:24 UTC の記録・絵のマスで写した答え,1/1
+K08,docs/research/v7_scenes/step_fr/FR3_04.png,0,2,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
+K08,docs/research/v7_scenes/step_fr/FR3_05.png,0,1,01-02 06:52 UTC の記録・絵のマスで写した答え,1/1
 K08,docs/research/v7_scenes/step_fy/TRY_K08.png,0,1,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K09,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K09,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -162,13 +164,13 @@ K09,docs/research/v7_scenes/step_cx1/CX1_04.png,1,0,01-01 08:48 UTC の記録・
 K09,docs/research/v7_scenes/step_cx1/CX1_06.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K09,docs/research/v7_scenes/step_cx1/CX1_07.png,0,1,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K09,docs/research/v7_scenes/step_cx1/CX1_08.png,0,1,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K09,docs/research/v7_scenes/step_cx1/CX1_09.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K09,docs/research/v7_scenes/step_cx1/CX1_09.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K09,docs/research/v7_scenes/step_cx1/CX1_10.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K09,docs/research/v7_scenes/step_fj/FJ3_02.png,2,0,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K09,docs/research/v7_scenes/step_fj/FJ3_02_v2.png,2,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
-K09,docs/research/v7_scenes/step_fr/FR3_05.png,2,0,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
-K09,docs/research/v7_scenes/step_fy/TRY_K09_v2.png,2,0,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
-K09,docs/research/v7_scenes/step_fy/TRY_K09_v3.png,2,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
+K09,docs/research/v7_scenes/step_fr/FR3_05.png,2,0,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
+K09,docs/research/v7_scenes/step_fy/TRY_K09_v2.png,0,0,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/2
+K09,docs/research/v7_scenes/step_fy/TRY_K09_v3.png,0,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/4
 K10,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K10,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K10,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -215,7 +217,7 @@ K13,docs/research/v7_scenes/step_cz/K13_X6067_v2.png,1,0,01-01 11:06 UTC の記�
 K13,docs/research/v7_scenes/step_cz/K13_X6820_v2.png,1,0,01-01 11:06 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K13,docs/research/v7_scenes/step_fj/FJ3_03_v2.png,2,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K13,docs/research/v7_scenes/step_fj/FJ3_03_v3.png,1,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K13,docs/research/v7_scenes/step_fr/FR3_04.png,2,0,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
+K13,docs/research/v7_scenes/step_fr/FR3_04.png,2,0,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
 K14,docs/research/v7_scenes/step_bm2/R0622_A.png,0,0,01-01 06:47 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K14,docs/research/v7_scenes/step_bm2/R0622_B.png,0,0,01-01 06:47 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K14,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -242,7 +244,9 @@ K14,docs/research/v7_scenes/step_fh/FH_SAMPLE_03_v4.png,2,2,01-01 17:16 UTC の�
 K14,docs/research/v7_scenes/step_fj/FJ3_03.png,0,1,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K14,docs/research/v7_scenes/step_fj/FJ3_03_v2.png,1,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K14,docs/research/v7_scenes/step_fj/FJ3_03_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K14,docs/research/v7_scenes/step_fx/FX_01_v2.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K14,docs/research/v7_scenes/step_fr8/FR8_01.png,0,0,01-02 03:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K14,docs/research/v7_scenes/step_fr8/FR8_02.png,1,0,01-02 03:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K14,docs/research/v7_scenes/step_fx/FX_01_v2.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
 K14,docs/research/v7_scenes/step_fy/TRY_K14_v3.png,0,1,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K15,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K15,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -284,7 +288,7 @@ K17,docs/research/v7_scenes/step_cx2a/CX2a_09.png,1,0,01-01 09:10 UTC の記録�
 K17,docs/research/v7_scenes/step_cx2a/CX2a_11.png,0,0,01-01 09:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K17,docs/research/v7_scenes/step_dv/DV_K17_X5428.png,1,0,01-01 12:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K17,docs/research/v7_scenes/step_fj/FJ3_03_v2.png,2,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
-K17,docs/research/v7_scenes/step_fr/FR3_10.png,4,0,01-01 19:24 UTC の記録・絵のマスで写した答え,4/4
+K17,docs/research/v7_scenes/step_fr/FR3_10.png,4,0,01-02 06:52 UTC の記録・絵のマスで写した答え,4/4
 K17,docs/research/v7_scenes/step_fy/TRY_K17_v2.png,1,0,01-01 18:06 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K18,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -296,14 +300,14 @@ K18,docs/research/v7_scenes/step_bm3/X3268_A.png,0,0,01-01 07:16 UTC の記録�
 K18,docs/research/v7_scenes/step_bm3/X3268_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_bm3/X4932_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_bm3/X4932_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K18,docs/research/v7_scenes/step_cx2a/CX2a_01.png,0,1,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K18,docs/research/v7_scenes/step_cx2a/CX2a_03.png,0,1,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K18,docs/research/v7_scenes/step_cx2a/CX2a_01.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K18,docs/research/v7_scenes/step_cx2a/CX2a_03.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_cx2a/CX2a_05.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_cx2a/CX2a_06.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_cx2a/CX2a_08.png,1,0,01-01 09:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K18,docs/research/v7_scenes/step_cx2a/CX2a_09.png,1,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K18,docs/research/v7_scenes/step_cx2a/CX2a_11.png,0,0,01-01 09:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K18,docs/research/v7_scenes/step_dv/DV_K18_X1628.png,0,1,01-01 12:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K18,docs/research/v7_scenes/step_dv/DV_K18_X1628.png,0,0,01-01 12:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_dv/DV_K18_X5051.png,1,0,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K18,docs/research/v7_scenes/step_fj/FJ3_04_v3.png,0,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K18,docs/research/v7_scenes/step_fy/TRY_K18_v2.png,1,0,01-01 18:06 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
@@ -357,10 +361,10 @@ K23,docs/research/v7_scenes/step_aa/AA11.png,0,1,12-31 17:25 UTC の記録・見
 K23,docs/research/v7_scenes/step_aa/AA16.png,0,0,12-31 17:25 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_aa/AA22.png,0,1,12-31 17:25 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_ab/AB13.png,0,1,12-31 17:33 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K23,docs/research/v7_scenes/step_ab/AB16.png,0,0,12-31 17:33 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K23,docs/research/v7_scenes/step_ab/AB16.png,0,1,12-31 17:33 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_ac/AC07.png,0,1,12-31 17:41 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_ac/AC17.png,0,1,12-31 17:41 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K23,docs/research/v7_scenes/step_ae/AE03.png,1,0,12-31 17:52 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K23,docs/research/v7_scenes/step_ae/AE03.png,0,0,12-31 17:52 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_ae/AE11.png,0,1,12-31 17:52 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_bc/BC2_18.png,0,0,01-01 02:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_bc/BC2_21.png,0,0,01-01 02:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -383,14 +387,16 @@ K23,docs/research/v7_scenes/step_bm3/X3268_B.png,0,0,01-01 07:23 UTC の記録�
 K23,docs/research/v7_scenes/step_bm3/X4932_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_bm3/X4932_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_01.png,1,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K23,docs/research/v7_scenes/step_cx2a/CX2a_03.png,0,1,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K23,docs/research/v7_scenes/step_cx2a/CX2a_03.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_05.png,0,0,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_06.png,0,1,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_08.png,0,0,01-01 09:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_09.png,0,1,01-01 09:10 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_cx2a/CX2a_11.png,0,1,01-01 09:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_fj/FJ3_04_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K23,docs/research/v7_scenes/step_fy/TRY_K23_v5.png,1,0,01-01 19:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K23,docs/research/v7_scenes/step_l/L07.png,0,0,12-31 15:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K23,docs/research/v7_scenes/step_tr/K23_taishougai_batsu.png,0,0,01-01 20:56 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/2
 K24,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -417,17 +423,21 @@ K24,docs/research/v7_scenes/step_cz/K24S_X0995.png,0,1,01-01 10:15 UTC の記録
 K24,docs/research/v7_scenes/step_cz/K24S_X3056.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_cz/K24S_X3231.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_cz/K24S_X5044.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K24,docs/research/v7_scenes/step_cz/K24T_R0220.png,0,0,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K24,docs/research/v7_scenes/step_cz/K24T_R0220.png,0,0,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_cz/K24T_R0414.png,0,0,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_cz/K24T_R1659.png,0,1,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K24,docs/research/v7_scenes/step_cz/K24T_X4767.png,0,0,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K24,docs/research/v7_scenes/step_cz/K24T_X4767.png,0,1,01-01 10:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K24,docs/research/v7_scenes/step_cz/K24_R2021.png,0,0,01-01 10:02 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K24,docs/research/v7_scenes/step_fd/FD_K24_01.png,1,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/3
-K24,docs/research/v7_scenes/step_fj/FJ3_04_v3.png,1,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K24,docs/research/v7_scenes/step_fr/FR3_06.png,1,1,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
-K24,docs/research/v7_scenes/step_fr/FR3_07.png,2,0,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
-K24,docs/research/v7_scenes/step_fx/FX_09.png,1,1,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/2
-K24,docs/research/v7_scenes/step_fx/FX_11.png,6,0,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),6/6
+K24,docs/research/v7_scenes/step_fj/FJ3_04_v3.png,0,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K24,docs/research/v7_scenes/step_fp4/FP4_01_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K24,docs/research/v7_scenes/step_fp4/FP4_05_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K24,docs/research/v7_scenes/step_fp4/FP4_06_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K24,docs/research/v7_scenes/step_fp4/FP4_08_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K24,docs/research/v7_scenes/step_fr/FR3_06.png,1,1,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
+K24,docs/research/v7_scenes/step_fr/FR3_07.png,2,0,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
+K24,docs/research/v7_scenes/step_fx/FX_09.png,1,1,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/2
+K24,docs/research/v7_scenes/step_fx/FX_11.png,3,0,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),3/6
 K25,docs/research/v7_scenes/step_bf/BF3_24_X1842.png,0,0,01-01 03:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K25,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K25,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -450,7 +460,7 @@ K25,docs/research/v7_scenes/step_cx2a/CX2a_14_k25v2.png,1,0,01-01 10:08 UTC の�
 K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_R0303.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_X0853.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_X0876.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_X2435.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_X2435.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K25,docs/research/v7_scenes/step_cx2a/CX2a_NG_X5532.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K25,docs/research/v7_scenes/step_dn/DN_K25_X1842.png,1,0,01-01 11:41 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K25,docs/research/v7_scenes/step_dn/DN_K25_X1884.png,0,1,01-01 11:41 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
@@ -458,9 +468,10 @@ K25,docs/research/v7_scenes/step_dn/DN_K25_X3116.png,0,0,01-01 11:41 UTC の記�
 K25,docs/research/v7_scenes/step_dn4/DN4_K25_01.png,1,0,01-01 14:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K25,docs/research/v7_scenes/step_fa/FA2_K25.png,0,4,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K25,docs/research/v7_scenes/step_fj/FJ3_05_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K25,docs/research/v7_scenes/step_fr/FR3_07.png,1,1,01-01 19:24 UTC の記録・絵のマスで写した答え,2/2
-K25,docs/research/v7_scenes/step_fy/TRY_K25_v2.png,0,0,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
-K25,docs/research/v7_scenes/step_fy/TRY_K25_v3.png,0,0,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K25,docs/research/v7_scenes/step_fr/FR3_07.png,1,1,01-02 06:52 UTC の記録・絵のマスで写した答え,2/2
+K25,docs/research/v7_scenes/step_fy/TRY_K25_v2.png,0,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K25,docs/research/v7_scenes/step_fy/TRY_K25_v3.png,0,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K25,docs/research/v7_scenes/step_fy/TRY_K25_v8.png,0,2,01-01 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K27,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K27,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K27,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -481,6 +492,7 @@ K27,docs/research/v7_scenes/step_cx2a/CX2a_11.png,0,1,01-01 09:21 UTC の記録�
 K27,docs/research/v7_scenes/step_dn5/DN5_K27b_01.png,0,0,01-01 15:14 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/3
 K27,docs/research/v7_scenes/step_dn5/DN5_K27b_02.png,3,0,01-01 15:14 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
 K27,docs/research/v7_scenes/step_fj/FJ3_05_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K27,docs/research/v7_scenes/step_fy/TRY_K27_v4.png,1,2,01-01 20:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/4
 K28,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K28,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K28,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -522,6 +534,7 @@ K29,docs/research/v7_scenes/step_ea/EA_R1806.png,0,1,01-01 12:30 UTC の記録�
 K29,docs/research/v7_scenes/step_ea/EA_X1098.png,0,1,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K29,docs/research/v7_scenes/step_ea/EA_X1098_v2.png,0,1,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K29,docs/research/v7_scenes/step_fj/FJ3_05_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K29,docs/research/v7_scenes/step_fp5/FP5_02_D15_K29.png,0,0,01-02 06:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_bd/BD07.png,0,0,01-01 01:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_bd/BD09.png,0,0,01-01 01:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_bd/BD3_02.png,0,0,01-01 02:08 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -543,12 +556,15 @@ K30,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,1,01-01 10:15 UTC の記録
 K30,docs/research/v7_scenes/step_dp/DP_K30_R1235_v2.png,0,0,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_dp/DP_K30_R1361_v2.png,0,1,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K30,docs/research/v7_scenes/step_dp/DP_K30_X2340_v2.png,0,1,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K30,docs/research/v7_scenes/step_dp/DP_K30_X5863_v2.png,0,0,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K30,docs/research/v7_scenes/step_dp/DP_K30_X5863_v2.png,1,0,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K30,docs/research/v7_scenes/step_ea/EA_R1235.png,0,0,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_ea/EA_R1806.png,0,0,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_ea/EA_X1098.png,0,0,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_ea/EA_X1098_v2.png,0,0,01-01 12:30 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K30,docs/research/v7_scenes/step_fj/FJ3_06_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K30,docs/research/v7_scenes/step_fp5/FP5_03_D15_K30.png,0,0,01-02 06:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/2
+K30,docs/research/v7_scenes/step_gb2/K30_batsu_maru_1.png,0,2,01-01 23:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/4
+K30,docs/research/v7_scenes/step_gb2/K30_batsu_maru_2.png,1,0,01-01 23:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K31,docs/research/v7_scenes/step_aj/AJ11.png,0,0,12-31 18:47 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_al/AL17.png,0,0,12-31 19:27 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_am/AM18.png,0,0,12-31 19:27 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -557,7 +573,7 @@ K31,docs/research/v7_scenes/step_an/AN04.png,0,0,12-31 19:46 UTC の記録・見
 K31,docs/research/v7_scenes/step_an/AN07.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_an/AN08.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_an/AN09.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K31,docs/research/v7_scenes/step_bd/BD07.png,1,0,01-01 01:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K31,docs/research/v7_scenes/step_bd/BD07.png,0,0,01-01 01:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_bd/BD09.png,1,0,01-01 01:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K31,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -574,7 +590,7 @@ K31,docs/research/v7_scenes/step_cx1/CX1_04.png,0,0,01-01 08:48 UTC の記録・
 K31,docs/research/v7_scenes/step_cx1/CX1_06.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K31,docs/research/v7_scenes/step_cx1/CX1_07.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_cx1/CX1_08.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K31,docs/research/v7_scenes/step_cx1/CX1_09.png,1,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K31,docs/research/v7_scenes/step_cx1/CX1_09.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_cx1/CX1_10.png,0,0,01-01 08:48 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K31,docs/research/v7_scenes/step_dv/DV_K31_R0867.png,0,1,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K31,docs/research/v7_scenes/step_dv/DV_K31_R0867_v2.png,0,1,01-01 12:12 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
@@ -583,10 +599,10 @@ K31,docs/research/v7_scenes/step_fa/FA_1.png,0,0,01-01 14:54 UTC の記録・見
 K31,docs/research/v7_scenes/step_fa/FA_2.png,3,0,01-01 14:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
 K31,docs/research/v7_scenes/step_fj/FJ3_06.png,0,3,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/4
 K31,docs/research/v7_scenes/step_fj/FJ3_06_v3.png,0,0,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K31,docs/research/v7_scenes/step_fr/FR3_02.png,1,3,01-01 19:24 UTC の記録・絵のマスで写した答え,4/4
-K31,docs/research/v7_scenes/step_fx/FX_02.png,4,0,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
-K31,docs/research/v7_scenes/step_fx/FX_03.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
-K31,docs/research/v7_scenes/step_fx/FX_04_v2.png,0,4,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K31,docs/research/v7_scenes/step_fr/FR3_02.png,0,2,01-02 06:52 UTC の記録・絵のマスで写した答え,2/4
+K31,docs/research/v7_scenes/step_fx/FX_02.png,4,0,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K31,docs/research/v7_scenes/step_fx/FX_03.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K31,docs/research/v7_scenes/step_fx/FX_04_v2.png,0,4,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
 K31,docs/research/v7_scenes/step_m/M03.png,1,0,12-31 15:35 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K33,docs/research/v7_scenes/step_an/AN28.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K33,docs/research/v7_scenes/step_an/AN31.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -613,14 +629,15 @@ K33,docs/research/v7_scenes/step_dp/DP_K33_X0705.png,0,0,01-01 11:55 UTC の記�
 K33,docs/research/v7_scenes/step_dp/DP_K33_X2594.png,0,1,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K33,docs/research/v7_scenes/step_dp/DP_K33_X4802.png,1,0,01-01 11:55 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K33,docs/research/v7_scenes/step_dt/DT_K33_R0585.png,0,0,01-01 12:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K33,docs/research/v7_scenes/step_dt/DT_K33_X1746.png,0,0,01-01 12:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K33,docs/research/v7_scenes/step_dt/DT_K33_X1746.png,1,0,01-01 12:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K33,docs/research/v7_scenes/step_dt/DT_K33_X5012_v2.png,0,0,01-01 12:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K33,docs/research/v7_scenes/step_dt/DT_K33_X6026.png,1,0,01-01 12:00 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K33,docs/research/v7_scenes/step_fb/FB2_K33_owari.png,0,3,01-01 15:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
 K33,docs/research/v7_scenes/step_fj/FJ3_06.png,0,3,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K33,docs/research/v7_scenes/step_fs/FS_03.png,0,1,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/3
-K33,docs/research/v7_scenes/step_fx/FX_06.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
-K33,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K33,docs/research/v7_scenes/step_fx/FX_06.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K33,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K33,docs/research/v7_scenes/step_fy/TRY_K33_v2.png,0,1,01-01 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/2
 K34,docs/research/v7_scenes/step_bf/BF3_06_X5231.png,0,0,01-01 03:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K34,docs/research/v7_scenes/step_bf/BF4_07_X0391.png,0,0,01-01 03:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K34,docs/research/v7_scenes/step_bf/BF4_13_X6199.png,0,0,01-01 03:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -650,8 +667,9 @@ K34,docs/research/v7_scenes/step_dp/DP_K34_X4126.png,1,0,01-01 11:55 UTC の記�
 K34,docs/research/v7_scenes/step_fj/FJ3_06.png,0,0,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/4
 K34,docs/research/v7_scenes/step_fs/FS_03.png,0,0,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/3
 K34,docs/research/v7_scenes/step_fs/FS_04.png,1,0,01-01 16:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/3
-K34,docs/research/v7_scenes/step_fx/FX_06.png,0,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/4
-K34,docs/research/v7_scenes/step_fx/FX_08.png,1,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),3/4
+K34,docs/research/v7_scenes/step_fx/FX_06.png,0,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/4
+K34,docs/research/v7_scenes/step_fx/FX_08.png,1,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),3/4
+K34,docs/research/v7_scenes/step_fy/TRY_K34_v2.png,2,2,01-01 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K36,docs/research/v7_scenes/step_an/AN28.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_ao/AO08.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_ao/AO16.png,0,0,12-31 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -700,17 +718,17 @@ K36,docs/research/v7_scenes/step_cx2/CX2_BK_04.png,0,0,01-01 09:22 UTC の記録
 K36,docs/research/v7_scenes/step_cx2/CX2_BK_05.png,0,0,01-01 09:22 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_cx2/CX2_B_01.png,0,1,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_cx2/CX2_B_04.png,0,1,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K36,docs/research/v7_scenes/step_cx2/CX2_B_06.png,1,0,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K36,docs/research/v7_scenes/step_cx2/CX2_B_06.png,0,0,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_cx2/CX2_B_07.png,0,1,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_dv/DV2_K36_R2390.png,1,0,01-01 12:17 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_dv/DV2_K36_X4057.png,0,0,01-01 12:17 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV2_K36_X5015.png,0,0,01-01 12:17 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_R0389.png,1,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_R2390.png,1,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K36,docs/research/v7_scenes/step_dv/DV3_K36_X0986.png,1,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K36,docs/research/v7_scenes/step_dv/DV3_K36_X0986.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_X1275.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_X2358.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
-K36,docs/research/v7_scenes/step_dv/DV3_K36_X3900.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K36,docs/research/v7_scenes/step_dv/DV3_K36_X3900.png,1,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_X4144.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV3_K36_X5015.png,0,0,01-01 12:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_dv/DV_K36_X1799.png,0,0,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -730,6 +748,8 @@ K36,docs/research/v7_scenes/step_q/Q09.png,0,0,12-31 16:07 UTC の記録・見�
 K36,docs/research/v7_scenes/step_r/R02.png,0,0,12-31 16:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_s/S12.png,0,0,12-31 16:21 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_t/T03.png,0,0,12-31 16:27 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K36,docs/research/v7_scenes/step_tr5/TR5_01.png,0,0,01-02 04:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K36,docs/research/v7_scenes/step_tr5/TR5_02.png,0,3,01-02 04:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/4
 K36,docs/research/v7_scenes/step_u/U03.png,0,0,12-31 16:34 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_v/V18.png,0,0,12-31 16:43 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K36,docs/research/v7_scenes/step_w/W24.png,0,0,12-31 16:49 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -762,8 +782,8 @@ K38,docs/research/v7_scenes/step_ds/DS_K38_X1824.png,0,0,01-01 11:59 UTC の記�
 K38,docs/research/v7_scenes/step_ds/DS_K38_X4448.png,0,0,01-01 11:59 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K38,docs/research/v7_scenes/step_fj/FJ3_07.png,0,1,01-01 16:09 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/2
 K38,docs/research/v7_scenes/step_fs/FS_04.png,1,0,01-01 16:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/3
-K38,docs/research/v7_scenes/step_fx/FX_06.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
-K38,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K38,docs/research/v7_scenes/step_fx/FX_06.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K38,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
 K38,docs/research/v7_scenes/step_fy/TRY_K38_v2.png,2,2,01-01 18:42 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K39,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K39,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -790,8 +810,9 @@ K39,docs/research/v7_scenes/step_fb/FB5_K39_01.png,0,0,01-01 15:38 UTC の記録
 K39,docs/research/v7_scenes/step_fb/FB5_K39_02.png,0,0,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/3
 K39,docs/research/v7_scenes/step_fb/FB_K39_maru_b.png,0,0,01-01 14:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/3
 K39,docs/research/v7_scenes/step_fs/FS_04.png,0,0,01-01 16:51 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/3
-K39,docs/research/v7_scenes/step_fx/FX_06.png,0,4,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
-K39,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K39,docs/research/v7_scenes/step_fx/FX_06.png,0,4,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K39,docs/research/v7_scenes/step_fx/FX_08.png,2,2,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),4/4
+K39,docs/research/v7_scenes/step_fy/TRY_K39.png,0,1,01-01 23:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/2
 K40,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K40,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K40,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -805,14 +826,19 @@ K40,docs/research/v7_scenes/step_bm3/X4932_B.png,0,0,01-01 07:23 UTC の記録�
 K40,docs/research/v7_scenes/step_cx3/CX3_R2038.png,0,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K40,docs/research/v7_scenes/step_cx3/CX3_X0890.png,0,1,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K40,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K40,docs/research/v7_scenes/step_cx3/CX3_X3990.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_cx3/CX3_X3990.png,0,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K40,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K40,docs/research/v7_scenes/step_fg/FG_K40_01.png,3,0,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
+K40,docs/research/v7_scenes/step_fg/FG_K40_01.png,1,0,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/3
 K40,docs/research/v7_scenes/step_fg/FG_K40_02.png,0,3,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
-K40,docs/research/v7_scenes/step_fj/FJ2_07.png,1,0,01-01 15:57 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_fj/FJ2_07.png,0,0,01-01 15:57 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K40,docs/research/v7_scenes/step_fj/FJ3_07_v3.png,0,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K40,docs/research/v7_scenes/step_fx/FX_07.png,3,0,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),3/4
-K40,docs/research/v7_scenes/step_fx/FX_07_v2.png,3,0,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),3/4
+K40,docs/research/v7_scenes/step_fp4/FP4_01_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_fp4/FP4_04_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_fp4/FP4_05_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_fp4/FP4_06_v2.png,0,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K40,docs/research/v7_scenes/step_fp4/FP4_08_v2.png,1,0,01-02 06:29 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K40,docs/research/v7_scenes/step_fx/FX_07.png,1,0,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),1/4
+K40,docs/research/v7_scenes/step_fx/FX_07_v2.png,1,0,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),1/4
 K41,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K41,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K41,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -825,14 +851,14 @@ K41,docs/research/v7_scenes/step_bm3/X4932_A.png,0,0,01-01 07:16 UTC の記録�
 K41,docs/research/v7_scenes/step_bm3/X4932_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K41,docs/research/v7_scenes/step_cx3/CX3_R2038.png,0,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K41,docs/research/v7_scenes/step_cx3/CX3_X0890.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K41,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K41,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K41,docs/research/v7_scenes/step_cx3/CX3_X3990.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K41,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K41,docs/research/v7_scenes/step_dv/DV_K41_R1945.png,1,0,01-01 12:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K41,docs/research/v7_scenes/step_dv/DV_K41_X1292.png,0,0,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K41,docs/research/v7_scenes/step_dv/DV_K41_X1292.png,0,1,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K41,docs/research/v7_scenes/step_dv/DV_K41_X4040.png,1,0,01-01 12:11 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K41,docs/research/v7_scenes/step_fd/FD_K41_01.png,2,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),3/3
-K41,docs/research/v7_scenes/step_fr/FR3_06.png,1,0,01-01 19:24 UTC の記録・絵のマスで写した答え,1/2
+K41,docs/research/v7_scenes/step_fd/FD_K41_01.png,1,1,01-01 16:28 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/3
+K41,docs/research/v7_scenes/step_fr/FR3_06.png,1,0,01-02 06:52 UTC の記録・絵のマスで写した答え,1/2
 K42,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K42,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K42,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -867,7 +893,7 @@ K43,docs/research/v7_scenes/step_cx2/CX2_B_04.png,1,0,01-01 09:13 UTC の記録�
 K43,docs/research/v7_scenes/step_cx2/CX2_B_06.png,1,0,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K43,docs/research/v7_scenes/step_cx2/CX2_B_07.png,0,1,01-01 09:13 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K43,docs/research/v7_scenes/step_fj/FJ2_08.png,1,0,01-01 15:57 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K43,docs/research/v7_scenes/step_fx/FX_09.png,1,1,01-01 19:27 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/2
+K43,docs/research/v7_scenes/step_fx/FX_09.png,1,1,01-02 06:53 UTC の記録・絵を描いた時の控え(step_fx_pic_scenes),2/2
 K44,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K44,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K44,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -900,6 +926,9 @@ K45,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録
 K45,docs/research/v7_scenes/step_cx3/CX3_X3990.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K45,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K45,docs/research/v7_scenes/step_fj/FJ2_11.png,0,1,01-01 15:57 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K45,docs/research/v7_scenes/step_fp5/FP5_04_D15_K45.png,2,0,01-02 06:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K45,docs/research/v7_scenes/step_fr8/FR8_01.png,0,0,01-02 03:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
+K45,docs/research/v7_scenes/step_fr8/FR8_02.png,0,0,01-02 03:54 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K47,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K47,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K47,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -946,6 +975,7 @@ K49,docs/research/v7_scenes/step_cx3/CX3_X0890.png,1,0,01-01 10:20 UTC の記録
 K49,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K49,docs/research/v7_scenes/step_cx3/CX3_X3990.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K49,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K49,docs/research/v7_scenes/step_fp5/FP5_05_D15_K49_v2.png,0,2,01-02 06:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K50,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K50,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K50,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -976,6 +1006,7 @@ K52,docs/research/v7_scenes/step_cx3/CX3_X0890.png,1,0,01-01 10:20 UTC の記録
 K52,docs/research/v7_scenes/step_cx3/CX3_X2670.png,0,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K52,docs/research/v7_scenes/step_cx3/CX3_X3990.png,1,0,01-01 10:20 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K52,docs/research/v7_scenes/step_cx3/CX3_X4335.png,1,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
+K52,docs/research/v7_scenes/step_fy/TRY_K52.png,1,0,01-01 19:46 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K53,docs/research/v7_scenes/step_ba3/BA3_13.png,0,0,01-01 03:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K53,docs/research/v7_scenes/step_ba4/BA4_03.png,0,0,01-01 03:40 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K53,docs/research/v7_scenes/step_ba4/BA4_09.png,0,0,01-01 03:40 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -1005,6 +1036,7 @@ K53,docs/research/v7_scenes/step_cx3/CX3_X3990.png,0,1,01-01 10:20 UTC の記録
 K53,docs/research/v7_scenes/step_cx3/CX3_X4335.png,0,1,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K53,docs/research/v7_scenes/step_fh/FH_SAMPLE_02_v3.png,0,2,01-01 15:38 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
 K53,docs/research/v7_scenes/step_fh/FH_SAMPLE_04_v4.png,2,0,01-01 17:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K53,docs/research/v7_scenes/step_fy/TRY_K53_v2.png,2,2,01-01 20:04 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K54,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K54,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K54,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
@@ -1073,9 +1105,10 @@ K57,docs/research/v7_scenes/step_cy/CY_11.png,1,0,01-01 09:07 UTC の記録・�
 K57,docs/research/v7_scenes/step_cy/CY_12.png,1,0,01-01 09:07 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K57,docs/research/v7_scenes/step_cy/CY_13.png,1,0,01-01 09:14 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
 K57,docs/research/v7_scenes/step_dc/DC_K57_01.png,1,0,01-01 10:15 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),1/1
-K57,docs/research/v7_scenes/step_fr/FR_K57_02.png,2,2,01-01 19:24 UTC の記録・絵のマスで写した答え,4/4
+K57,docs/research/v7_scenes/step_fr/FR_K57_02.png,2,2,01-02 06:52 UTC の記録・絵のマスで写した答え,4/4
 K57,docs/research/v7_scenes/step_fy/TRY_K57.png,2,2,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),4/4
 K57,docs/research/v7_scenes/step_fy/TRY_K57_v4.png,2,0,01-01 17:32 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/2
+K57,docs/research/v7_scenes/step_tr/TR_K57_1.png,2,0,01-01 20:49 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),2/3
 K59,docs/research/v7_scenes/step_bm3/R0317_A.png,0,0,01-01 07:16 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K59,docs/research/v7_scenes/step_bm3/R0317_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
 K59,docs/research/v7_scenes/step_bm3/R0622_B.png,0,0,01-01 07:23 UTC の記録・見た時の列(git の昔の表か絵の一覧の表),0/1
