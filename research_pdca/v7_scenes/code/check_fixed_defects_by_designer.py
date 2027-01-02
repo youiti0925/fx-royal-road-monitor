@@ -110,7 +110,7 @@ def d69(T):
 
 @check("D40", "K18 ○ の行は、割れていないほかの線が相手に残っていない(× が 0 なのは決め 41 のため)")
 def d40_k18(T):
-    t = T.src("step_it3_cols").loc[T.ids]; v = T("K18"); ok = t["K18_理由"].str.contains("まだ割れていないほかの線は無い|まだ割れていないほかの線の中で一番急|一番外", regex=True)
+    t = T.src("step_it3_cols").loc[T.ids]; v = T("K18"); ok = t["K18_理由"].str.contains("まだ割れていないほかの線は無い|まだ割れていないほかの線の中で一番急|一番外|より急な線は無い", regex=True)
     return list(T.ids[(v == OK) & ~ok]) + list(T.ids[v != t["K18_新"]])
 
 
@@ -161,8 +161,8 @@ def d40(T):
 
 
 @check("D45 D21", "K24 ○ の線の行は、抜けを確かめた足の後、帯の外で終値が付いて離れ(離れた幅>0)、その後に帯へ戻り、返した足が戻りの始まり以後で入る時刻まで")
-def d45(T):                                       # 2027-01-02 今の表(step_fr6_cols)を読む。離れた幅は step_ck_extra(足から計算し直した別の表)
-    t = T.src("step_fr6_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna(""); w = num(T.src("step_ck_extra")["K24_離れた幅pips"].reindex(ii))
+def d45(T):                                       # 2027-01-02 今の表(step_fr6_cols)を読む。離れた幅は step_ck_extra(足から計算し直した別の表)。離れた事は確かめた足までで分かる(決め 39)ので、確かめた足も含む幅
+    t = T.src("step_fr6_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna(""); w = num(T.src("step_ck_extra")["K24_離れた幅_確かめた足も含むpips"].reindex(ii))
     good = (q["戻りの始まり"] > q["確かめた足"]) & (q["確かめた足"] != "") & (q["K24_時刻"] >= q["戻りの始まり"]) & (q["K24_時刻"].str[:16] <= T.base("入る時刻_utc")[ii].str[:16]) & (w > 0)
     return list(ii[~good.to_numpy()])
 
