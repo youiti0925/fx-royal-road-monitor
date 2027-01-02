@@ -34,6 +34,7 @@ for _f in fm.findSystemFonts():
 FINAL_LINE = next(x for x in (HERE / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if x.startswith("- 20 場面:"))     # 本文は読まない(F832)
 FINAL = sorted(set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})(?:_cf)?\b", FINAL_LINE)))
 assert len(FINAL) == 20, ("FINAL20B.md の場面が 20 でない", len(FINAL))
+SIDE = sorted({y for x in (HERE / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if x.startswith("- 一緒に見る三角") for y in re.findall(r"\bBL\d{4}(?:_cf)?\b", x)})   # 一緒に見る三角(20 に数えない)
 _spec = importlib.util.spec_from_file_location("f20_last20", HERE.parents[1] / "tests/test_last20.py"); _t = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_t)
 assert {x.replace("_cf", "") for x in FINAL} == _t.reserved((HERE / "FINAL20B.md").read_text(encoding="utf-8")), "FINAL が tests/test_last20.py の reserved() と違う"
 ITEMS = "K01 K02 K03 K05 K06 K07 K08 K09 K10 K13 K14 K15 K17 K18 K20 K22 K23 K24 K25 K27 K28 K29 K30 K31 K33 K34 K36 K38 K39 K40 K41 K42 K43 K44 K45 K47 K48 K49 K50 K52 K53 K54 K56 K57 K59".split()
@@ -73,9 +74,9 @@ class Data:
     def __init__(self, ids, final=False, override=None):
         """override = {(id, 項目): 答え} は「替わった答えで止まるか」の試しだけに使う。"""
         global KEEP
-        hit = sorted(i for i in ids if i.replace("_cf", "") in {x.replace("_cf", "") for x in FINAL})
+        hit = sorted(i for i in ids if i.replace("_cf", "") in {x.replace("_cf", "") for x in FINAL + SIDE})
         assert final or not hit, ("最後の 20 場面は試しでは読まない", hit)
-        assert not final or sorted(ids) == FINAL, "本番は 20 場面ちょうど"
+        assert not final or sorted(ids) == sorted(FINAL + SIDE), "本番は 20 場面と一緒に見る三角ちょうど"
         KEEP = set(ids) | {i[:-3] for i in ids if i.endswith("_cf")}
         check_items(ITEMS)
         self.ids = ids; self.d = DB.A.load()[2]
@@ -768,6 +769,9 @@ def make(D, i, out, geo, suffix="", p4=None):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     ans = D.answers(i); sc = Scene(D, i); sc.geo = geo; sc.na = []; sc.p4 = p4; sc.drawn = {}
     for p in (1, 2, 3, 4, 5): assert not (out / f"{i}_{p}{suffix}.png").exists(), ("同じ名前の絵がある。上書きしない", i)
+    na0 = list(sc.na)                              # 入る根拠の線が描けない場面は 1 枚も作らない
+    assert any(x["kind"] in ("line", "level") and ("入る根拠の線" in x["label"] or x["label"].startswith("三角の")) for x in chart_marks(sc, "e")[1]), ("入る根拠の線が描けない", i)
+    sc.na = na0
     for p in PAGES: page(sc, ans, p, out / f"{i}_{p}{suffix}.png")
     assert sorted(sc.drawn) == sorted(ITEMS), ("絵に出た項目が 45 でない", len(sc.drawn), sorted(set(ITEMS) - set(sc.drawn)))
     print(i, "絵の ○× と items3 の答え: 照らした", len(sc.drawn), "個、違い", sum(sc.drawn[k] != D.items.at[i, k] for k in ITEMS))
@@ -786,7 +790,7 @@ if __name__ == "__main__":
     out, rest = args[1], args[2:]; suffix = ""
     if rest[:1] == ["--suffix"]: suffix, rest = rest[1], rest[2:]
     final = rest == ["--final-20"]
-    ids = FINAL if final else rest
+    ids = FINAL + SIDE if final else rest
     D = Data(ids, final)
     geo = Geo(D)
     p4 = P4_.P4(sys.modules[__name__], geo)

@@ -25,7 +25,7 @@ MESSAGES = REPO / "research_pdca/materials/owner_messages.txt"
 # 型の見本と、山と谷の見本(絵を描き直したら版の番号だけ替える)
 SAMPLE_VER = dict(SHAPE_01="v3", SHAPE_02="v4", SWING_01="v5", SWING_02="v5")
 SAMPLES = [f"docs/research/v7_scenes/step_sp/{n}_{v}.png" for n, v in SAMPLE_VER.items()]
-CHARTS = [f"docs/research/v7_scenes/step_bn_owner/OWN_0{i}_v3.png" for i in range(1, 7)] + SAMPLES + ["docs/research/v7_scenes/step_la/HABA_01_v2.png"]      # K37 の幅の絵
+CHARTS = [f"docs/research/v7_scenes/step_bn_owner/OWN_0{i}_v3.png" for i in range(1, 7)] + SAMPLES + ["docs/research/v7_scenes/step_la/HABA_01_v3.png"]      # K37 の幅の絵
 C = f"{V}/code/"
 
 # 項目の答えを作っている場所(AI が選んだ。点検役が 1 行ずつ開いて確かめる物)。関数名が無い物は「# Kxx」の印の行を探す

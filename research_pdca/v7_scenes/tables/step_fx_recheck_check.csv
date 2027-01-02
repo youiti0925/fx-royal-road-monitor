@@ -1,3 +1,7 @@
 絵,id,項目,見た時の答え,今の答え
-docs/research/v7_scenes/step_cx2a/CX2a_01.png,X5599,K23,○,対象外
-docs/research/v7_scenes/step_cx2a/CX2a_09.png,R2196,K23,×,対象外
+docs/research/v7_scenes/step_cx1/CX1_04.png,R0507,K31,対象外,×
+docs/research/v7_scenes/step_cx1/CX1_08.png,R0516,K31,対象外,×
+docs/research/v7_scenes/step_cx2a/CX2a_03.png,X1824,K25,×,○
+docs/research/v7_scenes/step_cx3/CX3_X4335.png,X4335,K40,×,○
+docs/research/v7_scenes/step_fy/FY_L34.png,X5545,K27,○,×
+docs/research/v7_scenes/step_fy/FY_L63.png,X4325,K40,×,○

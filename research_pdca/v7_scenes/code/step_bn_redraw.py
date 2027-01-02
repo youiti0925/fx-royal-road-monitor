@@ -192,7 +192,7 @@ def main(argv):
             folder = dest or PICS / NAMES[name][0]; folder.mkdir(parents=True, exist_ok=True)
             p = folder / f"{name}_v{v + 1}.png"
             if p.exists(): sys.exit(f"止まる: もうある {p}")
-            out = im if name.startswith("OWN") else banner(im).quantize(96)
+            out = im if name.startswith("OWN") else banner(im)      # 色を減らさない(薄い灰色の帯が消える)
             with p.open("xb") as f: out.save(f, "PNG", optimize=True)
             print(f"{name}: 置いた {p} {p.stat().st_size // 1000}KB(開いて見てから使う。step_ok_pack.py の版の名前も替える)")
     if rest[0] == "list":

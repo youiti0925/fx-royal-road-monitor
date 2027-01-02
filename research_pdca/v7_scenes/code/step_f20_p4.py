@@ -279,7 +279,7 @@ class P4:
             assert abs((min if top else max)(between) - float(m_[1])) < .0015, ("呼んだ首が理由の首と違う", sc.i, between, m_[1])
         B5 = self.L("f20_fb5", "step_fb5.py")
         with contextlib.redirect_stdout(io.StringIO()):
-            new, _o, _sw, atr = B5.skel(DR, d, tf, d.n_at(tf, sc.T), min(p[0] for p in P), 2)
+            new, atr = self.skel100(B5, DR, d, tf, d.n_at(tf, sc.T), min(p[0] for p in P))
         flags = B5.flags(new, [p[:3] for p in P], atr)
         lines = [f"K38 {name}は2本の線の型でないので「線がそろった時刻」は無い(左20本で一番外か・崩れていないか、の決まり)。"]
         c = re.search(r"照らした (\d+)/(\d+)", why39) or re.search(r"点(\d+)個中(\d+)個が合う", sc.D.items.at[sc.i, "K39_理由"])
@@ -291,11 +291,35 @@ class P4:
         lines.append("K39 点ごと(骨組みに合う=○): " + " / ".join(f"点{k + 1} {self.jst(p[3])} {p[1]:.3f} {'○' if ok else '×'}" for k, (p, ok) in enumerate(zip(P, flags))))
         return dict(tf=tf, name=name, P=P, ready=None, flags=flags), lines
 
+    def skel100(self, B5, DR, d, tf, n, first):
+        """B5.skel と同じ。決め 100: 骨組みで山と谷が同じ足の時は陽線=谷→山、陰線=山→谷、寄り引け同じは両方数えない(step_bi39.reorder と同じ並べ替え)。"""
+        op = DR.old_port; orig = op.swings; st = max(0, first - 20); o, c = d.arr[tf][0][st:n], d.arr[tf][3][st:n]
+
+        def swings(pr, s_, e_, *a, **kw):
+            out = orig(pr, s_, e_, *a, **kw); res = []; k = 0
+            assert s_ == 0 and len(pr.h) == len(o) == e_, "骨組みの足が違う"
+            while k < len(out):
+                if k + 1 < len(out) and out[k][0] == out[k + 1][0]:
+                    i_, H_, L_ = out[k][0], out[k], out[k + 1]
+                    assert H_[2] == "H" and L_[2] == "L"
+                    if c[i_] > o[i_]: res += [L_, H_]
+                    elif c[i_] < o[i_]: res += [H_, L_]
+                    k += 2
+                else:
+                    res.append(out[k]); k += 1
+            return res
+        op.swings = swings
+        try:
+            new, _o, _sw, atr = B5.skel(DR, d, tf, n, first, 2)
+        finally:
+            op.swings = orig
+        return new, atr
+
     def pattern(self, sc):
         why = sc.D.cell("step_fs13_cols", sc.i, "K38_理由")          # 点の時刻(UTC)が書いてある元の理由
-        why39 = sc.D.cell("step_fs13_cols", sc.i, "K39_理由")
+        why39 = sc.D.cell(self.F.SW.K39T, sc.i, "K39_理由")
         for k in ("K38", "K39"):
-            assert sc.D.cell("step_fs13_cols", sc.i, f"{k}_main") == sc.D.items.at[sc.i, k], (f"{k}: 元の表の答えが今の答えと違う", sc.i)
+            assert sc.D.cell("step_fs13_cols" if k == "K38" else self.F.SW.K39T, sc.i, f"{k}_main") == sc.D.items.at[sc.i, k], (f"{k}: 元の表の答えが今の答えと違う", sc.i)
         head = re.search(r"見る型=([^(（]+)[(（](M5|M15|H1|H4)足[)）]", why)
         pts = re.findall(r"(\d\d-\d\d \d\d:\d\d) (\d{2,3}\.\d+)", why.split("線の点")[-1].split("。")[0]) if "線の点" in why else []
         if not head:
@@ -348,7 +372,7 @@ class P4:
         if m:
             B5, DR = self.L("f20_fb5", "step_fb5.py"), self.L("f20_dr", "step_dr_cols.py")
             with contextlib.redirect_stdout(io.StringIO()):
-                new, _o, _sw, atr = B5.skel(DR, d, tf, d.n_at(tf, T), min(p[0] for p in P), 2)
+                new, atr = self.skel100(B5, DR, d, tf, d.n_at(tf, T), min(p[0] for p in P))
             f = B5.flags(new, [p[:3] for p in P], atr)
             assert (sum(f), len(f)) == (int(m[1]), int(m[2])), ("K39: 呼んだ合う数が表と違う", sc.i, sum(f), len(f), m[0])
             flags = f
