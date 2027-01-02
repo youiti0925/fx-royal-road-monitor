@@ -151,6 +151,10 @@ def mirror(months=("2022-06-01", "2022-09-01")):
     got = {}
     for name, mm, LL in (("元", m1, L), ("裏", m2, M)):
         c = KB.read.v5.C(mm, mm.t.iloc[-1] + pd.Timedelta("1min")); d = KB.read.prep(c)
+        if name == "元": d1 = d
+        else:       # 週足・日足と 2022-02 より前の 4 時間足・1 時間足は別のファイルから足されるので、そこも裏返した物に差し替える
+            for tf in ("W", "D", "H4", "H1"):
+                o, h, l, cl = d1.arr[tf]; d.arr[tf] = (A2 - o, A2 - l, A2 - h, A2 - cl); d.end[tf] = d1.end[tf]
         KB.A.load = lambda mm=mm, c=c, d=d: (mm, c, d); KB.lines = lambda LL=LL: LL
         KB.WORK = WORK / ("mirror" + name); shutil.rmtree(KB.WORK, ignore_errors=True); KB.WORK.mkdir(parents=True)
         run(KB)
