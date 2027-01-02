@@ -39,9 +39,9 @@
 **数えるまでの残り(この順。393):**
 1. 3 組目の 20 場面(`v7_scenes/FINAL20B.md`)は見終わり、違い 0(`LOOK_F20C_BY_DESIGNER.csv`)。
 2. 決め 99 が抜けていたのは K27 の主 2 行だけ。弱点として確認の紙と PREREG 追記 37 に書いた(損益が変わる行は 0)。
-3. 一覧の紙の数・書類の通し稽古は済み。数える直前に、見せた紙と表が替わっていないかを照らす(393)。
-4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` を初めて読む係に読ませる。見せる絵 11 枚:`step_bn_owner/OWN_01〜06_v3`・`step_la/HABA_01_v3`・`step_sp/SHAPE_01_v3 SHAPE_02_v4 SWING_01_v5 SWING_02_v5`。
-5. `step_ok_pack.py build research_pdca/oudo1` → `royal_freeze_by_designer.py 2575` → コミット → 所有者の OK(秒までの時刻付きの見出しで記録)→ `step_ok_pack.py ok M番号 research_pdca/oudo1` → コミット → `scripts/study_gate.py` PASS → `royal_count.py` で 1 回だけ数える → `draft_count/RUN_AFTER_COUNT.md`。
+3. 紙・一覧・書類の通し稽古は済み。数える直前に、見せた紙と表が替わっていないかを照らす(393)。
+4. `research_pdca/oudo1/` を作り、2,575 場面の損切り・利確に封をしてコミットした。**所有者に紙 2 つと絵 11 枚を送り、OK を待つ所。紙・一覧・対応表・数える表・oudo1 は、返事が来るまで 1 文字も替えない**(替えたら build からやり直して見せ直す)。
+5. 返事(1 行が一字一句合う物)が来たら、秒までの時刻付きの見出しで owner_messages.txt に書く → `step_ok_pack.py ok M番号 research_pdca/oudo1` → `git add -f` してコミット → `scripts/study_gate.py research_pdca/oudo1` PASS → `royal_count.py` で 1 回だけ数える → `draft_count/RUN_AFTER_COUNT.md`。
 6. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29・34〜36 を、結果の横に必ず書く。早く入る形は先の足を知った選びになるので判定しない(369)。
 
 **案の比べに足した 659 場面**(`docs/research/v7_scenes/step_fh3/` 110 枚)は AI 本人が全部見て `LOOKED_FH3.csv` に書いた(入る 192・入らない 467。384)。
