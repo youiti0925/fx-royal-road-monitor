@@ -1,0 +1,21 @@
+R3x E2a 2022-05-02 19:15:00 0-38.2 shape True wave True band-flag True exit True
+R3x E2a 2022-10-13 12:35:00 0-38.2 shape True wave True band-flag True exit True
+R3x E2 2022-09-19 23:10:00 0-38.2 shape True wave True band-flag True exit True
+R3x E2 2022-12-26 00:50:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2022-02-28 03:15:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2022-05-27 08:10:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2022-07-20 19:45:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2022-12-23 19:40:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2023-01-24 12:50:00 38.2-50 shape True wave True band-flag True exit True
+R3x E1 2023-09-22 14:10:00 0-38.2 shape True wave True band-flag True exit True
+R3x E1 2023-09-26 22:10:00 0-38.2 shape True wave True band-flag True exit True
+R2x E2a 2023-04-10 23:15:00 0-38.2 shape True wave True band-flag True exit True
+R2x E2 2022-11-14 01:05:00 0-38.2 shape True wave True band-flag True exit True
+R2x E1 2022-08-29 08:05:00 0-38.2 shape True wave True band-flag True exit True
+R2x E1 2022-10-28 17:45:00 50-61.8 shape True wave True band-flag True exit True
+R2x E1 2022-11-22 20:45:00 0-38.2 shape True wave True band-flag True exit True
+R2x E1 2023-03-06 14:35:00 61.8-78.6 shape True wave True band-flag True exit True
+R2x E1 2023-05-11 22:50:00 0-38.2 shape True wave True band-flag True exit True
+R2x E1 2023-06-19 05:40:00 0-38.2 shape True wave True band-flag True exit True
+R2x E1 2023-07-31 00:40:00 38.2-50 shape True wave True band-flag True exit True
+mismatches: 0 of 20

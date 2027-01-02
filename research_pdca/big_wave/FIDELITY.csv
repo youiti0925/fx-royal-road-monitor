@@ -1,0 +1,71 @@
+﻿id,status,where,note
+K01,missing,,金利・通貨の強さ・リスクの元データは未収集。記録は「未収集」
+K02,missing,,予定表(data/calendar.csv)に要人発言・臨時の会合・PMI が無い。CPI の3回(2022-02-10・03-10・04-12)は時刻未確認。ある8種類は42か月の月ごと・会合ごとに抜け無し(code/calendar_check.py)
+K03,implemented,research_pdca/big_wave/code/rules.py:k03,円とドルの指標・会合の発表の前後60分は入らない。中の入りの数と幅を報告に出すようにした(0回)。ECB と英中銀は避けていない(N50、AI)。要人発言と臨時の会合は予定表に無い(K02)
+K04,missing,,幅(60分か30分か)は所有者が未決。今は60分と報告に出す
+K05,implemented,research_pdca/big_wave/code/rules.py:k05,158〜162円の買いを外す。帯の中の入りの一覧と「要人発言は未収集」を報告に出すようにした(0回)
+K06,implemented,research_pdca/big_wave/code/rules.py:k06,中の入りの数と「所有者は未決」を報告に出すようにした(0回)。1本の足の値幅だけで見る。何本かに分けた急な動きは見ない(N14・N45、AI)。売り側と急騰にも当てたのは AI
+K07,implemented,research_pdca/big_wave/code/directions.py:directions,週足・日足・4時間足・1時間足の向きを入りごとに記録(不明も書く)。週足と1時間足の決め方は AI(N35)
+K08,missing,,週足・日足・4時間足のどれかが逆の入りは版1で17回中9回、版2で13回中4回。切り替え K08(切)を入れると版1は12回。版2は売りだけ4時間足に合わせる。所有者の M176 とぶつかる
+K09,implemented,research_pdca/big_wave/code/rules.py:higher_zone,4時間足の波の戻り帯(Z01: 38.2〜78.6%、AI)に一番深い押しが来た形だけ。入る値段が帯の外の入りもある(記録。外さない)。帯と波は絵①に描いた(charts/eNN_1_wave.png)
+K10,implemented,research_pdca/big_wave/code/rules.py:k10,日足・週足の確定した山谷とキリ番まで15分足ATRの3倍以内なら外す。使った ATR を報告に出すようにした。一度割れて役目が逆になった線は数えていない(N51、AI)。キリ番10円ごと(N44)も AI
+K11,implemented,research_pdca/big_wave/code/rules.py:higher_zone,日足がはっきり逆の時だけ見送り、レンジは進む。「Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める」(M164)。言葉に K11 の番号は無いので門は未決と出す
+K12,missing,,上の足どうしが食い違う入りは版1で17回中4回。どれに従うかは所有者が未決
+K13,implemented,research_pdca/big_wave/code/directions.py:dow_class;research_pdca/big_wave/code/charts.py:direction_picture,週・日・4時間・1時間足と入る足を HH/HL/LH/LL の形で上・下・レンジ・不明に分けて列(ダウ分類_*)に出し、絵④に山谷の字と分類を描いた。記録だけ。入る向きは今まで通り(M166)。左右の本数はAI(K16は未決)
+K14,implemented,research_pdca/big_wave/code/finder.py:push_states,4時間足と日足の向きは終値割れで変わる。ひげだけの割れでは変わらないことを作り物の足で確かめた(code/check_rules.py wick_only)
+K15,missing,,入る向きと4時間足の向き(押し安値の式)が違う入りが版1で13回中4回、版2で11回中1回。切り替え K15(切)を入れると版1は12回。所有者の M176「買いを探す」とぶつかる
+K16,missing,,日足・1時間足・5分足の山谷の大きさは AI の仮定(4時間足の左右5本は M166)
+K17,implemented,research_pdca/big_wave/code/lines.py:candidates,始点は期間の一番安い(高い)足、2点は20本以上、端を数えないタッチ2回以上。点を付けた絵がある(charts/eNN_5_lines.png)。期間・山谷・タッチの幅は AI。旗・くさびの線には当てていない
+K18,implemented,research_pdca/big_wave/code/lines.py:select,傾きが一番急な1本だけ残す。落とした線は絵に薄く描いた(charts/eNN_5_lines.png)
+K19,missing,,タッチの近さと線の優先は所有者が未決
+K20,implemented,research_pdca/big_wave/code/lines.py:slanted,所有者の決まりだけの本数と残した本数を記録
+K21,missing,,実体を横切る線の扱いは所有者が未決
+K22,missing,research_pdca/big_wave/code/charts.py:line_picture,52回目: 利確の所の線・逆側の線を支えに使っていた。record.py:good_lines で直した(N51)。絵(charts.py:line_picture)は数えた線だけを描く形にまだ直していない / 57回目: 絵は数えた斜めの支え・転換の線ぜんぶ・止まった水平の線だけを描くように直した。別の点検役が確かめるまで missing
+K23,missing,,4つの答えは入りごとに書くが、線を採るかは「3回以上止まった」だけ。切り替え K23(4つ全部を必須。切)を入れると版1は17→13回、版2は13→8回。強弱か必須かは所有者が未決
+K24,implemented,research_pdca/big_wave/code/rules.py:higher_zone,帯に来た後、反転の足(k40)と形の抜けで入る。帯は絵に描いた。線にぴったりでは入らない
+K25,missing,,せばまる形の中では入らない決まり(rules.py k25)はあるが、所有者の絵 line896_2.jpeg の場面(上へ向かってせばまる形)を読み取って試すと、見分けられない(code/check_rules.py owner_scene)。抑えの線を一番高い足から20本以上先に引く決まりのため。絵に日付が無いので本物の足では試せない
+K26,missing,,チャネル線の抜けの決め方は所有者が未決
+K27,missing,,3つのしるしのうち「ため」だけ(rules.py k27_buildup、戻りの入りには当てない)。上の足と同じ向きは M176 とぶつかる。損切りのたまりは測れない
+K28,missing,research_pdca/big_wave/code/rules.py:continues;research_pdca/big_wave/code/finder.py:pattern_rows,52回目: 続かなかった抜けが後の抜けを消していた。finder.py・shapes.py で直した(N50・N53)。戻りにも次の足を求めるかは所有者に未確認(53回目に直した。別の点検役が確かめるまで missing) / 55回目の訂正: 53回目の「続かなかった抜けの後の抜けを見る」は誤りがあった(すでに線の外にいた足、戻る向きの足も「後の抜け」に数えていた)。今は、線を越えた足だけ(N60)。別の点検役が確かめるまで missing / 57回目: 日足・週足の壁(record.py:wall_broken)も首の抜けと同じ数え方に直した。別の点検役が確かめるまで missing
+K29,implemented,research_pdca/big_wave/code/record.py:one;research_pdca/big_wave/code/charts.py:wave_picture,資料どおりの3つ(50〜61.8%・反転の形(二番底・三尊)・役目が逆の線)がそろうかを列に出し、絵に A・B・C の印。旗・三角はこの名前に数えない。今の入りでは 0 回。入る条件は2つ以上のまま(K30)
+K30,missing,,根拠2つ以上で残す(rules.py k30)が、50〜61.8% より深い戻りも根拠Aに数える(N47、AI)。資料の帯だけで数えると版1の13回中4回は根拠1つ。どこまで外でよいかは所有者が未決(M162)
+K31,missing,,50〜61.8% は入りごとに記録(点)。資料の帯だけで数える切り替え K31(切)を入れると版1は17→14回、版2は13→11回
+K32,implemented,research_pdca/big_wave/code/finder.py:wave,波の始まりから端まで全部。「うん」(M168)。言葉に K32 の番号は無いので門は未決と出す
+K33,implemented,research_pdca/big_wave/code/finder.py:pattern_rows,二番底(天井)・三尊を、首を終値で抜けた時だけ。三尊の首は2つの押し安値を結ぶ線(2026-12-26 の直し。どの2点か・傾きの上限なしは AI の仮定 P16)。点・首・抜けた足を絵に描いた(charts/eNN_2_shape.png)。旗・三角・くさびは所有者の答え Q4 で足した
+K34,implemented,research_pdca/big_wave/code/finder.py:pattern_rows,一番低い足から ATR×0.5 以内
+K35,missing,,形の数字(頭の高さ・肩のそろい)の決まりは足していない。所有者は前に24枚を見て「丸でいいよ」(M170)。今の版の絵はまだ見せていない。言葉に K35 の番号が無いので門は通らない
+K36,implemented,research_pdca/big_wave/code/lines.py:flip_lines,2回抑え・強い突破・反対の役目の3時点を記録し、絵に描いた(転換の線を使った5・6番など)。幅と強さは AI
+K37,missing,,3つの軸が同じ価格帯で重なる幅は所有者が未決
+K38,implemented,research_pdca/big_wave/code/report.py:coverage,形ごとに、見る・見ない、コードの場所、根拠Bに数えるかの表を報告に出すようにした(report.py coverage)
+K39,missing,,形の点を1つずつ付けた絵はできた(charts/eNN_2_shape.png)。前のアプリとの比べは triple2_draft/round11/oldapp.md(部品は使っていない)。今の版には当て直していない。所有者がまだ絵を見ていない
+K40,implemented,research_pdca/big_wave/code/rules.py:k40,帯の中の反転の足が無い形は外す。足の種類と時刻を表と報告に出すようにした。探す足(N22)は AI
+K41,implemented,research_pdca/big_wave/code/candles.py:kinds,ピンバー・包み足・はらみ足・大陽線/大陰線・長いひげ。絵③の題に、合図になった足の名前を書いた。ピンバーのひげの比(N20)は「AI が選んだ値(所有者は未決)」の一覧に出す
+K42,missing,,確認の足(実体 ATR×1.0 以上)は記録だけ。切り替え K42(切)を入れると版1は17→7回、版2は13→6回
+K43,missing,research_pdca/big_wave/code/record.py:flat,52回目: 戻りの深さを kind B でしか測っていなかった。kind T でも記録するように直した(N52)(53回目に直した。別の点検役が確かめるまで missing)
+K44,missing,,ぶつかり: K49 を資料の字のまま数えると指標の票が決め手になる入りがある。指標を全部切ると版1は17→12回、版2は13→12回(切り替え K44、切)。所有者に聞く
+K45,implemented,research_pdca/big_wave/code/indicators.py:read,相場の状態で読み分ける(RSI の逆張りはレンジだけ)。K49 の数えに使う。設定は AI(K46)
+K46,missing,,指標の設定は所有者が未決(今は AI の値)
+K47,implemented,research_pdca/big_wave/code/record.py:eight_items,8項目を賛成・反対・不明で記録。決め方は AI(N36)。ファンダは全部不明
+K48,missing,,8項目の反対は入りごとに記録(版1で17回中9回)。切り替え K48(切)を入れると版1は12回
+K49,implemented,research_pdca/big_wave/code/rules.py:k49,資料の字のまま: 5軸が2つ以下は見送り、移動平均とオシレーターも数える。K44 とぶつかる(指標を全部切ると版1は12回)。同じ価格帯かは見ていない(K37)
+K50,missing,,1・2・5・6番の「いいえ」は外す(rules.py k50)。3番(上と下の足が同じ向き)は「いいえ」でも外さない(版1で17回中11回)。M176 とぶつかるので所有者が決める。4番は記録
+K51,missing,,3つの一覧の合わせ方は所有者が未決
+K52,implemented,research_pdca/big_wave/code/finder.py:record,入る値段・損切り・利確は判断の足で記録して動かさない
+K53,implemented,research_pdca/big_wave/code/rules.py:line_stop,三尊は右肩、二番底は端、旗・三角・くさびは形の端の外と反対側の線の外 ATR×0.5 の遠い方(docs/doctrine_v7.md の「ラインの明確な外側」。旗などをトレンドラインと読むのは AI)。code/check_rules.py で旗三角くさび6回のだめ 0
+K54,implemented,research_pdca/big_wave/code/finder.py:record,形の端が基準。ATR だけ・固定の幅ではない
+K55,implemented,research_pdca/big_wave/code/finder.py:28,型の端の少し外 = ATR×0.5(所有者 M164 の Q6 の答え)。どの足の ATR かは未決(S02)。言葉に K55 の番号は無いので門は未決と出す
+K56,implemented,research_pdca/big_wave/code/rules.py:rr_filter,利確÷損切りが 2 未満は外す
+K57,implemented,research_pdca/big_wave/code/targets.py:find,利確は大きい波の端(所有者 Q7 で選んだ絵の線=4時間足の波の高値)。近い4時間足の山(谷)にするのは切り替え(切)。絵①に描いた
+K58,missing,,途中の動かし方・ロットは所有者が未決
+K59,missing,,成績がまだ無い。振り返りの表の枠は report.py review_table
+K60,missing,,この版の絵68枚(17回分。目の確かめはまだ)と所有者向けのページ docs/research/round43/(16枚)。所有者はまだ見ていない。承認の記録も無い
+K61,missing,,65枚を縮めた一覧で見ただけ。入る所・損切り・利確の欄は絵でなくデータから埋めた。1枚ずつ見て書き直すまで未実装
+K62,missing,,元のスライド2つ(.pptx)は未読。AI の仮定が残り、所有者に見せ終わっていない
+K63,missing,,決まりは下書き(../triple2_draft/round35/PREREG_draft.md)。登録していない
+K64,implemented,research_pdca/big_wave/code/report.py:header,版ごとに通貨・足・期間・件数・入りごとの理由(report.py header で動かした)
+K65,implemented,research_pdca/big_wave/code/report.py:win_table,勝率の横に損益がゼロになる勝率を並べる。比べる相手(偶然・にせの線)の行に無かったので足した。作り物の数だけで確かめた(code/check_rules.py win_rows)
+K66,missing,,「損益分岐70%」の意味は所有者に未確認
+K67,implemented,research_pdca/big_wave/code/report.py:23,前の調査の原因と対策 research_pdca/triple2_draft/causes/causes.md を、報告の始めに出す
+K68,implemented,research_pdca/big_wave/code/report.py:header,王道(波の形)の調査と先頭に出す
+K69,implemented,research_pdca/big_wave/code/report.py:checked_lists,確かめていない物を先に、確かめた物を後に出す
+K70,missing,,ドル円・5分足で入る版(所有者 Q8・Q9)。15分足は切り替え。楽天の費用は未確認(費用は1分足の売値と買値の差で数えた)

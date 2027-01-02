@@ -1,0 +1,5 @@
+# experiment only / not traded / AI-assumed. Re-entries after a stopped out. Same code as dride85 (chain). No results. src = box length of the a entry. BUY Bid, SELL Ask.
+form,name,src,side,k,state,a_in_utc,r_in_utc,r_in_price,s0,w0_pips,stop_p5,stop_p10,R_p5,R_p10,t2_p5,t2_p10,past_a_in_pips,body5_pips,range12_pips,swing1,swing2
+both,N002,16,BUY,1,入り直し,2022-10-17 20:05:00,2022-10-18 08:45:00,149.108,148.898,21.0,148.848,148.798,26.0,31.0,149.628,149.728,5.3,9.6,23.7,148.941,148.902
+both,N002,16,BUY,2,見送り40,2022-10-17 20:05:00,2022-10-18 10:00:00,149.058,148.113,94.5,148.063,148.013,99.5,104.5,151.048,151.148,0.3,0.7,117.4,148.941,148.902
+both,N002,16,BUY,3,入り直し,2022-10-17 20:05:00,2022-10-18 10:20:00,149.059,148.882,17.7,148.832,148.782,22.7,27.7,149.513,149.613,0.4,0.7,20.9,148.941,148.902

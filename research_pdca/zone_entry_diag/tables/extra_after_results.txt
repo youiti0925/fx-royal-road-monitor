@@ -1,0 +1,4 @@
+reproduce E2a (59, 854)
+reproduce E2 (28, 796)
+deepest since wave end %: median 68.6 max 85.9 > 61.8: 38 > 78.6: 13 of 59
+hours since wave end: median 160 quartiles [ 92. 257.]

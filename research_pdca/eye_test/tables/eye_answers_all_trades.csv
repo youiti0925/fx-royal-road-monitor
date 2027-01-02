@@ -1,0 +1,5 @@
+id,time_utc,mirrored,picture_side,real_side,entry,stop,target,stop_pips,target_pips,exit_utc,outcome,pips,R,flipped_pips,momentum_side,momentum_pips,reason
+blind_027,2022-12-12 10:00:00,1,buy,sell,136.648,137.878,133.915,123.0,273.3,2022-12-13 00:25:00,stop,-123.5,-1.0,-123.5,buy,-123.5,H4 uptrend; half-retrace and old ceiling 99-99.5 held; H1 inverse head-and-shoulders broke neckline then retest
+blind_053,2023-12-21 07:00:00,1,buy,sell,143.096,144.026,141.164,93.0,193.2,2023-12-28 04:35:00,target,192.7,2.07,-93.5,buy,-93.5,H4 uptrend; pullback held below half zone and old ceiling; H1 higher low and neckline 99.85 broken by body
+blind_058,2022-12-06 15:00:00,0,sell,sell,136.528,137.484,134.07,95.6,245.8,2022-12-07 04:50:00,stop,-96.1,-1.01,-96.1,sell,-96.1,H4 downtrend; bounce to 50-61.8% zone 100.2-100.7; H1 rejection at 100.6 and small neckline 99.9 broken
+blind_064,2023-05-05 19:00:00,0,buy,buy,134.799,133.785,137.492,101.4,269.3,2023-05-11 12:30:00,stop,-101.9,-1.0,-101.9,sell,-101.9,H4 uptrend; 50-60% pullback onto old ceiling 99-100; H1 double bottom 99.05/99.35 neckline closed through

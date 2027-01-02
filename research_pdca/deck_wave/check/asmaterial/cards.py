@@ -1,0 +1,10 @@
+"""5行の点検の数と、round75 の8枚の中身。勝ち負けは計算しない。使い方: python cards.py studyの出力 作業フォルダ"""
+from count import *
+G, TMP = Path(sys.argv[1]), Path(sys.argv[2]); W = M.World(str(TMP)); b = d.lad.isin(BIG); z = pd.concat(pd.read_pickle(G / "m51/core_rows_lists.pkl").values(), ignore_index=True)
+w = [int(W.ST["W"][int(np.searchsorted(W.F["W"].end, W.F[x.ladder.split(">")[1]].end[int(x.i)], side="right")) - 1]) * (1 if x.side == "long" else -1) for x in d.itertuples()]; print("K08 逆らう 日足/4時間/組の上", int((d.D < 0).sum()), int((d.H4 < 0).sum()), int((d.htf_dow_side < 0).sum()), "同じでない", int((d.htf_dow_side != 1).sum()), "| 週足に逆らう", w.count(-1), "大", int((np.array(w)[b] == -1).sum()), "不明", w.count(0))
+f = z[z.pattern.isin(["FLAT", "FLATBREAK"])]; t = [abs(W.V[1 if x.side == "long" else -1, x.ladder.split(">")[1]].h[int(x.q_h1)] - W.V[1 if x.side == "long" else -1, x.ladder.split(">")[1]].h[int(x.q_h2)]) / x.atr_ltf for x in f.itertuples()]; print("K22 FLAT の抜けた辺の端どうしの差(ATR) 中央", f.pattern.value_counts().to_dict(), pd.Series(t, index=f.pattern.values).groupby(level=0).median().round(2).to_dict(), set(f.line_type))
+c = z.candle_types.fillna("").str; bg = c.contains("大陽線|大陰線"); print("K41 大陽線・大陰線の印", int(bg.sum()), "うち実体2倍以上(資料の数字)", int((bg & (z.confirm_body_atr.abs() >= 2)).sum()), "| 印ごと", z.candle_types.fillna("").str.split("/").explode().value_counts().to_dict())
+tri = d.src.isin(["near", "long2"]); q = z[z.source.isin(list(pd.read_pickle(G / "m51/core_rows_lists.pkl"))[2:4])]; print("K17 三角の抜けた辺にも当てると外れる入り", int((q.sep_touches_broken < 2).sum()), "/", len(q), "大", int(((q.sep_touches_broken < 2) & q.ladder.str.endswith("M15")).sum()), "欠け", int(q.sep_touches_broken.isna().sum()))
+k = pd.Series(True, d.index)
+for m in RULES.values(): k &= m
+u = d[k & b].sort_values(["time", "lad"], kind="stable").drop_duplicates(["side", "time"]); print(len(u), "場面", P.linked(u)); print(u[["src", "lad", "side", "time", "etype", "pattern", "rr_top", "fib_big_now", "fib_last_now", "axis_a", "axis_b", "axis_c", "five60", "wall_r1_dist_atrE", "wall_line_dist_atrE", "candle_now"]].assign(dep=((u.entry - u.stop).abs() / u.atr_ltf)).round(2).to_string())

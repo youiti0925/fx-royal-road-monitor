@@ -1,0 +1,17 @@
+id,手法,底と天井の決め方,長さ(本数),入る,損切り,利確,流れに逆らわない工夫,自動化,効く根拠,効かない・弱い根拠,出どころ,読んだ度合い
+C01,FXサイクル理論(本数),安値から安値。起点は目立つ安値。高値抜けや10SMA+MACDで底の候補,5分50-100 / 1時間80-120 / 4時間60-80 / 日35-45 / 週15-35(食い違い),底の確かめの後に買い(決まりは統一なし),起点の安値,周期の真ん中や直近高値(統一なし),上の周期の向き,一部(起点の決め方が必要),約8割との主張(根拠の数え上げなし),後付けを記事自身が認める。独立検証は未発見,https://a-kufx.com/fx-cycle-theory-8090.html https://fx-ten.jp/fxcycle/ https://re54fx.fc2.net/blog-entry-35.html https://ifrc.or.jp/fx/cycle-theory/,本文
+C02,ライト/レフトトランスレーション,高値が周期の中間より後=ライト、前=レフト,C01と同じ,ライトは押し目買い、レフトは戻り売り。ifrc: 20本以内に安値を割らなければ買い,ライト=起点の安値、レフト=高値,ライトは高値切り上げが崩れたら,形そのものが向き,進行中は確定しない,なし(主張のみ),終わるまで分からない,https://a-kufx.com/fx-cycle-theory-8090.html https://ifrc.or.jp/fx/cycle-theory/,本文
+C03,メリマンサイクル,安値から安値(週),長期50週 / PC17週(13-21) / HPC9週 / MC6週 / TC3週(NYダウ向け),読んだページに無し,無し,無し,周期の中の高値の位置,時期の目安だけ,為替の検証は未発見,株向けの数字。原典未読,https://myhuhu.hatenablog.com/entry/2020/10/19/122735 https://trade-academia.net/fx-cycle-theory/,本文(二次)
+C04,Hurst(FLD/VTL),中央値を周期の半分ずらした線、底2つを結ぶ線の抜け,名目の周期(20/40/80日など。検索要約),FLD/VTL抜け,周期の考えで置く(具体策なし),記述なし,長い周期が上向きの時だけ買う,難しい(波の分け方),独立検証は未発見,手作業の分析が中心,https://notes.hurstcycles.com/from-analysis-to-trading/,本文
+C05,Ehlers(Sinewave/支配周期),位相のsinと45度先のsinの交差,その時々で計算,交差,記述を確認していない,反対の交差,位相の進み<67%はトレンド扱い。波の幅が小さければ見送り,全部できる,理論波では合う,本人: 周期は出たり消えたりする。為替成績なし,http://www.technicalanalysis.org.uk/cycles/Tutorial.pdf,本文(一部)
+C06,Bressert(時期の幅+指標),時期の幅の中で指標が折り返す,取引周期18-22(平均20),折り返した足の高値を抜いたら,周期の底の1tick下,指標が反対の端→2本の逆指値で追う(作り直し版),1つ上の周期の向きだけ,全部できる,本人の主張 80%+,第三者の確認なし。先物中心,https://c.mql5.com/forextsd/forum/86/1998tradingwithtimefractals-bressert.pdf https://www.tradingview.com/script/ARm00iF4-Bressert-Cycle-Signals/,本文(一部)
+C07,Connors RSI2,RSI(2)が5以下/95以上,日足,その足の引け,使わない,5日平均を抜けたら,200日平均の側だけ,全部できる,株指数での本人の検証,FXの根拠なし,https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/rsi-2,本文
+C08,Raschke Holy Grail / Elder 3画面,20EMAへの戻り / ストキャス,未確認,前の足の高値抜け,直近安値,直近高値,ADX / 上の足,できる,未確認,未確認,https://www.tradingview.com/script/1HQtlUIa/ https://takeprofitapp.com/en/learn/triple-screen-trading-system,未確認(検索要約のみ)
+C09,上の足の向き+5分足ストキャス/RSI,20以下からの交差など,5分足,交差,直近安値の少し下,損切りの1.5-2倍,15分/1時間の向き,できる,未確認,数字が記事ごとに違う,https://ifrc.or.jp/fx/indicator/stochastics-scalping/,未確認(検索要約のみ)
+C10,東京の仲値(9:55),時刻,毎日,9時に買う,なし,10時に売る,なし,できる,なし,1470日で有意差なし,https://zai.diamond.jp/articles/-/271360,本文
+C11,値決め前後のドルの反転,時刻(東京・ECB・ロンドンの値決め),毎日,値決め後にドルを売る など,論文に無し,次の時間帯の終わり,なし,できる,1999-2019の論文,費用で利益の大半が消える,https://www.bankofcanada.ca/wp-content/uploads/2021/10/swp2021-48.pdf,本文(一部)
+C12,通貨は自国の時間に安い,時刻,毎日,時間帯の始め(AIの読み・未確認),記述未確認,時間帯の終わり,なし,できる,EUR/USDで利益との要約,全文未読,https://www.snb.ch/en/publications/research/working-papers/2011/working_paper_2011_04,要約のみ
+C13,朝の値幅抜け(ロンドン/NY),時間帯の値幅,毎日,終値で抜けた次の足,値幅の中央/反対側/ATR,同左,前日の向き(条件の1つ),できる,このメモでは成績を使わない,同左,docs/research/explore_new_orb.md,冒頭のみ
+C14,Oliver MSA(勢いの構造),値段と平均の離れのグラフに線,日足は3日・10日・50日・65日・200日平均との離れ,そのグラフの線の抜け,読んだ範囲に無し,読んだ範囲に無し,長期の勢いの向き,離れの計算はできる。線の引き方は裁量,本人の過去例,例は本人が選んだもの,http://www.olivermsa.com/uploads/1/3/8/7/13879182/msamanual.pdf,本文
+C15,MASA の MSA(ビー),ローソク足の形(中身は非公開),H1などの言及のみ,非公開,非公開,非公開,非公開,作れない,本人側の宣伝のみ,検証なし・有料,https://coconala.com/users/6052475 https://www.youtube.com/watch?v=2p4nhCH9iJE,出品ページと説明欄のみ。動画はblocked
+C16,移動平均のまわりの波/大循環,平均への戻り・3本の並び,1時間足で調査(SMA20等),平均に触れて戻る,直近安値の外など,固定幅/損切りの1-2倍,平均の向き,できる,SMA20に触れる間隔は偽データより少し揃う,向きの周期は見つからず(探索),docs/research/explore_ma_cycle.md,一部。大循環分析は未確認

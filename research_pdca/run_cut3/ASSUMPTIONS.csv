@@ -1,0 +1,8 @@
+id,what,value,basis,status
+K01,risk for the 2x test,entry price - neckline + 0.5 pip (the near exit; not the far backstop stop),"K56 says 'stop'; the designer reads the near exit as the stop",AI assumption - owner undecided
+K02,room,"entry to the nearer of T1 (next opposite band) and T2 (nearest known swing) of the line timeframe",K57 'nearest major opposite support/resistance'; 'major' not defined; nearest-of-two is the AI's reading,AI assumption - owner undecided
+K03,risk floor,0.5 x ATR14 of the shape timeframe at the signal bar; used in the test only,"owner Q6 number (said about the stop offset), borrowed",AI assumption
+K04,threshold,2.0,K56,material
+K05,no place ahead,not taken,"K56 'target fixed before entry'; AI reading",AI assumption
+K06,no fixed target,"trade runs past the place; stairs and neck exit unchanged","M344 (owner's words, AI reading)",AI assumption - owner undecided
+X01,"near exit N, F3, W, stairs, far stop, shapes, bands, sizes, entries, costs",as run_cut2 / entry3 / rr_place ASSUMPTIONS,carried,AI assumption

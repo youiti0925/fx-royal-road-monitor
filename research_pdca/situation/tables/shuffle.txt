@@ -1,0 +1,1 @@
+combinations 70, passes 5, shuffled mean 8.24, 95th percentile 13, max 18, share of shuffles >= observed 0.898; cells with an empty bin in any of 4: 4

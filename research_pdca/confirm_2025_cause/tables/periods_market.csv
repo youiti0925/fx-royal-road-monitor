@@ -1,0 +1,4 @@
+period,days,net_pips,sum_range_pips,efficiency,sma20_crossings,crossings_per_20d,avg_range_pips,rule_day_agree_pct,waves_H4,waves_H1,visits_H4,reach_H4_pct,visits_H1,reach_H1_pct,visits_all,reach_all_pct,noskill_pct,visits_buy,reach_buy_pct,noskill_buy_pct,visits_sell,reach_sell_pct,noskill_sell_pct,visits_open,missing_weekdays
+dev 2022-02..2024-01,508,3090,70215,0.044,34,1.34,138,57.7,121,438,52,57.7,132,51.5,184,53.3,50.1,136,55.9,50.0,48,45.8,50.3,0,6
+pass 2024-02..2025-06,339,-289,49703,0.006,33,1.95,147,50.4,87,283,34,47.1,63,47.6,97,47.4,52.1,43,46.5,53.7,54,48.1,50.9,0,29
+fail 2025-07..2026-12,302,1780,33310,0.053,43,2.85,110,49.3,63,285,23,30.4,71,36.6,94,35.1,50.0,55,40.0,50.6,39,28.2,49.1,0,82

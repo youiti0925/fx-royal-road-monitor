@@ -1,0 +1,182 @@
+id,埋める列,書く文,根拠の文書,行,引用,確かさ
+E001,cause,原因は調べていない,,,,書いていない
+E001,tables,書いていない,,,,書いていない
+E003,cause,原因は調べていない,,,,書いていない
+E004,cause,理由は第3章のとおりです。7つのうち単独で条件を通ったのは多くて1〜2つで、残りは効いていないか逆向きです。効かない根拠をいくつ足しても、数えた合計は成績を分けません。,research_pdca/royal/code/audit/doc_main.md,148,理由は第3章のとおりです。7つのうち単独で条件を通ったのは多くて1〜2つで、残りは効いていないか逆向きです。効かない根拠をいくつ足しても、数えた合計は成績を分けません。,文書に書いてある
+E005,cause,原因は調べていない,,,,書いていない
+E006,cause,原因は調べていない,,,,書いていない
+E007,cause,原因は調べていない,,,,書いていない
+E008,cause,原因は調べていない,,,,書いていない
+E009,result,記録は見出し行だけ（結果はまだ書いていない）,docs/research/RESULTS_LEDGER.md,121,記録は見出し行だけ（結果はまだ書いていない）,文書に書いてある
+E009,code,書いていない,,,,書いていない
+E011,cause,原因は調べていない,,,,書いていない
+E025,cause,原因は調べていない,,,,書いていない
+E027,cause,原因は調べていない,,,,書いていない
+E049,result,結果1：深い押し対浅い押し（旧1年目）：58回36.2% -15.6 対 37回78.4% +33.9（1回あたり）,docs/research/RESULTS_LEDGER.md,580,結果1：深い押し対浅い押し（旧1年目）：58回36.2% -15.6 対 37回78.4% +33.9（1回あたり）,文書に書いてある
+E050,cause,原因は調べていない,,,,書いていない
+E050,result,結果1：基準A H1 +2167／+56、A H4 -52／-435 を再現。新しい形の数字はREADMEに書いていない（tables/rows.csv）,docs/research/RESULTS_LEDGER.md,591,結果1：基準A H1 +2167／+56、A H4 -52／-435 を再現。新しい形の数字はREADMEに書いていない（tables/rows.csv）,文書に書いてある
+E068,result,結果1：小 E2a：RC+N 94回 +176、2倍あり50回 -73、断った44回 +249,docs/research/RESULTS_LEDGER.md,796,結果1：小 E2a：RC+N 94回 +176、2倍あり50回 -73、断った44回 +249,文書に書いてある
+E068,result,結論：2倍ありが断った物に勝つのは0/9,docs/research/RESULTS_LEDGER.md,799,結論：2倍ありが断った物に勝つのは0/9,文書に書いてある
+E072,result,結果1：3つそろい（型+A+C+向き）：小 E1 3回、E2a 2回、E2 1回。6回全部負け,docs/research/RESULTS_LEDGER.md,841,結果1：3つそろい（型+A+C+向き）：小 E1 3回、E2a 2回、E2 1回。6回全部負け,文書に書いてある
+E077,result,結果1：E2a帯 59回：38回が12本以内に負け、14回が+20以上,docs/research/RESULTS_LEDGER.md,898,結果1：E2a帯 59回：38回が12本以内に負け、14回が+20以上,文書に書いてある
+E079,cause,原因は調べていない,,,,書いていない
+E080,cause,原因は調べていない,,,,書いていない
+E084,code,research_pdca/code/run_base.py;research_pdca/code/run_confirm.py;research_pdca/code/run_r1.py;research_pdca/code/run_r2.py;research_pdca/code/run_r3.py;research_pdca/code/data.py;research_pdca/code/features.py;research_pdca/code/methods.py;research_pdca/code/sim.py,docs/research/RESULTS_LEDGER.md,974,code フォルダ,文書に書いてある
+E084,tables,research_pdca/out/confirm_trades_ORB_baseline.csv;research_pdca/out/confirm_trades_ORB_final.csv;research_pdca/out/trades_ORB_R1-O1+O2_TEST.csv;research_pdca/out/trades_ORB_R1-O1+O2_TRAIN.csv;research_pdca/out/trades_ORB_R1-O1_TEST.csv;research_pdca/out/trades_ORB_R1-O1_TRAIN.csv;research_pdca/out/trades_ORB_R1-O2_TEST.csv;research_pdca/out/trades_ORB_R1-O2_TRAIN.csv;research_pdca/out/trades_ORB_R2-O1+O2_TEST.csv;research_pdca/out/trades_ORB_R2-O1+O2_TRAIN.csv;research_pdca/out/trades_ORB_R2-O1_TEST.csv;research_pdca/out/trades_ORB_R2-O1_TRAIN.csv;research_pdca/out/trades_ORB_R2-O2_TEST.csv;research_pdca/out/trades_ORB_R2-O2_TRAIN.csv;research_pdca/out/trades_ORB_R3-O1_TEST.csv;research_pdca/out/trades_ORB_R3-O1_TRAIN.csv;research_pdca/out/trades_ORB_TEST.csv;research_pdca/out/trades_ORB_TRAIN.csv;research_pdca/out/trades_ORB_base_TEST.csv;research_pdca/out/trades_ORB_base_TRAIN.csv;research_pdca/out/trades_SWEEP_R1-S1+S2_TEST.csv;research_pdca/out/trades_SWEEP_R1-S1+S2_TRAIN.csv;research_pdca/out/trades_SWEEP_R1-S1_TEST.csv;research_pdca/out/trades_SWEEP_R1-S1_TRAIN.csv;research_pdca/out/trades_SWEEP_R1-S2_TEST.csv;research_pdca/out/trades_SWEEP_R1-S2_TRAIN.csv;research_pdca/out/trades_SWEEP_R2-S1_TEST.csv;research_pdca/out/trades_SWEEP_R2-S1_TRAIN.csv;research_pdca/out/trades_SWEEP_R2-S2_TEST.csv;research_pdca/out/trades_SWEEP_R2-S2_TRAIN.csv;research_pdca/out/trades_SWEEP_R3-S1+S2_TEST.csv;research_pdca/out/trades_SWEEP_R3-S1+S2_TRAIN.csv;research_pdca/out/trades_SWEEP_R3-S1_TEST.csv;research_pdca/out/trades_SWEEP_R3-S1_TRAIN.csv;research_pdca/out/trades_SWEEP_R3-S2_TEST.csv;research_pdca/out/trades_SWEEP_R3-S2_TRAIN.csv;research_pdca/out/trades_SWEEP_TEST.csv;research_pdca/out/trades_SWEEP_TRAIN.csv;research_pdca/out/trades_SWEEP_base_TEST.csv;research_pdca/out/trades_SWEEP_base_TRAIN.csv,docs/research/RESULTS_LEDGER.md,973,out,文書に書いてある
+E085,cause,原因は調べていない / 実験の回ではない(結果のないフォルダの一覧),,,,書いていない
+E085,code,書いていない,,,,書いていない
+E086,cause,原因は調べていない / 実験の回ではない(一覧の説明の見出し),,,,書いていない
+E086,result,結果は書いていない / 実験の回ではない(一覧の説明の見出し),,,,書いていない
+E086,code,書いていない,,,,書いていない
+E086,tables,書いていない,,,,書いていない
+E087,cause,原因は調べていない / 実験の回ではない(一覧の説明の見出し),,,,書いていない
+E087,result,結果は書いていない / 実験の回ではない(一覧の説明の見出し),,,,書いていない
+E087,code,書いていない,,,,書いていない
+E087,tables,書いていない,,,,書いていない
+E088,cause,前の機械の候補は王道の場面ではない,docs/research/RESULTS_LEDGER.md,1041,前の機械の候補は王道の場面ではない,文書に書いてある
+E089,cause,回数が足りない理由: どれも「上の足から絞ると回数が少ない」で同じ,docs/research/RESULTS_LEDGER.md,1051,どれも「上の足から絞ると回数が少ない」で同じ,文書に書いてある
+E089,result,結果は数えていない,docs/research/RESULTS_LEDGER.md,1045,結果は数えていない,文書に書いてある
+E089,result,結果1:場面の数(2 年):直近の日足の波 4(週 0.04)、直近の4時間足の波 36(週 0.35)、全体の流れ・日足 3、全体の流れ・4時間足 6。目標(大きい波 週 1 回)に足りない,docs/research/RESULTS_LEDGER.md,1048,結果1:場面の数(2 年):直近の日足の波 4(週 0.04)、直近の4時間足の波 36(週 0.35)、全体の流れ・日足 3、全体の流れ・4時間足 6。目標(大きい波 週 1 回)に足りない,文書に書いてある
+E090,cause,原因は調べていない,,,,書いていない
+E090,result,場面の数だけ。勝ち負けは未計算,docs/research/RESULTS_LEDGER.md,1054,場面の数だけ。勝ち負けは未計算,文書に書いてある
+E090,result,結果1:大きい波(4時間足の向き・1時間足で入る)722 場面、週 7.0 回(目標 週 1 回),docs/research/RESULTS_LEDGER.md,1058,結果1:大きい波(4時間足の向き・1時間足で入る)722 場面、週 7.0 回(目標 週 1 回),文書に書いてある
+E091,cause,原因は調べていない,,,,書いていない
+E093,cause,原因は調べていない,,,,書いていない
+E094,cause,勝ちの平均 7.5 pips、負けの平均 13.9 pips で、勝率が高くても儲けはほぼ 0,docs/research/RESULTS_LEDGER.md,1110,勝ちの平均 7.5 pips、負けの平均 13.9 pips で、勝率が高くても儲けはほぼ 0,文書に書いてある
+E095,cause,1 回の損は小さくなるが、ほぼ毎回損切りに当たり、合計は「回数 × 費用(約 1.3 pips)」ぶんだけ負ける。今の入る場所では、損切りを狭くしても儲からない,docs/research/RESULTS_LEDGER.md,1122,1 回の損は小さくなるが、ほぼ毎回損切りに当たり、合計は「回数 × 費用(約 1.3 pips)」ぶんだけ負ける。今の入る場所では、損切りを狭くしても儲からない,文書に書いてある
+E096,cause,「同じ幅だけ先に伸びるか・逆に行くか」は 47〜49% で、半々より悪い。入る合図に力がない事が、利確の置き方と関係なく確かめられた,docs/research/RESULTS_LEDGER.md,1134,「同じ幅だけ先に伸びるか・逆に行くか」は 47〜49% で、半々より悪い。入る合図に力がない事が、利確の置き方と関係なく確かめられた,文書に書いてある
+E097,cause,負け方の記述(原因と確かめてはいない): 数えた後で見本の絵を開いたら、入るのが遅かった(20 pips の型に 54 pips の損切り、首の線から 30 pips 上で入る。S1 のまん中は首から 13.7 pips 先),docs/research/RESULTS_LEDGER.md,1147,数えた後で見本の絵を開いたら、入るのが遅かった(20 pips の型に 54 pips の損切り、首の線から 30 pips 上で入る。S1 のまん中は首から 13.7 pips 先),文書に書いてある
+E098,cause,"点検で見つけた間違いの原因: 一番大きい間違い:「戻しの端」が本当の一番深い所でない場面が、大きい波 716 のうち 335、小さい波 2,967 のうち 1,473(broad.py が場面ごとに起点をやり直すため)",docs/research/RESULTS_LEDGER.md,1152,"一番大きい間違い:「戻しの端」が本当の一番深い所でない場面が、大きい波 716 のうち 335、小さい波 2,967 のうち 1,473(broad.py が場面ごとに起点をやり直すため)",文書に書いてある
+E104,cause,原因は調べていない,,,,書いていない
+E105,cause,原因は調べていない,,,,書いていない
+E105,result,2/10 で決めた分け目を残り 4 日(393 回)で確かめた所、両方で同じ向きに 5% 以上の差が出た物は 0 個。絵は 116 枚のうち 24 枚を見た。ヒントはまだ見つかっていない。,docs/research/RESULTS_LEDGER.md,1236,2/10 で決めた分け目を残り 4 日(393 回)で確かめた所、両方で同じ向きに 5% 以上の差が出た物は 0 個。絵は 116 枚のうち 24 枚を見た。ヒントはまだ見つかっていない。,文書に書いてある
+E105,code,research_pdca/v8_timing116/code/hints.py,research_pdca/v8_timing116/README.md,31,code/hints.py,文書に書いてある
+E105,code,research_pdca/v8_timing116/code/hints_after.py,research_pdca/v8_timing116/README.md,31,code/hints_after.py,文書に書いてある
+E105,code,research_pdca/v8_timing116/code/hints2.py,research_pdca/v8_timing116/README.md,31,code/hints2.py,文書に書いてある
+E105,tables,書いていない,,,,書いていない
+E106,cause,原因は調べていない,,,,書いていない
+E106,code,research_pdca/v8_timing116/code/path.py,research_pdca/v8_timing116/README.md,38,code/path.py,文書に書いてある
+E106,tables,書いていない,,,,書いていない
+E107,cause,ただし買いと売りを逆にしても同じ勝率(65〜82%)なので、線の抜けの向きは効いていない。,docs/research/RESULTS_LEDGER.md,1238,ただし買いと売りを逆にしても同じ勝率(65〜82%)なので、線の抜けの向きは効いていない。,文書に書いてある
+E107,code,research_pdca/v8_timing116/code/turn.py,research_pdca/v8_timing116/README.md,45,code/turn.py,文書に書いてある
+E107,code,research_pdca/v8_timing116/code/turn_opposite.py,research_pdca/v8_timing116/README.md,48,code/turn_opposite.py,文書に書いてある
+E107,tables,書いていない,,,,書いていない
+E108,cause,原因は調べていない,,,,書いていない
+E108,code,research_pdca/v8_timing116/code/dip.py,research_pdca/v8_timing116/README.md,52,code/dip.py,文書に書いてある
+E108,code,research_pdca/v8_timing116/code/dip_hints.py,research_pdca/v8_timing116/README.md,52,code/dip_hints.py,文書に書いてある
+E108,tables,書いていない,,,,書いていない
+E109,cause,原因は調べていない,,,,書いていない
+E109,code,research_pdca/v8_timing116/code/timing_ways.py,research_pdca/v8_timing116/README.md,59,timing_ways.py,文書に書いてある
+E109,code,research_pdca/v8_timing116/code/turn.py,research_pdca/v8_timing116/README.md,59,turn.py,文書に書いてある
+E109,code,research_pdca/v8_timing116/code/turn_opposite.py,research_pdca/v8_timing116/README.md,59,turn_opposite.py,文書に書いてある
+E109,tables,research_pdca/v7_scenes/tables/scenes_halfyear.csv,research_pdca/v8_timing116/README.md,59,v7_scenes/tables/scenes_halfyear.csv,文書に書いてある
+E110,cause,原因は調べていない,,,,書いていない
+E110,code,research_pdca/v8_timing116/code/by_size.py,research_pdca/v8_timing116/README.md,68,code/by_size.py,文書に書いてある
+E110,tables,書いていない,,,,書いていない
+E111,cause,原因は調べていない,,,,書いていない
+E111,result,全部で前 52%・1 回 +0.00、後ろ 51%・−0.38。どの分け方でも、前と後ろの両方でプラスの組は無い。,docs/research/RESULTS_LEDGER.md,1242,全部で前 52%・1 回 +0.00、後ろ 51%・−0.38。どの分け方でも、前と後ろの両方でプラスの組は無い。,文書に書いてある
+E111,code,research_pdca/v8_timing116/code/retest_speed.py,docs/research/FIX_HISTORY.md,639,v8_timing116/code/retest_speed.py,文書に書いてある
+E111,tables,書いていない,,,,書いていない
+E112,cause,負け方の記述(原因と確かめてはいない): (1) 一方向に階段で動いている時は、流れと同じ向きが勝ち、小さい押し・戻りを逆に取ったのが負け(未明の上げで売り 3 敗、16 時の急落で買い 6 敗)。(2) 横ばいの箱の中では、箱の端へ向かう抜けが負け、端から内へ戻る向きが勝ち。,docs/research/RESULTS_LEDGER.md,1243,(1) 一方向に階段で動いている時は、流れと同じ向きが勝ち、小さい押し・戻りを逆に取ったのが負け(未明の上げで売り 3 敗、16 時の急落で買い 6 敗)。(2) 横ばいの箱の中では、箱の端へ向かう抜けが負け、端から内へ戻る向きが勝ち。,文書に書いてある
+E112,result,2/10 は 階段で同じ向き 33 回 58%、箱で端へ 24 回 42%。,docs/research/RESULTS_LEDGER.md,1243,2/10 は 階段で同じ向き 33 回 58%、箱で端へ 24 回 42%。,文書に書いてある
+E113,cause,負け方の記述(原因と確かめてはいない): 負けは、1 分足が 2〜3 本で急に 10〜15 pips 走った直後の先っぽで入った回と、行って戻る V の字の端で入った回が多い。線から 5〜15 pips 離れている。勝ちは、小さい足でじわじわ線を越えた所が多い。(勢い) 勝ちは入って数分で進み、負けは 1〜3 本で止まるか逆へ行く。,docs/research/RESULTS_LEDGER.md,1244,負けは、1 分足が 2〜3 本で急に 10〜15 pips 走った直後の先っぽで入った回と、行って戻る V の字の端で入った回が多い。線から 5〜15 pips 離れている。勝ちは、小さい足でじわじわ線を越えた所が多い。(勢い) 勝ちは入って数分で進み、負けは 1〜3 本で止まるか逆へ行く。,文書に書いてある
+E113,tables,書いていない,,,,書いていない
+E114,cause,(3) 階段の上げと同じ向きに買って負けた 5 回(S034〜S036、S042、S043)は、10 pips 押されて切られた後、上へ続いた。向きは合っていて、切る所が押しの幅の内側にあった。,docs/research/RESULTS_LEDGER.md,1245,(3) 階段の上げと同じ向きに買って負けた 5 回(S034〜S036、S042、S043)は、10 pips 押されて切られた後、上へ続いた。向きは合っていて、切る所が押しの幅の内側にあった。,文書に書いてある
+E114,code,書いていない,,,,書いていない
+E114,tables,書いていない,,,,書いていない
+E115,cause,原因は調べていない,,,,書いていない
+E115,tables,書いていない,,,,書いていない
+E116,cause,原因は調べていない,,,,書いていない
+E116,tables,書いていない,,,,書いていない
+E117,cause,負け方の記述(原因と確かめてはいない): 負けは、休みが長すぎて流れが消えた形(S00817、S09304)や、休みの後に逆へ抜けた形。,docs/research/RESULTS_LEDGER.md,1258,負けは、休みが長すぎて流れが消えた形(S00817、S09304)や、休みの後に逆へ抜けた形。,文書に書いてある
+E117,tables,書いていない,,,,書いていない
+E118,cause,負け方の記述(原因と確かめてはいない): 負けは、(1) 直前 90 分が行ったり来たりで、はっきりした押しが無い(S00029、S04035、S11068、S02850)、(2) 前の高値に 2 回目に届いた所で買っている(S00565、S05981)、(3) 市場が止まっている,docs/research/RESULTS_LEDGER.md,1259,負けは、(1) 直前 90 分が行ったり来たりで、はっきりした押しが無い(S00029、S04035、S11068、S02850)、(2) 前の高値に 2 回目に届いた所で買っている(S00565、S05981)、(3) 市場が止まっている,文書に書いてある
+E118,result,数字にして確かめた(組の中を 3 つに分け、前・後の 3 か月):直前 60 分・30 分の動き、4 時間の幅、線までの距離、階段の段数、線に触れた回数など 10 個のどれも、両方の半分で同じ向きには分かれなかった(各組 60〜80 回で、ゆれが大きい)。「前の高値に 2 回目」はまだ数字にしていない。,docs/research/RESULTS_LEDGER.md,1259,数字にして確かめた(組の中を 3 つに分け、前・後の 3 か月):直前 60 分・30 分の動き、4 時間の幅、線までの距離、階段の段数、線に触れた回数など 10 個のどれも、両方の半分で同じ向きには分かれなかった(各組 60〜80 回で、ゆれが大きい)。「前の高値に 2 回目」はまだ数字にしていない。,文書に書いてある
+E118,tables,書いていない,,,,書いていない
+E119,cause,良く見えた数字の出どころ: つまり、儲けは全部「1 本で大きく動く速い足の中で、決めた値段ちょうどで約定した」という前提から出ている。,docs/research/RESULTS_LEDGER.md,1264,つまり、儲けは全部「1 本で大きく動く速い足の中で、決めた値段ちょうどで約定した」という前提から出ている。,文書に書いてある
+E119,tables,書いていない,,,,書いていない
+E120,cause,原因は調べていない,,,,書いていない
+E120,tables,書いていない,,,,書いていない
+E121,cause,理想の動きの前には確かにこの形があるが、同じ形は、動かなかった時の前にも同じだけある。「形がある → 動く」にはならない。,docs/research/RESULTS_LEDGER.md,1275,理想の動きの前には確かにこの形があるが、同じ形は、動かなかった時の前にも同じだけある。「形がある → 動く」にはならない。,文書に書いてある
+E121,tables,書いていない,,,,書いていない
+E122,cause,原因は調べていない,,,,書いていない
+E122,tables,書いていない,,,,書いていない
+E123,cause,原因は調べていない,,,,書いていない
+E123,tables,書いていない,,,,書いていない
+E124,cause,効いた特徴は「幅の大きさ」「時刻」「曜日」で、向きを当てる物ではなかった。,docs/research/RESULTS_LEDGER.md,1288,効いた特徴は「幅の大きさ」「時刻」「曜日」で、向きを当てる物ではなかった。,文書に書いてある
+E124,tables,書いていない,,,,書いていない
+E125,cause,原因は調べていない,,,,書いていない
+E125,tables,書いていない,,,,書いていない
+E126,cause,10 pips の小さい売買では、流れの向きは効かない。流れが効くのは、1 日持つ大きさ(勝ち平均 70〜90 pips)の時だけ。,docs/research/RESULTS_LEDGER.md,1304,10 pips の小さい売買では、流れの向きは効かない。流れが効くのは、1 日持つ大きさ(勝ち平均 70〜90 pips)の時だけ。,文書に書いてある
+E126,code,書いていない,,,,書いていない
+E126,tables,書いていない,,,,書いていない
+E127,cause,"2022〜2023 年の +3,000〜+6,000 pips は、大きい円安の年だったから出た数字。形そのものに力は無い。",docs/research/RESULTS_LEDGER.md,1307,"2022〜2023 年の +3,000〜+6,000 pips は、大きい円安の年だったから出た数字。形そのものに力は無い。",文書に書いてある
+E127,tables,書いていない,,,,書いていない
+E128,cause,原因は調べていない,,,,書いていない
+E128,tables,書いていない,,,,書いていない
+E129,tables,書いていない,,,,書いていない
+E130,tables,書いていない,,,,書いていない
+E131,tables,書いていない,,,,書いていない
+E132,cause,変わるのは「突き抜ける割合」で、それは足が大きい時(相場が荒い時)に増えるだけ。損切りを 7 pips と固定しているので、荒い時はただの揺れで切られている。向きの見分けにはなっていない。,docs/research/RESULTS_LEDGER.md,1340,変わるのは「突き抜ける割合」で、それは足が大きい時(相場が荒い時)に増えるだけ。損切りを 7 pips と固定しているので、荒い時はただの揺れで切られている。向きの見分けにはなっていない。,文書に書いてある
+E132,tables,書いていない,,,,書いていない
+E133,tables,書いていない,,,,書いていない
+E134,cause,負け方の記述(原因と確かめてはいない): 見えた事:流れに逆らう買い・売りが約 11 回、もみ合いの真ん中の線が約 7 回。,docs/research/RESULTS_LEDGER.md,1344,見えた事:流れに逆らう買い・売りが約 11 回、もみ合いの真ん中の線が約 7 回。,文書に書いてある
+E135,tables,書いていない,,,,書いていない
+E136,cause,負け方の記述(原因と確かめてはいない): 絵で見えた事(結果が見える絵の感想):負け 17 枚のうち、損切りに掛かった後で思った向きへ損切り幅の 2 倍以上動いた回が 7 枚ほど(B04・B11・B14・B17・B21・B23 など)。合図の足の端の損切りは、すぐ掛かってから戻る。,docs/research/RESULTS_LEDGER.md,1359,絵で見えた事(結果が見える絵の感想):負け 17 枚のうち、損切りに掛かった後で思った向きへ損切り幅の 2 倍以上動いた回が 7 枚ほど(B04・B11・B14・B17・B21・B23 など)。合図の足の端の損切りは、すぐ掛かってから戻る。,文書に書いてある
+E137,tables,書いていない,,,,書いていない
+E141,cause,第 17 回の「前半・後半とも黒字」は、ドル円が大きく動いた半年だけの事だった。取り下げる。,docs/research/RESULTS_LEDGER.md,1398,第 17 回の「前半・後半とも黒字」は、ドル円が大きく動いた半年だけの事だった。取り下げる。,文書に書いてある
+E146,tables,書いていない,,,,書いていない
+E149,tables,書いていない,,,,書いていない
+E151,tables,書いていない,,,,書いていない
+E153,tables,書いていない,,,,書いていない
+E182,result,"結果:静かで逆へ行っていない組は 19〜27%(30 分後 128 回 25% −1,129、90 分後 67 回 27% −735)。それ以外は 12〜18%。向きは同じだが、どの待ち時間も赤字で、70% には遠い。**",docs/research/RESULTS_LEDGER.md,1839,"結果:静かで逆へ行っていない組は 19〜27%(30 分後 128 回 25% −1,129、90 分後 67 回 27% −735)。それ以外は 12〜18%。向きは同じだが、どの待ち時間も赤字で、70% には遠い。**",文書に書いてある
+E183,tables,書いていない,,,,書いていない
+E184,result,"半年を分けた確かめ:入る → 4 時間後 44 回 16%・6 時間後 34 回 32%・8 時間後 28 回 43%・12 時間後 29 回 52%(重ならない 23 回 48% +1,541)。入らない → 31%・27%・27%・28%。4・6 時間後は効かず、8・12 時間後だけ少し効く。",docs/research/RESULTS_LEDGER.md,1859,"半年を分けた確かめ:入る → 4 時間後 44 回 16%・6 時間後 34 回 32%・8 時間後 28 回 43%・12 時間後 29 回 52%(重ならない 23 回 48% +1,541)。入らない → 31%・27%・27%・28%。4・6 時間後は効かず、8・12 時間後だけ少し効く。",文書に書いてある
+E188,result,負け 21 回:勢いがなく逃げる所だった 10・入る価値がなかった 6・入るタイミングが悪い 5・両方 0。同じ動きの数え直しを除くと 17 通り。,docs/research/RESULTS_LEDGER.md,1897,負け 21 回:勢いがなく逃げる所だった 10・入る価値がなかった 6・入るタイミングが悪い 5・両方 0。同じ動きの数え直しを除くと 17 通り。,文書に書いてある
+E205,cause,負け方の記述(原因と確かめてはいない): 負けた 31 枚は、60 分足がまだ逆向きの途中の 1 本の戻り、平らな帯の真ん中、損切りが 12〜22 pips で帯の揺れの中。,docs/research/RESULTS_LEDGER.md,2086,負けた 31 枚は、60 分足がまだ逆向きの途中の 1 本の戻り、平らな帯の真ん中、損切りが 12〜22 pips で帯の揺れの中。,文書に書いてある
+E214,cause,原因は調べていない,,,,書いていない
+E215,cause,原因は調べていない,,,,書いていない
+E229,cause,原因は調べていない,,,,書いていない
+E238,tables,書いていない,,,,書いていない
+E267,cause,戻り・確かめを待って入る組(dride75 を含む)について: | 12-29 | 絵 1 枚の形を決めた。v3_count で 51 回数えた | 6 / 28 / 11 のまま数えた(間違い) | 取り下げ |,docs/research/HISTORY_BY_ROUTE.md,94,| 12-29 | 絵 1 枚の形を決めた。v3_count で 51 回数えた | 6 / 28 / 11 のまま数えた(間違い) | 取り下げ |,文書に書いてある
+E267,result,| B | dride75 | 抜けが続いたのを確かめてから | 47 | 38% | +336 | 元(+798)より悪い |,docs/research/HISTORY_BY_ROUTE.md,27,| B | dride75 | 抜けが続いたのを確かめてから | 47 | 38% | +336 | 元(+798)より悪い |,文書に書いてある
+E276,cause,数えていない理由: 箱の長さを変えても、合図はほとんど同じ時刻に出る(4〜16 本)。,docs/research/RESULTS_LEDGER.md,2957,箱の長さを変えても、合図はほとんど同じ時刻に出る(4〜16 本)。,文書に書いてある
+E276,result,2 場面では何も言えないので、勝ち負けは数えていない。,docs/research/RESULTS_LEDGER.md,2956,2 場面では何も言えないので、勝ち負けは数えていない。,文書に書いてある
+E299,code,書いていない,,,,書いていない
+E299,tables,書いていない,,,,書いていない
+E300,code,書いていない,,,,書いていない
+E300,tables,書いていない,,,,書いていない
+E301,code,書いていない,,,,書いていない
+E301,tables,書いていない,,,,書いていない
+E302,code,書いていない,,,,書いていない
+E302,tables,書いていない,,,,書いていない
+E303,result,"+534〜+864 で、元 +2,812 より悪い。",docs/research/RESULTS_LEDGER.md,3335,"+534〜+864 で、元 +2,812 より悪い。",文書に書いてある
+E303,code,書いていない,,,,書いていない
+E303,tables,書いていない,,,,書いていない
+E305,code,書いていない,,,,書いていない
+E305,tables,書いていない,,,,書いていない
+E306,code,書いていない,,,,書いていない
+E306,tables,書いていない,,,,書いていない
+E307,code,書いていない,,,,書いていない
+E307,tables,書いていない,,,,書いていない
+E309,cause,戻り・確かめを待って入る組(dride78 を含む)について: | 12-29 | 絵 1 枚の形を決めた。v3_count で 51 回数えた | 6 / 28 / 11 のまま数えた(間違い) | 取り下げ |,docs/research/HISTORY_BY_ROUTE.md,94,| 12-29 | 絵 1 枚の形を決めた。v3_count で 51 回数えた | 6 / 28 / 11 のまま数えた(間違い) | 取り下げ |,文書に書いてある
+E310,cause,勝った 35 回のうち 18 回は一度入った値段へ戻ってから伸びる。,docs/research/RESULTS_LEDGER.md,3374,勝った 35 回のうち 18 回は一度入った値段へ戻ってから伸びる。,文書に書いてある
+E311,cause,「箱を抜けたら入る」形は一方向の年にしか効かない,docs/research/RESULTS_LEDGER.md,3375,「箱を抜けたら入る」形は一方向の年にしか効かない,文書に書いてある
+E312,cause,負け 51 回のうち 46 回は箱の中へ戻っていて、損切り 50 回のうち 18 回はその後 24 時間で利確の値段まで行った,docs/research/RESULTS_LEDGER.md,3376,負け 51 回のうち 46 回は箱の中へ戻っていて、損切り 50 回のうち 18 回はその後 24 時間で利確の値段まで行った,文書に書いてある
+E313,cause,負け方の記述(原因と確かめてはいない): 悪い所:損切り 70 pips 以上の 10 回 −367、480 分以上待った 18 回 −113。,docs/research/RESULTS_LEDGER.md,3377,悪い所:損切り 70 pips 以上の 10 回 −367、480 分以上待った 18 回 −113。,文書に書いてある
+E314,cause,dride82 で勝っていた 12 回が近い損切りに先に当たった(+984 → −261)。,docs/research/RESULTS_LEDGER.md,3378,dride82 で勝っていた 12 回が近い損切りに先に当たった(+984 → −261)。,文書に書いてある
+E315,cause,負け方の記述(原因と確かめてはいない): 負け 52 回 = 損切りが近すぎ 18 回 −304(うち 15 回はその後利確の高さまで行った。抜かれた幅のまん中 8 pips)・進まず 15 回 −384・入る価値なし 13 回 −673(指標の大きい足の直後)・タイミング 6 回 −188。,docs/research/RESULTS_LEDGER.md,3379,負け 52 回 = 損切りが近すぎ 18 回 −304(うち 15 回はその後利確の高さまで行った。抜かれた幅のまん中 8 pips)・進まず 15 回 −384・入る価値なし 13 回 −673(指標の大きい足の直後)・タイミング 6 回 −188。,文書に書いてある
+E316,cause,原因は調べていない,,,,書いていない
+E317,cause,数えていない理由: 合図 57 個のうち 55 個が見た場面と同じ時刻で、残ったのは 2 場面だけ。,docs/research/RESULTS_LEDGER.md,3381,合図 57 個のうち 55 個が見た場面と同じ時刻で、残ったのは 2 場面だけ。,文書に書いてある
+E317,result,数えていない。合図 57 個のうち 55 個が見た場面と同じ時刻で、残ったのは 2 場面だけ。,docs/research/RESULTS_LEDGER.md,3381,数えていない。合図 57 個のうち 55 個が見た場面と同じ時刻で、残ったのは 2 場面だけ。,文書に書いてある
+E318,cause,負け方の記述(原因と確かめてはいない): 負け 36 回のうち 22 回は半分も進まない。,docs/research/RESULTS_LEDGER.md,3382,負け 36 回のうち 22 回は半分も進まない。,文書に書いてある
+E319,cause,負け方の記述(原因と確かめてはいない): 分けているのは箱の長さ(長い箱 1 回 +6.0、短い箱 −12.1)。,docs/research/RESULTS_LEDGER.md,3383,分けているのは箱の長さ(長い箱 1 回 +6.0、短い箱 −12.1)。,文書に書いてある
+E319,result,効かない。長い箱 152 回では天井の下 ○ の方が良く(48% +572 対 37% +342)、ほかの列も差が無い。,docs/research/RESULTS_LEDGER.md,3383,効かない。長い箱 152 回では天井の下 ○ の方が良く(48% +572 対 37% +342)、ほかの列も差が無い。,文書に書いてある
+E321,cause,負け方の記述(原因と確かめてはいない): 負け 103 回のうち 61 回は半分も進まない。,docs/research/RESULTS_LEDGER.md,3386,負け 103 回のうち 61 回は半分も進まない。,文書に書いてある
+E325,cause,原因は調べていない,,,,書いていない
+E328,cause,原因は調べていない,,,,書いていない
+E328,result,結果は開かず、数えていない,docs/research/RESULTS_LEDGER.md,3396,結果は開かず、数えていない,文書に書いてある
+E329,cause,原因は調べていない,,,,書いていない
+E335,code,research_pdca/bb_playbook/code/r79_count.py,research_pdca/bb_playbook/PREREG_r79_confirm.md,37,code/r79_count.py,文書に書いてある
+E335,tables,research_pdca/bb_playbook/tables/r79_reentry.csv,research_pdca/bb_playbook/PREREG_r79_confirm.md,37,r79_reentry.csv,文書に書いてある
+E335,tables,research_pdca/bb_playbook/tables/r79_trades.csv,research_pdca/bb_playbook/PREREG_r79_confirm.md,43,tables/r79_trades.csv,文書に書いてある

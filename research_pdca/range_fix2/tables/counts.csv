@@ -1,0 +1,5 @@
+recogniser,frame,min_bars,boxes,open_at_data_end,pct_time_in_box,pct_time_known_in_box,median_bars,median_late_pct,mean_late_pct
+E,H4,24,36,0,71.3,28.2,49.5,69,68
+E,D,24,6,0,56.1,10.2,46.5,81,80
+E-early,H4,12,41,0,65.0,26.0,36.0,65,67
+E-early,D,12,7,1,53.5,10.2,42.0,89,81

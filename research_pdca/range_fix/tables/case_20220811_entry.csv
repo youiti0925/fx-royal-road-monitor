@@ -1,0 +1,15 @@
+recogniser,trigger_frame,size,D,H4,buy_kept,cls,line_frame,line,line_broken
+old,M15,big,1,1,False,,,,
+old,M15,small,1,1,True,a,M15,132.676,True
+new 2+2 (main),M15,big,1,0,False,,,,
+new 2+2 (main),M15,small,1,0,False,,,,
+new 2+1,M15,big,0,1,False,,,,
+new 2+1,M15,small,0,1,True,b,M15,132.676,True
+new 2+2 tol 0.5 ATR,M15,big,1,0,False,,,,
+new 2+2 tol 0.5 ATR,M15,small,1,0,False,,,,
+new 2+2 tol 25% of height,M15,big,1,0,False,,,,
+new 2+2 tol 25% of height,M15,small,1,0,False,,,,
+new 2+2 height >= 2 ATR,M15,big,1,0,False,,,,
+new 2+2 height >= 2 ATR,M15,small,1,0,False,,,,
+new 2+2 end: close beyond + next bar holds,M15,big,1,0,False,,,,
+new 2+2 end: close beyond + next bar holds,M15,small,1,0,False,,,,

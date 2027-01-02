@@ -1,0 +1,50 @@
+# experiment only / not traded / AI-assumed (観測専用). AFTER-ENTRY information. Rows = the entries of dride53_state97.csv with h4_sma20_slope_pips > 4.5, entry_utc order. No totals. FXCM 1m < 2024-02-01; BUY = Bid, SELL = Ask (chart side).
+# keys: row,N,scene_side,side,rng_rule,entry_utc. Pips are measured from the chart-side entry_price unless said otherwise. Minutes = end of the 1m bar minus entry_utc. "8 h" = 1m bars from entry_utc to <entry+8h.
+# stop_pips, reason, real_pips: copied from dride53_results.csv (original exit; real_pips includes the spread). minutes_to_exit: to the end of the exit bar.
+# max_against_pips_8h / minutes_to_max_against: furthest price against the trade in the 8 h, ignoring the stop (0 and blank if it never went against).
+# returned_to_entry_after_max: yes if a bar AFTER that furthest bar touched entry_price again within the 8 h. minutes_to_return: minutes from ENTRY to that bar.
+# max_favour_pips_8h_after_max_against: best price in the trade direction from entry among the bars after the furthest bar (negative = never got back to entry; blank if no later bar).
+# would_reach_target_if_no_stop: yes if any bar in the 8 h reached the original target.
+# pre_entry_run_pips / pre_entry_run_minutes: from the last 5m swing on the far side (BUY: swing high, SELL: swing low; 2 bars each side, both later bars closed by entry_utc) to entry_price; minutes from the start of that 5m bar to entry_utc. Positive = price came against the trade into the entry. A small swing near the entry gives a small run.
+# pre_entry_run180_pips / pre_entry_run180_minutes (extra): same, but from the furthest far-side price of the 1m bars of the last 180 minutes (from the start of that 1m bar).
+row,N,scene_side,side,rng_rule,entry_utc,stop_pips,reason,real_pips,minutes_to_exit,max_against_pips_8h,minutes_to_max_against,returned_to_entry_after_max,minutes_to_return,max_favour_pips_8h_after_max_against,would_reach_target_if_no_stop,pre_entry_run_pips,pre_entry_run_minutes,pre_entry_run180_pips,pre_entry_run180_minutes
+5,8,BUY,BUY,40,2022-02-25 20:19:00,5.1,stop,-5.5,18,8.1,100,no,,-7.2,no,8.1,64,17.4,150
+5,8,BUY,BUY,40,2022-02-25 21:17:00,4.4,stop,-4.8,42,4.4,42,no,,-3.5,no,-1.0,22,17.3,171
+6,8,BUY,BUY,40,2022-02-28 19:56:00,4.6,stop,-4.8,4,7.0,5,yes,8,35.8,yes,20.4,121,25.1,180
+32,8,BUY,BUY,40,2022-04-04 17:32:00,8.3,stop,-8.7,433,38.0,435,no,,-11.5,no,7.4,57,17.2,178
+57,8,BUY,SELL,40,2022-05-03 17:06:00,6.8,life_end,-1.4,480,6.5,101,yes,123,9.9,no,1.4,31,28.1,116
+68,8,BUY,SELL,40,2022-05-17 05:06:00,7.2,stop,-7.4,184,22.6,475,no,,-12.9,no,7.7,56,20.5,134
+104,8,BUY,SELL,40,2022-06-27 18:28:00,4.6,stop,-5.0,12,16.4,385,yes,386,32.2,no,7.0,28,31.5,180
+103,8,BUY,SELL,40,2022-06-27 19:13:00,12.5,stop,-13.2,289,22.3,340,yes,341,26.3,no,-3.0,18,14.7,180
+123,8,BUY,SELL,40,2022-07-20 19:34:00,4.8,stop,-5.1,71,30.2,309,yes,375,26.3,yes,2.2,29,7.6,142
+134,8,SELL,BUY,40,2022-08-08 23:32:00,6.2,stop,-6.8,12,28.9,118,yes,215,20.7,yes,6.5,37,10.3,154
+135,8,SELL,BUY,40,2022-08-10 04:36:00,9.3,stop,-9.5,290,230.7,476,no,,-160.2,no,5.1,66,20.4,166
+140,8,SELL,SELL,40,2022-08-15 20:41:00,4.1,stop,-4.8,19,18.7,296,yes,320,1.6,yes,3.8,46,11.0,173
+143,8,SELL,BUY,40,2022-08-16 18:30:00,5.5,stop,-5.8,26,39.9,459,no,,-22.3,no,4.8,35,15.8,133
+169,8,BUY,BUY,40,2022-09-16 19:57:00,3.1,life_end,2.1,63,0.7,60,yes,61,4.6,no,6.3,42,17.6,176
+228,8,SELL,BUY,40,2022-11-22 19:41:00,8.4,stop,-8.5,260,31.2,265,yes,335,22.3,yes,3.2,36,21.7,176
+249,8,SELL,SELL,40,2022-12-22 11:39:00,11.1,stop,-11.5,112,63.2,176,no,,-8.0,no,10.9,64,17.0,147
+258,8,SELL,SELL,40,2023-01-04 21:41:00,6.0,target,25.6,78,4.0,10,yes,16,98.2,yes,3.4,31,26.0,169
+284,8,SELL,SELL,40,2023-02-02 20:22:00,6.1,stop,-6.8,33,17.8,221,yes,235,20.5,no,10.1,47,34.2,176
+310,8,BUY,SELL,40,2023-03-07 14:33:00,9.6,stop,-10.0,6,99.2,380,no,,-91.3,no,12.1,43,31.0,178
+342,8,BUY,SELL,40,2023-04-27 04:21:00,6.4,stop,-6.9,6,27.7,240,yes,387,39.8,yes,1.7,16,21.5,163
+342,8,BUY,SELL,40,2023-04-27 06:58:00,8.4,stop,-8.8,82,41.9,401,no,,-21.7,yes,12.2,58,15.1,88
+350,8,BUY,SELL,40,2023-05-08 21:41:00,6.8,stop,-9.8,142,22.7,154,yes,237,22.9,yes,4.2,41,4.2,36
+355,8,BUY,BUY,40,2023-05-16 08:30:00,8.5,stop,-8.8,65,14.4,241,yes,242,89.1,yes,2.6,15,24.3,128
+355,8,BUY,BUY,40,2023-05-16 18:51:00,5.9,life_end,16.4,480,5.5,17,yes,43,20.2,no,2.3,31,33.5,138
+376,8,BUY,BUY,40,2023-06-07 03:33:00,10.6,stop,-11.2,79,13.8,148,yes,171,23.2,no,1.0,18,28.0,178
+411,8,SELL,BUY,40,2023-07-18 05:43:00,8.6,stop,-9.2,73,71.6,408,yes,410,23.3,no,10.4,38,24.2,108
+415,8,SELL,BUY,40,2023-07-21 04:47:00,5.5,target,21.8,54,0.6,1,yes,2,188.9,yes,15.2,47,24.2,138
+450,8,BUY,SELL,40,2023-09-12 11:49:00,8.4,stop,-8.9,27,30.9,138,no,,-12.7,no,2.9,49,19.2,176
+450,8,BUY,SELL,40,2023-09-12 14:28:00,7.6,life_end,12.6,480,5.9,34,yes,36,18.6,no,10.7,68,31.4,157
+477,8,BUY,SELL,40,2023-10-06 01:22:00,5.4,stop,-5.8,166,34.0,327,no,,-18.9,no,11.7,37,28.8,122
+479,8,BUY,SELL,40,2023-10-06 18:36:00,6.8,stop,-7.2,142,7.6,143,no,,,no,-1.0,26,26.4,167
+508,8,BUY,BUY,40,2023-11-08 22:30:00,5.6,stop,-7.7,91,7.9,190,yes,192,19.0,yes,10.0,60,15.5,146
+518,8,SELL,SELL,40,2023-11-23 09:46:00,8.9,stop,-9.2,166,43.1,322,no,,-22.1,no,0.2,16,26.7,140
+518,8,SELL,SELL,40,2023-11-23 13:28:00,9.8,stop,-10.2,44,20.7,100,yes,148,0.3,no,22.5,63,31.8,123
+519,8,SELL,BUY,40,2023-11-24 19:57:00,3.5,stop,-4.7,92,7.5,123,no,,,no,-0.4,27,15.3,161
+520,8,SELL,BUY,40,2023-11-27 11:22:00,11.5,stop,-11.7,52,39.9,480,no,,,no,27.9,72,27.9,72
+532,8,SELL,BUY,40,2023-12-12 21:43:00,3.0,stop,-3.6,17,30.7,128,yes,161,21.2,no,2.4,18,18.2,130
+532,8,SELL,BUY,40,2023-12-12 22:47:00,5.3,stop,-9.2,3,26.9,64,yes,96,38.6,yes,5.9,62,20.8,176
+533,8,SELL,BUY,40,2023-12-13 12:07:00,7.6,stop,-8.1,33,279.0,466,no,,-232.4,no,1.2,32,24.1,165
+567,8,BUY,SELL,40,2024-01-25 19:32:00,6.2,target,29.2,231,2.9,278,yes,279,34.4,yes,3.7,22,18.9,137

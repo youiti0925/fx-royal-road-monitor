@@ -1,0 +1,9 @@
+﻿version,shape,all,added,overlap,added_stop_med,added_target_med
+big,flag,3,3,0,38.0,371.9
+big,tri_flat,3,1,2,57.7,445.0
+big,tri_sym,11,5,6,19.1,111.2
+big,wedge,7,5,2,16.5,390.9
+small,flag,5,3,2,14.6,33.6
+small,tri_flat,3,2,1,54.2,166.4
+small,tri_sym,9,6,3,21.1,52.0
+small,wedge,14,6,8,23.6,53.0

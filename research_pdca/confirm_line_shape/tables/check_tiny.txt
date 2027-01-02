@@ -1,0 +1,7 @@
+identical tiny E1 RC+N+W 2024-02-20 18:20:00 stop
+identical tiny E1 RC+N+W 2024-03-15 01:37:00 stairs
+identical tiny E1 RC+N+W 2024-07-24 23:37:00 stairs
+identical tiny E2a RC+N+W 2024-02-07 23:39:00 stairs
+identical tiny E2a RC+N+W 2024-07-12 22:28:00 stairs
+identical tiny E2 RC+N+W 2024-07-12 22:29:00 stairs
+tiny cut-off check identical for 6 trades

@@ -1,0 +1,44 @@
+[
+ {
+  "kind": "small",
+  "ladder": "P05",
+  "side": "short",
+  "etype": "戻り",
+  "time": "2022-11-16 17:02:00",
+  "entry": 139.594,
+  "stop": 139.643,
+  "near": 139.255,
+  "far": 139.039,
+  "start_time": "2022-11-16 04:16:00",
+  "wave_start": 140.291,
+  "row": 96
+ },
+ {
+  "kind": "small",
+  "ladder": "P05",
+  "side": "short",
+  "etype": "戻り",
+  "time": "2022-07-26 08:04:00",
+  "entry": 136.622,
+  "stop": 136.705,
+  "near": 136.543,
+  "far": 135.569,
+  "start_time": "2022-07-22 05:23:00",
+  "wave_start": 137.952,
+  "row": 67
+ },
+ {
+  "kind": "big",
+  "ladder": "H4>M5",
+  "side": "short",
+  "etype": "T",
+  "time": "2024-11-28 21:35:00",
+  "entry": 151.476,
+  "stop": 151.582,
+  "near": 150.453,
+  "far": 139.576,
+  "start_time": "2024-07-03 09:00:00",
+  "wave_start": 161.951,
+  "row": 12
+ }
+]

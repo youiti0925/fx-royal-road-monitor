@@ -1,0 +1,14 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_gb2/K36_batsu_maru.png,half,X5998・R1435・X3717 は、止まった帯を抜けて戻り、反対側から押さえられている。R2562 は 12 月に止まった後、何度も帯をまたいでいるので半分
+docs/research/v7_scenes/step_gb2/K36_maru_batsu.png,no,X6763・X3460 は 5 回止まり、抜け、戻って抵抗になった帯が目で見えるのに、重なる広い帯に置き替わり「1.01 倍・1.02 倍で広すぎる」で ×。X5007・R1448 も別の帯に置き替わって ×。4 場面とも目と合わない
+docs/research/v7_scenes/step_gb2/K30_batsu_maru_1.png,yes,4 場面とも、入る値段が 2 つの根拠の所にある(BL0014_cf は戻りの帯と型の線、X2244・X3301 は戻りの帯と役割の帯、X2327 は型の線と役割の帯)
+docs/research/v7_scenes/step_gb2/K30_batsu_maru_2.png,yes,X5863 は戻りの帯のすぐ上で、二つの底の首を抜けた所。2 つそろう
+docs/research/v7_scenes/step_gb2/K30_maru_batsu.png,no,X1101・X3389・X3460 は役割の帯が広い帯に置き替わって × になっただけで、目では前の ○ が合う。X2431 は型の首がまだ確かめ前なので × で合う
+docs/research/v7_scenes/step_gb2/K36_kaeri0.png,yes,4 場面とも、2 回以上止まった帯を下へ抜け、戻って帯で押さえられた所で売っている
+docs/research/v7_scenes/step_gb2/K36_kaeri1-2.png,half,2023-04-12・09-21・04-27 は合う。2022-11-30 は 3 回目の止まりの後に 1 度下へ抜けて戻り、また抜けているので半分
+docs/research/v7_scenes/step_gb2/K36_kaeri3.png,no,2023-07-19 は 6/15 と 7/12 に支えられた所を抜けて戻ったので合う。2023-04-02 は 3 月末の 4 回の止まりだけ見れば合うので半分。2023-01-31 は止まりが 1 月初めで、その後に抜けて戻っている。2023-04-11 は止まりの後で 1 度上へ抜けて戻っている。この 2 つは合わない → 前の抜けの後から止まりを数え直す
+docs/research/v7_scenes/step_gb2/K36_mada.png,yes,4 場面とも抜けた後、帯まで戻っていない。まだ で合う
+docs/research/v7_scenes/step_gb2/K40_ok.png,yes,4 場面とも、枠の足(ひげの長い足・包み足)が帯に触れている。帯そのものが正しいかはこの絵では見えない
+docs/research/v7_scenes/step_gb2/K09_ok.png,yes,4 場面とも、丸の足が上の足の帯の中か、すぐそば(題の幅の中)まで届いている
+docs/research/v7_scenes/step_gb2/K36_k50_maru_batsu.png,half,2023-03-29 と 2022-07-01 は × で合う。2023-09-11 と 2022-08-23 は、抜けた後の戻りで 1 度割ってから抜け直した形で、目では ○ とも読める。割れたら × の決まりとは合うので × のままにし、前の答えを比べる列で残す
+docs/research/v7_scenes/step_gb2/K36_k50_maru3.png,yes,4 場面とも、古い止まりを除いても、直前に 2 回以上止められた所を抜けて、戻って支えられている

@@ -1,0 +1,26 @@
+# chosen: first entry of each calendar month (no other choosing). row = 0-based data row of dride_entries.csv (comment and header lines not counted)
+picture,row
+P01.png,0
+P02.png,7
+P03.png,31
+P04.png,56
+P05.png,82
+P06.png,108
+P07.png,128
+P08.png,155
+P09.png,191
+P10.png,213
+P11.png,239
+P12.png,255
+P13.png,283
+P14.png,306
+P15.png,327
+P16.png,347
+P17.png,373
+P18.png,411
+P19.png,423
+P20.png,446
+P21.png,474
+P22.png,505
+P23.png,525
+P24.png,553

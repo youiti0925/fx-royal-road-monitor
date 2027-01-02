@@ -1,0 +1,26 @@
+# unique=1 and ok2x_q1_g1=1; first such entry of each month, then (if < 24 months) last such entry of months, earliest first. row = 0-based data row of dride2_entries.csv / dride3_entries.csv
+picture,row
+R01.png,2
+R02.png,8
+R03.png,29
+R04.png,57
+R05.png,91
+R06.png,114
+R07.png,129
+R08.png,157
+R09.png,190
+R10.png,214
+R11.png,242
+R12.png,261
+R13.png,286
+R14.png,310
+R15.png,328
+R16.png,352
+R17.png,374
+R18.png,412
+R19.png,430
+R20.png,450
+R21.png,481
+R22.png,508
+R23.png,531
+R24.png,555

@@ -1,0 +1,74 @@
+FAIL
+- PREREG.md is missing or empty: rules are not registered
+- OWNER_APPROVAL.md is missing: the owner has not approved sample charts
+- FIDELITY.csv K01: status is missing (not implemented)
+- FIDELITY.csv K02: status is missing (not implemented)
+- FIDELITY.csv K03: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K04: status is missing (not implemented)
+- FIDELITY.csv K05: status is missing (not implemented)
+- FIDELITY.csv K06: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K07: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K08: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K09: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K10: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K11: status is missing (not implemented)
+- FIDELITY.csv K12: status is missing (not implemented)
+- FIDELITY.csv K13: 'where' points at research_pdca/triple/code/data.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K14: 'where' points at research_pdca/triple/code/data.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K15: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K16: status is missing (not implemented)
+- FIDELITY.csv K17: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K18: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K19: status is missing (not implemented)
+- FIDELITY.csv K20: status is missing (not implemented)
+- FIDELITY.csv K21: status is missing (not implemented)
+- FIDELITY.csv K22: status is missing (not implemented)
+- FIDELITY.csv K23: status is missing (not implemented)
+- FIDELITY.csv K24: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K25: status is missing (not implemented)
+- FIDELITY.csv K26: status is missing (not implemented)
+- FIDELITY.csv K27: status is missing (not implemented)
+- FIDELITY.csv K28: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K29: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K30: status is missing (not implemented)
+- FIDELITY.csv K31: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K32: status is missing (not implemented)
+- FIDELITY.csv K33: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K34: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K35: status is missing (not implemented)
+- FIDELITY.csv K36: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K37: status is missing (not implemented)
+- FIDELITY.csv K38: status is missing (not implemented)
+- FIDELITY.csv K39: status is missing (not implemented)
+- FIDELITY.csv K40: status is missing (not implemented)
+- FIDELITY.csv K41: status is missing (not implemented)
+- FIDELITY.csv K42: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K43: status is missing (not implemented)
+- FIDELITY.csv K44: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K45: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K46: status is missing (not implemented)
+- FIDELITY.csv K47: status is missing (not implemented)
+- FIDELITY.csv K48: status is missing (not implemented)
+- FIDELITY.csv K49: status is missing (not implemented)
+- FIDELITY.csv K50: status is missing (not implemented)
+- FIDELITY.csv K51: status is missing (not implemented)
+- FIDELITY.csv K52: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K53: status is missing (not implemented)
+- FIDELITY.csv K54: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K55: status is missing (not implemented)
+- FIDELITY.csv K56: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K57: 'where' points at research_pdca/triple/code/engine.py, which is neither inside the study directory nor named in PREREG.md
+- FIDELITY.csv K58: status is missing (not implemented)
+- FIDELITY.csv K59: status is missing (not implemented)
+- FIDELITY.csv K60: status is missing (not implemented)
+- FIDELITY.csv K61: status is missing (not implemented)
+- FIDELITY.csv K62: status is missing (not implemented)
+- FIDELITY.csv K63: status is missing (not implemented)
+- FIDELITY.csv K64: status is missing (not implemented)
+- FIDELITY.csv K65: status is missing (not implemented)
+- FIDELITY.csv K66: status is missing (not implemented)
+- FIDELITY.csv K67: status is missing (not implemented)
+- FIDELITY.csv K68: 'where' points at a file that is not the study's code: research_pdca/triple/DESIGN.md
+- FIDELITY.csv K69: status is missing (not implemented)
+- FIDELITY.csv K70: status is missing (not implemented)
+- SOURCES.md is missing: the material files read are not named

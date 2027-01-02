@@ -1,0 +1,11 @@
+﻿study,ladder,decision,side,replaced_minutes,candidate_rows,rows_same,entries_until,entries_same,entry_there,later_differs
+small,P05,2022-09-14 10:43:00,long,986376,2666,True,75,True,True,True
+small,S3,2025-03-11 07:26:00,short,106410,8507,True,222,True,True,True
+small,S4,2023-10-27 15:25:00,long,576320,3053,True,88,True,True,True
+small,P15,2025-06-12 19:25:00,long,10418,3503,True,105,True,True,False
+small,S2,2023-02-23 21:05:00,long,820855,989,True,54,True,True,True
+small,S1,2022-12-13 03:30:00,short,895511,670,True,23,True,True,True
+big,H4>M5,2023-03-16 18:35:00,short,799459,1469,True,6,True,True,True
+big,H4>M5,2023-12-11 19:05:00,short,531707,2289,True,8,True,True,True
+big,H4>M5,2024-01-15 21:55:00,short,499470,2442,True,10,True,True,True
+big,H4>M5,2025-05-01 11:20:00,short,53681,3947,True,13,True,True,True

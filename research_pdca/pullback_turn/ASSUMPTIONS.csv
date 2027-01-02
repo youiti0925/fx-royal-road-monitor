@@ -1,0 +1,65 @@
+﻿item,value,basis,quote,where_used,kind,note
+A01 通貨ペア,ドル円(USDJPY),owner,Q8・Q9 通貨ペアと時間足: ドル円、5分足,code/finder.py:58,所有者の決定,M162
+A02 期間,2022-01-01 から 2025-07-01 の前まで(42か月),ai_assumption,作業の指示で与えられた期間。所有者に聞いていない,code/finder.py:38 code/run.py:17,AIの仮定,
+A03 値段のデータ,FXCM の1分足(bid),ai_assumption,所有者は「楽天かな」と書いた。楽天のデータではない,code/finder.py:58 ../triple2_draft/code_round7/common.py:139,AIの仮定,
+A04 日足・4時間足の区切り,ニューヨーク17時で日足。4時間足はそこから4時間ごと,ai_assumption,資料にない,../triple2_draft/code_round7/common.py:143-150,AIの仮定,
+A05 5分・15分・30分・1時間・1分足の区切り,毎時0分から(1分足から作る。15分・30分は5分足から作る),ai_assumption,資料にない,code/finder.py:74-77 ../triple2_draft/code_round7/common.py:147-148,AIの仮定,
+A06 値段がない時間,足を作らない。埋めない,ai_assumption,資料にない,../triple2_draft/code_round7/common.py:124-126,AIの仮定,
+A07 判断の時,入る足が確定した時。上の足は確定した足だけ。波の端だけは、できかけの足の高値で更新する,ai_assumption,資料にない,"code/finder.py:150,158-161",AIの仮定,
+A08 1pip,0.01円(損切り幅の表示に使う),ai_assumption,市場の慣習。資料にない,code/finder.py:208,AIの仮定,
+B01 大きい版の足(波を見る足・入る足),4時間足で波、15分足で入る(L0),textbook_candidate,research_pdca/entry_research/SYNTHESIS.md 5章 d と research_pdca/textbooks/figures/fx-megabank/multi-time/13.png(4時間足の線と15分足),code/finder.py:23,調べて決めた,所有者の決定「ドル円、5分足」「日足・4時間足で波を見て、5分足で入る」(M162・M173の記録)と食い違う。所有者に聞く
+B02 大きい版の上の足,日足だけ(週足・1時間足は見ない),ai_assumption,資料 K07 は週足・日足・4時間足・1時間足を全部見る,"code/finder.py:23,89",AIの仮定,
+B03 細かい版の足の組 L1〜L4,L1=1時間/5分/上4時間、L2=1時間/1分/上4時間、L3=15分/1分/上1時間、L4=30分/5分/上4時間,ai_assumption,所有者は手法が2つと言っただけ。組は AI が置いた,code/finder.py:23-24,AIの仮定,
+B04 絵の中くらいの足,L0=1時間、L1=15分、L2=15分、L3=5分、L4=15分,ai_assumption,資料にない(絵だけ),code/finder.py:23-24,AIの仮定,
+C01 ATRの本数,14,material,Average True Range (14期間),code/finder.py:49,資料,
+C02 ATRの平均のしかた,ワイルダーの平均。最初の14本は単純平均,ai_assumption,資料にない,../triple2_draft/code_round7/common.py:183-195,AIの仮定,
+C03 どの足のATRか,抜け・戻り・損切り・二番底は入る足の ATR(二番底は底の足の値、ほかは判断の足の値),ai_assumption,資料にない,"code/finder.py:104,134,181,218",AIの仮定,
+D01 4時間足の山と谷,左右5本,owner,あってる,"code/finder.py:88,116",所有者の決定,M166(4時間足の絵1枚への答え)。L1〜L4 では同じ5本を1時間足などに使っている(そこは AI)
+D02 上の足の山と谷,左右5本,ai_assumption,所有者が見た絵は4時間足だけ,code/finder.py:89,AIの仮定,
+D03 入る足の山と谷(ネック・二番底),左右5本,ai_assumption,資料はスケールを2-2・5-5・10-10の3段階と書くだけ,code/run.py:66 code/finder.py:114,AIの仮定,
+D04 同じ高さ・ひげ・山谷の並べ方,同じ高さは先の足。ひげの先を使う。山と谷は交互(同じ種類が続いたら端だけ残す),ai_assumption,資料にない,../triple2_draft/code_round7/common.py:199-224,AIの仮定,
+D05 山谷を使える時,右側5本がそろって確定してから,material,座標は確定したピボットを基準に,"code/finder.py:134,143",資料,
+D06 上の足の上昇・下降・レンジ,直近の山2つと谷2つ。両方切り上げ=上昇、両方切り下げ=下降、ほかはレンジ,material,上昇=HH(高値更新)とHL(押し安値切り上げ)の連続。下降=LH(戻り高値切り下げ)とLL(安値更新)の連続。,../triple2_draft/code_round7/common.py:245-254,資料,「2つ」で決めるのは AI(D07)
+D07 何個の山谷で決めるか・調べる範囲,山2つと谷2つ(並びの最後の6個から。押し安値は24個から、並びは200個まで),ai_assumption,資料は「連続」とだけ書く,"../triple2_draft/code_round7/common.py:244-246,312",AIの仮定,
+D08 向きが変わる条件,押し安値・戻り高値を終値が越えた足,material,ヒゲのみの抜けは崩れと見なさない。,"../triple2_draft/code_round7/common.py:258-266,295,301",資料,幅の下限はなし(少しでも越えたら)は AI
+D09 4時間足の向きの最初と割る幅,最初は山か谷を終値で越えた向き。割る幅の下限なし,ai_assumption,資料に幅はない,../triple2_draft/code_round7/common.py:286-290,AIの仮定,
+E01 大きい波の引き方(どの波か),底(始点)から端までの全部(大きい方の波),owner,Bの方がわかりやすいけど,code/finder.py:154-157,所有者の決定,M167・M168
+E02 始点から端まで,流れの始点から直近の端まで,owner,Q1 フィボは「流れの始点から、直近の端(最高値・最安値)まで」に引く: それで決める,code/finder.py:155-157,所有者の決定,M164
+E03 始点を探す本数,端から数えて250本の一番安い足(高い足),ai_assumption,AI の数字。所有者は本数を決めていない,code/finder.py:155-156 ../triple2_draft/code_round7/find_scenes.py:148,AIの仮定,
+E04 直前の安値を割った後,波を残して、入る所を探し続ける(買い),owner,買いを探す,../triple2_draft/code_round7/find_scenes.py:128-154 code/finder.py:112,所有者の決定,M176
+E05 直前の高値を割った後(売り),売りも同じように探し続ける,ai_assumption,所有者は買いの絵にしか答えていない,code/finder.py:244,AIの仮定,
+E06 波が終わる時,4時間足の終値が78.6%を越えた,material,最終ライン. その先 = トレンド失効,../triple2_draft/code_round7/find_scenes.py:149,資料,資料の文は線の意味。「その波を捨てる」は AI の読み方
+E07 端の更新,できかけの4時間足が端を越えたら端を更新,ai_assumption,資料にない,code/finder.py:158-161,AIの仮定,
+E08 押しの底(戻りの上),端の後の一番安い足。更新したら抜けの記録を消す,ai_assumption,資料にない,code/finder.py:165-169,AIの仮定,
+F01 帯の浅い側,38.2%,ai_assumption,資料の三つの根拠は50-61.8%(K31)。38.2%は資料で「1/3ロット」の水準,"code/finder.py:25,173",AIの仮定,
+F02 帯の深い側,78.6%,ai_assumption,資料の三つの根拠は50-61.8%(K31)。78.6%は資料で最終ライン,"code/finder.py:25,173",AIの仮定,
+F03 比べる用の帯,50%〜61.8%(数だけ),material,フィボナッチ 50-61.8% プライムゾーン,code/finder.py:25 code/run.py:20,資料,
+F04 帯で見る値,底(上)の深さ。入る値段は帯の外でもよい,ai_assumption,資料は「ゾーン到達 + 反転兆し」。何で測るかはない,"code/finder.py:171,256",AIの仮定,
+G01 上の足が逆の時,上の足が逆向きなら入らない,material,上位足に逆らわない,"code/finder.py:170,256",資料,
+G02 日足がレンジの時,4時間足の向きに進める,owner,Q3 日足がレンジで4時間足だけ一方向の時: 4時間足の向きに進める,code/finder.py:170,所有者の決定,M164
+G03 上の足が不明の時,進める,ai_assumption,資料にない,code/finder.py:170,AIの仮定,
+H01 ネック(1回で返した時),波の端より後で、底を付ける前の最後の確定した山(谷),textbook_candidate,research_pdca/entry_research/SYNTHESIS.md 2章イ と research_pdca/textbooks/figures/web_entry/cloudfront_pdf/p-176.png,code/finder.py:139-145,調べて決めた,資料にこの決め方の文はない
+H02 ネック(底を2回試した時),底と試しの間の一番高い所(安い所),textbook_candidate,research_pdca/entry_research/SYNTHESIS.md 2章イ と research_pdca/textbooks/figures/fx-megabank/chart-pattern/02.jpg(2つの谷を結ぶ線),code/finder.py:134-138,調べて決めた,
+H03 2回試した と数える幅,底から ATR の0.5倍以内の確定した谷,material,2山の安値差はATRの0.5倍以内が目安。,"code/finder.py:29,134",資料,K34
+H04 試しが何回もある時,最後の試しを使う,ai_assumption,資料にない,code/finder.py:136,AIの仮定,
+H05 山になるかもしれない足がある時,確定するまで待つ,ai_assumption,資料にない,code/finder.py:140-142,AIの仮定,
+H06 前のネック(比べる用。今は使わない),NECK=new。old は8回目の決め方,ai_assumption,比べるためだけ,"code/finder.py:33,122-129,213",AIの仮定,
+H07 型の名前を付ける幅,判断の足の ATR の0.5倍(名前だけ。入る判断には使わない),ai_assumption,資料にない,code/finder.py:189-198,AIの仮定,
+I01 抜けたとする幅,終値がネックを ATR の0.3倍以上越えた,material,実体抜けの幅は ATR×0.3 以上を目安。,"code/finder.py:27,218",資料,同じ文の「次足の方向継続」は入れていない(K28)
+I02 抜けてすぐで入る値段,抜けた足の終値(次の足は待たない),ai_assumption,所有者が選んだ Q5 の選択肢の説明は「ネックを抜けた次の足」。食い違う,"code/finder.py:181,221",AIの仮定,
+I03 ネックが分かる前に抜けていた時,入らない(数えるだけ),ai_assumption,資料にない,"code/finder.py:120,219-221",AIの仮定,
+I04 2つの入り方,抜けてすぐ と 戻ってから を別々に記録,owner,Q5 入る時: 両方を別々に記録,"code/finder.py:221,237",所有者の決定,M162
+I05 戻ったとする近さ,ネックから ATR の0.3倍以内まで戻る(反対側へ突き抜けた深さは見ない),ai_assumption,資料の「深さ ATR×0.3〜1.0」とは測り方が違う,"code/finder.py:28,227",AIの仮定,
+I06 戻る回数,2回まで,material,戻り回数は1〜2回が理想。,"code/finder.py:31,229-234",資料,
+I07 戻りを待つ本数,抜けた足から入る足24本まで,ai_assumption,資料にない,"code/finder.py:31,223",AIの仮定,
+I08 戻ってからの入る条件,戻った後、終値が前の足の高値を越え、ネックの外で閉じた足の終値で入る(売りは逆),ai_assumption,資料は「戻って反発したか」まで。反発の形は AI,"code/finder.py:32,235-237",AIの仮定,
+J01 損切りの幅,端の外に ATR の0.5倍,owner,Q6 損切りは型の端(三尊なら右肩、ダブルなら山・谷)の少し外。「少し」は: ATRの0.5倍,"code/finder.py:30,181",所有者の決定,M164。どの足のATRかは未決(C03)
+J02 損切りを置く端,押しの底(戻りの上),ai_assumption,所有者の言葉は「型の端」。型が無い形でも底を端とするのは AI,code/finder.py:181,AIの仮定,
+J03 利確の目標,直近の主要な線,owner,Q7 利確の目標: 直近の主要な線,code/finder.py:207,所有者の決定,M162
+J04 主要な線の決め方,大きい波の端,ai_assumption,所有者は決め方を言っていない,code/finder.py:207,AIの仮定,比べる用 G2(まだ越えていない一番近い4時間足の山。無ければ波の端)は数だけ: code/finder.py:182-188
+J05 見送る比,利確÷損切りが2未満は見送り,material,RR 1:2以上,code/run.py:56,資料,
+K01x 週末・休みのすきま,3時間より長いすきまの両隣の足がネックや底なら捨てる,ai_assumption,資料にない,"code/finder.py:118-119,204,256",AIの仮定,
+K02x 重なりの数え方,同じ端・同じ入り方は最初の1回。同じ足・同じ向きは1回,ai_assumption,資料にない,code/finder.py:253-258,AIの仮定,
+K03x 波の端の長いひげの印,ひげが前の波の足の ATR の2倍超(印だけ。消さない),ai_assumption,資料にない,"code/run.py:19,28-50",AIの仮定,
+K04x 手数料の参考,0.3pips(表に割合を出すだけ。判断に使わない),ai_assumption,指示された参考の大きさ。実際は確かめていない,code/run.py:108,AIの仮定,
+K05x 絵の選び方,L1 と L3 だけ。時刻順に20等分して各区切りの真ん中。大きい版 L0 の絵はこのコードでは描かない,ai_assumption,資料にない,"code/plain.py:29,255-280",AIの仮定,

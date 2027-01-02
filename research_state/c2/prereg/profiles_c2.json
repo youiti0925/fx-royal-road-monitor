@@ -1,0 +1,86 @@
+{
+ "profiles": {
+  "P_H1": {
+   "base_tf": "H1",
+   "baseline_exits": [
+    "X_H20_20",
+    "X_HA10_10"
+   ],
+   "baseline_max_days": 90,
+   "block_a": "month",
+   "block_b": "week",
+   "htf_tfs": [
+    "H4",
+    "D1",
+    "W1"
+   ],
+   "ind_tfs": [
+    "H1",
+    "H4",
+    "D1",
+    "W1"
+   ],
+   "prereg_id": "c2-p_h1",
+   "primary_exit": "X_H20_20",
+   "profile_id": "P_H1",
+   "t_data_end": 1797955200,
+   "t_discovery_start": 1725224400,
+   "t_lockbox_start": 1783285200,
+   "t_validation_start": 1768773600,
+   "timeout_bars": {
+    "H1": 48
+   },
+   "trigger_tfs": [
+    "H1"
+   ],
+   "wave_tfs": [
+    "H1",
+    "H4",
+    "D1"
+   ]
+  },
+  "P_M5": {
+   "base_tf": "M5",
+   "baseline_exits": [
+    "X_P10_10"
+   ],
+   "baseline_max_days": 28,
+   "block_a": "week",
+   "block_b": "day",
+   "htf_tfs": [
+    "H1",
+    "H4",
+    "D1"
+   ],
+   "ind_tfs": [
+    "M5",
+    "M15",
+    "H1",
+    "H4",
+    "D1"
+   ],
+   "prereg_id": "c2-p_m5",
+   "primary_exit": "X_P10_10",
+   "profile_id": "P_M5",
+   "t_data_end": 1797954600,
+   "t_discovery_start": 1791147600,
+   "t_lockbox_start": null,
+   "t_validation_start": 1795989600,
+   "timeout_bars": {
+    "M15": 48,
+    "M5": 96
+   },
+   "trigger_tfs": [
+    "M5",
+    "M15"
+   ],
+   "wave_tfs": [
+    "M5",
+    "M15",
+    "H1"
+   ]
+  }
+ },
+ "split_rule_ja": "トリガ足の終値の時刻で分ける。開始を含み、次の開始を含まない。LOCKBOX は第 2 周では開けない",
+ "swap_sens_pips_per_night": 0.5
+}

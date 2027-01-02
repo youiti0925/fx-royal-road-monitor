@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bn2/BN2_01.png,三角の線・損切り・利確,half,線は 2 点ずつ山谷に触れ、対称三角で合う。ただし抜けは 0.8 pips ほどで、目ではまだ先っぽの中。K25 と K28 が×なのは目と合う
+docs/research/v7_scenes/step_bn2/BN2_02.png,三角の線・損切り・利確,yes,下の線を割った次の足で売り。損切りは直前の山の上 3.4 pips。上の足に逆らう×も、1 時間足の上げと合う
+docs/research/v7_scenes/step_bn2/BN2_03.png,K53 K10,yes,買いだが損切り 132.931 は直前の底 132.94 のすぐ下で、下の線より下。下げ続きの所で買うので K06 K08 K14 K15 の×は目と合う
+docs/research/v7_scenes/step_bn2/BN2_04.png,K25 K33,half,下の線を割ったのに K25 は「型の中」。項目の関数が別の型を読んでいて、この三角の線を見ていない
+docs/research/v7_scenes/step_bn2/BN2_05.png,K10 K57,half,利確 142.659 は 169 pips 先。図の中の 144.2 や 143.9 の底を飛び越えている。「先の壁が遠い=○」は目では甘い
+docs/research/v7_scenes/step_bn2/BN2_06.png,K10 K33,yes,先っぽで下に抜けた売り。利確は三角の始まりの底。途中に 131.9〜132.1 のもみ合いがあり、K10=×で合う

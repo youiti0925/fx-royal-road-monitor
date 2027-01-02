@@ -1,0 +1,43 @@
+frame,box,verdict,why,start,known,whole_box_fails
+H4,1,unclear,sideways W but second half higher,2022-02-18 05:00:00,2022-02-25 01:00:00,drift
+H4,2,not,rising trend with one spike,2022-03-21 04:00:00,2022-04-05 16:00:00,drift
+H4,3,range,sideways after a rise,2022-04-20 04:00:00,2022-04-26 00:00:00,
+H4,4,not,one dip then one hill,2022-05-05 00:00:00,2022-05-12 04:00:00,imbalance leg
+H4,5,unclear,"saucer: down, flat, up",2022-05-23 08:00:00,2022-05-27 04:00:00,
+H4,6,range,sideways with one push,2022-06-09 04:00:00,2022-06-15 00:00:00,
+H4,7,range,same as ref 2,2022-06-20 04:00:00,2022-07-01 08:00:00,
+H4,8,not,one hill,2022-07-11 20:00:00,2022-07-22 00:00:00,
+H4,9,not,big V and recovery,2022-07-28 00:00:00,2022-08-05 20:00:00,drift
+H4,10,not,incoming rise inside the box,2022-09-02 20:00:00,2022-09-13 12:00:00,imbalance
+H4,11,not,"rise, spike, decline",2022-10-13 16:00:00,2022-10-31 04:00:00,
+H4,12,not,one hill,2022-11-17 13:00:00,2022-11-24 05:00:00,
+H4,13,range,same as ref 5,2022-11-24 17:00:00,2022-11-30 13:00:00,
+H4,14,unclear,edges set by big candles,2022-12-07 13:00:00,2022-12-15 13:00:00,
+H4,15,unclear,two large waves,2022-12-20 21:00:00,2023-01-06 05:00:00,
+H4,16,unclear,ceiling from a wick,2023-01-16 09:00:00,2023-01-24 05:00:00,
+H4,17,not,pause in an uptrend (ref 7),2023-02-15 21:00:00,2023-02-22 01:00:00,cross drift
+H4,18,range,same as ref 8,2023-02-27 05:00:00,2023-03-06 09:00:00,
+H4,19,not,falling staircase,2023-03-10 05:00:00,2023-03-16 20:00:00,imbalance drift
+H4,20,unclear,two large waves,2023-03-20 12:00:00,2023-03-29 16:00:00,
+H4,21,not,down then up,2023-04-01 00:00:00,2023-04-10 16:00:00,drift
+H4,22,range,"flat band, several swings",2023-04-18 08:00:00,2023-04-24 12:00:00,
+H4,23,unclear,flat with one dip,2023-05-08 12:00:00,2023-05-13 00:00:00,
+H4,24,range,"ref 9, but includes the incoming rise",2023-05-23 16:00:00,2023-06-02 12:00:00,
+H4,25,not,big V,2023-06-30 08:00:00,2023-07-25 04:00:00,drift leg
+H4,26,range,"two swings, flat",2023-08-15 12:00:00,2023-08-22 12:00:00,
+H4,27,unclear,ceiling from one spike,2023-08-25 12:00:00,2023-08-31 08:00:00,drift leg
+H4,28,unclear,second half higher,2023-09-15 16:00:00,2023-09-22 12:00:00,drift
+H4,29,range,repeated swings,2023-10-05 08:00:00,2023-10-11 04:00:00,
+H4,30,not,quiet drift then one swing,2023-10-19 20:00:00,2023-10-31 00:00:00,
+H4,31,not,V,2023-11-01 00:00:00,2023-11-08 17:00:00,drift leg
+H4,32,unclear,"down, up, down",2023-11-16 13:00:00,2023-11-24 09:00:00,
+H4,33,unclear,three levels,2023-11-29 05:00:00,2023-12-05 01:00:00,imbalance
+H4,34,not,"large fall, rise, fall",2023-12-11 21:00:00,2023-12-20 21:00:00,imbalance
+H4,35,not,rise with a pause,2024-01-09 09:00:00,2024-01-16 05:00:00,
+H4,36,range,same as ref 12,2024-01-19 13:00:00,2024-01-25 13:00:00,
+D,1,range,"several swings, flat",2022-04-20 04:00:00,2022-05-23 04:00:00,
+D,2,not,"rise, dip, recovery",2022-06-15 04:00:00,2022-08-16 04:00:00,imbalance
+D,3,not,one hill,2022-09-07 04:00:00,2022-11-28 05:00:00,
+D,4,not,V / saucer,2022-12-28 05:00:00,2023-02-06 05:00:00,leg
+D,5,unclear,very wide swings,2023-05-30 04:00:00,2023-08-02 04:00:00,
+D,6,unclear,hill with a double top,2023-10-02 04:00:00,2023-11-24 05:00:00,leg

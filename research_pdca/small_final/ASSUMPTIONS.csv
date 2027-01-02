@@ -1,0 +1,19 @@
+id,assumption,value,basis
+A01,Entry sets E0-E3 and exits X3/XT/XM,as PREREG.md,task from the orchestrating session; leads of broad_outcome on the same two years
+A02,Scene definition,"broad_scenes SMALL (ATR x1 counter move, one bar back with the flow)",AI assumption (broad_scenes)
+A03,E1 void line 78.6%; unknown depth = no entry,78.6,CORE K53 (78.6 body break); using it as an entry filter and excluding unknowns is AI's assumption
+A04,"Helper group = 10 SMA/MACD facts, all must agree; RSI not included",10 of 10,"AI assumption; owner asked for SMA/MACD/RSI on the sheet (M373), not as a blocker. CORE K44: indicators are support only - E2/E3 conflict"
+A05,SMA periods 20 and 75; MACD 12/26/9,"20,75,12,26,9",AI assumption (broad_scenes)
+A06,US release window and 24h range stand-in,60 min; 2 x daily ATR,60 min = CORE K03; the 2 is AI's assumption (K06 gives no number)
+A07,XT swing: 5 bars each side on M15,5,rule confirmed by the owner for direction (M166); using it to trail on M15 is AI's assumption. Owner words M344
+A08,XT stop buffer below the swing,0.1 x H1 ATR at entry,AI assumption (same buffer as the initial stop)
+A09,XT move rule,only upward; only swings that become known after entry,AI assumption
+A10,XM no-momentum exit,8 M15 bars; 0.5 x initial risk; checked once,AI assumption (numbers not tuned). Owner words M345
+A11,Initial stop,pullback extreme -/+ 0.1 x H1 ATR,stop beyond the pullback = CORE K53; 0.1 is AI's assumption
+A12,Cost / spread floor,0.5 pip per trade; 0.4 pip,AI assumption
+A13,Time limit,3 trading days,AI assumption
+A14,X3 half/half and stop to entry,50/50,AI assumption; conflicts with CORE K52 (stop/target not moved)
+A15,XT/XM have no target and move the stop,-,"owner words M344/M345; conflicts with CORE K52, K56, K57"
+A16,Choice rule and confirmation pass line,see PREREG.md,task from the orchestrating session
+A17,Drawdown and loss run,closed trades ordered by exit time; open (unclosed) loss not included,AI assumption
+A18,Random baseline,"same UTC date, M15 bar start",AI assumption

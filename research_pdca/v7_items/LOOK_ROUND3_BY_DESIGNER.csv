@@ -1,0 +1,28 @@
+picture,items_match_eye,where_wrong,note
+J_B001,yes,,波の始点・端・帯は目と同じ
+J_B003,yes,,波の始点・端・帯は目と同じ
+J_B007,yes,,波の始点・端・帯は目と同じ
+J_B009,yes,,波の始点・端・帯は目と同じ
+J_B011,yes,,波の始点・端・帯は目と同じ
+J_B012,yes,,波の始点・端・帯は目と同じ
+unseen1/I_B019,yes,,戻り高値 142.457 は目と同じ(前の間違いが直った)
+unseen1/I_B020,yes,,押し安値 142.811 を 15分足の終値でも割っている
+unseen1/I_B039,yes,,型の線と場面の線は別。文にそう書いてある
+unseen1/I_B057,yes,,線は一番外から始まらない=K17 ×
+unseen1/I_B061,yes,,三角と呼ぶ形ではない。二つの底は候補のまま
+unseen1/I_B073,yes,,急落の後の線。型なしで合う
+unseen1/J_B019,yes,,波は 9/22 の介入の下げ
+unseen1/J_B020,yes,,波の向きは入る向きと逆
+unseen1/J_B039,yes,,逆の二つの山がある、と文に出る
+unseen1/J_B057,yes,,戻り 0%=端のすぐそば
+unseen1/J_B061,yes,,二つの底の首をまだ抜けていない
+unseen1/J_B073,no,K31_A,286% 戻って終わった波なのに ○(D31)。ほかは合う
+unseen2/I_B029,yes,,D28 差1pip以下の山=同じ高さ
+unseen2/I_B041,yes,,D28 レンジで合う
+unseen2/I_B044,yes,,D28 山の差0.4pip=レンジで合う
+unseen2/I_B008,yes,,D30 三尊(成立)は首を割っている
+unseen2/I_B013,yes,,D30 二つの山(成立)
+unseen2/I_B025,yes,,D30 首の型なしで合う。今の足は未確定で絵に無い
+unseen2/I_B002,yes,,D29 下の線は型の区間で1回。目には三角
+unseen2/I_B010,yes,,D29 下の線は型の区間で1回。目には下降ウェッジ
+unseen2/I_B017,yes,,D29 上の線は型の区間で1回。目には上昇ウェッジ

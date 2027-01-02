@@ -1,0 +1,11 @@
+windows: 600
+nonempty: 592
+swing_mismatch: 0
+pivot_mismatch: 0
+atr_mismatch: 0
+score_mismatch: 0
+top_mismatch: 0
+parts_mismatch: 0
+lines_mismatch: 0
+max_abs_score_diff: 0
+RESULT: PASS

@@ -1,0 +1,51 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。試運転の131の時刻(直す前のプログラムが見つけた場面)。勝ち負けは計算していない。割合を成績や結論に使わない。
+# 使った物 v7_items/tables/items_131.csv: sha256=2b9080876d14c00737b2f0793ee2c4010ebfe9ab0cfdb31995a107480c4b5cda 行131
+# 使った物 v7_items/tables/items2_131.csv: sha256=64a3ae224f1c2f6a38b8fdcc6f3eb286e5bafd04e87b2d98a13a9162047aa58b 行131
+# 使った物 v7_stops/tables/stops_131.csv: sha256=ff23acd2ff217224613705fe261f92d5af262456cca3f79d591095e11edc5c49 行131
+# 使った物 v7_guard/tables/d05_d06_131.csv: sha256=11f26c6b48ff2c0e4d86451db83a0701d7a34e035dc7206adad94972896d8ab5 行131
+# 使った物 v7_reading/code/read.py: sha256=a6258bf00f7a5b036ded8c3c72bbafc25b488a1b4ff65da74c6ec025d3d664c7
+# 使った物 v7_items/code/items.py: sha256=12aff8b3bd5241f38e4ac3498bb04934706a6befeac9cdcc1a8cba6c597f2883
+# 使った物 rates_direction/data/DGS10.csv: sha256=c55ccc2fedff8f3fa86486457ee071fbc16bc19c171cfb92150d3dde243a70f2
+# 使った物 v7_checks/data/jgb10y_mof.csv: sha256=1d27b1bb24eeaf96dc4827c27e390288c42de5cc429924938b83c581684e4fab
+# 使った物 yucheru_claims/data/SP500.csv: sha256=ffade1c45024fff2b5c9e88e0540a44a6bbda1bd74cc629df9bb1c6b1104bbb7
+# 使った物 funda_data/data/fed_stance.csv: sha256=033f307f1b7d2675dc2a0fe5cec0321b10725b6b9212705d8fe9b91b0dcd515e
+# 使った物 funda_data/data/boj_stance.csv: sha256=5cf98530edc9b56472bf35c9ad01f977aa7df632eed415f631a52fd2e5a6bdad
+# 使った物 funda_data/data/currency_strength_daily.csv: sha256=a3bf5cd42c806a3d2a5c9a4b6019bcabef3f86f730ecbc7db4f039e24b5ec1db
+# 使った物 v6_three_ways/tables/breaks.csv: sha256=2e3a229d0df82101a57a2a6f672f3dbb47c9d84657b0cbec69aeb6c548003837
+item,○,×,まだ,分からない,対象外,one_kind,note
+K01,131,0,0,0,0,1種類だけ,4つとも、どの時刻にも値がある。VIXなどは集めていないと文に書いた。リスクの向きはS&P500の目安
+K09,42,89,0,0,0,,
+K09_A,49,82,0,0,0,,
+K45,129,0,0,2,0,,
+K47,131,0,0,0,0,1種類だけ,8項目を必ず記録し、分からないには理由を付ける作りなので○になる(記録の項目)
+K48,15,108,0,8,0,,
+K49,74,45,0,12,0,,
+K50,0,128,3,0,0,,
+K47_上の足の向き,53,78,0,0,0,,
+K47_ダウの形,21,19,0,91,0,,
+K47_支え・抵抗,46,1,0,84,0,,
+K47_型,96,5,0,30,0,,
+K47_ローソク足,51,15,0,65,0,,
+K47_指標,65,10,0,56,0,,
+K47_ファンダ,63,68,0,0,0,,
+K47_損切りの位置,82,49,0,0,0,,
+K49_ダウ,21,19,0,91,0,,
+K49_線,119,0,0,12,0,,
+K49_平均線,76,55,0,0,0,,
+K49_オシレーター,81,10,0,40,0,,
+K49_値動き,51,15,0,65,0,,
+K50_1 ダウの流れは明確,40,91,0,0,0,,
+K50_2 反発を支える線がある,46,0,85,0,0,,
+K50_3 上の足と下の足が一致,33,98,0,0,0,,
+K50_4 平均線/BBが順張り(記録だけ),62,31,0,38,0,,
+K50_5 転換・反転の足が出た,53,78,0,0,0,,
+K50_6 明確な損切りの点がある,82,49,0,0,0,,
+K44_axis_change,,,,,,,変わる=72
+K44_axis_change,,,,,,,変わらない=45
+K44_axis_change,,,,,,,決まらない=14
+K44(作り方の決まり),,,,,,,○ 時刻・向きの道の関数44個に RSI・MACD・SMA/EMA・ボリンジャーの行は0
+K01_金利,,,,,,,集めていない=0/131
+K01_中銀の姿勢,,,,,,,集めていない=0/131
+K01_通貨の強さ,,,,,,,集めていない=0/131
+K01_リスクの向き,,,,,,,集めていない=0/131
+D04 理由の無い分からない,,,,,,,0

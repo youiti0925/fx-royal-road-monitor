@@ -1,0 +1,85 @@
+picture,match,note
+docs/research/v7_scenes/step_cx2/CX2_B_01.png,half,X1684。K28 K33 K34 K38 K42 K43 は合う。K36 の × の理由が書いていない。番号 1〜4 が重なる
+docs/research/v7_scenes/step_cx2/CX2_B_02.png,half,X0407。K36 の理由が無い。K39 は「今の読みだけ 0」だが黒い点が多く、範囲が分からない
+docs/research/v7_scenes/step_cx2a/CX2a_01.png,half,X5599。K17 K18 K20 K22 K24 K27 は合う。K25 の型の名前が文の中で 2 つある。K23 は「止め 5 回」なのに丸が 1 つ
+docs/research/v7_scenes/step_cx2a/CX2a_02.png,half,X4415。K17 K18 K20 K22 K24 K27 は合う。K25 は「狭くなる型が無い」と書きながら ○
+docs/research/v7_scenes/step_cx2a/CX2a_01.png,yes,(2 回目)X5599。描き直し。K23 の丸 5 つが見える。K25 は上の線を抜けて戻って返した所で合う
+docs/research/v7_scenes/step_cx2a/CX2a_02.png,yes,(2 回目)X4415。描き直し。上の線は下向き、下の線はほぼ平ら。下を抜けた所で K25 ○ は合う
+docs/research/v7_scenes/step_cx2a/CX2a_03.png,yes,(2 回目)X1824。K24 は帯に戻ったが反転の足が無い。K25 は平行の旗の中で ×。K23 は役割の帯が 12 回抜かれて ×。合う
+docs/research/v7_scenes/step_cx2a/CX2a_04.png,yes,(2 回目)X1215。水平の線 127.152 に 3 回止まり、下に抜けて戻って返した。K23 ○ K24 ○ K27 ○ は合う。K17 K18 は水平なので対象外
+docs/research/v7_scenes/step_cx2a/CX2a_05.png,yes,(2 回目)X5335。下の斜めの線をはっきり割った後。K25 ○ は合う。K27 は上の足と逆で ×
+docs/research/v7_scenes/step_cx2a/CX2a_06.png,yes,(2 回目)X1602。K24 は返しの足が無く ×。K20 は消えた線 0 で ○。K23 は止め 1 回で ×。合う
+docs/research/v7_scenes/step_cx2a/CX2a_07.png,half,(2 回目)X2100。K25 の 2 本がもう交わって上下が入れ替わっているのに型として扱っている。他の項目は合う
+docs/research/v7_scenes/step_cx2a/CX2a_08.png,half,(2 回目)X5240。K25 の上の線が 70 pips 上で、値段が触れていない。三角に見えない。他の項目は合う
+docs/research/v7_scenes/step_cx2a/CX2a_09.png,yes,(2 回目)R2196。一番急で一番外から始まる線。K18 ○ K17 ○。K24 は返しの足が無く ×。合う
+docs/research/v7_scenes/step_cx2a/CX2a_10.png,yes,(2 回目)R2154。引ける線 28 本のうち 25 本が決まりで消えて K20 ×。線が多い場面で合う
+docs/research/v7_scenes/step_cx2/CX2_B_01.png,yes,(2 回目)X1684。描き直し。K36 の × の理由(強く抜けた足が無い)が 1 時間足の印で分かる。K43 は 2.6ATR の深い戻りで ×
+docs/research/v7_scenes/step_cx2/CX2_B_02.png,yes,(2 回目)X0407。描き直し。上の壁に止められたのは 1 回だけで K36 ×。型は無く K33 K38 ×。合う
+docs/research/v7_scenes/step_cx2/CX2_B_03.png,yes,(2 回目)X3683。底の間の振れがほぼ 0 で二つの底に見えない。K33 K34 K38 × は合う。K36 は上へ抜けて帯に戻った所で ○
+docs/research/v7_scenes/step_cx2/CX2_B_04.png,yes,(2 回目)X1609。136.05 に 2 回止まり首 136.171 を抜けた。K33 K34 K38 ○ は合う。K42 は小さい実体で ×
+docs/research/v7_scenes/step_cx2/CX2_B_05.png,half,(2 回目)X3540。K36 ○ が合わない。下へ抜けた後 137.7 まで全部戻っていて、帯はもう天井の役ではない。他は合う
+docs/research/v7_scenes/step_cx2/CX2_B_06.png,yes,(2 回目)X3460。134.2 の二つの山。K36 は帯を何度も行き来した後だが、下へ抜けてから戻った所。○ はぎりぎり合う(もみ合いに近い)
+docs/research/v7_scenes/step_cx2/CX2_B_07.png,yes,(2 回目)X0672。首 126.545 をまだ割っていないので K33 まだ は合う。K36 は上に帯が無く ×。K43 は 6.5ATR の戻りで ×
+docs/research/v7_scenes/step_cx2a/CX2a_02.png,half,(3 回目)X4415。K25 対象外は合わない。下の線を抜けたのは 2 本が交わる前に見える。○ のはず
+docs/research/v7_scenes/step_cx2a/CX2a_05.png,half,(3 回目)X5335。K25 対象外は合わない。上昇ウェッジの下の線をはっきり割ってから線が交わった。○ のはず
+docs/research/v7_scenes/step_cx2a/CX2a_07.png,yes,(3 回目)X2100。抜けないまま 2 本が交わった。K25 対象外は合う
+docs/research/v7_scenes/step_cx2a/CX2a_08.png,yes,(3 回目)X5240。上の線が 70 pips 上で触れていない。K25 対象外は合う
+docs/research/v7_scenes/step_cx2a/CX2a_11.png,yes,(3 回目)X6026。147 円あたりの狭まる形を上へ抜けた後。K25 ○ は合う。K27 は上の足と逆で ×
+docs/research/v7_scenes/step_cx2a/CX2a_12.png,yes,(3 回目)R0370。上の線に左端の後で触れていない。K25 対象外は合う
+docs/research/v7_scenes/step_cx2/CX2_BK_01.png,yes,(K36 の直し後)X3540。137.7 まで戻された帯は × になった。前に合わないと書いた所が直った
+docs/research/v7_scenes/step_cx2/CX2_BK_02.png,yes,(K36 の直し後)X3619。5/5 に下へ抜けた後、上へ抜け返されて 5 日上にいた。× は合う
+docs/research/v7_scenes/step_cx2/CX2_BK_03.png,yes,(K36 の直し後)X2347。8/10 に上の帯を大きく割り返された。× は合う。K38 は二つの山なのに × の理由が文に無い(絵だけの事)
+docs/research/v7_scenes/step_cx2/CX2_BK_04.png,yes,(K36 の直し後)X1753。落ちて帯を 5 分足の実体で割った後の買い。× は合う
+docs/research/v7_scenes/step_cx2/CX2_BK_05.png,yes,(K36 の直し後)R1560。ひげは帯の下へ出たが実体は帯の中で止まった。○ のままで合う
+docs/research/v7_scenes/step_cx2/CX2_BK_06.png,yes,(K36 の直し後)X3102。133 円に 7 回止められ、上へ抜けて戻った所。○ のままで合う
+docs/research/v7_scenes/step_cx2/CX2_T_01.png,half,BL0066 売り。三角・二つの山・K28(0.4 pips しか出ていない)・K42 は合う。K33 は首の型があるので○でよい。1 時間足の役割の帯は絵と合う。入る・下の線・首の字が重なる
+docs/research/v7_scenes/step_cx2/CX2_T_02.png,half,BL0142 売り。0.2 pips だけ外へ出た足で入っている。K28 の × は合う。K33 は首の型が無く、弱い抜けなのに ○ =間違い
+docs/research/v7_scenes/step_cx2/CX2_T_03.png,half,BL0023 売り。次の足が戻ったので K28 × は合う。K33 は首の型が無いのに ○ =間違い。5 分足の帯の上が 118.39 で切れ、文の 118.450 と違う(絵の描き方)
+docs/research/v7_scenes/step_cx2/CX2_T_04.png,half,BL0116 買い。K28 ○・下降三角・K36 のもみ合い × は合う。抜けが確かなので K33 ○ でよい。5 分足の帯の上が文と違う
+docs/research/v7_scenes/step_cx2/CX2_T_05.png,half,BL0294 売り。K28 ○ は合う(0.32 倍でぎりぎり)。下の線の 2 点目が抜けのすぐ前にあり、抜けた時に山谷と決まっていたか要確認。5 分足の帯の下が文と違う
+docs/research/v7_scenes/step_cx2/CX2_TK_02.png,yes,(K33 の直し後)BL0142 売り。0.2 pips しか出ていないので K33=まだ。合う。帯は文の値段まで出た
+docs/research/v7_scenes/step_cx2/CX2_TK_03.png,yes,(K33 の直し後)BL0023 売り。次の足が線の方へ戻ったので K33=×。合う。帯の上は 118.450 まで出た
+docs/research/v7_scenes/step_cx2/CX2_TK_04.png,yes,(K33 の直し後)BL0116 買い。抜けが確かで K33=○。合う。上の線の字が枠に少しかかる
+docs/research/v7_scenes/step_cx2/CX2_TK_05.png,yes,(K33 の直し後)BL0294 売り。抜けが確かで K33=○。合う。抜けた足の幅は 1.2 pips と小さい
+docs/research/v7_scenes/step_cx2/CX2_TC_01.png,yes,BL0014 買い。確かめた後の入る所は 5 分後・3.2 pips 上。線の外で 2 本目が続いている。損切り・利確は同じ線。三角は月曜の始まりの足から出来ている
+docs/research/v7_scenes/step_cx2/CX2_TC_02.png,yes,BL0105 売り。最初の抜けの後に線の中へ戻り、2 度目で確かになってから入る(25 分後)。利確が近く 2 倍に足りないので見送り。絵の通り
+docs/research/v7_scenes/step_cx2/CX2_TC_03.png,yes,BL0122 売り。確かめ後は 10 分後。どちらも 2 倍に足りず見送り。三角は上げの後の長い斜めの線で出来ている
+docs/research/v7_scenes/step_cx2/CX2_TC_04.png,half,BL0379 買い。確かめは 70 分後の大きい足の後で、線から 6 pips 以上離れて入る(伸びた後)。利確まで 0.8 pips で見送り。抜けが確かになる頃には値段が離れる事がある
+docs/research/v7_scenes/step_cx2/CX2_TC_05.png,yes,BL0429 買い。線の上をもんだ後、55 分後に確かになった。2 倍に足りず見送り
+docs/research/v7_scenes/step_cx2/CX2_TC_06.png,yes,BL0446 今の形は上へ買い、確かめ後は下へ売り。最初の上抜けは 2〜3 pips だけで戻り、下へ大きく抜けた。今の形がだましに乗る例。確かめ後は利確まで 3.1 pips で見送り
+docs/research/v7_scenes/step_cx2a/CX2a_02_k25v2.png,yes,K25 X4415 売り。下の線を 07:05 に抜け、2 本が交わるのは 07:35。○ は合う
+docs/research/v7_scenes/step_cx2a/CX2a_05_k25v2.png,half,K25 X5335 売り。○ だが上の線は枠の中では右の端でしか値段に触れていない。両側の形と言えるか係に触れた時刻を出させている
+docs/research/v7_scenes/step_cx2a/CX2a_07_k25v2.png,yes,K25 X2100 買い。上の線への触れが始まりの点しか無く対象外。合う
+docs/research/v7_scenes/step_cx2a/CX2a_12_k25v2.png,half,K25 R0370 買い。対象外の理由が「上の触れ 0」だが、目では 09-23 8 時ごろの山が上の線に届いて見える。触れの数え方を確かめる
+docs/research/v7_scenes/step_cx2a/CX2a_13_k25v2.png,yes,K25 R0241 売り。下の線を 07:55 に抜け、交わるのは 08:45。入るのは 2 時間半後。中で入っていないので ○ は合う
+docs/research/v7_scenes/step_cx2a/CX2a_14_k25v2.png,yes,K25 R0906 買い。下の線を一度割って戻り、上の線を 20:40 に抜けた。中で入っていないので ○ は合う。先に下へ割れた事は別に見る
+docs/research/v7_scenes/step_cx2a/CX2a_NG_X0876.png,yes,K25 × 買い。下の線を割って 65 pips 下で買っている。× は合う
+docs/research/v7_scenes/step_cx2a/CX2a_NG_R0303.png,yes,K25 × 買い。下の線を割った後、線の下で買っている。× は合う
+docs/research/v7_scenes/step_cx2a/CX2a_NG_R2288.png,yes,K25 × 買い。下の線を割って大きく落ちた後の買い。× は合う
+docs/research/v7_scenes/step_cx2a/CX2a_NG_X0853.png,yes,K25 × 売り。上へ一度抜けて戻り、2 本の線の中で売っている。× は合う
+docs/research/v7_scenes/step_cx2a/CX2a_NG_X5532.png,yes,K25 × 買い。上の線を 0.2 pips 越えただけで、抜けはまだ。× は合う
+docs/research/v7_scenes/step_cx2a/CX2a_NG_X2435.png,yes,K25 × 売り。下の線を割る前、線の上で売っている。× は合う
+docs/research/v7_scenes/step_cx2/CX2_TF_01.png,half,BL0038 売り。三角の下の線を抜けた足と次の足は合う。K28 の「8 回目の抜け」のとおり、線を何度も出入りしている。2 行目の字が日足の題と重なる
+docs/research/v7_scenes/step_cx2/CX2_TF_02.png,no,BL0057 売り。外へ出た足は大きい陰線(見た目で普段の幅の 1 本分以上)なのに、K42 は次の足から数えて 0.25 倍で ×。抜けた足の取り違え。題の字も重なる
+docs/research/v7_scenes/step_cx2/CX2_TF_03.png,half,BL0076 売り。三尊と三角の抜けは合う。K42 は「1.00 倍で ×」と見え、四捨五入で分からない。題の字が重なる
+docs/research/v7_scenes/step_cx2/CX2_TF_01_v2.png,yes,BL0038 売り。上昇ウェッジの下の線を終値で抜けた足と次の足は合う。ただし 8 回目の抜けで、夜の間ずっと線の外にいた。弱い抜けとして回数の列で比べる
+docs/research/v7_scenes/step_cx2/CX2_TF_02_v2.png,yes,BL0057 売り。15 分足の対称三角の下抜け。抜けた足の実体が 1.33 倍で大きいのは目でも見える
+docs/research/v7_scenes/step_cx2/CX2_TF_03_v2.png,yes,BL0076 売り。三尊の首と三角の下の線を同時に割っている。実体 0.995 倍で × は決まりどおり
+docs/research/v7_scenes/step_cx2/CX2_TF_04_v2.png,half,BL0113 買い。上の線を 11:05 に抜けた後、2 本が線の中へ戻っている。今の抜けは 11:20 からなのに、始まりの印が 11:05 に付いている
+docs/research/v7_scenes/step_cx2/CX2_TF_05_v2.png,half,BL0116 買い。BL0113 と同じ取引。始まりの印が 11:05 に付いている
+docs/research/v7_scenes/step_cx2/CX2_TF_06_v2.png,half,BL0141 売り。線の外へ出たのは 08:45 の足なのに、始まりの印は 08:50 に付いている
+docs/research/v7_scenes/step_cx2/CX2_TF_04_v3.png,yes,直した版。今の抜けの始まりの印が 11:20 の足 1 つになった。線の中へ戻った 2 本の後から数えている
+docs/research/v7_scenes/step_cx2/CX2_K24_01.png,yes,BL0037_cf 売り。線の下へ出た次の足が、上ひげで線の上まで戻してから下で閉じた。反転の足として合う
+docs/research/v7_scenes/step_cx2/CX2_K24_02.png,half,BL0407_cf 買い。線を出た次の足が帯に触れて上で閉じたが、下ひげは 1 pip も無い。「反転の足」と言うには弱い。数を数えさせる
+docs/research/v7_scenes/step_cx2/CX2_K24_03.png,yes,BL0173_cf 売り。線を出た後は小さい足が帯の中で並ぶだけで、反転の足は無い。× で合う。ただし目では三角に見えない(型の形は ○ になっている)
+docs/research/v7_scenes/step_cx2/CX2_K24_04.png,yes,BL0171_cf 売り。今の抜けは 13:45 で、その後に反転の足は無い。前の ○ は 1 つ前の抜けの足を見ていた。× で合う。題の字に説明が重なって読みにくい
+docs/research/v7_scenes/step_cx2/CX2_K24_01_v2.png,yes,直した版。題の字の重なりが無くなった。線を出た次の足が上ひげで線まで戻して下で閉じている。○ で合う
+docs/research/v7_scenes/step_cx2/CX2_K24_02_v2.png,half,直した版。中身は前と同じ。反転の足の下ひげがとても短く「反転」と言うには弱い。別の列で印を付ける
+docs/research/v7_scenes/step_cx2/CX2_K24_03_v2.png,yes,直した版。帯の中に小さい足が並ぶだけで反転の足は無い。× で合う
+docs/research/v7_scenes/step_cx2/CX2_K24_04_v2.png,yes,直した版。説明が題と重ならなくなった。今の抜け 13:45 の後に反転の足は無い。× で合う
+docs/research/v7_scenes/step_cx2/CX3_K40_01.png,yes,三角の上の線を 03:20 に抜けてすぐ買い。抜けた後の足は 4 時間足の線の帯まで届いていない。× で合う
+docs/research/v7_scenes/step_cx2/CX3_K40_02.png,yes,抜けた 13:25 の後は小さい足 2 本だけで、戻って反転する足はまだ出ていない。まだ で合う
+docs/research/v7_scenes/step_cx2/CX3_K40_03.png,no,題は 04-27 の X0818 なのに、ローソク足が前の場面(10-19、150 円)の物。描き直し
+docs/research/v7_scenes/step_cx2/CX3_K40_04.png,no,題は 06-06 の X3930 なのに、ローソク足が前の場面(10-19、150 円)の物。帯の文字も重なって読めない。描き直し
+docs/research/v7_scenes/step_cx2/CX3_K40_03_v2.png,yes,描き直し後。足は 04-27 で題と合う。13:45 の足は下ひげが線に届いて戻ったが、ひげは短い(普段の値幅の 0.38 倍)。反転の足と呼ぶには弱く、× で合う
+docs/research/v7_scenes/step_cx2/CX3_K40_04_v2.png,half,描き直し後。足は 06-06 で題と合う。18:50 の足は日足の山谷の帯に上ひげで当たって戻り、次の足も下げた。ひげは 0.41 倍で決めた 0.5 倍に届かないので × だが、目では弱い反転に見える

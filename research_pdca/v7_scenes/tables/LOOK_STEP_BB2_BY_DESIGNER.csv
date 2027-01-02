@@ -1,0 +1,25 @@
+picture,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB2_01.png,yes,3 回目の戻りで、線の下から落ちた。深さ 2.1 倍と回数 3 は目と合う
+docs/research/v7_scenes/step_bb/BB2_02.png,half,抜けた後ずっと線の上で持ち合い、終値で 2 回またいでいる。K24 は下ひげで ○ だが、押し返しは弱い
+docs/research/v7_scenes/step_bb/BB2_03.png,no,帯の下で 2 本止められて大きい陰線が出たのに、押し返し ×。深さ 0.98 は返した足 1 本の幅
+docs/research/v7_scenes/step_bb/BB2_04.png,half,押し返し ○ の 2 本後に、終値が線の下へ入っている。44pips 伸びた後の戻りで、深さ × は合う
+docs/research/v7_scenes/step_bb/BB2_05.png,no,帯に届いた後、大きい陰線で落ちた。目では押し返しだが ×。触れた足と次の足しか見ない
+docs/research/v7_scenes/step_bb/BB2_06.png,half,600pips 落ちた夜の買い。押し返し ○ は実体のほぼ無い足で、次の足で線の下へ入る
+docs/research/v7_scenes/step_bb/BB2_07.png,yes,もみ合いの中で、反転の足も押し返しも無い。× で合う
+docs/research/v7_scenes/step_bb/BB2_08.png,yes,帯の上まで上がって陰線で返した。押し返し ○ で合う
+docs/research/v7_scenes/step_bb/BB2_09.png,yes,抜けた後に線の下へ大きく戻った。抜け失敗で合う
+docs/research/v7_scenes/step_bb/BB2_10.png,yes,割れた後に線の上へ戻った。抜け失敗で合う
+docs/research/v7_scenes/step_bb/BB2_11.png,yes,線に戻らずに 30pips 伸びた。まだ、で合う
+docs/research/v7_scenes/step_bb/BB2_12.png,yes,戻りは 146.55 まで、帯に届いていない。まだ、で合う
+docs/research/v7_scenes/step_bb/BB2_13.png,no,線から離れず横ばい。戻りに見えないのに、深さと回数が ○
+docs/research/v7_scenes/step_bb/BB2_14.png,half,帯に入った次の足が陽の包み足で返した。目では返しているが、押し返し ×
+docs/research/v7_scenes/step_bb/BB2_15.png,half,帯の下まで入った後、大きい陽線で返した。押し返し × は、見る足が足りないため
+docs/research/v7_scenes/step_bb/BB2_16.png,half,大きく落ちた後の横ばいの中。小さい足で押し返し ○
+docs/research/v7_scenes/step_bb/BB2_17.png,half,線のすぐ上の小さい足で押し返し ○。その後もう一度戻っている
+docs/research/v7_scenes/step_bb/BB2_18.png,half,線の上の同時線で押し返し ○。返した幅は 1 倍ある
+docs/research/v7_scenes/step_bb/BB2_19.png,no,深さ 2.85 倍は、返した大陽線そのものの幅。戻りは 13.9pips
+docs/research/v7_scenes/step_bb/BB2_20.png,yes,帯の下の端に 2 回届いて落ちた。上ひげの押し返し ○、回数 3 の × も合う
+docs/research/v7_scenes/step_bb/BB2_21.png,half,同時線で押し返し ○ の後、終値で線の上へ 3.8pips 出ている
+docs/research/v7_scenes/step_bb/BB2_22.png,half,ひげが実体の 0.03 倍でも押し返し ○。止められた事は見えるが、ひげではない
+docs/research/v7_scenes/step_bb/BB2_23.png,half,同時線で押し返し ○ の後、終値で線の上へ戻っている
+docs/research/v7_scenes/step_bb/BB2_24.png,half,今の深さ 7.0 は、線に触れる前の下げを測っている。触れた後で測ると 4.9

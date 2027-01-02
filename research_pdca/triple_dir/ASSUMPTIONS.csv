@@ -1,0 +1,11 @@
+id,assumption,basis,status
+A1,"Dow state = last two known swing highs and lows both rising (up) / both falling (down), else none",K13 (HH+HL / LH+LL),definition given by the task; owner has not confirmed
+A2,"Swing size = 2 x ATR14 reversal (marks B) on every timeframe",none (K16: owner must choose),AI assumption
+A3,"No equality tolerance: strictly higher / lower",none,AI assumption
+A4,"K14 body-close break of the last pullback low is not applied to the state",K14 requires it,deviation
+A5,"D1=H4, D2=H1, D3=daily for both sizes; which frame rules is not decided",K12 (owner must choose),AI assumption
+A6,"A trade needs side = direction; none-state means no trade in that row",K08 (never against); none/range handling K11 is owner-undecided,AI assumption
+A7,"Entry E1 (no neckline break)",not in materials; K33 says the opposite,AI assumption
+A8,"Exits RC+N, costs, shapes, bands (run_cut2 / entry3)",see run_cut2 ASSUMPTIONS.csv,AI assumption
+A9,"W row = 24 h net move up to the first bottom",none (found in data),AI assumption
+A10,"Line + shape = entry3's bands and double bottom/top; no Fibonacci axis (not the K29 triple)",K29 names Fibonacci / pattern / S-R flip,not the material's triple

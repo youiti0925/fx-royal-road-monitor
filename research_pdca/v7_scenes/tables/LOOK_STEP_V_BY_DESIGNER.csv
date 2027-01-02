@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_v/V01.png,K36 手順V(k36_v),yes,○。買い。上に抜けた後 2 回、線まで下がって線の上で止まった。目でも線が支えに変わった
+docs/research/v7_scenes/step_v/V02.png,K36 手順V(k36_v),half,○。売り。介入の日の急落で線を 3 回またいでから下で止まった。抜けた足は 3 回目で小さく、大きい足の印が付かない。5 分足ではすぐ線の上へ戻った
+docs/research/v7_scenes/step_v/V03.png,K36 手順V(k36_v),no,大きい足で抜けた。売り。前の日がとても静かで ATR が小さく、普通の下げが 6.8 倍になった。介入でも指標でもない。目では線が頭を押さえていて ○ の場面
+docs/research/v7_scenes/step_v/V04.png,K36 手順V(k36_v),yes,○。売り。急落の後に 2 回支えた線を下へ抜け、3 本後に下から線に触れて止まった。その後大きく下げた
+docs/research/v7_scenes/step_v/V05.png,K36 手順V(k36_v),half,○。買い。抜ける直前の 1 時間に線を 3 回またいでいる。抜けた後も線の上下に振れた。もみ合いの印は付かない(上にいた割合 0.03)
+docs/research/v7_scenes/step_v/V06.png,K36 手順V(k36_v),yes,早い。買い。抜けて 2 本で線に触れただけ。目でもまだ確かめられていない。その後は線の下へ落ちた
+docs/research/v7_scenes/step_v/V07.png,K36 手順V(k36_v),yes,○。売り。支えだった線を下へ抜け、10 本後に下から線まで戻って止まった。目でも役割が変わった
+docs/research/v7_scenes/step_v/V08.png,K36 手順V(k36_v),half,○。買い。4 時間足では何週間も上下している値段の線。抜ける前の数時間に 3 回またいでいる。上にいた割合 0.11 で、もみ合いの印が付かない
+docs/research/v7_scenes/step_v/V09.png,K36 手順V(k36_v),yes,大きい足で抜けた。売り。介入の 1 時間足(11.8 倍)で線を一気に下へ抜けた。目でも普通の抜けではない。印が合っている
+docs/research/v7_scenes/step_v/V10.png,K36 手順V(k36_v),yes,もみ合い。買い。急落の後の横ばいの真ん中の線で、直前 24 時間に上と下が半分ずつ。目でももみ合い
+docs/research/v7_scenes/step_v/V11.png,K36 手順V(k36_v),half,まだ。買い。2 回頭を押さえた線を上へ抜け、すぐ下へ戻り、また抜けた。守りはまだ無いので「まだ」は合う。抜けた後に戻った事(後1)が答えに出ていない
+docs/research/v7_scenes/step_v/V12.png,K36 手順V(k36_v),no,まだ。買い。4 時間足で何週間も上下している値段の線で、2 日のうちに 3 回またいだ。目ではもみ合いの線。上にいた割合 0.85 で印が付かない
+docs/research/v7_scenes/step_v/V13.png,K36 手順V(k36_v),yes,もみ合い。買い。上へ抜けた後、1 日中線のすぐ上に張り付いて 3 回またいだ。4 時間足でも前の横ばいの値段。目でももみ合い
+docs/research/v7_scenes/step_v/V14.png,K36 手順V(k36_v),yes,もみ合い。買い。24 時間の間に線を上へ抜け、下へ戻り、また上へ。目でも線が効いていない
+docs/research/v7_scenes/step_v/V15.png,K36 手順V(k36_v),yes,もみ合い。売り。4 時間足の線で、2 週間この値段の上下を行き来している。足が 6 本で割合は粗いが、目でももみ合い
+docs/research/v7_scenes/step_v/V16.png,K36 手順V(k36_v),yes,大きい足で抜けた。買い。雇用統計の 15 分足 1 本(6 倍)で 50 pips 上げて線を越え、すぐ線の下へ戻った。印が合っている
+docs/research/v7_scenes/step_v/V17.png,K36 手順V(k36_v),yes,大きい足で抜けた。買い。議会証言の 15 分足 1 本で 50 pips 上げて線を越えた。その後は線の上に残ったが、足が大きい事は合っている
+docs/research/v7_scenes/step_v/V18.png,K36 手順V(k36_v),yes,大きい足で抜けた。売り。15 分足 1 本(14.5 倍)で 60 pips 落ちて、2 本で元の値段へ戻った。目でも線を抜けたとは言えない
+docs/research/v7_scenes/step_v/V19.png,K36 手順V(k36_v),no,抜け直し後 ○。買い。線を 4 回またぎ、抜けた後も元の側へ戻っている。直前 24 時間も上下半分(もみ合いの印あり)なのに ○ が先に出る。その後大きく下げた
+docs/research/v7_scenes/step_v/V20.png,K36 手順V(k36_v),yes,抜け直し後 ○。買い。1 回戻された後に抜け直し、50 pips 伸びてから線まで下がって止まった。目でも抜け直しの後の守り
+docs/research/v7_scenes/step_v/V21.png,K36 手順V(k36_v),yes,抜け直し後 ○。買い。V20 と同じ線の 20 分後。答えは合う。同じ線の 2 回目を別の場面と数えている(D17)
+docs/research/v7_scenes/step_v/V22.png,K36 手順V(k36_v),half,○。買い。小さい値幅で線を越え、3 本後に線に触れて止まった。本数が少なく「早い」との境。その後は線の下へ戻った
+docs/research/v7_scenes/step_v/V23.png,K36 手順V(k36_v),yes,○。買い。2 回頭を押さえた線を上へ抜け、線の上で 2 回止まった。目でも役割が変わった
+docs/research/v7_scenes/step_v/V24.png,K36 手順V(k36_v),yes,○。売り。2 回支えた線を下へ抜け、4 本後に下から線に触れて止まった。その場面では合う。後で線の上下に振れた

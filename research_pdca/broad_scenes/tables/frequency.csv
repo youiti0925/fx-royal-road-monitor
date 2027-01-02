@@ -1,0 +1,3 @@
+size,scenes,buy,sell,per_week,per_week_median,per_week_min,per_week_max,per_weekday,per_weekday_median,weekdays_with_0,weekdays,y1,y2,different_leg_ends,owner_target
+BIG,722,425,297,7.0,7.0,1,12,1.4,1.0,76,514,358,364,179,about 1 a week
+SMALL,2990,1505,1485,29.1,30.0,0,40,5.82,6.0,8,514,1474,1516,705,several a day

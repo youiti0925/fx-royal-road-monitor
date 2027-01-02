@@ -1,0 +1,9 @@
+id,assumption,basis,status
+A1,"The wave is read on H4",K32 (timeframe not stated),AI assumption; owner chooses
+A2,"Swing = 2 x ATR14 reversal (R1 R2), 3 x ATR14 (R3)",none; K16 names candle counts,AI assumption
+A3,"R1 direction = latest completed leg",none (ax.py used the trade side),AI assumption
+A4,"Wave is dropped on an H4 close beyond its start",K14 (body close) applied to the wave start,AI assumption
+A5,"R2/R3 start moves only after a new extreme beyond the previous one",K14 last pullback low read this way,AI assumption
+A6,"Pullback alone never changes the wave or its direction",follows A4; K32 silent,AI assumption
+A7,"After a drop the new wave starts at the most extreme known swing since the old start",none,AI assumption
+A8,"Band 50-61.8% drawn from the wave end back toward the start",K31,materials

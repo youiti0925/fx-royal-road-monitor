@@ -1,0 +1,2 @@
+USDJPY recognised+simulated 26657 {} 86s
+USDJPY done 200s

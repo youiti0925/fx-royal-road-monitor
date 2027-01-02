@@ -1,0 +1,12 @@
+id,item,value,material
+Z01,which wave,"R3x / R2x (H4 swings 3x / 2x ATR; void beyond 78.6% body)",none (K32 asks the owner); AI assumption
+Z02,retracement point,second bottom/top price; end = extreme before it,AI assumption
+Z03,double,"two ends within 0.5 ATR(M5); swing rule of earlier studies",AI assumption
+Z04,E2a,first close beyond neckline,K33
+Z05,E2,"0.3 ATR beyond + next close further",K28
+Z06,E1,entry at second bottom without neckline break,not in materials (contradicts K33); AI assumption
+Z07,exit RC+N,"stairs, neckline close, stop 0.5 ATR beyond shape",AI assumption (K53 gives only the structure)
+Z08,one open trade per wave,across all bands,AI assumption
+Z09,third ground,"old horizontal band test",AI assumption; not K29's flip line
+Z10,costs,"bid/ask, >=0.4 spread, +0.5 pips",AI assumption
+Z11,band edges 38.2 and 78.6,"split of the other depths",38.2 AI assumption; 78.6 from K53 (written for the stop)

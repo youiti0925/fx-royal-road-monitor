@@ -1,0 +1,12 @@
+id,what,value,basis,status
+V01,what "one step down" means,line frame H4->H1; swing lines daily->H4; shape and entry M15->M5,"task statement; the owner's sentence (M171, itself the AI's wording pasted back) gives the example 1-hour waves with 1-minute entries, which would be further down",AI assumption - owner undecided
+V02,ATR in each rule,H1 ATR where H4 ATR was used; M5 ATR where M15 ATR was used,task,AI assumption
+V03,counts in bars,"retest wait 12 bars, ATR14, 14-bar warm-up kept as bar counts (12 bars = 1 hour on M5)",nothing else changed,AI assumption
+V04,second shape frame,LS-H1 moved down (M15 shapes) not built,task asks for M5,AI assumption
+V05,breakout with measured-move target only,LS entry with LS2 measured-move target,task asks mm and Q7 for both entries,AI assumption
+V06,hold exit variant for retest,not built (LS2 had none),LS2 definition,borrowed
+V07,hold exit and the swing exit inside mm/tp/Q7,H1 body close through the last known H1 swing,task; K58 open,borrowed
+V08,cost split,gross = bid-to-bid move; cost = spread (entry minute for buys; exit minute open for sells) + 0.5 pips,AI,AI assumption
+V09,trades per day,weekday dates (NY+7h) with data from the 15th H1 bar; per week = 5 x per day (big version used a slightly different week count),AI,AI assumption
+V10,picture choice,every N-th breakout-mm trade; June 2022 and June 2023,task; fixed before results,AI assumption
+V11,all other definitions,line_shape/ASSUMPTIONS.csv S01-S20 and line_shape2 T01-T10 (with timeframes moved),unchanged,open with owner

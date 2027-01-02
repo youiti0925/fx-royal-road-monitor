@@ -1,0 +1,76 @@
+# 実験 / 売買未使用 / 結果が描いてある絵を見た後からの感想(AI 本人が 74 枚を開いた)
+name,picture,loser_class,note
+L01,docs/research/bb_playbook/r54/L01.png,入る価値がなかった,60分足は戻りに失敗して中の線の下で丸く下げ始めた所を買い。4時間足も平均の下
+L02,docs/research/bb_playbook/r54/L02.png,入る価値がなかった,L01 と同じ下げ始めの中で 2 度目の買い。60分足の山が切り下がっている
+L03,docs/research/bb_playbook/r54/L03.png,,4時間足は強い上げ。急な山からの押しで 60分足の下の帯に付いた所。10日で終了の勝ち
+L04,docs/research/bb_playbook/r54/L04.png,,L03 と同じ押しのもう一段下。60分足で下ひげを付けて戻した後の買い
+L05,docs/research/bb_playbook/r54/L05.png,入る価値がなかった,60分足が中の線の下で階段のように下げ続けている途中の買い。5時間で損切り
+L06,docs/research/bb_playbook/r54/L06.png,,60分足が上向きに変わり中の線の上で保った後の買い。利確まで届いた
+L07,docs/research/bb_playbook/r54/L07.png,,4時間足の平均が上向き、60分足は中の線の上で押しただけ。利確
+L08,docs/research/bb_playbook/r54/L08.png,,L07 の続き。60分足の安値が切り上がっている所の買い。利確
+L09,docs/research/bb_playbook/r54/L09.png,入る価値がなかった,60分足は下向きの中の線の下。下げの流れの中の買いで 4時間で損切り
+L10,docs/research/bb_playbook/r54/L10.png,入る価値がなかった,5/4 の FOMC の前、60分足が平らに縮んだ所の買い。指標の 1 本で損切り
+L11,docs/research/bb_playbook/r54/L11.png,入る価値がなかった,L10 と同じ縮みの中の 2 回目の買い。同じ指標の足で切られた
+L12,docs/research/bb_playbook/r54/L12.png,入る価値がなかった,L10 と同じ縮みの 3 回目。指標の前に 3 回入って 3 回とも同じ足で負け
+L13,docs/research/bb_playbook/r54/L13.png,,指標で 1 本大きく落ちた直後、1分足が V 字で戻して横ばいになった所の買い。4時間足は平均の上。利確
+L14,docs/research/bb_playbook/r54/L14.png,,4時間足は強い上げで平均まで押した所。60分足の下の帯、1分足は安値を付けて返した直後。利確
+L15,docs/research/bb_playbook/r54/L15.png,入るタイミングが悪い,6/15 の指標の時間。1分足が急に落ちている最中に買い、30 分で損切り。4時間足は上げの天井近く
+L16,docs/research/bb_playbook/r54/L16.png,入る価値がなかった,60分足は山の後で高値を切り下げ、下向きの中の線の下。4.6 時間で損切り
+L17,docs/research/bb_playbook/r54/L17.png,,60分足の下の帯で二番底、1分足も安値で返した所。利確 +201
+L18,docs/research/bb_playbook/r54/L18.png,勢いがなく逃げる所だった,4時間足は急な山の後のだらだら下げ。入った後 2 日で約 +80 pips(損切り幅より大きい)まで行ってから戻って損切り
+L19,docs/research/bb_playbook/r54/L19.png,入る価値がなかった,60分足が上の帯から大きな陰線 3 本で下の帯を抜けている最中の買い。止まった印がない
+L20,docs/research/bb_playbook/r54/L20.png,入る価値がなかった,L19 と同じ時刻・同じ値段の別の番号。落ちる途中の買いで結果も同じ
+L21,docs/research/bb_playbook/r54/L21.png,入る価値がなかった,売り。4時間足は下げだが底から大きな陽線で戻し、60分足は中の線の上で上げている。上げに逆らった売り
+L22,docs/research/bb_playbook/r54/L22.png,入る価値がなかった,売り。8/5 の雇用統計の数時間前。1分足は先に 45 pips 下げたが、指標の 1 本で損切りまで飛んだ
+L23,docs/research/bb_playbook/r54/L23.png,,9月の 142〜143 のもみ合いの底で買い。60分足の下の帯。10日で終了 +127
+L24,docs/research/bb_playbook/r54/L24.png,,L23 と同じもみ合いの底。損切りは 109 pips と遠い。10日で終了 +182
+L25,docs/research/bb_playbook/r54/L25.png,,同じ 9月のもみ合いの中。9/13 の指標で 1 度深く押されたが損切りに届かず、145 で利確
+L26,docs/research/bb_playbook/r54/L26.png,,同じもみ合い、60分足の中の線の下で横ばい。145 の利確は L25 と同じ 1 つの上げ
+L27,docs/research/bb_playbook/r54/L27.png,,9/13 の指標の直前に買い。指標で 110 pips の損切りのすぐ手前まで押された。運が良かった勝ち
+L28,docs/research/bb_playbook/r54/L28.png,,9/13 の指標で落ちた後、60分足の下の帯で止まった所の買い。利確は同じ 145
+L29,docs/research/bb_playbook/r54/L29.png,,9/16、60分足が平らに縮んだ中の線の所で買い。同じ 145 で利確
+L30,docs/research/bb_playbook/r54/L30.png,,9/16 の縮みの下の端。損切り 44 pips と近く、同じ 145 まで 203 pips
+L31,docs/research/bb_playbook/r54/L31.png,,9/19、縮みの下の帯で 1分足が返した所。同じ 145 で利確
+L32,docs/research/bb_playbook/r54/L32.png,,9/19 の夜、60分足の安値が切り上がり始めた所。同じ 145 で利確(L23〜L32 の 10 回は 1 つの上げ)
+L33,docs/research/bb_playbook/r54/L33.png,,9/22 の介入で落ちた直後の買い。損切り 184 pips。10日で終了 +255
+L34,docs/research/bb_playbook/r54/L34.png,入る価値がなかった,介入の山の後、4時間足は下向きの平均の下、60分足は階段の下げ。11 時間で損切り
+L35,docs/research/bb_playbook/r54/L35.png,勢いがなく逃げる所だった,売り。11月の大きな下げの後の横ばい。4.5 日もみ合い、最大でも +78 pips で損切り幅 105 に届かないまま上へ
+L36,docs/research/bb_playbook/r54/L36.png,勢いがなく逃げる所だった,L35 と同じ時刻・同じ値段の別の番号。4.5 日動かず損切り
+L37,docs/research/bb_playbook/r54/L37.png,入るタイミングが悪い,売り。同じ横ばいの中、1分足がずっと上げている途中で売り、3 時間で損切り
+L38,docs/research/bb_playbook/r54/L38.png,勢いがなく逃げる所だった,売り。横ばいの上の方で売り、+65 pips(損切り幅 52 より大きい)まで行ってから 3.5 日かけて戻って損切り
+L39,docs/research/bb_playbook/r54/L39.png,入る価値がなかった,売り。横ばいの真ん中で売り。上下どちらにも行かず 67 時間後に損切り
+L40,docs/research/bb_playbook/r54/L40.png,入る価値がなかった,売り。60分足が上の帯に沿って強く上げている最中の売り。2 時間で損切り
+L41,docs/research/bb_playbook/r54/L41.png,,売り。60分足の山が丸くなり中の線を割った後、4時間足の平均は下向き。利確 +362
+L42,docs/research/bb_playbook/r54/L42.png,,売り。L41 の翌日、60分足の中の線の下で戻りが止まった所。利確 +351
+L43,docs/research/bb_playbook/r54/L43.png,入るタイミングが悪い,売り。4時間足は下げ。1分足は先に 35 pips 下げたが 1 本の急な上げで損切り。その後に大きく下げた
+L44,docs/research/bb_playbook/r54/L44.png,,売り。60分足が強く戻した後の売り。10 日横ばいで +15 のまま終了
+L45,docs/research/bb_playbook/r54/L45.png,,売り。4時間足の平均まで戻した所。途中 122 pips の損切りの近くまで上げた。10日で終了 +149
+L46,docs/research/bb_playbook/r54/L46.png,入る価値がなかった,売り。4時間足は大きな陽線で戻し中、60分足は中の線の上で上げ。逆らった売りで 8 時間で損切り
+L47,docs/research/bb_playbook/r54/L47.png,,売り。1/18 の日銀で跳ねた直後、上の帯の外。10日で終了 +39
+L48,docs/research/bb_playbook/r54/L48.png,,売り。日銀の後の戻りの山。損切り 139 pips。10日で終了 +36
+L49,docs/research/bb_playbook/r54/L49.png,,買い。4時間足は上げ、60分足が中の線の下まで押して横ばいになった所。利確 +111
+L50,docs/research/bb_playbook/r54/L50.png,,買い。60分足の下げが止まり底で 3 回支えられた後。利確 +118
+L51,docs/research/bb_playbook/r54/L51.png,,買い。L50 の続き、下の帯で長い下ひげ。利確 +135
+L52,docs/research/bb_playbook/r54/L52.png,入るタイミングが悪い,買い。3/10 の雇用統計で 1分足が 80 pips 落ちた直後の小さい戻りで買い、24 分で損切り
+L53,docs/research/bb_playbook/r54/L53.png,入るタイミングが悪い,買い。週明けの窓で下に開いた最初の足で買い、48 分で損切り。その後 1分足は入った値段より上まで戻した
+L54,docs/research/bb_playbook/r54/L54.png,勢いがなく逃げる所だった,売り。4時間足は下げ。1分足で 41 pips(損切り幅と同じ)下げてから上に返して損切り
+L55,docs/research/bb_playbook/r54/L55.png,入る価値がなかった,売り。4時間足も 60分足も上げで、上の帯に沿って上がっている所の売り
+L56,docs/research/bb_playbook/r54/L56.png,入る価値がなかった,買い。60分足は山から急に落ちて下向きの中の線の下。25 pips 戻しただけで安値を更新
+L57,docs/research/bb_playbook/r54/L57.png,,買い。60分足が下の帯で 2 日横ばい、その後 4/28 の日銀で上げて利確
+L58,docs/research/bb_playbook/r54/L58.png,入る価値がなかった,買い。60分足は下向きの中の線の下で高値を切り下げ。2 時間で損切り
+L59,docs/research/bb_playbook/r54/L59.png,,買い。60分足の下の帯で止まって返した所。上下に振れて 10日で終了 +53
+L60,docs/research/bb_playbook/r54/L60.png,入る価値がなかった,買い。データの穴(7/1〜7/9)の直後で、4時間足は窓で平均の下に落ちた所。場面として当てにならない
+L61,docs/research/bb_playbook/r54/L61.png,入る価値がなかった,買い。60分足は山から落ちて下の帯、下向きの中の線の下。14 時間で損切り
+L62,docs/research/bb_playbook/r54/L62.png,入る価値がなかった,買い。60分足は高値を切り下げ中。1分足は 10 pips 上げただけで急落
+L63,docs/research/bb_playbook/r54/L63.png,,買い。大きく落ちた後 60分足の下の帯で止まり、中の線まで戻した所。利確 +137
+L64,docs/research/bb_playbook/r54/L64.png,,買い。指標で落ちた直後、60分足の下の帯の外。10日で終了 +210
+L65,docs/research/bb_playbook/r54/L65.png,,売り。4時間足は下げ、60分足が上の帯まで戻した所。利確 +154
+L66,docs/research/bb_playbook/r54/L66.png,,売り。12 月の大きな下げの戻りの山、4時間足の平均の所。利確 +482
+L67,docs/research/bb_playbook/r54/L67.png,,売り。L66 の翌日、60分足が中の線の下で横ばい。利確 +385
+L68,docs/research/bb_playbook/r54/L68.png,,売り。L67 の翌日、同じ横ばいの上の端。利確 +402(L66〜L68 は 1 つの下げ)
+L69,docs/research/bb_playbook/r54/L69.png,入るタイミングが悪い,売り。大きく下げた後 60分足がとても狭く縮み、じわじわ上げている所。1分足も上げの途中で売り
+L70,docs/research/bb_playbook/r54/L70.png,,売り。60分足の急な山の後、中の線に戻った所。利確 +298
+L71,docs/research/bb_playbook/r54/L71.png,入る価値がなかった,買い。60分足は山から陰線が続き中の線の下。3.4 時間で損切り
+L72,docs/research/bb_playbook/r54/L72.png,勢いがなく逃げる所だった,買い。入った後 +100 pips(損切り幅の約 2 倍)まで上げたが、7 日後に指標の 1 本で損切り
+L73,docs/research/bb_playbook/r54/L73.png,勢いがなく逃げる所だった,買い。+100 pips 近くまで上げてから 6 日横ばい、L72 と同じ指標の足で損切り
+L74,docs/research/bb_playbook/r54/L74.png,勢いがなく逃げる所だった,買い。+45 pips(損切り幅と同じ)まで上げてから戻り、同じ指標の足で損切り

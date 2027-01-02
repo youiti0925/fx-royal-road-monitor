@@ -1,0 +1,28 @@
+id,value,basis
+A01,zigzag on wicks; D 3xATR / H4 2xATR / H1 1.5xATR,AI assumption (task): K13/K16 give no size
+A02,daily leg top = 60-bar high (fewer if data shorter); one active leg = latest of either side,AI assumption
+A03,leg ends when its top is exceeded,AI assumption
+A04,zone band 38.2-61.8%,AI assumption: K31 says 50-61.8
+A05,H1 lows may be 0.5 ATR lower than the previous; neckline = highest high between first and last low,AI assumption
+A06,pattern height >= 3 H1 ATR,AI assumption
+A07,K28 next-candle continuation not applied,AI assumption (task definition; deviation from K28)
+A08,retest within 24 H1 bars; touch 0.3 ATR; void at close below neckline - 1.0 ATR,AI assumption for 24 and the void; K43 gives depth 0.3-1.0
+A09,stop buffer 0.5 H1 ATR,K53 gives 0.5 ATR for trendlines; used here for a retest/pattern low = AI assumption
+A10,T1 = nearest H4 swing high above entry (else leg top),AI assumption (task); K57 names a real objective
+A11,exit x3 half/half with stop to entry after T1,AI assumption
+A12,time limit 20 trading days,AI assumption
+A13,H4 / H1 trend direction (K07) and weekly are not judged,AI assumption: only the daily leg gives direction
+V01,v2: pattern starts at the lowest H1 low since the leg top; later lows by H1 zigzag 3xATR; each >= that low - 0.5 ATR,AI assumption (task)
+V02,v2: confirming body >= 1.0 ATR of the break bar; K42 wick clause not applied,K42 gives 1.0; which ATR bar and no wick test = AI assumption
+V03,v2: K28 'continues' = next bar closes above the break close; E-break only,AI assumption for the test; K43 for retest
+V04,v2: T1 = neckline + pattern height; T2 = leg top,K57 (measured move); choosing it over 'major S/R' is AI assumption
+V05,v3 H: confirming body >= 0.5 ATR,AI assumption: not in the materials (K42 says 1.0); added after the v2 failure
+V06,v5: pattern lows within 0.5 x daily ATR above the pullback low; more than 4 = skip,K34 gives 0.5 ATR; daily ATR and the max of 4 are AI assumptions
+V07,v5: neckline break within 10 trading days of the pullback low,AI assumption
+V08,v5: skip the leg if a daily range >= 2.5 x daily ATR lies between top and pullback low,K06 wording; the number is an AI assumption
+V09,v6: timeframe sets D/H1 H4/M15 H1/M5 with the v5 numbers carried over in bars and ATR multiples,AI assumption (task); K09 gives only higher->lower
+V10,v6: direction filter = close vs 20-bar average and latest confirmed zigzag swing on D (scale B) or H4 (scale S),K08 gives the rule; this definition is an AI assumption
+V11,v6: time limit 10 (B) and 3 (S) trading days; 24-bar retest window in pattern bars,AI assumption
+V12,v7: direction = close vs 20-bar average and average rising/falling vs 5 bars earlier,K08 rule; definition AI assumption
+V13,v7: 2:1 test uses the leg extreme (T2) as reward,K57 allows the major opposite S/R; choosing it for the test is AI assumption
+V14,v7: crash rule also shown switched off for B and S,AI assumption

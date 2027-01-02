@@ -1,0 +1,5 @@
+# experiment only / not traded / AI-assumed. Entry "a" trades, no outcome columns. Same build as dride72/dride80 (daily SMA20 slope, box <= 1.0 ATR14(4h), 60m close beyond box, next 5m close, stop = last 12 5m bars, 24h spacing per side and length,
+# 4h and 60m side/slope in the breakout direction); box length 10 / 16 only. Removed: same side within 6h of one of the 152 seen scenes; same side and same entry time = one row (shorter box kept). state 見送り: stop width under 3 pips.
+name,side,box,signal_utc,in_utc,in_price,stop,R_pips,t2,state,line,box_top,box_bot
+N001,BUY,10,2022-07-13 13:00:00,2022-07-13 13:05:00,137.625,136.962,66.3,138.951,置ける,137.252,137.252,136.932
+N002,BUY,16,2022-10-17 20:00:00,2022-10-17 20:05:00,149.055,148.871,18.4,149.423,置ける,148.901,148.901,148.57

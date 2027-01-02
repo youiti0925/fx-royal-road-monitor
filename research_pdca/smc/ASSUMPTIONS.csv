@@ -1,0 +1,19 @@
+id,what_is_not_defined,used_here (AI assumption — owner to decide),alternative_1,alternative_2,alternative_3,status
+A01,Which two frames (p4 pictures daily+15m; p9 pictures 1H),"all three shown: D>M15, H4>M15, H1>M5",daily + 15m only,1H + 5m only,1H + 1m,owner to decide
+A02,Swing size,"3 bars each side, every frame",2 bars,5 bars,by size in ATR,owner to decide
+A03,'明確にブレイク',candle CLOSE beyond,wick is enough,close beyond by 0.x ATR,two closes,owner to decide
+A04,Momentum body multiple (deck says 2〜3),2 × previous body,3 ×,2 × average of last 10 bodies,,owner to decide
+A05,'急激' size floor (previous candle can be tiny),body also >= 1 × ATR14,no floor,1.5 × ATR14,,owner to decide
+A06,Which momentum candle when a wave has several,the first after the origin,the largest,the last before the break,,owner to decide
+A07,"'重なる': box (p6) and FVG (p7) of one candle only TOUCH, p8 draws them overlapping",box whose candle left a gap; entry when price is back through the gap into the box,another candle's gap overlapping the box (row p9-other-gap),enter anywhere in gap or box,,owner to decide
+A08,Order: p8 picture = hunt then box then return; p9 steps = box then arrival then hunt/CHoCH,both shown (p8 and p9 rows); pictures use p8,p9 only,p8 only,p8 inside a higher-frame box,owner to decide
+A09,Support line whose stops are grabbed,"2 swing lows within 0.3 ATR, within 96 bars, not closed below",3 touches,a single swing low,previous day high/low,owner to decide
+A10,"How deep / how fast the spike (vs a plain break, p10)","any depth, close back within 3 bars",same bar only,depth <= 1 ATR,within 8 bars,owner to decide
+A11,Confirming candle when no CHoCH is required,up candle closing above previous close and above box bottom,pin bar / engulfing,any close back above box top,,owner to decide
+A12,'少し外側',spread + 1 pip,0.5 ATR of lower frame,below the hunt wick,5 pips,owner to decide
+A13,Target (NOT in the deck),"T-a and T-b side by side, not tuned",T-a previous high the origin broke,T-b nearest opposing box / weak level,fixed multiple of stop,owner to decide
+A14,How long to wait after touch / after the hunt,96 lower-frame bars; momentum and CHoCH within 24 bars of the hunt,same day,48 bars,no limit,owner to decide
+A15,Is a box used twice,first return only,until broken,two returns,,owner to decide
+A16,Box no longer valid,higher-frame close below the box (p9); lower-frame close below before entry (p8),any wick below,trend flips,,owner to decide
+A17,Higher-frame trend,direction of last break (BOS or CHoCH),only after a BOS in the new direction,,,owner to decide
+A18,Trading hours / news,none,London+NY only,skip news,,owner to decide

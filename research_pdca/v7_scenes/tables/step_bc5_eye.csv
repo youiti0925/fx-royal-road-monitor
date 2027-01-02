@@ -1,0 +1,17 @@
+name,blind,seen_before,eye_stops,eye_breaks
+BC5_01,S07,yes,2,3
+BC5_02,S05,yes,1,2
+BC5_03,S11,yes,2,2
+BC5_04,S06,yes,2,0
+BC5_05,S02,no,2,1
+BC5_06,S08,no,3,0
+BC5_07,S12,no,3,2
+BC5_08,S15,no,3,2
+BC5_09,S10,no,2,3
+BC5_10,S01,no,3,2
+BC5_11,S14,no,1,0
+BC5_12,S04,no,3,2
+BC5_13,S03,no,3,2
+BC5_14,S16,no,1,0
+BC5_15,S13,no,2,2
+BC5_16,S09,no,2,1

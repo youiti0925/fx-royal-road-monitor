@@ -1,0 +1,11 @@
+id,item,value,source
+A1,which highs/lows are targets,wave_marks B (2 x ATR14 reversal) on H4 for H1 rides and daily for H4 rides,AI assumption — owner to decide (set in the task; materials say only 直近の主要S/R)
+A2,which of them,nearest beyond the entry price (not the most recent one; no age limit),AI assumption — owner to decide (Q7 says 直近)
+A3,history,marks from 2022-02-11 only; older highs are not known,AI assumption — owner to decide
+A4,fill,limit at the level on minute bid high (ask low for short); no spread margin; 0.5 pips extra,AI assumption — owner to decide
+A5,half take-profit,half off at the level,AI assumption — owner to decide (CORE K59)
+A6,ladder,second half at the next level above (known when the first is reached),AI assumption — owner to decide (CORE K59)
+A7,break-even,after the first level: off on a bar close beyond the entry price,AI assumption — owner to decide (CORE K59)
+A8,no level,keep the X0 exit,AI assumption — owner to decide
+A9,RR minimum,not applied,AI assumption — owner to decide (material says 1:2; M255-M258)
+A10,control R,uniform random bar among bar closes with open profit > 0; 1000 draws,set in the task text; AI assumption — owner to decide

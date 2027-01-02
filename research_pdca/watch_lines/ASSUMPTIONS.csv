@@ -1,0 +1,14 @@
+id,what,value,basis,status
+A01,"same price" for two swing points (L1/L3) and duplicate removal,0.5 x H4 ATR14 at the later point,borrowed from K34 (double top tolerance); K37 says width is not stated,AI assumption - owner undecided
+A02,price of an L1/L3 line,mean of the two points,none,AI assumption
+A03,which earlier point is paired,most recent same-kind point within 0.5 ATR with no break of the level in between,"K36 says held twice; pairing rule not stated",AI assumption
+A04,no look-back limit for the earlier point,any age inside the data,none,AI assumption
+A05,duplicate L1/L3,no new line while an alive line of that method is within 0.5 ATR,none,AI assumption
+A06,break of a line,H4 close beyond by 0.3 ATR and next H4 close still beyond,"K28 (next candle continuing read as: next close still beyond)",materials + AI reading
+A07,line life,"first break flips the role; a second break (back) ends it",task + K36; end rule not in materials,AI assumption
+A08,daily lines (L2),every daily swing high/low (2 x daily ATR); no duplicate removal; breaks judged on H4,task; not in CORE.csv,AI assumption
+A09,swing size,L1 2xATR (marks B); L3 3xATR (marks A); L2 daily marks B,K16: swing size not stated,AI assumption - owner undecided
+A10,touch,"bar reaches within 0.25 ATR of the line (or past it) coming from the line's working side; previous bar was not there; previous touch decided",task says within 0.25 ATR; wicks and straight crosses also counted so breaks are not missed,AI assumption
+A11,bounce,price 1.0 ATR away from the line before a break (touch bar: close only),task,AI assumption
+A12,random comparison,"same start bars, uniform price in low-high of previous 360 H4 bars (60 trading days), same life and touch rules, 1000 draws, seeds 0-999",task; 60 days read as trading days,AI assumption
+A13,warm-up,no data before 2022-02-11 is used,task data range,limit

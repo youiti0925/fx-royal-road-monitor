@@ -1,0 +1,26 @@
+# give-back rows (long_pull=1, mfe_R>=2, X0 stop/life_end): first of each month, then earliest others; filled with X0 target rows if under 24. row = 0-based data row of dride2_entries.csv
+picture,row
+E01.png,28
+E02.png,30
+E03.png,35
+E04.png,46
+E05.png,102
+E06.png,110
+E07.png,134
+E08.png,138
+E09.png,140
+E10.png,148
+E11.png,172
+E12.png,180
+E13.png,186
+E14.png,195
+E15.png,242
+E16.png,243
+E17.png,245
+E18.png,276
+E19.png,328
+E20.png,374
+E21.png,414
+E22.png,415
+E23.png,479
+E24.png,480

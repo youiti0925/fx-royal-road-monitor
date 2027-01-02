@@ -1,0 +1,6 @@
+state,frame,share_pct,share_of_H1_decision_bars_pct,boxes
+N1,H4,7.5,7.5,13
+N2,H4,11.6,11.7,27
+N3,H1,40.0,40.0,
+N3 flat part,H1,39.9,,
+N3 tangled part,H1,1.3,,

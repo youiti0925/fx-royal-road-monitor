@@ -1,0 +1,10 @@
+{
+ "data_end": 1797954600,
+ "discovery_start": 1791147600,
+ "rule_ja": "トリガ足の終値の時刻で分ける。開始を含み、次の開始を含まない",
+ "validation_start": 1795989600,
+ "weeks_in_split": {
+  "DISCOVERY": 8.0,
+  "VALIDATION": 3.4
+ }
+}

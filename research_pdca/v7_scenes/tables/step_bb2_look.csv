@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB2_01.png,K24 K43,yes,深さ全部×・戻り3回×は目と合う。押し返し○は上ヒゲが小さい(実体の0.3)
+docs/research/v7_scenes/step_bb/BB2_02.png,K24 K43,weak,線の上で持ち合い。K24○だが押し返し×。K43○は反発が弱い
+docs/research/v7_scenes/step_bb/BB2_03.png,K24 K43,no,帯の下で抑えられて下げたように見えるが押し返し×(触れた足は陽線、次の足も条件外)。緑(今の文の深さ0.98○)は返した足1本の幅で、戻りの深さではない。茶は1.24×
+docs/research/v7_scenes/step_bb/BB2_04.png,K24 K43,weak,押し返し○の2本後に線を8pips下抜けている
+docs/research/v7_scenes/step_bb/BB2_05.png,K24 K43,no,戻った後の大きい陰線が押し返しに見えるが、触れた足と次の足しか見ないので×
+docs/research/v7_scenes/step_bb/BB2_06.png,K24 K43,weak,介入の夜。押し返し○は実体がほぼ無い足
+docs/research/v7_scenes/step_bb/BB2_07.png,K24 K43,yes,もみ合い。押し返し×は目と合う
+docs/research/v7_scenes/step_bb/BB2_08.png,K24 K43,yes,押し返し○は目と合う(前回目と合わなかったX2732。定義は絵に合わせて直していない)。名前の付く足は無し
+docs/research/v7_scenes/step_bb/BB2_09.png,K24 K43,yes,"9,585行に無い出来事。足した列は無し。前の答えは目と合う"
+docs/research/v7_scenes/step_bb/BB2_10.png,K24 K43,yes,"9,585行に無い出来事。足した列は無し。前の答えは目と合う"
+docs/research/v7_scenes/step_bb/BB2_11.png,K24 K43,yes,"9,585行に無い出来事。足した列は無し。前の答えは目と合う"
+docs/research/v7_scenes/step_bb/BB2_12.png,K24 K43,yes,"9,585行に無い出来事。足した列は無し。前の答えは目と合う"
+docs/research/v7_scenes/step_bb/BB2_13.png,K24 K43,no,線から離れず帯の中と上を横ばい。戻りに見えないのに深さ(場面の足)と回数が両方○
+docs/research/v7_scenes/step_bb/BB2_14.png,K24 K43,yes,浅い戻り。押し返し×でよい
+docs/research/v7_scenes/step_bb/BB2_15.png,K24 K43,yes,押し返し×は目と合う
+docs/research/v7_scenes/step_bb/BB2_16.png,K24 K43,weak,横ばいの中の小さい足が押し返し○
+docs/research/v7_scenes/step_bb/BB2_17.png,K24 K43,weak,斜めの線。押し返し○は小さい足
+docs/research/v7_scenes/step_bb/BB2_18.png,K24 K43,weak,横ばいの中の同時線が押し返し○
+docs/research/v7_scenes/step_bb/BB2_19.png,K24 K43,no,緑(2.85ATR)は返した足の大陽線そのものの幅(28.8pips)。戻りの深さではない。茶は13.9pips
+docs/research/v7_scenes/step_bb/BB2_20.png,K24 K43,yes,帯の下の小さい上ヒゲ足で押し返し○。戻り3回×も合う
+docs/research/v7_scenes/step_bb/BB2_21.png,K24 K43,weak,同時線で押し返し○。後で線を3.8pips上抜け
+docs/research/v7_scenes/step_bb/BB2_22.png,K24 K43,weak,ヒゲが実体の0.03でも押し返し○。最低の長さが無いため
+docs/research/v7_scenes/step_bb/BB2_23.png,K24 K43,weak,同時線で押し返し○。後で線まで戻る
+docs/research/v7_scenes/step_bb/BB2_24.png,K24 K43,weak,緑(7.0)は線に触れる前の下げを測っている(茶は4.9)。週明けの窓あり

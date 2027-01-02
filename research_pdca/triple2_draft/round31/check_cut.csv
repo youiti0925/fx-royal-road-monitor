@@ -1,0 +1,9 @@
+﻿version,time,side,kind,row_same,record_same,entries_before_same
+req,2022-03-03 15:15:00,short,A,True,True,True
+req,2022-06-02 07:45:00,short,B,True,True,True
+req,2024-01-24 04:00:00,short,S,True,True,True
+req,2024-01-12 01:45:00,short,B,True,True,True
+req,2025-06-06 00:45:00,long,S,True,True,True
+shapes,2022-02-02 21:00:00,long,A,True,True,True
+shapes,2022-08-04 16:15:00,short,B,True,True,True
+shapes,2023-11-06 08:00:00,long,S,True,True,True

@@ -1,0 +1,24 @@
+name: Study Gate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  study_gate_tests:
+    name: Study gate tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pytest
+        run: pip install "pytest>=8.0"
+
+      - name: Run the study gate tests
+        run: python -m pytest tests/test_study_gate.py

@@ -1,0 +1,14 @@
+id,what,value,basis,status
+N01,near stop = neckline,"body close back beyond the neckline, next open","K36 (old ceiling acts as floor) + K33 (body close through neckline completes the shape) + K53 (beyond the body break of the horizontal line); designer's reading",AI assumption - owner undecided
+N02,neckline buffer,none,AI (K14: body close),AI assumption
+N03,far stop kept as hard backstop,initial shape stop on touch,task,AI assumption
+F11,F1 wait,bars from first bottom to entry bar,task; no material,AI assumption
+F12,F1 new extreme,"bar high above entry bar high, checked once",task; wording AI,AI assumption
+F21,F2 MACD periods,12/26/9 on shape frame,"K46: not in the material",AI assumption - owner undecided
+F22,F2 shrink count,3 closes,task,AI assumption
+F23,F2 'not at a new extreme',none of the 3 bars made a new high since entry; signed histogram falls also count when on the wrong side,AI,AI assumption
+F31,F3 arm,best profit >= N distance (> 0),task,AI assumption
+F32,F3 giveback,bid close below half of best open profit,task,AI assumption
+W01,flow filter,"skip if 24 h approach up to the first bottom is against the trade (1440 M1 bars)","situation2 A24dir, found on reused data",hypothesis - AI assumption
+E01,E1 entry,enter at the second bottom,"NOT in the materials; CORE K33 says the opposite",AI assumption - owner undecided
+X01,"bands, shapes, sizes, stairs, costs","as entry3 / run_cut ASSUMPTIONS",carried,AI assumption

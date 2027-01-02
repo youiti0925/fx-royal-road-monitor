@@ -1,0 +1,12 @@
+id,item,value,margin_on_12_reference_boxes,status
+E1,Middle crossings (closes) at least,4,"does not separate (range 5..18, not 5..10); 1 below the smallest range",AI assumption from the designer's eye on 12 boxes — owner to decide
+E2,Share of closes in upper half within 50% +/-,0.20,"range max 0.15; margin 0.05; rejects only ref1 (0.30). Gap to next not box (0.17) is too thin to use",AI assumption from the designer's eye on 12 boxes — owner to decide
+E3,|mean close 2nd half - 1st half| / height at most,0.22,"range max 0.18, rejected not boxes 0.27 and 0.37; margin 0.04 / 0.05",AI assumption from the designer's eye on 12 boxes — owner to decide
+E4,Bars within top 15% and within bottom 15% at least (each),2,"range min 3, ref3 has 1; margin 1 / 1. Adjacent bars count separately",AI assumption from the designer's eye on 12 boxes — owner to decide
+E5,Longest one-way leg / block length at most (leg ends on a 50%-of-height reversal),0.50,"range max 0.38, rejected not boxes 0.64 and 0.98; margin 0.12 / 0.14",AI assumption from the designer's eye on 12 boxes — owner to decide
+E6,Edge zone,15% of height,not tuned (given in the task),AI assumption from the designer's eye on 12 boxes — owner to decide
+E7,Smallest height,3 ATR14 (median over block),"does not separate; range min 3.9; margin 0.9 (same as old A4)",AI assumption from the designer's eye on 12 boxes — owner to decide
+E8,Minimum length E / E-early,24 / 12 bars (both frames),smallest reference range is 27 bars; margin 3,AI assumption — owner to decide
+E9,End of box,first close more than 0.25 ATR14 beyond an edge,not tested on the references,AI assumption — owner to decide
+E10,Start of block,earliest small turn (5 bars each side) since the last box ended whose stretch passes all tests; at most 150 bars back,not tested,AI assumption — owner to decide
+E11,Edges,highest high / lowest low; frozen at the bar it first qualifies,not tested,AI assumption — owner to decide

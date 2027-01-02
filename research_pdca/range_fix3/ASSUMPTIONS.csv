@@ -1,0 +1,9 @@
+id,item,value,nearest_box_kept_side,nearest_box_rejected_side,status
+F1,Band height at most,6.0 ATR14,"RANGE E24 = 5.97 (margin 0.03)","NOT E8 = 6.37 (margin 0.37; also fails crossings). Nearest rejected by height alone: NOT E11 = 10.41 (margin 4.41)",AI assumption from the designer's eye — owner to decide
+F2,Midline crossings at least,6,"RANGE E5 = 6 (margin 0)","NOT E19 / E34 / E35 = 5 (margin 1). Daily RANGE D1 = 5 is REJECTED",AI assumption from the designer's eye — owner to decide
+F3,|drift| at most,0.25,"RANGE E1 = 0.2484 (margin 0.0016)","NOT E2 = 0.2535 (margin 0.0035; also fails height). Nearest rejected by drift alone: NOT E28 = 0.277 (margin 0.027)",AI assumption from the designer's eye — owner to decide
+F4,Other tests kept from E,"upper share 50%+/-20%; >=2 bars in each 15% edge zone; longest leg <=0.50; height >=3 ATR; >=24 bars",see range_fix2/ASSUMPTIONS.csv,,AI assumption — owner to decide
+F5,Start of block,"leg that arrived must have ended: arrival side = last earlier close outside the band; from below the start is a high turn still within 15% of the ceiling, from above a low turn within 15% of the floor; earliest such turn (max 150 bars back)",not fitted,"costs 3 of the 11 RANGE boxes (tables/my_ranges_coverage.csv)",AI assumption — owner to decide
+F6,Re-check while open,"all tests on the whole block at every bar; first failure ends the box; E's break rule (close 0.25 ATR beyond the edges frozen when known) kept",not fitted,,AI assumption — owner to decide
+F7,Immediate measure windows,"N = 20 and 40; strip colour scales ratio 0..0.4, height 4..11 ATR",no thresholds chosen,,AI assumption — owner to decide
+F8,Clear trend (description only),"hindsight line between big turns (3 ATR reversal) >=8 ATR tall and >=30 bars, not touching a RANGE box",not fitted,,AI assumption — owner to decide

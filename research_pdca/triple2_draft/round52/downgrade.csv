@@ -1,0 +1,9 @@
+study,id,now,should_be,severity,where,reason,count
+small,K22,implemented,missing,高,small_wave/code/charts.py:212 (line_tf)・228 (lines_panel);README.md,入りの理由に数えた「3回以上止まった値段」の水平線を絵に描いていない。作る線の一覧(README)にも無い。斜めの線は根拠に数えていない線(値段の逆側)を太く描く,根拠に数えた 236/268・154/172。理由がこの線だけ 46・38。転換の線が無い入り 127・92 のうち、描いた斜めの線が使った線でない 99・73
+small,K28,implemented,missing(一部だけ),高,small_wave/code/candidates.py:145・164・180・271;shapes.py:70,次の足が続かなかった抜けを「抜けていない」と数えながら、同じ線の後の抜けは「もう抜けた」として二度と見ない。2つの読みが混ざっている。戻りへの当て方は資料の戻りの例(doctrine 636行)と食い違うのに A122 の basis が material,後の抜けも見ると 268→410・172→278
+small,K47,implemented,missing(一部だけ),中,small_wave/code/rules.py:260・264,「チャートの形」がいつも賛成(+1)。根拠B が × (底が1つ・高さの違う2つ目)の入りでも +1。「損切りの置き方」も通った入りでは必ず +1,形が×なのに賛成 20/268・10/172
+small,K43,implemented,implemented のまま・ただし書きを足す(深さと回数は ret_ideal 列に記録している),低,small_wave/code/candidates.py:retests;run.py:record,CORE K43 の深さ ATR×0.3〜1.0 を今の測り方(抜けた後の端から)で満たす戻りがほとんど無い。FIDELITY にその数が書いてない。測り方が資料に無い事も書いてない(大きい波は3通り記録),範囲の中 3/119・0/79(抜けた足の終値から測ると 47・28)
+small,K17,implemented,missing(一部だけ),中,small_wave/code/rules.py:judge の A100;shapes.py,旗・三角・くさびの線は所有者の線の決まり(20本以上・端を除くタッチ2回)に当てていないのに A100 で「根拠の線」に数える。大きい波の FIDELITY には「当てていない」と書いてあるが小さい波には無い。測った結果: 旗・三角のうち決まりに合う線は少ない(接触はATR×0.3で数えた),合う 10/86・4/56。その線だけが理由 6・6
+big,K43,implemented,missing,高,big_wave/code/record.py:218,戻りの深さを kind B だけで測る。今残っている戻りは全部 kind T(旗・三角)なので深さが空。FIDELITY の「全部の入りに記録」は事実と違う,深さが記録された戻り 0/3
+big,K28,implemented,missing(一部だけ),高,big_wave/code/finder.py:330;shapes.py:68,小さい波と同じ(続かなかった最初の抜けが後の抜けを消す),13→17・11→13
+big,K22,implemented,missing(一部だけ),中,big_wave/code/record.py:255;charts.py:line_picture,51回目の対象ではないが確認した。利確の所の線と、値段の逆側の線を「反発を裏付ける線」として使い、そのまま描いている,3/13

@@ -1,0 +1,13 @@
+scene,set,size,row,decision_utc,decision_jst,side,price,K01,K02,K03,K05,K09,K20,K25,K27,K28,K38,K40,K41,K42,K43,K44,K45,K47,K48,K49,K50,K52,K54,K59
+BIG1,item_check,BIG,53,2022-04-19 09:00:00,2022-04-19 18:00:00,買い,128.311,yes,no,unknown,unknown,no,no,no,no,yes,unknown,no,yes,no,no,no,yes,yes,yes,unknown,no,no,yes,unknown
+BIG2,item_check,BIG,287,2022-11-24 06:00:00,2022-11-24 15:00:00,買い,138.928,no,no,unknown,unknown,no,no,no,no,no,unknown,no,yes,no,no,yes,no,yes,yes,unknown,no,yes,yes,unknown
+BIG3,item_check,BIG,354,2023-01-30 04:00:00,2023-01-30 13:00:00,売り,129.911,yes,no,unknown,no,no,no,no,no,no,unknown,no,yes,yes,no,yes,unknown,yes,yes,unknown,unknown,yes,yes,unknown
+SMALL1,item_check,SMALL,221,2022-04-13 07:15:00,2022-04-13 16:15:00,買い,126.209,yes,no,unknown,unknown,no,no,no,no,no,unknown,no,yes,no,no,no,yes,yes,no,unknown,no,no,yes,unknown
+SMALL2,item_check,SMALL,1189,2022-11-23 06:15:00,2022-11-23 15:15:00,買い,141.383,no,no,unknown,unknown,no,no,no,no,yes,unknown,no,yes,no,no,yes,unknown,yes,yes,unknown,no,yes,yes,unknown
+SMALL3,item_check,SMALL,1467,2023-01-30 15:15:00,2023-01-31 00:15:00,売り,130.203,yes,no,unknown,no,no,no,yes,unknown,unknown,unknown,no,yes,no,unknown,yes,no,yes,yes,unknown,no,yes,yes,unknown
+BIG4,seed 20270101,BIG,601,2023-09-18 08:00:00,2023-09-18 17:00:00,買い,147.722,no,no,unknown,unknown,yes,no,no,no,no,unknown,yes,yes,yes,no,yes,unknown,yes,yes,unknown,yes,yes,yes,unknown
+BIG5,seed 20270101,BIG,605,2023-09-22 16:00:00,2023-09-23 01:00:00,買い,148.24,yes,no,unknown,unknown,no,no,no,yes,no,yes,no,no,no,no,no,yes,yes,yes,unknown,no,yes,yes,unknown
+BIG6,seed 20270101,BIG,324,2023-01-03 14:00:00,2023-01-03 23:00:00,売り,130.655,no,no,unknown,no,no,no,no,no,no,unknown,no,no,no,no,no,yes,yes,yes,unknown,no,yes,yes,unknown
+SMALL4,seed 20270101,SMALL,1973,2023-05-29 03:00:00,2023-05-29 12:00:00,買い,140.519,yes,no,unknown,unknown,no,no,no,no,no,unknown,no,yes,no,no,no,unknown,yes,yes,yes,unknown,yes,yes,unknown
+SMALL5,seed 20270101,SMALL,2533,2023-10-17 00:45:00,2023-10-17 09:45:00,売り,149.549,no,no,unknown,no,no,no,no,no,yes,yes,no,yes,yes,no,yes,unknown,yes,yes,unknown,unknown,yes,yes,unknown
+SMALL6,seed 20270101,SMALL,1102,2022-11-01 03:15:00,2022-11-01 12:15:00,買い,148.287,yes,no,unknown,unknown,no,no,no,no,no,unknown,no,yes,no,no,yes,unknown,yes,yes,unknown,unknown,yes,yes,unknown

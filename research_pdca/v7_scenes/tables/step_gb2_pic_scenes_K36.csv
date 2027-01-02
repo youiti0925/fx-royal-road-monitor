@@ -1,0 +1,9 @@
+替わり方,順,id,替わった主の行,番号の除外後,種,選び方
+○→×,1,X6763,16,15,20270114,id順に並べて random.Random(種).sample
+○→×,2,X5007,16,15,20270114,id順に並べて random.Random(種).sample
+○→×,3,X3460,16,15,20270114,id順に並べて random.Random(種).sample
+○→×,4,R1448,16,15,20270114,id順に並べて random.Random(種).sample
+×→○,1,X5998,45,45,20270114,id順に並べて random.Random(種).sample
+×→○,2,R1435,45,45,20270114,id順に並べて random.Random(種).sample
+×→○,3,R2562,45,45,20270114,id順に並べて random.Random(種).sample
+×→○,4,X3717,45,45,20270114,id順に並べて random.Random(種).sample

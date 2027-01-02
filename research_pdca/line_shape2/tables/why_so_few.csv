@@ -1,0 +1,19 @@
+measure,bin_H4ATR,shapes,of,chance
+d_right,"(-1.0, 0.25]",0,,
+d_right,"(0.25, 0.5]",50,,
+d_right,"(0.5, 1.0]",81,,
+d_right,"(1.0, 2.0]",129,,
+d_right,"(2.0, 3.0]",110,,
+d_right,"(3.0, 5.0]",169,,
+d_right,"(5.0, inf]",316,,
+d_any,"(-1.0, 0.25]",19,,
+d_any,"(0.25, 0.5]",72,,
+d_any,"(0.5, 1.0]",121,,
+d_any,"(1.0, 2.0]",213,,
+d_any,"(2.0, 3.0]",134,,
+d_any,"(3.0, 5.0]",146,,
+d_any,"(5.0, inf]",150,,
+not at band: at H4 swing point (all),,453,855.0,460.5
+not at band: at H4 swing point (last6),,136,855.0,157.5
+at band: at H4 swing point (all),,50,56.0,28.0
+at band: at H4 swing point (last6),,34,56.0,8.0

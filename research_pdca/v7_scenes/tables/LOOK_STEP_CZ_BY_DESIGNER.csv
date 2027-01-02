@@ -1,0 +1,54 @@
+picture,match,reason
+docs/research/v7_scenes/step_cz/K23_X3088.png,yes,買い。1 時間足の 132.884 に 4 回止まった所が見える。入る値段はその 4 pips 上。K23 ○ は合う
+docs/research/v7_scenes/step_cz/K23_X2742.png,yes,買い。136.101 は何度も上下に抜かれ、止まりは 2 回だけ。K23 × は合う
+docs/research/v7_scenes/step_cz/K24_X3056.png,no,売り。132.731 を下に抜けて、線の 1 pip 手前まで戻って返している。「まだ」は目と合わない。帯が 0.96 pips で、戻りの数え方 1 pip より狭いのが原因
+docs/research/v7_scenes/step_cz/K24_R0220.png,no,買い。143.519 の帯に戻り、07:40 に長い下ひげ、07:45 に帯から上へ閉じた足が出た。目では帯での反転が出ている。× は合わない。「帯の外で閉じたひげの足」しか反転と認めないのが原因
+docs/research/v7_scenes/step_cz/K24_R2021.png,yes,買い。20:00 の足がひげで 132.395 まで戻り、次の足が大きく返した。○ は合う。入る値段は線から 11 pips 上
+docs/research/v7_scenes/step_cz/K24_X3231.png,half,売り。線を抜けた後、帯から離れずにもみ、133.715 まで戻って大きい陰線で包んだ。戻りの形としては「まだ」だが、帯で反転の足を見た、という K24 の要求なら ○
+docs/research/v7_scenes/step_cz/K24_X3056.png,half,(直し後)○ になった。でも字「帯へ戻った足・ひげで返された足」が肝心の足に重なって見えない。利確までの幅で縦がつぶれている。描き直し
+docs/research/v7_scenes/step_cz/K24S_R0220.png,half,買い。○ になったが、根拠は 2 時間半前の 05:20 の足。入る直前に帯へ戻った 07:40 の長い下ひげには丸が無い。入る直前の戻りで見るべき
+docs/research/v7_scenes/step_cz/K24S_R2021.png,yes,買い。20:00 の下ひげと 20:05 の包み足。入る直前の戻りで反転が出ている
+docs/research/v7_scenes/step_cz/K24S_X3056.png,yes,売り。帯の端で返され、次の足が包んだ。絵も見やすくなった
+docs/research/v7_scenes/step_cz/K24S_X3231.png,yes,売り。帯の中でもんだ後、17:05 の大きい陰線が前の足を包んだ。まだ → ○ は合う
+docs/research/v7_scenes/step_cz/K24S_X0995.png,yes,売り。帯へ大きく戻り、次は上下にひげの足、その次が陰線。名前の付く反転の足は無く × は決まりどおり
+docs/research/v7_scenes/step_cz/K24S_X5044.png,yes,売り。帯の中で小さくもむだけで反転の足が無い。× は合う
+docs/research/v7_scenes/step_cz/K24T_R0220.png,yes,買い。線 143.519 の帯まで戻った 07:40 の足が下ひげの長い足。○ は合う
+docs/research/v7_scenes/step_cz/K24T_X4767.png,yes,売り。右下がりの線に届いた 11:25 の足が上ひげの長い足。小さいが次に落ちている。○ は合う
+docs/research/v7_scenes/step_cz/K24T_R2513.png,yes,売り。線に届いた後は陽線と、それを包み切らない陰線だけ。× は合う(ただし 08:45 の陰線は包み足にとても近い)
+docs/research/v7_scenes/step_cz/K24T_R0414.png,yes,売り。右上がりの線の帯で陽線と陰線が交互。包み足・長い上ひげは無い。× は合う
+docs/research/v7_scenes/step_cz/K24T_R1104.png,no,売り。○ の足は上下のひげがほぼ同じ十字(上 11・下 8 pips)。資料の「片側のヒゲが実体より明確に長い足」とは言いにくい。○ は疑わしい。何行あるか数えさせる
+docs/research/v7_scenes/step_cz/K24T_R1659.png,yes,買い。帯に届いた足は上ひげの方が長く、下ひげの足も包み足も無い。× は合う
+docs/research/v7_scenes/step_cz/K13_X3313.png,yes,6 つの足とも、印の付いた山谷と答えが目と合う。週 下・日 上・4 時間 レンジ・1 時間 上・15 分 レンジ・5 分 下
+docs/research/v7_scenes/step_cz/K13_X5637.png,yes,6 つの足とも合う。1 時間は山が上がり谷が下がる広がった形でレンジ。4 時間は谷 149.816 を割って「崩れた」と出ている
+docs/research/v7_scenes/step_cz/K13_X1447.png,half,日足が「レンジ」だが、値段は山 131.347 を 3 円近く上へ抜けた後。人の目なら上げ。印の山谷は正しく、その後に抜けた事が答えに出ない
+docs/research/v7_scenes/step_cz/K13_X5483.png,half,1 時間足が「レンジ」だが、値段は山 149.323 を 40 pips 以上、上へ抜けた後。5 分足の山 2 つの差は 0.3 pips で、上がったとは言えない
+docs/research/v7_scenes/step_cz/K13_X6067.png,half,1 時間足が「レンジ」だが、値段は谷 147.603 を 1 円近く下へ抜けた後。15 分足の谷の差は 0.4 pips でほぼ同じ高さ
+docs/research/v7_scenes/step_cz/K13_X6820.png,half,1 時間足が「レンジ」だが、値段は谷 147.708 を下へ抜けた後。ほかの 5 つの足は目と合う
+docs/research/v7_scenes/step_cz/K24_R0220.png(描き直し後),no,開き直し。答えは × のまま。07:40 の長い下ひげの足が帯に届いて上で閉じているのに「返された足が無い」と出る。直した列 K24_sign2 の前の版の絵
+docs/research/v7_scenes/step_cz/K24_R2021.png(描き直し後),yes,開き直し。20:00 の足がひげで帯へ戻り、次の足が返した。○ は合う。字が足に重ならなくなった
+docs/research/v7_scenes/step_cz/K24_X3056.png(描き直し後),yes,開き直し。字が上へ移って、帯の端まで戻った上ひげの足が見える。○ は合う
+docs/research/v7_scenes/step_cz/K24_X3231.png(描き直し後),half,開き直し。帯から出る前に大きい陰線で包んで落ちた。目では帯での反転。答えは「まだ」
+docs/research/v7_scenes/step_cz/K13_X1447_v2.png,yes,日足が「レンジを上へ抜けた(山か谷がほぼ同じ)」に変わった。終値は山より 3 円上で合う。ほかの 5 つの足の山谷も絵のとおり
+docs/research/v7_scenes/step_cz/K13_X3313_v2.png,yes,6 つの足とも前の絵と同じ答え。4 時間は広がるレンジで、終値は山の下。合う
+docs/research/v7_scenes/step_cz/K13_X5483_v2.png,yes,1 時間足が「レンジを上へ抜けた」。終値 149.80 は山 149.323 より上で合う。5 分足は山の差 0.3 pips で「ほぼ同じ」と出た
+docs/research/v7_scenes/step_cz/K13_X5637_v2.png,yes,1 時間足は山が上がり谷が下がる広がるレンジ。値段は谷 149.458 より上なので「レンジ」で合う
+docs/research/v7_scenes/step_cz/K13_X6067_v2.png,yes,日・4 時間・1 時間の 3 つが「レンジを下へ抜けた」。1 時間足は谷 147.603 より 1 円下で合う
+docs/research/v7_scenes/step_cz/K13_X6820_v2.png,yes,1 時間足は「レンジ」のまま。低い方の谷 147.399 より下で閉じた足が無い(ひげだけ)。決まりどおりで合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0010.png,no,20:35 に大きい陽線で線を抜け、線まで戻って止まり、21:30 に強く上がった。目では帯での反転。答えは「まだ」。抜けた足が入る直前の 1 本になっているため
+docs/research/v7_scenes/step_cz/K24TRI_BL0072.png,half,下の線が枠の外。答え × は合う(10:50 に抜けた後、線の下へ戻された。11:55 の抜け直しの後は戻りが無い)
+docs/research/v7_scenes/step_cz/K24TRI_BL0072_v2.png,yes,2 本の線が見える。× は合う。10:50 の抜けは一度だめになった抜け
+docs/research/v7_scenes/step_cz/K24TRI_BL0267.png,half,上の線が枠の外。× は合う(10:50 の抜けは 11:10 に戻された。12:40 の抜けの後、反転の足が無い)
+docs/research/v7_scenes/step_cz/K24TRI_BL0267_v2.png,yes,2 本の線が見える。× は合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0394.png,yes,04:50 に抜け、05:05 に帯の下まで突いて 05:10 の包み足で戻した。○ は合う。丸は次の足に付いている
+docs/research/v7_scenes/step_cz/K24TRI_BL0407.png,yes,04:40 に抜けて、そのまま上がった。線へ戻っていない。「まだ」は合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0415.png,half,04:25 の大きい陽線で抜け、次の 2 本が帯の上の端で止まった。○ でもよいが、反転の足の下ひげは 0.2 pips と小さく、兆しと言うには弱い
+docs/research/v7_scenes/step_cz/K24TRI_BL0010_v2.png,yes,20:35 に抜け、線の上で 3 回止まり、21:30 に大きく返した。○ は合う。前の主の「まだ」は直った
+docs/research/v7_scenes/step_cz/K24TRI_BL0407_v2.png,yes,04:40 に抜けて戻らずに上がった。「まだ」で合う
+docs/research/v7_scenes/step_cz/K24TRI_BL0080.png,yes,14:55 の大きい陰線で下の線を抜け、15:10 に線まで戻って上ひげ、15:15 に落ちた。○ は合う。きれいな戻り売り
+docs/research/v7_scenes/step_cz/K24TRI_BL0233.png,half,21:25 に抜け、21:40 に線へ触れて落ちた形は合う。ただし ○ の根拠の足は上ひげ 0.7・下ひげ 2.6 pips で、売りの反転の足とは言えない
+docs/research/v7_scenes/step_cz/K24TRI_BL0011.png,yes,BL0010 と同じ時刻・同じ値段の取引(三角の下の線が少し違うだけ)。○ は合う。数える時に 2 度数えてはいけない
+docs/research/v7_scenes/step_cz/K24TRI_BL0168.png,half,上の線を 02:40 から何度も出入りしている。03:30 に線で止まって 03:35 に上がったのは合うが、きれいな抜けと戻りではない
+docs/research/v7_scenes/step_cz/K24EP_X2231.png,yes,17:15 に下へ抜け、線の上へ 2.7 pips 戻って閉じ、また落ちた。目ではふつうの戻り売り。今の主の ○ が合う(抜け直しから見る「まだ」は厳しすぎる)
+docs/research/v7_scenes/step_cz/K24EP_X3762.png,yes,19:10 に抜けた後、長い陰線で線の下へ戻り、次の陽線で抜け直した。入るのは線から 7 pips 上で、線での反転の足が無い。○ でないのは合う
+docs/research/v7_scenes/step_cz/K24EP_X4469.png,yes,14:55 に落ちて 3 時間後に線まで戻り、線の少し上で 3 本止まって落ちた。今の主の ○ が合う。戻りまでが長い
+docs/research/v7_scenes/step_cz/K24EP_X6610.png,yes,01:05 に上へ抜け、線の 2 pips 下まで戻って 3 本止まり、02:00 に大きく返した。今の主の ○ が合う

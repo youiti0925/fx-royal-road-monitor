@@ -1,0 +1,15 @@
+identical small E1 RC+N+W 2024-04-23 08:45:00 stop
+identical small E1 RC+N+W 2025-01-15 12:40:00 stop
+identical small E1 RC+N 2024-06-01 05:35:00 stop
+identical small E1 RC+N 2024-06-12 20:20:00 stairs
+identical small E1 RC+N 2024-08-01 01:35:00 stop
+identical small E1 RC+N 2024-09-06 03:20:00 stairs
+identical small E1 RC+N 2024-12-11 02:45:00 stairs
+identical small E1 RC+N 2025-01-28 05:55:00 stop
+identical small E1 RC+N 2025-05-20 19:30:00 stop
+identical small E2a RC+N+W 2024-02-01 16:55:00 neck
+identical small E2a RC+N 2024-05-23 16:45:00 neck
+identical small E2a RC+N 2025-05-23 22:40:00 neck
+identical small E2 RC+N 2024-02-03 03:40:00 neck
+identical small E2 RC+N 2024-07-11 16:30:00 stairs
+small cut-off check identical for 14 trades

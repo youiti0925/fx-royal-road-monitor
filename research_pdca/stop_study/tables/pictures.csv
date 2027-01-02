@@ -1,0 +1,13 @@
+﻿picture,ladder,side,time,pattern,net,overshoot,behind,stop_pips,hold_min,to_target_min,spread_bp
+went1,H1>M15,short,2022-12-19 14:30:00,LINE,-32.8461,58.4539,line: the line itself,32.8,85,750.0,0.49999999999954525
+went2,H1>M5,long,2023-05-16 11:15:00,IHS,-11.4602,8.7398,right shoulder,11.1,76,165.0,0.39999999999906777
+went3,H1>M5,long,2023-05-26 09:10:00,IHS,-12.9713,3.2287,right shoulder,12.7,17,208.0,0.30000000000143245
+went4,H4>M15,short,2023-02-09 00:30:00,IHS,-24.875,32.325,right shoulder,24.9,23,799.0,0.6000000000000227
+went5,M15>M5,long,2022-03-18 08:00:00,LINE,-5.397,3.503,line: pullback low,5.3,39,142.0,0.0999999999990564
+went6,M15>M5,long,2023-11-10 12:50:00,LINE,-3.9503,4.7497,line: pullback low,3.8,64,123.0,0.20000000000095497
+plain1,H1>M15,short,2023-01-26 07:45:00,LINE,-23.1061,,line: pullback low,23.1,32,,0.9000000000014552
+plain2,H1>M5,long,2022-07-05 19:15:00,IHS,-20.6046,,right shoulder,20.1,230,,0.49999999999954525
+plain3,H1>M5,long,2023-06-15 23:50:00,IHS,-12.6587,,right shoulder,12.5,14,,0.20000000000095497
+plain4,H1>M5,short,2023-12-08 18:20:00,IHS,-12.6834,,right shoulder,12.7,17,,0.6000000000000227
+plain5,H4>M15,long,2022-05-03 16:15:00,IHS,-36.2589,,right shoulder,36.0,1193,,0.2999999999985903
+plain6,H4>M15,long,2023-05-08 11:45:00,IHS,-18.9578,,right shoulder,18.6,148,,0.39999999999906777

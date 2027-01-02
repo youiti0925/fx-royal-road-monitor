@@ -1,0 +1,42 @@
+material,id,slide,quote_ja,meaning
+sma_1h (15 slides),R01,1,チャートに張り付かずに「億り人」を目指す、1時間足・機械的トレード戦略,"timeframe 1H, mechanical"
+sma_1h (15 slides),R02,2,直近3年間 / ユーロドル(EUR/USD),claimed test: EUR/USD 3 years (we use USDJPY)
+sma_1h (15 slides),R03,2,サクサクと「機械的」に実行可能。複雑な裁量要素を極限まで排除。,no discretion
+sma_1h (15 slides),R04,3,最終的なプライスアクションの確認。短期足のノイズを排除。,1H candle
+sma_1h (15 slides),R05,3,相場のトレンド方向と強さを判断する絶対的な基準。,75 SMA = direction and strength
+sma_1h (15 slides),R06,3,エントリーのタイミングを計るピストルの引き金。,20 SMA = trigger
+sma_1h (15 slides),R07,4,上向き: ロング(買い)のみ,75 up: long only
+sma_1h (15 slides),R08,4,下向き: ショート(売り)のみ,75 down: short only
+sma_1h (15 slides),R09,4,横ばい: 稼働停止(トレード不可),75 flat: no trade
+sma_1h (15 slides),R10,4,価格が20 SMAに寄り付き、反発を確認した瞬間に発砲(エントリー),enter on confirmed rebound at 20 SMA
+sma_1h (15 slides),R11,4,両者の条件が完全に一致した時のみ実行,both conditions
+sma_1h (15 slides),R12,5,高値掴みの危険地帯。ここでは絶対に買わない。,do not buy the wave top
+sma_1h (15 slides),R13,5,価格が20 SMAに接触、または一時的に割り込むポイント。,pullback touches or briefly pierces 20 SMA
+sma_1h (15 slides),R14,5,1時間足の陽線が確定し、再び方向感を取り戻した瞬間を狙い撃つ。,confirmed bullish 1H candle
+sma_1h (15 slides),R15,6,STEP 1: 75 SMAは明確に傾いているか?,slope clear
+sma_1h (15 slides),R16,6,STEP 2: ローソク足は20 SMAに十分に寄り付いているか?,near enough
+sma_1h (15 slides),R17,6,STEP 3: 20 SMA付近で反発を示す確定ローソク足が出現したか?,confirmed rebound candle near 20 SMA
+sma_1h (15 slides),R18,6,EXECUTE: リスクリワード1:1で機械的にエントリー,RR 1:1; resting limit and stop orders
+sma_1h (15 slides),R19,7,トリガー: 1時間足レベルで明確な「陽線」が出現し上抜けた瞬間。,clear bullish candle that breaks above
+sma_1h (15 slides),R20,8,トリガー: 1時間足レベルで明確な「陰線」が出現し下抜けた瞬間。,mirror for shorts
+sma_1h (15 slides),R21,9,ローソク足、20 SMA、75 SMAが規則正しく並んでいる,GO: perfect order
+sma_1h (15 slides),R22,9,75 SMAが横ばい(水平)になっている,STOP: flat
+sma_1h (15 slides),R23,9,ローソク足と20 SMA、75 SMAが複雑に絡み合い交錯している,STOP: tangled
+sma_1h (15 slides),R24,10,20 SMA付近で、小さなレンジ(もみ合い)を作っている状態。,cluster near 20 SMA
+sma_1h (15 slides),R25,10,もみ合いの高値/安値を、明確なローソク足で力強く抜けた瞬間を狙う。,cluster break
+sma_1h (15 slides),R26,11,価格が予想通りに伸びず、ダラダラと停滞し始める。,stagnation = warning
+sma_1h (15 slides),R27,11,価格が再び20 SMAを逆方向に割り込んだ瞬間に手動で即時決済。,early exit on recross of 20 SMA
+sma_1h (15 slides),R28,12,利益目標と損切りの幅を1:1に設定。,target width = stop width
+sma_1h (15 slides),R29,13,フェーズ1・2のみで稼働し、フェーズ3・4は静観を徹底する,trade only trend and pullback
+sma_1h (15 slides),R30,13,20 SMAへの回帰。エリオット波動の3波目を狙う準備。,aim at wave 3 (not implemented: no definition in deck)
+sma_1h (15 slides),R31,14,75 SMAの傾きという「相場の本質」を信じ、ルールを曲げない。,no rule changes in losing streaks
+sma_1h (15 slides),R32,15,逆抜けした場合は即時「微益/微損撤退」,early exit (cheat sheet)
+sma_1h (15 slides),R33,15,20 SMAへの寄り付き(深い押し)/ 明確な反発ローソク足の確定 / クラスターの突破,entry conditions (cheat sheet lists all three)
+ai_fx (12 pages),X01,3,通貨ペア: ドル円 / 時間足: 4時間足 / 移動平均線: 20 SMA / 75 SMA,"second rule: USDJPY 4H, SMA20/SMA75"
+ai_fx (12 pages),X02,3,利確・損切り: 各10 pips固定,TP 10 / SL 10
+ai_fx (12 pages),X03,3,クロスが確定した瞬間の『次の足』からエントリー,enter at next bar open after the confirmed cross
+ai_fx (12 pages),X04,5,トレード回数 17回(期間: 2024.1.1 - 2025.1.1)合計損益 +865円 勝率 58%(プロフィットファクター: 1.11),material's own result (not reproduced)
+ai_fx (12 pages),X05,7,利益は10倍になったが、勝率が激減。数値上の『最適解』が無限ループを引き起こす,"warning: tuning TP/SL (41.7/10, 137/16) lowers win rate; not done here"
+ai_fx (12 pages),X06,8,AIが弾き出した『高収益』でも、人間のメンタルが耐えられなければ実践不可能。勝率の低さはトレーダーを破壊する,win rate must be bearable
+ai_fx (12 pages),X07,10,実践に耐えうるメンタル負荷(勝率)の判断,the human decides the bearable win rate
+ai_fx (12 pages),X08,11,直近価格を重視する『20 EMA』に変更。さらに、上位足(日足)のトレンドと同じ向きにのみエントリーするフィルターを追加,pro version: EMA20 + daily-trend filter

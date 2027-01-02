@@ -1,0 +1,13 @@
+﻿candles,last_minute_utc,later_bar,labels,label_overlaps,no,波の足,上の絵の足,下の絵の足,下の絵の本数,上の絵の本数,線を描いた,線が絵の外,波の始まりが1分足と合う,波の端が1分足と合う,利確=波の端,端が始まりより後の一番端,入る値段=判断の足の終値,判断の足が終わっている,損切りは基準の足の外,損切りと利確の距離,形の点が1分足と合う,頭が両肩より外,首の点が肩より内,抜けの足の終値が首の線の外,counted,drawn,後の谷が前の谷より内
+239,2025-06-11 23:25:00,False,3,0,1,1時間足,1時間足,1分足,54,185,3,1,True,True,True,True,True,True,True,True,True,True,False,True,H1 flip;H1 level;H4 slant;H4 level,"[142.965, 144.1, 144.168, 144.18]",
+277,2025-06-18 06:06:00,False,3,0,2,5分足,5分足,1分足,46,231,2,1,True,True,True,True,True,True,True,True,True,,,True,H1 level;H4 slant;H4 level;M15 flip;M15 level,"[143.814, 144.87, 144.909]",
+180,2025-03-12 01:29:00,False,3,0,3,30分足,1時間足,5分足,46,134,3,0,True,True,True,True,True,True,True,True,True,,,True,H1 level;H4 flip;H4 level,"[148.143, 148.202, 148.384]",
+207,2022-05-09 15:55:00,False,3,0,4,15分足,30分足,1分足,55,152,5,0,True,True,True,True,True,True,True,True,True,True,True,True,H1 flip;H1 flip;H1 flip;H1 flip;H1 level;H4 flip;H4 flip;H4 flip;H4 flip;H4 level;M15 level,"[130.203, 130.215, 130.292, 130.308, 130.339]",
+180,2022-02-22 16:09:00,False,3,0,5,30分足,1時間足,5分足,46,134,3,0,True,True,True,True,True,True,True,True,True,,,True,H1 flip;H1 level;H4 level;M15 level,"[115.242, 115.282, 115.297]",
+147,2024-10-17 00:28:00,False,3,0,6,5分足,15分足,1分足,46,101,2,0,True,True,True,True,True,True,True,True,True,True,True,True,H1 flip;H1 flip;H1 level;M15 level,"[149.415, 149.487]",
+198,2023-04-27 09:06:00,False,3,0,7,15分足,30分足,1分足,46,152,5,1,True,True,True,True,True,True,True,True,True,,,True,H1 flip;H1 flip;H1 level;H4 slant;H4 level;M15 level,"[133.865, 133.89, 133.916, 133.93, 133.967, 134.443]",
+337,2022-04-21 19:51:00,False,3,0,8,15分足,30分足,1分足,137,200,2,1,True,True,True,True,True,True,True,True,True,,,True,H1 slant;H4 slant;M15 level,"[127.61, 128.064, 128.295]",
+279,2025-06-18 16:22:00,False,3,0,9,15分足,15分足,1分足,59,220,2,1,True,True,True,True,True,True,True,True,True,,,True,H1 level;H4 level;M15 level,"[144.392, 144.462, 144.49]",
+153,2022-12-08 02:05:00,False,3,0,10,5分足,15分足,1分足,67,86,2,0,True,True,True,True,True,True,True,True,True,True,True,True,H1 slant;M15 level,"[136.867, 136.892]",
+126,2025-05-28 17:19:00,False,3,0,11,1時間足,4時間足,5分足,46,80,1,0,True,True,True,True,True,True,True,True,True,,,True,H4 flip;H4 flip,[144.917],True
+196,2023-02-09 19:47:00,False,3,0,12,15分足,30分足,1分足,46,150,2,0,True,True,True,True,True,True,True,True,True,,,True,H1 flip;H1 level,"[131.636, 131.691]",True

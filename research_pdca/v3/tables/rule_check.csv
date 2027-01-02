@@ -1,0 +1,4 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 6・半分 28・入っていない 11。 ※全部の条件での評価ではない。 入っていない: K05 K17 K18 K20 K23 K25 K27 K29 K30 K48 K59
+# 実験。結果なし。
+entries,minute_price_ok,sign_bar_colour_ok,sign_touch_zone_ok,close_back_ok,entry_in_zone,stop_beyond_zone,target_beyond_entry,rr_ge_2
+158,158,158,158,158,158,158,158,158

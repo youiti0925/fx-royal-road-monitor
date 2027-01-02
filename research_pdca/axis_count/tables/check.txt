@@ -1,0 +1,27 @@
+small E1 reproduced: 184 trades 34 pips
+small E2a reproduced: 94 trades 176 pips
+small E2 reproduced: 47 trades 252 pips
+big E1 reproduced: 48 trades -79 pips
+big E2a reproduced: 21 trades -61 pips
+big E2 reproduced: 12 trades -155 pips
+identical small E1 2022-03-11 09:00:00 l1 0 pct 135.0 A False C False D False
+identical small E1 2022-05-25 11:45:00 l1 -1 pct 1.9 A False C True D True
+identical small E1 2022-12-27 18:30:00 l1 -1 pct 38.0 A False C False D True
+identical small E1 2023-01-13 01:30:00 l1 -2 pct 107.0 A False C True D False
+identical small E1 2023-03-21 23:15:00 l1 -1 pct 55.8 A True C False D True
+identical small E1 2023-04-26 07:15:00 l1 0 pct 22.6 A False C False D False
+identical small E1 2023-05-23 01:10:00 l1 1 pct 95.5 A False C False D False
+identical small E1 2023-08-24 04:25:00 l1 0 pct -1.0 A False C True D False
+identical small E1 2023-09-06 08:45:00 l1 2 pct -99.4 A False C True D False
+identical small E1 2024-01-17 12:50:00 l1 1 pct 148.3 A False C True D False
+identical small E2a 2023-04-21 21:35:00 l1 1 pct 93.7 A False C False D False
+identical small E2a 2023-10-18 09:10:00 l1 1 pct 96.8 A False C False D False
+identical small E2 2023-10-18 11:20:00 l1 1 pct 96.7 A False C False D False
+identical small E2 2024-01-18 02:45:00 l1 1 pct 201.8 A False C False D False
+identical big E1 2022-09-28 03:45:00 l1 -2 pct 82.0 A False C False D False
+identical big E1 2023-04-12 11:00:00 l1 1 pct 100.5 A False C False D False
+identical big E1 2023-06-22 21:15:00 l1 1 pct 91.8 A False C True D False
+identical big E1 2023-09-23 05:45:00 l1 0 pct 95.6 A False C False D False
+identical big E1 2023-11-21 03:45:00 l1 0 pct 257.9 A False C False D False
+identical big E2 2023-02-14 19:30:00 l1 0 pct 2.7 A False C True D False
+cut-off check identical for 20 of 20 trades; pool 406

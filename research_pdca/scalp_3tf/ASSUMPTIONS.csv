@@ -1,0 +1,19 @@
+item,value,basis,quote,where_used,alternatives,deck_picture_measure,owner_question,slide
+A01 山と谷の数え方(1H),左右 5 本で一番の高値・安値,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,左右 3 本 / 左右 8 本,5 枚目: 印の付いた高値どうし約 11 本、安値どうし約 12 本の間隔(目分量の読み取り),5 枚目の丸の付いた点は、あなたが引く時の点と同じくらいの大きさですか,5
+A02 どの線を基準にするか,上昇は直近の安値 2 つ(下降は高値 2 つ)。傾きが向きに合う時だけ,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,直近の高値 2 つを基準(下降は安値 2 つ),5 枚目: 高値にも安値にも丸がある(目分量の読み取り),線は安値側から引きますか、高値側から引きますか,5
+A03 チャネルの幅,2 点目の確定までの一番遠い高値を通る平行線。幅は引き直すまで固定,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(この調査では 1 通りだけ),5 枚目: ヒゲ先が線にちょうど触れる(目分量の読み取り),ヒゲ先に合わせますか、実体に合わせますか,5
+A04 引き直し(微調整)と傾き・長さの下限,新しい山谷が確定したら直近 2 点で引き直す。傾きは少しでもあればよい。長さの制限なし,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),5 枚目: 30 本ほどがはっきり右上がり(目分量の読み取り),ほぼ横ばいの線でも使いますか,5
+A05 上昇と下降の線が両方引ける時,2 点目が新しい方,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),絵に無い(目分量の読み取り),両方引ける時は見送りますか,5
+A06 5 分足の「強い下落」,直近 24 本の高値からの下げが、5 分足の平均値幅(ATR14)の 3 倍以上,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,ATR の 2 倍 / 5 倍 / 1H チャネル幅の半分,6 枚目: 赤 6 本ほどで、ローソク約 3〜4 本分・チャネル幅の約 6 割。8 枚目: 約 17 本でローソク 6 本分ほど(目分量の読み取り),6 枚目の赤い下げは「強い」の最低ラインですか,6
+A07 トレンドラインを引く山,逆行の始まりの高値と、その後の低い山(左右 2 本)。間の高値は線を超えない。山 1 つの波に 1 回だけ,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,始まりの高値から全部の高値の上をかすめる線 / 左右 3 本の山,6・8 枚目: 始まりの山の近くから右下へ。8 枚目は 2 か所の山の近くを通る(目分量の読み取り),線は何か所に触れていないとだめですか,8
+A08 目立つヒゲ,逆行の一番安い所(抜けた足より前),AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,直近の 1 分足の小さい谷(左右 3 本),8 枚目: 下げの一番底のヒゲ(目分量の読み取り),8 枚目の損切りは一番底ですか、直前の小さい谷ですか,8
+A09 少し下,1 pip,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,3 pips,8 枚目: 底の線はヒゲ先とほぼ同じ高さ(目分量の読み取り),何 pips 下に置きますか,8
+A10 ピンクの線の作り方,1H チャネルを 0/23.6/38.2/50/61.8/78.6/100% で分けた平行線(3 枚目のピンクの絵が 1H と同じ形),AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,オレンジの線に平行で、線から底までの幅の 38.2/61.8/100/127.2/161.8% 上 / 逆行の下げ幅の 61.8/78.6/100/127.2/161.8% の水平線,3 枚目: 右上がりの平行な帯。8 枚目: 下げる前の高値の少し上にある水平の帯(損切り幅の約 1.4〜2 倍先)(目分量の読み取り),8 枚目のピンクの帯は、どの 2〜3 点から引いた物ですか,8
+A11 「すぐ上」の線,約定値より上で一番近い線(どんなに近くても),AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(A10 の 3 通りで比べる),8 枚目: 入る値から損切り幅の約 1.4 倍先(目分量の読み取り),近すぎる線は 1 本とばしますか,8
+A12 「完全に下へ抜けた」,1H の終値が線の外,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),絵に無い(目分量の読み取り),ヒゲだけ抜けたら続けますか,5
+A13 連続で損切り,3 連敗でその日は終わり,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,2 連敗 / 制限なし,絵に無い(目分量の読み取り),何連敗でやめますか,10
+A14 約定の値,抜けた 1 分足の次の足の始値(買いは売値側=Ask)+別に 0.5 pip,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),7 枚目: 抜けた瞬間(目分量の読み取り),1 分遅れまでは許せますか,7
+A15 「その日は終わり」,上限到達か下抜けの後は、NY 17 時区切りのその日は入らない。持っている玉は利確・損切り・1H の線の終値抜けで決済,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,その日で終わりにせず、チャネルの中にいれば続ける,10 枚目の文章だけ(目分量の読み取り),上限に着いた日は本当にもう触りませんか,10
+A16 強固な壁,4H(左右 5 本)・日足(左右 3 本)の未突破の高値が 10 pips 以内に 2 つ以上重なる所。その手前 15 pips 以内,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,未突破の日足の高値 1 つの手前 30 pips 以内 / 壁の決まりなし,絵に無い(目分量の読み取り),壁は何回止められた所ですか,11
+A17 同時の建玉,1 つだけ,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),絵に無い(目分量の読み取り),重ねて入りますか,12
+A18 1 日の目標金額・枚数・時間帯・持ち時間の上限,回数の制限なし。1 万通貨。時間帯の制限なし。持ち時間の上限なし,AI assumption — owner to decide,,research_pdca/scalp_3tf/code/lib.py,(1 通りだけ),絵に無い(目分量の読み取り),夜中や週またぎは持ちますか,12

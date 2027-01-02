@@ -1,0 +1,54 @@
+[
+ {
+  "width": 360,
+  "how": "clipboard",
+  "noSideScroll": true,
+  "sw": 360,
+  "cw": 360,
+  "cards": 17,
+  "imgs": 17,
+  "copyOk": true,
+  "outside": 0,
+  "errors": 0,
+  "got": "小さい波: 1× 2○ 3○ 4× 5○ 6○ 7× 8○ 9○ 10× 11○ 12○ / 大きい波: 1× 2○ 3○ 4× 5○"
+ },
+ {
+  "width": 360,
+  "how": "fallback",
+  "noSideScroll": true,
+  "sw": 360,
+  "cw": 360,
+  "cards": 17,
+  "imgs": 17,
+  "copyOk": true,
+  "outside": 0,
+  "errors": 0,
+  "got": "小さい波: 1× 2○ 3○ 4× 5○ 6○ 7× 8○ 9○ 10× 11○ 12○ / 大きい波: 1× 2○ 3○ 4× 5○"
+ },
+ {
+  "width": 390,
+  "how": "clipboard",
+  "noSideScroll": true,
+  "sw": 390,
+  "cw": 390,
+  "cards": 17,
+  "imgs": 17,
+  "copyOk": true,
+  "outside": 0,
+  "errors": 0,
+  "got": "小さい波: 1× 2○ 3○ 4× 5○ 6○ 7× 8○ 9○ 10× 11○ 12○ / 大きい波: 1× 2○ 3○ 4× 5○"
+ },
+ {
+  "width": 390,
+  "how": "fallback",
+  "noSideScroll": true,
+  "sw": 390,
+  "cw": 390,
+  "cards": 17,
+  "imgs": 17,
+  "copyOk": true,
+  "outside": 0,
+  "errors": 0,
+  "got": "小さい波: 1× 2○ 3○ 4× 5○ 6○ 7× 8○ 9○ 10× 11○ 12○ / 大きい波: 1× 2○ 3○ 4× 5○"
+ }
+]

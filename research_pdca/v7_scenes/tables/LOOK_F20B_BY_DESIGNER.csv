@@ -1,0 +1,901 @@
+picture,item,id,answer,match,what_i_saw
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K01,BL0042_cf,×,yes,金利差+0.57・FRB利上げ・円が弱い・株高。売りに全部逆で 0 対 4
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K02,BL0042_cf,○,yes,前後24時間は 4/5 23:00 の ISM だけで入る 7 時間前。記録の切れ目も無い
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K03,BL0042_cf,○,yes,前後24時間は 4/5 23:00 の ISM だけで入る 7 時間前。記録の切れ目も無い
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K05,BL0042_cf,○,yes,123.556 の売りなので円売りではない。強い言葉も無い
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K06,BL0042_cf,○,yes,24本の上げ 130pips=2.69本分で 3 本に届かない。下げ 64pips は同じ上げの足の中だが印には関係ない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K07,BL0042_cf,○,yes,週・日・4時間・1時間とも山と谷が上がっている
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K08,BL0042_cf,×,yes,売りなのに日足も4時間足も上。押し安値 121.178 は割れていない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K09,BL0042_cf,×,yes,戻りの端 123.631 から一番近い4時間足の山 125.106 まで 147pips。近くに止まった線は見えない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K10,BL0042_cf,○,yes,先の壁は 123.000 で 55.6pips=5分足 18.6 本分
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K13,BL0042_cf,○,yes,日・4h・1h・15m に山 2 谷 2 の印。1時間足は 4/5 の安値で崩れている
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K14,BL0042_cf,○,yes,戻り高値 123.631 の上で閉じた足は無い
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K15,BL0042_cf,×,yes,5分足は夜の上げの後の横ばいで、流れ上・並びは山下がり谷上がり。売りと合わない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K17,BL0042_cf,○,yes,下の線 123.503→123.600 は 51 本離れ、間に 2 回触れて割れていない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K18,BL0042_cf,○,yes,同じ所にほかの割れていない線は見えない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K20,BL0042_cf,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K22,BL0042_cf,○,yes,三角の下の線を割って入る形。線 123.611 は損切りの側
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K23,BL0042_cf,対象外,yes,抜けた線は斜めで平らでない。123.75 の帯は止めた回 0 なので対象外
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K24,BL0042_cf,まだ,yes,123.608 を 05:55 に割り、06:05 まで線へ戻っていない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K25,BL0042_cf,○,yes,収束の線を売りの向きに 05:55 に抜けた
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K27,BL0042_cf,×,yes,10本ずつの高値 123.649→123.644、値幅 7.4→5.2、線の下に谷 1、上の足は逆。4時間足の並びが K13 と違って見えるのは、抜けた 05:55 と入った 06:05 の間に 4 時間足が閉じたため(計算して確かめた)
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K28,BL0042_cf,○,yes,05:55 に線の外で閉じ、06:05 も下で閉じた
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K29,BL0042_cf,×,yes,そろった根拠は型 1 つだけ
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K30,BL0042_cf,×,yes,そろった根拠は型 1 つだけ
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K31,BL0042_cf,対象外,yes,4時間足の大きい波は上げ 114.148→125.106。売りの波が無い
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K33,BL0042_cf,○,yes,山が下がり谷が上がる三角に見える。123.613 を割って確かめ済み
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K34,BL0042_cf,対象外,yes,二つ山ではない
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K36,BL0042_cf,×,yes,123.750〜123.808 の帯は止めた回が 0
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K38,BL0042_cf,○,yes,線がそろった 02:15 の後に上 5・下 4 の点
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K39,BL0042_cf,○,yes,8 点とも三角の形に合う
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K40,BL0042_cf,まだ,yes,線へ戻っていないので反転の足もまだ
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K41,BL0042_cf,×,yes,06:05 の足は長い陰線だが、ひげも包みも無い。前の足は値動きの無い足
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K42,BL0042_cf,○,yes,06:05 の実体 3.9pips は普段の 3.0pips より大きい
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K43,BL0042_cf,まだ,yes,戻りはまだ 0 回
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K44,BL0042_cf,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K45,BL0042_cf,まだ,yes,ボリンジャーの幅が狭い。MACD も 0 の近くで横ばい
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K47,BL0042_cf,○,yes,8 つの答えが元の項目と合う(味方3・逆3・不明2)
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K48,BL0042_cf,×,yes,逆が 3 つある
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K49,BL0042_cf,○,yes,線・平均線(20本平均の下)・値動きで 3 つ
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K50,BL0042_cf,×,yes,問1 と問3 が ×(並びがレンジ・上の足が逆)
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K52,BL0042_cf,○,yes,入る・損切り・利確の 3 つが入る前に決まっている
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K53,BL0042_cf,○,yes,損切り 123.641 は線 123.611 の 3.0pips 外
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K54,BL0042_cf,○,yes,05:50 の山 123.631 の 1pip 外
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K56,BL0042_cf,○,yes,55.6÷8.5=6.54
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K57,BL0042_cf,○,yes,利確 123.000 は 1 円の節目
+docs/research/v7_scenes/step_f20/BL0042_cf_1〜5.png,K59,BL0042_cf,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K01,BL0187_cf,×,yes,金利差-0.15 とドル安で味方2、FRB利上げと株高で逆2。同じ数なので ×
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K02,BL0187_cf,分からない,yes,11/15 に時刻の分からない日銀の発言がある
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K03,BL0187_cf,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K05,BL0187_cf,○,yes,140.327 の売り。強い言葉は無い
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K06,BL0187_cf,○,yes,24本の下げ 1.09・上げ 1.60 本分
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K07,BL0187_cf,○,yes,週は上のまま、日・4時間・1時間は 11/10 の急な下げで下
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K08,BL0187_cf,○,yes,日足は流れ下・並びは崩れ、4時間足は山も谷も下がり。売りと同じ
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K09,BL0187_cf,○,yes,4時間足の帯 140.345〜140.801 に 11/14〜15 の山が入っている
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K10,BL0187_cf,○,yes,140.000 まで 32.7pips=4.48 本分
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K13,BL0187_cf,○,yes,日・4h・1h・15m に山 2 谷 2。1時間足は 138.459→139.643、139.920→140.799 で上
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K14,BL0187_cf,×,yes,戻り高値 140.460 を 12:45 の終値が上へ抜けた
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K15,BL0187_cf,×,yes,5分足は山も谷も上がり。売りと逆
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K17,BL0187_cf,○,yes,下の線 139.643→140.308 は 75 本離れ、間に 09:05・10:30・11:10・11:35 の 4 回触れ
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K18,BL0187_cf,○,yes,同じ所にほかの割れていない線は無い
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K20,BL0187_cf,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K22,BL0187_cf,○,yes,三角の下の線 140.406 を割って入る形
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K23,BL0187_cf,×,yes,抜けた線は斜め。役割の帯は 4 条件のうち 2 つ
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K24,BL0187_cf,まだ,yes,13:05 に割り、13:10 まで線へ戻っていない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K25,BL0187_cf,○,yes,収束の下の線を売りの向きに 13:05 に抜けた
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K27,BL0187_cf,×,yes,10本ずつの高値が 140.464→140.491 と上がり、線の下に谷のかたまりも無い
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K28,BL0187_cf,○,yes,13:05 に線の 4pips 外で閉じ、13:10 も下で閉じた
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K29,BL0187_cf,×,yes,型と役割の帯の 2 つ。戻りの帯は 145 円台でずっと上
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K30,BL0187_cf,○,yes,型と役割の帯の 2 つ。戻りの帯は 145 円台でずっと上
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K31,BL0187_cf,×,yes,151.944→138.459 の半分は 145.202。届いていない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K33,BL0187_cf,○,yes,山が下がり谷が上がる大きい三角に見える
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K34,BL0187_cf,対象外,yes,二つ山ではない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K36,BL0187_cf,○,yes,1分足で確かめた:9/22 18:00 と 22:00、11/11 07:00 の 3 回この帯で下げが止まり、11/11 19:00 に 140.033 で割り、11/15 に下から押さえられた
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K38,BL0187_cf,○,yes,線がそろった 06:00 の後に上 2・下 6
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K39,BL0187_cf,○,yes,10 点とも三角の形に合う
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K40,BL0187_cf,まだ,yes,線へ戻っていない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K41,BL0187_cf,×,yes,13:10 の足の上ひげは 3.1pips で普段の幅の半分に足りない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K42,BL0187_cf,×,yes,13:05 の実体 4.1・13:10 の実体 2.8pips。普段の 7.3pips に足りない
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K43,BL0187_cf,まだ,yes,戻り 0 回
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K44,BL0187_cf,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K45,BL0187_cf,分からない,yes,20本平均が 75本平均の上で上向き。売りと逆
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K47,BL0187_cf,○,yes,味方4・逆1・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K48,BL0187_cf,×,yes,逆が 1 つ(5分足のダウの形)
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K49,BL0187_cf,×,yes,○は線と振れの 2 つ
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K50,BL0187_cf,×,yes,問3 が ×(5分足が逆)
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K52,BL0187_cf,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K53,BL0187_cf,○,yes,損切り 140.501 は線 140.406 の 9.5pips 外
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K54,BL0187_cf,○,yes,12:50 の山 140.491 の 1pip 外
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K56,BL0187_cf,○,yes,68.4÷17.4=3.93
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K57,BL0187_cf,○,yes,利確 139.643 は 11/15 06:00 の1時間足の谷そのもの。手前の 140.000 は 24 時間に何度も越えているので目標に選ばない決め
+docs/research/v7_scenes/step_f20/BL0187_cf_1〜5.png,K59,BL0187_cf,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K01,R0832,×,yes,金利差+0.10・利上げ・円の方が弱い・株高で、売りに 4 つとも逆
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K02,R0832,○,yes,予定と発言の記録がこの日を覆っている
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K03,R0832,×,yes,ECB 21:15 の 51 分後、アメリカの GDP 21:30 の 36 分後に入っている
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K05,R0832,○,yes,146.495 の売り。強い言葉は無い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K06,R0832,○,yes,24本の下げ 179pips=2.28・上げ 183pips=2.33 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K07,R0832,○,yes,週・日・4時間は上、1時間足は 10/25 からの下げで下
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K08,R0832,×,yes,売りなのに日足も4時間足も流れ上。押し安値 144.632 は割れていない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K09,R0832,×,yes,戻りの端 146.889 の近くに止まった4時間足の線は見えない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K10,R0832,×,yes,146.000 まで 49.5pips=15分足 2.30 本分で近い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K13,R0832,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足は山上がり谷下がりでレンジ
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K14,R0832,×,yes,戻り高値 146.396 を 18:45 の終値が上へ抜けた
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K15,R0832,×,yes,15分足は山 146.476→146.936、谷 145.623→146.251 で上。売りと逆
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K17,R0832,対象外,yes,場面の線は水平の 146.751。斜めの決まりは当てない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K18,R0832,対象外,yes,場面の線は水平の 146.751。斜めの決まりは当てない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K20,R0832,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K22,R0832,×,yes,青い斜めの線は入る時 147.041 で 55pips 上。遠い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K23,R0832,×,yes,146.751 は 3 回止まっただけで、上の足の線でも節目でもない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K24,R0832,○,yes,21:30 に割り、21:50 に 146.780 まで戻って線の下で閉じた
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K25,R0832,○,yes,15分足に狭まる形は見えない。V 字の戻り
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K27,R0832,×,yes,高値は 146.598→146.936 と上がり、値幅も広がり、谷のかたまりも無く、上の足も逆
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K28,R0832,○,yes,21:30 に線の外で閉じ、21:35 も下で閉じた
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K29,R0832,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K30,R0832,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K31,R0832,対象外,yes,大きい波は上げ 136.195→151.944。売りの波ではない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K33,R0832,×,yes,三角・旗・二つ山・三つ山はどれも見えない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K34,R0832,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K36,R0832,×,yes,146.421〜147.210 は 79pips で4時間足の幅 77pips より太い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K38,R0832,×,yes,三角・旗・二つ山・三つ山はどれも見えない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K39,R0832,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K40,R0832,×,yes,反転の足(22:05 の上ひげ)の高値 146.667 は線 146.751 に 8pips 届かない
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K41,R0832,○,yes,22:05 の足は上ひげ 12pips、実体 1.5pips
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K42,R0832,○,yes,22:00 の陰線の実体 15.7pips は普段より大きい
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K43,R0832,×,yes,146.400 から 146.780 まで 38pips 戻り、15分足の 1.77 本分で深すぎ。戻りは 2 回
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K44,R0832,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K45,R0832,×,yes,20本平均が 75本平均の上で上向き。MACD も 0 の上
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K47,R0832,○,yes,味方2・逆4・不明2。元の項目と合う
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K48,R0832,×,yes,逆が 4 つ
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K49,R0832,×,yes,○ は線と値動きの 2 つ
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K50,R0832,×,yes,問2(支える線が無い)と問3(上の足が逆)が ×
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K52,R0832,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K53,R0832,○,yes,損切り 146.790 は線 146.751 の 3.9pips 外
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K54,R0832,○,yes,21:50 の山 146.780 の 1pip 外
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K56,R0832,○,yes,59.5÷29.5=2.02
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K57,R0832,○,yes,利確 145.900 は 9 月の週・日足の山
+docs/research/v7_scenes/step_f20/R0832_1〜5.png,K59,R0832,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K01,R0896,×,yes,金利差+0.29・利上げ・円が弱い・株高で、売りに 4 つとも逆
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K02,R0896,○,yes,ISM は 12 時間半前、FOMC は 15 時間半後。前後60分には無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K03,R0896,○,yes,ISM は 12 時間半前、FOMC は 15 時間半後。前後60分には無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K05,R0896,○,yes,147.332 の売り。強い言葉は無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K06,R0896,○,yes,24本の下げ 145.6pips=2.31・上げ 139.8pips=2.21 本分
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K07,R0896,○,yes,週・日・4時間は上、1時間足は 147 円まで戻したので様子見
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K08,R0896,×,yes,売りなのに日足も4時間足も流れ上。押し安値 144.632 は割れていない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K09,R0896,×,yes,戻りの端 147.444 から一番近い4時間足の山 148.848 まで 140pips
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K10,R0896,×,yes,147.000 まで 33.2pips=15分足 1.85 本分
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K13,R0896,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足は 151.944→148.848、145.480→145.104 で下
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K14,R0896,○,yes,148.127 を割る前の高値 148.245 の上で閉じた足は無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K15,R0896,○,yes,15分足は山 148.383→147.971、谷 148.127→147.162 で下。売りと同じ
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K17,R0896,対象外,yes,場面の線は水平の 147.381
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K18,R0896,対象外,yes,場面の線は水平の 147.381
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K20,R0896,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K22,R0896,×,yes,一番近い斜めの線は入る時 146.555 で 78pips 下。遠い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K23,R0896,×,yes,147.381 は 3 回止まっただけで、上の足の線でも節目でもない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K24,R0896,×,yes,1分足から 5分足を作り直して確かめた:帯に触れて外で閉じた足のひげは 4.2・3.7・2.0pips で普段の半分に足りない。11:15 の陰線は前の足の中だが、前の足の実体 10.4pips が普段の 1 本分に足りず、はらみ足の決まりに合わない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K25,R0896,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K27,R0896,×,yes,高値 147.971→147.606、値幅 59.7→44.4、線の下に谷 1。上の足(日足)は逆
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K28,R0896,○,yes,10:45 に 147.316 で線の外に閉じ、10:50 は 147.240 とさらに下
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K29,R0896,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K30,R0896,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K31,R0896,対象外,yes,大きい波は上げ 136.195→151.944
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K33,R0896,×,yes,売りの型は見えない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K34,R0896,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K36,R0896,×,yes,145.425〜147.490 の帯は 4 回止めたが、まだ割っていない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K38,R0896,×,yes,売りの型は見えない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K39,R0896,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K40,R0896,×,yes,戻りの中に名前の付く反転の足は無い
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K41,R0896,×,yes,11:30 の足の上ひげは 2.0pips
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K42,R0896,×,yes,10:45 からの陰線の実体は一番大きくて 8.8pips。普段の 12.7pips に足りない
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K43,R0896,×,yes,147.193 から 147.419 まで 22.6pips=1.26 本分で深すぎ。戻り 1 回
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K44,R0896,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K45,R0896,○,yes,20本平均 147.791 が 75本平均 147.804 の下で下向き。終値もその下
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K47,R0896,○,yes,味方3・逆2・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K48,R0896,×,yes,逆が 2 つ
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K49,R0896,○,yes,線・平均線・振れの 3 つ
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K50,R0896,×,yes,問2・問3・問5 が ×
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K52,R0896,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K53,R0896,○,yes,損切り 147.429 は線 147.381 の 4.8pips 外
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K54,R0896,○,yes,11:20 の山 147.419 の 1pip 外
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K56,R0896,○,yes,33.2÷9.7=3.42
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K57,R0896,○,yes,利確 147.000 は 1 円の節目。11/1 の底(146.985)もそこ
+docs/research/v7_scenes/step_f20/R0896_1〜5.png,K59,R0896,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K01,R1508,○,yes,金利差-0.56・ドル安円高・株安で売りに味方 3、FRB利上げだけ逆
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K02,R1508,○,yes,前後24時間に予定は無い(CPI は翌日の夜)
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K03,R1508,○,yes,前後24時間に予定は無い(CPI は翌日の夜)
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K05,R1508,○,yes,136.835 の売り。強い言葉は無い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K06,R1508,○,yes,24本の下げ 1.64・上げ 2.26 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K07,R1508,○,yes,週は上、日・4時間は下、1時間足は 12:00 の足で前の山を越えて上
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K08,R1508,○,yes,日足は流れも並びも下、4時間足は流れ下。売りと同じ
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K09,R1508,×,yes,戻りの端 137.096 から一番近い4時間足の山 137.855 まで 76pips
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K10,R1508,○,yes,136.000 まで 83.5pips=15分足 6.94 本分。間に 1時間足の小さい谷が無い事を 1分足から作った足で確かめた
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K13,R1508,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足は山下がり谷上がりでレンジ
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K14,R1508,×,yes,戻り高値 135.902 を 12/9 22:45 の終値が上へ抜けた
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K15,R1508,×,yes,15分足は流れ上・並びレンジ。売りと合わない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K17,R1508,対象外,yes,場面の線は水平の 136.916
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K18,R1508,対象外,yes,場面の線は水平の 136.916
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K20,R1508,○,yes,消えた線は水色の 1 本で、入る値段から遠い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K22,R1508,×,yes,青い斜めの線は入る時 135.386 で 145pips 下。遠い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K23,R1508,×,yes,136.916 は 4 回止まり、137 円に 8pips と近い。上の足の線でなく、何度も割れている
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K24,R1508,×,yes,入る直前の戻り(12:20〜12:25)のひげは 2.1pips で普段の半分に足りない。12:10 の包み足は 1 つ前の戻りの中なので、直前の戻りだけを見る決めで数えない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K25,R1508,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K27,R1508,×,yes,高値 137.096→136.976、値幅 40.7→19.1、上の足は同じ向き。線の下に谷のかたまりが無いので ×
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K28,R1508,○,yes,11:35 に線の 4.5pips 外で閉じ、11:40 はさらに下
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K29,R1508,×,yes,帯・型・役割の線とも無い(帯は太すぎて使わない)
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K30,R1508,×,yes,帯・型・役割の線とも無い(帯は太すぎて使わない)
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K31,R1508,×,yes,151.944→133.619 の半分は 142.781。ずっと上で届いていない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K33,R1508,×,yes,売りの型は見えない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K34,R1508,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K36,R1508,×,yes,137.072〜137.771 の帯は 70pips で4時間足の幅 67pips より太い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K38,R1508,×,yes,売りの型は見えない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K39,R1508,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K40,R1508,×,yes,直前の戻りに名前の付く反転の足が無い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K41,R1508,×,yes,ひげ 2.1pips で短い。12:30 の足も前の足と同じ陰線で形が無い
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K42,R1508,○,yes,11:35 の陰線の実体 7.7pips は普段より大きい
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K43,R1508,×,yes,136.786 から 136.917 まで 13.1pips=1.09 本分で、決まり 1.0 を少し越えて深い。戻り 2 回
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K44,R1508,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K45,R1508,分からない,yes,20本平均が 75本平均の上で上向き。売りと逆なので平均線は数えない
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K47,R1508,○,yes,味方4・逆1・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K48,R1508,×,yes,逆が 1 つ(15分足のダウの形)
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K49,R1508,○,yes,線・振れ・値動きの 3 つ。平均線は逆
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K50,R1508,×,yes,問1・問2・問3 が ×
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K52,R1508,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K53,R1508,○,yes,損切り 136.933 は線 136.916 の 1.7pips 外。水平の線は外なら良い決め
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K54,R1508,○,yes,12:05 の山 136.923 の 1pip 外
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K56,R1508,○,yes,83.5÷9.8=8.52
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K57,R1508,○,yes,利確 136.000 は 1 円の節目
+docs/research/v7_scenes/step_f20/R1508_1〜5.png,K59,R1508,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K01,R2046,○,yes,金利差-0.30・ドル安円高・株安で売りに味方 3、中銀は両方利上げで中立
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K02,R2046,○,yes,CPI は前の日 22:30(13時間半前)。前後60分には無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K03,R2046,○,yes,CPI は前の日 22:30(13時間半前)。前後60分には無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K05,R2046,○,yes,129.087 の売り。強い言葉は無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K06,R2046,×,yes,131.898→128.648 の下げ 325pips=5.03 本分で急落。急落は売りも買いも × の決め
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K07,R2046,○,yes,週は上、日・4時間・1時間足は下
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K08,R2046,○,yes,日足・4時間足とも流れ下。売りと同じ
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K09,R2046,×,yes,戻りの端 129.201 から一番近い4時間足の山 132.872 まで 367pips
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K10,R2046,×,yes,129.000 まで 8.7pips=0.44 本分で近い。何度も越えた節目でも壁と見る決め
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K13,R2046,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足はレンジの下へ抜けた
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K14,R2046,○,yes,戻り高値 129.429 の上で閉じた足は無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K15,R2046,×,yes,15分足は流れ下だが、山下がり・谷上がりで並びはレンジ
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K17,R2046,対象外,yes,場面の線は水平の 129.164
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K18,R2046,対象外,yes,場面の線は水平の 129.164
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K20,R2046,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K22,R2046,×,yes,一番近い斜めの線は入る時 134.045 で 496pips 上。遠い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K23,R2046,×,yes,129.164 は 129 円から 16pips で近い。止まった回は数えられる物が無く、何度も割れている
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K24,R2046,○,yes,11:35 に抜け、12:05 の陰線(実体 8.0pips)が前の陽線を包んで線の下で閉じた。1分足から作った足で確かめた
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K25,R2046,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K27,R2046,○,yes,高値 129.349→129.287、値幅 47.9→47.4、線の 1〜4pips 上に谷 2 つ(07:15・08:25)、上の足も下
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K28,R2046,○,yes,11:35 は線の 2.0pips 外で閉じ、次の足は戻り、11:50 に 6.9pips 外で決まった。印は 11:50
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K29,R2046,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K30,R2046,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K31,R2046,×,yes,142.252→128.648 の半分は 135.450。ずっと上
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K33,R2046,×,yes,15分足の二つの山は、左にもっと高い山があり、一番外でない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K34,R2046,○,yes,山の差 6.2pips、間の谷 128.813 で深さ 2 本分を越える。深さと高さは合う
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K36,R2046,×,yes,129.504〜129.593 の帯は止まり 1 回だけで抜けた
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K38,R2046,×,yes,15分足の二つの山は、左にもっと高い山があり、一番外でない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K39,R2046,×,yes,二つの山が一番外でないので形の決まりに合わない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K40,R2046,×,yes,12:05 の包み足はあるが、大きい足の帯から 40pips 下
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K41,R2046,○,yes,12:05 の陰線が前の陽線の実体を包む
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K42,R2046,×,yes,抜けてからの陰線の実体は一番大きくて 8.0pips。普段の 11.4pips に足りない
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K43,R2046,○,yes,129.064 から 129.179 まで 11.5pips=0.59 本分。戻り 1 回
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K44,R2046,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K45,R2046,×,yes,終値 129.167 は 20本平均 129.137 の上。MACD は線の上下と棒が逆で、0 より下の 1 つだけ味方。理由の文の「終値と平均の傾きは味方でない」は、傾きだけは少し下なので言い方が荒い(答えは同じ)
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K47,R2046,○,yes,味方3・逆2・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K48,R2046,×,yes,逆が 2 つ(ダウの形・指標)
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K49,R2046,×,yes,○ は線の 1 つだけ
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K50,R2046,×,yes,問1・問3・問5 が ×
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K52,R2046,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K53,R2046,○,yes,損切り 129.297 は線 129.164 の 13.3pips 外
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K54,R2046,○,yes,11:20 の高値 129.287 の 1pip 外
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K56,R2046,○,yes,43.9÷21.0=2.09
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K57,R2046,×,yes,利確 128.648 は 2 時間前の底で、まだ大きい谷と決まっていない。近くに節目も無い
+docs/research/v7_scenes/step_f20/R2046_1〜5.png,K59,R2046,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K01,X0288,×,yes,金利差-0.02・株安で買いに逆 2、ドルの強さだけ味方
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K02,X0288,○,yes,次の日の夜に ECB と CPI。前後60分には無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K03,X0288,○,yes,次の日の夜に ECB と CPI。前後60分には無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K05,X0288,○,yes,115.744 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K06,X0288,○,yes,24本の下げ 1.56・上げ 2.11 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K07,X0288,○,yes,週は様子見、日・4時間・1時間足は上
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K08,X0288,○,yes,日足・4時間足とも流れ上。日足の押し安値 101.190 は 2016 年 11 月の谷(118.66 円の山をまだ越えていないので古いまま)。並びも上なので答えは同じ
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K09,X0288,×,yes,戻りの端 115.555 から一番近い4時間足の谷 114.699 まで 86pips。1時間足の帯はこの項目では数えない決め
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K10,X0288,○,yes,116.000 まで 25.6pips=3.19 本分で 3 本を少し越える
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K13,X0288,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足はレンジの上へ抜けた
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K14,X0288,×,yes,押し安値 115.796 を 22:30 の終値が下へ抜けた
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K15,X0288,×,yes,15分足は流れも並びも下。買いと逆
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K17,X0288,対象外,yes,場面の線は水平の 115.665
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K18,X0288,対象外,yes,場面の線は水平の 115.665
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K20,X0288,○,yes,消えた線は水色の 1 本で、入る値段から遠い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K22,X0288,×,yes,20 本以上離れた 2 点と間の触れ 2 回がそろう線は、急落で全部割れて残っていない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K23,X0288,×,yes,115.665 は 4 時間足の山谷があり 3 回止まったが、節目から遠く、何度も割れている
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K24,X0288,○,yes,23:45 の足の下ひげ 2.9pips が普段の半分 2.8 を少し越え、線の上で閉じた。1分足から作った足で確かめた
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K25,X0288,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K27,X0288,×,yes,安値 115.724→115.555 で切り下げ、値幅も 1.9 倍に広がった
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K28,X0288,○,yes,23:30 に線の 4.7pips 外で閉じ、23:35 はさらに上
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K29,X0288,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K30,X0288,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K31,X0288,×,yes,114.406→115.942 の半分は 115.174。届いていない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K33,X0288,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K34,X0288,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K36,X0288,○,yes,1時間足の帯 115.558〜115.695 は 3/4 に 2 回止め、3/9 08:15 に抜け、22:30 の安値 115.724 で支えた。その後の急落も帯の下へは抜けていない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K38,X0288,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K39,X0288,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K40,X0288,×,yes,反転の足はあるが、4時間足・日足の線と帯はずっと下。1時間足の帯はこの項目では数えない決め(所有者の一覧に書き足す)
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K41,X0288,○,yes,23:50 の陽線の実体 3.8pips が前の陰線を包む
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K42,X0288,○,yes,23:30 の陽線の実体 7.7pips は普段の 5.7 より大きい
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K43,X0288,×,yes,115.771 から 115.658 まで 11.3pips=1.41 本分で深すぎ。戻り 1 回
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K44,X0288,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K45,X0288,×,yes,平均線はそろわずレンジ。RSI 39.7 は中間で、MACD はシグナルの下
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K47,X0288,○,yes,味方4・逆3・不明1。元の項目と合う
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K48,X0288,×,yes,逆が 3 つ
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K49,X0288,×,yes,線・値動きの 2 つで 3 に足りない
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K50,X0288,×,yes,問3 が ×(15分足の流れが逆)
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K52,X0288,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K53,X0288,○,yes,損切り 115.648 は線 115.665 の 1.7pips 外
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K54,X0288,○,yes,23:45 の安値 115.658 の 1pip 外
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K56,X0288,○,yes,19.8÷9.6=2.06
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K57,X0288,×,yes,利確 115.942 は 3 時間前の高値で、まだ大きい山と決まっていない。近くに節目も無い
+docs/research/v7_scenes/step_f20/X0288_1〜5.png,K59,X0288,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K01,X1188,×,yes,金利差-0.11・円の強さ・株安で買いに逆 3、FRB利上げだけ味方
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K02,X1188,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K03,X1188,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K05,X1188,○,yes,127.589 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K06,X1188,○,yes,24本の下げ 1.66・上げ 1.43 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K07,X1188,○,yes,週・日は上、4時間足は深く下げたので様子見、1時間足は下
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K08,X1188,×,yes,4時間足の山 129.779→128.297、谷 127.516→127.023 で並びが下。買いと逆
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K09,X1188,×,yes,戻りの端 127.450 から一番近い4時間足の谷 127.023 まで 43pips
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K10,X1188,○,yes,128.000 まで 41.1pips=3.65 本分
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K13,X1188,○,yes,日・4h・1h・15m に山 2 谷 2。並びの向きも点と合う
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K14,X1188,○,yes,押し安値 127.362 の下で閉じた足は無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K15,X1188,×,yes,並びは上だが、127.883 から深く戻したので流れは様子見
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K17,X1188,対象外,yes,場面の線は水平の 127.528
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K18,X1188,対象外,yes,場面の線は水平の 127.528
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K20,X1188,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K22,X1188,○,yes,谷を結んだ上向きの線が入る時 127.653 で 6.4pips 上。22:40 に一度下へ割れた線だが、この項目は「引けて近くにあるか」だけを見る決めで、上側にある事は絵に書いてある
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K23,X1188,×,yes,127.528 は 4時間足の谷があり 3 回止まったが、節目から遠く、何度も割れている
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K24,X1188,○,yes,23:05 の足の下ひげ 6.6pips は普段の半分 3.8 より長く、線の上で閉じた
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K25,X1188,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K27,X1188,×,yes,安値切り上げ・値幅 0.58・山 1 つは ○。4時間足と1時間足が下なので ×
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K28,X1188,○,yes,20:45 に線の 1.7pips 外(要る幅 1.67)で閉じ、20:50 はさらに上
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K29,X1188,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K30,X1188,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K31,X1188,対象外,yes,4時間足の直近の波は 131.347→127.023 の下げ。買いの戻りの帯は引けない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K33,X1188,×,yes,逆三尊は、左に 127.152 のもっと低い底があり一番外でない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K34,X1188,対象外,yes,逆三尊は底 3 つで、二つの底の決まりの対象でない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K36,X1188,×,yes,帯 127.516〜127.950 の中を何度も行き来し、抜ける前に止めた回が無い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K38,X1188,×,yes,逆三尊は、左に 127.152 のもっと低い底があり一番外でない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K39,X1188,×,yes,一番外でないので形の決まりに合わない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K40,X1188,×,yes,23:05・23:10 の下ひげはあるが、4時間足の線から 45pips 上
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K41,X1188,○,yes,23:10 の下ひげ 4.6pips は実体 0.9 より長い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K42,X1188,○,yes,22:50 の陽線の実体 7.4pips は普段の 7.26 を少し越える。21:45 の 11.9 もある
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K43,X1188,×,yes,127.883 から 127.480 まで 40.3pips=3.58 本分。戻り 3 回
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K44,X1188,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K45,X1188,×,yes,平均線はそろわずレンジ。MACD 0.021 はシグナル 0.023 の下
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K47,X1188,○,yes,味方2・逆4・不明2。元の項目と合う
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K48,X1188,×,yes,逆が 4 つ
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K49,X1188,×,yes,線・値動きの 2 つで 3 に足りない
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K50,X1188,×,yes,問1・問2・問3 が ×
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K52,X1188,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K53,X1188,○,yes,損切り 127.470 は線 127.528 の 5.8pips 外
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K54,X1188,○,yes,23:05 の安値 127.480 の 1pip 外
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K56,X1188,○,yes,33.9÷11.9=2.85
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K57,X1188,○,yes,利確 127.928 は 16:00 の1時間足の山。左右 5 本より高い
+docs/research/v7_scenes/step_f20/X1188_1〜5.png,K59,X1188,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K01,X1815,×,yes,金利差-0.02・株安が逆、FRB利上げ・ドル高円安が味方で 2 対 2。多くないので ×
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K02,X1815,○,yes,ISM は 18 時間後。前後60分には無い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K03,X1815,○,yes,ISM は 18 時間後。前後60分には無い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K05,X1815,○,yes,135.761 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K06,X1815,○,yes,24本の下げ 1.81・上げ 1.70 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K07,X1815,○,yes,週・日・4時間・1時間足とも上
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K08,X1815,○,yes,日足・4時間足とも流れも並びも上。買いと同じ
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K09,X1815,×,yes,戻りの端 135.638 から一番近い4時間足の谷 134.740 まで 90pips
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K10,X1815,×,yes,136.000 まで 23.9pips=2.06 本分で近い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K13,X1815,○,yes,日・4h・1h・15m に山 2 谷 2。4時間足は 136.713→137.003、134.266→134.740 で上
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K14,X1815,○,yes,押し安値 135.575 は 00:45 にひげで割っただけで、終値では割れていない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K15,X1815,×,yes,15分足は深く戻して様子見、並びは山下がり谷上がりでレンジ
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K17,X1815,対象外,yes,場面の線は水平の 135.729
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K18,X1815,対象外,yes,場面の線は水平の 135.729
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K20,X1815,○,yes,消えた線は水色の 1 本で、入る時はずっと上
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K22,X1815,○,yes,谷を結んだ上向きの線が 135.679 で 8.2pips 下=1.72 本分。割れていない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K23,X1815,×,yes,場面の線は何度も割れていて 0/4、役割の帯は 2/4
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K24,X1815,×,yes,戻りのひげは 1.5pips と 1.1pips で、普段の半分 2.4 に足りない。別に計算した 5分足で確かめた
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K25,X1815,×,yes,上の線 136.362→136.109 と下の線 135.565→135.514 の間にいる
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K27,X1815,×,yes,安値 135.644→135.624 で切り上げでない。ほかの 3 つは ○
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K28,X1815,○,yes,04:10 に線の 2.6pips 外で閉じ、04:15 はさらに上
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K29,X1815,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K30,X1815,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K31,X1815,×,yes,126.361→137.003 の半分は 131.682。ずっと下
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K33,X1815,まだ,yes,下降三角の上の線 136.012 をまだ抜けていない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K34,X1815,対象外,yes,三角なので二つの底の決まりの対象でない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K36,X1815,○,yes,帯 135.436〜135.831 は 7/1 に下から 2 回止め、7/5 09:00 に上へ抜け、7/6 00:00 の前後に支えた。幅 39.5pips は 4時間足の普段の 49 より細い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K38,X1815,○,yes,線が 11:00 にそろった後、上 5・下 4 の点があり、見ても下の平らな三角
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K39,X1815,○,yes,点 8 個が順に下・上と並び、上が下がり下は平ら
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K40,X1815,×,yes,戻りに名前の付く反転の足が無い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K41,X1815,×,yes,ひげ 1.5pips で短く、今の足にも形が無い
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K42,X1815,×,yes,04:10・04:15 の陽線の実体は 4.4・4.2pips。普段の 5.5 に足りない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K43,X1815,○,yes,135.811 から 135.707 まで 10.4pips=0.90 本分。戻り 2 回
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K44,X1815,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K45,X1815,×,yes,20本平均が 75本平均の下で下向き。買いと逆。MACD も 1/3
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K47,X1815,○,yes,味方3・逆2・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K48,X1815,×,yes,逆が 2 つ
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K49,X1815,×,yes,○ は線の 1 つだけ
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K50,X1815,×,yes,問1・問3 が ×
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K52,X1815,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K53,X1815,○,yes,損切り 135.697 は線 135.729 の 3.2pips 外
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K54,X1815,○,yes,04:45 の安値 135.707 の 1pip 外
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K56,X1815,○,yes,34.8÷6.4=5.44
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K57,X1815,×,yes,利確 136.109 は 5 時間前の山で、右の足がまだ 4 本。大きい山と決まっていない
+docs/research/v7_scenes/step_f20/X1815_1〜5.png,K59,X1815,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K01,X1995,○,yes,金利差-0.29 だけ逆で、FRB利上げ・ドル高円安・株高が味方の 3 対 1
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K02,X1995,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K03,X1995,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K05,X1995,○,yes,137.666 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K06,X1995,○,yes,138.393→137.380 の下げ 101.3pips=2.27 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K07,X1995,○,yes,週・日・4時間は上、1時間足は様子見
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K08,X1995,○,yes,日足は流れも並びも上。4時間足は流れ上で、谷 137.891 を割って並びが崩れただけ
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K09,X1995,×,yes,戻りの端 137.380 から一番近い4時間足の谷 136.472 まで 91pips
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K10,X1995,×,yes,138.000 まで 33.4pips=2.88 本分で 3 本以内
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K13,X1995,○,yes,日・4h・1h・15m に山 2 谷 2。並びの向きも点と合う
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K14,X1995,×,yes,押し安値 138.159 を 12:15 の終値が下へ抜けた
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K15,X1995,×,yes,15分足は山 138.018→137.761、谷 137.437→137.380 で下。買いと逆
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K17,X1995,対象外,yes,場面の線は水平の 137.547
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K18,X1995,対象外,yes,場面の線は水平の 137.547
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K20,X1995,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K22,X1995,○,yes,山を結んだ下向きの線が 137.721 で 5.5pips 上=0.79 本分
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K23,X1995,×,yes,137.547 は 2 回止まっただけで、上の足の線でも節目でもなく、何度も割れている
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K24,X1995,○,yes,22:00 の陽線の実体 3.6pips が前の陰線を包み、普段の半分 3.49 を少し越える。1分足から作って確かめた
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K25,X1995,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K27,X1995,×,yes,安値 137.437→137.380 で切り下げ。ほかの 3 つは ○
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K28,X1995,○,yes,21:05 は線の 0.8pips 外だけで、21:10 が 5.0pips 外、21:15 がさらに上で決まった
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K29,X1995,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K30,X1995,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K31,X1995,×,yes,126.361→139.388 の半分は 132.875。ずっと下
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K33,X1995,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K34,X1995,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K36,X1995,×,yes,帯 137.591〜137.753 は 2 回止めて 7/14 に抜け、7/19 16:00 に支えたが、19:30 から下へ割れた
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K38,X1995,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K39,X1995,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K40,X1995,×,yes,22:00 の包み足はあるが、4時間足の線から 110pips 上
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K41,X1995,○,yes,22:00 の陽線が前の陰線の実体を包む
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K42,X1995,○,yes,21:40 の陽線の実体 10.4pips は普段の 7.5 より大きい
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K43,X1995,×,yes,137.761 から 137.556 まで 20.5pips=1.77 本分で深すぎ。戻り 1 回
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K44,X1995,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K45,X1995,分からない,yes,20本平均が 75本平均の下で買いと逆。MACD は 3 つのうち 2 つ味方なので 分からない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K47,X1995,○,yes,味方4・逆1・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K48,X1995,×,yes,逆が 1 つ(15分足のダウの形)
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K49,X1995,○,yes,線・振れ・値動きの 3 つ。平均線は逆
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K50,X1995,×,yes,問2・問3 が ×
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K52,X1995,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K53,X1995,○,yes,損切り 137.370 は線 137.547 の 17.7pips 外
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K54,X1995,○,yes,20:50 の安値 137.380 の 1pip 外。21:40 の安値 137.556 は線の上なので使わない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K56,X1995,○,yes,72.7÷29.6=2.46
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K57,X1995,○,yes,利確 138.393 は 10:00 の1時間足の山で左右 5 本より高い。17:00 の 138.018 は左の足の方が高く、山でない
+docs/research/v7_scenes/step_f20/X1995_1〜5.png,K59,X1995,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K01,X2023,○,yes,金利差-0.26 だけ逆で、FRB利上げ・ドル高円安・株高が味方の 3 対 1
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K02,X2023,○,yes,日銀の発表 11:57 は 148 分前、総裁会見 15:30 は 65 分後。前後60分の外
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K03,X2023,○,yes,日銀の発表 11:57 は 148 分前、総裁会見 15:30 は 65 分後。前後60分の外
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K05,X2023,○,yes,138.201 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K06,X2023,○,yes,24本の下げ 1.44・上げ 1.47 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K07,X2023,○,yes,週・日・4時間は上、1時間足は様子見
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K08,X2023,○,yes,日足は流れも並びも上。4時間足は流れ上で、下向きの並びを 138.376 の上へ抜けて崩した
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K09,X2023,×,yes,戻りの端 137.974 から一番近い4時間足の谷 137.380 まで 59pips
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K10,X2023,○,yes,139.000 まで 79.9pips=7.21 本分
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K13,X2023,○,yes,日・4h・1h・15m に山 2 谷 2。並びの向きも点と合う
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K14,X2023,×,yes,押し安値 138.247 を 13:15 の終値 138.100 が下へ抜けた
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K15,X2023,×,yes,並びは上だが流れは様子見。流れと並びの両方がそろわない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K17,X2023,対象外,yes,場面の線は水平の 138.156
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K18,X2023,対象外,yes,場面の線は水平の 138.156
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K20,X2023,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K22,X2023,×,yes,引けるのは 7/19 の谷を結ぶ急な下向きの線だけで、今は 134.373。見ても、20 本以上あけて間に 2 回触れる線は近くに無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K23,X2023,×,yes,3 回止まり、138 円から 15.6pips で 2 つ ○。上の足の線でなく、何度も割れている
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K24,X2023,○,yes,14:05 の下ひげ 5.3pips は普段の半分 3.0 より長く、線の上 138.167 で閉じた
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K25,X2023,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K27,X2023,×,yes,線 138.156 の 3.6pips 以内に、抜ける前の 5分足 100 本の山が無い。別に数えて確かめた
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K28,X2023,○,yes,13:30 は線の 0.2pips 外だけで、13:35 が 4.4pips 外、13:40 がさらに上で決まった
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K29,X2023,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K30,X2023,×,yes,帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K31,X2023,×,yes,126.361→139.388 の半分は 132.875。ずっと下
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K33,X2023,×,yes,型は見えない。12:10 に一瞬の長いひげがあるだけ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K34,X2023,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K36,X2023,×,yes,帯 138.154〜138.376 を止めたのは 7/20 10:00 の 1 回だけ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K38,X2023,×,yes,型は見えない。12:10 に一瞬の長いひげがあるだけ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K39,X2023,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K40,X2023,×,yes,14:05 の下ひげはあるが、4時間足の線から 70pips 以上うえ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K41,X2023,○,yes,14:05 の下ひげ 5.3pips は実体 0.4 より長い
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K42,X2023,×,yes,抜けてからの陽線の実体は 4.2pips まで。普段の 7 に足りない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K43,X2023,×,yes,138.234 から 138.114 まで 12.0pips=1.08 本分で少し深い。戻り 1 回
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K44,X2023,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K45,X2023,×,yes,平均線はそろわずレンジ。MACD -0.039 はシグナル -0.014 の下
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K47,X2023,○,yes,味方3・逆2・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K48,X2023,×,yes,逆が 2 つ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K49,X2023,×,yes,○ は線の 1 つだけ
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K50,X2023,×,yes,問1・問2・問3・問5 が ×
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K52,X2023,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K53,X2023,○,yes,損切り 138.104 は線 138.156 の 5.2pips 外
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K54,X2023,○,yes,14:05 の安値 138.114 の 1pip 外
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K56,X2023,○,yes,35.3÷9.7=3.64
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K57,X2023,×,yes,利確 138.554 は 10:00 の山で、右の1時間足がまだ 4 本。大きい山と決まっていない
+docs/research/v7_scenes/step_f20/X2023_1〜5.png,K59,X2023,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K01,X2883,×,yes,金利差-0.26・円の強さ・株安で買いに逆 3、FRB利上げだけ味方
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K02,X2883,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K03,X2883,○,yes,前後24時間に予定は無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K05,X2883,○,yes,132.443 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K06,X2883,○,yes,133.466→131.554 の下げ 191pips=2.17 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K07,X2883,○,yes,週は下、日は上、4時間・1時間足は下
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K08,X2883,×,yes,4時間足は山 135.112→133.828・谷 132.279→131.717 で流れも並びも下。買いと逆
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K09,X2883,○,yes,日足の上げ 127.215→137.911 の 50〜61.8% は 131.301〜132.563。入る値段はその中
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K10,X2883,○,yes,一番近い壁は 133.000 で 55.7pips=3.24 本分。日足の山谷を数え直し、間に左右 5 本の山谷は無い(2/8 の 132.904 は 5 本目の 2/15 が高い)
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K13,X2883,○,yes,日・4h・1h・15m に山 2 谷 2。並びの向きも点と合う
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K14,X2883,○,yes,押し安値 132.041 の下で閉じた足は無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K15,X2883,○,yes,15分足は山 132.040→132.232・谷 131.554→131.658 で流れも並びも上
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K17,X2883,対象外,yes,場面の線は水平の 132.212
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K18,X2883,対象外,yes,場面の線は水平の 132.212
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K20,X2883,○,yes,消えた線は 30pips 上の水色の 1 本で、そばでない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K22,X2883,×,yes,土曜の安値からの上げは谷どうしが 20 本あかず、ほかに使える斜めの線が無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K23,X2883,×,yes,上の足でも引け、1時間足の終値が越えたのは 1 回だけで 2 つ ○。止まりは 2 回、節目から 21pips で ×
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K24,X2883,○,yes,09:05 の下ひげ 9.4pips は普段の半分 4.8 より長く、線の上 132.307 で閉じた
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K25,X2883,○,yes,15分足に狭まる形は見えない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K27,X2883,×,yes,安値切り上げ・値幅 0.32・山 4 つは ○。4時間足と1時間足が下なので ×
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K28,X2883,○,yes,08:35 に線の 5.0pips 外で閉じ、08:40 はさらに上
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K29,X2883,×,yes,4時間足の戻りの帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K30,X2883,×,yes,4時間足の戻りの帯・型・役割の線とも無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K31,X2883,対象外,yes,4時間足の直近の波は 137.911→131.554 の下げ。買いの戻りの帯は引けない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K33,X2883,×,yes,型は見えない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K34,X2883,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K36,X2883,×,yes,帯 132.279〜132.538 を抜ける前に止めた回が無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K38,X2883,×,yes,型は見えない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K39,X2883,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K40,X2883,×,yes,日足の帯の中だが、名前の付く反転の足が無い
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K41,X2883,×,yes,09:05 は下ひげ 9.4 と上ひげ 7.3 がどちらも実体 3.2 より長く、片側の長いひげでない
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K42,X2883,○,yes,09:15 の陽線の実体 11.4pips は普段の 10.0 より大きい
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K43,X2883,×,yes,132.359 から 132.181 まで 17.8pips=1.04 本分で少し深い。戻り 2 回
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K44,X2883,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K45,X2883,○,yes,平均線はそろわずレンジ。RSI 67.6 は中間、MACD 0.062 はシグナルの上
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K47,X2883,○,yes,味方4・逆2・不明2。日足の帯に入っただけでは「支え」に数えない決めと合う
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K48,X2883,×,yes,逆が 2 つ(上の足・ファンダ)
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K49,X2883,○,yes,線・平均線・振れ・値動きの 4 つ
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K50,X2883,×,yes,問2・問3 が ×
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K52,X2883,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K53,X2883,○,yes,損切り 132.171 は線 132.212 の 4.1pips 外
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K54,X2883,○,yes,09:05 の安値 132.181 の 1pip 外
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K56,X2883,○,yes,55.7÷27.2=2.05
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K57,X2883,○,yes,利確 133.000 は 1 円ちょうど
+docs/research/v7_scenes/step_f20/X2883_1〜5.png,K59,X2883,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K01,X3106,×,yes,金利差-0.36・ドル安円高が逆、FRB利上げ・株高が味方で 2 対 2。多くないので ×
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K02,X3106,○,yes,PCE は 6 時間前。前後60分には無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K03,X3106,○,yes,PCE は 6 時間前。前後60分には無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K05,X3106,○,yes,132.864 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K06,X3106,○,yes,24本の下げ 1.62・上げ 2.14 本分で 3 本に届かない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K07,X3106,○,yes,週は下、日は様子見、4時間・1時間足は上
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K08,X3106,○,yes,日足は流れが様子見なので4時間足で決める。133.002 の山を越えて上。買いと同じ
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K09,X3106,○,yes,4時間足の役割が変わった帯 132.691〜133.002 の中まで戻った
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K10,X3106,×,yes,133.000 まで 13.6pips=1.07 本分で近い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K13,X3106,○,yes,日・4h・1h・15m に山 2 谷 2。並びの向きも点と合う
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K14,X3106,○,yes,高値を切り上げた 21:30 と 00:00 の山の間の安値 132.744。15分足の終値は 132.749 までで割れていない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K15,X3106,×,yes,15分足の流れは下、並びは山下がり谷上がりでレンジ
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K17,X3106,対象外,yes,場面の線は水平の 132.827
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K18,X3106,対象外,yes,場面の線は水平の 132.827
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K20,X3106,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K22,X3106,×,yes,谷を結ぶ下向きの線は 132.142 で 72pips 下。近くに斜めの線は無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K23,X3106,×,yes,上の足で引け・3 回止まり・133 円から 17pips で 3 つ ○。何度も割れているので ×
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K24,X3106,○,yes,03:30 の陽線 132.819→132.861 が前の陰線を包み、実体 4.2pips は普段の半分 2.6 より長い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K25,X3106,×,yes,1時間足の狭まる形の下の線を下へ抜けている。買いは逆
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K27,X3106,×,yes,線 132.827 の 3.4pips 以内に山が無い(近い山は 4.8 と 5.5pips 上)。ほかの 3 つは ○
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K28,X3106,○,yes,02:20 は次の足が逆で決まらず、02:40 に 3.5pips 外、02:45 の陽線で決まった
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K29,X3106,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K30,X3106,×,yes,役割の線だけ ○ で 1/3
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K31,X3106,×,yes,129.638→133.594 の半分は 131.616。ずっと下
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K33,X3106,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K34,X3106,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K36,X3106,○,yes,帯 132.766〜133.002 を 5 回止めてから 3/31 08:50 に上へ抜け、4/1 00:00 に支えた。1時間足の終値は下の端の 1.7pips 外までで、割れの決まり 3pips に届かない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K38,X3106,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K39,X3106,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K40,X3106,○,yes,03:30 の包み足が4時間足の帯の中で出た
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K41,X3106,○,yes,03:30 の陽線が前の陰線の実体を包む
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K42,X3106,×,yes,抜けてからの陽線の実体は 4.8pips まで。普段の 6.5 に足りない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K43,X3106,×,yes,132.963 から 132.814 まで 14.9pips=1.17 本分で深い。戻り 1 回
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K44,X3106,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K45,X3106,まだ,yes,15分足の散らばりの帯が狭いので「まだ」
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K47,X3106,○,yes,味方4・逆1・不明3。元の項目と合う
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K48,X3106,×,yes,逆が 1 つ(15分足のダウの形)
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K49,X3106,分からない,yes,線・値動きの 2 つ、振れが不明なので 3 に届くか決まらない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K50,X3106,×,yes,問1・問3 が ×
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K52,X3106,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K53,X3106,○,yes,損切り 132.736 は線 132.827 の 9.1pips 外
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K54,X3106,○,yes,02:05 の安値 132.746 の 1pip 外
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K56,X3106,○,yes,45.0÷12.8=3.52
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K57,X3106,×,yes,利確 133.314 は 00:00 の山で、右の1時間足がまだ 3 本。大きい山と決まっていない
+docs/research/v7_scenes/step_f20/X3106_1〜5.png,K59,X3106,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K01,X3318,×,yes,売りの味方は金利差だけ。FRB利上げ・ドルが円より強い・株高の 3 つが逆で ×
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K02,X3318,○,yes,前後24時間に予定が無い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K03,X3318,○,yes,前後24時間に予定が無い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K05,X3318,○,yes,売りは円を買う側なので当てはまらない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K06,X3318,○,yes,上げ 205pips=4.33 本分で急騰の印。資料に決めが無いので止めない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K07,X3318,○,yes,週は下、日は様子見、4時間・1時間足は上
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K08,X3318,×,yes,日足の流れは様子見。4時間足は上なので売りは逆
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K09,X3318,×,yes,一番近い4時間足の線は 135.112 で遠い。134.046 の山は終値で 1.5pips 越えられているので抵抗に数えない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K10,X3318,×,yes,日足の山谷 133.619 まで 33.5÷11.39=2.94 本分
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K13,X3318,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K14,X3318,○,yes,切り下げた谷 133.917 と 133.840 の間の一番高い 134.217 を終値で越えていない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K15,X3318,×,yes,15分足の流れは上、並びは下でそろわない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K17,X3318,対象外,yes,場面の線は水平の 133.998
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K18,X3318,対象外,yes,場面の線は水平の 133.998
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K20,X3318,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K22,X3318,×,yes,一番近い斜めの線は 131.453 で遠い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K23,X3318,×,yes,上の足で引け・134円・割れ 2 回で ○。止まったのが 1 回だけで ×
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K24,X3318,○,yes,16:20 の上ひげ 5.1pips が実体 4.5 の半分以上で、線の下 133.970 で閉じた
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K25,X3318,×,yes,1時間足の狭まる形を上へ抜けている。売りは逆
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K27,X3318,×,yes,高値の切り下げ・値幅の縮み 0.598・線の向こうの谷は ○、上の足が逆で ×
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K28,X3318,○,yes,16:05 の終値 133.954 が線の 4.4pips 外、16:10 も下げた
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K29,X3318,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K30,X3318,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K31,X3318,対象外,yes,4時間足の波が上向きで、売りの戻りではない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K33,X3318,×,yes,新しい 3 つの山 134.005・134.217・134.085 は両肩の差 8pips で、許す幅 5.5 より広い。型なし
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K34,X3318,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K36,X3318,×,yes,帯 133.885〜134.046 は抜ける前に止めた回が 0
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K38,X3318,×,yes,新しい 3 つの山 134.005・134.217・134.085 は両肩の差 8pips で、許す幅 5.5 より広い。型なし
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K39,X3318,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K40,X3318,×,yes,反転の足はあるが、4時間足・日足の帯や線に触れていない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K41,X3318,○,yes,16:25 の上ひげ 4.9pips は実体 1.0 の 2 倍以上、普段の値幅の 0.73 本分
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K42,X3318,×,yes,16:05 の実体 6.3pips は普段の 6.6 に届かない
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K43,X3318,×,yes,133.864 から 134.029 まで 16.5pips=1.45 本分で深い
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K44,X3318,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K45,X3318,×,yes,15分足は上向きのトレンド。MACD の味方は 1/3
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K47,X3318,○,yes,味方1・逆5・不明2
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K48,X3318,×,yes,逆が 5 つ
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K49,X3318,×,yes,○ は線の 1 つだけ
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K50,X3318,×,yes,問1・2・3・5 が ×
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K52,X3318,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K53,X3318,○,yes,損切り 134.039 は線 133.998 の 4.1pips 外
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K54,X3318,○,yes,16:25 の高値 134.029 の 1pip 外
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K56,X3318,○,yes,24.5÷8.5=2.88
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K57,X3318,×,no,利確 133.709 は 4/17 10:00 の1時間足の安値で、左右 5 本の中で一番安い。5 本前の足も同じ 133.709 なので、道具が「同じ値段」を落として × にした。目では大きい谷で ○
+docs/research/v7_scenes/step_f20/X3318_1〜5.png,K59,X3318,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K01,X3330,×,yes,売りの味方は金利差だけ、逆が 3 つで ×
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K02,X3330,○,yes,前後24時間に予定が無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K03,X3330,○,yes,前後24時間に予定が無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K05,X3330,○,yes,売りは円を買う側なので当てはまらない
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K06,X3330,○,yes,24本の下げ 0.96・上げ 1.95 本分
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K07,X3330,○,yes,週は下、日は様子見、4時間・1時間足は上
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K08,X3330,×,yes,4時間足は上なので売りは逆
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K09,X3330,×,yes,戻りの端 134.705 から近い4時間足の線 135.112 まで 40pips
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K10,X3330,○,yes,134.000 まで 46.0÷9.05=5.08 本分で遠い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K13,X3330,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K14,X3330,×,yes,切り下げた谷の間の高値 134.480 を 10:30 の終値 134.640 が越えた
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K15,X3330,×,yes,15分足の流れは上、並びはレンジ
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K17,X3330,対象外,yes,場面の線は水平の 134.571
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K18,X3330,対象外,yes,場面の線は水平の 134.571
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K20,X3330,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K22,X3330,○,yes,00:00 と 08:45 の山を結ぶ線は入る時 134.451 で 0.9pips 先。10:15 までは割れていないので引ける
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K23,X3330,×,yes,止まったのが 1 回、134円から 57pips で節目でもない。4 つのうち 2 つ
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K24,X3330,○,yes,11:10 の陰線 134.558→134.486 が前の陽線を包み、線の下で閉じた
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K25,X3330,○,yes,15分足に狭まる形が無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K27,X3330,×,yes,高値は切り上げ、値幅は 2.2 倍に広がり、上の足も逆
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K28,X3330,○,yes,10:50 の終値 134.545 が 2.6pips 外(要る 2.0)、10:55 も下げた
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K29,X3330,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K30,X3330,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K31,X3330,対象外,yes,4時間足の波は上向きで、売りの戻りではない
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K33,X3330,×,yes,決まった山は 134.705 が最後で、右肩も二つ目の山も無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K34,X3330,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K36,X3330,×,yes,帯 134.666〜135.743 の幅 108pips は4時間足の普段の値幅 約50 より太い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K38,X3330,×,yes,決まった山は 134.705 が最後で、右肩も二つ目の山も無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K39,X3330,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K40,X3330,×,yes,11:10 の包み足は4時間足・日足の帯や線に触れていない
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K41,X3330,○,yes,11:10 の陰線が前の陽線の実体を包む
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K42,X3330,○,yes,11:10 の実体 7.2pips は普段の 6.9 以上
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K43,X3330,○,yes,134.493 から 134.579 まで 8.6pips=0.97 本分で 1 回
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K44,X3330,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K45,X3330,×,yes,15分足は上向きのトレンド。MACD の味方 1/3
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K47,X3330,○,yes,味方2・逆4・不明2
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K48,X3330,×,yes,逆が 4 つ
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K49,X3330,×,yes,○ は線・値動きの 2 つで 3 に足りない
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K50,X3330,×,yes,問1・問3 が ×
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K52,X3330,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K53,X3330,○,yes,損切り 134.589 は線 134.571 の 1.8pips 外
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K54,X3330,○,yes,11:05 の高値 134.579 の 1pip 外
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K56,X3330,○,yes,72.0÷12.9=5.58
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K57,X3330,○,yes,利確 133.740 は 4/17 22:00 の1時間足の安値で、左右 5 本で一番安い
+docs/research/v7_scenes/step_f20/X3330_1〜5.png,K59,X3330,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K01,X3048,×,yes,金利差-0.18・円高が逆、FRB利上げ・株高が味方で 2 対 2
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K02,X3048,○,yes,GDP確報は 1324 分後。前後60分には無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K03,X3048,○,yes,GDP確報は 1324 分後。前後60分には無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K05,X3048,○,yes,132.391 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K06,X3048,○,yes,24本の上げ 3.35 本分で急騰の印。資料に決めが無いので止めない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K07,X3048,○,yes,週は下、日は様子見、4時間足は下、1時間足は上
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K08,X3048,×,yes,日足は様子見なので4時間足で決める。戻り高値 133.002 を越えておらず下なので、買いは逆
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K09,X3048,○,yes,日足の帯 131.301〜132.563 の中にいる
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K10,X3048,○,yes,133.000 まで 60.9pips=3.93 本分で遠い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K13,X3048,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K14,X3048,○,yes,押し安値 131.595 を終値で割っていない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K15,X3048,×,yes,15分足の流れは上、並びはレンジ
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K17,X3048,○,yes,5分足の山 15:20 と 17:40 の 28 本、間に 16:10 と 17:05 の 2 回触れ。終わり側が一番高い。描き直した絵で線と点を見た
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K18,X3048,○,yes,同じ範囲のほかの 3 本は終値で割れていて、残るのはこの線だけ
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K20,X3048,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K22,X3048,○,yes,場面の線が斜めの線
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K23,X3048,対象外,yes,斜めの線の場面で、役割が変わった帯も近くに無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K24,X3048,×,yes,最後の戻り 23:10〜23:20 の下ひげは 4.1pips=0.43 本分で短い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K25,X3048,○,yes,15分足に狭まる形が無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K27,X3048,×,yes,安値切り上げ・向こうの注文は ○、値幅は 1.435 倍に広がり、上の足も逆
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K28,X3048,○,yes,21:05 に 10pips 外で閉じ、21:10 もさらに上
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K29,X3048,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K30,X3048,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K31,X3048,対象外,yes,4時間足の波は 137.911→129.638 の下げで、買いの戻りではない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K33,X3048,×,yes,型は見えない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K34,X3048,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K36,X3048,×,yes,帯 131.525〜132.316 の幅 79pips は4時間足の普段の 61 より太い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K38,X3048,×,yes,型は見えない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K39,X3048,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K40,X3048,×,yes,最後の戻りに名前の付く反転の足が無い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K41,X3048,×,yes,23:25 の下ひげ 3.8pips=0.40 本分で短い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K42,X3048,○,yes,21:55 の実体 8.8pips は普段の 8.4 以上
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K43,X3048,×,yes,132.662 から 132.223 まで 43.9pips=2.83 本分で深い
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K44,X3048,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K45,X3048,○,yes,平均線が上向きにそろい、MACD の味方 2/3
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K47,X3048,○,yes,味方2・逆3・不明3
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K48,X3048,×,yes,逆が 3 つ
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K49,X3048,○,yes,○ が 4 つ
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K50,X3048,×,yes,問1・2・3・6 が ×
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K52,X3048,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K53,X3048,×,yes,損切り 132.213 は斜めの線 132.242 の 2.9pips 外で、要る 4.72 に足りない
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K54,X3048,○,yes,23:15 の安値 132.223 の 1pip 外
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K56,X3048,○,yes,60.9÷17.8=3.42
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K57,X3048,○,yes,利確 133.000 は1円の節目
+docs/research/v7_scenes/step_f20/X3048_1〜5.png,K59,X3048,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K01,X3744,○,yes,金利差+0.18・FRB利上げ・ドル高円安・株高で 4 つとも買いの味方
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K02,X3744,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K03,X3744,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K05,X3744,○,yes,138.768 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K06,X3744,○,yes,24本の下げ 1.43・上げ 2.58 本分
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K07,X3744,○,yes,週は下、日・4時間・1時間足は上
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K08,X3744,○,yes,日足も4時間足も上で、買いと同じ
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K09,X3744,×,yes,戻りの端 138.573 から近い4時間足の谷 137.423 まで 115pips
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K10,X3744,×,yes,139.000 まで 23.2÷9.54=2.43 本分で近い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K13,X3744,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K14,X3744,○,yes,切り上げた山 138.800 と 138.873 の間の安値 138.422 を終値で割っていない
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K15,X3744,×,yes,15分足の流れは上だが、谷は 138.507→138.422 と下がっていて並びはレンジ
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K17,X3744,対象外,yes,場面の線は水平の 138.705
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K18,X3744,対象外,yes,場面の線は水平の 138.705
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K20,X3744,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K22,X3744,×,yes,一番近い斜めの線 138.911 まで 14.3÷5.38=2.66 本分
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K23,X3744,×,yes,139円から 29.5pips 離れていて 3/4
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K24,X3744,○,yes,12:05 の陽線 138.705→138.746 が前の陰線を包む
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K25,X3744,○,yes,15分足に狭まる形が無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K27,X3744,×,yes,安値は 0.7pips 切り上げ、上の足も同じ。値幅は 1.346 倍に広がり、線の向こうの山も無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K28,X3744,○,yes,10:55 が 2.8pips 外、11:00 も上げて決まった
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K29,X3744,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K30,X3744,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K31,X3744,×,yes,130.047→138.873 の上げの半分 134.460 まで戻っていない
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K33,X3744,×,yes,買いの型は見えない。谷 138.507 と 138.422 の差は 8.5pips で、許す幅 4.8 より広い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K34,X3744,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K36,X3744,×,yes,帯 138.706〜138.747 は、外へ続けて進んで大きい実体の足も、1時間足の終値 4 本もまだ無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K38,X3744,×,yes,買いの型は見えない。谷 138.507 と 138.422 の差は 8.5pips で、許す幅 4.8 より広い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K39,X3744,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K40,X3744,×,yes,12:05 の終値 138.746 が4時間足の山 138.747 をまだ上回っていない(0.1pips の差)
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K41,X3744,○,yes,12:05 の陽線が前の陰線を包む
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K42,X3744,○,yes,11:00 の実体 7.7pips は普段の 5.8 以上
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K43,X3744,×,yes,138.873 から 138.700 まで 17.3pips=1.81 本分で深い
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K44,X3744,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K45,X3744,○,yes,平均線が上向きにそろい、MACD の味方 2/3
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K47,X3744,○,yes,味方5・逆1・不明2
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K48,X3744,×,yes,ダウの形が逆で 1 つ
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K49,X3744,○,yes,○ が 4 つ
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K50,X3744,×,yes,問1・2・3 が ×
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K52,X3744,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K53,X3744,○,yes,損切り 138.690 は線 138.705 の 1.5pips 外
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K54,X3744,○,yes,11:50 の安値 138.700 の 1pip 外
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K56,X3744,○,yes,23.2÷7.8=2.97
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K57,X3744,○,yes,利確 139.000 は1円の節目
+docs/research/v7_scenes/step_f20/X3744_1〜5.png,K59,X3744,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K01,X4798,○,yes,金利差+0.26・ドル高円安が味方、株安が逆、中銀はどちらも引き締めで中立。2 対 1
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K02,X4798,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K03,X4798,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K05,X4798,○,yes,145.369 の買い。158 円より下で、直近24時間に強い言葉も無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K06,X4798,○,yes,24本の下げ 2.34・上げ 1.52 本分
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K07,X4798,○,yes,週は様子見、日・4時間足は上、1時間足は下
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K08,X4798,○,yes,日足は上だが並びが崩れているので4時間足で決める。4時間足は日足と同じ間は 61.8% 戻すまで上のまま
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K09,X4798,×,yes,4時間足の線 144.395 まで 89.6pips。谷 145.102 は4時間足の終値 145.065 で割れている
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K10,X4798,○,yes,日足の山 145.900 まで 53.1÷9.31=5.70 本分で遠い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K13,X4798,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K14,X4798,○,yes,切り上げた山 145.280 と 145.402 の間の安値 144.926 を終値で割っていない
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K15,X4798,×,yes,15分足の流れは上だが、谷は 145.136→144.926 と下がり、並びはレンジ
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K17,X4798,対象外,yes,場面の線は水平の 145.296
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K18,X4798,対象外,yes,場面の線は水平の 145.296
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K20,X4798,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K22,X4798,×,yes,一番近い斜めの線 144.835 は 13.5 本分先
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K23,X4798,×,yes,止まったのは 5 回で ○、上の足の線でない・節目から 30pips・何度も割れているので 1/4
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K24,X4798,○,yes,05:25 の陽線が前の陰線の実体の中に収まる
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K25,X4798,○,yes,15分足に狭まる形が無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K27,X4798,○,yes,安値切り上げ・値幅 0.462 に縮み・線の下 1.6pips に山・上の足も同じで 4 つとも ○
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K28,X4798,○,yes,04:30 が 1.9pips 外、04:35 も上げて決まった
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K29,X4798,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K30,X4798,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K31,X4798,対象外,no,上の足に逆らわない項目では4時間足を「上」と読み、この項目では同じ4時間足を「下」と読んで対象外にした。上とそろえると 137.235→146.560 の戻り 17.5% で、半分に届かず × が正しい
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K33,X4798,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K34,X4798,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K36,X4798,×,yes,帯 144.883〜145.559 の幅 67pips は4時間足の普段の約 40 より太い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K38,X4798,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K39,X4798,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K40,X4798,×,yes,反転の足は4時間足・日足の帯や線に触れていない
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K41,X4798,○,yes,05:25 のはらみ足
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K42,X4798,○,yes,04:00 の実体 6.1pips は普段の 4.7 以上
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K43,X4798,×,yes,145.402 から 145.305 まで 9.7pips=1.04 本分、戻り 3 回
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K44,X4798,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K45,X4798,分からない,yes,平均線は下向きで買いの逆、MACD は 2/3 が味方。決めの通り「分からない」
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K47,X4798,○,yes,味方4・逆1・不明3
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K48,X4798,×,yes,ダウの形が逆
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K49,X4798,○,yes,○ が 3 つ
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K50,X4798,×,yes,問1・2・3 が ×
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K52,X4798,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K53,X4798,○,yes,損切り 145.282 は線 145.296 の 1.4pips 外
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K54,X4798,○,yes,05:05 の安値 145.292 の 1pip 外
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K56,X4798,○,yes,39.5÷8.7=4.54
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K57,X4798,○,yes,利確 145.764 は 8/18 22:00 の1時間足の高値で、左右 5 本で一番高い
+docs/research/v7_scenes/step_f20/X4798_1〜5.png,K59,X4798,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K01,X6603,○,yes,金利差+0.04・株高が味方、ドル(−1.48)は円(−1.23)より弱く逆。2 対 1
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K02,X6603,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K03,X6603,○,yes,前後60分に予定が無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K05,X6603,○,yes,145.679 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K06,X6603,○,yes,24本の下げ 2.27・上げ 2.75 本分でどちらも 3 本分未満
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K07,X6603,○,yes,週は様子見、日・4時間足は下、1時間足は上
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K08,X6603,×,yes,日足は下だが並びが崩れているので4時間足で決める。151.908 からの下げの 61.8% まで戻していないので下のまま。買いは逆
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K09,X6603,×,yes,4時間足の谷 143.423 まで 219pips
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K10,X6603,×,yes,145.897 まで 21.8÷10.08=2.16 本分で近い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K13,X6603,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K14,X6603,○,yes,切り上げた山 145.556 と 145.824 の間の安値 145.315 を終値で割っていない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K15,X6603,○,yes,山 145.556→145.824、谷 145.096→145.315 と両方切り上げ
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K17,X6603,○,yes,線は 1/12 23:15 の 144.910 と 1/15 16:20 の 145.496。16:30 の時点で直近 210 本の一番高い所が 145.496。間の 2 点は 1.4 と 0.8pips の差
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K18,X6603,○,yes,ほかの 2 本は途中で割れていて比べない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K20,X6603,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K22,X6603,○,yes,場面の線が斜め
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K23,X6603,対象外,yes,斜めの線なので水平の条件は当てない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K24,X6603,○,yes,20:20 の陽線 145.637→145.673 が前の陰線を包む。実体 3.6 は下限 2.64 以上
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K25,X6603,○,yes,15分足に狭まる形が無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K27,X6603,×,yes,安値は 5.1pips 切り上げ、線の向こうに山 2 つ。値幅は 1.111 倍に広がり、上の足は下
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K28,X6603,○,yes,18:40 が線 145.579 の 4.7pips 外、18:45 もさらに上
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K29,X6603,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K30,X6603,×,yes,帯・型・役割の線が 0/3
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K31,X6603,対象外,yes,4時間足は「下」と読む決まりで買いは逆。対象外で合う
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K33,X6603,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K34,X6603,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K36,X6603,×,yes,帯 145.556〜145.945 は 1/12 に上へ抜けた後、下へ割れた
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K38,X6603,×,yes,買いの型は見えない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K39,X6603,対象外,yes,見る型が無い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K40,X6603,×,yes,反転の足は4時間足・日足の線や帯に触れていない
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K41,X6603,○,yes,20:20 の包み足
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K42,X6603,○,yes,19:05 の実体 10.2 は普段の 7.04 以上
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K43,X6603,×,yes,145.824 から 145.618 まで 20.6pips=2.04 本分で深い
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K44,X6603,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K45,X6603,○,yes,平均線が上向きにそろい、MACD の味方 2/3
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K47,X6603,○,yes,味方5・逆1・不明2
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K48,X6603,×,yes,上の足が逆
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K49,X6603,○,yes,○ が 4 つ
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K50,X6603,×,yes,問2・3 が ×
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K52,X6603,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K53,X6603,○,yes,損切り 145.608 は線 145.638 の 3.0pips 外。要る幅 2.639 以上
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K54,X6603,○,yes,20:05 の安値 145.618 の 1pip 外
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K56,X6603,○,yes,21.8÷7.1=3.07
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K57,X6603,○,yes,利確 145.897 は日足の山谷
+docs/research/v7_scenes/step_f20/X6603_1〜5.png,K59,X6603,まだ,yes,結果を見ていないので書けない
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K01,X6352,×,yes,金利差−0.40・ドル安円高が逆、株高だけ味方。1 対 2
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K02,X6352,○,yes,発表(PCE)は 5 時間前で、前後60分に無い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K03,X6352,○,yes,発表(PCE)は 5 時間前で、前後60分に無い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K05,X6352,○,yes,142.521 の買い。158 円より下で強い言葉も無い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K06,X6352,○,yes,24本の下げ 1.04・上げ 1.25 本分
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K07,X6352,○,yes,週は様子見、日・4時間・1時間足は下
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K08,X6352,×,yes,日足は下だが並びが崩れ、4時間足も下。買いは逆
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K09,X6352,×,yes,4時間足の谷 141.427 まで 104pips
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K10,X6352,○,yes,143.000 まで 47.9÷11.65=4.11 本分で遠い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K13,X6352,○,yes,日・4h・1h・15m に山 2 谷 2
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K14,X6352,○,yes,切り上げた山 142.464 と 142.662 の間の安値 141.886 を終値で割っていない
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K15,X6352,○,yes,山 142.464→142.662、谷 141.886→142.465 と両方切り上げ
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K17,X6352,対象外,yes,場面の線は首(水平)の 142.464
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K18,X6352,対象外,yes,場面の線は首(水平)の 142.464
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K20,X6352,○,yes,消えた線 0 本
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K22,X6352,×,yes,一番近い斜めの線 141.943 は 9.8 本分先
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K23,X6352,×,yes,上の足の山 142.466 と 7 回の止まりで 2 つ。節目からは 46pips、何度も割れている
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K24,X6352,○,yes,02:40 の足の下ひげ 3.9 は実体 1.4 より長く、下限 3.75 以上。線の 1.9pips 内まで戻って外で閉じた
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K25,X6352,○,yes,15分足に狭まる形が無いので ○。理由の文の前半(2 本の線を抜けた)は余分で、後半と合わない
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K27,X6352,×,yes,安値は 3.7pips 切り下げ、値幅は 1.133 倍、上の足は逆。線の向こうの山は首を作った点を除いても 2 つ
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K28,X6352,○,yes,01:45 が 2.4pips 外(要る幅 2.36)、01:50 もさらに上
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K29,X6352,×,yes,型だけで 1/3
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K30,X6352,×,yes,型だけで 1/3
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K31,X6352,対象外,yes,4時間足は下で買いは逆
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K33,X6352,○,yes,底 141.933 と 141.886、首 142.464 を 01:45 に抜けて戻って返した
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K34,X6352,○,yes,底の差 4.7pips=0.40 本分、深さ 53pips=4.56 本分
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K36,X6352,×,yes,帯 142.278〜142.554 は 12/18 に上へ抜けた後、12/21 に下へ割れた
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K38,X6352,○,yes,底 141.886 は左 20 本の一番低い 141.923 より低い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K39,X6352,×,yes,20:45 の 141.923 が先の底になり、21:45 の底が骨組みに残らないので 2/3
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K40,X6352,×,yes,反転の足は4時間足・日足の線や帯に触れていない
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K41,X6352,○,yes,02:40 の長い下ひげ
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K42,X6352,○,yes,01:50 の実体 15.6 は普段の 8.5 以上
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K43,X6352,×,yes,142.662 から 142.465 まで 19.7pips=1.69 本分で深い
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K44,X6352,○,yes,指標を止めても同じ時刻・値段
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K45,X6352,○,yes,平均線が上向きにそろい、MACD の味方 2/3
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K47,X6352,○,yes,味方5・逆2・不明1
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K48,X6352,×,yes,上の足とファンダが逆
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K49,X6352,○,yes,○ が 4 つ
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K50,X6352,×,yes,問2・3 が ×
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K52,X6352,○,yes,3 つの値段が入る前に決まっている
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K53,X6352,○,yes,損切り 142.334 は首の下の谷 142.344 の 1.0pip 外
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K54,X6352,○,yes,01:35 の安値 142.344 の 1pip 外
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K56,X6352,○,yes,47.9÷18.7=2.56
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K57,X6352,○,yes,利確 143.000 は1円の節目
+docs/research/v7_scenes/step_f20/X6352_1〜5.png,K59,X6352,まだ,yes,結果を見ていないので書けない

@@ -1,0 +1,694 @@
+ts_utc,type,source,confidence,date_local,unscheduled,note
+2015-01-08 12:00:00,BOE,https://www.bankofengland.co.uk/news/2015/january/mpc-january-2015,official_date_standard_time,2015-01-08,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-01-09 13:30:00,NFP,https://www.bls.gov/news.release/archives/empsit_01092015.htm,official_time,2015-01-09,0,
+2015-01-16 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-01-16,0,
+2015-01-21 03:24:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150121.pdf,meeting_end,2015-01-21,0,time = meeting end per minutes; statement released at/shortly after
+2015-01-22 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150122.en.html,official_date_standard_time,2015-01-22,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-01-28 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150128a.htm,official_date_standard_time,2015-01-28,0,
+2015-02-05 12:00:00,BOE,https://www.bankofengland.co.uk/news/2015/february/mpc-february-2015,official_date_standard_time,2015-02-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-02-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-02-06,0,
+2015-02-18 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150218.pdf,meeting_end,2015-02-18,0,time = meeting end per minutes; statement released at/shortly after
+2015-02-26 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-02-26,0,
+2015-03-05 12:00:00,BOE,https://www.bankofengland.co.uk/news/2015/march/mpc-march-2015,official_date_standard_time,2015-03-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-03-05 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150305.en.html,official_date_standard_time,2015-03-05,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-03-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-03-06,0,
+2015-03-17 02:59:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150317.pdf,meeting_end,2015-03-17,0,time = meeting end per minutes; statement released at/shortly after
+2015-03-18 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150318a.htm,official_date_standard_time,2015-03-18,0,
+2015-03-24 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-03-24,0,
+2015-04-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-04-03,0,
+2015-04-08 03:31:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150408.pdf,meeting_end,2015-04-08,0,time = meeting end per minutes; statement released at/shortly after
+2015-04-09 11:00:00,BOE,https://www.bankofengland.co.uk/news/2015/april/mpc-april-2015,official_date_standard_time,2015-04-09,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-04-15 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150415.en.html,official_date_standard_time,2015-04-15,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-04-17 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-04-17,0,
+2015-04-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150429a.htm,official_date_standard_time,2015-04-29,0,
+2015-04-30 03:59:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150430.pdf,meeting_end,2015-04-30,0,time = meeting end per minutes; statement released at/shortly after
+2015-05-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-05-08,0,
+2015-05-11 11:00:00,BOE,https://www.bankofengland.co.uk/news/2015/may/mpc-may-2015,official_date_standard_time,2015-05-11,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-05-22 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150522.pdf,meeting_end,2015-05-22,0,time = meeting end per minutes; statement released at/shortly after
+2015-05-22 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-05-22,0,
+2015-06-03 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150603.en.html,official_date_standard_time,2015-06-03,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-06-04 11:00:00,BOE,https://www.bankofengland.co.uk/news/2015/june/mpc-june-2015,official_date_standard_time,2015-06-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-06-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-06-05,0,
+2015-06-17 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150617a.htm,official_date_standard_time,2015-06-17,0,
+2015-06-18 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-06-18,0,
+2015-06-19 02:59:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150619.pdf,meeting_end,2015-06-19,0,time = meeting end per minutes; statement released at/shortly after
+2015-07-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-07-02,0,
+2015-07-09 11:00:00,BOE,https://www.bankofengland.co.uk/news/2015/july/mpc-july-2015,official_date_standard_time,2015-07-09,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-07-15 03:13:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150715.pdf,meeting_end,2015-07-15,0,time = meeting end per minutes; statement released at/shortly after
+2015-07-16 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150716.en.html,official_date_standard_time,2015-07-16,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-07-17 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-07-17,0,
+2015-07-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150729a.htm,official_date_standard_time,2015-07-29,0,
+2015-08-06 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2015/mpc-august-2015,official_date_standard_time,2015-08-06,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-08-07 03:13:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150807.pdf,meeting_end,2015-08-07,0,time = meeting end per minutes; statement released at/shortly after
+2015-08-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-08-07,0,
+2015-08-19 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-08-19,0,
+2015-09-03 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr150903.en.html,official_date_standard_time,2015-09-03,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-09-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-09-04,0,
+2015-09-10 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2015/mpc-september-2015,official_date_standard_time,2015-09-10,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-09-15 03:02:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g150915.pdf,meeting_end,2015-09-15,0,time = meeting end per minutes; statement released at/shortly after
+2015-09-16 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-09-16,0,
+2015-09-17 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20150917a.htm,official_date_standard_time,2015-09-17,0,
+2015-10-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-10-02,0,
+2015-10-07 02:55:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g151007.pdf,meeting_end,2015-10-07,0,time = meeting end per minutes; statement released at/shortly after
+2015-10-08 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2015/mpc-october-2015,official_date_standard_time,2015-10-08,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-10-15 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-10-15,0,
+2015-10-22 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr151022.en.html,official_date_standard_time,2015-10-22,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-10-28 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20151028a.htm,official_date_standard_time,2015-10-28,0,
+2015-10-30 03:17:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g151030.pdf,meeting_end,2015-10-30,0,time = meeting end per minutes; statement released at/shortly after
+2015-11-05 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2015/mpc-november-2015,official_date_standard_time,2015-11-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-11-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-11-06,0,
+2015-11-17 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-11-17,0,
+2015-11-19 03:12:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g151119.pdf,meeting_end,2015-11-19,0,time = meeting end per minutes; statement released at/shortly after
+2015-12-03 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2015/html/pr151203.en.html,official_date_standard_time,2015-12-03,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2015-12-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2015-12-04,0,
+2015-12-10 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2015/mpc-december-2015,official_date_standard_time,2015-12-10,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2015-12-15 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2015-12-15,0,
+2015-12-16 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm,official_date_standard_time,2015-12-16,0,
+2015-12-18 03:45:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2015/g151218.pdf,meeting_end,2015-12-18,0,time = meeting end per minutes; statement released at/shortly after
+2016-01-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-01-08,0,
+2016-01-14 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-january-2016,official_date_standard_time,2016-01-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-01-20 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-01-20,0,
+2016-01-21 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160121.en.html,official_date_standard_time,2016-01-21,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-01-27 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160127a.htm,official_time,2016-01-27,0,
+2016-01-29 03:31:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160129.pdf,meeting_end,2016-01-29,0,time = meeting end per minutes; statement released at/shortly after
+2016-02-04 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-february-2016,official_date_standard_time,2016-02-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-02-05 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-02-05,0,
+2016-02-19 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-02-19,0,
+2016-03-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-03-04,0,
+2016-03-10 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160310.en.html,official_date_standard_time,2016-03-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-03-15 03:28:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160315.pdf,meeting_end,2016-03-15,0,time = meeting end per minutes; statement released at/shortly after
+2016-03-16 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-03-16,0,
+2016-03-16 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160316a.htm,official_time,2016-03-16,0,
+2016-03-17 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-march-2016,official_date_standard_time,2016-03-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-04-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-04-01,0,
+2016-04-14 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-april-2016,official_date_standard_time,2016-04-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-04-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-04-14,0,
+2016-04-21 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160421.en.html,official_date_standard_time,2016-04-21,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-04-27 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160427a.htm,official_time,2016-04-27,0,
+2016-04-28 02:54:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160428.pdf,meeting_end,2016-04-28,0,time = meeting end per minutes; statement released at/shortly after
+2016-05-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-05-06,0,
+2016-05-12 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-may-2016,official_date_standard_time,2016-05-12,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-05-17 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-05-17,0,
+2016-06-02 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160602.en.html,official_date_standard_time,2016-06-02,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-06-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-06-03,0,
+2016-06-15 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160615a.htm,official_time,2016-06-15,0,
+2016-06-16 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-june-2016,official_date_standard_time,2016-06-16,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-06-16 02:38:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160616.pdf,meeting_end,2016-06-16,0,time = meeting end per minutes; statement released at/shortly after
+2016-06-16 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-06-16,0,
+2016-07-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-07-08,0,
+2016-07-14 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-july-2016,official_date_standard_time,2016-07-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-07-15 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-07-15,0,
+2016-07-21 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160721.en.html,official_date_standard_time,2016-07-21,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-07-27 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160727a.htm,official_time,2016-07-27,0,
+2016-07-29 03:37:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160729.pdf,meeting_end,2016-07-29,0,time = meeting end per minutes; statement released at/shortly after
+2016-08-04 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-august-2016,official_date_standard_time,2016-08-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-08-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-08-05,0,
+2016-08-16 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-08-16,0,
+2016-09-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-09-02,0,
+2016-09-08 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr160908.en.html,official_date_standard_time,2016-09-08,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-09-15 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-september-2016,official_date_standard_time,2016-09-15,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-09-16 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-09-16,0,
+2016-09-21 03:58:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g160921.pdf,meeting_end,2016-09-21,0,time = meeting end per minutes; statement released at/shortly after
+2016-09-21 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20160921a.htm,official_time,2016-09-21,0,
+2016-10-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-10-07,0,
+2016-10-18 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-10-18,0,
+2016-10-20 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr161020.en.html,official_date_standard_time,2016-10-20,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-11-01 02:48:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g161101.pdf,meeting_end,2016-11-01,0,time = meeting end per minutes; statement released at/shortly after
+2016-11-02 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20161102a.htm,official_time,2016-11-02,0,
+2016-11-03 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-november-2016,official_date_standard_time,2016-11-03,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-11-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-11-04,0,
+2016-11-17 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-11-17,0,
+2016-12-02 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2016-12-02,0,
+2016-12-08 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2016/html/pr161208.en.html,official_date_standard_time,2016-12-08,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2016-12-14 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20161214a.htm,official_time,2016-12-14,0,
+2016-12-15 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2016/mpc-december-2016,official_date_standard_time,2016-12-15,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2016-12-15 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2016-12-15,0,
+2016-12-20 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2016/g161220.pdf,meeting_end,2016-12-20,0,time = meeting end per minutes; statement released at/shortly after
+2017-01-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-01-06,0,
+2017-01-18 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-01-18,0,
+2017-01-19 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/pr170119.en.html,official_date_standard_time,2017-01-19,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-01-31 02:49:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170131.pdf,meeting_end,2017-01-31,0,time = meeting end per minutes; statement released at/shortly after
+2017-02-01 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170201a.htm,official_time,2017-02-01,0,
+2017-02-02 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/february-2017,official_date_standard_time,2017-02-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-02-03 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-02-03,0,
+2017-02-15 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-02-15,0,
+2017-03-09 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/pr170309.en.html,official_date_standard_time,2017-03-09,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-03-10 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-03-10,0,
+2017-03-15 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-03-15,0,
+2017-03-15 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170315a.htm,official_time,2017-03-15,0,
+2017-03-16 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/march-2017,official_date_standard_time,2017-03-16,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-03-16 02:47:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170316.pdf,meeting_end,2017-03-16,0,time = meeting end per minutes; statement released at/shortly after
+2017-04-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-04-07,0,
+2017-04-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-04-14,0,
+2017-04-27 03:07:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170427.pdf,meeting_end,2017-04-27,0,time = meeting end per minutes; statement released at/shortly after
+2017-04-27 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp170427.en.html,official_date_standard_time,2017-04-27,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-05-03 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170503a.htm,official_time,2017-05-03,0,
+2017-05-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-05-05,0,
+2017-05-11 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/may-2017,official_date_standard_time,2017-05-11,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-05-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-05-12,0,
+2017-06-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-06-02,0,
+2017-06-08 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp170608.en.html,official_date_standard_time,2017-06-08,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-06-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-06-14,0,
+2017-06-14 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170614a.htm,official_time,2017-06-14,0,
+2017-06-15 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/june-2017,official_date_standard_time,2017-06-15,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-06-16 02:47:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170616.pdf,meeting_end,2017-06-16,0,time = meeting end per minutes; statement released at/shortly after
+2017-07-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-07-07,0,
+2017-07-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-07-14,0,
+2017-07-20 03:03:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170720.pdf,meeting_end,2017-07-20,0,time = meeting end per minutes; statement released at/shortly after
+2017-07-20 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp170720.en.html,official_date_standard_time,2017-07-20,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-07-26 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170726a.htm,official_time,2017-07-26,0,
+2017-08-03 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/august-2017,official_date_standard_time,2017-08-03,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-08-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-08-04,0,
+2017-08-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-08-11,0,
+2017-09-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-09-01,0,
+2017-09-07 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp170907.en.html,official_date_standard_time,2017-09-07,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-09-14 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/september-2017,official_date_standard_time,2017-09-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-09-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-09-14,0,
+2017-09-20 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20170920a.htm,official_time,2017-09-20,0,
+2017-09-21 03:08:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g170921.pdf,meeting_end,2017-09-21,0,time = meeting end per minutes; statement released at/shortly after
+2017-10-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-10-06,0,
+2017-10-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-10-13,0,
+2017-10-26 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp171026.en.html,official_date_standard_time,2017-10-26,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-10-31 02:58:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g171031.pdf,meeting_end,2017-10-31,0,time = meeting end per minutes; statement released at/shortly after
+2017-11-01 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20171101a.htm,official_time,2017-11-01,0,
+2017-11-02 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/november-2017,official_date_standard_time,2017-11-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-11-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-11-03,0,
+2017-11-15 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-11-15,0,
+2017-12-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2017-12-08,0,
+2017-12-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2017-12-13,0,
+2017-12-13 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20171213a.htm,official_time,2017-12-13,0,
+2017-12-14 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/december-2017,official_date_standard_time,2017-12-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2017-12-14 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2017/html/ecb.mp171214.en.html,official_date_standard_time,2017-12-14,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2017-12-21 02:39:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2017/g171221.pdf,meeting_end,2017-12-21,0,time = meeting end per minutes; statement released at/shortly after
+2018-01-05 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-01-05,0,
+2018-01-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-01-12,0,
+2018-01-23 03:07:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180123.pdf,meeting_end,2018-01-23,0,time = meeting end per minutes; statement released at/shortly after
+2018-01-25 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180125.en.html,official_date_standard_time,2018-01-25,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-01-31 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180131a.htm,official_time,2018-01-31,0,
+2018-02-02 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-02-02,0,
+2018-02-08 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/february-2018,official_date_standard_time,2018-02-08,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-02-14 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-02-14,0,
+2018-03-08 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180308.en.html,official_date_standard_time,2018-03-08,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-03-09 02:39:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180309.pdf,meeting_end,2018-03-09,0,time = meeting end per minutes; statement released at/shortly after
+2018-03-09 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-03-09,0,
+2018-03-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-03-13,0,
+2018-03-21 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180321a.htm,official_time,2018-03-21,0,
+2018-03-22 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/march-2018,official_date_standard_time,2018-03-22,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-04-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-04-06,0,
+2018-04-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-04-11,0,
+2018-04-26 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180426.en.html,official_date_standard_time,2018-04-26,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-04-27 02:56:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180427.pdf,meeting_end,2018-04-27,0,time = meeting end per minutes; statement released at/shortly after
+2018-05-02 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180502a.htm,official_time,2018-05-02,0,
+2018-05-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-05-04,0,
+2018-05-10 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/may-2018,official_date_standard_time,2018-05-10,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-05-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-05-10,0,
+2018-06-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-06-01,0,
+2018-06-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-06-12,0,
+2018-06-13 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a.htm,official_time,2018-06-13,0,
+2018-06-14 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180614.en.html,official_date_standard_time,2018-06-14,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-06-15 02:34:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180615.pdf,meeting_end,2018-06-15,0,time = meeting end per minutes; statement released at/shortly after
+2018-06-21 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/june-2018,official_date_standard_time,2018-06-21,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-07-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-07-06,0,
+2018-07-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-07-12,0,
+2018-07-26 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180726.en.html,official_date_standard_time,2018-07-26,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-07-31 03:56:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180731.pdf,meeting_end,2018-07-31,0,time = meeting end per minutes; statement released at/shortly after
+2018-08-01 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180801a.htm,official_time,2018-08-01,0,
+2018-08-02 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/august-2018,official_date_standard_time,2018-08-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-08-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-08-03,0,
+2018-08-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-08-10,0,
+2018-09-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-09-07,0,
+2018-09-13 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/september-2018,official_date_standard_time,2018-09-13,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-09-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-09-13,0,
+2018-09-13 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp180913.en.html,official_date_standard_time,2018-09-13,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-09-19 02:40:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g180919.pdf,meeting_end,2018-09-19,0,time = meeting end per minutes; statement released at/shortly after
+2018-09-26 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20180926a.htm,official_time,2018-09-26,0,
+2018-10-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-10-05,0,
+2018-10-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-10-11,0,
+2018-10-25 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp181025.en.html,official_date_standard_time,2018-10-25,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-10-31 03:01:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g181031.pdf,meeting_end,2018-10-31,0,time = meeting end per minutes; statement released at/shortly after
+2018-11-01 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/november-2018,official_date_standard_time,2018-11-01,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-11-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-11-02,0,
+2018-11-08 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20181108a.htm,official_time,2018-11-08,0,
+2018-11-14 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-11-14,0,
+2018-12-07 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2018-12-07,0,
+2018-12-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2018-12-12,0,
+2018-12-13 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2018/html/ecb.mp181213.en.html,official_date_standard_time,2018-12-13,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2018-12-19 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20181219a.htm,official_time,2018-12-19,0,
+2018-12-20 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/december-2018,official_date_standard_time,2018-12-20,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2018-12-20 02:45:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2018/g181220.pdf,meeting_end,2018-12-20,0,time = meeting end per minutes; statement released at/shortly after
+2019-01-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-01-04,0,
+2019-01-11 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-01-11,0,
+2019-01-23 02:52:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190123.pdf,meeting_end,2019-01-23,0,time = meeting end per minutes; statement released at/shortly after
+2019-01-24 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190124~5c00d09d5d.en.html,official_date_standard_time,2019-01-24,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-01-30 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130a.htm,official_time,2019-01-30,0,
+2019-02-01 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-02-01,0,
+2019-02-07 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/february-2019,official_date_standard_time,2019-02-07,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-02-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-02-13,0,
+2019-03-07 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190307~7d8a9d2665.en.html,official_date_standard_time,2019-03-07,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-03-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-03-08,0,
+2019-03-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-03-12,0,
+2019-03-15 02:32:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190315.pdf,meeting_end,2019-03-15,0,time = meeting end per minutes; statement released at/shortly after
+2019-03-20 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320a.htm,official_time,2019-03-20,0,
+2019-03-21 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/march-2019,official_date_standard_time,2019-03-21,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-04-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-04-05,0,
+2019-04-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-04-10,0,
+2019-04-10 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190410~3df2ed8a4c.en.html,official_date_standard_time,2019-04-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-04-25 03:20:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190425.pdf,meeting_end,2019-04-25,0,time = meeting end per minutes; statement released at/shortly after
+2019-05-01 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a.htm,official_time,2019-05-01,0,
+2019-05-02 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/may-2019,official_date_standard_time,2019-05-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-05-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-05-03,0,
+2019-05-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-05-10,0,
+2019-06-06 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190606~1876cad9a5.en.html,official_date_standard_time,2019-06-06,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-06-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-06-07,0,
+2019-06-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-06-12,0,
+2019-06-19 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190619a.htm,official_time,2019-06-19,0,
+2019-06-20 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/june-2019,official_date_standard_time,2019-06-20,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-06-20 02:38:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190620.pdf,meeting_end,2019-06-20,0,time = meeting end per minutes; statement released at/shortly after
+2019-07-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-07-05,0,
+2019-07-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-07-11,0,
+2019-07-25 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190725~52d3766c9e.en.html,official_date_standard_time,2019-07-25,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-07-30 02:48:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190730.pdf,meeting_end,2019-07-30,0,time = meeting end per minutes; statement released at/shortly after
+2019-07-31 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm,official_time,2019-07-31,0,
+2019-08-01 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/august-2019,official_date_standard_time,2019-08-01,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-08-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-08-02,0,
+2019-08-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-08-13,0,
+2019-09-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-09-06,0,
+2019-09-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-09-12,0,
+2019-09-12 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp190912~08de50b4d2.en.html,official_date_standard_time,2019-09-12,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-09-18 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm,official_time,2019-09-18,0,
+2019-09-19 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/september-2019,official_date_standard_time,2019-09-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-09-19 02:42:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g190919.pdf,meeting_end,2019-09-19,0,time = meeting end per minutes; statement released at/shortly after
+2019-10-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-10-04,0,
+2019-10-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-10-10,0,
+2019-10-11 15:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm,official_time,2019-10-11,1,
+2019-10-24 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp191024~438769bd4f.en.html,official_date_standard_time,2019-10-24,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-10-30 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191030a.htm,official_time,2019-10-30,0,
+2019-10-31 03:25:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g191031.pdf,meeting_end,2019-10-31,0,time = meeting end per minutes; statement released at/shortly after
+2019-11-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-11-01,0,
+2019-11-07 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/november-2019,official_date_standard_time,2019-11-07,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-11-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-11-13,0,
+2019-12-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2019-12-06,0,
+2019-12-11 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2019-12-11,0,
+2019-12-11 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20191211a.htm,official_time,2019-12-11,0,
+2019-12-12 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2019/html/ecb.mp191212~06d84240ae.en.html,official_date_standard_time,2019-12-12,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2019-12-19 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/december-2019,official_date_standard_time,2019-12-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2019-12-19 02:38:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2019/g191219.pdf,meeting_end,2019-12-19,0,time = meeting end per minutes; statement released at/shortly after
+2020-01-10 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-01-10,0,
+2020-01-14 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-01-14,0,
+2020-01-21 02:54:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200121.pdf,meeting_end,2020-01-21,0,time = meeting end per minutes; statement released at/shortly after
+2020-01-23 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200123~ae33d37f6e.en.html,official_date_standard_time,2020-01-23,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-01-29 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm,official_time,2020-01-29,0,
+2020-01-30 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/january-2020,official_date_standard_time,2020-01-30,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2020-02-07 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-02-07,0,
+2020-02-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-02-13,0,
+2020-03-03 15:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm,official_time,2020-03-03,1,
+2020-03-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-03-06,0,
+2020-03-11 07:00:00,BOE,https://www.bankofengland.co.uk/news/2020/march/boe-measures-to-respond-to-the-economic-shock-from-covid-19,unverified,2020-03-11,1,date official; 07:00 time has no source found (price range supports it)
+2020-03-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-03-11,0,
+2020-03-12 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200312~8d3aec3ff2.en.html,official_date_standard_time,2020-03-12,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-03-15 21:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm,official_time,2020-03-15,1,
+2020-03-16 04:59:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200316.pdf,meeting_end,2020-03-16,1,time = meeting end per minutes; statement released at/shortly after
+,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html,date_only,2020-03-18,1,PEPP announcement; page gives no time
+2020-03-19 14:30:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/monetary-policy-summary-for-the-special-monetary-policy-committee-meeting-on-19-march-2020,unverified,2020-03-19,1,"date official; 14:30 time has no source found; price range only weakly supports it (3.8x, larger moves elsewhere in window)"
+2020-03-23 12:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm,official_time,2020-03-23,1,
+2020-03-26 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/march-2020,official_date_standard_time,2020-03-26,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2020-04-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-04-03,0,
+2020-04-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-04-10,0,
+2020-04-27 03:01:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200427.pdf,meeting_end,2020-04-27,0,time = meeting end per minutes; statement released at/shortly after
+2020-04-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm,official_time,2020-04-29,0,
+2020-04-30 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200430~1eaa128265.en.html,official_date_standard_time,2020-04-30,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-05-07 06:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/may-2020,unverified,2020-05-07,0,date official; 07:00 time has no source found (price range supports it)
+2020-05-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-05-08,0,
+2020-05-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-05-12,0,
+2020-05-22 00:54:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200522.pdf,meeting_end,2020-05-22,1,time = meeting end per minutes; statement released at/shortly after
+2020-06-04 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200604~a307d3429c.en.html,official_date_standard_time,2020-06-04,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-06-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-06-05,0,
+2020-06-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-06-10,0,
+2020-06-10 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm,official_time,2020-06-10,0,
+2020-06-16 02:26:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200616.pdf,meeting_end,2020-06-16,0,time = meeting end per minutes; statement released at/shortly after
+2020-06-18 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/june-2020,official_date_standard_time,2020-06-18,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2020-07-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-07-02,0,
+2020-07-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-07-14,0,
+2020-07-15 02:50:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200715.pdf,meeting_end,2020-07-15,0,time = meeting end per minutes; statement released at/shortly after
+2020-07-16 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200716~fc5fbe06d9.en.html,official_date_standard_time,2020-07-16,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-07-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200729a.htm,official_time,2020-07-29,0,
+2020-08-06 06:00:00,BOE,https://www.bankofengland.co.uk/news/2020/july/boe-statement-august-monetary-policy-report-and-financial-stability-report,official_time,2020-08-06,0,
+2020-08-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-08-07,0,
+2020-08-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-08-12,0,
+2020-08-27 13:10:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200827a.htm,official_time,2020-08-27,1,"longer-run strategy statement, not a rate decision"
+2020-09-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-09-04,0,
+2020-09-10 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200910~f4a8da495e.en.html,official_date_standard_time,2020-09-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-09-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-09-11,0,
+2020-09-16 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm,official_time,2020-09-16,0,
+2020-09-17 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/september-2020,official_date_standard_time,2020-09-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2020-09-17 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g200917.pdf,meeting_end,2020-09-17,0,time = meeting end per minutes; statement released at/shortly after
+2020-10-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-10-02,0,
+2020-10-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-10-13,0,
+2020-10-29 03:05:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g201029.pdf,meeting_end,2020-10-29,0,time = meeting end per minutes; statement released at/shortly after
+2020-10-29 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp201029~4392a355f4.en.html,official_date_standard_time,2020-10-29,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-11-05 07:00:00,BOE,https://www.bankofengland.co.uk/news/2020/november/time-change-november-monetary-policy-report-and-monetary-policy-committee-decision-and-minutes,official_time,2020-11-05,0,
+2020-11-05 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20201105a.htm,official_time,2020-11-05,0,
+2020-11-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-11-06,0,
+2020-11-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-11-12,0,
+2020-12-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2020-12-04,0,
+2020-12-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2020-12-10,0,
+2020-12-10 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp201210~8c2778b843.en.html,official_date_standard_time,2020-12-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2020-12-16 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20201216a.htm,official_time,2020-12-16,0,
+2020-12-17 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/december-2020,official_date_standard_time,2020-12-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2020-12-18 03:06:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2020/g201218.pdf,meeting_end,2020-12-18,0,time = meeting end per minutes; statement released at/shortly after
+2021-01-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-01-08,0,
+2021-01-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-01-13,0,
+2021-01-21 02:31:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210121.pdf,meeting_end,2021-01-21,0,time = meeting end per minutes; statement released at/shortly after
+2021-01-21 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210121~eb9154682e.en.html,official_date_standard_time,2021-01-21,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-01-27 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210127a.htm,official_time,2021-01-27,0,
+2021-02-04 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/february-2021,official_date_standard_time,2021-02-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-02-05 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-02-05,0,
+2021-02-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-02-10,0,
+2021-03-05 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-03-05,0,
+2021-03-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-03-10,0,
+2021-03-11 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210311~35ba71f535.en.html,official_date_standard_time,2021-03-11,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-03-17 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm,official_time,2021-03-17,0,
+2021-03-18 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/march-2021,official_date_standard_time,2021-03-18,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-03-19 03:32:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210319.pdf,meeting_end,2021-03-19,0,time = meeting end per minutes; statement released at/shortly after
+2021-04-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-04-02,0,
+2021-04-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-04-13,0,
+2021-04-22 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210422~f075ebe1f0.en.html,official_date_standard_time,2021-04-22,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-04-27 02:53:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210427.pdf,meeting_end,2021-04-27,0,time = meeting end per minutes; statement released at/shortly after
+2021-04-28 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm,official_time,2021-04-28,0,
+2021-05-06 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/may-2021,official_date_standard_time,2021-05-06,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-05-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-05-07,0,
+2021-05-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-05-12,0,
+2021-06-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-06-04,0,
+2021-06-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-06-10,0,
+2021-06-10 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210610~b4d5381df0.en.html,official_date_standard_time,2021-06-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-06-16 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm,official_time,2021-06-16,0,
+2021-06-18 03:23:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210618.pdf,meeting_end,2021-06-18,0,time = meeting end per minutes; statement released at/shortly after
+2021-06-24 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/june-2021,official_date_standard_time,2021-06-24,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-07-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-07-02,0,
+2021-07-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-07-13,0,
+2021-07-16 02:49:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210716.pdf,meeting_end,2021-07-16,0,time = meeting end per minutes; statement released at/shortly after
+2021-07-22 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210722~48dc3b436b.en.html,official_date_standard_time,2021-07-22,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-07-28 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm,official_time,2021-07-28,0,
+2021-08-05 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/august-2021,official_date_standard_time,2021-08-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-08-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-08-06,0,
+2021-08-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-08-11,0,
+2021-09-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-09-03,0,
+2021-09-09 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp210909~2c94b35639.en.html,official_date_standard_time,2021-09-09,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-09-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-09-14,0,
+2021-09-22 02:40:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g210922.pdf,meeting_end,2021-09-22,0,time = meeting end per minutes; statement released at/shortly after
+2021-09-22 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm,official_time,2021-09-22,0,
+2021-09-23 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/september-2021,official_date_standard_time,2021-09-23,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-10-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-10-08,0,
+2021-10-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-10-13,0,
+2021-10-28 02:38:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g211028.pdf,meeting_end,2021-10-28,0,time = meeting end per minutes; statement released at/shortly after
+2021-10-28 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp211028~85474438a4.en.html,official_date_standard_time,2021-10-28,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-11-03 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm,official_time,2021-11-03,0,
+2021-11-04 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/november-2021,official_date_standard_time,2021-11-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-11-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-11-05,0,
+2021-11-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-11-10,0,
+2021-12-03 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2021-12-03,0,
+2021-12-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2021-12-10,0,
+2021-12-15 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm,official_time,2021-12-15,0,
+2021-12-16 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2021/december-2021,official_date_standard_time,2021-12-16,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2021-12-16 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2021/html/ecb.mp211216~1b6d3a1fd8.en.html,official_date_standard_time,2021-12-16,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2021-12-17 02:50:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2021/g211217.pdf,meeting_end,2021-12-17,0,time = meeting end per minutes; statement released at/shortly after
+2022-01-07 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-01-07,0,
+2022-01-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-01-12,0,
+2022-01-18 02:39:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220118.pdf,meeting_end,2022-01-18,0,time = meeting end per minutes; statement released at/shortly after
+2022-01-26 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm,official_time,2022-01-26,0,
+2022-02-03 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/february-2022,official_date_standard_time,2022-02-03,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-02-03 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220203~90fbe94662.en.html,official_date_standard_time,2022-02-03,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-02-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-02-04,0,
+2022-02-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-02-10,0,
+2022-03-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-03-04,0,
+2022-03-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-03-10,0,
+2022-03-10 12:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220310~2d19f8ba60.en.html,official_date_standard_time,2022-03-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-03-16 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm,official_time,2022-03-16,0,
+2022-03-17 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/march-2022,official_date_standard_time,2022-03-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-03-18 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220318.pdf,meeting_end,2022-03-18,0,time = meeting end per minutes; statement released at/shortly after
+2022-04-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-04-01,0,
+2022-04-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-04-12,0,
+2022-04-14 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220414~d1b76520c6.en.html,official_date_standard_time,2022-04-14,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-04-28 03:02:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220428.pdf,meeting_end,2022-04-28,0,time = meeting end per minutes; statement released at/shortly after
+2022-05-04 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504a.htm,official_time,2022-05-04,0,
+2022-05-05 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/may-2022,official_date_standard_time,2022-05-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-05-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-05-06,0,
+2022-05-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-05-11,0,
+2022-06-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-06-03,0,
+2022-06-09 11:45:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220609~122666c272.en.html,official_date_standard_time,2022-06-09,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-06-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-06-10,0,
+,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220615~2aa3900e0a.en.html,date_only,2022-06-15,1,ad hoc meeting statement; page gives no time
+2022-06-15 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm,official_time,2022-06-15,0,
+2022-06-16 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/june-2022,official_date_standard_time,2022-06-16,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-06-17 02:36:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220617.pdf,meeting_end,2022-06-17,0,time = meeting end per minutes; statement released at/shortly after
+2022-07-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-07-08,0,
+2022-07-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-07-13,0,
+2022-07-21 02:57:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220721.pdf,meeting_end,2022-07-21,0,time = meeting end per minutes; statement released at/shortly after
+2022-07-21 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html,official_date_standard_time,2022-07-21,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-07-27 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220727a.htm,official_time,2022-07-27,0,
+2022-08-04 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/august-2022,official_date_standard_time,2022-08-04,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-08-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-08-05,0,
+2022-08-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-08-10,0,
+2022-09-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-09-02,0,
+2022-09-08 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220908~c1b6839378.en.html,official_date_standard_time,2022-09-08,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-09-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-09-13,0,
+2022-09-21 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm,official_time,2022-09-21,0,
+2022-09-22 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/september-2022,official_date_standard_time,2022-09-22,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-09-22 02:44:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g220922.pdf,meeting_end,2022-09-22,0,time = meeting end per minutes; statement released at/shortly after
+2022-10-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-10-07,0,
+2022-10-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-10-13,0,
+2022-10-27 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp221027~df1d778b84.en.html,official_date_standard_time,2022-10-27,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-10-28 02:43:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g221028.pdf,meeting_end,2022-10-28,0,time = meeting end per minutes; statement released at/shortly after
+2022-11-02 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221102a.htm,official_time,2022-11-02,0,
+2022-11-03 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/november-2022,official_date_standard_time,2022-11-03,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-11-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-11-04,0,
+2022-11-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-11-10,0,
+2022-12-02 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2022-12-02,0,
+2022-12-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2022-12-13,0,
+2022-12-14 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm,official_time,2022-12-14,0,
+2022-12-15 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/december-2022,official_date_standard_time,2022-12-15,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2022-12-15 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp221215~f3461d7b6e.en.html,official_date_standard_time,2022-12-15,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2022-12-20 02:54:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2022/g221220.pdf,meeting_end,2022-12-20,0,time = meeting end per minutes; statement released at/shortly after
+2023-01-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-01-06,0,
+2023-01-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-01-12,0,
+2023-01-18 02:33:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230118.pdf,meeting_end,2023-01-18,0,time = meeting end per minutes; statement released at/shortly after
+2023-02-01 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm,official_time,2023-02-01,0,
+2023-02-02 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/february-2023,official_date_standard_time,2023-02-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-02-02 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230202~08a972ac76.en.html,official_date_standard_time,2023-02-02,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-02-03 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-02-03,0,
+2023-02-14 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-02-14,0,
+2023-03-10 02:23:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230310.pdf,meeting_end,2023-03-10,0,time = meeting end per minutes; statement released at/shortly after
+2023-03-10 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-03-10,0,
+2023-03-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-03-14,0,
+2023-03-16 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230316~aad5249f30.en.html,official_date_standard_time,2023-03-16,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-03-22 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230322a.htm,official_time,2023-03-22,0,
+2023-03-23 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/march-2023,official_date_standard_time,2023-03-23,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-04-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-04-07,0,
+2023-04-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-04-12,0,
+2023-04-28 03:53:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230428.pdf,meeting_end,2023-04-28,0,time = meeting end per minutes; statement released at/shortly after
+2023-05-03 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230503a.htm,official_time,2023-05-03,0,
+2023-05-04 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230504~cdfd11a697.en.html,official_date_standard_time,2023-05-04,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-05-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-05-05,0,
+2023-05-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-05-10,0,
+2023-05-11 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/may-2023,official_date_standard_time,2023-05-11,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-06-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-06-02,0,
+2023-06-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-06-13,0,
+2023-06-14 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230614a.htm,official_time,2023-06-14,0,
+2023-06-15 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230615~d34cddb4c6.en.html,official_date_standard_time,2023-06-15,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-06-16 02:40:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230616.pdf,meeting_end,2023-06-16,0,time = meeting end per minutes; statement released at/shortly after
+2023-06-22 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/june-2023,official_date_standard_time,2023-06-22,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-07-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-07-07,0,
+2023-07-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-07-12,0,
+2023-07-26 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm,official_time,2023-07-26,0,
+2023-07-27 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230727~da80cfcf24.en.html,official_date_standard_time,2023-07-27,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-07-28 03:21:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230728.pdf,meeting_end,2023-07-28,0,time = meeting end per minutes; statement released at/shortly after
+2023-08-03 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/august-2023,official_date_standard_time,2023-08-03,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-08-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-08-04,0,
+2023-08-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-08-10,0,
+2023-09-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-09-01,0,
+2023-09-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-09-13,0,
+2023-09-14 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html,official_date_standard_time,2023-09-14,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-09-20 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230920a.htm,official_time,2023-09-20,0,
+2023-09-21 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/september-2023,official_date_standard_time,2023-09-21,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-09-22 02:45:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g230922.pdf,meeting_end,2023-09-22,0,time = meeting end per minutes; statement released at/shortly after
+2023-10-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-10-06,0,
+2023-10-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-10-12,0,
+2023-10-26 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp231026~6028cea576.en.html,official_date_standard_time,2023-10-26,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-10-31 03:20:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g231031.pdf,meeting_end,2023-10-31,0,time = meeting end per minutes; statement released at/shortly after
+2023-11-01 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20231101a.htm,official_time,2023-11-01,0,
+2023-11-02 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/november-2023,official_date_standard_time,2023-11-02,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-11-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-11-03,0,
+2023-11-14 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-11-14,0,
+2023-12-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2023-12-08,0,
+2023-12-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2023-12-12,0,
+2023-12-13 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20231213a.htm,official_time,2023-12-13,0,
+2023-12-14 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2023/december-2023,official_date_standard_time,2023-12-14,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2023-12-14 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp231214~9846e62f62.en.html,official_date_standard_time,2023-12-14,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2023-12-19 02:42:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2023/g231219.pdf,meeting_end,2023-12-19,0,time = meeting end per minutes; statement released at/shortly after
+2024-01-05 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-01-05,0,
+2024-01-11 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-01-11,0,
+2024-01-23 03:02:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240123.pdf,meeting_end,2024-01-23,0,time = meeting end per minutes; statement released at/shortly after
+2024-01-25 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240125~f738889bde.en.html,official_date_standard_time,2024-01-25,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-01-31 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240131a.htm,official_time,2024-01-31,0,
+2024-02-01 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/february-2024,official_date_standard_time,2024-02-01,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-02-02 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-02-02,0,
+2024-02-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-02-13,0,
+2024-03-07 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240307~a5fa52b82b.en.html,official_date_standard_time,2024-03-07,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-03-08 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-03-08,0,
+2024-03-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-03-12,0,
+2024-03-19 03:28:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240319.pdf,meeting_end,2024-03-19,0,time = meeting end per minutes; statement released at/shortly after
+2024-03-20 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm,official_time,2024-03-20,0,
+2024-03-21 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/march-2024,official_date_standard_time,2024-03-21,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-04-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-04-05,0,
+2024-04-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-04-10,0,
+2024-04-11 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html,official_date_standard_time,2024-04-11,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-04-26 03:15:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240426.pdf,meeting_end,2024-04-26,0,time = meeting end per minutes; statement released at/shortly after
+2024-05-01 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm,official_time,2024-05-01,0,
+2024-05-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-05-03,0,
+2024-05-09 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/may-2024,official_date_standard_time,2024-05-09,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-05-15 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-05-15,0,
+2024-06-06 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html,official_date_standard_time,2024-06-06,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-06-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-06-07,0,
+2024-06-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-06-12,0,
+2024-06-12 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm,official_time,2024-06-12,0,
+2024-06-14 03:16:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240614.pdf,meeting_end,2024-06-14,0,time = meeting end per minutes; statement released at/shortly after
+2024-06-20 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/june-2024,official_date_standard_time,2024-06-20,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-07-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-07-05,0,
+2024-07-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-07-11,0,
+2024-07-18 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240718~b9e0ddd9d5.en.html,official_date_standard_time,2024-07-18,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-07-31 03:49:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240731.pdf,meeting_end,2024-07-31,0,time = meeting end per minutes; statement released at/shortly after
+2024-07-31 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm,official_time,2024-07-31,0,
+2024-08-01 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/august-2024,official_date_standard_time,2024-08-01,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-08-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-08-02,0,
+2024-08-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-08-14,0,
+2024-09-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-09-06,0,
+2024-09-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-09-11,0,
+2024-09-12 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html,official_date_standard_time,2024-09-12,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-09-18 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm,official_time,2024-09-18,0,
+2024-09-19 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/september-2024,official_date_standard_time,2024-09-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-09-20 02:45:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g240920.pdf,meeting_end,2024-09-20,0,time = meeting end per minutes; statement released at/shortly after
+2024-10-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-10-04,0,
+2024-10-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-10-10,0,
+2024-10-17 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241017~aa366eaf20.en.html,official_date_standard_time,2024-10-17,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-10-31 02:41:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g241031.pdf,meeting_end,2024-10-31,0,time = meeting end per minutes; statement released at/shortly after
+2024-11-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-11-01,0,
+2024-11-07 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/november-2024,official_date_standard_time,2024-11-07,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-11-07 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm,official_time,2024-11-07,0,
+2024-11-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-11-13,0,
+2024-12-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2024-12-06,0,
+2024-12-11 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2024-12-11,0,
+2024-12-12 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241212~2acab6e51e.en.html,official_date_standard_time,2024-12-12,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2024-12-18 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm,official_time,2024-12-18,0,
+2024-12-19 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2024/december-2024,official_date_standard_time,2024-12-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2024-12-19 02:45:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2024/g241219.pdf,meeting_end,2024-12-19,0,time = meeting end per minutes; statement released at/shortly after
+2025-01-10 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-01-10,0,
+2025-01-15 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-01-15,0,
+2025-01-24 03:16:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250124.pdf,meeting_end,2025-01-24,0,time = meeting end per minutes; statement released at/shortly after
+2025-01-29 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm,official_time,2025-01-29,0,
+2025-01-30 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250130~530b29e622.en.html,official_date_standard_time,2025-01-30,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-02-06 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/february-2025,official_date_standard_time,2025-02-06,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-02-07 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-02-07,0,
+2025-02-12 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-02-12,0,
+2025-03-06 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html,official_date_standard_time,2025-03-06,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-03-07 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-03-07,0,
+2025-03-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-03-12,0,
+2025-03-19 02:18:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250319.pdf,meeting_end,2025-03-19,0,time = meeting end per minutes; statement released at/shortly after
+2025-03-19 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm,official_time,2025-03-19,0,
+2025-03-20 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/march-2025,official_date_standard_time,2025-03-20,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-04-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-04-04,0,
+2025-04-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-04-10,0,
+2025-04-17 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250417~42727d0735.en.html,official_date_standard_time,2025-04-17,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-05-01 02:55:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250501.pdf,meeting_end,2025-05-01,0,time = meeting end per minutes; statement released at/shortly after
+2025-05-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-05-02,0,
+2025-05-07 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm,official_time,2025-05-07,0,
+2025-05-08 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/may-2025,official_date_standard_time,2025-05-08,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-05-13 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-05-13,0,
+2025-06-05 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html,official_date_standard_time,2025-06-05,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-06-06 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-06-06,0,
+2025-06-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-06-11,0,
+2025-06-17 03:24:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250617.pdf,meeting_end,2025-06-17,0,time = meeting end per minutes; statement released at/shortly after
+2025-06-18 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm,official_time,2025-06-18,0,
+2025-06-19 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/june-2025,official_date_standard_time,2025-06-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-07-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-07-03,0,
+2025-07-15 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-07-15,0,
+2025-07-24 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250724~50bc70e13f.en.html,official_date_standard_time,2025-07-24,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-07-30 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm,official_time,2025-07-30,0,
+2025-07-31 02:50:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250731.pdf,meeting_end,2025-07-31,0,time = meeting end per minutes; statement released at/shortly after
+2025-08-01 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-08-01,0,
+2025-08-07 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/august-2025,official_date_standard_time,2025-08-07,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-08-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-08-12,0,
+2025-08-22 14:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250822a.htm,official_time,2025-08-22,1,"longer-run strategy statement, not a rate decision"
+2025-09-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-09-05,0,
+2025-09-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-09-11,0,
+2025-09-11 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html,official_date_standard_time,2025-09-11,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-09-17 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm,official_time,2025-09-17,0,
+2025-09-18 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/september-2025,official_date_standard_time,2025-09-18,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-09-19 03:40:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g250919.pdf,meeting_end,2025-09-19,0,time = meeting end per minutes; statement released at/shortly after
+2025-10-24 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-10-24,0,delayed by 2025 funding lapse
+2025-10-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm,official_time,2025-10-29,0,
+2025-10-30 03:08:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251030.pdf,meeting_end,2025-10-30,0,time = meeting end per minutes; statement released at/shortly after
+2025-10-30 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251030~cf0540b5c0.en.html,official_date_standard_time,2025-10-30,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-11-06 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/november-2025,official_date_standard_time,2025-11-06,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-11-20 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-11-20,0,delayed by 2025 funding lapse
+2025-12-10 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm,official_time,2025-12-10,0,
+2025-12-16 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2025-12-16,0,delayed by 2025 funding lapse
+2025-12-18 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/december-2025,official_date_standard_time,2025-12-18,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2025-12-18 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2025-12-18,0,delayed by 2025 funding lapse
+2025-12-18 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp251218~58b0e415a6.en.html,official_date_standard_time,2025-12-18,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2025-12-19 03:12:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2025/g251219.pdf,meeting_end,2025-12-19,0,time = meeting end per minutes; statement released at/shortly after
+2026-01-09 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-01-09,0,
+2026-01-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-01-13,0,
+2026-01-23 03:00:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260123.pdf,meeting_end,2026-01-23,0,time = meeting end per minutes; statement released at/shortly after
+2026-01-28 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm,official_time,2026-01-28,0,
+2026-02-05 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/february-2026,official_date_standard_time,2026-02-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-02-05 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260205~001d26959b.en.html,official_date_standard_time,2026-02-05,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-02-11 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-02-11,0,later than usual
+2026-02-13 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-02-13,0,later than usual
+2026-03-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-03-06,0,
+2026-03-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-03-11,0,
+2026-03-18 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm,official_time,2026-03-18,0,
+2026-03-19 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/march-2026,official_date_standard_time,2026-03-19,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-03-19 02:39:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260319.pdf,meeting_end,2026-03-19,0,time = meeting end per minutes; statement released at/shortly after
+2026-03-19 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html,official_date_standard_time,2026-03-19,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-04-03 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-04-03,0,
+2026-04-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-04-10,0,
+2026-04-28 02:57:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260428.pdf,meeting_end,2026-04-28,0,time = meeting end per minutes; statement released at/shortly after
+2026-04-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm,official_time,2026-04-29,0,
+2026-04-30 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/april-2026,official_date_standard_time,2026-04-30,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-04-30 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html,official_date_standard_time,2026-04-30,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-05-08 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-05-08,0,
+2026-05-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-05-12,0,
+2026-06-05 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-06-05,0,
+2026-06-10 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-06-10,0,
+2026-06-11 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html,official_date_standard_time,2026-06-11,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-06-16 03:12:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260616.pdf,meeting_end,2026-06-16,0,time = meeting end per minutes; statement released at/shortly after
+2026-06-17 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm,official_time,2026-06-17,0,
+2026-06-18 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/june-2026,official_date_standard_time,2026-06-18,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-07-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-07-02,0,
+2026-07-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-07-14,0,
+2026-07-23 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html,official_date_standard_time,2026-07-23,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-07-29 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm,official_time,2026-07-29,0,
+2026-07-30 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026,official_date_standard_time,2026-07-30,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-07-31 03:04:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260731.pdf,meeting_end,2026-07-31,0,time = meeting end per minutes; statement released at/shortly after
+2026-08-07 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-08-07,0,
+2026-08-12 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-08-12,0,
+2026-09-04 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-09-04,0,
+2026-09-10 12:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html,official_date_standard_time,2026-09-10,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-09-11 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-09-11,0,
+2026-09-16 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm,official_time,2026-09-16,0,
+2026-09-17 11:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026,official_date_standard_time,2026-09-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-09-18 02:47:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260918.pdf,meeting_end,2026-09-18,0,time = meeting end per minutes; statement released at/shortly after
+2026-10-02 12:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-10-02,0,
+2026-10-14 12:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-10-14,0,
+2026-10-28 18:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm,official_time,2026-10-28,0,
+2026-10-29 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html,official_date_standard_time,2026-10-29,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+2026-10-30 02:55:00,BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf,meeting_end,2026-10-30,0,time = meeting end per minutes; statement released at/shortly after
+2026-11-05 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026,official_date_standard_time,2026-11-05,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-11-06 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-11-06,0,
+2026-11-10 13:30:00,CPI,https://www.bls.gov/bls/news-release/cpi.htm,official_date_standard_time,2026-11-10,0,
+2026-12-04 13:30:00,NFP,https://www.bls.gov/bls/news-release/empsit.htm,official_date_standard_time,2026-12-04,0,
+2026-12-09 19:00:00,FOMC,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,official_time,2026-12-09,0,
+2026-12-10 13:30:00,CPI,https://www.bls.gov/schedule/news_release/cpi.htm,official_date_standard_time,2026-12-10,0,
+2026-12-17 12:00:00,BOE,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026,official_date_standard_time,2026-12-17,0,12 noon per https://www.bankofengland.co.uk/monetary-policy
+2026-12-17 13:15:00,ECB,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html,official_date_standard_time,2026-12-17,0,standard release time; time change source https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html
+,BOJ,https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf,date_only,2026-12-18,0,minutes not yet published

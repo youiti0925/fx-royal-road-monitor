@@ -1,0 +1,487 @@
+{
+ "old_main": {
+  "total": 9,
+  "year": {
+   "2022": 3,
+   "2023": 2,
+   "2024": 4,
+   "2025": 0
+  },
+  "buy": 0,
+  "sell": 9,
+  "year_side": {
+   "2022": [
+    0,
+    3
+   ],
+   "2023": [
+    0,
+    2
+   ],
+   "2024": [
+    0,
+    4
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "three": 1,
+  "two": 8,
+  "next_bar": 3,
+  "retest": 6,
+  "combo": {
+   "型+フィボ": 6,
+   "フィボ+転換(型は帯の外)": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 8,
+  "distinct_days": 8,
+  "same_as_old9": 9,
+  "old9_lost": 0,
+  "against_h4": 0,
+  "against_h4_buy": 0,
+  "daily_removed": 1,
+  "daily_added": 0,
+  "without_daily": 10,
+  "decisions": 187
+ },
+ "old_soft": {
+  "total": 29,
+  "year": {
+   "2022": 9,
+   "2023": 5,
+   "2024": 15,
+   "2025": 0
+  },
+  "buy": 2,
+  "sell": 27,
+  "year_side": {
+   "2022": [
+    0,
+    9
+   ],
+   "2023": [
+    0,
+    5
+   ],
+   "2024": [
+    2,
+    13
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "three": 1,
+  "two": 28,
+  "next_bar": 11,
+  "retest": 18,
+  "combo": {
+   "型+フィボ": 18,
+   "フィボ+転換(型は帯の外)": 8,
+   "型+転換": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 23,
+  "distinct_days": 18,
+  "same_as_old9": 8,
+  "old9_lost": 1,
+  "against_h4": 0,
+  "against_h4_buy": 0,
+  "daily_removed": 7,
+  "daily_added": 0,
+  "without_daily": 36,
+  "decisions": 235
+ },
+ "A_main": {
+  "total": 24,
+  "year": {
+   "2022": 3,
+   "2023": 3,
+   "2024": 17,
+   "2025": 1
+  },
+  "buy": 15,
+  "sell": 9,
+  "year_side": {
+   "2022": [
+    0,
+    3
+   ],
+   "2023": [
+    1,
+    2
+   ],
+   "2024": [
+    13,
+    4
+   ],
+   "2025": [
+    1,
+    0
+   ]
+  },
+  "three": 2,
+  "two": 22,
+  "next_bar": 5,
+  "retest": 19,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 14,
+   "型+フィボ": 8,
+   "型+フィボ+転換": 2
+  },
+  "patterns": 22,
+  "distinct_days": 19,
+  "same_as_old9": 9,
+  "old9_lost": 0,
+  "against_h4": 14,
+  "against_h4_buy": 14,
+  "daily_removed": 4,
+  "daily_added": 0,
+  "without_daily": 28,
+  "decisions": 380
+ },
+ "A_soft": {
+  "total": 55,
+  "year": {
+   "2022": 9,
+   "2023": 8,
+   "2024": 37,
+   "2025": 1
+  },
+  "buy": 28,
+  "sell": 27,
+  "year_side": {
+   "2022": [
+    0,
+    9
+   ],
+   "2023": [
+    3,
+    5
+   ],
+   "2024": [
+    24,
+    13
+   ],
+   "2025": [
+    1,
+    0
+   ]
+  },
+  "three": 1,
+  "two": 54,
+  "next_bar": 21,
+  "retest": 34,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 29,
+   "型+フィボ": 23,
+   "型+転換": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 46,
+  "distinct_days": 33,
+  "same_as_old9": 8,
+  "old9_lost": 1,
+  "against_h4": 23,
+  "against_h4_buy": 23,
+  "daily_removed": 14,
+  "daily_added": 0,
+  "without_daily": 69,
+  "decisions": 454
+ },
+ "B_main": {
+  "total": 31,
+  "year": {
+   "2022": 3,
+   "2023": 8,
+   "2024": 18,
+   "2025": 2
+  },
+  "buy": 15,
+  "sell": 16,
+  "year_side": {
+   "2022": [
+    0,
+    3
+   ],
+   "2023": [
+    1,
+    7
+   ],
+   "2024": [
+    13,
+    5
+   ],
+   "2025": [
+    1,
+    1
+   ]
+  },
+  "three": 2,
+  "two": 29,
+  "next_bar": 6,
+  "retest": 25,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 18,
+   "型+フィボ": 11,
+   "型+フィボ+転換": 2
+  },
+  "patterns": 29,
+  "distinct_days": 26,
+  "same_as_old9": 9,
+  "old9_lost": 0,
+  "against_h4": 18,
+  "against_h4_buy": 14,
+  "daily_removed": 11,
+  "daily_added": 0,
+  "without_daily": 42,
+  "decisions": 579
+ },
+ "B_soft": {
+  "total": 74,
+  "year": {
+   "2022": 9,
+   "2023": 18,
+   "2024": 42,
+   "2025": 5
+  },
+  "buy": 28,
+  "sell": 46,
+  "year_side": {
+   "2022": [
+    0,
+    9
+   ],
+   "2023": [
+    3,
+    15
+   ],
+   "2024": [
+    24,
+    18
+   ],
+   "2025": [
+    1,
+    4
+   ]
+  },
+  "three": 1,
+  "two": 73,
+  "next_bar": 26,
+  "retest": 48,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 38,
+   "型+フィボ": 33,
+   "型+転換": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 62,
+  "distinct_days": 47,
+  "same_as_old9": 8,
+  "old9_lost": 1,
+  "against_h4": 34,
+  "against_h4_buy": 23,
+  "daily_removed": 28,
+  "daily_added": 0,
+  "without_daily": 102,
+  "decisions": 700
+ },
+ "Ar_main": {
+  "total": 22,
+  "year": {
+   "2022": 3,
+   "2023": 2,
+   "2024": 17,
+   "2025": 0
+  },
+  "buy": 13,
+  "sell": 9,
+  "year_side": {
+   "2022": [
+    0,
+    3
+   ],
+   "2023": [
+    0,
+    2
+   ],
+   "2024": [
+    13,
+    4
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "three": 2,
+  "two": 20,
+  "next_bar": 4,
+  "retest": 18,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 14,
+   "型+フィボ": 6,
+   "型+フィボ+転換": 2
+  },
+  "patterns": 20,
+  "distinct_days": 17,
+  "same_as_old9": 9,
+  "old9_lost": 0,
+  "against_h4": 13,
+  "against_h4_buy": 13,
+  "daily_removed": 3,
+  "daily_added": 0,
+  "without_daily": 25,
+  "decisions": 332
+ },
+ "Ar_soft": {
+  "total": 51,
+  "year": {
+   "2022": 9,
+   "2023": 5,
+   "2024": 37,
+   "2025": 0
+  },
+  "buy": 24,
+  "sell": 27,
+  "year_side": {
+   "2022": [
+    0,
+    9
+   ],
+   "2023": [
+    0,
+    5
+   ],
+   "2024": [
+    24,
+    13
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "three": 1,
+  "two": 50,
+  "next_bar": 20,
+  "retest": 31,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 29,
+   "型+フィボ": 19,
+   "型+転換": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 42,
+  "distinct_days": 29,
+  "same_as_old9": 8,
+  "old9_lost": 1,
+  "against_h4": 22,
+  "against_h4_buy": 22,
+  "daily_removed": 11,
+  "daily_added": 0,
+  "without_daily": 62,
+  "decisions": 395
+ },
+ "Br_main": {
+  "total": 26,
+  "year": {
+   "2022": 3,
+   "2023": 4,
+   "2024": 19,
+   "2025": 0
+  },
+  "buy": 13,
+  "sell": 13,
+  "year_side": {
+   "2022": [
+    0,
+    3
+   ],
+   "2023": [
+    0,
+    4
+   ],
+   "2024": [
+    13,
+    6
+   ],
+   "2025": [
+    0,
+    0
+   ]
+  },
+  "three": 2,
+  "two": 24,
+  "next_bar": 4,
+  "retest": 22,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 15,
+   "型+フィボ": 9,
+   "型+フィボ+転換": 2
+  },
+  "patterns": 24,
+  "distinct_days": 21,
+  "same_as_old9": 9,
+  "old9_lost": 0,
+  "against_h4": 17,
+  "against_h4_buy": 13,
+  "daily_removed": 3,
+  "daily_added": 0,
+  "without_daily": 29,
+  "decisions": 430
+ },
+ "Br_soft": {
+  "total": 62,
+  "year": {
+   "2022": 9,
+   "2023": 7,
+   "2024": 45,
+   "2025": 1
+  },
+  "buy": 24,
+  "sell": 38,
+  "year_side": {
+   "2022": [
+    0,
+    9
+   ],
+   "2023": [
+    0,
+    7
+   ],
+   "2024": [
+    24,
+    21
+   ],
+   "2025": [
+    0,
+    1
+   ]
+  },
+  "three": 1,
+  "two": 61,
+  "next_bar": 23,
+  "retest": 39,
+  "combo": {
+   "フィボ+転換(型は帯の外)": 30,
+   "型+フィボ": 29,
+   "型+転換": 2,
+   "型+フィボ+転換": 1
+  },
+  "patterns": 51,
+  "distinct_days": 37,
+  "same_as_old9": 8,
+  "old9_lost": 1,
+  "against_h4": 33,
+  "against_h4_buy": 22,
+  "daily_removed": 12,
+  "daily_added": 0,
+  "without_daily": 74,
+  "decisions": 512
+ }
+}

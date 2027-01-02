@@ -1,0 +1,461 @@
+scene,id,mark,note
+s11,K01,h,yield gap 3.08 recorded; stance / strength / risk mood written as not collected
+s11,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s11,K03,h,no US release within 60 min; Japan events not collected
+s11,K05,o,sell side is not the forbidden yen-selling side; 127.86 well below band
+s11,K06,o,sell with the fall; not a counter-trend buy
+s11,K07,o,weekly daily 4H 1H all have a Dow answer
+s11,K08,o,daily and 1H clearly falling; weekly below 20w MA; sell not against them
+s11,K09,x,daily retrace 2%; no pullback zone or resistance reached; only 5m pattern
+s11,K10,x,daily swing 127.52 only 34 pips ahead (inside ATR x3)
+s11,K13,h,swings drawn on W/4H/1H; daily shows one; higher frames only say up-trend broken
+s11,K14,o,breaks judged by body close (130.391 / 129.926)
+s11,K15,h,1H Dow is down; W/D/4H are only broken up-trends
+s11,K17,o,4H line from highest high; 85 bars; 3 middle touches seen
+s11,K18,o,steepest 4H line kept
+s11,K20,o,owner line kept and drawn
+s11,K22,h,slant line and neckline drawn; slant line already broken and unused for entry
+s11,K23,h,band 131.3 has 4 touches but crossed 5 times; no filtered line at entry
+s11,K24,x,entered on 5m break with no higher zone reached
+s11,K25,o,no converging formation seen
+s11,K27,h,small two-top buildup and same direction; stops beyond neckline not shown
+s11,K28,o,neckline broken by 6.6 pips (0.6 ATR); next bar closed same way
+s11,K29,h,A and B computed; flip axis C not judged
+s11,K30,x,only axis B; 1 axis means stay out
+s11,K31,x,retrace 2% not 50-61.8%
+s11,K33,o,double top closed through neckline 127.96
+s11,K34,o,tops 3.1 pips apart (0.28 ATR) with 24 pip swing between
+s11,K36,x,no flip line at the double top
+s11,K38,o,sheet says only double top/bottom is recognised
+s11,K39,h,two-top shape shown on chart; reuse of old app not shown
+s11,K40,x,no higher-frame reason zone for the reversal candle
+s11,K41,h,candle types named but definitions not written
+s11,K42,o,break bar bear body 1.8 ATR
+s11,K43,o,stated as breakout entry; no retest
+s11,K44,o,indicators not the deciding reason
+s11,K45,h,RSI 23 and MACD shown; no state reading; no Bollinger
+s11,K47,x,eight agree/disagree/unknown answers not recorded
+s11,K48,x,split signs (wall near / RSI 23 / 1H MACD up) yet listed as candidate
+s11,K49,o,about 3 of 5 (1H Dow / MA / price action) = candidate
+s11,K50,x,six answers not recorded; higher-frame Dow not clearly down
+s11,K52,o,stop and two targets fixed at signal time
+s11,K53,o,stop 4.7 pips above the double top
+s11,K54,o,structure stop not ATR or fixed distance
+s11,K56,x,RR 0.35 and 0.88
+s11,K57,o,measured move and daily swing 127.52
+s11,K59,q,review after results
+s11,ALL,pass,support 34 pips ahead; RR under 1; no higher zone
+s12,K01,h,yield gap 3.06 recorded; stance / strength / risk mood not collected
+s12,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s12,K03,h,no listed US release within 60 min; other events not collected
+s12,K05,o,sell side; price 131.9 far below intervention band
+s12,K06,o,sell with the fall; no counter-trend buy
+s12,K07,o,four higher frames all answered
+s12,K08,o,daily and 4H down; sell not against them (1H labelled up)
+s12,K09,x,daily retrace 3%; price at lows not at a pullback zone
+s12,K10,x,daily swing 131.73 only 16 pips ahead
+s12,K13,h,swings drawn; weekly HH/LL called down looks mixed by eye
+s12,K14,o,breaks judged by body close
+s12,K15,o,sell equals weekly / daily / 4H Dow down
+s12,K17,q,no slant line meets the owner rule so nothing to judge
+s12,K18,q,no qualifying line so steepest choice not testable
+s12,K20,o,no needed line removed
+s12,K22,h,horizontal bands and neckline only; no slant line
+s12,K23,x,band 132.2 has only 2 touches; band 131.6 crossed 10 times
+s12,K24,x,5m break entry; no higher zone reached
+s12,K25,h,4H lower highs against flat lows 131.7-132.2; lower side not broken
+s12,K27,h,small buildup and same direction; stops beyond line not shown
+s12,K28,o,neckline broken 6.6 pips (0.4 ATR); next bar continued
+s12,K29,h,A and B computed; flip axis C not judged
+s12,K30,x,only axis B
+s12,K31,x,retrace 3% not 50-61.8%
+s12,K33,o,double top closed through neckline 132.09
+s12,K34,o,tops 0.4 pips apart with 40 pip swing
+s12,K36,x,no flip level at the double top
+s12,K38,o,only double top/bottom recognised and stated
+s12,K39,h,shape shown on chart; reuse of old app not shown
+s12,K40,x,no higher-frame reason zone
+s12,K41,h,candle types listed as none; definitions not written
+s12,K42,x,break bar body 0.8 ATR under 1.0
+s12,K43,o,stated as breakout entry
+s12,K44,o,indicators not deciding
+s12,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s12,K47,x,eight answers not recorded
+s12,K48,x,support 16 pips ahead and 1H up: signs split
+s12,K49,o,about 3 of 5 (higher Dow / MA / oscillator)
+s12,K50,x,six answers not recorded; 1H Dow up disagrees
+s12,K52,o,stop and targets fixed at signal time
+s12,K53,o,stop 7 pips above the double top
+s12,K54,o,structure stop
+s12,K56,x,RR 0.30 and 0.27
+s12,K57,o,measured move and band 131.72
+s12,K59,q,review after results
+s12,ALL,pass,support 16 pips ahead; risk 66 for reward 18-20
+s13,K01,h,yield gap narrowed 3.48 to 2.98; stance / strength / risk mood not collected
+s13,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s13,K03,h,no listed release within 60 min (NFP is 24h later); other events not collected
+s13,K05,o,sell side; far below intervention band
+s13,K06,o,sell; no counter-trend buy on a rebound
+s13,K07,o,four higher frames all answered
+s13,K08,o,weekly and daily down; 4H up labelled but falling since 4/3
+s13,K09,h,5m tops 9 pips under old 4H level 131.7; daily retrace only 20%
+s13,K10,x,round 131.00 25 pips ahead and heavy band 130.6
+s13,K13,o,swings drawn and each frame classified
+s13,K14,o,breaks judged by body close
+s13,K15,o,sell equals weekly and daily Dow (1H down too)
+s13,K17,o,4H line from highest high; 80 bars; 2 middle touches
+s13,K18,o,steepest of 3 kept
+s13,K20,o,owner line kept though already broken
+s13,K22,h,slant line band and neckline drawn; slant line broken and unused
+s13,K23,h,band 131.7 has 3 touches but crossed 5 times
+s13,K24,h,reversal just below the 131.7 level not inside it
+s13,K25,h,1H shows lower highs and higher lows after the 4/4 drop
+s13,K27,h,small buildup and higher frames agree; stops beyond line not shown
+s13,K28,o,neckline broken 5.6 pips (0.8 ATR); next bar continued
+s13,K29,h,A and B computed; C seen by eye only and not judged
+s13,K30,h,B plus a weak flip at 131.7; about 1.5 axes
+s13,K31,x,retrace 20% now (50% was earlier)
+s13,K33,o,double top closed through neckline 131.35
+s13,K34,o,tops 0.3 pips apart with 23 pip swing
+s13,K36,h,old support 131.7 now caps price but tops stop 9 pips short
+s13,K38,o,only double top/bottom recognised and stated
+s13,K39,h,shape shown on chart; reuse of old app not shown
+s13,K40,h,big bear bar after test just under 131.7; not inside zone
+s13,K41,h,large bear candle named; definitions not written
+s13,K42,o,break bar body 1.3 ATR
+s13,K43,o,stated as breakout entry
+s13,K44,o,indicators not deciding
+s13,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s13,K47,x,eight answers not recorded
+s13,K48,x,4H up and round number close: signs split
+s13,K49,o,about 3 of 5 (higher Dow / MA / price action)
+s13,K50,x,six answers not recorded; 4H disagrees with daily
+s13,K52,o,stop and targets fixed at signal time
+s13,K53,o,stop 3.4 pips above double top (about 0.45 of 5m ATR)
+s13,K54,o,structure stop
+s13,K56,x,RR 0.39 and 1.81 both under 2
+s13,K57,o,measured move and band 130.62
+s13,K59,q,review after results
+s13,ALL,pass,round 131.00 close ahead; RR under 2; 4H against
+s14,K01,h,yield gap widened 3.08 to 3.30; stance / strength / risk mood not collected
+s14,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s14,K03,h,CPI was 75 min before; FOMC about 28h later; other events not collected
+s14,K05,o,139.5 is 18 yen below the intervention band
+s14,K06,o,no crash in progress
+s14,K07,o,four higher frames all answered
+s14,K08,h,daily rising by eye but W/D/4H labelled Dow down
+s14,K09,h,5m double bottom at 4H floor 139.0; daily retrace only 19%
+s14,K10,x,daily swing 139.89 (35 pips) and round 140.00 ahead
+s14,K13,h,swings drawn; daily called down while eye sees up then range
+s14,K14,o,breaks judged by body close
+s14,K15,h,only 1H Dow is up
+s14,K17,o,4H up line from low; 51 bars; 2 middle touches
+s14,K18,o,steepest of 8 kept
+s14,K20,o,owner line kept though already broken
+s14,K22,h,line band and neckline drawn; slant line broken and unused
+s14,K23,h,band 139.0 has 3 touches near 139 but crossed 5 times
+s14,K24,o,zone 139.0 reached then reversal
+s14,K25,x,4H lower highs 140.4/140.2/139.7 and higher lows; inside the wedge
+s14,K27,h,small base; higher frames not clearly up; stops not shown
+s14,K28,o,neckline broken 9.5 pips (0.7 ATR); next bar continued
+s14,K29,h,A and B computed; C not judged
+s14,K30,x,only axis B (139.0 is a plain floor not a flip)
+s14,K31,x,retrace 19% not 50-61.8%
+s14,K33,o,double bottom closed through neckline 139.34
+s14,K34,o,bottoms 1 pip apart with 33 pip swing
+s14,K36,x,139.0 held as floor only; no role change seen
+s14,K38,o,only double top/bottom recognised and stated
+s14,K39,h,shape shown on chart; reuse of old app not shown
+s14,K40,o,engulfing big bull bar rising off the 4H 139.0 floor
+s14,K41,h,engulfing / large bull named; definitions not written
+s14,K42,o,break bar bull body 1.5 ATR
+s14,K43,o,stated as breakout entry
+s14,K44,o,indicators not deciding
+s14,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s14,K47,x,eight answers not recorded
+s14,K48,x,higher Dow down / wall ahead / MACD down: split
+s14,K49,h,MA and price action agree; Dow mixed; oscillators against
+s14,K50,x,higher and lower frames disagree
+s14,K52,o,stop and targets fixed at signal time
+s14,K53,o,stop 6.9 pips below double bottom
+s14,K54,o,structure stop
+s14,K56,x,RR 0.22 and 0.59
+s14,K57,o,measured move and daily swing 139.89
+s14,K59,q,review after results
+s14,ALL,pass,wall 35 pips ahead; risk 60 for reward 35; 4H down
+s15,K01,h,yield gap widened to 3.66 (favours buy); stance / strength / risk mood not collected
+s15,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s15,K03,h,no listed release within 60 min; other events not collected
+s15,K05,h,147.4 below 158 band but official statements not collected near 148
+s15,K06,o,no crash in progress
+s15,K07,o,four higher frames all answered
+s15,K08,o,weekly daily 4H 1H all up; buy
+s15,K09,h,only 1H swing low 147.13 and 75 line; daily retrace 4%
+s15,K10,x,recent high 147.87 and round 148.00 just ahead
+s15,K13,o,swings drawn; up on all frames and eye agrees
+s15,K14,o,breaks judged by body close
+s15,K15,o,buy equals Dow up on all frames
+s15,K17,o,4H up line from low; 37 bars; 4 middle touches
+s15,K18,o,steepest of 18 kept
+s15,K20,o,owner line kept though already broken
+s15,K22,h,line and neckline drawn; slant line broken on 8/15 and unused
+s15,K23,x,no filtered horizontal level at the double bottom
+s15,K24,h,1H swing low zone held then reversal; zone is minor
+s15,K25,h,1H narrowing range under 147.87 after 9/5; not clearly a triangle
+s15,K27,h,higher frames agree; buildup tiny; stops not shown
+s15,K28,o,neckline broken 7 pips (0.8 ATR); next bar continued
+s15,K29,h,A and B computed; C not judged
+s15,K30,x,only axis B
+s15,K31,x,retrace 4% not 50-61.8%
+s15,K33,o,double bottom closed through neckline 147.30
+s15,K34,h,bottoms 1.9 pips apart but only 3 bars between: very small shape
+s15,K36,x,no flip line at 147.1
+s15,K38,o,only double top/bottom recognised and stated
+s15,K39,h,shape shown on chart; reuse of old app not shown
+s15,K40,h,reversal bars after 1H support; no strong reason zone or named candle
+s15,K41,h,sheet says no named candle; definitions not written
+s15,K42,x,break bar body 0.5 ATR
+s15,K43,o,stated as breakout entry
+s15,K44,o,indicators not deciding
+s15,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s15,K47,x,eight answers not recorded
+s15,K48,x,148 just ahead and MACD turning down: split
+s15,K49,h,Dow and MA agree; oscillator and wall against
+s15,K50,x,no clear price action
+s15,K52,o,stop and targets fixed at signal time
+s15,K53,o,stop 4.3 pips below double bottom
+s15,K54,o,structure stop
+s15,K56,x,to nearest high 147.87 RR about 1.4; target 2 jumps over it
+s15,K57,h,daily swing 148.85 is real but nearer 147.87 / 148 skipped
+s15,K59,q,review after results
+s15,ALL,pass,147.87-148 ahead; real reward under 2x; weak candle
+s16,K01,h,yield gap 3.73 recorded; stance / strength / risk mood not collected
+s16,K02,h,US 11 releases only; FOMC listed; BOJ / PCE / GDP / speeches missing
+s16,K03,x,FOMC at 03:00 is 5 minutes after entry
+s16,K05,h,147.6 below 158 band; official statements not collected
+s16,K06,o,no crash in progress
+s16,K07,o,four higher frames all answered
+s16,K08,o,weekly daily 4H up; buy
+s16,K09,h,5m bottoms at 4H band 147.50; daily retrace only 5%
+s16,K10,x,heavy band 147.87-147.92 22 pips ahead and 148.00
+s16,K13,o,swings drawn and each frame classified
+s16,K14,o,1H low 147.690 broken by body close
+s16,K15,h,buy equals W/D/4H Dow up but 1H up-trend broken
+s16,K17,o,4H up line from low; 58 bars; 3 middle touches
+s16,K18,o,steepest of 12 kept
+s16,K20,o,owner line kept though already broken
+s16,K22,h,line bands and neckline drawn; slant line broken on 9/18
+s16,K23,h,band 147.5 has 3 touches at half yen but crossed 7 times
+s16,K24,o,4H band 147.5 reached and small reversal shape formed
+s16,K25,o,no converging lines; flat range under 147.9
+s16,K27,x,against falling 1H move into FOMC; tiny buildup
+s16,K28,o,neckline broken 3 pips (0.7 ATR); next bar continued
+s16,K29,h,A and B computed; C not judged
+s16,K30,x,only axis B plus a weak band
+s16,K31,x,retrace 5% not 50-61.8%
+s16,K33,o,double bottom closed through neckline 147.585
+s16,K34,h,bottoms 2.1 pips apart = 0.51 of 4.3 pip ATR
+s16,K36,h,147.5 was both ceiling and floor but no clean role flip
+s16,K38,o,only double top/bottom recognised and stated
+s16,K39,h,shape shown on chart; reuse of old app not shown
+s16,K40,h,small bull bars off 147.5 band; no named reversal candle
+s16,K41,h,sheet says no named candle; definitions not written
+s16,K42,x,break bar body 0.8 ATR
+s16,K43,o,stated as breakout entry
+s16,K44,o,indicators not deciding
+s16,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s16,K47,x,eight answers not recorded
+s16,K48,x,FOMC imminent and 1H broken: entering is in doubt
+s16,K49,h,higher Dow agrees; MA split; oscillators down; wall ahead
+s16,K50,x,1H disagrees with higher frames; no clear price action
+s16,K52,o,stop and targets fixed at signal time
+s16,K53,o,stop 2.2 pips below double bottom (0.5 ATR)
+s16,K54,o,structure stop
+s16,K56,x,RR 0.25 and 1.11
+s16,K57,o,measured move and band 147.87
+s16,K59,q,review after results
+s16,ALL,pass,FOMC 5 minutes later; wall 22 pips; RR about 1
+s17,K01,h,yield gap widened to 4.02 (against sell); stance / strength / risk mood not collected
+s17,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s17,K03,h,no listed release near; other events not collected
+s17,K05,o,sell side; not the yen-selling side
+s17,K06,o,not a counter-trend buy; no crash
+s17,K07,o,four higher frames all answered
+s17,K08,x,sell against weekly and daily up
+s17,K09,x,daily retrace 8%; only a minor 4H band at 149.1
+s17,K10,x,round 149.00 6.5 pips ahead; lows 148.3 below
+s17,K13,o,swings drawn and each frame classified
+s17,K14,o,breaks judged by body close
+s17,K15,x,sell; weekly daily 1H Dow all up
+s17,K17,q,no slant line meets the owner rule so nothing to judge
+s17,K18,q,no qualifying line so steepest choice not testable
+s17,K20,o,no needed line removed
+s17,K22,h,horizontal bands and neckline only; no slant line
+s17,K23,x,band 149.1 crossed by bodies 8 times
+s17,K24,x,thin band 149.1 pierced back and forth; no zone reaction
+s17,K25,h,4H/1H lower highs 150.2/149.5 and higher lows 148.3; loose wedge
+s17,K27,x,against higher frames; tiny buildup
+s17,K28,o,neckline broken 2.5 pips (0.9 ATR); next bar continued
+s17,K29,h,A and B computed; C not judged
+s17,K30,x,only axis B
+s17,K31,x,retrace 8% not 50-61.8%
+s17,K33,o,double top closed through neckline 149.114
+s17,K34,o,tops 0.7 pips apart with 7 pip swing (2.4 ATR)
+s17,K36,x,149.1 is chopped through; not a flip
+s17,K38,o,only double top/bottom recognised and stated
+s17,K39,h,shape shown on chart; reuse of old app not shown
+s17,K40,x,no higher-frame reason zone for the candle
+s17,K41,h,sheet says no named candle; definitions not written
+s17,K42,x,break bar body 0.7 ATR
+s17,K43,o,stated as breakout entry
+s17,K44,o,indicators not deciding
+s17,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s17,K47,x,eight answers not recorded
+s17,K48,x,higher up vs 4H down and round number ahead: split
+s17,K49,x,only 4H Dow / weak price action agree; MA and line against
+s17,K50,x,higher and lower frames disagree
+s17,K52,o,stop and targets fixed at signal time
+s17,K53,o,stop 1.2 pips above double top (very tight)
+s17,K54,o,structure stop
+s17,K56,x,real target is 149.00 (RR under 1); 8.55 skips levels
+s17,K57,h,band 147.95 is real but nearer 149.00 and 148.3 skipped
+s17,K59,q,review after results
+s17,ALL,pass,counter to weekly and daily up; 149.00 6 pips ahead
+s18,K01,h,yield gap 3.90 favours buy; stance / strength / risk mood not collected
+s18,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s18,K03,h,no listed release near; other events not collected
+s18,K05,o,sell side; not the yen-selling side
+s18,K06,o,not a counter-trend buy; no crash
+s18,K07,o,four higher frames all answered
+s18,K08,x,sell against weekly and daily up
+s18,K09,h,5m tops at 4H down line near 148.9; daily has no pullback zone
+s18,K10,x,148.00 82 pips and 147.95 band inside 4H ATR x3
+s18,K13,o,swings drawn and each frame classified
+s18,K14,o,breaks judged by body close
+s18,K15,h,sell equals 4H and 1H down but weekly daily up
+s18,K17,o,4H down line from highest high; 28 bars; 2 middle touches
+s18,K18,o,steepest of 2 kept
+s18,K20,o,owner line kept and drawn
+s18,K22,o,slant line not yet broken and tops sit under it
+s18,K23,x,band 148.96 has only 2 touches and is crossed 8 times
+s18,K24,h,at line/band zone 148.9 but reversal sign is weak
+s18,K25,h,under falling line with lows 148.2-148.4; wedge not broken
+s18,K27,x,against higher frames; tiny buildup after a rise
+s18,K28,o,neckline broken 2.8 pips (0.7 ATR); next bar continued
+s18,K29,h,A and B computed; C not judged
+s18,K30,x,only axis B
+s18,K31,x,retrace 10% not 50-61.8%
+s18,K33,o,double top closed through neckline 148.873
+s18,K34,o,tops 1.8 pips apart (0.42 ATR) with 10 pip swing
+s18,K36,x,148.96 is chopped through; not a flip
+s18,K38,o,only double top/bottom recognised and stated
+s18,K39,h,shape shown on chart; reuse of old app not shown
+s18,K40,h,small bear bars under 4H down line; no named reversal candle
+s18,K41,h,sheet says no named candle; definitions not written
+s18,K42,x,break bar body 0.7 ATR
+s18,K43,o,stated as breakout entry
+s18,K44,o,indicators not deciding
+s18,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s18,K47,x,eight answers not recorded
+s18,K48,x,higher up vs 4H/1H down and 1H MACD up: split
+s18,K49,h,4H Dow and line agree; MA split; oscillator against
+s18,K50,x,higher and lower frames disagree
+s18,K52,o,stop and targets fixed at signal time
+s18,K53,o,stop 1.9 pips above double top (tight)
+s18,K54,o,structure stop
+s18,K56,o,to lows 148.4 RR about 2.4; to 147.95 RR 5
+s18,K57,o,band 147.95 is a real level (148.2-148.4 lows come first)
+s18,K59,q,review after results
+s18,ALL,pass,counter to weekly and daily up; weak break
+s19,K01,h,yield gap 3.66 (narrowing but wide); stance / strength / risk mood not collected
+s19,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s19,K03,h,no listed release near; Japan events not collected
+s19,K05,h,151.5 below 158 band but official statements not collected near past intervention high
+s19,K06,o,no crash in progress
+s19,K07,o,four higher frames all answered
+s19,K08,o,weekly daily 4H 1H all up; buy
+s19,K09,x,no pullback or support reached; price right under the high
+s19,K10,x,daily high 151.72 is 18.5 pips ahead
+s19,K13,o,swings drawn; up on all frames and eye agrees
+s19,K14,o,breaks judged by body close
+s19,K15,o,buy equals Dow up on all frames
+s19,K17,o,4H up line from low; 23 bars; 2 middle touches
+s19,K18,o,steepest of 15 kept
+s19,K20,o,owner line kept though already broken
+s19,K22,h,line and neckline drawn; old slant line irrelevant to entry
+s19,K23,x,no horizontal level at the double bottom
+s19,K24,x,no higher-frame zone at 151.44
+s19,K25,o,no converging formation
+s19,K27,h,higher frames agree; buildup tiny; stops not shown
+s19,K28,o,neckline broken 1.0 pip = 0.4 ATR; next bar continued
+s19,K29,h,A and B computed; C not judged
+s19,K30,x,only axis B
+s19,K31,x,retrace 1% not 50-61.8%
+s19,K33,o,double bottom closed through neckline 151.51
+s19,K34,o,bottoms 0.1 pip apart with 6.7 pip swing (3 ATR)
+s19,K36,x,no flip line
+s19,K38,o,only double top/bottom recognised and stated
+s19,K39,h,shape shown on chart; reuse of old app not shown
+s19,K40,x,no higher-frame reason zone
+s19,K41,h,sheet says no named candle; definitions not written
+s19,K42,x,break bar body 0.7 ATR
+s19,K43,o,stated as breakout entry
+s19,K44,o,indicators not deciding
+s19,K45,h,RSI and MACD shown; no state reading; no Bollinger
+s19,K47,x,eight answers not recorded
+s19,K48,x,high 18 pips ahead: in doubt
+s19,K49,h,Dow and MA agree; wall ahead; MACD fading; candles tiny
+s19,K50,x,no clear price action
+s19,K52,o,stop and targets fixed at signal time
+s19,K53,o,stop 1.2 pips below double bottom (tight)
+s19,K54,o,structure stop
+s19,K56,x,RR 0.36 and 1.73
+s19,K57,o,measured move and daily high 151.72
+s19,K59,q,review after results
+s19,ALL,pass,daily high 151.72 just ahead; RR under 2
+s20,K01,h,yield gap 3.37 (narrowing); stance / strength / risk mood not collected
+s20,K02,h,US 11 releases only; BOJ / PCE / GDP / speeches missing and flagged
+s20,K03,h,NFP is 7h later so none within 60 min; other events not collected
+s20,K05,o,145.1 is 13 yen below the intervention band
+s20,K06,o,no crash in progress
+s20,K07,o,four higher frames all answered
+s20,K08,x,buy against daily and 4H Dow down
+s20,K09,x,no pullback; price has run straight up into resistance
+s20,K10,x,band 145.10-145.22 is at the entry and daily 145.32 just above
+s20,K13,o,swings drawn and each frame classified
+s20,K14,o,breaks judged by body close
+s20,K15,x,buy while daily Dow is down (weekly / 1H up)
+s20,K17,q,no slant line meets the owner rule so nothing to judge
+s20,K18,q,no qualifying line so steepest choice not testable
+s20,K20,o,no needed line removed
+s20,K22,h,horizontal bands and neckline only; no slant line
+s20,K23,x,band 145.1 is ahead and crossed 10 times; no support line for entry
+s20,K24,x,no higher support zone at 144.66
+s20,K25,o,no converging formation
+s20,K27,x,bought straight into resistance after a long run
+s20,K28,o,neckline broken 4.1 pips (0.7 ATR); next bar continued
+s20,K29,h,A and B computed; C not judged
+s20,K30,x,only axis B
+s20,K31,x,price above the latest wave top; no 50-61.8% retrace
+s20,K33,o,double bottom closed through neckline 144.95
+s20,K34,o,bottoms 1.1 pips apart with 29 pip swing
+s20,K36,x,no flip support under the entry
+s20,K38,o,only double top/bottom recognised and stated
+s20,K39,h,clear W shape shown; reuse of old app not shown
+s20,K40,x,large bull candle is at resistance not in a support zone
+s20,K41,h,large bull candle named; definitions not written
+s20,K42,o,break bar 1.3 ATR and next 1.6 ATR
+s20,K43,o,stated as breakout entry
+s20,K44,o,indicators not deciding
+s20,K45,h,4H RSI 75 and MACD shown; no state reading; no Bollinger
+s20,K47,x,eight answers not recorded
+s20,K48,x,resistance at entry / daily down / RSI 75: split
+s20,K49,x,only price action and 1H Dow clearly agree
+s20,K50,x,daily disagrees with 1H
+s20,K52,o,stop and targets fixed at signal time
+s20,K53,o,stop 2.5 pips below double bottom
+s20,K54,o,structure stop
+s20,K56,x,RR 0.00 and 0.31
+s20,K57,o,target taken at the real band 145.10 and measured move
+s20,K59,q,review after results
+s20,ALL,pass,resistance band at entry; zero reward; daily down

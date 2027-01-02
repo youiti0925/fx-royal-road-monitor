@@ -1,0 +1,2 @@
+2015-21 trades/month 6.3 yen/month mean 1169 median 1590 plus months 60/84 worst month -6050 maxDD 10410 longest losing run 5 years {2015: 8540, 2016: 23190, 2017: 16970, 2018: 11690, 2019: 11880, 2020: 11500, 2021: 14450}
+2022-26 trades/month 6.1 yen/month mean 1612 median 2000 plus months 40/57 worst month -5230 maxDD 9110 longest losing run 4 years {2022: 29010, 2023: 18070, 2024: 17090, 2025: 20060, 2026: 7680}

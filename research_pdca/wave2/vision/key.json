@@ -1,0 +1,2827 @@
+{
+ "q001": {
+  "group": "A",
+  "class": "double_bottom",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 57,
+    "price": 1.23365,
+    "type": "low"
+   },
+   {
+    "name": "neck",
+    "bar": 74,
+    "price": 1.23773,
+    "type": "high"
+   },
+   {
+    "name": "top2",
+    "bar": 92,
+    "price": 1.23354,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.24531
+   },
+   {
+    "bar": 24,
+    "price": 1.23995
+   },
+   {
+    "bar": 36,
+    "price": 1.24186
+   },
+   {
+    "bar": 57,
+    "price": 1.23365
+   },
+   {
+    "bar": 74,
+    "price": 1.23773
+   },
+   {
+    "bar": 92,
+    "price": 1.23354
+   },
+   {
+    "bar": 106,
+    "price": 1.23794
+   },
+   {
+    "bar": 119,
+    "price": 1.24015
+   }
+  ],
+  "neckline": 1.23773,
+  "break_direction": "up",
+  "completion_bar": 106,
+  "price_min": 1.23354,
+  "price_max": 1.24552,
+  "highest_high_bar": 1,
+  "lowest_low_bar": 92,
+  "highest_high_price": 1.24552,
+  "lowest_low_price": 1.23354
+ },
+ "q002": {
+  "group": "A",
+  "class": "head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 39,
+    "price": 163.823,
+    "type": "high"
+   },
+   {
+    "name": "neck1",
+    "bar": 50,
+    "price": 163.413,
+    "type": "low"
+   },
+   {
+    "name": "head",
+    "bar": 64,
+    "price": 164.278,
+    "type": "high"
+   },
+   {
+    "name": "neck2",
+    "bar": 76,
+    "price": 163.408,
+    "type": "low"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 89,
+    "price": 163.85,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 161.956
+   },
+   {
+    "bar": 15,
+    "price": 162.987
+   },
+   {
+    "bar": 24,
+    "price": 162.533
+   },
+   {
+    "bar": 39,
+    "price": 163.823
+   },
+   {
+    "bar": 50,
+    "price": 163.413
+   },
+   {
+    "bar": 64,
+    "price": 164.278
+   },
+   {
+    "bar": 76,
+    "price": 163.408
+   },
+   {
+    "bar": 89,
+    "price": 163.85
+   },
+   {
+    "bar": 100,
+    "price": 163.389
+   },
+   {
+    "bar": 119,
+    "price": 162.889
+   }
+  ],
+  "neckline": 163.411,
+  "break_direction": "down",
+  "completion_bar": 100,
+  "price_min": 161.788,
+  "price_max": 164.278,
+  "highest_high_bar": 64,
+  "lowest_low_bar": 0,
+  "highest_high_price": 164.278,
+  "lowest_low_price": 161.788
+ },
+ "q003": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 0.65467,
+  "price_max": 0.66891,
+  "highest_high_bar": 113,
+  "lowest_low_bar": 4,
+  "highest_high_price": 0.66891,
+  "lowest_low_price": 0.65467
+ },
+ "q004": {
+  "group": "A",
+  "class": "triangle",
+  "subtype": "symmetric",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "L1",
+    "bar": 56,
+    "price": 158.565,
+    "type": "low"
+   },
+   {
+    "name": "H2",
+    "bar": 66,
+    "price": 159.192,
+    "type": "high"
+   },
+   {
+    "name": "L2",
+    "bar": 78,
+    "price": 158.689,
+    "type": "low"
+   },
+   {
+    "name": "H3",
+    "bar": 88,
+    "price": 159.073,
+    "type": "high"
+   },
+   {
+    "name": "L3",
+    "bar": 99,
+    "price": 158.802,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 157.628
+   },
+   {
+    "bar": 19,
+    "price": 158.347
+   },
+   {
+    "bar": 32,
+    "price": 158.063
+   },
+   {
+    "bar": 44,
+    "price": 159.325
+   },
+   {
+    "bar": 56,
+    "price": 158.565
+   },
+   {
+    "bar": 66,
+    "price": 159.192
+   },
+   {
+    "bar": 78,
+    "price": 158.689
+   },
+   {
+    "bar": 88,
+    "price": 159.073
+   },
+   {
+    "bar": 99,
+    "price": 158.802
+   },
+   {
+    "bar": 106,
+    "price": 158.993
+   },
+   {
+    "bar": 119,
+    "price": 159.38
+   }
+  ],
+  "neckline": 158.968,
+  "break_direction": "up",
+  "completion_bar": 106,
+  "price_min": 157.571,
+  "price_max": 159.398,
+  "highest_high_bar": 119,
+  "lowest_low_bar": 1,
+  "highest_high_price": 159.398,
+  "lowest_low_price": 157.571
+ },
+ "q005": {
+  "group": "A",
+  "class": "double_top",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 57,
+    "price": 159.564,
+    "type": "high"
+   },
+   {
+    "name": "neck",
+    "bar": 73,
+    "price": 159.133,
+    "type": "low"
+   },
+   {
+    "name": "top2",
+    "bar": 92,
+    "price": 159.592,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 158.267
+   },
+   {
+    "bar": 23,
+    "price": 158.883
+   },
+   {
+    "bar": 38,
+    "price": 158.555
+   },
+   {
+    "bar": 57,
+    "price": 159.564
+   },
+   {
+    "bar": 73,
+    "price": 159.133
+   },
+   {
+    "bar": 92,
+    "price": 159.592
+   },
+   {
+    "bar": 106,
+    "price": 159.111
+   },
+   {
+    "bar": 119,
+    "price": 158.852
+   }
+  ],
+  "neckline": 159.133,
+  "break_direction": "down",
+  "completion_bar": 106,
+  "price_min": 158.242,
+  "price_max": 159.592,
+  "highest_high_bar": 92,
+  "lowest_low_bar": 2,
+  "highest_high_price": 159.592,
+  "lowest_low_price": 158.242
+ },
+ "q006": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 154.683,
+  "price_max": 155.447,
+  "highest_high_bar": 60,
+  "lowest_low_bar": 75,
+  "highest_high_price": 155.447,
+  "lowest_low_price": 154.683
+ },
+ "q007": {
+  "group": "A",
+  "class": "double_bottom",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 58,
+    "price": 1.3002,
+    "type": "low"
+   },
+   {
+    "name": "neck",
+    "bar": 76,
+    "price": 1.30376,
+    "type": "high"
+   },
+   {
+    "name": "top2",
+    "bar": 93,
+    "price": 1.30017,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.31017
+   },
+   {
+    "bar": 21,
+    "price": 1.30531
+   },
+   {
+    "bar": 40,
+    "price": 1.30709
+   },
+   {
+    "bar": 58,
+    "price": 1.3002
+   },
+   {
+    "bar": 76,
+    "price": 1.30376
+   },
+   {
+    "bar": 93,
+    "price": 1.30017
+   },
+   {
+    "bar": 103,
+    "price": 1.30394
+   },
+   {
+    "bar": 119,
+    "price": 1.30613
+   }
+  ],
+  "neckline": 1.30376,
+  "break_direction": "up",
+  "completion_bar": 103,
+  "price_min": 1.30017,
+  "price_max": 1.31113,
+  "highest_high_bar": 5,
+  "lowest_low_bar": 93,
+  "highest_high_price": 1.31113,
+  "lowest_low_price": 1.30017
+ },
+ "q008": {
+  "group": "A",
+  "class": "double_bottom",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 50,
+    "price": 1.05708,
+    "type": "low"
+   },
+   {
+    "name": "neck",
+    "bar": 67,
+    "price": 1.06083,
+    "type": "high"
+   },
+   {
+    "name": "top2",
+    "bar": 82,
+    "price": 1.0571,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.06779
+   },
+   {
+    "bar": 19,
+    "price": 1.06328
+   },
+   {
+    "bar": 31,
+    "price": 1.06516
+   },
+   {
+    "bar": 50,
+    "price": 1.05708
+   },
+   {
+    "bar": 67,
+    "price": 1.06083
+   },
+   {
+    "bar": 82,
+    "price": 1.0571
+   },
+   {
+    "bar": 93,
+    "price": 1.06101
+   },
+   {
+    "bar": 119,
+    "price": 1.06306
+   }
+  ],
+  "neckline": 1.06083,
+  "break_direction": "up",
+  "completion_bar": 93,
+  "price_min": 1.05708,
+  "price_max": 1.06829,
+  "highest_high_bar": 1,
+  "lowest_low_bar": 50,
+  "highest_high_price": 1.06829,
+  "lowest_low_price": 1.05708
+ },
+ "q009": {
+  "group": "C",
+  "pair": "EURJPY",
+  "start_utc": "2022-01-17 16:00:00",
+  "highest_high_bar": 11,
+  "highest_high_price": 131.18,
+  "lowest_low_bar": 118,
+  "lowest_low_price": 128.408,
+  "last_close_above_first": false,
+  "swing_count": 10,
+  "price_min": 128.408,
+  "price_max": 131.18
+ },
+ "q010": {
+  "group": "C",
+  "pair": "GBPUSD",
+  "start_utc": "2023-05-22 17:00:00",
+  "highest_high_bar": 37,
+  "highest_high_price": 1.247,
+  "lowest_low_bar": 72,
+  "lowest_low_price": 1.23083,
+  "last_close_above_first": false,
+  "swing_count": 13,
+  "price_min": 1.23083,
+  "price_max": 1.247
+ },
+ "q011": {
+  "group": "A",
+  "class": "inverse_head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 42,
+    "price": 1.25216,
+    "type": "low"
+   },
+   {
+    "name": "neck1",
+    "bar": 54,
+    "price": 1.25439,
+    "type": "high"
+   },
+   {
+    "name": "head",
+    "bar": 66,
+    "price": 1.25,
+    "type": "low"
+   },
+   {
+    "name": "neck2",
+    "bar": 78,
+    "price": 1.25439,
+    "type": "high"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 90,
+    "price": 1.25208,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.26024
+   },
+   {
+    "bar": 17,
+    "price": 1.25581
+   },
+   {
+    "bar": 30,
+    "price": 1.25772
+   },
+   {
+    "bar": 42,
+    "price": 1.25216
+   },
+   {
+    "bar": 54,
+    "price": 1.25439
+   },
+   {
+    "bar": 66,
+    "price": 1.25
+   },
+   {
+    "bar": 78,
+    "price": 1.25439
+   },
+   {
+    "bar": 90,
+    "price": 1.25208
+   },
+   {
+    "bar": 101,
+    "price": 1.2545
+   },
+   {
+    "bar": 119,
+    "price": 1.25739
+   }
+  ],
+  "neckline": 1.25439,
+  "break_direction": "up",
+  "completion_bar": 98,
+  "price_min": 1.25,
+  "price_max": 1.26085,
+  "highest_high_bar": 3,
+  "lowest_low_bar": 66,
+  "highest_high_price": 1.26085,
+  "lowest_low_price": 1.25
+ },
+ "q012": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_up",
+  "prior_trend": "up",
+  "price_min": 1.0659,
+  "price_max": 1.07972,
+  "highest_high_bar": 73,
+  "lowest_low_bar": 9,
+  "highest_high_price": 1.07972,
+  "lowest_low_price": 1.0659
+ },
+ "q013": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_down",
+  "prior_trend": "down",
+  "price_min": 141.275,
+  "price_max": 145.671,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 118,
+  "highest_high_price": 145.671,
+  "lowest_low_price": 141.275
+ },
+ "q014": {
+  "group": "A",
+  "class": "trend_up",
+  "subtype": "up",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "HL_or_HH1",
+    "bar": 29,
+    "price": 1.04952,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH2",
+    "bar": 49,
+    "price": 1.05722,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH3",
+    "bar": 59,
+    "price": 1.05412,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH4",
+    "bar": 81,
+    "price": 1.06258,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH5",
+    "bar": 94,
+    "price": 1.0593,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.0446
+   },
+   {
+    "bar": 20,
+    "price": 1.05288
+   },
+   {
+    "bar": 29,
+    "price": 1.04952
+   },
+   {
+    "bar": 49,
+    "price": 1.05722
+   },
+   {
+    "bar": 59,
+    "price": 1.05412
+   },
+   {
+    "bar": 81,
+    "price": 1.06258
+   },
+   {
+    "bar": 94,
+    "price": 1.0593
+   },
+   {
+    "bar": 119,
+    "price": 1.06656
+   }
+  ],
+  "neckline": 1.06258,
+  "break_direction": "up",
+  "completion_bar": 109,
+  "price_min": 1.0439,
+  "price_max": 1.06684,
+  "highest_high_bar": 118,
+  "lowest_low_bar": 3,
+  "highest_high_price": 1.06684,
+  "lowest_low_price": 1.0439
+ },
+ "q015": {
+  "group": "C",
+  "pair": "EURUSD",
+  "start_utc": "2023-09-07 07:00:00",
+  "highest_high_bar": 66,
+  "highest_high_price": 1.0768,
+  "lowest_low_bar": 5,
+  "lowest_low_price": 1.0686,
+  "last_close_above_first": true,
+  "swing_count": 14,
+  "price_min": 1.0686,
+  "price_max": 1.0768
+ },
+ "q016": {
+  "group": "C",
+  "pair": "AUDUSD",
+  "start_utc": "2022-09-16 06:00:00",
+  "highest_high_bar": 42,
+  "highest_high_price": 0.67475,
+  "lowest_low_bar": 97,
+  "lowest_low_price": 0.6574,
+  "last_close_above_first": false,
+  "swing_count": 13,
+  "price_min": 0.6574,
+  "price_max": 0.67475
+ },
+ "q017": {
+  "group": "A",
+  "class": "double_top",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 54,
+    "price": 1.04965,
+    "type": "high"
+   },
+   {
+    "name": "neck",
+    "bar": 68,
+    "price": 1.0434,
+    "type": "low"
+   },
+   {
+    "name": "top2",
+    "bar": 84,
+    "price": 1.04968,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.03309
+   },
+   {
+    "bar": 19,
+    "price": 1.04244
+   },
+   {
+    "bar": 37,
+    "price": 1.03757
+   },
+   {
+    "bar": 54,
+    "price": 1.04965
+   },
+   {
+    "bar": 68,
+    "price": 1.0434
+   },
+   {
+    "bar": 84,
+    "price": 1.04968
+   },
+   {
+    "bar": 96,
+    "price": 1.04308
+   },
+   {
+    "bar": 119,
+    "price": 1.03864
+   }
+  ],
+  "neckline": 1.0434,
+  "break_direction": "down",
+  "completion_bar": 96,
+  "price_min": 1.03238,
+  "price_max": 1.04968,
+  "highest_high_bar": 84,
+  "lowest_low_bar": 1,
+  "highest_high_price": 1.04968,
+  "lowest_low_price": 1.03238
+ },
+ "q018": {
+  "group": "A",
+  "class": "inverse_head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 41,
+    "price": 153.56,
+    "type": "low"
+   },
+   {
+    "name": "neck1",
+    "bar": 51,
+    "price": 153.834,
+    "type": "high"
+   },
+   {
+    "name": "head",
+    "bar": 62,
+    "price": 153.297,
+    "type": "low"
+   },
+   {
+    "name": "neck2",
+    "bar": 73,
+    "price": 153.867,
+    "type": "high"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 84,
+    "price": 153.569,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 154.774
+   },
+   {
+    "bar": 18,
+    "price": 154.162
+   },
+   {
+    "bar": 24,
+    "price": 154.382
+   },
+   {
+    "bar": 41,
+    "price": 153.56
+   },
+   {
+    "bar": 51,
+    "price": 153.834
+   },
+   {
+    "bar": 62,
+    "price": 153.297
+   },
+   {
+    "bar": 73,
+    "price": 153.867
+   },
+   {
+    "bar": 84,
+    "price": 153.569
+   },
+   {
+    "bar": 94,
+    "price": 153.865
+   },
+   {
+    "bar": 119,
+    "price": 154.176
+   }
+  ],
+  "neckline": 153.85,
+  "break_direction": "up",
+  "completion_bar": 93,
+  "price_min": 153.297,
+  "price_max": 154.782,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 62,
+  "highest_high_price": 154.782,
+  "lowest_low_price": 153.297
+ },
+ "q019": {
+  "group": "A",
+  "class": "trend_down",
+  "subtype": "down",
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "HL_or_HH1",
+    "bar": 27,
+    "price": 1.09227,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH2",
+    "bar": 50,
+    "price": 1.08647,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH3",
+    "bar": 61,
+    "price": 1.08889,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH4",
+    "bar": 83,
+    "price": 1.08196,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH5",
+    "bar": 93,
+    "price": 1.08463,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.09672
+   },
+   {
+    "bar": 18,
+    "price": 1.0898
+   },
+   {
+    "bar": 27,
+    "price": 1.09227
+   },
+   {
+    "bar": 50,
+    "price": 1.08647
+   },
+   {
+    "bar": 61,
+    "price": 1.08889
+   },
+   {
+    "bar": 83,
+    "price": 1.08196
+   },
+   {
+    "bar": 93,
+    "price": 1.08463
+   },
+   {
+    "bar": 119,
+    "price": 1.07988
+   }
+  ],
+  "neckline": 1.08196,
+  "break_direction": "down",
+  "completion_bar": 111,
+  "price_min": 1.07966,
+  "price_max": 1.09721,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 119,
+  "highest_high_price": 1.09721,
+  "lowest_low_price": 1.07966
+ },
+ "q020": {
+  "group": "A",
+  "class": "triangle",
+  "subtype": "descending",
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "L1",
+    "bar": 56,
+    "price": 155.066,
+    "type": "high"
+   },
+   {
+    "name": "H2",
+    "bar": 66,
+    "price": 154.603,
+    "type": "low"
+   },
+   {
+    "name": "L2",
+    "bar": 76,
+    "price": 154.914,
+    "type": "high"
+   },
+   {
+    "name": "H3",
+    "bar": 86,
+    "price": 154.605,
+    "type": "low"
+   },
+   {
+    "name": "L3",
+    "bar": 97,
+    "price": 154.781,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 155.722
+   },
+   {
+    "bar": 18,
+    "price": 155.184
+   },
+   {
+    "bar": 32,
+    "price": 155.423
+   },
+   {
+    "bar": 44,
+    "price": 154.604
+   },
+   {
+    "bar": 56,
+    "price": 155.066
+   },
+   {
+    "bar": 66,
+    "price": 154.603
+   },
+   {
+    "bar": 76,
+    "price": 154.914
+   },
+   {
+    "bar": 86,
+    "price": 154.605
+   },
+   {
+    "bar": 97,
+    "price": 154.781
+   },
+   {
+    "bar": 104,
+    "price": 154.583
+   },
+   {
+    "bar": 119,
+    "price": 154.35
+   }
+  ],
+  "neckline": 154.601,
+  "break_direction": "down",
+  "completion_bar": 104,
+  "price_min": 154.354,
+  "price_max": 155.743,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 118,
+  "highest_high_price": 155.743,
+  "lowest_low_price": 154.354
+ },
+ "q021": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 0.68066,
+  "price_max": 0.69269,
+  "highest_high_bar": 106,
+  "lowest_low_bar": 9,
+  "highest_high_price": 0.69269,
+  "lowest_low_price": 0.68066
+ },
+ "q022": {
+  "group": "C",
+  "pair": "GBPUSD",
+  "start_utc": "2022-10-17 21:00:00",
+  "highest_high_bar": 7,
+  "highest_high_price": 1.14115,
+  "lowest_low_bar": 87,
+  "lowest_low_price": 1.10604,
+  "last_close_above_first": false,
+  "swing_count": 9,
+  "price_min": 1.10604,
+  "price_max": 1.14115
+ },
+ "q023": {
+  "group": "A",
+  "class": "trend_up",
+  "subtype": "up",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "HL_or_HH1",
+    "bar": 29,
+    "price": 146.391,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH2",
+    "bar": 52,
+    "price": 146.936,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH3",
+    "bar": 65,
+    "price": 146.642,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH4",
+    "bar": 86,
+    "price": 147.22,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH5",
+    "bar": 98,
+    "price": 146.959,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 146.042
+   },
+   {
+    "bar": 19,
+    "price": 146.667
+   },
+   {
+    "bar": 29,
+    "price": 146.391
+   },
+   {
+    "bar": 52,
+    "price": 146.936
+   },
+   {
+    "bar": 65,
+    "price": 146.642
+   },
+   {
+    "bar": 86,
+    "price": 147.22
+   },
+   {
+    "bar": 98,
+    "price": 146.959
+   },
+   {
+    "bar": 119,
+    "price": 147.426
+   }
+  ],
+  "neckline": 147.22,
+  "break_direction": "up",
+  "completion_bar": 107,
+  "price_min": 145.859,
+  "price_max": 147.497,
+  "highest_high_bar": 113,
+  "lowest_low_bar": 1,
+  "highest_high_price": 147.497,
+  "lowest_low_price": 145.859
+ },
+ "q024": {
+  "group": "A",
+  "class": "triangle",
+  "subtype": "ascending",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "L1",
+    "bar": 49,
+    "price": 142.326,
+    "type": "low"
+   },
+   {
+    "name": "H2",
+    "bar": 59,
+    "price": 142.893,
+    "type": "high"
+   },
+   {
+    "name": "L2",
+    "bar": 70,
+    "price": 142.525,
+    "type": "low"
+   },
+   {
+    "name": "H3",
+    "bar": 80,
+    "price": 142.898,
+    "type": "high"
+   },
+   {
+    "name": "L3",
+    "bar": 92,
+    "price": 142.68,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 141.592
+   },
+   {
+    "bar": 16,
+    "price": 142.185
+   },
+   {
+    "bar": 27,
+    "price": 141.891
+   },
+   {
+    "bar": 39,
+    "price": 142.903
+   },
+   {
+    "bar": 49,
+    "price": 142.326
+   },
+   {
+    "bar": 59,
+    "price": 142.893
+   },
+   {
+    "bar": 70,
+    "price": 142.525
+   },
+   {
+    "bar": 80,
+    "price": 142.898
+   },
+   {
+    "bar": 92,
+    "price": 142.68
+   },
+   {
+    "bar": 103,
+    "price": 142.925
+   },
+   {
+    "bar": 119,
+    "price": 143.265
+   }
+  ],
+  "neckline": 142.903,
+  "break_direction": "up",
+  "completion_bar": 103,
+  "price_min": 141.535,
+  "price_max": 143.303,
+  "highest_high_bar": 119,
+  "lowest_low_bar": 0,
+  "highest_high_price": 143.303,
+  "lowest_low_price": 141.535
+ },
+ "q025": {
+  "group": "A",
+  "class": "double_top",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 54,
+    "price": 151.129,
+    "type": "high"
+   },
+   {
+    "name": "neck",
+    "bar": 71,
+    "price": 150.593,
+    "type": "low"
+   },
+   {
+    "name": "top2",
+    "bar": 89,
+    "price": 151.097,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 149.654
+   },
+   {
+    "bar": 17,
+    "price": 150.437
+   },
+   {
+    "bar": 38,
+    "price": 150.043
+   },
+   {
+    "bar": 54,
+    "price": 151.129
+   },
+   {
+    "bar": 71,
+    "price": 150.593
+   },
+   {
+    "bar": 89,
+    "price": 151.097
+   },
+   {
+    "bar": 102,
+    "price": 150.567
+   },
+   {
+    "bar": 119,
+    "price": 150.278
+   }
+  ],
+  "neckline": 150.593,
+  "break_direction": "down",
+  "completion_bar": 96,
+  "price_min": 149.507,
+  "price_max": 151.129,
+  "highest_high_bar": 54,
+  "lowest_low_bar": 1,
+  "highest_high_price": 151.129,
+  "lowest_low_price": 149.507
+ },
+ "q026": {
+  "group": "C",
+  "pair": "EURJPY",
+  "start_utc": "2023-01-12 22:00:00",
+  "highest_high_bar": 78,
+  "highest_high_price": 141.693,
+  "lowest_low_bar": 103,
+  "lowest_low_price": 137.918,
+  "last_close_above_first": false,
+  "swing_count": 14,
+  "price_min": 137.918,
+  "price_max": 141.693
+ },
+ "q027": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 151.698,
+  "price_max": 152.927,
+  "highest_high_bar": 109,
+  "lowest_low_bar": 20,
+  "highest_high_price": 152.927,
+  "lowest_low_price": 151.698
+ },
+ "q028": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_down",
+  "prior_trend": "down",
+  "price_min": 150.848,
+  "price_max": 152.556,
+  "highest_high_bar": 5,
+  "lowest_low_bar": 119,
+  "highest_high_price": 152.556,
+  "lowest_low_price": 150.848
+ },
+ "q029": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 149.231,
+  "price_max": 149.975,
+  "highest_high_bar": 62,
+  "lowest_low_bar": 29,
+  "highest_high_price": 149.975,
+  "lowest_low_price": 149.231
+ },
+ "q030": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_down",
+  "prior_trend": "down",
+  "price_min": 161.956,
+  "price_max": 163.67,
+  "highest_high_bar": 4,
+  "lowest_low_bar": 117,
+  "highest_high_price": 163.67,
+  "lowest_low_price": 161.956
+ },
+ "q031": {
+  "group": "A",
+  "class": "trend_down",
+  "subtype": "down",
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "HL_or_HH1",
+    "bar": 32,
+    "price": 145.593,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH2",
+    "bar": 53,
+    "price": 145.245,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH3",
+    "bar": 65,
+    "price": 145.426,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH4",
+    "bar": 89,
+    "price": 145.097,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH5",
+    "bar": 103,
+    "price": 145.236,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 145.836
+   },
+   {
+    "bar": 21,
+    "price": 145.448
+   },
+   {
+    "bar": 32,
+    "price": 145.593
+   },
+   {
+    "bar": 53,
+    "price": 145.245
+   },
+   {
+    "bar": 65,
+    "price": 145.426
+   },
+   {
+    "bar": 89,
+    "price": 145.097
+   },
+   {
+    "bar": 103,
+    "price": 145.236
+   },
+   {
+    "bar": 119,
+    "price": 144.982
+   }
+  ],
+  "neckline": 145.097,
+  "break_direction": "down",
+  "completion_bar": 110,
+  "price_min": 144.982,
+  "price_max": 145.859,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 118,
+  "highest_high_price": 145.859,
+  "lowest_low_price": 144.982
+ },
+ "q032": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_up",
+  "prior_trend": "up",
+  "price_min": 1.26114,
+  "price_max": 1.27684,
+  "highest_high_bar": 114,
+  "lowest_low_bar": 1,
+  "highest_high_price": 1.27684,
+  "lowest_low_price": 1.26114
+ },
+ "q033": {
+  "group": "C",
+  "pair": "USDJPY",
+  "start_utc": "2025-02-19 00:00:00",
+  "highest_high_bar": 2,
+  "highest_high_price": 152.314,
+  "lowest_low_bar": 111,
+  "lowest_low_price": 148.562,
+  "last_close_above_first": false,
+  "swing_count": 12,
+  "price_min": 148.562,
+  "price_max": 152.314
+ },
+ "q034": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 153.628,
+  "price_max": 154.954,
+  "highest_high_bar": 48,
+  "lowest_low_bar": 111,
+  "highest_high_price": 154.954,
+  "lowest_low_price": 153.628
+ },
+ "q035": {
+  "group": "C",
+  "pair": "AUDUSD",
+  "start_utc": "2023-12-08 16:00:00",
+  "highest_high_bar": 83,
+  "highest_high_price": 0.67286,
+  "lowest_low_bar": 46,
+  "lowest_low_price": 0.65396,
+  "last_close_above_first": true,
+  "swing_count": 11,
+  "price_min": 0.65396,
+  "price_max": 0.67286
+ },
+ "q036": {
+  "group": "A",
+  "class": "inverse_head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 39,
+    "price": 1.29571,
+    "type": "low"
+   },
+   {
+    "name": "neck1",
+    "bar": 53,
+    "price": 1.29966,
+    "type": "high"
+   },
+   {
+    "name": "head",
+    "bar": 68,
+    "price": 1.29195,
+    "type": "low"
+   },
+   {
+    "name": "neck2",
+    "bar": 82,
+    "price": 1.2997,
+    "type": "high"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 95,
+    "price": 1.29602,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.31199
+   },
+   {
+    "bar": 17,
+    "price": 1.30314
+   },
+   {
+    "bar": 22,
+    "price": 1.30693
+   },
+   {
+    "bar": 39,
+    "price": 1.29571
+   },
+   {
+    "bar": 53,
+    "price": 1.29966
+   },
+   {
+    "bar": 68,
+    "price": 1.29195
+   },
+   {
+    "bar": 82,
+    "price": 1.2997
+   },
+   {
+    "bar": 95,
+    "price": 1.29602
+   },
+   {
+    "bar": 107,
+    "price": 1.29988
+   },
+   {
+    "bar": 119,
+    "price": 1.30338
+   }
+  ],
+  "neckline": 1.29968,
+  "break_direction": "up",
+  "completion_bar": 106,
+  "price_min": 1.29195,
+  "price_max": 1.31226,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 68,
+  "highest_high_price": 1.31226,
+  "lowest_low_price": 1.29195
+ },
+ "q037": {
+  "group": "C",
+  "pair": "AUDUSD",
+  "start_utc": "2024-05-09 05:00:00",
+  "highest_high_bar": 115,
+  "highest_high_price": 0.67142,
+  "lowest_low_bar": 1,
+  "lowest_low_price": 0.65655,
+  "last_close_above_first": true,
+  "swing_count": 10,
+  "price_min": 0.65655,
+  "price_max": 0.67142
+ },
+ "q038": {
+  "group": "A",
+  "class": "head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 38,
+    "price": 1.09506,
+    "type": "high"
+   },
+   {
+    "name": "neck1",
+    "bar": 51,
+    "price": 1.09137,
+    "type": "low"
+   },
+   {
+    "name": "head",
+    "bar": 66,
+    "price": 1.09975,
+    "type": "high"
+   },
+   {
+    "name": "neck2",
+    "bar": 77,
+    "price": 1.09133,
+    "type": "low"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 91,
+    "price": 1.09475,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.07822
+   },
+   {
+    "bar": 12,
+    "price": 1.08746
+   },
+   {
+    "bar": 22,
+    "price": 1.08395
+   },
+   {
+    "bar": 38,
+    "price": 1.09506
+   },
+   {
+    "bar": 51,
+    "price": 1.09137
+   },
+   {
+    "bar": 66,
+    "price": 1.09975
+   },
+   {
+    "bar": 77,
+    "price": 1.09133
+   },
+   {
+    "bar": 91,
+    "price": 1.09475
+   },
+   {
+    "bar": 100,
+    "price": 1.09115
+   },
+   {
+    "bar": 119,
+    "price": 1.08824
+   }
+  ],
+  "neckline": 1.09135,
+  "break_direction": "down",
+  "completion_bar": 98,
+  "price_min": 1.07728,
+  "price_max": 1.09975,
+  "highest_high_bar": 66,
+  "lowest_low_bar": 4,
+  "highest_high_price": 1.09975,
+  "lowest_low_price": 1.07728
+ },
+ "q039": {
+  "group": "A",
+  "class": "trend_up",
+  "subtype": "up",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "HL_or_HH1",
+    "bar": 28,
+    "price": 153.558,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH2",
+    "bar": 48,
+    "price": 154.341,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH3",
+    "bar": 60,
+    "price": 153.991,
+    "type": "low"
+   },
+   {
+    "name": "HL_or_HH4",
+    "bar": 84,
+    "price": 154.682,
+    "type": "high"
+   },
+   {
+    "name": "HL_or_HH5",
+    "bar": 96,
+    "price": 154.312,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 153.284
+   },
+   {
+    "bar": 19,
+    "price": 153.915
+   },
+   {
+    "bar": 28,
+    "price": 153.558
+   },
+   {
+    "bar": 48,
+    "price": 154.341
+   },
+   {
+    "bar": 60,
+    "price": 153.991
+   },
+   {
+    "bar": 84,
+    "price": 154.682
+   },
+   {
+    "bar": 96,
+    "price": 154.312
+   },
+   {
+    "bar": 119,
+    "price": 154.944
+   }
+  ],
+  "neckline": 154.682,
+  "break_direction": "up",
+  "completion_bar": 116,
+  "price_min": 153.138,
+  "price_max": 154.991,
+  "highest_high_bar": 119,
+  "lowest_low_bar": 5,
+  "highest_high_price": 154.991,
+  "lowest_low_price": 153.138
+ },
+ "q040": {
+  "group": "C",
+  "pair": "GBPUSD",
+  "start_utc": "2023-05-10 15:00:00",
+  "highest_high_bar": 10,
+  "highest_high_price": 1.26411,
+  "lowest_low_bar": 112,
+  "lowest_low_price": 1.24218,
+  "last_close_above_first": false,
+  "swing_count": 11,
+  "price_min": 1.24218,
+  "price_max": 1.26411
+ },
+ "q041": {
+  "group": "A",
+  "class": "head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 43,
+    "price": 165.246,
+    "type": "high"
+   },
+   {
+    "name": "neck1",
+    "bar": 56,
+    "price": 165.0,
+    "type": "low"
+   },
+   {
+    "name": "head",
+    "bar": 69,
+    "price": 165.47,
+    "type": "high"
+   },
+   {
+    "name": "neck2",
+    "bar": 80,
+    "price": 164.972,
+    "type": "low"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 90,
+    "price": 165.257,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 164.163
+   },
+   {
+    "bar": 15,
+    "price": 164.673
+   },
+   {
+    "bar": 29,
+    "price": 164.453
+   },
+   {
+    "bar": 43,
+    "price": 165.246
+   },
+   {
+    "bar": 56,
+    "price": 165.0
+   },
+   {
+    "bar": 69,
+    "price": 165.47
+   },
+   {
+    "bar": 80,
+    "price": 164.972
+   },
+   {
+    "bar": 90,
+    "price": 165.257
+   },
+   {
+    "bar": 100,
+    "price": 164.974
+   },
+   {
+    "bar": 119,
+    "price": 164.679
+   }
+  ],
+  "neckline": 164.986,
+  "break_direction": "down",
+  "completion_bar": 100,
+  "price_min": 164.146,
+  "price_max": 165.47,
+  "highest_high_bar": 69,
+  "lowest_low_bar": 0,
+  "highest_high_price": 165.47,
+  "lowest_low_price": 164.146
+ },
+ "q042": {
+  "group": "A",
+  "class": "double_top",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 52,
+    "price": 1.12333,
+    "type": "high"
+   },
+   {
+    "name": "neck",
+    "bar": 70,
+    "price": 1.11669,
+    "type": "low"
+   },
+   {
+    "name": "top2",
+    "bar": 84,
+    "price": 1.1237,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.10398
+   },
+   {
+    "bar": 22,
+    "price": 1.11332
+   },
+   {
+    "bar": 36,
+    "price": 1.10853
+   },
+   {
+    "bar": 52,
+    "price": 1.12333
+   },
+   {
+    "bar": 70,
+    "price": 1.11669
+   },
+   {
+    "bar": 84,
+    "price": 1.1237
+   },
+   {
+    "bar": 96,
+    "price": 1.11636
+   },
+   {
+    "bar": 119,
+    "price": 1.11261
+   }
+  ],
+  "neckline": 1.11669,
+  "break_direction": "down",
+  "completion_bar": 96,
+  "price_min": 1.10386,
+  "price_max": 1.1237,
+  "highest_high_bar": 84,
+  "lowest_low_bar": 0,
+  "highest_high_price": 1.1237,
+  "lowest_low_price": 1.10386
+ },
+ "q043": {
+  "group": "C",
+  "pair": "EURJPY",
+  "start_utc": "2022-07-06 07:00:00",
+  "highest_high_bar": 0,
+  "highest_high_price": 139.376,
+  "lowest_low_bar": 48,
+  "lowest_low_price": 136.864,
+  "last_close_above_first": false,
+  "swing_count": 16,
+  "price_min": 136.864,
+  "price_max": 139.376
+ },
+ "q044": {
+  "group": "A",
+  "class": "double_bottom",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 52,
+    "price": 153.235,
+    "type": "low"
+   },
+   {
+    "name": "neck",
+    "bar": 71,
+    "price": 153.712,
+    "type": "high"
+   },
+   {
+    "name": "top2",
+    "bar": 89,
+    "price": 153.257,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 154.485
+   },
+   {
+    "bar": 21,
+    "price": 153.887
+   },
+   {
+    "bar": 33,
+    "price": 154.072
+   },
+   {
+    "bar": 52,
+    "price": 153.235
+   },
+   {
+    "bar": 71,
+    "price": 153.712
+   },
+   {
+    "bar": 89,
+    "price": 153.257
+   },
+   {
+    "bar": 100,
+    "price": 153.736
+   },
+   {
+    "bar": 119,
+    "price": 153.95
+   }
+  ],
+  "neckline": 153.712,
+  "break_direction": "up",
+  "completion_bar": 100,
+  "price_min": 153.235,
+  "price_max": 154.52,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 52,
+  "highest_high_price": 154.52,
+  "lowest_low_price": 153.235
+ },
+ "q045": {
+  "group": "A",
+  "class": "triangle",
+  "subtype": "descending",
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "L1",
+    "bar": 51,
+    "price": 0.68531,
+    "type": "high"
+   },
+   {
+    "name": "H2",
+    "bar": 63,
+    "price": 0.67924,
+    "type": "low"
+   },
+   {
+    "name": "L2",
+    "bar": 73,
+    "price": 0.68328,
+    "type": "high"
+   },
+   {
+    "name": "H3",
+    "bar": 83,
+    "price": 0.67916,
+    "type": "low"
+   },
+   {
+    "name": "L3",
+    "bar": 94,
+    "price": 0.68166,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 0.69361
+   },
+   {
+    "bar": 12,
+    "price": 0.68714
+   },
+   {
+    "bar": 25,
+    "price": 0.69033
+   },
+   {
+    "bar": 40,
+    "price": 0.6793
+   },
+   {
+    "bar": 51,
+    "price": 0.68531
+   },
+   {
+    "bar": 63,
+    "price": 0.67924
+   },
+   {
+    "bar": 73,
+    "price": 0.68328
+   },
+   {
+    "bar": 83,
+    "price": 0.67916
+   },
+   {
+    "bar": 94,
+    "price": 0.68166
+   },
+   {
+    "bar": 103,
+    "price": 0.67902
+   },
+   {
+    "bar": 119,
+    "price": 0.67676
+   }
+  ],
+  "neckline": 0.67925,
+  "break_direction": "down",
+  "completion_bar": 103,
+  "price_min": 0.67661,
+  "price_max": 0.69587,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 119,
+  "highest_high_price": 0.69587,
+  "lowest_low_price": 0.67661
+ },
+ "q046": {
+  "group": "B",
+  "class": "none",
+  "subtype": "drift_up",
+  "prior_trend": "up",
+  "price_min": 1.23385,
+  "price_max": 1.25622,
+  "highest_high_bar": 114,
+  "lowest_low_bar": 55,
+  "highest_high_price": 1.25622,
+  "lowest_low_price": 1.23385
+ },
+ "q047": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 152.595,
+  "price_max": 153.532,
+  "highest_high_bar": 12,
+  "lowest_low_bar": 88,
+  "highest_high_price": 153.532,
+  "lowest_low_price": 152.595
+ },
+ "q048": {
+  "group": "A",
+  "class": "inverse_head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 42,
+    "price": 1.09317,
+    "type": "low"
+   },
+   {
+    "name": "neck1",
+    "bar": 53,
+    "price": 1.09558,
+    "type": "high"
+   },
+   {
+    "name": "head",
+    "bar": 64,
+    "price": 1.09049,
+    "type": "low"
+   },
+   {
+    "name": "neck2",
+    "bar": 79,
+    "price": 1.09564,
+    "type": "high"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 93,
+    "price": 1.09305,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.10325
+   },
+   {
+    "bar": 14,
+    "price": 1.09773
+   },
+   {
+    "bar": 28,
+    "price": 1.09989
+   },
+   {
+    "bar": 42,
+    "price": 1.09317
+   },
+   {
+    "bar": 53,
+    "price": 1.09558
+   },
+   {
+    "bar": 64,
+    "price": 1.09049
+   },
+   {
+    "bar": 79,
+    "price": 1.09564
+   },
+   {
+    "bar": 93,
+    "price": 1.09305
+   },
+   {
+    "bar": 105,
+    "price": 1.09574
+   },
+   {
+    "bar": 119,
+    "price": 1.09863
+   }
+  ],
+  "neckline": 1.09561,
+  "break_direction": "up",
+  "completion_bar": 103,
+  "price_min": 1.09049,
+  "price_max": 1.10365,
+  "highest_high_bar": 4,
+  "lowest_low_bar": 64,
+  "highest_high_price": 1.10365,
+  "lowest_low_price": 1.09049
+ },
+ "q049": {
+  "group": "C",
+  "pair": "USDJPY",
+  "start_utc": "2022-10-25 18:00:00",
+  "highest_high_bar": 93,
+  "highest_high_price": 148.849,
+  "lowest_low_bar": 35,
+  "lowest_low_price": 145.106,
+  "last_close_above_first": true,
+  "swing_count": 10,
+  "price_min": 145.106,
+  "price_max": 148.849
+ },
+ "q050": {
+  "group": "A",
+  "class": "double_bottom",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 58,
+    "price": 1.03212,
+    "type": "low"
+   },
+   {
+    "name": "neck",
+    "bar": 72,
+    "price": 1.0374,
+    "type": "high"
+   },
+   {
+    "name": "top2",
+    "bar": 87,
+    "price": 1.03245,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.04706
+   },
+   {
+    "bar": 20,
+    "price": 1.04049
+   },
+   {
+    "bar": 38,
+    "price": 1.04285
+   },
+   {
+    "bar": 58,
+    "price": 1.03212
+   },
+   {
+    "bar": 72,
+    "price": 1.0374
+   },
+   {
+    "bar": 87,
+    "price": 1.03245
+   },
+   {
+    "bar": 100,
+    "price": 1.03766
+   },
+   {
+    "bar": 119,
+    "price": 1.04142
+   }
+  ],
+  "neckline": 1.0374,
+  "break_direction": "up",
+  "completion_bar": 96,
+  "price_min": 1.03212,
+  "price_max": 1.0472,
+  "highest_high_bar": 0,
+  "lowest_low_bar": 58,
+  "highest_high_price": 1.0472,
+  "lowest_low_price": 1.03212
+ },
+ "q051": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 1.07053,
+  "price_max": 1.08551,
+  "highest_high_bar": 24,
+  "lowest_low_bar": 44,
+  "highest_high_price": 1.08551,
+  "lowest_low_price": 1.07053
+ },
+ "q052": {
+  "group": "A",
+  "class": "head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 39,
+    "price": 1.06967,
+    "type": "high"
+   },
+   {
+    "name": "neck1",
+    "bar": 52,
+    "price": 1.06721,
+    "type": "low"
+   },
+   {
+    "name": "head",
+    "bar": 63,
+    "price": 1.07289,
+    "type": "high"
+   },
+   {
+    "name": "neck2",
+    "bar": 74,
+    "price": 1.0674,
+    "type": "low"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 84,
+    "price": 1.06979,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.06044
+   },
+   {
+    "bar": 11,
+    "price": 1.06635
+   },
+   {
+    "bar": 24,
+    "price": 1.06382
+   },
+   {
+    "bar": 39,
+    "price": 1.06967
+   },
+   {
+    "bar": 52,
+    "price": 1.06721
+   },
+   {
+    "bar": 63,
+    "price": 1.07289
+   },
+   {
+    "bar": 74,
+    "price": 1.0674
+   },
+   {
+    "bar": 84,
+    "price": 1.06979
+   },
+   {
+    "bar": 97,
+    "price": 1.06718
+   },
+   {
+    "bar": 119,
+    "price": 1.06392
+   }
+  ],
+  "neckline": 1.06731,
+  "break_direction": "down",
+  "completion_bar": 95,
+  "price_min": 1.06006,
+  "price_max": 1.07289,
+  "highest_high_bar": 63,
+  "lowest_low_bar": 0,
+  "highest_high_price": 1.07289,
+  "lowest_low_price": 1.06006
+ },
+ "q053": {
+  "group": "C",
+  "pair": "EURUSD",
+  "start_utc": "2022-09-08 05:00:00",
+  "highest_high_bar": 50,
+  "highest_high_price": 1.01978,
+  "lowest_low_bar": 8,
+  "lowest_low_price": 0.99308,
+  "last_close_above_first": false,
+  "swing_count": 13,
+  "price_min": 0.99308,
+  "price_max": 1.01978
+ },
+ "q054": {
+  "group": "C",
+  "pair": "EURUSD",
+  "start_utc": "2022-10-31 10:00:00",
+  "highest_high_bar": 118,
+  "highest_high_price": 1.00072,
+  "lowest_low_bar": 72,
+  "lowest_low_price": 0.97302,
+  "last_close_above_first": true,
+  "swing_count": 19,
+  "price_min": 0.97302,
+  "price_max": 1.00072
+ },
+ "q055": {
+  "group": "B",
+  "class": "none",
+  "subtype": "random_walk",
+  "prior_trend": null,
+  "price_min": 0.67655,
+  "price_max": 0.69228,
+  "highest_high_bar": 36,
+  "lowest_low_bar": 110,
+  "highest_high_price": 0.69228,
+  "lowest_low_price": 0.67655
+ },
+ "q056": {
+  "group": "A",
+  "class": "triangle",
+  "subtype": "ascending",
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "L1",
+    "bar": 52,
+    "price": 1.27602,
+    "type": "low"
+   },
+   {
+    "name": "H2",
+    "bar": 62,
+    "price": 1.28094,
+    "type": "high"
+   },
+   {
+    "name": "L2",
+    "bar": 73,
+    "price": 1.27756,
+    "type": "low"
+   },
+   {
+    "name": "H3",
+    "bar": 85,
+    "price": 1.28086,
+    "type": "high"
+   },
+   {
+    "name": "L3",
+    "bar": 95,
+    "price": 1.2791,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.26832
+   },
+   {
+    "bar": 15,
+    "price": 1.27327
+   },
+   {
+    "bar": 27,
+    "price": 1.27157
+   },
+   {
+    "bar": 42,
+    "price": 1.28088
+   },
+   {
+    "bar": 52,
+    "price": 1.27602
+   },
+   {
+    "bar": 62,
+    "price": 1.28094
+   },
+   {
+    "bar": 73,
+    "price": 1.27756
+   },
+   {
+    "bar": 85,
+    "price": 1.28086
+   },
+   {
+    "bar": 95,
+    "price": 1.2791
+   },
+   {
+    "bar": 106,
+    "price": 1.28112
+   },
+   {
+    "bar": 119,
+    "price": 1.28408
+   }
+  ],
+  "neckline": 1.28093,
+  "break_direction": "up",
+  "completion_bar": 106,
+  "price_min": 1.26806,
+  "price_max": 1.28394,
+  "highest_high_bar": 119,
+  "lowest_low_bar": 1,
+  "highest_high_price": 1.28394,
+  "lowest_low_price": 1.26806
+ },
+ "q057": {
+  "group": "A",
+  "class": "head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 39,
+    "price": 147.737,
+    "type": "high"
+   },
+   {
+    "name": "neck1",
+    "bar": 52,
+    "price": 147.511,
+    "type": "low"
+   },
+   {
+    "name": "head",
+    "bar": 64,
+    "price": 148.004,
+    "type": "high"
+   },
+   {
+    "name": "neck2",
+    "bar": 78,
+    "price": 147.522,
+    "type": "low"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 89,
+    "price": 147.718,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 146.847
+   },
+   {
+    "bar": 11,
+    "price": 147.368
+   },
+   {
+    "bar": 23,
+    "price": 147.127
+   },
+   {
+    "bar": 39,
+    "price": 147.737
+   },
+   {
+    "bar": 52,
+    "price": 147.511
+   },
+   {
+    "bar": 64,
+    "price": 148.004
+   },
+   {
+    "bar": 78,
+    "price": 147.522
+   },
+   {
+    "bar": 89,
+    "price": 147.718
+   },
+   {
+    "bar": 98,
+    "price": 147.505
+   },
+   {
+    "bar": 119,
+    "price": 147.248
+   }
+  ],
+  "neckline": 147.516,
+  "break_direction": "down",
+  "completion_bar": 98,
+  "price_min": 146.711,
+  "price_max": 148.004,
+  "highest_high_bar": 64,
+  "lowest_low_bar": 3,
+  "highest_high_price": 148.004,
+  "lowest_low_price": 146.711
+ },
+ "q058": {
+  "group": "A",
+  "class": "double_top",
+  "subtype": null,
+  "prior_trend": "up",
+  "points": [
+   {
+    "name": "top1",
+    "bar": 53,
+    "price": 1.22541,
+    "type": "high"
+   },
+   {
+    "name": "neck",
+    "bar": 69,
+    "price": 1.22083,
+    "type": "low"
+   },
+   {
+    "name": "top2",
+    "bar": 87,
+    "price": 1.22536,
+    "type": "high"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.21314
+   },
+   {
+    "bar": 19,
+    "price": 1.21944
+   },
+   {
+    "bar": 34,
+    "price": 1.21632
+   },
+   {
+    "bar": 53,
+    "price": 1.22541
+   },
+   {
+    "bar": 69,
+    "price": 1.22083
+   },
+   {
+    "bar": 87,
+    "price": 1.22536
+   },
+   {
+    "bar": 101,
+    "price": 1.2206
+   },
+   {
+    "bar": 119,
+    "price": 1.21786
+   }
+  ],
+  "neckline": 1.22083,
+  "break_direction": "down",
+  "completion_bar": 101,
+  "price_min": 1.21306,
+  "price_max": 1.22541,
+  "highest_high_bar": 53,
+  "lowest_low_bar": 0,
+  "highest_high_price": 1.22541,
+  "lowest_low_price": 1.21306
+ },
+ "q059": {
+  "group": "C",
+  "pair": "USDJPY",
+  "start_utc": "2023-11-21 14:00:00",
+  "highest_high_bar": 25,
+  "highest_high_price": 149.751,
+  "lowest_low_bar": 1,
+  "lowest_low_price": 147.438,
+  "last_close_above_first": true,
+  "swing_count": 15,
+  "price_min": 147.438,
+  "price_max": 149.751
+ },
+ "q060": {
+  "group": "A",
+  "class": "inverse_head_and_shoulders",
+  "subtype": null,
+  "prior_trend": "down",
+  "points": [
+   {
+    "name": "left_shoulder",
+    "bar": 39,
+    "price": 1.30751,
+    "type": "low"
+   },
+   {
+    "name": "neck1",
+    "bar": 49,
+    "price": 1.31027,
+    "type": "high"
+   },
+   {
+    "name": "head",
+    "bar": 61,
+    "price": 1.30397,
+    "type": "low"
+   },
+   {
+    "name": "neck2",
+    "bar": 73,
+    "price": 1.31028,
+    "type": "high"
+   },
+   {
+    "name": "right_shoulder",
+    "bar": 86,
+    "price": 1.30726,
+    "type": "low"
+   }
+  ],
+  "skeleton": [
+   {
+    "bar": 0,
+    "price": 1.31965
+   },
+   {
+    "bar": 11,
+    "price": 1.31357
+   },
+   {
+    "bar": 23,
+    "price": 1.31572
+   },
+   {
+    "bar": 39,
+    "price": 1.30751
+   },
+   {
+    "bar": 49,
+    "price": 1.31027
+   },
+   {
+    "bar": 61,
+    "price": 1.30397
+   },
+   {
+    "bar": 73,
+    "price": 1.31028
+   },
+   {
+    "bar": 86,
+    "price": 1.30726
+   },
+   {
+    "bar": 96,
+    "price": 1.31042
+   },
+   {
+    "bar": 119,
+    "price": 1.31298
+   }
+  ],
+  "neckline": 1.31027,
+  "break_direction": "up",
+  "completion_bar": 94,
+  "price_min": 1.30397,
+  "price_max": 1.32038,
+  "highest_high_bar": 1,
+  "lowest_low_bar": 61,
+  "highest_high_price": 1.32038,
+  "lowest_low_price": 1.30397
+ }
+}

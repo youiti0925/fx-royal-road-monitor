@@ -1,0 +1,18 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_sp/SHAPE_01.png,half,型の点は合う。三尊の「左の谷」の字が首の線に重なる
+docs/research/v7_scenes/step_sp/SHAPE_01_v2.png,yes,X6607 二つの山・X0775 二つの底・X6516 三尊。丸は山と谷の先に乗っている。X6516 は 15 分足で自分でも出し、左の山 144.107(16:00)・真ん中 144.315(17:30)・右の山 144.052(19:15)・谷 143.857 と 143.739 が合った。ただし三尊の後に終値 144.160 が右の山を上に越えている(一番高い山は越えていないので、今の決めでは崩れていない扱い)
+docs/research/v7_scenes/step_sp/SHAPE_02.png,half,点は合う。「右の山」「上1」「下1」の字が線やとなりの字に重なる
+docs/research/v7_scenes/step_sp/SHAPE_02_v2.png,yes,R1945 逆三尊・R0689 対称三角・X4756 上昇ウェッジ。丸と線は足の先に乗る。逆三尊の首の線は左の山 132.115 に引いてあり、右の山は 131.915 で 20 pips 下。三角は右端で上下の線が入れ替わっている(下の線を割った後に見ているので)
+docs/research/v7_scenes/step_sp/SWING_01.png,half,丸は合う。「前より安い谷」の字が右端の線に重なる
+docs/research/v7_scenes/step_sp/SWING_01_v2.png,half,丸は合う。「前の山 140.416」の字が切れる
+docs/research/v7_scenes/step_sp/SWING_01_v3.png,yes,X3936 上げ・BL0184_cf 下げ・R1584 行ったり来たり。4 時間足の最後の山 2 つ・谷 2 つに丸。上げの例は、その前に 140.9 の高い山が 2 つあり、目で見ると上げの途中のもみ合いにも見える
+docs/research/v7_scenes/step_sp/SWING_02.png,half,丸は合う。右端の字が枠の外へ出る
+docs/research/v7_scenes/step_sp/SWING_02_v2.png,half,丸は合う。「前の谷」「前の山」の字が隠れる
+docs/research/v7_scenes/step_sp/SWING_02_v3.png,half,R1584 上げ・R1751 下げ・X5453 行ったり来たり。X5453 は 15 分足で自分でも出し、148.689(01:30)・148.573(01:00)・148.540(02:00)・抜けた終値 148.720(02:45)が合った。1 つ目の「前の谷」と 2 つ目の「前の山」の字が隠れて読めない。描き直し
+docs/research/v7_scenes/step_sp/SWING_01_v4.png,yes,X3936 上げ・BL0184_cf 下げ・R1584 行ったり来たり。丸はひげの先に乗り字も読める。X3936 は後の山が 3.7 pips 高いだけで、前に 140.9 の山が 2 つあり、目では高い所の横ばいに近い(弱い上げ)
+docs/research/v7_scenes/step_sp/SWING_02_v4.png,half,R1584 上げ・X5453 行ったり来たり は目と合う。R1751 の下げは合いにくい。後の山 133.142 は前の 133.192 より 5 pips 低いだけで、安値から 50 pips ほど一気に上げた直後。山谷 2 つずつの高い安いだけで決める決まりの弱い所として、そのまま所有者に見せる
+docs/research/v7_scenes/step_sp/SHAPE_01_v3.png,yes,気になる所の 1 行が 3 場面とも図と合う。X6516 は終値が右の山の上にある
+docs/research/v7_scenes/step_sp/SHAPE_02_v3.png,half,R0689 の線の交わり・X4756 の向きの逆も書いてある。R1945 は 16:10 の 5 分足で右の底の下に閉じた事がまだ書いていない
+docs/research/v7_scenes/step_sp/SWING_01_v5.png,yes,X3936 は目では横ばいに近い、と絵に書いてある。ほか 2 つは目と合う
+docs/research/v7_scenes/step_sp/SWING_02_v5.png,yes,R1751 は目では下げに見えにくい、と絵に書いてある。ほか 2 つは目と合う
+docs/research/v7_scenes/step_sp/SHAPE_02_v4.png,yes,逆三尊に「入る前に右の底を割っている」が足された。ほかの 2 場面は前の版と同じ

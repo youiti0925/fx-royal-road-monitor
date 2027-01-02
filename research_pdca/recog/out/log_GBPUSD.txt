@@ -1,0 +1,2 @@
+GBPUSD recognised+simulated 26330 {} 84s
+GBPUSD done 218s

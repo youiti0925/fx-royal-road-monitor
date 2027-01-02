@@ -1,0 +1,10 @@
+id,value,status,note
+Z01,neighbour wave sizes 2.5x and 3.5x ATR,AI assumption,from the task
+Z02,neighbour zones 45-65 / 55-70 / 40-55,AI assumption,from the task
+Z03,neighbour shape frames M15 / M1; H1 wave 3x ATR with M5 shapes,AI assumption,from the task
+Z04,target = prior extreme (0% level),AI assumption,not quoted from materials
+Z05,target = measured move of the shape,AI assumption,
+Z06,all RC+N exits stay on when a target is added; stop first in the same minute,AI assumption,
+Z07,8 three-month blocks from Feb 2022,AI assumption,
+Z08,exclude trades open on UTC 2022-09-22 / 2022-10-21,AI assumption,known-event exclusion chosen after the dates were known
+Z09,one open trade per wave across all depths,AI assumption,as zone_shape

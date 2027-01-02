@@ -1,0 +1,10 @@
+id,rule,used,source
+R1,A range is a state of the market on each timeframe next to uptrend and downtrend,daily and H4,"CORE K13; owner_10steps line 33-40 (no definition of the shape)"
+R2,Turns are scene4's small turns (5 bars each side) with the big turns forced in,"core.py Waves.children()","existing scene4 code; number 5 is not from any source (A1)"
+R3,Back and forth: turns down from the ceiling zone and up from the floor zone,"2+2 (row: 2+1)","parent task of this study (AI); owner M303 「線引いてそこから跳ね返るか」 names bouncing but gives no count (A2)"
+R4,Ceiling = highest turn / floor = lowest turn of the stretch; a turn counts when within the tolerance of that edge,"1.0 x ATR14 = both turns inside a +-0.5 ATR line zone","scene4 line width MARGIN=0.5 ATR core.py:10 (A3)"
+R5,Minimum height ceiling to floor,3 x ATR14,"scene4 big-swing size core.py:64-65, so floor-zone and ceiling-zone cannot overlap (A4)"
+R6,Every close from the first edge turn until now lies inside floor..ceiling,strict,"AI (A5); same as scene4 scene.py:61-62"
+R7,The box ends at the first close beyond an edge,"1 close (row: close beyond + next bar also beyond)","scene4 scene.py:47-51; no source (A6)"
+R8,Longest stretch that passes; no overlap with the previous box; look-back 300 bars,earliest first turn,"AI (A7); 300 = core.py:10 LOOK"
+R9,After the break: direction = breakout side until 2 new big swings or a close beyond the far edge,unchanged,"copied from scene4 scene.py:52-55 (not judged here)"

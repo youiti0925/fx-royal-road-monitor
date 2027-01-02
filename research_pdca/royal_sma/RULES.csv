@@ -1,0 +1,16 @@
+id,rule,value,source
+R01,direction classes a/b/c,a: D and H4 agree; b: D range and H4 agrees; c: broken-line retest + fresh wave turn,scene4 F2 (features.klass); owner M164 for b
+R02,wave reading,V2 big/small waves and box,scene4 scene.wave_states (not owner-approved)
+R03,line with history,swing lines and slanted lines; bounce/pass/flip marks,scene4 core.events / scene.detect
+R04,touch width,0.5 x ATR14 of reaction frame,scene4 F1 (AI reading of an owner answer)
+R05,bounce history needed,bounce + flip >= 1,CORE K50 question 2 as built in scene4
+R06,50% zone,line within 50..61.8% of the wave push +-0.5 wave ATR,CORE K31; scene4 g3 fib (no Fibonacci in the owner's two slide decks)
+R07,timing: 20 SMA is the trigger,pullback to the 20 SMA then confirmed rebound candle,sma_1h deck slides 3 4 5 6 (rows R06 R10 R14 R17)
+R08,trend leg / clear candle,19 closes; 2.3 x median body; 75 SMA direction conditions removed,sma_1h reading G (read from slides 5/7); removal per this task
+R09,not tangled,<= 2 side changes of the 75 SMA in 36 bars,sma_1h F5 (AI reading of slide 9)
+R10,stop S1,pullback extreme - 0.25 x (close - extreme),sma_1h S1 (measured on slide 15)
+R11,X1,1:1,sma_1h slide 12
+R12,X2,next scene4 line in the direction,CORE K57 (nearest major opposite support/resistance)
+R13,X3,previous extreme of the wave,CORE K57; scene4 target as built
+R14,one position; new pullback after stop-out,G1a,sma_1h G1a
+R15,fills and costs,next bar open; ask/bid; +0.5 pip; same bar = loss,this task; clean_v2/code/v2.py and zone_year2/check/own.py

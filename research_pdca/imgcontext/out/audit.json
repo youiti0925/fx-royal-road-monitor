@@ -1,0 +1,111 @@
+{
+ "agent-a307dcbbff36a8052": {
+  "first": "c320.png",
+  "last": "c399.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "agent-a487cb60ab480be28": {
+  "first": "c000.png",
+  "last": "c079.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "agent-a48dc5f2f8bf35667": {
+  "first": "c240.png",
+  "last": "c319.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "agent-aa2ee21739cd671db": {
+  "first": "c400.png",
+  "last": "c479.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "agent-adf43cd80b10a0f59": {
+  "first": "c160.png",
+  "last": "c239.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "agent-afae72dac4182b6f5": {
+  "first": "c080.png",
+  "last": "c159.png",
+  "images_opened": 80,
+  "distinct": 80,
+  "image_results": 80,
+  "errors": 0,
+  "other_tools": [],
+  "other_files": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/RUBRIC.md"
+  ],
+  "dirs": [
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext",
+   "/home/user/fx-royal-road-monitor/research_pdca/imgcontext/img"
+  ],
+  "answers": 80,
+  "answered_equals_opened": true
+ },
+ "mismatch_vs_task_answers": []
+}

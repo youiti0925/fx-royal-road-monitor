@@ -1,0 +1,7 @@
+# picture number <-> trade. time order. no results.
+no,name,k,form,state
+A001,N001,0,a,置ける
+A002,N002,0,a,置ける
+Q001,N002,1,both,入り直し
+Q002,N002,2,both,見送り40
+Q003,N002,3,both,入り直し

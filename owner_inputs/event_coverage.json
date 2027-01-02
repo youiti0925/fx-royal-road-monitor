@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "declarations": [
+    {"file": "history_events_long.csv",
+     "start_utc": "2024-03-01T00:00:00Z", "end_utc": "2026-12-24T00:00:00Z",
+     "tiers": ["S"],
+     "source": "bls.gov / federalreserve.gov / ecb.europa.eu の公式ページ（各行の source 列）",
+     "compiled_by": "AI の司令塔", "compiled_on": "2026-12-23", "owner_verified": false,
+     "note": "区分 S（雇用統計・米 CPI・FOMC・ECB）だけ。7 行は時刻が未確認。"},
+    {"file": "history_events.csv",
+     "start_utc": "2026-09-28T00:00:00Z", "end_utc": "2026-12-24T00:00:00Z",
+     "tiers": ["S"],
+     "source": "各行の source 列",
+     "compiled_by": "AI の司令塔", "compiled_on": "2026-12-22", "owner_verified": false,
+     "note": "区分 S は期間内で完全。A・B は不完全なので申告しない。"}
+  ]
+}

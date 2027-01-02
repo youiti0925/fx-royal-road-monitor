@@ -1,0 +1,10 @@
+id,item,used,alternatives,status
+A1,Which turns are counted,"small turns, 5 bars each side","(b) reversal of 1.5 x ATR; (c) only the big 3 x ATR turns (very few boxes expected; not counted)",AI assumption - owner to decide
+A2,How many turns make a range,2 from ceiling + 2 from floor,"(b) 2+1; (c) 3+2 (not counted)",AI assumption - owner to decide
+A3,How flat ceiling and floor must be,within 1.0 ATR,"(b) 0.5 ATR; (c) 25% of box height",AI assumption - owner to decide
+A4,Smallest height that is a range,3 ATR,"(b) 2 ATR; (c) no minimum (not counted)",AI assumption - owner to decide
+A5,Wick or close decides inside/outside,"edges = wick tips; inside = closes","(b) wicks must stay inside too; (c) edges from closes (neither counted)",AI assumption - owner to decide
+A6,When the range is over,first close beyond an edge,"(b) close beyond + next bar holds; (c) wick beyond (not counted)",AI assumption - owner to decide
+A7,Where the drawn box starts,first edge turn (known only later),"(b) draw only from the bar it became known",AI assumption - owner to decide
+A8,Sloping back-and-forth (channel),not a range,"(b) count it as a range; (c) separate class 'channel'",AI assumption - owner to decide
+A9,What daily 'range' means for class (b),"unchanged: box OR mixed highs/lows (V1)","(b) box only; (c) mixed highs/lows only",AI assumption - owner to decide

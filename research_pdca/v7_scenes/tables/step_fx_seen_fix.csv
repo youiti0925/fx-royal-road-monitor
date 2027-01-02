@@ -1,0 +1,5 @@
+絵,id,項目,見た時の答え,理由
+docs/research/v7_scenes/step_fr8/FR8_K43_03_v2.png,X5864,K43,○,絵に前の答えと今の答えの両方があり前の方を読んでいた。直した後の絵を設計者が見て yes
+docs/research/v7_scenes/step_fr8/FR8_K43_04.png,R2139,K43,○,同じ
+docs/research/v7_scenes/step_fr8/FR8_K43_04.png,X3990,K43,○,同じ
+docs/research/v7_scenes/step_fb/FB3_K39_mada.png,X3659,K39,×,絵には × → × と出ている。「付けられない」は読み違い

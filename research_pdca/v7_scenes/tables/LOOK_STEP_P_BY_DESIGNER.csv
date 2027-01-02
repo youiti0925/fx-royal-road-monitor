@@ -1,0 +1,13 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_p/P01.png,K36 手順P(k36_p),yes,×。線 123.808 は直前 1 日に 5 回またがれたもみ合いの真ん中。片側の止め 0。× は目と合う
+docs/research/v7_scenes/step_p/P02.png,K36 手順P(k36_p),half,×。線 136.280 は急落で一度割れた後、抜け直して 129 本の間に 6 回守り 1 回戻された。目では下支えの線に見える。片側の止め 0 だけで × は厳しい
+docs/research/v7_scenes/step_p/P03.png,K36 手順P(k36_p),no,×。線 137.495 は 12/7 の山の高さで、抜けた後 3 回戻って守った。目では役割が変わった線。前の触れが『16 本以内に反対側の終値』で数に入らず、片側の止め 0 で × になった
+docs/research/v7_scenes/step_p/P04.png,K36 手順P(k36_p),yes,×。線 131.296 は 240 本の間に何度も上下した値幅の真ん中。直前 1 日のまたぎは 0 だが、目でも強い線ではない
+docs/research/v7_scenes/step_p/P05.png,K36 手順P(k36_p),yes,×。線 145.467 は直前 1 日に 6 回またがれた。もみ合いの中。× は目と合う
+docs/research/v7_scenes/step_p/P06.png,K36 手順P(k36_p),half,k36_p ×・k36_p1 ○。線 142.493 は 2 本前に割れたばかり。『まだ』が正しい。p1 の ○ は合わない
+docs/research/v7_scenes/step_p/P07.png,K36 手順P(k36_p),yes,まだ。線 135.854 は 1 本前に割れたばかりで、戻って止められた跡が無い。片側の止め 2 は絵でも見える
+docs/research/v7_scenes/step_p/P08.png,K36 手順P(k36_p),yes,まだ。線 129.808 は下げの途中で 1 本前にまたいだだけ。跡が無い
+docs/research/v7_scenes/step_p/P09.png,K36 手順P(k36_p),half,まだ。線 145.786 は 2 週間の値幅の真ん中で、抜けて 104 本たち、戻されている。目では ×
+docs/research/v7_scenes/step_p/P10.png,K36 手順P(k36_p),half,まだ。線 134.904 は直前 1 日に 3 回またがれ、戻された 1 回。目では ×
+docs/research/v7_scenes/step_p/P11.png,K36 手順P(k36_p),yes,まだ。線 135.918 は 1 本前に割れたばかり。4/27 に上へ抜けた所の高さだが、戻りの跡はまだ無い
+docs/research/v7_scenes/step_p/P12.png,K36 手順P(k36_p),half,まだ。線 149.900 は片側の止め 2 回が絵でも見えるが、直前 1 日に 3 回またがれている。守った回数 0 は終値が 0.5 pips 下だったため。○ とも × とも言い切れない

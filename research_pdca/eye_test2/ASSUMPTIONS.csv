@@ -1,0 +1,9 @@
+id,item,value,basis
+A01,candidate screen,zone_shape E2 signals with the R3x wave at 0-78.6% retracement,AI assumption (task instruction; not from the materials as a whole)
+A02,wave rule R3x and 78.6% void,wave_pick2 code unchanged,AI assumption (R3x was fixed after looking at this data)
+A03,double bottom/top and neckline break 0.3 ATR with next close further,zone_shape E2 unchanged,AI assumption for the numbers
+A04,mechanical exit,RC+N (run_cut2),AI assumption
+A05,picture ranges,H4 8 weeks / H1 2 weeks / M5 10 hours,AI assumption; no daily frame although the method uses it
+A06,grounds count,zone / pattern quality / flipped level (0-3),task instruction; reader's own judgement
+A07,costs and horizon,spread floor 0.4 pip + 0.5 pip; 10 trading days; both in one bar = stop,AI assumption
+A08,reader,a reader applying the owner's method by eye,AI stand-in; not the owner and not owner-approved

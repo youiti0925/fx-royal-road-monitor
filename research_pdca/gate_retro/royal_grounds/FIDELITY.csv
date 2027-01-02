@@ -1,0 +1,71 @@
+id,status,where,note
+K01,missing,,No fundamentals column or source anywhere.
+K02,missing,,"Event list starts 2024-03, USD/EUR only; grounds.py:183 counts 'unknown' as clear."
+K03,missing,,No entry block; only a 4-hour 'event ahead' tag.
+K04,missing,,Used 4 hours; never said it was the owner's undecided choice.
+K05,missing,,"No statement data, no intervention band."
+K06,missing,,No crisis detector.
+K07,missing,,"Only H4 and D1 Dow; no weekly, no H1 layer."
+K08,missing,,Trades against H4/D1 Dow were entered and counted.
+K09,missing,,No higher-to-lower timeframe flow; a range break alone is the signal.
+K10,missing,,Only a 1R-room tag from H1 levels; no daily/weekly ATR x3 block.
+K11,missing,,Not raised with the owner.
+K12,missing,,Not raised with the owner.
+K13,missing,,"Partial: H4/D1 swing tag (grounds.py:71); swings never drawn, not on each timeframe."
+K14,missing,,No body-close trend-break test.
+K15,missing,,Dow is a label only; direction need not match it.
+K16,missing,,Swing size chosen by AI; no sample charts shown.
+K17,implemented,research_pdca/recog/code/rec.py:245;research_pdca/recog/code/rec.py:246;research_pdca/recog/code/rec.py:268,"Start at window extreme, end points 20+ bars apart, 2+ extra touches. Only tagged as ground G4; not in either final rule; owner never saw it."
+K18,missing,,"Partial: keeps up to 2 lines per direction (rec.py:315), not only one."
+K19,missing,,Touch tolerance 0.25 ATR chosen silently.
+K20,missing,,"Added body, slope and age filters remove lines (rec.py:249,252,257); never shown to owner."
+K21,missing,,Body-crossing rejection applied without owner decision (rec.py:252).
+K22,missing,,"Partial: slanted lines only tag trades (grounds.py:166); no chart of this study, not in either rule."
+K23,missing,,Levels need 2 touches; no higher-timeframe or round-number filter.
+K24,missing,,Entry on the break itself; no zone then reversal sign.
+K25,missing,,No converging-formation block.
+K26,missing,,Not raised with the owner.
+K27,missing,,Buys/sells because it broke; no build-up or stop-pile test.
+K28,missing,,"Any close beyond the Asia range counts (methods.py:108); no ATR x0.3, no next candle."
+K29,missing,,The triple confluence is not tested.
+K30,missing,,No axis count.
+K31,missing,,No Fibonacci anywhere.
+K32,missing,,No Fibonacci anywhere.
+K33,missing,,"Partial: H1 neckline close (rec.py:359) as a tag; no lower timeframe, no triple top/bottom."
+K34,missing,,"Tolerance is 0.25 x pattern height (at least 0.75 ATR), not 0.5 ATR."
+K35,missing,,Head/shoulder numbers chosen silently; no examples shown.
+K36,missing,,Flip line not used in any ground.
+K37,missing,,"No axes, no width decision."
+K38,missing,,"Report never lists flags, triangles, wedges as not recognised."
+K39,missing,,Old-app method not reused; no recognition proof accepted by owner.
+K40,missing,,No lower-timeframe confirmation candle.
+K41,missing,,No candle types defined.
+K42,missing,,No ATR x1.0 body test.
+K43,missing,,"Partial: a 0.25 ATR retest of the range edge variant (grounds.py:189); not neckline, not 0.3-1.0."
+K44,implemented,research_pdca/code/methods.py:112;research_pdca/code/methods.py:113;research_pdca/royal/code/grounds.py:137,Direction comes from the range break and previous-day direction; SMA flags only split/remove trades. Rule B's only added condition is a moving average.
+K45,missing,,"RSI/Bollinger/MACD not used, but the report never says so."
+K46,missing,,SMA20/75 chosen without owner decision or 'AI choice' label.
+K47,missing,,No eight-item table.
+K48,missing,,Split signs are still entered.
+K49,missing,,A different 7-item count (G9) replaced the five axes.
+K50,missing,,No six-question checklist.
+K51,missing,,Three lists not raised with the owner.
+K52,implemented,research_pdca/code/methods.py:115;research_pdca/code/sim.py:108,Stop and 1R target fixed at signal/entry and not moved. Time exit 16:00 UTC; stop/target not written into the trade output.
+K53,missing,,"Stop is the range midpoint, not where a named reason breaks."
+K54,implemented,research_pdca/code/methods.py:115,"Stop is the Asia-range midpoint (not ATR or fixed distance). It is not a named structure, see K53."
+K55,missing,,Not raised with the owner.
+K56,missing,,Target is 1R; reward/risk 2 rule violated.
+K57,missing,,"Target is a fixed 1R distance, not a chart objective."
+K58,missing,,Not raised with the owner.
+K59,missing,,No per-trade review table.
+K60,missing,,No charts shown and no approval before results; report line 273 says owner check still pending.
+K61,missing,,"No sample charts, so no self-check note."
+K62,missing,,Neither report nor code cites any material file; no list of AI additions.
+K63,missing,,"Criteria claimed pre-decided, but no rule file or hash before results; code and report committed with results."
+K64,implemented,docs/research/royal_road_grounds.md:18;docs/research/royal_road_grounds.md:20;docs/research/royal_road_grounds.md:22;docs/research/royal_road_grounds.md:26,"Pairs, period, counts and entry rule stated in Japanese."
+K65,implemented,docs/research/royal_road_grounds.md:35,Break-even win rate printed beside win rates.
+K66,missing,,Never asked (owner's 70% message 14:07 came after the study).
+K67,missing,,Next steps drop grounds without a written cause and countermeasure.
+K68,missing,,Base method is a London-morning range breakout (time of day) under the name royal road.
+K69,missing,,"Partial: caveats listed, but generic tags are called royal-road grounds with no material behind them."
+K70,missing,,"Pairs and cost stated; timeframe, pairs and broker cost never confirmed by owner."

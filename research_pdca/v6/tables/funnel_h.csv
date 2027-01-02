@@ -1,0 +1,4 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+source,candidates,CHASE×,K03×,K05×,K06×,K08×,K56×,stopped,second_in_pattern,entries
+tri,52,12,3,0,0,28,30,33,9,10
+retouch,41,36,2,0,0,33,21,40,0,1

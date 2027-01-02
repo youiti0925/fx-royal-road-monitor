@@ -1,0 +1,70 @@
+all: combinations 110, passes 21, shuffled mean 13.05, 95th pct 20, share >= observed 0.044
+A: combinations 45, passes 13, shuffled mean 5.35, 95th pct 10, share >= observed 0.005
+B: combinations 10, passes 4, shuffled mean 1.23, 95th pct 3, share >= observed 0.025
+C: combinations 50, passes 4, shuffled mean 5.97, 95th pct 10, share >= observed 0.852
+D: combinations 5, passes 0, shuffled mean 0.51, 95th pct 2, share >= observed 1.000
+combinations with an empty side in some cell: 6
+PASS A3dir | E1-MM | with better than against
+  with: small y1 7 trades 2W -22p (-3.10/trade) ; small y2 20 trades 11W +164p (+8.18/trade) ; tiny y1 144 trades 40W -32p (-0.22/trade) ; tiny y2 145 trades 42W -65p (-0.45/trade)
+  against: small y1 72 trades 22W -268p (-3.73/trade) ; small y2 91 trades 28W -116p (-1.27/trade) ; tiny y1 399 trades 123W -789p (-1.98/trade) ; tiny y2 507 trades 170W -483p (-0.95/trade)
+PASS A3size | E1-MM | small better than large
+  small: small y1 24 trades 9W -18p (-0.74/trade) ; small y2 46 trades 16W +56p (+1.21/trade) ; tiny y1 181 trades 56W -182p (-1.01/trade) ; tiny y2 187 trades 50W -225p (-1.20/trade)
+  large: small y1 27 trades 8W -150p (-5.56/trade) ; small y2 32 trades 10W -119p (-3.72/trade) ; tiny y1 171 trades 52W -336p (-1.97/trade) ; tiny y2 234 trades 79W -314p (-1.34/trade)
+PASS A3hard | E1-MM | other better than hard-against
+  other: small y1 52 trades 16W -140p (-2.69/trade) ; small y2 80 trades 30W +217p (+2.71/trade) ; tiny y1 408 trades 122W -519p (-1.27/trade) ; tiny y2 451 trades 142W -303p (-0.67/trade)
+  hard-against: small y1 27 trades 8W -150p (-5.56/trade) ; small y2 31 trades 9W -169p (-5.45/trade) ; tiny y1 135 trades 41W -302p (-2.24/trade) ; tiny y2 201 trades 70W -245p (-1.22/trade)
+PASS A6hard | E1-MM | other better than hard-against
+  other: small y1 53 trades 17W -99p (-1.86/trade) ; small y2 77 trades 31W +268p (+3.47/trade) ; tiny y1 407 trades 124W -365p (-0.90/trade) ; tiny y2 485 trades 155W -364p (-0.75/trade)
+  hard-against: small y1 26 trades 7W -192p (-7.37/trade) ; small y2 34 trades 8W -220p (-6.46/trade) ; tiny y1 136 trades 39W -456p (-3.35/trade) ; tiny y2 167 trades 57W -184p (-1.10/trade)
+PASS A24dir | E1-MM | with better than against
+  with: small y1 23 trades 7W -56p (-2.43/trade) ; small y2 33 trades 16W +274p (+8.29/trade) ; tiny y1 241 trades 74W -260p (-1.08/trade) ; tiny y2 261 trades 80W -127p (-0.49/trade)
+  against: small y1 56 trades 17W -234p (-4.19/trade) ; small y2 78 trades 23W -226p (-2.89/trade) ; tiny y1 302 trades 89W -561p (-1.86/trade) ; tiny y2 391 trades 132W -420p (-1.08/trade)
+PASS A24hard | E1-MM | other better than hard-against
+  other: small y1 60 trades 21W -25p (-0.41/trade) ; small y2 78 trades 29W +238p (+3.05/trade) ; tiny y1 435 trades 133W -484p (-1.11/trade) ; tiny y2 486 trades 155W -400p (-0.82/trade)
+  hard-against: small y1 19 trades 3W -266p (-13.98/trade) ; small y2 33 trades 10W -190p (-5.75/trade) ; tiny y1 108 trades 30W -336p (-3.11/trade) ; tiny y2 166 trades 57W -148p (-0.89/trade)
+PASS Bday | E1-MM | upper better than lower
+  upper: small y1 10 trades 3W +23p (+2.26/trade) ; small y2 24 trades 14W +227p (+9.45/trade) ; tiny y1 151 trades 42W -213p (-1.41/trade) ; tiny y2 125 trades 37W -42p (-0.34/trade)
+  lower: small y1 55 trades 14W -404p (-7.34/trade) ; small y2 64 trades 16W -255p (-3.99/trade) ; tiny y1 324 trades 94W -742p (-2.29/trade) ; tiny y2 423 trades 142W -397p (-0.94/trade)
+PASS Bweek | E1-MM | upper better than lower
+  upper: small y1 20 trades 5W -69p (-3.46/trade) ; small y2 34 trades 15W +190p (+5.58/trade) ; tiny y1 172 trades 54W -258p (-1.50/trade) ; tiny y2 216 trades 74W -70p (-0.32/trade)
+  lower: small y1 40 trades 12W -147p (-3.68/trade) ; small y2 60 trades 19W -187p (-3.11/trade) ; tiny y1 223 trades 58W -591p (-2.65/trade) ; tiny y2 281 trades 86W -418p (-1.49/trade)
+PASS C1:London | E1-MM | London better than rest
+  London: small y1 21 trades 9W +50p (+2.39/trade) ; small y2 25 trades 12W +134p (+5.37/trade) ; tiny y1 140 trades 49W -144p (-1.03/trade) ; tiny y2 152 trades 51W -100p (-0.66/trade)
+  rest: small y1 58 trades 15W -340p (-5.87/trade) ; small y2 86 trades 27W -86p (-1.00/trade) ; tiny y1 403 trades 114W -676p (-1.68/trade) ; tiny y2 500 trades 161W -448p (-0.90/trade)
+PASS A6hard | E1-N | other better than hard-against
+  other: small y1 57 trades 32W -127p (-2.23/trade) ; small y2 77 trades 40W -63p (-0.82/trade) ; tiny y1 429 trades 198W -505p (-1.18/trade) ; tiny y2 501 trades 226W -508p (-1.01/trade)
+  hard-against: small y1 26 trades 11W -177p (-6.80/trade) ; small y2 34 trades 13W -254p (-7.46/trade) ; tiny y1 140 trades 70W -207p (-1.48/trade) ; tiny y2 174 trades 91W -237p (-1.36/trade)
+PASS A24size | E1-N | small better than large
+  small: small y1 28 trades 17W -2p (-0.06/trade) ; small y2 38 trades 17W -105p (-2.75/trade) ; tiny y1 189 trades 88W -232p (-1.23/trade) ; tiny y2 218 trades 99W -181p (-0.83/trade)
+  large: small y1 30 trades 11W -252p (-8.38/trade) ; small y2 47 trades 23W -197p (-4.18/trade) ; tiny y1 186 trades 92W -252p (-1.36/trade) ; tiny y2 257 trades 120W -240p (-0.93/trade)
+PASS Bweek | E1-N | upper better than lower
+  upper: small y1 22 trades 12W -6p (-0.28/trade) ; small y2 35 trades 20W +24p (+0.69/trade) ; tiny y1 181 trades 83W -335p (-1.85/trade) ; tiny y2 228 trades 111W -171p (-0.75/trade)
+  lower: small y1 42 trades 19W -260p (-6.19/trade) ; small y2 59 trades 25W -312p (-5.29/trade) ; tiny y1 230 trades 102W -444p (-1.93/trade) ; tiny y2 291 trades 128W -373p (-1.28/trade)
+PASS A24hard | E2a-MM | other better than hard-against
+  other: small y1 29 trades 17W -11p (-0.39/trade) ; small y2 39 trades 26W +172p (+4.40/trade) ; tiny y1 210 trades 115W -540p (-2.57/trade) ; tiny y2 248 trades 138W -373p (-1.51/trade)
+  hard-against: small y1 6 trades 3W -76p (-12.67/trade) ; small y2 17 trades 10W -25p (-1.49/trade) ; tiny y1 54 trades 26W -180p (-3.33/trade) ; tiny y2 85 trades 48W -175p (-2.06/trade)
+PASS Bweek | E2a-MM | upper better than lower
+  upper: small y1 8 trades 4W +8p (+0.98/trade) ; small y2 19 trades 13W +78p (+4.08/trade) ; tiny y1 89 trades 48W -220p (-2.47/trade) ; tiny y2 124 trades 71W -165p (-1.33/trade)
+  lower: small y1 17 trades 11W -33p (-1.92/trade) ; small y2 28 trades 18W +53p (+1.90/trade) ; tiny y1 99 trades 50W -288p (-2.91/trade) ; tiny y2 134 trades 77W -225p (-1.68/trade)
+PASS C1:early | E2a-MM | rest better than early
+  rest: small y1 30 trades 18W -62p (-2.08/trade) ; small y2 49 trades 31W +138p (+2.81/trade) ; tiny y1 251 trades 135W -662p (-2.64/trade) ; tiny y2 318 trades 179W -487p (-1.53/trade)
+  early: small y1 5 trades 2W -25p (-5.02/trade) ; small y2 7 trades 5W +8p (+1.17/trade) ; tiny y1 13 trades 6W -58p (-4.46/trade) ; tiny y2 15 trades 7W -62p (-4.12/trade)
+PASS A3hard | E2-MM | hard-against better than other
+  hard-against: small y1 6 trades 5W -17p (-2.78/trade) ; small y2 5 trades 5W +68p (+13.54/trade) ; tiny y1 37 trades 22W -160p (-4.31/trade) ; tiny y2 41 trades 29W -16p (-0.40/trade)
+  other: small y1 10 trades 4W -97p (-9.70/trade) ; small y2 25 trades 16W +134p (+5.38/trade) ; tiny y1 66 trades 33W -292p (-4.42/trade) ; tiny y2 92 trades 47W -254p (-2.76/trade)
+PASS C1:London | E2-MM | London better than rest
+  London: small y1 6 trades 5W -35p (-5.87/trade) ; small y2 7 trades 5W +144p (+20.57/trade) ; tiny y1 31 trades 20W -133p (-4.29/trade) ; tiny y2 26 trades 16W -37p (-1.42/trade)
+  rest: small y1 10 trades 4W -78p (-7.85/trade) ; small y2 23 trades 16W +58p (+2.53/trade) ; tiny y1 72 trades 35W -318p (-4.42/trade) ; tiny y2 107 trades 60W -233p (-2.18/trade)
+PASS A3size | E3-MM | large better than small
+  large: small y1 1 trades 1W +12p (+12.20/trade) ; small y2 1 trades 1W +32p (+32.30/trade) ; tiny y1 14 trades 7W -11p (-0.79/trade) ; tiny y2 17 trades 12W +24p (+1.39/trade)
+  small: small y1 2 trades 0W -29p (-14.45/trade) ; small y2 6 trades 5W +39p (+6.57/trade) ; tiny y1 12 trades 2W -87p (-7.24/trade) ; tiny y2 20 trades 10W -27p (-1.34/trade)
+PASS A3hard | E3-MM | hard-against better than other
+  hard-against: small y1 1 trades 1W +12p (+12.20/trade) ; small y2 1 trades 1W +32p (+32.30/trade) ; tiny y1 12 trades 5W -25p (-2.09/trade) ; tiny y2 15 trades 10W +8p (+0.54/trade)
+  other: small y1 5 trades 2W -34p (-6.84/trade) ; small y2 11 trades 9W +124p (+11.28/trade) ; tiny y1 27 trades 12W -88p (-3.27/trade) ; tiny y2 44 trades 26W -39p (-0.88/trade)
+PASS A24size | E3-MM | large better than small
+  large: small y1 1 trades 1W +8p (+7.90/trade) ; small y2 6 trades 5W +111p (+18.50/trade) ; tiny y1 9 trades 2W -30p (-3.33/trade) ; tiny y2 29 trades 21W +27p (+0.94/trade)
+  small: small y1 1 trades 0W -14p (-13.70/trade) ; small y2 4 trades 4W +62p (+15.38/trade) ; tiny y1 16 trades 6W -89p (-5.56/trade) ; tiny y2 18 trades 10W -10p (-0.55/trade)
+PASS C2:Fri | E3-MM | Fri better than rest | POSITIVE IN ALL 4
+  Fri: small y1 1 trades 1W +8p (+7.90/trade) ; small y2 3 trades 3W +61p (+20.23/trade) ; tiny y1 11 trades 6W +4p (+0.34/trade) ; tiny y2 9 trades 6W +27p (+2.96/trade)
+  rest: small y1 5 trades 2W -30p (-5.98/trade) ; small y2 9 trades 7W +96p (+10.63/trade) ; tiny y1 28 trades 11W -117p (-4.18/trade) ; tiny y2 50 trades 30W -57p (-1.15/trade)
+positive in all four: C2:Fri E3-MM Fri

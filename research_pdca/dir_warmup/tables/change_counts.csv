@@ -1,0 +1,7 @@
+size,tf,scenes,changed,unknown_to_up,unknown_to_down,up_to_down,up_to_unknown,down_to_up,down_to_unknown,old_unknown,new_unknown,differs_if_start_2017
+BIG,W,722,207,207,0,0,0,0,0,207,0,0
+BIG,D,722,47,47,0,0,0,0,0,47,0,0
+SMALL,W,2990,855,855,0,0,0,0,0,855,0,0
+SMALL,D,2990,212,212,0,0,0,0,0,212,0,0
+ALL,W,3712,1062,1062,0,0,0,0,0,1062,0,0
+ALL,D,3712,259,259,0,0,0,0,0,259,0,0

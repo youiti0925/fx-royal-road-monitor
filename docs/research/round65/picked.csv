@@ -1,0 +1,7 @@
+﻿picture,size,ladder,side,source,time_utc,entry,stop,target
+marks1.png,big,H4>M15,long,base,2022-02-04 06:15:00,114.946,114.84613,115.685
+marks2.png,big,H4>M15,long,base,2022-07-18 13:15:00,138.317,138.06777,139.388
+marks3.png,big,H4>M15,short,base,2023-12-13 12:30:00,145.669,145.93139,144.724
+marks4.png,small,H1>M5,short,base,2022-10-03 21:00:00,144.534,144.6609,144.155
+marks5.png,small,H1>M5,short,base,2023-03-24 17:50:00,130.655,130.87109,129.638
+marks6.png,small,M15>M5,long,base,2025-03-24 05:55:00,149.732,149.63202,149.953

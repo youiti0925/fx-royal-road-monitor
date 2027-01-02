@@ -1,0 +1,7 @@
+﻿chart,ladder,type,index,of,side,decision_time,price,stop,target,rr
+chart1_a_role_reversal_big.png,big,a,21,42,買い,2023-11-08 09:00:00,150.706,150.58881,151.723,8.68
+chart2_a_role_reversal_small.png,small,a,83,115,買い,2024-05-10 01:35:00,155.544,155.45455,155.953,4.57
+chart3_b_granville3_big.png,big,b,460,508,売り,2025-04-02 09:30:00,149.603,149.72994,148.701,7.11
+chart4_b_granville3_small.png,small,b,343,1404,買い,2022-12-08 19:45:00,136.666,136.61156,137.247,10.67
+chart5_c_bandwalk_dow_big.png,big,c,24,361,買い,2022-04-08 12:30:00,124.255,124.03423,125.106,3.85
+chart6_c_bandwalk_dow_small.png,small,c,976,1008,買い,2025-05-12 14:25:00,148.278,147.79958,150.265,4.15

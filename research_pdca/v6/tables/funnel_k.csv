@@ -1,0 +1,14 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+variant,source,size,candidates,CHASE×,K03×,K05×,K06×,K08×,K56×,stopped,second_in_pattern,entries
+swing,tri,BIG,52,12,3,0,0,0,30,33,9,10
+swing,tri,SMALL,91,20,6,0,3,0,69,72,2,17
+swing,retouch,BIG,41,36,2,0,0,33,21,40,0,1
+swing,retouch,SMALL,85,74,5,0,1,48,54,85,0,0
+line,tri,BIG,52,12,3,0,0,0,3,15,16,21
+line,tri,SMALL,91,20,6,0,3,0,24,40,8,43
+line,retouch,BIG,41,36,2,0,0,33,3,40,0,1
+line,retouch,SMALL,85,74,5,0,1,48,39,83,0,2
+bar,tri,BIG,52,12,3,0,0,0,6,17,15,20
+bar,tri,SMALL,91,20,6,0,3,0,34,49,6,36
+bar,retouch,BIG,41,36,2,0,0,33,3,40,0,1
+bar,retouch,SMALL,85,74,5,0,1,48,39,83,0,2

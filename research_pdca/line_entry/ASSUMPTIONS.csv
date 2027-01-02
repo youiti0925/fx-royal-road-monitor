@@ -1,0 +1,14 @@
+id,assumption,value,source
+A01,bars the resting order lives after the break bar,12 (also 6 and 24),AI assumption - undecided
+A02,buffer beyond the pattern end,0.5 x ATR14,owner M164 says a little; 0.5 is AI
+A03,which ATR for the buffer,pattern timeframe (M15 / M5),AI assumption - undecided
+A04,no trade if stop distance > 3 x pattern height,3,AI assumption
+A05,cancel the order when the higher direction no longer points this way,yes,AI (from K08)
+A06,no cancel when price makes a new extreme before coming back,order stays,AI assumption
+A07,time limit,3 trading days both sizes,task instruction (AI)
+A08,fill price of a resting order,the line itself; only when ask (sell: bid) reaches it,AI assumption
+A09,target ignored in the fill minute,yes,AI (conservative)
+A10,flipped level used for L2,broken edge of the K36 band inside the pattern; highest if several,AI assumption
+A11,stop for inverse head and shoulders,beyond the right shoulder,K53
+A12,pattern detector and pivots,zigzag 2 x ATR14; double within 0.5 ATR (K34); counter-move 1 ATR,signal_rebuild / AI except K34
+A13,random baseline keeps stop and target distance in pips,yes,AI

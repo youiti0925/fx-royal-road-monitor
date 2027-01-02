@@ -1,0 +1,46 @@
+picture,match,note
+docs/research/v7_scenes/step_dv/DV_K03_X2764.png,yes,買い 21:55、雇用統計 22:30。60 分の中。× で合う
+docs/research/v7_scenes/step_dv/DV_K08_X0969.png,yes,日足も 4 時間足も上の所で売り。× で合う。谷 1 の印が折れ線に乗っていない
+docs/research/v7_scenes/step_dv/DV_K15_X1387.png,yes,15 分足の山も谷も下がっていて売り。○ で合う
+docs/research/v7_scenes/step_dv/DV_K17_X5428.png,yes,一番外の山から 102 本、間に 3 回触れる。○ で合う。週末の飛びをまたぐ線
+docs/research/v7_scenes/step_dv/DV_K18_X1628.png,yes,もっと急な線と、もっと外から始まる線がほかにある。× で合う
+docs/research/v7_scenes/step_dv/DV_K28_BL0277.png,yes,0.32 本分抜けた足で、次の足がまだ無い。「まだ」で合う
+docs/research/v7_scenes/step_dv/DV_K31_X3228.png,yes,戻りが 76% で、帯を通り過ぎた。× で合う
+docs/research/v7_scenes/step_dv/DV_K36_X6158.png,half,戻って支えられた所が無いので「まだ」は合う。ただし帯の幅が 83 pips あり、抑えられた 2 点は同じ値段に見えない
+docs/research/v7_scenes/step_dv/DV_K41_R1945.png,yes,前の陰線を包む陽線。○ で合う。字の切れは描き直しで直った
+docs/research/v7_scenes/step_dv/DV_K54_R1662.png,yes,損切りは直前の谷の 1 pip 下。○ で合う
+docs/research/v7_scenes/step_dv/DV_K03_X0844.png,yes,売り 11:25、日銀の発表 12:02。60 分の中。× で合う
+docs/research/v7_scenes/step_dv/DV_K18_X5051.png,yes,一番外の山から始まり、一番急。別の候補はほぼ同じ線。○ で合う
+docs/research/v7_scenes/step_dv/DV_K28_BL0222.png,yes,0.49 本分抜けた足で、次の足がまだ無い。「まだ」で合う
+docs/research/v7_scenes/step_dv/DV_K28_BL0425.png,yes,大きい陽線で抜けたばかり。次の足がまだ無い。「まだ」で合う
+docs/research/v7_scenes/step_dv/DV_K31_R0867.png,yes,2 か月の上げの 43% まで戻っただけで、50% に届いていない。× で合う
+docs/research/v7_scenes/step_dv/DV_K36_X1782.png,half,「まだ」は合うが、抑えられたとした 2 点は上から落ちて通った足
+docs/research/v7_scenes/step_dv/DV_K36_X1799.png,yes,下から来て 3 回押し返され、強く抜けた。今、帯の中へ戻った所。「まだ」で合う
+docs/research/v7_scenes/step_dv/DV_K36_X1792.png,half,1 点目は上から落ちた足、3 点目は次の足で抜けている。本当に抑えられたのは 1 回
+docs/research/v7_scenes/step_dv/DV_K36_X4144.png,no,○ は違う。1 点目は次の足で上へ抜け、2・3 点目は上から下へ落ちた足。1 度も抑えられていない
+docs/research/v7_scenes/step_dv/DV_K36_X4212.png,yes,下から来て 3 回止まり、抜けて、戻って支えられた。○ で合う
+docs/research/v7_scenes/step_dv/DV_K41_X1292.png,yes,売りなのに、直前の 5 本の名前は下ヒゲ(買い側)だけ。× で合う
+docs/research/v7_scenes/step_dv/DV_K41_X4040.png,yes,前の陽線を包む大きい陰線。売りと同じ向き。○ で合う
+docs/research/v7_scenes/step_dv/DV_K31_R0867_v2.png,yes,前の絵と同じ場面・同じ答え。字の切れが直った
+docs/research/v7_scenes/step_dv/DV_K36_X1782_v2.png,half,前の絵と同じ答え。字の重なりだけ直った。2・3 点目は落ちて通った足
+docs/research/v7_scenes/step_dv/DV_K36_X1792_v2.png,half,前の絵と同じ答え。本当に抑えられたのは 2 点目だけ
+docs/research/v7_scenes/step_dv/DV_K36_X1799_v2.png,yes,前の絵と同じ答え。3 回とも下から来て押し返された
+docs/research/v7_scenes/step_dv/DV_K36_X4144_v2.png,no,前の絵と同じ答え。1 度も抑えられていないのに ○
+docs/research/v7_scenes/step_dv/DV_K36_X4212_v2.png,yes,前の絵と同じ答え。下から来て止まり、抜けて、戻って支えられた
+docs/research/v7_scenes/step_dv/DV2_K36_X0986.png,half,もみ合いの端で軽く触れただけの所も 1 回に数えている。上から落ちた足は外れた。見出しの字が右で切れている
+docs/research/v7_scenes/step_dv/DV2_K36_X0986_v2.png,half,同じ絵の描き直し。字の切れは直った。もみ合いの端を 9 回と数えるのは多い
+docs/research/v7_scenes/step_dv/DV2_K36_R2390.png,yes,上から来て 3 回、同じ値段で押し返され、強く抜け、戻って抑えられた。○ で合う
+docs/research/v7_scenes/step_dv/DV2_K36_R0389.png,half,3 点目は本物。1 点目はそのすぐ後に下へ抜けているので、押し返されたとは言えない
+docs/research/v7_scenes/step_dv/DV2_K36_X5015.png,yes,帯の中のもみ合いだけで、押し返された所が無い。× で合う
+docs/research/v7_scenes/step_dv/DV2_K36_X3900.png,half,× は合う。でも数えた 1 点は抜けた直後の足で、本物の押し返し(05-30 の昼)を落としている
+docs/research/v7_scenes/step_dv/DV2_K36_X4057.png,yes,帯の中を行き来していて、抑えられた所は 1 回だけ。× で合う
+docs/research/v7_scenes/step_dv/DV3_K36_R0389.png,yes,上から来て帯で 2 回押し返され、強く抜け、戻って抑えられた。前にすぐ抜けた所は外れた
+docs/research/v7_scenes/step_dv/DV3_K36_R2390.png,yes,床で 4 回はっきり押し返され、抜けて、戻って抑えられた
+docs/research/v7_scenes/step_dv/DV3_K36_X0986.png,yes,天井で 6 回押し返された。もみ合いは 1 回ずつにまとまり、数えすぎが直った
+docs/research/v7_scenes/step_dv/DV3_K36_X1275.png,yes,下から来て押し返されたのは 05-26 の 1 回だけ。左側は帯の上や中で動いている。× で合う
+docs/research/v7_scenes/step_dv/DV3_K36_X2358.png,yes,上から来て押し返されたのは最初の 1 回だけ。× で合う
+docs/research/v7_scenes/step_dv/DV3_K36_X3900.png,yes,前に落とした 05-30 昼の本物の押し返しを数え、抜けた直後の足は外れた。1 回なので × で合う
+docs/research/v7_scenes/step_dv/DV3_K36_X4057.png,half,× の理由は分かる。ただ 06-09〜06-13 は帯の上の端で 3 回以上止まっていて、目では天井にも見える。値段が帯の中に居続けると 1 回にまとまる
+docs/research/v7_scenes/step_dv/DV3_K36_X4144.png,yes,1 度も抑えられていない。○ だった間違いが × に直った
+docs/research/v7_scenes/step_dv/DV3_K36_X5015.png,yes,床として押し返した所が無い。× で合う
+docs/research/v7_scenes/step_dv/DV3_K36_X6569.png,half,1 回目は本物。2 回目はひげが帯の端に少し触れただけで、目では 1 回目の続きに見える

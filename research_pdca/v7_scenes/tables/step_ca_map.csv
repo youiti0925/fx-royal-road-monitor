@@ -1,0 +1,46 @@
+column,e2_table,e2_column,tri_table,tri_column,tri_not_main,how
+id,,,,,,元の表の id
+形,,,,,,step_bp_main の e2 / step_bt_tri の全行
+線の種類,,,,,,行の線(type)
+主,,,,,,step_bp_main に id がある
+向き,,,,,,step_bp_main side / step_bt_tri side
+入る時刻_utc,step_bp_main.csv,入る時刻_utc,step_bp_main.csv,入る時刻_utc,step_bt_tri.csv.gz/entry_t,写し
+入る値段,step_bp_main.csv,入る値段,step_bp_main.csv,入る値段,step_bt_tri.csv.gz/entry_px,写し
+損切り,step_bp_main.csv,損切り,step_bp_main.csv,損切り,step_bt_tri.csv.gz/stop_px,写し
+利確,step_bp_main.csv,利確,step_bp_main.csv,利確,step_bt_tri.csv.gz/t10_px,写し
+倍率,step_bp_main.csv,倍率,step_bp_main.csv,倍率,step_bl_tri.csv.gz/c_rr_t10,写し
+brk,,,,,,主: 線の行 time_utc(= step_ba2 break_t) / 三角: step_bt_tri brk_t
+brk_fix,,,,,,brk と同じ(不具合の遅れが無い)
+line_known_t,,,,,,主: 山谷の確定の足の終わり / 三角: step_bl_tri found_t
+cross_t,,,,,,足から: 抜けの足まで続けて線の先の最初の足
+late_bars,,,,,,足から
+late_cause,,,,,,足から
+brk_line,,,,,,足から: 線が分かった次の足以後で続けて線の先の最初
+j1,step_bj_e2.csv.gz,e2_j1,step_bt_tri.csv.gz,j1,,写し
+j2,step_bj_e2.csv.gz,e2_j2,step_bt_tri.csv.gz,j2,,写し
+j3,step_bj_e2.csv.gz,e2_j3,step_bt_tri.csv.gz,j3,,写し
+j4,step_bj_e2.csv.gz,e2_j4,step_bt_tri.csv.gz,j4,,写し
+j4r,step_bj_e2.csv.gz,e2_j4r,step_bt_tri.csv.gz,j4r,,写し
+j6,step_bj_e2.csv.gz,e2_j6,step_bt_tri.csv.gz,j6,,写し
+j5_now_repro,,,,,,足から
+j5b_now_repro,,,,,,足から
+j5b_ca,,,,,,足から: brk_fix、高値より前を戻しに数えない
+j5b_line,,,,,,足から: 同じ式で brk_line
+j5b_fix,step_bw_fix.csv.gz,j5b_fix_mark,step_bw_fix.csv.gz,j5b_fix_mark,,写し
+j5_fix,,,,,,足から: j5 の式、高値より前を戻しに数えない
+j2_strict,,,,,,step_bw_rebuild j2_alt_cross が空でない
+ok_count,,,,,,j1 j2 j3 j4 j5b_ca j6 の○の数
+line_dist_pips,step_bj_e2.csv.gz,e2_line_pips,step_bt_tri.csv.gz,entry_from_line_pips,,写し
+line_dist_atr,,,,,,主: step_bj_e2 e2_line_atr / 三角: pips÷5分ATR
+min_from_brk,,,,,,入る時刻−brk(分)
+bk4_start_ng,,,,,,BK4 の数え始めの足が cross_t と違う
+ext_after_c_unit,,,,,,"足から+step_bk5(C,D,物差し)。C の足の次から"
+ext_after_c_pips,,,,,,同じ
+ext_incl_c_unit,,,,,,C の足を含む
+ext_mark,,,,,,ext_after_c>0
+bk4_late_cause,,,,,,step_bk4 の break_ago_bars が table より大きい行だけ。BK4 の足から brk までを足で見る
+xBCD_cond,,,,,,step_bj_out.Ctx.cond を step_bt_tri も使う(コードを読んだ)
+xD_line,,,,,,コードを読んだ
+exit_window,,,,,,コードを読んだ
+reentry,,,,,,コードを読んだ
+tri_pair,,,,,,step_bl_tri: 片方の線が同じで抜けた側が反対

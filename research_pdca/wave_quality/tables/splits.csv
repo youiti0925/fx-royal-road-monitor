@@ -1,0 +1,79 @@
+measure,split,exit,nA,nB,diff_y1,diff_y2,diff_all,same_sign,p
+R,wave_bars <= 10 (median),frozen,70,64,-0.088,-0.024,-0.05,True,0.537
+R,wave_bars <= 10 (median),extreme,70,64,-0.375,0.322,0.028,False,0.913
+R,wave_bars <= 10 (median),sym,70,64,-0.218,-0.012,-0.098,True,0.488
+R,height_pips <= 118 (median),frozen,67,67,-0.088,-0.042,-0.056,True,0.485
+R,height_pips <= 118 (median),extreme,67,67,0.087,-0.292,-0.137,False,0.546
+R,height_pips <= 118 (median),sym,67,67,-0.222,0.133,-0.012,False,0.864
+R,height_atr <= 4.99 (median),frozen,67,67,-0.083,0.03,-0.015,False,0.856
+R,height_atr <= 4.99 (median),extreme,67,67,0.029,0.344,0.209,True,0.365
+R,height_atr <= 4.99 (median),sym,67,67,-0.075,0.144,0.053,False,0.869
+R,depth <= 0.474 (median),frozen,67,67,-0.029,-0.117,-0.084,True,0.285
+R,depth <= 0.474 (median),extreme,67,67,0.126,-0.03,0.039,False,0.864
+R,depth <= 0.474 (median),sym,67,67,0.353,-0.145,0.06,False,0.73
+R,hours_since_end <= 4.75 (median),frozen,70,64,-0.091,-0.021,-0.047,True,0.553
+R,hours_since_end <= 4.75 (median),extreme,70,64,0.188,-0.23,-0.057,False,0.808
+R,hours_since_end <= 4.75 (median),sym,70,64,-0.005,-0.068,-0.041,True,0.731
+R,target_pips <= 10.9 (median),frozen,67,67,-0.057,0.046,0.008,False,0.921
+R,target_pips <= 10.9 (median),extreme,67,67,0.149,-0.438,-0.196,False,0.393
+R,target_pips <= 10.9 (median),sym,67,67,-0.222,0.239,0.049,False,0.864
+R,target_spread <= 20.5 (median),frozen,67,67,-0.135,0.038,-0.029,False,0.725
+R,target_spread <= 20.5 (median),extreme,67,67,0.041,-0.1,-0.046,False,0.845
+R,target_spread <= 20.5 (median),sym,67,67,-0.221,0.134,-0.012,False,0.861
+R,stop_target <= 5.58 (median),frozen,67,67,0.046,0.125,0.093,True,0.238
+R,stop_target <= 5.58 (median),extreme,67,67,0.043,-0.067,-0.022,False,0.925
+R,stop_target <= 5.58 (median),sym,67,67,-0.137,-0.001,-0.058,True,0.833
+R,signal_range_atr <= 1.1 (median),frozen,67,67,0.038,0.134,0.098,True,0.2
+R,signal_range_atr <= 1.1 (median),extreme,67,67,0.16,0.203,0.175,True,0.438
+R,signal_range_atr <= 1.1 (median),sym,67,67,0.016,-0.113,-0.057,False,0.852
+R,wave_bars < 6,frozen,24,110,-0.192,-0.098,-0.12,True,0.248
+R,wave_bars < 6,extreme,24,110,0.12,-0.295,-0.167,False,0.569
+R,wave_bars < 6,sym,24,110,-0.208,0.007,-0.058,False,0.666
+R,wave_bars < 10,frozen,63,71,-0.113,-0.02,-0.055,True,0.494
+R,wave_bars < 10,extreme,63,71,-0.351,0.35,0.058,False,0.808
+R,wave_bars < 10,sym,63,71,0.08,0.048,0.062,True,0.731
+R,bigger_low below start,frozen,75,59,-0.11,0.118,0.022,False,0.785
+R,bigger_low below start,extreme,75,59,-0.275,0.028,-0.092,False,0.693
+R,bigger_low below start,sym,75,59,0.356,0.35,0.349,True,0.052
+R,depth >= 0.618,frozen,19,115,-0.141,0.03,-0.011,False,0.926
+R,depth >= 0.618,extreme,19,115,0.047,0.125,0.094,True,0.768
+R,depth >= 0.618,sym,19,115,0.622,-0.068,0.128,False,0.615
+ex,wave_bars <= 10 (median),frozen,70,64,0.022,-0.231,-0.12,False,0.142
+ex,wave_bars <= 10 (median),extreme,70,64,-0.055,-0.051,-0.052,True,0.685
+ex,wave_bars <= 10 (median),sym,70,64,-0.171,-0.329,-0.258,True,0.093
+ex,height_pips <= 118 (median),frozen,67,67,0.013,-0.044,-0.006,False,0.946
+ex,height_pips <= 118 (median),extreme,67,67,0.054,-0.027,0.01,False,0.942
+ex,height_pips <= 118 (median),sym,67,67,-0.158,0.052,-0.023,False,0.876
+ex,height_atr <= 4.99 (median),frozen,67,67,0.004,-0.203,-0.109,False,0.198
+ex,height_atr <= 4.99 (median),extreme,67,67,0.001,0.03,0.019,True,0.882
+ex,height_atr <= 4.99 (median),sym,67,67,-0.076,-0.15,-0.112,True,0.464
+ex,depth <= 0.474 (median),frozen,67,67,-0.052,-0.203,-0.153,True,0.063
+ex,depth <= 0.474 (median),extreme,67,67,-0.103,-0.235,-0.18,True,0.143
+ex,depth <= 0.474 (median),sym,67,67,0.201,-0.235,-0.065,False,0.664
+ex,hours_since_end <= 4.75 (median),frozen,70,64,-0.031,-0.075,-0.048,True,0.57
+ex,hours_since_end <= 4.75 (median),extreme,70,64,0.052,-0.021,0.011,False,0.931
+ex,hours_since_end <= 4.75 (median),sym,70,64,-0.039,-0.01,-0.015,True,0.922
+ex,target_pips <= 10.9 (median),frozen,67,67,-0.011,0.018,0.02,False,0.811
+ex,target_pips <= 10.9 (median),extreme,67,67,0.077,-0.239,-0.103,False,0.411
+ex,target_pips <= 10.9 (median),sym,67,67,-0.269,0.067,-0.059,False,0.702
+ex,target_spread <= 20.5 (median),frozen,67,67,-0.06,-0.101,-0.068,True,0.426
+ex,target_spread <= 20.5 (median),extreme,67,67,0.079,-0.107,-0.026,False,0.835
+ex,target_spread <= 20.5 (median),sym,67,67,-0.176,-0.136,-0.138,True,0.359
+ex,stop_target <= 5.58 (median),frozen,67,67,0.067,0.236,0.169,True,0.038
+ex,stop_target <= 5.58 (median),extreme,67,67,0.212,0.202,0.207,True,0.092
+ex,stop_target <= 5.58 (median),sym,67,67,-0.039,0.229,0.12,False,0.43
+ex,signal_range_atr <= 1.1 (median),frozen,67,67,0.038,0.207,0.152,True,0.066
+ex,signal_range_atr <= 1.1 (median),extreme,67,67,-0.003,0.109,0.065,False,0.595
+ex,signal_range_atr <= 1.1 (median),sym,67,67,-0.051,0.108,0.056,False,0.716
+ex,wave_bars < 6,frozen,24,110,-0.099,-0.229,-0.167,True,0.136
+ex,wave_bars < 6,extreme,24,110,0.352,-0.042,0.086,False,0.598
+ex,wave_bars < 6,sym,24,110,-0.088,-0.103,-0.081,True,0.685
+ex,wave_bars < 10,frozen,63,71,-0.02,-0.194,-0.113,True,0.178
+ex,wave_bars < 10,extreme,63,71,0.03,-0.022,0.001,False,0.993
+ex,wave_bars < 10,sym,63,71,-0.001,-0.223,-0.124,True,0.415
+ex,bigger_low below start,frozen,75,59,-0.015,0.035,0.005,False,0.952
+ex,bigger_low below start,extreme,75,59,0.112,0.097,0.101,True,0.423
+ex,bigger_low below start,sym,75,59,0.225,0.233,0.22,True,0.153
+ex,depth >= 0.618,frozen,19,115,0.151,0.125,0.152,True,0.22
+ex,depth >= 0.618,extreme,19,115,0.81,0.175,0.354,True,0.043
+ex,depth >= 0.618,sym,19,115,1.183,0.243,0.52,True,0.014

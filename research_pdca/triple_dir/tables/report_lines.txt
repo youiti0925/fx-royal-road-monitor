@@ -1,0 +1,268 @@
+## 小さい版 (target: several a day)
+small E1 (AI assumption) none year 1: 76 trades, 17 wins 59 losses, win 22.4%, net +39 pips (+3,940 yen), avg win 54.2 / avg loss -14.9, 1.5/week, without top5 -569, random mean -106 p95 +467 p 0.361
+small E1 (AI assumption) none year 2: 108 trades, 29 wins 79 losses, win 26.9%, net -6 pips (-570 yen), avg win 35.3 / avg loss -13.0, 2.11/week, without top5 -522, random mean -128 p95 +431 p 0.359
+small E1 (AI assumption) none year 1+2: 184 trades, 46 wins 138 losses, win 25.0%, net +34 pips (+3,370 yen), avg win 42.3 / avg loss -13.9, 1.8/week, without top5 -621, random mean -234 p95 +562 p 0.294
+  half-years: 2022-02-11: 34t 10W +268 / 2022-08-01: 42t 7W -229 / 2023-02-01: 52t 10W +2 / 2023-08-01: 56t 19W -8
+small E1 (AI assumption) D1 year 1: 20 trades, 4 wins 16 losses, win 20.0%, net -75 pips (-7,530 yen), avg win 44.3 / avg loss -15.8, 0.39/week, without top5 -249, random mean -21 p95 +267 p 0.631
+small E1 (AI assumption) D1 year 2: 45 trades, 10 wins 35 losses, win 22.2%, net -272 pips (-27,190 yen), avg win 24.7 / avg loss -14.8, 0.88/week, without top5 -493, random mean -65 p95 +252 p 0.87
+small E1 (AI assumption) D1 year 1+2: 65 trades, 14 wins 51 losses, win 21.5%, net -347 pips (-34,720 yen), avg win 30.3 / avg loss -15.1, 0.64/week, without top5 -686, random mean -86 p95 +346 p 0.85
+  half-years: 2022-02-11: 12t 2W +30 / 2022-08-01: 8t 2W -106 / 2023-02-01: 23t 2W -274 / 2023-08-01: 22t 8W +2
+small E1 (AI assumption) D2 year 1: 29 trades, 4 wins 25 losses, win 13.8%, net -109 pips (-10,920 yen), avg win 67.1 / avg loss -15.1, 0.57/week, without top5 -374, random mean -38 p95 +300 p 0.653
+small E1 (AI assumption) D2 year 2: 38 trades, 11 wins 27 losses, win 28.9%, net -60 pips (-6,020 yen), avg win 33.6 / avg loss -15.9, 0.74/week, without top5 -393, random mean -45 p95 +285 p 0.529
+small E1 (AI assumption) D2 year 1+2: 67 trades, 15 wins 52 losses, win 22.4%, net -169 pips (-16,930 yen), avg win 42.5 / avg loss -15.5, 0.66/week, without top5 -715, random mean -83 p95 +391 p 0.641
+  half-years: 2022-02-11: 10t 2W +42 / 2022-08-01: 19t 2W -151 / 2023-02-01: 19t 4W -30 / 2023-08-01: 19t 7W -30
+small E1 (AI assumption) D1D2 year 1: 6 trades, 1 wins 5 losses, win 16.7%, net +59 pips (+5,930 yen), avg win 131.9 / avg loss -14.5, 0.12/week, without top5 -25, random mean -4 p95 +175 p 0.287
+small E1 (AI assumption) D1D2 year 2: 13 trades, 2 wins 11 losses, win 15.4%, net -228 pips (-22,810 yen), avg win 7.6 / avg loss -22.1, 0.25/week, without top5 -231, random mean -20 p95 +135 p 0.984
+small E1 (AI assumption) D1D2 year 1+2: 19 trades, 3 wins 16 losses, win 15.8%, net -169 pips (-16,880 yen), avg win 49.0 / avg loss -19.7, 0.19/week, without top5 -311, random mean -23 p95 +210 p 0.837
+  half-years: 2022-02-11: 5t 1W +84 / 2022-08-01: 1t 0W -25 / 2023-02-01: 7t 0W -218 / 2023-08-01: 6t 2W -10
+small E1 (AI assumption) D3D1 year 1: 6 trades, 2 wins 4 losses, win 33.3%, net -31 pips (-3,070 yen), avg win 15.1 / avg loss -15.2, 0.12/week, without top5 -20, random mean -11 p95 +112 p 0.618
+small E1 (AI assumption) D3D1 year 2: 25 trades, 5 wins 20 losses, win 20.0%, net -221 pips (-22,100 yen), avg win 19.3 / avg loss -15.9, 0.49/week, without top5 -318, random mean -25 p95 +200 p 0.925
+small E1 (AI assumption) D3D1 year 1+2: 31 trades, 7 wins 24 losses, win 22.6%, net -252 pips (-25,170 yen), avg win 18.1 / avg loss -15.8, 0.3/week, without top5 -376, random mean -36 p95 +222 p 0.927
+  half-years: 2022-02-11: 2t 0W -29 / 2022-08-01: 4t 2W -2 / 2023-02-01: 14t 0W -266 / 2023-08-01: 11t 5W +45
+small E1 (AI assumption) antiD1 year 1: 17 trades, 3 wins 14 losses, win 17.6%, net -172 pips (-17,150 yen), avg win 18.9 / avg loss -16.3, 0.33/week, without top5 -213, random mean -25 p95 +240 p 0.826
+small E1 (AI assumption) antiD1 year 2: 36 trades, 11 wins 25 losses, win 30.6%, net +352 pips (+35,180 yen), avg win 56.4 / avg loss -10.8, 0.7/week, without top5 -157, random mean -52 p95 +289 p 0.03
+small E1 (AI assumption) antiD1 year 1+2: 53 trades, 14 wins 39 losses, win 26.4%, net +180 pips (+18,040 yen), avg win 48.4 / avg loss -12.7, 0.52/week, without top5 -328, random mean -78 p95 +400 p 0.169
+  half-years: 2022-02-11: 6t 2W +3 / 2022-08-01: 11t 1W -174 / 2023-02-01: 17t 5W +311 / 2023-08-01: 19t 6W +40
+small E1 (AI assumption) D1none year 1: 39 trades, 10 wins 29 losses, win 25.6%, net +286 pips (+28,620 yen), avg win 68.8 / avg loss -13.8, 0.77/week, without top5 -261, random mean -42 p95 +404 p 0.106
+small E1 (AI assumption) D1none year 2: 27 trades, 8 wins 19 losses, win 29.6%, net -86 pips (-8,560 yen), avg win 19.5 / avg loss -12.7, 0.53/week, without top5 -223, random mean -33 p95 +228 p 0.62
+small E1 (AI assumption) D1none year 1+2: 66 trades, 18 wins 48 losses, win 27.3%, net +201 pips (+20,060 yen), avg win 46.9 / avg loss -13.4, 0.65/week, without top5 -357, random mean -75 p95 +435 p 0.186
+  half-years: 2022-02-11: 16t 6W +235 / 2022-08-01: 23t 4W +51 / 2023-02-01: 12t 3W -35 / 2023-08-01: 15t 5W -51
+small E1 (AI assumption) W year 1: 23 trades, 5 wins 18 losses, win 21.7%, net +188 pips (+18,790 yen), avg win 82.4 / avg loss -12.5, 0.45/week, without top5 -224, random mean -18 p95 +328 p 0.152
+small E1 (AI assumption) W year 2: 33 trades, 12 wins 21 losses, win 36.4%, net +214 pips (+21,390 yen), avg win 35.4 / avg loss -10.0, 0.64/week, without top5 -146, random mean -14 p95 +317 p 0.125
+small E1 (AI assumption) W year 1+2: 56 trades, 17 wins 39 losses, win 30.4%, net +402 pips (+40,180 yen), avg win 49.2 / avg loss -11.2, 0.55/week, without top5 -187, random mean -33 p95 +446 p 0.072
+  half-years: 2022-02-11: 16t 4W +203 / 2022-08-01: 7t 1W -15 / 2023-02-01: 16t 6W +238 / 2023-08-01: 17t 6W -24
+small E2a none year 1: 36 trades, 7 wins 29 losses, win 19.4%, net +128 pips (+12,780 yen), avg win 52.4 / avg loss -8.2, 0.71/week, without top5 -215, random mean -48 p95 +218 p 0.117
+small E2a none year 2: 58 trades, 8 wins 50 losses, win 13.8%, net +48 pips (+4,800 yen), avg win 56.1 / avg loss -8.0, 1.13/week, without top5 -358, random mean -61 p95 +230 p 0.277
+small E2a none year 1+2: 94 trades, 15 wins 79 losses, win 16.0%, net +176 pips (+17,590 yen), avg win 54.4 / avg loss -8.1, 0.92/week, without top5 -362, random mean -109 p95 +308 p 0.122
+  half-years: 2022-02-11: 23t 5W +55 / 2022-08-01: 13t 2W +73 / 2023-02-01: 28t 4W +118 / 2023-08-01: 30t 4W -70
+small E2a D1 year 1: 8 trades, 1 wins 7 losses, win 12.5%, net -35 pips (-3,530 yen), avg win 10.6 / avg loss -6.6, 0.16/week, without top5 -26, random mean -11 p95 +62 p 0.743
+small E2a D1 year 2: 20 trades, 3 wins 17 losses, win 15.0%, net -27 pips (-2,660 yen), avg win 32.0 / avg loss -7.2, 0.39/week, without top5 -118, random mean -27 p95 +131 p 0.494
+small E2a D1 year 1+2: 28 trades, 4 wins 24 losses, win 14.3%, net -62 pips (-6,190 yen), avg win 26.6 / avg loss -7.0, 0.27/week, without top5 -166, random mean -38 p95 +142 p 0.595
+  half-years: 2022-02-11: 7t 1W -32 / 2022-08-01: 1t 0W -3 / 2023-02-01: 8t 1W -26 / 2023-08-01: 12t 2W -1
+small E2a D2 year 1: 14 trades, 0 wins 14 losses, win 0.0%, net -135 pips (-13,470 yen), avg win nan / avg loss -9.6, 0.28/week, without top5 -108, random mean -17 p95 +61 p 0.981
+small E2a D2 year 2: 18 trades, 4 wins 14 losses, win 22.2%, net +186 pips (+18,630 yen), avg win 72.3 / avg loss -7.4, 0.35/week, without top5 -103, random mean -16 p95 +167 p 0.037
+small E2a D2 year 1+2: 32 trades, 4 wins 28 losses, win 12.5%, net +52 pips (+5,160 yen), avg win 72.3 / avg loss -8.5, 0.31/week, without top5 -238, random mean -34 p95 +178 p 0.249
+  half-years: 2022-02-11: 7t 0W -72 / 2022-08-01: 7t 0W -63 / 2023-02-01: 12t 3W +203 / 2023-08-01: 6t 1W -17
+small E2a D1D2 year 1: 5 trades, 0 wins 5 losses, win 0.0%, net -37 pips (-3,730 yen), avg win nan / avg loss -7.5, 0.1/week, without top5 +0, random mean -6 p95 +27 p 0.954
+small E2a D1D2 year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -18 pips (-1,790 yen), avg win nan / avg loss -6.0, 0.06/week, without top5 +0, random mean -7 p95 +45 p 0.672
+small E2a D1D2 year 1+2: 8 trades, 0 wins 8 losses, win 0.0%, net -55 pips (-5,520 yen), avg win nan / avg loss -6.9, 0.08/week, without top5 -30, random mean -12 p95 +46 p 0.877
+  half-years: 2022-02-11: 5t 0W -37 / 2022-08-01: 0t 0W +0 / 2023-02-01: 2t 0W -14 / 2023-08-01: 1t 0W -4
+small E2a D3D1 year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -3 pips (-340 yen), avg win nan / avg loss -3.4, 0.02/week, without top5 +0, random mean -1 p95 +10 p 0.673
+small E2a D3D1 year 2: 8 trades, 1 wins 7 losses, win 12.5%, net +6 pips (+570 yen), avg win 55.1 / avg loss -7.1, 0.16/week, without top5 -35, random mean -11 p95 +78 p 0.352
+small E2a D3D1 year 1+2: 9 trades, 1 wins 8 losses, win 11.1%, net +2 pips (+230 yen), avg win 55.1 / avg loss -6.6, 0.09/week, without top5 -40, random mean -12 p95 +82 p 0.366
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 1t 0W -3 / 2023-02-01: 3t 0W -10 / 2023-08-01: 5t 1W +16
+small E2a antiD1 year 1: 9 trades, 2 wins 7 losses, win 22.2%, net -31 pips (-3,130 yen), avg win 16.1 / avg loss -9.1, 0.18/week, without top5 -47, random mean -15 p95 +80 p 0.608
+small E2a antiD1 year 2: 22 trades, 4 wins 18 losses, win 18.2%, net +99 pips (+9,930 yen), avg win 71.3 / avg loss -10.3, 0.43/week, without top5 -186, random mean -19 p95 +190 p 0.174
+small E2a antiD1 year 1+2: 31 trades, 6 wins 25 losses, win 19.4%, net +68 pips (+6,800 yen), avg win 52.9 / avg loss -10.0, 0.3/week, without top5 -247, random mean -34 p95 +213 p 0.24
+  half-years: 2022-02-11: 6t 2W -1 / 2022-08-01: 3t 0W -30 / 2023-02-01: 11t 2W +128 / 2023-08-01: 11t 2W -29
+small E2a D1none year 1: 19 trades, 4 wins 15 losses, win 21.1%, net +194 pips (+19,440 yen), avg win 81.0 / avg loss -8.6, 0.37/week, without top5 -128, random mean -27 p95 +204 p 0.054
+small E2a D1none year 2: 16 trades, 1 wins 15 losses, win 6.2%, net -25 pips (-2,460 yen), avg win 68.0 / avg loss -6.2, 0.31/week, without top5 -81, random mean -17 p95 +112 p 0.56
+small E2a D1none year 1+2: 35 trades, 5 wins 30 losses, win 14.3%, net +170 pips (+16,980 yen), avg win 78.4 / avg loss -7.4, 0.34/week, without top5 -222, random mean -44 p95 +218 p 0.085
+  half-years: 2022-02-11: 10t 2W +88 / 2022-08-01: 9t 2W +106 / 2023-02-01: 9t 1W +16 / 2023-08-01: 7t 0W -41
+small E2a W year 1: 10 trades, 2 wins 8 losses, win 20.0%, net +139 pips (+13,890 yen), avg win 105.8 / avg loss -9.1, 0.2/week, without top5 -60, random mean -18 p95 +136 p 0.049
+small E2a W year 2: 21 trades, 5 wins 16 losses, win 23.8%, net +133 pips (+13,300 yen), avg win 51.8 / avg loss -7.9, 0.41/week, without top5 -126, random mean -15 p95 +174 p 0.102
+small E2a W year 1+2: 31 trades, 7 wins 24 losses, win 22.6%, net +272 pips (+27,190 yen), avg win 67.2 / avg loss -8.3, 0.3/week, without top5 -182, random mean -33 p95 +221 p 0.032
+  half-years: 2022-02-11: 8t 1W +85 / 2022-08-01: 2t 1W +54 / 2023-02-01: 13t 3W +158 / 2023-08-01: 8t 2W -25
+small E2 none year 1: 16 trades, 5 wins 11 losses, win 31.2%, net +223 pips (+22,300 yen), avg win 69.7 / avg loss -11.4, 0.31/week, without top5 -126, random mean -26 p95 +232 p 0.055
+small E2 none year 2: 31 trades, 6 wins 25 losses, win 19.4%, net +29 pips (+2,930 yen), avg win 63.2 / avg loss -14.0, 0.61/week, without top5 -346, random mean -30 p95 +277 p 0.355
+small E2 none year 1+2: 47 trades, 11 wins 36 losses, win 23.4%, net +252 pips (+25,230 yen), avg win 66.2 / avg loss -13.2, 0.46/week, without top5 -262, random mean -56 p95 +346 p 0.09
+  half-years: 2022-02-11: 7t 2W +99 / 2022-08-01: 9t 3W +124 / 2023-02-01: 13t 4W +193 / 2023-08-01: 18t 2W -164
+small E2 D1 year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -31 pips (-3,120 yen), avg win nan / avg loss -10.4, 0.06/week, without top5 +0, random mean -3 p95 +62 p 0.803
+small E2 D1 year 2: 10 trades, 1 wins 9 losses, win 10.0%, net -108 pips (-10,750 yen), avg win 3.8 / avg loss -12.4, 0.2/week, without top5 -90, random mean -12 p95 +90 p 0.942
+small E2 D1 year 1+2: 13 trades, 1 wins 12 losses, win 7.7%, net -139 pips (-13,870 yen), avg win 3.8 / avg loss -11.9, 0.13/week, without top5 -126, random mean -15 p95 +104 p 0.955
+  half-years: 2022-02-11: 3t 0W -31 / 2022-08-01: 0t 0W +0 / 2023-02-01: 2t 0W -37 / 2023-08-01: 8t 1W -70
+small E2 D2 year 1: 7 trades, 1 wins 6 losses, win 14.3%, net -19 pips (-1,910 yen), avg win 68.9 / avg loss -14.7, 0.14/week, without top5 -37, random mean -3 p95 +116 p 0.62
+small E2 D2 year 2: 10 trades, 3 wins 7 losses, win 30.0%, net +142 pips (+14,220 yen), avg win 80.6 / avg loss -14.2, 0.2/week, without top5 -89, random mean -10 p95 +150 p 0.067
+small E2 D2 year 1+2: 17 trades, 4 wins 13 losses, win 23.5%, net +123 pips (+12,310 yen), avg win 77.7 / avg loss -14.4, 0.17/week, without top5 -187, random mean -13 p95 +191 p 0.158
+  half-years: 2022-02-11: 3t 0W -48 / 2022-08-01: 4t 1W +29 / 2023-02-01: 6t 3W +193 / 2023-08-01: 4t 0W -51
+small E2 D1D2 year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -30 pips (-2,950 yen), avg win nan / avg loss -14.7, 0.04/week, without top5 +0, random mean -3 p95 +20 p 0.966
+small E2 D1D2 year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -37 pips (-3,670 yen), avg win nan / avg loss -18.3, 0.04/week, without top5 +0, random mean -2 p95 +49 p 0.896
+small E2 D1D2 year 1+2: 4 trades, 0 wins 4 losses, win 0.0%, net -66 pips (-6,620 yen), avg win nan / avg loss -16.5, 0.04/week, without top5 +0, random mean -4 p95 +56 p 0.967
+  half-years: 2022-02-11: 2t 0W -30 / 2022-08-01: 0t 0W +0 / 2023-02-01: 1t 0W -26 / 2023-08-01: 1t 0W -11
+small E2 D3D1 year 1: 0 trades
+small E2 D3D1 year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -44 pips (-4,380 yen), avg win nan / avg loss -14.6, 0.06/week, without top5 +0, random mean -3 p95 +44 p 0.933
+small E2 D3D1 year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -44 pips (-4,380 yen), avg win nan / avg loss -14.6, 0.03/week, without top5 +0, random mean -3 p95 +44 p 0.933
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 3t 0W -44
+small E2 antiD1 year 1: 5 trades, 1 wins 4 losses, win 20.0%, net -42 pips (-4,180 yen), avg win 7.3 / avg loss -12.3, 0.1/week, without top5 +0, random mean -7 p95 +56 p 0.842
+small E2 antiD1 year 2: 13 trades, 4 wins 9 losses, win 30.8%, net +181 pips (+18,120 yen), avg win 80.8 / avg loss -15.8, 0.25/week, without top5 -142, random mean -17 p95 +203 p 0.072
+small E2 antiD1 year 1+2: 18 trades, 5 wins 13 losses, win 27.8%, net +139 pips (+13,940 yen), avg win 66.1 / avg loss -14.7, 0.18/week, without top5 -191, random mean -24 p95 +206 p 0.127
+  half-years: 2022-02-11: 2t 1W -1 / 2022-08-01: 3t 0W -41 / 2023-02-01: 7t 3W +209 / 2023-08-01: 6t 1W -28
+small E2 D1none year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +296 pips (+29,600 yen), avg win 85.3 / avg loss -11.3, 0.16/week, without top5 -38, random mean -5 p95 +230 p 0.023
+small E2 D1none year 2: 8 trades, 1 wins 7 losses, win 12.5%, net -44 pips (-4,440 yen), avg win 52.3 / avg loss -13.8, 0.16/week, without top5 -56, random mean -1 p95 +133 p 0.722
+small E2 D1none year 1+2: 16 trades, 5 wins 11 losses, win 31.2%, net +252 pips (+25,160 yen), avg win 78.7 / avg loss -12.9, 0.16/week, without top5 -142, random mean -6 p95 +261 p 0.056
+  half-years: 2022-02-11: 2t 1W +131 / 2022-08-01: 6t 3W +165 / 2023-02-01: 4t 1W +21 / 2023-08-01: 4t 0W -65
+small E2 W year 1: 4 trades, 2 wins 2 losses, win 50.0%, net +160 pips (+15,950 yen), avg win 90.4 / avg loss -10.6, 0.08/week, without top5 +0, random mean -9 p95 +137 p 0.034
+small E2 W year 2: 10 trades, 3 wins 7 losses, win 30.0%, net +95 pips (+9,530 yen), avg win 61.5 / avg loss -12.7, 0.2/week, without top5 -77, random mean -11 p95 +132 p 0.12
+small E2 W year 1+2: 14 trades, 5 wins 9 losses, win 35.7%, net +255 pips (+25,480 yen), avg win 73.0 / avg loss -12.3, 0.14/week, without top5 -110, random mean -20 p95 +203 p 0.027
+  half-years: 2022-02-11: 2t 1W +136 / 2022-08-01: 2t 1W +24 / 2023-02-01: 5t 2W +148 / 2023-08-01: 5t 1W -52
+## small: no-filter trades split by the state at entry (same trades, no refiltering)
+small E1 D1 year 1: with 20t 4W net -75 (-3.8/t) | against 17t 3W net -171 (-10.1/t) | none 39t 10W net +286 (+7.3/t)
+small E1 D1 year 2: with 45t 10W net -272 (-6.0/t) | against 36t 11W net +352 (+9.8/t) | none 27t 8W net -86 (-3.2/t)
+small E1 D1 year 1+2: with 65t 14W net -347 (-5.3/t) | against 53t 14W net +180 (+3.4/t) | none 66t 18W net +201 (+3.0/t)
+small E1 D2 year 1: with 29t 4W net -109 (-3.8/t) | against 21t 7W net +127 (+6.0/t) | none 26t 6W net +22 (+0.8/t)
+small E1 D2 year 2: with 38t 11W net -60 (-1.6/t) | against 37t 7W net -231 (-6.2/t) | none 33t 11W net +286 (+8.7/t)
+small E1 D2 year 1+2: with 67t 15W net -169 (-2.5/t) | against 58t 14W net -104 (-1.8/t) | none 59t 17W net +307 (+5.2/t)
+small E1 D3 year 1: with 21t 4W net -30 (-1.4/t) | against 30t 6W net -87 (-2.9/t) | none 25t 7W net +157 (+6.3/t)
+small E1 D3 year 2: with 45t 11W net -27 (-0.6/t) | against 40t 11W net +129 (+3.2/t) | none 23t 7W net -107 (-4.6/t)
+small E1 D3 year 1+2: with 66t 15W net -57 (-0.9/t) | against 70t 17W net +41 (+0.6/t) | none 48t 14W net +50 (+1.0/t)
+small E2a D1 year 1: with 8t 1W net -35 (-4.4/t) | against 9t 2W net -31 (-3.5/t) | none 19t 4W net +194 (+10.2/t)
+small E2a D1 year 2: with 20t 3W net -27 (-1.3/t) | against 22t 4W net +99 (+4.5/t) | none 16t 1W net -25 (-1.5/t)
+small E2a D1 year 1+2: with 28t 4W net -62 (-2.2/t) | against 31t 6W net +68 (+2.2/t) | none 35t 5W net +170 (+4.9/t)
+small E2a D2 year 1: with 14t 0W net -135 (-9.6/t) | against 9t 4W net +107 (+11.9/t) | none 13t 3W net +155 (+11.9/t)
+small E2a D2 year 2: with 18t 4W net +186 (+10.3/t) | against 18t 0W net -131 (-7.3/t) | none 22t 4W net -7 (-0.3/t)
+small E2a D2 year 1+2: with 32t 4W net +52 (+1.6/t) | against 27t 4W net -24 (-0.9/t) | none 35t 7W net +148 (+4.2/t)
+small E2a D3 year 1: with 8t 1W net +5 (+0.6/t) | against 14t 2W net +75 (+5.4/t) | none 14t 4W net +48 (+3.4/t)
+small E2a D3 year 2: with 17t 3W net +188 (+11.1/t) | against 28t 3W net -83 (-3.0/t) | none 13t 2W net -57 (-4.4/t)
+small E2a D3 year 1+2: with 25t 4W net +193 (+7.7/t) | against 42t 5W net -8 (-0.2/t) | none 27t 6W net -9 (-0.3/t)
+small E2 D1 year 1: with 3t 0W net -31 (-10.4/t) | against 5t 1W net -42 (-8.4/t) | none 8t 4W net +296 (+37.0/t)
+small E2 D1 year 2: with 10t 1W net -108 (-10.8/t) | against 13t 4W net +181 (+13.9/t) | none 8t 1W net -44 (-5.5/t)
+small E2 D1 year 1+2: with 13t 1W net -139 (-10.7/t) | against 18t 5W net +139 (+7.7/t) | none 16t 5W net +252 (+15.7/t)
+small E2 D2 year 1: with 7t 1W net -19 (-2.7/t) | against 4t 1W net +74 (+18.5/t) | none 5t 3W net +168 (+33.6/t)
+small E2 D2 year 2: with 10t 3W net +142 (+14.2/t) | against 7t 0W net -108 (-15.4/t) | none 14t 3W net -5 (-0.3/t)
+small E2 D2 year 1+2: with 17t 4W net +123 (+7.2/t) | against 11t 1W net -34 (-3.1/t) | none 19t 6W net +163 (+8.6/t)
+small E2 D3 year 1: with 4t 1W net -5 (-1.2/t) | against 6t 2W net +185 (+30.8/t) | none 6t 2W net +43 (+7.2/t)
+small E2 D3 year 2: with 9t 3W net +190 (+21.1/t) | against 15t 3W net -80 (-5.3/t) | none 7t 0W net -81 (-11.5/t)
+small E2 D3 year 1+2: with 13t 4W net +185 (+14.2/t) | against 21t 5W net +105 (+5.0/t) | none 13t 2W net -37 (-2.9/t)
+## small: overlap of W with D1
+small E1 W-row trades 56: with by D1 19 (net +43), against by D1 13 (net +123), none by D1 24 (net +235)
+small E1 no-filter trades: D1 with: W keeps 19 (net +43), W drops 46 (net -390) | D1 against: W keeps 13 (net +123), W drops 40 (net +57) | D1 none: W keeps 24 (net +235), W drops 42 (net -35)
+small E2a W-row trades 31: with by D1 9 (net -18), against by D1 9 (net +90), none by D1 13 (net +200)
+small E2a no-filter trades: D1 with: W keeps 9 (net -18), W drops 19 (net -44) | D1 against: W keeps 9 (net +90), W drops 22 (net -22) | D1 none: W keeps 13 (net +200), W drops 22 (net -30)
+small E2 W-row trades 14: with by D1 4 (net -32), against by D1 4 (net +97), none by D1 6 (net +190)
+small E2 no-filter trades: D1 with: W keeps 4 (net -32), W drops 9 (net -107) | D1 against: W keeps 4 (net +97), W drops 14 (net +42) | D1 none: W keeps 6 (net +190), W drops 10 (net +62)
+## 大きい波 (target: about 1 a week)
+big E1 (AI assumption) none year 1: 17 trades, 7 wins 10 losses, win 41.2%, net +251 pips (+25,140 yen), avg win 71.7 / avg loss -25.0, 0.34/week, without top5 -205, random mean -9 p95 +529 p 0.23
+big E1 (AI assumption) none year 2: 31 trades, 6 wins 25 losses, win 19.4%, net -330 pips (-33,050 yen), avg win 50.2 / avg loss -25.3, 0.61/week, without top5 -627, random mean -8 p95 +430 p 0.879
+big E1 (AI assumption) none year 1+2: 48 trades, 13 wins 35 losses, win 27.1%, net -79 pips (-7,900 yen), avg win 61.8 / avg loss -25.2, 0.47/week, without top5 -701, random mean -18 p95 +669 p 0.576
+  half-years: 2022-02-11: 5t 3W +122 / 2022-08-01: 12t 4W +129 / 2023-02-01: 15t 3W -299 / 2023-08-01: 16t 3W -32
+big E1 (AI assumption) D1 year 1: 7 trades, 2 wins 5 losses, win 28.6%, net +1 pips (+110 yen), avg win 62.8 / avg loss -24.9, 0.14/week, without top5 -56, random mean -6 p95 +235 p 0.506
+big E1 (AI assumption) D1 year 2: 10 trades, 1 wins 9 losses, win 10.0%, net -273 pips (-27,270 yen), avg win 4.4 / avg loss -30.8, 0.2/week, without top5 -213, random mean -22 p95 +187 p 0.971
+big E1 (AI assumption) D1 year 1+2: 17 trades, 3 wins 14 losses, win 17.6%, net -272 pips (-27,160 yen), avg win 43.3 / avg loss -28.7, 0.17/week, without top5 -375, random mean -28 p95 +292 p 0.883
+  half-years: 2022-02-11: 2t 2W +126 / 2022-08-01: 5t 0W -124 / 2023-02-01: 5t 0W -177 / 2023-08-01: 5t 1W -96
+big E1 (AI assumption) D2 year 1: 4 trades, 0 wins 4 losses, win 0.0%, net -104 pips (-10,420 yen), avg win nan / avg loss -26.1, 0.08/week, without top5 +0, random mean -11 p95 +186 p 0.835
+big E1 (AI assumption) D2 year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -156 pips (-15,620 yen), avg win 22.2 / avg loss -29.7, 0.14/week, without top5 -88, random mean -15 p95 +143 p 0.931
+big E1 (AI assumption) D2 year 1+2: 11 trades, 1 wins 10 losses, win 9.1%, net -260 pips (-26,040 yen), avg win 22.2 / avg loss -28.3, 0.11/week, without top5 -222, random mean -26 p95 +221 p 0.96
+  half-years: 2022-02-11: 2t 0W -41 / 2022-08-01: 2t 0W -64 / 2023-02-01: 5t 1W -85 / 2023-08-01: 2t 0W -71
+big E1 (AI assumption) D1D2 year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -30 pips (-3,030 yen), avg win nan / avg loss -30.3, 0.02/week, without top5 +0, random mean -1 p95 +13 p 0.996
+big E1 (AI assumption) D1D2 year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -71 pips (-7,090 yen), avg win nan / avg loss -35.5, 0.04/week, without top5 +0, random mean -9 p95 +102 p 0.844
+big E1 (AI assumption) D1D2 year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -101 pips (-10,120 yen), avg win nan / avg loss -33.7, 0.03/week, without top5 +0, random mean -10 p95 +102 p 0.919
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 1t 0W -30 / 2023-02-01: 0t 0W +0 / 2023-08-01: 2t 0W -71
+big E1 (AI assumption) D3D1 year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -70 pips (-6,960 yen), avg win nan / avg loss -23.2, 0.06/week, without top5 +0, random mean -5 p95 +81 p 0.925
+big E1 (AI assumption) D3D1 year 2: 4 trades, 0 wins 4 losses, win 0.0%, net -102 pips (-10,250 yen), avg win nan / avg loss -25.6, 0.08/week, without top5 +0, random mean +3 p95 +155 p 0.881
+big E1 (AI assumption) D3D1 year 1+2: 7 trades, 0 wins 7 losses, win 0.0%, net -172 pips (-17,220 yen), avg win nan / avg loss -24.6, 0.07/week, without top5 -78, random mean -2 p95 +185 p 0.944
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 3t 0W -70 / 2023-02-01: 1t 0W -22 / 2023-08-01: 3t 0W -81
+big E1 (AI assumption) antiD1 year 1: 3 trades, 1 wins 2 losses, win 33.3%, net +167 pips (+16,730 yen), avg win 213.3 / avg loss -23.0, 0.06/week, without top5 +0, random mean +3 p95 +222 p 0.106
+big E1 (AI assumption) antiD1 year 2: 11 trades, 2 wins 9 losses, win 18.2%, net +23 pips (+2,340 yen), avg win 116.7 / avg loss -23.3, 0.21/week, without top5 -172, random mean -11 p95 +298 p 0.44
+big E1 (AI assumption) antiD1 year 1+2: 14 trades, 3 wins 11 losses, win 21.4%, net +191 pips (+19,070 yen), avg win 148.9 / avg loss -23.3, 0.14/week, without top5 -234, random mean -8 p95 +368 p 0.203
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 3t 1W +167 / 2023-02-01: 5t 0W -128 / 2023-08-01: 6t 2W +152
+big E1 (AI assumption) D1none year 1: 7 trades, 4 wins 3 losses, win 57.1%, net +83 pips (+8,300 yen), avg win 40.7 / avg loss -26.6, 0.14/week, without top5 -79, random mean -20 p95 +464 p 0.342
+big E1 (AI assumption) D1none year 2: 10 trades, 3 wins 7 losses, win 30.0%, net -81 pips (-8,110 yen), avg win 21.1 / avg loss -20.6, 0.2/week, without top5 -124, random mean -10 p95 +240 p 0.693
+big E1 (AI assumption) D1none year 1+2: 17 trades, 7 wins 10 losses, win 41.2%, net +2 pips (+190 yen), avg win 32.3 / avg loss -22.4, 0.17/week, without top5 -199, random mean -30 p95 +476 p 0.446
+  half-years: 2022-02-11: 3t 1W -4 / 2022-08-01: 4t 3W +86 / 2023-02-01: 5t 3W +7 / 2023-08-01: 5t 0W -88
+big E1 (AI assumption) W year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -39 pips (-3,940 yen), avg win nan / avg loss -39.4, 0.02/week, without top5 +0, random mean -1 p95 +22 p 0.977
+big E1 (AI assumption) W year 2: 8 trades, 2 wins 6 losses, win 25.0%, net +66 pips (+6,580 yen), avg win 103.7 / avg loss -23.6, 0.16/week, without top5 -103, random mean +11 p95 +302 p 0.396
+big E1 (AI assumption) W year 1+2: 9 trades, 2 wins 7 losses, win 22.2%, net +26 pips (+2,640 yen), avg win 103.7 / avg loss -25.9, 0.09/week, without top5 -142, random mean +10 p95 +303 p 0.485
+  half-years: 2022-02-11: 1t 0W -39 / 2022-08-01: 0t 0W +0 / 2023-02-01: 3t 1W -22 / 2023-08-01: 5t 1W +88
+big E2a none year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +72 pips (+7,160 yen), avg win 58.7 / avg loss -40.8, 0.16/week, without top5 -153, random mean +8 p95 +331 p 0.392
+big E2a none year 2: 13 trades, 4 wins 9 losses, win 30.8%, net -133 pips (-13,260 yen), avg win 15.8 / avg loss -21.7, 0.25/week, without top5 -193, random mean -10 p95 +233 p 0.83
+big E2a none year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net -61 pips (-6,100 yen), avg win 37.2 / avg loss -27.6, 0.21/week, without top5 -346, random mean -2 p95 +403 p 0.614
+  half-years: 2022-02-11: 3t 1W -19 / 2022-08-01: 5t 3W +91 / 2023-02-01: 7t 3W -95 / 2023-08-01: 6t 1W -38
+big E2a D1 year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +15 pips (+1,530 yen), avg win 15.3 / avg loss nan, 0.02/week, without top5 +0, random mean -2 p95 +61 p 0.251
+big E2a D1 year 2: 4 trades, 0 wins 4 losses, win 0.0%, net -119 pips (-11,920 yen), avg win nan / avg loss -29.8, 0.08/week, without top5 +0, random mean -6 p95 +67 p 0.991
+big E2a D1 year 1+2: 5 trades, 1 wins 4 losses, win 20.0%, net -104 pips (-10,390 yen), avg win 15.3 / avg loss -29.8, 0.05/week, without top5 +0, random mean -8 p95 +94 p 0.947
+  half-years: 2022-02-11: 1t 1W +15 / 2022-08-01: 0t 0W +0 / 2023-02-01: 2t 0W -72 / 2023-08-01: 2t 0W -48
+big E2a D2 year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -127 pips (-12,690 yen), avg win nan / avg loss -63.4, 0.04/week, without top5 +0, random mean +8 p95 +175 p 0.907
+big E2a D2 year 2: 4 trades, 1 wins 3 losses, win 25.0%, net -79 pips (-7,910 yen), avg win 9.3 / avg loss -29.5, 0.08/week, without top5 +0, random mean -3 p95 +90 p 0.921
+big E2a D2 year 1+2: 6 trades, 1 wins 5 losses, win 16.7%, net -206 pips (-20,600 yen), avg win 9.3 / avg loss -43.1, 0.06/week, without top5 -117, random mean +5 p95 +197 p 0.951
+  half-years: 2022-02-11: 1t 0W -10 / 2022-08-01: 1t 0W -117 / 2023-02-01: 3t 1W -34 / 2023-08-01: 1t 0W -45
+big E2a D1D2 year 1: 0 trades
+big E2a D1D2 year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win nan / avg loss -44.7, 0.02/week, without top5 +0, random mean -2 p95 +42 p 0.94
+big E2a D1D2 year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win nan / avg loss -44.7, 0.01/week, without top5 +0, random mean -2 p95 +42 p 0.94
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -45
+big E2a D3D1 year 1: 0 trades
+big E2a D3D1 year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win nan / avg loss -44.7, 0.02/week, without top5 +0, random mean -2 p95 +51 p 0.935
+big E2a D3D1 year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win nan / avg loss -44.7, 0.01/week, without top5 +0, random mean -2 p95 +51 p 0.935
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -45
+big E2a antiD1 year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +178 pips (+17,770 yen), avg win 177.7 / avg loss nan, 0.02/week, without top5 +0, random mean +9 p95 +191 p 0.064
+big E2a antiD1 year 2: 4 trades, 1 wins 3 losses, win 25.0%, net -14 pips (-1,410 yen), avg win 42.7 / avg loss -18.9, 0.08/week, without top5 +0, random mean -10 p95 +129 p 0.511
+big E2a antiD1 year 1+2: 5 trades, 2 wins 3 losses, win 40.0%, net +164 pips (+16,360 yen), avg win 110.2 / avg loss -18.9, 0.05/week, without top5 +0, random mean -0 p95 +233 p 0.12
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 1t 1W +178 / 2023-02-01: 1t 0W -29 / 2023-08-01: 3t 1W +15
+big E2a D1none year 1: 6 trades, 2 wins 4 losses, win 33.3%, net -121 pips (-12,140 yen), avg win 20.8 / avg loss -40.8, 0.12/week, without top5 -117, random mean -9 p95 +237 p 0.821
+big E2a D1none year 2: 5 trades, 3 wins 2 losses, win 60.0%, net +1 pips (+70 yen), avg win 6.8 / avg loss -9.8, 0.1/week, without top5 +0, random mean +2 p95 +165 p 0.493
+big E2a D1none year 1+2: 11 trades, 5 wins 6 losses, win 45.5%, net -121 pips (-12,070 yen), avg win 12.4 / avg loss -30.5, 0.11/week, without top5 -183, random mean -7 p95 +291 p 0.751
+  half-years: 2022-02-11: 2t 0W -35 / 2022-08-01: 4t 2W -87 / 2023-02-01: 4t 3W +6 / 2023-08-01: 1t 0W -5
+big E2a W year 1: 0 trades
+big E2a W year 2: 3 trades, 1 wins 2 losses, win 33.3%, net -64 pips (-6,450 yen), avg win 9.3 / avg loss -36.9, 0.06/week, without top5 +0, random mean -2 p95 +97 p 0.881
+big E2a W year 1+2: 3 trades, 1 wins 2 losses, win 33.3%, net -64 pips (-6,450 yen), avg win 9.3 / avg loss -36.9, 0.03/week, without top5 +0, random mean -2 p95 +97 p 0.881
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 2t 1W -20 / 2023-08-01: 1t 0W -45
+big E2 none year 1: 5 trades, 2 wins 3 losses, win 40.0%, net -31 pips (-3,120 yen), avg win 90.9 / avg loss -71.0, 0.1/week, without top5 +0, random mean +5 p95 +310 p 0.607
+big E2 none year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -124 pips (-12,420 yen), avg win 0.7 / avg loss -20.8, 0.14/week, without top5 -79, random mean -8 p95 +159 p 0.878
+big E2 none year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -155 pips (-15,540 yen), avg win 60.8 / avg loss -37.5, 0.12/week, without top5 -328, random mean -3 p95 +361 p 0.761
+  half-years: 2022-02-11: 2t 0W -84 / 2022-08-01: 3t 2W +53 / 2023-02-01: 4t 1W -56 / 2023-08-01: 3t 0W -68
+big E2 D1 year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -20 pips (-2,050 yen), avg win nan / avg loss -20.5, 0.02/week, without top5 +0, random mean -3 p95 +59 p 0.706
+big E2 D1 year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -73 pips (-7,260 yen), avg win nan / avg loss -24.2, 0.06/week, without top5 +0, random mean -4 p95 +68 p 0.96
+big E2 D1 year 1+2: 4 trades, 0 wins 4 losses, win 0.0%, net -93 pips (-9,310 yen), avg win nan / avg loss -23.3, 0.04/week, without top5 +0, random mean -7 p95 +96 p 0.934
+  half-years: 2022-02-11: 1t 0W -20 / 2022-08-01: 0t 0W +0 / 2023-02-01: 1t 0W -20 / 2023-08-01: 2t 0W -52
+big E2 D2 year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -129 pips (-12,890 yen), avg win nan / avg loss -128.9, 0.02/week, without top5 +0, random mean +4 p95 +164 p 0.909
+big E2 D2 year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -79 pips (-7,870 yen), avg win nan / avg loss -39.4, 0.04/week, without top5 +0, random mean -2 p95 +63 p 0.962
+big E2 D2 year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -208 pips (-20,760 yen), avg win nan / avg loss -69.2, 0.03/week, without top5 +0, random mean +2 p95 +183 p 0.963
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 1t 0W -129 / 2023-02-01: 1t 0W -30 / 2023-08-01: 1t 0W -49
+big E2 D1D2 year 1: 0 trades
+big E2 D1D2 year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.02/week, without top5 +0, random mean -1 p95 +47 p 0.957
+big E2 D1D2 year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.01/week, without top5 +0, random mean -1 p95 +47 p 0.957
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -49
+big E2 D3D1 year 1: 0 trades
+big E2 D3D1 year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.02/week, without top5 +0, random mean -2 p95 +48 p 0.947
+big E2 D3D1 year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.01/week, without top5 +0, random mean -2 p95 +48 p 0.947
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -49
+big E2 antiD1 year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +142 pips (+14,240 yen), avg win 142.4 / avg loss nan, 0.02/week, without top5 +0, random mean +17 p95 +203 p 0.154
+big E2 antiD1 year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -16 pips (-1,600 yen), avg win nan / avg loss -16.0, 0.02/week, without top5 +0, random mean +0 p95 +33 p 0.875
+big E2 antiD1 year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net +126 pips (+12,640 yen), avg win 142.4 / avg loss -16.0, 0.02/week, without top5 +0, random mean +18 p95 +211 p 0.187
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 1t 1W +142 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -16
+big E2 D1none year 1: 3 trades, 1 wins 2 losses, win 33.3%, net -153 pips (-15,310 yen), avg win 39.3 / avg loss -96.2, 0.06/week, without top5 +0, random mean +9 p95 +214 p 0.907
+big E2 D1none year 2: 3 trades, 1 wins 2 losses, win 33.3%, net -36 pips (-3,560 yen), avg win 0.7 / avg loss -18.2, 0.06/week, without top5 +0, random mean -2 p95 +139 p 0.656
+big E2 D1none year 1+2: 6 trades, 2 wins 4 losses, win 33.3%, net -189 pips (-18,870 yen), avg win 20.0 / avg loss -57.2, 0.06/week, without top5 -129, random mean +7 p95 +270 p 0.904
+  half-years: 2022-02-11: 1t 0W -64 / 2022-08-01: 2t 1W -90 / 2023-02-01: 3t 1W -36 / 2023-08-01: 0t 0W +0
+big E2 W year 1: 0 trades
+big E2 W year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.02/week, without top5 +0, random mean -2 p95 +47 p 0.947
+big E2 W year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win nan / avg loss -49.0, 0.01/week, without top5 +0, random mean -2 p95 +47 p 0.947
+  half-years: 2022-02-11: 0t 0W +0 / 2022-08-01: 0t 0W +0 / 2023-02-01: 0t 0W +0 / 2023-08-01: 1t 0W -49
+## big: no-filter trades split by the state at entry (same trades, no refiltering)
+big E1 D1 year 1: with 7t 2W net +1 (+0.2/t) | against 3t 1W net +167 (+55.8/t) | none 7t 4W net +83 (+11.9/t)
+big E1 D1 year 2: with 10t 1W net -273 (-27.3/t) | against 11t 2W net +23 (+2.1/t) | none 10t 3W net -81 (-8.1/t)
+big E1 D1 year 1+2: with 17t 3W net -272 (-16.0/t) | against 14t 3W net +191 (+13.6/t) | none 17t 7W net +2 (+0.1/t)
+big E1 D2 year 1: with 4t 0W net -104 (-26.1/t) | against 9t 3W net -14 (-1.5/t) | none 4t 4W net +369 (+92.3/t)
+big E1 D2 year 2: with 7t 1W net -156 (-22.3/t) | against 13t 3W net -21 (-1.6/t) | none 11t 2W net -153 (-13.9/t)
+big E1 D2 year 1+2: with 11t 1W net -260 (-23.7/t) | against 22t 6W net -35 (-1.6/t) | none 15t 6W net +216 (+14.4/t)
+big E1 D3 year 1: with 8t 3W net +32 (+4.0/t) | against 6t 2W net -50 (-8.3/t) | none 3t 2W net +269 (+89.6/t)
+big E1 D3 year 2: with 11t 1W net -241 (-21.9/t) | against 14t 5W net +97 (+6.9/t) | none 6t 0W net -186 (-31.0/t)
+big E1 D3 year 1+2: with 19t 4W net -209 (-11.0/t) | against 20t 7W net +47 (+2.4/t) | none 9t 2W net +83 (+9.2/t)
+big E2a D1 year 1: with 1t 1W net +15 (+15.3/t) | against 1t 1W net +178 (+177.7/t) | none 6t 2W net -121 (-20.2/t)
+big E2a D1 year 2: with 4t 0W net -119 (-29.8/t) | against 4t 1W net -14 (-3.5/t) | none 5t 3W net +1 (+0.1/t)
+big E2a D1 year 1+2: with 5t 1W net -104 (-20.8/t) | against 5t 2W net +164 (+32.7/t) | none 11t 5W net -121 (-11.0/t)
+big E2a D2 year 1: with 2t 0W net -127 (-63.4/t) | against 3t 1W net +3 (+1.1/t) | none 3t 3W net +195 (+65.0/t)
+big E2a D2 year 2: with 4t 1W net -79 (-19.8/t) | against 5t 2W net -68 (-13.7/t) | none 4t 1W net +15 (+3.7/t)
+big E2a D2 year 1+2: with 6t 1W net -206 (-34.3/t) | against 8t 3W net -65 (-8.1/t) | none 7t 4W net +210 (+30.0/t)
+big E2a D3 year 1: with 3t 2W net +17 (+5.6/t) | against 4t 1W net -123 (-30.7/t) | none 1t 1W net +178 (+177.7/t)
+big E2a D3 year 2: with 4t 1W net -60 (-15.0/t) | against 6t 3W net +28 (+4.7/t) | none 3t 0W net -101 (-33.5/t)
+big E2a D3 year 1+2: with 7t 3W net -43 (-6.2/t) | against 10t 4W net -95 (-9.5/t) | none 4t 1W net +77 (+19.3/t)
+big E2 D1 year 1: with 1t 0W net -21 (-20.5/t) | against 1t 1W net +142 (+142.4/t) | none 3t 1W net -153 (-51.0/t)
+big E2 D1 year 2: with 3t 0W net -73 (-24.2/t) | against 1t 0W net -16 (-16.0/t) | none 3t 1W net -36 (-11.9/t)
+big E2 D1 year 1+2: with 4t 0W net -93 (-23.3/t) | against 2t 1W net +126 (+63.2/t) | none 6t 2W net -189 (-31.4/t)
+big E2 D2 year 1: with 1t 0W net -129 (-128.9/t) | against 3t 1W net -45 (-14.9/t) | none 1t 1W net +142 (+142.4/t)
+big E2 D2 year 2: with 2t 0W net -79 (-39.4/t) | against 4t 1W net -42 (-10.6/t) | none 1t 0W net -3 (-3.2/t)
+big E2 D2 year 1+2: with 3t 0W net -208 (-69.2/t) | against 7t 2W net -87 (-12.4/t) | none 2t 1W net +139 (+69.6/t)
+big E2 D3 year 1: with 2t 1W net -24 (-12.1/t) | against 2t 0W net -149 (-74.7/t) | none 1t 1W net +142 (+142.4/t)
+big E2 D3 year 2: with 1t 0W net -49 (-49.0/t) | against 5t 1W net -55 (-11.0/t) | none 1t 0W net -20 (-20.4/t)
+big E2 D3 year 1+2: with 3t 1W net -73 (-24.4/t) | against 7t 1W net -204 (-29.2/t) | none 2t 1W net +122 (+61.0/t)
+## big: overlap of W with D1
+big E1 W-row trades 9: with by D1 3 (net -91), against by D1 3 (net +158), none by D1 3 (net -40)
+big E1 no-filter trades: D1 with: W keeps 3 (net -91), W drops 14 (net -180) | D1 against: W keeps 1 (net -16), W drops 13 (net +207) | D1 none: W keeps 3 (net -40), W drops 14 (net +42)
+big E2a W-row trades 3: with by D1 1 (net -45), against by D1 1 (net -29), none by D1 1 (net +9)
+big E2a no-filter trades: D1 with: W keeps 1 (net -45), W drops 4 (net -59) | D1 against: W keeps 1 (net -29), W drops 4 (net +193) | D1 none: W keeps 1 (net +9), W drops 10 (net -130)
+big E2 W-row trades 1: with by D1 1 (net -49), against by D1 0 (net +0), none by D1 0 (net +0)
+big E2 no-filter trades: D1 with: W keeps 1 (net -49), W drops 3 (net -44) | D1 against: W keeps 0 (net +0), W drops 2 (net +126) | D1 none: W keeps 0 (net +0), W drops 6 (net -189)
+## summary
+row cells (both years) 48; p<0.05 in 2 (about 2.4 expected by luck)
+positive in all four half-years: none
+distinguishable from chance (p<0.05/48 and both years +): none

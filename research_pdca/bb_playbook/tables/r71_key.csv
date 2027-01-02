@@ -1,0 +1,10 @@
+# experiment only / not traded / AI-assumed. Blind set: the 8 rows of r70_left.csv, shuffled by numpy RandomState(71).
+name,row,N,attempt,side,entry_utc
+Z01,1106,4,1,buy,2024-01-23 06:15:00
+Z02,267,1,1,sell,2022-08-05 08:45:00
+Z03,432,8,1,sell,2022-11-16 14:20:00
+Z04,667,24,2,buy,2023-04-21 00:20:00
+Z05,122,3,2,buy,2022-05-04 12:25:00
+Z06,1118,12,2,buy,2024-01-30 08:15:00
+Z07,984,1,1,buy,2023-11-05 23:05:00
+Z08,500,1,1,sell,2023-01-05 00:20:00

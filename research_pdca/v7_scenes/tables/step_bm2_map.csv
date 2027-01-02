@@ -1,0 +1,46 @@
+item,file,column,convert,basis,compare,open_issue,unsure
+K01,step_bh_table.csv.gz,K01_agree,,FIX_HISTORY 154(D63),items45_{p}.csv.gz:K01,中立は分からないに数える(AIの仮),
+K02,step_bg2_table.csv.gz,K02_2y,,FIX_HISTORY 163・コーディネーターの指定,items45_{p}.csv.gz:K02;step_be_{p}.csv.gz:K02_a_calendar,金融庁のページが無い日・地区連銀などは未収集(列 K05_page_missing_24h は下の表に別に持つ),
+K03,items45_{p}.csv.gz,K03,,直しの列なし(FIX_HISTORY 150 で残り),,ISM・小売を強い指標に入れるか(朝の質問 l),
+K05,step_bg2_table.csv.gz,K05_2y,,FIX_HISTORY 163・コーディネーターの指定,step_bg2_table.csv.gz:K05_announced;step_bg2_table.csv.gz:K05_2y_yuryo;step_bg3_page_missing.csv:K05_page_missing_24h;items45_{p}.csv.gz:K05,介入を言った日の買い9行は K05_2y が ○ のまま(K05_announced が ×),K05_announced を主にするか
+K06,step_bs_k06.csv.gz,K06_fix_after_rise_only,,FIX_HISTORY 180・184。上げた後の急落 11 行を×,step_bs_k06.csv.gz:K06_fix;step_bf2_table.csv.gz:K06_now,急落の ATR 3倍は AI の仮,
+K07,items45_{p}.csv.gz,K07,,req45(全部 yes),,記録の項目なので ○ だけ,
+K08,step_bh_table.csv.gz,K08_strict_fs,,FIX_HISTORY 154(D62),step_bh_table.csv.gz:K08_strict_flow;step_bh_table.csv.gz:K08_w_fs;step_bh_table.csv.gz:K08_w_flow;items45_{p}.csv.gz:K08,日足がレンジなら4時間足に従う(M162・M164)と strict の関係,strict_fs と strict_flow のどちらか
+K09,step_by_k09.csv.gz,K09_fix_wide,,FIX_HISTORY(手順BY)。届いた=戻りの先から場面の時刻までの5分足が線をまたぐか近い。届いた線は K47 の支え・抵抗にも渡す,step_by_k09.csv.gz:K09_now;step_by_k09.csv.gz:K09_fix;step_by_k09.csv.gz:K09_fix24;step_bm_items.csv.gz:K09,,戻りの先の後に初めて線を通り抜けた形も届いたに入る(資料では決まらない)
+K10,step_ba2_{p}.csv.gz,K10s_tf,,FIX_HISTORY 146(ATR の足は資料に無い。4列とも残す),step_ba2_{p}.csv.gz:K10s_h1;step_ba2_{p}.csv.gz:K10s_h4;step_ba2_{p}.csv.gz:K10s_d;step_ba_{p}.csv.gz:K10_tf,ATR の足が未決,場面の足・1時間・4時間・日足のどれか
+K13,step_bx_fix.csv.gz,K13_fix,,FIX_HISTORY 185。崩れも分類の1つ,step_bi_table.csv.gz:k13_w;step_bi_table.csv.gz:k13_d;step_bi_table.csv.gz:k13_h4;step_bi_table.csv.gz:k13_h1;step_bi_table.csv.gz:k13_m15;step_bi_table.csv.gz:k13_m5,記録の項目で全部○。見分けに使うのは足ごとの向きの列,
+K14,step_bt_k14.csv.gz,k14_scene_held_fix,,FIX_HISTORY 181・184,step_bt_k14.csv.gz:k14_m5_held_fix;step_bt_k14.csv.gz:k14_h4_held_fix;step_bt_k14.csv.gz:k14_d_held_fix;step_bt_k14.csv.gz:k14_item_held_fix;step_bi_table.csv.gz:k14_scene_held,,どの足の崩れを答えにするか(場面の足)
+K15,step_bf3_table.csv.gz,K15_big,,FIX_HISTORY 149(D56),step_bf3_table.csv.gz:K15_shape;items45_{p}.csv.gz:K15,3つの絵で目と合わない(BF3_02・03・22),
+K17,step_bf2_table.csv.gz,K17_both,,FIX_HISTORY 145(D53),step_bf3_table.csv.gz:K17_spread;step_bf3_table.csv.gz:K17_spread10;items45_{p}.csv.gz:K17,触れが端に固まる(×が出ない),
+K18,step_be_{p}.csv.gz,K18_j1_either,,今の決まり(FIX_HISTORY 166),step_be_{p}.csv.gz:K18_j2_both,朝の質問 j,どちらか/両方
+K20,step_bi3_table.csv.gz,k20_no_loss_true,,FIX_HISTORY 179・184。本当に消えた線,step_bi3_table.csv.gz:k20_lost_true;step_bi3_table.csv.gz:k20_broken_not_lost;step_bi_table.csv.gz:k20_no_loss,× が多い(条件で線が消える),
+K22,step_bi2_table.csv.gz,k22_slant_near_2,,FIX_HISTORY 184(CORE K22 は斜めの線を水平と同じに使う項目),step_bm2_derived.csv.gz:K22_all3;step_bi2_table.csv.gz:k22_slant_near_1;step_bi2_table.csv.gz:k22_slant_near_4;step_bi2_table.csv.gz:k22_horizontal_near_2;step_bi2_table.csv.gz:k22_neck_near_2,,倍率2は AI の仮
+K23,step_bc5_{p}.csv.gz,bc5_K23_any4_1_k05,,FIX_HISTORY 161(D41)。数は 387 を引いた版,step_bc5_{p}.csv.gz:bc5_K23_any4_1_k10;step_bc5_{p}.csv.gz:bc5_K23_a3_1_k05;step_bc5_{p}.csv.gz:bc5_K23_v_1_k05;step_bc5_{p}.csv.gz:bc5_K23_any4_05_k05;items45_{p}.csv.gz:K23,どの線・どの k を答えにするか所有者も AI も決めていない,any4 / a3 / v、k=0.5/1.0
+K24,step_bb6_rows.csv.gz,k24_reject3_wick05,,FIX_HISTORY 157(D59)・159(前の列を主に残す),step_bb6_rows.csv.gz:k24_reject3c_wick05;step_bb6_rows.csv.gz:k24_reject3_wick10;items45_{p}.csv.gz:K24,照らし中(手順BV)。帯の幅を測る足の案が2つ。ひげ0.5倍は AI の仮,4回目の列か6回目の列か
+K25,step_bm2_derived.csv.gz,K25_main,,FIX_HISTORY 177・184。三角の抜けと同じ組の行だけ K25_own、他は k25a_dir,step_bi_table.csv.gz:k25a_dir;step_bi_table.csv.gz:k25b_outside;step_bm2_derived.csv.gz:K25_src,三角以外の行は前の決め,名前の付く型か2本か
+K27,step_bi_table.csv.gz,K27_strict_10,,手順BI。コーディネーターの指定。元の比と実体の比(BI2)を並べる,step_bi_table.csv.gz:k27_squeeze_ratio_10;step_bi_table.csv.gz:k27_squeeze_10;step_bi_table.csv.gz:K27_strict_20;step_bi_table.csv.gz:K27_orig;step_bi2_table.csv.gz:k27_squeeze_body_10_ratio;step_bi2_table.csv.gz:k27_squeeze_body_10;items45_{p}.csv.gz:K27,急落が前の箱に入ると ○(BI2 の比でも直らない),元の比か実体の比か(主の答えは元の比のまま)
+K28,items45_{p}.csv.gz,K28,,FIX_HISTORY 143,,照らし中(手順BV)。場面の作り方で必ず ○,
+K29,step_bd3_table.csv.gz,k29_now_h4,,FIX_HISTORY 140(D50・D52),step_bd3_table.csv.gz:k29_now_h1;step_bd3_table.csv.gz:k29_now_tol_h4;items45_{p}.csv.gz:K29,近さの ATR1つは AI の仮。○ が 5 行,4時間の波か1時間の波か
+K30,step_bm2_derived.csv.gz,k30C_n,count2,FIX_HISTORY 184。A を K31 の C の流れ(50%に届いた)にして数え直し。B・C の軸は前のまま,step_bi_table.csv.gz:k30B_n;step_bi_table.csv.gz:k30A_n;step_bm2_derived.csv.gz:k30C_inzone_n;items45_{p}.csv.gz:K30,,A は「届いた」(前の数え方)。帯の中で数えた版は比べる列
+K31,step_bi3_table.csv.gz,k31C_in_zone_fix,,FIX_HISTORY 176・179・184,step_bi3_table.csv.gz:k31C_reach50_fix;step_bi3_table.csv.gz:k31B_in_zone_fix;step_bi3_table.csv.gz:k31_fix;step_bi2_table.csv.gz:k31C_in_zone;items45_{p}.csv.gz:K31,対象外は recompute には × で渡す,帯の中か届いたか
+K33,step_bm2_derived.csv.gz,K33_main,,FIX_HISTORY 177・184。三角の抜けと同じ組の行だけ K33_own、他は k33_now,step_bd3_table.csv.gz:k33_now;step_bm2_derived.csv.gz:K33_src,三角以外の行は前の決め,
+K34,step_bf5_table.csv.gz,K34_body05,,FIX_HISTORY 153(D58。終値と実体の両方を残す),step_bf5_table.csv.gz:K34_close05;step_bf5_table.csv.gz:K34_body10;items45_{p}.csv.gz:K34,下げの後の横ばいが ○(BF5_14・17),body05 か close05 か
+K36,step_bd_table.csv.gz,K36,k36,FIX_HISTORY 136。○(離れた)は ○ に数えない(recompute と同じ),items45_{p}.csv.gz:K36,割れた・広い・もみ合い・候補なしは × にまとめた(元の値は raw の列),○(離れた)の扱い
+K38,step_bm2_derived.csv.gz,K38_main,,FIX_HISTORY 183・184。首の型は neck_is_extreme=○ かつ neck_head_out が×でない時だけ○。線の型は今のまま,step_bm2_derived.csv.gz:K38_name_only;step_bm2_derived.csv.gz:K38_with_line;step_bu_neck.csv.gz:neck_is_extreme;step_bu_neck.csv.gz:neck_head_out,首の型の「はっきりした形」は新しい絵でまだ確かめていない(183),首の型が×でも線の型もある行(K38_with_line は○)
+K39,items45_{p}.csv.gz,K39,,FIX_HISTORY 166(並べたが答えは付けない),step_be_{p}.csv.gz:K39_v1_half;step_be_{p}.csv.gz:K39_v2_last;step_be_{p}.csv.gz:K39_v3_name,どの線引きで答えにするか未決。型の名前は9割違う,付けられないのままにした
+K40,step_bs_k40.csv.gz,K40_harami,,FIX_HISTORY 180・184。はらみ足も数える(所有者の手順6),step_bi_table.csv.gz:k40_up_b;step_bm_derived.csv.gz:K40_h56;step_bm2_derived.csv.gz:K40_candle_name;step_bm2_derived.csv.gz:K40_zone_kind,この列の違い0は設計者がまだ別に確かめていない(180),
+K41,step_bm2_derived.csv.gz,K41_main,,FIX_HISTORY 184。K40 が○の行は K40 の足の名前、×の行は今の5分足(前の決まり),step_bm2_derived.csv.gz:K41_source;step_bm2_derived.csv.gz:K41_name;step_be_{p}.csv.gz:K41_k1_named,,
+K42,step_bi_table.csv.gz,k42_from_break_1atr,,手順BI,step_bi_table.csv.gz:k42_after_break_1atr;step_bi_table.csv.gz:k42_from_break_2atr;step_bi_table.csv.gz:k42_max_body_atr;items45_{p}.csv.gz:K42,,抜けた足を含むか
+K43,items45_{p}.csv.gz,K43,,直しの列は深さと回数(答えは作り直していない),step_bb6_rows.csv.gz:k43_returns_ok;step_bb6_rows.csv.gz:k43_depth_ok_movepre_scene;step_bb6_rows.csv.gz:k43_depth_ok_pierce_scene;step_bb6_rows.csv.gz:k43_depth_ok_movepre_m5;step_bb6_rows.csv.gz:k43_depth_ok_pierce_m5,照らし中(手順BV)。深さ・回数が答えに入らず全部 ○,深さの測り方(朝の質問 n)
+K44,step_be_{p}.csv.gz,K44,,FIX_HISTORY 166,,指標なしで同じ場面が出る事だけ。K49 の点は指標で変わる,
+K45,step_bi_table.csv.gz,k45_state_verdict,k45,手順BI。待ち→まだ、決まらない→分からない,step_bi_table.csv.gz:k45_wait;step_bi_table.csv.gz:k45_macd_zero;step_bi_table.csv.gz:k45_macd_cross;step_bi_table.csv.gz:k45_macd_hist;step_be_{p}.csv.gz:K45_v2_range_walk;items45_{p}.csv.gz:K45,K47 の指標の軸は前の K45(事実の表)のまま,
+K47,recompute,K47,,手順BM2 で作り直し(K31・K33・K40 の新しい答え)。ファンダ=K01_agree、指標=直した K45(k45_state_verdict)。リスク位置=K53 ○かつ利確2倍以上(FIX_HISTORY 185。step_bp_main にある行は e2 の値段),step_bm_items.csv.gz:K47,記録の項目なので ○ だけ,
+K48,recompute,K48,,手順BM2 で作り直し(K31・K33・K40 の新しい答え)。。ファンダ=K01_agree(FIX_HISTORY 185),step_bm_items.csv.gz:K48,,
+K49,recompute,K49,,手順BM2 で作り直し(K31・K33・K40 の新しい答え)。,step_bm_items.csv.gz:K49;step_bx_fix.csv.gz:K49_line2,線の軸が全行 ○ になる。指標の2軸で候補に上がる,m3 を主にした(指示)
+K50,recompute,K50,,手順BM2 で作り直し(K31・K33・K40 の新しい答え)。,step_bm_items.csv.gz:K50,問2 は全行 ○,問1 の m
+K52,step_bm_derived.csv.gz,K52_s6t10,,損切り s6・利確 t10 が行の時刻までで決まる(FIX_HISTORY 166 の主な組),,封(freeze)は s6×t10 では作っていない,値段が両方あれば ○ とした
+K53,step_bm_derived.csv.gz,K53_s6,,FIX_HISTORY 166。判定の式は step_ba_table と同じ,step_ba_{p}.csv.gz:K53_s2;step_ba2_{p}.csv.gz:K53_s5;step_bi_table.csv.gz:s786_pips;step_bi_table.csv.gz:s786A_pips;step_bi_table.csv.gz:s786S_pips;step_bi_table.csv.gz:sshoulder_pips;step_bi_table.csv.gz:cline_pips;step_bi_table.csv.gz:cline03_pips,照らし中(手順BV)。78.6%・右の肩・実体で切る形は BI の数字の列を並べただけ(○×なし),
+K54,step_bm_derived.csv.gz,K54_s6,,step_ba の K54(構造で置いた損切り=○)を s6 に当てた,step_ba_{p}.csv.gz:K54_s2,照らし中(手順BV)。構造で置くので必ず ○か置けない,
+K56,step_ba5_t10.csv.gz,K56_s6_t10,,FIX_HISTORY 160・166,step_ba3_{p}.csv.gz:K56_s6_t7;step_ba4_{p}.csv.gz:K56_s6_t9;step_ba4_{p}.csv.gz:K56_s7_t9,,
+K57,step_bm_derived.csv.gz,K57_t10,,t10 はチャートの線か 1 円(距離を伸ばして作らない),step_bm_derived.csv.gz:K57_t10_major,小さい1時間足の山谷を「主な線」と言えるか,小さい山谷も ○ とした
+K59,items45_{p}.csv.gz,K59,,結果を見ていない,,数えた後に書く(M703),

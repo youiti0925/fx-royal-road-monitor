@@ -1,0 +1,11 @@
+id,assumption,basis,status
+A1,"Up = last two swing highs and lows both rising; down = both falling; else none",K13 (HH+HL / LH+LL),owner has not confirmed
+A2,"Trend ends at a body close beyond the level; wick does not count; judged on the close of the label's own frame (H4 or H1)",K14,frame of the close is an AI assumption
+A3,"Level = most recent known swing high / low",task instruction; K14 says last pullback low / rally high (LHL / LLH),may differ from the materials (a swing low after the last high is not the pullback low)
+A4,"BRK-up / BRK-down is its own state, ended by a higher low (up) or lower high (down) formed after the break",task instruction; not in K14,AI assumption
+A5,"In BRK a body close beyond the opposite level switches to the other BRK",none (mirror of K14),AI assumption
+A6,"In L1 a mixed swing pattern also ends a trend (none), as in L0; literal K14 persistence is shown separately as L1k",K13 range vs K14 'continues until broken',materials unclear: ask the owner
+A7,"Swing sizes 2xATR14 reversal, 5-5, 10-10 candles (2-2 not tested)",K16 (owner must choose); 2xATR is not in the materials,owner undecided
+A8,"Candle-count swing: strictly higher than N highs on each side; same-type swings in a row keep the more extreme",none,AI assumption
+A9,"Forward measure 24 H1 bars in ATR, circular-shift baseline, yes needs p<0.05 in both years",none,AI assumption (diagnosis only)
+A10,"Entry E1 and exit RC+N in Part 2",not in the materials (as triple_dir),AI assumption

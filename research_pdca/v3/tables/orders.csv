@@ -1,0 +1,2830 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 6・半分 28・入っていない 11。 ※全部の条件での評価ではない。 入っていない: K05 K17 K18 K20 K23 K25 K27 K29 K30 K48 K59
+# 実験。結果(勝ち負け)は計算していない。観測専用 / READY通知不可 / 売買未使用。
+size,type,kind,line_tf,time_jst,side,line,entry,dist_line_pips,stop,stop_pips,target1,t1_pips,rr,flow,t2_pips,spread_pips,k03,k06,htf_side,drop
+BIG,flip,flip,H1,2022-03-17 00:50,buy,118.398,118.419,2.1,118.354,6.5,118.495,7.6,1.17,118.495,7.6,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,118.381,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2022-03-18 21:00,buy,119.025,119.043,1.8,118.981,6.2,119.128,8.5,1.37,119.128,8.5,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-03-18 16:55,buy,118.843,118.859,1.6,118.799,6.0,119.006,14.7,2.45,119.122,26.3,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,119.306,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,119.295,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,122.238,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,123.808,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,123.205,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,122.242,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,122.454,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,123.034,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,122.958,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-04-05 17:45,buy,122.859,122.873,1.4,122.771,10.2,122.998,12.5,1.23,125.106,223.3,0.5,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,124.05,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-04-07 21:35,buy,123.933,123.953,2.0,123.889,6.4,123.987,3.4,0.53,125.106,115.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,124.003,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,124.227,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,124.677,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,126.015,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,126.539,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,128.641,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-04-28 10:55,buy,128.707,128.732,2.5,128.644,8.8,128.893,16.1,1.83,129.408,67.6,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,128.692,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,128.867,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-04-28 03:15,buy,128.225,128.234,0.9,128.181,5.3,128.591,35.7,6.74,129.408,117.4,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,128.203,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,127.683,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,128.591,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,130.477,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.35,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.292,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.203,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.206,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.187,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.385,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-05-06 13:30,buy,130.559,130.589,3.0,130.515,7.4,130.653,6.4,0.86,131.253,66.4,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,,buy,130.81,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.71,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.579,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,130.55,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,129.358,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,129.454,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,129.403,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,128.297,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-05-31 11:50,buy,128.057,128.067,1.0,127.996,7.1,128.341,27.4,3.86,131.347,328.0,0.4,unknown,急騰,1,
+BIG,flip,flip,H1,2022-05-31 14:25,buy,127.928,127.958,3.0,127.884,7.4,128.341,38.3,5.18,131.347,338.9,0.4,unknown,急騰,1,
+BIG,flip,flip,H1,2022-05-31 14:25,buy,127.943,127.958,1.5,127.899,5.9,128.341,38.3,6.49,131.347,338.9,0.4,unknown,急騰,1,same_minute
+BIG,flip,flip,H1,2022-05-31 11:20,buy,128.087,128.106,1.9,128.043,6.3,128.341,23.5,3.73,131.347,324.1,0.4,unknown,急騰,1,
+BIG,flip,flip,H1,,buy,127.296,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,127.495,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,127.582,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,127.192,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,127.198,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-05-30 09:00,buy,127.254,127.278,2.4,127.21,6.8,127.346,6.8,1.0,131.347,406.9,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-05-30 20:25,buy,127.346,127.372,2.6,127.302,7.0,127.435,6.3,0.9,131.347,397.5,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,127.826,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,128.341,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,128.892,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,130.241,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,134.386,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.668,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.82,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.958,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.678,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.642,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.441,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,135.147,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,135.214,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,136.627,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.303,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.227,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.302,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-06-28 07:10,buy,135.4,135.419,1.9,135.349,7.0,135.49,7.1,1.01,136.713,129.4,1.1,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,135.551,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,135.592,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,136.319,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-06-29 19:30,buy,136.384,136.398,1.4,136.339,5.9,136.532,13.4,2.27,136.713,31.5,0.5,unknown,なし,1,
+BIG,flip,flip,H1,,buy,136.81,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.442,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,135.987,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-05 00:35,buy,135.688,135.7,1.2,135.643,5.7,135.755,5.5,0.96,137.003,130.3,0.5,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,135.775,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.362,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.695,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-08 04:40,buy,136.005,136.02,1.5,135.957,6.3,136.107,8.7,1.38,137.003,98.3,0.8,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,136.13,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.221,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.107,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.149,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,136.566,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,137.531,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.437,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-21 09:00,buy,138.393,138.421,2.8,138.347,7.4,138.472,5.1,0.69,139.388,96.7,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,138.376,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-21 10:30,buy,138.333,138.34,0.7,138.289,5.1,138.554,21.4,4.2,139.388,104.8,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,138.554,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-25 21:55,buy,136.609,136.631,2.2,136.565,6.6,136.732,10.1,1.53,139.388,275.7,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,136.787,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-07-27 07:20,buy,136.844,136.869,2.5,136.798,7.1,136.965,9.6,1.35,139.388,251.9,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,137.143,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.672,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.594,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,133.559,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,133.901,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.55,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,134.423,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,133.472,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-08-10 03:45,buy,135.112,135.133,2.1,135.068,6.5,135.191,5.8,0.89,139.388,425.5,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,135.16,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-08-10 10:00,buy,135.19,135.22,3.0,135.083,13.7,135.303,8.3,0.61,139.388,416.8,0.7,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,137.041,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,137.244,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-08-26 17:20,buy,136.955,136.977,2.2,136.911,6.6,137.127,15.0,2.27,137.707,73.0,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,137.127,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.845,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,138.894,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2022-09-05 21:55,buy,140.556,140.576,2.0,140.512,6.4,140.651,7.5,1.17,140.801,22.5,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,140.595,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,144.559,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,144.443,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.823,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.768,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,143.492,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.853,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,144.684,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,143.802,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-09-20 18:40,buy,143.692,143.71,1.8,143.648,6.2,143.818,10.8,1.74,144.991,128.1,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-09-21 00:50,buy,143.643,143.668,2.5,143.599,6.9,143.922,25.4,3.68,144.991,132.3,0.4,unknown,なし,1,
+BIG,flip,flip,H1,2022-09-21 13:55,buy,143.922,143.95,2.8,143.878,7.2,144.004,5.4,0.75,144.991,104.1,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,144.077,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.587,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,144.789,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-10-03 14:15,buy,144.902,144.929,2.7,144.855,7.4,144.957,2.8,0.38,145.9,97.1,0.7,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-10-03 08:55,buy,144.83,144.852,2.2,144.785,6.7,144.886,3.4,0.51,145.9,104.8,0.5,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-10-03 09:10,buy,144.812,144.842,3.0,144.752,9.0,144.886,4.4,0.49,145.9,105.8,0.7,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,144.771,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,145.325,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-10-07 01:45,buy,144.918,144.942,2.4,144.874,6.8,145.077,13.5,1.99,145.9,95.8,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-10-07 01:45,buy,144.936,144.942,0.6,144.892,5.0,145.077,13.5,2.7,145.9,95.8,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,144.845,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2022-10-06 20:45,buy,144.701,144.719,1.8,144.647,7.2,144.776,5.7,0.79,145.9,118.1,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-10-08 00:10,buy,145.139,145.144,0.5,145.079,6.5,145.257,11.3,1.74,145.9,75.6,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,145.084,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-10-08 05:20,buy,145.349,145.373,2.4,145.303,7.0,145.442,6.9,0.99,145.9,52.7,0.6,unknown,なし,1,week
+BIG,flip,flip,H1,2022-10-11 01:10,buy,145.669,145.686,1.7,145.625,6.1,145.804,11.8,1.93,145.9,21.4,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2022-10-12 04:30,buy,145.804,145.827,2.3,145.76,6.7,145.898,7.1,1.06,145.9,7.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,146.936,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,147.86,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.28,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.0,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,145.91,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,134.971,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,134.863,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,134.355,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.108,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-04-24 22:05,buy,134.492,134.512,2.0,134.446,6.6,134.73,21.8,3.3,135.137,62.5,0.6,unknown,なし,1,
+BIG,flip,flip,H1,,buy,134.73,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-04-28 00:35,buy,133.943,133.965,2.2,133.898,6.7,134.198,23.3,3.48,135.137,117.2,0.5,unknown,なし,1,
+BIG,flip,flip,H1,,buy,135.706,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.881,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,134.354,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,135.125,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.299,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.226,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.175,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.324,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-05-10 15:55,buy,135.36,135.38,2.0,135.314,6.6,135.47,9.0,1.36,137.773,239.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,135.338,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,135.47,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-05-12 16:50,buy,134.843,134.872,2.9,134.799,7.3,134.902,3.0,0.41,137.773,290.1,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,134.588,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-05-15 08:15,buy,135.755,135.783,2.8,135.707,7.6,135.819,3.6,0.47,137.773,199.0,0.8,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,136.323,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-05-23 09:00,buy,138.655,138.668,1.3,138.609,5.9,138.8,13.2,2.24,138.8,13.2,0.6,unknown,なし,1,
+BIG,flip,flip,H1,2023-05-24 16:30,buy,138.637,138.644,0.7,138.587,5.7,138.732,8.8,1.54,138.91,26.6,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,139.92,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.95,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.054,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,140.265,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-06-06 22:20,buy,139.658,139.679,2.1,139.612,6.7,139.896,21.7,3.24,140.931,125.2,0.5,unknown,なし,1,
+BIG,flip,flip,H1,,buy,139.993,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-06-14 04:30,buy,140.249,140.26,1.1,140.205,5.5,140.307,4.7,0.85,140.931,67.1,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,,buy,139.723,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.646,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.764,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.664,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,140.307,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-06-16 07:15,buy,140.202,140.22,1.8,140.133,8.7,141.504,128.4,14.76,141.504,128.4,0.9,unknown,急騰,1,
+BIG,flip,flip,H1,2023-06-21 14:40,buy,141.751,141.781,3.0,141.706,7.5,141.862,8.1,1.08,142.251,47.0,0.5,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,143.71,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.76,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.832,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.954,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.116,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,139.157,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,138.904,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.404,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,138.925,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,139.134,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-07-21 07:40,buy,139.994,140.021,2.7,139.941,8.0,140.496,47.5,5.94,145.071,505.0,1.3,unknown,なし,1,
+BIG,flip,flip,H1,,buy,140.496,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,141.952,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,141.844,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,141.621,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,141.743,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,141.187,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,140.696,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,140.485,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,141.319,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,141.073,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.692,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.843,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,143.545,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-08-03 00:30,buy,143.348,143.356,0.8,143.216,14.0,143.474,11.8,0.84,145.071,171.5,0.7,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,143.474,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,143.888,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,142.883,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,142.929,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,143.434,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,143.492,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,144.106,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,144.894,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,145.691,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,146.3,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-08-22 16:45,buy,145.764,145.785,2.1,145.719,6.6,146.401,61.6,9.33,146.56,77.5,0.5,unknown,なし,1,
+BIG,flip,flip,H1,,buy,145.626,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,146.134,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-08-25 16:50,buy,145.931,145.957,2.6,145.883,7.4,146.256,29.9,4.04,146.56,60.3,0.8,unknown,なし,1,
+BIG,flip,flip,H1,,buy,145.758,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-08-25 08:25,buy,145.959,145.987,2.8,145.915,7.2,146.009,2.2,0.31,146.56,57.3,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,2023-08-26 03:15,buy,146.256,146.277,2.1,146.193,8.4,146.634,35.7,4.25,146.634,35.7,0.6,unknown,なし,1,
+BIG,flip,flip,H1,2023-09-05 10:15,buy,146.535,146.564,2.9,146.47,9.4,146.62,5.6,0.6,147.375,81.1,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,146.291,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,146.227,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,145.7,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,145.627,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,146.293,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,147.612,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-09-08 17:30,buy,147.382,147.389,0.7,147.338,5.1,147.455,6.6,1.29,147.872,48.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,146.982,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-09-13 15:50,buy,147.233,147.262,2.9,147.188,7.4,147.446,18.4,2.49,147.872,61.0,0.5,unknown,なし,1,
+BIG,flip,flip,H1,2023-09-14 01:00,buy,147.446,147.462,1.6,147.378,8.4,147.602,14.0,1.67,147.872,41.0,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-09-15 17:55,buy,147.746,147.775,2.9,147.702,7.3,147.817,4.2,0.58,147.872,9.7,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,147.768,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-09-20 19:30,buy,147.894,147.924,3.0,147.848,7.6,148.166,24.2,3.18,148.166,24.2,0.6,unknown,なし,1,
+BIG,flip,flip,H1,,buy,149.1,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,149.5,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,149.509,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.317,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-10-09 10:15,buy,149.116,149.133,1.7,148.973,16.0,149.361,22.8,1.42,150.16,102.7,0.4,unknown,なし,1,gap
+BIG,flip,flip,H1,,buy,149.533,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-10-12 04:10,buy,149.223,149.227,0.4,149.179,4.8,149.323,9.6,2.0,150.16,93.3,0.4,unknown,なし,1,
+BIG,flip,flip,H1,,buy,149.097,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-10-12 08:25,buy,148.971,149.001,3.0,148.926,7.5,149.323,32.2,4.29,150.16,115.9,0.5,unknown,なし,1,
+BIG,flip,flip,H1,,buy,149.272,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-10-19 06:55,buy,149.829,149.842,1.3,149.76,8.2,149.938,9.6,1.17,150.16,31.8,1.2,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-10-18 03:50,buy,149.776,149.782,0.6,149.732,5.0,149.85,6.8,1.36,150.16,37.8,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,,buy,149.63,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.615,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-10-18 03:50,buy,149.762,149.782,2.0,149.718,6.4,149.85,6.8,1.06,150.16,37.8,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,,buy,149.631,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.85,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.938,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.96,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-10-26 02:55,buy,149.992,150.007,1.5,149.923,8.4,150.049,4.2,0.5,150.16,15.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-10-26 02:55,buy,149.99,150.007,1.7,149.923,8.4,150.049,4.2,0.5,150.16,15.3,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-10-25 01:50,buy,149.788,149.8,1.2,149.732,6.8,149.929,12.9,1.9,150.16,36.0,0.4,unknown,急騰,1,rr
+BIG,flip,flip,H1,,buy,149.929,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.926,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.945,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,buy,149.815,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,buy,149.855,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-11-10 20:05,buy,151.396,151.421,2.5,151.35,7.1,151.485,6.4,0.9,151.723,30.2,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,151.38,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-11-07 23:50,buy,150.58,150.597,1.7,150.525,7.2,150.691,9.4,1.31,151.723,112.6,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,150.545,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,150.426,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,150.691,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-11-09 05:35,buy,150.987,151.002,1.5,150.943,5.9,151.057,5.5,0.93,151.723,72.1,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-11-10 02:55,buy,151.057,151.084,2.7,151.013,7.1,151.097,1.3,0.18,151.723,63.9,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,151.185,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-11-10 21:40,buy,151.387,151.405,1.8,151.343,6.2,151.489,8.4,1.35,151.723,31.8,0.4,unknown,なし,1,rr
+BIG,flip,flip,H1,2023-11-16 22:45,buy,150.792,150.822,3.0,150.748,7.4,151.43,60.8,8.22,151.908,108.6,0.4,unknown,急騰,1,
+BIG,flip,flip,H1,,buy,150.756,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.873,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.451,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,buy,148.595,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,149.353,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,147.905,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-12-05 02:20,buy,147.113,147.136,2.3,147.067,6.9,147.248,11.2,1.62,151.908,477.2,0.6,unknown,なし,1,rr
+BIG,flip,flip,H1,,buy,148.3,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.53,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.301,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.547,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,147.878,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,147.933,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,buy,148.087,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,115.055,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,114.968,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-02-21 20:10,sell,114.87,114.862,0.8,114.914,5.2,114.8,6.2,1.19,114.789,7.3,0.4,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,114.875,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,114.989,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-02-24 06:05,sell,114.992,114.986,0.6,115.04,5.4,114.926,6.0,1.11,114.498,48.8,0.4,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,132.911,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,139.643,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,138.727,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,139.039,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,139.211,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-11-24 11:15,sell,138.873,138.863,1.0,138.918,5.5,138.718,14.5,2.64,137.657,120.6,0.5,unknown,急落,1,K08
+BIG,flip,flip,H1,,sell,140.155,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,141.08,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,140.909,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,sell,141.065,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,138.043,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,139.003,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,137.865,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.289,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2022-12-09 13:45,sell,135.962,135.942,2.0,136.008,6.6,135.763,17.9,2.71,133.619,232.3,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,2022-12-08 10:15,sell,136.788,136.771,1.7,136.834,6.3,136.215,55.6,8.83,133.619,315.2,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,136.215,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,136.572,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.308,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,135.763,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.602,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.614,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,134.65,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.284,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,134.507,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,134.518,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,136.176,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.952,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.821,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,sell,135.767,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.75,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,131.637,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.148,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.437,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.3,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,sell,132.632,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.736,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,sell,133.397,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,sell,133.467,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.381,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-01-03 04:05,sell,130.765,130.757,0.8,130.869,11.2,130.718,3.9,0.35,130.563,19.4,6.4,unknown,なし,1,spread
+BIG,flip,flip,H1,,sell,130.045,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-01-04 20:50,sell,130.579,130.554,2.5,130.644,9.0,129.926,62.8,6.98,129.504,105.0,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,129.926,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.683,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.306,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,sell,131.531,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,131.383,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.063,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,sell,128.206,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,127.988,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-01-25 22:00,sell,129.725,129.699,2.6,129.772,7.3,129.556,14.3,1.96,127.215,248.4,0.7,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,129.862,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-01-26 09:45,sell,129.26,129.247,1.3,129.306,5.9,129.146,10.1,1.71,127.215,203.2,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,129.021,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,129.494,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,129.555,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-01-30 14:35,sell,129.619,129.601,1.8,129.692,9.1,129.198,40.3,4.43,127.215,238.6,0.9,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,130.039,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,129.742,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-02-01 22:00,sell,129.859,129.847,1.2,129.904,5.7,129.661,18.6,3.26,127.215,263.2,0.5,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,128.444,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.58,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,131.691,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,130.469,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.723,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.596,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.736,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.341,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,134.052,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-02-23 00:05,sell,134.55,134.52,3.0,134.595,7.5,134.392,12.8,1.71,127.215,730.5,0.5,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,134.703,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-03-01 04:15,sell,135.997,135.97,2.7,136.043,7.3,135.733,23.7,3.25,127.215,875.5,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,135.912,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,136.111,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-03-01 22:30,sell,135.733,135.71,2.3,135.777,6.7,135.255,45.5,6.79,127.215,849.5,0.4,unknown,急落,1,K08
+BIG,flip,flip,H1,,sell,135.255,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,2023-03-03 19:35,sell,136.233,136.221,1.2,136.306,8.5,136.116,10.5,1.24,127.215,900.6,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,135.801,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,135.362,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.634,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.537,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.932,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,135.811,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,134.109,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,133.519,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.279,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,133.026,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,133.183,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.212,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.497,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.717,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.554,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.538,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.035,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,,sell,131.788,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,130.415,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,130.315,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.199,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.316,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.682,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.618,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.2,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.168,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,132.504,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,131.521,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,131.301,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,132.97,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-04-14 03:30,sell,132.73,132.723,0.7,132.774,5.1,132.019,70.4,13.8,129.638,308.5,0.4,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,132.94,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,2023-04-18 22:30,sell,134.271,134.265,0.6,134.34,7.5,133.861,40.4,5.39,129.638,462.7,0.4,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,146.679,,,,,,,,,,,,,,nosign_touch
+BIG,flip,flip,H1,,sell,146.556,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,146.894,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,142.493,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,146.051,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,144.724,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,145.182,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,141.427,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2023-12-22 02:10,sell,142.245,142.221,2.4,142.293,7.2,142.043,17.8,2.47,140.949,127.2,0.8,unknown,なし,1,K08
+BIG,flip,flip,H1,2023-12-20 14:15,sell,143.529,143.512,1.7,143.574,6.2,143.364,14.8,2.39,140.949,256.3,0.5,unknown,急騰,1,K08
+BIG,flip,flip,H1,,sell,143.261,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,142.804,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-12-22 09:50,sell,142.043,142.015,2.8,142.089,7.4,141.861,15.4,2.08,140.949,106.6,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,141.861,,,,,,,,,,,,,,outzone
+BIG,flip,flip,H1,2023-12-28 02:25,sell,142.188,142.158,3.0,142.234,7.6,141.826,33.2,4.37,140.949,120.9,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,142.235,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,142.299,,,,,,,,,,,,,,noreturn
+BIG,flip,flip,H1,,sell,143.805,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,144.085,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,2024-01-09 13:20,sell,143.66,143.632,2.8,143.721,8.9,143.423,20.9,2.35,140.249,338.3,0.6,unknown,なし,1,K08
+BIG,flip,flip,H1,,sell,145.277,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,145.207,,,,,,,,,,,,,,failed
+BIG,flip,flip,H1,,sell,144.84,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,buy,125.398,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,132.123,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,145.368,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,134.476,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,133.746,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,139.401,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,140.441,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,buy,139.563,,,,,,,,,,,,,,ran
+BIG,pattern,hs,M5,,buy,140.247,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,143.408,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,144.521,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,2023-08-15 12:25,buy,145.477,145.499,2.2,145.43,6.9,145.63,13.1,1.9,145.594,9.5,0.7,unknown,なし,1,rr
+BIG,pattern,double,M5,,buy,145.92,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,145.407,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,buy,147.517,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,147.297,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,buy,146.185,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,buy,149.427,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,2023-12-04 11:45,buy,146.494,146.511,1.7,146.448,6.3,146.762,25.1,3.98,151.908,539.7,0.6,unknown,なし,1,
+BIG,pattern,double,M5,2024-01-18 18:00,buy,147.883,147.904,2.1,147.836,6.8,148.082,17.8,2.62,148.526,62.2,0.7,unknown,なし,1,
+BIG,pattern,double,M5,2022-02-22 12:45,sell,114.631,114.613,1.8,114.675,6.2,114.466,14.7,2.37,114.498,11.5,0.4,unknown,なし,1,K08
+BIG,pattern,hs,M5,,sell,137.5,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,sell,132.5,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,127.962,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,136.616,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,131.836,,,,,,,,,,,,,,failed
+BIG,pattern,double,M5,,sell,144.963,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,141.883,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,143.459,,,,,,,,,,,,,,ran
+BIG,pattern,double,M5,,sell,145.163,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-03-17 00:50,buy,118.398,118.419,2.1,118.354,6.5,118.495,7.6,1.17,118.495,7.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,118.381,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2022-03-18 21:00,buy,119.025,119.043,1.8,118.981,6.2,119.128,8.5,1.37,119.128,8.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,2022-03-18 16:55,buy,118.843,118.859,1.6,118.799,6.0,119.006,14.7,2.45,119.122,26.3,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,119.306,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,119.295,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,122.238,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,123.808,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,123.205,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,122.242,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,122.454,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,123.034,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,122.958,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2022-04-05 17:45,buy,122.859,122.873,1.4,122.771,10.2,122.998,12.5,1.23,125.106,223.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,124.05,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-04-07 21:35,buy,123.933,123.953,2.0,123.889,6.4,123.987,3.4,0.53,125.106,115.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,124.003,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,124.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,124.677,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,126.015,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,buy,126.539,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,128.641,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-04-28 10:55,buy,128.707,128.732,2.5,128.644,8.8,128.893,16.1,1.83,129.408,67.6,0.6,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,128.692,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,128.867,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2022-04-28 03:15,buy,128.225,128.234,0.9,128.181,5.3,128.591,35.7,6.74,129.408,117.4,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,128.203,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,127.683,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,128.591,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,130.477,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.35,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.292,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.203,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.206,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.187,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.385,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-05-06 13:30,buy,130.559,130.589,3.0,130.515,7.4,130.653,6.4,0.86,131.253,66.4,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,,buy,130.81,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.71,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.579,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,130.55,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,129.358,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,129.454,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.386,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.668,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.82,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.958,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.678,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.642,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.441,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,135.147,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,135.214,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,136.627,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.303,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.302,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-06-28 07:10,buy,135.4,135.419,1.9,135.349,7.0,135.49,7.1,1.01,136.713,129.4,1.1,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,135.551,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,135.592,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,136.319,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-06-29 19:30,buy,136.384,136.398,1.4,136.339,5.9,136.532,13.4,2.27,136.713,31.5,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,136.81,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.442,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,135.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-05 00:35,buy,135.688,135.7,1.2,135.643,5.7,135.755,5.5,0.96,137.003,130.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,135.775,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.362,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.695,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-08 04:40,buy,136.005,136.02,1.5,135.957,6.3,136.107,8.7,1.38,137.003,98.3,0.8,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,136.13,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.221,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.149,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.566,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,137.531,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,138.437,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-21 09:00,buy,138.393,138.421,2.8,138.347,7.4,138.472,5.1,0.69,139.388,96.7,0.6,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,138.376,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-21 10:30,buy,138.333,138.34,0.7,138.289,5.1,138.554,21.4,4.2,139.388,104.8,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,138.554,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-25 21:55,buy,136.609,136.631,2.2,136.565,6.6,136.732,10.1,1.53,139.388,275.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,137.041,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,137.244,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2022-08-26 17:20,buy,136.955,136.977,2.2,136.911,6.6,137.127,15.0,2.27,137.707,73.0,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,137.127,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,138.845,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,buy,138.894,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2022-09-05 21:55,buy,140.556,140.576,2.0,140.512,6.4,140.651,7.5,1.17,140.801,22.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,140.595,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,144.559,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,144.443,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,142.823,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,142.768,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,143.492,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,142.853,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,144.684,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,143.802,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-09-20 18:40,buy,143.692,143.71,1.8,143.648,6.2,143.818,10.8,1.74,144.991,128.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,2022-09-21 00:50,buy,143.643,143.668,2.5,143.599,6.9,143.922,25.4,3.68,144.991,132.3,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,2022-09-21 13:55,buy,143.922,143.95,2.8,143.878,7.2,144.004,5.4,0.75,144.991,104.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,144.077,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,142.587,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,144.789,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-10-03 14:15,buy,144.902,144.929,2.7,144.855,7.4,144.957,2.8,0.38,145.9,97.1,0.7,unknown,なし,1,rr
+SMALL,flip,flip,H1,2022-10-03 08:55,buy,144.83,144.852,2.2,144.785,6.7,144.886,3.4,0.51,145.9,104.8,0.5,unknown,なし,1,rr
+SMALL,flip,flip,H1,2022-10-03 09:10,buy,144.812,144.842,3.0,144.752,9.0,144.886,4.4,0.49,145.9,105.8,0.7,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,144.771,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-10-07 01:45,buy,144.918,144.942,2.4,144.874,6.8,145.077,13.5,1.99,145.325,38.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,2022-10-07 01:45,buy,144.936,144.942,0.6,144.892,5.0,145.077,13.5,2.7,145.325,38.3,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,144.845,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2022-10-06 20:45,buy,144.701,144.719,1.8,144.647,7.2,144.776,5.7,0.79,145.325,60.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,145.084,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-02-09 00:25,buy,131.379,131.398,1.9,131.335,6.3,131.493,9.5,1.51,132.904,150.6,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,H1,,buy,131.538,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.012,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.539,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.923,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2023-03-03 15:40,buy,136.471,136.495,2.4,136.405,9.0,137.102,60.7,6.74,137.102,60.7,0.6,unknown,なし,-1,K08
+SMALL,flip,flip,H1,2023-03-02 17:40,buy,136.442,136.462,2.0,136.396,6.6,136.874,41.2,6.24,136.918,45.6,0.6,unknown,急騰,-1,K08
+SMALL,flip,flip,H1,,buy,136.322,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.418,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,136.048,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.19,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,136.098,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,136.177,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-03-10 12:50,buy,136.482,136.5,1.8,136.39,11.0,136.756,25.6,2.33,137.911,141.1,0.7,unknown,なし,-1,K08
+SMALL,flip,flip,H1,,buy,133.375,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,133.394,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,133.836,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.971,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,buy,134.863,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,buy,134.355,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.108,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-04-24 22:05,buy,134.492,134.512,2.0,134.446,6.6,134.73,21.8,3.3,135.137,62.5,0.6,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,134.73,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2023-04-28 00:35,buy,133.943,133.965,2.2,133.898,6.7,134.198,23.3,3.48,135.137,117.2,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,135.706,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.881,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,134.354,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,135.125,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.226,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.175,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,135.47,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2023-05-12 16:50,buy,134.843,134.872,2.9,134.799,7.3,134.902,3.0,0.41,137.773,290.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,134.588,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-05-15 08:15,buy,135.755,135.783,2.8,135.707,7.6,135.819,3.6,0.47,137.773,199.0,0.8,unknown,なし,1,rr
+SMALL,flip,flip,H1,2023-05-23 09:00,buy,138.655,138.668,1.3,138.609,5.9,138.8,13.2,2.24,138.8,13.2,0.6,unknown,なし,1,
+SMALL,flip,flip,H1,2023-05-24 16:30,buy,138.637,138.644,0.7,138.587,5.7,138.732,8.8,1.54,138.91,26.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,139.92,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,139.95,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,139.054,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,140.265,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-06-06 22:20,buy,139.658,139.679,2.1,139.612,6.7,139.896,21.7,3.24,140.931,125.2,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,139.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-06-14 04:30,buy,140.249,140.26,1.1,140.205,5.5,140.307,4.7,0.85,140.931,67.1,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,,buy,139.723,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,139.646,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,139.764,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,139.664,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,140.307,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-06-16 07:15,buy,140.202,140.22,1.8,140.133,8.7,141.504,128.4,14.76,141.504,128.4,0.9,unknown,急騰,1,
+SMALL,flip,flip,H1,2023-06-21 14:40,buy,141.751,141.781,3.0,141.706,7.5,141.862,8.1,1.08,142.251,47.0,0.5,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,143.71,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-08-03 00:30,buy,143.348,143.356,0.8,143.216,14.0,143.474,11.8,0.84,143.545,18.9,0.7,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,142.883,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,142.929,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,143.434,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,143.492,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,145.691,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,146.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-08-22 16:45,buy,145.764,145.785,2.1,145.719,6.6,146.401,61.6,9.33,146.56,77.5,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,145.626,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,146.134,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-08-25 16:50,buy,145.931,145.957,2.6,145.883,7.4,146.256,29.9,4.04,146.56,60.3,0.8,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,145.758,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-08-25 08:25,buy,145.959,145.987,2.8,145.915,7.2,146.009,2.2,0.31,146.56,57.3,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,2023-08-26 03:15,buy,146.256,146.277,2.1,146.193,8.4,146.634,35.7,4.25,146.634,35.7,0.6,unknown,なし,1,
+SMALL,flip,flip,H1,2023-09-05 10:15,buy,146.535,146.564,2.9,146.47,9.4,146.62,5.6,0.6,147.375,81.1,0.6,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,146.291,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,146.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,145.7,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,145.627,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,146.293,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,147.612,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-09-08 17:30,buy,147.382,147.389,0.7,147.338,5.1,147.455,6.6,1.29,147.872,48.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,146.982,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2023-09-13 15:50,buy,147.233,147.262,2.9,147.188,7.4,147.446,18.4,2.49,147.872,61.0,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,2023-09-14 01:00,buy,147.446,147.462,1.6,147.378,8.4,147.602,14.0,1.67,147.872,41.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,2023-09-15 17:55,buy,147.746,147.775,2.9,147.702,7.3,147.817,4.2,0.58,147.872,9.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,H1,,buy,147.768,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-09-20 19:30,buy,147.894,147.924,3.0,147.848,7.6,148.166,24.2,3.18,148.166,24.2,0.6,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,149.1,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,buy,149.5,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,buy,149.509,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,149.317,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-10-09 10:15,buy,149.116,149.133,1.7,148.973,16.0,149.361,22.8,1.42,150.16,102.7,0.4,unknown,なし,1,gap
+SMALL,flip,flip,H1,,buy,149.533,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-10-12 04:10,buy,149.223,149.227,0.4,149.179,4.8,149.323,9.6,2.0,150.16,93.3,0.4,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,149.097,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-10-12 08:25,buy,148.971,149.001,3.0,148.926,7.5,149.323,32.2,4.29,150.16,115.9,0.5,unknown,なし,1,
+SMALL,flip,flip,H1,,buy,149.272,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2023-10-19 06:55,buy,149.829,149.842,1.3,149.76,8.2,149.938,9.6,1.17,150.16,31.8,1.2,unknown,なし,1,rr
+SMALL,flip,flip,H1,2023-10-18 03:50,buy,149.776,149.782,0.6,149.732,5.0,149.85,6.8,1.36,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,,buy,149.63,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,149.615,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-10-18 03:50,buy,149.762,149.782,2.0,149.718,6.4,149.85,6.8,1.06,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,,buy,149.631,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,149.85,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-10-25 01:50,buy,149.788,149.8,1.2,149.732,6.8,149.929,12.9,1.9,149.992,19.2,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,H1,,buy,149.929,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,149.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,149.945,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2024-01-15 20:45,buy,145.565,145.58,1.5,145.517,6.3,145.824,24.4,3.87,146.413,83.3,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,H1,,buy,145.942,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,buy,148.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,148.53,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,148.301,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,148.547,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,147.878,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,147.933,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,buy,148.087,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,115.055,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,114.968,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-02-21 20:10,sell,114.87,114.862,0.8,114.914,5.2,114.8,6.2,1.19,114.789,7.3,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,H1,,sell,114.875,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,114.989,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-02-24 06:05,sell,114.992,114.986,0.6,115.04,5.4,114.926,6.0,1.11,114.498,48.8,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,H1,,sell,128.488,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,128.699,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,129.069,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,128.941,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,128.005,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-05-19 18:20,sell,127.894,127.87,2.4,127.966,9.6,127.8,7.0,0.73,127.516,35.4,0.4,unknown,急落,1,K08
+SMALL,flip,flip,H1,2022-05-23 14:35,sell,127.528,127.513,1.5,127.572,5.9,127.152,36.1,6.12,127.023,49.0,0.4,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,127.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-05-26 18:50,sell,126.796,126.775,2.1,126.842,6.7,126.551,22.4,3.34,126.361,41.4,0.4,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,127.119,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-07-28 09:25,sell,136.271,136.247,2.4,136.317,7.0,136.042,20.5,2.93,135.569,67.8,0.6,unknown,急落,1,K08
+SMALL,flip,flip,H1,,sell,136.282,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.527,,,,,,,,,,,,,,trend
+SMALL,flip,flip,H1,,sell,132.283,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,133.416,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.837,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,134.345,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,134.664,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,134.711,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.032,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.605,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.911,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,148.247,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,148.456,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,147.736,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,146.985,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-11-02 18:50,sell,147.162,147.136,2.6,147.227,9.1,147.024,11.2,1.23,145.104,203.2,0.5,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,146.82,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-11-09 04:20,sell,145.667,145.639,2.8,145.736,9.7,145.309,33.0,3.4,145.104,53.5,0.4,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,147.11,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,147.609,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2022-11-04 15:00,sell,147.974,147.969,0.5,148.039,7.0,147.829,14.0,2.0,145.104,286.5,0.7,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,146.551,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,146.078,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,146.309,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.643,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,138.727,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.039,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.211,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-11-24 11:15,sell,138.873,138.863,1.0,138.918,5.5,138.718,14.5,2.64,137.657,120.6,0.5,unknown,急落,-1,
+SMALL,flip,flip,H1,,sell,140.155,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,141.08,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,140.909,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,141.065,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,138.043,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.003,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,137.865,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.289,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2022-12-09 13:45,sell,135.962,135.942,2.0,136.008,6.6,135.763,17.9,2.71,133.619,232.3,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,2022-12-08 10:15,sell,136.788,136.771,1.7,136.834,6.3,136.215,55.6,8.83,133.619,315.2,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,136.215,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,136.572,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.308,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,135.763,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,135.602,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.614,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,134.65,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,135.284,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,134.507,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,134.518,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,136.176,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.952,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,136.821,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,135.767,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,135.75,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,131.637,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.148,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.437,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.3,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,sell,132.632,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.736,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,133.397,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,sell,133.467,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.381,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,2023-01-03 04:05,sell,130.765,130.757,0.8,130.869,11.2,130.718,3.9,0.35,130.563,19.4,6.4,unknown,なし,-1,spread
+SMALL,flip,flip,H1,,sell,130.045,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-01-04 20:50,sell,130.579,130.554,2.5,130.644,9.0,129.926,62.8,6.98,129.504,105.0,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,129.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,131.683,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,131.306,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,131.531,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,131.383,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.063,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,sell,128.206,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,127.988,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-01-25 22:00,sell,129.725,129.699,2.6,129.772,7.3,129.556,14.3,1.96,127.215,248.4,0.7,unknown,なし,-1,rr
+SMALL,flip,flip,H1,,sell,129.862,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-01-26 09:45,sell,129.26,129.247,1.3,129.306,5.9,129.146,10.1,1.71,127.215,203.2,0.6,unknown,なし,-1,rr
+SMALL,flip,flip,H1,,sell,129.021,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,129.494,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,129.555,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-01-30 14:35,sell,129.619,129.601,1.8,129.692,9.1,129.198,40.3,4.43,127.215,238.6,0.9,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,130.039,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,129.742,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2023-02-01 22:00,sell,129.859,129.847,1.2,129.904,5.7,129.661,18.6,3.26,127.215,263.2,0.5,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,128.444,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,133.183,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.497,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,131.788,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.199,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.316,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.682,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.618,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.2,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.168,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,132.504,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,131.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,131.301,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,132.97,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,138.364,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.746,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,140.732,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,140.834,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,140.156,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.921,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,139.378,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,148.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,148.888,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,149.195,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,149.438,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-11-27 22:30,sell,148.773,148.751,2.2,148.817,6.6,148.65,10.1,1.53,147.15,160.1,0.4,unknown,なし,1,K08
+SMALL,flip,flip,H1,2023-11-28 05:25,sell,148.65,148.623,2.7,148.694,7.1,148.542,8.1,1.14,147.15,147.3,0.4,unknown,なし,1,K08
+SMALL,flip,flip,H1,,sell,147.967,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,146.841,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-12-02 05:45,sell,146.863,146.836,2.7,146.939,10.3,146.659,17.7,1.72,146.659,17.7,0.4,unknown,急落,1,K08
+SMALL,flip,flip,H1,,sell,147.603,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,146.97,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,146.679,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,H1,,sell,146.556,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,147.006,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,,sell,146.894,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,142.493,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,146.051,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,144.724,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,145.182,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,141.427,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2023-12-22 02:10,sell,142.245,142.221,2.4,142.293,7.2,142.043,17.8,2.47,140.949,127.2,0.8,unknown,なし,-1,
+SMALL,flip,flip,H1,2023-12-20 14:15,sell,143.529,143.512,1.7,143.574,6.2,143.364,14.8,2.39,140.949,256.3,0.5,unknown,急騰,-1,K06
+SMALL,flip,flip,H1,,sell,143.261,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,142.804,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2023-12-22 09:50,sell,142.043,142.015,2.8,142.089,7.4,141.861,15.4,2.08,140.949,106.6,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,141.861,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,H1,2023-12-28 02:25,sell,142.188,142.158,3.0,142.234,7.6,141.826,33.2,4.37,140.949,120.9,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,142.235,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,142.299,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,H1,,sell,143.805,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,144.085,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,2024-01-09 13:20,sell,143.66,143.632,2.8,143.721,8.9,143.423,20.9,2.35,140.249,338.3,0.6,unknown,なし,-1,
+SMALL,flip,flip,H1,,sell,145.277,,,,,,,,,,,,,,failed
+SMALL,flip,flip,H1,,sell,145.207,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-16 10:25,buy,115.668,115.677,0.9,115.624,5.3,115.743,6.6,1.25,115.874,19.7,0.4,unknown,なし,0,rr
+SMALL,flip,flip,M15,2022-02-25 19:50,buy,115.351,115.367,1.6,115.307,6.0,115.396,2.9,0.48,115.695,32.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,115.609,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,115.5,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-03-09 05:10,buy,115.709,115.739,3.0,115.665,7.4,115.748,0.9,0.12,115.791,5.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-03-09 14:40,buy,115.748,115.768,2.0,115.704,6.4,115.923,15.5,2.42,115.923,15.5,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-03-09 20:55,buy,115.886,115.913,2.7,115.842,7.1,115.942,2.9,0.41,115.942,2.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,115.886,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-03-10 09:10,buy,115.898,115.927,2.9,115.854,7.3,115.947,2.0,0.27,115.947,2.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,116.035,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,116.995,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,116.968,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,117.833,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,118.025,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,118.031,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-03-17 00:50,buy,118.393,118.419,2.6,118.349,7.0,118.495,7.6,1.09,118.495,7.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,118.101,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-03-17 00:50,buy,118.398,118.419,2.1,118.354,6.5,118.495,7.6,1.17,118.495,7.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-03-16 17:40,buy,118.334,118.338,0.4,118.247,9.1,118.381,4.3,0.47,118.45,11.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,118.35,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,118.273,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,118.381,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-03-18 21:00,buy,119.025,119.043,1.8,118.981,6.2,119.128,8.5,1.37,119.128,8.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-03-18 16:55,buy,118.853,118.859,0.6,118.809,5.0,119.006,14.7,2.94,119.122,26.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2022-03-18 16:55,buy,118.843,118.859,1.6,118.799,6.0,119.006,14.7,2.45,119.122,26.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,118.67,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2022-03-18 17:45,buy,118.802,118.823,2.1,118.758,6.5,119.006,18.3,2.82,119.122,29.9,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-03-18 20:35,buy,119.006,119.017,1.1,118.962,5.5,119.128,11.1,2.02,119.128,11.1,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,119.203,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,119.306,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,119.295,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,119.279,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,119.276,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,119.242,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,120.814,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,120.823,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.158,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.164,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-03-24 07:10,buy,121.051,121.075,2.4,121.002,7.3,121.16,8.5,1.16,121.414,33.9,0.9,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,121.141,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.16,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.357,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.952,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.783,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,122.238,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.077,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.207,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.933,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.676,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.775,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.808,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-06 13:05,buy,123.752,123.775,2.3,123.625,15.0,124.05,27.5,1.83,125.106,133.1,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,122.837,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.951,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.205,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,122.079,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.042,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.242,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.052,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.454,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-01 19:25,buy,122.388,122.418,3.0,122.344,7.4,122.764,34.6,4.68,125.106,268.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,122.227,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,121.674,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,121.776,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.734,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,122.764,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.034,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-04 07:50,buy,122.654,122.671,1.7,122.607,6.4,122.732,6.1,0.95,125.106,243.5,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-04-04 20:35,buy,122.732,122.743,1.1,122.688,5.5,122.834,9.1,1.65,125.106,236.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,122.775,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-05 17:55,buy,122.802,122.823,2.1,122.758,6.5,122.998,17.5,2.69,125.106,228.3,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-04-05 17:30,buy,122.834,122.839,0.5,122.772,6.7,122.998,15.9,2.37,125.106,226.7,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,122.958,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-05 17:30,buy,122.824,122.839,1.5,122.772,6.7,122.998,15.9,2.37,125.106,226.7,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,122.836,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-05 17:55,buy,122.794,122.823,2.9,122.75,7.3,122.998,17.5,2.4,125.106,228.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2022-04-05 17:45,buy,122.859,122.873,1.4,122.771,10.2,122.998,12.5,1.23,125.106,223.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,122.998,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,122.987,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,123.003,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-07 09:10,buy,123.672,123.689,1.7,123.628,6.1,123.933,24.4,4.0,125.106,141.7,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,123.684,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,124.05,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,124.026,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,123.998,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-07 21:20,buy,123.946,123.967,2.1,123.902,6.5,123.987,2.0,0.31,125.106,113.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-04-07 21:35,buy,123.932,123.953,2.1,123.888,6.5,123.987,3.4,0.52,125.106,115.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-04-07 21:35,buy,123.933,123.953,2.0,123.889,6.4,123.987,3.4,0.53,125.106,115.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-04-07 17:00,buy,123.748,123.767,1.9,123.704,6.3,123.837,7.0,1.11,125.106,133.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-04-08 00:35,buy,123.844,123.866,2.2,123.8,6.6,124.003,13.7,2.08,125.106,124.0,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,124.003,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,124.002,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,124.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-08 20:40,buy,124.148,124.176,2.8,124.104,7.2,124.195,1.9,0.26,125.106,93.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,124.121,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,124.677,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,124.43,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,125.004,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,125.613,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,125.607,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-12 17:30,buy,125.564,125.591,2.7,125.52,7.1,125.64,4.9,0.69,125.771,18.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,125.601,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,125.327,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,125.64,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,125.651,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,125.71,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,125.699,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,125.591,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,125.469,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,125.447,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,126.015,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,125.99,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,125.992,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,126.494,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,126.539,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,126.421,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,126.488,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,126.672,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,126.667,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-25 07:40,buy,128.745,128.765,2.0,128.699,6.6,128.852,8.7,1.32,129.408,64.3,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,128.281,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-21 08:30,buy,127.918,127.94,2.2,127.808,13.2,128.224,28.4,2.15,129.408,146.8,0.5,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,128.224,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.476,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.641,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.272,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.382,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-04-28 10:55,buy,128.707,128.732,2.5,128.644,8.8,128.893,16.1,1.83,129.408,67.6,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,128.487,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.692,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.527,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.595,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.852,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,128.867,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,128.596,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-04-28 01:25,buy,128.338,128.365,2.7,128.294,7.1,128.591,22.6,3.18,129.408,104.3,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,128.502,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-28 03:15,buy,128.225,128.234,0.9,128.181,5.3,128.591,35.7,6.74,129.408,117.4,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,128.203,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,128.055,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,127.544,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,127.683,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,127.628,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-04-27 17:35,buy,127.829,127.838,0.9,127.772,6.6,128.009,17.1,2.59,129.408,157.0,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,128.101,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.197,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,128.591,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,128.893,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,131.127,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.132,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.955,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.8,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.496,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.383,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-02 16:00,buy,130.303,130.309,0.6,130.232,7.7,130.477,16.8,2.18,131.253,94.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,130.237,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.477,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.35,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.234,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.256,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.215,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-03 19:50,buy,130.057,130.082,2.5,130.013,6.9,130.292,21.0,3.04,131.253,117.1,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,130.292,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.189,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-04 17:30,buy,130.04,130.058,1.8,129.98,7.8,130.206,14.8,1.9,131.253,119.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,130.197,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.203,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.162,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.206,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-05 23:30,buy,130.157,130.169,1.2,130.092,7.7,130.336,16.7,2.17,131.253,108.4,0.5,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,130.187,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-05 23:25,buy,130.129,130.15,2.1,130.085,6.5,130.336,18.6,2.86,131.253,110.3,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,130.385,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.424,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,129.827,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-06 04:40,buy,130.008,130.037,2.9,129.963,7.4,130.559,52.2,7.05,131.253,121.6,0.5,unknown,急騰,1,
+SMALL,flip,flip,M15,2022-05-06 13:30,buy,130.559,130.589,3.0,130.515,7.4,130.653,6.4,0.86,131.253,66.4,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,130.288,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.81,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.696,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.71,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.633,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.786,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.957,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.069,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.438,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.579,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.55,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.501,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.283,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.902,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.849,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-13 17:25,buy,128.742,128.769,2.7,128.69,7.9,128.926,15.7,1.99,131.347,257.8,0.6,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2022-05-13 05:30,buy,128.342,128.351,0.9,128.298,5.3,128.455,10.4,1.96,131.347,299.6,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,128.412,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-13 07:40,buy,128.455,128.481,2.6,128.409,7.2,128.598,11.7,1.63,131.347,286.6,0.6,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,128.598,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.358,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,128.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.096,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.454,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.431,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.081,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.135,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,2022-05-17 13:05,buy,129.356,129.363,0.7,129.312,5.1,129.449,8.6,1.69,131.347,198.4,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-05-24 04:00,buy,127.883,127.896,1.3,127.839,5.7,127.918,2.2,0.39,131.347,345.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,129.883,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.879,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.873,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,129.894,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,130.741,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,130.828,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,132.672,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,132.675,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.152,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.299,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.31,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.189,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.223,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.005,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.386,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.7,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-14 08:15,buy,134.276,134.301,2.5,134.231,7.0,134.668,36.7,5.24,135.197,89.6,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,134.668,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.518,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.82,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.783,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.668,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.009,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-21 18:00,buy,135.298,135.311,1.3,135.237,7.4,135.511,20.0,2.7,135.59,27.9,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,135.14,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-20 11:45,buy,134.817,134.837,2.0,134.73,10.7,135.441,60.4,5.64,135.59,75.3,0.6,unknown,なし,1,gap
+SMALL,flip,flip,M15,,buy,134.833,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.958,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-16 15:20,buy,134.226,134.241,1.5,134.165,7.6,134.678,43.7,5.75,135.59,134.9,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,134.678,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.644,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.337,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,132.903,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,132.28,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,134.642,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.59,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.915,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.019,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.441,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-06-21 04:20,buy,135.103,135.109,0.6,135.059,5.0,135.143,3.4,0.68,135.59,48.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,135.147,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,135.143,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,135.207,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,135.214,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,135.144,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,136.627,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-23 02:25,buy,136.241,136.252,1.1,136.197,5.5,136.294,4.2,0.76,136.713,46.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-06-23 04:15,buy,136.191,136.2,0.9,136.146,5.4,136.303,10.3,1.91,136.713,51.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,136.303,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.198,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-29 15:15,buy,135.877,135.905,2.8,135.764,14.1,136.384,47.9,3.4,136.713,80.8,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,135.644,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,134.991,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.992,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.876,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.848,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.891,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.302,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.273,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-28 07:10,buy,135.4,135.419,1.9,135.349,7.0,135.49,7.1,1.01,136.713,129.4,1.1,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,135.22,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.932,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,135.173,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.551,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,135.487,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.49,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.592,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.319,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.314,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.265,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-06-29 19:30,buy,136.384,136.398,1.4,136.339,5.9,136.532,13.4,2.27,136.713,31.5,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,136.197,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.278,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.587,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.672,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.653,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.365,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.442,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-07-05 15:35,buy,136.127,136.15,2.3,136.075,7.5,136.322,17.2,2.29,137.003,85.3,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,135.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-05 00:35,buy,135.688,135.7,1.2,135.643,5.7,135.755,5.5,0.96,137.003,130.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,135.552,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.395,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.313,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.523,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.545,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.775,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.729,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.362,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.322,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.294,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.204,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.109,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-07 04:35,buy,135.922,135.951,2.9,135.875,7.6,136.003,5.2,0.68,137.003,105.2,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,135.767,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.497,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.695,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.502,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2022-07-08 04:40,buy,136.005,136.02,1.5,135.957,6.3,136.107,8.7,1.38,137.003,98.3,0.8,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-07-08 04:40,buy,136.003,136.02,1.7,135.955,6.5,136.107,8.7,1.34,137.003,98.3,0.8,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,136.13,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.805,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.221,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-08 01:30,buy,135.936,135.966,3.0,135.892,7.4,136.014,4.8,0.65,137.003,103.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,136.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.058,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.149,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.901,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,135.978,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.566,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.197,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.197,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-07-12 10:55,buy,137.085,137.102,1.7,137.013,8.9,137.753,65.1,7.31,137.753,65.1,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,137.158,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.431,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.457,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.446,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.531,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.853,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.874,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-14 07:15,buy,137.349,137.363,1.4,137.263,10.0,137.441,7.8,0.78,137.866,50.3,1.0,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,137.441,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,138.585,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.569,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.452,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.329,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.437,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.269,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-21 09:00,buy,138.393,138.421,2.8,138.347,7.4,138.472,5.1,0.69,139.388,96.7,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-07-20 10:10,buy,138.108,138.137,2.9,138.062,7.5,138.376,23.9,3.19,139.388,125.1,0.6,unknown,なし,1,
+SMALL,flip,flip,M15,2022-07-20 13:30,buy,138.018,138.034,1.6,137.974,6.0,138.226,19.2,3.2,139.388,135.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-07-20 00:10,buy,137.761,137.769,0.8,137.717,5.2,137.964,19.5,3.75,139.388,161.9,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,138.248,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.376,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-21 04:45,buy,138.226,138.255,2.9,138.182,7.3,138.291,3.6,0.49,139.388,113.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-07-21 10:30,buy,138.333,138.34,0.7,138.289,5.1,138.554,21.4,4.2,139.388,104.8,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,138.266,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-21 04:45,buy,138.23,138.255,2.5,138.186,6.9,138.291,3.6,0.52,139.388,113.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,138.291,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.306,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.554,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-21 17:25,buy,138.515,138.544,2.9,138.447,9.7,138.648,10.4,1.07,139.388,84.4,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-07-21 19:35,buy,138.655,138.662,0.7,138.6,6.2,138.876,21.4,3.45,139.388,72.6,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,137.558,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.249,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.28,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-25 21:55,buy,136.609,136.631,2.2,136.565,6.6,136.732,10.1,1.53,139.388,275.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-07-25 17:50,buy,136.32,136.335,1.5,136.276,5.9,136.478,14.3,2.42,139.388,305.3,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,136.478,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,,buy,135.591,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.303,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.007,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.528,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-23 15:25,buy,137.336,137.354,1.8,137.282,7.2,137.419,6.5,0.9,137.707,35.3,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-08-23 19:50,buy,137.419,137.433,1.4,137.375,5.8,137.548,11.5,1.98,137.707,27.4,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,137.548,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,136.884,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.041,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.954,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.851,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.244,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,137.144,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.208,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,137.201,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,136.857,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.789,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-26 17:20,buy,136.955,136.977,2.2,136.911,6.6,137.127,15.0,2.27,137.707,73.0,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2022-08-26 18:00,buy,136.89,136.918,2.8,136.844,7.4,137.127,20.9,2.82,137.707,78.9,0.6,unknown,なし,1,
+SMALL,flip,flip,M15,2022-08-26 08:40,buy,136.552,136.572,2.0,136.506,6.6,136.595,2.3,0.35,137.707,113.5,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,136.793,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.127,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.041,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.453,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-08-27 05:35,buy,137.458,137.487,2.9,137.408,7.9,137.494,0.7,0.09,137.707,22.0,1.0,unknown,なし,1,week
+SMALL,flip,flip,M15,,buy,138.696,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.774,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.386,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.812,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,138.845,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,138.621,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.894,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,138.853,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,138.804,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,139.367,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,140.201,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-06 10:00,buy,140.27,140.287,1.7,140.222,6.5,140.659,37.2,5.72,140.801,51.4,0.8,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,140.32,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-05 21:55,buy,140.556,140.576,2.0,140.512,6.4,140.651,7.5,1.17,140.801,22.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,140.361,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.596,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,140.554,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,140.595,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,144.254,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.205,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.149,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.559,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.311,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-09 01:55,buy,144.116,144.132,1.6,144.072,6.0,144.246,11.4,1.9,144.991,85.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.149,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.443,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.246,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.119,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.114,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.74,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-12 14:10,buy,143.148,143.169,2.1,143.103,6.6,143.244,7.5,1.14,144.991,182.2,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,142.292,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.823,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.737,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.709,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.768,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.955,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.492,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.868,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.875,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.853,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,142.595,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,142.481,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,144.684,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.488,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.491,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.724,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.519,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-15 18:40,buy,143.22,143.246,2.6,143.175,7.1,143.802,55.6,7.83,144.991,174.5,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.271,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.493,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.802,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-20 17:45,buy,143.616,143.629,1.3,143.572,5.7,143.75,12.1,2.12,144.991,136.2,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.722,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.604,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.552,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.53,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.495,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-20 18:40,buy,143.692,143.71,1.8,143.648,6.2,143.818,10.8,1.74,144.991,128.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-09-19 17:50,buy,143.356,143.385,2.9,143.312,7.3,143.546,16.1,2.21,144.991,160.6,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,142.989,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-19 11:35,buy,143.12,143.147,2.7,143.072,7.5,143.212,6.5,0.87,144.991,184.4,0.8,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-09-20 00:20,buy,143.212,143.233,2.1,143.154,7.9,143.643,41.0,5.19,144.991,175.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.546,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-21 00:50,buy,143.643,143.668,2.5,143.599,6.9,143.922,25.4,3.68,144.991,132.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2022-09-20 19:40,buy,143.587,143.613,2.6,143.526,8.7,143.818,20.5,2.36,144.991,137.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.388,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,143.339,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-09-20 14:20,buy,143.298,143.319,2.1,143.254,6.5,143.347,2.8,0.43,144.991,167.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.383,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,143.818,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-21 13:55,buy,143.922,143.95,2.8,143.878,7.2,144.004,5.4,0.75,144.991,104.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.762,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.74,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.839,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.077,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.207,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.398,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.438,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.505,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,142.587,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.327,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,143.268,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,143.329,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,143.461,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,143.634,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,144.08,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.265,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.372,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.789,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.745,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-28 09:20,buy,144.642,144.652,1.0,144.588,6.4,144.902,25.0,3.91,145.9,124.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-09-28 16:50,buy,144.552,144.566,1.4,144.374,19.2,144.902,33.6,1.75,145.9,133.4,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.502,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,144.852,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-03 14:15,buy,144.902,144.929,2.7,144.855,7.4,144.957,2.8,0.38,145.9,97.1,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.893,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.869,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.853,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.781,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-03 08:55,buy,144.823,144.852,2.9,144.778,7.4,144.886,3.4,0.46,145.9,104.8,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-03 09:15,buy,144.811,144.84,2.9,144.755,8.5,144.886,4.6,0.54,145.9,106.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-03 08:55,buy,144.83,144.852,2.2,144.785,6.7,144.886,3.4,0.51,145.9,104.8,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-09-29 20:55,buy,144.624,144.643,1.9,144.567,7.6,144.812,16.9,2.22,145.9,125.7,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-09-29 10:10,buy,144.191,144.215,2.4,144.147,6.8,144.466,25.1,3.69,145.9,168.5,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-09-29 14:15,buy,144.466,144.475,0.9,144.422,5.3,144.528,5.3,1.0,145.9,142.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-03 09:10,buy,144.812,144.842,3.0,144.752,9.0,144.886,4.4,0.49,145.9,105.8,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.796,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.781,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-09-30 12:10,buy,144.637,144.66,2.3,144.593,6.7,144.771,11.1,1.66,145.9,124.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.525,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.746,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.771,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.75,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.753,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.794,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-03 09:15,buy,144.81,144.84,3.0,144.755,8.5,144.886,4.6,0.54,145.9,106.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-03 14:35,buy,144.886,144.908,2.2,144.625,28.3,145.325,41.7,1.47,145.9,99.2,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.971,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.792,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-07 01:45,buy,144.918,144.942,2.4,144.874,6.8,145.077,13.5,1.99,145.325,38.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,144.871,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.815,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-07 01:45,buy,144.936,144.942,0.6,144.892,5.0,145.077,13.5,2.7,145.325,38.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,144.244,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2022-10-05 20:05,buy,144.337,144.352,1.5,144.293,5.9,144.513,16.1,2.73,145.325,97.3,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,144.561,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-06 03:50,buy,144.513,144.543,3.0,144.469,7.4,144.845,30.2,4.08,145.325,78.2,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,144.845,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-10-07 00:35,buy,144.789,144.798,0.9,144.74,5.8,144.915,11.7,2.02,145.325,52.7,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2022-10-06 20:40,buy,144.689,144.717,2.8,144.645,7.2,144.776,5.9,0.82,145.325,60.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-06 20:45,buy,144.701,144.719,1.8,144.647,7.2,144.776,5.7,0.79,145.325,60.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-06 21:40,buy,144.633,144.656,2.3,144.545,11.1,144.776,12.0,1.08,145.325,66.9,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-07 00:35,buy,144.776,144.798,2.2,144.732,6.6,144.915,11.7,1.77,145.325,52.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,145.077,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.108,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.027,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.084,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.486,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.571,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-10-11 13:50,buy,145.748,145.769,2.1,145.701,6.8,145.837,6.8,1.0,145.837,6.8,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-11 14:10,buy,145.736,145.749,1.3,145.692,5.7,145.837,8.8,1.54,145.837,8.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,145.764,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-10-12 05:35,buy,145.794,145.816,2.2,145.75,6.6,145.898,8.2,1.24,145.898,8.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,146.284,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,147.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.452,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-10-17 20:35,buy,148.783,148.806,2.3,148.727,7.9,148.895,8.9,1.13,148.895,8.9,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-17 14:15,buy,148.718,148.733,1.5,148.671,6.2,148.803,7.0,1.13,148.859,12.6,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-17 20:25,buy,148.768,148.777,0.9,148.723,5.4,148.895,11.8,2.19,148.895,11.8,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,2022-10-18 03:30,buy,148.834,148.853,1.9,148.79,6.3,148.891,3.8,0.6,148.895,4.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-18 17:05,buy,148.947,148.976,2.9,148.903,7.3,149.057,8.1,1.11,149.088,11.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2022-10-19 01:00,buy,149.214,149.231,1.7,149.167,6.4,149.389,15.8,2.47,149.389,15.8,0.4,unknown,急騰,1,
+SMALL,flip,flip,M15,2022-10-19 15:00,buy,149.284,149.302,1.8,149.238,6.4,149.339,3.7,0.58,149.389,8.7,0.6,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2022-10-19 15:00,buy,149.275,149.302,2.7,149.229,7.3,149.339,3.7,0.51,149.389,8.7,0.6,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,149.224,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,149.042,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.036,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.668,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.938,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,132.095,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.48,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.134,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-09 00:25,buy,131.379,131.398,1.9,131.335,6.3,131.493,9.5,1.51,132.904,150.6,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,2023-02-09 00:25,buy,131.373,131.398,2.5,131.329,6.9,131.493,9.5,1.38,132.904,150.6,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,130.966,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.538,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.46,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.461,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.113,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,131.65,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,132.199,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,132.063,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.142,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.166,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.012,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.96,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.035,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-02-20 12:05,buy,134.293,134.302,0.9,134.245,5.7,134.539,23.7,4.16,135.117,81.5,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,134.539,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-21 09:25,buy,134.368,134.386,1.8,134.321,6.5,134.435,4.9,0.75,135.117,73.1,0.7,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,134.153,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,134.131,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,134.241,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.296,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.495,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,134.848,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-23 21:40,buy,134.966,134.995,2.9,134.922,7.3,135.073,7.8,1.07,135.228,23.3,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,134.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-23 11:05,buy,134.802,134.817,1.5,134.725,9.2,134.987,17.0,1.85,135.228,41.1,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,134.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.962,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-23 21:05,buy,134.924,134.941,1.7,134.879,6.2,134.994,5.3,0.85,135.228,28.7,0.5,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,134.742,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,134.923,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.756,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,136.36,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-01 00:30,buy,136.272,136.3,2.8,136.228,7.2,136.918,61.8,8.58,136.918,61.8,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.353,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.373,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-01 15:55,buy,136.253,136.278,2.5,136.189,8.9,136.442,16.4,1.84,136.918,64.0,0.7,unknown,なし,-1,K08
+SMALL,flip,flip,M15,2023-03-03 15:40,buy,136.471,136.495,2.4,136.405,9.0,137.102,60.7,6.74,137.102,60.7,0.6,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.424,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-02 17:40,buy,136.442,136.462,2.0,136.396,6.6,136.874,41.2,6.24,136.918,45.6,0.6,unknown,急騰,-1,K08
+SMALL,flip,flip,M15,,buy,136.42,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.322,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-02 11:20,buy,136.261,136.287,2.6,136.216,7.1,136.446,15.9,2.24,136.918,63.1,0.5,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.446,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.775,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.77,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.716,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.336,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.279,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.418,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-03-07 04:20,buy,136.0,136.026,2.6,135.956,7.0,136.098,7.2,1.03,137.102,107.6,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.048,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.889,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.882,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-07 22:15,buy,136.145,136.161,1.6,136.099,6.2,136.26,9.9,1.6,137.102,94.1,0.6,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.19,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-07 04:20,buy,135.997,136.026,2.9,135.953,7.3,136.098,7.2,0.99,137.102,107.6,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.098,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,136.177,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.064,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,136.041,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,136.26,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.331,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.892,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.399,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-10 12:50,buy,136.482,136.5,1.8,136.39,11.0,136.756,25.6,2.33,137.911,141.1,0.7,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,136.193,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.426,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.8,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.854,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.905,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.4,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,133.31,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,133.375,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,133.394,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-04-14 08:45,buy,132.5,132.513,1.3,132.449,6.4,132.798,28.5,4.45,134.046,153.3,0.7,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,132.61,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,132.64,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-14 21:15,buy,132.574,132.582,0.8,132.501,8.1,132.746,16.4,2.02,134.046,146.4,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,132.594,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.836,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.817,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.195,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.113,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.391,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.854,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.798,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-20 10:40,buy,134.825,134.852,2.7,134.78,7.2,134.971,11.9,1.65,135.137,28.5,0.5,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,134.796,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.971,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,134.833,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.863,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,134.829,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.355,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.293,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.25,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.915,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.108,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-24 09:15,buy,133.919,133.931,1.2,133.873,5.8,134.492,56.1,9.67,135.137,120.6,0.6,unknown,なし,1,gap
+SMALL,flip,flip,M15,2023-04-24 22:05,buy,134.492,134.512,2.0,134.446,6.6,134.73,21.8,3.3,135.137,62.5,0.6,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,134.221,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.12,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.472,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.475,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.411,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.73,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.669,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2023-04-27 23:15,buy,134.024,134.047,2.3,133.979,6.8,134.198,15.1,2.22,135.137,109.0,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,133.916,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.637,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-27 02:00,buy,133.789,133.816,2.7,133.745,7.1,133.884,6.8,0.96,135.137,132.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-04-28 00:35,buy,133.943,133.965,2.2,133.898,6.7,134.198,23.3,3.48,135.137,117.2,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,133.884,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-27 16:30,buy,133.693,133.713,2.0,133.649,6.4,133.851,13.8,2.16,135.137,142.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,133.752,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,133.851,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-28 00:35,buy,133.946,133.965,1.9,133.901,6.4,134.198,23.3,3.64,135.137,117.2,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,134.06,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.062,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-28 12:10,buy,134.037,134.065,2.8,133.938,12.7,134.294,22.9,1.8,135.137,107.2,0.6,yes,なし,1,K03
+SMALL,flip,flip,M15,,buy,136.291,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.35,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.63,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.561,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-04 18:30,buy,134.605,134.623,1.8,134.559,6.4,134.817,19.4,3.03,137.773,315.0,0.6,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,134.817,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.881,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.232,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.354,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.311,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-05-05 19:10,buy,134.148,134.161,1.3,134.104,5.7,134.245,8.4,1.47,137.773,361.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,134.214,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,134.294,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,135.125,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-08 18:00,buy,134.952,134.968,1.6,134.907,6.1,135.091,12.3,2.02,137.773,280.5,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,134.88,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.091,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.226,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.175,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,135.47,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,135.415,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,134.402,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-11 13:50,buy,134.249,134.269,2.0,134.205,6.4,134.306,3.7,0.58,137.773,350.4,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,134.306,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-12 16:50,buy,134.843,134.872,2.9,134.799,7.3,134.902,3.0,0.41,137.773,290.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,134.634,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,134.544,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.588,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,134.585,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-12 11:35,buy,134.579,134.601,2.2,134.532,6.9,134.642,4.1,0.59,137.773,317.2,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,134.69,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-12 21:50,buy,134.905,134.931,2.6,134.861,7.0,135.049,11.8,1.69,137.773,284.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-05-12 22:40,buy,134.793,134.818,2.5,134.749,6.9,135.049,23.1,3.35,137.773,295.5,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,135.049,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-05-15 08:15,buy,135.755,135.783,2.8,135.707,7.6,135.819,3.6,0.47,137.773,199.0,0.8,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,135.826,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.026,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.239,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,136.237,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.197,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.116,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.102,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,136.098,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-05-17 08:35,buy,136.401,136.419,1.8,136.354,6.5,136.462,4.3,0.66,136.682,26.3,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,136.478,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,138.596,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.234,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-23 09:00,buy,138.655,138.668,1.3,138.609,5.9,138.8,13.2,2.24,138.8,13.2,0.6,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,138.135,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,137.846,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,137.717,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,138.043,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,138.665,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.632,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.682,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,138.592,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-24 16:30,buy,138.634,138.644,1.0,138.587,5.7,138.732,8.8,1.54,138.91,26.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-05-24 16:30,buy,138.637,138.644,0.7,138.587,5.7,138.732,8.8,1.54,138.91,26.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-05-24 18:35,buy,138.488,138.506,1.8,138.429,7.7,138.732,22.6,2.94,138.91,40.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,138.732,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-05-25 20:45,buy,139.585,139.604,1.9,139.534,7.0,139.637,3.3,0.47,139.704,10.0,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,139.845,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,139.798,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,140.642,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.534,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-05-30 07:15,buy,140.37,140.4,3.0,140.299,10.1,140.467,6.7,0.66,140.918,51.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,140.467,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.532,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.109,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.948,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.886,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.838,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.92,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-05 10:45,buy,140.06,140.075,1.5,140.01,6.5,140.145,7.0,1.08,140.931,85.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,139.935,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.552,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.95,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.872,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-02 15:00,buy,138.867,138.889,2.2,138.823,6.6,139.022,13.3,2.02,140.931,204.2,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,139.054,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.022,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,139.106,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.07,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.265,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-05 17:30,buy,140.239,140.263,2.4,140.179,8.4,140.453,19.0,2.26,140.931,66.8,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,139.778,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.813,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-07 06:15,buy,139.596,139.625,2.9,139.537,8.8,139.993,36.8,4.18,140.931,130.6,1.9,unknown,なし,1,
+SMALL,flip,flip,M15,2023-06-06 22:20,buy,139.658,139.679,2.1,139.612,6.7,139.896,21.7,3.24,140.931,125.2,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,139.635,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-08 14:45,buy,139.755,139.763,0.8,139.711,5.2,139.81,4.7,0.9,140.931,116.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-06-07 18:15,buy,139.342,139.364,2.2,139.296,6.8,139.495,13.1,1.93,140.931,156.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,139.495,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.408,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.628,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-14 04:30,buy,140.232,140.26,2.8,140.188,7.2,140.307,4.7,0.65,140.931,67.1,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-06-14 04:30,buy,140.249,140.26,1.1,140.205,5.5,140.307,4.7,0.85,140.931,67.1,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,140.226,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.096,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.962,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.848,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.723,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-13 03:10,buy,139.597,139.603,0.6,139.552,5.1,139.764,16.1,3.16,140.931,132.8,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,2023-06-12 12:20,buy,139.48,139.509,2.9,139.436,7.3,139.646,13.7,1.88,140.931,142.2,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-06-12 12:20,buy,139.485,139.509,2.4,139.441,6.8,139.646,13.7,2.01,140.931,142.2,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,139.646,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-13 02:30,buy,139.628,139.636,0.8,139.559,7.7,139.764,12.8,1.66,140.931,129.5,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,139.412,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.743,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.764,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.664,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.646,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.627,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,139.978,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.109,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.307,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.289,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.23,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-16 07:15,buy,140.202,140.22,1.8,140.133,8.7,141.504,128.4,14.76,141.504,128.4,0.9,unknown,急騰,1,same_minute
+SMALL,flip,flip,M15,2023-06-15 06:45,buy,139.994,140.02,2.6,139.936,8.4,140.124,10.4,1.24,140.931,91.1,1.8,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,140.055,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-16 08:10,buy,140.124,140.139,1.5,140.067,7.2,141.504,136.5,18.96,141.504,136.5,0.6,unknown,急騰,1,
+SMALL,flip,flip,M15,,buy,141.3,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,140.658,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.35,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.291,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,140.776,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,141.957,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,141.618,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-21 14:40,buy,141.751,141.781,3.0,141.706,7.5,141.862,8.1,1.08,142.251,47.0,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,141.475,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-06-21 14:50,buy,141.736,141.743,0.7,141.692,5.1,141.862,11.9,2.33,142.251,50.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,142.128,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,141.913,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-22 18:20,buy,141.894,141.924,3.0,141.85,7.4,142.0,7.6,1.03,142.371,44.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,142.0,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-27 20:25,buy,143.66,143.686,2.6,143.613,7.3,143.942,25.6,3.51,143.942,25.6,0.7,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.567,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.25,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,143.71,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-27 20:45,buy,143.602,143.617,1.5,143.557,6.0,143.942,32.5,5.42,143.942,32.5,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,143.546,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.571,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.525,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-06-27 20:25,buy,143.659,143.686,2.7,143.612,7.4,143.942,25.6,3.46,143.942,25.6,0.7,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,144.086,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.067,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.086,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.05,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.034,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.312,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.536,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.902,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.308,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.302,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-08-03 00:30,buy,143.348,143.356,0.8,143.216,14.0,143.474,11.8,0.84,143.545,18.9,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.056,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.747,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,142.883,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,142.929,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-08-07 22:35,buy,141.933,141.956,2.3,141.887,6.9,142.448,49.2,7.13,143.888,193.2,0.6,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,141.875,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,141.941,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-07 20:35,buy,142.298,142.304,0.6,142.235,6.9,142.448,14.4,2.09,143.888,158.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2023-08-07 19:45,buy,142.351,142.378,2.7,142.306,7.2,142.448,7.0,0.97,143.888,151.0,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-08-08 02:50,buy,142.448,142.468,2.0,142.404,6.4,142.551,8.3,1.3,143.888,142.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,142.527,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-08-09 05:30,buy,143.378,143.401,2.3,143.334,6.7,143.492,9.1,1.36,143.888,48.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.434,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-09 04:25,buy,143.397,143.427,3.0,143.348,7.9,143.492,6.5,0.82,143.888,46.1,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.19,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-09 02:15,buy,143.278,143.301,2.3,143.233,6.8,143.343,4.2,0.62,143.888,58.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-08-09 02:40,buy,143.24,143.259,1.9,143.193,6.6,143.343,8.4,1.27,143.888,62.9,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.335,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.343,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.492,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.376,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,143.398,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-09 21:55,buy,143.41,143.43,2.0,143.34,9.0,143.534,10.4,1.16,143.888,45.8,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,143.534,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-10 17:50,buy,143.749,143.763,1.4,143.697,6.6,144.106,34.3,5.2,144.106,34.3,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,2023-08-10 17:50,buy,143.744,143.763,1.9,143.697,6.6,144.106,34.3,5.2,144.106,34.3,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,143.892,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,144.792,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.645,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,144.998,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,144.974,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.074,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,145.518,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-16 05:15,buy,145.573,145.587,1.4,145.504,8.3,145.669,8.2,0.99,145.867,28.0,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,145.669,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,145.65,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,145.691,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,146.299,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-18 03:35,buy,146.199,146.228,2.9,146.153,7.5,146.3,7.2,0.96,146.56,33.2,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,146.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-21 20:15,buy,145.867,145.871,0.4,145.823,4.8,145.971,10.0,2.08,146.56,68.9,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,145.794,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.511,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.635,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-22 16:45,buy,145.764,145.785,2.1,145.719,6.6,146.401,61.6,9.33,146.56,77.5,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2023-08-21 07:50,buy,145.28,145.304,2.4,145.23,7.4,145.457,15.3,2.07,146.56,125.6,1.0,unknown,なし,1,gap
+SMALL,flip,flip,M15,,buy,145.402,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.457,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.626,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.971,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.284,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.105,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-23 02:20,buy,145.733,145.752,1.9,145.686,6.6,146.134,38.2,5.79,146.56,80.8,0.7,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,146.134,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-23 05:55,buy,145.865,145.888,2.3,145.819,6.9,145.931,4.3,0.62,146.56,67.2,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-08-25 16:50,buy,145.931,145.957,2.6,145.883,7.4,146.256,29.9,4.04,146.56,60.3,0.8,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,145.738,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.758,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.542,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,145.593,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.918,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-08-24 15:20,buy,145.067,145.093,2.6,145.021,7.2,145.201,10.8,1.5,146.56,146.7,0.6,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,145.201,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-08-25 08:25,buy,145.959,145.987,2.8,145.915,7.2,146.009,2.2,0.31,146.56,57.3,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-08-25 20:05,buy,145.934,145.964,3.0,145.885,7.9,146.256,29.2,3.7,146.56,59.6,0.8,unknown,なし,1,
+SMALL,flip,flip,M15,2023-08-26 03:35,buy,146.21,146.23,2.0,146.164,6.6,146.634,40.4,6.12,146.634,40.4,0.6,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,146.178,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-08-26 03:15,buy,146.256,146.277,2.1,146.193,8.4,146.634,35.7,4.25,146.634,35.7,0.6,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,146.078,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.152,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-08-28 09:50,buy,146.454,146.476,2.2,146.409,6.7,146.616,14.0,2.09,146.634,15.8,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,146.58,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.557,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.548,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.493,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.56,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-08-30 09:55,buy,145.995,146.002,0.7,145.949,5.3,146.105,10.3,1.94,147.375,137.3,0.5,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,145.919,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.253,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-05 10:15,buy,146.535,146.564,2.9,146.47,9.4,146.62,5.6,0.6,147.375,81.1,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,146.437,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.291,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-02 02:00,buy,146.126,146.153,2.7,146.082,7.1,146.293,14.0,1.97,147.375,122.2,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-08-31 23:10,buy,146.043,146.065,2.2,145.999,6.6,146.227,16.2,2.45,147.375,131.0,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,146.051,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.967,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,145.974,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,146.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.566,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.7,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,145.627,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,146.293,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.278,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.244,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,146.205,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,146.465,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.468,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.777,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,147.087,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.496,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-07 00:55,buy,147.592,147.619,2.7,147.548,7.1,147.705,8.6,1.21,147.816,19.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.705,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.744,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.682,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.612,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-08 06:45,buy,147.27,147.297,2.7,147.208,8.9,147.309,1.2,0.13,147.872,57.5,2.2,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.309,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-08 17:30,buy,147.382,147.389,0.7,147.338,5.1,147.455,6.6,1.29,147.872,48.3,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.34,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.455,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.491,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-09 03:20,buy,147.697,147.726,2.9,147.653,7.3,147.778,5.2,0.71,147.872,14.6,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-09-15 18:40,buy,147.744,147.761,1.7,147.7,6.1,147.817,5.6,0.92,147.872,11.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.778,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.271,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.715,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.982,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,146.546,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.601,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,146.599,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-09-12 16:30,buy,146.802,146.81,0.8,146.744,6.6,146.943,13.3,2.02,147.872,106.2,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,146.74,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.943,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2023-09-13 15:50,buy,147.233,147.262,2.9,147.188,7.4,147.446,18.4,2.49,147.872,61.0,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2023-09-14 02:50,buy,147.227,147.248,2.1,147.152,9.6,147.746,49.8,5.19,147.872,62.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2023-09-14 01:00,buy,147.446,147.462,1.6,147.378,8.4,147.602,14.0,1.67,147.872,41.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-13 22:30,buy,147.41,147.434,2.4,147.366,6.8,147.588,15.4,2.26,147.872,43.8,0.4,yes,なし,1,K03
+SMALL,flip,flip,M15,,buy,147.381,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.436,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-15 17:55,buy,147.746,147.775,2.9,147.702,7.3,147.817,4.2,0.58,147.872,9.7,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-18 15:15,buy,147.602,147.628,2.6,147.557,7.1,147.951,32.3,4.55,147.951,32.3,0.5,unknown,なし,1,gap
+SMALL,flip,flip,M15,,buy,147.388,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.394,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-15 04:50,buy,147.445,147.462,1.7,147.401,6.1,147.477,1.5,0.25,147.872,41.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.489,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,147.482,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,147.692,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.892,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-20 19:30,buy,147.894,147.924,3.0,147.848,7.6,148.166,24.2,3.18,148.166,24.2,0.6,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2023-09-20 20:10,buy,147.878,147.901,2.3,147.804,9.7,148.166,26.5,2.73,148.166,26.5,0.5,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,147.752,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.768,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.755,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.778,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-20 19:30,buy,147.894,147.924,3.0,147.848,7.6,148.166,24.2,3.18,148.166,24.2,0.6,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,2023-09-20 07:10,buy,147.74,147.764,2.4,147.689,7.5,147.924,16.0,2.13,147.951,18.7,1.1,unknown,なし,1,
+SMALL,flip,flip,M15,2023-09-20 04:00,buy,147.836,147.85,1.4,147.792,5.8,147.924,7.4,1.28,147.951,10.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-20 04:10,buy,147.857,147.861,0.4,147.813,4.8,147.924,6.3,1.31,147.951,9.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,147.879,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-20 19:45,buy,147.847,147.862,1.5,147.803,5.9,148.166,30.4,5.15,148.166,30.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,2023-09-20 19:45,buy,147.846,147.862,1.6,147.802,6.0,148.166,30.4,5.07,148.166,30.4,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,147.93,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.114,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.383,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.06,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.579,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,147.603,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-22 17:00,buy,148.254,148.273,1.9,148.197,7.6,148.417,14.4,1.89,148.462,18.9,0.6,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,148.34,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.356,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-26 12:45,buy,148.857,148.866,0.9,148.802,6.4,148.953,8.7,1.36,148.963,9.7,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-26 12:50,buy,148.868,148.876,0.8,148.801,7.5,148.953,7.7,1.03,148.963,8.7,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-26 10:45,buy,148.894,148.91,1.6,148.847,6.3,148.953,4.3,0.68,148.963,5.3,0.7,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-26 12:45,buy,148.852,148.866,1.4,148.802,6.4,148.953,8.7,1.36,148.963,9.7,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-27 07:05,buy,148.992,149.019,2.7,148.938,8.1,149.1,8.1,1.0,149.186,16.7,1.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-27 09:40,buy,148.958,148.988,3.0,148.912,7.6,149.1,11.2,1.47,149.186,19.8,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-27 07:05,buy,148.99,149.019,2.9,148.936,8.3,149.1,8.1,0.98,149.186,16.7,1.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-27 09:40,buy,148.961,148.988,2.7,148.915,7.3,149.1,11.2,1.53,149.186,19.8,0.6,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.1,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,149.081,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,149.078,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-09-27 20:55,buy,149.153,149.164,1.1,149.097,6.7,149.248,8.4,1.25,149.248,8.4,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.517,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.562,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,149.455,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.445,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.43,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.5,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,149.416,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-09-29 12:30,buy,149.383,149.4,1.7,149.338,6.2,149.441,4.1,0.66,149.707,30.7,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-09-29 10:40,buy,149.307,149.336,2.9,149.263,7.3,149.45,11.4,1.56,149.707,37.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.45,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.509,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.278,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.487,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,149.606,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-10-02 23:40,buy,149.79,149.813,2.3,149.732,8.1,149.873,6.0,0.74,149.873,6.0,0.4,yes,なし,1,K03
+SMALL,flip,flip,M15,2023-10-02 22:15,buy,149.768,149.798,3.0,149.724,7.4,149.822,2.4,0.32,149.825,2.7,0.4,yes,なし,1,K03
+SMALL,flip,flip,M15,,buy,149.317,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-06 23:20,buy,149.271,149.282,1.1,149.227,5.5,149.442,16.0,2.91,150.16,87.8,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,149.212,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.133,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.132,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.132,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.592,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-09 06:10,buy,149.093,149.115,2.2,148.978,13.7,149.361,24.6,1.8,150.16,104.5,1.1,unknown,なし,1,gap
+SMALL,flip,flip,M15,2023-10-09 10:15,buy,149.116,149.133,1.7,148.973,16.0,149.361,22.8,1.42,150.16,102.7,0.4,unknown,なし,1,gap
+SMALL,flip,flip,M15,2023-10-06 11:30,buy,148.517,148.526,0.9,148.449,7.7,148.692,16.6,2.16,150.16,163.4,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,148.692,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,148.989,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.533,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.361,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-10-12 04:00,buy,149.24,149.259,1.9,149.196,6.3,149.323,6.4,1.02,150.16,90.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-12 04:10,buy,149.223,149.227,0.4,149.179,4.8,149.323,9.6,2.0,150.16,93.3,0.4,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,149.183,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.78,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-10 14:40,buy,148.665,148.694,2.9,148.62,7.4,148.767,7.3,0.99,150.16,146.6,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.071,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.097,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.776,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.734,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-12 08:25,buy,148.971,149.001,3.0,148.926,7.5,149.323,32.2,4.29,150.16,115.9,0.5,unknown,なし,1,same_minute
+SMALL,flip,flip,M15,,buy,149.072,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.183,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.272,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,149.197,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,149.204,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,buy,149.795,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-19 06:55,buy,149.828,149.842,1.4,149.76,8.2,149.938,9.6,1.17,150.16,31.8,1.2,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.822,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-19 06:55,buy,149.829,149.842,1.3,149.76,8.2,149.938,9.6,1.17,150.16,31.8,1.2,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-18 03:50,buy,149.761,149.782,2.1,149.717,6.5,149.85,6.8,1.05,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-10-18 03:50,buy,149.776,149.782,0.6,149.732,5.0,149.85,6.8,1.36,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,149.748,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.63,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.522,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.615,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-18 03:50,buy,149.762,149.782,2.0,149.718,6.4,149.85,6.8,1.06,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-10-17 16:15,buy,149.613,149.638,2.5,149.569,6.9,149.658,2.0,0.29,149.829,19.1,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.624,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.631,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.576,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,2023-10-17 18:55,buy,149.658,149.68,2.2,149.614,6.6,149.697,1.7,0.26,149.829,14.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-18 03:50,buy,149.76,149.782,2.2,149.716,6.6,149.85,6.8,1.03,149.85,6.8,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-10-18 03:15,buy,149.796,149.823,2.7,149.751,7.2,149.85,2.7,0.37,149.85,2.7,0.5,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,149.85,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.848,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.794,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.793,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-18 22:50,buy,149.694,149.716,2.2,149.649,6.7,149.78,6.4,0.96,150.16,44.4,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.784,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.78,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-19 04:40,buy,149.883,149.892,0.9,149.839,5.3,149.917,2.5,0.47,150.16,26.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-19 04:40,buy,149.884,149.892,0.8,149.84,5.2,149.917,2.5,0.48,150.16,26.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-20 00:20,buy,149.887,149.91,2.3,149.843,6.7,149.935,2.5,0.37,150.16,25.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.843,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.832,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-20 00:20,buy,149.88,149.91,3.0,149.836,7.4,149.935,2.5,0.34,150.16,25.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.9,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-20 11:05,buy,149.864,149.872,0.8,149.82,5.2,149.939,6.7,1.29,150.16,28.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-21 01:00,buy,149.832,149.854,2.2,149.781,7.3,149.992,13.8,1.89,149.992,13.8,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-23 16:40,buy,149.888,149.902,1.4,149.844,5.8,149.963,6.1,1.05,149.992,9.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-23 15:50,buy,149.896,149.925,2.9,149.851,7.4,149.963,3.8,0.51,149.992,6.7,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.963,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,149.952,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-24 09:20,buy,149.724,149.747,2.3,149.68,6.7,149.788,4.1,0.61,149.992,24.5,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-25 01:50,buy,149.788,149.8,1.2,149.732,6.8,149.929,12.9,1.9,149.992,19.2,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-10-24 20:40,buy,149.754,149.761,0.7,149.71,5.1,149.845,8.4,1.65,149.992,23.1,0.4,unknown,急落,1,K06
+SMALL,flip,flip,M15,2023-10-25 06:20,buy,149.845,149.872,2.7,149.781,9.1,149.918,4.6,0.51,149.992,12.0,2.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,149.929,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-26 00:20,buy,149.924,149.932,0.8,149.88,5.2,149.965,3.3,0.63,149.992,6.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-26 00:20,buy,149.918,149.932,1.4,149.874,5.8,149.965,3.3,0.57,149.992,6.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-10-25 16:45,buy,149.867,149.895,2.8,149.821,7.4,149.913,1.8,0.24,149.992,9.7,0.6,unknown,急騰,1,rr
+SMALL,flip,flip,M15,2023-10-26 00:20,buy,149.913,149.932,1.9,149.869,6.3,149.965,3.3,0.52,149.992,6.0,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,149.945,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,149.945,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-10-26 22:00,buy,150.189,150.195,0.6,149.802,39.3,150.777,58.2,1.48,150.777,58.2,0.4,yes,急落,1,K06
+SMALL,flip,flip,M15,2023-10-30 08:55,buy,149.699,149.72,2.1,149.654,6.6,149.77,5.0,0.76,150.623,90.3,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,2023-10-30 10:15,buy,149.739,149.757,1.8,149.695,6.2,149.815,5.8,0.94,150.623,86.6,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,151.613,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,151.245,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,150.998,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,150.947,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-14 09:25,buy,151.679,151.699,2.0,151.635,6.4,151.743,4.4,0.69,151.908,20.9,0.4,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,151.727,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-16 15:35,buy,151.319,151.346,2.7,151.275,7.1,151.364,1.8,0.25,151.421,7.5,0.4,unknown,急騰,1,rr
+SMALL,flip,flip,M15,,buy,143.308,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,143.485,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,144.27,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,,buy,144.171,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,,buy,145.404,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,145.287,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-15 20:45,buy,145.565,145.58,1.5,145.517,6.3,145.824,24.4,3.87,146.413,83.3,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,145.019,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-15 11:50,buy,144.945,144.963,1.8,144.901,6.2,145.233,27.0,4.35,146.413,145.0,0.4,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,145.233,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-15 20:45,buy,145.556,145.58,2.4,145.508,7.2,145.824,24.4,3.39,146.413,83.3,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,M15,2024-01-15 22:00,buy,145.824,145.849,2.5,145.765,8.4,145.91,6.1,0.73,146.413,56.4,0.8,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,145.942,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2024-01-16 10:40,buy,145.805,145.828,2.3,145.756,7.2,146.108,28.0,3.89,146.413,58.5,0.9,unknown,なし,-1,K08
+SMALL,flip,flip,M15,2024-01-16 10:40,buy,145.806,145.828,2.2,145.757,7.1,146.108,28.0,3.94,146.413,58.5,0.9,unknown,なし,-1,K08
+SMALL,flip,flip,M15,,buy,145.869,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.194,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,146.272,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,buy,147.412,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,buy,148.391,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.249,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.158,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.07,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.959,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.96,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.3,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.262,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.278,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.182,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.53,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.307,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.259,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.968,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.301,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-23 02:30,buy,147.956,147.967,1.1,147.911,5.6,148.038,7.1,1.27,148.803,83.6,0.5,unknown,なし,1,rr
+SMALL,flip,flip,M15,,buy,148.144,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.147,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.221,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.547,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-24 09:15,buy,148.175,148.184,0.9,148.127,5.7,148.695,51.1,8.96,148.803,61.9,0.8,unknown,急騰,1,
+SMALL,flip,flip,M15,2024-01-24 09:10,buy,148.156,148.178,2.2,148.106,7.2,148.695,51.7,7.18,148.803,62.5,1.0,unknown,急騰,1,
+SMALL,flip,flip,M15,,buy,148.014,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-25 11:35,buy,147.624,147.654,3.0,147.578,7.6,147.854,20.0,2.63,148.803,114.9,0.6,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,147.432,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-25 11:35,buy,147.638,147.654,1.6,147.583,7.1,147.854,20.0,2.82,148.803,114.9,0.6,unknown,急落,1,K06
+SMALL,flip,flip,M15,,buy,147.854,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.766,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.878,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.841,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.933,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.899,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.848,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-26 19:00,buy,147.824,147.84,1.6,147.777,6.3,148.087,24.7,3.92,148.803,96.3,0.7,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,147.884,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.087,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.166,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,148.154,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.908,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.711,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.483,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.408,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,buy,147.55,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-31 04:50,buy,147.578,147.604,2.6,147.534,7.0,147.926,32.2,4.6,148.803,119.9,0.4,unknown,なし,1,
+SMALL,flip,flip,M15,,buy,147.816,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,115.282,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,115.124,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,115.055,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,114.968,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-21 13:35,sell,114.997,114.972,2.5,115.041,6.9,114.884,8.8,1.28,114.789,18.3,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-21 20:10,sell,114.87,114.862,0.8,114.914,5.2,114.8,6.2,1.19,114.789,7.3,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-21 20:10,sell,114.884,114.862,2.2,114.928,6.6,114.8,6.2,0.94,114.789,7.3,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,114.623,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-24 18:45,sell,114.752,114.727,2.5,114.799,7.2,114.406,32.1,4.46,114.406,32.1,0.4,unknown,急落,-1,
+SMALL,flip,flip,M15,,sell,114.875,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-24 05:40,sell,115.01,115.009,0.1,115.054,4.5,114.924,8.5,1.89,114.498,51.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-24 05:40,sell,115.021,115.009,1.2,115.065,5.6,114.924,8.5,1.52,114.498,51.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,114.989,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-24 04:40,sell,114.997,114.977,2.0,115.041,6.4,114.953,2.4,0.38,114.498,47.9,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-24 06:05,sell,114.992,114.986,0.6,115.04,5.4,114.926,6.0,1.11,114.498,48.8,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-24 06:05,sell,114.992,114.986,0.6,115.04,5.4,114.926,6.0,1.11,114.498,48.8,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-24 05:40,sell,115.018,115.009,0.9,115.062,5.3,114.924,8.5,1.6,114.498,51.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,114.961,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-02-24 05:40,sell,115.019,115.009,1.0,115.063,5.4,114.924,8.5,1.57,114.498,51.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-02-24 09:25,sell,114.924,114.919,0.5,114.968,4.9,114.851,6.8,1.39,114.498,42.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,114.829,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.074,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-19 04:55,sell,128.248,128.23,1.8,128.292,6.2,128.005,22.5,3.63,127.516,71.4,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,128.345,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.488,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.699,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-18 14:50,sell,129.2,129.171,2.9,129.244,7.3,129.163,0.8,0.11,127.516,165.5,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-05-18 14:35,sell,129.186,129.184,0.2,129.244,6.0,128.941,24.3,4.05,127.516,166.8,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,129.069,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.179,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.34,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,129.082,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.941,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-05-19 03:10,sell,128.119,128.112,0.7,128.163,5.1,128.005,10.7,2.1,127.516,59.6,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,128.005,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.128,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-19 18:20,sell,127.894,127.87,2.4,127.966,9.6,127.8,7.0,0.73,127.516,35.4,0.4,unknown,急落,1,K08
+SMALL,flip,flip,M15,2022-05-21 02:30,sell,127.671,127.649,2.2,127.716,6.7,127.589,6.0,0.9,127.023,62.6,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-05-21 02:30,sell,127.662,127.649,1.3,127.711,6.2,127.589,6.0,0.97,127.023,62.6,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-05-23 14:35,sell,127.528,127.513,1.5,127.572,5.9,127.152,36.1,6.12,127.023,49.0,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,127.682,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.731,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.7,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.757,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,126.746,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,126.835,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-27 20:45,sell,126.929,126.911,1.8,126.974,6.3,126.873,3.8,0.6,126.361,55.0,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-05-26 18:50,sell,126.796,126.775,2.1,126.842,6.7,126.551,22.4,3.34,126.361,41.4,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,127.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.119,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.253,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,126.891,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,127.032,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,126.98,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-05-30 12:40,sell,127.021,126.998,2.3,127.065,6.7,126.86,13.8,2.06,126.361,63.7,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-05-30 12:35,sell,127.035,127.022,1.3,127.08,5.8,126.86,16.2,2.79,126.361,66.1,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,128.01,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.257,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.219,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.408,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-07-26 14:55,sell,136.605,136.594,1.1,136.65,5.6,136.271,32.3,5.77,135.569,102.5,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,2022-07-28 09:25,sell,136.271,136.247,2.4,136.317,7.0,136.042,20.5,2.93,135.569,67.8,0.6,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,136.467,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.282,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.554,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.834,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.799,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.881,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.833,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.527,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,,sell,136.32,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.137,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.214,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.292,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.192,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.331,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.72,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.867,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.283,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.897,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.955,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-04 14:10,sell,133.76,133.741,1.9,133.804,6.3,133.665,7.6,1.21,130.391,335.0,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,133.984,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-04 14:10,sell,133.766,133.741,2.5,133.81,6.9,133.665,7.6,1.1,130.391,335.0,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,133.416,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.665,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.951,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.094,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-08-05 02:20,sell,133.159,133.14,1.9,133.223,8.3,132.944,19.6,2.36,130.391,274.9,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,133.05,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.944,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.765,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.101,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.837,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.86,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-08 21:25,sell,134.923,134.899,2.4,134.975,7.6,134.597,30.2,3.97,130.391,450.8,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,134.887,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.994,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-08 17:25,sell,135.079,135.054,2.5,135.124,7.0,134.904,15.0,2.14,130.391,466.3,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,134.904,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.597,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.345,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.896,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.664,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.829,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.794,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.711,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.855,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.851,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.023,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.068,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,134.889,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.905,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.831,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.032,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.35,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.721,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.605,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-12 03:00,sell,133.022,133.006,1.6,133.068,6.2,131.734,127.2,20.52,130.391,261.5,0.6,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,132.425,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.878,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-16 00:15,sell,133.087,133.064,2.3,133.143,7.9,132.556,50.8,6.43,130.391,267.3,0.6,unknown,なし,-1,
+SMALL,flip,flip,M15,2022-08-15 23:40,sell,133.068,133.042,2.6,133.112,7.0,132.556,48.6,6.94,130.391,265.1,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,133.163,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.445,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.434,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.434,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-15 16:20,sell,133.381,133.368,1.3,133.425,5.7,132.911,45.7,8.02,130.391,297.7,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,132.911,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.127,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.13,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.239,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-17 05:30,sell,134.26,134.231,2.9,134.306,7.5,134.163,6.8,0.91,130.391,384.0,0.6,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,134.205,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.163,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.156,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-08-18 11:35,sell,134.937,134.921,1.6,134.993,7.2,134.735,18.6,2.58,130.391,453.0,0.8,unknown,急騰,-1,K06
+SMALL,flip,flip,M15,2022-08-18 15:10,sell,135.31,135.289,2.1,135.356,6.7,134.735,55.4,8.27,130.391,489.8,0.6,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,134.835,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.987,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.143,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.822,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,,sell,148.772,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.247,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.65,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.703,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.778,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.456,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.783,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.852,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.862,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,147.827,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,147.879,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,146.705,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.751,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.224,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.115,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.247,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.346,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.381,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.545,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.736,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.5,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.985,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.722,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.151,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-11-02 18:50,sell,147.162,147.136,2.6,147.227,9.1,147.024,11.2,1.23,145.104,203.2,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,147.024,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.82,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.856,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-09 04:20,sell,145.667,145.639,2.8,145.736,9.7,145.309,33.0,3.4,145.104,53.5,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,147.633,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.11,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.219,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.062,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.609,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.166,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-04 15:00,sell,147.974,147.969,0.5,148.039,7.0,147.829,14.0,2.0,145.104,286.5,0.7,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,148.001,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-11-04 19:15,sell,147.829,147.8,2.9,147.874,7.4,147.536,26.4,3.57,145.104,269.6,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,147.681,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-07 16:40,sell,147.536,147.528,0.8,147.58,5.2,146.551,97.7,18.79,145.104,242.4,0.4,unknown,なし,1,gap
+SMALL,flip,flip,M15,,sell,147.606,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,146.558,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.551,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.701,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.043,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-11-07 22:50,sell,146.425,146.411,1.4,146.476,6.5,146.141,27.0,4.15,145.104,130.7,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,146.078,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.439,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.309,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.591,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,146.144,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.478,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.32,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.108,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.352,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,141.33,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,139.141,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.068,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.845,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.643,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-16 13:05,sell,140.189,140.172,1.7,140.236,6.4,137.657,251.5,39.3,137.657,251.5,0.7,unknown,急落,-1,
+SMALL,flip,flip,M15,,sell,139.172,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.978,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.727,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.269,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,139.183,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.19,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.039,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.255,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,139.289,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,139.244,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,139.211,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.322,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-11-24 11:15,sell,138.873,138.863,1.0,138.918,5.5,138.718,14.5,2.64,137.657,120.6,0.5,unknown,急落,-1,same_minute
+SMALL,flip,flip,M15,,sell,140.061,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.118,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.711,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.286,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.155,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.192,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.295,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,141.316,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-22 16:20,sell,142.003,141.985,1.8,142.047,6.2,141.632,35.3,5.69,137.657,432.8,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,142.034,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-11-23 10:05,sell,141.168,141.145,2.3,141.212,6.7,140.909,23.6,3.52,137.657,348.8,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,141.08,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-23 10:05,sell,141.146,141.145,0.1,141.19,4.5,140.909,23.6,5.24,137.657,348.8,0.4,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,2022-11-23 10:05,sell,141.147,141.145,0.2,141.191,4.6,140.909,23.6,5.13,137.657,348.8,0.4,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,2022-11-23 10:05,sell,141.148,141.145,0.3,141.192,4.7,140.909,23.6,5.02,137.657,348.8,0.4,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,140.909,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,141.198,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.065,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-11-24 06:10,sell,139.558,139.538,2.0,139.604,6.6,139.161,37.7,5.71,137.657,188.1,0.6,unknown,急落,-1,
+SMALL,flip,flip,M15,,sell,139.161,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,138.609,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-25 06:10,sell,138.551,138.549,0.2,138.597,4.8,138.043,50.6,10.54,137.657,89.2,0.6,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,138.043,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.082,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.088,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.43,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.505,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-25 13:45,sell,138.463,138.454,0.9,138.54,8.6,138.372,8.2,0.95,137.657,79.7,0.5,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,138.612,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.416,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-26 01:35,sell,139.203,139.197,0.6,139.272,7.5,139.052,14.5,1.93,137.657,154.0,0.7,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,139.018,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,139.003,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.334,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.317,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.814,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-11-29 14:15,sell,138.54,138.536,0.4,138.615,7.9,138.432,10.4,1.32,137.494,104.2,0.4,unknown,急騰,-1,K06
+SMALL,flip,flip,M15,,sell,138.415,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.924,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.865,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.211,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,138.583,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.441,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,138.472,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,134.439,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.013,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.289,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.711,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.534,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-09 13:45,sell,135.962,135.942,2.0,136.008,6.6,135.763,17.9,2.71,133.619,232.3,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,2022-12-08 04:45,sell,136.309,136.293,1.6,136.353,6.0,136.255,3.8,0.63,133.619,267.4,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2022-12-08 10:15,sell,136.788,136.771,1.7,136.834,6.3,136.215,55.6,8.83,133.619,315.2,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,136.836,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.302,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,137.334,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.38,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.215,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.239,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.762,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.572,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.308,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.32,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-09 17:45,sell,136.394,136.377,1.7,136.478,10.1,135.763,61.4,6.08,133.619,275.8,0.8,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,136.607,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.518,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.763,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.943,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.602,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.247,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.338,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.468,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.654,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.614,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,137.425,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,137.57,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.317,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,134.65,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.915,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.284,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.233,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.507,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.748,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,134.518,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.238,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.281,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.528,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.176,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.623,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,136.952,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.14,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,137.129,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,136.821,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,136.941,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-19 12:05,sell,136.292,136.264,2.8,136.345,8.1,135.767,49.7,6.14,133.619,264.5,1.3,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,135.855,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,135.767,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.044,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,135.75,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.513,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.712,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,136.719,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2022-12-21 20:45,sell,131.909,131.89,1.9,131.979,8.9,131.543,34.7,3.9,130.563,132.7,0.5,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,131.733,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.796,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-22 20:00,sell,132.08,132.06,2.0,132.124,6.4,131.839,22.1,3.45,130.563,149.7,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,131.637,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.7,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.904,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.165,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.257,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.148,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.575,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.575,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.437,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.579,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.508,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-26 08:55,sell,132.729,132.701,2.8,132.834,13.3,132.658,4.3,0.32,130.563,213.8,6.5,unknown,なし,-1,spread
+SMALL,flip,flip,M15,,sell,132.3,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,132.333,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,132.542,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-27 06:40,sell,132.885,132.873,1.2,132.996,12.3,132.835,3.8,0.31,130.563,231.0,7.1,unknown,なし,-1,spread
+SMALL,flip,flip,M15,2022-12-27 07:30,sell,132.868,132.855,1.3,132.95,9.5,132.796,5.9,0.62,130.563,229.2,4.2,unknown,なし,-1,spread
+SMALL,flip,flip,M15,,sell,132.835,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.632,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.783,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.736,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,133.135,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.174,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2022-12-30 01:30,sell,133.329,133.312,1.7,133.386,7.4,132.904,40.8,5.51,130.563,274.9,0.4,unknown,急落,-1,
+SMALL,flip,flip,M15,,sell,133.347,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2022-12-28 22:50,sell,133.803,133.785,1.8,133.857,7.2,133.397,38.8,5.39,130.563,322.2,0.7,unknown,なし,-1,
+SMALL,flip,flip,M15,2022-12-28 22:50,sell,133.802,133.785,1.7,133.857,7.2,133.397,38.8,5.39,130.563,322.2,0.7,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,133.751,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.397,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,134.06,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.487,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.467,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.534,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.904,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.933,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.878,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.908,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.381,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.549,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.596,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.506,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-01-03 04:05,sell,130.765,130.757,0.8,130.869,11.2,130.718,3.9,0.35,130.563,19.4,6.4,unknown,なし,-1,spread
+SMALL,flip,flip,M15,2023-01-02 20:25,sell,130.866,130.859,0.7,130.921,6.2,130.743,11.6,1.87,130.563,29.6,1.5,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2023-01-03 07:50,sell,130.743,130.713,3.0,130.884,17.1,130.607,10.6,0.62,130.563,15.0,10.1,unknown,なし,-1,spread
+SMALL,flip,flip,M15,,sell,130.306,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.045,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-04 20:50,sell,130.573,130.554,1.9,130.644,9.0,129.926,62.8,6.98,129.504,105.0,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,130.812,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-04 20:50,sell,130.579,130.554,2.5,130.644,9.0,129.926,62.8,6.98,129.504,105.0,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,130.615,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.276,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.577,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.683,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.242,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.322,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.948,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.271,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.579,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.694,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.078,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.993,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.896,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.704,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.306,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,131.614,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.686,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.551,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.531,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.585,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.383,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-01-12 12:50,sell,131.663,131.66,0.3,131.716,5.6,131.465,19.5,3.48,129.504,215.6,0.6,unknown,なし,-1,
+SMALL,flip,flip,M15,2023-01-12 12:45,sell,131.69,131.671,1.9,131.735,6.4,131.465,20.6,3.22,129.504,216.7,0.5,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,131.726,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.151,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.104,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,132.063,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,132.131,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,132.159,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.313,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.375,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.281,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.529,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.465,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.364,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,130.85,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,128.813,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,129.002,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-01-16 14:45,sell,127.725,127.697,2.8,127.799,10.2,127.215,48.2,4.73,127.215,48.2,0.5,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,128.27,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.11,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-18 03:25,sell,128.297,128.292,0.5,128.341,4.9,127.988,30.4,6.2,127.215,107.7,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,2023-01-17 07:30,sell,128.501,128.498,0.3,128.565,6.7,128.432,6.6,0.99,127.215,128.3,2.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,128.206,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.526,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.378,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-18 02:55,sell,128.318,128.307,1.1,128.362,5.5,127.988,31.9,5.8,127.215,109.2,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,127.988,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.176,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.367,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.278,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.162,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.68,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.48,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.445,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.613,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.106,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.428,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-25 14:30,sell,130.551,130.537,1.4,130.595,5.8,130.35,18.7,3.22,127.215,332.2,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,130.138,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-25 22:00,sell,129.725,129.699,2.6,129.772,7.3,129.556,14.3,1.96,127.215,248.4,0.7,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,129.862,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.02,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.026,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.106,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,129.556,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-26 09:45,sell,129.26,129.247,1.3,129.306,5.9,129.146,10.1,1.71,127.215,203.2,0.6,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,129.414,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.093,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,129.021,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-30 14:35,sell,129.622,129.601,2.1,129.692,9.1,129.198,40.3,4.43,127.215,238.6,0.9,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,129.647,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.052,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.494,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.818,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.714,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.659,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.555,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-01-30 14:35,sell,129.619,129.601,1.8,129.692,9.1,129.198,40.3,4.43,127.215,238.6,0.9,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,129.411,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-01 20:35,sell,129.848,129.826,2.2,129.892,6.6,129.71,11.6,1.76,127.215,261.1,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,129.962,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,130.32,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.059,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.133,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.039,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.227,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,129.742,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,130.064,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-02-01 22:00,sell,129.859,129.847,1.2,129.904,5.7,129.661,18.6,3.26,127.215,263.2,0.5,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,130.188,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,129.802,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,128.533,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.45,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.397,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.539,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.531,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.444,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,128.506,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.399,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.183,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.374,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.907,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,133.838,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,134.229,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.155,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.497,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.561,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.555,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.023,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.862,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.743,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,131.812,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.658,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.364,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.266,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.197,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.16,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.013,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.788,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,130.549,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.099,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,131.047,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,130.65,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.646,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.852,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.355,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,131.323,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,131.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.522,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,130.836,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-29 05:35,sell,130.858,130.851,0.7,130.906,5.5,130.567,28.4,5.16,129.638,121.3,0.8,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,131.54,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.595,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.186,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.548,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.611,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.458,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-03-30 15:50,sell,132.535,132.515,2.0,132.58,6.5,132.46,5.5,0.85,129.638,287.7,0.5,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,132.199,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.403,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.316,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.574,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.682,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-01 05:45,sell,132.801,132.782,1.9,132.855,7.3,132.618,16.4,2.25,129.638,314.4,1.4,unknown,なし,-1,week
+SMALL,flip,flip,M15,2023-04-01 04:15,sell,132.744,132.716,2.8,132.788,7.2,132.618,9.8,1.36,129.638,307.8,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2023-04-01 01:45,sell,132.842,132.839,0.3,132.889,5.0,132.71,12.9,2.58,129.638,320.1,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,132.71,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.618,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.817,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.334,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,132.843,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.2,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.276,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.168,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.665,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.504,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,132.779,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,131.521,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-05 11:00,sell,131.582,131.573,0.9,131.653,8.0,131.301,27.2,3.4,129.638,193.5,0.7,unknown,急落,-1,
+SMALL,flip,flip,M15,,sell,131.301,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.666,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-06 02:25,sell,131.23,131.208,2.2,131.274,6.6,130.628,58.0,8.79,129.638,157.0,0.4,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,130.915,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.084,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.687,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,131.992,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.241,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.293,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.226,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.998,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,132.97,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.05,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,133.613,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-12 08:20,sell,133.652,133.628,2.4,133.696,6.8,133.577,5.1,0.75,129.638,399.0,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,2023-04-12 08:20,sell,133.638,133.628,1.0,133.682,5.4,133.577,5.1,0.94,129.638,399.0,0.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,133.685,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-04-13 06:45,sell,133.087,133.078,0.9,133.151,7.3,133.041,3.7,0.51,129.638,344.0,2.4,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,133.046,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.926,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,134.872,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-12 07:30,sell,140.297,140.277,2.0,140.341,6.4,140.254,2.3,0.36,140.158,11.9,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,138.261,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.385,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.143,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-17 20:30,sell,138.34,138.321,1.9,138.386,6.5,137.992,32.9,5.06,137.235,108.6,0.6,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,138.397,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-17 12:50,sell,138.67,138.658,1.2,138.717,5.9,138.364,29.4,4.98,137.235,142.3,0.7,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,138.364,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.41,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.738,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-18 12:25,sell,138.603,138.584,1.9,138.647,6.3,138.514,7.0,1.11,137.235,134.9,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-07-18 12:25,sell,138.601,138.584,1.7,138.645,6.1,138.514,7.0,1.15,137.235,134.9,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,138.316,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.79,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.197,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-20 14:05,sell,139.376,139.352,2.4,139.42,6.8,139.107,24.5,3.6,137.235,211.7,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,139.515,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.512,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.548,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.107,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.244,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.338,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.746,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-27 14:15,sell,140.018,140.01,0.8,140.064,5.4,139.378,63.2,11.7,137.235,277.5,0.6,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,140.085,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-24 19:55,sell,141.213,141.211,0.2,141.259,4.8,141.048,16.3,3.4,137.235,397.6,0.6,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,141.55,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.344,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-07-24 19:55,sell,141.224,141.211,1.3,141.27,5.9,141.048,16.3,2.76,137.235,397.6,0.6,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,140.841,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.732,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-07-25 13:30,sell,141.405,141.393,1.2,141.449,5.6,141.201,19.2,3.43,137.235,415.8,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-07-25 13:30,sell,141.401,141.393,0.8,141.445,5.2,141.201,19.2,3.69,137.235,415.8,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,141.201,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,141.197,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,141.189,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,140.853,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,140.852,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,140.834,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.849,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.968,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,140.604,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.239,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.156,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.921,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,140.118,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.378,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.811,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,139.2,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.764,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.876,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,138.701,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-03 12:55,sell,150.373,150.347,2.6,150.417,7.0,150.31,3.7,0.53,149.843,50.4,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-11-03 11:55,sell,150.397,150.381,1.6,150.441,6.0,150.348,3.3,0.55,149.843,53.8,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-11-03 15:30,sell,150.311,150.282,2.9,150.357,7.5,150.245,3.7,0.49,149.843,43.9,0.6,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,150.234,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-11-06 18:05,sell,149.466,149.445,2.1,149.512,6.7,149.375,7.0,1.04,149.188,25.7,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-11-08 05:15,sell,150.448,150.439,0.9,150.492,5.3,150.313,12.6,2.38,149.188,125.1,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,150.331,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-17 12:35,sell,150.571,150.56,1.1,150.615,5.5,150.422,13.8,2.51,150.286,27.4,0.4,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,149.527,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.583,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,149.499,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-11-21 08:25,sell,148.293,148.272,2.1,148.339,6.7,148.217,5.5,0.82,148.102,17.0,0.6,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,148.217,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.5,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.352,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.436,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.27,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.017,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.017,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-11-28 12:00,sell,148.094,148.069,2.5,148.154,8.5,147.967,10.2,1.2,147.15,91.9,0.6,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,148.814,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.589,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.545,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.031,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.888,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-24 16:30,sell,149.482,149.467,1.5,149.526,5.9,149.195,27.2,4.61,147.15,231.7,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,149.526,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.463,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-24 16:10,sell,149.407,149.383,2.4,149.452,6.9,149.195,18.8,2.72,147.15,223.3,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,149.195,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.443,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.438,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,149.393,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,148.888,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-27 22:30,sell,148.773,148.751,2.2,148.817,6.6,148.65,10.1,1.53,147.15,160.1,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-11-28 05:25,sell,148.65,148.623,2.7,148.694,7.1,148.542,8.1,1.14,147.15,147.3,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-11-28 19:55,sell,148.658,148.642,1.6,148.716,7.4,148.517,12.5,1.69,147.15,149.2,0.6,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,148.542,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,148.022,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,147.967,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.155,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,148.517,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.388,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,147.179,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-30 04:50,sell,147.297,147.27,2.7,147.341,7.1,147.076,19.4,2.73,146.671,59.9,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,147.118,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-11-30 09:00,sell,147.076,147.056,2.0,147.131,7.5,146.841,21.5,2.87,146.671,38.5,0.6,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,146.841,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-02 05:00,sell,146.875,146.847,2.8,146.939,9.2,146.659,18.8,2.04,146.659,18.8,0.4,unknown,急落,1,K08
+SMALL,flip,flip,M15,2023-12-02 05:45,sell,146.863,146.836,2.7,146.939,10.3,146.659,17.7,1.72,146.659,17.7,0.4,unknown,急落,1,K08
+SMALL,flip,flip,M15,,sell,147.196,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-12-01 10:35,sell,147.719,147.694,2.5,147.783,8.9,147.603,9.1,1.02,146.671,102.3,0.4,unknown,急騰,1,K08
+SMALL,flip,flip,M15,,sell,147.603,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-12-01 19:55,sell,148.014,147.984,3.0,148.068,8.4,147.691,29.3,3.49,146.671,131.3,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,2023-12-04 20:00,sell,146.577,146.56,1.7,146.622,6.2,146.458,10.2,1.65,146.226,33.4,0.5,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,147.093,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.97,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.747,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.679,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,146.925,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,146.556,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,147.006,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,147.086,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-06 15:35,sell,147.223,147.198,2.5,147.276,7.8,147.141,5.7,0.73,146.226,97.2,0.4,unknown,なし,1,K08
+SMALL,flip,flip,M15,,sell,146.894,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.991,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,147.074,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,147.153,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,146.689,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,142.493,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,143.587,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,143.721,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,143.753,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,144.811,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,145.297,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.323,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,146.051,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,146.068,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,146.075,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,145.534,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.222,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.054,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,144.724,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-12-13 09:15,sell,145.403,145.374,2.9,145.451,7.7,145.182,19.2,2.49,141.601,377.3,0.8,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,145.182,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.313,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.739,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,145.036,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,145.027,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.629,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.767,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.823,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.564,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.032,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.03,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.07,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.08,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.12,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-22 02:10,sell,142.239,142.221,1.8,142.287,6.6,142.043,17.8,2.7,140.949,127.2,0.8,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,142.679,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.839,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,2023-12-22 02:10,sell,142.245,142.221,2.4,142.293,7.2,142.043,17.8,2.47,140.949,127.2,0.8,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,143.32,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.468,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-20 14:15,sell,143.529,143.512,1.7,143.574,6.2,143.364,14.8,2.39,140.949,256.3,0.5,unknown,急騰,-1,K06
+SMALL,flip,flip,M15,,sell,143.761,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,143.724,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-12-21 01:10,sell,143.716,143.693,2.3,143.761,6.8,143.261,43.2,6.35,140.949,274.4,0.5,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,143.364,,,,,,,,,,,,,,nosign_touch
+SMALL,flip,flip,M15,,sell,143.304,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,143.261,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,143.303,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,143.758,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,143.536,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,143.39,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,142.804,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,142.812,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,142.068,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-22 09:50,sell,142.043,142.015,2.8,142.089,7.4,141.861,15.4,2.08,140.949,106.6,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,142.186,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.861,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,2023-12-22 20:25,sell,142.126,142.125,0.1,142.187,6.2,141.982,14.3,2.31,140.949,117.6,0.5,unknown,なし,-1,
+SMALL,flip,flip,M15,,sell,141.923,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.447,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-28 02:25,sell,142.188,142.158,3.0,142.234,7.6,141.826,33.2,4.37,140.949,120.9,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,142.314,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.235,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.399,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,142.299,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,,sell,142.455,,,,,,,,,,,,,,outzone
+SMALL,flip,flip,M15,,sell,142.506,,,,,,,,,,,,,,noreturn
+SMALL,flip,flip,M15,2023-12-28 06:30,sell,141.826,141.815,1.1,141.874,5.9,141.738,7.7,1.31,140.949,86.6,0.8,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,141.542,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2023-12-28 15:50,sell,141.168,141.15,1.8,141.262,11.2,141.072,7.8,0.7,140.949,20.1,0.9,unknown,急落,-1,rr
+SMALL,flip,flip,M15,,sell,141.265,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.248,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.338,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,141.381,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,143.115,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.458,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.513,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.519,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.657,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.657,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.847,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,143.805,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.494,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.487,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.319,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.312,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.085,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,144.186,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,2024-01-09 13:20,sell,143.66,143.632,2.8,143.721,8.9,143.423,20.9,2.35,140.249,338.3,0.6,unknown,なし,-1,same_minute
+SMALL,flip,flip,M15,,sell,145.562,,,,,,,,,,,,,,trend
+SMALL,flip,flip,M15,2024-01-11 09:45,sell,145.593,145.564,2.9,145.677,11.3,145.471,9.3,0.82,140.249,531.5,0.7,unknown,なし,-1,rr
+SMALL,flip,flip,M15,,sell,145.277,,,,,,,,,,,,,,failed
+SMALL,flip,flip,M15,,sell,145.207,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,115.291,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,115.474,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,125.398,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,126.421,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,149.799,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,131.936,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,132.736,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,134.476,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,133.836,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,133.746,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,136.164,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,139.401,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,140.441,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,139.563,,,,,,,,,,,,,,ran
+SMALL,pattern,hs,M5,,buy,140.247,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,143.408,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,144.521,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,142.254,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,143.846,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,2023-08-15 12:25,buy,145.477,145.499,2.2,145.43,6.9,145.63,13.1,1.9,145.594,9.5,0.7,unknown,なし,1,rr
+SMALL,pattern,double,M5,,buy,145.92,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,145.407,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,147.517,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,147.297,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,buy,146.185,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,buy,149.811,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,2024-01-18 18:00,buy,147.883,147.904,2.1,147.836,6.8,148.082,17.8,2.62,148.526,62.2,0.7,unknown,なし,1,
+SMALL,pattern,double,M5,2022-02-22 12:45,sell,114.631,114.613,1.8,114.675,6.2,114.466,14.7,2.37,114.498,11.5,0.4,unknown,なし,-1,
+SMALL,pattern,double,M5,,sell,115.149,,,,,,,,,,,,,,failed
+SMALL,pattern,hs,M5,,sell,137.5,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,,sell,132.5,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,127.962,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,134.828,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,131.155,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,131.836,,,,,,,,,,,,,,failed
+SMALL,pattern,double,M5,2023-07-13 12:40,sell,138.473,138.457,1.6,138.518,6.1,138.275,18.2,2.98,138.068,38.9,0.5,unknown,急落,1,K08
+SMALL,pattern,double,M5,,sell,149.824,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,144.963,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,141.883,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,143.459,,,,,,,,,,,,,,ran
+SMALL,pattern,double,M5,,sell,145.163,,,,,,,,,,,,,,failed

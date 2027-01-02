@@ -1,0 +1,21 @@
+R3x E2a F 2022-07-22 00:15:00 shape True wave True flags True exit True
+R3x E2a F 2023-04-26 11:45:00 shape True wave True flags True exit True
+R3x E2a Fwide 2022-08-03 04:45:00 shape True wave True flags True exit True
+R3x E2a Fwide 2023-03-29 09:15:00 shape True wave True flags True exit True
+R3x E2a Fwide 2023-05-03 12:25:00 shape True wave True flags True exit True
+R3x E2a Fwide 2023-05-31 07:10:00 shape True wave True flags True exit True
+R3x E2a Fwide 2023-12-11 03:10:00 shape True wave True flags True exit True
+R3x E2a Fwide 2024-01-02 14:30:00 shape True wave True flags True exit True
+R3x E2 Fwide 2023-05-09 01:15:00 shape True wave True flags True exit True
+R3x E2 Fwide 2023-05-10 08:05:00 shape True wave True flags True exit True
+R2x E2a F 2022-05-16 00:05:00 shape True wave True flags True exit True
+R2x E2a F 2023-06-22 00:15:00 shape True wave True flags True exit True
+R2x E2a Fwide 2023-05-09 01:05:00 shape True wave True flags True exit True
+R2x E2a Fwide 2023-05-10 07:40:00 shape True wave True flags True exit True
+R2x E2a Fwide 2023-05-15 01:00:00 shape True wave True flags True exit True
+R2x E2a Fwide 2023-09-08 00:10:00 shape True wave True flags True exit True
+R2x E2 F 2023-03-15 08:55:00 shape True wave True flags True exit True
+R2x E2 F 2023-05-15 01:15:00 shape True wave True flags True exit True
+R2x E2 Fwide 2022-08-03 04:55:00 shape True wave True flags True exit True
+R2x E2 Fwide 2022-08-08 14:55:00 shape True wave True flags True exit True
+mismatches: 0 of 20 (pool 103)

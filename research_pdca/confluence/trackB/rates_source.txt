@@ -1,0 +1,4 @@
+Annual means, percent, computed 2026-12-23 from FRED CSV downloads (fred.stlouisfed.org/graph/fredgraph.csv?id=...)
+USD DFF (effective federal funds, daily)      EUR ECBDFR (ECB deposit facility, daily)
+GBP IUDSOIA (SONIA, daily)                    JPY IRSTCI01JPM156N (call money, monthly, OECD)
+AUD IRSTCI01AUM156N (call money, monthly, OECD)

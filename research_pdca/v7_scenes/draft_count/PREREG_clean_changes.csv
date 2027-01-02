@@ -1,0 +1,11 @@
+相手,行・場所,直す中身・変わった事,わけ
+royal_count.py,83,"return report(q.drop(...), items.loc[ids].reset_index(), m, B) → 末尾に extra=T, looked=looked を足す",直さないと本物では「絵を見た記録が渡っていない」で止まる
+royal_count_selftest_by_designer.py,small = lambda の行,"small = lambda *a, **k: REP.report(*a, boot=200, draws=5, **k)",上の直しと一緒に。写しに当てて 340 件そのまま合う
+royal_count.py,132・137,c の行(形=c かつ 2倍以上=○、102 行)も looked_gate と fresh_stop に入れる,c の絵は数える前の一覧に入っていない。見ないで数えると LESSONS §20 に反する
+royal_count.py,138 の後,"c = M[(M[""形""]==""c"") & (M[""2倍以上""]==""○"")]; Rc = trades(c, D.Engine(), E2.Bars(m1), E2); tf = read(TAB/""step_bl_tri.csv.gz"").set_index(""id"")[""tf""]; rank = {""W"":0,""D"":1,""H4"":2,""H1"":3,""M15"":4,""M5"":5}; keep = hold(Rc, {i:(rank[tf[i]],"""") for i in Rc.id}); out[""抜けた足で入る三角(参考の1行)""] = S.one_line(Rc[Rc.id.isin(keep)])",count の後に足す。作り物で通した
+HN へ,step_ed_report.report,引数が増えた:extra=(45項目をつないだ表)、looked=(id->yes/no)。本物では両方と、分ける列の全部が要る,作り物の門(SYNTHETIC_ONLY)の時だけ、無い分は出さない
+HN へ,step_ed_report の出力,"組の順:混ぜた→線→三角(鍵は前のまま)。各組に 呼び名・損切り3pips未満・差が損切り幅の3割超・分けて見る列{注,行[列,値,回数,勝ち,負け,平均R]}・先に写った×入る。項目ごとに 幅下・幅上。新しい関数 one_line・split_table",
+HN へ,step_ft_judge,判定に「○ が多いほど悪い(×の方が良い)」が増えた。BOOT_W・SEED_W は消した。項目の幅は item_compare の値,
+HN へ,step_go_money,賭けは 1% と 2% だけ(表の行が半分)。出すファイル名は前のまま,
+HN へ,step_rc_run,"値段の形に s6_old(主の表の 損切り_前 から作る)。TOTAL=18。新しい関数 old_rows・own_groups、report(..., own=)。本物は table_gate と step_ck_items3 も要る。出すファイル名は前のまま",
+HN へ,新しい試し,code/step_pc_selftest.py。step_ed_selftest.py の順の期待を直した,

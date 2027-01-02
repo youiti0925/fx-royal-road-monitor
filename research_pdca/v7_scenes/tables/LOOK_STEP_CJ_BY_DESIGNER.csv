@@ -1,0 +1,12 @@
+picture,similar_to_eye,note
+docs/research/v7_scenes/step_cj/CJ_BL0245.png,half,1 番 67% は首の形は近いが始まりの動きが違う。2 番より下は長さも中身も違い、% も低い
+docs/research/v7_scenes/step_cj/CJ_BL0259.png,half,1 番 52% は目では近いのに % が低い
+docs/research/v7_scenes/step_cj/CJ_BL0292.png,half,相手は長さが 2 倍以上違う物が多い。% は 60% 未満で、似ていないと出るのは正しい
+docs/research/v7_scenes/step_cj/CJ_BL0414.png,no,75% の BL0351 は中の大きい波がまるで違う。中の山谷を終わりの 5 点しか見ていない
+docs/research/v7_scenes/step_cj/CJ_BL0427.png,half,前は 88% だった似ていない相手が消えた。今は 56% 以下で、目と合う
+docs/research/v7_scenes/step_cj/CJ_BL0430.png,yes,46% 以下しかない。似た三角が無い事が正しく出ている
+docs/research/v7_scenes/step_cj/CJ_X4335.png,half,3・4 番は似ている。1・2 番は抜けが右の端で急、形が少し違う
+docs/research/v7_scenes/step_cj/CJ_X4488.png,half,足 8 本の小さい形。角度が急な R2196 が 72% は高すぎる
+docs/research/v7_scenes/step_cj/CJ_X4648.png,yes,ゆっくり上がって線の上で横ばい。1〜3 番は目でも似ている
+docs/research/v7_scenes/step_cj/CJ_X5805.png,yes,抜けた後の横ばいから線の近くへ戻る形が、1〜5 番で似ている
+docs/research/v7_scenes/step_cj/CJ_X6562.png,yes,値動きが特に大きい場面。61% 以下で、1 番は目でも似ている

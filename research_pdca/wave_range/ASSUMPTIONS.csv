@@ -1,0 +1,15 @@
+id,item,value,reason,status
+W01,swing A size,5 bars each side (left strict / right equal allowed),current code; owner said あってる to one H4 picture (M166) with break-based direction,AI assumption; owner to decide
+W02,swing B reversal,price moved back >= 3 x ATR14 of the extreme bar (ATR of that timeframe),a swing the eye can see; no number in the material,AI assumption; owner to decide
+W03,swing C size,10 bars each side AND >= 5 x ATR14 from the previous opposite swing,largest candidate to show the contrast; 10-10 is named in doctrine line 436; 5 x has no source,AI assumption; owner to decide
+W04,ATR,Wilder 14 bars of the same timeframe,same as current code,AI assumption; owner to decide
+W05,alternation,two highs (lows) in a row: keep the more extreme,HH/HL comparison needs one high per wave; applied to A too (current code does not),AI assumption; owner to decide
+W06,range definition,neither both higher nor both lower (latest two highs and two lows; equal = not advancing),K13 names range but does not define it,AI assumption; owner to decide
+W07,K13 vs K14,close beyond last pullback swing -> range at once; a lower high with the low intact is also range,K14 says trend continues until the break; K13 says HH and HL in sequence; they differ here,AI assumption; owner to decide
+W08,range box edges,outer of the last two swing highs and of the last two swing lows; fixed once drawn,"between a recent high and low"; zone width has no number,AI assumption; owner to decide
+W09,range box end,first close outside (or swings turn to a trend); next box only after a new swing,close-not-wick follows K14,AI assumption; owner to decide
+W10,same wave test,same direction and bar overlap (intersection / union) >= 0.5,needed to compare two wave lists,AI assumption; owner to decide
+W11,warm-up,none: bars start 2022-02-11 (so early bars are unknown),instructed data range,AI assumption
+W12,bars,bid; H4 and D cut at New York 17:00; the Friday-17:00 one-minute bar dropped,same as current code and clean_v2 S-step,AI assumption
+W13,sample months,2022-06 / 2023-03 / 2023-08,fixed by the task before looking,AI assumption
+W14,month of the two-readings sheet,the calendar month where the two readings differ on most H4 bars (2022-09: 42 bars),the three fixed months differed on 0 / 0 / 1 bars; chosen after looking,AI assumption

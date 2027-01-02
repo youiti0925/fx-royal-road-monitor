@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入る所 ○×</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:18px;line-height:1.6;color:#1c1c1c;background:#f4f2ee}
+main{max-width:620px;margin:0 auto;padding:10px}
+.lead{font-weight:700;font-size:20px;margin:0 0 14px}
+.card{background:#fff;border-radius:10px;padding:6px;margin:0 0 26px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h2{font-size:24px;margin:0 4px 4px}
+.card img{display:block;width:100%;height:auto;margin:0 0 6px}
+.btns{display:flex;gap:10px}
+.btns button{flex:1 1 0;min-width:0;min-height:72px;font:inherit;font-size:36px;font-weight:700;border-radius:10px;border:3px solid #8a8a8a;background:#fff;color:#1c1c1c;cursor:pointer}
+.btns button.yes[aria-pressed=true]{background:#17663a;border-color:#17663a;color:#fff}
+.btns button.no[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+#copy{width:100%;min-height:68px;font:inherit;font-size:22px;font-weight:700;border:0;border-radius:10px;background:#1b5ec0;color:#fff;cursor:pointer}
+#out{display:block;width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px;border:1px solid #9a9a9a;border-radius:8px;margin-top:10px}
+#msg{font-weight:700;color:#17663a;min-height:1.6em;margin:6px 0}
+footer{font-size:15px;text-align:center;background:#1c1c1c;color:#fff;font-weight:700;border-radius:8px;padding:10px 6px;margin-top:16px}
+</style></head><body><main>
+<p class="lead">こういう所で入りますか。○か×を押してください。</p>
+<section class="card"><h2>1番</h2>
+<img src="card01_a.png" width="720" height="380" alt="1番 大きい流れ">
+<img src="card01_b.png" width="720" height="620" alt="1番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="1" data-v="o" aria-pressed="false" aria-label="1番 まる">○</button><button type="button" class="no" data-k="1" data-v="x" aria-pressed="false" aria-label="1番 ばつ">×</button></div></section>
+<section class="card"><h2>2番</h2>
+<img src="card02_a.png" width="720" height="380" alt="2番 大きい流れ">
+<img src="card02_b.png" width="720" height="620" alt="2番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="2" data-v="o" aria-pressed="false" aria-label="2番 まる">○</button><button type="button" class="no" data-k="2" data-v="x" aria-pressed="false" aria-label="2番 ばつ">×</button></div></section>
+<section class="card"><h2>3番</h2>
+<img src="card03_a.png" width="720" height="380" alt="3番 大きい流れ">
+<img src="card03_b.png" width="720" height="620" alt="3番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="3" data-v="o" aria-pressed="false" aria-label="3番 まる">○</button><button type="button" class="no" data-k="3" data-v="x" aria-pressed="false" aria-label="3番 ばつ">×</button></div></section>
+<section class="card"><h2>4番</h2>
+<img src="card04_a.png" width="720" height="380" alt="4番 大きい流れ">
+<img src="card04_b.png" width="720" height="620" alt="4番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="4" data-v="o" aria-pressed="false" aria-label="4番 まる">○</button><button type="button" class="no" data-k="4" data-v="x" aria-pressed="false" aria-label="4番 ばつ">×</button></div></section>
+<section class="card"><h2>5番</h2>
+<img src="card05_a.png" width="720" height="380" alt="5番 大きい流れ">
+<img src="card05_b.png" width="720" height="620" alt="5番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="5" data-v="o" aria-pressed="false" aria-label="5番 まる">○</button><button type="button" class="no" data-k="5" data-v="x" aria-pressed="false" aria-label="5番 ばつ">×</button></div></section>
+<section class="card"><h2>6番</h2>
+<img src="card06_a.png" width="720" height="380" alt="6番 大きい流れ">
+<img src="card06_b.png" width="720" height="620" alt="6番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="6" data-v="o" aria-pressed="false" aria-label="6番 まる">○</button><button type="button" class="no" data-k="6" data-v="x" aria-pressed="false" aria-label="6番 ばつ">×</button></div></section>
+<section class="card"><h2>7番</h2>
+<img src="card07_a.png" width="720" height="380" alt="7番 大きい流れ">
+<img src="card07_b.png" width="720" height="620" alt="7番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="7" data-v="o" aria-pressed="false" aria-label="7番 まる">○</button><button type="button" class="no" data-k="7" data-v="x" aria-pressed="false" aria-label="7番 ばつ">×</button></div></section>
+<section class="card"><h2>8番</h2>
+<img src="card08_a.png" width="720" height="380" alt="8番 大きい流れ">
+<img src="card08_b.png" width="720" height="620" alt="8番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="8" data-v="o" aria-pressed="false" aria-label="8番 まる">○</button><button type="button" class="no" data-k="8" data-v="x" aria-pressed="false" aria-label="8番 ばつ">×</button></div></section>
+<section class="card"><h2>9番</h2>
+<img src="card09_a.png" width="720" height="380" alt="9番 大きい流れ">
+<img src="card09_b.png" width="720" height="620" alt="9番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="9" data-v="o" aria-pressed="false" aria-label="9番 まる">○</button><button type="button" class="no" data-k="9" data-v="x" aria-pressed="false" aria-label="9番 ばつ">×</button></div></section>
+<section class="card"><h2>10番</h2>
+<img src="card10_a.png" width="720" height="380" alt="10番 大きい流れ">
+<img src="card10_b.png" width="720" height="620" alt="10番 入る所">
+<div class="btns"><button type="button" class="yes" data-k="10" data-v="o" aria-pressed="false" aria-label="10番 まる">○</button><button type="button" class="no" data-k="10" data-v="x" aria-pressed="false" aria-label="10番 ばつ">×</button></div></section>
+<button type="button" id="copy">答えをコピー</button>
+<p id="msg" role="status"></p>
+<textarea id="out" readonly aria-label="答え"></textarea>
+<footer>観測専用 / READY通知不可 / 売買未使用</footer>
+</main>
+<script>
+(function(){
+var N=10,a={};
+function text(){var t=[];for(var i=1;i<=N;i++)t.push(i+(a[i]==='o'?'\u25cb':a[i]==='x'?'\u00d7':'-'));return '大きい波: '+t.join(' ');}
+var out=document.getElementById('out'),msg=document.getElementById('msg');
+function paint(){
+  document.querySelectorAll('button[data-k]').forEach(function(b){b.setAttribute('aria-pressed',a[b.dataset.k]===b.dataset.v?'true':'false');});
+  out.value=text();
+}
+document.querySelectorAll('button[data-k]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.dataset.k;if(a[k]===b.dataset.v)delete a[k];else a[k]=b.dataset.v;msg.textContent='';paint();});});
+document.getElementById('copy').addEventListener('click',function(){
+  var t=text();
+  function ok(){msg.textContent='コピーしました。チャットに貼ってください。';}
+  function manual(){out.focus();out.select();var done=false;try{done=document.execCommand('copy');}catch(e){}
+    if(done)ok();else msg.textContent='下の文字を長押ししてコピーしてください。';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,manual);}else manual();
+});
+paint();
+})();
+</script></body></html>

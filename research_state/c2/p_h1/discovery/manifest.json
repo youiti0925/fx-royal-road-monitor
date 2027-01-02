@@ -1,0 +1,138 @@
+{
+ "_provenance": {
+  "git_sha": "9a30dec00420ef5f6f194d4b81b55d18ff2de3bd",
+  "inputs": [
+   [
+    "event_coverage.json",
+    "948921cc7354851ae2b837fad0095915c3f01b9e8f7e1a130eeb99cd40ed49ae"
+   ],
+   [
+    "history_events.csv",
+    "8679b86cde8bb77b0be1ccb92b3c3d5c6a52943476c6f1d3ff46c45e90754ea1"
+   ],
+   [
+    "history_events_long.csv",
+    "c3dbc5592cd5d724a75cc48a5239d152c0e13fe219ab0cf6c984acdd53a59c95"
+   ],
+   [
+    "yf_eurusd_h1_730d_20261222.csv",
+    "579b1af95258bb07483d21ca6e25c6383854c776cabbc27ab542290fd19602fe"
+   ]
+  ],
+  "prereg_hash": "a72db62b290a7102f12fbb7675625622b8c1e7f5199339594b8603395f067038",
+  "profile_id": "P_H1",
+  "run_id": "3d309fd1741923c4",
+  "schema_version": "c2.1",
+  "split": "DISCOVERY"
+ },
+ "coverage": {
+  "declarations": [
+   {
+    "compiled_by": "AI の司令塔",
+    "compiled_on": "2026-12-23",
+    "end": 1798070400,
+    "file": "history_events_long.csv",
+    "note": "区分 S（雇用統計・米 CPI・FOMC・ECB）だけ。7 行は時刻が未確認。",
+    "owner_verified": false,
+    "source": "bls.gov / federalreserve.gov / ecb.europa.eu の公式ページ（各行の source 列）",
+    "start": 1709251200,
+    "tiers": [
+     "S"
+    ]
+   },
+   {
+    "compiled_by": "AI の司令塔",
+    "compiled_on": "2026-12-22",
+    "end": 1798070400,
+    "file": "history_events.csv",
+    "note": "区分 S は期間内で完全。A・B は不完全なので申告しない。",
+    "owner_verified": false,
+    "source": "各行の source 列",
+    "start": 1790553600,
+    "tiers": [
+     "S"
+    ]
+   }
+  ],
+  "missing_files": [],
+  "n_by_tier": {
+   "S": 204
+  },
+  "n_events": 204,
+  "owner_verified": false
+ },
+ "files": {
+  "baseline_fair.csv": "2f9c5b35fca8fe8be00c4ef0e99f12c69fece3de221d75c45859d85120a45bd0",
+  "candidates.json": "77ba56bb531c566c199276cc1f51e1a54c401d92aa82e4b2203dd464dac345c1",
+  "outcomes.csv.gz": "72bf63937241ef826883ff5a7cf1d739be833845ffb431eba107c929053d763a",
+  "summary.json": "2de9af393a872d3f6d7392400f57fe4fa843d9f8c82e3b5ab529a9c1fd05f6d1",
+  "triggers.csv.gz": "c04d0c5965ba6f2f84590a3e10538a9a182bd74a6535d5630bd5225b60a6ad56"
+ },
+ "n_bars": {
+  "H1": 11544
+ },
+ "n_outcome_rows": 726830,
+ "n_trigger_rows": 55910,
+ "n_triggers": {
+  "B1_TOUCH": {
+   "PLACEBO": 6094,
+   "REAL": 7631
+  },
+  "B2_BREAK": {
+   "PLACEBO": 4609,
+   "REAL": 5709
+  },
+  "CV_BREAK": {
+   "PLACEBO": 518,
+   "REAL": 357
+  },
+  "LB1_TOUCH": {
+   "PLACEBO": 2220,
+   "REAL": 2375
+  },
+  "LB2_BREAK": {
+   "PLACEBO": 1859,
+   "REAL": 1941
+  },
+  "LEGACY_VOTE": {
+   "REAL": 54
+  },
+  "LT1_BREAK_RETEST": {
+   "PLACEBO": 878,
+   "REAL": 920
+  },
+  "LT2_BREAK_CONFIRM": {
+   "PLACEBO": 757,
+   "REAL": 822
+  },
+  "LT3_REJECTION": {
+   "PLACEBO": 1149,
+   "REAL": 1229
+  },
+  "PN_BREAK": {
+   "REAL": 398
+  },
+  "T1_BREAK_RETEST": {
+   "PLACEBO": 2138,
+   "REAL": 2634
+  },
+  "T2_BREAK_CONFIRM": {
+   "PLACEBO": 1989,
+   "REAL": 2412
+  },
+  "T3_REJECTION": {
+   "PLACEBO": 3212,
+   "REAL": 4005
+  }
+ },
+ "quality": {
+  "h1": {
+   "median_range_pips": 9.459999999998914,
+   "n": 11544,
+   "n_gaps_gt_30min": 106,
+   "share_h_eq_l": 0.00796950796950797,
+   "share_wickless": 0.07120582120582121,
+   "tick_pips_median": 1.2100000000003774
+  }
+ }
+}

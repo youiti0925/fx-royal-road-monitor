@@ -1,0 +1,19 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_bn_owner/OWN_01.png,half,X1569 売り。線 134.91 を抜けて戻り、また下へ。入る・損切り・利確の線は値段と合う。×の箱の文が二重の打ち消しで読みにくい。直す
+docs/research/v7_scenes/step_bn_owner/OWN_02.png,half,X6400 買い。141.31 の線を抜けて 2 時間後に戻って触れた所。値段は合う。朝 5 時 50 分で買値と売値の差が広い。文の直しは同じ
+docs/research/v7_scenes/step_bn_owner/OWN_03.png,half,X4057 買い。大きく落ちた後の横ばいで、米国の大きな発表の 3 分前に入っている。×(発表の前後)は合う。題の下に「入るな」に当たると書く直し
+docs/research/v7_scenes/step_bn_owner/OWN_04.png,half,X3654 買い。上げの流れの中で 135.87 の線まで下げて返した。値段は合う。文の直しは同じ
+docs/research/v7_scenes/step_bn_owner/OWN_05.png,half,X3928 売り。大きい流れは上で、感想の「下げの流れ」は 5 分足の中の話。取り違えるので 1 行足す直し
+docs/research/v7_scenes/step_bn_owner/OWN_06.png,half,BL0222_cf 三角の下抜け。大きい流れ「下」と書いてあるのに「大きい流れに逆らっていない」が ×。4 時間足の山谷の並びが上だから。1 文で分かるように直す
+docs/research/v7_scenes/step_bn_owner/OWN_01_v2.png,yes,X1569 売り。×の文が素直に読める。流れは上で売りは逆らう、と 1 文で分かる。線・入る・損切り・利確の値段は前と同じ
+docs/research/v7_scenes/step_bn_owner/OWN_02_v2.png,yes,X6400 買い。急な値動き・大きい流れ・入る理由の 3 つが「入るな」に当たる、と題の下に出た。130 銭の長い下ひげの後で、目と合う
+docs/research/v7_scenes/step_bn_owner/OWN_03_v2.png,yes,X4057 買い。3 分後に FOMC の発表、と題の下に出た。入る値段は 139.441。絵の足の終値より上なのは、買値で入るためと、足の途中の時刻のため
+docs/research/v7_scenes/step_bn_owner/OWN_04_v2.png,yes,X3654 買い。大きい流れは上で合う。利確の線は 1 時間足の小さい山谷で、大きい節目ではないと書いてある
+docs/research/v7_scenes/step_bn_owner/OWN_05_v2.png,yes,X3928 売り。感想の「下げの流れ」は 5 分足の中の動き、と 1 行足した。取り違えない
+docs/research/v7_scenes/step_bn_owner/OWN_06_v2.png,yes,BL0222_cf 三角の売り。流れは下だが 4 時間足の山と谷の並びは上、と書いた。なぜ × か読める
+docs/research/v7_scenes/step_bn_owner/OWN_01_v3.png,yes,X1569。49.2÷18.1=2.7 倍で合う。「入るな」の行が黄色の地で、画数の多い字も読める
+docs/research/v7_scenes/step_bn_owner/OWN_02_v3.png,yes,X6400。58.3÷9.3=6.3 倍に直った。急騰に逆らう・流れに逆らう・理由 1 つ以下の 3 つが黄色の行に出ている
+docs/research/v7_scenes/step_bn_owner/OWN_03_v3.png,yes,X4057。61.4÷11.4=5.4 倍に直った。3 分後の FOMC が黄色の行に出ている
+docs/research/v7_scenes/step_bn_owner/OWN_04_v3.png,yes,X3654。55.7÷16.4=3.4 倍に直った。流れに合う買いで、当たるのは理由 1 つ以下だけ
+docs/research/v7_scenes/step_bn_owner/OWN_05_v3.png,yes,X3928。23.2÷11.6=2.0 倍。流れに逆らう売り。感想の下の 1 行で、下げの流れが 5 分足の話と分かる
+docs/research/v7_scenes/step_bn_owner/OWN_06_v3.png,yes,BL0222_cf。39.4÷11.2=3.5 倍。三角の下抜けで、流れの説明が 2 行に分かれるが読める

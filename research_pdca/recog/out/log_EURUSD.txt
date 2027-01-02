@@ -1,0 +1,2 @@
+EURUSD recognised+simulated 25639 {} 86s
+EURUSD done 217s

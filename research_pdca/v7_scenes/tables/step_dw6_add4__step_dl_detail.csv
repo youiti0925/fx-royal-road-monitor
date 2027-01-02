@@ -1,0 +1,6 @@
+# 実験。観測専用 / 売買未使用。手順DW6(add4)。dw6 で増えた 4 行だけ。列名は元の表と同じ。作り方 code/step_dw6_add4.py。勝ち負けは読んでいない。
+id,K01_金利,K01_中銀,K01_通貨の強さ,K01_リスク,K05_円の組,K06_急な向き,K06_通常の判定が無効,K07_週,K07_日,K07_4時間,K07_1時間,K13_W,K13_W_nearly_same,K13_D,K13_D_nearly_same,K13_H4,K13_H4_nearly_same,K13_H1,K13_H1_nearly_same,K13_M15,K13_M15_nearly_same,K13_M5,K13_M5_nearly_same,K13_まとめの6語と一致,K45_相場の状態,K45_指標の答え,K45_RSI,K45_MACD,K45_シグナル,K45_ヒスト,K45_BB
+R0625,逆,逆,逆,合う,True,なし,False,上,上,上,様子見,上,False,上,False,レンジを上へ抜けた,False,レンジ,False,崩れた,False,上,False,True,トレンド,逆,63.9,+0.052,+0.049,+0.004,上へバンドウォーク
+R2444,合う,合う,合う,合う,True,なし,False,下,下,下,上,崩れた,False,レンジ,False,崩れた,True,上,False,レンジ,False,下,False,True,トレンド,逆,38.2,-0.040,-0.027,-0.013,下へバンドウォーク
+X5027,逆,分からない,逆,逆,True,急騰,False,様子見,上,上,上,上,False,上,False,レンジを上へ抜けた,False,上,False,崩れた,False,上,False,True,レンジ,逆,62.6,+0.053,+0.031,+0.022,上へバンドウォーク
+R2410,逆,合う,逆,合う,True,なし,False,下,下,下,下,崩れた,False,レンジ,False,レンジを下へ抜けた,True,下,False,下,False,下,False,True,スクイーズ,決まらない,42.7,-0.015,+0.009,-0.024,スクイーズ

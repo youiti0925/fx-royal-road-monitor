@@ -1,0 +1,30 @@
+identical breakout 2022-02-24 02:06:00 targets (115.073, 114.9905)
+identical retest 2022-02-28 22:28:00 targets (115.527, 115.7355)
+chunk 0 identical for 2 entries
+identical breakout 2022-03-15 21:21:00 targets (117.923, 118.11)
+identical retest 2022-10-27 01:18:00 targets (146.311, 146.388)
+chunk 1 identical for 2 entries
+identical breakout 2022-07-12 22:52:00 targets (136.749, 137.027)
+identical retest 2022-11-05 05:09:00 targets (146.693, 147.34)
+chunk 2 identical for 2 entries
+identical breakout 2022-07-21 08:53:00 targets (138.372, 138.3195)
+identical retest 2022-11-09 19:25:00 targets (145.577, 145.233)
+chunk 3 identical for 2 entries
+identical breakout 2022-08-10 18:46:00 targets (134.967, 135.303)
+identical retest 2023-02-04 02:05:00 targets (131.143, 131.115)
+chunk 4 identical for 2 entries
+identical breakout 2022-09-20 18:34:00 targets (143.648, 143.28)
+identical retest 2023-03-21 03:08:00 targets (131.54, 130.578)
+chunk 5 identical for 2 entries
+identical breakout 2022-11-28 16:59:00 targets (None, 138.372)
+identical retest 2023-09-08 00:09:00 targets (147.253, 147.507)
+chunk 6 identical for 2 entries
+identical breakout 2023-04-14 13:17:00 targets (132.32, 132.019)
+identical retest 2023-10-09 12:06:00 targets (149.144, 149.533)
+chunk 7 identical for 2 entries
+identical breakout 2023-06-06 22:40:00 targets (139.825, 139.813)
+identical retest 2023-10-19 10:38:00 targets (149.835, 149.938)
+chunk 8 identical for 2 entries
+identical breakout 2023-11-20 20:08:00 targets (148.084, 148.161)
+identical retest 2024-01-10 14:26:00 targets (144.751, 144.682)
+chunk 9 identical for 2 entries

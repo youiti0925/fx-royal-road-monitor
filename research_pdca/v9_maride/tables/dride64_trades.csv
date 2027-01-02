@@ -1,0 +1,26 @@
+# experiment only / not traded / AI-assumed. dride64 降り方 4 通り、絵を見た 24 回。enter・note は結果が見える絵で書いた(後から見た感想)。
+name,side,in_utc,R_pips,m5_slope,h1_slope,h1_price_side,enter,note,A_reason,A_pips,B_reason,B_pips,C_reason,C_pips,D_reason,D_pips
+B01,BUY,2022-02-15 09:05:00,23.7,agree,agree,above,yes,買い。5 分も 60 分も平均が上向きで値段が上。少し進んで 1 日半横ばいの後に落ちて損切り。2 倍に届かず、どの案も同じ,stop,-23.7,stop,-23.7,stop,-23.7,stop,-23.7
+B02,BUY,2022-03-07 13:05:00,14.4,agree,against,above,yes,買い。段々に上げて利確。案 D は最初の 5 分平均割れで +21.9 で降りてしまう。B・C は利確まで持てた,target,58.2,target,58.2,target,58.2,sma5,21.9
+B03,BUY,2022-04-01 01:05:00,42.4,agree,against,above,yes,買い。10 日歩いて期限 +238。案 B は 2 倍の直後の 60 分割れで +37、案 C は +160、案 D は +66。早く降りると取り分が大きく減る,life_end,238.1,sma60,37.1,sma60,159.9,sma5,65.6
+B04,BUY,2022-05-02 15:05:00,25.0,agree,agree,above,no,買い。急に上げた足の上で入った。そのまま横ばいから下げて損切り。2 倍に届かない,stop,-25.0,stop,-25.0,stop,-25.0,stop,-25.0
+B05,BUY,2022-06-27 10:05:00,19.9,agree,against,above,yes,買い。利確 +157。案 B は入った値段まで戻った所の 60 分割れで +1、案 C は +85、案 D は +19,target,156.8,sma60,1.1,sma60,85.3,sma5,19.0
+B06,BUY,2022-07-18 23:05:00,12.9,agree,against,above,no,買い。60 分平均が下向きで値段のすぐ上。少し伸びて落ち、損切り。2 倍に届かない,stop,-12.9,stop,-12.9,stop,-12.9,stop,-12.9
+B07,SELL,2022-08-05 00:05:00,11.5,agree,agree,below,no,売り。下げ切った安値で入り、次の足から戻されて 15 分で損切り。伸びた後で入った,stop,-11.5,stop,-11.5,stop,-11.5,stop,-11.5
+B08,BUY,2022-09-14 20:05:00,8.4,agree,against,below,no,買い。60 分平均が強く下向きで値段がその下。横ばいの上端で入って 1 時間で損切り,stop,-8.4,stop,-8.4,stop,-8.4,stop,-8.4
+B09,BUY,2022-10-04 02:05:00,16.3,agree,against,above,no,買い。30 pips まっすぐ上げた先で入った。1 時間半で損切り。伸びた後で入った,stop,-16.3,stop,-16.3,stop,-16.3,stop,-16.3
+B10,SELL,2022-12-16 15:05:00,44.6,agree,agree,below,yes,売り。2 倍強まで下げた後、週明けに戻されて損切り −44.6。案 B は 60 分割れで +58.7、案 D は +58.5。その翌日に日銀で 400 pips 落ちた,stop,-44.6,sma60,58.7,stop,-44.6,sma5,58.5
+B11,SELL,2022-12-27 00:05:00,20.2,agree,against,below,no,売り。小さい下げの安値で入り、1 時間で反転して損切り,stop,-20.2,stop,-20.2,stop,-20.2,stop,-20.2
+B12,SELL,2023-01-23 01:05:00,36.1,agree,against,below,no,売り。60 分足は下げた後の底。3 時間横ばいの後に上へ抜けて損切り。その後 150 pips 上げ,stop,-36.1,stop,-36.1,stop,-36.1,stop,-36.1
+B13,BUY,2023-02-20 18:05:00,13.9,agree,against,above,yes,買い。段々に上げて利確 +89。案 D は途中の 5 分割れで +47.6 で降りる,target,89.2,target,89.2,target,89.2,sma5,47.6
+B14,SELL,2023-03-28 00:05:00,31.8,agree,against,below,no,売り。長く下げた後で入り、2 倍弱まで進んで戻され損切り −31.8。案 B +18.4、案 D +50.6,stop,-31.8,sma60,18.4,stop,-31.8,sma5,50.6
+B15,BUY,2023-05-05 13:05:00,68.8,agree,agree,above,no,買い。指標の大きい陽線の上で入り、損切りは 68.8 pips 下。5 日横ばいの後に落ちて損切り。損切りが遠い,stop,-68.8,stop,-68.8,stop,-68.8,stop,-68.8
+B16,BUY,2023-06-06 12:05:00,14.5,agree,against,above,yes,買い。3 倍近く上げた後、半日かけて全部戻して損切り −14.5。案 B −4.4、案 D +7.6。C は 3 倍に届かず効かない,stop,-14.5,sma60,-4.4,stop,-14.5,sma5,7.6
+B17,BUY,2023-06-22 09:05:00,16.4,agree,against,above,yes,買い。3 時間進んだ後、下ひげ 1 本で損切りに触れ、その後に利確の値段を越えた。損切りがひげに負けた,stop,-16.4,stop,-16.4,stop,-16.4,stop,-16.4
+B18,BUY,2023-08-21 02:05:00,39.4,agree,against,above,yes,買い。2 倍強(+85 pips)まで上げて 2 日かけて戻し損切り −39.4。案 B +48.8、案 D +73.1,stop,-39.4,sma60,48.8,stop,-39.4,sma5,73.1
+B19,BUY,2023-09-12 06:05:00,11.0,agree,agree,above,yes,買い。少し伸びた後に 5 分平均を割って 2 時間で損切り。その後は上。2 倍に届かない,stop,-11.0,stop,-11.0,stop,-11.0,stop,-11.0
+B20,BUY,2023-10-17 07:05:00,8.7,agree,agree,above,no,買い。損切り 8.7・利確 18.4 と小さい形。40 分後の陰線 1 本で損切り、すぐ戻って利確の値段へ,stop,-8.7,stop,-8.7,stop,-8.7,stop,-8.7
+B21,SELL,2023-11-23 06:05:00,25.6,agree,against,below,no,売り。下げの最後の安値で入り、そのまま 2 時間戻されて損切り。伸びた後で入った,stop,-25.6,stop,-25.6,stop,-25.6,stop,-25.6
+B22,SELL,2023-12-07 01:05:00,11.7,agree,agree,below,yes,売り。平均の下で静かに下げ始め、6 時間で利確 +84.6。案 D は最初の小さい戻りで +18.1 で降りる,target,84.6,target,84.6,target,84.6,sma5,18.1
+B23,SELL,2023-12-19 01:05:00,18.1,agree,against,below,no,売り。60 分足は上げの途中の小さい押し。1 時間半で損切り、その後 100 pips の陽線,stop,-18.1,stop,-18.1,stop,-18.1,stop,-18.1
+B24,BUY,2024-01-25 01:05:00,27.3,agree,against,above,no,買い。60 分平均が下向きから横ばいに変わる所。上下に振れて 7 時間後に損切り。2 倍に届かない,stop,-27.3,stop,-27.3,stop,-27.3,stop,-27.3

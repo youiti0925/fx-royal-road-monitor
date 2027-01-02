@@ -1,0 +1,26 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 4・半分 19・入っていない 22。 ※全部の条件での評価ではない。 入っていない: K01 K02 K03 K05 K06 K10 K17 K18 K20 K23 K25 K27 K29 K30 K31 K42 K45 K47 K48 K49 K50 K59
+# 実験。結果なし。
+file,size,type,kind,scene,time_jst,side,entry,stop,target,stop_pips,target_pips,rr,height_pips,spread_pips,line,neck,dist_line_pips,dropped_at
+sample_01_double_BIG.png,BIG,pattern,double,426,2023-03-29 19:29,sell,131.836,132.111,129.638,27.5,219.8,7.99,25.8,0.7,,131.836,,
+sample_02_double_BIG.png,BIG,pattern,double,282,2022-11-22 15:01,buy,141.815,141.629,142.252,18.6,43.7,2.35,18.3,0.4,,141.815,,
+sample_03_double_SMALL.png,SMALL,pattern,double,2955,2024-01-24 14:28,buy,147.925,147.749,148.695,17.6,77.0,4.37,17.2,0.4,,147.925,,
+sample_04_double_SMALL.png,SMALL,pattern,double,2169,2023-07-21 09:38,buy,139.897,139.727,140.496,17.0,59.9,3.52,15.1,0.9,,139.897,,
+sample_05_flip_BIG.png,BIG,flip,flip,687,2023-12-28 06:50,sell,141.815,141.857,140.949,4.2,86.6,20.62,2.7,0.5,141.861,141.861,4.6,
+sample_06_flip_BIG.png,BIG,flip,flip,452,2023-04-25 07:55,sell,134.098,134.146,133.545,4.8,55.3,11.52,2.8,1.0,134.122,134.122,2.4,
+sample_07_flip_BIG.png,BIG,flip,flip,168,2022-07-28 08:55,sell,136.171,136.281,135.569,11.0,60.2,5.47,9.6,0.4,136.271,136.271,10.0,
+sample_08_flip_BIG.png,BIG,flip,flip,363,2023-02-03 21:50,sell,128.438,128.48,127.215,4.2,122.3,29.12,2.8,0.4,128.444,128.444,0.6,
+sample_09_flip_SMALL.png,SMALL,flip,flip,954,2022-09-29 08:30,sell,144.378,144.446,140.345,6.8,403.3,59.31,5.3,0.5,144.389,144.389,1.1,
+sample_10_flip_SMALL.png,SMALL,flip,flip,2807,2023-12-20 14:05,sell,143.428,143.525,140.949,9.7,247.9,25.56,7.9,0.8,143.529,143.529,10.1,
+sample_11_flip_SMALL.png,SMALL,flip,flip,2483,2023-10-05 15:20,sell,148.692,148.754,147.273,6.2,141.9,22.89,4.8,0.4,148.734,148.734,4.2,
+sample_12_flip_SMALL.png,SMALL,flip,flip,1455,2023-01-30 13:30,sell,129.427,129.612,127.564,18.5,186.3,10.07,16.7,0.8,129.619,129.619,19.2,
+reject_01_height_SMALL.png,SMALL,pattern,double,2647,,buy,,,,,,,9.3,,,151.774,,height
+reject_02_height_BIG.png,BIG,pattern,double,600,,buy,,,,,,,12.2,,,147.709,,height
+reject_03_gap_BIG.png,BIG,flip,flip,560,2023-08-07 11:20,sell,141.923,141.999,137.235,7.6,468.8,61.68,6.1,0.5,142.002,142.002,7.9,gap
+reject_04_spread_BIG.png,BIG,flip,flip,203,2022-09-01 06:10,buy,138.965,138.782,139.077,18.3,11.2,0.61,13.0,4.3,138.845,138.845,12.0,spread
+reject_05_ran_SMALL.png,SMALL,pattern,double,1268,,buy,,,,,,,16.0,,,137.73,,ran
+reject_06_ran_SMALL.png,SMALL,pattern,double,2164,,buy,,,,,,,18.3,,,139.29,,ran
+reject_07_rr_BIG.png,BIG,flip,flip,606,2023-09-27 15:40,buy,149.138,149.088,149.186,5.0,4.8,0.96,3.6,0.4,149.1,149.1,3.8,rr
+reject_08_rr_SMALL.png,SMALL,pattern,double,1264,2022-12-12 21:14,buy,136.789,136.606,137.135,18.3,34.6,1.89,17.5,0.4,,136.789,,rr
+reject_09_ran_BIG.png,BIG,pattern,hs,510,,buy,,,,,,,39.7,,,140.247,,ran
+reject_10_target_SMALL.png,SMALL,pattern,hs,2098,,buy,,,,,,,20.7,,,144.069,,target
+reject_11_height_BIG.png,BIG,pattern,hs,627,,buy,,,,,,,10.5,,,149.851,,height

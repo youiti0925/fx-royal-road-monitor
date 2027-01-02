@@ -1,0 +1,10 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ai/AI01.png,K31 手順AI(案e),yes,買い。今 115.467 は帯 115.379〜115.609 の中で、案 e ○ は場所として目と合う。ただ波は 116.35→114.41 の下向きで、買いの押し目ではなく戻りの売り場。今の K31 × が正しい
+docs/research/v7_scenes/step_ai/AI02.png,K31 手順AI(案e),yes,買い。今 135.354 は帯 134.889〜135.951 の中。場所は合う。波は 139.39→130.39 の下向きで、57% 戻した所を買う形。向きが逆なので K31 は ×
+docs/research/v7_scenes/step_ai/AI03.png,K31 手順AI(案e),yes,買い。今 145.769 は帯 145.743〜145.936 の下の端に入った所。場所は合う。波は 146.56→144.93 の 163 pips の小さい下げで、138→146 の大きい上げの中の押し。波の取り方が小さすぎる
+docs/research/v7_scenes/step_ai/AI04.png,K31 手順AI(案e),yes,買い。今 149.919 は帯 149.789〜150.023 の中。15 分足 1 本で 55 pips 飛んで帯に入った。場所は合うが、下向きの波の戻りで買いの押し目ではない
+docs/research/v7_scenes/step_ai/AI11.png,K31 手順AI(案e),yes,売り。今 114.713 は帯 114.363〜114.638 の 7.5 pips 上で、まだ届いていない。案 e × は目と合う。波は上向き 113.47→115.81 で、売りとは向きが逆
+docs/research/v7_scenes/step_ai/AI12.png,K31 手順AI(案e),yes,買い。今 146.452 は帯 146.755〜147.971 の 30 pips 下。届いていないので案 e × は合う。141.6 から 480 pips 戻した後で、波は下向き
+docs/research/v7_scenes/step_ai/AI21.png,K29 手順AI(near1),no,売り。A 141.153・B 141.224・C 141.152 が今 141.135 から 9 pips 以内に 3 本そろっている。今の K29 × は目と合わない。near1 ○ が合う。AH13 と同じ行
+docs/research/v7_scenes/step_ai/AI22.png,K29 手順AI(near1),yes,買い。B 114.998 は今のすぐ下、C 114.80 は 21 pips 下、A の帯は 41.6 pips 上。3 つはそろっていない。K29 ×・near1 × とも目と合う
+docs/research/v7_scenes/step_ai/AI23.png,K29 手順AI(near1),yes,売り。B と C が同じ 115.055 で、1 本の線を 2 つに数えている。A の帯は 50 pips 上。そろっていないので × は合うが、同じ線の二重数えは別に直す所

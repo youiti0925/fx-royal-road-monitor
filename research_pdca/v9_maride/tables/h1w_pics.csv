@@ -1,0 +1,26 @@
+# chosen: rows with ok2x_w3_tb==1, the first one in each calendar month (no other choosing). row = 0-based data row of h1w_entries.csv (comment and header lines not counted)
+picture,row
+W01.png,2
+W02.png,6
+W03.png,20
+W04.png,41
+W05.png,55
+W06.png,70
+W07.png,82
+W08.png,97
+W09.png,119
+W10.png,137
+W11.png,149
+W12.png,161
+W13.png,175
+W14.png,184
+W15.png,205
+W16.png,220
+W17.png,240
+W18.png,258
+W19.png,275
+W20.png,305
+W21.png,313
+W22.png,330
+W23.png,351
+W24.png,367

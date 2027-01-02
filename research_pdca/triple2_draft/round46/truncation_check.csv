@@ -1,0 +1,7 @@
+﻿k,pair,decision_utc,side,form,etype,last_minute_kept,candidate_rows,scenes_after_fix,rows_same,scenes_same,differs
+0,1h->5m,2023-03-06 19:00:00,long,SH,抜け,2023-03-06 18:59:00,593,22,True,True,
+1,1h->15m,2022-08-08 12:00:00,short,HS,戻り,2022-08-08 11:59:00,106,4,True,True,
+2,30m->5m,2022-08-04 01:10:00,short,HS,戻り,2022-08-04 01:09:00,388,14,True,True,
+3,15m->5m,2022-03-28 23:00:00,long,HS,抜け,2022-03-28 22:59:00,163,11,True,True,
+4,15m->1m,2022-04-21 19:52:00,long,SH,抜け,2022-04-21 19:51:00,714,25,True,True,
+5,5m->1m,2022-04-08 15:38:00,long,C3,戻り,2022-04-08 15:37:00,674,27,True,True,

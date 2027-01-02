@@ -1,0 +1,117 @@
+item,value,class,material_quote,where_used
+Currency pairs tested,EURUSD GBPUSD USDJPY AUDUSD EURJPY,filled_by_ai,none (K70/S21: pairs not fixed),research_pdca/royal/code/grounds.py:26
+Holdout pairs,USDCAD NZDUSD USDCHF EURGBP GBPJPY AUDJPY,filled_by_ai,none (K70/S21),research_pdca/royal/code/g3_holdout.py:16
+Signal / ground timeframe,1-hour bars,filled_by_ai,none (K70: not fixed; owner only said 5分でもいいのでは),research_pdca/code/methods.py:24; research_pdca/recog/code/run.py:31
+Study periods,TRAIN 2022-01..2023-12; TEST 2024-01..2025-06; LATE 2025-07..2026-12,filled_by_ai,none,research_pdca/royal/code/grounds.py:28-30
+Price side used for signals,BID bars,filled_by_ai,none,research_pdca/code/methods.py:24; research_pdca/royal/code/grounds.py:91
+"Bar boundaries (H4, H1, M15)","UTC, labelled by open time",filled_by_ai,none,research_pdca/code/data.py:106-113; research_pdca/royal/code/grounds.py:95
+Trading-day boundary,17:00 New York,filled_by_ai,none,research_pdca/code/data.py:90-93
+Valid reference day,>= 720 one-minute rows,filled_by_ai,none,"research_pdca/code/methods.py:18,32"
+Stale previous-day limit,<= 4 calendar days,filled_by_ai,none,"research_pdca/code/methods.py:35,41"
+H1 object restart after data gap,> 100 hours,filled_by_ai,none,research_pdca/recog/code/run.py:36
+Asia range hours,00:00-06:59 UTC (bar hour <= 6),filled_by_ai,none (S20: no owner session rule),research_pdca/code/methods.py:43
+Minimum Asia bars,>= 5,filled_by_ai,none,research_pdca/code/methods.py:103
+"Signal window, original rule",bars starting 07:00-11:00 UTC,filled_by_ai,none (S20),"research_pdca/code/methods.py:95,100"
+Range-breakout entry with no build-up / higher-TF / stop-pool signs,first H1 close outside Asia range,contradicts,CORE K27: 『抜けたから買う/売る』の単純思考は禁止。3サイン揃いを必ず確認。,research_pdca/code/methods.py:108-118
+Breakout size needed for the signal,any close beyond range (> 1e-9),contradicts,CORE K28: 実体抜けの幅は ATR×0.3 以上を目安,research_pdca/code/methods.py:108
+Trade direction filter,previous day close-to-close direction only,contradicts,CORE K07: 全層のトレンド方向を必ず判定 (UNKNOWN許容、スキップは禁止),"research_pdca/code/methods.py:37,113"
+Stop placement (base rule),middle of Asia range,contradicts,CORE K53: 損切りは『自分の想定した相場の根拠が完全に崩れる位置』に置く。,research_pdca/code/methods.py:115
+"Target, reward:risk (base rule)",1R,contradicts,CORE K56: **rr_minimum:** 2.0,"research_pdca/code/methods.py:96,115"
+Time exit,16:00 UTC,filled_by_ai,none (S12: no time stop in material),research_pdca/code/methods.py:117
+Frozen rule: skip Monday (time/calendar filter before royal road),no Monday signals,contradicts,CORE K68: 時間帯は最後だよ,research_pdca/royal/code/grounds.py:117
+Frozen rule: latest signal bar,10:00 UTC,contradicts,CORE K68: 時間帯は最後だよ,research_pdca/royal/code/grounds.py:117
+Frozen rule: break-bar range percentile,>= 80,filled_by_ai,none,research_pdca/royal/code/grounds.py:120
+Frozen rule: percentile lookback,60 days,filled_by_ai,none,research_pdca/royal/code/grounds.py:119
+Frozen rule: minimum history for percentile,"20 bars, else signal is taken",filled_by_ai,none,research_pdca/code/features.py:15-17; research_pdca/royal/code/grounds.py:120
+Entry time,first 1-minute open after signal close,filled_by_ai,none,research_pdca/code/sim.py:30-33
+Max entry delay,60 minutes,filled_by_ai,none,"research_pdca/code/sim.py:13,34"
+No entry near week edge,first 2 h and last 2 h of week,filled_by_ai,none,research_pdca/code/sim.py:39-43
+Forced exit at week end,last minute of week,filled_by_ai,none,"research_pdca/code/sim.py:50-52,80-82"
+Stop and target in same minute,stop counted first,filled_by_ai,none,research_pdca/code/sim.py:73
+Extra cost per round trip,0.3 pips on top of real spread,filled_by_ai,none (K70/S22: real cost not fixed),"research_pdca/code/sim.py:12,125"
+ATR period,14,material,doctrine_v7 ATR: Average True Range (14期間),research_pdca/recog/code/run.py:34
+ATR averaging method,simple mean of 14 H1 true ranges (rec); Wilder (waves),filled_by_ai,none,research_pdca/recog/code/run.py:34; src/fx_monitor/structure/waves.py:105-129
+"Swing definition for recogniser (lines, levels, patterns)",zigzag reversal 2.0 ATR,contradicts,doctrine_v7 pivot / CORE K16: micro(2-2)、swing(5-5)、major(10-10) の3段階で定義,"research_pdca/recog/code/rec.py:10,71-94"
+G1 Dow swing size,ATR zigzag level 0 = 1.5 ATR,contradicts,doctrine_v7 pivot / CORE K16: micro(2-2)、swing(5-5)、major(10-10) の3段階で定義,"src/fx_monitor/structure/waves.py:24; research_pdca/royal/code/grounds.py:34,75-76"
+G1 zigzag ATR warm-up and floor,valid from bar 70; floor (2x0.1+0.6) pips,filled_by_ai,none,"src/fx_monitor/structure/waves.py:25-29,172-173"
+G1 gap rule / warm-up pivots,gap rule off; warm-up pivots used,filled_by_ai,none,"research_pdca/royal/code/grounds.py:34,75-76"
+G1 Dow state,"last 2 highs and 2 lows both higher = up, both lower = down, else mixed",material,CORE K13: 上昇=HH(高値更新)とHL(押し安値切り上げ)の連続。下降=LH(戻り高値切り下げ)とLL(安値更新)の連続。,research_pdca/royal/code/grounds.py:79-81
+G1 number of pivots compared,2 highs and 2 lows,filled_by_ai,none (material says 連続 but no count),research_pdca/royal/code/grounds.py:75-78
+G1 trend break test,none (no body-close break of last pullback low),contradicts,CORE K14: 押し安値(LHL)/戻り高値(LLH)を実体で割らない限り現トレンド継続,research_pdca/royal/code/grounds.py:71-81
+G1 timeframes,"H4 and D1 only (no W1, no H1)",contradicts,CORE K07: 週足 / 日足 / 4時間足 / 1時間足,research_pdca/royal/code/grounds.py:131-136
+G1 against-trend trades,label only; counter-trend trades still taken,contradicts,CORE K08: 上位足に逆らわない,research_pdca/royal/code/grounds.py:134-136
+G2 moving average used as an adopted deciding filter (rule B),price vs H4 SMA75 adds/removes trades,contradicts,CORE K44: インジケーターは単独で使わず、構造・ライン・ローソク足の補助として扱う。,research_pdca/royal/code/grounds.py:141; research_pdca/royal/code/report.py:69
+G2 MA type and timeframe,simple MA on H4 closes,filled_by_ai,none (K46/S6),research_pdca/royal/code/grounds.py:99-100
+G2 fast MA period,20,filled_by_ai,none (K46/S6),research_pdca/royal/code/grounds.py:100
+G2 slow MA period,75,filled_by_ai,none (K46/S6),research_pdca/royal/code/grounds.py:100
+G2 slope lookback,3 bars,filled_by_ai,none (K46/S6),research_pdca/royal/code/grounds.py:142
+G2 composite,"all of close>SMA20, close>SMA75, SMA20 slope agree",filled_by_ai,none,research_pdca/royal/code/grounds.py:143-144
+G3 distance from range edge to watched line,0.5 ATR,filled_by_ai,none (K37/S4: width undecided),research_pdca/royal/code/grounds.py:156
+G3 watched line kinds,"respected level, previous-day H/L, previous-week H/L",filled_by_ai,none (lines list chosen by AI),research_pdca/royal/code/grounds.py:147-155
+"G3 ""broke the line""","signal close beyond far side of level, any amount, no next candle",contradicts,CORE K28: 実体クローズで抜けたか + ビルドアップ前提があるか + 次足の方向継続,research_pdca/royal/code/grounds.py:156-157
+Level: reversals needed,2,contradicts,CORE K23: Filter 2: 反転回数は多いか?(タッチ頻度) — 3点以上=強、2点以下=弱,research_pdca/recog/code/rec.py:157-175
+Level: dies on first break,1 break,contradicts,CORE K23: 3回以上ブレイクされた線は信頼度大幅低下,research_pdca/recog/code/rec.py:201-205
+"Level adoption filters (higher TF, round number)",none applied,contradicts,CORE K23: Filter 1: 上位足で引けるか?(MTF),research_pdca/recog/code/rec.py:145-175
+Level half width,0.25 ATR,filled_by_ai,none (S18),"research_pdca/recog/code/rec.py:11,175"
+Level: clustering distance for prior swings,0.5 ATR (2 x half width),filled_by_ai,none (S18),research_pdca/recog/code/rec.py:160
+Level: minimum spacing between reversals,10 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:12,151,159"
+Level: lookback / expiry,300 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:12,154,159,175"
+Previous day/week level half width,0.25 ATR,filled_by_ai,none (S18),research_pdca/recog/code/rec.py:133
+Previous day/week max gap,4 days / 7 days,filled_by_ai,none,research_pdca/recog/code/rec.py:118
+Previous week definition,Monday-labelled trading days of the week 7 days before,filled_by_ai,none,"research_pdca/royal/code/grounds.py:101-103,151-154"
+G3 room: distance that blocks,next H1 level closer than 1R (the stop width),contradicts,CORE K10: D1/W1 の主要ライン(レジサポ・キリ番)が直上/直下 ATR×3 以内なら強制 HOLD,research_pdca/royal/code/grounds.py:159-163
+G3 room_all variant,"all level kinds plus previous day/week H/L, < 1R",filled_by_ai,none,research_pdca/royal/code/grounds.py:164
+Line: end points apart,>= 20 bars,material,CORE K17 / owner M039: 最小値がろうそくの本数20以上離れていてタッチ数が2回,"research_pdca/recog/code/rec.py:13,246"
+Line: extra touches besides end points,>= 2,material,CORE K17 / owner M039: タッチ数が2回(期間の最初と最後は無視それは絶対タッチしてるから),research_pdca/recog/code/rec.py:268
+Line: first anchor,lowest low / highest high of the window,material,owner M039: 最小値っていったのは例えで最大値でもいい,"research_pdca/recog/code/rec.py:244-246,265"
+Line: window that defines the period,200 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:13,244,257,264"
+Line: spacing between touches,5 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:13,260-261,335"
+Line: touch tolerance,0.25 ATR,filled_by_ai,none (K19/S1),"research_pdca/recog/code/rec.py:13,230"
+Line: body-crossing tolerance rejecting a candidate,0.1 ATR,filled_by_ai,none (K21: undecided),"research_pdca/recog/code/rec.py:13,252,257"
+Line: break threshold,"close 0.25 ATR beyond, one candle",contradicts,CORE K28: 実体抜けの幅は ATR×0.3 以上を目安,"research_pdca/recog/code/rec.py:13,326"
+Line: minimum slope,0.01 ATR per bar,filled_by_ai,none,"research_pdca/recog/code/rec.py:14,249"
+Line: maximum slope,0.2 ATR per bar,filled_by_ai,none,"research_pdca/recog/code/rec.py:14,249"
+Line: maximum age,400 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:14,307"
+Line: lines kept per direction,"up to 2, steepest first",contradicts,CORE K18 / owner M039: 同じ期間内に他の線も出来そうだと思うけど傾きが多い方と最小値なら出来るだけ最小なる方のみを線とする感じ,"research_pdca/recog/code/rec.py:14,315; research_pdca/royal/code/grounds.py:57"
+Line: near-identical lines collapsed,within 0.5 ATR,filled_by_ai,none,research_pdca/recog/code/rec.py:315; research_pdca/royal/code/grounds.py:57
+G4 line distance that counts,within 3 ATR of close,filled_by_ai,none,research_pdca/royal/code/grounds.py:167-168
+Double top/bottom peak similarity,"0.25 x pattern height (height >= 3 ATR, so allowance >= 0.75 ATR)",contradicts,CORE K34: 2山の高値差はATRの0.5倍以内が目安,"research_pdca/recog/code/rec.py:17,381"
+Pattern lookback before first peak / prior-move window,100 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:17,379,385"
+Pattern minimum width,12 bars,filled_by_ai,none,"research_pdca/recog/code/rec.py:17,379"
+Pattern minimum height,3.0 ATR,filled_by_ai,none,"research_pdca/recog/code/rec.py:17,379"
+Pattern prior trend move,>= 3 x height,filled_by_ai,none,"research_pdca/recog/code/rec.py:17,394"
+Pattern must be at window extreme and neckline not yet crossed,100-bar extreme,filled_by_ai,none,research_pdca/recog/code/rec.py:388-394
+H&S head above shoulders,0.15 x height,filled_by_ai,none (K35: no numbers given),"research_pdca/recog/code/rec.py:17,383"
+H&S shoulder symmetry,0.25 x height,filled_by_ai,none (K35: no numbers given),"research_pdca/recog/code/rec.py:17,381"
+Neckline shape,horizontal at the lowest middle swing,filled_by_ai,"none (K35: horizontal or gentle slope, amount not given)",research_pdca/recog/code/rec.py:375
+Neckline break,"first close beyond, any amount, no next candle",contradicts,CORE K28: 実体抜けの幅は ATR×0.3 以上を目安,research_pdca/recog/code/rec.py:359-361
+Pattern expiry,"max(24, width) bars",filled_by_ai,none,research_pdca/recog/code/rec.py:401
+Pattern set recognised,double and head-and-shoulders only (no triple top/bottom),contradicts,doctrine_v7 / CORE K33: 下位足の反転パターン(ダブルトップ/ボトム、トリプル、三尊、逆三尊),research_pdca/recog/code/rec.py:368
+G5 pattern recency window,48 H1 bars,filled_by_ai,none,research_pdca/royal/code/grounds.py:172
+"Round number as a concept (1.10000, 160.00)",00 levels treated as watched prices,material,"doctrine_v7 Filter 3: 1.10000, 160.00 等への近接",research_pdca/royal/code/grounds.py:175-177
+Round number grid includes half figures,50 pips,filled_by_ai,none (S18),research_pdca/royal/code/grounds.py:175
+G8 round-number distance that blocks,10 pips ahead,contradicts,CORE K10: D1/W1 の主要ライン(レジサポ・キリ番)が直上/直下 ATR×3 以内なら強制 HOLD,research_pdca/royal/code/grounds.py:178
+G8 event window,4 hours after entry only (nothing before),contradicts,"CORE K03 (width itself undecided, K04): 60分以内の高インパクト指標",research_pdca/royal/code/grounds.py:182
+Events before 2024-03 / missing currencies counted as clear,unknown treated as clear in G8 and G9,contradicts,"CORE K02: periods without calendar are excluded or flagged, never counted as clear",research_pdca/royal/code/grounds.py:179-183; research_pdca/code/features.py:11
+Event list start and contents,"2024-03-01; only rows in owner_inputs/history_events_long.csv (AI-collected, USD/EUR)",filled_by_ai,none,research_pdca/code/features.py:11; research_pdca/royal/code/grounds.py:106-108
+G9 items counted,"7 flags: Dow both, MA, broke line, room, trendline, pattern, G8 clear; equal weight 1",filled_by_ai,none (K51/S24: combination undecided),research_pdca/royal/code/grounds.py:184-186
+G9 bins,"0-1, 2, 3, 4, 5+; also >=4 vs <=3",filled_by_ai,none,"research_pdca/royal/code/report.py:141,169"
+G6 retest waiting time,6 H1 bars,filled_by_ai,none,research_pdca/royal/code/grounds.py:195
+G6 retest nearness / depth,low within edge + 0.25 ATR (no lower depth limit),contradicts,CORE K43: 深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想,research_pdca/royal/code/grounds.py:196
+G6 retest confirmation: bounce back outside,close back outside the range,material,CORE K43: ブレイク後、ネックラインまで戻って反発したか,research_pdca/royal/code/grounds.py:197
+G6 confirmation candle size,none required,contradicts,CORE K42: ブレイク方向への中型実体足(ATR×1.0以上)が出現したか,research_pdca/royal/code/grounds.py:197
+G6 stop and target,range middle; 1R,contradicts,CORE K56: **rr_minimum:** 2.0,research_pdca/royal/code/grounds.py:198
+G7 M15 swing definition,3-bar fractal (1 bar each side),contradicts,doctrine_v7 pivot / CORE K16: micro(2-2)、swing(5-5)、major(10-10) の3段階で定義,research_pdca/royal/code/grounds.py:214
+G7 waiting time for confirmation,2 hours,filled_by_ai,none,research_pdca/royal/code/grounds.py:213
+G7 previous-swing search depth,200 M15 bars,filled_by_ai,none,research_pdca/royal/code/grounds.py:219
+G7 trigger,close above previous M15 bar high,filled_by_ai,none (K41 candle types not used),research_pdca/royal/code/grounds.py:227
+G7 stop choice,"nearer of M15 swing and range middle, no buffer beyond swing",filled_by_ai,none (K55/S7),research_pdca/royal/code/grounds.py:228-231
+G7 minimum stop width,0.5 H1 ATR,filled_by_ai,none (material 0.5 ATR is for trendline stops only),research_pdca/royal/code/grounds.py:232-233
+G7 target 1R variant,1R,contradicts,CORE K56: **rr_minimum:** 2.0,research_pdca/royal/code/grounds.py:234; research_pdca/royal/code/build.py:29
+G7 target 2R variant,"fixed 2R distance, not a chart objective",contradicts,CORE K57: it is not placed at an arbitrary distance just to reach 2.0,research_pdca/royal/code/build.py:29
+Adoption rule,TRAIN with>rest in >=4/5 pairs AND TEST pooled>0 AND >=3/5 pairs,filled_by_ai,none,research_pdca/royal/code/report.py:108-113
+Unknown/mixed grouping,"all non-WITH (incl. unknown, mixed) form the comparison group",filled_by_ai,none,research_pdca/royal/code/report.py:77-79
+Uncertainty interval,"95% month-block bootstrap, 5000 draws",filled_by_ai,none,"research_pdca/royal/code/report.py:12-14,34-36"
+Holdout pass rule,"pooled mean R>0 with 95% lower bound>0, better than G3=no, >=4/6 pairs positive",filled_by_ai,none,research_pdca/royal/code/g3_holdout.py:4-7
+Holdout bootstrap draws,10000,filled_by_ai,none,research_pdca/royal/code/g3_holdout.py:43
+Retest/M15 comparison portfolio,"equal 1R risk per trade, all pairs summed",filled_by_ai,none (K58/S8: risk per trade not given),research_pdca/royal/code/report.py:220

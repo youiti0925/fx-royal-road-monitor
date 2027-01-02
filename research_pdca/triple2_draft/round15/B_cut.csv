@@ -1,0 +1,9 @@
+pick,ladder,scene,decision_utc,side,rows_until_then,rebuilt,same
+0,L0,3,2022-02-03 18:30:00,long,3,3,True
+1,L0,10,2023-11-08 05:30:00,long,10,10,True
+2,L0,17,2025-04-01 00:15:00,short,17,17,True
+3,L1,9,2022-11-29 04:55:00,short,9,9,True
+4,L1,23,2024-01-12 01:40:00,short,23,23,True
+5,L1,35,2025-04-01 01:50:00,long,35,35,True
+6,L3,58,2022-11-10 11:33:00,long,58,58,True
+7,L3,145,2024-06-14 13:02:00,long,145,145,True

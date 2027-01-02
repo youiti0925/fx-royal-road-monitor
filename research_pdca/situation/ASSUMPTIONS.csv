@@ -1,0 +1,12 @@
+id,value,status,note
+A01,Dow state = marks B (2 x ATR14 reversal; equal width 0.5 ATR; last two highs and lows),AI,K14 (body-close break of the last pullback low) is NOT applied
+A02,"one / two above the lines' timeframe: small H4 / D, tiny H1 / H4",AI,K12: the owner has not decided which timeframes count as higher
+A03,SMA75 slope = sign of one-bar change; no 'flat' class,AI,sma_1h deck: clearly sloped / flat has no number
+A04,12 x shape timeframe (small H1 = line timeframe; tiny M12),AI,reading of the task wording; 2a = 2b on small
+A05,tangled = SMA20-SMA75 sign change within 20 line bars,AI,no number in the materials
+A06,"MACD 12, 26, 9; sign and one-bar change",AI,deck gives about 12 / 26; 9 is AI; zero line / cross states not split
+A07,approach = close[i1]-close[i1-12] on shape bars; fast > 2 x line ATR14,AI,
+A08,range box = range_fix3 E2 on H4,AI,fitted in-sample on this same data
+A09,role = oldest member line's first role vs trade role; touches 1 / 2 / 3+ with 0.25 A entry and 1 A leaving,AI,
+A10,"average daily range = previous 20 NY days; day range so far from M1",AI,
+A11,pass = same bin higher net per trade in small y1 / y2 and tiny y1 / y2,AI,fixed in PREREG

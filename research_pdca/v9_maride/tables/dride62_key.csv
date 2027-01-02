@@ -1,0 +1,8 @@
+# experiment only / not traded / AI-assumed. 6 evenly spaced state=入る rows of dride62_scenes.csv in in_utc_new order. No outcomes.
+name,side,in_utc_new
+D01,BUY,2022-02-15 10:50:00
+D02,BUY,2022-07-04 21:50:00
+D03,SELL,2022-11-18 02:25:00
+D04,BUY,2023-04-24 07:20:00
+D05,BUY,2023-09-22 00:15:00
+D06,BUY,2024-01-25 01:20:00

@@ -1,0 +1,13 @@
+box,frame,designer,whole_block_passes,whole_block_fails,E_covered_pct,E_best_box,E_best_iou,E_reproduced,E-early_covered_pct,E-early_best_box,E-early_best_iou,E-early_reproduced
+新1,D,not,False,imbalance drift,0,,0.0,False,0,,0.0,False
+新2,H4,range,True,,100,7.0,0.98,True,100,8.0,0.98,True
+新3,H4,not,False,edge leg,100,10.0,0.29,False,100,11.0,0.29,False
+新4,H4,unclear,True,,100,11.0,0.68,True,100,12.0,0.68,True
+新5,H4,range,True,,100,13.0,1.0,True,100,14.0,1.0,True
+新6,H4,unclear,False,leg,100,14.0,0.47,False,88,15.0,0.88,True
+新7,H4,not,False,drift,100,17.0,0.76,True,100,18.0,0.84,True
+新8,H4,range,True,,100,18.0,0.74,True,100,19.0,0.74,True
+新9,H4,range,True,,100,24.0,0.63,True,100,26.0,0.63,True
+新10,H4,not,False,leg,100,25.0,0.23,False,58,28.0,0.42,False
+新11,H4,unclear,False,imbalance,78,31.0,0.59,True,78,36.0,0.59,True
+新12,H4,range,True,,83,36.0,0.83,True,83,41.0,0.83,True

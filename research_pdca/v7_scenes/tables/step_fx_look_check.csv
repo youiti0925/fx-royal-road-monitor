@@ -1,0 +1,78 @@
+不具合,絵,絵の側,場面,今の答え,絵に見せた答え,今の答えが合う,合わない理由,match,絵が今のまま
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X1182,K14=○,K14=○,True,,yes,True
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X4640,K14=○,K14=○,True,,yes,True
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X0754,K14=×,K14=×,True,,yes,True
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X3912,K14=×,K14=×,True,,yes,True
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X1182,K14=○,K14=○,True,,yes,True
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X4640,K14=○,K14=○,True,,yes,True
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X0754,K14=×,K14=×,True,,yes,True
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X3912,K14=×,K14=×,True,,yes,True
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X1182,K14=○,K14=○,True,,yes,True
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,○,X4640,K14=○,K14=○,True,,yes,True
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X0754,K14=×,K14=×,True,,yes,True
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,×,X3912,K14=×,K14=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_02.png,○,X1083,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_02.png,○,X2234,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_02.png,○,X2270,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_02.png,○,X2414,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_03.png,○,X3530,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_03.png,○,X5906,K31=○,K31=○,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_03.png,×,R1417,K31=×,K31=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_03.png,×,X0322,K31=×,K31=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X1616,K31=×,K31=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X3111,K31=×,K31=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X4713,K31=×,K31=×,True,,yes,True
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X6505,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_02.png,○,X1083,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_02.png,○,X2234,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_02.png,○,X2270,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_02.png,○,X2414,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_03.png,○,X3530,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_03.png,○,X5906,K31=○,K31=○,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_03.png,×,R1417,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_03.png,×,X0322,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X1616,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X3111,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X4713,K31=×,K31=×,True,,yes,True
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,×,X6505,K31=×,K31=×,True,,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_05.png,○,X2430,K24=○,K24=○,True,,half,True
+D45,docs/research/v7_scenes/step_fx/FX_05.png,○,R1878,K24=○,K24=○,True,,half,True
+D45,docs/research/v7_scenes/step_fx/FX_05.png,×,R1746,K24=○,K24=○,False,今の答えが違う,half,True
+D45,docs/research/v7_scenes/step_fx/FX_05.png,×,X0097,K24=○,K24=○,False,今の答えが違う,half,True
+D70,docs/research/v7_scenes/step_fx/FX_06.png,○,X1645,K33=○ K38=○,K33=○ K38=○,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_06.png,○,X4713,K33=○ K38=○,K33=○ K38=○,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_06.png,×,X1312,K33=× K38=×,K33=× K38=×,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_06.png,×,X4585,K33=× K38=×,K33=× K38=×,True,,yes,True
+D35,docs/research/v7_scenes/step_fx/FX_07.png,○,X2267,K40=○,K40=○,True,,yes,True
+D35,docs/research/v7_scenes/step_fx/FX_07.png,○,X4830,K40=×,K40=○,False,絵の答えと今の答えが違う,yes,True
+D35,docs/research/v7_scenes/step_fx/FX_07.png,○,R0743,K40=×,K40=○,False,絵の答えと今の答えが違う,yes,True
+D35,docs/research/v7_scenes/step_fx/FX_07.png,○,R0351,K40=×,K40=○,False,絵の答えと今の答えが違う,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_08.png,○,X1297,K33=○ K38=○,K33=○ K38=○,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_08.png,○,X4716,K33=○ K38=○,K33=○ K38=○,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_08.png,×,X1292,K33=× K38=×,K33=× K38=×,True,,yes,True
+D70,docs/research/v7_scenes/step_fx/FX_08.png,×,X4662,K33=× K38=×,K33=× K38=×,True,,yes,True
+D21,docs/research/v7_scenes/step_fx/FX_09.png,○,X2603,K24=○ K43=×,K24=○,True,,yes,True
+D21,docs/research/v7_scenes/step_fx/FX_09.png,○,X3369,K24=○ K43=○,K43=○,True,,yes,True
+D21,docs/research/v7_scenes/step_fx/FX_09.png,×,X1735,K24=× K43=×,K24=×,True,,yes,True
+D21,docs/research/v7_scenes/step_fx/FX_09.png,×,X2794,K24=○ K43=×,K43=×,True,,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,X3912,K24=×,K24=○,False,絵の答えと今の答えが違う,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,X4346,K24=○,K24=○,True,,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,R1867,K24=×,K24=○,False,絵の答えと今の答えが違う,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,R1708,K24=○,K24=○,True,,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,X3273,K24=○,K24=○,True,,yes,True
+D45,docs/research/v7_scenes/step_fx/FX_11.png,○,X3027,K24=×,K24=○,False,絵の答えと今の答えが違う,yes,True
+D48,docs/research/v7_scenes/step_fp4/FP4_01_v2.png,○,R0306,K24=○ K40=○,,True,,yes,True
+D48,docs/research/v7_scenes/step_fp5/FP5_01_D48.png,×,R2581,K24=×,,True,,yes,True
+D48,docs/research/v7_scenes/step_fp5/FP5_01_D48.png,×,X3064,K24=×,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L79.png,○,R1448,K24=○,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L79.png,○,X1562,K24=○,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L79.png,○,X2060,K24=○,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L79.png,○,X4933,K24=○,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L80.png,○,X5084,K24=○,,True,,yes,True
+D45,docs/research/v7_scenes/step_fy/FY_L80.png,○,X5240,K24=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L80.png,○,R1593,K40=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L80.png,○,X0190,K40=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L81.png,○,X1211,K40=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L81.png,○,X1987,K40=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L81.png,○,X3133,K40=○,,True,,yes,True
+D35,docs/research/v7_scenes/step_fy/FY_L81.png,○,X3338,K40=○,,True,,yes,True

@@ -1,0 +1,12 @@
+library rows 112551 sorted by outcome end: True
+M15 A EURUSD queries 25439 neigh 763170 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 A GBPUSD queries 25363 neigh 760890 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 A USDJPY queries 25280 neigh 758400 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 A AUDUSD queries 25308 neigh 759240 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 A EURJPY queries 25297 neigh 758910 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.25 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 B EURUSD queries 25439 neigh 763170 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 B GBPUSD queries 25363 neigh 760890 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.75 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 B USDJPY queries 25280 neigh 758400 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.75 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 B AUDUSD queries 25308 neigh 759240 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.00 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+M15 B EURJPY queries 25297 neigh 758910 outcome-after-decision 0 overlap(60+hmax) 0 after-month-start 0 other-pair-in-A 0 min gap h 0.25 up-share max diff 0.0e+00 n<20: 0 n<30: 0
+neighbours checked 7601220

@@ -1,0 +1,9 @@
+pic,signal_close_jst,s,pips,a,a_bucket,b,b_bucket,c,d,e,e_bucket,e_sign
+trade_kept_1.png,2022-03-25 23:00:00,1,121.375,14,mid,1.1773514689368973,mid,HH+HL,no,308,high,1
+trade_kept_2.png,2022-05-02 22:00:00,1,-54.02500000000191,46,high,4.020008087669744,high,LH+LL,no,58,mid,1
+trade_kept_3.png,2022-07-25 11:00:00,-1,-64.62500000000136,11,mid,1.7948909528785417,mid,HH+HL,no,35,low,1
+trade_kept_4.png,2022-11-23 18:00:00,1,-31.07500000000175,39,high,4.37130251422388,high,LH+LL,no,70,mid,1
+trade_kept_5.png,2022-11-29 17:00:00,-1,-133.62500000000114,23,mid,2.3814895580858217,high,mixed,yes,89,high,1
+trade_kept_6.png,2023-08-02 22:00:00,1,-119.7249999999973,19,mid,1.29906125215944,mid,mixed,no,59,mid,1
+trade_kept_7.png,2023-11-10 02:00:00,1,26.52499999999759,5,low,1.0319366702647528,low,HH+HL,no,40,low,1
+trade_kept_8.png,2023-11-13 10:00:00,1,24.400000000002365,0,low,0.3556979320319132,low,HH+HL,no,72,mid,1

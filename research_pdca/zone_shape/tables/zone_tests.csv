@@ -1,0 +1,19 @@
+rule,entry,filter,positive_both,better_both,better_y1,better_y2,diff_y1,diff_y2,diff,p_y1,p_y2,p
+R3x,E2a,all,True,True,True,True,9.982,18.745,15.098,0.079,0.003,0.001
+R3x,E2a,with band,False,False,False,True,0.388,107.359,41.42,0.426,0.005,0.003
+R3x,E2a,without band,True,True,True,True,12.052,13.38,12.705,0.051,0.026,0.005
+R3x,E2,all,True,True,True,True,10.916,39.839,26.35,0.22,0.005,0.006
+R3x,E2,with band,False,False,False,True,,89.57,95.35,,0.023,0.023
+R3x,E2,without band,True,True,True,True,10.168,31.835,21.075,0.226,0.022,0.03
+R3x,E1,all,True,True,True,True,8.366,6.738,7.288,0.068,0.062,0.022
+R3x,E1,with band,True,False,True,False,7.857,15.822,11.762,0.319,0.257,0.155
+R3x,E1,without band,True,True,True,True,8.68,6.013,6.942,0.08,0.079,0.03
+R2x,E2a,all,False,False,False,False,-3.517,5.551,1.742,0.714,0.124,0.281
+R2x,E2a,with band,False,False,False,False,-0.865,61.469,21.972,0.499,0.109,0.083
+R2x,E2a,without band,False,False,False,False,-3.308,2.154,-0.208,0.64,0.283,0.463
+R2x,E2,all,False,False,False,False,-10.356,8.051,1.119,0.698,0.185,0.371
+R2x,E2,with band,False,False,False,False,,44.344,50.169,,0.18,0.18
+R2x,E2,without band,False,False,False,False,-10.947,2.431,-3.318,0.707,0.318,0.554
+R2x,E1,all,False,False,True,False,2.517,-0.8,0.758,0.296,0.583,0.402
+R2x,E1,with band,False,False,True,False,8.226,-9.13,-0.486,0.334,0.827,0.482
+R2x,E1,without band,False,False,True,False,2.172,-0.032,0.98,0.287,0.452,0.324

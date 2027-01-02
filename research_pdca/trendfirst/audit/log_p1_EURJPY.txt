@@ -1,0 +1,4 @@
+EURJPY 2180 match lib-vs-B H4 1.0000 D1 1.0000 | own-vs-B H4 0.767 D1 0.999
+ prefix 2023-05-17 12:00:00 H4:own=0,lib=0,sma=0,net=0 (n=2215) D1:own=0,lib=0,sma=0,net=0 (n=357)
+ prefix 2025-03-12 12:00:00 H4:own=0,lib=0,sma=0,net=0 (n=4959) D1:own=0,lib=0,sma=0,net=0 (n=800)
+ prefix 2026-06-10 12:00:00 H4:own=0,lib=0,sma=0,net=0 (n=6696) D1:own=0,lib=0,sma=0,net=0 (n=1081)

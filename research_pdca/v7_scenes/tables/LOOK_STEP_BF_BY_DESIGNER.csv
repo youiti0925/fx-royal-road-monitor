@@ -1,0 +1,19 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bf/A1_X5101.png,K07 K08 K13 K14 K15,half,15分の形は上でも、5分と1時間は下向き。K14 の押し安値 146.423 は直前のごく小さい谷で、支えに見えない
+docs/research/v7_scenes/step_bf/A2_R0603.png,K07 K08 K13 K14 K15,half,週・日・4時間は上で K08 ○ は合う。15分の形はレンジなのに K15 は流れだけで ○
+docs/research/v7_scenes/step_bf/A3_X6309.png,K07 K08 K13 K14 K15,yes,日足・4時間・1時間とも下の中の買い。K08 K14 K15 の × は目と合う
+docs/research/v7_scenes/step_bf/A4_R1102.png,K07 K08 K13 K14 K15,yes,146 から 139 へ落ちた後の買い。K08 K14 K15 の × は目と合う
+docs/research/v7_scenes/step_bf/A5_X0001.png,K07 K08 K13 K14 K15,half,データの始まりで15分足が20本ほどしか無い。K13 の「分からない」は正しいが、同じ足の K15 ○ は決められないはず
+docs/research/v7_scenes/step_bf/A6_X6095.png,K07 K08 K13 K14 K15,half,K08 K14 の × は合う。15分の谷を割った直後で5分も下げなのに K15 は ○
+docs/research/v7_scenes/step_bf/B1_X5314.png,K17 K18 K20 K22 K25 K33 K34 K38,half,149.707 からの線は良い。約10pipsのもみ合いの中に二つの底と二つの山が同時に出て、反転の型に見えない
+docs/research/v7_scenes/step_bf/B2_R0385.png,K17 K18 K20 K22 K25 K33 K34 K38,no,返したのは週明けの窓(143.34→143.63)。三角の2本は今より前に交わっているのに K25 ○
+docs/research/v7_scenes/step_bf/B3_X1362.png,K17 K18 K20 K22 K25 K33 K34 K38,half,132.65→132.71 の線を抜け、戻って返した形は見える。一番外の山が線の終わり側なだけで K17 ×
+docs/research/v7_scenes/step_bf/B4_X0978.png,K17 K18 K20 K22 K25 K33 K34 K38,half,早い安値3つと遠いひげを結んだ線で、人は引かない。K17 × は合うが K22 ○ は疑わしい
+docs/research/v7_scenes/step_bf/B5_X0873.png,K17 K18 K20 K22 K25 K33 K34 K38,yes,三角の中に値段があり K25 × が合う。二つの山はまだ首を抜けていない
+docs/research/v7_scenes/step_bf/B6_X1745.png,K17 K18 K20 K22 K25 K33 K34 K38,half,K25 × と K33 まだ は合う。型の名前は下降三角だが、下へ向く帯に見える
+docs/research/v7_scenes/step_bf/C1_X0242.png,K01 K02 K03 K05 K06 K42,yes,実体 0.93 倍で K42 ×。雇用統計は5時間後
+docs/research/v7_scenes/step_bf/C2_R0059.png,K01 K02 K03 K05 K06 K42,yes,実体 2.17 倍の陰線で K42 ○。K01 の中身は売りに逆だが「集めた」の意味で ○
+docs/research/v7_scenes/step_bf/C3_X0139.png,K01 K02 K03 K05 K06 K42,yes,米GDPの15分後で K03 ×。急落の後の買いで K06 ×
+docs/research/v7_scenes/step_bf/C4_X0937.png,K01 K02 K03 K05 K06 K42,yes,英中銀の25分前で K03 ×。177pips の1本は陰線で急落は目と合うが、決め手は同点の時の決め方
+docs/research/v7_scenes/step_bf/C5_X0227.png,K01 K02 K03 K05 K06 K42,yes,急騰の中の買いで K06 ○
+docs/research/v7_scenes/step_bf/C6_R0506.png,K01 K02 K03 K05 K06 K42,yes,大臣の「断固」で K05 ×

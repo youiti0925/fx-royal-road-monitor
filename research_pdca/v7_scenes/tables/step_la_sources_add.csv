@@ -1,0 +1,7 @@
+column,where,source,source_column,key,sha256,one_answer_reason
+K32_A50,形=e2,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え50,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,
+K32_A50,形=c,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え50,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,
+K32_A50,形=c_cf,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え50,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,
+K32_A38,形=e2,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え38,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,
+K32_A38,形=c,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え38,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,
+K32_A38,形=c_cf,research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,答え38,id,6f42aaaf72d6f7f5b42f3d44dbfeefda935d9d727762ceaf160a4edcb621481e,

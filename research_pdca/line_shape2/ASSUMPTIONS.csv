@@ -1,0 +1,11 @@
+id,what,value,basis,status
+T01,which line for Q7,near edge of nearest opposite-role LT band ahead of entry,"owner Q7 '直近の主要な線(反対側の直近の高値・安値)'; a raw last H4 high/low reading is possible and not computed",AI assumption - owner undecided
+T02,Q7 when no line is ahead,measured move,K57 names both; Q7 speaks only of when they differ,AI assumption
+T03,retest time limit,12 bars of the shape timeframe,no number in CORE or doctrine; 12 is max_retest_bars in the drive design report (AI-written),AI assumption - owner undecided
+T04,returned to neckline,low <= neckline with no tolerance,"'ネックラインまで戻って'; slide 8 draws it slightly short of the neckline",AI assumption
+T05,bounce,first bar with close > neckline and close > open,"'反発' has no formula",AI assumption
+T06,cancel while waiting,only when the stop is reached,K53 structure stop,AI assumption
+T07,K43 depth 0.3-1.0 ATR and 1-2 returns,recorded not filtered,material says ideal; depth measured from post-break extreme is one reading,AI assumption - owner undecided
+T08,entry price,open of next minute after the bounce bar (not a limit at the neckline),owner Q5 '戻って反発してから',borrowed from LS entry rule
+T09,swing-point description,both lows within 0.25 H4 ATR; all points and last 6; +-2 ATR chance level,description only,AI assumption
+T10,all other definitions,line_shape/ASSUMPTIONS.csv S01-S20,unchanged,open with owner

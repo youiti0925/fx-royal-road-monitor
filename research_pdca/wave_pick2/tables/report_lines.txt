@@ -1,0 +1,360 @@
+## R2x small E1 (E1 = AI assumption): all 184 trades, 184 | zone trades 10
+R2x small E1 (E1 = AI assumption) | all | year 1: 76 trades, 17 wins 59 losses, win 22.4%, net +39 pips (+3,943 yen), avg win +54.2 / avg loss -14.9, 1.50/week
+R2x small E1 (E1 = AI assumption) | all | year 2: 108 trades, 29 wins 79 losses, win 26.9%, net -6 pips (-572 yen), avg win +35.3 / avg loss -13.0, 2.11/week
+R2x small E1 (E1 = AI assumption) | all | year 1+2: 184 trades, 46 wins 138 losses, win 25.0%, net +34 pips (+3,371 yen), avg win +42.3 / avg loss -13.9, 1.80/week
+R2x small E1 (E1 = AI assumption) | no wave | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -9 pips (-886 yen), avg win - / avg loss -8.9, 0.02/week
+R2x small E1 (E1 = AI assumption) | no wave | year 2: 0 trades
+R2x small E1 (E1 = AI assumption) | no wave | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -9 pips (-886 yen), avg win - / avg loss -8.9, 0.01/week
+R2x small E1 (E1 = AI assumption) | against the wave | year 1: 40 trades, 9 wins 31 losses, win 22.5%, net +25 pips (+2,541 yen), avg win +57.6 / avg loss -15.9, 0.79/week
+R2x small E1 (E1 = AI assumption) | against the wave | year 2: 62 trades, 19 wins 43 losses, win 30.6%, net +173 pips (+17,333 yen), avg win +35.9 / avg loss -11.8, 1.21/week
+R2x small E1 (E1 = AI assumption) | against the wave | year 1+2: 102 trades, 28 wins 74 losses, win 27.5%, net +199 pips (+19,873 yen), avg win +42.9 / avg loss -13.5, 1.00/week
+R2x small E1 (E1 = AI assumption) | with <0 | year 1: 0 trades
+R2x small E1 (E1 = AI assumption) | with <0 | year 2: 0 trades
+R2x small E1 (E1 = AI assumption) | with <0 | year 1+2: 0 trades
+R2x small E1 (E1 = AI assumption) | with 0-38.2 | year 1: 19 trades, 4 wins 15 losses, win 21.1%, net +54 pips (+5,388 yen), avg win +56.8 / avg loss -11.6, 0.37/week
+R2x small E1 (E1 = AI assumption) | with 0-38.2 | year 2: 28 trades, 7 wins 21 losses, win 25.0%, net -109 pips (-10,918 yen), avg win +15.0 / avg loss -10.2, 0.55/week
+R2x small E1 (E1 = AI assumption) | with 0-38.2 | year 1+2: 47 trades, 11 wins 36 losses, win 23.4%, net -55 pips (-5,530 yen), avg win +30.2 / avg loss -10.8, 0.46/week
+R2x small E1 (E1 = AI assumption) | with 38.2-50 | year 1: 9 trades, 2 wins 7 losses, win 22.2%, net -55 pips (-5,527 yen), avg win +26.3 / avg loss -15.4, 0.18/week
+R2x small E1 (E1 = AI assumption) | with 38.2-50 | year 2: 9 trades, 0 wins 9 losses, win 0.0%, net -96 pips (-9,617 yen), avg win - / avg loss -10.7, 0.18/week
+R2x small E1 (E1 = AI assumption) | with 38.2-50 | year 1+2: 18 trades, 2 wins 16 losses, win 11.1%, net -151 pips (-15,144 yen), avg win +26.3 / avg loss -12.8, 0.18/week
+R2x small E1 (E1 = AI assumption) | with 50-61.8 | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net +19 pips (+1,870 yen), avg win +107.7 / avg loss -22.2, 0.10/week
+R2x small E1 (E1 = AI assumption) | with 50-61.8 | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -66 pips (-6,595 yen), avg win +128.4 / avg loss -48.6, 0.10/week
+R2x small E1 (E1 = AI assumption) | with 50-61.8 | year 1+2: 10 trades, 2 wins 8 losses, win 20.0%, net -47 pips (-4,725 yen), avg win +118.1 / avg loss -35.4, 0.10/week
+R2x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +6 pips (+557 yen), avg win +15.1 / avg loss -9.5, 0.04/week
+R2x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 2: 1 trades, 1 wins 0 losses, win 100.0%, net +95 pips (+9,530 yen), avg win +95.3 / avg loss -, 0.02/week
+R2x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 1+2: 3 trades, 2 wins 1 losses, win 66.7%, net +101 pips (+10,087 yen), avg win +55.2 / avg loss -9.5, 0.03/week
+R2x small E1 (E1 = AI assumption) | with >78.6 | year 1: 0 trades
+R2x small E1 (E1 = AI assumption) | with >78.6 | year 2: 3 trades, 1 wins 2 losses, win 33.3%, net -3 pips (-305 yen), avg win +14.8 / avg loss -8.9, 0.06/week
+R2x small E1 (E1 = AI assumption) | with >78.6 | year 1+2: 3 trades, 1 wins 2 losses, win 33.3%, net -3 pips (-305 yen), avg win +14.8 / avg loss -8.9, 0.03/week
+R2x small E1 (E1 = AI assumption) | zone better than each other band in both years: NO | year 1: zone +3.74/trade vs with 0-38.2 +2.84, with 38.2-50 -6.14, with 61.8-78.6 +2.78, against the wave +0.64 | year 2: zone -13.19/trade vs with 0-38.2 -3.90, with 38.2-50 -10.69, with 61.8-78.6 +95.30, against the wave +2.80
+R2x small E1 (E1 = AI assumption) | zone minus rest, pips/trade (shuffle p): y1 +3.45 (0.329), y2 -13.77 (0.891), both -5.19 (0.598)
+## R2x small E2a: all 94 trades, 94 | zone trades 5
+R2x small E2a | all | year 1: 36 trades, 7 wins 29 losses, win 19.4%, net +128 pips (+12,781 yen), avg win +52.4 / avg loss -8.2, 0.71/week
+R2x small E2a | all | year 2: 58 trades, 8 wins 50 losses, win 13.8%, net +48 pips (+4,804 yen), avg win +56.1 / avg loss -8.0, 1.13/week
+R2x small E2a | all | year 1+2: 94 trades, 15 wins 79 losses, win 16.0%, net +176 pips (+17,586 yen), avg win +54.4 / avg loss -8.1, 0.92/week
+R2x small E2a | no wave | year 1: 0 trades
+R2x small E2a | no wave | year 2: 0 trades
+R2x small E2a | no wave | year 1+2: 0 trades
+R2x small E2a | against the wave | year 1: 19 trades, 4 wins 15 losses, win 21.1%, net +168 pips (+16,796 yen), avg win +70.9 / avg loss -7.7, 0.37/week
+R2x small E2a | against the wave | year 2: 39 trades, 2 wins 37 losses, win 5.1%, net -195 pips (-19,491 yen), avg win +59.5 / avg loss -8.5, 0.76/week
+R2x small E2a | against the wave | year 1+2: 58 trades, 6 wins 52 losses, win 10.3%, net -27 pips (-2,694 yen), avg win +67.1 / avg loss -8.3, 0.57/week
+R2x small E2a | with <0 | year 1: 0 trades
+R2x small E2a | with <0 | year 2: 0 trades
+R2x small E2a | with <0 | year 1+2: 0 trades
+R2x small E2a | with 0-38.2 | year 1: 7 trades, 1 wins 6 losses, win 14.3%, net -1 pips (-85 yen), avg win +59.0 / avg loss -10.0, 0.14/week
+R2x small E2a | with 0-38.2 | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net +59 pips (+5,850 yen), avg win +27.8 / avg loss -5.8, 0.25/week
+R2x small E2a | with 0-38.2 | year 1+2: 20 trades, 5 wins 15 losses, win 25.0%, net +58 pips (+5,765 yen), avg win +34.0 / avg loss -7.5, 0.20/week
+R2x small E2a | with 38.2-50 | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net -19 pips (-1,920 yen), avg win +13.9 / avg loss -8.3, 0.10/week
+R2x small E2a | with 38.2-50 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -5 pips (-500 yen), avg win - / avg loss -2.5, 0.04/week
+R2x small E2a | with 38.2-50 | year 1+2: 7 trades, 1 wins 6 losses, win 14.3%, net -24 pips (-2,420 yen), avg win +13.9 / avg loss -6.3, 0.07/week
+R2x small E2a | with 50-61.8 | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -21 pips (-2,070 yen), avg win - / avg loss -6.9, 0.06/week
+R2x small E2a | with 50-61.8 | year 2: 2 trades, 1 wins 1 losses, win 50.0%, net +139 pips (+13,850 yen), avg win +148.0 / avg loss -9.5, 0.04/week
+R2x small E2a | with 50-61.8 | year 1+2: 5 trades, 1 wins 4 losses, win 20.0%, net +118 pips (+11,780 yen), avg win +148.0 / avg loss -7.6, 0.05/week
+R2x small E2a | with 61.8-78.6 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +1 pips (+60 yen), avg win +10.6 / avg loss -10.0, 0.04/week
+R2x small E2a | with 61.8-78.6 | year 2: 1 trades, 1 wins 0 losses, win 100.0%, net +71 pips (+7,100 yen), avg win +71.0 / avg loss -, 0.02/week
+R2x small E2a | with 61.8-78.6 | year 1+2: 3 trades, 2 wins 1 losses, win 66.7%, net +72 pips (+7,160 yen), avg win +40.8 / avg loss -10.0, 0.03/week
+R2x small E2a | with >78.6 | year 1: 0 trades
+R2x small E2a | with >78.6 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -20 pips (-2,005 yen), avg win - / avg loss -20.0, 0.02/week
+R2x small E2a | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -20 pips (-2,005 yen), avg win - / avg loss -20.0, 0.01/week
+R2x small E2a | zone better than each other band in both years: NO | year 1: zone -6.90/trade vs with 0-38.2 -0.12, with 38.2-50 -3.84, with 61.8-78.6 +0.30, against the wave +8.84 | year 2: zone +69.25/trade vs with 0-38.2 +4.50, with 38.2-50 -2.50, with 61.8-78.6 +71.00, against the wave -5.00
+R2x small E2a | zone minus rest, pips/trade (shuffle p): y1 -11.40 (0.649), y2 +70.87 (0.031), both +22.91 (0.098)
+## R2x small E2: all 47 trades, 47 | zone trades 2
+R2x small E2 | all | year 1: 16 trades, 5 wins 11 losses, win 31.2%, net +223 pips (+22,300 yen), avg win +69.7 / avg loss -11.4, 0.31/week
+R2x small E2 | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net +29 pips (+2,925 yen), avg win +63.2 / avg loss -14.0, 0.61/week
+R2x small E2 | all | year 1+2: 47 trades, 11 wins 36 losses, win 23.4%, net +252 pips (+25,225 yen), avg win +66.2 / avg loss -13.2, 0.46/week
+R2x small E2 | no wave | year 1: 0 trades
+R2x small E2 | no wave | year 2: 0 trades
+R2x small E2 | no wave | year 1+2: 0 trades
+R2x small E2 | against the wave | year 1: 11 trades, 4 wins 7 losses, win 36.4%, net +240 pips (+23,970 yen), avg win +79.5 / avg loss -11.2, 0.22/week
+R2x small E2 | against the wave | year 2: 19 trades, 2 wins 17 losses, win 10.5%, net -110 pips (-11,040 yen), avg win +66.9 / avg loss -14.4, 0.37/week
+R2x small E2 | against the wave | year 1+2: 30 trades, 6 wins 24 losses, win 20.0%, net +129 pips (+12,930 yen), avg win +75.3 / avg loss -13.4, 0.29/week
+R2x small E2 | with <0 | year 1: 0 trades
+R2x small E2 | with <0 | year 2: 0 trades
+R2x small E2 | with <0 | year 1+2: 0 trades
+R2x small E2 | with 0-38.2 | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net +3 pips (+350 yen), avg win +30.8 / avg loss -13.7, 0.06/week
+R2x small E2 | with 0-38.2 | year 2: 7 trades, 2 wins 5 losses, win 28.6%, net +9 pips (+850 yen), avg win +28.1 / avg loss -9.5, 0.14/week
+R2x small E2 | with 0-38.2 | year 1+2: 10 trades, 3 wins 7 losses, win 30.0%, net +12 pips (+1,200 yen), avg win +29.0 / avg loss -10.7, 0.10/week
+R2x small E2 | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -19 pips (-1,850 yen), avg win - / avg loss -18.5, 0.02/week
+R2x small E2 | with 38.2-50 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -6 pips (-610 yen), avg win - / avg loss -6.1, 0.02/week
+R2x small E2 | with 38.2-50 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -25 pips (-2,460 yen), avg win - / avg loss -12.3, 0.02/week
+R2x small E2 | with 50-61.8 | year 1: 0 trades
+R2x small E2 | with 50-61.8 | year 2: 2 trades, 1 wins 1 losses, win 50.0%, net +103 pips (+10,280 yen), avg win +128.4 / avg loss -25.6, 0.04/week
+R2x small E2 | with 50-61.8 | year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net +103 pips (+10,280 yen), avg win +128.4 / avg loss -25.6, 0.02/week
+R2x small E2 | with 61.8-78.6 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -2 pips (-170 yen), avg win - / avg loss -1.7, 0.02/week
+R2x small E2 | with 61.8-78.6 | year 2: 1 trades, 1 wins 0 losses, win 100.0%, net +61 pips (+6,110 yen), avg win +61.1 / avg loss -, 0.02/week
+R2x small E2 | with 61.8-78.6 | year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net +59 pips (+5,940 yen), avg win +61.1 / avg loss -1.7, 0.02/week
+R2x small E2 | with >78.6 | year 1: 0 trades
+R2x small E2 | with >78.6 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -27 pips (-2,665 yen), avg win - / avg loss -26.6, 0.02/week
+R2x small E2 | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -27 pips (-2,665 yen), avg win - / avg loss -26.6, 0.01/week
+R2x small E2 | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone +51.40/trade vs with 0-38.2 +1.21, with 38.2-50 -6.10, with 61.8-78.6 +61.10, against the wave -5.81
+R2x small E2 | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +53.94 (0.085), both +48.08 (0.085)
+## R3x small E1 (E1 = AI assumption): all 184 trades, 184 | zone trades 10
+R3x small E1 (E1 = AI assumption) | all | year 1: 76 trades, 17 wins 59 losses, win 22.4%, net +39 pips (+3,943 yen), avg win +54.2 / avg loss -14.9, 1.50/week
+R3x small E1 (E1 = AI assumption) | all | year 2: 108 trades, 29 wins 79 losses, win 26.9%, net -6 pips (-572 yen), avg win +35.3 / avg loss -13.0, 2.11/week
+R3x small E1 (E1 = AI assumption) | all | year 1+2: 184 trades, 46 wins 138 losses, win 25.0%, net +34 pips (+3,371 yen), avg win +42.3 / avg loss -13.9, 1.80/week
+R3x small E1 (E1 = AI assumption) | no wave | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -9 pips (-886 yen), avg win - / avg loss -8.9, 0.02/week
+R3x small E1 (E1 = AI assumption) | no wave | year 2: 0 trades
+R3x small E1 (E1 = AI assumption) | no wave | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -9 pips (-886 yen), avg win - / avg loss -8.9, 0.01/week
+R3x small E1 (E1 = AI assumption) | against the wave | year 1: 38 trades, 9 wins 29 losses, win 23.7%, net +37 pips (+3,654 yen), avg win +56.2 / avg loss -16.2, 0.75/week
+R3x small E1 (E1 = AI assumption) | against the wave | year 2: 61 trades, 18 wins 43 losses, win 29.5%, net +50 pips (+5,037 yen), avg win +31.0 / avg loss -11.8, 1.19/week
+R3x small E1 (E1 = AI assumption) | against the wave | year 1+2: 99 trades, 27 wins 72 losses, win 27.3%, net +87 pips (+8,691 yen), avg win +39.4 / avg loss -13.6, 0.97/week
+R3x small E1 (E1 = AI assumption) | with <0 | year 1: 0 trades
+R3x small E1 (E1 = AI assumption) | with <0 | year 2: 0 trades
+R3x small E1 (E1 = AI assumption) | with <0 | year 1+2: 0 trades
+R3x small E1 (E1 = AI assumption) | with 0-38.2 | year 1: 24 trades, 6 wins 18 losses, win 25.0%, net +57 pips (+5,747 yen), avg win +46.9 / avg loss -12.5, 0.47/week
+R3x small E1 (E1 = AI assumption) | with 0-38.2 | year 2: 30 trades, 8 wins 22 losses, win 26.7%, net -115 pips (-11,535 yen), avg win +15.0 / avg loss -10.7, 0.59/week
+R3x small E1 (E1 = AI assumption) | with 0-38.2 | year 1+2: 54 trades, 14 wins 40 losses, win 25.9%, net -58 pips (-5,788 yen), avg win +28.7 / avg loss -11.5, 0.53/week
+R3x small E1 (E1 = AI assumption) | with 38.2-50 | year 1: 4 trades, 1 wins 3 losses, win 25.0%, net -17 pips (-1,655 yen), avg win +26.3 / avg loss -14.3, 0.08/week
+R3x small E1 (E1 = AI assumption) | with 38.2-50 | year 2: 7 trades, 0 wins 7 losses, win 0.0%, net -83 pips (-8,313 yen), avg win - / avg loss -11.9, 0.14/week
+R3x small E1 (E1 = AI assumption) | with 38.2-50 | year 1+2: 11 trades, 1 wins 10 losses, win 9.1%, net -100 pips (-9,968 yen), avg win +26.3 / avg loss -12.6, 0.11/week
+R3x small E1 (E1 = AI assumption) | with 50-61.8 | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net +17 pips (+1,681 yen), avg win +107.7 / avg loss -22.7, 0.10/week
+R3x small E1 (E1 = AI assumption) | with 50-61.8 | year 2: 5 trades, 2 wins 3 losses, win 40.0%, net +61 pips (+6,145 yen), avg win +111.9 / avg loss -54.1, 0.10/week
+R3x small E1 (E1 = AI assumption) | with 50-61.8 | year 1+2: 10 trades, 3 wins 7 losses, win 30.0%, net +78 pips (+7,826 yen), avg win +110.5 / avg loss -36.2, 0.10/week
+R3x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 1: 4 trades, 0 wins 4 losses, win 0.0%, net -46 pips (-4,599 yen), avg win - / avg loss -11.5, 0.08/week
+R3x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 2: 4 trades, 1 wins 3 losses, win 25.0%, net +95 pips (+9,529 yen), avg win +124.1 / avg loss -9.6, 0.08/week
+R3x small E1 (E1 = AI assumption) | with 61.8-78.6 | year 1+2: 8 trades, 1 wins 7 losses, win 12.5%, net +49 pips (+4,930 yen), avg win +124.1 / avg loss -10.7, 0.08/week
+R3x small E1 (E1 = AI assumption) | with >78.6 | year 1: 0 trades
+R3x small E1 (E1 = AI assumption) | with >78.6 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -14 pips (-1,435 yen), avg win - / avg loss -14.3, 0.02/week
+R3x small E1 (E1 = AI assumption) | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -14 pips (-1,435 yen), avg win - / avg loss -14.3, 0.01/week
+R3x small E1 (E1 = AI assumption) | zone better than each other band in both years: NO | year 1: zone +3.36/trade vs with 0-38.2 +2.39, with 38.2-50 -4.14, with 61.8-78.6 -11.50, against the wave +0.96 | year 2: zone +12.29/trade vs with 0-38.2 -3.84, with 38.2-50 -11.88, with 61.8-78.6 +23.82, against the wave +0.83
+R3x small E1 (E1 = AI assumption) | zone minus rest, pips/trade (shuffle p): y1 +3.04 (0.353), y2 +12.94 (0.168), both +8.08 (0.204)
+## R3x small E2a: all 94 trades, 94 | zone trades 5
+R3x small E2a | all | year 1: 36 trades, 7 wins 29 losses, win 19.4%, net +128 pips (+12,781 yen), avg win +52.4 / avg loss -8.2, 0.71/week
+R3x small E2a | all | year 2: 58 trades, 8 wins 50 losses, win 13.8%, net +48 pips (+4,804 yen), avg win +56.1 / avg loss -8.0, 1.13/week
+R3x small E2a | all | year 1+2: 94 trades, 15 wins 79 losses, win 16.0%, net +176 pips (+17,586 yen), avg win +54.4 / avg loss -8.1, 0.92/week
+R3x small E2a | no wave | year 1: 0 trades
+R3x small E2a | no wave | year 2: 0 trades
+R3x small E2a | no wave | year 1+2: 0 trades
+R3x small E2a | against the wave | year 1: 20 trades, 5 wins 15 losses, win 25.0%, net +177 pips (+17,696 yen), avg win +58.8 / avg loss -7.8, 0.39/week
+R3x small E2a | against the wave | year 2: 38 trades, 2 wins 36 losses, win 5.3%, net -187 pips (-18,731 yen), avg win +59.5 / avg loss -8.5, 0.74/week
+R3x small E2a | against the wave | year 1+2: 58 trades, 7 wins 51 losses, win 12.1%, net -10 pips (-1,034 yen), avg win +59.0 / avg loss -8.3, 0.57/week
+R3x small E2a | with <0 | year 1: 0 trades
+R3x small E2a | with <0 | year 2: 0 trades
+R3x small E2a | with <0 | year 1+2: 0 trades
+R3x small E2a | with 0-38.2 | year 1: 8 trades, 2 wins 6 losses, win 25.0%, net +15 pips (+1,495 yen), avg win +36.4 / avg loss -9.7, 0.16/week
+R3x small E2a | with 0-38.2 | year 2: 12 trades, 4 wins 8 losses, win 33.3%, net +63 pips (+6,270 yen), avg win +27.8 / avg loss -6.0, 0.23/week
+R3x small E2a | with 0-38.2 | year 1+2: 20 trades, 6 wins 14 losses, win 30.0%, net +78 pips (+7,765 yen), avg win +30.7 / avg loss -7.6, 0.20/week
+R3x small E2a | with 38.2-50 | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -26 pips (-2,550 yen), avg win - / avg loss -8.5, 0.06/week
+R3x small E2a | with 38.2-50 | year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -14 pips (-1,450 yen), avg win - / avg loss -4.8, 0.06/week
+R3x small E2a | with 38.2-50 | year 1+2: 6 trades, 0 wins 6 losses, win 0.0%, net -40 pips (-4,000 yen), avg win - / avg loss -6.7, 0.06/week
+R3x small E2a | with 50-61.8 | year 1: 3 trades, 0 wins 3 losses, win 0.0%, net -21 pips (-2,070 yen), avg win - / avg loss -6.9, 0.06/week
+R3x small E2a | with 50-61.8 | year 2: 2 trades, 2 wins 0 losses, win 100.0%, net +219 pips (+21,900 yen), avg win +109.5 / avg loss -, 0.04/week
+R3x small E2a | with 50-61.8 | year 1+2: 5 trades, 2 wins 3 losses, win 40.0%, net +198 pips (+19,830 yen), avg win +109.5 / avg loss -6.9, 0.05/week
+R3x small E2a | with 61.8-78.6 | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -18 pips (-1,790 yen), avg win - / avg loss -9.0, 0.04/week
+R3x small E2a | with 61.8-78.6 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -12 pips (-1,180 yen), avg win - / avg loss -5.9, 0.04/week
+R3x small E2a | with 61.8-78.6 | year 1+2: 4 trades, 0 wins 4 losses, win 0.0%, net -30 pips (-2,970 yen), avg win - / avg loss -7.4, 0.04/week
+R3x small E2a | with >78.6 | year 1: 0 trades
+R3x small E2a | with >78.6 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -20 pips (-2,005 yen), avg win - / avg loss -20.0, 0.02/week
+R3x small E2a | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -20 pips (-2,005 yen), avg win - / avg loss -20.0, 0.01/week
+R3x small E2a | zone better than each other band in both years: NO | year 1: zone -6.90/trade vs with 0-38.2 +1.87, with 38.2-50 -8.50, with 61.8-78.6 -8.95, against the wave +8.85 | year 2: zone +109.50/trade vs with 0-38.2 +5.23, with 38.2-50 -4.83, with 61.8-78.6 -5.90, against the wave -4.93
+R3x small E2a | zone minus rest, pips/trade (shuffle p): y1 -11.40 (0.649), y2 +112.55 (0.000), both +39.91 (0.021)
+## R3x small E2: all 47 trades, 47 | zone trades 2
+R3x small E2 | all | year 1: 16 trades, 5 wins 11 losses, win 31.2%, net +223 pips (+22,300 yen), avg win +69.7 / avg loss -11.4, 0.31/week
+R3x small E2 | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net +29 pips (+2,925 yen), avg win +63.2 / avg loss -14.0, 0.61/week
+R3x small E2 | all | year 1+2: 47 trades, 11 wins 36 losses, win 23.4%, net +252 pips (+25,225 yen), avg win +66.2 / avg loss -13.2, 0.46/week
+R3x small E2 | no wave | year 1: 0 trades
+R3x small E2 | no wave | year 2: 0 trades
+R3x small E2 | no wave | year 1+2: 0 trades
+R3x small E2 | against the wave | year 1: 11 trades, 4 wins 7 losses, win 36.4%, net +252 pips (+25,240 yen), avg win +79.5 / avg loss -9.3, 0.22/week
+R3x small E2 | against the wave | year 2: 18 trades, 1 wins 17 losses, win 5.6%, net -185 pips (-18,540 yen), avg win +58.7 / avg loss -14.4, 0.35/week
+R3x small E2 | against the wave | year 1+2: 29 trades, 5 wins 24 losses, win 17.2%, net +67 pips (+6,700 yen), avg win +75.3 / avg loss -12.9, 0.28/week
+R3x small E2 | with <0 | year 1: 0 trades
+R3x small E2 | with <0 | year 2: 0 trades
+R3x small E2 | with <0 | year 1+2: 0 trades
+R3x small E2 | with 0-38.2 | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net +3 pips (+350 yen), avg win +30.8 / avg loss -13.7, 0.06/week
+R3x small E2 | with 0-38.2 | year 2: 7 trades, 2 wins 5 losses, win 28.6%, net +9 pips (+850 yen), avg win +28.1 / avg loss -9.5, 0.14/week
+R3x small E2 | with 0-38.2 | year 1+2: 10 trades, 3 wins 7 losses, win 30.0%, net +12 pips (+1,200 yen), avg win +29.0 / avg loss -10.7, 0.10/week
+R3x small E2 | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -19 pips (-1,850 yen), avg win - / avg loss -18.5, 0.02/week
+R3x small E2 | with 38.2-50 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -32 pips (-3,170 yen), avg win - / avg loss -15.9, 0.04/week
+R3x small E2 | with 38.2-50 | year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -50 pips (-5,020 yen), avg win - / avg loss -16.7, 0.03/week
+R3x small E2 | with 50-61.8 | year 1: 0 trades
+R3x small E2 | with 50-61.8 | year 2: 2 trades, 2 wins 0 losses, win 100.0%, net +190 pips (+18,950 yen), avg win +94.8 / avg loss -, 0.04/week
+R3x small E2 | with 50-61.8 | year 1+2: 2 trades, 2 wins 0 losses, win 100.0%, net +190 pips (+18,950 yen), avg win +94.8 / avg loss -, 0.02/week
+R3x small E2 | with 61.8-78.6 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -14 pips (-1,440 yen), avg win - / avg loss -14.4, 0.02/week
+R3x small E2 | with 61.8-78.6 | year 2: 1 trades, 1 wins 0 losses, win 100.0%, net +75 pips (+7,500 yen), avg win +75.0 / avg loss -, 0.02/week
+R3x small E2 | with 61.8-78.6 | year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net +61 pips (+6,060 yen), avg win +75.0 / avg loss -14.4, 0.02/week
+R3x small E2 | with >78.6 | year 1: 0 trades
+R3x small E2 | with >78.6 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -27 pips (-2,665 yen), avg win - / avg loss -26.6, 0.02/week
+R3x small E2 | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -27 pips (-2,665 yen), avg win - / avg loss -26.6, 0.01/week
+R3x small E2 | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone +94.75/trade vs with 0-38.2 +1.21, with 38.2-50 -15.85, with 61.8-78.6 +75.00, against the wave -10.30
+R3x small E2 | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +100.28 (0.006), both +93.36 (0.006)
+## R2x big E1 (E1 = AI assumption): all 48 trades, 48 | zone trades 1
+R2x big E1 (E1 = AI assumption) | all | year 1: 17 trades, 7 wins 10 losses, win 41.2%, net +251 pips (+25,143 yen), avg win +71.7 / avg loss -25.0, 0.34/week
+R2x big E1 (E1 = AI assumption) | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net -330 pips (-33,047 yen), avg win +50.2 / avg loss -25.3, 0.61/week
+R2x big E1 (E1 = AI assumption) | all | year 1+2: 48 trades, 13 wins 35 losses, win 27.1%, net -79 pips (-7,904 yen), avg win +61.8 / avg loss -25.2, 0.47/week
+R2x big E1 (E1 = AI assumption) | no wave | year 1: 0 trades
+R2x big E1 (E1 = AI assumption) | no wave | year 2: 0 trades
+R2x big E1 (E1 = AI assumption) | no wave | year 1+2: 0 trades
+R2x big E1 (E1 = AI assumption) | against the wave | year 1: 8 trades, 2 wins 6 losses, win 25.0%, net +101 pips (+10,100 yen), avg win +114.2 / avg loss -21.2, 0.16/week
+R2x big E1 (E1 = AI assumption) | against the wave | year 2: 23 trades, 4 wins 19 losses, win 17.4%, net -199 pips (-19,871 yen), avg win +67.2 / avg loss -24.6, 0.45/week
+R2x big E1 (E1 = AI assumption) | against the wave | year 1+2: 31 trades, 6 wins 25 losses, win 19.4%, net -98 pips (-9,771 yen), avg win +82.8 / avg loss -23.8, 0.31/week
+R2x big E1 (E1 = AI assumption) | with <0 | year 1: 0 trades
+R2x big E1 (E1 = AI assumption) | with <0 | year 2: 0 trades
+R2x big E1 (E1 = AI assumption) | with <0 | year 1+2: 0 trades
+R2x big E1 (E1 = AI assumption) | with 0-38.2 | year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +30 pips (+3,030 yen), avg win +30.3 / avg loss -, 0.02/week
+R2x big E1 (E1 = AI assumption) | with 0-38.2 | year 2: 6 trades, 2 wins 4 losses, win 33.3%, net -59 pips (-5,854 yen), avg win +16.2 / avg loss -22.7, 0.12/week
+R2x big E1 (E1 = AI assumption) | with 0-38.2 | year 1+2: 7 trades, 3 wins 4 losses, win 42.9%, net -28 pips (-2,824 yen), avg win +20.9 / avg loss -22.7, 0.07/week
+R2x big E1 (E1 = AI assumption) | with 38.2-50 | year 1: 3 trades, 1 wins 2 losses, win 33.3%, net -28 pips (-2,842 yen), avg win +37.1 / avg loss -32.8, 0.06/week
+R2x big E1 (E1 = AI assumption) | with 38.2-50 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -73 pips (-7,322 yen), avg win - / avg loss -36.6, 0.04/week
+R2x big E1 (E1 = AI assumption) | with 38.2-50 | year 1+2: 5 trades, 1 wins 4 losses, win 20.0%, net -102 pips (-10,164 yen), avg win +37.1 / avg loss -34.7, 0.05/week
+R2x big E1 (E1 = AI assumption) | with 50-61.8 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -24 pips (-2,424 yen), avg win - / avg loss -24.2, 0.02/week
+R2x big E1 (E1 = AI assumption) | with 50-61.8 | year 2: 0 trades
+R2x big E1 (E1 = AI assumption) | with 50-61.8 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -24 pips (-2,424 yen), avg win - / avg loss -24.2, 0.01/week
+R2x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 1: 3 trades, 2 wins 1 losses, win 66.7%, net +78 pips (+7,779 yen), avg win +55.5 / avg loss -33.3, 0.06/week
+R2x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 2: 0 trades
+R2x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 1+2: 3 trades, 2 wins 1 losses, win 66.7%, net +78 pips (+7,779 yen), avg win +55.5 / avg loss -33.3, 0.03/week
+R2x big E1 (E1 = AI assumption) | with >78.6 | year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +95 pips (+9,500 yen), avg win +95.0 / avg loss -, 0.02/week
+R2x big E1 (E1 = AI assumption) | with >78.6 | year 2: 0 trades
+R2x big E1 (E1 = AI assumption) | with >78.6 | year 1+2: 1 trades, 1 wins 0 losses, win 100.0%, net +95 pips (+9,500 yen), avg win +95.0 / avg loss -, 0.01/week
+R2x big E1 (E1 = AI assumption) | zone better than each other band in both years: NO | year 1: zone -24.24/trade vs with 0-38.2 +30.30, with 38.2-50 -9.47, with 61.8-78.6 +25.93, against the wave +12.62 | year 2: zone empty
+R2x big E1 (E1 = AI assumption) | zone minus rest, pips/trade (shuffle p): y1 -41.46 (0.645), y2 +nan (nan), both -23.07 (0.645)
+## R2x big E2a: all 21 trades, 21 | zone trades 0
+R2x big E2a | all | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +72 pips (+7,162 yen), avg win +58.7 / avg loss -40.8, 0.16/week
+R2x big E2a | all | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net -133 pips (-13,260 yen), avg win +15.8 / avg loss -21.7, 0.25/week
+R2x big E2a | all | year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net -61 pips (-6,098 yen), avg win +37.2 / avg loss -27.6, 0.21/week
+R2x big E2a | no wave | year 1: 0 trades
+R2x big E2a | no wave | year 2: 0 trades
+R2x big E2a | no wave | year 1+2: 0 trades
+R2x big E2a | against the wave | year 1: 4 trades, 1 wins 3 losses, win 25.0%, net +39 pips (+3,942 yen), avg win +177.7 / avg loss -46.1, 0.08/week
+R2x big E2a | against the wave | year 2: 8 trades, 2 wins 6 losses, win 25.0%, net -50 pips (-4,980 yen), avg win +26.2 / avg loss -17.0, 0.16/week
+R2x big E2a | against the wave | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -10 pips (-1,038 yen), avg win +76.7 / avg loss -26.7, 0.12/week
+R2x big E2a | with <0 | year 1: 0 trades
+R2x big E2a | with <0 | year 2: 0 trades
+R2x big E2a | with <0 | year 1+2: 0 trades
+R2x big E2a | with 0-38.2 | year 1: 1 trades, 1 wins 0 losses, win 100.0%, net +2 pips (+210 yen), avg win +2.1 / avg loss -, 0.02/week
+R2x big E2a | with 0-38.2 | year 2: 4 trades, 2 wins 2 losses, win 50.0%, net -38 pips (-3,810 yen), avg win +5.4 / avg loss -24.4, 0.08/week
+R2x big E2a | with 0-38.2 | year 1+2: 5 trades, 3 wins 2 losses, win 60.0%, net -36 pips (-3,600 yen), avg win +4.3 / avg loss -24.4, 0.05/week
+R2x big E2a | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -25 pips (-2,480 yen), avg win - / avg loss -24.8, 0.02/week
+R2x big E2a | with 38.2-50 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -45 pips (-4,470 yen), avg win - / avg loss -44.7, 0.02/week
+R2x big E2a | with 38.2-50 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -70 pips (-6,950 yen), avg win - / avg loss -34.8, 0.02/week
+R2x big E2a | with 50-61.8 | year 1: 0 trades
+R2x big E2a | with 50-61.8 | year 2: 0 trades
+R2x big E2a | with 50-61.8 | year 1+2: 0 trades
+R2x big E2a | with 61.8-78.6 | year 1: 2 trades, 2 wins 0 losses, win 100.0%, net +55 pips (+5,490 yen), avg win +27.5 / avg loss -, 0.04/week
+R2x big E2a | with 61.8-78.6 | year 2: 0 trades
+R2x big E2a | with 61.8-78.6 | year 1+2: 2 trades, 2 wins 0 losses, win 100.0%, net +55 pips (+5,490 yen), avg win +27.5 / avg loss -, 0.02/week
+R2x big E2a | with >78.6 | year 1: 0 trades
+R2x big E2a | with >78.6 | year 2: 0 trades
+R2x big E2a | with >78.6 | year 1+2: 0 trades
+R2x big E2a | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone empty
+R2x big E2a | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +nan (nan), both +nan (nan)
+## R2x big E2: all 12 trades, 12 | zone trades 0
+R2x big E2 | all | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net -31 pips (-3,118 yen), avg win +90.9 / avg loss -71.0, 0.10/week
+R2x big E2 | all | year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -124 pips (-12,420 yen), avg win +0.7 / avg loss -20.8, 0.14/week
+R2x big E2 | all | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -155 pips (-15,538 yen), avg win +60.8 / avg loss -37.5, 0.12/week
+R2x big E2 | no wave | year 1: 0 trades
+R2x big E2 | no wave | year 2: 0 trades
+R2x big E2 | no wave | year 1+2: 0 trades
+R2x big E2 | against the wave | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +14 pips (+1,352 yen), avg win +142.4 / avg loss -128.9, 0.04/week
+R2x big E2 | against the wave | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -69 pips (-6,860 yen), avg win +0.7 / avg loss -17.3, 0.10/week
+R2x big E2 | against the wave | year 1+2: 7 trades, 2 wins 5 losses, win 28.6%, net -55 pips (-5,508 yen), avg win +71.6 / avg loss -39.6, 0.07/week
+R2x big E2 | with <0 | year 1: 0 trades
+R2x big E2 | with <0 | year 2: 0 trades
+R2x big E2 | with <0 | year 1+2: 0 trades
+R2x big E2 | with 0-38.2 | year 1: 0 trades
+R2x big E2 | with 0-38.2 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -7 pips (-660 yen), avg win - / avg loss -6.6, 0.02/week
+R2x big E2 | with 0-38.2 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -7 pips (-660 yen), avg win - / avg loss -6.6, 0.01/week
+R2x big E2 | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -64 pips (-6,350 yen), avg win - / avg loss -63.5, 0.02/week
+R2x big E2 | with 38.2-50 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win - / avg loss -49.0, 0.02/week
+R2x big E2 | with 38.2-50 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -113 pips (-11,250 yen), avg win - / avg loss -56.3, 0.02/week
+R2x big E2 | with 50-61.8 | year 1: 0 trades
+R2x big E2 | with 50-61.8 | year 2: 0 trades
+R2x big E2 | with 50-61.8 | year 1+2: 0 trades
+R2x big E2 | with 61.8-78.6 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +19 pips (+1,880 yen), avg win +39.3 / avg loss -20.5, 0.04/week
+R2x big E2 | with 61.8-78.6 | year 2: 0 trades
+R2x big E2 | with 61.8-78.6 | year 1+2: 2 trades, 1 wins 1 losses, win 50.0%, net +19 pips (+1,880 yen), avg win +39.3 / avg loss -20.5, 0.02/week
+R2x big E2 | with >78.6 | year 1: 0 trades
+R2x big E2 | with >78.6 | year 2: 0 trades
+R2x big E2 | with >78.6 | year 1+2: 0 trades
+R2x big E2 | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone empty
+R2x big E2 | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +nan (nan), both +nan (nan)
+## R3x big E1 (E1 = AI assumption): all 48 trades, 48 | zone trades 0
+R3x big E1 (E1 = AI assumption) | all | year 1: 17 trades, 7 wins 10 losses, win 41.2%, net +251 pips (+25,143 yen), avg win +71.7 / avg loss -25.0, 0.34/week
+R3x big E1 (E1 = AI assumption) | all | year 2: 31 trades, 6 wins 25 losses, win 19.4%, net -330 pips (-33,047 yen), avg win +50.2 / avg loss -25.3, 0.61/week
+R3x big E1 (E1 = AI assumption) | all | year 1+2: 48 trades, 13 wins 35 losses, win 27.1%, net -79 pips (-7,904 yen), avg win +61.8 / avg loss -25.2, 0.47/week
+R3x big E1 (E1 = AI assumption) | no wave | year 1: 0 trades
+R3x big E1 (E1 = AI assumption) | no wave | year 2: 0 trades
+R3x big E1 (E1 = AI assumption) | no wave | year 1+2: 0 trades
+R3x big E1 (E1 = AI assumption) | against the wave | year 1: 5 trades, 1 wins 4 losses, win 20.0%, net -54 pips (-5,374 yen), avg win +15.0 / avg loss -17.2, 0.10/week
+R3x big E1 (E1 = AI assumption) | against the wave | year 2: 20 trades, 4 wins 16 losses, win 20.0%, net -70 pips (-6,977 yen), avg win +67.2 / avg loss -21.2, 0.39/week
+R3x big E1 (E1 = AI assumption) | against the wave | year 1+2: 25 trades, 5 wins 20 losses, win 20.0%, net -124 pips (-12,350 yen), avg win +56.8 / avg loss -20.4, 0.25/week
+R3x big E1 (E1 = AI assumption) | with <0 | year 1: 0 trades
+R3x big E1 (E1 = AI assumption) | with <0 | year 2: 0 trades
+R3x big E1 (E1 = AI assumption) | with <0 | year 1+2: 0 trades
+R3x big E1 (E1 = AI assumption) | with 0-38.2 | year 1: 6 trades, 3 wins 3 losses, win 50.0%, net +73 pips (+7,299 yen), avg win +52.0 / avg loss -27.6, 0.12/week
+R3x big E1 (E1 = AI assumption) | with 0-38.2 | year 2: 6 trades, 2 wins 4 losses, win 33.3%, net -59 pips (-5,854 yen), avg win +16.2 / avg loss -22.7, 0.12/week
+R3x big E1 (E1 = AI assumption) | with 0-38.2 | year 1+2: 12 trades, 5 wins 7 losses, win 41.7%, net +14 pips (+1,445 yen), avg win +37.7 / avg loss -24.8, 0.12/week
+R3x big E1 (E1 = AI assumption) | with 38.2-50 | year 1: 2 trades, 1 wins 1 losses, win 50.0%, net +11 pips (+1,098 yen), avg win +37.1 / avg loss -26.1, 0.04/week
+R3x big E1 (E1 = AI assumption) | with 38.2-50 | year 2: 3 trades, 0 wins 3 losses, win 0.0%, net -159 pips (-15,939 yen), avg win - / avg loss -53.1, 0.06/week
+R3x big E1 (E1 = AI assumption) | with 38.2-50 | year 1+2: 5 trades, 1 wins 4 losses, win 20.0%, net -148 pips (-14,841 yen), avg win +37.1 / avg loss -46.4, 0.05/week
+R3x big E1 (E1 = AI assumption) | with 50-61.8 | year 1: 0 trades
+R3x big E1 (E1 = AI assumption) | with 50-61.8 | year 2: 0 trades
+R3x big E1 (E1 = AI assumption) | with 50-61.8 | year 1+2: 0 trades
+R3x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 1: 3 trades, 2 wins 1 losses, win 66.7%, net +260 pips (+26,049 yen), avg win +146.9 / avg loss -33.3, 0.06/week
+R3x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -43 pips (-4,277 yen), avg win - / avg loss -21.4, 0.04/week
+R3x big E1 (E1 = AI assumption) | with 61.8-78.6 | year 1+2: 5 trades, 2 wins 3 losses, win 40.0%, net +218 pips (+21,772 yen), avg win +146.9 / avg loss -25.4, 0.05/week
+R3x big E1 (E1 = AI assumption) | with >78.6 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -39 pips (-3,930 yen), avg win - / avg loss -39.3, 0.02/week
+R3x big E1 (E1 = AI assumption) | with >78.6 | year 2: 0 trades
+R3x big E1 (E1 = AI assumption) | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -39 pips (-3,930 yen), avg win - / avg loss -39.3, 0.01/week
+R3x big E1 (E1 = AI assumption) | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone empty
+R3x big E1 (E1 = AI assumption) | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +nan (nan), both +nan (nan)
+## R3x big E2a: all 21 trades, 21 | zone trades 0
+R3x big E2a | all | year 1: 8 trades, 4 wins 4 losses, win 50.0%, net +72 pips (+7,162 yen), avg win +58.7 / avg loss -40.8, 0.16/week
+R3x big E2a | all | year 2: 13 trades, 4 wins 9 losses, win 30.8%, net -133 pips (-13,260 yen), avg win +15.8 / avg loss -21.7, 0.25/week
+R3x big E2a | all | year 1+2: 21 trades, 8 wins 13 losses, win 38.1%, net -61 pips (-6,098 yen), avg win +37.2 / avg loss -27.6, 0.21/week
+R3x big E2a | no wave | year 1: 0 trades
+R3x big E2a | no wave | year 2: 0 trades
+R3x big E2a | no wave | year 1+2: 0 trades
+R3x big E2a | against the wave | year 1: 2 trades, 0 wins 2 losses, win 0.0%, net -21 pips (-2,130 yen), avg win - / avg loss -10.7, 0.04/week
+R3x big E2a | against the wave | year 2: 7 trades, 2 wins 5 losses, win 28.6%, net +10 pips (+980 yen), avg win +26.2 / avg loss -8.5, 0.14/week
+R3x big E2a | against the wave | year 1+2: 9 trades, 2 wins 7 losses, win 22.2%, net -12 pips (-1,150 yen), avg win +26.2 / avg loss -9.1, 0.09/week
+R3x big E2a | with <0 | year 1: 0 trades
+R3x big E2a | with <0 | year 2: 0 trades
+R3x big E2a | with <0 | year 1+2: 0 trades
+R3x big E2a | with 0-38.2 | year 1: 2 trades, 2 wins 0 losses, win 100.0%, net +17 pips (+1,740 yen), avg win +8.7 / avg loss -, 0.04/week
+R3x big E2a | with 0-38.2 | year 2: 4 trades, 2 wins 2 losses, win 50.0%, net -38 pips (-3,810 yen), avg win +5.4 / avg loss -24.4, 0.08/week
+R3x big E2a | with 0-38.2 | year 1+2: 6 trades, 4 wins 2 losses, win 66.7%, net -21 pips (-2,070 yen), avg win +7.0 / avg loss -24.4, 0.06/week
+R3x big E2a | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -25 pips (-2,480 yen), avg win - / avg loss -24.8, 0.02/week
+R3x big E2a | with 38.2-50 | year 2: 2 trades, 0 wins 2 losses, win 0.0%, net -104 pips (-10,430 yen), avg win - / avg loss -52.2, 0.04/week
+R3x big E2a | with 38.2-50 | year 1+2: 3 trades, 0 wins 3 losses, win 0.0%, net -129 pips (-12,910 yen), avg win - / avg loss -43.0, 0.03/week
+R3x big E2a | with 50-61.8 | year 1: 0 trades
+R3x big E2a | with 50-61.8 | year 2: 0 trades
+R3x big E2a | with 50-61.8 | year 1+2: 0 trades
+R3x big E2a | with 61.8-78.6 | year 1: 2 trades, 2 wins 0 losses, win 100.0%, net +217 pips (+21,730 yen), avg win +108.7 / avg loss -, 0.04/week
+R3x big E2a | with 61.8-78.6 | year 2: 0 trades
+R3x big E2a | with 61.8-78.6 | year 1+2: 2 trades, 2 wins 0 losses, win 100.0%, net +217 pips (+21,730 yen), avg win +108.7 / avg loss -, 0.02/week
+R3x big E2a | with >78.6 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -117 pips (-11,698 yen), avg win - / avg loss -117.0, 0.02/week
+R3x big E2a | with >78.6 | year 2: 0 trades
+R3x big E2a | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -117 pips (-11,698 yen), avg win - / avg loss -117.0, 0.01/week
+R3x big E2a | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone empty
+R3x big E2a | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +nan (nan), both +nan (nan)
+## R3x big E2: all 12 trades, 12 | zone trades 0
+R3x big E2 | all | year 1: 5 trades, 2 wins 3 losses, win 40.0%, net -31 pips (-3,118 yen), avg win +90.9 / avg loss -71.0, 0.10/week
+R3x big E2 | all | year 2: 7 trades, 1 wins 6 losses, win 14.3%, net -124 pips (-12,420 yen), avg win +0.7 / avg loss -20.8, 0.14/week
+R3x big E2 | all | year 1+2: 12 trades, 3 wins 9 losses, win 25.0%, net -155 pips (-15,538 yen), avg win +60.8 / avg loss -37.5, 0.12/week
+R3x big E2 | no wave | year 1: 0 trades
+R3x big E2 | no wave | year 2: 0 trades
+R3x big E2 | no wave | year 1+2: 0 trades
+R3x big E2 | against the wave | year 1: 0 trades
+R3x big E2 | against the wave | year 2: 5 trades, 1 wins 4 losses, win 20.0%, net -69 pips (-6,860 yen), avg win +0.7 / avg loss -17.3, 0.10/week
+R3x big E2 | against the wave | year 1+2: 5 trades, 1 wins 4 losses, win 20.0%, net -69 pips (-6,860 yen), avg win +0.7 / avg loss -17.3, 0.05/week
+R3x big E2 | with <0 | year 1: 0 trades
+R3x big E2 | with <0 | year 2: 0 trades
+R3x big E2 | with <0 | year 1+2: 0 trades
+R3x big E2 | with 0-38.2 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -21 pips (-2,050 yen), avg win - / avg loss -20.5, 0.02/week
+R3x big E2 | with 0-38.2 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -7 pips (-660 yen), avg win - / avg loss -6.6, 0.02/week
+R3x big E2 | with 0-38.2 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -27 pips (-2,710 yen), avg win - / avg loss -13.6, 0.02/week
+R3x big E2 | with 38.2-50 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -64 pips (-6,350 yen), avg win - / avg loss -63.5, 0.02/week
+R3x big E2 | with 38.2-50 | year 2: 1 trades, 0 wins 1 losses, win 0.0%, net -49 pips (-4,900 yen), avg win - / avg loss -49.0, 0.02/week
+R3x big E2 | with 38.2-50 | year 1+2: 2 trades, 0 wins 2 losses, win 0.0%, net -113 pips (-11,250 yen), avg win - / avg loss -56.3, 0.02/week
+R3x big E2 | with 50-61.8 | year 1: 0 trades
+R3x big E2 | with 50-61.8 | year 2: 0 trades
+R3x big E2 | with 50-61.8 | year 1+2: 0 trades
+R3x big E2 | with 61.8-78.6 | year 1: 2 trades, 2 wins 0 losses, win 100.0%, net +182 pips (+18,170 yen), avg win +90.9 / avg loss -, 0.04/week
+R3x big E2 | with 61.8-78.6 | year 2: 0 trades
+R3x big E2 | with 61.8-78.6 | year 1+2: 2 trades, 2 wins 0 losses, win 100.0%, net +182 pips (+18,170 yen), avg win +90.9 / avg loss -, 0.02/week
+R3x big E2 | with >78.6 | year 1: 1 trades, 0 wins 1 losses, win 0.0%, net -129 pips (-12,888 yen), avg win - / avg loss -128.9, 0.02/week
+R3x big E2 | with >78.6 | year 2: 0 trades
+R3x big E2 | with >78.6 | year 1+2: 1 trades, 0 wins 1 losses, win 0.0%, net -129 pips (-12,888 yen), avg win - / avg loss -128.9, 0.01/week
+R3x big E2 | zone better than each other band in both years: NO | year 1: zone empty | year 2: zone empty
+R3x big E2 | zone minus rest, pips/trade (shuffle p): y1 +nan (nan), y2 +nan (nan), both +nan (nan)

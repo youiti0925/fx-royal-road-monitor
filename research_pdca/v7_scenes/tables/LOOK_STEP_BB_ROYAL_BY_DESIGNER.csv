@@ -1,0 +1,13 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB01.png,K24 K28 K43,half,線の下で返した形は見える。戻り3回・深さ3.83ATRで資料の理想(1〜2回・0.3〜1.0)から外れるのに K43 ○
+docs/research/v7_scenes/step_bb/BB02.png,K24 K28 K43,half,返した足は帯の上へ 0.5pips だけで、上ひげが長い。返したと言い切れない
+docs/research/v7_scenes/step_bb/BB03.png,K24 K28 K43,yes,142.25 を割り、1回だけ戻って大きい陰線で離れた。3つの時刻とも目と合う
+docs/research/v7_scenes/step_bb/BB04.png,K24 K28 K43,half,39本後に一度線を割ってから 2.8pips 戻しただけ。深さ 5.81ATR
+docs/research/v7_scenes/step_bb/BB05.png,K24 K28 K43,yes,強い陰線で割り、137.00 まで戻って陰線で離れた
+docs/research/v7_scenes/step_bb/BB06.png,K24 K28 K43,half,介入の夜。線を抜けたのではなく、500pips 落ちた後の跳ね返り。帯も 33pips と広い
+docs/research/v7_scenes/step_bb/BB07.png,K24 K28 K43,half,133.60 を何度もまたいだ所。K24 × は合うが、K43 ○ は 2.9pips の返しだけ
+docs/research/v7_scenes/step_bb/BB08.png,K24 K28 K43,half,136.17 でひげが止まり陰線。目には反転の兆しがあるのに、名前の付く足が無く K24 ×
+docs/research/v7_scenes/step_bb/BB09.png,K24 K28 K43,yes,抜けて上へ伸びず内側へ大きく戻った。××× が合う
+docs/research/v7_scenes/step_bb/BB10.png,K24 K28 K43,yes,下へ抜けた後、大きい陽線で内側へ。××× が合う
+docs/research/v7_scenes/step_bb/BB11.png,K24 K28 K43,yes,抜けたまま 30pips 上へ行き、戻っていない。まだ○まだ が合う
+docs/research/v7_scenes/step_bb/BB12.png,K24 K28 K43,yes,抜けたまま 48 本、線に届いていない。まだ○まだ が合う

@@ -1,0 +1,33 @@
+{
+ "_provenance": {
+  "git_sha": "9a30dec00420ef5f6f194d4b81b55d18ff2de3bd",
+  "inputs": [
+   [
+    "event_coverage.json",
+    "948921cc7354851ae2b837fad0095915c3f01b9e8f7e1a130eeb99cd40ed49ae"
+   ],
+   [
+    "history_events.csv",
+    "8679b86cde8bb77b0be1ccb92b3c3d5c6a52943476c6f1d3ff46c45e90754ea1"
+   ],
+   [
+    "history_events_long.csv",
+    "c3dbc5592cd5d724a75cc48a5239d152c0e13fe219ab0cf6c984acdd53a59c95"
+   ],
+   [
+    "yf_eurusd_h1_730d_20261222.csv",
+    "579b1af95258bb07483d21ca6e25c6383854c776cabbc27ab542290fd19602fe"
+   ],
+   [
+    "yf_eurusd_m5_60d_20261222.csv",
+    "ae2b928281cf10a28f0e6ad6ee1952458a9386f5bd9186f2a71a6a14a9d805e8"
+   ]
+  ],
+  "prereg_hash": "a72db62b290a7102f12fbb7675625622b8c1e7f5199339594b8603395f067038",
+  "profile_id": "P_M5",
+  "run_id": "a296d9879c762d79",
+  "schema_version": "c2.1",
+  "split": "DISCOVERY"
+ },
+ "candidates": []
+}

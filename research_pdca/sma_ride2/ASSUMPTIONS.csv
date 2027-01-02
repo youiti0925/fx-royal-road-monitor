@@ -1,0 +1,9 @@
+id,assumption,basis
+B1,E1: get on at the first close >= 1.0 ATR14 beyond SMA20 after the cross,AI assumption — owner to decide
+B2,E2: get on after 3 consecutive closes beyond SMA20 on the same side,AI assumption — owner to decide
+B3,E3: get on when close is beyond SMA20 and SMA20 is above/below its value 3 bars earlier,AI assumption — owner to decide
+B4,ATR14 = simple mean of the last 14 true ranges of the same frame,AI assumption — owner to decide
+B5,exit of E1-E3 = first close back across SMA20 then flat,AI assumption — owner to decide
+B6,one entry per cross segment; reverse at once if the exit bar already meets the other side's condition,AI assumption — owner to decide
+B7,SMA20 on H1 / H4 closes (and every A1-A7 assumption of ../sma_ride/ASSUMPTIONS.csv),AI assumption — owner to decide
+B8,random baseline shuffles the variant's own (holding length; side) pairs without overlap,AI assumption — owner to decide

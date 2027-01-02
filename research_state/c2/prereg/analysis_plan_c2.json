@@ -1,0 +1,161 @@
+{
+ "baseline": {
+  "exits": {
+   "P_H1": [
+    "X_H20_20",
+    "X_HA10_10"
+   ],
+   "P_M5": [
+    "X_P10_10"
+   ]
+  },
+  "max_days": {
+   "P_H1": 90,
+   "P_M5": 28
+  },
+  "pool_ja": "同じ区分・同じ UTC の時・前後 baseline_max_days 日以内・同じ向き・損益が確定・ATR が有効。外すのは突き合わせるトリガ自身の前後 3 本だけ",
+  "pool_min_median": 20,
+  "seeds": 2000,
+  "unmeasurable_ja": "候補の中央値が 20 未満、候補 0 の行が 1 つでもある、本物が 30 件未満のどれかなら「測定不能」"
+ },
+ "blocks": {
+  "P_H1": {
+   "a": "month",
+   "b": "week"
+  },
+  "P_M5": {
+   "a": "week",
+   "b": "day"
+  }
+ },
+ "boot_seed": 20261223,
+ "candidate_gate": [
+  "n >= 100",
+  "期待値のブロック A の下限 > 0 かつ ブロック B の下限 > 0",
+  "偏りの警告なし (ブロック A の軸)",
+  "コスト 2 倍でも期待値 > 0 (主軸の出口が感度の対象のとき)",
+  "P_H1 はスワップ感度の期待値 > 0"
+ ],
+ "candidate_slots": {
+  "A": "時間足ごとに g = 2, 3, 4, 5 の小さい方から、c2_groups_tech >= g の行が関門を通る最初の g。複数の時間足で通れば A の下限が大きい方",
+  "B": "F5・F6・F7 で「支持」になった因子のうち lo_a が最大の 1 つ。成立行が関門を通る時だけ (通らなければ空。次点に進まない)",
+  "C": "(時間足, 種類) のセルのうち関門を通り、かつ F1 が測定可能なら FairBaseline.lo_a > 0 のもので、期待値の A の下限が最大の 1 つ。LEGACY_VOTE は対象外"
+ },
+ "common_ja": "主要行、主軸の出口、コスト x1、統計量はコスト後の期待値 (R)。p 値はブロック A (両側。F1 だけ片側の p_real_ge)。多重比較は族ごと・プロファイルごとに BH。時間足は混ぜない。「支持」= BH を通り、差が正で、比べる群が全部 100 件以上",
+ "concentration_share": 0.5,
+ "families": [
+  {
+   "bh_q": 0.1,
+   "id": "F1",
+   "name_ja": "トリガは公平なランダム基準より良いか",
+   "statistic": "FairBaseline.diff と p_real_ge (2,000 seed)。UNMEASURABLE は「測定不能」で検定の数に入れない",
+   "tests": "(時間足, 種類 13, 基準の出口)。上限 P_M5: 2×13×1、P_H1: 1×13×2"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F2",
+   "name_ja": "本物はプラセボより良いか",
+   "statistic": "diff2 (REAL − PLACEBO) の p_a",
+   "tests": "(時間足, 種類)。水準 5 種・線 5 種・CV_BREAK。上限 時間足 × 11"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F3",
+   "name_ja": "確認・リテストに価値があるか",
+   "statistic": "diff2 の p_a",
+   "tests": "(時間足, 組)。T3_REJECTION − B1_TOUCH、T2_BREAK_CONFIRM − B2_BREAK、T1_BREAK_RETEST − B2_BREAK、線の同じ 3 組、PN_BREAK の pn_break_thr 1 − 0、pn_late 0 − 1。上限 時間足 × 8"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F4",
+   "name_ja": "重なりの数が増えると良くなるか",
+   "statistic": "r を c2_groups_tech に回帰した傾き (block_bootstrap_slope、ブロック A)。隣にプラセボの行で c2_groups_placebo に回帰した傾きを表示 (検定しない)。本物の傾きの下限 > プラセボの傾き、も表示",
+   "tests": "(時間足)。本物の全種類 (LEGACY_VOTE を除く) をまとめる。時間足 × 1"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F5",
+   "name_ja": "上位足の向きにそろうと良くなるか",
+   "statistic": "stratified_lift (向きで層に分ける) の p_a。c_htf2_n の傾きは表示だけ",
+   "tests": "(時間足, 列)。f_htf2_all、f_htf2_none (逆向き。期待は負)、上位足 3 本の f_ma_side_* 各 1。時間足 × 5"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F6",
+   "name_ja": "イベント (区分 S) の近さ・後の局面で変わるか",
+   "statistic": "stratified_lift / diff2 の p_a。範囲内の行の割合を必ず表示",
+   "tests": "(時間足, 比べ方)。f_ev2_s_clear の 1 − 0、x_ev2_regime の PRE_2H・POST_2H・POST_DAY・EVENT_DAY_PRE それぞれ − CLEAR。x_ev2_cov_s == 1 の行だけ。時間足 × 5"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F7",
+   "name_ja": "因子ごとの成立 − 不成立 (向きで層別)",
+   "statistic": "stratified_lift の p_a。表は lo_a の降順 (sort_lifts) で、sign_agree・lift_long・lift_short・single_side の列を付ける",
+   "tests": "(時間足, 列)。第 1 周の台帳で test=True の f_ 列 (P_H1 では C1_NOT_TESTED_IN_H1 を除く) と REGISTRY_C2 の test=True の列。列の数 × 時間足 (実数を印字)"
+  },
+  {
+   "bh_q": 0.1,
+   "id": "F8",
+   "name_ja": "時間帯で変わるか",
+   "statistic": "diff2 の p_a。UTC の時ごとの表は探索 (p 値なし)",
+   "tests": "(時間足, セッション)。x_session の各値 − それ以外。時間足 × 5"
+  }
+ ],
+ "gates": [
+  {
+   "column": "f_ev2_s_clear",
+   "gate_id": "G_EVENT_S",
+   "name_ja": "区分 S の発表の前後（−30〜+60 分）は見送る",
+   "op": "==",
+   "value": 0
+  },
+  {
+   "column": "f_htf2_none",
+   "gate_id": "G_HTF_NONE",
+   "name_ja": "上位足 3 本が全部逆向きなら見送る",
+   "op": "==",
+   "value": 1
+  },
+  {
+   "column": "t_stop_ge_5x_cost",
+   "gate_id": "G_STOP_COST",
+   "name_ja": "損切り幅が往復コストの 5 倍未満なら見送る",
+   "op": "==",
+   "value": 0
+  },
+  {
+   "column": "x_session",
+   "gate_id": "G_SESSION",
+   "name_ja": "主要市場が開いていない時間は見送る",
+   "op": "==",
+   "value": "OFF"
+  },
+  {
+   "column": "c2_groups_tech",
+   "gate_id": "G_CONFL_LT2",
+   "name_ja": "重なりが 2 グループ未満なら見送る",
+   "op": "<",
+   "value": 2
+  }
+ ],
+ "lockbox": "第 2 周では開けない",
+ "main_rows_ja": "source が対象のもの、dup_of が空、overlap でない、outcome が CLOSED、主軸の出口、コスト x1",
+ "max_candidates": 3,
+ "mde": {
+  "alpha_ja": "q / m (m は族の検定の数)",
+  "power": 0.8
+ },
+ "min_cell": 30,
+ "n_boot": 5000,
+ "ref_cell": 100,
+ "validation_verdict": {
+  "note_ja": "検証を通っても採用ではない。検証は 1 回",
+  "rows_ja": "候補だけ・VALIDATION の主要行",
+  "rules_ja": [
+   "n < 30: 件数不足",
+   "A・B の下限が両方 > 0: 検証期間でも正",
+   "期待値 > 0: 向きは同じ・未確定",
+   "それ以外: 再現せず"
+  ]
+ }
+}

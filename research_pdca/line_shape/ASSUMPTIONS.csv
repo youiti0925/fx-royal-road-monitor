@@ -1,0 +1,21 @@
+id,what,value,basis,status
+S01,which ATR for K34 0.5 and K28 0.3,ATR14 of the shape timeframe (K34 at the L2 bar; K28 at the break bar),material gives the multiple but not which ATR,AI assumption - owner undecided
+S02,clear opposite swing / swing definition,marks B (ATR reversal x2) on the shape timeframe,K34 says clear without a number,AI assumption
+S03,neckline,horizontal at the high (low) between the two lows (highs),K35 allows horizontal or gently sloped,AI assumption
+S04,next candle continuing,next close beyond the break bar's close,K28 sentence,AI assumption
+S05,break before second low known,shape dropped,known-at-the-time,AI assumption
+S06,both lows near band,price inside band +/- 0.25 H4 ATR,task says inside/near; 0.25 is LT's borrowed width; owner Q2 width undecided,AI assumption - owner undecided
+S07,A (H4 ATR),last H4 bar closed when the L1 bar opened,AI,AI assumption
+S08,band known at which time,when the L1 bar opened; must still hold the role at signal,AI,AI assumption
+S09,correct side,last close outside band zone before L1 bar is on the role side,task fix 1; exact form AI,AI assumption
+S10,far-side pierce,no whole bar >= 1 H4 ATR beyond far side from L1 to signal; moving away on role side does not cancel,LT's 1 ATR; one-sided is AI,AI assumption
+S11,stop distance ATR,0.5 x ATR of the shape timeframe at the L2 bar,owner M164 ATR x0.5; which ATR undecided,AI assumption - owner undecided
+S12,re-use of band,next shape needs both lows after the previous signal bar; one trade open per band,task fix 2 + AI,AI assumption
+S13,same-minute duplicates,one entry per direction per minute; band nearest the lower low kept,task fix 3 + AI,AI assumption
+S14,measured move,neckline + (neckline - lower low),material says measured move without a formula,AI assumption
+S15,two targets,nearer of measured move and next opposite-role band (no minimum distance),K57 'or'; owner Q7 says the line - conflict,AI assumption - owner undecided
+S16,breakout entry only,no retest entry,task; K43 / owner Q5 want both recorded,AI assumption - owner undecided
+S17,variants and H4 state,LT's noagainst,LT,borrowed
+S18,hold exit,H4 body close through last known H4 swing,LT/ZT; not in materials (K58 open),borrowed
+S19,bands,all of line_turn ASSUMPTIONS.csv B01-B04 and B14,LT unchanged,open with owner
+S20,which timeframes,shape on M15 and on H1; H4 as the higher frame,task; owner Q9 names 5-minute,AI assumption

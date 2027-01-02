@@ -1,0 +1,25 @@
+picture,program_matches_eye,item,note
+docs/research/v7_scenes/step_bm2/X1664_A.png,half,K33,5 pips しか無い小さい二つの谷を「型の抜け」で○にしている。K38 は×で、答えが食い違う
+docs/research/v7_scenes/step_bm2/X1664_B.png,half,K33,5 pips しか無い小さい二つの谷を「型の抜け」で○にしている。K38 は×で、答えが食い違う
+docs/research/v7_scenes/step_bm2/X0407_A.png,yes,,45 項目に、絵とはっきり食い違う答えは無い。上げの一番上で、右上がりの線を抜けた買い。伸びた後に入る弱さは別に残る
+docs/research/v7_scenes/step_bm2/X0407_B.png,yes,,45 項目に、絵とはっきり食い違う答えは無い。上げの一番上で、右上がりの線を抜けた買い。伸びた後に入る弱さは別に残る
+docs/research/v7_scenes/step_bm2/R0317_A.png,yes,,上げの天井の二つの山。線 143.958 まで戻して下げた。○×は目と合う
+docs/research/v7_scenes/step_bm2/R0317_B.png,yes,,上げの天井の二つの山。線 143.958 まで戻して下げた。○×は目と合う
+docs/research/v7_scenes/step_bm2/X0601_A.png,half,K53 K54,損切り 124.129 は一番新しい戻り高値の外だが、1 時間前の高値 124.145 の内側。決まりどおりだが近過ぎる
+docs/research/v7_scenes/step_bm2/X0601_B.png,half,K53 K54,損切り 124.129 は一番新しい戻り高値の外だが、1 時間前の高値 124.145 の内側。決まりどおりだが近過ぎる
+docs/research/v7_scenes/step_bm2/X1684_A.png,no,K22 K33,斜めの線で入る場面なのに K22 が「斜めの線なし」で×。K33 は上げの途中の小さい押し 2 つで○
+docs/research/v7_scenes/step_bm2/X1684_B.png,no,K22 K33,斜めの線で入る場面なのに K22 が「斜めの線なし」で×。K33 は上げの途中の小さい押し 2 つで○
+docs/research/v7_scenes/step_bm2/R0622_A.png,yes,,揉み合いの中の売り。K14・K53 の×も絵と合う。K22 の斜めの線は絵に無く確かめられない
+docs/research/v7_scenes/step_bm2/R0622_B.png,yes,,揉み合いの中の売り。K14・K53 の×も絵と合う。K22 の斜めの線は絵に無く確かめられない
+docs/research/v7_scenes/step_bm2/X3268_A.png,yes,,15 分で 1 円近く落ちた後の戻りの売り。K06 は「急落中の買い」を止める項目なので、売りの○は決まりどおり
+docs/research/v7_scenes/step_bm2/X3268_B.png,yes,,15 分で 1 円近く落ちた後の戻りの売り。K06 は「急落中の買い」を止める項目なので、売りの○は決まりどおり
+docs/research/v7_scenes/step_bm2/X0551_A.png,yes,,横ばいの真ん中の買い。×と「まだ」が多いのは絵と合う。K22 の斜めの線は絵に無く確かめられない
+docs/research/v7_scenes/step_bm2/X0551_B.png,yes,,横ばいの真ん中の買い。×と「まだ」が多いのは絵と合う。K22 の斜めの線は絵に無く確かめられない
+docs/research/v7_scenes/step_bm2/X4932_A.png,yes,,147.3 から 145.9 へ急落した後の売り。K06 の○は売りなので決まりどおり。説明の字が分かりにくい
+docs/research/v7_scenes/step_bm2/X4932_B.png,yes,,147.3 から 145.9 へ急落した後の売り。K06 の○は売りなので決まりどおり。説明の字が分かりにくい
+docs/research/v7_scenes/step_bm2/X6354_A.png,half,K25 K33 K38,K38 は下降ウェッジ、K25・K33 は「型なし」。同じ場面で型の読みが食い違う
+docs/research/v7_scenes/step_bm2/X6354_B.png,half,K25 K33 K38,K38 は下降ウェッジ、K25・K33 は「型なし」。同じ場面で型の読みが食い違う
+docs/research/v7_scenes/step_bm2/BL0023_A.png,half,K45 K50 K52,線の場面では「待ち」が「まだ」なのに、三角だけ○。問2 は三角の線があるのに×。K52 も三角だけ「まだ」
+docs/research/v7_scenes/step_bm2/BL0023_B.png,half,K45 K50 K52,線の場面では「待ち」が「まだ」なのに、三角だけ○。問2 は三角の線があるのに×。K52 も三角だけ「まだ」
+docs/research/v7_scenes/step_bm2/BL0234_A.png,half,K38 K50,上の線は下がり、下の線は上がる。目では対称三角なのに上昇三角と出る。問2 も×
+docs/research/v7_scenes/step_bm2/BL0234_B.png,half,K38 K50,上の線は下がり、下の線は上がる。目では対称三角なのに上昇三角と出る。問2 も×

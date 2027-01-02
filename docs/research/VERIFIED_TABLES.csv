@@ -1,0 +1,86 @@
+table,sha,when_utc,what
+research_pdca/v7_scenes/tables/step_fs6_cols.csv.gz,7f9b2ac4f7d6f645,2027-01-01T17:41:01,K33 K34 K38 K39 と軸B。別計算 check_step_fs5_by_designer で説明できない違い 0
+research_pdca/v7_scenes/tables/step_gb_k31.csv.gz,5cfa39846c59d258,2027-01-01T17:41:02,流れの始点を取り直した 73 行が別計算 k31over と同じ。×→○ は 12 行だけ
+research_pdca/v7_scenes/tables/step_rh3_tri4.csv.gz,38559b1a1c976c43,2027-01-01T17:41:02,三角 407 行。線の値段は作り直して違い 0(作業役の照らし)。損切りの目印は AI が 106 行見て越え 0
+research_pdca/v7_scenes/tables/step_dw7_main.csv.gz,9304709a0b33c084,2027-01-01T17:41:02,"主と重ね 2,575 行。入る値段・損切りは文だけからの作り直し(FZ)と全部一致"
+research_pdca/v7_scenes/tables/step_fa2_cols.csv.gz,f23bc8b65b2c77c4,2027-01-01T17:45:33,"K14 を 2,575 行で別計算し違い 0(check_step_fa2_by_designer)"
+research_pdca/v7_scenes/tables/step_fd_cols.csv.gz,56ad7dc6f6282465,2027-01-01T17:45:33,"線の場面の K24・K41 を 2,697 行で別計算し違い 0(check_step_fd_by_designer)"
+research_pdca/v7_scenes/tables/step_fp3_tri.csv.gz,8d71c135306d65e4,2027-01-01T17:45:34,三角の K24・K41 を 195 行で別計算し違い 0(check_step_fp3_by_designer)
+research_pdca/v7_scenes/tables/step_fr_cols.csv.gz,2bbab20e2001b6f3,2027-01-01T17:45:34,"K57 を 2,892 行で別計算し、違いは X0007 の 1 行だけ(check_step_fr_by_designer)"
+research_pdca/v7_scenes/tables/step_fz_marks.csv.gz,5743fd7af8718037,2027-01-01T17:53:52,山の内側へ戻っている 65 と、合図の後に内側で閉じた足がある 382 を、足から別計算して同じ数
+research_pdca/v7_scenes/tables/step_fs7_flat.csv.gz,76adf4eb16285489,2027-01-01T17:53:52,絵 FS_09 の 4 場面で新しい名前が目と合う。答えの変わる行 0 は係の数え
+research_pdca/v7_scenes/tables/step_fs9_cols.csv.gz,49bdd4d98e6f2a36,2027-01-01T18:15:51,fs6 と答え・文の違いは型の名前だけ(0)。名前の欄と理由の型の違い 0(check_step_fs9_by_designer.py)
+research_pdca/v7_scenes/tables/step_fz5_tri_dump.csv.gz,0eaca2af92e8e87d,2027-01-01T18:53:15,文だけから別の係が作り直した三角と 446 個全部一致。数える表の三角 89 行も入る時刻・損切り・利確まで違い 0(check_step_fz7_by_designer.py)
+research_pdca/v7_scenes/tables/step_tr_k23k22.csv.gz,6ba9df81d2b7941e,2027-01-01T20:42:51,"K22・K23 の新しい答え。作る係と文だけの係の 2 通りで 2,892 行とも同じ。後の足を切る確かめ 60 行で同じ"
+research_pdca/v7_scenes/tables/step_tr_k06k01.csv.gz,d853e323d947b9e5,2027-01-01T20:42:52,K06・K01。係 2 人の 2 通りで同じ。K06 の下げ・上げは AI(設計)も 1 分足から 265 行計算して違い 0
+research_pdca/v7_scenes/tables/step_tr_k57.csv.gz,292b528ca44526af,2027-01-01T20:42:52,"K57。係 2 人の 2 通りで 2,892 行とも同じ。替わったのは 6 行"
+research_pdca/v7_scenes/tables/step_tr2_k06k01.csv.gz,a3bf20ae6af21160,2027-01-01T20:47:37,step_tr_k06k01 に決め 43 の 3 行だけを足した版。ほかの列は同じ
+research_pdca/v7_scenes/tables/step_it3_cols.csv.gz,705ac784b9f6e717,2027-01-01T21:06:47,"平均線の並びを AI(設計)が 1 分足から 2,026 行で作り直し、違い 0(check_it3_by_designer)。K18・K45 は係の別の書き方で違い 0。絵 IT_01〜03 の 12 場面が目と合う"
+research_pdca/v7_scenes/tables/step_fs12_cols.csv.gz,87bac7310827c036,2027-01-02T02:08:13,"FS11 と 2,892 行×41 列を照らし、替わった行は決め 53〜55・60 のとおり。絵 9 枚"
+research_pdca/v7_scenes/tables/step_tr3_cols.csv.gz,8006b2478ed85e5e,2027-01-02T02:15:03,"FZ3 が文だけから K20・K23 を 2,892 行で作り直し、○×・帯・条件の数・距離とも違い 0(最後の 20 を含む。AI が照らしを動かした)。K57 は係の別の書き方で違い 0"
+research_pdca/v7_scenes/tables/step_gb4_cols.csv.gz,64eac32f9119cdcc,2027-01-02T03:20:51,"決め 65・66 の版(02:46)。別の書き方と 2,892 行で違い 0、文だけの作り直し(FZ3)で K36・K31・K09・K40 の ○× と帯の端・足の時刻が違い 0、後の足を消す試し 40 行も 0。AI が絵 GB4_08〜13 を開いて合った。K29・K30 は文が足りず、○× は違い 0 だが文だけの確かめではない(358・359)"
+research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,83aed448c35c9501,2027-01-02T03:39:10,"決め 64・67 と今の gb4 の版(03:32)。K41・戻りの別の書き方と 2,892 行で違い 0、後の足を替える試し 40 行 0。前の版との違いは K41 の X2925 と、gb4 で替わった行の理由・足、X3092・X5320 の深さだけ(AI が表を並べて確かめた)。絵 FR7_01〜08"
+research_pdca/v7_scenes/tables/step_tr4_k06k01.csv.gz,9bb50c18734a150d,2027-01-02T03:39:10,○× は照らし済みの step_tr2_k06k01 と全行同じ(AI が確かめた)。替えたのは理由の文だけ
+research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,4b168d4a2e9fa77e,2027-01-02T03:39:10,今の gb4・fr7 で作り直した版。K40 の距離の空きと、K24 の離れた幅。前の版との違いは gb4 で替わった行
+research_pdca/v7_scenes/tables/step_fa4_k14.csv.gz,599eca12ca3d043e,2027-01-02T03:53:18,"決め 68。step_fa2_cols と違うのは X3092・X5320 だけ(AI が表を並べて確かめた)。係が生の 1 分足からの別の書き方で 2,892 行の違い 0、後の足を替えた 40 行 0。絵 FR8_01・02 を AI が開いて山谷の値段が合う"
+research_pdca/v7_scenes/tables/step_it4_k45.csv.gz,f526ab37d949b004,2027-01-02T03:53:18,"決め 68。step_it3_cols と違うのは X3092・X5320 の K45 だけ(AI が表を並べて確かめた)。別の書き方で 2,892 行の違い 0、後の足を替えた 40 行 0。絵 FR8_01・02"
+research_pdca/v7_scenes/tables/step_wk1_cols.csv.gz,f40966b37f451599,2027-01-02T04:11:11,"決め 69。下限なしの列は step_fr7_cols の K24・K41 と全部同じ。AI が生の 1 分足から 5 分足を作り直し、2,693 行の K24 のひげの足を別計算で照らして違い 0(R0625 は右上がりの線を平らと見た計算側の違い)。係の別の書き方で 2,892 行の違い 0。絵 WK1_01・02 を開いた"
+research_pdca/v7_scenes/tables/step_tr5_k23.csv.gz,fbc7d5272275a3ea,2027-01-02T04:45:31,決め 70。役割の帯は step_gb4_cols の K36 ○ 378 行と帯の有無・本数・代表の端が全部同じ。AI が条件 3(1 円の節目 20 pips)と答えの組み立てを別に計算して違い 0。係の別の書き方で答えの違い 0(4 条件は帯の端ちょうどの既知の 6 行だけ)。絵 12 場面を見た
+research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,658223e58eb92526,2027-01-02T05:31:12,決め 72 は AI の別計算で全行合う(違う 48 行は様子見)・決め 75 の ×→○ 73 行は全部幅の中で支える側・決め 48 の 4 行・決め 73 は絵 GB5_04。gb4 から替わった行は K31 201 K09 8 K40 79 K30 8 K29 2
+research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,2e28750cf3981888,2027-01-02T05:37:29,置き直し(決め 75 は取り消し)。決め 72 は AI の別計算で全行合う・決め 48 の 4 行・決め 73 は絵 GB5_04。gb4 から替わった行は K31 201 K09 8 K40 6 K30 8 K29 2
+research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,6ec72a054c21c63c,2027-01-02T05:42:57,決め 76。wk1 との違いを AI が 1 列ずつ数え、K41 の 17 行は 5 分足から作り直して全部「反対側のひげも実体より長く 0.5 本分以上」の十字の足と確かめた(chk76_by_designer.py)。逆向きの足の 4 行は数だけ。K24 の答えは 0
+research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,a2b33c3bc7186dd7,2027-01-02T05:48:29,決め 74・81。fs12 と 1 列ずつ比べ、答えが替わるのは K25 R0372 と 逆の型 4 行だけ。R0372 は 15 分足を AI が描いて見た(二つの山で、はっきりした収束は無い)。絵 FS13_01・02
+research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,35d46a9cf6e8332d,2027-01-02T06:10:27,決め 83 を入れた版。前の版(step_gb5_cols_no83)から K09 ×→○ 88・K40 ×→○ 15・線を終値で抜けた_新 ×→○ 7 だけ替わり K29 K30 K31 K36 は 0 と AI が数えた。K40 の 6 場面を 1 分足から組み直して 6 つ合った。絵 GB5_05・06・07
+research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,d24d7fc504baff57,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版から替わったのは K41 の 16 行だけ(答え ×→○ 3)で、全部 gb5 の K40 が替わった行と AI が数えた。生の足からの計算し直しは係が確かめ中
+research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,5adf3d49d0702403,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版(_gb4)から替わったのは K41 の理由・時刻・名前だけで、○× は 0 行と AI が数えた
+research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,f2cf0be09941ecd5,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。替わったのは K40_先からの距離 90 行だけで、gb5 の K40 が替わった行の中と AI が数えた
+research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,a459117919731c99,2027-01-02T06:18:23,決め 53 の理由の文を 8 行に足した版。前の版(_v1)との違いは K38_理由 の 8 行だけで、答えの列は 0 と AI が数えた
+research_pdca/v7_scenes/tables/step_dd9_after_0.csv.gz,f4d1c67c520efedc,2027-01-02T06:20:25,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_dd9_after_1.csv.gz,f59cc6145376e593,2027-01-02T06:20:25,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_dd9_after_2.csv.gz,40e5075463d5628b,2027-01-02T06:20:26,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,708e55f2c3d81431,2027-01-02T06:26:42,決め 53 の理由の文を 8 行に足した版(書き方を「決め 53」にそろえた)。_v1 との違いは K38_理由 の 8 行だけで答えの列は 0 と AI が数えた
+research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,7a536f4727104a0b,2027-01-02T06:28:45,決め 85(線の向こう側で閉じた足は返した足に数えない)の版。_no85 との違いは 5 行(主 R1341 R2581)だけと AI が数えた。別の書き方は係が全 2892 行で違い 0
+research_pdca/v7_scenes/tables/step_fp4_k40part.csv.gz,8ded0096858e6433,2027-01-02T06:35:16,K24 の足 1 本を K40 の部品に通した答え。80 行(決め 85 の wk2 で作り直し)。AI が R1669 X0975 の文と数字を絵と照らした
+research_pdca/v7_scenes/tables/step_fp4_d48.csv.gz,18fdd47ef705b522,2027-01-02T06:35:16,K24 と K40 が別の足の 79 行。AI が wk2 と gb5 から数え直して同じ 79 行、文の型 2 つを絵と照らした
+research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,e447f987e5f224f2,2027-01-02T06:45:51,理由の文の最後の版(決め 83・85・86 と fs13 の決め 53 の文)。130140 行。AI が 7 場面の文と K09 の一度越えの 88 行の時刻・値段を gb5 と照らした
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fc88187f7909720e,2027-01-02T06:56:45,45 項目を本物で 1 つにつないだ表。AI が 18 項目を元の表と別の書き方で比べて違い 0・不具合の戻り 0・写しと 1 マスも違わない(368)
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,6bc67d3867904e64,2027-01-02T07:16:06,45 項目をつないだ表の、理由の文だけを 1 つの元(step_wd_words_v7)に替えた。AI 本人が照らして、答え 45 項目の違い 0・替わった列は理由の 40 列だけ・文の最後の答えと表の答えの違い 0(370)
+research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,3d953f386ee6ea57,2027-01-02T08:17:20,"dw7 で作り直した印の表。別の人が 2,892 行×25 列を作り直して違い 0。今の 45 項目の表・場面の表と同じ列は違い 0(374)"
+research_pdca/v7_scenes/tables/step_fr8_cols.csv.gz,dbe95c24f2ad274f,2027-01-02T08:32:24,"K43 を決め 87(抜けた後の一番先から入る直前の戻りまで)で作り直した表。AI の別の計算 k43last と主 1,693 行で答え・深さとも違い 0。絵 FR8_K43_01〜04 を開いた(375)"
+research_pdca/v7_scenes/tables/step_sd_strict.csv.gz,5c676477e428047e,2027-01-02T08:47:21,"型の触れの幅を 4 分の 1 にした K38 の比べる列。別の人が幅の所を書き直して 2,892 行作り直し、答え・型の名前・理由とも違い 0。主で ○348→339(376)"
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fa6a453accba855c,2027-01-02T08:59:18,戻りの深さ(決め 87)と型の幅 ±0.25 の列を入れ直した 45 項目の表。AI 本人が前の表と全列を比べ、替わったのは K43(主 70)・K50(主 1)・問2(主 50)とその理由・内訳だけ。K43 は step_fr8_cols と、K38_strict は step_sd_strict と違い 0(378)
+research_pdca/v7_scenes/tables/step_wd_words_v8.csv.gz,faaecf1f4b134583,2027-01-02T08:59:18,"理由の文の版 8。K43 の全行と K50 の 87 行だけが版 7 と違う。AI が K43 の 2,892 行の深さと答えを step_fr8_cols と比べて違い 0。一番長い文 80 字(378)"
+research_pdca/v7_scenes/tables/step_sl_k23.csv.gz,20c9ade7ad38be9f,2027-01-02T09:58:29,"水平線の4条件(決め91)。AI 本人が線の値段・条件1・条件3・条件の数・答えを2,330行で別に計算して違い0(check_step_sl_by_designer)。条件2・4は別の人が2,697行を作り直し、ちょうど3.0 pips の7行は帯の中にそろえた"
+research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,f811fe92cb1d31ca,2027-01-02T09:58:29,"4時間足の最後の一区切りの戻りの帯(記録だけ)。AI 本人が1,205行で帯・答え・時刻が違い0、先の値段は閉じていない最後の5分足の中だけの3行が違う(決めのとおり)(check_step_la_by_designer)"
+research_pdca/v7_scenes/tables/step_wd_words_v9.csv.gz,ca6e374c43685678,2027-01-02T09:58:29,言葉の表。AI 本人が v8 と比べ、替わったのは K17 392・K22 2・K23 308 と、足した問2 420 だけ。10 行を読んで決めと合う
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,3d07bcb64f55199d,2027-01-02T10:04:10,45項目の○×(K23 を入る根拠の線に・言葉 v9・A の戻りの帯を足した)。AI 本人が前の表と320列を比べ、替わったのは K17の文392・K22の文2・K23 129(主85)と文と内訳・問2の文420 だけ。ほかの項目の答えは 0 行。元の表との違い 0
+research_pdca/v7_scenes/tables/step_ix_tf.csv.gz,d54043271a72cb0e,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_l.csv.gz,6f7b0a350e753aaf,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_m1.csv.gz,739adc2facfdd60f,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_m2.csv.gz,9f80f772f82f4ff6,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bsbe.csv.gz,00f3982727985898,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bsbe_all.csv.gz,c18cd7b7b3518508,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bt.csv.gz,346010315db33236,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bx.csv.gz,58e3321cd2c01d2b,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_count.csv.gz,ee4cabbcdfb27000,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_count_corr.csv.gz,120f1ad9c442cb0e,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T11:24:46,作った人のプログラムを使わず分足から照らした(check_iz_e0e1_by_designer.py)。値段を 4471 行・損切りを水平と首の 2926 行で照らして違い 0、倍率・時刻の順の違い 0。途中の 1 円を飛ばした 1569 回は全部 24 時間に 3 回以上またいでいた。利確の値段は 1 円か昔の足の端
+research_pdca/v7_scenes/tables/step_bi27_cols.csv.gz,211c0eebb2ffa325,2027-01-02T11:56:18,AI 本人の別計算(首の線 387 行)と問 3・K27 とも違い 0。首以外は変化なし
+research_pdca/v7_scenes/tables/step_bi57_cols.csv.gz,e98b7d58479e7fd3,2027-01-02T11:56:18,今の表と違うのは主 2 行だけ(X3033 X3318)。AI 本人の別計算と同じ
+research_pdca/v7_scenes/tables/step_bi25_cols.csv.gz,38377afb086254ff,2027-01-02T11:56:18,今の表と違うのは K25 の 3 行だけ(X1822 X1824 X1825)
+research_pdca/v7_scenes/tables/step_gb6_cols.csv.gz,ccec9e5bf516b9af,2027-01-02T12:07:48,K31 は AI 本人の別計算 188 行と向き・始まり・先・深さが同じ。K09 の 4 行は別の人の計算と同じ。K36 の主 3 行は 1 時間足を読んで決まりどおり
+research_pdca/v7_scenes/tables/step_gb6_k31d.csv.gz,a8b316de05dea787,2027-01-02T12:13:21,"K31 の内訳。波がある 1,408 行は gb6 と始点・端・帯が同じ(作業役の照らし)。答えが同じで内訳だけ替わる行のうち始点が空の 17 行を AI 本人が見た(2023-08-31〜09-05 の 1 か所)"
+research_pdca/v7_scenes/tables/step_bi39_cols.csv.gz,93a942639d54de8c,2027-01-02T12:32:40,K39 の答えが替わるのは主 1 行 R1852 だけ。別の作業役が主 952 行を別に当てた数と同じ
+research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T12:44:57,"早く入る形の入る時刻・値段・損切り・利確。AI 本人が別のプログラム(check_iz_e0e1_by_designer.py)で分足から照らし、値段 4,471 と水平の線の損切り 2,926 で違い 0。斜めの線の 1,089 行の損切りは照らしていない"
+research_pdca/v7_scenes/tables/step_gb7_cols.csv.gz,0f87f014b7fccdf2,2027-01-02T13:13:22,"決め98・99。AI 本人が 1 分足から帯を別に作り、K36 の帯 2,766 のうち 2,748 一致。残り 18 は 2022 年初めの足が AI の側に無い物 17 と、見る範囲の端の 1。K08 は見込みの 4 場面と同じ。K09 K40 K30 の答えそのものは作った人の裏返し 120 の照らしだけ"
+research_pdca/v7_scenes/tables/step_gb7_k31d.csv.gz,718ef6ee01478989,2027-01-02T13:13:22,K31 の内訳。答えが替わるのは X4982 X4988 X4999 X5018 X5019 の 5 行だけと照らした
+research_pdca/v7_scenes/tables/step_tr6_k23.csv.gz,2d1f87a9b449573c,2027-01-02T13:17:52,新しい帯で作り直し。帯のある 368 行は全部 K36○ で代表の帯と同じ、条件の数も一致
+research_pdca/v7_scenes/tables/step_sl_k23b.csv.gz,67eb3ab81619586d,2027-01-02T13:17:52,入る根拠の線と新しい帯の K23。今の表から替わるのは 8 行(主 X1105 X2414)で、全部 K36 が替わった行。帯 368 のうち 366 は AI 本人が 1 分足から作った帯と同じ(違う 2 は 2022 年初めと範囲の端)。帯が同じ 261 行は条件の違い 0
+research_pdca/v7_scenes/tables/step_ck_extra4.csv.gz,4330a4ea5b06cbd0,2027-01-02T13:17:52,"K40・K24 の横に書く距離 3 列。線の値の照らし 2,695 で 0.1 pips 超の違い 0。答えには使わない"
+research_pdca/v7_scenes/tables/step_fr7g7_cols.csv.gz,facb9649a2ad6733,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_fr8g7_cols.csv.gz,851431b1cdcc3e1a,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_wk2g7_cols.csv.gz,120d8bd048b3e92a,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_wd_words_v10.csv.gz,86d32550b62c85b9,2027-01-02T13:42:18,"130,560 文。v9 と違う 18 項目から各 2 つ、36 文を AI 本人が読み、答えと合っていた。作れない文・空は 0"
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,b3219b3fd8c2f6bd,2027-01-02T13:44:58,決め 92〜100 を入れてつないだ表。13 項目の答えは照らした元の表と AI 本人の突き合わせで違い 0。別の書き方でも 45 項目 違い 0。入る所・損切り・利確は不変。前の表との点検で出た 17 行は全部 決め 99(2023-08-31〜09-05)
+research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,01cb5f74ccd460f9,2027-01-02T13:46:21,つなぎ直しの後。替わったのは 根拠の数 の 74 行だけで、45 項目の表の axis_n が替わった 74 行と同じ数
+research_pdca/v7_scenes/tables/step_cu_pre2.csv.gz,2013ba8ab5ec4da2,2027-01-02T14:50:48,"今の 45 項目・場面の表と 2,575 行を照らし違い 0(394)"

@@ -1,0 +1,17 @@
+﻿chart,decision_utc,candles,last_minute_utc,later_bar,labels,label_overlaps,上の足,形,番号,side,kind,近い端が別,前に違うと言われた波
+01.png,2022-01-18 05:30:00,116,2022-01-18 05:29:00,False,3,0,H4,hs,1,short,A,False,False
+02.png,2022-01-27 15:40:00,194,2022-01-27 15:39:00,False,3,0,H4,旗など,2,short,T,True,False
+03.png,2022-02-01 19:15:00,101,2022-02-01 19:14:00,False,3,0,H4,旗など,3,long,S,False,False
+04.png,2022-02-17 18:05:00,177,2022-02-17 18:04:00,False,3,0,H4,旗など,4,long,S,True,False
+05.png,2022-06-01 21:30:00,179,2022-06-01 21:29:00,False,3,0,H4,旗など,5,short,T,True,False
+06.png,2022-08-04 11:45:00,153,2022-08-04 11:44:00,False,3,0,H4,旗など,6,short,S,False,False
+07.png,2023-03-14 04:45:00,94,2023-03-14 04:44:00,False,3,0,D,旗など,7,long,T,True,False
+08.png,2023-05-03 05:05:00,176,2023-05-03 05:04:00,False,3,0,D,旗など,8,short,T,True,False
+09.png,2023-07-24 21:35:00,176,2023-07-24 21:33:00,False,3,0,H4,旗など,9,short,S,False,False
+10.png,2023-12-11 19:05:00,181,2023-12-11 19:04:00,False,3,0,H4,hs,10,short,B,False,False
+11.png,2024-01-15 21:25:00,97,2024-01-15 21:24:00,False,3,0,D,旗など,11,short,S,True,False
+12.png,2024-05-22 23:45:00,191,2024-05-22 23:44:00,False,3,0,H4,hs,12,short,A,True,True
+13.png,2024-11-28 21:35:00,198,2024-11-28 21:34:00,False,3,0,D,旗など,13,short,T,True,False
+14.png,2025-02-12 18:55:00,192,2025-02-12 18:54:00,False,3,0,H4,hs,14,short,B,False,False
+15.png,2025-05-01 11:25:00,124,2025-05-01 11:24:00,False,3,0,D,旗など,15,short,T,True,False
+16.png,2025-06-06 00:05:00,317,2025-06-06 00:04:00,False,3,0,H4,旗など,16,long,S,True,False

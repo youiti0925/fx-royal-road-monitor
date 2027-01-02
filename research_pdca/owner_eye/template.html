@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>あなたならどうする? 30 枚</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.5}
+main{max-width:640px;margin:auto;padding:10px 12px 28px}.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin:4px 0}
+.note{font-size:12px;color:#5b6475;margin:2px 0 6px}figure{margin:0;background:#fff;border:1px solid #d9dde5;border-radius:8px;padding:4px}
+img{display:block;width:100%}figcaption{font-size:12px;color:#5b6475;padding:2px 4px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}button{font:inherit;border-radius:8px;border:1px solid #b9c0cd;background:#fff;color:#1c2330;padding:12px 4px;min-height:48px;cursor:pointer}
+.row button{font-weight:700;font-size:17px}button[aria-pressed=true]{background:#1f4fa3;border-color:#1f4fa3;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{padding:6px 12px;min-height:40px;font-size:14px}.nav{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+textarea{width:100%;height:220px;font:14px/1.5 monospace;padding:8px;border-radius:8px;border:1px solid #b9c0cd}h2{font-size:15px;margin:10px 0 4px}[hidden]{display:none!important}
+</style></head><body><main>
+<section id="q"><div class="top"><b id="num"></b><span id="cnt"></span></div>
+<p class="note">観測専用 / READY通知不可 / 売買未使用。右端が「今」です。上が 4 時間足、下が 15 分足。</p>
+<figure><img id="im" alt="チャート。上が4時間足、下が15分足"><figcaption>点線は今の値段</figcaption></figure>
+<div class="row" id="ans"><button>買い</button><button>売り</button><button>入らない</button></div>
+<h2>決め手 (押さなくても大丈夫。いくつでも)</h2>
+<div class="chips" id="why"><button>流れ</button><button>節目</button><button>波形・型</button><button>ネックライン</button><button>ローソク足</button><button>もう遅い</button><button>まだ早い</button><button>形が汚い</button></div>
+<div class="nav"><button id="back">戻る</button><button id="next">次へ</button></div></section>
+<section id="end" hidden><h2>おつかれさまでした</h2><p>下の文字を全部コピーして、チャットに貼ってください。</p><textarea id="out" readonly></textarea>
+<div class="nav"><button id="again">見直す</button><button id="copy">コピー</button></div></section>
+</main><script>
+const I=__IMGS__,A=I.map(()=>({a:"",w:[]}));let k=0;const $=i=>document.getElementById(i);
+try{const s=JSON.parse(localStorage.getItem("owner_eye_1"));if(s&&s.length===A.length)s.forEach((x,i)=>A[i]=x)}catch(e){}
+const save=()=>{try{localStorage.setItem("owner_eye_1",JSON.stringify(A))}catch(e){}};
+function show(){$("q").hidden=false;$("end").hidden=true;$("num").textContent=`${k+1} / ${I.length} 枚目`;$("cnt").textContent=`回答済み ${A.filter(x=>x.a).length}`;
+$("im").src="data:image/png;base64,"+I[k];for(const b of $("ans").children)b.setAttribute("aria-pressed",A[k].a===b.textContent);
+for(const b of $("why").children)b.setAttribute("aria-pressed",A[k].w.includes(b.textContent));$("back").disabled=k===0;$("next").textContent=k===I.length-1?"終わる":A[k].a?"次へ":"わからないので飛ばす"}
+$("ans").onclick=e=>{const t=e.target.closest("button");if(!t)return;A[k].a=t.textContent;save();show()};
+$("why").onclick=e=>{const t=e.target.closest("button");if(!t)return;const w=A[k].w,i=w.indexOf(t.textContent);i<0?w.push(t.textContent):w.splice(i,1);save();show()};
+$("back").onclick=()=>{k--;show();scrollTo(0,0)};$("next").onclick=()=>{if(k<I.length-1){k++;show()}else{$("q").hidden=true;$("end").hidden=false;$("out").value="30枚の回答\n"+A.map((x,i)=>`${i+1} ${x.a||"飛ばし"}${x.w.length?" ("+x.w.join("、")+")":""}`).join("\n")}scrollTo(0,0)};
+$("again").onclick=()=>{k=0;show()};$("copy").onclick=async()=>{const o=$("out");o.focus();o.select();let ok=false;try{await navigator.clipboard.writeText(o.value);ok=true}catch(e){try{ok=document.execCommand("copy")}catch(_){}}$("copy").textContent=ok?"コピーしました":"長押しでコピーしてください"};
+show();
+</script></body></html>

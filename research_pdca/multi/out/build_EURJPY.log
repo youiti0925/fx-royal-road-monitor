@@ -1,0 +1,6 @@
+EURJPY ORB TRAIN 198 0.091 {}
+EURJPY ORB TEST 119 -0.032 {}
+EURJPY ORB LATE 99 -0.118 {}
+EURJPY SWEEP TRAIN 267 -0.142 {'target_too_close': 28}
+EURJPY SWEEP TEST 158 -0.005 {'target_too_close': 21}
+EURJPY SWEEP LATE 134 -0.049 {'target_too_close': 20}

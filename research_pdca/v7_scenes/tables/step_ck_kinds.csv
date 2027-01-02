@@ -1,0 +1,46 @@
+item,kind,why,code,reads
+K01,b,中銀・通貨・リスクの4つの向きを時刻の前の記録と足で読む,items45.py:one(I.FUNCS) → step_bh_table.py:text_cols,入る時刻
+K02,b,指標・要人の予定を入る時刻の前後で見る,step_bn_items.py:k02_k05 → v7_guard/code/d05_06.py:d05,入る時刻
+K03,b,入る時刻の前に出た指標の結果,v7_stops/code/stops.py:k03,入る時刻
+K05,a,時刻と買い売りと値段(px)を使う。値段は行の入る値段を渡した,step_bn_items.py:k02_k05 → d05_06.py:d06,入る時刻+入る値段
+K06,b,直近24時間の1時間足の急な動き,step_bf2_table.py:derive と step_br_check.py:diagnose の式,入る時刻
+K07,c,記録の項目(いつも○)。場面の4つの足の流れを書くだけ,v7_items/code/items.py:k07,場面だけ
+K08,b,入る時刻の週・日・4時間の向き,step_bh_table.py:bar_cols,入る時刻
+K09,b,戻りの先から時刻までの5分足が上の足の線に届いたか,step_by_k09.py:context/answer,入る時刻
+K10,a,先の壁までの距離を入る値段から測る,step_ba_table.py:one と step_ba2_table.py:more(step_bn_items2.py:money 経由),入る時刻+入る値段
+K13,b,時刻の6つの足の山谷の並び,step_bi_table.py:k13 と step_bx_check.py:dow_series,入る時刻
+K14,b,時刻までの押し安値・戻り高値を崩したか,step_bi_table.py:pull_tf と step_bt_k14.py:row,入る時刻
+K15,b,時刻の足の流れ,step_bf2_table.py:derive と step_bf3_table.py:derive,入る時刻
+K17,b,時刻の線の触れ方,step_bf2_table.py:derive,入る時刻
+K18,b,時刻の斜めの線の向き,items45.py:one(v7_items/code/items.py:k18),入る時刻
+K20,b,線を見つけた時の窓と時刻の足で消えた線を数える,step_bi3_table.py:k20,入る時刻
+K22,b,時刻の値段と足で斜めの線が近いか(行の入る値段は使わない),step_bi2_table.py:k22 / step_bm3_build.py:lines,入る時刻
+K23,b,線が時刻までの足で4条件を満たすか,step_bc5_table.py:one,入る時刻
+K24,b,時刻までの5分足で帯に戻って反転したか,step_bb6_table.py:columns,入る時刻
+K25,b,時刻の型の線を抜けているか,step_bm3_inputs.py:line_pattern,入る時刻
+K27,b,値幅の縮みと抜け。抜けた足は場面の物、線の状態は時刻,step_bi_table.py:k27_cols,入る時刻
+K28,b,時刻の線の状態,items45.py:one(items.py:k28),入る時刻
+K29,b,時刻の値段の近くに根拠が3つ,step_bz_check.py の K29_fix の式と step_bm3_k29.py,入る時刻
+K30,b,時刻の値段で根拠が2つ以上,step_bm3_build.py:k30_new,入る時刻
+K31,b,時刻までの4時間の波と戻りの深さ,step_bi2_table.py:k31 と step_bi3_table.py:k31,入る時刻
+K33,b,時刻の値段が首の外側にあるか,step_bd3_table.py:one と step_bm3_build.py:lines,入る時刻
+K34,b,首と二つの山の深さ。時刻の型を読む,step_bf5_table.py:derive,入る時刻
+K36,b,時刻までの足で役割が変わった帯,step_au_table.py:read_all と step_bd_table.py:row,入る時刻
+K38,b,時刻に読む型と首の形,step_bi_table.py:k38_cols と step_bu_neck.py,入る時刻
+K39,c,今の決まりは全行「付けられない」,items45.py FIXED,場面だけ
+K40,b,時刻までの足の反転のローソク足,step_bs_k40.py:one,入る時刻
+K41,b,K40の足か、時刻の直近の5分足の形,step_bm2_build.py:derived と v7_items/code/items.py:_last5,入る時刻
+K42,b,抜けた足(場面)から時刻の前の足まで,step_bi_table.py:k42_since,入る時刻
+K43,b,時刻までの戻って返した動き,step_bb2_table.py:columns と step_bb3_table.py:columns,入る時刻
+K44,c,指標を使わずに同じ場面が出るか。場面で決まる,step_be_k44.py:table,場面だけ
+K45,b,時刻の指標(MACD・RSI・バンド),step_bi_table.py:k45_cols,入る時刻
+K47,a,8つの軸。リスク位置に損切り・利確の2倍を使う,step_bm2_build.py:risk/recompute → step_be_table.py:recompute,入る時刻+入る値段+損切り+利確
+K48,a,K47の軸から,step_be_table.py:recompute,入る時刻+損切り+利確(K47の軸)
+K49,a,K47の軸から,step_be_table.py:recompute,入る時刻+損切り+利確(K47の軸)
+K50,a,K47の軸と入る値段の決まりから,step_be_table.py:recompute,入る時刻+入る値段+損切り+利確
+K52,a,行の損切りと利確があるか,step_bm_build.py:derived の式,損切り+利確
+K53,a,行の損切りが時刻の線の外か,step_bm_build.py:derived の式(K53_s6)と step_bm3_build.py の二つの山の決まり,入る時刻+損切り
+K54,a,行の損切りがあるか,step_bm_build.py:derived の式,入る時刻+損切り
+K56,a,行の入る値段・損切り・利確の倍率,scripts/picture_gate.py:check,入る値段+損切り+利確
+K57,a,行の利確があるか,step_bm_build.py:derived の式,利確
+K59,c,数えた後に書く(いつも「まだ」),items45.py FIXED,場面だけ

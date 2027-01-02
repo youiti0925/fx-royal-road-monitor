@@ -1,0 +1,21 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bf/BF4_01_R0385.png,K34 間の振れを終値で測る(0.5),yes,平らで底に見えない。×
+docs/research/v7_scenes/step_bf/BF4_02_X3844.png,K34 間の振れを終値で測る(0.5),yes,平ら。×
+docs/research/v7_scenes/step_bf/BF4_03_X3683.png,K34 間の振れを終値で測る(0.5),yes,下げ止まりの横ばい。×
+docs/research/v7_scenes/step_bf/BF4_04_R0764.png,K34 間の振れを終値で測る(0.5),yes,急変の後の平ら。×
+docs/research/v7_scenes/step_bf/BF4_05_X0125.png,K34 間の振れを終値で測る(0.5),yes,間はひげだけで、終値は戻っていない。×
+docs/research/v7_scenes/step_bf/BF4_06_X0048.png,K34 間の振れを終値で測る(0.5),yes,間はひげだけ。×
+docs/research/v7_scenes/step_bf/BF4_07_X0391.png,K34 間の振れを終値で測る(0.5),yes,上げの途中の小さい段。×
+docs/research/v7_scenes/step_bf/BF4_08_X5919.png,K34 間の振れを終値で測る(0.5),weak,高い所の小さい揺れで、底はひげ。○は弱い
+docs/research/v7_scenes/step_bf/BF4_09_X4990.png,K34 間の振れを終値で測る(0.5),yes,間でしっかり落ちて戻る。○
+docs/research/v7_scenes/step_bf/BF4_10_R1001.png,K34 間の振れを終値で測る(0.5),yes,下げの後の W。○
+docs/research/v7_scenes/step_bf/BF4_11_X6173.png,K34 間の振れを終値で測る(0.5),yes,小さい横ばい。×
+docs/research/v7_scenes/step_bf/BF4_12_X5336.png,K34 間の振れを終値で測る(0.5),weak,間で落ちて戻るのが見えるのに 0.49 で×
+docs/research/v7_scenes/step_bf/BF4_13_X6199.png,K34 間の振れを終値で測る(0.5),yes,間で大きく落ちて戻る。○
+docs/research/v7_scenes/step_bf/BF4_14_X2782.png,K34 間の振れを終値で測る(0.5),no,間で 2 本の大きい上げと下げがありはっきり W。0.08 で×
+docs/research/v7_scenes/step_bf/BF4_15_X6823.png,K34 間の振れを終値で測る(0.5),yes,間で落ちて戻る。○
+docs/research/v7_scenes/step_bf/BF4_16_R1513.png,K34 間の振れを終値で測る(0.5),weak,高い山の後の小さい山。間は浅く×でもよいが迷う
+docs/research/v7_scenes/step_bf/BF4_17_X4029.png,K34 間の振れを終値で測る(0.5),yes,平ら。×
+docs/research/v7_scenes/step_bf/BF4_18_X5072.png,K34 間の振れを終値で測る(0.5),weak,底1 は上げの途中の下ひげで、底に見えにくい。○は弱い
+docs/research/v7_scenes/step_bf/BF4_19_X5019.png,K34 間の振れを終値で測る(0.5),weak,底1 は陽線の長い下ひげ。○は弱い
+docs/research/v7_scenes/step_bf/BF4_20_X5676.png,K34 間の振れを終値で測る(0.5),yes,間は浅い。×

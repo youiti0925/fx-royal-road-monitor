@@ -1,0 +1,43 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_fj/FJ2_01.png,yes,K20 ○。R1073 売り。消えた斜めの線(橙)は 60 pips 下で、入る所のそばに無い。○ で合う
+docs/research/v7_scenes/step_fj/FJ2_02.png,half,K39 ×。型の点 3 つのうち骨組みの折れ目に乗るのは 1 つだけ。× は合う。売りなのに型の名前が「二つの底」
+docs/research/v7_scenes/step_fj/FJ2_03.png,yes,K40 ○。日足の線 139.388 に下から当たって、陰の包み足で線の下に閉じた。売りの反転の足で合う
+docs/research/v7_scenes/step_fj/FJ2_04.png,half,K45 ○。もみ合いで RSI は真ん中、MACD がシグナルの下。答えは決まりどおり。理由の文にどちらを使ったかが無い
+docs/research/v7_scenes/step_fj/FJ2_05.png,half,K53 ○。損切り 139.470 は根拠の線 139.460 の外 1 pip。合う。字が重なって読みにくい
+docs/research/v7_scenes/step_fj/FJ2_06.png,half,K57 ×。利確 138.795 は 1 時間足の小さい谷だけで、日足の線や節目ではない。× で合う。題が切れている
+docs/research/v7_scenes/step_fj/FJ2_07.png,yes,K40 ○。R1279 買い。日足の線 139.388 を下から戻って、陽の足が線の上 139.413 で閉じた。合う
+docs/research/v7_scenes/step_fj/FJ2_08.png,yes,K43 ○。R1279。線 139.31 を抜けた後、139.46 まで離れて、線ちょうどまで 1 回戻り、陽の足で返した。戻りの幅 16.7 pips は普段の足 1 本分。合う
+docs/research/v7_scenes/step_fj/FJ2_09.png,yes,K45 ○。15 分足で平均線 2 本とも上向き、MACD はシグナルの上でゼロより上。買いの味方で合う
+docs/research/v7_scenes/step_fj/FJ2_10.png,no,K57 ×。利確 139.976 は 1 時間足の小さい山だが、140.00 円の節目まで 2.4 pips。目で見ると「140 円の手前で利確」なので ○ の方が合う。線を帯で見るよう直させている
+docs/research/v7_scenes/step_fj/FJ2_11.png,yes,K45 ×。BL0177_cf。売りだが平均線は 2 本とも上向き、値段も平均の上。逆で合う
+docs/research/v7_scenes/step_fj/FJ2_12.png,half,K57 ×。利確 149.709 は 1 時間足の小さい谷だけで、日足の線も節目も遠い。× で合う。値幅測定の欄が空
+docs/research/v7_scenes/step_fj/FJ2_13.png,yes,K05 ×。R0348。入る 1 時間前に、大臣が「本日為替介入を実施した」と会見。その後の買い。× で合う
+docs/research/v7_scenes/step_fj/FJ2_02_v2.png,no,K39 ×・K38 ×。描き直しで、型の名前が「二つの底(売りと逆)」なのに、型の点と場面の線は「二つの山の首」と分かった。別の型を見て × にしている。首の型で答え直させている(D70)
+docs/research/v7_scenes/step_fj/FJ2_04_v2.png,yes,K45 ○。理由が「RSI は 30〜70 の間なので使わない。MACD がシグナルの下=売りの味方」と読める
+docs/research/v7_scenes/step_fj/FJ2_05_v2.png,yes,K53 ○。損切り 139.470 と根拠の線 139.460(06:35 の足の高値)の字が離れて読める
+docs/research/v7_scenes/step_fj/FJ2_06_v2.png,yes,K57 ×。題が 2 行で全部読める。利確は 1 時間足の小さい谷だけ。近い日足の線は 59 pips、節目は 20 pips 先
+docs/research/v7_scenes/step_fj/FJ2_09_v2.png,yes,K45 ○。平均線 2 本が上向き、MACD がシグナルとゼロの上。理由が文で読める
+docs/research/v7_scenes/step_fj/FJ2_10_v2.png,no,K57 ×。1 の絵と同じ。140 円の節目まで 2.4 pips。○ の方が目と合う(直し中)
+docs/research/v7_scenes/step_fj/FJ2_11_v2.png,yes,K45 ×。上がる流れの中の売り。平均線も MACD も逆。合う
+docs/research/v7_scenes/step_fj/FJ2_12_v2.png,yes,K57 ×。利確は 1 時間足の小さい谷だけ。日足の線は 380 pips 先、節目は 29 pips 先。合う
+docs/research/v7_scenes/step_fj/FJ3_01.png,half,K02 BL0001_cf ○・K03 R0171 ×(CPI の 7 分前)は答えが確かめられる。K01 は表だけ(チャートの物でない)。K06 R0120 は急落が見えるが、測った区間の印が無い
+docs/research/v7_scenes/step_fj/FJ3_02.png,half,K09 R0006 ○(日足の線 139.388 まで戻って触れた)・K10 R0009 ×(先の壁 139.000 まで ATR の 2.85 倍)は合う。K07・K08 は向きの文字だけで、山谷が見えない
+docs/research/v7_scenes/step_fj/FJ3_03.png,half,K14 R0007 ×(戻り高値 139.302 を 08:05 の終値で越えた)は合う。K13・K15 は山谷の印が無い。K17 は線が引けていない
+docs/research/v7_scenes/step_fj/FJ3_04.png,no,K18・K22 は線が無い。K24 は斜めの線を水平に描いていて、抜けた所が合わない。K23 は線は見えるが理由がファイル名
+docs/research/v7_scenes/step_fj/FJ3_05.png,no,K25 の 2 本が水平。K28 も斜めの線を水平に描いている。K29・K30 は表だけ
+docs/research/v7_scenes/step_fj/FJ3_06.png,yes,K31 R0006 ×(帯 133.94〜135.04 は 4 円以上下)・K33 R0017 ×(左にもっと深い底)・K34 R0018 ×(間 0.91ATR)・K36 R0138 ×(帯の出入りが 1 回だけ)。K36 の理由は列の名前のまま
+docs/research/v7_scenes/step_fj/FJ3_07.png,half,K38 R0267 ×(上げの途中の小さい谷 2 つ)は合う。K41 R0009 は 5 分足の足を 15 分足の絵に囲っていて、上ヒゲが見えない。K42 は 0.78 倍で × は合うが、注の「2 倍以上=×」が違う。K44 は印が無い
+docs/research/v7_scenes/step_fj/FJ3_08.png,half,K47〜K50 は表だけ。問 1〜6 の中身が書いていない。K48 はどれが割れたか表に無い
+docs/research/v7_scenes/step_fj/FJ3_09.png,half,K52・K56 は読める。K54 は損切りがどの山谷の外かが見えない(1 時間足で描いている)
+docs/research/v7_scenes/step_fj/FJ3_01_v2.png,half,K01 × R0007 売り:金利・中銀・通貨が逆、リスクだけ合う。K02 ○ BL0001_cf:前後60分に何も無い。K03 × R0171:CPI の 7 分前に入る。K06 × R0120:24 時間の下げ 4.58 本分の線が足と合う。答えは 4 つとも合う。K06 は足の名前の字が理由の 2 行目と重なる
+docs/research/v7_scenes/step_fj/FJ3_02_v2.png,yes,K07 ○ R0006・K08 × R0007:4 つの足に山 2 つ谷 2 つの丸があり、上向きと読める(R0007 は売りなので逆)。K09 ○:入る前に日足の線 139.388 に触れた足がある。K10 ×:29.8 pips 先に 139.000 の線。4 つとも合う
+docs/research/v7_scenes/step_fj/FJ3_03_v2.png,yes,K13 ○・K15 × R0006 買い:6 つの足の山谷が丸で見え、5 分足だけ下げ。K14 × R0007 売り:戻り高値 139.302 を 08:05 の足の終値が越えた(字は「割った」なので直させる)。K17 ○:斜めの線が 2 つの安値を通り、入る足の高値が届く。4 つとも合う
+docs/research/v7_scenes/step_fj/FJ3_01_v3.png,yes,K01 R0007 は逆3・合う1で×、K02 は前後60分に何も無く○、K03 R0171 は CPI の7分前で×、K06 R0120 は下げ4.58本分で×。題と絵の重なりは直っていた
+docs/research/v7_scenes/step_fj/FJ3_03_v3.png,yes,K13・K15 は6つの足の山谷の丸が足の先に乗る。日足は山が下がり谷が上がるのでレンジ、5分は両方下がるので下、と読める。K14 R0007 は売りで、戻り高値139.302を8:05の終値で越えた×。「越えたか」の言い方に直っていた
+docs/research/v7_scenes/step_fj/FJ3_04_v3.png,yes,K22 R0009 に一番近い斜めの線(2.41倍)が点線で入り、×の理由が目で追える。K18 は赤い線の方が急で×、K23 は2つの線の足りない物が文にある、K24 は 23:25 に抜け 02:40 に返した足が箱。時刻は日本時間と UTC の注あり
+docs/research/v7_scenes/step_fj/FJ3_05_v3.png,yes,K25 R0018 は上の線と下の線の間で入っていて×。下の線の今の値段が点から139.617・表139.625で0.8pipsちがう(答えは変わらない)。K28 の2つの足の名札の重なりは直っていた。K27・K29 は文と絵が合う
+docs/research/v7_scenes/step_fj/FJ3_06_v3.png,half,K30・K31 は文と絵が合う。K33=○の型 R0018 は15分足で5本ほどの横ばいの2つの山(山の間の深さ0.91ATR)。K34 は深さ1.5ATRに足りず×なのに、K33 は型が確かめられたとして○。型の大きさの見方が項目でちがう。作り直し中の K33・K34・K38 の表で照らす
+docs/research/v7_scenes/step_fj/FJ3_07_v3.png,half,K36・K40・K41 は文と絵が合う。K38 R0018 は「はっきりした形で崩れていない」で○だが、同じ型が K34 では深さ不足で×。「はっきり」の中身を作り直し中の表で照らす。K41 の名札の上の端が枠に少しかかる
+docs/research/v7_scenes/step_fj/FJ3_08_v3.png,yes,K42 R0014 は抜けた後の一番大きい陽線の実体0.78倍で×、K44 は指標なしで同じ線と返した足、K47・K48 は8つの答えと文が合う
+docs/research/v7_scenes/step_fj/FJ3_09_v3.png,yes,K49 は5軸のうち○1で×、K50 は問1・2・3が×で×、K52 は利確140.000がキリ番、K54 は 02:45 の谷139.423の1pip外に損切り
+docs/research/v7_scenes/step_fj/FJ3_10_v3.png,yes,K56 R0006 は損切り9.5pips・利確49.2pipsで5.18倍。幅が絵と合う

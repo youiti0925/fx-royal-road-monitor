@@ -1,0 +1,18 @@
+frozen rule | ALL n=880 win=72.8 BE=61.1 net=+2.16 median=+7.70 t=6.47 maxDD=104pips worst=-30
+     2015-21 n=532 win=69.0 BE=57.6 net=+1.85 median=+7.70 t=4.62 maxDD=104pips worst=-30
+     2022-26 n=348 win=78.7 BE=67.4 net=+2.64 median=+7.70 t=4.53 maxDD=91pips worst=-30
+frozen rule, bank open | ALL n=836 win=73.3 BE=61.7 net=+2.19 median=+7.70 t=6.33 maxDD=99pips worst=-30
+     2015-21 n=504 win=69.8 BE=58.1 net=+1.93 median=+7.70 t=4.68 maxDD=98pips worst=-30
+     2022-26 n=332 win=78.6 BE=67.7 net=+2.57 median=+7.70 t=4.26 maxDD=99pips worst=-30
+frozen rule, bank closed | ALL n=44 win=63.6 BE=52.3 net=+1.62 median=+7.70 t=1.33 maxDD=34pips worst=-25
+     2015-21 n=28 win=53.6 BE=51.6 net=+0.25 median=+1.25 t=0.17 maxDD=29pips worst=-25
+     2022-26 n=16 win=81.2 BE=59.9 net=+4.02 median=+7.70 t=2.04 maxDD=17pips worst=-17
+added days: moved to earlier business day | ALL n=36 win=75.0 BE=63.2 net=+2.38 median=+7.70 t=1.42 maxDD=51pips worst=-30
+     2015-21 n=20 win=80.0 BE=45.6 net=+4.55 median=+7.70 t=3.55 maxDD=9pips worst=-9
+     2022-26 n=16 win=68.8 BE=70.1 net=-0.34 median=+7.70 t=-0.10 maxDD=51pips worst=-30
+bank calendar rule | ALL n=872 win=73.4 BE=61.7 net=+2.20 median=+7.70 t=6.49 maxDD=117pips worst=-30
+     2015-21 n=524 win=70.2 BE=57.8 net=+2.03 median=+7.70 t=5.08 maxDD=90pips worst=-30
+     2022-26 n=348 win=78.2 BE=67.9 net=+2.44 median=+7.70 t=4.09 maxDD=117pips worst=-30
+other days, bank open | ALL n=1929 win=65.5 BE=64.5 net=+0.20 median=+7.70 t=0.78 maxDD=427pips worst=-30
+     2015-21 n=1175 win=63.5 BE=60.8 net=+0.46 median=+7.70 t=1.58 maxDD=173pips worst=-30
+     2022-26 n=754 win=68.7 BE=69.5 net=-0.21 median=+7.70 t=-0.43 maxDD=427pips worst=-30

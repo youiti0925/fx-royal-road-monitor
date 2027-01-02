@@ -1,0 +1,5 @@
+time-shift all: passes 21, shuffled mean 13.04, 95th pct 20, share >= observed 0.031
+time-shift A: passes 13, shuffled mean 5.33, 95th pct 10, share >= observed 0.006
+time-shift B: passes 4, shuffled mean 1.25, 95th pct 3, share >= observed 0.028
+time-shift C: passes 4, shuffled mean 5.98, 95th pct 10, share >= observed 0.859
+time-shift D: passes 0, shuffled mean 0.50, 95th pct 2, share >= observed 1.000

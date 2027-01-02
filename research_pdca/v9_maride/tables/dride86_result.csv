@@ -1,0 +1,8 @@
+# 絵を見る前に開かない。experiment only / not traded / AI-assumed. form a = first entry (k=0), p5 / p10 = re-entries. BUY Bid, SELL Ask, stop first, 10 days.
+form,name,src,k,r_reason,r_pips,r_minutes,r_mfe_pips,gap
+a,N001,10,0,target,132.6,1092,132.6,0
+a,N002,16,0,stop,-18.4,247,1.5,0
+p5,N002,16,1,stop,-26.0,20,18.2,0
+p5,N002,16,3,target,45.4,1446,45.4,0
+p10,N002,16,1,stop,-31.0,20,18.0,0
+p10,N002,16,3,target,55.4,1483,55.4,0

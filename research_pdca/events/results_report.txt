@@ -1,0 +1,330 @@
+====================================================================================================
+T01  PASS discovery
+ events available 47, traded events 46, pair trades 138, clusters 46, not traded {'no_atr': 1}
+ L1     win 63.0% (BE 36.9%) mean +12.65 med +12.70
+ L2     win 63.0% (BE 36.9%) mean +12.65 med +12.70
+ L3     win 58.7% (BE 34.8%) mean +11.65 med +11.70
+ V70_L1 win 71.7% (BE 46.4%) mean +11.20 med +13.84
+ V70_L2 win 71.7% (BE 46.4%) mean +11.19 med +13.84
+ clustered t L1 2.65 (one-sided p 0.006), L2 t 2.65; gate t 2.94; p_test 0.003
+ placebo: mean -2.19, difference +14.84 t 2.94 (n 46, 0 events without placebo trade); coin: mean -1.09 p 0.003
+ primary pair L1 +15.81; entry +5m L1 +12.63 (n 46)
+ years positive 6/6; without best year (2020) +9.11; without best 3 +7.04
+ by year (n, win, L1, L2): 2015: 7 57% +19.7 +19.7; 2016: 8 62% +2.8 +2.8; 2017: 8 50% +19.1 +19.1; 2018: 8 62% +3.8 +3.8; 2019: 8 50% +1.5 +1.5; 2020: 7 100% +32.4 +32.4
+ worst event L1 -35.1 L2 -35.1, worst pair trade L2 -114.1, mean stop 88 pips, stop-outs 6, events beyond bound 0
+ maxDD L1 78 / total 582; L2 78 / total 582
+ entry spread pips: median 0.30 mean 0.30 max 1.0
+ month-end: no n=40 win 60.0% (BE 37.9%) mean +10.42 med +11.83; yes n=6 win 83.3% (BE 32.2%) mean +27.54 med +17.57
+ other-type event inside window: 8; without them win 60.5% (BE 40.3%) mean +8.87 med +10.60
+ type FOMC (descriptive) n=46 L1 win 63.0% (BE 36.9%) mean +12.65 med +12.70 | L2 win 63.0% (BE 36.9%) mean +12.65 med +12.70
+ failed: none
+====================================================================================================
+T02  FAIL
+ events available 47, traded events 46, pair trades 138, clusters 46, not traded {'no_atr': 1}
+ L1     win 52.2% (BE 43.6%) mean +6.85 med +1.83
+ L2     win 52.2% (BE 43.6%) mean +6.84 med +1.83
+ L3     win 50.0% (BE 42.7%) mean +5.85 med +0.83
+ V70_L1 win 56.5% (BE 50.6%) mean +3.91 med +4.83
+ V70_L2 win 56.5% (BE 50.9%) mean +3.71 med +4.83
+ clustered t L1 0.85 (one-sided p 0.200), L2 t 0.85; gate t 0.88; p_test 0.215
+ placebo: mean -0.24, difference +7.09 t 0.88 (n 46, 0 events without placebo trade); coin: mean +0.65 p 0.215
+ primary pair L1 +8.09; entry +5m L1 +5.44 (n 46)
+ years positive 5/6; without best year (2015) +3.81; without best 3 -2.37
+ by year (n, win, L1, L2): 2015: 7 43% +23.8 +23.8; 2016: 8 50% +12.3 +12.3; 2017: 8 50% +5.1 +5.1; 2018: 8 38% -8.4 -8.4; 2019: 8 62% +6.1 +6.0; 2020: 7 71% +4.1 +4.1
+ worst event L1 -100.2 L2 -100.2, worst pair trade L2 -120.7, mean stop 88 pips, stop-outs 15, events beyond bound 0
+ maxDD L1 151 / total 315; L2 151 / total 315
+ entry spread pips: median 0.27 mean 0.29 max 1.0
+ month-end: no n=40 win 50.0% (BE 40.2%) mean +8.08 med +0.38; yes n=6 win 66.7% (BE 68.5%) mean -1.38 med +6.90
+ other-type event inside window: 0; without them win 52.2% (BE 43.6%) mean +6.85 med +1.83
+ type FOMC (descriptive) n=46 L1 win 52.2% (BE 43.6%) mean +6.85 med +1.83 | L2 win 52.2% (BE 43.6%) mean +6.84 med +1.83
+ failed: 3 Benjamini-Hochberg (p_test 0.215); 3 t 0.88 < 2.0; 4 without best 3 events -2.37; 5 placebo diff +7.09 t 0.88; 5 coin p 0.215
+====================================================================================================
+T03  FAIL
+ events available 346, traded events 214, pair trades 736, clusters 172, not traded {'no_atr': 6, 'filtered': 124, 'no_data': 2}
+ L1     win 45.8% (BE 55.0%) mean -3.14 med -2.07
+ L2     win 45.8% (BE 55.0%) mean -3.14 med -2.20
+ L3     win 42.5% (BE 54.6%) mean -4.14 med -3.07
+ V70_L1 win 53.7% (BE 58.7%) mean -1.62 med +1.89
+ V70_L2 win 53.7% (BE 58.7%) mean -1.63 med +1.89
+ clustered t L1 -2.00 (one-sided p 0.977), L2 t -2.00; gate t -2.00; p_test 0.977
+ placebo: mean -1.60, difference -0.80 t -0.38 (n 205, 9 events without placebo trade); coin: mean -1.13 p 0.897
+ primary pair L1 -5.18; entry +5m L1 -3.14 (n 214)
+ years positive 1/6; without best year (2015) -4.07; without best 3 -4.08
+ by year (n, win, L1, L2): 2015: 36 50% +1.5 +1.5; 2016: 37 59% -1.5 -1.5; 2017: 31 39% -7.0 -7.0; 2018: 44 41% -2.3 -2.3; 2019: 29 38% -5.1 -5.1; 2020: 37 46% -5.6 -5.6
+ worst event L1 -74.9 L2 -74.9, worst pair trade L2 -108.9, mean stop 49 pips, stop-outs 78, events beyond bound 0
+ maxDD L1 886 / total -672; L2 886 / total -672
+ entry spread pips: median 0.35 mean 0.46 max 6.2
+ month-end: no n=200 win 46.0% (BE 54.8%) mean -2.99 med -2.45; yes n=14 win 42.9% (BE 58.6%) mean -5.21 med -0.62
+ other-type event inside window: 67; without them win 50.3% (BE 51.6%) mean -0.42 med +0.43
+ type BOE  (descriptive) n=26 L1 win 34.6% (BE 59.1%) mean -13.71 med -14.42 | L2 win 34.6% (BE 59.1%) mean -13.71 med -14.42
+ type BOJ  (descriptive) n=35 L1 win 45.7% (BE 55.8%) mean -3.09 med -1.05 | L2 win 45.7% (BE 55.8%) mean -3.09 med -1.05
+ type CPI  (descriptive) n=48 L1 win 50.0% (BE 57.9%) mean -2.67 med +0.35 | L2 win 50.0% (BE 57.9%) mean -2.69 med +0.35
+ type ECB  (descriptive) n=34 L1 win 52.9% (BE 47.8%) mean +2.09 med +1.25 | L2 win 52.9% (BE 47.8%) mean +2.09 med +1.25
+ type FOMC (descriptive) n=26 L1 win 61.5% (BE 42.1%) mean +5.71 med +4.93 | L2 win 61.5% (BE 42.1%) mean +5.71 med +4.93
+ type NFP  (descriptive) n=45 L1 win 33.3% (BE 69.8%) mean -6.63 med -6.27 | L2 win 33.3% (BE 69.8%) mean -6.63 med -6.27
+ failed: 2 net mean <= 0 at L1/L2/L3 (-3.14/-3.14/-4.14); 2 primary pair mean L1 -5.18 <= 0; 3 Benjamini-Hochberg (p_test 0.977); 3 t -2.00 < 2.0; 4 positive years 1/6; 4 without best year -4.07; 4 without best 3 events -4.08; 5 placebo diff -0.80 t -0.38; 5 coin p 0.897; 6 drawdown 886 > total -672; 7 entry +5m mean -3.14 <= 0
+====================================================================================================
+T04  FAIL
+ events available 144, traded events 138, pair trades 255, clusters 138, not traded {'no_fill': 6}
+ L1     win 29.7% (BE 59.5%) mean -11.20 med -12.84
+ L2     win 28.3% (BE 60.8%) mean -12.42 med -14.35
+ L3     win 28.3% (BE 60.5%) mean -12.20 med -13.84
+ V70_L1 win 35.5% (BE 70.1%) mean -10.78 med -8.81
+ V70_L2 win 34.8% (BE 73.5%) mean -12.12 med -10.31
+ clustered t L1 -5.70 (one-sided p 1.000), L2 t -6.28; gate t -5.70; p_test 1.000
+ placebo: mean -3.94, difference -7.09 t -3.35 (n 127, 11 events without placebo trade); coin: mean -11.20 p 0.494
+ primary pair L1 -10.40; entry +5m L1 -4.94 (n 138)
+ years positive 0/6; without best year (2019) -12.64; without best 3 -12.61
+ by year (n, win, L1, L2): 2015: 24 29% -15.7 -17.0; 2016: 23 22% -15.0 -16.2; 2017: 24 29% -12.1 -13.4; 2018: 23 30% -11.5 -12.7; 2019: 24 42% -4.4 -5.5; 2020: 20 25% -8.3 -9.4
+ worst event L1 -85.3 L2 -86.3, worst pair trade L2 -153.4, mean stop 30 pips, stop-outs 113, events beyond bound 9
+ maxDD L1 1545 / total -1545; L2 1714 / total -1714
+ entry spread pips: median 3.02 mean 3.81 max 26.3
+ month-end: no n=137 win 29.2% (BE 59.4%) mean -11.38 med -12.95; yes n=1 win 100.0% (BE 0.0%) mean +12.95 med +12.95
+ other-type event inside window: 4; without them win 29.9% (BE 60.2%) mean -11.42 med -13.10
+ type CPI  (descriptive) n=66 L1 win 34.8% (BE 55.6%) mean -6.63 med -8.27 | L2 win 33.3% (BE 57.4%) mean -7.78 med -9.27
+ type NFP  (descriptive) n=72 L1 win 25.0% (BE 61.1%) mean -15.39 med -16.90 | L2 win 23.6% (BE 62.0%) mean -16.67 med -18.40
+ failed: 2 net mean <= 0 at L1/L2/L3 (-11.20/-12.42/-12.20); 2 primary pair mean L1 -10.40 <= 0; 3 Benjamini-Hochberg (p_test 1.000); 3 t -5.70 < 2.0; 4 positive years 0/6; 4 without best year -12.64; 4 without best 3 events -12.61; 5 placebo diff -7.09 t -3.35; 5 coin p 0.494; 6 9 events worse than -(stop+10) at L2 (worst -86.3); 6 drawdown 1545 > total -1545; 7 entry +5m mean -4.94 <= 0
+====================================================================================================
+T05  FAIL
+ events available 144, traded events 44, pair trades 176, clusters 44, not traded {'no_atr': 2, 'filtered': 98}
+ L1     win 52.3% (BE 52.8%) mean -0.19 med +1.10
+ L2     win 52.3% (BE 52.8%) mean -0.19 med +1.10
+ L3     win 50.0% (BE 53.0%) mean -1.19 med +0.10
+ V70_L1 win 63.6% (BE 57.4%) mean +2.24 med +7.17
+ V70_L2 win 63.6% (BE 57.4%) mean +2.24 med +7.17
+ clustered t L1 -0.05 (one-sided p 0.520), L2 t -0.05; gate t -0.05; p_test 0.520
+ placebo: mean -7.74, difference +8.16 t 0.80 (n 6, 38 events without placebo trade); coin: mean -0.51 p 0.463
+ primary pair L1 -2.98; entry +5m L1 -0.40 (n 44)
+ years positive 3/6; without best year (2016) -2.40; without best 3 -3.70
+ by year (n, win, L1, L2): 2015: 13 46% +2.8 +2.8; 2016: 6 67% +13.7 +13.7; 2017: 11 73% +0.7 +0.7; 2018: 7 29% -15.1 -15.1; 2019: 5 60% -1.3 -1.3; 2020: 2 0% -11.0 -11.0
+ worst event L1 -55.9 L2 -55.9, worst pair trade L2 -80.0, mean stop 46 pips, stop-outs 34, events beyond bound 0
+ maxDD L1 155 / total -9; L2 155 / total -9
+ entry spread pips: median 0.29 mean 0.32 max 1.4
+ month-end: no n=43 win 51.2% (BE 54.3%) mean -1.23 med +0.32; yes n=1 win 100.0% (BE 0.0%) mean +44.15 med +44.15
+ other-type event inside window: 0; without them win 52.3% (BE 52.8%) mean -0.19 med +1.10
+ type CPI  (descriptive) n=16 L1 win 56.2% (BE 66.9%) mean -5.10 med +1.10 | L2 win 56.2% (BE 66.9%) mean -5.10 med +1.10
+ type NFP  (descriptive) n=28 L1 win 50.0% (BE 42.9%) mean +2.61 med +0.95 | L2 win 50.0% (BE 42.9%) mean +2.61 med +0.95
+ failed: 2 net mean <= 0 at L1/L2/L3 (-0.19/-0.19/-1.19); 2 primary pair mean L1 -2.98 <= 0; 3 Benjamini-Hochberg (p_test 0.520); 3 t -0.05 < 2.0; 4 positive years 3/6; 4 without best year -2.40; 4 without best 3 events -3.70; 5 placebo diff +8.16 t 0.80; 5 coin p 0.463; 6 drawdown 155 > total -9; 7 entry +5m mean -0.40 <= 0
+====================================================================================================
+T06  FAIL
+ events available 144, traded events 44, pair trades 176, clusters 44, not traded {'no_atr': 2, 'filtered': 98}
+ L1     win 45.5% (BE 48.7%) mean -1.37 med -3.43
+ L2     win 45.5% (BE 48.7%) mean -1.37 med -3.43
+ L3     win 45.5% (BE 51.0%) mean -2.37 med -4.43
+ V70_L1 win 50.0% (BE 58.1%) mean -2.74 med -0.03
+ V70_L2 win 50.0% (BE 58.1%) mean -2.74 med -0.03
+ clustered t L1 -0.32 (one-sided p 0.625), L2 t -0.32; gate t -0.32; p_test 0.625
+ placebo: mean +4.47, difference -5.72 t -0.28 (n 6, 38 events without placebo trade); coin: mean -0.51 p 0.584
+ primary pair L1 +1.31; entry +5m L1 -0.39 (n 44)
+ years positive 2/6; without best year (2018) -4.69; without best 3 -6.51
+ by year (n, win, L1, L2): 2015: 13 46% -3.1 -3.1; 2016: 6 17% -20.6 -20.6; 2017: 11 36% -0.1 -0.1; 2018: 7 71% +16.2 +16.2; 2019: 5 40% -2.4 -2.4; 2020: 2 100% +1.7 +1.7
+ worst event L1 -50.7 L2 -50.7, worst pair trade L2 -76.0, mean stop 46 pips, stop-outs 35, events beyond bound 0
+ maxDD L1 191 / total -60; L2 191 / total -60
+ entry spread pips: median 0.29 mean 0.32 max 1.4
+ month-end: no n=43 win 46.5% (BE 47.3%) mean -0.32 med -1.30; yes n=1 win 0.0% (BE 100.0%) mean -46.90 med -46.90
+ other-type event inside window: 0; without them win 45.5% (BE 48.7%) mean -1.37 med -3.43
+ type CPI  (descriptive) n=16 L1 win 50.0% (BE 39.3%) mean +5.49 med +0.25 | L2 win 50.0% (BE 39.3%) mean +5.49 med +0.25
+ type NFP  (descriptive) n=28 L1 win 42.9% (BE 57.1%) mean -5.30 med -7.69 | L2 win 42.9% (BE 57.1%) mean -5.30 med -7.69
+ failed: 2 net mean <= 0 at L1/L2/L3 (-1.37/-1.37/-2.37); 3 Benjamini-Hochberg (p_test 0.625); 3 t -0.32 < 2.0; 4 positive years 2/6; 4 without best year -4.69; 4 without best 3 events -6.51; 5 placebo diff -5.72 t -0.28; 5 coin p 0.584; 6 drawdown 191 > total -60; 7 entry +5m mean -0.39 <= 0
+====================================================================================================
+T07  FAIL
+ events available 149, traded events 96, pair trades 252, clusters 96, not traded {'no_atr': 3, 'filtered': 50}
+ L1     win 52.1% (BE 45.5%) mean +3.72 med +3.32
+ L2     win 52.1% (BE 45.5%) mean +3.69 med +3.32
+ L3     win 52.1% (BE 47.3%) mean +2.72 med +2.32
+ V70_L1 win 61.5% (BE 55.4%) mean +2.90 med +10.29
+ V70_L2 win 61.5% (BE 55.5%) mean +2.86 med +10.29
+ clustered t L1 0.99 (one-sided p 0.162), L2 t 0.98; gate t 0.99; p_test 0.162
+ placebo: mean -9.54, difference +10.92 t 1.57 (n 55, 41 events without placebo trade); coin: mean -0.54 p 0.120
+ primary pair L1 +6.80; entry +5m L1 +4.35 (n 96)
+ years positive 4/6; without best year (2017) +0.61; without best 3 +0.63
+ by year (n, win, L1, L2): 2015: 18 67% +8.8 +8.8; 2016: 16 50% +7.1 +7.0; 2017: 20 65% +15.5 +15.5; 2018: 15 47% -6.7 -6.8; 2019: 16 44% +1.8 +1.8; 2020: 11 27% -13.9 -13.9
+ worst event L1 -90.0 L2 -90.0, worst pair trade L2 -117.5, mean stop 66 pips, stop-outs 28, events beyond bound 0
+ maxDD L1 248 / total 357; L2 249 / total 354
+ entry spread pips: median 0.49 mean 1.49 max 25.8
+ month-end: no n=89 win 51.7% (BE 44.5%) mean +4.12 med +1.15; yes n=7 win 57.1% (BE 60.2%) mean -1.32 med +5.82
+ other-type event inside window: 13; without them win 50.6% (BE 44.8%) mean +3.38 med +1.13
+ type BOE  (descriptive) n=30 L1 win 40.0% (BE 47.2%) mean -4.91 med -5.98 | L2 win 40.0% (BE 47.3%) mean -5.01 med -5.98
+ type ECB  (descriptive) n=36 L1 win 47.2% (BE 32.8%) mean +9.18 med -1.11 | L2 win 47.2% (BE 32.8%) mean +9.18 med -1.11
+ type FOMC (descriptive) n=30 L1 win 70.0% (BE 55.5%) mean +5.80 med +9.84 | L2 win 70.0% (BE 55.5%) mean +5.80 med +9.84
+ failed: 3 Benjamini-Hochberg (p_test 0.162); 3 t 0.99 < 2.0; 5 placebo diff +10.92 t 1.57; 5 coin p 0.120
+====================================================================================================
+T08  FAIL
+ events available 149, traded events 96, pair trades 252, clusters 96, not traded {'no_atr': 3, 'filtered': 50}
+ L1     win 39.6% (BE 47.6%) mean -4.82 med -9.00
+ L2     win 39.6% (BE 47.6%) mean -4.85 med -9.00
+ L3     win 37.5% (BE 47.0%) mean -5.82 med -10.00
+ V70_L1 win 40.6% (BE 53.5%) mean -6.51 med -8.54
+ V70_L2 win 40.6% (BE 53.6%) mean -6.56 med -8.54
+ clustered t L1 -1.13 (one-sided p 0.870), L2 t -1.14; gate t -1.13; p_test 0.870
+ placebo: mean +10.01, difference -11.64 t -1.38 (n 55, 41 events without placebo trade); coin: mean -0.54 p 0.870
+ primary pair L1 -7.57; entry +5m L1 -4.34 (n 96)
+ years positive 2/6; without best year (2020) -7.41; without best 3 -9.36
+ by year (n, win, L1, L2): 2015: 18 17% -18.4 -18.4; 2016: 16 50% -7.2 -7.3; 2017: 20 35% -15.3 -15.4; 2018: 15 47% +10.7 +10.6; 2019: 16 44% -2.4 -2.4; 2020: 11 55% +15.2 +15.2
+ worst event L1 -68.1 L2 -68.1, worst pair trade L2 -122.9, mean stop 66 pips, stop-outs 48, events beyond bound 0
+ maxDD L1 753 / total -463; L2 755 / total -466
+ entry spread pips: median 0.49 mean 1.49 max 25.8
+ month-end: no n=89 win 39.3% (BE 49.4%) mean -6.00 med -9.47; yes n=7 win 42.9% (BE 28.2%) mean +10.19 med -7.32
+ other-type event inside window: 13; without them win 39.8% (BE 47.2%) mean -4.53 med -9.47
+ type BOE  (descriptive) n=30 L1 win 53.3% (BE 50.7%) mean +1.98 med +2.03 | L2 win 53.3% (BE 50.9%) mean +1.86 med +2.03
+ type ECB  (descriptive) n=36 L1 win 41.7% (BE 51.0%) mean -5.64 med -4.40 | L2 win 41.7% (BE 51.0%) mean -5.64 med -4.40
+ type FOMC (descriptive) n=30 L1 win 23.3% (BE 47.6%) mean -10.63 med -11.67 | L2 win 23.3% (BE 47.6%) mean -10.63 med -11.67
+ failed: 2 net mean <= 0 at L1/L2/L3 (-4.82/-4.85/-5.82); 2 primary pair mean L1 -7.57 <= 0; 3 Benjamini-Hochberg (p_test 0.870); 3 t -1.13 < 2.0; 4 positive years 2/6; 4 without best year -7.41; 4 without best 3 events -9.36; 5 placebo diff -11.64 t -1.38; 5 coin p 0.870; 6 drawdown 753 > total -463; 7 entry +5m mean -4.34 <= 0
+====================================================================================================
+T09  FAIL
+ events available 144, traded events 62, pair trades 248, clusters 62, not traded {'no_atr': 2, 'filtered': 80}
+ L1     win 59.7% (BE 50.0%) mean +2.77 med +2.20
+ L2     win 59.7% (BE 50.0%) mean +2.77 med +2.20
+ L3     win 56.5% (BE 50.2%) mean +1.77 med +1.20
+ V70_L1 win 59.7% (BE 49.8%) mean +2.42 med +4.60
+ V70_L2 win 59.7% (BE 49.9%) mean +2.41 med +4.60
+ clustered t L1 1.07 (one-sided p 0.144), L2 t 1.07; gate t 1.07; p_test 0.144
+ placebo: mean -3.79, difference +6.97 t 2.18 (n 51, 11 events without placebo trade); coin: mean -0.74 p 0.080
+ primary pair L1 +8.69; entry +5m L1 +2.07 (n 62)
+ years positive 5/6; without best year (2017) +2.21; without best 3 -0.18
+ by year (n, win, L1, L2): 2015: 14 57% +1.9 +1.9; 2016: 11 64% +5.1 +5.1; 2017: 13 62% +4.9 +4.9; 2018: 9 56% -3.8 -3.8; 2019: 9 67% +3.0 +3.0; 2020: 6 50% +5.2 +5.2
+ worst event L1 -39.7 L2 -39.7, worst pair trade L2 -60.3, mean stop 47 pips, stop-outs 16, events beyond bound 0
+ maxDD L1 85 / total 172; L2 85 / total 172
+ entry spread pips: median 0.27 mean 0.27 max 0.8
+ month-end: no n=61 win 60.7% (BE 50.3%) mean +3.00 med +2.32; yes n=1 win 0.0% (BE 100.0%) mean -10.73 med -10.73
+ other-type event inside window: 2; without them win 60.0% (BE 49.7%) mean +2.77 med +2.20
+ type CPI  (descriptive) n=25 L1 win 56.0% (BE 46.0%) mean +3.19 med +1.98 | L2 win 56.0% (BE 46.1%) mean +3.17 med +1.98
+ type NFP  (descriptive) n=37 L1 win 62.2% (BE 52.8%) mean +2.49 med +3.68 | L2 win 62.2% (BE 52.8%) mean +2.49 med +3.68
+ failed: 3 Benjamini-Hochberg (p_test 0.144); 3 t 1.07 < 2.0; 4 without best 3 events -0.18; 5 coin p 0.080
+====================================================================================================
+T10  FAIL
+ events available 346, traded events 217, pair trades 714, clusters 154, not traded {'no_atr': 6, 'filtered': 122, 'no_data': 1}
+ L1     win 49.8% (BE 46.0%) mean +2.76 med -0.45
+ L2     win 49.8% (BE 46.0%) mean +2.76 med -0.45
+ L3     win 48.8% (BE 46.4%) mean +1.76 med -1.45
+ V70_L1 win 51.6% (BE 50.5%) mean +0.68 med +1.36
+ V70_L2 win 51.6% (BE 50.6%) mean +0.65 med +1.36
+ clustered t L1 0.77 (one-sided p 0.222), L2 t 0.77; gate t 0.77; p_test 0.222
+ placebo: mean +4.00, difference -1.29 t -0.28 (n 181, 36 events without placebo trade); coin: mean -0.79 p 0.143
+ primary pair L1 +1.96; entry +5m L1 +3.05 (n 217)
+ years positive 4/6; without best year (2020) +1.07; without best 3 +0.27
+ by year (n, win, L1, L2): 2015: 43 56% +8.5 +8.5; 2016: 37 57% +7.2 +7.2; 2017: 40 50% +4.6 +4.6; 2018: 36 42% -2.3 -2.3; 2019: 40 38% -13.1 -13.1; 2020: 21 62% +18.5 +18.5
+ worst event L1 -256.8 L2 -256.8, worst pair trade L2 -318.8, mean stop 101 pips, stop-outs 65, events beyond bound 0
+ maxDD L1 912 / total 599; L2 912 / total 598
+ entry spread pips: median 0.40 mean 0.49 max 6.1
+ month-end: no n=199 win 49.2% (BE 45.7%) mean +2.63 med -0.45; yes n=18 win 55.6% (BE 49.1%) mean +4.16 med +9.20
+ other-type event inside window: 84; without them win 50.4% (BE 46.8%) mean +2.30 med +0.18
+ type BOE  (descriptive) n=41 L1 win 56.1% (BE 42.9%) mean +16.12 med +18.35 | L2 win 56.1% (BE 42.9%) mean +16.12 med +18.35
+ type BOJ  (descriptive) n=28 L1 win 42.9% (BE 43.8%) mean -0.58 med -4.42 | L2 win 42.9% (BE 43.8%) mean -0.58 med -4.42
+ type CPI  (descriptive) n=45 L1 win 62.2% (BE 46.6%) mean +8.49 med +3.68 | L2 win 62.2% (BE 46.6%) mean +8.49 med +3.68
+ type ECB  (descriptive) n=36 L1 win 44.4% (BE 45.5%) mean -0.75 med -2.20 | L2 win 44.4% (BE 45.5%) mean -0.78 med -2.20
+ type FOMC (descriptive) n=28 L1 win 46.4% (BE 51.0%) mean -3.19 med -9.73 | L2 win 46.4% (BE 51.0%) mean -3.19 med -9.73
+ type NFP  (descriptive) n=39 L1 win 41.0% (BE 57.0%) mean -7.97 med -5.87 | L2 win 41.0% (BE 57.0%) mean -7.97 med -5.87
+ failed: 3 Benjamini-Hochberg (p_test 0.222); 3 t 0.77 < 2.0; 5 placebo diff -1.29 t -0.28; 5 coin p 0.143; 6 drawdown 912 > total 599
+====================================================================================================
+T11  FAIL
+ events available 346, traded events 217, pair trades 714, clusters 154, not traded {'no_atr': 6, 'filtered': 122, 'no_data': 1}
+ L1     win 48.4% (BE 54.0%) mean -4.22 med -2.80
+ L2     win 48.4% (BE 54.0%) mean -4.23 med -2.80
+ L3     win 47.9% (BE 54.9%) mean -5.22 med -3.80
+ V70_L1 win 50.2% (BE 60.1%) mean -6.58 med +0.97
+ V70_L2 win 50.2% (BE 60.2%) mean -6.60 med +0.97
+ clustered t L1 -1.17 (one-sided p 0.878), L2 t -1.17; gate t -1.17; p_test 0.878
+ placebo: mean -5.56, difference +1.31 t 0.30 (n 181, 36 events without placebo trade); coin: mean -0.79 p 0.838
+ primary pair L1 -2.03; entry +5m L1 -3.97 (n 217)
+ years positive 2/6; without best year (2019) -8.35; without best 3 -7.02
+ by year (n, win, L1, L2): 2015: 43 42% -15.8 -15.8; 2016: 37 38% -7.6 -7.7; 2017: 40 50% -4.5 -4.5; 2018: 36 58% +1.0 +1.0; 2019: 40 60% +14.1 +14.0; 2020: 21 38% -17.9 -17.9
+ worst event L1 -220.6 L2 -220.6, worst pair trade L2 -244.3, mean stop 101 pips, stop-outs 60, events beyond bound 1
+ maxDD L1 1448 / total -916; L2 1449 / total -918
+ entry spread pips: median 0.40 mean 0.49 max 6.1
+ month-end: no n=199 win 49.2% (BE 54.4%) mean -3.92 med -2.02; yes n=18 win 38.9% (BE 50.0%) mean -7.59 med -10.33
+ other-type event inside window: 84; without them win 47.4% (BE 52.4%) mean -3.38 med -2.80
+ type BOE  (descriptive) n=41 L1 win 43.9% (BE 57.0%) mean -16.91 med -20.75 | L2 win 43.9% (BE 57.1%) mean -16.92 med -20.75
+ type BOJ  (descriptive) n=28 L1 win 50.0% (BE 54.5%) mean -2.63 med -0.85 | L2 win 50.0% (BE 54.5%) mean -2.63 med -0.85
+ type CPI  (descriptive) n=45 L1 win 37.8% (BE 54.0%) mean -8.84 med -7.47 | L2 win 37.8% (BE 54.1%) mean -8.85 med -7.47
+ type ECB  (descriptive) n=36 L1 win 50.0% (BE 52.6%) mean -2.05 med +0.28 | L2 win 50.0% (BE 52.6%) mean -2.08 med +0.28
+ type FOMC (descriptive) n=28 L1 win 53.6% (BE 51.5%) mean +1.50 med +8.24 | L2 win 53.6% (BE 51.5%) mean +1.49 med +8.24
+ type NFP  (descriptive) n=39 L1 win 59.0% (BE 43.8%) mean +7.20 med +4.68 | L2 win 59.0% (BE 43.8%) mean +7.20 med +4.68
+ failed: 2 net mean <= 0 at L1/L2/L3 (-4.22/-4.23/-5.22); 2 primary pair mean L1 -2.03 <= 0; 3 Benjamini-Hochberg (p_test 0.878); 3 t -1.17 < 2.0; 4 positive years 2/6; 4 without best year -8.35; 4 without best 3 events -7.02; 5 placebo diff +1.31 t 0.30; 5 coin p 0.838; 6 1 events worse than -(stop+10) at L2 (worst -220.6); 6 drawdown 1448 > total -916; 7 entry +5m mean -3.97 <= 0
+====================================================================================================
+T12  FAIL
+ events available 53, traded events 52, pair trades 208, clusters 52, not traded {'no_atr': 1}
+ L1     win 50.0% (BE 55.6%) mean -1.69 med -0.28
+ L2     win 50.0% (BE 55.6%) mean -1.69 med -0.28
+ L3     win 48.1% (BE 57.0%) mean -2.69 med -1.28
+ V70_L1 win 51.9% (BE 58.0%) mean -1.79 med +0.46
+ V70_L2 win 51.9% (BE 58.0%) mean -1.79 med +0.46
+ clustered t L1 -0.60 (one-sided p 0.723), L2 t -0.60; gate t 0.11; p_test 0.619
+ placebo: mean -0.90, difference +0.47 t 0.11 (n 46, 6 events without placebo trade); coin: mean -0.88 p 0.619
+ primary pair L1 -0.90; entry +5m L1 -1.10 (n 52)
+ years positive 3/6; without best year (2015) -3.28; without best 3 -3.93
+ by year (n, win, L1, L2): 2015: 13 46% +3.1 +3.1; 2016: 8 38% -14.0 -14.0; 2017: 8 50% +1.0 +1.0; 2018: 8 62% +4.6 +4.6; 2019: 8 50% -5.2 -5.2; 2020: 7 57% -2.9 -2.9
+ worst event L1 -74.3 L2 -74.3, worst pair trade L2 -92.6, mean stop 54 pips, stop-outs 13, events beyond bound 0
+ maxDD L1 169 / total -88; L2 169 / total -88
+ entry spread pips: median 0.59 mean 0.69 max 4.2
+ month-end: no n=38 win 50.0% (BE 49.6%) mean +0.12 med +0.37; yes n=14 win 50.0% (BE 71.0%) mean -6.62 med -0.94
+ other-type event inside window: 0; without them win 50.0% (BE 55.6%) mean -1.69 med -0.28
+ type BOJ  (descriptive) n=52 L1 win 50.0% (BE 55.6%) mean -1.69 med -0.28 | L2 win 50.0% (BE 55.6%) mean -1.69 med -0.28
+ failed: 2 net mean <= 0 at L1/L2/L3 (-1.69/-1.69/-2.69); 2 primary pair mean L1 -0.90 <= 0; 3 Benjamini-Hochberg (p_test 0.619); 3 t 0.11 < 2.0; 4 positive years 3/6; 4 without best year -3.28; 4 without best 3 events -3.93; 5 placebo diff +0.47 t 0.11; 5 coin p 0.619; 6 drawdown 169 > total -88; 7 entry +5m mean -1.10 <= 0
+====================================================================================================
+T13  INSUFFICIENT
+ events available 53, traded events 16, pair trades 64, clusters 16, not traded {'no_atr': 1, 'filtered': 36}
+ L1     win 68.8% (BE 40.2%) mean +14.68 med +15.40
+ L2     win 68.8% (BE 40.2%) mean +14.68 med +15.40
+ L3     win 68.8% (BE 42.1%) mean +13.68 med +14.40
+ V70_L1 win 62.5% (BE 38.6%) mean +8.64 med +14.66
+ V70_L2 win 62.5% (BE 38.6%) mean +8.64 med +14.66
+ clustered t L1 2.03 (one-sided p 0.030), L2 t 2.03; gate t 2.03; p_test 1.000
+ placebo: mean +7.32, difference +6.41 t 0.47 (n 12, 4 events without placebo trade); coin: mean -2.84 p 0.011
+ primary pair L1 +11.46; entry +5m L1 +11.09 (n 16)
+ years positive 5/6; without best year (2016) +13.29; without best 3 +6.89
+ by year (n, win, L1, L2): 2015: 2 50% +16.3 +16.3; 2016: 7 71% +16.5 +16.5; 2017: 1 0% -17.4 -17.4; 2018: 2 100% +28.0 +28.0; 2019: 3 67% +9.5 +9.5; 2020: 1 100% +19.7 +19.7
+ worst event L1 -33.8 L2 -33.8, worst pair trade L2 -86.1, mean stop 57 pips, stop-outs 6, events beyond bound 0
+ maxDD L1 64 / total 235; L2 64 / total 235
+ entry spread pips: median 0.52 mean 0.67 max 2.2
+ month-end: no n=10 win 50.0% (BE 37.5%) mean +6.86 med -3.16; yes n=6 win 100.0% (BE 0.0%) mean +27.73 med +29.04
+ other-type event inside window: 4; without them win 66.7% (BE 36.6%) mean +16.69 med +24.76
+ type BOJ  (descriptive) n=16 L1 win 68.8% (BE 40.2%) mean +14.68 med +15.40 | L2 win 68.8% (BE 40.2%) mean +14.68 med +15.40
+ failed: 1 events/clusters (16/16; needs 40/30); 3 Benjamini-Hochberg (p_test 1.000); 5 placebo diff +6.41 t 0.47
+====================================================================================================
+T14  INSUFFICIENT
+ events available 53, traded events 16, pair trades 64, clusters 16, not traded {'no_atr': 1, 'filtered': 36}
+ L1     win 31.2% (BE 68.1%) mean -19.93 med -34.23
+ L2     win 31.2% (BE 68.1%) mean -19.93 med -34.23
+ L3     win 31.2% (BE 69.9%) mean -20.93 med -35.23
+ V70_L1 win 43.8% (BE 67.8%) mean -11.75 med -6.28
+ V70_L2 win 43.8% (BE 67.9%) mean -11.77 med -6.28
+ clustered t L1 -2.82 (one-sided p 0.994), L2 t -2.82; gate t -2.82; p_test 1.000
+ placebo: mean -6.87, difference -12.57 t -1.24 (n 12, 4 events without placebo trade); coin: mean -2.84 p 0.982
+ primary pair L1 -10.69; entry +5m L1 -16.33 (n 16)
+ years positive 1/6; without best year (2017) -22.24; without best 3 -29.22
+ by year (n, win, L1, L2): 2015: 2 50% -19.3 -19.3; 2016: 7 29% -25.9 -25.9; 2017: 1 100% +14.7 +14.7; 2018: 2 0% -27.3 -27.3; 2019: 3 33% -7.5 -7.5; 2020: 1 0% -36.7 -36.7
+ worst event L1 -54.4 L2 -54.4, worst pair trade L2 -111.4, mean stop 57 pips, stop-outs 28, events beyond bound 0
+ maxDD L1 335 / total -319; L2 335 / total -319
+ entry spread pips: median 0.52 mean 0.67 max 2.2
+ month-end: no n=10 win 50.0% (BE 70.0%) mean -11.46 med -2.84; yes n=6 win 0.0% (BE 100.0%) mean -34.05 med -37.08
+ other-type event inside window: 4; without them win 33.3% (BE 69.3%) mean -19.39 med -34.25
+ type BOJ  (descriptive) n=16 L1 win 31.2% (BE 68.1%) mean -19.93 med -34.23 | L2 win 31.2% (BE 68.1%) mean -19.93 med -34.23
+ failed: 1 events/clusters (16/16; needs 40/30); 2 net mean <= 0 at L1/L2/L3 (-19.93/-19.93/-20.93); 2 primary pair mean L1 -10.69 <= 0; 3 Benjamini-Hochberg (p_test 1.000); 3 t -2.82 < 2.0; 4 positive years 1/6; 4 without best year -22.24; 4 without best 3 events -29.22; 5 placebo diff -12.57 t -1.24; 5 coin p 0.982; 6 drawdown 335 > total -319; 7 entry +5m mean -16.33 <= 0
+====================================================================================================
+T15  FAIL
+ event-near days 104, other days 353, skipped 5
+ difference (near - other) L1 -0.41  L2 -0.50  t -0.19  two-sided p 0.850  same sign 3/6 years
+ difference by year (n near, n other, diff): 2015: 20/55 +7.6; 2016: 19/57 -7.4; 2017: 17/60 +0.2; 2018: 14/63 +4.0; 2019: 19/57 -1.9; 2020: 15/61 -5.1
+ [event-near] n=104
+   L1 win 58.7% (BE 45.7%) mean +3.00 med +1.90
+   L2 win 57.7% (BE 45.1%) mean +2.91 med +1.90
+   L3 win 52.9% (BE 44.2%) mean +2.00 med +0.90
+   worst L1 -58.9 L2 -58.9  maxDD L1 89  total L1 312  entry spread med 0.20 mean 0.28 max 2.8
+   by year (n, win, L1, L2): 2015: 20 55% +6.2 +6.2; 2016: 19 63% +1.2 +1.2; 2017: 17 65% +4.6 +4.5; 2018: 14 64% +4.3 +4.1; 2019: 19 58% +0.9 +0.8; 2020: 15 47% +0.7 +0.6
+   month-end: no n=88 win 55.7% (BE 45.4%) mean +2.44 med +0.50; yes n=16 win 75.0% (BE 42.7%) mean +6.07 med +7.45
+ [other] n=353
+   L1 win 61.5% (BE 46.8%) mean +3.41 med +1.90
+   L2 win 61.5% (BE 46.8%) mean +3.41 med +1.90
+   L3 win 54.7% (BE 44.2%) mean +2.41 med +0.90
+   worst L1 -104.3 L2 -104.3  maxDD L1 204  total L1 1204  entry spread med 0.20 mean 0.27 max 3.9
+   by year (n, win, L1, L2): 2015: 55 56% -1.5 -1.5; 2016: 57 65% +8.6 +8.6; 2017: 60 67% +4.4 +4.4; 2018: 63 52% +0.3 +0.3; 2019: 57 65% +2.8 +2.8; 2020: 61 64% +5.8 +5.8
+   month-end: no n=267 win 62.2% (BE 48.0%) mean +3.36 med +1.90; yes n=86 win 59.3% (BE 42.8%) mean +3.56 med +2.70
+ [all] n=457
+   L1 win 60.8% (BE 46.5%) mean +3.32 med +1.90
+   L2 win 60.6% (BE 46.4%) mean +3.30 med +1.90
+   L3 win 54.3% (BE 44.2%) mean +2.32 med +0.90
+   worst L1 -104.3 L2 -104.3  maxDD L1 184  total L1 1516  entry spread med 0.20 mean 0.27 max 3.9
+   by year (n, win, L1, L2): 2015: 75 56% +0.5 +0.5; 2016: 76 64% +6.8 +6.8; 2017: 77 66% +4.4 +4.4; 2018: 77 55% +1.0 +1.0; 2019: 76 63% +2.4 +2.3; 2020: 76 61% +4.8 +4.8
+   month-end: no n=355 win 60.6% (BE 47.4%) mean +3.13 med +1.80; yes n=102 win 61.8% (BE 43.0%) mean +3.95 med +3.90
+ failed: 3 Benjamini-Hochberg (p_test 0.850); 3 |t| 0.19 < 2.0; 4 same sign in 3/6 years

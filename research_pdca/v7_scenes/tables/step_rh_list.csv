@@ -1,0 +1,22 @@
+道具,読む物,要る列,足りない列・名前の違い,通ったか,かかった秒,直し方の案
+門(study_gate)= royal_count・FM run・ft_judge の判定・ed_report の入口,v7_scenes の PREREG.md / OWNER_APPROVAL.md / FIDELITY.csv / SOURCES.md / ASSUMPTIONS.csv,-,5 つ全部が無い(PREREG_ROYAL1.md と assumptions.csv は名前が違う),止まる,,数える前に 5 つをそろえる。OWNER_APPROVAL は所有者の言葉が要る
+門(conditions_gate),v7_scenes/CONDITIONS_USED.csv,"45 項目の id,in_reading,note",無い(draft_count に v2 の下書きだけ)。part/no は所有者の免除が要る,止まる,,45 項目が終わった後に置く
+門(looked_gate),v7_scenes/LOOKED.csv,"name,picture,sha256,enter,reason",無い。主+重ね 2575 回分が要る。「入らない」を 1 枚でも書くと OWNER_COUNT_NO.csv(所有者の言葉)が無ければ止まる,止まる,,絵を全部見て書く。並べて数えるなら OWNER_COUNT_NO.csv を置く
+step_ck_join3.py(点検だけ),tables/step_ck_plan3.csv と元の表,plan3 のとおり,問題 0。利確・損切り・入る値段・入る時刻_utc・数える組は dw7 と違い 0。K01〜K59 は 45 項目と一致,通った,47,
+step_ck_join3.py --join(表を全部つないだ写しで、スクラッチだけに書いた),同上,-,"step_eg_check が前に絵で決めた答えと違う 16・照らせない 1(K24,K30,K33,K34,K36,K38,K39,K41)。表の門で止まる",止まる,93,16 件を 1 件ずつ直すか理由を書く
+table_gate.py(royal_count と同じ列),TABLE_SOURCES.csv(join3 が書く),"column,where,source,source_column,key,sha256,one_answer_reason",52 件。値が違う 17 列(足した 4 行 R0625 R2410 R2444 X5027 が元の表に無い)。全部同じ答えで理由なし 35(step_ck_one_answer.csv は K47 だけ),止まる,,join3 の sources() で足した行がある列は step_ck_made を元にする。35 はコードを読んで理由を書く
+royal_freeze_by_designer.py の rows() と freeze,step_dw7_main,"id,向き,入る値段,損切り,利確,入る時刻_utc",本物の封 royal1_frozen.csv はまだ無い。作った封はコミットしないと読めない(K52),作れる/読むのは止まる,,本番は 封を作る→コミット→数える の順
+royal_count.py(動かしていない),step_ck_items3・step_dw7_main・LOOKED・封・marks,EXTRA 5 列 + K**,読み込むだけで study_gate が止める。出す形はコードから写した,未実行,,上の門と表の後
+step_ft_judge.py join・傾き・必要な数(作り物),step_ck_items3・ROYAL1_TRADES,"id,向き,入る時刻,理由,入る値段,出た値段,損切り,組,三角だけの主",足りない列なし。45 項目の表に無い id は止まる。judge() 全部は門が要るので未実行。場所を引数で受け取れない,一部通った(--試し hand は違い 0),1,--試し で表の場所を受けると 1 本で通せる
+step_go_money.py from_trades・report,ROYAL1_TRADES,"組,向き,入る値段,出た値段,損切り,入る時刻,出た時刻",なし,通った,2,
+step_rv_tables の材料(ファンダ)と場面,ROYAL1_TRADES・step_ck_items3・dw7,"組,三角だけの主,id",--作り物 は自分の結果を作るので作り物の TRADES は渡せない(材料だけ 1723 回通した),通った,28,-
+step_rv_lines の場面読み込み(1723 回),dw7・三角の表,向き ほか,向きが逆になった三角 6 場面(BL0110 0113 0141 0168 0187 0254)で止まった。手順 RH で直した,直して通った,約190,直し済み(step_rv_lines.py)
+step_rv_m1・step_rv_pics(絵 1 枚・4 回),作り物の TRADES・1分足は乱歩,-,なし。本番は約 420 ページ(時間は未計測),通った,15,
+step_fm_casebook.py load_results・band_table,ROYAL1_TRADES・step_fm_pairs.npz,"id,向き,入る値段,出た値段,損切り,出た時刻",似た相手の表が古い: 今の主 1693 のうち 35 が無い(表の主 1658),関数は通った,3,数える前に step_fm_pairs.py build をやり直す
+step_fm_casebook.py run・pics,scratchpad/fm の FAKE_ の表か、門を通った本物,-,場所を引数で受け取れない(他の場所の表は本物扱いで止まる)。pics は作り物でもリポジトリに書くので未実行,止まる,,-
+step_fq_first.py,dw7 の主・本物の 1 分足,-,場所を引数で受け取れないので作り物を通せるのは --試し(手の 6 例)だけ,--試し通った,1,-
+step_fq2.py --result(作り物),step_fq_first の形の表,"id,先に得,差_pips,損切り幅",なし。本番は ROYAL1_RESULT.json と門が要る,通った,2,
+別の決め: 勝ち,ed_report・ft_judge・go_money・rv_tables は pips>0(分母は終わった回、0 を含む),-,fq_first / fq2 の「先に得(+損切り幅に先に着く)」は別物。勝率と並べない,-,,
+別の決め: 年の区切り,ed_report・ft_judge・go_money・fm とも入る時刻(世界時)で 2023-02-01,-,違いなし。月は世界時の暦月,-,,
+別の決め: 重ね,royal_count・looked_gate=主+重ね / ft_judge・go_money・fq=主 / rv_tables=主+三角だけの主 / fm=主 と 主+重ね,-,回数が道具ごとに違う。報告に組の名前を書く,-,,
+別の決め: 費用,どれも買値と売値の差だけ(Ask で買い Bid で売る),-,手数料・滑りはどれも 0。違いなし,-,,

@@ -1,0 +1,14 @@
+# 実験。観測専用 / READY通知不可 / 売買未使用。勝ち負け・出方は計算していない(入りの本数と判定だけ)。
+variant,source,size,n,min,q25,median,q75,max
+line,turn,BIG,3,4.3,4.4,4.6,5.4,6.1
+line,turn,SMALL,10,4.0,5.2,6.4,6.9,8.0
+line,breakout,BIG,0,,,,,
+line,breakout,SMALL,2,12.7,14.0,15.4,16.7,18.0
+line,tri,BIG,21,1.5,2.8,4.0,5.4,7.2
+swing(v6i),tri,BIG,10,6.9,8.2,11.4,12.8,18.2
+line,tri,SMALL,43,1.9,3.5,4.2,5.4,10.3
+swing(v6i),tri,SMALL,17,5.0,11.2,13.7,17.6,29.6
+line,retouch,BIG,1,5.7,5.7,5.7,5.7,5.7
+swing(v6i),retouch,BIG,1,7.0,7.0,7.0,7.0,7.0
+line,retouch,SMALL,2,4.6,5.0,5.4,5.8,6.2
+swing(v6i),retouch,SMALL,0,,,,,

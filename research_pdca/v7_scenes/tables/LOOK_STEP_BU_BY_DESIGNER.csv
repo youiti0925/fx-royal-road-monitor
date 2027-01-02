@@ -1,0 +1,13 @@
+no,blind_name,looks_like_pattern,note,sheet,type,id,neck_is_extreme,neck_head_out,name_match,clear,eye_match
+1,二つの底,no,上げた後の横ばいの中の浅い谷 2 つ。ひっくり返す下げが無い,BU_sheet_01.png,二つの底,X6431,×,対象外,yes,×,yes
+2,三尊,no,落ちた後の横ばい。3 つの山がほぼ同じ高さ,BU_sheet_01.png,三尊,X4974,×,×,yes,×,yes
+3,二つの山,yes,上げ切った所に同じ高さの山 2 つ。首はまだ割れていない,BU_sheet_01.png,二つの山,X0828,○,対象外,yes,○,yes
+4,逆三尊,no,横ばいの中。頭が肩とほとんど同じで、もっと安い谷が前にある,BU_sheet_01.png,逆三尊,R2231,×,○,yes,×,yes
+5,三尊,half,形はあるが、大きく落ちた後の戻りの中で、前にもっと高い山がある,BU_sheet_01.png,三尊,R0402,×,×,yes,×,yes
+6,二つの山,no,上げた後の下の方の小さい凸凹,BU_sheet_01.png,二つの山,X2233,×,対象外,yes,×,yes
+7,二つの山,no,高い所から下がる途中の小さい凸凹,BU_sheet_02.png,二つの山,R2077,×,対象外,yes,×,yes
+8,逆三尊,yes,下げの後、真ん中がはっきり深い谷 3 つ,BU_sheet_02.png,逆三尊,X3924,○,○,yes,○,yes
+9,三尊,no,落ちた後の小さい凸凹,BU_sheet_02.png,三尊,X1669,×,×,yes,×,yes
+10,二つの底,no,上げの途中の押し 2 つ。底ではない,BU_sheet_02.png,二つの底,X6445,×,対象外,yes,×,yes
+11,二つの底,no,横ばいの中の小さい谷 2 つ,BU_sheet_02.png,二つの底,X5596,×,対象外,yes,×,yes
+12,逆三尊,no,上げの後の押しの中。3 つの谷が同じ深さ,BU_sheet_02.png,逆三尊,X0264,○,×,yes,×,yes

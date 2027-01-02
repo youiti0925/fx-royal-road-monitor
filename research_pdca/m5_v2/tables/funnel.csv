@@ -1,0 +1,7 @@
+# 【条件の点検】資料の必須 45 項目のうち、入っている 4・半分 19・入っていない 22。 ※全部の条件での評価ではない。 入っていない: K01 K02 K03 K05 K06 K10 K17 K18 K20 K23 K25 K27 K29 K30 K31 K42 K45 K47 K48 K49 K50 K59
+# 実験。結果(勝ち負け)は計算していない。観測専用 / READY通知不可 / 売買未使用。
+size,type,scenes,scenes_with_leg,found,drop_height,drop_gap,drop_trend,drop_ran,drop_target,drop_wrong_side,drop_expired,filled,drop_week,drop_spread,drop_fill_beyond_target,entries_all_rules_before_RR,RR_ge_1,RR_ge_2,per_week_RR2,per_week_RR1,HS_found,HS_RR_ge_2,H1_lines_in_pullback,drop_failed,drop_nosign,drop_same_minute
+BIG,pattern,722,722,27,7.0,1,0,13.0,0,0.0,1.0,5,0,0,0,5,4,4,0.04,0.04,2.0,0.0,,,,
+BIG,flip,722,722,414,,4,0,,85,,,198,1,3,0,182,178,169,1.64,1.73,,,575.0,105.0,22.0,12.0
+SMALL,pattern,2990,2990,94,6.0,3,0,40.0,7,0.0,4.0,34,1,1,0,32,26,17,0.17,0.25,3.0,0.0,,,,
+SMALL,flip,2990,2990,277,,0,0,,91,,,130,0,2,0,120,116,107,1.04,1.13,,,524.0,46.0,10.0,8.0

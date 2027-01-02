@@ -1,0 +1,30 @@
+道具,原因,違い
+V=step_cn_engine_v2,A 押し安値の確定(合図の足を右2本目に使うか),111
+V=step_cn_engine_v2,B 入った足の始値がもう損切りの外,664
+V=step_cn_engine_v2,C 利確を始値が越えた時の値段(始値か利確の値段か),422
+V=step_cn_engine_v2,D 利確の外で始まり同じ足で損切りにも届く(どちらが先か),7
+V=step_cn_engine_v2,E 降りる足の始値が損切り・利確の外(理由の名前),26
+V=step_cn_engine_v2,F 2つ以上が重なる,6
+V=step_cn_engine_v2,H xC の平均とちょうど同じ値(戻ったに数えるか),6
+直した版=step_cn_engine,A 押し安値の確定(合図の足を右2本目に使うか),111
+直した版=step_cn_engine,C 利確を始値が越えた時の値段(始値か利確の値段か),422
+直した版=step_cn_engine,D 利確の外で始まり同じ足で損切りにも届く(どちらが先か),7
+直した版=step_cn_engine,E 降りる足の始値が損切り・利確の外(理由の名前),26
+直した版=step_cn_engine,F 2つ以上が重なる,6
+直した版=step_cn_engine,H xC の平均とちょうど同じ値(戻ったに数えるか),6
+V=step_cn_engine_v2,場面の種類:でたらめ,36
+V=step_cn_engine_v2,場面の種類:入った足の始値が損切りの外,640
+V=step_cn_engine_v2,場面の種類:利確にちょうど届く,18
+V=step_cn_engine_v2,場面の種類:同じ足で両方,27
+V=step_cn_engine_v2,場面の種類:始値が飛んで利確の外,449
+V=step_cn_engine_v2,場面の種類:始値が飛んで損切りの外,39
+V=step_cn_engine_v2,場面の種類:損切りにちょうど届く,24
+V=step_cn_engine_v2,場面の種類:期間の終わり近く,9
+直した版=step_cn_engine,場面の種類:でたらめ,16
+直した版=step_cn_engine,場面の種類:利確にちょうど届く,16
+直した版=step_cn_engine,場面の種類:同じ足で両方,27
+直した版=step_cn_engine,場面の種類:始値が飛んで利確の外,449
+直した版=step_cn_engine,場面の種類:始値が飛んで損切りの外,37
+直した版=step_cn_engine,場面の種類:損切りにちょうど届く,24
+直した版=step_cn_engine,場面の種類:期間の終わり近く,9
+入力,D: 入る時刻の分の足が無いと KeyError(呼ぶ側で止まる)。V は次の足を黙って使う,64

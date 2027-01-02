@@ -1,0 +1,9 @@
+﻿ladder,time,side,form,etype,candidates,entries,rows_same,entries_same,record_same,picked_present,fake_rows_after
+P05,2022-03-29 06:58:00,long,SH,抜け,542,24,True,True,True,True,955
+S3,2023-02-09 02:21:00,short,HS,戻り,1880,49,True,True,True,True,835
+S4,2023-04-05 08:55:00,long,HS,抜け,1296,28,True,True,True,True,379
+P15,2023-04-27 05:55:00,short,C3,戻り,910,45,True,True,True,True,163
+S2,2023-06-15 18:00:00,long,SH,抜け,800,44,True,True,True,True,165
+S1,2023-04-05 02:25:00,long,HS,戻り,571,25,True,True,True,True,117
+S6,2022-08-08 07:45:00,short,HS,抜け,131,3,True,True,True,True,57
+S3,2024-01-22 14:32:00,long,HS,戻り,3371,90,True,True,True,True,570

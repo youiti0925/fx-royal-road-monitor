@@ -1,0 +1,15 @@
+﻿scene,side,kind,time,今の首,お手本重ね_形,お手本重ね_向き,お手本重ね_点,山谷数え_形,山谷数え_首,山谷数え_首が近い,首抜け選び_形,首抜け選び_向き,首抜け選び_同じ向き,首抜け選び_首が近い
+1,long,B,2022-02-03 05:00:00,114.473,double_bottom,BUY,0.958,TRIPLE_TOP_CANDIDATE,114.327,False,triangle_symmetric,BUY,True,True
+2,short,A,2022-06-02 07:00:00,129.887,double_top,SELL,0.978,TRIPLE_TOP_CANDIDATE,129.893,True,triangle_symmetric,SELL,True,False
+2,short,B,2022-06-02 07:45:00,129.887,double_top,SELL,0.937,TRIPLE_TOP_CANDIDATE,129.893,True,triangle_symmetric,SELL,True,False
+3,short,A,2023-02-16 02:45:00,133.774,bullish_flag,BUY,0.947,DOUBLE_TOP_CANDIDATE,133.774,True,flag_bearish,SELL,True,True
+3,short,B,2023-02-16 07:45:00,133.774,symmetric_triangle,NEUTRAL,0.945,,,False,triangle_symmetric,SELL,True,False
+4,long,B,2023-03-14 05:45:00,133.802,bullish_flag,BUY,0.946,DOUBLE_TOP_CANDIDATE,133.651,False,flag_bullish,BUY,True,False
+5,short,A,2023-07-24 10:30:00,141.213,descending_triangle,SELL,0.9,TRIPLE_TOP_CANDIDATE,141.224,True,,,False,False
+5,short,B,2023-07-24 15:00:00,141.213,falling_wedge,BUY,0.945,DOUBLE_BOTTOM_CANDIDATE,141.137,True,flag_bearish,SELL,True,True
+6,long,A,2023-11-06 13:15:00,149.757,double_bottom,BUY,0.93,DOUBLE_TOP_CANDIDATE,149.375,False,,,False,False
+7,long,A,2024-05-03 11:15:00,153.139,bearish_flag,SELL,0.961,,,False,flag_bullish,BUY,True,True
+8,short,A,2024-11-15 16:00:00,155.119,head_and_shoulders,SELL,0.937,DOUBLE_TOP_CANDIDATE,155.119,True,flag_bearish,SELL,True,True
+9,short,B,2025-02-13 02:00:00,154.283,head_and_shoulders,SELL,0.938,,,False,,,False,False
+10,short,B,2025-03-28 12:45:00,150.7,rising_wedge,SELL,0.944,,,False,,,False,False
+11,short,A,2025-05-02 08:30:00,145.146,head_and_shoulders,SELL,0.938,,,False,flag_bearish,SELL,True,True

@@ -1,0 +1,9 @@
+measure,range_is,range5_min,range5_max,not4_min,not4_max,separates_all_4,not_boxes_rejected
+cross,high,5.0,18.0,5.0,10.0,False,
+cross_per_20,high,3.23,5.93,3.23,5.56,False,
+time_imbalance,low,0.05,0.15,0.08,0.3,False,新1 新3 新10
+drift,low,0.01,0.18,0.03,0.37,False,新1 新7
+edge_min,high,3.0,4.0,1.0,4.0,False,新3
+longest_leg,low,0.23,0.38,0.2,0.98,False,新3 新10
+height_atr,high,3.9,5.9,3.0,8.3,False,新1 新7
+height_atr,low,3.9,5.9,3.0,8.3,False,新3 新10

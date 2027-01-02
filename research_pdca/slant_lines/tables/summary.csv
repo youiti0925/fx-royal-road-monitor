@@ -1,0 +1,5 @@
+method,legs_with_line,legs_fit,noflat_legs,noflat_now_line,noflat_now_fit,lines,rising_first,lines_per_month,alive_median,alive_max,near3atr_median,near3atr_max,no_line_near_pct,touches,touches_per_line,never_touched,bounce_pct,bounce,broke,bounce_pct_before_break,bounce_pct_after_break,lines_3touch,touches_after_3rd,bounce_pct_after_3rd,lines_meeting_K17,span_bars_median,wait_bars_median,span_under_20
+S1,24,23,84,17,17,179.0,98.0,7.6,10.0,15.0,2.0,7.0,21.4,419.0,2.34,12.0,52.3,219.0,200.0,46.4,63.6,15.0,36.0,55.6,1.0,35.0,3.0,50.0
+S2,19,19,84,12,12,103.0,61.0,4.4,7.0,12.0,1.0,6.0,38.9,249.0,2.42,4.0,55.4,138.0,111.0,48.5,70.5,9.0,18.0,55.6,1.0,54.0,8.0,8.0
+S3,12,12,84,6,6,21.0,15.0,0.9,2.0,6.0,0.0,3.0,75.2,55.0,2.62,1.0,58.2,32.0,23.0,56.1,64.3,5.0,8.0,25.0,0.0,152.0,19.0,0.0
+S123,33,32,84,23,23,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,106 @@
+item,value,class,material_quote,where_used
+pairs tested,USDJPY EURUSD GBPUSD AUDUSD EURJPY (only USDJPY EURUSD GBPUSD scanned),filled_by_ai,「**S21** Which currency pair(s) and which timeframe the owner trades.」(LEDGER L222) | note: DESIGN cites an instruction that is not in owner messages,research_pdca/triple/code/data.py:11; research_pdca/triple/DESIGN.md:16
+study period,2022-01-01 to 2025-07-01 (years 2022-2025),filled_by_ai,note: material gives no period,research_pdca/triple/code/data.py:12-14; research_pdca/triple/DESIGN.md:16
+price for shape detection / entry,mid for shapes; entry at Ask (buy) or Bid (sell); stop/target on mid,filled_by_ai,「**S22** Real spread/cost」(LEDGER L224),research_pdca/triple/code/data.py:35-38; research_pdca/triple/code/engine.py:277; research_pdca/triple/DESIGN.md:17
+day / H4 / week boundary,New York 17:00; week Sun 17:00 to Fri 17:00 NY,filled_by_ai,,research_pdca/triple/code/data.py:57-61; research_pdca/triple/code/data.py:73-85; research_pdca/triple/DESIGN.md:18
+ATR length,14 bars,material,「Average True Range (14期間)」(doctrine_v7 L440),research_pdca/triple/code/data.py:97-105
+ATR averaging method,simple mean of True Range,filled_by_ai,,research_pdca/triple/code/data.py:104; research_pdca/triple/DESIGN.md:20
+pivot size used on every timeframe,swing 5-5,filled_by_ai,「スケールは micro(2-2)、swing(5-5)、major(10-10)」(doctrine_v7 L436) | note: sizes named; which one for which use is not (CORE K16 show_owner),research_pdca/triple/code/data.py:138-139; research_pdca/triple/code/engine.py:44-45; research_pdca/triple/DESIGN.md:21
+pivot tie and alternation rule,"strict left, >= right (older wins); same type keeps the more extreme",filled_by_ai,,research_pdca/triple/code/data.py:108-130
+timeframes whose Dow state is computed,W1 D1 H4 H1,material,「W1 / D1 / H4 / H1 のトレンド方向を必ず順に判定」(doctrine_v7 L260),research_pdca/triple/code/engine.py:36
+Dow state rule,"last 2 highs and last 2 lows: both higher UP, both lower DOWN, else RANGE, fewer UNKNOWN",filled_by_ai,「上昇=HH(高値更新)とHL(押し安値切り上げ)の連続」(doctrine_v7 L400) | note: HH/HL is material; the number of swings compared and the RANGE/UNKNOWN rules are AI,research_pdca/triple/code/data.py:169-179
+Dow swing search window,last 6 entries of the alternating pivot list,filled_by_ai,,research_pdca/triple/code/data.py:169-170
+Dow break test,candle close beyond last confirmed pullback low/high; wick ignored,material,「押し安値(LHL)/戻り高値(LLH)を実体で割らない限り現トレンド継続」(doctrine_v7 L268),research_pdca/triple/code/data.py:190-193
+trade direction,follows H4 Dow state only; no trade if RANGE/BROKEN/UNKNOWN,material,「h4のダウ状態(HH-HL/LH-LL/range/broken)を確認。判定対象側はこの方向に従う」(doctrine_v7 L268),research_pdca/triple/code/engine.py:419; research_pdca/triple/DESIGN.md:35
+D1 condition (STRICT),D1 must equal direction; D1 range = skip,filled_by_ai,「上位足がレンジ → トレード見送り(MTF整合不能)」(doctrine_v7 L208) / 「またはd1がレンジで h4が一方向」(doctrine_v7 L264) | note: material conflicts (C2); owner never chose (CORE K11),research_pdca/triple/code/engine.py:478; research_pdca/triple/DESIGN.md:36
+W1 condition (STRICT),W1 = direction or UNKNOWN passes; RANGE/BROKEN/opposite skip,filled_by_ai,「下位足シグナルが上位足ダウと不一致なら強制 HOLD」(doctrine_v7 L30) | note: passing UNKNOWN and treating RANGE as mismatch are AI (CORE K12),research_pdca/triple/code/engine.py:479; research_pdca/triple/DESIGN.md:37
+H1 direction,"recorded, not used to accept or reject",contradicts,「上位足(H1/H4)の方向と下位足(M5/M15)の反転パターンが整合しているか」(doctrine_v7 L328) / 「不整合なら HOLD」(doctrine_v7 L328),research_pdca/triple/code/engine.py:476-488; research_pdca/triple/DESIGN.md:38
+pattern timeframes,M15 and M5,material,「M5/M15上で形成中の反転形」(doctrine_v7 L284),research_pdca/triple/code/engine.py:405
+M15 vs M5 priority / one case per H4 wave,"earlier wins, tie M15; first passing case per leg (not implemented in code)",filled_by_ai,,research_pdca/triple/DESIGN.md:65; research_pdca/triple/DESIGN.md:130
+fib timeframe,H4 wave,material,「上位足 H4 上昇トレンド継続中。直近上昇波の **フィボ 61.8%」(doctrine_v7 L721),research_pdca/triple/code/engine.py:59-94
+fib anchor A and end H,A = latest H4 low (of up to 6) after which a new high above the prior high was made; H = running M15 high after A,filled_by_ai,「**S5** Which swing is 「直近トレンド」」(LEDGER L188),research_pdca/triple/code/engine.py:69-92; research_pdca/triple/code/data.py:182-188; research_pdca/triple/DESIGN.md:44
+number of anchor candidates,6,filled_by_ai,,research_pdca/triple/code/data.py:187
+fib zone levels,"50% and 61.8%, drawn low to high",material,「50-61.8% を 1 つの『プライム・エントリーエリア』」(doctrine_v7 L114),research_pdca/triple/code/engine.py:89; research_pdca/triple/DESIGN.md:45
+zone reached test,any M15 low after H at or below 50% (38.2% for R8),filled_by_ai,「ゾーン到達 + ローソク足の反転兆し確認後にエントリー」(doctrine_v7 L127) | note: reaching the zone is material; M15 wick as the measure is AI,research_pdca/triple/code/engine.py:86; research_pdca/triple/code/engine.py:91; research_pdca/triple/DESIGN.md:46
+invalidation level,78.6%,material,「最終ライン. その先 = トレンド失効」(doctrine_v7 L125),research_pdca/triple/code/engine.py:84; research_pdca/triple/DESIGN.md:47
+invalidation measured on,M15 close,filled_by_ai,「78.6% を実体で抜けた外側」(doctrine_v7 L220) | note: material does not say which timeframe body,research_pdca/triple/code/engine.py:84; research_pdca/triple/DESIGN.md:47
+zone tolerance for pattern low,±0.25 x ATR(H1) around the 50-61.8 zone,filled_by_ai,「**S4** Width of 「同一価格帯」」(LEDGER L186) | note: CORE K37: no width may be invented silently,research_pdca/triple/code/engine.py:266-268; research_pdca/triple/code/engine.py:439-449; research_pdca/triple/DESIGN.md:59
+pattern types counted,"double, triple, inverse H&S (mirrored for sells); no flags/triangles",material,「下位足の反転パターン(ダブルトップ/ボトム、トリプル、三尊、逆三尊)」(doctrine_v7 L104),research_pdca/triple/code/engine.py:128-150; research_pdca/triple/DESIGN.md:65
+double bottom level tolerance,|low1-low2| <= 0.5 ATR,material,「2山の安値差はATRの0.5倍以内が目安」(doctrine_v7 L368),research_pdca/triple/code/engine.py:129
+"double bottom ""clear"" rebound height",neck - higher low >= 1.0 ATR,filled_by_ai,「間に明確な戻り高値がある反転候補形」(doctrine_v7 L368) | note: no number in material,research_pdca/triple/code/engine.py:129; research_pdca/triple/DESIGN.md:66
+last trough confirmation,at least 2 bars to its right; lower than previous 5 bars,filled_by_ai,,research_pdca/triple/code/engine.py:110-117; research_pdca/triple/DESIGN.md:66
+no lower low between pattern points,lows from first trough to now not below lowest trough,filled_by_ai,,research_pdca/triple/code/engine.py:130; research_pdca/triple/code/engine.py:139
+triple bottom level tolerance,all 3 lows within 0.5 ATR,filled_by_ai,「ダブルトップ/ボトムの3山版」(doctrine_v7 L372) | note: 0.5 is stated for doubles only; extension to triples is AI,research_pdca/triple/code/engine.py:142
+triple bottom neck height,lower neck - highest low >= 1.0 ATR,filled_by_ai,,research_pdca/triple/code/engine.py:143
+inverse H&S head depth,head more than 0.5 ATR below both shoulders; no shoulder symmetry rule,filled_by_ai,「The material gives no numbers for head-and-shoulders」(CORE.csv L36),research_pdca/triple/code/engine.py:145; research_pdca/triple/DESIGN.md:68
+neckline slope limit (triple and H&S),two neck highs differ <= 1.0 ATR; applied to triple too,filled_by_ai,「水平または緩斜の線」(doctrine_v7 L392),research_pdca/triple/code/engine.py:139; research_pdca/triple/DESIGN.md:68
+neckline shape between two points,straight line extrapolated forward,material,「ネックラインは2つの押し安値を結ぶ」(doctrine_v7 L376),research_pdca/triple/code/engine.py:152-158
+pattern maximum width / start,within 96 bars and all points after wave end H,filled_by_ai,,research_pdca/triple/code/engine.py:108; research_pdca/triple/code/engine.py:443; research_pdca/triple/code/engine.py:454; research_pdca/triple/DESIGN.md:69
+neckline break margin,close >= neckline + 0.3 ATR,material,「実体抜けの幅は ATR×0.3 以上を目安」(doctrine_v7 L316),research_pdca/triple/code/engine.py:163
+only the first break counts,first close beyond neck+0.3ATR after last trough,filled_by_ai,,research_pdca/triple/code/engine.py:165-168
+next bar continuation,next close above neckline (no margin),material,「次足の方向継続(フェイク除外)」(doctrine_v7 L316),research_pdca/triple/code/engine.py:271
+confirmation candle body,bullish body >= 1.0 ATR,material,「中型実体足(ATR×1.0以上)が出現したか」(doctrine_v7 L324),research_pdca/triple/code/engine.py:275
+which bar may be the confirmation candle,break bar or next bar,filled_by_ai,「ブレイク方向を支持する次足」(doctrine_v7 L412),research_pdca/triple/code/engine.py:273; research_pdca/triple/DESIGN.md:77
+long opposite wick definition,wick > body,filled_by_ai,「逆方向の長ヒゲは確認足とは扱わない」(doctrine_v7 L324) | note: no ratio in material,research_pdca/triple/code/engine.py:275; research_pdca/triple/DESIGN.md:77
+entry method and time,"breakout only, at close of next bar; retest not run",filled_by_ai,「ネックライン回帰時、または確認足のクローズ近辺」(doctrine_v7 L340) / 「第2波が抜けっぱなし追従より高勝率」(doctrine_v7 L320) | note: both allowed; AI picked the one the doctrine ranks lower,research_pdca/triple/code/engine.py:262; research_pdca/triple/code/engine.py:277; research_pdca/triple/DESIGN.md:78-79
+flip line search window and timeframe,"H1, last 480 bars",filled_by_ai,,research_pdca/triple/code/engine.py:199-201; research_pdca/triple/code/engine.py:240; research_pdca/triple/DESIGN.md:55
+flip ceiling touches,2 or more,material,「①天井に2度抑えられる」(doctrine_v7 L460),research_pdca/triple/code/engine.py:286-287; research_pdca/triple/code/engine.py:236
+flip touch clustering width,0.5 ATR(H1); line = mean of highs,filled_by_ai,note: borrowed from double-top tolerance,research_pdca/triple/code/engine.py:212; research_pdca/triple/code/engine.py:217; research_pdca/triple/DESIGN.md:55
+flip band half-width,0.25 ATR(H1),filled_by_ai,「**S18** Tolerances for horizontal lines」(LEDGER L216),research_pdca/triple/code/engine.py:232; research_pdca/triple/code/engine.py:236; research_pdca/triple/DESIGN.md:55
+flip breakthrough margin,close >= line + 0.3 ATR(H1),material,「実体抜けの幅は ATR×0.3 以上を目安」(doctrine_v7 L316),research_pdca/triple/code/engine.py:219; research_pdca/triple/DESIGN.md:56
+flip breakthrough next-bar check,not checked for the flip line,contradicts,「with the next candle continuing in the same direction」(CORE.csv L29),research_pdca/triple/code/engine.py:219-224
+"flip ""now floor"" evidence",current pattern low inside band is enough; earlier support touch not required; break before first trough,filled_by_ai,「③かつての天井が床に変わる」(doctrine_v7 L460),research_pdca/triple/code/engine.py:236-248; research_pdca/triple/DESIGN.md:57
+flip total touch count,ceiling + floor touches (current included) >= 3,material,「②タッチ3点以上」(doctrine_v7 L276) | note: how to count is AI,research_pdca/triple/code/engine.py:248-250
+flip expiry,fewer than 3 crossings of band within 480 bars,material,「④賞味期限残あり(ブレイク回数3未満)」(doctrine_v7 L276) | note: crossing definition and window are AI,research_pdca/triple/code/engine.py:240-245
+flip round-number filter,"recorded only, not required",contradicts,「**重要度4フィルターを必須適用**: ①上位足で引ける ②タッチ3点以上 ③キリ番接近」(doctrine_v7 L276) | note: material itself conflicts on grade vs requirement (C25),research_pdca/triple/code/engine.py:300-303; research_pdca/triple/code/engine.py:354; research_pdca/triple/DESIGN.md:58
+higher timeframe for flip line filter,H1 counts as higher timeframe,filled_by_ai,「4時間足で引けるライン > 5分足のライン」(doctrine_v7 L162),research_pdca/triple/code/engine.py:205; research_pdca/triple/DESIGN.md:58
+flip line choice among several,"most touches, then closest to pattern low",filled_by_ai,,research_pdca/triple/code/engine.py:251-253
+stop position,"min(78.6%, pattern low) - buffer, same for all patterns including inverse H&S",contradicts,「右肩の山(または谷)の少し外側」(doctrine_v7 L217) / 「78.6% を実体で抜けた外側」(doctrine_v7 L220) | note: inverse H&S stop should be at right shoulder; code goes beyond head or 78.6%,research_pdca/triple/code/engine.py:278; research_pdca/triple/DESIGN.md:85
+stop buffer,0.1 ATR(H1),filled_by_ai,「**S7** Stop buffer」(LEDGER L193),research_pdca/triple/code/engine.py:278; research_pdca/triple/code/engine.py:346; research_pdca/triple/DESIGN.md:161
+target choice,"nearest obstacle above entry: wave high H, D1/W1 line, or H1 line; measured move only recorded",filled_by_ai,「波形のメジャード・ムーブ、または直近の主要S/R」(doctrine_v7 L348) / 「**S25** Which target wins」(LEDGER L230),research_pdca/triple/code/engine.py:289-296; research_pdca/triple/DESIGN.md:86
+H1 obstacle line definition,"2+ H1 highs within 0.5 ATR(H1), 480 bars",filled_by_ai,,research_pdca/triple/code/engine.py:292-295; research_pdca/triple/code/engine.py:199-201
+measured move formula,neck + (neck - pattern low),filled_by_ai,"note: material names measured move, gives no formula; record only",research_pdca/triple/code/engine.py:347
+minimum RR,2.0,material,「**rr_minimum:** 2.0」(doctrine_v7 L222),research_pdca/triple/code/engine.py:483
+wall distance multiple,3 x ATR,material,「直上/直下 ATR×3 以内なら強制 HOLD」(doctrine_v7 L31),research_pdca/triple/code/engine.py:484
+wall ATR timeframe,H1,filled_by_ai,「**S3** ATR×3」(LEDGER L184),research_pdca/triple/code/engine.py:348; research_pdca/triple/DESIGN.md:93
+D1/W1 major line definition,"3+ pivots within 0.5 ATR(D1), all history, D1 and W1 separately",filled_by_ai,「3点以上=強、2点以下=弱」(doctrine_v7 L163) | note: only the 3 comes from material,research_pdca/triple/code/engine.py:184-197; research_pdca/triple/DESIGN.md:93
+round number step,0.01 (non-JPY) / 1.00 (JPY),filled_by_ai,"「心理的節目価格(例: 1.10000, 160.00, 100.00)」(doctrine_v7 L540) | note: examples only; no step given",research_pdca/triple/code/engine.py:47; research_pdca/triple/code/engine.py:300; research_pdca/triple/DESIGN.md:94
+news window,±60 minutes,filled_by_ai,「重要指標発表前60分 / 後60分 = 強制 HOLD」(doctrine_v7 L47) / 「発表前後30分は新規エントリー不可」(doctrine_v7 L428) | note: 60 is written but conflicts with 30; CORE K04 says owner must choose,research_pdca/triple/code/engine.py:317; research_pdca/triple/DESIGN.md:95
+news events covered,"FOMC BOJ ECB BOE, US NFP, US CPI only; no GDP/PMI/PCE/speeches",contradicts,「当日の主要経済指標発表予定 (NFP/CPI/GDP/PMI 等)」(doctrine_v7 L40),research_pdca/triple/code/engine.py:11; research_pdca/triple/code/engine.py:16-22; research_pdca/triple/DESIGN.md:116
+news scope by pair,every event applied to every pair,filled_by_ai,,research_pdca/triple/DESIGN.md:95; research_pdca/triple/code/engine.py:305-317
+events with unknown time / unscheduled,unverified or date_only blocks whole UTC day; unscheduled counts only after it happens,filled_by_ai,,research_pdca/triple/code/engine.py:19-22; research_pdca/triple/code/engine.py:313-317
+crisis size multiple,range >= 3 x ATR,material,「ATR×3以上の急落/急騰検出」(doctrine_v7 L76),research_pdca/triple/code/engine.py:322
+crisis measurement,"single H1 bar, last 24 hours, previous bar ATR",filled_by_ai,「**S3** ATR×3」(LEDGER L184) / 「**S17** When crisis mode ends」(LEDGER L214),research_pdca/triple/code/engine.py:319-322; research_pdca/triple/DESIGN.md:96
+crisis action,skip both directions,filled_by_ai,「逆張りエントリー全面禁止」(doctrine_v7 L82) / 「トリプル根拠揃いでも見送り推奨」(doctrine_v7 L83) | note: material recommends skip; after a spike is silent (S29),research_pdca/triple/code/engine.py:486
+intervention band,no USDJPY buy at entry >= 158.0,material,「介入リスク帯(USD/JPY 158超)では新規ロング(円売り)を控え」(doctrine_v7 L49) | note: code uses >= where text says 超,research_pdca/triple/code/engine.py:323; research_pdca/triple/code/engine.py:487
+official statements / central bank / fundamental direction,"not checked, never blocks",contradicts,「要人発言エスカレーション語彙」(doctrine_v7 L48) / 「ファンダメンタルズで大きな方向・危険イベントを見る」(owner_10steps L11),research_pdca/triple/code/engine.py:356; research_pdca/triple/DESIGN.md:114-116
+pre-trade 6-item checklist,reduced to: line exists and stop exists,contradicts,「全て YES でない場合は WAIT/HOLD に倒す」(doctrine_v7 L228),research_pdca/triple/DESIGN.md:98; research_pdca/triple/code/engine.py:476-488
+5-axis count and divergence,not computed,contradicts,「の5軸でも別途カウント」(doctrine_v7 L336),research_pdca/triple/DESIGN.md:106; research_pdca/triple/DESIGN.md:250
+MA period (tag),SMA 20 on H1,filled_by_ai,「**S6** Indicator parameters」(LEDGER L191),research_pdca/triple/code/engine.py:325; research_pdca/triple/code/engine.py:352; research_pdca/triple/DESIGN.md:104
+MA slope lookback (tag),5 bars,filled_by_ai,,research_pdca/triple/code/engine.py:352
+MA used as gate,tag only,contradicts,"「MA整合がない方向のエントリーは原則 HOLD」(doctrine_v7 L300) | note: owner text says indicators are support only (C27), so this may be allowed; owner not asked",research_pdca/triple/code/engine.py:352; research_pdca/triple/DESIGN.md:104
+build-up (tag),"12 bars before break, rising 2-2 lows, 2 or more",filled_by_ai,「ブレイク直前に安値切り上げ/高値切り下げ」(doctrine_v7 L134),research_pdca/triple/code/engine.py:326-328; research_pdca/triple/DESIGN.md:105
+build-up used as gate,tag only,contradicts,「3サイン揃いを必ず確認」(doctrine_v7 L144),research_pdca/triple/code/engine.py:353; research_pdca/triple/DESIGN.md:105
+trendline period and timeframe,"H1, last 240 bars, support side only",filled_by_ai,,research_pdca/triple/code/engine.py:368-376; research_pdca/triple/DESIGN.md:108
+trendline anchor,lowest low of the period,material,「最小値がろうそくの本数20以上離れていて」(owner_messages L242),research_pdca/triple/code/engine.py:373
+trendline minimum point distance,2nd point >= 20 bars from anchor,material,「最小値がろうそくの本数20以上離れていて」(owner_messages L242),research_pdca/triple/code/engine.py:377
+trendline touch count,2 or more besides end points,material,「タッチ数が2回(期間の最初と最後は無視」(owner_messages L242),research_pdca/triple/code/engine.py:388
+trendline touch spacing,touches >= 5 bars from end points and from each other,filled_by_ai,note: not in owner rule or DESIGN,research_pdca/triple/code/engine.py:386
+trendline touch tolerance,0.25 ATR(H1),filled_by_ai,"「タッチも完全に触れてなくてもある程度近くてもいいかなと思う」(owner_messages L243) | note: owner gave no number (S1, K19)",research_pdca/triple/code/engine.py:385; research_pdca/triple/DESIGN.md:108
+trendline body-cross rejection,close below line by > 0.25 ATR(H1) rejects (only up to 2nd point),filled_by_ai,「**C7** Candle bodies crossing a line.」(LEDGER L127),research_pdca/triple/code/engine.py:382; research_pdca/triple/DESIGN.md:108
+trendline choice,steepest,material,「傾きが多い方と最小値なら出来るだけ最小なる方のみを線とする」(owner_messages L245),research_pdca/triple/code/engine.py:388
+trendline match distance (tag),0.5 ATR(H1) from pattern low,filled_by_ai,,research_pdca/triple/code/engine.py:330; research_pdca/triple/DESIGN.md:108
+trendline used in decision,tag only,contradicts,「Slanted lines must actually be drawn and used」(CORE.csv L23),research_pdca/triple/code/engine.py:330; research_pdca/triple/DESIGN.md:108
+warm-up minimums,H1 >= 40 bars; pattern timeframe bar index >= 100,filled_by_ai,,research_pdca/triple/code/engine.py:421; research_pdca/triple/code/engine.py:452
+R1 variant,W1 only needs to be not opposite,filled_by_ai,「下位足シグナルが上位足ダウと不一致なら強制 HOLD」(doctrine_v7 L30),research_pdca/triple/code/engine.py:479; research_pdca/triple/DESIGN.md:173
+R2 variant,D1 range allowed,material,「またはd1がレンジで h4が一方向」(doctrine_v7 L264),research_pdca/triple/code/engine.py:478; research_pdca/triple/DESIGN.md:174
+R3 variant,"1 ceiling touch, no 3-touch total",contradicts,「①天井に2度抑えられる」(doctrine_v7 L460) | note: diagnostic variant,research_pdca/triple/code/engine.py:482; research_pdca/triple/code/engine.py:249; research_pdca/triple/DESIGN.md:175
+R4 variant,no confirmation-body requirement,material,「中型以上の実体足(ATRの1倍以上)が望ましい」(doctrine_v7 L412),research_pdca/triple/code/engine.py:481; research_pdca/triple/DESIGN.md:176
+R5 variant,round number not a wall,contradicts,「D1/W1 の主要ライン(レジサポ・キリ番)」(doctrine_v7 L31) | note: diagnostic variant,research_pdca/triple/code/engine.py:484; research_pdca/triple/DESIGN.md:177
+R6 variant,no RR minimum,contradicts,「**2.0未満なら final_status を HOLD に強制降格**」(doctrine_v7 L352) | note: declared diagnostic only,research_pdca/triple/code/engine.py:483; research_pdca/triple/DESIGN.md:178
+R7 variant,2 axes (no flip line),material,「`2軸`: ダブル根拠 = 候補(ロット控えめ)」(doctrine_v7 L109),research_pdca/triple/code/engine.py:482; research_pdca/triple/DESIGN.md:179
+R8 variant,zone 38.2-61.8% counts as fib axis,filled_by_ai,「1/3ロットの分割買い推奨」(doctrine_v7 L122) / 「**S28** (added) Does a 38.2% arrival count as the fib axis」(LEDGER L236),research_pdca/triple/code/engine.py:12; research_pdca/triple/code/engine.py:476; research_pdca/triple/DESIGN.md:180
+one-miss table / funnel stages,F0-F12 order with cumulative conditions,filled_by_ai,note: reporting design,research_pdca/triple/code/engine.py:491-492; research_pdca/triple/DESIGN.md:186-204
+sample chart count and selection,all if <= 30 else 30 evenly spaced in time,filled_by_ai,,research_pdca/triple/DESIGN.md:217
+chart windows,"H4 about 120 bars (D1 if wave > 150), H1 up to 480, lower about 80; right 15% blank; about 5 lines per panel",filled_by_ai,,research_pdca/triple/DESIGN.md:209-214
+chart format,"1080x1920 PNG, IPAGothic, white, hollow/grey candles",filled_by_ai,,research_pdca/triple/DESIGN.md:209

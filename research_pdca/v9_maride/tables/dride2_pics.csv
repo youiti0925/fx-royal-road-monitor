@@ -1,0 +1,26 @@
+# long_pull=1, ok2x_p1_g1=1, not in dride_pics.csv; first such entry of each month, then (if < 24 months) last such entry of months, earliest first. row = 0-based data row of dride2_entries.csv
+picture,row
+Q01.png,2
+Q02.png,26
+Q03.png,35
+Q04.png,59
+Q05.png,102
+Q06.png,110
+Q07.png,129
+Q08.png,165
+Q09.png,195
+Q10.png,225
+Q11.png,241
+Q12.png,260
+Q13.png,296
+Q14.png,310
+Q15.png,328
+Q16.png,349
+Q17.png,374
+Q18.png,415
+Q19.png,433
+Q20.png,450
+Q21.png,476
+Q22.png,507
+Q23.png,526
+Q24.png,563

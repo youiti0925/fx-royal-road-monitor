@@ -1,0 +1,13 @@
+﻿side,i,p,swing,hwave,n,g2_flip,g3_ma,g4_osc,g5_pa,time,rr_top,stop_untraded,ma_up_over_w,ma_not_pierced
+1,2764,2760,2752,171,5,True,True,True,True,2022-02-10 17:30:00,1.44,True,False,False
+1,4285,4285,4271,260,5,True,True,True,True,2022-03-04 13:45:00,0.21,True,True,False
+1,8300,8298,8291,502,5,True,True,True,True,2022-05-03 09:30:00,0.89,True,True,False
+1,22464,22460,22429,1384,5,True,True,True,True,2022-11-25 01:15:00,-0.29,False,True,False
+1,44856,44856,44848,2710,5,True,True,True,True,2023-10-25 17:15:00,0.05,True,True,False
+1,56112,56108,56092,3512,5,True,True,True,True,2024-04-10 13:45:00,-0.08,True,True,False
+1,57242,57242,57229,3582,5,True,True,True,True,2024-04-26 08:15:00,0.34,True,True,False
+1,83304,83302,83282,5136,5,True,True,True,True,2025-06-17 08:30:00,0.59,True,False,False
+-1,32725,32724,32707,2038,5,True,True,True,True,2023-04-25 07:15:00,0.49,True,True,False
+-1,32729,32725,32707,2038,5,True,True,True,True,2023-04-25 08:15:00,0.05,True,True,False
+-1,60528,60527,60512,3614,5,True,True,True,True,2024-06-13 14:15:00,2.33,True,True,False
+-1,75033,75033,75026,4665,5,True,True,True,True,2025-02-17 00:00:00,0.09,True,True,False

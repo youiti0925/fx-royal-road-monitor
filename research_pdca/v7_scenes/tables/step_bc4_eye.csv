@@ -1,0 +1,17 @@
+name,blind,seen_before,eye_stops,eye_breaks
+BC4_01,R03,yes,2,1
+BC4_02,R09,yes,2,2
+BC4_03,R14,yes,2,2
+BC4_04,R13,yes,2,1
+BC4_05,R02,yes,1,2
+BC4_06,R10,yes,1,2
+BC4_07,R07,yes,2,1
+BC4_08,R06,yes,2,3
+BC4_09,R12,no,3,1
+BC4_10,R05,no,2,2
+BC4_11,R16,no,3,2
+BC4_12,R04,no,2,2
+BC4_13,R11,no,3,1
+BC4_14,R08,no,1,2
+BC4_15,R01,no,2,0
+BC4_16,R15,no,2,1

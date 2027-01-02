@@ -1,0 +1,95 @@
+item,value,class,material_quote,where_used
+currency pairs,"EURUSD, GBPUSD, USDJPY, AUDUSD, EURJPY",filled_by_ai,,research_pdca/wave2/code/w2data.py:18; research_pdca/imgfilter/make_part2.py:26; research_pdca/imgcontext/DESIGN.md:33
+timeframes of the pattern,"M15, H1, H4 only (no M5)",contradicts,M5/M15上で形成中の反転形 / 5分でもいいのでは,research_pdca/imgfilter/make_part2.py:16; research_pdca/imgcontext/DESIGN.md:33
+study period,2022-01-01 to 2025-07-01,filled_by_ai,,research_pdca/imgfilter/make_part2.py:17-18; research_pdca/imgcontext/make.py:33; research_pdca/imgcontext/DESIGN.md:23
+6 time blocks and their edges,"2022-01/08, 2023-03/10, 2024-05/12, 2025-07",filled_by_ai,,research_pdca/imgfilter/make_part2.py:17-18; research_pdca/imgcontext/DESIGN.md:48
+price side of the bars,bid candles on UTC boundaries; 4h and merged candles not tied to a broker day,filled_by_ai,,research_pdca/wave2/code/w2data.py:50-58
+data cleaning: weekend rows dropped,Fri 17:00 to Sun 17:00 New York,filled_by_ai,,research_pdca/code/data.py:67-70
+"exclude the 120 entries read before, and overlaps with them",120; span overlap on same pair,filled_by_ai,,research_pdca/imgcontext/make.py:47-54
+exclude short history,fewer than 60 large candles,filled_by_ai,,research_pdca/imgcontext/make.py:55; research_pdca/imgcontext/DESIGN.md:42
+exclude stop not beyond decision close,side*(close-stop) <= 0,filled_by_ai,,research_pdca/imgcontext/make.py:58-61
+sample size and copies,440 originals + 40 copies = 480 (design said 480 + 40),filled_by_ai,,research_pdca/imgcontext/make.py:31-32
+cell quotas,6 blocks x 5 pairs; 14 or 15 per cell; 3-pass fill,filled_by_ai,,research_pdca/imgcontext/make.py:66-115
+random seeds,2026122311 to 2026122316,filled_by_ai,,research_pdca/imgcontext/make.py:28; research_pdca/imgcontext/score.py:23
+swing definition used to find patterns,ATR zigzag at 1.5 / 3 / 6 ATR (3 levels),contradicts,スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義。,src/fx_monitor/structure/waves.py:24; research_pdca/wave2/code/skeleton.py:10
+ATR period for detection,14,material,Average True Range (14期間),src/fx_monitor/structure/waves.py:25
+ATR method and warm-up,Wilder smoothing; valid from bar 70,filled_by_ai,,"src/fx_monitor/structure/waves.py:26,105-129"
+zigzag price floor,2 x 1.2 pip tick + 0.6 pip spread,filled_by_ai,,"src/fx_monitor/structure/waves.py:27-28,39,172"
+gap rule,gap over 1800 s: no pivot confirmed on that bar,filled_by_ai,,"src/fx_monitor/structure/waves.py:31,209"
+pattern families,double top/bottom and head-and-shoulders only; no triple top/bottom,contradicts,下位足の反転パターン(ダブルトップ/ボトム、トリプル、三尊、逆三尊),research_pdca/wave2/code/events.py:9; research_pdca/imgfilter/make_part2.py:32
+G1 pattern width,10 to 150 bars,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:10,56"
+G2 minimum pattern height,2.5 ATR,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:10,57"
+G3 equality of the two tops / shoulders,difference <= 0.25 x pattern height,contradicts,2山の高値差はATRの0.5倍以内が目安。,"research_pdca/wave2/code/det_geo.py:10,59-66"
+G4 left/right time symmetry,ratio 1/3 to 3,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:10,67"
+G5 move into the pattern,>= 1.5 x height,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:11,68"
+G5/G6 lookback,"min(3 x width, 300) bars",filled_by_ai,,research_pdca/wave2/code/det_geo.py:51-52
+G6 pattern is the extreme of the lookback,peak >= highest of lookback,filled_by_ai,,research_pdca/wave2/code/det_geo.py:69-70
+G7/G8 closes must not cross the neckline early or the peak,0 tolerance,filled_by_ai,,research_pdca/wave2/code/det_geo.py:71-73
+quality score threshold and formula,q >= 0.5; geometric mean of 5 sub-scores,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:11,23-25,74-79"
+clean-shape band (sub-score),close within 0.5 ATR of the pivot polyline,filled_by_ai,,research_pdca/wave2/code/det_geo.py:15-20
+head-and-shoulders head height,>= 0.15 x height,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:11,61"
+head-and-shoulders neckline slope limit,<= 0.5 x height / width,filled_by_ai,,"research_pdca/wave2/code/det_geo.py:11,62"
+duplicate pattern removal,"tops within max(2 bars, 5% of width), last 60 compared, keep earliest",filled_by_ai,,research_pdca/wave2/code/events.py:121-150
+break is judged on the close,body close beyond the neckline,material,実体クローズでブレイクされて初めて成立とみなす。,research_pdca/wave2/code/events.py:85
+break margin,0.1 ATR,contradicts,実体抜けの幅は ATR×0.3 以上を目安。,research_pdca/wave2/code/events.py:85
+next-candle continuation after the break,not checked,contradicts,次足の方向継続(フェイク除外),research_pdca/wave2/code/events.py:85-87
+time limit for the neckline break,within 2 x width bars after pattern forms,filled_by_ai,,"research_pdca/wave2/code/events.py:61,81,89"
+pattern cancelled before the break by a wick beyond its extreme,any high/low beyond the top/bottom,contradicts,ヒゲのみの抜けは崩れと見なさない。,research_pdca/wave2/code/events.py:82-83
+pattern cancelled after the break,"close back 0.5 ATR through the neckline, or wick past the extreme",filled_by_ai,,research_pdca/wave2/code/events.py:106-108
+entry is taken on the retest of the neckline,retest (E2) entry,material,ブレイク後、ネックラインまで戻って反発したか,research_pdca/wave2/code/events.py:109-115; research_pdca/imgcontext/DESIGN.md:33
+retest touch window,24 bars after the break,filled_by_ai,,research_pdca/wave2/code/events.py:110
+retest touch tolerance,wick within 0.2 ATR of the neckline,filled_by_ai,,research_pdca/wave2/code/events.py:111-113
+retest depth and number of returns,not tested,contradicts,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/wave2/code/events.py:104-117
+confirmation candle,any close back on the break side; no size or candle type,contradicts,ブレイク方向への中型実体足(ATR×1.0以上)が出現したか。,research_pdca/wave2/code/events.py:114-115
+stop placed beyond the last pattern extreme,second top / right shoulder,material,右肩の山(または谷)の少し外側,research_pdca/wave2/code/events.py:100-101
+stop buffer,0.3 ATR,filled_by_ai,,research_pdca/wave2/code/events.py:101
+"measured-move target computed (stored, not traded)",neckline +/- height,material,波形のメジャード・ムーブ,research_pdca/wave2/code/events.py:102
+primary target,1.0 x risk,contradicts,RR 1:2以上,research_pdca/imgcontext/score.py:109; research_pdca/imgcontext/make.py:139; research_pdca/imgcontext/DESIGN.md:145
+second target,1.5 x risk,contradicts,2.0未満なら final_status を HOLD に強制降格,research_pdca/imgcontext/score.py:109; research_pdca/imgcontext/DESIGN.md:146
+minimum reward/risk filter,none,contradicts,**rr_minimum:** 2.0,research_pdca/imgcontext/score.py:109-116
+entry price,first 1-minute open (ask/bid) after the confirming close,material,ネックライン回帰時、または確認足のクローズ近辺。,"research_pdca/code/sim.py:30-44,84-85"
+trade time limit,3 x width bars,filled_by_ai,,research_pdca/imgcontext/score.py:114
+forced exit at week end,last bar of the week,filled_by_ai,,"research_pdca/code/sim.py:50-51,81-82"
+maximum entry delay,60 minutes,filled_by_ai,,"research_pdca/code/sim.py:13,34"
+no entry near week open / close,2 hours,filled_by_ai,,research_pdca/code/sim.py:36-43
+same bar hits stop and target; gap through stop,stop wins; fill at worse open,filled_by_ai,,research_pdca/code/sim.py:73-78
+cost per trade,0.3 pips,filled_by_ai,,"research_pdca/code/sim.py:12,125; research_pdca/imgcontext/score.py:116"
+higher-timeframe direction filter,none (W1/D1/H4/H1 Dow not judged; counter-trend entries taken),contradicts,下位足シグナルが上位足ダウと不一致なら強制 HOLD,research_pdca/imgfilter/make_part2.py:22-43
+wall ahead filter,none,contradicts,D1/W1 の主要ライン(レジサポ・キリ番)が直上/直下 ATR×3 以内なら強制 HOLD,research_pdca/imgcontext/make.py:44-63
+news release filter,none,contradicts,60分以内の高インパクト指標,research_pdca/imgcontext/make.py:44-63
+number of confluence axes required,"pattern axis only (no Fibonacci, no flip line); 1-axis entries taken",contradicts,`1軸以下`: 見送り,research_pdca/imgfilter/make_part2.py:32; research_pdca/imgcontext/make.py:44-63
+session hours filter,none,filled_by_ai,,research_pdca/imgcontext/make.py:44-63
+large-candle grouping,"M15 x16, H1 x24, H4 x6; nothing above daily",filled_by_ai,,research_pdca/imgcontext/make.py:29; research_pdca/imgcontext/DESIGN.md:74
+large chart length,"max 120, min 60 candles",filled_by_ai,,research_pdca/imgcontext/render.py:13; research_pdca/imgcontext/make.py:55
+pattern chart window,"round(1.5 x width) before first point, clipped 30 to 300",filled_by_ai,,research_pdca/imgcontext/make.py:126
+pattern chart max candles,120 (merged),filled_by_ai,,"research_pdca/imgcontext/render.py:13,34-36"
+picture layout,"1800x800, 8 empty slots, S/T lines 12% and 30% of panel, arrow 70 px, 5% padding, blue band",filled_by_ai,,"research_pdca/imgcontext/render.py:14-16,42,78,95,97,115"
+levels and moving average drawn for the reader,"none drawn except neckline, stop, 1.0R target",filled_by_ai,,research_pdca/imgcontext/render.py:39-115; research_pdca/imgcontext/DESIGN.md:78
+twin ATR period,14 large candles (simple mean),material,Average True Range (14期間),research_pdca/imgcontext/make.py:150-151
+twin_a trend measure,"SMA20 now minus SMA20 10 candles ago, divided by ATR",filled_by_ai,,research_pdca/imgcontext/make.py:152
+twin_b/e swing size,"5 candles each side (material lists 2-2, 5-5, 10-10 and does not say which)",filled_by_ai,,research_pdca/imgcontext/make.py:154-158
+twin_b/e level set and twin_b formula,all 5-5 swings + highest/lowest; -distance/risk; none = -99,filled_by_ai,,research_pdca/imgcontext/make.py:153-163
+twin_c shape measure,detector's own quality,filled_by_ai,,research_pdca/imgcontext/make.py:171
+twin_d neckline measure,"break distance minus deepest return, in ATR",filled_by_ai,,research_pdca/imgcontext/make.py:164-168
+twin_e room cap,capped at 3 stop distances; none = 3,filled_by_ai,,research_pdca/imgcontext/make.py:169-170
+twin_total,equal-weight mean of 5 percentile ranks,filled_by_ai,,research_pdca/imgcontext/score.py:92-94; research_pdca/imgcontext/DESIGN.md:140
+score scale and weights,"5 items x 0/5/10/15/20, equal weight, total 0-100",filled_by_ai,,"research_pdca/imgcontext/RUBRIC.md:15,71; research_pdca/imgcontext/score.py:58-59"
+a TREND point anchors,20/15/10/5/0; stalled = last quarter,filled_by_ai,,research_pdca/imgcontext/RUBRIC.md:18-25
+b LEVEL touch count for full points,turned 2 or more times = 20,contradicts,3点以上=強、2点以下=弱,research_pdca/imgcontext/RUBRIC.md:31-32
+b LEVEL distance bands,'at' = within 1 stop distance; 1-2 = 10; over 2 = 5; nothing = 0,filled_by_ai,,"research_pdca/imgcontext/RUBRIC.md:29,34-36"
+c SHAPE anchors,full/one flaw/two flaws/wiggles/none; no numbers,filled_by_ai,,research_pdca/imgcontext/RUBRIC.md:38-46
+d NECKLINE anchors,4 parts; 3 or more crossings = 5 points,filled_by_ai,,research_pdca/imgcontext/RUBRIC.md:48-58
+e ROOM point bands,2 stop distances / T line / half stop distance,filled_by_ai,,research_pdca/imgcontext/RUBRIC.md:60-67
+grouping context and pattern,"context a+b+e (0-60), pattern c+d (0-40)",filled_by_ai,,research_pdca/imgcontext/score.py:60; research_pdca/imgcontext/DESIGN.md:122
+reader setup,"run: 6 sessions of 80 pictures (design: 8 of 65); 5 copies per block, 20 positions apart",filled_by_ai,,"research_pdca/imgcontext/make.py:31-32,190-223; research_pdca/imgcontext/score.py:91"
+invalid answers limit,more than 10 unread originals voids the study,filled_by_ai,,"research_pdca/imgcontext/score.py:58,90"
+high/low groups,"top and bottom floor(n/3), ties random",filled_by_ai,,"research_pdca/imgcontext/score.py:40-47,91"
+reader reliability threshold,mean abs difference <= 12.5 and Spearman >= 0.5,filled_by_ai,,research_pdca/imgcontext/score.py:84
+PASS rule,"D > 0, 95% interval above 0, high third mean R > 0, reliable",filled_by_ai,,research_pdca/imgcontext/score.py:181-182
+DIRECTIONAL threshold,D >= +0.15R,filled_by_ai,,research_pdca/imgcontext/score.py:183
+intervals,"bootstrap 10,000, ISO-week clusters, 95%, Wilson z=1.96",filled_by_ai,,"research_pdca/imgcontext/score.py:23,127-161"
+multiple-test correction,"Holm over 15 tests, 0.05",filled_by_ai,,research_pdca/imgcontext/score.py:219-223
+win rate shown with break-even win rate,(-mean loss)/(mean win - mean loss),material,損益分岐って？,research_pdca/imgcontext/score.py:152
+old acceptance threshold,total >= 60 versus < 60,filled_by_ai,,research_pdca/imgcontext/score.py:230
+descriptive splits,2022-23 vs 2024-25H1; 10 best losers and 10 worst winners,filled_by_ai,,research_pdca/imgcontext/score.py:228-239
+frozen rule threshold T*,"median of lowest high-third total, rounded up to multiple of 5",filled_by_ai,,research_pdca/imgcontext/score.py:242-243

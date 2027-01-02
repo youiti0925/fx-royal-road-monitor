@@ -1,0 +1,56 @@
+項目,要素,要求の原文,列,コード,○,×,絵,状態,理由と付け方
+K05,1,When officials use escalation wording,K05,v7_guard/code/d05_06.py:138-146,1728,0,CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版)。K05×の絵は重ねの行,×が3未満,"決まりと期間のせい。直近24時間の大臣の強い言葉に当たる買いは全2,744行で2行(重ねの組)。主は0"
+K05,2,"or price is near the intervention band (USD/JPY 158-162), the yen-selling (long) side is forbidden",K05,v7_guard/code/d05_06.py:138,1728,0,無し(158円以上の場面が無い),×が3未満,期間のせい。この期間の買いの値段は158に届かない。上の端162は見ていない
+K05,3,if statement data is not collected the study says so,K05(分からない)・K05_announced,step_bg2_table.py,1726,2,無し,有る,分からないは今の主で0。×2は別の版の列
+K05,4,and flags yen pairs,K05_yen_flag(まとめ表に無い),step_bh_table.py:88,,,step_bh/BH_01〜12(K05の欄は判定していない),無い,今の列は「記録が無い時の印」で古い(主に263行残るが記録は後で埋まった)。資料の言葉だけなら:通貨の組に円があれば印。表の場面はドル円だけなら全部印
+K06,1,"During a sharp fall (crisis), no counter-trend buy on the first rebound (""do not catch the falling knife"")",K06,v7_guard・step_bs_k06.py:14,1599,129,CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版),一部,「最初の戻り」を数える列は無い。急落中の買いを全部×。資料の言葉だけなら:急落の印がある間の逆張り買い=×(何番目かは定義が無い)
+K06,2,"""do not catch the falling knife""",K06・k06_crash_mark(表に無い),step_bs_k06.py:12-14 / step_bh_table.py:91,1599,129,CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版);BH_01〜12,有る,急落の大きさは24時間とH4のATR3倍(AIの仮)。3日・5日の列は step_bh にある
+K06,3,normal technical judgement is switched off,無し,v7_scenes/code/items45.py:153,,,無し,無い,急落中でも他の項目は普通に○×。資料の言葉だけなら:K06の急落の印の行に「通常の判定は無効」の列を足す(行は残す)
+K06,4,What applies after a sharp spike upward is not written,K06(売りは×にしない),step_bs_k06.py / step_ck_build.py:130,1599,129,CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版),有る,急騰の後は資料に書いていない。売りは×にならない
+K13,1,"Market structure is classified by Dow theory from confirmed swing highs and lows (HH, HL, LH, LL)",K13・K13_why・k13_*_swings,v7_items/code/items.py:149 / step_bi_table.py:278,1728,0,"CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版);step_bi/BI_03,10",有る,
+K13,2,"into uptrend, downtrend or range on each timeframe","K13(記録。全部○)/ k13_w,d,h4,h1,m15,m5(まとめ表に無い)",step_bi_table.py:278,1728,0,"step_bi/BI_03(半分),10(合う)",×が3未満,決まり(FIX_HISTORY 185:記録の項目)。足ごとの列は分類あり/決まらない = 週1651/77 日1613/115 4時間1533/195 1時間1542/186 15分1613/115 5分1667/61。これを○×にすれば両方出る
+K13,3,and the swings used are drawn,K13_why・k13_*_swings,step_bi_table.py:278,,,"step_bi/BI_03,10(2枚)",有る,○×の列は作らず、絵で確かめる要素
+K14,1,A trend continues until the last pullback low (or last rally high) is broken by a candle body close,K14(場面の足)。k14_m5/h4/d_held は表に無い,step_bt_k14.py:21 / items.py:159,1031,697,"CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版);BI3_01,04;BI_03,10",有る,上の足の崩れの○/×(まとめ表に無い):5分 1025/703 4時間 928/800 日 784/944
+K14,2,a wick alone is not a break,無し(式が終値を使う),items.py:159・step_bt_k14.py:16-21,,,無し,無い(確かめの例),CORE の確かめは「ひげだけの抜けは崩れでない」の試験例。その試験が tests にも check にも見つからない
+K20,1,Added conditions must not delete the owner line rule,K20 / k20_no_loss_true(表に無い),items.py:220 / step_bi3_table.py:147,76,1566,"CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25);BI3_02,05",有る,k20_no_loss_true(線の1680行)○73 ×1521
+K20,2,or make needed lines disappear,k20_lines_owner・k20_scene_line_lost(表に無い),step_bi3_table.py:147,,,"BI3_02(半分),05(合う)",一部,消えた線の本数はある。「必要な線が消えた」の○×は場面の線と型の線だけ
+K22,1,Slanted lines must actually be drawn and used,K22・K22_by,step_bm3_build.py:99-100,642,1086,"CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25);BI_04,11;BI2_05,06",有る,
+K22,2,"support, resistance, horizontal lines, trendlines and necklines are all part of the line analysis, not horizontal levels only","k22_support,resistance,horizontal,slant,neck(表に無い)",step_bi_table.py:106-115,1726,2,"BI_04(いいえ),11(いいえ);BI2_05(合う),06(半分)",まとめ表に無い,「ある」の列はほぼ全部ある(支え・抵抗の×は2行、水平の×は0。線は探せばほぼ必ず出るため)。近さ2ATRの列(線1680行)なら 水平1669/11 斜め546/1134 首406/1274
+K23,1,A horizontal line is adopted only after the 4 filters,K23,step_cl_build.py:143-150,15,1579,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25);step_cl/CL_01〜18,有る,通らない線の場面も残る(M524)。4つ全部の○は15
+K23,2,drawable on a higher timeframe,bc_a_c1(step_bc5。まとめ表に無い),step_bc2_table.py(bc_a),1191,358,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25)(4つの内訳は文で出る),まとめ表に無い,上の足で引ける。場面の線(a)だけ。表の K23 は一瞬のひげを除いた数え直し(bc5_a_n_1_k05)と役割の線で決めるので、この列とは数え方が違う
+K23,3,3 or more touches (2 or fewer is weak),bc_a_c2(step_bc5。まとめ表に無い),step_bc2_table.py(bc_a),1086,463,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25)(4つの内訳は文で出る),まとめ表に無い,3回以上。場面の線(a)だけ。表の K23 は一瞬のひげを除いた数え直し(bc5_a_n_1_k05)と役割の線で決めるので、この列とは数え方が違う
+K23,4,near a round number,bc_a_c3(step_bc5。まとめ表に無い),step_bc2_table.py(bc_a),636,913,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25)(4つの内訳は文で出る),まとめ表に無い,キリ番の近く。場面の線(a)だけ。表の K23 は一瞬のひげを除いた数え直し(bc5_a_n_1_k05)と役割の線で決めるので、この列とは数え方が違う
+K23,5,and broken fewer than 3 times,bc_a_c4(step_bc5。まとめ表に無い),step_bc2_table.py(bc_a),468,1081,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25)(4つの内訳は文で出る),まとめ表に無い,抜けが3回未満。場面の線(a)だけ。表の K23 は一瞬のひげを除いた数え直し(bc5_a_n_1_k05)と役割の線で決めるので、この列とは数え方が違う
+K25,1,Inside a converging formation (between an upper and a lower line) there is no entry,K25 / K25_fix(step_cx2b。表に無い),items.py:364 / step_bm3_build.py:101 / step_cx2b.py,138,105,"CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25);BI_04,11",一部,直し(名前の無い2本の組は対象外)が表に入っていない。K25_fix なら○110 ×94。内側の行は消さず印
+K25,2,direction is judged only after one of the two lines is broken,K25_side(表に無い),step_bf2_table.py,93,70,CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25),まとめ表に無い,どちらに抜けても K25 は○。入る向きに抜けたかは K25_side
+K27,1,"""It broke, so buy/sell"" is forbidden",K27,items.py:394,212,1516,"CX2a_01〜10(10枚。描き直し後 合う8・半分2=K25);BI_07,13,16;BI2_07,08",有る,×の行も残る(M524)
+K27,2,build-up before the break,k27_squeeze_10 / k27_squeeze_body_10(表に無い),step_bi_table.py:250-257 / step_bi2_table.py,898,830,"BI_07(半分),13・16(合う);BI2_07(半分),08(合う)",まとめ表に無い,実体の版(線1680行)○837 ×843
+K27,3,same direction as the higher timeframe,k27_dir_brk(表に無い),step_bi_table.py:263,680,1000,"BI_07,13,16",まとめ表に無い,線の1680行
+K27,4,stops piled beyond the line,k27_stops_other(表に無い),step_bi_table.py:258-262,912,816,"BI_07,13,16",まとめ表に無い,
+K31,1,price has reached the 50-61.8% retracement zone,K31 / k31C_past618_fix(表に無い),items.py:486 / step_bi3_table.py,90,719,"CX1_01〜12(12枚。合う11・半分1=K10。場面の時刻の版);BI_02,09,15;BI2_01,02;BI3_03,06",有る,61.8%を通り過ぎた(線1680行)○37 ×752
+K31,2,of the latest trend leg,K31 / k31A_in_zone・k31B_in_zone(表に無い),step_bi_table.py:142-161,124,522,"BI_02(半分),09(いいえ),15(合う);BI2_01,02(合う)",有る,A=最後の一区切り(ここの数)。B=○85 ×724。どちらにするか未決なら両方残す(M626)
+K31,3,"the Fibonacci is drawn low to high in an uptrend and high to low in a downtrend, never the other way",無し(作りの決まり),v7_reading/code/read.py:185,,,CX1・BI_02(脚と帯を描いている),有る,○×の要素でない
+K33,1,a lower-timeframe reversal pattern (double top/bottom,K33・K38_name,step_cl_build.py:124-139 / v7_reading/code/read.py:528,113,1469,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg/CG_01〜16,有る,まだ146
+K33,2,"triple top/bottom, head-and-shoulders, inverse head-and-shoulders",K33・K38_name,step_cl_build.py:124-139 / v7_reading/code/read.py:528,113,1469,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg/CG_01〜16,有る,三つの山91 三つの底64(型の名前の行数)
+K33,3,counts only when it is completed by a body close through its neckline,K33・K38_name,step_cl_build.py:124-139 / v7_reading/code/read.py:528,113,1469,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg/CG_01〜16,有る,首を終値で抜けた時だけ○
+K33,4,a pattern candidate without the neckline break is not an axis and not an entry,K33(×・まだ),step_cl_build.py:124-139 / v7_reading/code/read.py:528,113,1469,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg/CG_01〜16,有る,行は残り軸に数えないだけ(M524)
+K38,1,The study states which of the owner setups it recognises and which it does not,無し(一覧の表),notes/step_bi.md の下,,,無し,無い,一覧が古い(三つの山・底を「認識しない」のまま)。コードの場所と、軸Bに数えるかの欄が無い。資料の言葉だけで作れる
+K38,2,double top/bottom,K38_name・K38,"step_cg_build.py・step_cl_build.py / read.py:513,528",183,252,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg;step_cl;BS_sheet_01〜03;BI2_03,04",有る,名前が二つの山・底の主の行435。○=その中でK38が○
+K38,3,head-and-shoulders and inverse,K38_name・K38,"step_cg_build.py・step_cl_build.py / read.py:513,528",59,58,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg;step_cl;BS_sheet_01〜03;BI2_03,04",有る,名前が三尊・逆三尊の主の行117。○=その中でK38が○
+K38,5,rising/falling flag,K38_name・K38,"step_cg_build.py・step_cl_build.py / read.py:513,528",2,0,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg;step_cl;BS_sheet_01〜03;BI2_03,04",○が3未満,名前が旗の主の行2。○=その中でK38が○。旗は全表でも12行:2本の斜めの線の組でだけ呼ぶ作りのせい(旗の棒から探さない)
+K38,6,ascending/descending/symmetrical triangle,K38_name・K38,"step_cg_build.py・step_cl_build.py / read.py:513,528",64,36,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg;step_cl;BS_sheet_01〜03;BI2_03,04",有る,名前が三角の主の行100。○=その中でK38が○
+K38,7,wedge,K38_name・K38,"step_cg_build.py・step_cl_build.py / read.py:513,528",43,18,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);step_cg;step_cl;BS_sheet_01〜03;BI2_03,04",有る,名前がくさびの主の行61。○=その中でK38が○
+K38,4,break-and-return,K43(K38には無い),items.py(K43)・step_bm3_build.py,312,1368,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36),一部,抜けて戻るは K43 の列。型の一覧に「K43で見る」と書けば足りる
+K38,8,second-wave entry,無し,-,,,無し,無い,第2波の定義が資料に無い(言葉だけ)。付けるには仮の定義が要る。例の案:抜けた後の最初の戻りからの再開=K43、を第2波と呼ぶ(AIの仮)
+K38,9,patterns are judged knowing the current trend,K38_dir / k38_with_flow_h4・h1(表に無い),step_cg_build.py / step_bi_table.py:174,499,305,CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36),有る,4時間の流れと合う(表に無い列)○370 ×383
+K40,1,Entry needs a lower-timeframe reversal candle,K40・K40_harami_candle_name(表に無い),step_bs_k40.py,330,1398,CX3_X3460・X5863(2枚。直した後 合う1・半分1);BI_12,有る,
+K40,2,that appears inside the higher-timeframe reason zone,K40_harami_zone_kind・lo・hi(表に無い),step_bs_k40.py,330,1398,BI_12(合う),一部,足と帯の名前・時刻の列がまとめ表に無い(CORE の確かめは名指し)
+K40,3,reaching the zone alone is not an entry,K40,step_bs_k40.py,330,1398,CX3_X3460・X5863(2枚。直した後 合う1・半分1),有る,反転の足が無い行は×で残る(M524)
+K42,1,The confirmation candle is a body of ATR x1.0 or more in the break direction,K42 / k42_from_break_1atr(表に無い),items.py:890 / step_bi_table.py:195-203,1073,655,"CX2_B_01〜07(7枚。描き直し後 合う6・半分1=K36);BI_05,12",有る,
+K42,2,(ATR x2 or more is a power move),k42_from_break_2atr(表に無い),step_bi_table.py:195-203,219,1509,BI_05(半分),まとめ表に無い,
+K42,3,a long wick against the direction does not count as confirmation,無し(K42の式の中),items.py:890 / missing_items/code/items.py:211,,,無し,一部,長い逆ひげで落とした行が数えられない。資料の言葉だけなら:確認の足の逆側のひげが長い=×の列(長さの数字は資料に無い)
+K45,1,RSI 70/30 counter-trend only in a range and not in a trend,無し(K45_why の文だけ),v7_checks/code/checks.py:215-223,,,CX3_X3460・X5863(2枚。直した後 合う1・半分1),無い,RSI の列が無い。資料の言葉だけなら:レンジなら70/30の逆張りを使う、トレンドなら使わない の○/対象外の列
+K45,2,Bollinger as squeeze / expansion / band walk (not position only,無し(状態の列が無い。まだ=スクイーズ),missing_items/code/items.py:450,,,CX3_X3460・X5863(2枚。直した後 合う1・半分1);BI_06,一部,squeeze/expansion/band walk の区別は文だけ。資料の言葉だけなら:状態を3値で列にする
+K45,3,wait during a squeeze,K45「まだ」/ k45_wait,step_bi_table.py:214,1443,285,BI_06(合う),有る,○=待ちでない ×=待ち
+K45,4,"MACD as zero line, cross and histogram change (not sign only)",k45_macd_zero・cross・hist(表に無い),step_bi_table.py:208-213,814,912,CX3_X3460・X5863(2枚。直した後 合う1・半分1);BI_06,まとめ表に無い,cross ○930 ×796 / hist ○866 ×860
+K45,5,"If indicators are used they are read by market state, not uniformly",K45,checks.py:223,506,631,CX3_X3460・X5863(2枚。直した後 合う1・半分1),一部,K45 の×はどの指標で×かが列で分からない。分からない306

@@ -1,0 +1,21 @@
+﻿candles,last_minute_utc,later_bar,labels,label_overlaps,no,波の足,上の絵の足,下の絵の足,下の絵の本数,上の絵の本数,波の始まりが1分足と合う,波の端が1分足と合う,利確=波の端,端が始まりより後の一番端,入る値段=判断の足の終値,判断の足が終わっている,損切りは基準の足の外,損切りと利確の距離,形の点が1分足と合う,頭が両肩より外,首の点が肩より内,抜けの足の終値が首の線の外,後の谷が前の谷より内
+236,2024-01-08 18:09:00,False,3,0,1,15分足,30分足,5分足,46,190,True,True,True,True,True,True,True,True,True,True,True,True,
+216,2023-05-29 22:25:00,False,3,0,2,5分足,15分足,1分足,46,170,True,True,True,True,True,True,True,True,True,,,True,
+322,2023-04-27 05:54:00,False,3,0,3,30分足,1時間足,5分足,167,155,True,True,True,True,True,True,True,True,True,,,True,True
+159,2024-11-04 08:44:00,False,3,0,4,30分足,4時間足,5分足,91,68,True,True,True,True,True,True,True,True,True,True,True,True,
+206,2022-02-01 16:50:00,False,3,0,5,15分足,1時間足,1分足,83,123,True,True,True,True,True,True,True,True,True,,,True,
+261,2025-05-22 11:52:00,False,3,0,6,5分足,5分足,1分足,81,180,True,True,True,True,True,True,True,True,True,True,True,True,
+286,2022-08-04 01:09:00,False,3,0,7,30分足,1時間足,5分足,146,140,True,True,True,True,True,True,True,True,True,True,True,True,
+249,2022-04-14 08:14:00,False,3,0,8,15分足,30分足,5分足,66,183,True,True,True,True,True,True,True,True,True,,,True,
+225,2023-02-22 03:49:00,False,3,0,9,15分足,15分足,5分足,56,169,True,True,True,True,True,True,True,True,True,True,True,True,
+157,2025-03-05 19:58:00,False,3,0,10,5分足,15分足,1分足,75,82,True,True,True,True,True,True,True,True,True,True,True,True,
+192,2025-06-09 07:09:00,False,3,0,11,5分足,15分足,1分足,46,146,True,True,True,True,True,True,True,True,True,,,True,
+268,2025-02-25 06:54:00,False,3,0,12,30分足,1時間足,5分足,101,167,True,True,True,True,True,True,True,True,True,True,True,True,
+94,2024-11-07 17:39:00,False,3,0,13,1時間足,1時間足,5分足,46,48,True,True,True,True,True,True,True,True,True,,,True,
+202,2025-05-22 22:44:00,False,3,0,14,15分足,30分足,1分足,46,156,True,True,True,True,True,True,True,True,True,,,True,
+254,2022-03-28 22:59:00,False,3,0,15,15分足,30分足,5分足,100,154,True,True,True,True,True,True,True,True,True,True,False,True,
+242,2025-03-12 21:04:00,False,3,0,16,1時間足,1時間足,5分足,46,196,True,True,True,True,True,True,True,True,True,,,True,
+185,2025-04-23 06:19:00,False,3,0,17,1時間足,4時間足,5分足,121,64,True,True,True,True,True,True,True,True,True,True,False,True,
+194,2024-10-15 07:42:00,False,3,0,18,15分足,30分足,1分足,46,148,True,True,True,True,True,True,True,True,True,,,True,
+161,2022-11-02 12:44:00,False,3,0,19,1時間足,1時間足,5分足,47,114,True,True,True,True,True,True,True,True,True,True,True,True,
+191,2025-05-22 17:54:00,False,3,0,20,15分足,30分足,1分足,46,145,True,True,True,True,True,True,True,True,True,,,True,True

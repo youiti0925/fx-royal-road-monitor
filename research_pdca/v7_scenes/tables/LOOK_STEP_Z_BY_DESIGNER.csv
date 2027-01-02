@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_z/Z01.png,K36 手順Z(k36_z),yes,売り。線の下へ 20 pips 出ただけで 3 時間で線に戻った。○ → まだ(浅い)で、目で見た浅さと合う
+docs/research/v7_scenes/step_z/Z02.png,K36 手順Z(k36_z),yes,買い。抜けて 10 時間線の上にいた後、1 本だけ割れて戻った。もみ合い → 抜けた後の押し で合う。ただし上にいた幅は 10〜20 pips と小さい
+docs/research/v7_scenes/step_z/Z03.png,K36 手順Z(k36_z),yes,売り。長く下にいた天井 130.66 を 10 時間だけ上に出て戻った。名前は元から壁のまま。○ でない事は合う(足した列ではまたぎ 2 回で、浅い行き来は出ない)
+docs/research/v7_scenes/step_z/Z04.png,K36 手順Z(k36_z),yes,買い。まっすぐ上げの途中で 8.6 pips だけ上に出て線に戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z05.png,K36 手順Z(k36_z),yes,買い。抜けて 125 pips 進み、戻って線で 3 回止まった。○。直前 24 時間は上げ一方なので荒い日の印が外れた(行って帰った日ではない)
+docs/research/v7_scenes/step_z/Z06.png,K36 手順Z(k36_z),yes,買い。とても大きい足 1 本で線を抜け、8 時間で全部戻った。数えた守りだけの列は 大きい足 で、目と合う。全部の守りの列は ○ のまま
+docs/research/v7_scenes/step_z/Z07.png,K36 手順Z(k36_z),part,買い。26 pips 出て戻った。浅いは合うが、目では 133.6〜135.2 の 2 日のもみ合いの中の線。もみ合いとは出ない
+docs/research/v7_scenes/step_z/Z08.png,K36 手順Z(k36_z),yes,買い。急落の後の戻りで 16 pips だけ上に出て線に戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z09.png,K36 手順Z(k36_z),no,売り。強い下げの日に 44 pips 割れて 1 時間で線へ戻った。目では普通の抜けと戻り。ATR の物差しが大きい日なので浅いになった
+docs/research/v7_scenes/step_z/Z10.png,K36 手順Z(k36_z),part,買い。2 回止められた天井を 27 pips 抜けて戻った。ATR の 1.97 倍で線のすぐ下。目では ○ でもおかしくない
+docs/research/v7_scenes/step_z/Z11.png,K36 手順Z(k36_z),yes,売り。1 日線の上に張り付いた後、24 pips だけ割れて線に戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z12.png,K36 手順Z(k36_z),yes,売り。大きい足で 73 pips 割れ、47 本かけて線に戻った。数えた守りだけの列は 大きい足 で合う
+docs/research/v7_scenes/step_z/Z13.png,K36 手順Z(k36_z),yes,売り。250 pips 落ちた日の最後に 29 pips 割れて 1 時間で戻った。その日の動きに比べて浅い。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z14.png,K36 手順Z(k36_z),yes,売り。12 月の安値を 12 pips だけ割って戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z15.png,K36 手順Z(k36_z),yes,買い。400 pips 上げた後、線の上へ 35 pips 出て長い下ひげで線へ戻った。まだ(浅い)。上げ一方の日なので荒い日の印は外れた
+docs/research/v7_scenes/step_z/Z16.png,K36 手順Z(k36_z),part,買い。銀行の騒ぎの週で、134 の線を何日も上下している。名前は まだ(浅い)。目ではもみ合い。直前 24 時間のまたぎは 2 回しか数えていない
+docs/research/v7_scenes/step_z/Z17.png,K36 手順Z(k36_z),yes,売り。1 時間足の線を大きい足で割り、3 日下にいて、下から線へ戻った。数えた守りだけの列は 大きい足。割れた足の形は合う
+docs/research/v7_scenes/step_z/Z18.png,K36 手順Z(k36_z),yes,売り。Z17 と同じ線の 50 分後の場面。名前も同じ。同じ線の 2 回目を別の場面として数えている(D17 と同じ問題)
+docs/research/v7_scenes/step_z/Z19.png,K36 手順Z(k36_z),part,買い。2 回止められた天井を 25 pips 抜けて 1 時間で戻った。ATR の 1.78 倍で浅い。目では普通の抜けと戻りにも見える
+docs/research/v7_scenes/step_z/Z20.png,K36 手順Z(k36_z),yes,売り。指標の大きい足で 71 pips 割れ、67 本かけて線に戻った。数えた守りだけの列は 大きい足 で合う
+docs/research/v7_scenes/step_z/Z21.png,K36 手順Z(k36_z),yes,売り。上げの途中の押しで 18 pips だけ割れて戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z22.png,K36 手順Z(k36_z),yes,買い。じりじり上げて 10 pips だけ上に出て線に戻った。まだ(浅い)で合う
+docs/research/v7_scenes/step_z/Z23.png,K36 手順Z(k36_z),part,買い。11 pips だけ上に出た。浅いは合うが、直前 1 日に線を 3 回またいでいて、目ではもみ合い
+docs/research/v7_scenes/step_z/Z24.png,K36 手順Z(k36_z),yes,買い。前の大きい高値 151.72 を 7.7 pips だけ越えて戻った。まだ(浅い)で合う

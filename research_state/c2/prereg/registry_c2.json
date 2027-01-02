@@ -1,0 +1,976 @@
+{
+ "c1_not_tested_in_h1": [
+  "f_ma_side_h1",
+  "f_ma_slope_h1",
+  "f_ma_po_h1",
+  "lv_SW_LTF_dist_atr",
+  "lv_SW_LTF_type",
+  "lv_SW_LTF_dist_behind_atr",
+  "lv_SW_LTF_dist_ahead_atr",
+  "lv_SW_LTF_near_behind",
+  "lv_SW_LTF_near_ahead"
+ ],
+ "factors": [
+  {
+   "columns": [
+    "x_ev2_cov_s"
+   ],
+   "formula": "前後 24 時間が範囲内なら 1",
+   "group": "FUNDAMENTAL",
+   "kind": "RAW",
+   "name": "x_ev2_cov_s",
+   "name_ja": "区分 S の申告の範囲内",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ev2_s_clear"
+   ],
+   "formula": "not event_s_block",
+   "group": "FUNDAMENTAL",
+   "kind": "FLAG",
+   "name": "f_ev2_s_clear",
+   "name_ja": "区分 S の停止時間でない",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ev2_min_to_next_s"
+   ],
+   "formula": "24 時間以内、無ければ 1440",
+   "group": "FUNDAMENTAL",
+   "kind": "RAW",
+   "name": "x_ev2_min_to_next_s",
+   "name_ja": "次の S までの分",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ev2_min_since_s"
+   ],
+   "formula": "24 時間以内、無ければ 1440",
+   "group": "FUNDAMENTAL",
+   "kind": "RAW",
+   "name": "x_ev2_min_since_s",
+   "name_ja": "直前の S からの分",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ev2_regime"
+   ],
+   "formula": "PRE_2H ほか",
+   "group": "FUNDAMENTAL",
+   "kind": "CAT",
+   "name": "x_ev2_regime",
+   "name_ja": "区分 S の前後の局面",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ev2_kind_near"
+   ],
+   "formula": "NFP/CPI/FOMC/ECB/NONE",
+   "group": "FUNDAMENTAL",
+   "kind": "CAT",
+   "name": "x_ev2_kind_near",
+   "name_ja": "近い S の種類",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ma_side_w1",
+    "d_ma_side_w1"
+   ],
+   "formula": "c[k] > sma20_W1[jW] / <",
+   "group": "TREND",
+   "kind": "DIR",
+   "name": "ma_side_w1",
+   "name_ja": "終値と W1 の SMA20 の上下",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ma_slope_w1",
+    "d_ma_slope_w1"
+   ],
+   "formula": "sma20_W1[jW]-sma20_W1[jW-5] の符号",
+   "group": "TREND",
+   "kind": "DIR",
+   "name": "ma_slope_w1",
+   "name_ja": "W1 の SMA20 の傾き",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "c_htf2_n"
+   ],
+   "formula": "上位足 3 本の MA の上下",
+   "group": "TREND",
+   "kind": "RAW",
+   "name": "c_htf2_n",
+   "name_ja": "向きと同じ上位足の本数",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "c_htf2_known"
+   ],
+   "formula": "None でない数",
+   "group": "TREND",
+   "kind": "RAW",
+   "name": "c_htf2_known",
+   "name_ja": "判定できた上位足の本数",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_htf2_all"
+   ],
+   "formula": "known==3 のとき n==3",
+   "group": "TREND",
+   "kind": "FLAG",
+   "name": "f_htf2_all",
+   "name_ja": "上位足 3 本が全部同じ向き",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_htf2_none"
+   ],
+   "formula": "known==3 のとき n==0",
+   "group": "TREND",
+   "kind": "FLAG",
+   "name": "f_htf2_none",
+   "name_ja": "上位足 3 本が全部逆",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_rsi_div",
+    "d_rsi_div"
+   ],
+   "formula": "div_at",
+   "group": "MOMENTUM",
+   "kind": "DIR",
+   "name": "rsi_div",
+   "name_ja": "RSI ダイバージェンス",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_dist_behind_atr"
+   ],
+   "formula": "|c-L|/atr",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "ln_dist_behind_atr",
+   "name_ja": "背中側の斜め線までの距離",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_dist_ahead_atr"
+   ],
+   "formula": "|c-L|/atr",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "ln_dist_ahead_atr",
+   "name_ja": "進行方向の斜め線までの距離",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ln_near_behind"
+   ],
+   "formula": "距離 <= LINE_TAU",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_ln_near_behind",
+   "name_ja": "背中を支える斜め線が近い",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ln_near_ahead"
+   ],
+   "formula": "距離 <= LINE_TAU",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_ln_near_ahead",
+   "name_ja": "進行方向の斜め線が近い",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "lnp_dist_behind_atr"
+   ],
+   "formula": "|c-L|/atr",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "lnp_dist_behind_atr",
+   "name_ja": "背中側のプラセボ線までの距離",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "lnp_dist_ahead_atr"
+   ],
+   "formula": "|c-L|/atr",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "lnp_dist_ahead_atr",
+   "name_ja": "進行方向のプラセボ線までの距離",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_lnp_near_behind"
+   ],
+   "formula": "距離 <= LINE_TAU",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_lnp_near_behind",
+   "name_ja": "背中側のプラセボ線が近い",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_lnp_near_ahead"
+   ],
+   "formula": "距離 <= LINE_TAU",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_lnp_near_ahead",
+   "name_ja": "進行方向のプラセボ線が近い",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ln_n_live"
+   ],
+   "formula": "live[k] の REAL",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "x_ln_n_live",
+   "name_ja": "本物の線の本数",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ln_slope_behind_with"
+   ],
+   "formula": "傾き 0 は None",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_ln_slope_behind_with",
+   "name_ja": "背中側の線の傾きが向きと同じ",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "lnh_dist_behind_atr"
+   ],
+   "formula": "トリガ足の ATR で割る",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "lnh_dist_behind_atr",
+   "name_ja": "上位足の背中側の線までの距離",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_lnh_near_behind"
+   ],
+   "formula": "距離 <= LINE_TAU",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_lnh_near_behind",
+   "name_ja": "上位足の背中側の線が近い",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ch_in"
+   ],
+   "formula": "best_channel(REAL) がある",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_ch_in",
+   "name_ja": "チャネルの中",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ch_type"
+   ],
+   "formula": "CONVERGING/PARALLEL/DIVERGING",
+   "group": "STRUCTURE",
+   "kind": "CAT",
+   "name": "x_ch_type",
+   "name_ja": "チャネルの型",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ch_ratio"
+   ],
+   "formula": "width(k)/width(a)",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "x_ch_ratio",
+   "name_ja": "幅の縮み率",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ch_width_atr"
+   ],
+   "formula": "width(k)/atr",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "x_ch_width_atr",
+   "name_ja": "チャネルの幅",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_ch_pos"
+   ],
+   "formula": "(c-L(k))/width(k)",
+   "group": "STRUCTURE",
+   "kind": "RAW",
+   "name": "x_ch_pos",
+   "name_ja": "チャネル内の位置",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_ch_slope_with"
+   ],
+   "formula": "2 本の傾きの和の符号",
+   "group": "STRUCTURE",
+   "kind": "FLAG",
+   "name": "f_ch_slope_with",
+   "name_ja": "チャネルの傾きが向きと同じ",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_pn_active"
+   ],
+   "formula": "conf_k が最も新しい型",
+   "group": "PATTERN",
+   "kind": "CAT",
+   "name": "x_pn_active",
+   "name_ja": "待ち状態の型",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_pn_with"
+   ],
+   "formula": "型が無ければ None",
+   "group": "PATTERN",
+   "kind": "FLAG",
+   "name": "f_pn_with",
+   "name_ja": "型の向きが同じ",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_lv_buy"
+   ],
+   "formula": "0..4",
+   "group": "MOMENTUM",
+   "kind": "RAW",
+   "name": "x_lv_buy",
+   "name_ja": "多数決の買いの票",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "x_lv_sell"
+   ],
+   "formula": "0..4",
+   "group": "MOMENTUM",
+   "kind": "RAW",
+   "name": "x_lv_sell",
+   "name_ja": "多数決の売りの票",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "f_lv_with"
+   ],
+   "formula": "action[k] の向き",
+   "group": "MOMENTUM",
+   "kind": "FLAG",
+   "name": "f_lv_with",
+   "name_ja": "多数決が向きと同じ",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "c2_groups_tech"
+   ],
+   "formula": "c_groups_tech + f_ln_near_behind",
+   "group": "META",
+   "kind": "RAW",
+   "name": "c2_groups_tech",
+   "name_ja": "成立グループの数 (第 2 周)",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "c2_groups_placebo"
+   ],
+   "formula": "c_groups_placebo + f_lnp_near_behind",
+   "group": "META",
+   "kind": "RAW",
+   "name": "c2_groups_placebo",
+   "name_ja": "成立グループの数 (第 2 周・プラセボ)",
+   "scope": "BAR",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_gen"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "CAT",
+   "name": "ln_gen",
+   "name_ja": "線の作り方",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_slope_atr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_slope_atr",
+   "name_ja": "線の傾き (ATR/足)",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_slope_with"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "ln_slope_with",
+   "name_ja": "線の傾きが向きと同じ",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_touches"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_touches",
+   "name_ja": "線のタッチ数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_body_viol"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_body_viol",
+   "name_ja": "実体抜けの本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_body_viol0"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "ln_body_viol0",
+   "name_ja": "実体抜けなし",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_duration"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_duration",
+   "name_ja": "端点の間の本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_age_bars"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_age_bars",
+   "name_ja": "始点からの本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "ln_since_anchor"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "ln_since_anchor",
+   "name_ja": "終点からの本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_ratio"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "cv_ratio",
+   "name_ja": "収束の縮み率",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_width_atr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "cv_width_atr",
+   "name_ja": "収束の幅 (ATR 倍)",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_to_apex"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "cv_to_apex",
+   "name_ja": "交点までの本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_n_ov"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "cv_n_ov",
+   "name_ja": "収束の重なり本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_break_up"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "cv_break_up",
+   "name_ja": "上の線を上に抜けた",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "cv_slope_sum_atr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "cv_slope_sum_atr",
+   "name_ja": "2 本の傾きの和 (ATR)",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_type"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "CAT",
+   "name": "pn_type",
+   "name_ja": "型の種類",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_late"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "pn_late",
+   "name_ja": "確定前に一度抜けていた",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_height_atr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "pn_height_atr",
+   "name_ja": "型の高さ",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_width_bars"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "pn_width_bars",
+   "name_ja": "型の幅 (本)",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_peak_diff_atr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "pn_peak_diff_atr",
+   "name_ja": "極値の差",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_since_conf"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "pn_since_conf",
+   "name_ja": "確定からの本数",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_rsi_div"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "pn_rsi_div",
+   "name_ja": "RSI ダイバージェンスが向きと同じ",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": true,
+   "voter": false
+  },
+  {
+   "columns": [
+    "pn_break_thr"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "FLAG",
+   "name": "pn_break_thr",
+   "name_ja": "水準の閾値でも越えた",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "lv_buy"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "lv_buy",
+   "name_ja": "買いの票",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  },
+  {
+   "columns": [
+    "lv_sell"
+   ],
+   "formula": "トリガの attrs",
+   "group": "META",
+   "kind": "RAW",
+   "name": "lv_sell",
+   "name_ja": "売りの票",
+   "scope": "TRIGGER",
+   "source": "C2:§2.8",
+   "test": false,
+   "voter": false
+  }
+ ],
+ "tested_in": {
+  "cv_break_up": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ch_in": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ch_slope_with": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ev2_s_clear": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_htf2_all": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_htf2_none": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ln_near_ahead": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ln_near_behind": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ln_slope_behind_with": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_lnh_near_behind": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_lv_with": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_ma_side_w1": [
+   "P_H1"
+  ],
+  "f_ma_slope_w1": [
+   "P_H1"
+  ],
+  "f_pn_with": [
+   "P_M5",
+   "P_H1"
+  ],
+  "f_rsi_div": [
+   "P_M5",
+   "P_H1"
+  ],
+  "ln_body_viol0": [
+   "P_M5",
+   "P_H1"
+  ],
+  "ln_slope_with": [
+   "P_M5",
+   "P_H1"
+  ],
+  "pn_late": [
+   "P_M5",
+   "P_H1"
+  ],
+  "pn_rsi_div": [
+   "P_M5",
+   "P_H1"
+  ]
+ }
+}

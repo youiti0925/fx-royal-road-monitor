@@ -1,0 +1,9 @@
+size,entry,target,year1,year2,signals1,signals2
+tiny,E1,T1,12,0,598,694
+tiny,E1,T12,1,0,598,694
+tiny,E2a,T1,6,0,275,340
+tiny,E2a,T12,1,0,275,340
+tiny,E2,T1,2,0,103,135
+tiny,E2,T12,1,0,103,135
+tiny,E3,T1,0,0,39,60
+tiny,E3,T12,0,0,39,60

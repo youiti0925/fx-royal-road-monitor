@@ -1,0 +1,26 @@
+# campaigns with >= 2 entered legs; first of each month, then earliest others, up to 24. campaign = 0-based data row of dride2_entries.csv
+picture,campaign
+L01.png,5
+L02.png,28
+L03.png,59
+L04.png,129
+L05.png,134
+L06.png,137
+L07.png,138
+L08.png,162
+L09.png,166
+L10.png,168
+L11.png,188
+L12.png,189
+L13.png,232
+L14.png,241
+L15.png,242
+L16.png,264
+L17.png,313
+L18.png,331
+L19.png,349
+L20.png,414
+L21.png,444
+L22.png,479
+L23.png,518
+L24.png,574

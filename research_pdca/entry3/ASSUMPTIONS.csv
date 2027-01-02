@@ -1,0 +1,13 @@
+id,what,value,basis,status
+E01,E1 itself (enter at the second bottom),counted only to answer the owner's question,"NOT in the materials for this shape; CORE K33 says the opposite (no entry without the neckline break)",AI assumption - owner undecided
+E02,reversal sign,first bar after the dip-low bar whose close > previous bar's high,"CORE K24 / K40 require a reversal candle / sign but give no single formula (pin bar, engulfing etc. are named without numbers)",AI assumption - owner undecided
+E03,neckline / opposite swing for E1,H must be a known mark B high,as LS S02; K34 'clear opposite swing' has no number,AI assumption
+E04,second dip,lowest low after the H bar; within 0.5 ATR (ATR at that bar) of the first low,K34 (0.5 ATR); 'dip' form AI,AI assumption
+E05,one signal,one E1 signal per first low; a sign that came before H was known is lost,AI,AI assumption
+E06,E2a,first close beyond the neckline without 0.3 ATR / next bar,"task (diagnostic); differs from CORE K28",AI assumption - diagnostic only
+E07,N target for E2a/E2/E3,not counted,price is already past the neckline,AI assumption
+E08,variants,'all' only (no noagainst),not asked,AI assumption
+E09,half-years,by entry time 2022-08-01 / 2023-02-01 / 2023-08-01,as line_shape_tiny N05,borrowed
+E10,picture choice,every N-th shape of the union at the small size,fixed in PREREG,AI assumption
+E11,break-even win rate,|avg loss| / (avg win + |avg loss|),arithmetic,definition
+E12,all other definitions,line_shape S01-S20 / line_shape2 T01-T10 / line_shape_small V / line_shape_tiny N,unchanged,open with owner

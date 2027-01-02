@@ -1,0 +1,9 @@
+型(CORE K38 の一覧+三つの山),認識,コード,軸Bに数えるか,主の行で型の名前
+二つの山・二つの底,認識する,v7_reading/code/read.py:528 necks,K33(首を終値で抜けた時),437
+三つの山・三つの底,認識する,code/step_cg_facts.py・step_cg_build.py,K33(首を終値で抜けた時),159
+三尊・逆三尊,認識する,v7_reading/code/read.py:528 necks,K33(首を終値で抜けた時),122
+上昇・下降フラッグ,認識する(2本の斜めの線の組だけ),v7_reading/code/read.py:513・v6/code/v6h.py:63,型の抜け pattern_break(M162)。形がはっきりした時だけ K30・K29 へ。K33 には数えない,2
+上昇・下降・対称三角,認識する(2本の斜めの線の組だけ),v7_reading/code/read.py:513・v6/code/v6h.py:63・code/step_bl_scan.py,型の抜け pattern_break(M162)。形がはっきりした時だけ K30・K29 へ。K33 には数えない,102
+上昇・下降ウェッジ,認識する(2本の斜めの線の組だけ),v7_reading/code/read.py:513・v6/code/v6h.py:63,型の抜け pattern_break(M162)。形がはっきりした時だけ K30・K29 へ。K33 には数えない,61
+抜けて戻る(break-and-return),認識する(型の名前ではなく入り方),K43 の列 code/step_bm3_build.py,型ではない。K43 に出る,
+第2波の入り,認識する(CORE K43 が同じ物と書いている),K43 の列,型ではない。K43 に出る,

@@ -1,0 +1,4 @@
+signal entry time 2022-05-31 10:00:00 entry 128.203 stop 127.34 T1 128.803 T2 131.347 risk pips 86.3 T1 pips 60.0 RR 0.7
+  lows [('05-24 23:00', 126.361), ('05-26 16:00', 126.551), ('05-27 11:00', 126.676)] neck 127.582 break bar 05-30 21:00 touch 05-30 22:00 A 0.178 confirm bar 05-31 09:00 body 0.41
+08:00 bar body 0.163
+MUST-PASS v2: FAIL | signal found with stop/T2: True | kept by K56: False

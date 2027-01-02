@@ -1,0 +1,246 @@
+SIGNALS R3x E2a: zone signals 65, fail (ii) 44, fail (iii) 55, pass both 10 (of these no bar between wave end and first point 0)
+SIGNALS R3x E2: zone signals 32, fail (ii) 23, fail (iii) 29, pass both 3 (of these no bar between wave end and first point 0)
+HOLD R3x 50-61.8 (arrival at 50): arrivals 56, dropped (level touched before the wave was live) 162, unresolved 1
+HOLD R3x 50-61.8 (arrival at 50) year1: turned 9, failed 15, share turned 37.5%
+HOLD R3x 50-61.8 (arrival at 50) year2: turned 16, failed 15, share turned 51.6%
+HOLD R3x 50-61.8 (arrival at 50) both: turned 25, failed 30, share turned 45.5%
+HOLD R3x 50-61.8 (arrival at 50) year1 shuffled zone: mean 19.5%, 5th 10.0, 95th 30.4, p(shuffled >= real) 0.005
+HOLD R3x 50-61.8 (arrival at 50) year2 shuffled zone: mean 37.4%, 5th 26.1, 95th 50.0, p(shuffled >= real) 0.030
+HOLD R3x 50-61.8 (arrival at 50) both shuffled zone: mean 29.0%, 5th 20.4, 95th 38.3, p(shuffled >= real) 0.000
+HOLD R3x 50-61.8 (arrival at 50) random-walk reference 36.4%
+SHAPE R3x E2a 50-61.8 (arrival at 50) turned: arrivals 25 (with shape 6, without 19); waves with shape 6, waves with an arrival of this outcome and no shape on it 17
+SHAPE R3x E2a 50-61.8 (arrival at 50) failed: arrivals 30 (with shape 4, without 26); waves with shape 4, waves with an arrival of this outcome and no shape on it 26
+SHAPE R3x E2a 50-61.8 (arrival at 50) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+SHAPE R3x E2 50-61.8 (arrival at 50) turned: arrivals 25 (with shape 2, without 23); waves with shape 2, waves with an arrival of this outcome and no shape on it 20
+SHAPE R3x E2 50-61.8 (arrival at 50) failed: arrivals 30 (with shape 1, without 29); waves with shape 1, waves with an arrival of this outcome and no shape on it 29
+SHAPE R3x E2 50-61.8 (arrival at 50) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+FUNNEL R3x E2a F: waves 76 -> reached 51 -> with qualifying shape 10 -> with a trade 10 -> trades 10; qualifying waves with no recorded arrival 0; waves with 2+ trades 0
+FUNNEL R3x E2 F: waves 76 -> reached 51 -> with qualifying shape 3 -> with a trade 3 -> trades 3; qualifying waves with no recorded arrival 0; waves with 2+ trades 0
+HOLD R3x 38.2-50 (arrival at 38.2): arrivals 73, dropped (level touched before the wave was live) 228, unresolved 1
+HOLD R3x 38.2-50 (arrival at 38.2) year1: turned 19, failed 15, share turned 55.9%
+HOLD R3x 38.2-50 (arrival at 38.2) year2: turned 23, failed 15, share turned 60.5%
+HOLD R3x 38.2-50 (arrival at 38.2) both: turned 42, failed 30, share turned 58.3%
+HOLD R3x 38.2-50 (arrival at 38.2) year1 shuffled zone: mean 31.7%, 5th 22.2, 95th 41.9, p(shuffled >= real) 0.000
+HOLD R3x 38.2-50 (arrival at 38.2) year2 shuffled zone: mean 46.3%, 5th 35.3, 95th 57.6, p(shuffled >= real) 0.030
+HOLD R3x 38.2-50 (arrival at 38.2) both shuffled zone: mean 39.4%, 5th 31.6, 95th 46.7, p(shuffled >= real) 0.000
+HOLD R3x 38.2-50 (arrival at 38.2) random-walk reference 51.4%
+SHAPE R3x E2a 38.2-50 (arrival at 38.2) turned: arrivals 42 (with shape 13, without 29); waves with shape 12, waves with an arrival of this outcome and no shape on it 26
+SHAPE R3x E2a 38.2-50 (arrival at 38.2) failed: arrivals 30 (with shape 7, without 23); waves with shape 7, waves with an arrival of this outcome and no shape on it 23
+SHAPE R3x E2a 38.2-50 (arrival at 38.2) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+SHAPE R3x E2 38.2-50 (arrival at 38.2) turned: arrivals 42 (with shape 8, without 34); waves with shape 8, waves with an arrival of this outcome and no shape on it 29
+SHAPE R3x E2 38.2-50 (arrival at 38.2) failed: arrivals 30 (with shape 3, without 27); waves with shape 3, waves with an arrival of this outcome and no shape on it 27
+SHAPE R3x E2 38.2-50 (arrival at 38.2) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+FUNNEL R3x E2a Fwide: waves 76 -> reached 60 -> with qualifying shape 19 -> with a trade 19 -> trades 24; qualifying waves with no recorded arrival 0; waves with 2+ trades 4
+FUNNEL R3x E2 Fwide: waves 76 -> reached 60 -> with qualifying shape 11 -> with a trade 11 -> trades 13; qualifying waves with no recorded arrival 0; waves with 2+ trades 1
+reproduce old zone E2a: (59, 854)
+old zone E2a: passes first-arrival flags 10 of 59
+VS R3x E2a F vs notfirst mean pips: year1 -7.2 vs +11.6, year2 +9.3 vs +17.2; better both years False; shuffle p 0.659
+reproduce old zone E2: (28, 796)
+old zone E2: passes first-arrival flags 3 of 28
+VS R3x E2 F vs notfirst mean pips: year1 +nan vs +15.7, year2 +31.5 vs +31.3; better both years False; shuffle p 0.407
+SIGNALS R2x E2a: zone signals 64, fail (ii) 38, fail (iii) 53, pass both 11 (of these no bar between wave end and first point 0)
+SIGNALS R2x E2: zone signals 26, fail (ii) 16, fail (iii) 23, pass both 3 (of these no bar between wave end and first point 0)
+HOLD R2x 50-61.8 (arrival at 50): arrivals 93, dropped (level touched before the wave was live) 257, unresolved 1
+HOLD R2x 50-61.8 (arrival at 50) year1: turned 19, failed 25, share turned 43.2%
+HOLD R2x 50-61.8 (arrival at 50) year2: turned 22, failed 26, share turned 45.8%
+HOLD R2x 50-61.8 (arrival at 50) both: turned 41, failed 51, share turned 44.6%
+HOLD R2x 50-61.8 (arrival at 50) year1 shuffled zone: mean 20.6%, 5th 11.1, 95th 30.6, p(shuffled >= real) 0.000
+HOLD R2x 50-61.8 (arrival at 50) year2 shuffled zone: mean 31.0%, 5th 20.6, 95th 41.0, p(shuffled >= real) 0.010
+HOLD R2x 50-61.8 (arrival at 50) both shuffled zone: mean 25.8%, 5th 18.2, 95th 33.3, p(shuffled >= real) 0.000
+HOLD R2x 50-61.8 (arrival at 50) random-walk reference 36.4%
+SHAPE R2x E2a 50-61.8 (arrival at 50) turned: arrivals 41 (with shape 5, without 36); waves with shape 5, waves with an arrival of this outcome and no shape on it 32
+SHAPE R2x E2a 50-61.8 (arrival at 50) failed: arrivals 51 (with shape 6, without 45); waves with shape 6, waves with an arrival of this outcome and no shape on it 45
+SHAPE R2x E2a 50-61.8 (arrival at 50) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+SHAPE R2x E2 50-61.8 (arrival at 50) turned: arrivals 41 (with shape 1, without 40); waves with shape 1, waves with an arrival of this outcome and no shape on it 36
+SHAPE R2x E2 50-61.8 (arrival at 50) failed: arrivals 51 (with shape 2, without 49); waves with shape 2, waves with an arrival of this outcome and no shape on it 49
+SHAPE R2x E2 50-61.8 (arrival at 50) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+FUNNEL R2x E2a F: waves 128 -> reached 86 -> with qualifying shape 11 -> with a trade 11 -> trades 11; qualifying waves with no recorded arrival 0; waves with 2+ trades 0
+FUNNEL R2x E2 F: waves 128 -> reached 86 -> with qualifying shape 3 -> with a trade 3 -> trades 3; qualifying waves with no recorded arrival 0; waves with 2+ trades 0
+HOLD R2x 38.2-50 (arrival at 38.2): arrivals 110, dropped (level touched before the wave was live) 358, unresolved 1
+HOLD R2x 38.2-50 (arrival at 38.2) year1: turned 27, failed 24, share turned 52.9%
+HOLD R2x 38.2-50 (arrival at 38.2) year2: turned 33, failed 25, share turned 56.9%
+HOLD R2x 38.2-50 (arrival at 38.2) both: turned 60, failed 49, share turned 55.0%
+HOLD R2x 38.2-50 (arrival at 38.2) year1 shuffled zone: mean 31.7%, 5th 23.2, 95th 40.0, p(shuffled >= real) 0.000
+HOLD R2x 38.2-50 (arrival at 38.2) year2 shuffled zone: mean 43.1%, 5th 31.9, 95th 53.5, p(shuffled >= real) 0.030
+HOLD R2x 38.2-50 (arrival at 38.2) both shuffled zone: mean 37.6%, 5th 31.0, 95th 44.5, p(shuffled >= real) 0.000
+HOLD R2x 38.2-50 (arrival at 38.2) random-walk reference 51.4%
+SHAPE R2x E2a 38.2-50 (arrival at 38.2) turned: arrivals 60 (with shape 12, without 48); waves with shape 11, waves with an arrival of this outcome and no shape on it 42
+SHAPE R2x E2a 38.2-50 (arrival at 38.2) failed: arrivals 49 (with shape 10, without 39); waves with shape 10, waves with an arrival of this outcome and no shape on it 39
+SHAPE R2x E2a 38.2-50 (arrival at 38.2) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+SHAPE R2x E2 38.2-50 (arrival at 38.2) turned: arrivals 60 (with shape 6, without 54); waves with shape 6, waves with an arrival of this outcome and no shape on it 47
+SHAPE R2x E2 38.2-50 (arrival at 38.2) failed: arrivals 49 (with shape 5, without 44); waves with shape 5, waves with an arrival of this outcome and no shape on it 44
+SHAPE R2x E2 38.2-50 (arrival at 38.2) unresolved: arrivals 1 (with shape 0, without 1); waves with shape 0, waves with an arrival of this outcome and no shape on it 1
+FUNNEL R2x E2a Fwide: waves 128 -> reached 97 -> with qualifying shape 22 -> with a trade 22 -> trades 26; qualifying waves with no recorded arrival 0; waves with 2+ trades 3
+FUNNEL R2x E2 Fwide: waves 128 -> reached 97 -> with qualifying shape 11 -> with a trade 11 -> trades 13; qualifying waves with no recorded arrival 0; waves with 2+ trades 1
+VS R2x E2a F vs notfirst mean pips: year1 -5.9 vs -3.9, year2 +6.5 vs +3.3; better both years False; shuffle p 0.403
+VS R2x E2 F vs notfirst mean pips: year1 +nan vs -6.0, year2 +23.5 vs +1.9; better both years False; shuffle p 0.314
+R3x E2a F year1: 3 trades, 0W 3L, win 0.0%, net -21.6 pips (-2,160 yen), avg win nan / loss -7.2, median -5.2, largest loss -11.2, 0.06/week, no-top5 +0, no-best-day -16, hours 82, random mean +3 p95 +95 p 0.722
+R3x E2a F year2: 7 trades, 1W 6L, win 14.3%, net +64.8 pips (+6,480 yen), avg win 123.8 / loss -9.8, median -5.1, largest loss -28.6, 0.14/week, no-top5 -42, no-best-day -59, hours 104, random mean +8 p95 +166 p 0.168
+R3x E2a F both: 10 trades, 1W 9L, win 10.0%, net +43.2 pips (+4,320 yen), avg win 123.8 / loss -9.0, median -5.2, largest loss -28.6, 0.1/week, no-top5 -66, no-best-day -81, hours 100, random mean +11 p95 +250 p 0.24
+R3x E2a F H1: 2 trades, 0W 2L, win 0.0%, net -16.4 pips (-1,640 yen), avg win nan / loss -8.2, median -8.2, largest loss -11.2, 0.08/week, no-top5 +0, no-best-day -11, hours 133, random mean -2 p95 +61 p 0.808
+R3x E2a F H2: 1 trades, 0W 1L, win 0.0%, net -5.2 pips (-520 yen), avg win nan / loss -5.2, median -5.2, largest loss -5.2, 0.04/week, no-top5 +0, no-best-day +0, hours 31, random mean +5 p95 +57 p 0.292
+R3x E2a F H3: 3 trades, 1W 2L, win 33.3%, net +92.7 pips (+9,270 yen), avg win 123.8 / loss -15.5, median -2.5, largest loss -28.6, 0.12/week, no-top5 +0, no-best-day -31, hours 170, random mean +7 p95 +130 p 0.076
+R3x E2a F H4: 4 trades, 0W 4L, win 0.0%, net -27.9 pips (-2,790 yen), avg win nan / loss -7.0, median -6.6, largest loss -13.4, 0.16/week, no-top5 +0, no-best-day -27, hours 100, random mean +1 p95 +105 p 0.758
+R3x E2a Fwide year1: 8 trades, 1W 7L, win 12.5%, net -33.4 pips (-3,340 yen), avg win 26.0 / loss -8.5, median -5.7, largest loss -16.3, 0.16/week, no-top5 -41, no-best-day -59, hours 24, random mean +1 p95 +164 p 0.562
+R3x E2a Fwide year2: 16 trades, 3W 13L, win 18.8%, net +32.4 pips (+3,240 yen), avg win 49.8 / loss -9.0, median -4.1, largest loss -28.6, 0.31/week, no-top5 -114, no-best-day -91, hours 100, random mean -26 p95 +147 p 0.202
+R3x E2a Fwide both: 24 trades, 4W 20L, win 16.7%, net -1.0 pips (-100 yen), avg win 43.9 / loss -8.8, median -5.2, largest loss -28.6, 0.24/week, no-top5 -175, no-best-day -125, hours 63, random mean -25 p95 +230 p 0.328
+R3x E2a Fwide H1: 6 trades, 0W 6L, win 0.0%, net -54.2 pips (-5,420 yen), avg win nan / loss -9.0, median -8.6, largest loss -16.3, 0.24/week, no-top5 -16, no-best-day -52, hours 30, random mean -10 p95 +82 p 0.866
+R3x E2a Fwide H2: 2 trades, 1W 1L, win 50.0%, net +20.8 pips (+2,080 yen), avg win 26.0 / loss -5.2, median +10.4, largest loss -5.2, 0.08/week, no-top5 +0, no-best-day -5, hours 18, random mean +11 p95 +88 p 0.192
+R3x E2a Fwide H3: 10 trades, 3W 7L, win 30.0%, net +89.3 pips (+8,930 yen), avg win 49.8 / loss -8.6, median -2.3, largest loss -28.6, 0.39/week, no-top5 -56, no-best-day -34, hours 75, random mean -18 p95 +113 p 0.071
+R3x E2a Fwide H4: 6 trades, 0W 6L, win 0.0%, net -56.9 pips (-5,690 yen), avg win nan / loss -9.5, median -10.7, largest loss -15.4, 0.23/week, no-top5 -15, no-best-day -56, hours 100, random mean -8 p95 +113 p 0.924
+R3x E2a F1 year1: 3 trades, 0W 3L, win 0.0%, net -21.6 pips (-2,160 yen), avg win nan / loss -7.2, median -5.2, largest loss -11.2, 0.06/week, no-top5 +0, no-best-day -16, hours 82, random mean +3 p95 +95 p 0.722
+R3x E2a F1 year2: 7 trades, 1W 6L, win 14.3%, net +64.8 pips (+6,480 yen), avg win 123.8 / loss -9.8, median -5.1, largest loss -28.6, 0.14/week, no-top5 -42, no-best-day -59, hours 104, random mean +8 p95 +166 p 0.168
+R3x E2a F1 both: 10 trades, 1W 9L, win 10.0%, net +43.2 pips (+4,320 yen), avg win 123.8 / loss -9.0, median -5.2, largest loss -28.6, 0.1/week, no-top5 -66, no-best-day -81, hours 100, random mean +11 p95 +250 p 0.24
+R3x E2a F1 H1: 2 trades, 0W 2L, win 0.0%, net -16.4 pips (-1,640 yen), avg win nan / loss -8.2, median -8.2, largest loss -11.2, 0.08/week, no-top5 +0, no-best-day -11, hours 133, random mean -2 p95 +61 p 0.808
+R3x E2a F1 H2: 1 trades, 0W 1L, win 0.0%, net -5.2 pips (-520 yen), avg win nan / loss -5.2, median -5.2, largest loss -5.2, 0.04/week, no-top5 +0, no-best-day +0, hours 31, random mean +5 p95 +57 p 0.292
+R3x E2a F1 H3: 3 trades, 1W 2L, win 33.3%, net +92.7 pips (+9,270 yen), avg win 123.8 / loss -15.5, median -2.5, largest loss -28.6, 0.12/week, no-top5 +0, no-best-day -31, hours 170, random mean +7 p95 +130 p 0.076
+R3x E2a F1 H4: 4 trades, 0W 4L, win 0.0%, net -27.9 pips (-2,790 yen), avg win nan / loss -7.0, median -6.6, largest loss -13.4, 0.16/week, no-top5 +0, no-best-day -27, hours 100, random mean +1 p95 +105 p 0.758
+R3x E2a Fwide1 year1: 7 trades, 1W 6L, win 14.3%, net -17.1 pips (-1,710 yen), avg win 26.0 / loss -7.2, median -5.2, largest loss -13.7, 0.14/week, no-top5 -25, no-best-day -43, hours 31, random mean -0 p95 +144 p 0.431
+R3x E2a Fwide1 year2: 12 trades, 2W 10L, win 16.7%, net +54.0 pips (+5,400 yen), avg win 69.0 / loss -8.4, median -6.4, largest loss -15.4, 0.23/week, no-top5 -78, no-best-day -70, hours 89, random mean -16 p95 +179 p 0.154
+R3x E2a Fwide1 both: 19 trades, 3W 16L, win 15.8%, net +36.9 pips (+3,690 yen), avg win 54.7 / loss -8.0, median -5.2, largest loss -15.4, 0.19/week, no-top5 -124, no-best-day -87, hours 45, random mean -16 p95 +258 p 0.235
+R3x E2a Fwide1 H1: 5 trades, 0W 5L, win 0.0%, net -37.9 pips (-3,790 yen), avg win nan / loss -7.6, median -6.1, largest loss -13.7, 0.2/week, no-top5 +0, no-best-day -36, hours 44, random mean -6 p95 +102 p 0.73
+R3x E2a Fwide1 H2: 2 trades, 1W 1L, win 50.0%, net +20.8 pips (+2,080 yen), avg win 26.0 / loss -5.2, median +10.4, largest loss -5.2, 0.08/week, no-top5 +0, no-best-day -5, hours 18, random mean +6 p95 +69 p 0.129
+R3x E2a Fwide1 H3: 6 trades, 2W 4L, win 33.3%, net +110.9 pips (+11,090 yen), avg win 69.0 / loss -6.8, median -2.7, largest loss -14.2, 0.23/week, no-top5 -14, no-best-day -13, hours 44, random mean -8 p95 +108 p 0.049
+R3x E2a Fwide1 H4: 6 trades, 0W 6L, win 0.0%, net -56.9 pips (-5,690 yen), avg win nan / loss -9.5, median -10.7, largest loss -15.4, 0.23/week, no-top5 -15, no-best-day -56, hours 100, random mean -7 p95 +142 p 0.915
+R3x E2a old year1: 24 trades, 7W 17L, win 29.2%, net +236.9 pips (+23,690 yen), avg win 51.9 / loss -7.4, median -5.1, largest loss -12.5, 0.47/week, no-top5 -93, no-best-day +117, hours 182, random mean -2 p95 +398 p 0.082
+R3x E2a old year2: 35 trades, 8W 27L, win 22.9%, net +617.2 pips (+61,720 yen), avg win 100.4 / loss -6.9, median -5.1, largest loss -28.6, 0.68/week, no-top5 -108, no-best-day +270, hours 136, random mean +35 p95 +423 p 0.012
+R3x E2a old both: 59 trades, 15W 44L, win 25.4%, net +854.1 pips (+85,410 yen), avg win 77.8 / loss -7.1, median -5.1, largest loss -28.6, 0.58/week, no-top5 +44, no-best-day +507, hours 160, random mean +33 p95 +574 p 0.009
+R3x E2a old H1: 11 trades, 1W 10L, win 9.1%, net -60.4 pips (-6,040 yen), avg win 13.7 / loss -7.4, median -5.2, largest loss -12.5, 0.43/week, no-top5 -58, no-best-day -66, hours 183, random mean -16 p95 +124 p 0.664
+R3x E2a old H2: 13 trades, 6W 7L, win 46.2%, net +297.3 pips (+29,730 yen), avg win 58.3 / loss -7.5, median -2.8, largest loss -11.7, 0.51/week, no-top5 -32, no-best-day +177, hours 182, random mean +14 p95 +352 p 0.062
+R3x E2a old H3: 19 trades, 5W 14L, win 26.3%, net +284.0 pips (+28,400 yen), avg win 77.6 / loss -7.4, median -2.9, largest loss -28.6, 0.74/week, no-top5 -104, no-best-day +136, hours 240, random mean +22 p95 +298 p 0.058
+R3x E2a old H4: 16 trades, 3W 13L, win 18.8%, net +333.2 pips (+33,320 yen), avg win 138.4 / loss -6.3, median -5.1, largest loss -13.4, 0.62/week, no-top5 -77, no-best-day -14, hours 100, random mean +13 p95 +323 p 0.044
+R3x E2a notfirst year1: 22 trades, 7W 15L, win 31.8%, net +254.2 pips (+25,420 yen), avg win 51.9 / loss -7.3, median -4.4, largest loss -12.5, 0.43/week, no-top5 -76, no-best-day +134, hours 182, random mean -2 p95 +365 p 0.069
+R3x E2a notfirst year2: 31 trades, 7W 24L, win 22.6%, net +533.9 pips (+53,390 yen), avg win 97.1 / loss -6.1, median -4.8, largest loss -12.3, 0.61/week, no-top5 -100, no-best-day +187, hours 171, random mean +8 p95 +336 p 0.012
+R3x E2a notfirst both: 53 trades, 14W 39L, win 26.4%, net +788.1 pips (+78,810 yen), avg win 74.5 / loss -6.5, median -4.8, largest loss -12.5, 0.52/week, no-top5 +34, no-best-day +441, hours 182, random mean +6 p95 +485 p 0.012
+R3x E2a notfirst H1: 10 trades, 1W 9L, win 10.0%, net -48.3 pips (-4,830 yen), avg win 13.7 / loss -6.9, median -4.7, largest loss -12.5, 0.39/week, no-top5 -47, no-best-day -54, hours 178, random mean -9 p95 +120 p 0.637
+R3x E2a notfirst H2: 12 trades, 6W 6L, win 50.0%, net +302.5 pips (+30,250 yen), avg win 58.3 / loss -7.9, median +8.6, largest loss -11.7, 0.47/week, no-top5 -27, no-best-day +182, hours 187, random mean +8 p95 +318 p 0.052
+R3x E2a notfirst H3: 19 trades, 4W 15L, win 21.1%, net +172.8 pips (+17,280 yen), avg win 66.1 / loss -6.1, median -4.8, largest loss -12.3, 0.74/week, no-top5 -89, no-best-day +25, hours 248, random mean +3 p95 +273 p 0.114
+R3x E2a notfirst H4: 12 trades, 3W 9L, win 25.0%, net +361.1 pips (+36,110 yen), avg win 138.4 / loss -6.0, median -5.0, largest loss -8.6, 0.47/week, no-top5 -47, no-best-day +14, hours 98, random mean +5 p95 +287 p 0.022
+R3x E2 F year1: 0 trades
+R3x E2 F year2: 3 trades, 1W 2L, win 33.3%, net +94.4 pips (+9,440 yen), avg win 114.4 / loss -10.0, median -8.1, largest loss -11.9, 0.06/week, no-top5 +0, no-best-day -20, hours 104, random mean +4 p95 +165 p 0.078
+R3x E2 F both: 3 trades, 1W 2L, win 33.3%, net +94.4 pips (+9,440 yen), avg win 114.4 / loss -10.0, median -8.1, largest loss -11.9, 0.03/week, no-top5 +0, no-best-day -20, hours 104, random mean +4 p95 +165 p 0.078
+R3x E2 F H1: 0 trades
+R3x E2 F H2: 0 trades
+R3x E2 F H3: 2 trades, 1W 1L, win 50.0%, net +102.5 pips (+10,250 yen), avg win 114.4 / loss -11.9, median +51.2, largest loss -11.9, 0.08/week, no-top5 +0, no-best-day -12, hours 147, random mean -0 p95 +86 p 0.048
+R3x E2 F H4: 1 trades, 0W 1L, win 0.0%, net -8.1 pips (-810 yen), avg win nan / loss -8.1, median -8.1, largest loss -8.1, 0.04/week, no-top5 +0, no-best-day +0, hours 104, random mean +4 p95 +66 p 0.347
+R3x E2 Fwide year1: 3 trades, 1W 2L, win 33.3%, net -16.1 pips (-1,610 yen), avg win 12.3 / loss -14.2, median -9.9, largest loss -18.5, 0.06/week, no-top5 +0, no-best-day -28, hours 14, random mean -7 p95 +76 p 0.493
+R3x E2 Fwide year2: 10 trades, 3W 7L, win 30.0%, net +39.2 pips (+3,920 yen), avg win 43.6 / loss -13.1, median -8.6, largest loss -19.9, 0.2/week, no-top5 -76, no-best-day -75, hours 104, random mean -6 p95 +261 p 0.244
+R3x E2 Fwide both: 13 trades, 4W 9L, win 30.8%, net +23.1 pips (+2,310 yen), avg win 35.8 / loss -13.3, median -9.1, largest loss -19.9, 0.13/week, no-top5 -113, no-best-day -91, hours 45, random mean -12 p95 +252 p 0.271
+R3x E2 Fwide H1: 2 trades, 0W 2L, win 0.0%, net -28.4 pips (-2,840 yen), avg win nan / loss -14.2, median -14.2, largest loss -18.5, 0.08/week, no-top5 +0, no-best-day -18, hours 16, random mean -7 p95 +53 p 0.904
+R3x E2 Fwide H2: 1 trades, 1W 0L, win 100.0%, net +12.3 pips (+1,230 yen), avg win 12.3 / loss nan, median +12.3, largest loss 12.3, 0.04/week, no-top5 +0, no-best-day +0, hours 4, random mean +0 p95 +59 p 0.249
+R3x E2 Fwide H3: 7 trades, 3W 4L, win 42.9%, net +82.7 pips (+8,270 yen), avg win 43.6 / loss -12.0, median -7.3, largest loss -19.9, 0.27/week, no-top5 -32, no-best-day -32, hours 105, random mean +1 p95 +266 p 0.128
+R3x E2 Fwide H4: 3 trades, 0W 3L, win 0.0%, net -43.5 pips (-4,350 yen), avg win nan / loss -14.5, median -15.7, largest loss -19.7, 0.12/week, no-top5 +0, no-best-day -35, hours 104, random mean -6 p95 +114 p 0.904
+R3x E2 F1 year1: 0 trades
+R3x E2 F1 year2: 3 trades, 1W 2L, win 33.3%, net +94.4 pips (+9,440 yen), avg win 114.4 / loss -10.0, median -8.1, largest loss -11.9, 0.06/week, no-top5 +0, no-best-day -20, hours 104, random mean +4 p95 +165 p 0.078
+R3x E2 F1 both: 3 trades, 1W 2L, win 33.3%, net +94.4 pips (+9,440 yen), avg win 114.4 / loss -10.0, median -8.1, largest loss -11.9, 0.03/week, no-top5 +0, no-best-day -20, hours 104, random mean +4 p95 +165 p 0.078
+R3x E2 F1 H1: 0 trades
+R3x E2 F1 H2: 0 trades
+R3x E2 F1 H3: 2 trades, 1W 1L, win 50.0%, net +102.5 pips (+10,250 yen), avg win 114.4 / loss -11.9, median +51.2, largest loss -11.9, 0.08/week, no-top5 +0, no-best-day -12, hours 147, random mean -0 p95 +86 p 0.048
+R3x E2 F1 H4: 1 trades, 0W 1L, win 0.0%, net -8.1 pips (-810 yen), avg win nan / loss -8.1, median -8.1, largest loss -8.1, 0.04/week, no-top5 +0, no-best-day +0, hours 104, random mean +4 p95 +66 p 0.347
+R3x E2 Fwide1 year1: 3 trades, 1W 2L, win 33.3%, net -16.1 pips (-1,610 yen), avg win 12.3 / loss -14.2, median -9.9, largest loss -18.5, 0.06/week, no-top5 +0, no-best-day -28, hours 14, random mean -10 p95 +72 p 0.46
+R3x E2 Fwide1 year2: 8 trades, 3W 5L, win 37.5%, net +58.4 pips (+5,840 yen), avg win 43.6 / loss -14.5, median -8.6, largest loss -19.9, 0.16/week, no-top5 -55, no-best-day -56, hours 74, random mean -6 p95 +229 p 0.174
+R3x E2 Fwide1 both: 11 trades, 4W 7L, win 36.4%, net +42.3 pips (+4,230 yen), avg win 35.8 / loss -14.4, median -9.1, largest loss -19.9, 0.11/week, no-top5 -93, no-best-day -72, hours 44, random mean -15 p95 +227 p 0.215
+R3x E2 Fwide1 H1: 2 trades, 0W 2L, win 0.0%, net -28.4 pips (-2,840 yen), avg win nan / loss -14.2, median -14.2, largest loss -18.5, 0.08/week, no-top5 +0, no-best-day -18, hours 16, random mean -9 p95 +42 p 0.912
+R3x E2 Fwide1 H2: 1 trades, 1W 0L, win 100.0%, net +12.3 pips (+1,230 yen), avg win 12.3 / loss nan, median +12.3, largest loss 12.3, 0.04/week, no-top5 +0, no-best-day +0, hours 4, random mean -0 p95 +50 p 0.242
+R3x E2 Fwide1 H3: 5 trades, 3W 2L, win 60.0%, net +101.9 pips (+10,190 yen), avg win 43.6 / loss -14.5, median +7.8, largest loss -19.9, 0.2/week, no-top5 +0, no-best-day -12, hours 45, random mean +1 p95 +253 p 0.091
+R3x E2 Fwide1 H4: 3 trades, 0W 3L, win 0.0%, net -43.5 pips (-4,350 yen), avg win nan / loss -14.5, median -15.7, largest loss -19.7, 0.12/week, no-top5 +0, no-best-day -35, hours 104, random mean -6 p95 +81 p 0.911
+R3x E2 old year1: 13 trades, 6W 7L, win 46.2%, net +203.9 pips (+20,390 yen), avg win 50.3 / loss -14.0, median -7.8, largest loss -18.6, 0.26/week, no-top5 -94, no-best-day +88, hours 182, random mean +20 p95 +487 p 0.116
+R3x E2 old year2: 15 trades, 6W 9L, win 40.0%, net +592.2 pips (+59,220 yen), avg win 114.1 / loss -10.2, median -7.4, largest loss -17.4, 0.29/week, no-top5 -72, no-best-day +260, hours 140, random mean +20 p95 +363 p 0.01
+R3x E2 old both: 28 trades, 12W 16L, win 42.9%, net +796.1 pips (+79,610 yen), avg win 82.2 / loss -11.9, median -7.6, largest loss -18.6, 0.27/week, no-top5 +42, no-best-day +464, hours 171, random mean +40 p95 +556 p 0.018
+R3x E2 old H1: 6 trades, 1W 5L, win 16.7%, net -64.0 pips (-6,400 yen), avg win 3.4 / loss -13.5, median -11.5, largest loss -18.6, 0.24/week, no-top5 -19, no-best-day -50, hours 231, random mean +7 p95 +169 p 0.746
+R3x E2 old H2: 7 trades, 5W 2L, win 71.4%, net +267.9 pips (+26,790 yen), avg win 59.7 / loss -15.2, median +42.1, largest loss -17.4, 0.28/week, no-top5 -30, no-best-day +152, hours 182, random mean +14 p95 +277 p 0.051
+R3x E2 old H3: 9 trades, 4W 5L, win 44.4%, net +267.0 pips (+26,700 yen), avg win 80.9 / loss -11.3, median -7.4, largest loss -17.4, 0.35/week, no-top5 -49, no-best-day +139, hours 240, random mean +13 p95 +280 p 0.056
+R3x E2 old H4: 6 trades, 2W 4L, win 33.3%, net +325.2 pips (+32,520 yen), avg win 180.3 / loss -8.8, median -6.6, largest loss -13.3, 0.23/week, no-top5 -13, no-best-day -6, hours 92, random mean +7 p95 +281 p 0.034
+R3x E2 notfirst year1: 13 trades, 6W 7L, win 46.2%, net +203.9 pips (+20,390 yen), avg win 50.3 / loss -14.0, median -7.8, largest loss -18.6, 0.26/week, no-top5 -94, no-best-day +88, hours 182, random mean +20 p95 +487 p 0.116
+R3x E2 notfirst year2: 15 trades, 5W 10L, win 33.3%, net +470.1 pips (+47,010 yen), avg win 114.0 / loss -10.0, median -7.4, largest loss -17.4, 0.29/week, no-top5 -100, no-best-day +138, hours 185, random mean +20 p95 +353 p 0.021
+R3x E2 notfirst both: 28 trades, 11W 17L, win 39.3%, net +674.0 pips (+67,400 yen), avg win 79.2 / loss -11.6, median -7.6, largest loss -18.6, 0.27/week, no-top5 -27, no-best-day +342, hours 184, random mean +40 p95 +532 p 0.031
+R3x E2 notfirst H1: 6 trades, 1W 5L, win 16.7%, net -64.0 pips (-6,400 yen), avg win 3.4 / loss -13.5, median -11.5, largest loss -18.6, 0.24/week, no-top5 -19, no-best-day -50, hours 231, random mean +7 p95 +169 p 0.746
+R3x E2 notfirst H2: 7 trades, 5W 2L, win 71.4%, net +267.9 pips (+26,790 yen), avg win 59.7 / loss -15.2, median +42.1, largest loss -17.4, 0.28/week, no-top5 -30, no-best-day +152, hours 182, random mean +14 p95 +277 p 0.051
+R3x E2 notfirst H3: 10 trades, 3W 7L, win 30.0%, net +136.8 pips (+13,680 yen), avg win 69.8 / loss -10.4, median -8.6, largest loss -17.4, 0.39/week, no-top5 -61, no-best-day +8, hours 244, random mean +10 p95 +257 p 0.124
+R3x E2 notfirst H4: 5 trades, 2W 3L, win 40.0%, net +333.3 pips (+33,330 yen), avg win 180.3 / loss -9.1, median -5.2, largest loss -13.3, 0.2/week, no-top5 +0, no-best-day +2, hours 81, random mean +10 p95 +278 p 0.036
+R2x E2a F year1: 3 trades, 0W 3L, win 0.0%, net -17.7 pips (-1,770 yen), avg win nan / loss -5.9, median -5.2, largest loss -7.3, 0.06/week, no-top5 +0, no-best-day -12, hours 31, random mean -4 p95 +71 p 0.686
+R2x E2a F year2: 8 trades, 1W 7L, win 12.5%, net +51.8 pips (+5,180 yen), avg win 123.8 / loss -10.3, median -6.9, largest loss -28.6, 0.16/week, no-top5 -50, no-best-day -72, hours 83, random mean -7 p95 +119 p 0.149
+R2x E2a F both: 11 trades, 1W 10L, win 9.1%, net +34.1 pips (+3,410 yen), avg win 123.8 / loss -9.0, median -5.8, largest loss -28.6, 0.11/week, no-top5 -71, no-best-day -90, hours 70, random mean -10 p95 +121 p 0.202
+R2x E2a F H1: 1 trades, 0W 1L, win 0.0%, net -5.2 pips (-520 yen), avg win nan / loss -5.2, median -5.2, largest loss -5.2, 0.04/week, no-top5 +0, no-best-day +0, hours 82, random mean -3 p95 +2 p 0.721
+R2x E2a F H2: 2 trades, 0W 2L, win 0.0%, net -12.5 pips (-1,250 yen), avg win nan / loss -6.3, median -6.3, largest loss -7.3, 0.08/week, no-top5 +0, no-best-day -7, hours 18, random mean -0 p95 +72 p 0.623
+R2x E2a F H3: 5 trades, 1W 4L, win 20.0%, net +78.8 pips (+7,880 yen), avg win 123.8 / loss -11.3, median -5.8, largest loss -28.6, 0.2/week, no-top5 +0, no-best-day -45, hours 70, random mean -5 p95 +110 p 0.069
+R2x E2a F H4: 3 trades, 0W 3L, win 0.0%, net -27.0 pips (-2,700 yen), avg win nan / loss -9.0, median -8.1, largest loss -13.4, 0.12/week, no-top5 +0, no-best-day -22, hours 97, random mean -2 p95 +67 p 0.902
+R2x E2a Fwide year1: 11 trades, 2W 9L, win 18.2%, net +35.3 pips (+3,530 yen), avg win 47.1 / loss -6.5, median -5.2, largest loss -16.3, 0.22/week, no-top5 -49, no-best-day -33, hours 17, random mean +2 p95 +161 p 0.254
+R2x E2a Fwide year2: 15 trades, 2W 13L, win 13.3%, net +11.7 pips (+1,170 yen), avg win 69.0 / loss -9.7, median -7.7, largest loss -28.6, 0.29/week, no-top5 -120, no-best-day -112, hours 70, random mean -30 p95 +128 p 0.242
+R2x E2a Fwide both: 26 trades, 4W 22L, win 15.4%, net +47.0 pips (+4,700 yen), avg win 58.1 / loss -8.4, median -5.9, largest loss -28.6, 0.25/week, no-top5 -184, no-best-day -77, hours 38, random mean -27 p95 +184 p 0.218
+R2x E2a Fwide H1: 6 trades, 0W 6L, win 0.0%, net -40.2 pips (-4,020 yen), avg win nan / loss -6.7, median -5.6, largest loss -16.3, 0.24/week, no-top5 -16, no-best-day -38, hours 44, random mean -4 p95 +79 p 0.922
+R2x E2a Fwide H2: 5 trades, 2W 3L, win 40.0%, net +75.5 pips (+7,550 yen), avg win 47.1 / loss -6.2, median -5.2, largest loss -7.3, 0.2/week, no-top5 +0, no-best-day +7, hours 14, random mean +6 p95 +127 p 0.125
+R2x E2a Fwide H3: 9 trades, 2W 7L, win 22.2%, net +81.4 pips (+8,140 yen), avg win 69.0 / loss -8.1, median -2.5, largest loss -28.6, 0.35/week, no-top5 -50, no-best-day -42, hours 70, random mean -16 p95 +103 p 0.077
+R2x E2a Fwide H4: 6 trades, 0W 6L, win 0.0%, net -69.7 pips (-6,970 yen), avg win nan / loss -11.6, median -13.5, largest loss -15.4, 0.23/week, no-top5 -15, no-best-day -64, hours 54, random mean -13 p95 +99 p 0.968
+R2x E2a F1 year1: 3 trades, 0W 3L, win 0.0%, net -17.7 pips (-1,770 yen), avg win nan / loss -5.9, median -5.2, largest loss -7.3, 0.06/week, no-top5 +0, no-best-day -12, hours 31, random mean -4 p95 +71 p 0.686
+R2x E2a F1 year2: 8 trades, 1W 7L, win 12.5%, net +51.8 pips (+5,180 yen), avg win 123.8 / loss -10.3, median -6.9, largest loss -28.6, 0.16/week, no-top5 -50, no-best-day -72, hours 83, random mean -7 p95 +119 p 0.149
+R2x E2a F1 both: 11 trades, 1W 10L, win 9.1%, net +34.1 pips (+3,410 yen), avg win 123.8 / loss -9.0, median -5.8, largest loss -28.6, 0.11/week, no-top5 -71, no-best-day -90, hours 70, random mean -10 p95 +121 p 0.202
+R2x E2a F1 H1: 1 trades, 0W 1L, win 0.0%, net -5.2 pips (-520 yen), avg win nan / loss -5.2, median -5.2, largest loss -5.2, 0.04/week, no-top5 +0, no-best-day +0, hours 82, random mean -3 p95 +2 p 0.721
+R2x E2a F1 H2: 2 trades, 0W 2L, win 0.0%, net -12.5 pips (-1,250 yen), avg win nan / loss -6.3, median -6.3, largest loss -7.3, 0.08/week, no-top5 +0, no-best-day -7, hours 18, random mean -0 p95 +72 p 0.623
+R2x E2a F1 H3: 5 trades, 1W 4L, win 20.0%, net +78.8 pips (+7,880 yen), avg win 123.8 / loss -11.3, median -5.8, largest loss -28.6, 0.2/week, no-top5 +0, no-best-day -45, hours 70, random mean -5 p95 +110 p 0.069
+R2x E2a F1 H4: 3 trades, 0W 3L, win 0.0%, net -27.0 pips (-2,700 yen), avg win nan / loss -9.0, median -8.1, largest loss -13.4, 0.12/week, no-top5 +0, no-best-day -22, hours 97, random mean -2 p95 +67 p 0.902
+R2x E2a Fwide1 year1: 10 trades, 2W 8L, win 20.0%, net +51.6 pips (+5,160 yen), avg win 47.1 / loss -5.3, median -5.2, largest loss -7.6, 0.2/week, no-top5 -32, no-best-day -17, hours 18, random mean -2 p95 +119 p 0.162
+R2x E2a Fwide1 year2: 12 trades, 2W 10L, win 16.7%, net +44.6 pips (+4,460 yen), avg win 69.0 / loss -9.3, median -7.9, largest loss -15.4, 0.23/week, no-top5 -80, no-best-day -79, hours 44, random mean -20 p95 +109 p 0.138
+R2x E2a Fwide1 both: 22 trades, 4W 18L, win 18.2%, net +96.2 pips (+9,620 yen), avg win 58.1 / loss -7.6, median -5.9, largest loss -15.4, 0.22/week, no-top5 -134, no-best-day -28, hours 31, random mean -21 p95 +157 p 0.106
+R2x E2a Fwide1 H1: 5 trades, 0W 5L, win 0.0%, net -23.9 pips (-2,390 yen), avg win nan / loss -4.8, median -5.2, largest loss -7.6, 0.2/week, no-top5 +0, no-best-day -22, hours 71, random mean -2 p95 +68 p 0.747
+R2x E2a Fwide1 H2: 5 trades, 2W 3L, win 40.0%, net +75.5 pips (+7,550 yen), avg win 47.1 / loss -6.2, median -5.2, largest loss -7.3, 0.2/week, no-top5 +0, no-best-day +7, hours 14, random mean +1 p95 +98 p 0.086
+R2x E2a Fwide1 H3: 6 trades, 2W 4L, win 33.3%, net +114.3 pips (+11,430 yen), avg win 69.0 / loss -6.0, median -4.0, largest loss -8.1, 0.23/week, no-top5 -8, no-best-day -10, hours 44, random mean -9 p95 +67 p 0.018
+R2x E2a Fwide1 H4: 6 trades, 0W 6L, win 0.0%, net -69.7 pips (-6,970 yen), avg win nan / loss -11.6, median -13.5, largest loss -15.4, 0.23/week, no-top5 -15, no-best-day -64, hours 54, random mean -11 p95 +88 p 0.981
+R2x E2a old year1: 24 trades, 4W 20L, win 16.7%, net -77.9 pips (-7,790 yen), avg win 26.8 / loss -9.3, median -5.7, largest loss -29.6, 0.47/week, no-top5 -183, no-best-day -124, hours 110, random mean -13 p95 +273 p 0.597
+R2x E2a old year2: 35 trades, 6W 29L, win 17.1%, net +154.3 pips (+15,430 yen), avg win 61.8 / loss -7.5, median -5.8, largest loss -28.6, 0.68/week, no-top5 -206, no-best-day +6, hours 94, random mean -33 p95 +207 p 0.082
+R2x E2a old both: 59 trades, 10W 49L, win 16.9%, net +76.4 pips (+7,640 yen), avg win 47.8 / loss -8.2, median -5.8, largest loss -29.6, 0.58/week, no-top5 -316, no-best-day -72, hours 96, random mean -46 p95 +335 p 0.24
+R2x E2a old H1: 9 trades, 1W 8L, win 11.1%, net -27.4 pips (-2,740 yen), avg win 36.0 / loss -7.9, median -7.5, largest loss -12.5, 0.35/week, no-top5 -42, no-best-day -63, hours 140, random mean -8 p95 +153 p 0.454
+R2x E2a old H2: 15 trades, 3W 12L, win 20.0%, net -50.5 pips (-5,050 yen), avg win 23.8 / loss -10.1, median -5.5, largest loss -29.6, 0.59/week, no-top5 -117, no-best-day -97, hours 86, random mean -5 p95 +235 p 0.563
+R2x E2a old H3: 22 trades, 3W 19L, win 13.6%, net +149.0 pips (+14,900 yen), avg win 97.4 / loss -7.5, median -6.3, largest loss -28.6, 0.86/week, no-top5 -139, no-best-day +1, hours 95, random mean -27 p95 +163 p 0.069
+R2x E2a old H4: 13 trades, 3W 10L, win 23.1%, net +5.3 pips (+530 yen), avg win 26.1 / loss -7.3, median -5.2, largest loss -13.8, 0.51/week, no-top5 -66, no-best-day -30, hours 82, random mean -7 p95 +148 p 0.345
+R2x E2a notfirst year1: 23 trades, 4W 19L, win 17.4%, net -89.4 pips (-8,940 yen), avg win 26.8 / loss -10.4, median -5.9, largest loss -29.6, 0.45/week, no-top5 -194, no-best-day -136, hours 115, random mean -28 p95 +229 p 0.608
+R2x E2a notfirst year2: 29 trades, 5W 24L, win 17.2%, net +94.9 pips (+9,490 yen), avg win 49.3 / loss -6.3, median -5.2, largest loss -13.8, 0.57/week, no-top5 -152, no-best-day -53, hours 94, random mean -31 p95 +172 p 0.122
+R2x E2a notfirst both: 52 trades, 9W 43L, win 17.3%, net +5.5 pips (+550 yen), avg win 39.3 / loss -8.1, median -5.6, largest loss -29.6, 0.51/week, no-top5 -296, no-best-day -142, hours 108, random mean -60 p95 +264 p 0.301
+R2x E2a notfirst H1: 10 trades, 1W 9L, win 10.0%, net -51.4 pips (-5,140 yen), avg win 36.0 / loss -9.7, median -8.4, largest loss -24.9, 0.39/week, no-top5 -67, no-best-day -87, hours 141, random mean -12 p95 +146 p 0.606
+R2x E2a notfirst H2: 13 trades, 3W 10L, win 23.1%, net -38.0 pips (-3,800 yen), avg win 23.8 / loss -10.9, median -5.5, largest loss -29.6, 0.51/week, no-top5 -104, no-best-day -84, hours 108, random mean -17 p95 +192 p 0.473
+R2x E2a notfirst H3: 18 trades, 2W 16L, win 11.1%, net +65.4 pips (+6,540 yen), avg win 84.2 / loss -6.4, median -6.3, largest loss -12.3, 0.7/week, no-top5 -95, no-best-day -83, hours 102, random mean -18 p95 +146 p 0.156
+R2x E2a notfirst H4: 11 trades, 3W 8L, win 27.3%, net +29.5 pips (+2,950 yen), avg win 26.1 / loss -6.1, median -3.6, largest loss -13.8, 0.43/week, no-top5 -42, no-best-day -6, hours 81, random mean -13 p95 +125 p 0.213
+R2x E2 F year1: 0 trades
+R2x E2 F year2: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.06/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F both: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.03/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F H1: 0 trades
+R2x E2 F H2: 0 trades
+R2x E2 F H3: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.12/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F H4: 0 trades
+R2x E2 Fwide year1: 4 trades, 2W 2L, win 50.0%, net +48.0 pips (+4,800 yen), avg win 38.3 / loss -14.3, median +1.2, largest loss -18.5, 0.08/week, no-top5 +0, no-best-day -16, hours 16, random mean +5 p95 +113 p 0.202
+R2x E2 Fwide year2: 9 trades, 2W 7L, win 22.2%, net +12.2 pips (+1,220 yen), avg win 61.5 / loss -15.8, median -11.9, largest loss -32.1, 0.18/week, no-top5 -83, no-best-day -102, hours 70, random mean -16 p95 +148 p 0.299
+R2x E2 Fwide both: 13 trades, 4W 9L, win 30.8%, net +60.2 pips (+6,020 yen), avg win 49.9 / loss -15.5, median -10.0, largest loss -32.1, 0.13/week, no-top5 -132, no-best-day -54, hours 44, random mean -10 p95 +185 p 0.2
+R2x E2 Fwide H1: 1 trades, 0W 1L, win 0.0%, net -18.5 pips (-1,850 yen), avg win nan / loss -18.5, median -18.5, largest loss -18.5, 0.04/week, no-top5 +0, no-best-day +0, hours 17, random mean -1 p95 +52 p 0.973
+R2x E2 Fwide H2: 3 trades, 2W 1L, win 66.7%, net +66.5 pips (+6,650 yen), avg win 38.3 / loss -10.0, median +12.3, largest loss -10.0, 0.12/week, no-top5 +0, no-best-day +2, hours 14, random mean +6 p95 +102 p 0.129
+R2x E2 Fwide H3: 6 trades, 2W 4L, win 33.3%, net +62.7 pips (+6,270 yen), avg win 61.5 / loss -15.1, median -8.2, largest loss -32.1, 0.23/week, no-top5 -32, no-best-day -52, hours 87, random mean -8 p95 +106 p 0.13
+R2x E2 Fwide H4: 3 trades, 0W 3L, win 0.0%, net -50.5 pips (-5,050 yen), avg win nan / loss -16.8, median -15.7, largest loss -19.7, 0.12/week, no-top5 +0, no-best-day -35, hours 10, random mean -7 p95 +92 p 0.982
+R2x E2 F1 year1: 0 trades
+R2x E2 F1 year2: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.06/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F1 both: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.03/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F1 H1: 0 trades
+R2x E2 F1 H2: 0 trades
+R2x E2 F1 H3: 3 trades, 1W 2L, win 33.3%, net +70.4 pips (+7,040 yen), avg win 114.4 / loss -22.0, median -11.9, largest loss -32.1, 0.12/week, no-top5 +0, no-best-day -44, hours 70, random mean -7 p95 +78 p 0.067
+R2x E2 F1 H4: 0 trades
+R2x E2 Fwide1 year1: 4 trades, 2W 2L, win 50.0%, net +48.0 pips (+4,800 yen), avg win 38.3 / loss -14.3, median +1.2, largest loss -18.5, 0.08/week, no-top5 +0, no-best-day -16, hours 16, random mean +3 p95 +110 p 0.188
+R2x E2 Fwide1 year2: 7 trades, 2W 5L, win 28.6%, net +31.4 pips (+3,140 yen), avg win 61.5 / loss -18.3, median -15.1, largest loss -32.1, 0.14/week, no-top5 -52, no-best-day -83, hours 45, random mean -9 p95 +140 p 0.226
+R2x E2 Fwide1 both: 11 trades, 4W 7L, win 36.4%, net +79.4 pips (+7,940 yen), avg win 49.9 / loss -17.2, median -10.0, largest loss -32.1, 0.11/week, no-top5 -111, no-best-day -35, hours 23, random mean -6 p95 +170 p 0.163
+R2x E2 Fwide1 H1: 1 trades, 0W 1L, win 0.0%, net -18.5 pips (-1,850 yen), avg win nan / loss -18.5, median -18.5, largest loss -18.5, 0.04/week, no-top5 +0, no-best-day +0, hours 17, random mean -1 p95 +52 p 0.975
+R2x E2 Fwide1 H2: 3 trades, 2W 1L, win 66.7%, net +66.5 pips (+6,650 yen), avg win 38.3 / loss -10.0, median +12.3, largest loss -10.0, 0.12/week, no-top5 +0, no-best-day +2, hours 14, random mean +4 p95 +98 p 0.113
+R2x E2 Fwide1 H3: 4 trades, 2W 2L, win 50.0%, net +81.9 pips (+8,190 yen), avg win 61.5 / loss -20.6, median -0.2, largest loss -32.1, 0.16/week, no-top5 +0, no-best-day -32, hours 58, random mean -4 p95 +94 p 0.062
+R2x E2 Fwide1 H4: 3 trades, 0W 3L, win 0.0%, net -50.5 pips (-5,050 yen), avg win nan / loss -16.8, median -15.7, largest loss -19.7, 0.12/week, no-top5 +0, no-best-day -35, hours 10, random mean -5 p95 +94 p 0.976
+R2x E2 old year1: 8 trades, 2W 6L, win 25.0%, net -47.8 pips (-4,780 yen), avg win 38.0 / loss -20.7, median -17.7, largest loss -35.4, 0.16/week, no-top5 -82, no-best-day -82, hours 76, random mean -17 p95 +150 p 0.557
+R2x E2 old year2: 16 trades, 4W 12L, win 25.0%, net +121.4 pips (+12,140 yen), avg win 69.9 / loss -13.2, median -8.4, largest loss -32.1, 0.31/week, no-top5 -153, no-best-day -7, hours 95, random mean -28 p95 +151 p 0.087
+R2x E2 old both: 24 trades, 6W 18L, win 25.0%, net +73.6 pips (+7,360 yen), avg win 59.3 / loss -15.7, median -9.5, largest loss -35.4, 0.24/week, no-top5 -274, no-best-day -55, hours 95, random mean -45 p95 +195 p 0.172
+R2x E2 old H1: 5 trades, 1W 4L, win 20.0%, net -37.1 pips (-3,710 yen), avg win 34.0 / loss -17.8, median -18.0, largest loss -27.9, 0.2/week, no-top5 +0, no-best-day -71, hours 40, random mean -13 p95 +107 p 0.536
+R2x E2 old H2: 3 trades, 1W 2L, win 33.3%, net -10.7 pips (-1,070 yen), avg win 42.1 / loss -26.4, median -17.4, largest loss -35.4, 0.12/week, no-top5 +0, no-best-day -35, hours 150, random mean -4 p95 +90 p 0.386
+R2x E2 old H3: 11 trades, 2W 9L, win 18.2%, net +111.8 pips (+11,180 yen), avg win 121.4 / loss -14.6, median -10.2, largest loss -32.1, 0.43/week, no-top5 -110, no-best-day -17, hours 96, random mean -17 p95 +141 p 0.086
+R2x E2 old H4: 5 trades, 2W 3L, win 40.0%, net +9.6 pips (+960 yen), avg win 18.5 / loss -9.1, median -5.2, largest loss -13.3, 0.2/week, no-top5 +0, no-best-day -19, hours 81, random mean -11 p95 +80 p 0.268
+R2x E2 notfirst year1: 8 trades, 2W 6L, win 25.0%, net -47.8 pips (-4,780 yen), avg win 38.0 / loss -20.7, median -17.7, largest loss -35.4, 0.16/week, no-top5 -82, no-best-day -82, hours 76, random mean -20 p95 +146 p 0.565
+R2x E2 notfirst year2: 15 trades, 3W 12L, win 20.0%, net +28.6 pips (+2,860 yen), avg win 55.1 / loss -11.4, median -8.8, largest loss -25.6, 0.29/week, no-top5 -126, no-best-day -100, hours 96, random mean -16 p95 +170 p 0.291
+R2x E2 notfirst both: 23 trades, 5W 18L, win 21.7%, net -19.2 pips (-1,920 yen), avg win 48.3 / loss -14.5, median -10.2, largest loss -35.4, 0.23/week, no-top5 -261, no-best-day -148, hours 96, random mean -36 p95 +212 p 0.396
+R2x E2 notfirst H1: 5 trades, 1W 4L, win 20.0%, net -37.1 pips (-3,710 yen), avg win 34.0 / loss -17.8, median -18.0, largest loss -27.9, 0.2/week, no-top5 +0, no-best-day -71, hours 40, random mean -13 p95 +102 p 0.544
+R2x E2 notfirst H2: 3 trades, 1W 2L, win 33.3%, net -10.7 pips (-1,070 yen), avg win 42.1 / loss -26.4, median -17.4, largest loss -35.4, 0.12/week, no-top5 +0, no-best-day -35, hours 150, random mean -6 p95 +80 p 0.378
+R2x E2 notfirst H3: 9 trades, 1W 8L, win 11.1%, net +29.5 pips (+2,950 yen), avg win 128.4 / loss -12.4, median -10.2, largest loss -25.6, 0.35/week, no-top5 -68, no-best-day -99, hours 107, random mean -0 p95 +163 p 0.291
+R2x E2 notfirst H4: 6 trades, 2W 4L, win 33.3%, net -0.9 pips (-90 yen), avg win 18.5 / loss -9.4, median -7.0, largest loss -13.3, 0.23/week, no-top5 -13, no-best-day -30, hours 61, random mean -16 p95 +102 p 0.311
+weekdays year1 254 year2 256; rows 24, cells 168; targets: big about 1 a week, small several a day
+ADDED AFTER results (description; pics.py): R3x arrivals at 50, median hours wave end -> first M5 touch 28 (R2x 19). The 10 R3x E2a F trades, wave end -> touch: 25,183,21,44,51,192,100,90,20,119 h; touch -> entry: 57.8,1.1,9.8,0.5,118.8,57.1,3.3,7.8,61.7,0.3 h.

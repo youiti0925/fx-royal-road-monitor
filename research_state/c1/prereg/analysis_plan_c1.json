@@ -1,0 +1,174 @@
+{
+ "candidate_rules": {
+  "A": "時間足ごとに g を 2,3,4,5 の小さい方から: c_groups_tech>=g が 100 件以上かつ 期待値の週ブロック幅の下限>0 の最初の g。両方なら下限が大きい方",
+  "B": "H5 で BH を通り両群 100 件以上の因子のうち差の下限が最大の 1 つ。成立行が 100 件以上で期待値の下限>0 の時だけ",
+  "C": "(種類, 時間足) のうち 100 件以上で期待値の下限が最大かつ>0",
+  "max": 3
+ },
+ "comparisons": [
+  "本物とプラセボ",
+  "トリガとランダム基準",
+  "コスト 0・1 倍・2 倍",
+  "主軸の出口と X_RR1・X_P5_5"
+ ],
+ "data_split": "DISCOVERY だけで H1〜H8。VALIDATION は候補だけに 1 回",
+ "hypotheses": [
+  {
+   "family": 10,
+   "id": "H1",
+   "test": "本物 − ランダム基準 (200 seed)、片側 p_real_ge"
+  },
+  {
+   "family": 10,
+   "id": "H2",
+   "test": "REAL − PLACEBO、日ブロックの両側 p"
+  },
+  {
+   "family": 6,
+   "id": "H3",
+   "pairs": [
+    [
+     "T3_REJECTION",
+     "B1_TOUCH"
+    ],
+    [
+     "T2_BREAK_CONFIRM",
+     "B2_BREAK"
+    ],
+    [
+     "T1_BREAK_RETEST",
+     "B2_BREAK"
+    ]
+   ],
+   "test": "確認足・続き・リテストの差"
+  },
+  {
+   "family": 2,
+   "id": "H4",
+   "test": "r を c_groups_tech に回帰した傾き"
+  },
+  {
+   "columns": [
+    "f_ma_side_x",
+    "f_ma_slope_x",
+    "f_ma_po_x",
+    "f_ema200_side_x",
+    "f_ma_side_h1",
+    "f_ma_side_h4",
+    "f_ma_side_d1",
+    "f_ma_slope_h1",
+    "f_ma_slope_h4",
+    "f_ma_slope_d1",
+    "f_ma_po_h1",
+    "f_ma_po_h4",
+    "f_bb_rev",
+    "f_rsi_extreme",
+    "f_ma_dev",
+    "f_rsi_side",
+    "f_macd_zero",
+    "f_macd_sig",
+    "f_macd_hist3",
+    "f_bar_body",
+    "f_bar_pin",
+    "f_bar_engulf",
+    "f_wave_dow_x_s",
+    "f_wave_dow_x_m",
+    "f_wave_dow_x_l",
+    "f_wave_dow_h1_m",
+    "f_wave_dow_h1_l",
+    "f_wave_break_x_m",
+    "f_wave_break_h1_m",
+    "f_wave_leg_x_m",
+    "f_otl_cross",
+    "f_otl_slope",
+    "f_otl_side",
+    "f_vol_mid",
+    "f_atr_ge_5x_spread",
+    "f_shock_clear",
+    "f_vol_contracting",
+    "f_squeeze",
+    "f_tr_trend",
+    "f_time_liquid",
+    "f_month_end",
+    "f_rollover",
+    "f_week_open6h",
+    "f_week_close6h",
+    "f_thin_day",
+    "lv_ROUND_near_behind",
+    "lv_ROUND_near_ahead",
+    "lv_PDHL_near_behind",
+    "lv_PDHL_near_ahead",
+    "lv_PWHL_near_behind",
+    "lv_PWHL_near_ahead",
+    "lv_PP_TRAD_near_behind",
+    "lv_PP_TRAD_near_ahead",
+    "lv_PP_FIB_near_behind",
+    "lv_PP_FIB_near_ahead",
+    "lv_PP_CAM_near_behind",
+    "lv_PP_CAM_near_ahead",
+    "lv_FIBR_near_behind",
+    "lv_FIBR_near_ahead",
+    "lv_FIBE_near_behind",
+    "lv_FIBE_near_ahead",
+    "lv_SW_LTF_near_behind",
+    "lv_SW_LTF_near_ahead",
+    "lv_SW_HTF_near_behind",
+    "lv_SW_HTF_near_ahead",
+    "f_lv_confl"
+   ],
+   "family": "列の数 × 2 (件数不足を除いた実数を印字)",
+   "id": "H5",
+   "test": "成立 − 不成立"
+  },
+  {
+   "family": 2,
+   "id": "H6",
+   "test": "f_htf_ma_all の 1 − 0"
+  },
+  {
+   "family": 2,
+   "id": "H7",
+   "test": "f_ev_clear60 の 1 − 0 (出典つきの表が無ければ測定不能)"
+  },
+  {
+   "columns": [
+    "x_session",
+    "x_hour_utc",
+    "x_vol_regime",
+    "t_family",
+    "side",
+    "t_confirm_kind",
+    "t_touches3",
+    "t_break_body50",
+    "t_cluster_origins",
+    "t_stop_ge_5x_cost"
+   ],
+   "id": "H8",
+   "test": "探索 (p 値なし)"
+  }
+ ],
+ "interval": {
+  "cell": "週ブロックと日ブロックのブートストラップ",
+  "n_boot": 5000,
+  "p_value": "日ブロック (両側)",
+  "seed": 20261222
+ },
+ "primary": {
+  "cost_tag": "x1",
+  "exit_id": "X_P10_10",
+  "rows": "代表のトリガ・重なりなし・損益が確定・本物の水準 (source == REAL)",
+  "statistic": "コスト後の期待値 (R)"
+ },
+ "thresholds": {
+  "FDR_Q": 0.1,
+  "MIN_CELL": 30,
+  "REF_CELL": 100,
+  "support": "BH を通り、比べる群が全部 REF_CELL 件以上 (向きが正)"
+ },
+ "validation_verdicts": [
+  "30 件未満: 件数不足",
+  "日ブロック幅の下限>0: 検証期間でも正",
+  "期待値>0: 向きは同じ・未確定",
+  "期待値<=0: 再現せず"
+ ]
+}

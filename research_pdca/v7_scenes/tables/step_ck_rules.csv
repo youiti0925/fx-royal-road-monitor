@@ -1,0 +1,46 @@
+項目,まとめで使った関数と行,主の決まりの手順,同じか,ずれ0の行数,作り直しと主の表の違う行,まとめと旧主の表CMの違う行
+K01,step_ck_build.py:135,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K02,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:120),CX-2B K02_fix,同じ(決めた列をそのまま),1505,0,53
+K03,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:116),CX-2B K03_fix,同じ(決めた列をそのまま),1505,0,5
+K05,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:120),BG2 K05_announced(発表後版),同じ(決めた列をそのまま),1505,0,3
+K06,step_ck_build.py:132,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K07,step_ck_build.py:116,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K08,step_ck_build.py:134,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K09,step_ck_build.py:364,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K10,step_ck_build.py:352,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K13,step_ck_build.py:154,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K14,step_ck_build.py:158,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K15,step_ck_build.py:140,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K17,step_ck_build.py:139,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K18,step_ck_build.py:116,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K20,step_ck_build.py:159,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K22,step_ck_build.py:168,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K23,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:217),CZ K23_entry,同じ(決めた列をそのまま),1505,132,0
+K24,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:221),CZ K24_sign2(三角は K24_tri_main),同じ(決めた列をそのまま),1505,0,268
+K25,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:175),CX-2B K25_fix,同じ(決めた列をそのまま),1505,0,17
+K27,step_ck_build.py:160,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K28,step_ck_build.py:116,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K29,step_ck_build.py:208,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K30,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:208),DC2 K30_fix(三角は作り直しのまま),同じ(決めた列をそのまま),1505,7,55
+K31,step_ck_build.py:205,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K33,step_ck_build.py:192,CL の K33(step_cl_build.py:130-139)。三角は K33_tri,違う可能性が高い(式が BM3 のまま。三角は K33_tri で同じ),1505,37,37
+K34,step_ck_build.py:144,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K36,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:190),CX-2 K36_kept,同じ(決めた列をそのまま),1505,0,68
+K38,step_ck_build.py:198,CL K38_both2(次は BB の K38_entry),違う(isline(name) だけ。both2 を見ない),1505,74,74
+K39,step_ck_build.py:116,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K40,step_ck_build.py:210,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K41,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:212),CZ K41_entry(逆向きの名前だけは×),同じ(決めた列をそのまま),1505,51,0
+K42,step_ck_build.py:161,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K43,step_ck_build.py:225,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K44,step_ck_build.py:226,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K45,step_ck_build.py:162,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K47,step_ck_build.py:375,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K48,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:375),DC2 K48_fix,同じ(決めた列をそのまま),1505,4,199
+K49,step_ck_build.py:375,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K50,step_ck_build.py:375,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,5
+K52,step_ck_build.py:353,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K53,step_ck_build.py:357,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K54,step_ck_build.py:352,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0
+K56,step_ck_build.py:352,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,48
+K57,step_ck_merge.py の差し替え(作り直しは step_ck_build.py:352),DC K57_fix,同じ(決めた列をそのまま),1505,0,560
+K59,step_ck_build.py:116,CM(step_cm_trades),同じ(ずれ0の行で差0),1505,0,0

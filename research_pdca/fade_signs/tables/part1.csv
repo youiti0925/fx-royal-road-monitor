@@ -1,0 +1,5 @@
+frame,year,rides,best_total,realised,given_back,mean_best,mean_given_back,big_line,reached_big,reached_big_and_lost
+H1,1,81,9853,-1321,11175,121.6,138.0,50,46,22
+H1,2,83,8519,-254,8773,102.6,105.7,50,50,24
+H4,1,16,5795,767,5028,362.2,314.3,150,8,2
+H4,2,20,4458,317,4141,222.9,207.0,150,10,3

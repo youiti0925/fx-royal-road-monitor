@@ -1,0 +1,16 @@
+name,source,id,time_utc,side,item,answer
+L01,items45_2y_extra,X3649,2023-05-15T00:55,買い,K29,○
+L02,items45_2y_extra,X3651,2023-05-15T04:50,買い,K29,○
+L03,items45_2y_extra,X3675,2023-05-16T12:50,買い,K29,○
+L04,items45_2y_extra,X0285,2022-03-09T11:40,買い,K23,○
+L05,items45_halfyear,R0599,2022-10-07T15:15,買い,K23,○
+L06,items45_2y_extra,X3255,2023-04-12T05:25,売り,K23,○
+L07,items45_2y_extra,X4702,2023-08-10T07:30,買い,K23,○
+L08,items45_2y_extra,X5288,2023-09-26T14:55,売り,K23,○
+L09,items45_2y_extra,X6210,2023-12-14T00:20,売り,K23,○
+L10,items45_halfyear,R0234,2022-09-15T18:50,売り,K23,×
+L11,items45_halfyear,R0724,2022-10-20T12:55,売り,K23,×
+L12,items45_halfyear,R1168,2022-11-18T01:10,売り,K23,×
+L13,items45_halfyear,R1610,2022-12-16T10:05,売り,K23,×
+L14,items45_halfyear,R2051,2023-01-13T09:35,売り,K23,×
+L15,items45_halfyear,R2502,2023-02-10T01:05,買い,K23,×

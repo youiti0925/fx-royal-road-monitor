@@ -1,0 +1,13 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bh/BH_01.png,K08_strict・大下げ・K01_agree,yes,売り。日足も4時間足も戻しの上げ。流れか形の strict は × で合う。流れだけは ○ で合わない
+docs/research/v7_scenes/step_bh/BH_02.png,K08_strict・大下げ・K01_agree,part,売り。目は下の中の売りで ○。流れか形の strict は 4 時間足の形が上で ×。流れだけなら ○ で合う
+docs/research/v7_scenes/step_bh/BH_03.png,K08_strict・大下げ・K01_agree,yes,売り。上げの中。strict ×
+docs/research/v7_scenes/step_bh/BH_04.png,K08_strict・大下げ・K01_agree,yes,買い。1 月の上げの後の横ばい。○
+docs/research/v7_scenes/step_bh/BH_05.png,K08_strict・大下げ・K01_agree,yes,買い。上げの中。○
+docs/research/v7_scenes/step_bh/BH_06.png,K08_strict・大下げ・K01_agree,yes,売り。全部の足が上。×
+docs/research/v7_scenes/step_bh/BH_07.png,K08_strict・大下げ・K01_agree,yes,買い。全部下。×。5 日で 566pips の大下げの印も合う
+docs/research/v7_scenes/step_bh/BH_08.png,K08_strict・大下げ・K01_agree,part,買い。○ は合う。24 時間の「急落」は上げの中の短い下げで、急落に見えない
+docs/research/v7_scenes/step_bh/BH_09.png,K08_strict・大下げ・K01_agree,no,売り。目には日足も4時間足も 140.25 から上げ。プログラムは両方「下」で ○。日足は下げ幅の半分の戻りなので M450「まだ下」とは言えるが、4時間足は大半を戻している
+docs/research/v7_scenes/step_bh/BH_10.png,K08_strict・大下げ・K01_agree,yes,買い。○。5 日の大下げは 10/3 の長いひげ 1 本で付く
+docs/research/v7_scenes/step_bh/BH_11.png,K08_strict・大下げ・K01_agree,yes,買い。1 週間で約 900pips 下げた直後。×。大下げの印も合う
+docs/research/v7_scenes/step_bh/BH_12.png,K08_strict・大下げ・K01_agree,part,買い。○ は合う。24 時間の「急落」は高値圏のひげ 1 本で、急落に見えない

@@ -1,0 +1,29 @@
+{
+ "seed": 20261226,
+ "small": {
+  "n": 334,
+  "differ": 279,
+  "med_stop": 11.8,
+  "med_near": 31.4,
+  "med_far": 92.5,
+  "med_rr_near": 2.89,
+  "med_rr_far": 6.47,
+  "keep2x_near": 215,
+  "keep2x_far": 334
+ },
+ "big": {
+  "n": 17,
+  "differ": 11,
+  "med_stop": 14.9,
+  "med_near": 189.6,
+  "med_far": 421.2,
+  "med_rr_near": 9.56,
+  "med_rr_far": 17.91,
+  "keep2x_near": 17,
+  "keep2x_far": 17
+ },
+ "small_near_own_selection": 225,
+ "big_near_own_selection": 16,
+ "big_rejected_wave_entries": 1,
+ "big_h4near_differs_from_h4last": 0
+}

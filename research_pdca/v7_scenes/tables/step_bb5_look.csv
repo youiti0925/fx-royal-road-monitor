@@ -1,0 +1,7 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_bb/BB5_01.png,K24,yes,18:25 の上ひげを拾う。狙いどおり
+docs/research/v7_scenes/step_bb/BB5_02.png,K24,weak,帯の手前で止まった小さい足で○
+docs/research/v7_scenes/step_bb/BB5_03.png,K24,weak,帯の下端に届いた小さい上ひげで○。次の足は線の上で引ける
+docs/research/v7_scenes/step_bb/BB5_04.png,K24,no,長い下ひげで止まって見えるが、終値が広い帯の中なので×
+docs/research/v7_scenes/step_bb/BB5_05.png,K24,weak,線で止まった足の終値が広い帯の中なので×
+docs/research/v7_scenes/step_bb/BB5_06.png,K24,no,上ひげで戻されて見えるが、終値が広い帯の中なので×

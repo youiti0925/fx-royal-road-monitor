@@ -1,0 +1,298 @@
+item,value,basis,quote,where_used
+K01,味方と逆が同じ数は×,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K01_新) research_pdca/v7_scenes/code/step_tr4_reason.py:65; 中で使う前の部品 research_pdca/v7_scenes/code/step_cx2_trirows5.py
+K03,前後60分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:1
+K06,ATR の3倍・24時間,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K06_新) research_pdca/v7_scenes/code/step_tr4_reason.py:63; 中で使う前の部品 research_pdca/v7_scenes/code/step_fa_cols.py:100
+K09,線の幅=4時間足ATR の0.25倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K09_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:103; research_pdca/v7_scenes/code/step_fa2_cols.py:1
+K10,1円刻みのキリ番,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_dw6_k10.py:1
+K10,場面の足(5分・15分)の ATR,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_dw6_k10.py:1
+K17・K18,触れの幅0.25倍・間4本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_ck_made:K17) research_pdca/v7_scenes/code/step_ck_join3.py(行は未確認); (表 step_fa_cols:K17_new) research_pdca/v7_scenes/code/step_fa_cols.py:45; (表 step_it4_k45:K18_新) research_pdca/v7_scenes/code/step_fr8.py(行は未確認)
+K20,浅い=0.3倍・そば=2倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr3_cols:K20) research_pdca/v7_scenes/code/step_tr3_cols.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_dq2_k20.py:1; research_pdca/v7_scenes/code/step_dq2_k20_tri.py:1
+K22,5分足ATR の2倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr_k23k22:K22_新) research_pdca/v7_scenes/code/step_tr_k23k22.py:212; 中で使う前の部品 research_pdca/v7_scenes/code/step_cx2_trirows5.py
+K23,役割の線の近さ=1時間足ATR1本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_sl_k23b:K23) research_pdca/v7_scenes/code/step_k23_gb6.py:51; 中で使う前の部品 research_pdca/v7_scenes/code/step_sl_k23.py:1; research_pdca/v7_scenes/code/step_tr5_k23.py:1
+K27,10本ずつ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_bi27_cols:K27_main) research_pdca/v7_scenes/code/step_bi27.py:42; 中で使う前の部品 research_pdca/v7_scenes/code/step_fr5_brk.py:121; research_pdca/v7_scenes/code/step_fo_cols.py:1
+K29・K30,1時間足ATR1本以内で重なる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K29_新) research_pdca/v7_scenes/code/step_gb7.py:360; (表 step_gb7_cols:K30_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:301; research_pdca/v7_scenes/code/step_gb5.py:301; research_pdca/v7_scenes/code/step_ck_stage2.py:113
+K31,78.6%・帯まで0.5倍・24本・250本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K31_新) research_pdca/v7_scenes/code/step_gb7.py:210; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:207; research_pdca/v7_scenes/code/step_fa2_cols.py:1
+K33,山の差0.5倍・間4本・210本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fs13_cols:K33_main) research_pdca/v7_scenes/code/step_fs13.py:2; 中で使う前の部品 research_pdca/v7_scenes/code/step_fs9_cols.py
+K34,間の振れ1.5倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fs13_cols:K34_main) research_pdca/v7_scenes/code/step_fs13.py:16; 中で使う前の部品 research_pdca/v7_scenes/code/step_fs9_cols.py
+K36,離れた=1倍・3本・3pips,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K36_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:207; research_pdca/v7_scenes/code/step_ea_k36.py:1; research_pdca/v7_scenes/code/step_cx2_trirows5.py
+K38,ゆるい幅0.5倍・旗の戻り100%,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fs13_cols:K38_main) research_pdca/v7_scenes/code/step_fs13.py:16; 中で使う前の部品 research_pdca/v7_scenes/code/step_fs9_cols.py:88
+K39,4分の3・左右2本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_bi39_cols:K39_main) research_pdca/v7_scenes/code/step_bi39.py:132; 中で使う前の部品 research_pdca/v7_scenes/code/step_fs13.py:16; research_pdca/v7_scenes/code/step_fs9_cols.py
+K40,±3pips・入る直前の戻りの中の足だけ(決め4),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K40_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:103; research_pdca/v7_scenes/code/step_fg_k40.py:1
+K42,抜けてから入るまでのどの足でもよい,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fr5_brk:K42_main) research_pdca/v7_scenes/code/step_fr5_brk.py:120; 中で使う前の部品 research_pdca/v7_scenes/code/step_fo_cols.py:113
+K43,深さを抜けた後の端から測る,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fr8g7_cols:K43) research_pdca/v7_scenes/code/step_k40chain_g7.py:23; 中で使う前の部品 research_pdca/v7_scenes/code/step_fr8_cols.py:2; research_pdca/v7_scenes/code/step_cx2_trirows5.py:121
+K45,120本・20%・48本・0.2・10本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_it4_k45:K45_新) research_pdca/v7_scenes/code/step_fr8.py:122; 中で使う前の部品 research_pdca/v7_scenes/code/step_cx2_trirows5.py
+K57,主な=1時間足の小さい山谷以外、または利確の前後3pipsに大きい線(4時間足は抜かれていない物だけ),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_bi57_cols:K57) research_pdca/v7_scenes/code/step_bi57.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr3_cols.py:1; research_pdca/v7_scenes/code/step_fr_cols.py:1
+K41,片側のひげは実体より長い物だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_wk2g7_cols:K41) research_pdca/v7_scenes/code/step_k40chain_g7.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_wk2.py:3; research_pdca/v7_scenes/code/step_fd_cols.py:4
+山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:18
+水平の線を拾う本数,H4 60/H1 240/M15 960,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:18;research_pdca/v7_reading/code/read.py:19
+強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:20
+様子見にする戻りの深さ,61.8%(DEEP),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:22
+斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:21
+大きい波の始点を探す本数,250本(別に500・1000),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:225;research_pdca/v7_reading/code/read.py:228
+線の窓,210・120・60本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v6/code/v6h.py:17
+持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v6/code/v6h.py:45;research_pdca/v6/code/v6h.py:41
+型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v6/code/v6h.py:71
+触れ(止めた)の定義,6本以内・ATR×1.0,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v5/code/v5.py:23
+ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/missing_items/code/items.py:180;research_pdca/missing_items/code/items.py:211
+場面の期間,2022-02-11〜2024-01-31,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/scenes.py:22
+場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/scenes.py:28
+返しを待つ長さ,48本(5分足),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/scenes.py:219
+戻って返したの帯,±0.25ATR,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/scenes.py:219
+同じ抜けのまとめ,同じ向き・30分以内・線の差が5分足の普段の値幅の4分の1以内(記録だけ。数える時はまとめない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/scenes.py:237
+K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍(比べる列の数。今の主のK06は、取引のある24本の1時間足で、4時間足の普段の値幅の3倍以上。決め21),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K06_新) research_pdca/v7_scenes/code/step_tr4_reason.py:63; 中で使う前の部品 research_pdca/v7_scenes/code/step_bh_table.py:60
+K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_checks/code/checks.py:39
+K10/K57 キリ番・山谷,次の1円/日足は持っている全部・4h600本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_dw6_k10:K10) research_pdca/v7_scenes/code/step_dw6_k10.py:1; (表 step_bi57_cols:K57) research_pdca/v7_scenes/code/step_bi57.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr3_cols.py:1; research_pdca/v7_scenes/code/step_ba_table.py:38
+K14 押し安値を探す範囲,直近500本の、場面の足(5分か15分。決め68),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:283
+K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_reading/code/read.py:333
+K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1、かつ直前10本の一番安い所がその前10本より上(売りは一番高い所が下),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_bi27_cols:K27_main) research_pdca/v7_scenes/code/step_bi27.py:42; 中で使う前の部品 research_pdca/v7_scenes/code/step_fr5_brk.py:121; research_pdca/v7_scenes/code/step_bi_table.py:250
+K29/K30 軸,2つ以上で○・値段の差は記録だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_items/code/items.py:551;research_pdca/v7_items/code/items.py:546
+K30/K29 同じ値段の幅(step_bd3),0.25ATR,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K30_新) research_pdca/v7_scenes/code/step_gb7.py:360; (表 step_gb7_cols:K29_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:301; research_pdca/v7_scenes/code/step_gb5.py:301; research_pdca/v7_scenes/code/step_bd3_table.py:19
+K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_items/code/items.py:597;research_pdca/v7_items/code/items.py:760
+K40 帯,場面の線±0.25ATR・K36±3pips・入る直前の戻りの中の5分と15分の足(決め4),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_items/code/items.py:706;research_pdca/v7_items/code/items.py:788
+K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り(4通りは比べた時の物。今の反転の足の一覧は決め36・69・85),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_wk2g7_cols:K24) research_pdca/v7_scenes/code/step_k40chain_g7.py:23; 中で使う前の部品 research_pdca/v7_scenes/code/step_wk2.py:3; research_pdca/v7_scenes/code/step_bb6_table.py:35
+K39 前のアプリと同じ点,型の一番古い点の20本前からの左右2本の山谷(1000本は比べ用),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_bi39_cols:K39_main) research_pdca/v7_scenes/code/step_bi39.py:132; 中で使う前の部品 research_pdca/v7_scenes/code/step_fs13.py:16; research_pdca/v7_scenes/code/step_be_rows.py:80; research_pdca/v7_scenes/code/step_be_table.py:205
+K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_checks/code/checks.py:209;research_pdca/v7_checks/code/checks.py:223
+K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_checks/code/checks.py:322;research_pdca/v7_checks/code/checks.py:350
+K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_checks/code/checks.py:93
+K08 日足の大下げ,日足ATR×2/×3・1時間足72/120本(比べる列の数。今の主のK08は日足と4時間足の向きで決め、日足の下げ幅は見ない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K08_新) research_pdca/v7_scenes/code/step_gb7.py:152; 中で使う前の部品 research_pdca/v7_scenes/code/step_ck_join3.py; research_pdca/v7_scenes/code/step_ck_merge.py; research_pdca/v7_scenes/code/step_cx2_trirows5.py; research_pdca/v7_scenes/code/step_bh_table.py:31
+入る位置 e2 の待ち時間,30分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bj_table.py:16
+e2 の山谷,1分足の左右2本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bj_e2.py:23
+主な組,e2×s6×t10×持つ(xA),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md
+降り方 xC,20本平均線の逆,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/royal_engine_by_designer.py:24
+入り直し,1回だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/royal_engine_by_designer.py:94
+三角の抜けた後を見る長さ,5分足48本(後を記録する表だけ。確かめの待ちに上限は無い),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bl_table.py:16
+でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md
+口座の計算,1回の損=元手の1%・1万通貨,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md
+主に数える組み合わせ,e2×s6×t10×持つ(xA),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:17
+同じ抜けは先に入った1回,event_id,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:55
+時計では降りない・同じ1分で両方なら損切り,M496,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:19
+損切りが手数料の3倍未満の印,3倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:45
+線から入る値段の離れの区切り,5分足ATRの1倍・2倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:45
+足の穴の区切り,1日以上・1時間足60本の中,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:46
+押しの大きさの区切り,1分足2本分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:23
+入るまでが長い印,5分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:50
+利確が遠い印,100 pips,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:58
+でたらめとの比べ・効いたの基準,200個/30回以上/2つの年で同じ向き/Holm 5%,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:31
+年の分け方,2022-02-11〜01-31 と 02-01〜01-31,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:13
+数える期間(PREREG),2022-02-11〜2024-01-31,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:12
+元手の計算,1回の損=元手の1%・1万通貨,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:27
+上位の勝ちを抜く数,上位5回,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/PREREG_ROYAL1.md:30
+K22 斜めの線が近い幅,ATR×2,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr_k23k22:K22_新) research_pdca/v7_scenes/code/step_tr_k23k22.py:212; 中で使う前の部品 research_pdca/v7_scenes/code/step_bm3_build.py:99
+型の「平ら」,型の高さの10%以内,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bu_neck.py:61
+首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bu_neck.py:29
+K29 戻りの帯が近い幅,1時間足ATR×1,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_gb7_cols:K29_新) research_pdca/v7_scenes/code/step_gb7.py:360; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:301; research_pdca/v7_scenes/code/step_bm3_k29.py:20
+K53 二つの山・底の損切り,直近の5分足の山谷の外なら○,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fc2_cols:K53) research_pdca/v7_scenes/code/step_fc2.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_bm3_build.py:109
+損切りが直前の値より内側の印,直前の1分足の押しの底より内側,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bm3_build.py:79
+K34 の主の列の幅,body05(0.5ATR),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_fs13_cols:K34_main) research_pdca/v7_scenes/code/step_fs13.py:16; 中で使う前の部品 research_pdca/v7_scenes/code/step_bf5_table.py:40
+線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/CASEBOOK_PLAN.md
+足の区切り,日足・週足は22時、4時間足は2・6・10・14・18・22時(世界時),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N01)
+項目の判定で使う4時間足の区切り,ニューヨーク17・21・1・5・9・13時,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N02)
+足と指数平均の始まり,足は2022-02-11から。日足は2015年から。1時間・4時間は前の足も使う。ATRは1/14,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N03)
+流れと形の決め,高値・安値の差1pip以内は同じ。崩れは1pipより大きく,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N04)
+同じ時刻の順と持っている扱い,入る時刻→足の大きさ→先に抜けた方→id。同じ1分は持っている扱い,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N05)
+越えられた目印の損切り,越えた先の一番端の1pip外,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N06)
+利確の壁の下限,0.05 pipsを超えて先,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N07)
+利確の壁に使う山谷の本数,1時間足の小さい山谷は左右2本・500本。週足は左右2本・200本。日足は左右5本・800本。200本より昔の週足は左右5本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N08)
+越えたの見方,同じ足の終値が1pip超、5分足の終値が1pip以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N09)
+1円の壁を外す条件,利確の目標に選ばない条件: 入る前24時間に5分足の終値が3回以上反対へ。K10 の壁は何回越えた1円でも壁(決め78),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N10)
+上の足で引けるの見方,4時間足600本の左右2本、日足800本の左右5本、4時間ATRの0.25倍以内,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N11)
+役割が変わった線の戻り,終値が元の側へ10pips超戻ったら外す・抜け3回未満・反対側で2回以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N12)
+首の線の選び方,2本以上・4本以上離れる。3点から見る。最後の山+3の足から読む,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N13)
+斜めの線の条件,山4個以上・線を割るは0.1pip超・born−3以下,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N14)
+三角の線の細かい決め,山4個未満は線なし・0.001円超で割る・1点目の4本後から2点目の4本前,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N15)
+三角の形の呼び名,傾きが左端の幅の25%以下は平ら、幅75%以下はすぼまり、125%以下は平行、旗は手前の2倍の動き,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N16)
+深い戻りは様子見,戻りが0.618より大きい,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N17)
+大きい足の向き(日足と4時間足)の判定,日足が様子見かレンジなら4時間足だけ。週足と1時間足は使わない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N18)
+波の形・場面の足の決め,崩れは形なし。山谷は2つずつ。4つの足でそろえば合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N19)
+押し安値を探す範囲と割り方,直近500本。終値が少しでも下なら不合格(1pipの余裕なし),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N20)
+指標を使わず同じ場面が出るか,線の値段の差0.0005円未満,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N21)
+指標の読み方の細かい数,1000本、140本未満は分からない、120本、20%(24本)、10本前、49本・48本前・0.2、20本平均線の傾きは3本前、勢いの棒は1本前、5本中3本、平均線20・75本、標準偏差1倍と2倍、MACD 12・26・9、RSI 14・70・30・下げが0なら100,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N22)
+発言の時刻が分からない時,FOMC会見は表の値・MOFはT-12時間・T・T+14時間,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N23)
+指標の前後に避ける時刻,日銀の総裁会見は日本時間15:30・欧州中銀は14:30か14:45・前後60分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N24)
+強い言葉・介入の時間,24時間・時刻不明の会見は前14時間・後13時間・始まり+24時間,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N25)
+米の小売売上高,避ける指標に入れず記録だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N26)
+まとめの点の区分,5=本命、3〜4=候補、2以下=見送り。同じ数は分からない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N27)
+選び直しの回数と幅,"52週・10,000回・90%・種20270103と20270102",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N29 / PREREG_ROYAL1.md:230(追記27 でも同じ数))
+判定の基準,5%・30回・2つの年で同じ向き・比べる形は19で差と幅を並べるだけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N30)
+比べる形の数,値段の形9・降り方の形10・入り直し3通り・xCは20本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N31)
+損切りを広げる比べる形,5分足ATRの0.5倍外,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N32)
+1円の壁の別の数え方,1時間足の終値・上下3 pips・直近240本・2時間以内は1回・3回以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N33)
+差が広い時の印,3 pips以上・損切り幅の3割超・前の20営業日の真ん中の2倍・損切り幅3 pips未満,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N34)
+似ている場面の出し方,5分24本・12個・20個・24時間・200回(種20270120)・20日・50/60/70%・1〜5/6〜10/11〜20番,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N35)
+負けの振り返りの数,0.25倍・15分と30分・4時間・損切り幅1つ分・20営業日の2倍・5%・6本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N36)
+戻りの帯・根拠の帯の部品,K09とK40はK31と同じ帯の部品。日足も同じ。反転の足は直前の戻りの中,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N37)
+抜け・戻りの部品,越えたは5分足も見る。抜けの始まりと戻った回数は1つ。抜けは終値と次の足,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N38)
+型と逆の型の条件,逆の型にも形の決まり。終わった三角は使わない。型があり形が不合格なら骨組みも不合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N39)
+近さの測り方・急な値動き・使う日,帯の端から。斜めの線は入る値段。急な値動きは1時間足24本。材料は前の日まで,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N40)
+ダウの向き・抜けた足の形・週足の山谷,ダウの向きは1つ。週足は200本の中で左右2本、昔は左右5本。反転のひげは手順FD(長さの下限は決め69。決め33は取り消し),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N41)
+三角の確かめの足と番号,5分足の0.3倍、次の足がさらに外、その次の1分足の始値。線は足の番号で延ばす,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N42)
+流し忘れた3日の扱い,2023-12-25・12-26・2024-01-02の5場面は主に入れず、足した時の合計を横に1行,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N43)
+根拠3つと最後の確認の問い,3つ全部・2つ以上・問いは1・2・3・5・6(4は書くだけ),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N44)
+三角の辺が平ら(形の項目の対象外に使う),2点の値段の差が0.25×ATR以下,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N45)
+損切りが根拠の線より外かの見方,水平は少しでも外、首は右肩か5分足の山谷の外、斜めと三角は0.5×5分ATR以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N46)
+一番急か一番外かを比べる相手,終値で割れた線は外す,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N48)
+トレンドの時の平均線の味方,平均線の向きが逆なら味方にしない。MACDが2つ以上味方なら分からない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N49)
+線の抜けの取り方,水平は上下3pips・斜めは2点目の3本先から・何回でも,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N50)
+同じ時刻の場面の数え方,同じ時刻・同じ向きは1場面,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N51)
+代表の線の選び方,斜め→首→水平・戻りが近い→大きい足,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N52)
+場面の種類,線の戻りの返しと三角の抜けの2種類,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N53)
+斜めの線に足す線,三角などの型の2本の線も足す,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N54)
+抜けの失敗と戻りの見方,内へ0.3倍で失敗・ひげが1pip以内で戻り,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N55)
+返しの足,前の足の高値超え・入る向きの色・線から0.25倍,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N56)
+近い水平の線のまとめ方,3pips以内は順に並べて1本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N57)
+同じ三角のまとめ方,4点が全部同じ物だけ1つ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N58)
+どの組を使うか,最初の1組・ウェッジや旗が先なら拾わない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N59)
+旗の手前の動きの測り方,旗と同じ本数・左端の2本のまん中から,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N60)
+点が無い時の次の探し先,別の線は試さず次の範囲,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N61)
+三角を探す足,5分足と15分足,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N62)
+前の時点の線の割れの見方,その時点までの足だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N63)
+越える山の選び方,まだ終値で越えられていない一番新しい山,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N64)
+入らない場合,底割れ・線の元の側へ戻る・30分超え,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N65)
+三角の抜けを測る普段の値幅,抜けの1本目の足の物,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N66)
+損切りに使う山谷,線より損切り側で一番新しい物,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N67)
+日足・週足の壁,越えた物も使う,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N68)
+800本より昔の日足の壁,越えられていない物は壁,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N69)
+手前の壁に線を入れない,線は壁にしない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N70)
+入った瞬間に損切りの外,消さずに始値で負け,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N71)
+勝ち負けと勝率の数え方,0は勝ちにせず分母に入れる・まだは除く,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N72)
+型の線の触れの幅,半分まで許す読み方が主,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N73)
+条件のそろい方の数え方,○の個数,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N74)
+一番に確かめる問い,○が多いほど良いか・2年同じ向き・5%,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N75)
+必要な○の数,前の年で決めて後の年で1回,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N76)
+ダウの印,流れと形の両方,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N77)
+支え・抵抗の印,届いた線か役割の線。帯だけ・三角の線は数えない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N78)
+指標が待ちの時,分からない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N79)
+損切りの位置の印,線より外で利確が2倍以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N80)
+上の足が様子見の時,分からない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N81)
+根拠の数え方,入る値段から1時間足の普段の値幅1本以内,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N82)
+山谷が足りない足,様子見,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N83)
+売りの場面の値段,買値で判定,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N84)
+押し安値の選び方,山を超えていればその後の安値・なければ2つの山の間,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N85)
+押し安値の両端の足,1分足で順番が分かる時だけ入れる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N86)
+指標を見る足,線の足。1時間・4時間は15分。三角は見つけた足,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N87)
+条件を測る足,代表の線の足。1時間・4時間は15分,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N88)
+斜めの線の形を調べる時点,抜けた時点,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N89)
+一番端から始まる線,後ろ側の点だけが一番端なら数えない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N90)
+損切りを比べる線の行,戻りが一番古い回,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N91)
+避ける指標のPMI,ISMの製造業とサービス業,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N92)
+時刻不明の介入と158円の順,介入がはっきり当たれば不合格、時刻不明の介入は分からないが先,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N93)
+急な値動きのデータの穴,120時間より長い穴をまたぐ時は分からない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N94)
+平均線の軸と問い4の向き,平均線の並びが逆なら合格にしない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N95)
+三角の両側の計画の線の値段,閉じた足の本数の番号・丸める前で比べる・線ちょうどは入れない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N96)
+戻りが浅いかの印,高値は抜けた足まで・戻しは高値の後だけを主,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N97)
+急に上がった直後の買い・売り,24時間で3倍以上の上げでも不合格にせず印だけ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 手順OS6 N98)
+日足の区切りを変えた時,日足は日本時間の朝7時(世界時22時)で区切る。ニューヨーク17時(夏は朝6時)にはしない。理由: 指定が無く、違いは静かな1時間だけで、変えると全部の条件を作り直す事になる(区切り自体は「足の区切り」の行にある),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG.md(出どころ: 決め59)
+K06 急騰の後の売り,急騰の印の時、売りは×にしない(×にするのは、急落の印の買いと売り、上げの後の急落の買いだけ)。理由: 資料が急騰の後の決まりを書いていない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K06_新) research_pdca/v7_scenes/code/step_tr4_reason.py:63; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr_k06k01.py
+K06 測る足の数え方,24時間は、取引のある1時間足24本(入る時刻までの作りかけ1本を含む)で数える。普段の値幅は窓の直前の4時間足ATR。理由: 週明けは時計の24時間だと足が足りない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K06_新) research_pdca/v7_scenes/code/step_tr4_reason.py:63; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr_k06k01.py
+K01 材料の向きの読み方,中銀: 米の利上げは円安、日銀の引き締めは円高。通貨の強さ: 直近20日の合計でドルが円より強ければ円安。株: S&P500が20日で上がれば円安(リスクの向きの目安)。理由: 向きを数にするために決めた。VIXとドル指数は集めていない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/../v7_checks/code/checks.py
+K01 通貨の強さを使える日,通貨の強さは、値の日付の翌日から使う(元のH.10が実際に公表されるのは翌週)。理由: 公表日で絞ると値が古くなる。実際に動かす時は値段から自分で作る必要がある,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K01_新) research_pdca/v7_scenes/code/step_tr4_reason.py:65; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr_k06k01.py
+K01 中銀の発表を使う時刻,中銀の決定は、入る時刻より前なら同じ日の物も使う(ほかの日ごとの値はニューヨークの前の日まで)。理由: 発表は時刻が分かる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/../v7_checks/code/checks.py
+K23 役割が変わった帯の近さの測り方,近さは、入る値段から帯の端まで測る(帯の中なら0)。まん中では測らない。理由: 帯は幅のある物,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_sl_k23b:K23) research_pdca/v7_scenes/code/step_k23_gb6.py:51; 中で使う前の部品 research_pdca/v7_scenes/code/step_sl_k23.py:1; research_pdca/v7_scenes/code/step_tr5_k23.py:1
+K20 隣の足の触れ,「引ける線」かを見る時の、線の幅の中の山谷は、隣り合う2本の足に並んでいれば1回と数える(ほかの触れの数え方は別の行)。理由: 5分隣の2本は同じ1か所,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_tr3_cols.py
+K24 戻りと数える前の離れ,抜けた後、確かめた足か、その後の足の終値が帯の外(入る側)にあれば「一度離れた」とする(決め64。抜け始めの足だけでは数えない)(離れた幅は0より大きければよい)。その後に帯へ届いた足を戻りと数える。理由: 幅の数字が資料に無いので足していない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_wk2g7_cols:K24) research_pdca/v7_scenes/code/step_k40chain_g7.py:23; 中で使う前の部品 research_pdca/v7_scenes/code/step_wk2.py:3; research_pdca/v7_scenes/code/step_fr6_cols.py
+抜けを確かめる足の種類,5分足だけで見る,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+今の値段に使う物,戻りの深さの帯は入る値段。役割の帯の候補と線を支える側かは直前の5分足の終値,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+流れがはっきりしているか,場面の足の高安の流れと山谷の形が同じ向き(上か下)なら合格。向きは問わない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+役割が変わった帯の選び方,重なる帯をまとめず1本ずつ見て、1本でも条件がそろえば合格。代表は入る値段に一番近い帯(同じなら狭い方),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+三角で戻りがまだ無い時の反転の足,不合格でなく「まだ」にする,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+帯の端ちょうどの終値,小数のまま比べる(整数に直さない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+すぼまる2本の線の中,型として見ている2本の線がすぼまり、まだ抜けず間に居る時は収束の中と数える,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+逆向きの型のまだと不合格,味方と同じ。まだ抜けていない首の型にも形の条件を当て、抜け失敗は不合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+割れた帯,割れたかを先に見て、割れた帯は近い線に入れない。三角の平らな辺の4時間足の山谷は左右5本,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+利確の前後の大きい線,利確の前後3 pipsに、まだ越えられていない1時間足の山谷(左右5本)があっても合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+収束の中と数える三角,形が合う三角だけ収束の中と数える,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+ちょうどの値段・同じ距離の時,ちょうど0.001円の差は超えたに数えない。帯が同じ距離なら値段の低い帯を代表にする,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+持つ量の上限,1回に持つ量は元手の25倍まで。抑えない数も横に並べる,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,draft_count/PREREG_clean.md:74
+まとめ方(週),1週ごとと4週ごとの2通りで見て、まぐれの疑いが強く出る方を使う,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,draft_count/PREREG_clean.md:101
+週が少ない時,週が20に足りない時は、傾きと必要な数を出さない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,draft_count/PREREG_clean.md:102
+年の回数が少ない時,どちらかの年が30回に足りない時は、傾きと必要な数を出さない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,draft_count/PREREG_clean.md:102
+場面の足が2つある時の普段の幅,使う線の足1つだけを、帯の幅・反転の足・戻りの深さで使う,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+比べる形の確率と幅の出し方,"選び直し10,000回・種20270102・両側。日ごとと4週ごとの確率は大きい方、90%の幅は広い方。確かめる年が20週か30回に足りなければ出さない。4つの比べは数の分だけ厳しくした5%",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG_ROYAL1.md:230
+役割の帯の作り方,直近の4時間足600本と1時間足240本の山谷。普段の値幅の半分以内の先端は同じ帯。幅3pips未満は中心±1.5pips,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,"research_pdca/v7_scenes/code/step_ap_table.py:38,45; research_pdca/v7_scenes/code/step_as_table.py:89"
+同じ抜けとまとめる値段差,値段の差0.0006円未満の同じ種類の行は同じ線として、一番早い抜けた時刻を使う,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_af_table.py:90
+線の触れのまとまり,固まりの最初の足から6時間ぶん(15分24本・1時間6本・4時間2本)より後なら新しい固まり(4時間足だけは2本=8時間になる),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,"research_pdca/v7_scenes/code/step_af_table.py:28; research_pdca/v7_scenes/code/step_bc2_table.py:46,50"
+触れを分ける離れ,次の固まりまでの終値が線から普段の値幅の2.0倍以上離れなければ同じ1回,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bc5_table.py:43; research_pdca/v7_scenes/code/step_bc4_table.py:43
+線の抜けの回数のまとめ,側が替わった足は、前に数えた足から2時間ぶん(15分8本・1時間2本・4時間は毎回)より後なら別の1回,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bc3_table.py:36; research_pdca/v7_scenes/code/step_af_table.py:27
+旗の柱の探し方,旗の最初の点より前の一番新しい逆側の点(0.8ATRの折れ線・左右3本・最初の点の170本前の足から),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111
+型の点を照らす骨組みの動きの幅,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138
+型の点を照らす骨組みの目立ち,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の一番古い足の20本前から,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72"
+線で止まったと数える戻りの幅,固まりの前後で線から普段の値幅の0.5倍以上の戻り(need=0.5×ATR),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bc2_table.py:29
+一瞬のひげを止まりから除く幅,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る物は除く,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_bc5_table.py:24
+役割の帯の抜けを1時間足で確かめる本数,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,"research_pdca/v7_scenes/code/step_as_table.py:45,46"
+三角の抜けと線を同じ出来事とみなす幅,30分以内・線の値段差0.25×5分足ATR以内(記録だけ。数える時はまとめない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,"research_pdca/v7_scenes/code/step_bn_events.py:19,20"
+型の2本の線に要る点の数,2本がそろった後の点が上2点以上かつ下2点以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71
+三角・旗の線の重なりの本数,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v6/code/v6h.py:66
+引ける線の条件(幅の中の山谷),触れ2回以上、または幅の中の山谷2個以上,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr3_cols:K20) research_pdca/v7_scenes/code/step_tr3_cols.py:1; 中で使う前の部品 research_pdca/v7_scenes/code/step_dq2_k20.py:46
+抜けた後の戻りの回数と深さ,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),material,深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想,(表 step_fr8g7_cols:K43) research_pdca/v7_scenes/code/step_k40chain_g7.py:23; 中で使う前の部品 research_pdca/v7_scenes/code/step_fr8_cols.py:2; research_pdca/v7_scenes/code/step_fr6_cols.py:133
+戻りの帯の割合,日足・4時間足の波(足1本以上)の50〜61.8%の帯,material,50-61.8% プライムゾーン,(表 step_gb7_cols:K31_新) research_pdca/v7_scenes/code/step_gb7.py:210; 中で使う前の部品 research_pdca/v7_scenes/code/step_gb5.py:207; research_pdca/v7_scenes/code/step_gb2.py:71
+壁までの距離がちょうど3倍の時,3×ATRより大きい時だけ合格。ちょうど同じは不合格,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,research_pdca/v7_scenes/code/step_dw6_k10.py:55
+急な下げと上げが同じ大きさの時,下げが上げ以上なら急落(同じ大きさも急落),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,(表 step_tr4_k06k01:K06_新) research_pdca/v7_scenes/code/step_tr4_reason.py:63; 中で使う前の部品 research_pdca/v7_scenes/code/step_tr_k06k01.py:51
+介入の帯より上の値段,値段が158.000以上の買いは不合格。上の端は置かず、162より上も不合格,material,158-162帯 = 介入警戒、162超 = 介入リスク極大。,research_pdca/v7_guard/code/d05_06.py:138
+ひげで数える反転の足の下限,ひげがその足の分足の普段の値幅の0.5倍以上の時だけ数える(決め33は取り消し),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+場面の足を1つにそろえる,どの項目も、場面を見つけた時の足1つ。入る時刻で線を選び直した足は使わない,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+上の足が逆の時の4時間足の戻りの帯,4時間足の保つ向きが入る向きと逆なら使わない(様子見は今のまま。決め72),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+片側の長いひげの形,ひげが実体より長く(資料)、反対側のひげは長くない時だけ。下限は「ひげで数える反転の足の下限」の行。ピンバーの名はローソク足の型の倍率の行の倍率以上の物だけ(決め76),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+抜けた時刻で区切る所の足,どの項目も抜けの始まりの足(横の線の4条件と斜めの線も。決め77),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+もみ合いの帯がそばの役割の帯,外さない。重なりの割合は比べる列(決め84),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+向こう側で閉じた返しの足,線の帯の幅より外で、入る向きと逆の側に閉じた足は反転の足に数えない(決め85),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+8つの合図に全部賛成が無い,8つとも賛成の時だけ○、反対があれば×、反対は無く分からない物があれば分からない。○の数に入れない(決め86),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+費用: 注文のずれ,1往復で0.5 pip・1.0 pip・2.0 pipを引いた成績を横に並べる(主は変えない),owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG_ROYAL1.md 追記30
+費用: 日をまたぐ金利の上乗せ,売りは政策金利の差に加えて0.3 pipを払う,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG_ROYAL1.md 追記30
+費用: 買いの金利の受け取り,受け取りは0と見る,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG_ROYAL1.md 追記30
+所有者の言葉の番号 M260 と月の目安,"M260; 月 1,100 pips",owner,"一月1,100pipsだろうね普通",PREREG 目安と並べて書く
+所有者の言葉の番号 M416,M416,owner,2じゃない？,PREREG 元手の割合の所
+所有者の言葉の番号 M497,M497,owner,良いよ全部出せばいいよ,PREREG 入る・入らないを分けて数える
+所有者の言葉の番号 M601,M601,owner,それでいいよ、大事な区切りだけFableも使って,PREREG 数える前の点検
+所有者の言葉の番号 M703,M703,owner,振り返りは数えた後でいいよ,PREREG 45 項目の免除と振り返り
+所有者の言葉の番号 M707,M707,owner,テンプレートマッチングみたいにね,PREREG 付録 A
+所有者の言葉の番号 M236,M236,owner,一年500万稼げるようになりたい,PREREG 目安と並べて書く
+所有者の言葉の番号 M524,M524,owner,確認だけど減っていったっていってるけどおかしくない？,PREREG 水平の線の段の比べ
+円の 1 pip の大きさ,0.01,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 線の場面の見つけ方
+水平の線の帯の幅(線の上下。円),0.03,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 線の場面の見つけ方
+「効いた」の判定の狙い(まぐれの割合 %),2.5,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 7 章
+利確が遠すぎる印の幅(pips),100,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 6 章
+1 年あたりの倍を出す時の 1 年の日数,365,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 3 章
+1 日・1 週の回数を割る月〜金の日数,253; 261; 514,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 3 章・7 章
+条件の列が無い日の場面(日本の日付 12 月 26 日など)を入れない,12; 26,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 1 章
+降りるマスを前の年で決める時の確かめの幅(%),97.5,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 6 章
+決まりの番号 34(番号は AI の付けた物),34,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 数えた後
+作り物で測った「効いた」の出方と必要な数(測った値),0.04; 46; 42; 31; 25; 49; 0.2; 0.3; 74; 3; 6; 8; 53; 83,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 5 章・付録
+前の回の結果,17.6; 17.2; 51; 42,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 0 章
+今の表の場面と行の数,"9,585; 12,840; 2,697; 1,658; 829; 210; 6,888; 1,693; 35; 882; 65; 2,000; 2,415; 460; 722",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 1 章・6 章・線の場面の見つけ方
+抑えた回の数,98; 742,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 3 章
+表の端ちょうどの組の数,"4,532; 227",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 付録
+後の値動きが写っていた場面の数,164,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 7 章
+場面の番号と値段の例(データの名前),R0921; 148; X3223; X3224; R1243; X0262; R1746; X6850; X6854; X0565,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 例と、印を付ける回
+ヒントの表の 1 行の値の違い,0.102; 0.116,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 付録 A
+追記の番号(前の控えの節の名前),27; 32,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 似ている場面の文
+列の名前の中の番号(K38_main など),38,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 型の列
+指紋の方式の名前 sha256 の中の数,256,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 指紋の決まり
+三角の見つけ方の行の数,446,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 三角の見つけ方
+時刻の中の数(夜 23 時・日本時間 5:55 に多い、という記録),23; 55,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 2 章・6 章
+でたらめと比べる時の乱数の種,20270101; 20270104,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 5 章
+所有者の言葉の番号 M743,M743,owner,後からでもいいけど、結局同時にやってデータが得られて効率良いならやっていいよ並列で,PREREG 9 章
+所有者の言葉の番号 M745,M745,owner,「似た波形の時、こうしたら良かった・悪かった」も同時にできるんじゃない？,PREREG 9 章
+数える前にもう開いた結果の場面の数,"96; 67; 854; 2,749; 1,690; 1,655",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 9 章
+追記 34 の作り直しの記録の数(表の指紋の中の数・答えが替わった行・分けて出す回の数),"55199; 129; 81; 44; 392; 420; 91; 138; 1,555",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章・5 章
+決め 92 同じ値段の足が並ぶ時の山と谷,92,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 93 様子見でない時の 4 時間足の向き,93; 250,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 94 線を作った山谷は数えない,94,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 95 日足の帯に届いた戻りも支え・抵抗に数える,95,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 96 2 本の線の間で × にするのは収束の型だけ,96; 2; 3,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 97 帯から遠いの絞りを当てる項目,97; 1,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+追記 35・決め 92〜97 を写した時の記録の数,"1,756; 659; 774; 16",owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 6 章
+決め 98 帯にまとめる順(近いものから)と幅,98; 0.5,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+決め 99・100 山と谷が同じ足の時の順,99; 100,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章
+確かめを終える線(記録だけの違い 17 場面 = 1%),17; 1,owner,oudo1 でいいよ K04 K11 K12 K16 K19 K21 K26 K32 K35 K37 K46 K51 K55 K58 K59 K60 K66 K70,PREREG 4 章・8 章
+所有者の言葉の番号 M781,M781,owner,確認やけど、なんで終わらんがか教えて。,PREREG 8 章
+所有者の言葉の番号 M782,M782,owner,小さい違いなら弱点に書いて数えていいよ,PREREG 8 章
+所有者の言葉の番号 M783,M783,owner,小さいってどれぐらいのこと言っとるんかわからんけどな。損害出るんやったら直せや。,PREREG 8 章

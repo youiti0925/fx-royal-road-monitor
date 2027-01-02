@@ -1,0 +1,4 @@
+﻿rule,cells,real,luck_mean,luck_p95,p,which
+beats random mean both years,66,16,15.6130,30.0000,0.4820,cur M15>M5; head M15>M5; htf H4>M15; htf H1>M15; htf H1>M5; fib786 H4>M15; fib786 H1>M15; fib786 H1>M5; fib786 M15>M5; neck1 M15>M5; neck15 M15>M5; neck2 M15>M5; buf05 M15>M5; buf1 M15>M5; close M15>M5; askfix M15>M5
+positive and beats random mean both years,66,16,12.9630,27.0000,0.3450,cur M15>M5; head M15>M5; htf H4>M15; htf H1>M15; htf H1>M5; fib786 H4>M15; fib786 H1>M15; fib786 H1>M5; fib786 M15>M5; neck1 M15>M5; neck15 M15>M5; neck2 M15>M5; buf05 M15>M5; buf1 M15>M5; close M15>M5; askfix M15>M5
+beats random 95% point both years,66,0,0.1230,1.0000,1.0000,

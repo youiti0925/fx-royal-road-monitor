@@ -1,0 +1,21 @@
+identical big E1 signal 2022-04-30 03:15:00 JST, signals so far 2, stop 129.225, T1 None, T2 131.253
+identical big E1 signal 2022-06-20 10:00:00 JST, signals so far 5, stop 135.508, T1 131.491, T2 133.591
+identical big E1 signal 2023-02-09 20:15:00 JST, signals so far 21, stop 130.659, T1 134.4505, T2 131.115
+identical big E2a signal 2022-05-02 07:00:00 JST, signals so far 1, stop 129.225, T1 None, T2 131.253
+identical big E2a signal 2023-02-02 20:30:00 JST, signals so far 9, stop 129.209, T1 127.3895, T2 128.617
+identical big E2 signal 2023-09-18 15:00:00 JST, signals so far 10, stop 147.921, T1 144.4885, T2 147.015
+identical small E1 signal 2023-03-21 23:15:00 JST, signals so far 101, stop 132.444, T1 130.538, T2 132.032
+identical small E1 signal 2023-09-23 05:45:00 JST, signals so far 163, stop 148.424, T1 147.32, T2 147.96
+identical small E2a signal 2023-10-18 11:15:00 JST, signals so far 82, stop 149.804, T1 149.464, T2 149.651
+identical small E2a signal 2023-12-15 22:35:00 JST, signals so far 86, stop 141.427, T1 143.258, T2 142.169
+identical small E2a signal 2024-01-31 22:20:00 JST, signals so far 94, stop 147.908, T1 147.118, T2 147.654
+identical small E2 signal 2023-09-21 10:40:00 JST, signals so far 34, stop 148.486, T1 148.166, T2 147.69
+identical small E3 signal 2023-09-22 19:15:00 JST, signals so far 15, stop 148.459, T1 147.32, T2 147.693
+identical tiny E1 signal 2022-08-31 23:06:00 JST, signals so far 333, stop 138.872, T1 138.465, T2 138.767
+identical tiny E1 signal 2022-11-26 02:47:00 JST, signals so far 480, stop 139.044, T1 139.633, T2 139.129
+identical tiny E1 signal 2023-01-03 12:12:00 JST, signals so far 540, stop 129.788, T1 130.391, T2 129.948
+identical tiny E1 signal 2023-07-24 21:10:00 JST, signals so far 919, stop 140.924, T1 141.2185, T2 141.3
+identical tiny E2a signal 2023-05-04 00:04:00 JST, signals so far 372, stop 135.080, T1 135.852, T2 135.19
+identical tiny E2a signal 2023-09-06 01:30:00 JST, signals so far 483, stop 147.544, T1 148.38299999999998, T2 147.673
+identical tiny E2a signal 2023-11-20 21:34:00 JST, signals so far 554, stop 148.467, T1 148.23250000000002, T2 148.304
+cut-off check identical for 20 entries

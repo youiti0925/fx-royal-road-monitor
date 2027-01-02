@@ -1,0 +1,27 @@
+defect,picture,item,scenes_ok,scenes_ng,match,what_i_saw
+D03,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,戻り高値・押し安値の緑の線が、端より前の戻り(押し)の先に引かれている。谷を付けた足そのものの高値ではない
+D14,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,割った幅が絵の題に pips で出る(31.0・89.8)。止めていない
+D36,docs/research/v7_scenes/step_fx/FX_01_v2.png,K14,X1182 X4640,X0754 X3912,yes,× の 2 場面に、最初に割った足と一番大きく割った足の印がある。型なしの場面の線の札は「線」
+D39,docs/research/v7_scenes/step_fx/FX_02.png,K31,4 場面,,yes,始点と端が目で見た波の端。始点と端の間に、端より先の値段は無い
+D39,docs/research/v7_scenes/step_fx/FX_03.png,K31,X3530 X5906,R1417 X0322,yes,同上。始点の札と帯が合う
+D39,docs/research/v7_scenes/step_fx/FX_04_v2.png,K31,,X1616 X3111 X4713 X6505,yes,X3111 の始点が 3/24 の谷に直った。ほかの 3 場面も間に端より先の値段は無い
+D50,docs/research/v7_scenes/step_fx/FX_02.png,K31,4 場面,,yes,今の値段が帯の中か、帯に触れて返した所
+D50,docs/research/v7_scenes/step_fx/FX_03.png,K31,X3530 X5906,R1417 X0322,yes,○ は帯に触れて返した所、× は帯から遠い・帯の端に居ない
+D50,docs/research/v7_scenes/step_fx/FX_04_v2.png,K31,,X1616 X3111 X4713 X6505,yes,× は帯に届いていない、または戻し切って失効
+D45,docs/research/v7_scenes/step_fx/FX_05.png,K24,X2430 R1878,R1746 X0097,half,R1746 と X0097 は離れた幅が 1.1 pips で、目では離れたと言えない。決まり(帯の幅より大きい)には合う。離れた幅の列で分けて見る
+D70,docs/research/v7_scenes/step_fx/FX_06.png,K33 K38,X1645 X4713,X1312 X4585,yes,首の線の場面が、その首を作った型で答えている
+D35,docs/research/v7_scenes/step_fx/FX_07.png,K40,4 場面,,yes,反転の足の先から帯までの幅が題に出る(0.0・0.0・28.8・29.9 pips と、4 時間足の普段の値幅の何本分か)
+D70,docs/research/v7_scenes/step_fx/FX_08.png,K33 K38,2 場面(1 段目・3 段目),2 場面(2 段目・4 段目),yes,首の線の場面が、その首を作った型で答えている。FX_06 と合わせて ○ 4・× 4
+D21,docs/research/v7_scenes/step_fx/FX_09.png,K24 K43,X2603 X3369,X1735 X2794,yes,戻りの後に小さいひげの足で返して ○、戻ったが型の足が無く ×。戻り 1 回目で浅い物は ○、3 回目で深い物は ×。矢印の足は全部、線の帯に掛かっている
+D45,docs/research/v7_scenes/step_fx/FX_11.png,K24,X3912 X4346 R1867 R1708 X3273 X3027,,yes,6 場面とも、線から 5.6〜28.6 pips 離れた後に帯へ戻り、触れて返している。離れた終値の矢印も線からの幅も合う
+D48,docs/research/v7_scenes/step_fp4/FP4_01_v2.png,K24 K40,R0306,,yes,K24 は 10:10、K40 は 10:20 の足。2 本とも線の帯に届き、文と合う
+D48,docs/research/v7_scenes/step_fp5/FP5_01_D48.png,K24,,R2581 X3064,yes,線の向こう側で閉じた足を返した足に数えない
+D15,docs/research/v7_scenes/step_fp5/FP5_02_D15_K29.png,K29,X2429,,yes,根拠 3 つが入る値段のそばにある
+D15,docs/research/v7_scenes/step_fp5/FP5_03_D15_K30.png,K30,R0906 R1235,,yes,根拠 2 つが入る値段のそばにある
+D15,docs/research/v7_scenes/step_fp5/FP5_04_D15_K45.png,K45,R0007 R0018,,yes,20 本平均と MACD が売りの味方
+D15,docs/research/v7_scenes/step_fp5/FP5_05_D15_K49_v2.png,K49,,R0009 R0033,yes,5 つのうち ○ が 2 つと 1 つで見送り
+D15,docs/research/v7_scenes/step_fp5/FP5_06_D15_K50_v2.png,K50,R0208 R1248,,half,問 2〜6 は合う。問 1 の材料が絵に無い
+D45,docs/research/v7_scenes/step_fy/FY_L79.png,K24,R1448 X1562 X2060 X4933,,yes,4 場面とも、線から離れた(9〜28 pips と、少し)後に戻り、返す足がある
+D45,docs/research/v7_scenes/step_fy/FY_L80.png,K24,X5084 X5240,,yes,X5084 は 41 pips 離れてから線まで戻って下ひげ。X5240 は 3 pips だけ離れ、戻って包み足。小さいが決まりどおり
+D35,docs/research/v7_scenes/step_fy/FY_L80.png,K40,R1593 X0190,,yes,反転の足の先から帯までの幅が文に出る(3.6・3.2 pips)。長い下ひげの足
+D35,docs/research/v7_scenes/step_fy/FY_L81.png,K40,X1211 X1987 X3133 X3338,,yes,4 場面とも、反転の足が 4 時間足か日足の線・帯のそばにあり、幅の文が出る

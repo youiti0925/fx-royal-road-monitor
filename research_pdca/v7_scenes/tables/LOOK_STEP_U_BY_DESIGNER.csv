@@ -1,0 +1,25 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_u/U01.png,K36 手順U(k36_u),yes,○。買い。上に抜けて 7 本後と 70 本後に線へ戻り、線の上で止まった。目でも役割が変わった線
+docs/research/v7_scenes/step_u/U02.png,K36 手順U(k36_u),half,○。売り。線を割ったのは介入の 1 本(ひげ 77 pips)。160 pips 落ちて戻った所で、ふつうの抜けと同じには見えない
+docs/research/v7_scenes/step_u/U03.png,K36 手順U(k36_u),yes,○。売り。線を割って 46 本後に下から戻って止まった。またぎ 7 回は全部 1 日より前(古い)で、今は分けて見える
+docs/research/v7_scenes/step_u/U04.png,K36 手順U(k36_u),yes,○。売り。割って 3 本後に下から線に触れて陰線。きれいな戻り売りの形
+docs/research/v7_scenes/step_u/U05.png,K36 手順U(k36_u),yes,○。買い。上に抜けて 5 本後に線まで押して陽線。直前 24 時間のまたぎ 3 回は抜ける前の押し引き
+docs/research/v7_scenes/step_u/U06.png,K36 手順U(k36_u),yes,早い(前は ○)。買い。抜けて 2 本で守ったと数えた場面。目でも早すぎて、すぐ線の下へ落ちた。印が目と合うようになった
+docs/research/v7_scenes/step_u/U07.png,K36 手順U(k36_u),yes,○。売り。割って 10 本後に下から線と斜めの線に戻って陰線。またぎは古い 1 回だけ
+docs/research/v7_scenes/step_u/U08.png,K36 手順U(k36_u),half,○。買い。守った足は 2 本あるが、直前 24 時間に線を 4 回またいでいて、もみ合いの中の線に見える
+docs/research/v7_scenes/step_u/U09.png,K36 手順U(k36_u),half,まだ。売り。割ったのは介入の 1 本(ひげ 192 pips)。下から線の近くまで戻った所で、まだ触れていない。まだ、は合うが介入の線
+docs/research/v7_scenes/step_u/U10.png,K36 手順U(k36_u),yes,まだ。買い。抜けた後、線の少し上で止まって、まだ線に戻っていない。まだ、で合う
+docs/research/v7_scenes/step_u/U11.png,K36 手順U(k36_u),no,まだ。買い。狭いもみ合いの真ん中の線で、抜けた後に線の下で終わった足もある(後 1)。目では役割が変わる線ではないのに、× にも戻されたにもならない
+docs/research/v7_scenes/step_u/U12.png,K36 手順U(k36_u),no,まだ。買い。1 日のうちに 3 回またいだ値段。抜けて 3 本でまた線の下。目ではもみ合いの線で、まだ、ではない
+docs/research/v7_scenes/step_u/U13.png,K36 手順U(k36_u),half,○。売り。割って 12 本後に下から戻って陰線、その後落ちた。ただ直前 24 時間に 4 回またいでいて U08 と同じ形
+docs/research/v7_scenes/step_u/U14.png,K36 手順U(k36_u),yes,○。売り。4 日前に大きく割った線へ、初めて下から戻って止まった(385 本後)。目でも昔の支えが壁になった形
+docs/research/v7_scenes/step_u/U15.png,K36 手順U(k36_u),yes,○。売り。1 時間足の線。割って 66 時間後に下から戻って 2 回止まった
+docs/research/v7_scenes/step_u/U16.png,K36 手順U(k36_u),half,○。売り。割って 8 本後に戻って陰線だが、直前に 2 回またぎ、その後すぐ上へ抜け返した。線が効いているとは言いにくい
+docs/research/v7_scenes/step_u/U17.png,K36 手順U(k36_u),yes,○。買い。上に抜けて 3 本後と 12 本後に線へ押して止まった
+docs/research/v7_scenes/step_u/U18.png,K36 手順U(k36_u),yes,○。売り。前の安値 2 つを割った後、下から戻って陰線。またぎ 0
+docs/research/v7_scenes/step_u/U19.png,K36 手順U(k36_u),yes,戻された。買い。抜けた後に 1 回線の下で終わり、その後に守った。その後は落ちた。戻された、で目と合う
+docs/research/v7_scenes/step_u/U20.png,K36 手順U(k36_u),half,戻された。買い。1 回戻された後に抜け直して、押して守り、上へ伸びた。抜け直しを新しい抜けと見れば ○ の場面
+docs/research/v7_scenes/step_u/U21.png,K36 手順U(k36_u),half,戻された。買い。U20 と同じ線の 20 分後。同じ理由で、抜け直した後の押しとしては良い形
+docs/research/v7_scenes/step_u/U22.png,K36 手順U(k36_u),yes,早い。買い。抜けて 2 本で守ったと数えた。目でも抜けた直後で、その後 50 pips 落ちた
+docs/research/v7_scenes/step_u/U23.png,K36 手順U(k36_u),no,早い。買い。この場面は抜けから 32 本後で、守りは 4 回ある。最初の守りが 2 本後だっただけで「早い」になる。目では早くない
+docs/research/v7_scenes/step_u/U24.png,K36 手順U(k36_u),half,早い。売り。割って 3 本後に下から触れて陰線、その後大きく落ちた。目ではきれいな戻りで、早いとは言いにくい

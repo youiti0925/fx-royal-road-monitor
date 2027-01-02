@@ -1,0 +1,12 @@
+EURUSD lib signals 3 gate share up/down/none 0.053 0.059 0.888
+         signal_close    tg  side    entry      stop    target           exit_time exit_reason  risk_pips         R
+0 2024-11-27 06:00:00    1R    -1  1.04769  1.054890  1.040490 2024-11-27 13:34:00        stop  72.003501 -1.004166
+1 2024-11-27 06:00:00  WALL    -1  1.04769  1.054890  1.033310 2024-11-27 13:34:00        stop  72.003501 -1.004166
+2 2025-04-24 02:00:00    1R     1  1.13501  1.129971  1.140049 2025-04-25 20:58:00    week_end  50.385799  0.234193
+3 2025-04-24 02:00:00  WALL     1  1.13501  1.129971  1.147130 2025-04-25 20:58:00    week_end  50.385799  0.234193
+4 2026-12-08 08:00:00    1R    -1  1.08620  1.088135  1.084265 2026-12-08 11:45:00      target  19.347744  0.984494
+5 2026-12-08 08:00:00  WALL    -1  1.08620  1.088135  1.079062 2026-12-09 12:58:00        stop  19.347744 -1.015506
+merge {'both': 6, 'left_only': 0, 'right_only': 0}
+max |dR| 0.00000 max |dstop| 0.000000 max |dtarget| 0.000000 exit reason equal True exit time equal True
+ prefix 2023-05-17 12:00:00 signals 0 0 diff 0 gate diff 0 H4 state diff 0 D1 0
+ prefix 2025-03-12 12:00:00 signals 1 1 diff 0 gate diff 0 H4 state diff 0 D1 0

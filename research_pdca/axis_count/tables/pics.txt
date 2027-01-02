@@ -1,0 +1,14 @@
+big E1 reproduced: 48 trades -79 pips
+big E2a reproduced: 21 trades -61 pips
+big E2 reproduced: 12 trades -155 pips
+small E1 reproduced: 184 trades 34 pips
+small E2a reproduced: 94 trades 176 pips
+small E2 reproduced: 47 trades 252 pips
+three pool 6 N 2
+axis_three_1.png small E1 2022-04-27 22:55:00 -1 pips -15.5 A True C True D True pct 58.97554222427303 leg [('2022-04-22 22:00:00', 129.109), ('2022-04-27 06:00:00', 126.942)] band 128.214 128.214 p2 128.22 stop
+axis_three_2.png small E2 2022-04-27 23:10:00 -1 pips -15.2 A True C True D True pct 58.97554222427303 leg [('2022-04-22 22:00:00', 129.109), ('2022-04-27 06:00:00', 126.942)] band 128.214 128.214 p2 128.22 neck
+axis_three_3.png small E2a 2022-05-16 09:05:00 -1 pips -5.2 A True C True D True pct 60.22451456310666 leg [('2022-05-11 22:00:00', 130.812), ('2022-05-12 22:00:00', 127.516)] band 129.5155 129.586 p2 129.501 neck
+zero pool 179 N 59
+axis_zero_1.png small E1 2022-02-17 22:05:00 1 pips -8.9 A False C False D False pct nan leg None band 115.012 115.012 p2 114.988 stop
+axis_zero_2.png big E2 2022-11-09 22:30:00 1 pips -128.9 A False C False D False pct 116.42112827883564 leg [('2022-11-03 02:00:00', 145.667), ('2022-11-03 22:00:00', 148.45)] band 144.97750000000002 145.104 p2 145.21 stop
+axis_zero_3.png big E2a 2023-07-18 11:00:00 -1 pips 1.4 A False C False D False pct 21.15875446656445 leg [('2023-06-30 10:00:00', 145.071), ('2023-07-14 10:00:00', 137.235)] band 138.85649999999998 138.85649999999998 p2 138.893 stairs

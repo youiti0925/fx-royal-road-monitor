@@ -1,0 +1,2 @@
+H signal entry 2022-05-31 07:00:00 127.641 stop 127.34 T1 128.803 T2 131.347 RR 3.86 | confirm bar 05-31 06:00 body pips 12.0 min 8.9
+MUST-PASS v3: FAIL

@@ -1,0 +1,18 @@
+bars equal: True close max diff 0.0 atr max diff 0.0
+query sets equal: True 6272 6272
+neighbour sets identical: 6272 different: 0 max score diff 2.220446049250313e-16 min neighbours 30
+h=6: queries 6270, went up 53.0%
+   maj   n= 5427 bias hit 50.2  momentum 49.0  mean-rev 50.9  random-neigh(own bucket) 50.7 (n=5431)  always-up 52.9
+   >=60  n= 2255 bias hit 50.4  momentum 49.4  mean-rev 49.9  random-neigh(own bucket) 50.9 (n=2308)  always-up 52.6
+   >=65  n=  671 bias hit 51.1  momentum 49.9  mean-rev 49.5  random-neigh(own bucket) 52.1 (n=662)  always-up 53.8
+   >=70  n=  299 bias hit 49.2  momentum 48.2  mean-rev 49.5  random-neigh(own bucket) 50.2 (n=319)  always-up 54.8
+h=12: queries 6269, went up 54.4%
+   maj   n= 5498 bias hit 51.8  momentum 49.5  mean-rev 50.1  random-neigh(own bucket) 51.3 (n=5500)  always-up 54.1
+   >=60  n= 2708 bias hit 53.0  momentum 48.8  mean-rev 50.9  random-neigh(own bucket) 53.0 (n=2720)  always-up 54.9
+   >=65  n= 1033 bias hit 51.9  momentum 48.5  mean-rev 50.7  random-neigh(own bucket) 52.3 (n=969)  always-up 54.4
+   >=70  n=  545 bias hit 49.4  momentum 48.4  mean-rev 49.5  random-neigh(own bucket) 50.3 (n=471)  always-up 53.8
+h=24: queries 6266, went up 56.4%
+   maj   n= 5580 bias hit 52.9  momentum 48.4  mean-rev 50.4  random-neigh(own bucket) 53.8 (n=5643)  always-up 56.3
+   >=60  n= 3026 bias hit 54.9  momentum 48.0  mean-rev 50.8  random-neigh(own bucket) 55.8 (n=3123)  always-up 56.3
+   >=65  n= 1327 bias hit 56.4  momentum 46.6  mean-rev 51.8  random-neigh(own bucket) 54.1 (n=1243)  always-up 56.3
+   >=70  n=  752 bias hit 57.0  momentum 46.1  mean-rev 52.7  random-neigh(own bucket) 53.6 (n=702)  always-up 56.9

@@ -1,0 +1,15 @@
+# 政策金利(追記 30)。米 = 誘導目標の上の端、日 = マイナス金利(2024-01 まで変わらず)。金利が変わった決定だけ(据え置きは書かない)。決めた日の次の日から使う。公式の公開ページで確かめた(2027-01-02)。
+国,決めた日,政策金利,出どころ
+米,2022-01-26,0.25,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm
+米,2022-03-16,0.50,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm
+米,2022-05-04,1.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504a.htm
+米,2022-06-15,1.75,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm
+米,2022-07-27,2.50,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220727a.htm
+米,2022-09-21,3.25,https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm
+米,2022-11-02,4.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221102a.htm
+米,2022-12-14,4.50,https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm
+米,2023-02-01,4.75,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm
+米,2023-03-22,5.00,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230322a.htm
+米,2023-05-03,5.25,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230503a.htm
+米,2023-07-26,5.50,https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm
+日,2016-01-29,-0.10,https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160129a.pdf

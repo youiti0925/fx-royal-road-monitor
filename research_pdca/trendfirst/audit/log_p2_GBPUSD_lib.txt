@@ -1,0 +1,12 @@
+GBPUSD lib signals 3 gate share up/down/none 0.058 0.051 0.891
+         signal_close    tg  side    entry      stop    target           exit_time exit_reason  risk_pips         R
+0 2022-03-18 08:00:00    1R    -1  1.31552  1.321616  1.309424 2022-03-18 20:59:00    week_end  60.955647 -0.438023
+1 2022-03-18 08:00:00  WALL    -1  1.31552  1.321616  1.300172 2022-03-18 20:59:00    week_end  60.955647 -0.438023
+2 2022-12-20 00:00:00    1R     1  1.21556  1.211226  1.219894 2022-12-20 03:04:00      target  43.344862  0.993079
+3 2022-12-20 00:00:00  WALL     1  1.21556  1.211226  1.227422 2022-12-20 05:29:00        stop  43.344862 -1.006921
+4 2023-10-10 07:00:00    1R    -1  1.22207  1.226580  1.217560 2023-10-10 08:39:00        stop  45.096521 -1.006652
+5 2023-10-10 07:00:00  WALL    -1  1.22207  1.226580  1.211177 2023-10-10 08:39:00        stop  45.096521 -1.006652
+merge {'both': 6, 'left_only': 0, 'right_only': 0}
+max |dR| 0.00000 max |dstop| 0.000000 max |dtarget| 0.000000 exit reason equal True exit time equal True
+ prefix 2023-05-17 12:00:00 signals 2 2 diff 0 gate diff 0 H4 state diff 0 D1 0
+ prefix 2025-03-12 12:00:00 signals 3 3 diff 0 gate diff 0 H4 state diff 0 D1 0

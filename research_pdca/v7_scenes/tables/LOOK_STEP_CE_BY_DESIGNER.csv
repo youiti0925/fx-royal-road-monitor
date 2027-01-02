@@ -1,0 +1,13 @@
+picture,name_matches_eye_upper,name_matches_eye_lower,note
+docs/research/v7_scenes/step_ce/CE_01.png,yes,half,1 は対称三角で合う。2 は上げの途中の小さい揺れで三尊ではない(表も×で合う)
+docs/research/v7_scenes/step_ce/CE_02.png,half,yes,3 は急落の後の小さい戻りで二つの山ではない(表も×で合う)。4 は下の線が平らで、下降三角と合う
+docs/research/v7_scenes/step_ce/CE_03.png,half,half,5 は上げの途中の小さい押し(表も×で合う)。6 は三尊に見えるが、急に上げた先の横ばいで、左の肩が弱い
+docs/research/v7_scenes/step_ce/CE_04.png,yes,half,7 は三尊と首の抜けが目と合う。8 の下の線は右の半分だけで、ほぼ平ら
+docs/research/v7_scenes/step_ce/CE_05.png,yes,yes,9 は上げの後の右下がりの旗で合う。10 は上の線がほぼ平らで上昇三角と合う。中に急な上げを含む
+docs/research/v7_scenes/step_ce/CE_06.png,no,half,11 は下の線が左、上の線が右の端だけで、2 本が同じ時期に挟んでいない。ウェッジではない。12 も左は上の線だけ
+docs/research/v7_scenes/step_ce/CE_07.png,yes,half,13 は上昇ウェッジの先で抜けて戻り、合う。14 は旗の幅が前の上げより大きく、旗に見えない
+docs/research/v7_scenes/step_ce/CE_08.png,half,half,15 は上げの途中の底、16 は高値圏の小さい揺れ。どちらも型ではない(表も×で合う)
+docs/research/v7_scenes/step_ce/CE_09.png,half,half,17 は上の線が右の 3 分の 1 だけ。18 は高値圏だが幅が小さい(表も×で合う)
+docs/research/v7_scenes/step_ce/CE_10.png,no,yes,19 は前に大きい下げが無く、下降の旗ではない。20 は下降三角のお手本に近い
+docs/research/v7_scenes/step_ce/CE_11.png,half,half,21 は上げの途中の小さい押し(表も×で合う)。22 は上の線が右だけで、中に大きい上げを含む
+docs/research/v7_scenes/step_ce/CE_12.png,half,half,23 は 2 つの山より前の高値が高く、天井ではない(表も×で合う)。24 は下げの後の逆三尊に見えるが、表は×(頭の出が小さい)

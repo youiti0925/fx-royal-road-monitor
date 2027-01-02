@@ -1,0 +1,312 @@
+{
+ "EURUSD": {
+  "H1_A82": {
+   "signals": 1494,
+   "p1_short": 407
+  },
+  "H1_A70": {
+   "signals": 1494,
+   "p1_short": 407
+  },
+  "H1_B": {
+   "signals": 68,
+   "p1_short": 6
+  },
+  "H1_C": {
+   "signals": 28,
+   "p1_short": 0
+  },
+  "H1_E": {
+   "signals": 6,
+   "p1_short": 0
+  },
+  "M15_A82": {
+   "signals": 5804,
+   "p1_short": 374
+  },
+  "M15_A70": {
+   "signals": 5804,
+   "p1_short": 374
+  },
+  "M15_B": {
+   "signals": 288,
+   "p1_short": 4
+  },
+  "M15_C": {
+   "signals": 116,
+   "p1_short": 0
+  },
+  "M15_E": {
+   "signals": 22,
+   "p1_short": 0
+  },
+  "H4_A82": {
+   "signals": 417,
+   "p1_short": 357
+  },
+  "H4_A70": {
+   "signals": 417,
+   "p1_short": 357
+  },
+  "H4_B": {
+   "signals": 12,
+   "p1_short": 12
+  },
+  "H4_C": {
+   "signals": 20,
+   "p1_short": 18
+  },
+  "H4_E": {
+   "signals": 0,
+   "p1_short": 0
+  }
+ },
+ "GBPUSD": {
+  "H1_A82": {
+   "signals": 1410,
+   "p1_short": 387
+  },
+  "H1_A70": {
+   "signals": 1410,
+   "p1_short": 387
+  },
+  "H1_B": {
+   "signals": 67,
+   "p1_short": 6
+  },
+  "H1_C": {
+   "signals": 38,
+   "p1_short": 2
+  },
+  "H1_E": {
+   "signals": 6,
+   "p1_short": 0
+  },
+  "M15_A82": {
+   "signals": 6070,
+   "p1_short": 769
+  },
+  "M15_A70": {
+   "signals": 6070,
+   "p1_short": 769
+  },
+  "M15_B": {
+   "signals": 272,
+   "p1_short": 5
+  },
+  "M15_C": {
+   "signals": 162,
+   "p1_short": 6
+  },
+  "M15_E": {
+   "signals": 31,
+   "p1_short": 0
+  },
+  "H4_A82": {
+   "signals": 403,
+   "p1_short": 352
+  },
+  "H4_A70": {
+   "signals": 403,
+   "p1_short": 352
+  },
+  "H4_B": {
+   "signals": 23,
+   "p1_short": 15
+  },
+  "H4_C": {
+   "signals": 20,
+   "p1_short": 19
+  },
+  "H4_E": {
+   "signals": 3,
+   "p1_short": 2
+  }
+ },
+ "USDJPY": {
+  "H1_A82": {
+   "signals": 1415,
+   "p1_short": 608
+  },
+  "H1_A70": {
+   "signals": 1415,
+   "p1_short": 608
+  },
+  "H1_B": {
+   "signals": 88,
+   "p1_short": 5
+  },
+  "H1_C": {
+   "signals": 40,
+   "p1_short": 10
+  },
+  "H1_E": {
+   "signals": 10,
+   "p1_short": 0
+  },
+  "M15_A82": {
+   "signals": 5645,
+   "p1_short": 480
+  },
+  "M15_A70": {
+   "signals": 5646,
+   "p1_short": 480
+  },
+  "M15_B": {
+   "signals": 297,
+   "p1_short": 3
+  },
+  "M15_C": {
+   "signals": 140,
+   "p1_short": 6
+  },
+  "M15_E": {
+   "signals": 30,
+   "p1_short": 0
+  },
+  "H4_A82": {
+   "signals": 441,
+   "p1_short": 330
+  },
+  "H4_A70": {
+   "signals": 441,
+   "p1_short": 330
+  },
+  "H4_B": {
+   "signals": 13,
+   "p1_short": 11
+  },
+  "H4_C": {
+   "signals": 18,
+   "p1_short": 13
+  },
+  "H4_E": {
+   "signals": 2,
+   "p1_short": 2
+  }
+ },
+ "AUDUSD": {
+  "H1_A82": {
+   "signals": 1561,
+   "p1_short": 755
+  },
+  "H1_A70": {
+   "signals": 1561,
+   "p1_short": 755
+  },
+  "H1_B": {
+   "signals": 79,
+   "p1_short": 11
+  },
+  "H1_C": {
+   "signals": 46,
+   "p1_short": 10
+  },
+  "H1_E": {
+   "signals": 2,
+   "p1_short": 0
+  },
+  "M15_A82": {
+   "signals": 6329,
+   "p1_short": 1112
+  },
+  "M15_A70": {
+   "signals": 6329,
+   "p1_short": 1112
+  },
+  "M15_B": {
+   "signals": 398,
+   "p1_short": 21
+  },
+  "M15_C": {
+   "signals": 179,
+   "p1_short": 5
+  },
+  "M15_E": {
+   "signals": 24,
+   "p1_short": 0
+  },
+  "H4_A82": {
+   "signals": 429,
+   "p1_short": 341
+  },
+  "H4_A70": {
+   "signals": 429,
+   "p1_short": 341
+  },
+  "H4_B": {
+   "signals": 20,
+   "p1_short": 15
+  },
+  "H4_C": {
+   "signals": 14,
+   "p1_short": 14
+  },
+  "H4_E": {
+   "signals": 0,
+   "p1_short": 0
+  }
+ },
+ "EURJPY": {
+  "H1_A82": {
+   "signals": 1472,
+   "p1_short": 386
+  },
+  "H1_A70": {
+   "signals": 1472,
+   "p1_short": 386
+  },
+  "H1_B": {
+   "signals": 77,
+   "p1_short": 15
+  },
+  "H1_C": {
+   "signals": 39,
+   "p1_short": 5
+  },
+  "H1_E": {
+   "signals": 8,
+   "p1_short": 1
+  },
+  "M15_A82": {
+   "signals": 6291,
+   "p1_short": 986
+  },
+  "M15_A70": {
+   "signals": 6291,
+   "p1_short": 986
+  },
+  "M15_B": {
+   "signals": 334,
+   "p1_short": 8
+  },
+  "M15_C": {
+   "signals": 155,
+   "p1_short": 6
+  },
+  "M15_E": {
+   "signals": 27,
+   "p1_short": 0
+  },
+  "H4_A82": {
+   "signals": 342,
+   "p1_short": 251
+  },
+  "H4_A70": {
+   "signals": 342,
+   "p1_short": 251
+  },
+  "H4_B": {
+   "signals": 40,
+   "p1_short": 30
+  },
+  "H4_C": {
+   "signals": 18,
+   "p1_short": 15
+  },
+  "H4_E": {
+   "signals": 4,
+   "p1_short": 2
+  }
+ }
+}

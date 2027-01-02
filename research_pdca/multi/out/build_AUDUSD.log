@@ -1,0 +1,6 @@
+AUDUSD ORB TRAIN 159 -0.046 {'no_bar': 1}
+AUDUSD ORB TEST 86 0.035 {}
+AUDUSD ORB LATE 84 -0.202 {}
+AUDUSD SWEEP TRAIN 200 -0.243 {'target_too_close': 43}
+AUDUSD SWEEP TEST 138 0.018 {'target_too_close': 21}
+AUDUSD SWEEP LATE 134 -0.203 {'target_too_close': 15}

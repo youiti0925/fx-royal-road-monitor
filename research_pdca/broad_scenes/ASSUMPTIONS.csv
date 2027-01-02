@@ -1,0 +1,28 @@
+thing,value,source_or_note,status
+direction rule,"dow.py: swings 5 bars each side, flips on a body close beyond the last pullback low / rally high; applied to W / D / H4 / H1",owner M166 confirmed one H4 picture only; K16 open,AI の仮定 (H4 は M166)
+no range state,the rule is up or down after its first break; 'H4 range -> no scene' removes only the warm-up,a range definition is not decided; K11 group cannot be formed,AI の仮定
+size SMALL,"direction H1, trigger M15, ATR H1",asked in this task; the materials give no numbers,AI の仮定
+counter-move,"at least 1 x ATR14 of the direction bars from the extreme since the direction started or the last scene",asked in this task; where E restarts after a scene is mine,AI の仮定
+trigger,"first trigger bar with a body in the side's direction closing beyond the previous bar's high (buy) / low (sell)",asked in this task; requiring the body colour is mine,AI の仮定
+price at T,"last closed minute: buy = ask close (spread floor 0.4 pip), sell = bid close",not the next open, so that no later minute is used,AI の仮定
+ATR,14-bar exponential; daily from completed 07:00 JST days,as sheet20,AI の仮定
+whole-flow leg,"from the worst price inside the bar where the direction started to the best price up to the pullback",owner M167 M168 (whole flow = main); finding the start by program is mine,AI の仮定
+last leg,"from the latest zigzag (2 x ATR, direction bars) swing before the local extreme to the best price up to the pullback",owner M167 M168 (recorded separately); zigzag size is mine,AI の仮定
+50-61.8 / 78.6,pullback extreme as % of the leg,K31 K53,資料
+flipped level,"2+ swing points in a band 0.25 ATR wide, later close 0.3 ATR through, not closed back; within 0.5 ATR of the pullback extreme; BIG H4 bars 182 days, SMALL H1 bars 35 days",0.5 ATR from this task; rest as zone_scenes / sheet20,AI の仮定
+behind / ahead,level wholly on the stop side of the price = behind; wholly beyond = ahead; else at price,mine,AI の仮定
+band touches,"highs and lows together, 4+ bars apart, same window as the flipped level",as sheet20; K23 gives 3+,AI の仮定
+owner trendline,"sheet20 gen.trendline; BIG H4 last 35 days, SMALL last 150 H1 bars; touched = pullback extreme within 0.25 ATR of the line; broken = any later close through it",K17/K18 owner; window and tolerance mine,AI の仮定
+walls,"level: nearest of major band (H4 + daily swing inside), daily swing (3 days each side), weekly swing (2 weeks); any: also the next whole yen. ATR of H1 / H4 / daily all given",K10 (ATR timeframe undecided),AI の仮定
+round numbers,next whole yen ahead; pullback extreme to nearest 50 sen,steps are mine,AI の仮定
+stop,pullback extreme -/+ 0.1 x ATR (H4 BIG; H1 SMALL),asked in this task; K55 undecided; owner M164 0.5 ATR is for pattern ends,AI の仮定
+target 1,"BIG: H4 band 3+ touches with a daily swing inside (35 days, else 182, else daily swing). SMALL one step down: H1 band with an H4 swing (7 days, else 35, else H4 swing)",M162 Q7 'nearest major'; what is major is mine,AI の仮定
+target 2,end of the whole-flow leg,asked in this task; empty if price is already beyond it,AI の仮定
+double bottom / top,"M5 zigzag 2 x ATR; two ends within 0.5 ATR; both after the local extreme; one end within 0.5 ATR of the pullback extreme; latest one. Used for BIG and SMALL",sheet20 / eye_test2 shape rule; K34; the 'at the pullback' test is mine,AI の仮定
+neckline break / next bar,"M5 close beyond the neck by 0.3 ATR at any time up to T; next close further",K28,資料
+retest gap,worst price after the next bar minus neckline in M5 ATR (0 or less = came back to the neck),K43 depth; the reading is mine,AI の仮定
+axis count,"A = depth of the whole leg in 50-61.8; B = double with broken neck; C = flipped level at the pullback",K29 K30; only double top/bottom for B,AI の仮定
+indicators,"SMA 20/75, MACD 12-26-9, RSI 14 on closed H1 / H4 bars; unknown under 35 bars (SMA: its length)",periods as sheet20 (K46 undecided),AI の仮定
+sharp move,"range of the last 24 h / daily ATR; the flag >= 2 is only a label",no threshold in the materials,AI の仮定
+US event,"release time within +/- 60 minutes in news_surprise/data/events.csv (11 US series, 2022-01 to 2024-01)",K03; no Japan / BOJ / PCE / GDP / speeches,AI の仮定 (width 60 分は K03)
+yield direction,"20 trading day change of (US 10y - Japan 10y monthly); rising = with a buy",as sheet20; Japan month may be published late,AI の仮定

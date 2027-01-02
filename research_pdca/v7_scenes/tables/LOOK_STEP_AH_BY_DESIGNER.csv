@@ -1,0 +1,16 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_ah/AH01.png,K31 手順AH(案b),yes,売り。今 134.10 は帯 133.54〜134.02 の上の端を 8 pips 出た所で、今の足は帯に触れている。案 b ○ は目と合う。戻りは 77% まで行った後
+docs/research/v7_scenes/step_ah/AH02.png,K31 手順AH(案b),yes,売り。今 136.29 は帯 136.33〜136.47 の 3 pips 下で足は帯に触れる。案 b ○ は合う。ただ波は 118 pips の 4 時間足 1 本で小さすぎる
+docs/research/v7_scenes/step_ah/AH03.png,K31 手順AH(案b),yes,買い。今 131.15 は帯 130.40〜131.04 の 11 pips 上、今の足の下ひげが帯に入った。案 b ○ は合う。波の始点が 2 月の安値で、間の 138 の山を飛ばしているのは変
+docs/research/v7_scenes/step_ah/AH04.png,K31 手順AH(案b),yes,売り。今 141.74 は帯 141.15〜142.08 の中。大陽線で一気に入ってきて 1 時間横ばい。案 a・b ○ は合う
+docs/research/v7_scenes/step_ah/AH05.png,K31 手順AH(案b),yes,売り。今 148.74 は帯の下の端の中。案 b ○ は合う。波は 1 本の長いひげ(150.16→147.27)で、波の選び方は変
+docs/research/v7_scenes/step_ah/AH06.png,K31 手順AH(案b),yes,売り。今 149.60 は帯 149.53〜150.09 の下の端。下げ波 151.9→147.2 の半分戻しに今届いた所。案 b ○ は合う
+docs/research/v7_scenes/step_ah/AH07.png,K31 手順AH(案b),yes,売り。今 129.29 は帯の 14.5 pips 下。4 本前に帯の下の端に触れて下がった。帯の所ではなく離れ始め。案 b × は合う(最初は近いので ○ と迷った)
+docs/research/v7_scenes/step_ah/AH08.png,K31 手順AH(案b),no,売り。今 136.33 は帯 136.09〜136.28 を 4 pips 上へ出ただけで、2 本前は帯の中。目では帯の所。案 b × は合わない。d05 ○ が合う
+docs/research/v7_scenes/step_ah/AH09.png,K31 手順AH(案b),yes,売り。今 134.37 は帯の 72 pips 下。4 本前に帯の手前まで上げて落ちた。帯から遠い。案 b × は合う。c8・c16 の ○ は合わない
+docs/research/v7_scenes/step_ah/AH10.png,K31 手順AH(案b),yes,買い。今 133.98 は帯の 27.5 pips 上。4 本前に帯へ落ちて跳ねた後。AG01 と同じ「触れて離れた後」で ×。案 b × は合う(最初は ○ と迷った)
+docs/research/v7_scenes/step_ah/AH11.png,K31 手順AH(案b),no,売り。今 145.84 は帯 145.55〜145.79 を 5 pips 上へ出た所で、1 本前は帯の中。目では帯の所。案 b × は合わない。d05 ○ が合う
+docs/research/v7_scenes/step_ah/AH12.png,K31 手順AH(案b),yes,買い。今 149.78 は帯の 18.7 pips 上。4 本前まで 1 時間半帯の中でもみ、跳ねて離れた。触れて離れた後で ×。案 b × は合う(迷った)
+docs/research/v7_scenes/step_ah/AH13.png,K29 手順AH,no,売り。A 帯の端 141.153・B 型の線 141.224・C 役割が替わった線 141.152 が今 141.135 から 9 pips 以内にそろう。目では ○。今の K29 × は合わない。near1 ○ が合う
+docs/research/v7_scenes/step_ah/AH14.png,K29 手順AH,yes,売り。A と B は今から 3〜5 pips だが C は 32 pips 上で別の所。そろっていない。K29 × は合う。波は 118 pips で小さい
+docs/research/v7_scenes/step_ah/AH15.png,K29 手順AH,yes,買い。A 帯の端は 36 pips 上、B・C は 13〜14 pips 下。値段は帯に届いていない。K29 ×・K31 × は合う

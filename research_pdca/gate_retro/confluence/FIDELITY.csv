@@ -1,0 +1,71 @@
+id,status,where,note
+K01,missing,,No fundamentals recorded or used.
+K02,missing,,No event calendar; DESIGN says no event features (file starts 2024-03).
+K03,missing,,No news window.
+K04,missing,,No width chosen or printed.
+K05,missing,,"No intervention or official-wording block, not flagged."
+K06,missing,,No crisis switch.
+K07,missing,,"Only H1/H4/D1 trend states as model features; no weekly, no top-down step before entry."
+K08,missing,,Counter-trend entries are not forbidden.
+K09,missing,,No higher-to-lower timeframe gating; flat feature vector.
+K10,missing,,Distances to levels are features only; no block for a wall within ATR x3.
+K11,missing,,Range on higher timeframe not decided by owner.
+K12,missing,,Timeframe priority not decided by owner; the model weighs it.
+K13,missing,,Partial: swing states computed (feats.py zigzag) but the swings were never drawn.
+K14,implemented,research_pdca/confluence/trackA/feats.py:110;research_pdca/confluence/trackA/feats.py:112,"Close (not wick) beyond the last confirmed low/high resets the trend state. Used only as one model feature, not as a trade rule; zigzag swing sizes were not approved by the owner."
+K15,missing,,"Entry direction is chosen by model score, not required to equal Dow direction."
+K16,missing,,ATR zigzag swing size chosen without owner or sample charts.
+K17,missing,,No slanted trendline.
+K18,missing,,No slanted trendline.
+K19,missing,,"No trendline, no owner decision."
+K20,missing,,The owner line rule does not exist in this study at all.
+K21,missing,,"No trendline, no owner decision."
+K22,missing,,"No slanted lines, trendlines or necklines; horizontal price distances only."
+K23,missing,,No 4-filter horizontal line.
+K24,missing,,No zone then reversal-sign rule.
+K25,missing,,No converging-formation block.
+K26,missing,,"No channel line, no owner decision."
+K27,missing,,No three-sign breakout condition.
+K28,missing,,No line or neckline break rule.
+K29,missing,,"Triple confluence (Fibonacci, reversal pattern, flip line) not tested."
+K30,missing,,No axis count.
+K31,missing,,No Fibonacci.
+K32,missing,,"No Fibonacci, no owner sample charts."
+K33,missing,,No chart-pattern recognition.
+K34,missing,,No double top/bottom.
+K35,missing,,No head-and-shoulders.
+K36,missing,,No support/resistance flip line.
+K37,missing,,"No band width, no owner decision."
+K38,missing,,No setup recognised and none listed as not recognised.
+K39,missing,,No waveform recognition; old app not checked; no charts.
+K40,missing,,No reversal candle required inside a reason zone.
+K41,missing,,"Partial: H1 engulfing and body/wick ratios only; no pin bar, inside bar or large candle definitions."
+K42,missing,,No ATR body confirmation.
+K43,missing,,No retest rule; entries not labelled breakout or retest.
+K44,missing,,Indicators are free model inputs (moving averages ranked first for one shape); direction is a weighted vote including them.
+K45,missing,,"RSI and Bollinger z are raw features, not read by market state; no MACD."
+K46,missing,,Indicator settings chosen without owner approval.
+K47,missing,,No eight-item agree/disagree/unknown record.
+K48,missing,,No stay-out on split signs; only a score cut.
+K49,missing,,No five-axis count.
+K50,missing,,No six-question checklist.
+K51,missing,,How the lists combine was not put to the owner; replaced by machine-learned weights.
+K52,missing,,Partial: Track A fixes stop and target at entry (labels.py:15) but Track B trails or exits on signal and several rules have no target.
+K53,missing,,"Stop is 0.25 x daily ATR, not where the reason breaks."
+K54,missing,,Violated: stop is only an ATR multiple.
+K55,missing,,No owner decision on stop offset.
+K56,missing,,"Violated: target to stop is 1.0, 1.5 or 0.7."
+K57,missing,,"Target is an ATR multiple, not a chart objective."
+K58,missing,,Exits (8 hour time limit etc.) and sizing chosen without the owner.
+K59,missing,,No per-trade review with the owner questions.
+K60,missing,,No sample charts and no owner approval before results.
+K61,missing,,No chart images made.
+K62,missing,,Design cites no material line and labels nothing as AI addition.
+K63,missing,,"DESIGN.md says it was written before results, but it is in the same single commit (35ab3b5) as the results, so registration cannot be shown; it does not register rules from the material."
+K64,missing,,"Report gives pairs, period and counts but no entry reason of the counted trades."
+K65,implemented,research_pdca/confluence/trackA/report.py:73;docs/research/confluence_model.md:10,Break-even computed from actual average win and loss and printed beside the win rate in the report tables.
+K66,missing,,Meaning of the 70% target not confirmed with the owner; win >= 70% was assumed (DESIGN section 6).
+K67,missing,,Moved to machine learning after earlier failures without a written cause and countermeasure for the prior method.
+K68,missing,,"Not a royal-road study, includes time-of-day features and recommends the gotobi rule; no owner permission recorded."
+K69,missing,,"Partial: weaknesses and checks are listed, but no separate not-checked list and weaknesses come near the end."
+K70,missing,,Pairs and cost stated in the text but never confirmed by the owner.

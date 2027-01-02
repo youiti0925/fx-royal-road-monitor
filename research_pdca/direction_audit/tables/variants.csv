@@ -1,0 +1,9 @@
+frame,variant,up,down,flat,opposite2,agree2,case_20220811
+D,now V2,307,24,97,19,202,up
+D,A end override on close back inside box,268,24,136,17,195,up
+D,B override must not differ from V1 (else flat),254,24,150,17,195,up
+D,C no box / override (V1),279,36,113,42,195,up
+H4,now V2,1419,704,843,38,1478,up
+H4,A end override on close back inside box,1142,665,1159,26,1253,flat
+H4,B override must not differ from V1 (else flat),1018,554,1394,26,1067,flat
+H4,C no box / override (V1),1186,642,1138,64,1108,flat

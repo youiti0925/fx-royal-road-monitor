@@ -1,0 +1,23 @@
+picture,item,program_matches_eye,note
+docs/research/v7_scenes/step_an/AN01.png,K31 h_t05,yes,今143.820は帯の上の端143.778から4.2pips上。15分足で帯に入って上に出た直後。目では帯の端。t05の○は目と合う
+docs/research/v7_scenes/step_an/AN02.png,K31 h_t10,part,今136.326は帯の上136.283から4.3pips上。目ではAN01と同じ端の位置。t05は×でt10だけ○。同じ4pipsで答えが割れる
+docs/research/v7_scenes/step_an/AN03.png,K31 h,yes,帯の上134.024を8.0pips越え。ひげで134.6まで行って戻った所。目では帯の少し上で端とは言いにくい。×で合う
+docs/research/v7_scenes/step_an/AN04.png,K31 h,yes,帯の上を24.6pips越えて144.02。15分足で帯を抜けて上で横ばい。はっきり帯の外。×で合う
+docs/research/v7_scenes/step_an/AN05.png,K31 h_t10,no,帯の上145.788から4.7pips上。目ではAN01・AN02と同じ端なのに×。ATRが小さい波だと同じpipsでも外れる。ATRの比で切る形は目と合わない
+docs/research/v7_scenes/step_an/AN06.png,K31 h,yes,今133.959は帯133.541〜134.024の中。急騰のひげの後に帯の中へ戻った所。○で合う
+docs/research/v7_scenes/step_an/AN07.png,K31 h,yes,今134.942は帯の下の端134.889のすぐ上。長い下げの半分戻し。帯の中。○で合う
+docs/research/v7_scenes/step_an/AN08.png,K31 h,yes,今135.076は帯の中。8月の同じ下げ波で2回目に帯へ届いた所。○で合う
+docs/research/v7_scenes/step_an/AN09.png,K31 h,yes,今143.073は帯の下143.123の5pips手前。ひげが143.25まで入って返した。触れて返した足の決まりどおり○
+docs/research/v7_scenes/step_an/AN10.png,K31 h,yes,今141.478は帯141.153〜142.078の中。窓を開けて上げた後の横ばい。○で合う
+docs/research/v7_scenes/step_an/AN11.png,K31 h,part,帯の下141.153から12.1pips下。触れたのは15分足3本前。返した後で少し離れている。決まりでは○だが目では帯から出た後
+docs/research/v7_scenes/step_an/AN21.png,K36 K33,no,売り143.04。143.1〜143.8は9/15〜21に下で支えた帯で9/22に強く割れ今下から戻った所。目では役が替わる線。プログラムは65本全部×(抜け回数)
+docs/research/v7_scenes/step_an/AN22.png,K36 K33,no,買い139.77。140前後は11/15〜18の上の壁で11/21に上へ強く抜け今戻った所。目では替わる線がある。45本全部×。理由は抜けが11〜25回
+docs/research/v7_scenes/step_an/AN23.png,K36 K33,no,売り129.29。129.4〜129.9は5/5〜11の下支えで5/12に割れ今戻った所。目では替わる帯。47本全部×。K33まだは二つの山の首で妥当
+docs/research/v7_scenes/step_an/AN24.png,K36 K33,no,売り133.96。133.5〜134は6/9〜15の安値の帯で6/16に強く割れ今戻った。目では替わる帯。56本全部×。1時間足の二つの山は見ていない
+docs/research/v7_scenes/step_an/AN25.png,K36 K33,part,売り135.05。135〜136は7/28〜29に通り抜けた所で止めた回数が少ない。目でもはっきりした線は無い。×で大体合う
+docs/research/v7_scenes/step_an/AN26.png,K36 K33,yes,売り136.11。紫の136.60(まだ)は目でも3/1の高値圏の下の線。ただ今から50pipsで遠い。近い136.2帯は行き来が多く線と言えない
+docs/research/v7_scenes/step_an/AN27.png,K36 K33,no,買い133.75。133.7〜134.8は4/19〜27の上の壁で4/28に上へ抜け今戻った所。目では替わる帯。38本全部×
+docs/research/v7_scenes/step_an/AN28.png,K36 K33,yes,売り141.74。紫の142.1は7/10の窓で割れた昔の下支え。目でもこれが替わる線。まだ(未確定)で合う
+docs/research/v7_scenes/step_an/AN29.png,K36 K33,yes,売り145.54。8/17〜24はずっと行き来した狭いもみ合い。目でも替わる線は無い。×で合う
+docs/research/v7_scenes/step_an/AN30.png,K36 K33,yes,買い149.51。149.5〜150は10月から何度も行き来した帯。目でもきれいな替わりではない。×で合う
+docs/research/v7_scenes/step_an/AN31.png,K36 K33,part,売り149.41。149.5は11/17の安値の帯で11/20〜21に割れ今戻った。目では替わる帯だが×。K33○(三尊の首149.48抜け)は目と合う
