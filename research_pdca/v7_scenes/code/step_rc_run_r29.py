@@ -22,6 +22,8 @@ import pandas as pd
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 TAB = FOLDER / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("rc_run_r29_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 sys.path.insert(0, str(ROOT / "scripts"))
 TABLE_FORMS = ("s5", "s6b", "s6h", "t7", "t9", "円の節目", "e0", "e1")      # step_rc2_forms・step_rc3_s6h の表にある形
 PRICE_FORMS = TABLE_FORMS + ("s6_old",)                                       # s6_old は主の表の 損切り_前 から作る
@@ -188,6 +190,7 @@ def run_real():
     conditions_gate.require(FOLDER)
     import table_gate
     RC = _load("rcr_rc", "royal_count.py"); table_gate.require(FOLDER, RC.TABLE, RC.must())
+    BN.check_counted(TAB)
     D7 = rd(TAB / "step_dw7_main.csv.gz")
     names = list(D7.id[D7["形"].isin(["e2", "c_cf"]) & D7["組_合わせ"].isin(["主", "重ね"])]); looked_gate.require(FOLDER, names)
     res, trd = TAB / "ROYAL1_RESULT.json", TAB / "ROYAL1_TRADES.csv.gz"

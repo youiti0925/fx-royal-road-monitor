@@ -161,3 +161,27 @@ def test_stop_and_target_look_at_the_price_you_can_exit_at(name, side, stop, tar
     one, two = raw({K0 + 10: bar}, side, stop, target)
     assert one == two
     assert one == want if want else one[0] not in ("損切り", "利確")
+
+
+# ---------------- F838:同じ値段の足が 2 本並ぶ山・谷が消えていた(X3318 の利確 133.709) ----------------
+TIE = [9, 9, 7, 5, 6, 5, 6, 7, 8, 9]                       # 左右 3 本の谷。足 3 と足 5 が同じ 5 で並ぶ。先の足 3 だけを谷とする(今まで通り)
+TIE_LEFT_LOWER = [4, 7, 8, 5, 6, 5, 6, 7, 8]               # 足 3 と 5 が同じ 5。足 3 は左 3 本の中に 4 があるので谷でない。足 5 の左 3 本は 8・5・6
+
+
+def _tie():
+    return _load("km_tie", "pivots_tie_by_designer.py")
+
+
+def test_f838_a_tied_low_is_still_one_valley():
+    P = _tie()
+    low = lambda a: {j for j in P.side([-x for x in a], 3)}
+    assert low(TIE) == {3}
+    assert {j for j in P.old_side([-x for x in TIE_LEFT_LOWER], 3)} == set()      # 前の決まりでは消える
+    assert low(TIE_LEFT_LOWER) == {5}
+
+
+def test_f838_mountains_are_the_mirror_and_plain_ones_do_not_move():
+    P = _tie()
+    assert P.side([-x for x in TIE_LEFT_LOWER], 3) == P.side([10 - x for x in TIE_LEFT_LOWER], 3) == {5}
+    plain = [1, 2, 3, 9, 3, 2, 1, 2, 3, 8, 3, 2, 1]
+    assert P.side(plain, 3) == P.old_side(plain, 3) == {3, 9}

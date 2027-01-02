@@ -64,3 +64,4 @@ research_pdca/v7_scenes/tables/step_ix_bt.csv.gz,346010315db33236,2027-01-02T10:
 research_pdca/v7_scenes/tables/step_ix_bx.csv.gz,58e3321cd2c01d2b,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
 research_pdca/v7_scenes/tables/step_ix_count.csv.gz,ee4cabbcdfb27000,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
 research_pdca/v7_scenes/tables/step_ix_count_corr.csv.gz,120f1ad9c442cb0e,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T11:24:46,作った人のプログラムを使わず分足から照らした(check_iz_e0e1_by_designer.py)。値段を 4471 行・損切りを水平と首の 2926 行で照らして違い 0、倍率・時刻の順の違い 0。途中の 1 円を飛ばした 1569 回は全部 24 時間に 3 回以上またいでいた。利確の値段は 1 円か昔の足の端

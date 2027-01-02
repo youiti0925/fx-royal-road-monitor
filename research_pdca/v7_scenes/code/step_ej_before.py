@@ -230,6 +230,7 @@ def run_real():
     conditions_gate.require(FOLDER)
     res = TAB / "ROYAL1_TRADES.csv.gz"
     stop_if(not res.exists(), f"結果の表が無い(先に royal_count.py で数える): {res}")
+    BN.check_counted(TAB)
     R = _read(res)
     stop_if(getattr(study_gate, "SYNTHETIC_ONLY", False) and not R.id.str.startswith("SYN").all(), "試験用の門では、作り物の場面しか通せない")
     global _GATED
@@ -467,9 +468,11 @@ def _test_entry(res, scenes, e2):
             scenes.to_csv(TAB / "step_dw7_main.csv.gz", index=False, compression="gzip")
             e2.to_csv(TAB / "step_bj_e2.csv.gz", index=False, compression="gzip")
             pd.DataFrame(dict(id=e2.id, 前の答え=e2.e2_j5, 新しい答え=e2.e2_j5)).to_csv(TAB / J5, index=False, compression="gzip")
+            BN.mark_counted(TAB)
             tab, J = run_real()
             assert list(J["列"]) == ["e2_j3", "e2_j4", "e2_j5", "e2_j6"] and set(tab["列"]) == set(COLS) and not _GATED
             res.assign(id="X" + res.id).to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip")
+            BN.mark_counted(TAB)
             _must_stop(run_real)                                          # 偽の門では作り物の id しか通さない
     finally:
         FOLDER, TAB = keep[0], keep[1]

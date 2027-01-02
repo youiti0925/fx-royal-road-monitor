@@ -281,13 +281,17 @@ def computed(sc, c, M):
         if ans["K25"] != "対象外":
             why = g.why("K25", i); m_ = re.search(r"(M5|M15|H1)", why) or re.search(r"(5分足|15分足|1時間足)の", why)
             tf = {"5分足": "M5", "15分足": "M15", "1時間足": "H1"}.get(m_[1], m_[1]) if m_ else sc.tf
-            if "収束の形なし" in D.items.at[i, "K25_理由"] and not re.search(r"三角の線", D.items.at[i, "K25_理由"]): M.add("note", f"K25 {TFJ[tf]}に収束の形は無い(線は無い)", None)
+            text = D.items.at[i, "K25_理由"]; two = re.search(r"(5分足|15分足|1時間足)の2本の線(を|の)", text)
+            if "収束の形なし" in text and two: broken_lines(M, {"5分足": "M5", "15分足": "M15", "1時間足": "H1"}[two[1]])
+            elif "収束の形なし" in text and not re.search(r"三角の線", text): M.add("note", f"K25 {TFJ[tf]}に収束の形は無い(線は無い)", None)
             else: converge(M, "K25", tf)
         m33 = re.search(r"見る型=([^(（]+)[(（](M5|M15|H1|H4)足[)） ]", D.cell("step_fs13_cols", i, "K33_理由"))
         if m33 and re.search("三角|ウェッジ|旗|フラッグ", m33[1]): converge(M, "K33", m33[2])
         pts = sorted((m["t"], m["v"], m["tf"]) for m in M.m if m["kind"] == "point" and m["label"].startswith(("K33", "K38")))
         if ans["K39"] in ("○", "×") and len(pts) >= 2:
-            M.add("path", "K39 照らした型の点を順に結んだ折れ線(どの点が合ったかは表に無い)", None, pts=[(t, v) for t, v, _tf in pts], tf=pts[0][2], color="#ef6c00")
+            pat = sc.p4.pattern(sc)[0] if sc.p4 else None
+            tail = "(どの点が合ったかは 4 枚目)" if pat and pat["flags"] is not None else ""
+            M.add("path", "K39 照らした型の点を順に結んだ折れ線" + tail, None, pts=[(t, v) for t, v, _tf in pts], tf=pts[0][2], color="#ef6c00")
         elif ans["K39"] in ("○", "×"): na(M, "K39 の骨組み", "型の点が表に 2 つ無い")
     elif c == "g":
         km = g.t.k43_marks(i)
@@ -321,6 +325,20 @@ def converge(M, item, tf):
     for ln, nm in zip(two, ("上", "下")): ln_mark(M, f"{item} 収束の{nm}の線", tf, ln, "#2e7d32" if item == "K25" else "#6a1b9a")
 
 
+def broken_lines(M, tf):
+    """K25 の理由の「2 本の線」を描く。答えを作った側(step_fs13)と同じ取り方: 三角の行は三角の表の 2 本、ほかは step_fb_common.pattern_lines(入る時刻)。"""
+    sc = M.sc; i = sc.i; base = i[:-3] if i.endswith("_cf") else i
+    y = sc.geo.t.table(sc.geo.fy.AUX["tri"]).set_index("id", drop=False)
+    if base in y.index and y.loc[base].tf == tf: two = [DB.line(sc.d, y.loc[base], "upper"), DB.line(sc.d, y.loc[base], "lower")]
+    else:
+        if str(HERE / "code") not in sys.path: sys.path.append(str(HERE / "code"))
+        FB = importlib.import_module("step_fb_common"); name, u, l = FB.pattern_lines(sc.d, sc.T, tf)
+        if u is None or not FB.isline(name): return na(M, "K25 の 2 本の線", f"{TFJ[tf]}の線をこの読み方では引き直せない")
+        two = [u["ln"], l["ln"]]
+    for ln, nm in zip(two, ("上", "下")): ln_mark(M, f"K25 抜けた2本の線の{nm}", tf, ln, "#2e7d32")
+    M.add("note", "K25 緑の2本=前に抜けた線。「収束の形なし」は入る時刻に読み直した形の事", None)
+
+
 # ---------------- 印 ----------------
 class Marks:
     """印 1 つ = 番号つき。kind: level(値段) / band(下・上) / point(時刻と値段) / time(時刻だけ) / line(2点)。src=(表, 場面, 列) は照らし合わせに使う。"""
@@ -348,42 +366,74 @@ class Marks:
 
 
 def scene_line(sc):
-    """場面の線(表の値)。-> (足, 斜めか, [(t,値段),(t,値段)] or 値段, 表, 列)。"""
+    """場面の線 = 入る根拠の線(決め 91。tables/step_ee_line)。-> (足, 斜めか, 点, 表, 列)。水平・首は K23 の線と同じなので None(値が同じ事は確かめる)。"""
     D, i = sc.D, sc.i
-    if D.items.at[i, "形"] == "e2":
-        it = pd.concat([table(f"items45_{q}") for q in ("halfyear", "2y_extra")]).drop_duplicates("id").set_index("id")
-        if i not in it.index: return None
-        x = it.loc[i]
-        for q in ("halfyear", "2y_extra"):
-            s = table(f"scene_lines_{q}"); s = s[(s.time_utc == x.time_utc) & (s.side == x.side) & (s.line_id == x.rep_line_id)]
-            if len(s):
-                r = s.iloc[0]
-                if str(r["type"]) == "1": return r.tf, True, [(utc(r.a_t), float(r.a_px)), (utc(r.b_t), float(r.b_px))], f"scene_lines_{q}"
-                return r.tf, False, float(r.line_px), f"scene_lines_{q}"
+    t = table("step_ee_line").set_index("id")
+    assert i in t.index, ("場面の線が step_ee_line に無い", i)
+    r = t.loc[i]
+    if r["種類"] == "水平":
+        v = D.cell(K23_TABLE, i, "場面の線_値段")
+        if D.items.at[i, "形"] == "e2": assert v and abs(float(v) - float(r["値段1"])) < 6e-4, ("K23 の線と入る根拠の線が違う", i, v, r["値段1"])
         return None
-    t = table("step_bl_tri").set_index("id"); j = i[:-3] if i.endswith("_cf") else i
-    if j not in t.index:
+    pts = [(utc(r["時刻1"]), float(r["値段1"])), (utc(r["時刻2"]), float(r["値段2"]))]
+    if r["種類"] == "斜め":
+        assert D.items.at[i, "形"] == "e2", ("斜めの線なのに e2 でない", i)
+        return r["tf"], True, pts, "step_ee_line"
+    assert r["種類"] == "型", ("知らない線の種類", i, r["種類"])
+    b = table("step_bl_tri").set_index("id"); j = i[:-3] if i.endswith("_cf") else i
+    if j not in b.index:
         c = table("step_cx2_trirows5").set_index("id"); j = c.at[i, "元のid"] if i in c.index else j
-    if j not in t.index: return None
-    r = t.loc[j]
-    return r.tf, True, {s: [(utc(r[f"{s}_a_t"]), float(r[f"{s}_a_px"])), (utc(r[f"{s}_b_t"]), float(r[f"{s}_b_px"]))] for s in ("upper", "lower")}, "step_bl_tri"
+    assert j in b.index, ("三角の線が無い", i)
+    q = b.loc[j]
+    v = {s_: [(utc(q[f"{s_}_a_t"]), float(q[f"{s_}_a_px"])), (utc(q[f"{s_}_b_t"]), float(q[f"{s_}_b_px"]))] for s_ in ("upper", "lower")}
+    mine = v["upper" if sc.sg > 0 else "lower"]
+    assert q.tf == r["tf"] and mine == pts, ("三角の線が入る根拠の線(step_ee_line)と違う", i, mine, pts)
+    return q.tf, True, v, "step_bl_tri"
 
 
-def add_scene_line(M):
+def slant_touches(sc):
+    """入る根拠の斜めの線の、両端の間の触れ(線を作った部品 step_ee_line.setup の row_line をそのまま呼ぶ)。-> (線の足, [(足の終わり, 高値か安値, 線の値)])"""
+    EE = _load("f20_ee", "step_ee_line.py"); Z, c, L, _main = EE.setup()
+    T, sd, q = L.L[sc.i]; r = Z.SimpleNamespace(**q)
+    e, _w, tf = Z.D65.A3.M.row_line(c.d, EE.NS(T), r, 1 if sd == "買い" else -1)
+    a, pa, b, slope = int(e["ln"][0]), float(e["ln"][1]), int(e["ln"][2]), float(e["ln"][3]); inner = [int(j) for j in e["ln"][4] if int(j) not in (a, b)]
+    x = table("step_ee_line").set_index("id").loc[sc.i]
+    px = sc.d.arr[tf][1 if sc.sg > 0 else 2]; end = np.asarray(sc.d.end[tf], "datetime64[ns]")
+    assert tf == x["tf"] and str(end[a])[:16] == x["時刻1"] and str(end[b])[:16] == x["時刻2"], ("呼んだ線が表と違う", sc.i)
+    assert abs(px[a] - pa) < 5e-4 and abs(px[b] - float(x["値段2"])) < 5e-4, ("線の端が足の高安でない", sc.i)
+    m = re.search(r"触れ(\d+)回", sc.D.items.at[sc.i, "K17_理由"]); assert m and len(inner) == int(m[1]), ("触れの数が K17 の理由と違う", sc.i, len(inner))
+    assert end[inner[-1]] <= sc.T
+    now = EE.value(x, sc.d, sc.d.n_at("M5", sc.T) - 1)          # 表の「入る時の値段」と同じ数え方(1 本前の5分足が閉じた時までの線の足の本数)
+    assert abs(now - float(x["入る時の値段"])) < 6e-4, ("線の入る時の値段が表と違う", sc.i, now, x["入る時の値段"])
+    return tf, [(end[j], float(px[j]), pa + slope * (j - a)) for j in inner], float(x["入る時の値段"])
+
+
+def add_scene_line(M, touches=False):
     q = scene_line(M.sc)
     if q is None: return None
     tf, slant, v, src = q
-    if isinstance(v, dict):
+    if src == "step_bl_tri":
         for s, nm in (("upper", "三角の上の線"), ("lower", "三角の下の線")):
             M.add("line", f"{nm}({TFJ[tf]})", (src, M.sc.i, s), pts=v[s], tf=tf, color="#6a1b9a")
-    elif slant: M.add("line", f"場面の斜めの線({TFJ[tf]})", (src, M.sc.i, "a,b"), pts=v, tf=tf, color="#6a1b9a")
-    else: M.add("level", f"場面の水平の線({TFJ[tf]}の線)", (src, M.sc.i, "line_px"), v=v, color="#6a1b9a", ls="-")
+        return tf
+    M.add("line", f"K17 場面の斜めの線=入る根拠の線({TFJ[tf]}。2点は両端)", (src, M.sc.i, "時刻1,値段1,時刻2,値段2"), pts=v, tf=tf, color="#6a1b9a")
+    if touches:
+        tf_, rows, now = slant_touches(M.sc)
+        for k, (t, p, on) in enumerate(rows, 1):
+            M.add("point", f"K17 途中の触れ{k}", None, t=t, v=p, tf=tf_, color="#6a1b9a")
+            M.add("note", f"K17 触れ{k}の所の線の値 {on:.3f}(足の{'高値' if M.sc.sg > 0 else '安値'}との差 {100 * abs(p - on):.1f}pips)", None)
+        M.add("note", f"K17 この線の入る時の値 {now:.3f}(入る値段 {M.sc.E:.3f})", None)
     return tf
 
 
 def common(M):
     sc = M.sc
     M.add("level", "入る値段", ("step_dw7_main", sc.i, "入る値段"), v=sc.E, color="#000000", ls="--")
+
+
+def is_slant(sc):
+    t = table("step_ee_line").set_index("id")
+    return t.at[sc.i, "種類"] == "斜め"
 
 
 def chart_marks(sc, c):
@@ -420,12 +470,12 @@ def chart_marks(sc, c):
         M.when(g, "K14_main_山谷の足", "K14 その山谷の足", tf, price_col="K14_main_値段")
         M.when(g, "K14_main_割った足", "K14 終値で割った足", tf)
     elif c == "e":
-        add_scene_line(M)
+        add_scene_line(M, touches=True)
         g = K23_TABLE; t = D.tab(g)
         kind = D.cell(g, i, "場面の線の種類")
         if D.cell(g, i, "場面の線_値段"):
-            assert kind == "水平", ("水平でない線に値段がある", i, kind)
-            M.level(g, "場面の線_値段", "K23 入る根拠の線(水平。4条件を数えた線)", color="#ad1457")
+            assert kind in ("水平", "首"), ("水平でない線に値段がある", i, kind)          # 首の線も水平(step_sl_k23)
+            M.level(g, "場面の線_値段", "K23 入る根拠の線(" + ("首の線=水平" if kind == "首" else "水平") + "。4条件を数えた線)", color="#ad1457")
             bits = "".join(D.cell(g, i, f"場面の線_条件{k}") for k in (1, 2, 3, 4))
             M.add("note", f"K23 入る根拠の線の4条件 {bits} = {D.cell(g, i, '場面の線_条件数')}/4", None)
         else:
@@ -453,12 +503,16 @@ def chart_marks(sc, c):
                                        (a, "戻りの始まり", "K24 戻りの始まり", None), (a, "戻りの終わり", "K24 戻りの終わり", None), (w, "K24_時刻", "K24 返した足", None),
                                        (w, "K41_足の時刻", "K41 数えた足", None), ("step_fr8_cols", "K43_戻って触れた足", "K43 戻って触れた足", None)):
             M.when(table_, col, label, "M5", price_col=pc)
-        M.level(b, "始まりの足の線の値", "抜けの始まりの足の所の線の値", color="#ef6c00")
+        if is_slant(sc): M.add("note", f"抜けの始まりの足の所の線の値 {float(D.cell(b, i, '始まりの足の線の値')):.3f}(線は傾いているので水平線は引かない)", None)
+        else: M.level(b, "始まりの足の線の値", "抜けの始まりの足の所の線の値", color="#ef6c00")
     elif c in ("h", "h1"):
         tf = "M5" if c == "h" else "M1"
         M.add("level", "損切り(K53 K56)", ("step_dw7_main", i, "損切り"), v=sc.SL, color="#6a1b9a", ls=":")
         M.add("level", "利確(K56)", ("step_dw7_main", i, "利確"), v=sc.TP, color="#2471a3", ls="--")
-        M.level("step_fc2_cols", "K53_線", "K53 損切りが越える線(" + D.cell("step_fc2_cols", i, "K53_線の種類") + "。入る時の値)", color="#ef6c00")
+        if is_slant(sc):
+            add_scene_line(M)
+            M.add("note", f"K53 損切りが越える線 = 上の斜めの線。入る時の値 {float(D.cell('step_fc2_cols', i, 'K53_線')):.3f}(水平線は引かない)", None)
+        else: M.level("step_fc2_cols", "K53_線", "K53 損切りが越える線(" + D.cell("step_fc2_cols", i, "K53_線の種類") + "。入る時の値)", color="#ef6c00")
     computed(sc, c, M)
     return tf, M.m
 
@@ -517,8 +571,9 @@ def draw(sc, ax, tf, marks, span, zoom=False):
         elif m["kind"] == "line":
             (ta, pa), (tb, pb) = m["pts"]; E = np.asarray(sc.d.end[m["tf"]], "datetime64[ns]")
             ia, ib = (int(np.searchsorted(E, t, "left")) for t in (ta, tb)); assert ib > ia and tb <= sc.T, ("線の 2 点がおかしい", m["label"])
+            check_ends(sc, m)
             sp = (pb - pa) / (ib - ia); T_ = np.asarray(sc.d.end[tf], "datetime64[ns]")
-            ys = [(x, pa + sp * (int(np.searchsorted(E, T_[x + a0 - 1], "right")) - ia)) for x in range(N) if x + a0 >= 1]          # 線の足で数えた値(答えを作った側と同じ)
+            ys = [(x, pa + sp * (int(np.searchsorted(E, T_[x + a0 - 1], "left")) - ia)) for x in range(N) if x + a0 >= 1]          # 線の足で数えた値(答えを作った側と同じ)
             ys = [(x, y) for x, y in ys if T_[x + a0 - 1] >= ta - np.timedelta64(1, "D")]
             if ys: ax.plot(*zip(*ys), color=col, lw=.7 if not m.get("dots", True) else 1.3, ls=":" if not m.get("dots", True) else "-", zorder=3); right.append((min(max(ys[-1][1], lo), hi), m["n"], col))
             if zoom: continue
@@ -567,6 +622,19 @@ def check_price(sc, m, tf, t, p, extreme=False):
     lo, hi = r; off = max(lo - p, p - hi, 0.0)
     if extreme: off = min(abs(p - lo), abs(p - hi))
     sc.checks.append(dict(n=m["n"], label=m["label"], t=str(t), tf=tf, price=p, by=by, m1_low=lo, m1_high=hi, diff_pips=round(100 * off, 2), ok=bool(off <= .0051)))
+
+
+END_TOL = .0005 + 1e-9          # 0.05 pips
+
+
+def check_ends(sc, m):
+    """線の両端の点が、その時刻の線の足の高値か安値と 0.05 pips 以内で合う事。合わなければ描く前に止める。"""
+    E = np.asarray(sc.d.end[m["tf"]], "datetime64[ns]"); h, l = sc.d.arr[m["tf"]][1], sc.d.arr[m["tf"]][2]
+    for which, (t, p) in zip(("始点", "終点"), m["pts"]):
+        j = int(np.searchsorted(E, t, "left")); assert j < len(E) and E[j] == t and t <= sc.T, ("線の端の時刻の足が無い", sc.i, m["label"], str(t))
+        off = min(abs(float(h[j]) - p), abs(float(l[j]) - p)); ok = bool(off <= END_TOL)
+        sc.checks.append(dict(n=m["n"], label=m["label"], line_end=which, t=str(t), tf=m["tf"], price=p, diff_pips=round(100 * off, 3), ok=ok))
+        assert ok, ("線の端が足の高値か安値と合わない", sc.i, m["label"], which, str(t), p, round(100 * off, 3))
 
 
 def check_table(sc, marks):
@@ -642,6 +710,10 @@ def page(sc, ans, pno, path):
         ch = min(h - .55, 5.4); tf, marks = parts[0]
         if c == "a": views = [(tf, SPAN[tf], False, .75, 6.0, ""), (tf, 30, True, 7.5, 2.55, "直近30本を大きく")]
         elif c == "h": views = [("M5", SPAN["M5"], False, .75, 5.0, ""), ("M1", SPAN["M1"], True, 6.45, 3.3, "")]
+        elif c == "e" and is_slant(sc) and tf != "M5":
+            r_ = table("step_ee_line").set_index("id").loc[sc.i]
+            n5 = sc.d.n_at(r_["tf"], sc.T) - int(np.searchsorted(np.asarray(sc.d.end[r_["tf"]], "datetime64[ns]"), utc(r_["時刻1"]), "left")) + 12
+            views = [(tf, SPAN[tf], False, .75, 4.6, ""), (r_["tf"], n5, False, 5.95, 3.8, "線の両端と触れ")]
         else: views = [(tf, 45 if c == "g" else SPAN[tf], c == "g", .75, 9.0, "")]
         outs = []
         for q, (tf_, span, zoom, x0, w, extra) in enumerate(views):
@@ -710,4 +782,13 @@ if __name__ == "__main__":
     D = Data(ids, final)
     geo = Geo(D)
     p4 = P4_.P4(sys.modules[__name__], geo)
-    for i in ids: make(D, i, out, geo, suffix, p4)
+    skipped = []
+    for i in ids:                                  # 1 場面で止まったら、理由を書いてその場面だけ飛ばす。同じ名前の絵があれば描かない
+        have = sorted(Path(out).glob(f"{i}_[1-5]{suffix}.png"))
+        if have:
+            if len(have) < 5: skipped.append((i, f"前の回の描きかけが {len(have)} 枚ある"))
+            print(i, "もうある", len(have), "枚。描かない", flush=True); continue
+        try: make(D, i, out, geo, suffix, p4)
+        except Exception as e:
+            plt.close("all"); why = f"{type(e).__name__}: {str(e)[:300]}"; skipped.append((i, why)); print("飛ばした", i, why, flush=True)
+    print("描き終わり。場面", len(ids), "飛ばした", len(skipped), skipped, flush=True)

@@ -389,6 +389,7 @@ def run_real():
     stop_if(not table.exists(), "王道を 1 回数えた後だけ(tables/ROYAL1_TRADES.csv.gz が無い)")
     outs = [TAB / n for n in ("ROYAL1_PM_CELLS.csv", "ROYAL1_PM_LEGS.csv.gz", "ROYAL1_PM_RESULT.json")]
     stop_if(any(p.exists() for p in outs), "手順 PM はもう 1 回出してある")
+    BN.check_counted(TAB)
     import looked_gate
     import table_gate
     RC = _load("pm_rc", "royal_count.py"); table_gate.require(FOLDER, RC.TABLE, RC.must())

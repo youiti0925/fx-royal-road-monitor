@@ -304,6 +304,7 @@ def run_real():
     banner = conditions_gate.require(FOLDER)
     res = FOLDER / "tables/ROYAL1_TRADES.csv.gz"
     if not res.exists(): raise SystemExit("数えない: 結果の表(ROYAL1_TRADES)が無い")
+    BN.check_counted(FOLDER / "tables")
     import looked_gate
     import table_gate
     sq = importlib.util.spec_from_file_location("pm2_rc", FOLDER / "code/royal_count.py"); RC = importlib.util.module_from_spec(sq); sq.loader.exec_module(RC)

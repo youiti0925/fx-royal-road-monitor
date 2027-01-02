@@ -306,7 +306,7 @@ def add_tf(X, extra):  # K12
     return X.assign(上の足=[BN.tf_split(g) for g in got], 様子見あり=["様子見" in g for g in got])
 
 
-def k23_slope(X, k23=None):
+def k23_slope(X, k23=None, extra=None):
     """PREREG_clean 5 節: 水平の線の 4 条件は満たした数(0〜4)を段にして、傾きで 1 つだけ見る。比べるだけ(判定に入れない)。
     傾きは step_ft_judge の slope(週でまとめる)。数が空の場面と、まだ終わらない回は入れない。"""
     if k23 is None:
@@ -316,7 +316,12 @@ def k23_slope(X, k23=None):
         k23 = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False)
     stop_if(not {"id", K23_COL} <= set(k23.columns), f"{K23_TABLE} に列 id・{K23_COL} が無い")
     stop_if(k23.id.duplicated().any(), f"{K23_TABLE} に同じ id が2回ある")
-    got = k23.set_index("id")[K23_COL]; miss = set(X.id) - set(got.index); stop_if(miss, f"{K23_TABLE} に行が無い {len(miss)} {sorted(miss)[:5]}")
+    got = k23.set_index("id")[K23_COL]
+    if extra is not None and "K23" in extra.columns and "K23" in k23.columns:       # 数えた表と違う答えの入った表は古い
+        stop_if(not set(X.id) <= set(k23.id), f"{K23_TABLE} に行が無い {len(set(X.id) - set(k23.id))}")
+        diff = k23.set_index("id").loc[X.id.values, "K23"].values != extra.set_index("id").loc[X.id.values, "K23"].values
+        stop_if(diff.any(), f"{K23_TABLE} の K23 が数えた表と違う(古い表) {int(diff.sum())} {list(X.id.values[diff])[:5]}")
+    miss = set(X.id) - set(got.index); stop_if(miss, f"{K23_TABLE} に行が無い {len(miss)} {sorted(miss)[:5]}")
     v = got.loc[X.id.values].astype(str).values; stop_if(not set(v) <= {"", "0", "1", "2", "3", "4"}, f"{K23_COL} が 0〜4 でも空でもない")
     sp = importlib.util.spec_from_file_location("edr_ft", Path(__file__).resolve().parent / "step_ft_judge.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
     use = X.done.values.astype(bool) & (v != ""); z = X[use]; n = v[use].astype(float); R = z.R.values.astype(float)
@@ -340,6 +345,6 @@ def report(results, items, marks, bars, 目標="大きい波は週1回以上/小
         if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], 入る形="、".join(BN.ENTRY_NAME[k] for k in BN.ENTRY_NAME if k in set(q["形"])), **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked, count, judge and name == "混ぜた"))  # K43
     out["目標(回数)"] = 目標; out["営業日の数"] = TRADING_DAYS
     out["70%の注"] = BN.K66_NOTE          # K66
-    got = k23_slope(X, k23) if judge else None         # judge=True は主の 1 回だけ
+    got = k23_slope(X, k23, extra) if judge else None         # judge=True は主の 1 回だけ
     if got is not None: out["水平の線の条件数の傾き(並べるだけ)"] = got
     return out

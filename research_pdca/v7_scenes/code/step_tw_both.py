@@ -33,6 +33,8 @@ import pandas as pd
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 TAB = FOLDER / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("tw_both_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 
 
 def _load(name, file):
@@ -222,6 +224,7 @@ def run():
     conditions_gate.require(FOLDER)
     royal = TAB / "ROYAL1_TRADES.csv.gz"
     if not royal.exists(): raise SystemExit("数えない: ROYAL1_TRADES が無い(王道を数えた後に呼ぶ)")
+    BN.check_counted(TAB)
     read_ids = lambda name, cols: pd.read_csv(TAB / name, comment="#", dtype=str, keep_default_na=False, usecols=cols)
     found = read_ids("step_bl_tri.csv.gz", ["id"]).id
     why = scene_problems(read_ids(PLANS, ["id", "元"]), found[~found.isin(EXCLUDE20)])

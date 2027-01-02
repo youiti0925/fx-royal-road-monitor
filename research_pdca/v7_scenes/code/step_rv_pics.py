@@ -130,7 +130,9 @@ def main():
     argv, part = sys.argv[1:], None
     per = 1 if "--1枚1回" in argv else 4; argv = [x for x in argv if x != "--1枚1回"]      # 90KB 以下にできるのは 1 枚 1 回だけ(4 回は約 230KB)
     if "--ページ" in argv: i = argv.index("--ページ"); part = tuple(map(int, argv[i + 1].split("-"))); argv = argv[:i] + argv[i + 2:]
+    # 本番の門は打ったプログラムの名前も調べる。require を書いてあるプログラムだけが PREREG に並ぶ(step_ok_pack.programs)
     a = R.mode(argv); out = a.place or OUT
+    if not a.fake: import study_gate; study_gate.require(R.FOLDER.parent / "oudo1")
     made = [a.place / f"TRADES_{R.ROUND}.csv", a.place / f"REVIEW_{R.ROUND}_下書き.csv"] if a.place else []
     if made and all(p.exists() for p in made): files = made      # 置き場にもう表があれば作り直さない(並列で同じファイルを書き合わない)
     else: files, _ = R.tables(True) if a.fake else ((R.FOLDER / f"TRADES_{R.ROUND}.csv", R.FOLDER / f"REVIEW_{R.ROUND}_下書き.csv"), None)

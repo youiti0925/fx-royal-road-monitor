@@ -27,6 +27,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]; TAB = HERE / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("fm_casebook_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/fm")
 PICS = ROOT / "docs/research/v7_scenes/step_fm"
 PAIRS = TAB / "step_fm_pairs.npz"
@@ -73,6 +75,7 @@ def gate(path):
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate; study_gate.require(HERE.parent / "oudo1")
     import conditions_gate; conditions_gate.require(HERE)
+    BN.check_counted(TAB)
     import looked_gate
     sp = importlib.util.spec_from_file_location("fm_rc", HERE / "code/royal_count.py"); R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)
     M = R.read(R.MAIN); names = list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])])

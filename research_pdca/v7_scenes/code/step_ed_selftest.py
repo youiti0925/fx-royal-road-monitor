@@ -230,6 +230,8 @@ def line_slope(R):
     eq("判定" in o, False, "判定は出さない")
     few = R.k23_slope(X.iloc[:50], K); eq(few["傾き"], None, "後の年が 30 回に足りない"); eq(few["出せない理由"], "回数が足りず決められない", "理由")
     stops(lambda: R.k23_slope(X, K.iloc[1:]), "行が足りない"); stops(lambda: R.k23_slope(X, K.assign(**{R.K23_COL: "5"})), "5 は無い")
+    now = pd.DataFrame(dict(id=X.id, K23="×"))       # 数えた表の K23 の答えと、条件数の表の K23 が違う = 古い表
+    stops(lambda: R.k23_slope(X, K.assign(K23="○"), now), "条件数の表が古い"); eq(R.k23_slope(X, K.assign(K23="×"), now)["回数"], 80, "同じ答えなら通る")
     for f in ("step_tr5_k23.csv.gz", R.K23_TABLE):          # 列の名前だけ見る(中は読まない)
         eq({"id", R.K23_COL} <= set(pd.read_csv(HERE / "tables" / f, comment="#", nrows=0).columns), True, f + " の列")
     res, items, marks = tables(R); k = pd.DataFrame({"id": res.id, R.K23_COL: "2"}); bars = world(R, True)

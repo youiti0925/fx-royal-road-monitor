@@ -17,6 +17,8 @@ import pandas as pd
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 TAB = FOLDER / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("rv_tables_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 SCRATCH = Path("/tmp/claude-0/s/297670254253/scratchpad/rv")
 sys.path.insert(0, str(ROOT / "scripts"))
 import review_gate  # noqa: E402
@@ -50,6 +52,7 @@ def mode(argv=None, extra=()):
     if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")
     import study_gate
     study_gate.require(FOLDER.parent / "oudo1")
+    BN.check_counted(TAB)
     return a
 
 
@@ -121,7 +124,9 @@ def trades(fake):
     """-> (結果の表(1 回 1 行。pips と勝ち負け付き), {id: 入った後の 1 分足})"""
     paths = {}
     if PLACE:      # 置き場の表(1 行目が「# にせの結果」)。本物の入った後の値動きは読まない
-        T = RH.read(PLACE, "ROYAL1_TRADES.csv.gz"); T = T[(T["組"] == "主") | (T["三角だけの主"] == "○")].reset_index(drop=True)
+        T = RH.read(PLACE, "ROYAL1_TRADES.csv.gz")
+        if T.id.duplicated().any(): sys.exit("止まる: 同じ回が 2 行ある")
+        T = T[(T["組"] == "主") | (T["三角だけの主"] == "○")].reset_index(drop=True)
         paths = {r["id"]: synth(r) for r in T.to_dict("records")}
     elif fake:
         rows = []

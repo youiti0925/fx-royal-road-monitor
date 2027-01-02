@@ -48,6 +48,8 @@ import pandas as pd
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 TAB = FOLDER / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("pm_all_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 CK = "step_ck_items3.csv.gz"
 OUTS = ("ROYAL1_ALL_MAIN.json", "ROYAL1_EJ_TABLE.csv", "ROYAL1_EJ_JUDGE.csv", "ROYAL1_PM_CELLS.csv", "ROYAL1_PM_LEGS.csv.gz", "ROYAL1_PM_RESULT.json", "ROYAL1_TW.csv.gz")
 
@@ -192,6 +194,7 @@ def real():
     import conditions_gate
     banner = conditions_gate.require(FOLDER)
     stop_if(not all((TAB / n).exists() for n in ("ROYAL1_TRADES.csv.gz", "ROYAL1_RESULT.json")), "王道を 1 回数えた後だけ(ROYAL1_TRADES・ROYAL1_RESULT)")
+    BN.check_counted(TAB)
     stop_if([n for n in OUTS if (TAB / n).exists()], "降り方はもう 1 回出してある")
     import looked_gate
     import table_gate

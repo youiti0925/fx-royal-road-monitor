@@ -214,8 +214,67 @@ class P4:
         return tf, pts, [int(q) for q in other], (ref - 20, ref - 10, ref), start, lines
 
     # ---------------- K38・K39 ----------------
+    def stamp(self, sc, tf, t):
+        """理由の文の "MM-DD HH:MM"(UTC の足の終わり)-> (足の番号, 時刻)"""
+        year = str(np.datetime64(sc.T, "Y"))
+        end = np.asarray(sc.d.end[tf], "datetime64[ns]")
+        tt = np.datetime64(f"{year}-{t.replace(' ', 'T')}", "ns")
+        if tt > sc.T:
+            tt = np.datetime64(f"{int(year) - 1}-{t.replace(' ', 'T')}", "ns")
+        j = int(np.searchsorted(end, tt, "left"))
+        assert end[j] == tt, ("型の点の時刻の足が無い", sc.i, t)
+        return j, tt
+
+    def peaks(self, sc, name, tf, why, why39):
+        """首の型(二つの山・底、三尊)と三つの山・底: 線でなく山と底の点。表を作った部品 step_dr_cols.neck_points を呼ぶ。"""
+        m = re.search(r"[)）] (山|底) ((?:\d\d-\d\d \d\d:\d\d \d{2,3}\.\d+・?)+)", why)
+        if not m:
+            return None, [f"K38・K39 の点: 出せない(表の理由に山・底の時刻が無い。型={name} {tf}足)"]
+        side, listed = m[1], re.findall(r"(\d\d-\d\d \d\d:\d\d) (\d{2,3}\.\d+)", m[2])
+        d = sc.d
+        top = side == "山"
+        tops = [self.stamp(sc, tf, t) + (float(p),) for t, p in listed]
+        DR = self.L("f20_dr", "step_dr_cols.py")
+        if name in ("二つの山", "二つの底", "三尊", "逆三尊"):
+            neck = dict(name=name + "の首", a_t=str(tops[0][1])[:16], b_t=str(tops[-1][1])[:16], a_px=tops[0][2], b_px=tops[-1][2])
+            got, _n = DR.neck_points(d, dict(id=sc.i, tf=tf, neck=neck), np.datetime64(sc.T, "ns"))
+        elif name in ("三つの山", "三つの底") and len(tops) == 3:              # step_fs2.tri_type と同じ: 3 つの点と、間の一番の逆の点
+            hi, lo = (d.arr[tf][1], d.arr[tf][2]) if top else (d.arr[tf][2], d.arr[tf][1])
+            got = [(j, float(hi[j]), "H" if top else "L") for j, _t, _p in tops]
+            for (u, _a, _b), (v, _c, _e) in zip(tops, tops[1:]):
+                k = u + 1 + int(np.argmin((1 if top else -1) * lo[u + 1:v]))
+                got.append((k, float(lo[k]), "L" if top else "H"))
+            got.sort()
+        else:
+            return None, [f"K38・K39 の点: 出せない(この型の点の作り方を持っていない: {name} {tf}足)"]
+        want = "H" if top else "L"
+        for j, _t, p in tops:
+            assert any(q[0] == j and q[2] == want and abs(q[1] - p) < .0015 for q in got), ("呼んだ点が理由の点と違う", sc.i, j, p)
+        end = np.asarray(d.end[tf], "datetime64[ns]")
+        P = [(j, p, k, end[j]) for j, p, k in got]
+        m_ = re.search(r"首 ?(\d{2,3}\.\d+)", why)
+        if m_:
+            between = [p for _j, p, k in got if k != want]
+            assert abs((min if top else max)(between) - float(m_[1])) < .0015, ("呼んだ首が理由の首と違う", sc.i, between, m_[1])
+        B5 = self.L("f20_fb5", "step_fb5.py")
+        with contextlib.redirect_stdout(io.StringIO()):
+            new, _o, _sw, atr = B5.skel(DR, d, tf, d.n_at(tf, sc.T), min(p[0] for p in P), 2)
+        flags = B5.flags(new, [p[:3] for p in P], atr)
+        lines = [f"K38 {name}は2本の線の型でないので「線がそろった時刻」は無い(左20本で一番外か・崩れていないか、の決まり)。"]
+        c = re.search(r"照らした (\d+)/(\d+)", why39) or re.search(r"点(\d+)個中(\d+)個が合う", sc.D.items.at[sc.i, "K39_理由"])
+        if c:
+            pair = (int(c[1]), int(c[2])) if "照らした" in c[0] else (int(c[2]), int(c[1]))
+            assert (sum(flags), len(flags)) == pair, ("K39: 呼んだ合う数が表と違う", sc.i, sum(flags), len(flags), c[0])
+        else:
+            lines.append(f"K39 の表の答え({sc.D.items.at[sc.i, 'K39']})は点の数を書いていない(形の決まりで決めた)。下の○×は同じ部品で照らした参考。")
+        lines.append("K39 点ごと(骨組みに合う=○): " + " / ".join(f"点{k + 1} {self.jst(p[3])} {p[1]:.3f} {'○' if ok else '×'}" for k, (p, ok) in enumerate(zip(P, flags))))
+        return dict(tf=tf, name=name, P=P, ready=None, flags=flags), lines
+
     def pattern(self, sc):
-        why = sc.D.items.at[sc.i, "K38_理由"]
+        why = sc.D.cell("step_fs13_cols", sc.i, "K38_理由")          # 点の時刻(UTC)が書いてある元の理由
+        why39 = sc.D.cell("step_fs13_cols", sc.i, "K39_理由")
+        for k in ("K38", "K39"):
+            assert sc.D.cell("step_fs13_cols", sc.i, f"{k}_main") == sc.D.items.at[sc.i, k], (f"{k}: 元の表の答えが今の答えと違う", sc.i)
         head = re.search(r"見る型=([^(（]+)[(（](M5|M15|H1|H4)足[)）]", why)
         pts = re.findall(r"(\d\d-\d\d \d\d:\d\d) (\d{2,3}\.\d+)", why.split("線の点")[-1].split("。")[0]) if "線の点" in why else []
         if not head:
@@ -223,7 +282,7 @@ class P4:
                 return None, ["K38・K39: 見る型が無いので、線がそろった時刻も型の点も無い。"]
             return None, [f"K38 の線がそろった時刻・K39 の合った点: 出せない(理由の文から型と点が読めない: {why[:60]})"]
         if not pts:
-            return None, [f"K38 の線がそろった時刻・K39 の合った点: 出せない(この型の表の理由に線の点が無い。型={head[1]} {head[2]}足)"]
+            return self.peaks(sc, head[1], head[2], why, why39)
         name, tf = head[1], head[2]
         d, T = sc.d, sc.T
         end = np.asarray(d.end[tf], "datetime64[ns]")
@@ -264,7 +323,7 @@ class P4:
         else:
             lines.append("K38 の線がそろった時刻: 出せない(表の理由が、そろった後の点の数で決めた形でない)")
         flags = None
-        m = re.search(r"照らした (\d+)/(\d+)", sc.D.items.at[sc.i, "K39_理由"])
+        m = re.search(r"照らした (\d+)/(\d+)", why39)
         if m:
             B5, DR = self.L("f20_fb5", "step_fb5.py"), self.L("f20_dr", "step_dr_cols.py")
             with contextlib.redirect_stdout(io.StringIO()):
@@ -361,7 +420,7 @@ class P4:
         S.append(f"K48={x['K48']}(逆が0なら○。逆の数 {got[1]}) — {x['K48_理由']}")
         assert (x["K48"] == "×") == (got[1] > 0), ("K48: 逆の数と答えが合わない", sc.i)
         S.append(f"K49={x['K49']} — {x['K49_理由']}")
-        S.append(f"  線の軸の内訳: {x['K49_line2_理由']} / 場面の足の形だけで見た時: {x['K49_ダウ場面だけ_理由']} / 25本の指数平均: 場面の足 {x['K49_EMA25_場面の足'] or '無し'}・1時間足 {x['K49_EMA25_1時間足'] or '無し'}")
+        S.append(f"  比べる列(上の K49 の答えには使わない。数え方を替えた時の記録で、○の数が上と違う事がある): 線の軸を替えた時 {x['K49_line2_理由']} / 場面の足の形だけで見た時: {x['K49_ダウ場面だけ_理由']} / 25本の指数平均: 場面の足 {x['K49_EMA25_場面の足'] or '無し'}・1時間足 {x['K49_EMA25_1時間足'] or '無し'}")
         S.append(f"K50 6問(問4=指標は記録だけ)。K50={x['K50']}")
         q = []
         for n in range(1, 7):

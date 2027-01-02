@@ -3,8 +3,17 @@
  breakeven(z)  K65: 勝率の横に並べる損益分岐。step_ed_report と、勝率を出すほかの道具が同じ物を使う。
  K66_NOTE      K66: 「70% までの差」の横に出す文(所有者の言葉はそのまま)。
  tf_flows(s)   K12: step_ck_items3 の K08_理由 から、日足と 4 時間足の流れ(step_bh_table の k08_d_flow・k08_h4_flow と同じ読み)。
- ENTRY_NAME    K43: 形 -> 入る形。"""
+ ENTRY_NAME    K43: 形 -> 入る形。
+ check_counted(tab)  数えた後の道具の入口: 数えた時の指紋と違う表・同じ回 2 行なら止まる。"""
+import csv
+import gzip
+import hashlib
+import json
 import re
+import sys
+from pathlib import Path
+
+COUNTED = ("ROYAL1_TRADES.csv.gz", "step_dw7_main.csv.gz", "step_ck_items3.csv.gz")      # royal_count が指紋を書く表のうち、後の道具が読む 3 つ
 
 K66_NOTE = ("所有者の言葉(M133):「損益分岐70%になるまでやり続けろ」。"  # K66
             "70% の意味は所有者に確かめていない。勝率の目安として横に書くだけ。")
@@ -36,3 +45,27 @@ def tf_flows(reason):
 def tf_split(flows):
     """食い違う = 片方が上で片方が下。様子見は食い違いに数えない。"""
     return "食い違う" if set(flows) == {"上", "下"} else "食い違わない"
+
+
+def check_counted(tab):
+    """数えた後の道具の入口(本物)で呼ぶ。数えた時に royal_count が ROYAL1_RESULT.json に書いた指紋と、今の表が同じで、同じ回が 2 行ないこと。
+    違えば止まる(数えた後に表を作り直した・取り違えた時に、黙って読まない)。"""
+    tab = Path(tab); result = tab / "ROYAL1_RESULT.json"
+    if not result.exists(): sys.exit("止まる: 王道をまだ 1 回数えていない(ROYAL1_RESULT.json が無い)")
+    try: want = dict(json.loads(result.read_text(encoding="utf-8"))["指紋"])
+    except (ValueError, KeyError, TypeError): sys.exit("止まる: ROYAL1_RESULT.json に指紋が無い")
+    for name in COUNTED:
+        p = tab / name
+        if not p.exists() or want.get(name) != hashlib.sha256(p.read_bytes()).hexdigest(): sys.exit(f"止まる: 数えた時と指紋が違う {name}")
+    with gzip.open(tab / COUNTED[0], "rt", encoding="utf-8") as f:
+        ids = [r["id"] for r in csv.DictReader(line for line in f if not line.startswith("#"))]
+    if len(ids) != len(set(ids)): sys.exit(f"止まる: {COUNTED[0]} に同じ回が 2 行ある")
+
+
+def mark_counted(tab):
+    """試し専用: 作り物の置き場に、数えた時の指紋の形だけを書く。本物の tables/ には書かない。"""
+    tab = Path(tab).resolve()
+    if tab == (Path(__file__).resolve().parents[1] / "tables"): sys.exit("止まる: 本物の tables/ には書かない")
+    for name in COUNTED:
+        if not (tab / name).exists(): (tab / name).write_bytes(gzip.compress(b"id\n", mtime=0))
+    (tab / "ROYAL1_RESULT.json").write_text(json.dumps({"指紋": {n: hashlib.sha256((tab / n).read_bytes()).hexdigest() for n in COUNTED}}), encoding="utf-8")

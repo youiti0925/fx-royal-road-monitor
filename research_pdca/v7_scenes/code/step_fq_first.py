@@ -17,6 +17,8 @@ import step_rh_fake as RH
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 TAB = FOLDER / "tables"
+import importlib.util as _ilu
+_sp_bn = _ilu.spec_from_file_location("fq_first_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = _ilu.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 PASSWORD, END, EPS = "王道を1回数えた後", "2024-02-01", 1e-6
 
 
@@ -89,6 +91,7 @@ def main():
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
     study_gate.require(FOLDER.parent / "oudo1")
+    BN.check_counted(TAB)
     out = TAB / "step_fq_first_real.csv"
     if out.exists(): sys.exit(f"止まる: もうある {out}")
     sc = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#", dtype=str); sc = sc[sc["組_合わせ"] == "主"]

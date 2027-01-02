@@ -1,0 +1,18 @@
+順,段,プログラム,読む表,出す表,表が古い,id が欠け,同じ回が 2 行,作り物でない値,今回の稽古
+0,数える前の点検,royal_count.py(門の部分),step_ck_items3・step_dw7_main・step_ee_marks2・step_sl_k23・LOOKED・CONDITIONS_USED・royal1_frozen(封),なし,止まる(値の違い・封の後の変更・封が git に無い),止まる(見た記録が 1 枚足りない),止まる(主の表と行が違う),門を通らない本物の id は止まる,壊し 14 通り 違い 0
+1,数える,royal_count.py,上と同じ+1 分足,ROYAL1_TRADES.csv.gz・ROYAL1_RESULT.json(指紋)・形ごとの表,止まる(上の点検),止まる,止まる,止まる,作り物の足 160 回
+2,判定,step_ft_judge.py,RESULT の指紋・ROYAL1_TRADES(_xB〜xD)・45 項目の表,JUDGE_ROYAL1.csv/.txt,止まる(指紋),指紋で止まる(表の行が少ないだけなら join は通す),止まる,本物は --許し と門が要る,作り物 通った
+3,お金,step_go_money.py,ROYAL1_TRADES・RESULT の指紋,step_go_money_real(.csv/_month.csv),止まる(指紋),指紋で止まる,止まる(今回の稽古の前の直し),置き場は # にせの結果 だけ,通った
+4,費用,step_cost_side.py,ROYAL1_TRADES・RESULT の指紋・1 分足,ROYAL1_COST_SIDE.csv/.txt,止まる(見た),−(この段に当てはまらない/点検なし)(指紋で止まる),止まる(見た),止まる(見た),作り物の足 18 行
+5,値段の形の比べ,step_rc_run_r29.py,ROYAL1_RESULT・TRADES・dw7・値段の表,比べの表,止まる(指紋),指紋で止まる,指紋で止まる,作り物の道は SYN の id だけ,"作り物 6,800 行 通った"
+6,降りる形,step_pm_all.py run,ROYAL1_TRADES・dw7・bj_e2・j5・計画・1 分足,ROYAL1_ALL_MAIN.json・EJ/PM/TW の表,止まる(指紋),止まる(見た),止まる(見た),止まる(見た),"本物と同じ形 2,575 行を作り物の足で通した。主の表と足が合わなければ止まるのも見た。本物の入る前の列(bj_e2・j5・計画)は今の場面と違い 0"
+7a,記録(入る前),step_cu_join2.py all / step_cu_post.py --照らし,入る前の表,step_cu_pre2(もうある),指紋が替われば最初から作り直す,"行は 2,575=主+重ね",重なり 0,勝ち負けを読まない,メモリ上で行を照らした。--照らし 今の表と合う
+7b,記録(後),step_cu_post.py --分け/--まとめ,step_cu_pre2・ROYAL1_TRADES・1 分足,ROYAL1_RECORD.csv.gz,止まる(分けが古い結果),止まる,止まる,置き場は SYN だけ,step_cu_post_test 違い 0
+8,似た場面,step_sd_similar.py run,似た相手の一覧・終わった時刻・dw7・TRADES,似た場面の表,止まる(一覧を作った後に表が変われば),止まる(見た),止まる(見た),主でない回は止まる(見た),"作り物 1,658 場面。「まだ」の相手が一覧で終わっていると止まる"
+9,ヒント(結果を付ける),step_fq_first.py,dw7・1 分足,step_fq_first_real.csv,止まる(指紋),指紋で止まる,指紋で止まる,置き場は作り物の足だけ,作り物 2 回 通った
+10,ヒント(突き合わせ),step_fq2.py --result … --real,step_fq_first_real・ヒントの表,step_fq2_hints_real.csv,点検なし(9 の表に元の指紋が無い),止まる,止まる,--real なしで本物は読まない,作り物 通った
+11a,負けた回の表,step_rv_tables.py,ROYAL1_TRADES・RESULT の指紋,TRADES_royal1.csv・REVIEW 下書き,止まる(指紋),指紋で止まる,止まる,置き場は # にせの結果 だけ,通った
+11b,負けた回の数,step_rv_m1.py,同じ+1 分足,step_rv_m1_real.csv,止まる(指紋),指紋で止まる,止まる,同上,通った
+11c,負けた回の絵,step_rv_pics.py,同じ+LOOKED,docs/research/v7_scenes/step_rv/RV_*.png,止まる(指紋),指紋で止まる,止まる,同上,431 枚中 12 枚(1 枚開いて見た)
+12,図(流れの分かれ道),プログラムが無い,-,-,-,-,-,-,稽古できない(FLOW_PLAN.md は案だけ)
+13,報告,step_ed_report.py(1 の中で呼ぶ),結果の行・45 項目・marks2・step_sl_k23,ROYAL1_RESULT.json の中身,止まる(K23 が数えた表と違う。今回足した),止まる(見た),止まる,本物は門が要る,"本物の印の表+作り物の勝ち負け 主 1,693"

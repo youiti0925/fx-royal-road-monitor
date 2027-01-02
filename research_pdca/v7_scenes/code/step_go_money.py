@@ -138,6 +138,7 @@ def report(q):
 
 
 def from_trades(T):
+    if T.id.duplicated().any(): sys.exit("止まる: 同じ回が 2 行ある")
     T = T[T["組"] == "主"]; done = T[T["出た値段"] != ""]
     s = np.where(done["向き"] == "買い", 1, -1); E, x, st = (done[c].astype(float).to_numpy() for c in ("入る値段", "出た値段", "損切り"))
     pips = 100 * s * (x - E); q = pd.DataFrame({"in": pd.to_datetime(done["入る時刻"]), "out": pd.to_datetime(done["出た時刻"]), "R": pips / (100 * np.abs(E - st)), "pips": pips, "入る値段": E, "損切り": st})

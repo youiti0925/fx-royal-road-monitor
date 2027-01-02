@@ -27,7 +27,10 @@ def measure(r, m, line):
 
 
 def main():
-    a = R.mode(); T, paths = R.trades(a.fake); S = L.Scenes(list(T.id), a.fake)
+    # 本番の門は打ったプログラムの名前も調べる。require を書いてあるプログラムだけが PREREG に並ぶ(step_ok_pack.programs)
+    a = R.mode()
+    if not a.fake: import study_gate; study_gate.require(R.FOLDER.parent / "oudo1")
+    T, paths = R.trades(a.fake); S = L.Scenes(list(T.id), a.fake)
     o = pd.DataFrame([measure(r, paths[r["id"]], S.line(r["id"])) for r in T.to_dict("records")]); o.insert(1, "数える組の名前", list(T["数える組の名前"]))
     out = R.RH.out(a.place, "step_rv_m1.csv") if a.place else R.SCRATCH / "rv_m1_fake.csv" if a.fake else R.TAB / "step_rv_m1_real.csv"
     if not a.fake and out.exists(): sys.exit(f"止まる: もうある {out}")

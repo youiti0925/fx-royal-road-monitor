@@ -42,15 +42,15 @@ def test_reserved_not_seen_before_the_last_check():
 
 def test_a_leak_is_caught(tmp_path):
     p = tmp_path / "LOOK_X.csv"
-    p.write_text("picture,item,id\na.png,K09,X3106\nb.png,K09,X31060\n", encoding="utf-8")
-    assert leaks({"X3106", "X1188"}, [p]) == ["LOOK_X.csv: X3106"]
+    p.write_text("picture,item,id\na.png,K09,X3242\nb.png,K09,X32420\n", encoding="utf-8")
+    assert leaks({"X3242", "X2305"}, [p]) == ["LOOK_X.csv: X3242"]
 
 
 def test_the_worker_hint_names_them():
     import sys
     sys.path.insert(0, str(R / "scripts"))
     import mistakes
-    assert "X3106" in mistakes.last20("v7_scenes の絵を作る") and mistakes.last20("天気を調べる") == ""
+    assert "X3242" in mistakes.last20("v7_scenes の絵を作る") and mistakes.last20("天気を調べる") == ""
 
 
 def wrong_reader(src):
