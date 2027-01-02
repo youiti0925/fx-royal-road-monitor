@@ -63,7 +63,7 @@ def joined_sources(f):
 
 NOW = plan_sources()
 AUX = {"k20_line": "step_dq2_k20", "k20_line_tri": "step_dq2_k20_tri", "k33_neck": "step_dt_k33", "tri": "step_bl_tri",
-       "words": next(n for n in ("step_wd_words_v3", "step_wd_words_v2", "step_wd_words") if (TAB / f"{n}.csv.gz").exists())}
+       "words": next(n for n in ("step_wd_words_v4", "step_wd_words_v3", "step_wd_words_v2", "step_wd_words") if (TAB / f"{n}.csv.gz").exists())}
 
 
 # 項目ごとの描き方: tf=足 / px=値段の列(表, 列, 名前) / t=時刻の列 / val=横に字で出す列(表, [列]) / parse=理由の文の値段も線にする
@@ -540,21 +540,21 @@ class Tool:
             t_ = AUX["k20_line_tri" if i.endswith("_cf") else "k20_line"]
             t1, p1, t2, p2 = (self.cell(t_, i, c) for c in ("端1_t", "端1", "端2_t", "端2"))
             old_ = self.table(t_).drop_duplicates("id").set_index("id")["K20_need"].get(i, "") if self.table(t_) is not None else ""
-            if old_ != a: notes.append("赤い線は描かない(線の端がある古い表の答えが、今の答えと違う)")
+            if old_ != a: notes.append("青い線は描かない(線の端がある古い表の答えが、今の答えと違う)")
             elif iso.match(t1) and iso.match(t2):
                 tf = {"5分足": "M5", "15分足": "M15"}.get(self.cell(t_, i, "線の足"), self.cell(t_, i, "線の足")) or L["base"]
                 ia, ib = (int(np.searchsorted(end_of(tf), np.datetime64(v[:16].replace(" ", "T"), "ns"), "left")) for v in (t1, t2))
-                sl.append((tf, (ia, float(p1), ib, (float(p2) - float(p1)) / (ib - ia)), "#c62828", 2.2, "条件だけで消えた線"))
-                notes.append("赤い線=数えた線(条件だけで消えた、そばの線)。紫=場面の線")
+                sl.append((tf, (ia, float(p1), ib, (float(p2) - float(p1)) / (ib - ia)), "#0d47a1", 2.2, "条件だけで消えた線"))
+                notes.append("青い線=数えた線(条件だけで消えた、そばの線)。紫=場面の線")
             else: notes.append("そばに、条件だけで消えた線は無い")
         if k == "K22":
-            g = lambda c: self.cell("@K23", i, c)
+            g = lambda c: self.cell("@K22", i, c)
             m = self.B.loc[i]; E = float(m["入る値段"]); side = lambda v: "損切りの側" if sg * (v - E) < 0 else "利確の側"
             tf = g("K22_場面の足") or L["base"]
             if g("K22_形で足りる") == "True":
                 assert L["ln"] is not None, ("K22: 場面の斜めの線が引き直せない", i)
                 v = L["ln"][1] + L["ln"][3] * (self.d.n_at(L["tf"], T) - L["ln"][0])
-                sl.append((L["tf"], L["ln"], "#c62828", 2.2, "場面の線")); notes.append(f"場面の線(斜め・三角)は入る値段の{side(v)}")
+                sl.append((L["tf"], L["ln"], "#0d47a1", 2.2, "場面の線")); notes.append(f"場面の線(斜め・三角)は入る値段の{side(v)}")
                 return sl, flat, times, notes
             if tf in ("M5", "M15"):
                 read_ = DB.CY.read; q = read_.pattern(self.d, T, tf); S_ = read_.slants(self.d, T, tf); read_.add_pattern_lines(self.d, T, tf, S_, q)
@@ -564,8 +564,8 @@ class Tool:
                 said = g("K22_距離_入る値段から"); assert not said or abs(dist - float(said)) <= .011, ("K22: 引き直した一番近い線の距離が表と違う", i, round(dist, 3), said)
                 assert (dist <= 2 + 1e-9) == (a == "○"), ("K22: 引き直した線の距離が表の答えと合わない", i, round(dist, 3), a)
                 for j, e in enumerate(all_):
-                    sl.append((tf, e["ln"], "#c62828" if j == best else "#b39ddb", 2.2 if j == best else .9, "一番近い斜めの線" if j == best else ""))
-                notes.append(f"斜めの線 {len(all_)}本。赤=入る値段に一番近い線({dist:.2f}本分)。その線は入る値段の{side(at_[best])}")
+                    sl.append((tf, e["ln"], "#0d47a1" if j == best else "#b39ddb", 2.2 if j == best else .9, "一番近い斜めの線" if j == best else ""))
+                notes.append(f"斜めの線 {len(all_)}本。青=入る値段に一番近い線({dist:.2f}本分)。その線は入る値段の{side(at_[best])}")
             return sl, flat, times, notes
         if L["ln"] is None: notes.append("場面の線が無い"); return sl, flat, times, notes
         tf, ln = L["tf"], L["ln"]; sl.append((tf, ln, "#6a1b9a", 2.2, "場面の線" if k in ("K17", "K18", "K20") else "抜けた線"))
@@ -679,7 +679,7 @@ class Tool:
                 for lab_, ref_ in refs:
                     d_ = 100 * min(abs(v - ref_) for _j, v in neck)
                     assert d_ <= .1 + 1e-6, ("首の線が表の首と違う", i, lab_, ref_, [v for _j, v in neck], round(d_, 1))
-                notes.append("緑の点線=首(点と点の間の一番外。端の足は含めない)" + ("" if refs else "。表に首の値段が無いので照らしていない"))
+                notes.append("紫の点線=首(点と点の間の一番外。端の足は含めない)" + ("" if refs else "。表に首の値段が無いので照らしていない"))
             elif m_[3] == "線の点": notes.append("丸=型の線を決めた点(三角・ウェッジは首の線が無い)")
         if k in ("K33", "K34", "K38", "K39") and (m_ := SHAPE.search(why)) and m_[3] == "線の点":
             pts_ = [float(x[2]) for x in re.findall(r"(\d\d-\d\d) (\d\d:\d\d) (\d+\.\d+)", m_[4])]
@@ -732,7 +732,7 @@ class Tool:
                 if c[j] > u_ + 1e-9 or c[j] < d_ - 1e-9: broke = j; break
             if broke is None: notes.append("まだ 2 本の線の間(終値で抜けた足は無い)")
             else:
-                times.append((end[broke], "線を抜けた足")); notes.append(f"緑=終値が初めて2本の線の外に出た足 {jst(end[broke])}")
+                times.append((end[broke], "線を抜けた足")); notes.append(f"薄い青の帯=終値が初めて2本の線の外に出た足 {jst(end[broke])}")
         a0 = max(0, n - spec["span"])
         for j, _v in marks: a0 = max(0, min(a0, j - 5))
         stops = []
@@ -741,7 +741,7 @@ class Tool:
                 j0_ = int(np.searchsorted(end, t0, "right")); j1_ = max(min(int(np.searchsorted(end, _t1, "left")), n - 1), j0_)
                 if j0_ < n:          # その足の時間の中で、線に一番近く届いた足
                     j = min(range(j0_, j1_ + 1), key=lambda j_: (max(l[j_] - g_["px"], g_["px"] - h[j_], 0), min(abs(h[j_] - g_["px"]), abs(l[j_] - g_["px"]))))
-                    reach(h, l, j, g_["px"], f"K23 {i} {'A' if key == 'a' else 'B'}{q + 1}"); stops.append((j, g_["px"], f"{'A' if key == 'a' else 'B'}{q + 1}", "#e65100" if key == "a" else "#00695c", key)); a0 = max(0, min(a0, j - 3))
+                    reach(h, l, j, g_["px"], f"K23 {i} {'A' if key == 'a' else 'B'}{q + 1}"); stops.append((j, g_["px"], f"{'A' if key == 'a' else 'B'}{q + 1}", "#e65100" if key == "a" else "#0d47a1", key)); a0 = max(0, min(a0, j - 3))
         for ln, _n in shape: a0 = max(0, min(a0, max(int(ln[0]) - 3, n - 260)))
         for t, _lab in times:
             j = int(np.searchsorted(end, t, "left"))
@@ -784,11 +784,11 @@ class Tool:
         xs = np.arange(a0, n); fb = self.forming(tf, T); nx = len(xs) + (1 if fb else 0)
         if k == "K57" and tp is not None: ax.axhspan(tp - .03, tp + .03, color="#2471a3", alpha=.15)
         for p, j in enumerate(xs):
-            col = "#d32f2f" if c[j] >= o[j] else "#1565c0"; ax.plot([p, p], [l[j], h[j]], color=col, lw=.7)
+            col = "#2e7d32" if c[j] >= o[j] else "#d32f2f"; ax.plot([p, p], [l[j], h[j]], color=col, lw=.7)
             ax.add_patch(Rectangle((p - .35, min(o[j], c[j])), .7, max(abs(c[j] - o[j]), (h[a0:n].max() - l[a0:n].min()) / 600 if n > a0 else .001), color=col))
         lo = float(l[a0:n].min()) if n > a0 else (E or 100) - .5; hi = float(h[a0:n].max()) if n > a0 else (E or 100) + .5; rng = max(hi - lo, .05)
         if fb:
-            fo, fh, fl, fc = fb; p = len(xs); col = "#ef9a9a" if fc >= fo else "#90caf9"
+            fo, fh, fl, fc = fb; p = len(xs); col = "#a5d6a7" if fc >= fo else "#ef9a9a"
             ax.plot([p, p], [fl, fh], color=col, lw=1); ax.add_patch(Rectangle((p - .35, min(fo, fc)), .7, max(abs(fc - fo), (hi - lo) / 600), color=col))
             lo, hi = min(lo, fl), max(hi, fh); rng = max(hi - lo, .05)
         shown = [v for v in [E, st if k in ("K20", "K28", "K52", "K53", "K54", "K56") else None, tp if k in ("K10", "K56", "K57", "K52") else None] if v is not None] + [q[0] for q in lines]
@@ -835,9 +835,9 @@ class Tool:
         if neck:
             if len(neck) == 2:
                 (j1, v1), (j2, v2) = neck; slope = (v2 - v1) / (j2 - j1); jj = np.array([j1, n]); yy = v1 + slope * (jj - j1)
-                ax.plot(jj - a0, yy, color="#2e7d32", lw=1.8, ls="--")
-                if lo < yy[-1] < hi: labels.append([(yy[-1] - lo) / (hi - lo), f"首の線(右端) {yy[-1]:.3f}", "#2e7d32"])
-            else: hline(neck[0][1], "首の線", "#2e7d32", 1.8, "--")
+                ax.plot(jj - a0, yy, color="#6a1b9a", lw=1.8, ls="--")
+                if lo < yy[-1] < hi: labels.append([(yy[-1] - lo) / (hi - lo), f"首の線(右端) {yy[-1]:.3f}", "#6a1b9a"])
+            else: hline(neck[0][1], "首の線", "#6a1b9a", 1.8, "--")
         for v, lab, bold in lines: hline(v, lab, "#e67e22" if bold else "#8d6e63", 2.4 if bold else 1.3, "-")
         fig_ = ax.figure; room = (tx.get_position().x0 - ax.get_position().x1) * fig_.get_figwidth() * 72 - .015 * ax.get_position().width * fig_.get_figwidth() * 72 - 8
         width = lambda s_: sum(1.0 if ord(ch) > 255 else .6 for ch in s_) * 7.5
@@ -873,15 +873,15 @@ class Tool:
         for t, lab in sorted(set(times)):
             j = int(np.searchsorted(end, t, "left"))
             if a0 <= j < n:
-                p = j - a0; ax.axvspan(p - .5, p + .5, color="#43a047", alpha=.25)
+                p = j - a0; ax.axvspan(p - .5, p + .5, color="#5c6bc0", alpha=.25)
                 m_ = re.search(r"\d{3}\.\d{3}", lab); ref = float(m_[0]) if m_ else next((v for v, _l, bd in lines if bd), None)
                 y_ = h[j] if ref is None or abs(h[j] - ref) <= abs(l[j] - ref) else l[j]           # その値段に近い方の先を指す
                 text = f"{lab}\n{jst(t if k in ('K05', 'K27', 'K42') else end[j])}"; wd = max(len(lab), 11) * .0125 + .01
                 x0 = min(max((p + .5) / max(nx, 1) - wd / 2, .005), .995 - wd)
                 row = next((r for r, used in enumerate(rows_used) if all(x0 + wd < u0 or x0 > u1 for u0, u1 in used)), 3)
                 rows_used[row].append((x0, x0 + wd))
-                ax.annotate(text, (p, y_), (x0, .99 - .095 * row), textcoords="axes fraction", fontsize=7.5, color="#1b5e20", va="top",
-                            bbox=dict(fc="white", ec="#1b5e20", lw=.5, pad=1.5), arrowprops=dict(arrowstyle="->", color="#1b5e20", lw=.8))
+                ax.annotate(text, (p, y_), (x0, .99 - .095 * row), textcoords="axes fraction", fontsize=7.5, color="#0d47a1", va="top",
+                            bbox=dict(fc="white", ec="#0d47a1", lw=.5, pad=1.5), arrowprops=dict(arrowstyle="->", color="#0d47a1", lw=.8))
             else: notes.append(f"{lab} {jst(t)} は絵の外")
         self.drawn[(k, i)] = dict(線=len(lines) + len(slines) + len(shape) + len(shape33), 印=len(stops) + len(marks) + len(times) + len(pts27))
         if k in NEED and not (k == "K25" and a == "○"):
@@ -895,7 +895,7 @@ class Tool:
             half = max(.15, float(max(h5[q].max() - tp, tp - l5[q].min())) * 1.05) if len(q) else .15
             z.axhspan(tp - .03, tp + .03, color="#2471a3", alpha=.2); z.axhline(tp, color="#2471a3", lw=1.2, ls="--")
             for p, j in enumerate(q):
-                col = "#d32f2f" if c5[j] >= o5[j] else "#1565c0"; z.plot([p, p], [l5[j], h5[j]], color=col, lw=.7); z.plot([p, p], [o5[j], c5[j]], color=col, lw=2.4)
+                col = "#2e7d32" if c5[j] >= o5[j] else "#d32f2f"; z.plot([p, p], [l5[j], h5[j]], color=col, lw=.7); z.plot([p, p], [o5[j], c5[j]], color=col, lw=2.4)
             for v, lab, _b in lines:
                 if abs(v - tp) <= half: z.axhline(v, color="#e67e22", lw=1.2); z.text(0, v, f"{v:.3f}", fontsize=7, color="#a04000", va="bottom")
             z.set_ylim(tp - half, tp + half); z.set_xticks([]); z.tick_params(labelsize=7)
@@ -937,8 +937,8 @@ class Tool:
             a0 = max(0, min([n - 60] + [j - 3 for j in H + L]))
             fb = self.forming(tf, T); bars = [(o[j], h[j], l[j], c[j], 1.0) for j in range(a0, n)] + ([(*fb, .4)] if fb else [])
             for p, (bo, bh, bl, bc, al) in enumerate(bars):
-                col = "#d32f2f" if bc >= bo else "#1565c0"; ax.plot([p, p], [bl, bh], color=col, lw=.6, alpha=al); ax.plot([p, p], [bo, bc], color=col, lw=1.8, alpha=al)
-            for js, px, col, name in ((H, h, "#e65100", "山"), (L, l, "#1b5e20", "谷")):
+                col = "#2e7d32" if bc >= bo else "#d32f2f"; ax.plot([p, p], [bl, bh], color=col, lw=.6, alpha=al); ax.plot([p, p], [bo, bc], color=col, lw=1.8, alpha=al)
+            for js, px, col, name in ((H, h, "#e65100", "山"), (L, l, "#0d47a1", "谷")):
                 for r, j in enumerate(js):
                     ax.plot([j - a0], [px[j]], "o", ms=9, mfc="none", mec=col, mew=1.6)
                     ax.annotate(f"{name}{r + 1} {px[j]:.3f}", (j - a0, px[j]), (0, 7 if name == "山" else -13), textcoords="offset points", fontsize=7, color=col, ha="center", bbox=dict(fc="white", ec="none", pad=.2))
@@ -966,11 +966,11 @@ class Tool:
         N_ = min(120, len(x)); cut = slice(len(x) - N_, len(x)); p_ = np.arange(N_); sub = cell.subgridspec(3, 1, height_ratios=[2.2, 1, 1], hspace=.08)
         ax, am, ar = (fig.add_subplot(sub[q]) for q in range(3))
         for q, j in enumerate(range(n - N_, n)):
-            col = "#d32f2f" if c[j] >= o[j] else "#1565c0"; ax.plot([q, q], [l[j], h[j]], color=col, lw=.7); ax.plot([q, q], [o[j], c[j]], color=col, lw=2.6)
+            col = "#2e7d32" if c[j] >= o[j] else "#d32f2f"; ax.plot([q, q], [l[j], h[j]], color=col, lw=.7); ax.plot([q, q], [o[j], c[j]], color=col, lw=2.6)
         for key, lab, col in (("up", "ボリンジャー上", "#6a1b9a"), ("s20", "中", "#e67e22"), ("dn", "下", "#6a1b9a")):
             ax.plot(p_, Q[key].iloc[cut].values, color=col, lw=1); ax.annotate(f"{lab} {Q[key].iat[-1]:.3f}", (N_, Q[key].iat[-1]), fontsize=7, color=col, va="center", annotation_clip=False)
-        am.bar(p_, Q["his"].iloc[cut].values, color="#90a4ae"); am.plot(p_, Q["mac"].iloc[cut].values, color="#1b5e20", lw=1); am.plot(p_, Q["sig"].iloc[cut].values, color="#e65100", lw=1)
-        am.axhline(0, color="black", lw=.8); am.set_title(f"MACD {Q['mac'].iat[-1]:+.3f}(緑) シグナル {Q['sig'].iat[-1]:+.3f}(橙) 灰=差", fontsize=7.5, loc="left", y=.84)
+        am.bar(p_, Q["his"].iloc[cut].values, color="#90a4ae"); am.plot(p_, Q["mac"].iloc[cut].values, color="#0d47a1", lw=1); am.plot(p_, Q["sig"].iloc[cut].values, color="#e65100", lw=1)
+        am.axhline(0, color="black", lw=.8); am.set_title(f"MACD {Q['mac'].iat[-1]:+.3f}(青) シグナル {Q['sig'].iat[-1]:+.3f}(橙) 灰=差", fontsize=7.5, loc="left", y=.84)
         ar.plot(p_, Q["rsi"].iloc[cut].values, color="#1565c0", lw=1); ar.set_ylim(0, 100); ar.set_yticks([30, 50, 70])
         for v in (30, 50, 70): ar.axhline(v, color="gray", lw=.7, ls="--")
         ar.set_title(f"RSI {Q['rsi'].iat[-1]:.1f}", fontsize=7.5, loc="left", y=.84)
@@ -990,7 +990,7 @@ class Tool:
             elif k == "K45": self.k45(g[r, 0], fig.add_subplot(g[r, 2]), fig, k, i, a, why)
             else: self.panel(fig.add_subplot(g[r, 0]), fig.add_subplot(g[r, 2]), k, i, a, why)
         fig.text(.045, 1 - .22 / H, f"{k}  実験・観測専用(入ってよいではない)。右端が入る時(後の足は描かない)。" + ("試し: つなぐ前の元の列" if self.plan_mode else "つないだ後の表 step_ck_items3"), fontsize=12, va="top")
-        fig.text(.045, (.62 if note else .08) / H, "入る値段は、買いは買値(Ask)・売りは売値(Bid)。足と線は売値(Bid)。\n横の目盛りの時刻は、その足が閉じた時刻(日本時間)。", fontsize=8.5, color="#37474f", va="bottom")
+        fig.text(.045, (.62 if note else .08) / H, "緑=上げ・赤=下げ。時刻は日本時間(足の終わりの時刻。右の理由の文で UTC と断った所は除く)。\n入る値段は、買いは買値(Ask)・売りは売値(Bid)。足と線は売値(Bid)。", fontsize=8.5, color="#37474f", va="bottom")
         if note: fig.text(.045, .08 / H, "\n".join(textwrap.wrap(plain(note), 110)[:2]), fontsize=9, color="#b71c1c", va="bottom")
         buf = io.BytesIO(); fig.savefig(buf, format="png"); plt.close(fig); data = buf.getvalue(); q = 256
         while len(data) > 300000 and q >= 8:

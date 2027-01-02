@@ -24,3 +24,4 @@ research_pdca/v7_scenes/tables/step_tr4_k06k01.csv.gz,9bb50c18734a150d,2027-01-0
 research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,4b168d4a2e9fa77e,2027-01-02T03:39:10,今の gb4・fr7 で作り直した版。K40 の距離の空きと、K24 の離れた幅。前の版との違いは gb4 で替わった行
 research_pdca/v7_scenes/tables/step_fa4_k14.csv.gz,599eca12ca3d043e,2027-01-02T03:53:18,"決め 68。step_fa2_cols と違うのは X3092・X5320 だけ(AI が表を並べて確かめた)。係が生の 1 分足からの別の書き方で 2,892 行の違い 0、後の足を替えた 40 行 0。絵 FR8_01・02 を AI が開いて山谷の値段が合う"
 research_pdca/v7_scenes/tables/step_it4_k45.csv.gz,f526ab37d949b004,2027-01-02T03:53:18,"決め 68。step_it3_cols と違うのは X3092・X5320 の K45 だけ(AI が表を並べて確かめた)。別の書き方で 2,892 行の違い 0、後の足を替えた 40 行 0。絵 FR8_01・02"
+research_pdca/v7_scenes/tables/step_wk1_cols.csv.gz,f40966b37f451599,2027-01-02T04:11:11,"決め 69。下限なしの列は step_fr7_cols の K24・K41 と全部同じ。AI が生の 1 分足から 5 分足を作り直し、2,693 行の K24 のひげの足を別計算で照らして違い 0(R0625 は右上がりの線を平らと見た計算側の違い)。係の別の書き方で 2,892 行の違い 0。絵 WK1_01・02 を開いた"

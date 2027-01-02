@@ -37,14 +37,14 @@
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | 決め 69:反転の足のひげの下限を K24・K41・逆向きの足にも当てる表 `step_wk1_cols` を作っている(360) | 新しい表 `step_gb4_cols`(K09 K31 K40 K36 K29 K30 と軸) |
+| BD aefba7212e596130d | 済み:決め 69。K24・K41・逆向きの足 = `step_wk1_cols`(361)。文だけからの作り直しも違い 0 | 新しい表 `step_gb4_cols`(K09 K31 K40 K36 K29 K30 と軸) |
 | BI aa52207ea3626fa59 | 済み:決め 67・68(359・360)。K14 = `step_fa4_k14`、K45 = `step_it4_k45` | K27 K42 = `step_fr5_brk`、K24 K28 K41 K43 = `step_fr7_cols` |
 | BB a359b59f6e0e86037 | 済み:別の書き方のつなぎ `step_bb_join2.py`(稽古と違い 0)。本番の表でもう 1 度流す | `step_fs12_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | つなぐ練習は済み(358)。今は、つないだ後の全部の工程を写しで通す稽古。`step_wk1_cols` が出来て照らしたら「全部そろった」を送る | `code/step_ck_join3.py`・K40 の距離 = `step_ck_extra` |
 | HN a494ca654f33793aa | 済み:K23・K57・K20 の直し(決め 56〜58)。最後の 20 場面にも今の決まりを当てた(355) | 新しい表 `step_tr3_cols` |
 | HA a9896050afb68029e | 済み:所有者に見せる紙 v6(11 個。1 番 = 資料の「入るな」を止めていない事)。点検の後に数を入れ直す | `draft_count/OWNER_SHEET_v6_plain.md` |
 | BA ae02d203cc1ed091d | 済み:紙 v5。つないだ後に `step_fx_defects.py --check` で不具合を閉じる | `code/step_fx_defects.py` |
-| BM a9c32a2cc233f4ef1 | 理由の文の時刻を日本時間にそろえる・K17 の文の直し(360)。「表が固まった」で全部作り直す | `step_wd_words_v3` |
+| BM a9c32a2cc233f4ef1 | 時刻を日本時間にそろえた v4 は済み(361)。`step_wk1_cols` を入れた v5 を作っている。「表が固まった」で全部作り直す | `step_wd_words_v4` |
 | BC a26c4262641788e8f | 済み:比べる形の確率は主とそろった(追記 27)。19 の形は差だけ並べる | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
 | BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 471 枚・2,682 場面を全部開いて `LOOKED.csv` に書き終えた(入る 572・入らない 2,110。357)。決めは `LOOK_GUIDE_FH2.md`**。済み:数えるプログラムの通しの稽古(作り物。360)と、見せる絵の色・時刻・「AI の目」 | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
