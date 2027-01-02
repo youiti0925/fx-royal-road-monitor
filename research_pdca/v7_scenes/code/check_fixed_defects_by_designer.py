@@ -29,6 +29,14 @@ def _rd_plain(name):
     return pd.read_csv(p, comment="#", dtype=str, keep_default_na=False).set_index("id")
 
 
+def SW(name, box=[]):
+    """後から作り直した表の名前は step_ck_swap.py の 1 か所だけで決める(古い名前を読み続けた事が 1 回あった。F771)"""
+    if not box:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("cf_swap", F / "code/step_ck_swap.py"); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); box.append(m)
+    return getattr(box[0], name)
+
+
 class Table:
     """項目の列を出す。つないだ表があればそれ、--plan なら設定の元の列。"""
     def __init__(self, plan):
@@ -115,8 +123,8 @@ def d40_k18(T):
 
 
 @check("D50 D31", "K31 ○ は、入る時の値段が戻りの帯の近く(4 時間足の波に戻っている)時だけ")
-def d50(T):                                       # 帯は今の表(step_gb2_cols)から。前は古い帯(step_fa_cols)を読んでいた(2027-01-02)
-    t = T.src("step_gb2_cols").loc[T.ids]; lo, hi, c = num(t["K31_帯の下端"]), num(t["K31_帯の上端"]), num(T.base("入る値段")); far = pd.concat([lo - c, c - hi], axis=1).max(axis=1).clip(lower=0) * 100
+def d50(T):                                       # 帯は今の表から(名前は step_ck_swap の GB)
+    t = T.src(SW("GB")).loc[T.ids]; lo, hi, c = num(t["K31_帯の下端"]), num(t["K31_帯の上端"]), num(T.base("入る値段")); far = pd.concat([lo - c, c - hi], axis=1).max(axis=1).clip(lower=0) * 100
     a = num(T("倍率")) * 0 + far; return list(T.ids[(T("K31") == OK) & ~(a <= 60)])
 
 
@@ -161,8 +169,8 @@ def d40(T):
 
 
 @check("D45 D21", "K24 ○ の線の行は、抜けを確かめた足の後、帯の外で終値が付いて離れ(離れた幅>0)、その後に帯へ戻り、返した足が戻りの始まり以後で入る時刻まで")
-def d45(T):                                       # 2027-01-02 今の表(step_fr6_cols)を読む。離れた幅は step_ck_extra(足から計算し直した別の表)。離れた事は確かめた足までで分かる(決め 39)ので、確かめた足も含む幅
-    t = T.src("step_fr6_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna(""); w = num(T.src("step_ck_extra")["K24_離れた幅_確かめた足も含むpips"].reindex(ii))
+def d45(T):                                       # 今の表(step_ck_swap の FR)を読む。離れた幅は step_ck_extra(足から計算し直した別の表。FR が替わったら作り直す)。「離れた」は確かめた足か、その後の足の終値で見る(決め 64)ので、確かめた足も含む幅
+    t = T.src(SW("FR")); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna(""); w = num(T.src(SW("EXTRA"))["K24_離れた幅_確かめた足も含むpips"].reindex(ii))
     good = (q["戻りの始まり"] > q["確かめた足"]) & (q["確かめた足"] != "") & (q["K24_時刻"] >= q["戻りの始まり"]) & (q["K24_時刻"].str[:16] <= T.base("入る時刻_utc")[ii].str[:16]) & (w > 0)
     return list(ii[~good.to_numpy()])
 
@@ -174,8 +182,8 @@ def d52(T):
 
 
 @check("D54", "K25 は、2 本の線の抜け・形の線・上の足の収束のどれかが × なら ×、× が無くて まだ があれば まだ(FIX_HISTORY 257、決め 15)")
-def d54(T):                                       # 2027-01-02 今の表(step_fs11_cols)の理由に書いてある部品の答えから、まとめ直して照らす
-    t = T.src("step_fs11_cols").loc[T.ids]; bad = []
+def d54(T):                                       # 今の表(step_ck_swap の FS)の理由に書いてある部品の答えから、まとめ直して照らす
+    t = T.src(SW("FS")).loc[T.ids]; bad = []
     for i, w, v in zip(T.ids, t["K25_理由"], T("K25")):
         p = re.findall(r"=(○|×|まだ|対象外|分からない)", w); want = NG if NG in p else YET if YET in p else UNK if UNK in p else OK if OK in p else NA
         if not p or v != want: bad.append(i)
@@ -183,7 +191,7 @@ def d54(T):                                       # 2027-01-02 今の表(step_fs
 
 
 @check("D55", "急落の印が立つ行は K06 ○ にならない")
-def d55(T): return list(T.ids[(T("K06") == OK) & (T.src("step_tr2_k06k01").loc[T.ids, "K06_印"] == "急落")])      # 2027-01-02 今の印(決め 21)を読む
+def d55(T): return list(T.ids[(T("K06") == OK) & (T.src(SW("TR4")).loc[T.ids, "K06_印"] == "急落")])      # 2027-01-02 今の印(決め 21)を読む
 
 
 @check("D38", "資料が名前で挙げる指標(FOMC 日銀 ECB 英中銀 CPI PCE 雇用統計 GDP)が、どれも K03 の × の理由に出てくる")
