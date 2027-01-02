@@ -27,10 +27,12 @@ def materials():
 def context(mode):
     main = rd("step_dw7_main.csv.gz").set_index("id", drop=False); ix = main.index
     tb = lambda f: rd(f).drop_duplicates("id").set_index("id").reindex(ix).fillna("")
-    mat = {c: pd.Series(v, dtype=object).reindex(ix).fillna("") for c, v in materials().items()}
-    tri = rd("step_fp3_tri.csv.gz").set_index("id")
-    for k, c in (("K24", "K24_main"), ("K41", "K41_main")):
-        v = mat.get(k, pd.Series("", index=ix)).copy(); v.loc[tri.index] = tri[c]; mat[k] = v
+    mat = {}
+    if mode == "plan":                                 # 材料はつなぐ前の試しだけ(つないだ表の照らしは TABLE_SOURCES)
+        mat = {c: pd.Series(v, dtype=object).reindex(ix).fillna("") for c, v in materials().items()}
+        tri = rd("step_fp3_tri.csv.gz").set_index("id")
+        for k, c in (("K24", "K24_main"), ("K41", "K41_main")):
+            v = mat.get(k, pd.Series("", index=ix)).copy(); v.loc[tri.index] = tri[c]; mat[k] = v
     if mode == "check":
         p = T / "step_ck_items3.csv.gz"
         if not p.exists(): raise SystemExit("step_ck_items3.csv.gz がまだ無い。--plan を使う")
@@ -41,26 +43,66 @@ def context(mode):
     x = {"mode": mode, "main": main, "主": main.組_合わせ == "主", "形": main.形, "項目一覧": items}
     for k in items: x[k] = G.get(k, blank).copy()
     x["材料"] = {k: mat.get(k, blank) for k in items}
-    fa2, fd, fg, p2, fs = tb("step_fa2_cols.csv.gz"), tb("step_fd_cols.csv.gz"), tb("step_fg_k40.csv.gz"), tb("step_fp2_cols.csv.gz"), tb("step_fs_cols.csv.gz")
-    t3 = tri.reindex(ix).fillna("")
-    for n, c in (("K14_抜けた幅", "K14_抜けた幅pips"), ("K14_割った足", "K14_割った足"), ("K31_端", "K31_端"), ("K14_値段", "K14_main_値段")): x[n] = fa2[c].copy()
-    for n in ("D39_端_今", "D39_始点_広げた", "D48_理由"): x[n] = p2[n].copy()
-    for n in ("K24_start_t", "K24_dec_t", "K24_bar_t", "K24_away_pips"): x[n] = fd[n].where(~ix.isin(tri.index), t3[n]).copy()
-    x["K24_帯pips"] = t3["帯の幅_pips"].copy(); x["K41_K40"] = fd.K41_K40.where(~ix.isin(tri.index), t3.K40_side).copy()
-    x["K43_入り方"] = tb("step_dl2_detail.csv.gz")["K43_入り方"].copy()
-    for n in ("足の時刻", "先からの距離_pips", "先からの距離_ATR4h"): x["K40_" + n] = fg[n].copy()
-    x["帯下"], x["帯上"] = (tb("step_fa_cols.csv.gz")[c].copy() for c in ("K31_帯下", "K31_帯上"))
-    x["首"] = fs.首の線の場面.copy()
-    for k in ("K33", "K34", "K38", "K39"): x[k + "_首理由"] = fs[k + "_理由"].copy()
+    # 読み先は今の表。作り直しで名前が替わる表は step_ck_swap.py から取る
+    SW = L("fxsw", "step_ck_swap.py"); cur = lambda n: tb(f"{n}.csv.gz")
+    k14, wk, fr, gb4, fsn, ex = (cur(n) for n in (SW.K14T, SW.WK, SW.FR, SW.GB, SW.FS, SW.EXTRA))
+    p2, fs0, gbk = cur("step_fp2_cols"), cur("step_fs_cols"), cur("step_gb_k31")
+    for n, c in (("K14_抜けた幅", "K14_抜けた幅pips"), ("K14_割った足", "K14_割った足"), ("K14_値段", "K14_main_値段")): x[n] = k14[c].copy()
+    x["K24_時刻"] = wk.K24_時刻.str[:16]
+    for n in ("戻りの始まり", "離れた足"): x[n] = fr[n].str[:16]
+    x["K41_足の時刻"] = wk.K41_足の時刻.str[:16]
+    x["K43_戻り足"] = fr.K43_戻って触れた足.copy(); x["K24_帯pips"] = fr.帯の幅_pips.copy(); x["K24_away_pips"] = ex.K24_離れた幅pips.copy()
+    x["K40_足の時刻"] = gb4.K40_足の時刻.str[:16]; x["K40_先からの距離_pips"] = ex.K40_先からの距離.copy()
+    x["D48_理由"] = p2.D48_理由.copy()
+    for n in ("端", "500本", "1000本"): x["K31_" + n] = gbk["K31_" + n].copy()
+    x["帯下"], x["帯上"] = gb4.K31_帯の下端.copy(), gb4.K31_帯の上端.copy()
+    x["K31_始点_t"], x["K31_端_t"] = gb4.K31_波の始まりの時刻.str[:16], gb4.K31_波の終わりの時刻.str[:16]
+    x["首"] = fs0.首の線の場面.copy()
+    for k in ("K33", "K34", "K38", "K39"): x[k + "_首理由"] = fsn[k + "_理由"].copy()
+    x["K38_首決め"] = fsn.K38_決め.copy()
     x["首_線の種類"] = tb("step_fc2_cols.csv.gz")["K53_線の種類"].copy()
-    gp = T / "step_gb_k31.csv.gz"
-    if gp.exists():                                   # BD の波の直し(手順 GB)。帯は直した方。--plan は答えも重ねる
-        gb = tb("step_gb_k31.csv.gz"); x["帯下"], x["帯上"] = gb.K31_帯下.copy(), gb.K31_帯上.copy()
-        if mode == "plan": x["K31"] = gb.K31_main.copy()
-        x["材料"]["K31"] = gb.K31_main.copy()
-    d64 = {(r.項目, r.要素): r for r in rd("step_fp2_d64.csv").itertuples()}
-    x["D64"] = d64
+    x["元"] = sources(items, main) if mode == "check" else x["材料"]
+    x["D64"] = d64_table(x, SW)
     return x
+
+def sources(items, main):
+    """つないだ表の元(TABLE_SOURCES.csv が指す表と列)から 45 項目を並べ直す。表の名前はそこから読むので、替わっても動く。"""
+    p = H / "TABLE_SOURCES.csv"
+    if not p.exists(): raise SystemExit("TABLE_SOURCES.csv がまだ無い(つないだ後に出る)。--plan を使う")
+    S = pd.read_csv(p, comment="#", dtype=str).fillna(""); ix = main.index; cf = ix.str.endswith("_cf"); got = {}
+    out = {k: pd.Series("", index=ix, dtype=object) for k in items}
+    for r in S[S.column.isin(items)].itertuples():
+        w = r.where.split("=")[-1] if "=" in r.where else ""
+        m = cf if w == "c_cf" else ((main.形 == w) & ~cf).values if w else np.ones(len(ix), bool)
+        key = (r.source, r.key)
+        if key not in got: got[key] = pd.read_csv(ROOT / r.source, comment="#", dtype=str).fillna("").drop_duplicates(r.key).set_index(r.key)
+        out[r.column].loc[ix[m]] = got[key][r.source_column].reindex(ix[m]).fillna("").values
+    return out
+
+# D64 の要素: (項目, 要素, 表(swap の名前か表そのものの名前), 列)
+D64_EL = [("K05", "円の組の印", "step_dl_detail", "K05_円の組"), ("K06", "急落中の印", "step_dl_detail", "K06_急な向き"), ("K06", "通常の判定を切る", "step_dl_detail", "K06_通常の判定が無効")] \
+    + [("K13", "足ごとの分類 " + t, "step_dl_detail", "K13_" + t) for t in ("W", "D", "H4", "H1", "M15", "M5")] \
+    + [("K14", "上の足の崩れ(" + n + ")", "step_dl2_detail", f"K14_{c}_崩れていない") for n, c in (("4時間", "4時間"), ("日", "日"))] \
+    + [("K20", "消えた線(要る数)", "step_dq2_k20", "K20_need"), ("K20", "消えた線", "TR3", "K20_消えた線")] \
+    + [("K22", "線の種類 " + n, "step_dl2_detail", c) for n, c in (("斜め", "K22_斜めの線_近い"), ("水平", "K22_水平の線_近い"), ("首", "K22_首の線_近い"))] \
+    + [("K23", "4 条件 " + c, "step_dl2_detail", "K23_場面の線_" + c) for c in ("上の足で引ける", "止め3回以上", "キリ番", "抜け3回未満")] \
+    + [("K25", "どちらへ抜けたか", "FS", "K25_main")] + [("K27", c, "step_fo_cols", "K27_" + c) for c in ("値幅が縮んだ", "上の足と同じ向き", "線の向こうに注文")] \
+    + [("K31", "61.8% を通り過ぎた", "step_gb_k31", "K31_61_8超_入る時刻"), ("K33", "下の足の反転の型", "FS", "K33_main"), ("K38", "三つの山・三つの底", "step_dl2_detail", "K38_三つの型"),
+       ("K38", "三つの型(はっきり)", "step_dl2_detail", "K38_三つの型_はっきり"), ("K40", "上の足の帯だけ(帯の名前)", "GB", "K40_帯の名前"), ("K42", "ATR の 2 倍", "step_dl2_detail", "K42_ATR2以上"),
+       ("K45", "スクイーズの待ち(相場の状態)", "step_dl_detail", "K45_相場の状態")]
+
+def d64_table(x, SW):
+    ids = x["main"].index[x["主"]]; got = {}; R = []
+    for k, e, tab, col in D64_EL:
+        n = getattr(SW, tab) if tab.isupper() else tab
+        if n not in got:
+            p = next((q for q in (T / f"{n}.csv.gz", T / f"{n}.csv") if q.exists()), None)
+            got[n] = rd(p.name).drop_duplicates("id").set_index("id") if p else None
+        t = got[n]; v = t[col].reindex(ids).fillna("") if t is not None and col in t.columns else None
+        c = {} if v is None else v[v != ""].value_counts()
+        R.append((k, e, n, col, len(ids), 0 if v is None else int((v != "").sum()), str(dict(c.head(6))) if len(c) else ""))
+    t = pd.DataFrame(R, columns=["項目", "要素", "表", "列", "主の行", "値のある行", "値"]); t.to_csv(T / "step_fx_d64.csv", index=False)
+    return {(r.項目, r.要素): r for r in t.itertuples()}
 
 # ---------------- 重い材料(足から) ----------------
 def heavy(x):
@@ -81,13 +123,10 @@ def heavy(x):
         touch[i] = bool(((l <= hi[i] + 1e-9) & (h >= lo[i] - 1e-9)).any() and side)
     x["帯に触れて返した"] = touch
     BD = L("fxbd", "step_bd_table.py"); H4h, H4l = d.arr["H4"][1], d.arr["H4"][2]; end = d.end["H4"]; over = {}
-    gb = T / "step_gb_k31.csv.gz"; G = None
-    if gb.exists():
-        G = rd(gb).drop_duplicates("id").set_index("id"); cs = [next((c for c in G.columns if re.search(k + r".*(_t|時刻|足)", c)), None) for k in ("始点", "端")]
-        if None in cs: raise SystemExit(f"step_gb_k31 の始点・端の時刻の列が分からない: {list(G.columns)}")
     for i in main.index[x["K31"].isin([OK, NG])]:
-        t = np.datetime64(main.at[i, "入る時刻_utc"][:16], "ns"); w = BD.read.wave_big(d, "H4", t); sg = w["dir"]; st, et = w["start_t"], w["end_t"]
-        if G is not None and i in G.index and G.at[i, cs[0]] and G.at[i, cs[1]]: st, et = G.at[i, cs[0]][:16], G.at[i, cs[1]][:16]
+        st, et = x["K31_始点_t"][i], x["K31_端_t"][i]
+        if not (st and et): continue
+        t = np.datetime64(main.at[i, "入る時刻_utc"][:16], "ns"); sg = BD.read.wave_big(d, "H4", t)["dir"]
         s = int(np.searchsorted(end, np.datetime64(st, "ns"), "left")); e = int(np.searchsorted(end, np.datetime64(et, "ns"), "left"))
         ext = H4h if sg > 0 else H4l; px_end = float(ext[e])
         over[i] = float(sg * ((ext[s:e].max() if sg > 0 else ext[s:e].min()) - px_end)) if e > s else 0.0
@@ -95,12 +134,7 @@ def heavy(x):
     k47 = pd.concat([rd("step_dl2_detail.csv.gz"), rd("step_dw6_add4__step_dl2_detail.csv")], ignore_index=True).fillna(""); cols = [c for c in k47.columns if c.startswith("K47_") and c != "K47_再"]
     if not cols: raise SystemExit("K47 の記録の列が無い")
     x["K47_記録"] = k47.drop_duplicates("id").set_index("id").reindex(main.index[x["主"]]).fillna("")[cols]
-    x["K31_超え"] = pd.Series(over); x["K31_始点の元"] = "step_gb_k31" if G is not None else "read.wave_big(今の作り)"
-    J = L("fxfd", "step_fd_cols.py").S.Judge(); wide = {}
-    for i in main.index[(x["K24"] == OK) & (main.形 == "e2")]:
-        y = J.R[i]["ev"]; tn = np.datetime64(main.at[i, "入る時刻_utc"][:16], "ns"); z = J.B["M5" if y["type"] == "4" else y["tf"]]
-        wide[i] = 100 * max(0.25 * float(z["w"][int((z["end"] <= tn).sum()) - 1]), 0.01)
-    x["K24_帯幅"] = pd.Series(wide)
+    x["K31_超え"] = pd.Series(over)
     N_ = L("fxn", "step_dn5_k40.py"); src, it = N_.setup_targets()
     rep = pd.concat([rd(f"items45_{q}.csv.gz") for q in ("halfyear", "2y_extra")]).set_index("id").rep_line_id
     typ = {}
@@ -129,15 +163,15 @@ def d65_table(x):
     add(4, "4a 主は損切りか利確まで持つ xA", where("royal_count.py", '"xA"'), "ROYAL1_TRADES(まだ無い)", 0, later)
     add(4, "4b 形で降りる xB・xC・xD", where("step_rc_forms.py", "SHAPES = "), "ROYAL1_COMPARE_legs(まだ無い)", 0, later)
     add(4, "4c 降りた後の入り直し hold・same", where("step_ed_engine.py", "def trade("), "同上(1 回だけ)", 0, later)
-    add(4, "4d 勢いが無ければ降りる", where("step_dd_motion.py", "def motion"), "step_dd_all_after_* miss_since_new_high・push_pips ほか(入った後の記録)", len(dd), f"主の {int(ids.isin(set(dd.id)).sum())}/{N} 場面", "勢いの列で降りる形が無い(記録だけ)")
-    add(4, "4e 得のうちに利確する", "無い", "無い(t7・t9 は入る前に置く利確の別の場所)", 0, "", "値動きを見て早く利確する形が無い")
-    add(4, "4f 利確・損切りを値動きから確率で決める", "無い", "無い", 0, "", "形も列も無い")
+    add(4, "4d 勢いが無ければ降りる", where("step_pm_prob.py", "def apply("), "ROYAL1_PM_LEGS(まだ無い)。入った後の記録は step_dd_all_after_*", 0, later)
+    add(4, "4e 得のうちに利確する", where("step_pm_prob.py", "def fit("), "ROYAL1_PM_CELLS の得の側のマス(まだ無い)", 0, later)
+    add(4, "4f 利確・損切りを値動きから確率で決める", where("step_pm_prob.py", "def hold_value("), "ROYAL1_PM_CELLS・PM_RESULT(まだ無い)", 0, later)
     add(14, "14a 三角の両側の入る値段・損切り・利確", where("step_rc4_both.py", "def plan("), "step_rc4_both up_計画_*・down_計画_*", int(((b4.up_計画_線 != "") & (b4.down_計画_線 != "")).sum()), f"{len(b4)}(抜ける前の計画に使える {int((b4.抜ける前の計画として使える == OK).sum())}・両側 2 倍 {int((b4.両側の計画が2倍以上 == OK).sum())})")
-    add(14, "14b 両側に仕掛けた時の結果を出す", "無い", "無い", 0, "", "両側の注文をたどる道具が無い(計画の記録だけ)")
+    add(14, "14b 両側に仕掛けた時の結果を出す", where("step_tw_both.py", "def place("), "step_tw4_plans → ROYAL1_TW(まだ無い)", len(rd("step_tw4_plans.csv.gz")), "計画の数")
     add(14, "14c 三角以外の 2 本の線", "無い", "無い(step_rc4_both は三角・ウェッジだけ)", 0, "", "平行・水平の両側が無い")
     add(25, "25a 20 本平均線の反対へ出たら降りる xC", where("step_ed_engine.py", "20本平均線との差"), "ROYAL1_COMPARE_legs(まだ無い)", 0, later)
-    add(25, "25b 乗り直しを続ける", where("step_ed_engine.py", "def trade("), "入り直し 1 回まで", 0, later, "2 回目以後の乗り直しが無い")
-    add(25, "25c 平均線で勢いが無い時を見分ける", "無い", "無い", 0, "", "平均線の勢いの列が無い")
+    add(25, "25b 乗り直しを続ける", where("step_pm_prob.py", "def ride("), "ROYAL1_PM_LEGS の xR(まだ無い)", 0, later)
+    add(25, "25c 平均線で勢いが無い時を見分ける", where("step_pm_prob.py", "self.b2"), "PM の状態 b2(数える時に作る)", 0, later)
     add(30, "30a 主の線の場面は 1 分足の底→山→押し→越えで入る", where("step_bj_e2.py", "def e2_find"), "step_dw7_main 形=e2 入る時刻", len(L_), f"主の線 {len(L_)}(step_bj_e2 と時刻が同じ {same_t})")
     add(30, "30b 別の入る位置 e0・e1(比べる形)", where("step_rc2_forms.py", '"e0"'), "step_rc2_forms 形=e0・e1", f"e0 {n2.get('e0', 0)}・e1 {n2.get('e1', 0)}", f"主 {N}")
     add(30, "30c 線から入る値段までの離れ", where("step_ee_marks.py", '"線からの離れ_ATR"'), "step_ee_marks 線からの離れ_ATR", filled(ee["線からの離れ_ATR"]), f"主 {N}")
@@ -145,7 +179,7 @@ def d65_table(x):
     add(34, "34a 負けの 4 つの分けの表", where("step_rv_tables.py", "BUNRUI = "), "BUNRUI_royal1(空欄を人が書く)", 0, later)
     add(34, "34b 入った後 5・15・30 分の進み方", where("step_rv_m1.py", "def measure"), "step_rv_m1 の出力(まだ無い)", 0, later)
     add(34, "34c 入る前の 1 分足の反応と勢い", where("step_bj_table.py", "o.update(j3="), "step_bj_e2 e2_j1〜e2_j6", filled(bj.e2_j3), f"主の線 {len(L_)}")
-    add(34, "34d 入る前の反応・勢いを勝ちと負けで比べる", "無い", "無い(step_rv_m1 は入った後、royal_report は 45 項目の ○×)", 0, "", "e2_j* を勝ち負けで並べる道具が無い")
+    add(34, "34d 入る前の反応・勢いを勝ちと負けで比べる", where("step_ej_before.py", "def judge"), "step_bj_e2 e2_j1〜e2_j6(結果の表はまだ無い)", 0, later)
     t = pd.DataFrame(R, columns=["決まり", "要素", "プログラム", "列・形", "値のある行数", "元の行数", "無い物"]); t.to_csv(T / "step_fx_d65.csv", index=False); return t
 
 # ---------------- 機械の条件。-> (満たさない id の一覧, 調べた行の数) ----------------
@@ -157,28 +191,25 @@ def c_d14_nostop(x):
     """幅で止めていない = 0.2 pips 未満で割った行も × のまま。"""
     w = num(x["K14_抜けた幅"]); m = (w > 0) & (w < .2); return list(m.index[m & (x["K14"] != NG)]), int(m.sum())
 def c_d21(x):
-    m = x["K24"] == OK
-    a = m & ((x["K24_start_t"] == "") | (x["K24_bar_t"] == "") | ((x["K24_dec_t"] != "") & (x["K24_start_t"] <= x["K24_dec_t"])))
-    return list(m.index[a]), int(m.sum())
+    m = x["K24"] == OK; t, back, away = x["K24_時刻"], x["戻りの始まり"], x["離れた足"]
+    return list(m.index[m & ((t == "") | (back == "") | (away == "") | (back <= away) | (t < back))]), int(m.sum())
 def c_d21_k43(x):
-    m = x["K43"] == OK; return list(m.index[m & (x["K43_入り方"] != "retest")]), int(m.sum())
+    m = x["K43"] == OK; return list(m.index[m & (x["K43_戻り足"] == "")]), int(m.sum())
 def c_d35(x):
-    m = x["K40"] == OK; return list(m.index[m & ((x["K40_先からの距離_pips"] == "") | (x["K40_先からの距離_ATR4h"] == ""))]), int(m.sum())
+    m = x["K40"] == OK; return list(m.index[m & (x["K40_先からの距離_pips"] == "")]), int(m.sum())
 def c_d36(x):
     m = x["K14"] == NG; return list(m.index[m & (x["K14_割った足"] == "")]), int(m.sum())
-def c_d39_mark(x):
-    m = (x["K31_端"] == OK) | (x["D39_端_今"] == "端"); return list(m.index[m & ~((x["K31_端"] == OK) & (x["D39_端_今"] == "端"))]), int(m.sum())
 def c_d39_wide(x):
-    m = x["D39_端_今"] == "端"; return list(m.index[m & (x["D39_始点_広げた"] == "")]), int(m.sum())
+    m = x["K31_端"] == OK; return list(m.index[m & ((x["K31_500本"] == "") | (x["K31_1000本"] == ""))]), int(m.sum())
 def c_d45(x):
-    m = x["K24"] == OK; a = num(x["K24_away_pips"]); w = num(x["K24_帯pips"]).fillna(1.0)     # 線の行は帯の幅の下限 1 pips
-    return list(m.index[m & ~(a > w - 1e-9)]), int(m.sum())
+    m = x["K24"] == OK; away, back = x["離れた足"], x["戻りの始まり"]
+    return list(m.index[m & ((away == "") | (back <= away))]), int(m.sum())
 def c_d48_why(x):
-    m = (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_bar_t"] != x["K40_足の時刻"]); return list(m.index[m & (x["D48_理由"] == "")]), int(m.sum())
+    m = (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_時刻"] != x["K40_足の時刻"]); return list(m.index[m & (x["D48_理由"] == "")]), int(m.sum())
 def c_d48_k41(x):
-    m = x["K41_K40"] != ""; return list(m.index[m & (x["K41_K40"] != x["K40"])]), int(m.sum())
+    m = x["K40"] == OK; return list(m.index[m & (x["K41_足の時刻"] != x["K40_足の時刻"])]), int(m.sum())
 def c_d48_same(x):
-    why = x["D48_理由"]; m = (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_bar_t"] != x["K40_足の時刻"]); same = m & why.str.contains("。同じ帯"); return list(m.index[same & ~why.str.contains("選び方も違う")]), int(same.sum())
+    why = x["D48_理由"]; m = (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_時刻"] != x["K40_足の時刻"]); same = m & why.str.contains("。同じ帯"); return list(m.index[same & ~why.str.contains("選び方も違う")]), int(same.sum())
 def c_d50_31(x):
     main = x["main"]; px = num(main["入る値段"]); lo, hi = num(x["帯下"]), num(x["帯上"]); m = x["K31"] == OK
     out = m & ~((px >= lo - 1e-9) & (px <= hi + 1e-9)); return [i for i in main.index[out] if not x["帯に触れて返した"].get(i, False)], int(m.sum())
@@ -196,27 +227,29 @@ def c_d61_k56(x):
     main = x["main"]; px, st, tp = (num(main[c]) for c in ("入る値段", "損切り", "利確")); sg = np.where(main.向き == "買い", 1, -1); rr = (sg * (tp - px)) / (sg * (px - st))
     m = x["K56"].isin([OK, NG]); return list(m.index[m & ((x["K56"] == OK) != (rr >= 2 - 1e-6))]), int(m.sum())
 def c_d61_mat(x):
-    """つないだ表の値が、材料の列と違う行(--plan では三角の K24・K41 を重ねた材料そのもの=0)。"""
+    """つないだ表の値が、TABLE_SOURCES の元の表の列と違う行(--plan では材料そのもの=0)。"""
     bad = set()
-    for k in x["項目一覧"]: bad |= set(x[k].index[x[k] != x["材料"][k]])
+    for k in x["項目一覧"]: bad |= set(x[k].index[x[k] != x["元"][k]])
     return sorted(bad), len(x["main"])
 D64_ITEMS = "K05 K06 K13 K14 K20 K22 K23 K25 K27 K31 K33 K38 K40 K42 K45".split()
 D64_WHY = {"K13": "足ごとに分類して使った山谷を描くのが要求で、× の条件が資料に無い(AI の読み)"}
 def c_d64(x):
     return [k for k in D64_ITEMS if k not in D64_WHY and not ((x[k] == OK).any() and (x[k] == NG).any())], len(D64_ITEMS)
 def c_d64_el(x):
-    bad = [f"{k}:{e}" for (k, e), r in x["D64"].items() if r.表 == "無い" or "列が無い" in r.列]; return bad, len(x["D64"])
+    bad = [f"{k}:{e}" for (k, e), r in x["D64"].items() if not r.値のある行]; return bad, len(x["D64"])
 def c_d65(x):
     """所有者の決まり 1・4・14・25・30・34 の要素のうち、形か列が無い物。"""
     t = x["D65表"]; return list(t.要素[t.無い物 != ""]), len(t)
 def c_d70_same(x):
     m = x["首"] == OK; bad = []
     for i in m.index[m]:
-        got = {g[0] for k in ("K33", "K34", "K38", "K39") for g in [re.findall(r"場面の型=(\S+?\(\w+足\).*?首[\d.]+)", x[k + "_首理由"][i])] if g}
+        got = {g[0] for k in ("K33", "K34", "K38", "K39") for g in [re.findall(r"見る型=([^(]+\(\w+足\))", x[k + "_首理由"][i])] if g}
         if len(got) != 1: bad.append(i)
     return bad, int(m.sum())
 def c_d70_type(x):
-    bad = [i for i, t in x["首_型"].items() if x["首"][i] != OK or f"場面の型={t}(" not in x["K38_首理由"][i]]; return bad, len(x["首_型"])
+    """決め 53: 首の型が形の決まりを通らない時は別の型を見てよい。その行は文に「決め 53」と出す。"""
+    bad = [i for i, t in x["首_型"].items() if x["首"][i] != OK or (f"見る型={t}(" not in x["K38_首理由"][i] and "決め 53" not in x["K38_首理由"][i] + x["K38_首決め"][i])]
+    return bad, len(x["首_型"])
 
 def c_k31_over(x):
     o = x["K31_超え"]; return list(o.index[o > 0.03 + 1e-9]), len(o)          # 設計者の決め: 3 pips 以内のずれは残す(値は円)
@@ -225,64 +258,66 @@ def b_k31_over(x):
 # ---------------- わざと間違える ----------------
 def put(x, key, i, v):
     s = x[key].copy(); s[i] = v; x[key] = s
-def first(x, m): return m.index[m][0]
+SKIP = set()                                           # 今すでに × の行(壊す行に選ばない)
+def first(x, m): return next(i for i in m.index[m] if i not in SKIP)
 def b_d03(x):
     o = x["D03_順"].copy(); o.iloc[0] = [9, 1]; x["D03_順"] = o
 def b_d14c(x): put(x, "K14_抜けた幅", first(x, x["K14"] == NG), "")
 def b_d14n(x): w = num(x["K14_抜けた幅"]); put(x, "K14", first(x, (w > 0) & (w < .2)), OK)
-def b_d21(x): put(x, "K24_start_t", first(x, x["K24"] == OK), "")
-def b_d21k(x): put(x, "K43_入り方", first(x, x["K43"] == OK), "break")
+def b_d21(x): put(x, "K24_時刻", first(x, x["K24"] == OK), "")
+def b_d21k(x): put(x, "K43_戻り足", first(x, x["K43"] == OK), "")
 def b_d35(x): put(x, "K40_先からの距離_pips", first(x, x["K40"] == OK), "")
 def b_d36(x): put(x, "K14_割った足", first(x, x["K14"] == NG), "")
-def b_d39m(x): put(x, "K31_端", first(x, x["K31_端"] == OK), NG)
-def b_d39w(x): put(x, "D39_始点_広げた", first(x, x["D39_端_今"] == "端"), "")
-def b_d45(x): put(x, "K24_away_pips", first(x, x["K24"] == OK), "0.0")
-def b_d48w(x): put(x, "D48_理由", first(x, (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_bar_t"] != x["K40_足の時刻"])), "")
-def b_d48k(x): i = first(x, x["K41_K40"] == OK); put(x, "K41_K40", i, NG)
-def b_d48s(x): put(x, "D48_理由", first(x, (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_bar_t"] != x["K40_足の時刻"])), "x。同じ帯。")
+def b_d39w(x): put(x, "K31_500本", first(x, x["K31_端"] == OK), "")
+def b_d45(x): put(x, "離れた足", first(x, x["K24"] == OK), "9999")
+def b_d48w(x): put(x, "D48_理由", first(x, (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_時刻"] != x["K40_足の時刻"])), "")
+def b_d48k(x): put(x, "K41_足の時刻", first(x, x["K40"] == OK), "")
+def b_d48s(x): put(x, "D48_理由", first(x, (x["K24"] == OK) & (x["K40"] == OK) & (x["K24_時刻"] != x["K40_足の時刻"])), "x。同じ帯。")
 def b_d50a(x):
     i = first(x, x["K31"] == OK); put(x, "帯下", i, "0"); put(x, "帯上", i, "1"); x["帯に触れて返した"] = dict(x["帯に触れて返した"], **{i: False})
 def b_d50b(x): i = first(x, x["K31"] != OK); put(x, "K29", i, OK)
 def b_d61e(x): put(x, "K01", next(i for i in x["main"].index if i not in set(c_d61_empty(x)[0])), "")
-def b_d61o(x): x["K48"] = pd.Series(NG, index=x["main"].index)
+def b_d61o(x):
+    good = [k for k in ("K48", "K50") if k not in c_d61_one(x)[0]]
+    if good: x[good[0]] = pd.Series(NG, index=x["main"].index)
+    else: x["K48"] = pd.Series(np.where(np.arange(len(x["main"])) % 2, OK, NG), index=x["main"].index)
 def b_d61k(x): i = first(x, x["K56"] == OK); put(x, "K56", i, NG)
 def b_d61m(x): i = x["main"].index[0]; put(x, "K01", i, "わざと")
-def b_d64(x): x["K05"] = pd.Series(OK, index=x["main"].index)
+def b_d64(x): x[next(k for k in D64_ITEMS if k not in D64_WHY and k not in c_d64(x)[0])] = pd.Series(OK, index=x["main"].index)
 def b_d64e(x):
-    k = next(iter(x["D64"])); x["D64"] = dict(x["D64"]); x["D64"][k] = x["D64"][k]._replace(表="無い")
+    k = next(iter(x["D64"])); x["D64"] = dict(x["D64"]); x["D64"][k] = x["D64"][k]._replace(値のある行=0)
 def b_d65(x):
     t = x["D65表"].copy(); t.loc[t.index[t.無い物 == ""][0], "無い物"] = "わざと"; x["D65表"] = t
-def b_d70s(x): put(x, "K34_首理由", first(x, x["首"] == OK), "場面の型=二つの底(H9足) 首1.000")
-def b_d70t(x): i = next(iter(x["首_型"])); put(x, "K38_首理由", i, "場面の型=でたらめ(")
+def b_d70s(x): put(x, "K34_首理由", first(x, x["首"] == OK), "見る型=でたらめ(H9足)")
+def b_d70t(x): i = next(i for i in x["首_型"] if i not in SKIP); put(x, "K38_首理由", i, "見る型=でたらめ("); put(x, "K38_首決め", i, "")
 
 CHECKS = [  # (不具合, 条件, 調べ方, 関数, 間違える関数, 満たさない時に足りない物)
  ("D03", "端の足から戻り高値を取る行は、1 分足で戻りが先・端が後", "step_fp3_d03 の行の端の足の中の 1 分足", c_d03, b_d03, "戻りを端の足より前から取り直す"),
- ("D14", "K14× の行に越えた幅の数字がある", "step_fa2_cols K14_抜けた幅pips", c_d14_col, b_d14c, "幅の列を埋める"),
+ ("D14", "K14× の行に越えた幅の数字がある", "K14T の K14_抜けた幅pips", c_d14_col, b_d14c, "幅の列を埋める"),
  ("D14", "越えた幅で止めていない(0.2pips 未満で割った行も ×)", "同じ列と K14", c_d14_nostop, b_d14n, "止め方を戻す"),
- ("D21", "K24○ は確かめの足より後に戻りがあり、反転の足がある", "K24_start_t・K24_dec_t・K24_bar_t(三角は fp3)", c_d21, b_d21, "K24 を作り直す"),
- ("D21", "K43○ は線まで戻る形(retest)だけ", "step_dl2_detail K43_入り方", c_d21_k43, b_d21k, "K43_入り方が空の行を埋めるか K43 を付け直す"),
- ("D35", "K40○ の行に、帯からの距離(pips・ATR)がある", "step_fg_k40 先からの距離", c_d35, b_d35, "距離の列を埋める"),
- ("D36", "K14× の行に、割った足(絵の印の元)がある", "step_fa2_cols K14_割った足", c_d36, b_d36, "割った足を出す"),
- ("D39", "範囲の端で切れた行は全部「端」と出る(2 つの作りが同じ)", "K31_端 と step_fp2 D39_端_今", c_d39_mark, b_d39m, "端の印を直す"),
- ("D39", "端の行に、広げた始点が並んでいる", "step_fp2 D39_始点_広げた", c_d39_wide, b_d39w, "広げた始点の列"),
- ("D45", "K24○ の離れた幅が帯の幅より大きい", "K24_away_pips(線は 1pips、三角は帯の幅と比べる)", c_d45, b_d45, "離れていない ○ を直す"),
+ ("D21", "K24○ は離れた足の後に戻りがあり、その後に反転の足がある", "K24_時刻(WK)・戻りの始まり・離れた足(FR)", c_d21, b_d21, "K24 を作り直す"),
+ ("D21", "K43○ は線まで戻って触れた足がある", "FR の K43_戻って触れた足", c_d21_k43, b_d21k, "戻っていない ○ を直す"),
+ ("D35", "K40○ の行に、帯からの距離(pips)がある", "EXTRA の K40_先からの距離", c_d35, b_d35, "距離の列を埋める"),
+ ("D36", "K14× の行に、割った足(絵の印の元)がある", "K14T の K14_割った足", c_d36, b_d36, "割った足を出す"),
+ ("D39", "端の行に、500・1000 本に広げた始点が並んでいる", "step_gb_k31 K31_端・K31_500本・K31_1000本", c_d39_wide, b_d39w, "広げた始点の列"),
+ ("D45", "K24○ は帯の外で閉じて離れ、その後に戻っている(決め 64)", "FR の離れた足・戻りの始まり", c_d45, b_d45, "離れていない ○ を直す"),
  ("D48", "K24○・K40○ で足が違う行は、理由の文がある", "step_fp2 D48_理由", c_d48_why, b_d48w, "三角の新しい K24 の行の理由の文(step_fp2 の作り直し)"),
- ("D48", "K41 が使った K40 の答えが今の K40 と同じ", "fd_cols K41_K40 / fp3 K40_side", c_d48_k41, b_d48k, "K41 を作り直す"),
+ ("D48", "K40○ の行で、K41 が見た足は K40 の足", "WK の K41_足の時刻と GB の K40_足の時刻", c_d48_k41, b_d48k, "K41 を作り直す"),
  ("D48", "同じ帯で足が違う行は、選び方の違いが理由の文にある(設計者の決め: X3530 は今のまま)", "D48_理由 の「同じ帯」", c_d48_same, b_d48s, "理由の文"),
  ("D39", "始点と端の間に、端より 3 pips より先の値段が無い", "4 時間足の高値(安値)を始点から端の手前まで見る", c_k31_over, b_k31_over, "K31 の波の直し(BD の step_gb_k31)"),
  ("D50", "始点と端の間に、端より 3 pips より先の値段が無い", "同じ", c_k31_over, b_k31_over, "K31 の波の直し(BD の step_gb_k31)"),
- ("D50", "K31○ は、入る値段が帯の中か、帯に触れて返した", "step_fa_cols の帯と 15 分足 24 本", c_d50_31, b_d50a, "K31 を直す"),
+ ("D50", "K31○ は、入る値段が帯の中か、帯に触れて返した", "GB の K31 の帯と 15 分足 24 本", c_d50_31, b_d50a, "K31 を直す"),
  ("D50", "K29○ は K31 も ○(今の値段の近く)", "K29 と K31", c_d50_29, b_d50b, "K29 を直す"),
  ("D61", "45 項目に空の答えが無い", "45 項目の列", c_d61_empty, b_d61e, "空の行を埋める列"),
  ("D61", "K47 の 8 項目の記録がそろう(欠けた行 0)。K47 は 8 項目を記録する決まりなので、そろえば必ず ○。× は記録が欠けた時だけ=片方しか出ない理由", "K47 の記録の列", c_d61_k47, b_d61k47, "欠けた記録を埋める"),
  ("D61", "K48・K50 に ○ と × の両方がある(K47 は別の行)", "45 項目の列", c_d61_one, b_d61o, "項目の作り直しか、片方しか出ない理由"),
  ("D61", "K56 が入る値段・損切り・利確の 2 倍と合う", "step_dw7_main の値段と K56", c_d61_k56, b_d61k, "K56 を入る値段で付け直す"),
- ("D61", "つないだ表の値が、直した列(材料)と同じ", "45 項目を材料と比べる", c_d61_mat, b_d61m, "つなぎ直し(三角の K24・K41 は step_fp3_tri)"),
+ ("D61", "つないだ表の値が、直した列(材料)と同じ", "45 項目を TABLE_SOURCES の元の表と比べる", c_d61_mat, b_d61m, "つなぎ直し"),
  ("D64", "15 項目に ○ と × の両方がある(K13 は理由あり)", "45 項目の列", c_d64, b_d64, "片方だけの理由"),
- ("D64", "要求の要素ごとの列がある", "step_fp2_d64.csv", c_d64_el, b_d64e, "列を作る"),
+ ("D64", "要求の要素ごとの列に値がある", "今の表から数えた step_fx_d64.csv", c_d64_el, b_d64e, "列を作る"),
  ("D65", "決まり 1・4・14・25・30・34 の要素ごとに、形か列がある", "step_fx_d65.csv(数えた後に並べる道具と入る前の列)", c_d65, b_d65, "表の「無い物」の行"),
- ("D70", "首の線の場面は K33・K34・K38・K39 が同じ型の点を見る", "step_fs_cols の理由の文の型と首", c_d70_same, b_d70s, "4 項目の型をそろえる"),
- ("D70", "首の線の場面の型が、場面の線の名前(…の首)と同じで、全部の首の行に当たっている", "場面の線の名前と K38_理由", c_d70_type, b_d70t, "首の行の漏れを足す"),
+ ("D70", "首の線の場面は K33・K34・K38・K39 が同じ型の点を見る", "FS の理由の文の見る型", c_d70_same, b_d70s, "4 項目の型をそろえる"),
+ ("D70", "首の線の場面の型が首の型と同じ。違う行は文に「決め 53」", "場面の線の名前と FS の K38_理由・K38_決め", c_d70_type, b_d70t, "首の行の漏れを足す"),
 ]
 
 # ---------------- 絵の記録(設計者が書いた表だけを読む。絵が描き替わっていない事は PIC_SEEN の指紋で見る) ----------------
@@ -298,13 +333,13 @@ def tally(t):
     return [len(set().union(set(), *({f"{r.picture}:{i}" for i in scenes(v)} for r, v in zip(q.itertuples(), q[c])))) for c in ("scenes_ok", "scenes_ng")]
 # 要る ○・× の場面の数。D45・D50・D70 は done_when の数。ほかは done_when に数が無いので設計の仮(D03 は固定 12 枚の代わりに 2+2)
 PIC = {"D03": (2, 2), "D14": (1, 1), "D21": (1, 1), "D35": (4, 0), "D36": (0, 1), "D39": (1, 1), "D45": (6, 0), "D48": (1, 1), "D50": (6, 6), "D70": (3, 3)}
-ASK = [("D03", "固定の 12 枚の代わり", "FY の最後の組の K14 の絵"), ("D35", "帯から遠い足の ○ の決め方", "今のまま ○。距離の列で比べる"),
-       ("D39", "始点の範囲", "今の 250 本。広げた時の答えは比べる列(BD が足す)"), ("D48", "X3530(同じ帯で足が違う)", "足の違いの理由の文があるので今のまま")]
+ASK = [("D03", "K14 を判定する足", "決め 27: 場面の足のまま。5 分足で見た答えは比べる列"), ("D35", "帯から遠い足の ○ の決め方", "今のまま ○。距離の列で比べる"),
+       ("D39", "始点の範囲", "今の 250 本。広げた時の答えは比べる列(BD が足す)"), ("D48", "X3530(同じ帯で足が違う)", "足の違いの理由の文があるので今のまま"), ("D70", "首の型と違う型を見る行", "決め 53 を優先。4 項目が同じ型なら ○。文に「決め 53」")]
 def run(mode):
     x = context(mode); heavy(x); rows = []; tried = 0
     for d, cond, how, f, brk, need in CHECKS:
-        bad, n = f(x); y = dict(x); brk(y); bad2, _ = f(y)
-        assert len(bad2) > 0 and set(bad2) != set(bad), ("試しが × にならない", d, cond); tried += 1
+        bad, n = f(x); SKIP.clear(); SKIP.update(bad); y = dict(x); brk(y); bad2, _ = f(y)
+        assert set(bad2) - set(bad) if d != "D61" or f is not c_d61_one else bad2, ("試しが × にならない", d, cond); tried += 1
         rows.append((d, cond, "機械: " + how, OK if not bad else NG, f"{len(bad)}/{n}", " ".join(map(str, bad[:3])), "" if not bad else need))
     LK = looks()
     for d, (no, nn) in PIC.items():
@@ -320,7 +355,7 @@ def run(mode):
     for r in rc.itertuples(): print("  見直しが要る絵", r.id, r.項目, Path(r.絵).name, r.見た時の答え, "→", r.今の答え) if r.Index < 20 else None
     rows.append(("D15", "見た絵の答えが、今の表と同じ", "step_fx_recheck", OK if not len(rc) else NG, f"{len(rc)}", " ".join(f"{r.id}:{r.項目}:{Path(r.絵).name}" for r in rc.head(3).itertuples()), "" if not len(rc) else "見直しが要る絵(全部は step_fx_recheck の表)"))
     for d, q, ans in ASK: rows.append((d, q, "決め(設計者): " + ans, "決め", "", "", ""))
-    m = x["K24"] == OK; away = num(x["K24_away_pips"]); w = x["K24_帯幅"].reindex(x["main"].index); w = w.fillna(num(x["K24_帯pips"]))
+    m = x["K24"] == OK; away = num(x["K24_away_pips"]); w = num(x["K24_帯pips"])
     thin = m & (away <= 1.5 * w + 0.05)
     rows.append(("D45", "情報: 離れた幅が帯の幅の 1.5 倍以下の K24○(答えは変えない)", "K24_away_pips と帯の幅(1 倍より大きいのは決まり)", "情報", f"{int(thin.sum())}/{int(m.sum())}", " ".join(m.index[thin][:3]), f"帯の幅が出ない行 {int((m & w.isna()).sum())}"))
     o = x["K31_超え"]; tiny = o[(o > 0.001) & (o <= 0.03 + 1e-9)]

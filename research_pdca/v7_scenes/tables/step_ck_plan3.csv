@@ -157,9 +157,9 @@ K53,答え,c_cf,step_fc2_cols,K53,,,,,,step_fc2_cols,K53_線の種類+K53_線+K5
 K54,答え,e2,step_dw6_cols,K54,,,,,,step_dw6_cols,利確+DC_利確の壁の種類,,,,,○|×|まだ|対象外,step_ck_items:K54,step_ck_items|K54|||,,242-244
 K54,答え,c,step_dw6_cols,K54,,,,,,step_dw6_cols,利確+DC_利確の壁の種類,,,,,○|×|まだ|対象外,step_ck_items:K54,step_ck_items|K54|||,,242-244
 K54,答え,c_cf,step_dw6b_tri,K54,,,,,,step_dw6b_tri,K54_理由,,,,,○|×|まだ|対象外,,,dw5_cols の三角の K57 は決め打ちなので使わない,242-244
-K56,答え,e2,step_dw6_cols,K56,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,step_ck_items:K56,step_ck_items|K56|||,,242-244
-K56,答え,c,step_dw6_cols,K56,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,step_ck_items:K56,step_ck_items|K56|||,,242-244
-K56,答え,c_cf,step_dw6_cols,K56,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,,,,242-244
+K56,答え,e2,@土台,2倍以上,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,step_ck_items:K56,step_ck_items|K56|||,今の利確で答える主の表の 2倍以上 の列(前の step_dw6_cols の K56 は利確を直す前の物),242-244
+K56,答え,c,@土台,2倍以上,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,step_ck_items:K56,step_ck_items|K56|||,今の利確で答える主の表の 2倍以上 の列(前の step_dw6_cols の K56 は利確を直す前の物),242-244
+K56,答え,c_cf,@土台,2倍以上,,,,,,@土台,入る値段+損切り+利確+倍率,2倍以上,,,,○|×|まだ|対象外,,,今の利確で答える主の表の 2倍以上 の列(前の step_dw6_cols の K56 は利確を直す前の物),242-244
 K57,答え,e2,step_fr_cols,K57_main,,,,,,step_fr_cols,K57_理由,K57_main,,,,○|×|まだ|対象外,step_ck_items:K57,step_ck_items|K57|||,,242-244
 K57,答え,c,step_fr_cols,K57_main,,,,,,step_fr_cols,K57_理由,K57_main,,,,○|×|まだ|対象外,step_ck_items:K57,step_ck_items|K57|||,,242-244
 K57,答え,c_cf,step_fr_cols,K57_main,,,,,,step_fr_cols,K57_理由,K57_main,,,,○|×|まだ|対象外,,,dw5_cols の三角の K57 は決め打ちなので使わない,242-244
@@ -187,7 +187,12 @@ K38_name,値,e2,step_dl2d_k38,K38_name,,,,,,,,,,,,,,,数える時に分ける列
 上の同じ向き,値,e2,step_ck_facts_all,上の同じ向き,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 平均線,値,e2,step_ck_facts_all,平均線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 オシレーター,値,e2,step_ck_facts_all,オシレーター,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
-問1,値,e2,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1_形,値,e2,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1,二段,e2,step_ck_stage2,qa1,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問2,二段,e2,step_ck_stage2,qa2,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問3,二段,e2,step_ck_stage2,qa3,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問5,二段,e2,step_ck_stage2,qa5,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問6,二段,e2,step_ck_stage2,qa6,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
 三角の線,値,e2,step_ck_facts,三角の線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 型の抜け,値,e2,step_ck_facts,型の抜け,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 逆向きの足,値,e2,step_fc2_cols,逆向きの足_line,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
@@ -195,6 +200,7 @@ K36,照合,e2,step_ea_axes,K36,,,,,,,,,,,,,,,軸を作った答えと、つな�
 K02,言葉,e2,step_ck_facts,K02の材料,,,,,,,,,,,,,,,足りない予定・発言の言葉,
 軸とK29・K30,確かめ,e2,step_ck_stage2,chk_axes,,,,,,,,,,,,,,,,
 K38とK39,確かめ,e2,step_ck_stage2,chk_k39,,,,,,,,,,,,,,,,
+問1〜問6とK50,確かめ,e2,step_ck_stage2,chk_q,,,,,,,,,,,,,,,,
 K31とK09,確かめ,e2,step_ck_stage2,chk_k09,,,,,,,,,,,,,,,,
 向き,値,c,@土台,向き,,,,,,,,,,,,,,,,
 入る時刻_utc,値,c,@土台,入る時刻_utc,,,,,,,,,,,,,,,,
@@ -216,7 +222,12 @@ K38_name,値,c,step_dl2d_k38,K38_name,,,,,,,,,,,,,,,数える時に分ける列,
 上の同じ向き,値,c,step_ck_facts_all,上の同じ向き,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 平均線,値,c,step_ck_facts_all,平均線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 オシレーター,値,c,step_ck_facts_all,オシレーター,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
-問1,値,c,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1_形,値,c,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1,二段,c,step_ck_stage2,qa1,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問2,二段,c,step_ck_stage2,qa2,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問3,二段,c,step_ck_stage2,qa3,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問5,二段,c,step_ck_stage2,qa5,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問6,二段,c,step_ck_stage2,qa6,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
 三角の線,値,c,step_ck_facts,三角の線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 型の抜け,値,c,step_ck_facts,型の抜け,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 逆向きの足,値,c,step_fc2_cols,逆向きの足_line,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
@@ -225,6 +236,7 @@ K02,言葉,c,step_ck_facts,K02の材料,,,,,,,,,,,,,,,足りない予定・発�
 K45,言葉,c,step_ck_facts_all,K45の状態,,,,,,,,,,,,,,,,
 軸とK29・K30,確かめ,c,step_ck_stage2,chk_axes,,,,,,,,,,,,,,,,
 K38とK39,確かめ,c,step_ck_stage2,chk_k39,,,,,,,,,,,,,,,,
+問1〜問6とK50,確かめ,c,step_ck_stage2,chk_q,,,,,,,,,,,,,,,,
 K31とK09,確かめ,c,step_ck_stage2,chk_k09,,,,,,,,,,,,,,,,
 向き,値,c_cf,@土台,向き,,,,,,,,,,,,,,,,
 入る時刻_utc,値,c_cf,@土台,入る時刻_utc,,,,,,,,,,,,,,,,
@@ -246,7 +258,12 @@ K38_name,値,c_cf,step_dl2d_k38,K38_name,,,,,,,,,,,,,,,数える時に分ける�
 上の同じ向き,値,c_cf,step_ck_facts_all,上の同じ向き,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 平均線,値,c_cf,step_ck_facts_all,平均線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 オシレーター,値,c_cf,step_ck_facts_all,オシレーター,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
-問1,値,c_cf,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1_形,値,c_cf,step_ck_facts_all,問1,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
+問1,二段,c_cf,step_ck_stage2,qa1,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問2,二段,c_cf,step_ck_stage2,qa2,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問3,二段,c_cf,step_ck_stage2,qa3,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問5,二段,c_cf,step_ck_stage2,qa5,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
+問6,二段,c_cf,step_ck_stage2,qa6,,,,,,,,,,,,○|×|分からない|まだ|対象外,,,K50 の中で使った値と同じ所から出す,
 三角の線,値,c_cf,step_ck_facts,三角の線,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 型の抜け,値,c_cf,step_ck_facts,型の抜け,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
 逆向きの足,値,c_cf,step_fc2_cols,逆向きの足_line,,,,,,,,,,,,,,,事実(code/step_ck_facts.py)。三角の逆向きの足は BP の列,
@@ -255,6 +272,7 @@ K02,言葉,c_cf,step_ck_facts,K02の材料,,,,,,,,,,,,,,,足りない予定・�
 K45,言葉,c_cf,step_ck_facts_all,K45の状態,,,,,,,,,,,,,,,,
 軸とK29・K30,確かめ,c_cf,step_ck_stage2,chk_axes,,,,,,,,,,,,,,,,
 K38とK39,確かめ,c_cf,step_ck_stage2,chk_k39,,,,,,,,,,,,,,,,
+問1〜問6とK50,確かめ,c_cf,step_ck_stage2,chk_q,,,,,,,,,,,,,,,,
 K31とK09,確かめ,c_cf,step_ck_stage2,chk_k09,,,,,,,,,,,,,,,,
 @型の表,別名,,step_dn3_k33,,,,,,,,,,,,,,,,表を替える時はこの行の表名を替える,
 @軸の表,別名,,step_dn3_axes,,,,,,,,,,,,,,,,表を替える時はこの行の表名を替える,
@@ -317,7 +335,10 @@ K47_ファンダ,二段,c_cf,step_ck_stage2,k47c6,,,,,,,,,,,,○|×|分からな
 K47_損切りの位置,二段,c_cf,step_ck_stage2,k47c7,,,,,,,,,,,,○|×|分からない,,,K47 の 8 項目の列(今の eight の答え。空は無し),
 支え抵抗_三角の線も数える,二段,c_cf,step_ck_stage2,sr_with_tri,,,,,,,,,,,,○|×|分からない,,,比べる列(前の形),
 K49_ダウ場面だけ,二段,c_cf,step_ck_stage2,k49_dow_scene,,,,,,,,,,,,○|×|分からない,,,比べる列(前の形),
-K49_line2,値,e2,step_bx_fix,K49_line2,,,,,,,,,,,,,,,比べる列(線の行だけ),
+K49_line2_前,値,e2,step_bx_fix,K49_line2,,,,,,,,,,,,,,,比べる列。前の値(線の行だけ),
+K49_line2,二段,e2,step_ck_stage2,k49_line2,,,,,,,,,,,,○|×|分からない,,,比べる列。線の軸=届いた線(RULES_STAGE2 の 20 行目),
+K49_line2,二段,c,step_ck_stage2,k49_line2,,,,,,,,,,,,○|×|分からない,,,比べる列。線の軸=届いた線(RULES_STAGE2 の 20 行目),
+K49_line2,二段,c_cf,step_ck_stage2,k49_line2,,,,,,,,,,,,○|×|分からない,,,比べる列。線の軸=届いた線(RULES_STAGE2 の 20 行目),
 K38_型の向き,値,e2,step_fb_cols,K38_型の向き,,,,,,,,,,,,,,,記録・比べる列,
 K38_入る向きと型の向きが同じ,値,e2,step_fb_cols,K38_入る向きと型の向きが同じ,,,,,,,,,,,,,,,記録・比べる列,
 型の線までATR,値,e2,step_fb_cols,型の線までATR,,,,,,,,,,,,,,,記録・比べる列,

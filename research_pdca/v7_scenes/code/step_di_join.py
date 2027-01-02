@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順DI: 45項目の ○× と入った後の動きを、1行1場面でつなぐ。勝ち負けの合計・割合・平均は出さない。
-入力: tables/step_ck_items.csv.gz(○×)、step_dd_all_after_{0..3,cf}.csv.gz(1分ごとの記録)、あれば step_cx2_trirows.csv.gz(三角の確かめ後の ○×)
+入力: つないだ表 tables/step_ck_items3.csv.gz(○×。三角の確かめ後の行 形=c_cf も入っている)、step_dd_all_after_{0..3,cf}.csv.gz(1分ごとの記録)
 出力: tables/step_di_join_after.csv.gz(キー = id・形・入る時刻。入った後の結果が入っている)
 後_ の列: 記録の分数 / 最後の分 / 打ち切り(1440) / 最後のもうけ / 一番の得 / 一番の損(損切り幅=1) / 印が最初に出た分とその時のもうけ。
 利確と損切りのどちらに着いたかの列は無い(記録は着く足の手前で終わる)。画面には行数・重なり・つながらない行だけ出す。
@@ -38,17 +38,14 @@ def moves(g):
 
 
 def main():
-    I = read("step_ck_items.csv.gz")
-    assert I.id.is_unique, "ck の id が重なっている"
+    A3 = read("step_ck_items3.csv.gz")
+    assert A3.id.is_unique, "つないだ表の id が重なっている"
+    I = A3[A3["形"] != "c_cf"].copy()
     I["三角の行"] = np.where(I["形"] == "c", "比べる(前の形)", "")
     cf = C.cf_trades().assign(形="c_cf")
-    if (TAB / "step_cx2_trirows.csv.gz").exists():
-        R = read("step_cx2_trirows.csv.gz"); R = R[R.id.str.endswith("_cf")]
-        assert R.id.is_unique
-        cf = cf.merge(R.drop(columns=[c for c in R.columns if c in cf.columns and c != "id"]), on="id", how="left")
-        has_cf = set(R.id)
-    else:
-        has_cf = set()
+    R = A3[A3["形"] == "c_cf"]
+    cf = cf.merge(R.drop(columns=[c for c in R.columns if c in cf.columns and c != "id"]), on="id", how="left")
+    has_cf = set(R.id)
     cf["三角の行"] = "主(確かめてから)"
     X = pd.concat([I, cf], ignore_index=True).fillna("")
     X["役"] = np.where(X["形"] == "c", "比べる", "主")
@@ -95,7 +92,7 @@ def main():
     print("キー(id・形・入る時刻)の重なり 0、記録の側だけにある id", len(set(rec.id) - set(X.id)))
     print("つながった行", int((X["つながらない理由"] == "").sum()), " つながらない理由:", X["つながらない理由"][X["つながらない理由"] != ""].value_counts().to_dict())
     m = X[(X["役"] == "主") & ~X["数える組"].str.startswith("落ちた")]
-    o = old.loc[m.id]
+    o = old.loc[m.id[m.id.isin(old.index)]]            # 入り方の表に無い行は「つながらない理由」に数えてある
     print("主の行で、向きと入る時刻が同じ行が他にもある行数", int(o.duplicated(["向き", "入る時刻_utc"], keep=False).sum()))
     print("○× の有無:", X["○×の有無"].value_counts().to_dict(), " 印の行:", {c: int(X[c].sum()) for c in first[-3:]})
     # 手順DD の印の表と同じ時刻になっているか(cf 以外)

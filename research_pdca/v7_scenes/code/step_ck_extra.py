@@ -88,7 +88,8 @@ def main():
     ch = np.array(check)
     print("K40 の距離あり", (X.K40_先からの距離 != "").sum(), "帯の中(0)", (X.K40_先からの距離 == "0.0").sum(), "K24 あり", (X.K24_離れた幅pips != "").sum(), "間の足が無い", len(empty), empty[:5])
     print("線の値の照らし", len(ch), "0.1pips 超の違い", int((ch > 0.0011).sum()), "最大", round(float(ch.max()), 4))
-    K = rd(f"{SW.FR}.csv.gz"); ok = K[(K.K24 == "○")].id
+    k24 = SW.WK if (TAB / f"{SW.WK}.csv.gz").exists() else SW.FR      # K24 の ○ は決め 69 の表から
+    K = rd(f"{k24}.csv.gz"); ok = K[(K.K24 == "○")].id
     for col in ("K24_離れた幅pips", "K24_離れた幅_確かめた足も含むpips"):
         v = pd.to_numeric(X.set_index("id")[col], errors="coerce").reindex(ok)
         print("K24○の行", len(ok), col, "正でない/空", int((~(v > 0)).sum()), "うち空", int(v.isna().sum()), list(ok[~(v > 0).values])[:8])

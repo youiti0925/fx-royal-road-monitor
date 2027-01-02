@@ -1,5 +1,6 @@
 """実験。観測専用 / 売買未使用。手順CK: ほかの項目に頼る項目を、つないだ後の列と事実の列だけから作る(足は読まない)。
 式は v7_checks/code/checks.py の関数を呼ぶ(bm2・bm3 の差し替え、K48 は K48_fix の決まり)。勝ち負けは読まない。"""
+import re
 import importlib.util
 import sys
 from pathlib import Path
@@ -205,6 +206,14 @@ def k49(r):
     return x["a"], f"区分={kubun}(○の軸 {n}/5)。値段のそばの根拠 {r.get('axis_n', '')}/3。" + x["why"] + (("。分からない軸: " + "、".join(un)) if un else "") + facts_text(r)
 
 
+def k49_line2(r):
+    """比べる列(RULES_STAGE2 の 20 行目): K49 の線の軸を「場面の線のほかに、もう 1 本届いた線があるか」(列 届いた線)にした物。K49 の答えではない。"""
+    ax = axes(r); need(r, "届いた線"); t = r["届いた線"]
+    ax["線"] = A(t, "場面の線のほかに届いた線") if t in (OK, NG) else A(UNK, "場面の線のほかに届いた線があるかは分からない", C.PENDING)
+    x = C.k49(ax)[0]
+    return x["a"], "線の軸=場面の線のほかに届いた線があるか。" + x["why"]
+
+
 def q1(r):
     """K50 の問1: 場面の足の流れと形が同じ向き(上か下)なら ○、ほかは ×(TWO_RULES 34)。材料の列が無ければ作らない。"""
     need(r, "場面の足の流れ", "場面の足の形"); f, s = r["場面の足の流れ"], r["場面の足の形"]
@@ -213,16 +222,41 @@ def q1(r):
 
 def q1_before(r):
     """K50_問1_前: 前の問1(形だけ)。"""
-    need(r, "問1"); return r["問1"], "場面の足の形だけ(前の決め)"
+    need(r, "問1_形"); return r["問1_形"], "場面の足の形だけ(前の決め)"
 
 
 def questions(r):
-    v = eight(r); need(r, "問1", "K15", "K43", "問4", "K53"); sr, up, c = v["支え・抵抗"], v["上の足の向き"], v["ローソク足"]
+    v = eight(r); need(r, "K15", "K43", "問4", "K53"); sr, up, c = v["支え・抵抗"], v["上の足の向き"], v["ローソク足"]
     q3 = A(NG, "上の足か入る足が逆") if NG in (up["a"], r["K15"]) else A(OK, "上の足と入る足が同じ向き") if up["a"] == r["K15"] == OK else A(UNK, f"上の足={up['a']}({up['why']})、K15={r['K15']}", C.PENDING)
     q4 = A(r["問4"], "平均線とボリンジャーを計算した値(○×には入れない)", C.NOMAT if r["問4"] == UNK else "")  # step_fc_cols の 問4。k50 は 4 番を数えない
     q6 = A(r["K53"] if r["K53"] in (OK, NG) else UNK, "損切りの位置(K53 だけ。利確の倍率は混ぜない)", C.NOMAT)
     q = [q1(r), C.q_line(sr, r["K43"], ""), q3, q4, A(OK, "K36かローソク足") if OK in (r["K36"], c["a"]) else A(NG, "転換の足が無い"), q6]
     return dict(zip(C.QS, q))
+
+
+def _qa(r, n):
+    v = list(questions(r).values())[n - 1]; return v["a"], v["why"] or "K50 の問の中で使った値"
+
+
+def qa1(r): return _qa(r, 1)
+
+
+def qa2(r): return _qa(r, 2)
+
+
+def qa3(r): return _qa(r, 3)
+
+
+def qa5(r): return _qa(r, 5)
+
+
+def qa6(r): return _qa(r, 6)
+
+
+def chk_q(r):
+    """列 問1〜問6 が、K50 の中で使った値(K50 の理由の 問n=)と同じ。"""
+    used = dict(re.findall(r"問([1-6])=([^ 。]+)", r["K50_理由"].split("。")[0]))
+    return "、".join(f"問{n}: 列 {r[f'問{n}']} / K50 の中 {used.get(n)}" for n in "123456" if r[f"問{n}"] != used.get(n))
 
 
 def k50(r):

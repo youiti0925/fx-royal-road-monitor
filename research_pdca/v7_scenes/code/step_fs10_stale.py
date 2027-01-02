@@ -14,7 +14,7 @@ VALUES = ("K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_d
 
 
 def source_name():
-    return "step_fs11_cols" if "step_fs11_cols" in (H / "code/step_ck_join3.py").read_text() else "step_fs9_cols"
+    return J.SW.FS                                  # 名前は step_ck_swap.py の 1 か所だけ
 
 
 def state_word(t):

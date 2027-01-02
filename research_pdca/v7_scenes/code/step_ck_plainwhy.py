@@ -3,7 +3,10 @@
 ・ほかの項目は、表の名前・列の名前・英字の言葉が残る行だけ、同じ言葉の表(答えが同じ行)に替える。K01 は理由が新しいので言葉だけ直す。"""
 import re
 from pathlib import Path
+import importlib.util
 import pandas as pd
+
+_sw = importlib.util.spec_from_file_location("step_ck_swap", Path(__file__).resolve().parent / "step_ck_swap.py"); SW = importlib.util.module_from_spec(_sw); _sw.loader.exec_module(SW)
 
 BAD = re.compile(r"step_|_cols|(?<![A-Za-z])ax_|\.csv|K\d\d_|[A-Za-z]+_[A-Za-z0-9_]*[A-Za-z]|\b(?:answer|new|old|main|why)\b")
 SWAP = [(r"。前の表\(step_bn_items2\)の理由のまま", ""), (r"step_\w+ の列 \w+\(線の場面と同じ決まり\)。(?:前の答え|今の向きの答え)=[^:]*: ", ""), ("no_change", "変更なし"), ("tightening_step", "引き締めへ一歩"), ("easing_kept", "緩和を続ける"),
@@ -21,7 +24,7 @@ def k54_why(tab):
     add, mark = rd("step_wd3_k54add.csv").set_index("id"), rd("step_wd4_k54mark.csv").set_index("id")
 
     def jst(s):
-        t = pd.Timestamp(s.replace("T", " ")[:16]) + pd.Timedelta(hours=9); return f"{t.month}/{t.day} {t:%H:%M}"
+        t = pd.Timestamp(s.replace("T", " ")[:16]) + pd.Timedelta(hours=9); return f"{t.month}/{t.day} {t:%H:%M}"      # 元の時刻は世界時の足の終わり(生の足で確かめた)。9 時間足すだけ
 
     out = {}
     for r in rd("step_dw7_main.csv.gz").itertuples():
@@ -37,7 +40,8 @@ def k54_why(tab):
             sure = add.at[i, "元は確定した5分足の山谷"] == "○"
             where = f"{jst(add.at[i, '元の5分足'])}の{'山谷' if sure else '足の端(山谷はまだ未確定)'}{float(add.at[i, '元の値段']):.3f}の外"
         else: continue
-        out[i] = f"損切りの置き場所: 損切り{sl:.3f}。{where}。入る値段{px:.3f}の{side}へ{100 * abs(px - sl):.1f}pips"
+        zone = "" if i in mark.index else "(日本時間)"
+        out[i] = f"損切りの置き場所: 損切り{sl:.3f}。{where}。入る値段{px:.3f}の{side}へ{100 * abs(px - sl):.1f}pips{zone}"
     return out
 
 
@@ -48,20 +52,22 @@ def fix(t):
 
 def plain(got, tab):
     """got = {列: {id: 値}}。理由の欄だけ書き換える。-> 替えた行の数 {項目: n}、直せず残った行 [(項目, id, 文)]"""
-    w = pd.read_csv(Path(tab) / "step_wd_words_v3.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    w = pd.read_csv(Path(tab) / f"{SW.WORDS}.csv.gz", comment="#", dtype=str, keep_default_na=False)
     words = {(i, k): (a, t) for i, k, a, t in zip(w["id"], w["項目"], w["答え"], w["理由_言葉"])}
     n, left = {}, []; k54 = k54_why(tab)
+    for (i, k), (a, _t) in words.items():      # 言葉の表の答えと、つないだ答えが違う行は残さない
+        b = got.get(k, {}).get(i)
+        if b is not None and a != b: left.append((k, i, f"言葉の表の答え {a} がつないだ答え {b} と違う"))
     for col in [c for c in got if c.endswith("_理由")]:
         k = col[:-3]
         for i, t in got[col].items():
             a, new = got.get(k, {}).get(i), t
             v = words.get((i, k))
-            if k == "K54":
+            if v and v[0] == a and k not in KEEP_TEXT and (k == "K54" or BAD.search(t) or fix(t) != t): new = v[1]      # ここで文を作る所は、言葉の表に有ればそれを使う
+            elif k == "K54":
                 if i in k54: new = f"{k54[i]}→{a}"
                 else: left.append((k, i, "元の値が無い"))
-            else:
-                if v and v[0] == a and k not in KEEP_TEXT and BAD.search(t): new = v[1]
-                new = fix(new)
+            else: new = fix(new)
             if new != t: got[col][i] = new; n[k] = n.get(k, 0) + 1
             if BAD.search(new): left.append((k, i, new))
     return n, left

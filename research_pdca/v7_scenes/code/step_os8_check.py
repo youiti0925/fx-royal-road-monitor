@@ -18,6 +18,7 @@ S = "v7_scenes/code/"
 
 # (番号, 紙や一覧に書いた数, プログラム, 正規表現(群1), プログラムの数がこうであるはず)
 LINKS = [
+    ("75", "0.25", "v7_checks/code/checks.py", r"^TOL_ATR = (\.\d+)", ".25"),      # K09 の幅。K40 を同じ幅にする方は PENDING
     ("28", "5分足", S + "step_fo_cols.py", r'n5 = d\.n_at\("(M5)", T\); i0', "M5"),
     ("50", "2回以上", S + "step_gb4_roleD.py", r"if len\(st\) < (\d+): base", "2"),
     ("50", "2回以上", S + "step_as_table.py", r'\["v6"\]\["stops"\] < (\d+) else', "2"),
@@ -154,6 +155,27 @@ IMPL = {
 }
 
 
+# 表がまだ下書きの決め: (番号, 表の名前, 確かめる行 (ファイル, 正規表現, あるはず) の並び)。表が tables/ に入るまでは「つないだ後に確かめる」と一覧に出すだけ。
+# 入った後は、行の並びが空か、行の数が違えば止める
+PENDING = [
+    ("72", "step_gb5_cols", [(S + "step_gb5.py", r'if "(72)" in on and o', "72")]),
+    ("75", "step_gb5_cols", [(S + "step_gb5.py", r'TOL\[i\] = o\["(tol)"\]', "tol")]),      # K40 は K09 の幅(tol)をそのまま使う
+    ("76", "step_wk2_cols", [(S + "step_wk2.py", r"w >= half and w >= (\d+) \* b and w >= \d+ \* other: return .pin.", "2"),
+                            (S + "step_wk2.py", r"half = .*, (0\.\d+) \* float\(A\) \* 10000", "0.5")]),
+]
+
+
+def check_pending():
+    wait, bad = [], []
+    for n, table, lines in PENDING:
+        joined = (D.parent / "tables" / f"{table}.csv.gz").exists()
+        got = [(f, find(f, pat) if (R / f).exists() else (None, None), want) for f, pat, want in lines]
+        ng = [(n, table, f, g, want) for f, (no, g), want in got if no is None or g != want]
+        if joined: bad += ng or ([] if lines else [(n, table, "確かめる行がまだ決まっていない")])
+        else: wait.append(f"決め{n}({table}): つないだ後に確かめる。" + ("プログラムの行 " + " ".join(f"{f}:{no}" for f, (no, _g), _w in got) + (" 数が違う" + str(ng) if ng else " は今の下書きで合う") if lines else "確かめる行はまだ無い"))
+    return wait, bad
+
+
 def find(f, pat):
     for no, line in enumerate((R / f).read_text(encoding="utf-8").splitlines(), 1):
         m = re.search(pat, line)
@@ -277,6 +299,8 @@ def main():
     if "--break" in sys.argv: links = [(k, w, f, p, want + "9" if k == "A25" else want) for k, w, f, p, want in LINKS]
     rows, bad = check_links(links)
     bad += same_counts()
+    wait, pbad = check_pending(); bad += pbad
+    print("つないだ後に確かめる", len(wait)); [print("  ", w) for w in wait]
     papers = [(n, (D / n).read_text(encoding="utf-8")) for n in ("OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md")]
     detail = (D / "OWNER_SHEET_v6_plain_detail.md").read_text(encoding="utf-8")
     four = gate4(); bad += [("入るな4つの数が違う", n, w) for n, t in papers for i, w in enumerate(four) if w not in (t + (detail if i and n.endswith("plain.md") else ""))]

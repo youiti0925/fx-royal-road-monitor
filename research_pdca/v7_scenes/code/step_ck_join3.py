@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from collections import Counter
 import pandas as pd
 
 _sw = importlib.util.spec_from_file_location("step_ck_swap", Path(__file__).resolve().parent / "step_ck_swap.py"); SW = importlib.util.module_from_spec(_sw); _sw.loader.exec_module(SW)
@@ -220,7 +221,18 @@ NEXT = {  # 表: (答えを替える項目, 理由の文だけ替える項目, �
     "step_tr_k23k22": (("K22",), (), ()),
     SW.TR4: (("K06", "K01"), (), ("K01_味方の数", "K01_逆の数")),      # K47〜K49 の列は答えに使わず照らすだけ(check_k01)
     SW.TR3: (("K23", "K57", "K20"), (), ()),      # 決め56〜58。_前 は前の段の表(SW.TR3_BEFORE)の答えと照らす
+    SW.K23T: (("K23",), (), ()),      # 決め 70。TR3 の後に当てる
+    SW.WK: (("K24", "K41"), (), ("逆向きの足=逆向きの足_新", "逆向きの足_line_理由=逆向きの足_理由", "K42_戻りの後", "K24_cross", "K41_name", "K41_足の時刻", "K24_足", "K24_時刻",
+             "K24_はらみ足だけで○", "K24_ひげで落とした足", "K24_下限なし", "K41_下限なし", "逆向きの足_下限なし")),      # 決め 69。FR の後に当てる(FR の古い値を上書きする)
 }
+BREAK = {      # 答えを次の表に替えた項目の内訳は、同じ表の列にする(plan3 の古い内訳の表を使わない)。K01 は古い内訳と理由が全行で同じ、K14・K45 は stale_breakdown
+    SW.TR4: {"K06": "K06_印+K06_下げATR+K06_上げATR"}, SW.GB: {"K09": "K09_4時間の線+K09_日足の線+K09_日足の帯+K09_届いた物_新", "K40": "K40_足の時刻+K40_足の分足+K40_足の種類+K40_帯の名前+K40_帯_下+K40_帯_上"},
+    "step_tr_k23k22": {"K22": "K22_場面の足+K22_形で足りる+K22_距離_終値から+K22_距離_入る値段から"}, SW.TR3: {"K23": "K23_場面の線+K23_場面の条件数_新+K23_役割の線_まん中+K23_役割の条件数_新+K23_近い_新"},
+    "step_fr5_brk": {"K27": "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き"}, SW.FR: {"K43": "K43_回数+K43_深さ+K43_戻って触れた足"},
+    SW.K45T: {"K45": "K45_足+K45_状態+K45_RSI+K45_MACD+K45_シグナル+K45_ヒスト"}}
+BREAK[SW.K23T] = {"K23": "+".join(f"{a}_{b}" for a, bs in (("場面の線", ("値段", "条件1", "条件2", "条件3", "条件4", "条件数")), ("役割の帯", ("下", "上", "条件数", "近い"))) for b in bs)}
+K14_BREAK = "K14_足+K14_main_値段+K14_main_山谷の足+K14_main_割った足"
+BREAK_OLD_OK = ("K01",)      # 新しい表に金利・中銀・リスクの列が無い。古い内訳と理由の文が全行で同じ(中銀は check_k01 が毎回照らす)
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
            "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX")}
@@ -364,11 +376,24 @@ def newer(tab, P, ids, bad, before=None):
     for x in P:      # K40 の足の先から帯までの距離は、GB の足と帯から 1 分足で数え直した表にする
         if x["項目"] == "K40_先からの距離" and x["元の表"] == "step_fg_k40": x.update(元の表=SW.EXTRA, 列="K40_先からの距離")
 
+    # 決め 68: K14 を読む所は全部 SW.K14T(列は step_fa2_cols と同じ)
+    f = next((q for q in (tab / f"{SW.K14T}.csv.gz", tab / f"{SW.K14T}.csv") if q.exists()), None); USED[SW.K14T] = f
+    if f is None:
+        if not rehearsal(): bad.append(f"新しい表 {SW.K14T} がまだ無い(K14)")
+    else:
+        for x in P:
+            if x["項目"].split("_")[0] != "K14": continue
+            if x["元の表"] == "step_fa2_cols": x["元の表"] = SW.K14T
+            if x["種類"] == "答え": x.update(理由の表=SW.K14T, 理由の列="K14_main_理由", 理由の答えの列="K14_main", 内訳の表=SW.K14T, 内訳の列=K14_BREAK, 内訳の答えの列="K14_main")
+
     # 次の元(TWO_RULES)。無ければ止まる。「前の答え」が今のつなぎの答えと 1 行でも違えば止まる(古い元から作っていないかの確かめ)
     for name, (items, texts, values) in NEXT.items():
-        if name == "step_it2_cols":                                   # 決め44: it3(it2 に平均線・問4 を足した版)が元。出来るまでは it2 で試せる(止まる)
-            if (tab / "step_it3_cols.csv.gz").exists() or (tab / "step_it3_cols.csv").exists(): name = "step_it3_cols"
-            else: bad.append("新しい表 step_it3_cols がまだ無い(平均線・問4。今は step_it2_cols で試している)")
+        if name == "step_it2_cols":                                   # 決め44・68: it4(it3 の決め 68 版)が元
+            if (tab / f"{SW.K45T}.csv.gz").exists() or (tab / f"{SW.K45T}.csv").exists(): name = SW.K45T
+            else:
+                if not rehearsal(): bad.append(f"新しい表 {SW.K45T} がまだ無い(K45・K18・平均線・問4)")
+                name = "step_it3_cols"
+        if name in (SW.WK, SW.K23T) and not (tab / f"{name}.csv.gz").exists() and rehearsal(): USED[name] = None; continue
         cols = ["id"]
         pairs = [(v.split("=")[0], v.split("=")[-1]) for v in values]       # (つなぎの列, 元の表の列)
         t, full = open_(name, ("e2",) if name == "step_fr5_brk" else SHAPES, [c for _, c in pairs])
@@ -384,23 +409,37 @@ def newer(tab, P, ids, bad, before=None):
             for sh in full:
                 if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
                 was = before[k]
-                if name == SW.TR3:                                  # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
-                    o, c = SW.TR3_BEFORE[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
+                of = {SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE}.get(name)
+                if of:                                              # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
+                    o, c = of[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
                 d = [i for i in ids[sh] if was.get(i, "") != t.at[i, prev]]
                 if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {k}/{sh} {len(d)}行 {d[:3]}")
                 for x in [x for x in P if x["項目"] == k and x["形"] == sh and x["種類"] in ("答え", "二段")]:
                     if k == "K06" and "分からない" not in x["許す言葉"]: x["許す言葉"] += "|分からない"      # 決め43: 足の無い日をまたぐと 24 時間の動きを測れない
                     if k in texts: x.update(理由の表=name, 理由の列=why, 理由の答えの列=ans or prev)
-                    else: x.update(種類="答え", 元の表=name, 列=ans, 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列=why, 理由の答えの列=ans)
+                    else:
+                        x.update(種類="答え", 元の表=name, 列=ans, 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列=why, 理由の答えの列=ans)
+                        br = BREAK.get(name, {}).get(k)
+                        if br:
+                            lost = [c for c in br.split("+") if c not in t]
+                            if lost: bad.append(f"新しい表 {name}: {k} の内訳の列が無い {lost}")
+                            else: x.update(内訳の表=name, 内訳の列=br, 内訳の答えの列=ans)
         for sh in full:
             for c, tc in pairs: value(c, sh, name, tc, "次の元の値")
-        if name == "step_it3_cols":
+        if name in ("step_it3_cols", SW.K45T):
             for c in ("平均線", "問4"):
                 if f"{c}_新" not in t or f"{c}_前" not in t: bad.append(f"新しい表 {name}: {c} の列が無い({c}_新・{c}_前)"); continue
                 for sh in full:
                     d = [i for i in ids[sh] if before.get(c, {}).get(i, "") != t.at[i, f"{c}_前"]]
                     if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {c}/{sh} {len(d)}行 {d[:3]}")
                     value(c, sh, name, f"{c}_新", "次の元の値")
+                    if c == "問4": value("問4_理由", sh, name, "問4_理由", "答えと同じ表の理由(決め 44)")
+        # 決め 73・表に列があれば二段目の材料をそこから読む
+        for want, col, src, must in (("線を終値で抜けた", "線を終値で抜けた_新", SW.GB, True), ("オシレーター", "オシレーター_新", SW.WK, False)):
+            if name != src: continue
+            if col in t:
+                for sh in full: value(want, sh, name, col, "次の元の値(step_ck_facts_all の列は使わない)")
+            elif must and not rehearsal(): bad.append(f"新しい表 {name}: 列が無い {col}(決め 73。step_ck_facts_all の値のままつながない)")
         if name == SW.GB:                 # 軸は GB がこの答えから作る。前の軸の表(step_ea_axes)との照合は外す(gb_k31 の受け口と同じ)
             P = [x for x in P if not (x["項目"] in items and x["種類"] == "照合")]
     return P
@@ -447,6 +486,7 @@ def keep_reason(got, before):
 def drop_stale_reason(got):
     """逆向きの足の理由(step_fc_cols の前の決め方の文)が今の 有・無 と合わない行。
     文に書いてある足の時刻・実体・ひげ(step_fc2_cols と同じ直前の 5 分足)から、ひげが実体以下なら今の決まりの文にする。それ以外は空(理由なし)。"""
+    if USED.get(SW.WK): return      # 決め 69 の表の理由は今の答えと同じ決まりで作った文
     v, w = got.get("逆向きの足"), got.get("逆向きの足_line_理由")
     if not v or not w: return
     for i, t in w.items():
@@ -522,9 +562,11 @@ def ripple(old, new, later):
     for name in SW.NEW:
         if name in NEXT:
             items |= set(NEXT[name][0]); values |= {v.split("=")[0] for v in NEXT[name][2]}
+    for name, ks in ((SW.K14T, ("K14",)), (SW.K45T, NEXT["step_it2_cols"][0])):       # 決め 68 の表(NEXT の名前と違う)
+        if name in SW.NEW: items |= set(ks)
     base = lambda c: c if c in items else c.split("_")[0]
     old, new = old.set_index("id"), new.set_index("id"); rows = []
-    cols = [c for c in sorted(set(old.columns) | set(new.columns)) if not c.endswith("理由")]
+    cols = [c for c in sorted(set(old.columns) & set(new.columns)) if not c.endswith(("理由", "内訳")) and c not in SW.FIXED]
     both = old.index.intersection(new.index)
     a, b = (t.reindex(index=both, columns=cols, fill_value="") for t in (old, new))
     D = (a != b)
@@ -540,6 +582,19 @@ def ripple(old, new, later):
     return pd.DataFrame(rows, columns="id,区分,替わった元の項目,替わった列".split(","))
 
 
+def rehearsal():
+    """写しの稽古の印。本番の repo には置かない。"""
+    return (ROOT / "REHEARSAL_COPY").exists()
+
+
+def check_breakdown(P, bad):
+    """答えを替えた項目の内訳が、答えと同じ表から来ていなければ止まる。"""
+    new = set(SW.NEW) | set(NEXT) | {"step_it3_cols"}
+    d = sorted({(x["項目"], x["元の表"], x["内訳の表"]) for x in P if x["種類"] == "答え" and x["元の表"] in new and x["内訳の表"]
+                and x["内訳の表"] != x["元の表"] and x["項目"] not in BREAK_OLD_OK})
+    if d: bad.append(f"内訳が答えと違う表から来ている {len(d)}件 {[f'{k}: 答え {a} / 内訳 {b}' for k, a, b in d[:8]]}")
+
+
 def check_marks(tab, P, bad):
     """元の表の 1 行目の「使った列の印」(code/step_marks.py)が今の表と違えば止まる。互いに読む表は印が無くても止まる。"""
     M = module(tab, "step_marks")
@@ -549,7 +604,14 @@ def check_marks(tab, P, bad):
         if not f.exists(): continue
         head = M.read_head(f); listed = {n for n, _, _ in head}
         for src in NEED_MARKS.get(name, ()):
-            if src not in listed: bad.append(f"{name}: 印が無い({src} のどの列を使ったか)")
+            if src in listed: continue
+            old = SW.PRIOR.get(src); cols = [c for n, cs, _ in head if n == old for c in (cs.split(",") if isinstance(cs, str) else cs)]
+            a, b = (load(tab, src), load(tab, old)) if cols else (None, None)
+            if a is None or b is None or any(c not in a or c not in b for c in cols): bad.append(f"{name}: 印が無い({src} のどの列を使ったか)"); continue
+            a, b = a.set_index("id"), b.set_index("id")
+            n = sum(int((a[c].reindex(b.index) != b[c]).sum()) for c in cols) + len(set(a.index) ^ set(b.index))
+            if n: bad.append(f"{name}: 印は {old}。使った列 {','.join(cols)} が {src} と {n} 違う(作り直しが要る)")
+            else: NOTES.append(f"{name}: 印は {old}。使った {len(cols)} 列は {src} と全部同じと数えた")
         for src, cols in (M.check(f, tab) or []):
             bad.append(f"{name}: 使った {src} の列 {','.join(cols)} が今の表と違う(作り直しが要る)")
 
@@ -592,6 +654,9 @@ def check_k01(tab, got, bad):
 
 WAIT_WHY = (("戻った足が無い", "確かめた足の後に線の帯へ戻った足が無い"), ("戻った足がまだ無い", "確かめの足の後に線の帯へ戻った足が無い"),
             ("離れていない", "帯の外で終値が付いておらず戻りが数えられない"), ("まだ確かめの足", "抜けの確かめの足がまだ無い"), ("戻りが無い", "入る時刻までに戻りが無い"))
+
+
+WAIT = {}      # wait_reasons の結果(理由の文を言葉の表に替える前に作る)
 
 
 def wait_reasons(ids, got):
@@ -703,6 +768,7 @@ def build(tab, nxt=True):
             if got[k].get(i) != "分からない": continue
             if t.at[i, p["列"]]: got.setdefault(f"{k}_理由", {})[i] = t.at[i, p["列"]]
             else: lost.setdefault(k, []).append(i)
+    if nxt: check_breakdown(P, bad)
     check_marks(tab, P, bad)
     keep_reason(got, before)
     drop_stale_reason(got)
@@ -731,10 +797,16 @@ def build(tab, nxt=True):
             except (KeyError, ValueError): err += 1
         if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
     if nxt and tab == TAB:
-        check_sha([tab / f"{n}.csv.gz" for n in SW.NEW], verified(), ROOT, bad)
+        here = [tab / f"{n}.csv.gz" for n in SW.NEW]; lack = [f.stem.split(".")[0] for f in here if not f.exists() and f.stem.split(".")[0] in SW.PENDING]
+        if lack and rehearsal(): here = [f for f in here if f.exists()]; NOTES.append(f"稽古: まだ無い表は今の表で代用 {lack}")
+        check_sha(here, verified(), ROOT, bad)
+        WAIT.clear(); WAIT.update(wait_reasons(ids, got))
         n_, left = module(tab, "step_ck_plainwhy").plain(got, tab)          # 理由の文の直し(○× は変えない)
         NOTES.append(f"理由の直し {n_}")
-        if left: bad.append(f"理由に表や列の名前が残る・K54 の文が作れない {len(left)}行 {[(k, i) for k, i, _ in left[:3]]}")
+        late = [x for x in left if "言葉の表の答え" in x[2]]
+        if late and rehearsal():
+            left = [x for x in left if x not in late]; NOTES.append(f"稽古: 言葉の表の作り直し待ち {dict(Counter(k for k, _, _ in late))}")
+        if left: bad.append(f"理由に表や列の名前が残る・K54 の文が作れない・言葉の表の答えが違う {len(left)}行 {[(k, i, t[:60]) for k, i, t in left[:3]]}")
     got.update(EXTRA); got.update(BEFORE)
     A = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
@@ -771,6 +843,9 @@ def run(tab, join, prev=None):
             R.to_csv(tab / "step_ck_ripple.csv", index=False)
             n = R["区分"].value_counts().to_dict()
             NOTES.append(f"前の表({prev.name})と違う行: 元の表で {n.get('元の表', 0)} / 波及だけ {n.get('波及', 0)} / どちらでもない {n.get('どちらでもない', 0)}")
+            b_ = pd.read_csv(prev, comment="#", dtype=str, keep_default_na=False).set_index("id"); a_ = now.set_index("id"); ii = a_.index.intersection(b_.index)
+            NOTES.append("6 表の外で直した列: " + " / ".join(f"{c} {int((a_.loc[ii, c] != b_.loc[ii, c]).sum())}行" for c in SW.FIXED if c in a_ and c in b_)
+                         + f"。前の表に無い列 {sorted(set(a_.columns) - set(b_.columns))[:8]} / 無くなった列 {sorted(set(b_.columns) - set(a_.columns))[:8]}")
             if n.get("どちらでもない"): bad.append(f"前の表と違う行で、元の表でも波及でもない {n['どちらでもない']}行 {R[R['区分'] == 'どちらでもない'][['id', '替わった列']].head(3).values.tolist()}")
     if not join or bad: return bad
     head = "# 実験。観測専用 / 売買未使用。手順CK 3回目。作り方 code/step_ck_join3.py と tables/step_ck_plan3.csv。勝ち負けは読んでいない。" + " / ".join(f"{n}={'使った' if f else 'まだ無い(元のまま)'}" for n, f in USED.items()) + "\n"
@@ -816,7 +891,7 @@ def sources(tab, P, ids, got, text_made_rows=None):
     why = reasons(tab); added = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     text = k48_c_reason(tab, ids, got) if "K48" in got else ""
     if text: why["K48", "形=c"] = (text, None)
-    why.update(wait_reasons(ids, got))
+    why.update(WAIT or wait_reasons(ids, got))
     rows, made = [], {}
     for c in cols:
         for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
@@ -918,6 +993,9 @@ def selftest():
         T = lambda **c: pd.DataFrame(dict(id=["1", "2", "3", "4"], **c))
         R = ripple(T(K40=list("○○○○"), K49=list("○○○○"), K10=list("○○○○")), T(K40=list("×○○○"), K49=list("××○○"), K10=list("○○×○")), {"K49"})
         assert dict(zip(R.id, R["区分"])) == {"1": "元の表", "2": "どちらでもない", "3": "どちらでもない"} and R["替わった元の項目"].iloc[0] == "K40", R
+    one = lambda src: [{"項目": "K43", "種類": "答え", "元の表": SW.FR, "内訳の表": src}]
+    bad = []; check_breakdown(one(SW.FR), bad); assert bad == [], bad
+    check_breakdown(one("step_dl2_detail"), bad); assert len(bad) == 1 and "内訳が答えと違う表" in bad[0], bad      # わざと古い表に戻すと止まる
     print("selftest OK")
 
 

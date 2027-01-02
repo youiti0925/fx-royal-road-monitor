@@ -1,4 +1,5 @@
 番号,書いた数,プログラム,行の数,あるはず,照らし
+75,0.25,v7_checks/code/checks.py:39,.25,.25,合う
 28,5分足,v7_scenes/code/step_fo_cols.py:75,M5,M5,合う
 50,2回以上,v7_scenes/code/step_gb4_roleD.py:81,2,2,合う
 50,2回以上,v7_scenes/code/step_as_table.py:94,2,2,合う

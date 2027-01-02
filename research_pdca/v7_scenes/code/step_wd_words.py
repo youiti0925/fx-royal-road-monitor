@@ -1,7 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順WD: 45項目の理由を、人が読める言葉(80字まで)にする。勝ち負けは読まない。
 
 python -B step_wd_words.py [つないだ表.csv.gz]
-  -> tables/step_wd_words_v3.csv.gz(id・項目・答え・理由_言葉)、違いと値が無い物の一覧を画面に出す。
+  -> tables/step_wd_words_v6.csv.gz(id・項目・答え・理由_言葉)、違いと値が無い物の一覧を画面に出す。
 答えは変えない。表を渡すと、答え・理由・内訳はその表の列(K??, K??_理由, K??_内訳)を使う。
 """
 import collections
@@ -9,6 +9,7 @@ import importlib.util
 import re
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -99,6 +100,7 @@ def k01(c):
     return f"材料は味方が逆より多いと○。{c.side}に{body}(味方{good}・逆{bad}){mark(c.a('K01'))}", again
 
 
+K23_FROM_TABLE = []
 K02H = "その日の危ない予定の記録がそろっているかを見る決まり。"
 
 
@@ -110,7 +112,9 @@ def k02(c):
         if m and w:
             d = pd.Timestamp(w[1]); org = {"BOJ": "日銀", "FED": "米連銀", "FRB": "米連銀", "MOF": "財務省"}.get(m[1], m[1])
             who = re.sub(r",.*", "", m[2]).strip()
-            return f"{K02H}{d.month}/{d.day}の{org}({who[-16:]})の話は時刻が不明{mark(a)}", a
+            us = "(米国の日付)" if org == "米連銀" else ""
+            name = who.split("兼")[0][-10:] if org == "財務省" else org
+            return f"{K02H}時刻の分からない{name}の発言が{d.month}/{d.day}{us}にある。入る前か後か言えない{mark(a)}", a
         c.miss("K02", "時刻不明の発言の中身")
         return f"{K02H}時刻の分からない発言がある{mark(a)}", a
     if a == OK:
@@ -179,7 +183,7 @@ def k07(c):
         d = kv(c.det("K07")); v = [(n, d.get("K07_" + n, "")) for n in ("週", "日", "4時間", "1時間") if d.get("K07_" + n)]
     if len(v) < 4: c.miss("K07", "4つの足の向き")
     body = "・".join(f"{n}{x}" for n, x in v)
-    return f"入る前に大きい足から向きを見る決まり。{body}を見た{mark(a)}", yn(len(v) == 4)
+    return f"入る前に大きい足から向きを見る決まり。流れは{body}{mark(a)}", yn(len(v) == 4)
 
 
 @item("K08")
@@ -198,9 +202,10 @@ def k08(c):
     wait = d[0] not in ("上", "下") or d[1].split("・")[0] not in ("上", "下")
     again = h[0] == want and not against(h) if wait else not against(d) and not against(h) and want in (d[0], h[0])
 
-    def s(x): return f"{x[0]}(形{x[1].split('・')[0]})"
-    if wait: return f"{head}{c.side}。日足は様子見かレンジなので4時間足だけで決める:{s(h)}{mark(a)}", yn(again)
-    return f"{head}{c.side}で日足の流れ{s(d)}・4時間足{s(h)}{mark(a)}", yn(again)
+    p = shapes13(c)                                    # 並びの言葉は K13 と同じ物(レンジと崩れたを分ける)
+    def s(n, x): return f"流れ{x[0]}・並び{p.get(n) if p.get(n) and (x[1].split('・')[0] not in ('上', '下')) else x[1].split('・')[0]}"
+    if wait: return f"{head}{c.side}。日足は{s('日', d)}でそろわないので4時間足だけで決める。{s('4時間', h)}{mark(a)}", yn(again)
+    return f"{head}{c.side}。日足は{s('日', d)}、4時間足は{s('4時間', h)}{mark(a)}", yn(again)
 
 
 @item("K09")
@@ -225,19 +230,24 @@ def k10(c):
     return f"先の壁がATR3本以内なら×。{m[1]}{m[2]}まで{m[3]}pips={tf}ATR{m[5]}本分{'(丸める前は3超)' if edge and a == OK else ''}{mark(a)}", None if edge else yn(float(m[5]) > 3)
 
 
-@item("K13")
-def k13(c):
-    a = c.a("K13"); t = c.text("K13")
-    v = flows(t)
+def shapes13(c):
+    """6 つの足の山と谷の並び(K13 の理由から)。K08・K13・K15 で同じ言葉を使う"""
+    t = c.text("K13"); v = flows(t)
     if len(v) < 6:
         d = kv(c.det("K13"))
         v = [(n, d.get("K13_" + k, "")) for n, k in (("週", "W"), ("日", "D"), ("4時間", "H4"), ("1時間", "H1"), ("15分", "M15"), ("5分", "M5")) if d.get("K13_" + k)]
     if len(v) < 6:
         m = re.search(r"6つの足の並び: (\S+)", t)
         if m: v = list(zip(("週", "日", "4時間", "1時間", "15分", "5分"), m[1].split("・")))
+    return {n: x.replace('を下へ抜けた', '下抜け').replace('を上へ抜けた', '上抜け').replace('上げ', '上').replace('下げ', '下') for n, x in v}
+
+
+@item("K13")
+def k13(c):
+    a = c.a("K13"); v = list(shapes13(c).items())
     if len(v) < 6: c.miss("K13", "6つの足の形")
-    body = "・".join(f"{n.replace('時間', 'h').replace('分', 'm')}{x.replace('を下へ抜けた', '下抜け').replace('を上へ抜けた', '上抜け')}" for n, x in v)
-    return f"形は問わず、日・4h・1h・15mに山谷が2つずつあれば○。記録:{body}{mark(a)}", yn(len(v) == 6) if v else None
+    body = "・".join(f"{n.replace('時間', 'h').replace('分', 'm')}{x}" for n, x in v)
+    return f"日・4h・1h・15mに山谷が2つずつあれば○。山と谷の並びは{body}{mark(a)}", yn(len(v) == 6) if v else None
 
 
 @item("K14")
@@ -256,11 +266,13 @@ def k14(c):
 @item("K15")
 def k15(c):
     a = c.a("K15"); v = c.vals("K15")
-    head = "場面の足の流れと形が入る向きと同じ決まり。"
+    head = "場面の足の流れと並びが入る向きと同じ決まり。"
     if not v: c.miss("K15", "場面の足の流れと形"); return f"{head}{mark(a)}", None
     name = {"M5": "5分", "M15": "15分", "H1": "1時間", "H4": "4時間", "D": "日"}[v["足"]]
     want = "上" if c.sg > 0 else "下"
-    return f"{head}{c.side}で{name}足は流れ{v['流れ']}・形{v['形']}{mark(a)}", yn(v["流れ"] == want and v["形"] == want)
+    p = shapes13(c).get(name, "")
+    shp = p if v["形"] not in ("上", "下") and p else v["形"]
+    return f"{head}{c.side}で{name}足は流れ{v['流れ']}・並び{shp}{mark(a)}", yn(v["流れ"] == want and v["形"] == want)
 
 
 @item("K17")
@@ -271,7 +283,7 @@ def k17(c):
     m = re.search(r"\(1\).*?が(\d+)本の一番外=([○×])(.*?)\(2\)両端(\d+)本=([○×]) \(3\)間の触れ(\d+)回=([○×])", t)
     if not m: c.miss("K17", "線の3つの確かめ"); return f"{head}{mark(a)}", None
     n, o1, note, span, o2, touch, o3 = m.groups()
-    o1t = "始まりが一番外" if o1 == OK else ("終わり側が一番外" if "終わり" in note else "始まりは一番外でない")
+    o1t = "終わり側が一番外" if "終わり" in note else ("始まりが一番外" if o1 == OK else "始まりは一番外でない")
     again = yn(o2 == OK and o3 == OK and (o1 == OK or "終わり" in note))
     return f"斜めの線は端が一番外・両端20本以上・間も触れる決まり。{o1t}・両端{span}本・触れ{touch}回{mark(a)}", again
 
@@ -862,8 +874,10 @@ def k54(c):
     x = c.X["k54mark"].get(c.i)
     if x:                                        # 目印を越えていた行(PREREG_clean 50 行目)。step_wd4_k54mark.csv
         mk, end = float(x["目印"]), float(x["一番端"])
-        hill, broke = ("谷", "割った") if c.sg > 0 else ("山", "越えた")
-        return f"目印の{hill}{mk:.3f}を{broke}ので、その先の一番端{end:.3f}の1pip外{c.sl:.3f}が損切り{mark(a)}", yn(c.sg * (end - c.sl) > 1e-9)
+        hill, broke, not_ = ("谷", "割った", "割っていない") if c.sg > 0 else ("山", "越えた", "越えていない")
+        close = c.X["k54close"][c.i]["終値で割った"]                      # step_wd11_mark.py(5分足の終値)
+        how = f"目印の{hill}{mk:.3f}を5分足の終値でも{broke}" if close == OK else f"目印の{hill}{mk:.3f}はひげで{broke}だけ(5分足の終値は{not_})"
+        return f"{how}。先の一番端{end:.3f}の1pip外{c.sl:.3f}が損切り{mark(a)}", yn(c.sg * (end - c.sl) > 1e-9)
     x = c.X["k54add"].get(c.i)
     if not v and x:                                                    # 後で足した 4 行(step_wd3_k54add)
         px, when = float(x["元の値段"]), jst(x["元の5分足"])
@@ -940,13 +954,29 @@ def gate(rows):
 
 
 # 文の値を読む表。答え・理由の表は join が決める。表が新しくなったらここを直す
-SRC = dict(bn="step_bn_items2", bg="step_bg2_table", dl="step_dl_detail", bf3="step_bf3_table", fo="step_fr5_brk",
-           cx="step_cx2b_cols", m="step_dw7_main", fg="step_fg_k40", gb="step_gb_dep", dq="step_dq2_k20", fr6="step_fr6_cols", fw="step_fw_k36why", dqt="step_dq2_k20_tri")
+SRC = dict(bn="step_bn_items2", bg="step_bg2_table")     # 答えには使わない。つなぎの理由が「前の表の理由のまま」の行の文の元
+FROM_PLAN = dict(fo=("K27", "理由の表"), m=("K56", "元の表"))   # 文の材料。表の名前はつなぎの設定(plan3)から取る
+
+
+def use_k23(P, got):
+    """決め70の K23(step_ck_swap.K23T)。つなぎがまだこの表を使っていない間だけ、答えと理由をこの表から取る(差し替えはここ 1 か所)"""
+    SW = J.SW; p = TAB / f"{SW.K23T}.csv.gz"
+    mine = [x for x in P if x["項目"] == "K23" and x["種類"] == "答え"]
+    if not p.exists() or all(x["元の表"] == SW.K23T for x in mine): return
+    t = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
+    got["K23"] = dict(zip(t.id, t.K23)); got["K23_理由"] = dict(zip(t.id, t.K23_理由))
+    for x in mine: x["理由の表"] = SW.K23T
+    K23_FROM_TABLE.append(SW.K23T)
 
 
 def load(argv):
     with tempfile.TemporaryDirectory() as tmp:
-        P, ids, got, moved, bad = J.build(tables_dir(tmp))
+        orig = J.module                                             # 理由の直し(step_ck_plainwhy)は言葉の表を読むので、作る側では通さない(循環する)
+        J.module = lambda tab, name: types.SimpleNamespace(plain=lambda got, tab: ({}, [])) if name == "step_ck_plainwhy" else orig(tab, name)
+        global PLAN
+        P, ids, got, moved, bad = J.build(tables_dir(tmp)); PLAN = P
+        J.module = orig
+    use_k23(P, got)
     if argv:
         t = pd.read_csv(argv[0], comment="#", dtype=str, keep_default_na=False)
         for col in t.columns:
@@ -954,8 +984,8 @@ def load(argv):
     return got, bad
 
 
-OUT = TAB / "step_wd_words_v3.csv.gz"
-SHA = TAB / "step_wd_words_v3_sha.csv"
+OUT = TAB / "step_wd_words_v7.csv.gz"
+SHA = TAB / "step_wd_words_v7_sha.csv"
 
 
 def sha(p):
@@ -972,10 +1002,19 @@ def check():
     print("sha 一致", len(old), "個")
 
 
+def jst_mark(s):
+    """時刻(足は終わりの時刻)のある文に「日本時間」と 1 回だけ書く。80 字を超える時は頭の決まりの 1 文を落とす"""
+    if not re.search(r"\d+/\d+ \d\d?:\d\d", s): return s
+    head, ans = s.rsplit("→", 1)
+    out = f"{head}(日本時間)→{ans}"
+    if len(out) > LIMIT and "。" in head: out = f"{head.split('。', 1)[1]}(日本時間)→{ans}"
+    return out
+
+
 def main(argv):
     if argv == ["--check"]: return check()
     import subprocess
-    for f in ("step_wd4_k54mark.py",):                             # K54 の材料を今の表で作り直す
+    for f in ("step_wd4_k54mark.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd9_wk.py"):            # K54 と K41 の材料を今の表で作り直す
         subprocess.run([sys.executable, "-B", "-"], input=(HERE / "code" / f).read_text(), text=True, cwd=HERE / "code", check=True)
     read0, seen = pd.read_csv, {}
 
@@ -985,13 +1024,16 @@ def main(argv):
     pd.read_csv = read1
     got, bad = load(argv)
     spn = importlib.util.spec_from_file_location("wd_new", HERE / "code/step_wd6_new.py"); N = importlib.util.module_from_spec(spn); spn.loader.exec_module(N)
-    newT = N.load(TAB); N.apply(got, newT); N.register(F, sys.modules[__name__])
+    newT = N.load(TAB, PLAN, got); N.register(F, sys.modules[__name__])
     X = dict({k: rd(n) for k, n in SRC.items()}, v={})
+    for key, (item, col) in FROM_PLAN.items():
+        names = {p[col] for p in PLAN if p["項目"] == item and p["種類"] == "答え"}; assert len(names) == 1, (item, names)
+        X[key] = rd(names.pop())
     X["new"] = newT
     X["k54add"] = {r["id"]: r for r in pd.read_csv(TAB / "step_wd3_k54add.csv", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     for r in pd.read_csv(TAB / "step_wd2_values.csv.gz", comment="#", dtype=str, keep_default_na=False).itertuples():
         X["v"].setdefault((r.id, r.項目), {})[r.値の名前] = r.値
-    for key, fn in (("k54mark", "step_wd4_k54mark.csv"),):
+    for key, fn in (("k54mark", "step_wd4_k54mark.csv"), ("k54close", "step_wd11_mark.csv")):
         X[key] = {r["id"]: r for r in pd.read_csv(TAB / fn, comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     sp9 = importlib.util.spec_from_file_location("wd_fs9", HERE / "code/step_fs9_read.py"); FS9 = importlib.util.module_from_spec(sp9); sp9.loader.exec_module(FS9)
     ids = list(got["K01"])
@@ -1008,6 +1050,7 @@ def main(argv):
             s, again = f(c)
             if k == "K22" and c.tri and re.search(FS9.TYPE, s): s = re.sub(FS9.TYPE, FS9.tri(i), s)
             s = plain(re.sub(r"\s+", " ", s).strip())
+            s = jst_mark(s)
             rows.append((i, k, got[k][i], s))
             if again is None: nochk[k] += 1
             elif again != got[k][i]: diff[(k, got[k][i], again)].append(i)
@@ -1020,7 +1063,7 @@ def main(argv):
         with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as z:
             head = "# 実験。観測専用 / 売買未使用。手順WD。45項目の理由を読める言葉にした。答えは変えていない。勝ち負けは無い。作り方 code/step_wd_words.py\n"
             z.write((head + out.to_csv(index=False)).encode())
-    for f in [HERE / "code" / n for n in ("step_wd_words.py", "step_wd6_new.py")] + [OUT]: seen[f.resolve()] = sha(f)
+    for f in [HERE / "code" / n for n in ("step_wd_words.py", "step_wd6_new.py", "step_wd9_wk.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd4_k54mark.py", "step_ck_join3.py", "step_ck_swap.py")] + [TAB / "step_ck_plan3.csv", OUT]: seen[f.resolve()] = sha(f)
     SHA.write_text("file,sha256\n" + "".join(f"{p.relative_to(HERE)},{h}\n" for p, h in sorted(seen.items())))
     names = re.compile(r"step_|K\d\d|\.csv|_[a-z]{2,}|列")
     empty = out[(out.理由_言葉.str.len() < 12)]
@@ -1034,6 +1077,7 @@ def main(argv):
     print("作り直せない", dict(sorted(nochk.items())))
     print("値が無い")
     for (k, w), v in sorted(MISS.items()): print("  ", k, w, len(v), sorted(v)[:3])
+    print("K23 はつなぎを通さず表から", K23_FROM_TABLE)
     print("join", bad)
     print("K25 どれにも当てはまらない", sorted(K25_ODD))
 
