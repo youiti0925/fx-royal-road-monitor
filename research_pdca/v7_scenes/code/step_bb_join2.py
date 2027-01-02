@@ -54,6 +54,12 @@ NEW.update({"K14": ("step_fa4_k14", "K14_main"), "K14_抜けた幅pips": ("step_
             "K41_name": ("step_wk1_cols", "K41_name"), "K24_cross": ("step_wk1_cols", "K24_cross"), "逆向きの足": ("step_wk1_cols", "逆向きの足_新")})
 
 
+# 決め 69 の後の表(つないだ時の TABLE_SOURCES.csv の出どころに合わせた。2026-01-02)
+NEW = {k: (("step_gb5_cols", c) if t == "step_gb4_cols" else ("step_fs13_cols", c) if t == "step_fs12_cols" else ("step_wk2_cols", c) if t == "step_wk1_cols" else (t, c)) for k, (t, c) in NEW.items()}
+NEW.update({"K23": ("step_tr5_k23", "K23"), "K41_足の時刻": ("step_wk2_cols", "K41_足の時刻"), "線を終値で抜けた": ("step_gb5_cols", "線を終値で抜けた_新"),
+            "逆向きの足_line_理由": ("step_wk2_cols", "逆向きの足_理由")})
+
+
 def first_stage():
     L = [l for l in open(TAB / "step_ck_plan3.csv", encoding="utf-8") if not l.startswith("#")]
     P = list(csv.DictReader(io.StringIO("".join(L))))
@@ -167,7 +173,7 @@ def second_stage(x, base, T):
 def build():
     rows, base, P, src = first_stage()
     fa = load("step_ck_facts_all")
-    T = dict(atr=col("step_ea_axes", "atr_h1_pips"), gyaku=col("step_fs12_cols", "逆の型_main"), opp=col("step_k47_facts", "K47_上の逆"),
+    T = dict(atr=col("step_ea_axes", "atr_h1_pips"), gyaku=col("step_fs13_cols", "逆の型_main"), opp=col("step_k47_facts", "K47_上の逆"),
              flow=col("step_q1_flow", "場面の足の流れ"), shape=col("step_q1_flow", "場面の足の形"))
     made = None
     for i, x in rows.items():

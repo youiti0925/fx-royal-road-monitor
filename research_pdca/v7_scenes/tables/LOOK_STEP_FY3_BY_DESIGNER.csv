@@ -1,0 +1,23 @@
+picture,item,id,answer,match,what_i_saw
+docs/research/v7_scenes/step_fy/FY_L14.png,K09,X2374,×,half,入る 133.382 の売り。近くに止まった 4 時間足の線は目で見えないので × は合いそうだが、一番近い線と距離が絵に無く確かめられない。_v2 で足す
+docs/research/v7_scenes/step_fy/FY_L14.png,K31,X2374,×,yes,139.388 から 130.391 への下げの半分〜61.8% は 134.889〜135.951。入る値段はその 1.5 円下なので届いていない
+docs/research/v7_scenes/step_fy/FY_L14.png,K09,X3389,×,half,入る 134.234 の売り。直前の山 134.7・135.1 には届いていない。一番近い線と距離が絵に無い。_v2 で足す
+docs/research/v7_scenes/step_fy/FY_L21.png,K18,X5599,○,half,場面の線より急な灰色の線がたくさん見える。割れた線と割れていない線が同じ色なので、○ を目で確かめられない。_v2 で分ける
+docs/research/v7_scenes/step_fy/FY_L21.png,K39,X5599,○,yes,上の線と下の線が右へ狭まり、番号の点 6 つが線の上にある。上がりながら狭くなる形に見える
+docs/research/v7_scenes/step_fy/FY_L21.png,K20,R2196,○,yes,下げの山 2 つを結んだ線が残っていて、抜けて戻った所で買い。消えた線は無い
+docs/research/v7_scenes/step_fy/FY_L21.png,K25,R2196,○,yes,高値も安値も下がっていて、狭まる形は見えない
+docs/research/v7_scenes/step_fy/FY_L25.png,K23,R0485,×,yes,144.519 は何度も行き来していて、切りのよい値段でもない。止まった所 4 つの丸は合う
+docs/research/v7_scenes/step_fy/FY_L25.png,K23,R1768,×,yes,133.410 は止まった所が 1 つだけで、上下に何度も越えている
+docs/research/v7_scenes/step_fy/FY_L25.png,K23,R2570,○,yes,132.873 で 3 回止まり、133 円に近く、1 時間足でもはっきり見える線。抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L25.png,K23,X5249,×,yes,148.189 で止まった所 3 つの丸は合う。上の足の山谷の線ではないので × は決まりどおり
+docs/research/v7_scenes/step_fy/FY_L36.png,K29,R2431,×,yes,窓を開けて上がった先で、戻りの帯も型も役割の線も近くに無い
+docs/research/v7_scenes/step_fy/FY_L36.png,K29,X0634,×,yes,高値を更新した先の買い。3 つとも無い
+docs/research/v7_scenes/step_fy/FY_L36.png,K29,X1377,×,yes,上げの先端での売り。3 つとも無い
+docs/research/v7_scenes/step_fy/FY_L36.png,K29,X2429,○,yes,139 円台からの下げの半分戻りの帯の中で、前に支えだった帯 135.344〜135.590 の下、型の線 135.269 の下で売り。3 つが 1 円の中にそろう
+docs/research/v7_scenes/step_fy/FY_L44.png,K34,X0705,×,yes,2 つの山の高さはそろうが、間の谷が浅い。深さ 1.45 で 1.5 に足りない
+docs/research/v7_scenes/step_fy/FY_L44.png,K38,R1716,○,yes,上の線は少し下がり、下の線は上がり、右で狭まる。線に触れた点の三角の印 8 つが線の所にある
+docs/research/v7_scenes/step_fy/FY_L44.png,K39,R1716,○,yes,同じ三角。番号の点 8 つのうち線に乗らない物は 2 つまでに見える
+docs/research/v7_scenes/step_fy/FY_L72.png,K48,X1287,×,yes,8 つのうちダウの形が × なので、迷う=×
+docs/research/v7_scenes/step_fy/FY_L72.png,K48,X6400,×,yes,8 つのうち 4 つが ×
+docs/research/v7_scenes/step_fy/FY_L72.png,K50,X1036,○,yes,15 分足の山 2 つ・谷 2 つの丸がどちらも切り上がり、4 時間足の大きい波も上。買いと同じ向き
+docs/research/v7_scenes/step_fy/FY_L72.png,K50,X5784,○,yes,15 分足の山と谷が切り上がり、4 時間足も上。買いと同じ向き

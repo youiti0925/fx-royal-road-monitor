@@ -326,11 +326,37 @@ def looks():
     seen_ = P.load(); t = rd("DEFECT_LOOK_BY_DESIGNER.csv")
     t["今の絵"] = [(ROOT / r.picture).exists() and P.sha(ROOT / r.picture) in seen_.get(r.picture, ()) for r in t.itertuples()]
     return t
-def scenes(text):
-    m = re.match(r"\s*(\d+)\s*場面", text); return {f"{text}#{i}" for i in range(int(m[1]))} if m else set(text.split())
-def tally(t):
-    q = t[(t.match == "yes") & t.今の絵]
-    return [len(set().union(set(), *({f"{r.picture}:{i}" for i in scenes(v)} for r, v in zip(q.itertuples(), q[c])))) for c in ("scenes_ok", "scenes_ng")]
+def drawn():
+    """step_fx の絵の記録: (絵, 場面, 項目) -> 絵に見せた答え、絵 -> 場面の並び(上から)。"""
+    p = rd("step_fx_pic_scenes.csv"); shown = {(r.絵, r.id, r.項目): r.見せた答え for r in p.itertuples()}
+    return shown, {k: list(dict.fromkeys(g.id)) for k, g in p.groupby("絵", sort=False)}
+def scenes(text, pic, order):
+    """DEFECT_LOOK の場面の書き方 -> 場面の番号。「4 場面」「2 場面(1 段目・3 段目)」は絵の記録から出す。出せなければ None(照らせない)。"""
+    m = re.match(r"\s*(\d+)\s*場面", text)
+    if not m: return text.split()
+    ids = order.get(pic, []); rows = [int(n) - 1 for n in re.findall(r"(\d+)\s*段目", text)]
+    got = [ids[k] for k in rows if k < len(ids)] if rows else ids
+    return got if len(got) == int(m[1]) else None
+def judge(x, t):
+    """絵の例の 1 場面ずつを今の答えと照らす。項目が 2 つの行は、絵の記録がその場面に付けた項目だけで照らし、記録が無ければ 2 つとも合う時だけ数える。"""
+    shown, order = drawn(); R = []
+    for r in t[t.defect.isin(PIC)].itertuples():
+        items = r.item.split()
+        for col, want in (("scenes_ok", OK), ("scenes_ng", NG)):
+            ids = scenes(getattr(r, col), r.picture, order)
+            if ids is None: R.append((r.defect, r.picture, want, getattr(r, col), "", "", False, "照らせない(場面の番号が出せない)", r.match, r.今の絵)); continue
+            for i in ids:
+                mine = [k for k in items if (r.picture, i, k) in shown] or items
+                cur = {k: x[k].get(i, "") for k in items}; saw = {k: shown[r.picture, i, k] for k in mine if (r.picture, i, k) in shown}
+                if any(cur[k] != v for k, v in saw.items()): why = "絵の答えと今の答えが違う"
+                elif all(cur[k] == want for k in mine): why = ""
+                elif any(cur[k] == want for k in mine): why = "項目で答えが割れる(どちらの例か記録に無い)"
+                else: why = "今の答えが違う"
+                R.append((r.defect, r.picture, want, i, " ".join(f"{k}={cur[k]}" for k in items), " ".join(f"{k}={v}" for k, v in saw.items()), not why, why, r.match, r.今の絵))
+    return pd.DataFrame(R, columns=["不具合", "絵", "絵の側", "場面", "今の答え", "絵に見せた答え", "今の答えが合う", "合わない理由", "match", "絵が今のまま"])
+def tally(j):
+    q = j[(j.match == "yes") & j.絵が今のまま & j.今の答えが合う]
+    return [len(set(zip(q.絵[q.絵の側 == w], q.場面[q.絵の側 == w]))) for w in (OK, NG)]
 # 要る ○・× の場面の数。D45・D50・D70 は done_when の数。ほかは done_when に数が無いので設計の仮(D03 は固定 12 枚の代わりに 2+2)
 PIC = {"D03": (2, 2), "D14": (1, 1), "D21": (1, 1), "D35": (4, 0), "D36": (0, 1), "D39": (1, 1), "D45": (6, 0), "D48": (1, 1), "D50": (6, 6), "D70": (3, 3)}
 ASK = [("D03", "K14 を判定する足", "決め 27: 場面の足のまま。5 分足で見た答えは比べる列"), ("D35", "帯から遠い足の ○ の決め方", "今のまま ○。距離の列で比べる"),
@@ -341,10 +367,17 @@ def run(mode):
         bad, n = f(x); SKIP.clear(); SKIP.update(bad); y = dict(x); brk(y); bad2, _ = f(y)
         assert set(bad2) - set(bad) if d != "D61" or f is not c_d61_one else bad2, ("試しが × にならない", d, cond); tried += 1
         rows.append((d, cond, "機械: " + how, OK if not bad else NG, f"{len(bad)}/{n}", " ".join(map(str, bad[:3])), "" if not bad else need))
-    LK = looks()
+    LK = looks(); J = judge(x, LK); J.to_csv(T / "step_fx_look_check.csv", index=False)
+    # わざと答えを 1 つ逆にする: 数えていた場面が数から落ちる
+    r = J[(J.match == "yes") & J.絵が今のまま & J.今の答えが合う].iloc[0]; k = next(a.split("=")[0] for a in r.今の答え.split() if a.endswith("=" + r.絵の側))
+    y = dict(x); put(y, k, r.場面, NG if r.絵の側 == OK else OK); z = judge(y, LK)
+    assert sum(tally(J[J.不具合 == r.不具合])) - 1 == sum(tally(z[z.不具合 == r.不具合])), ("答えを逆にしても数が減らない", r.不具合, r.場面)
+    print("絵の照らし: 答えを逆にして落ちた", r.不具合, r.場面, k, "| 合わない場面", int((~J.今の答えが合う).sum()), "/", len(J))
     for d, (no, nn) in PIC.items():
-        q = LK[LK.defect == d]; o, g = tally(q); good = o >= no and g >= nn
+        q = LK[LK.defect == d]; o, g = tally(J[J.不具合 == d]); good = o >= no and g >= nn
         notes = [f"{Path(r.picture).name}={r.match}" for r in q.itertuples() if r.match != "yes"] + [f"{Path(r.picture).name}=見た後に描き替え/未読" for r in q[~q.今の絵].itertuples()]
+        bad = J[(J.不具合 == d) & ~J.今の答えが合う]
+        if len(bad): notes.append("今の答えと違う " + " ".join(f"{a}({b})" for a, b in zip(bad.場面, bad.今の答え)))
         rows.append((d, f"絵: 設計者が yes と書いた ○ {no}・× {nn} 場面以上", "DEFECT_LOOK_BY_DESIGNER.csv と PIC_SEEN の指紋", OK if good else NG, f"○{o}/{no} ×{g}/{nn}", " ".join(notes), "" if good else "この数の絵の行"))
     N, info = L("fxd15", "step_fx_d15.py").run(x)          # D15 は全部の LOOK の表から(指紋・見た時の答え = 今の答え)
     for r in N.to_dict("records"):

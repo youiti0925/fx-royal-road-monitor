@@ -54,9 +54,9 @@ def run(x=None, mode="plan"):
     cache = {}
     D["pic"], D["why"] = zip(*[cache.setdefault((s, b), file_ok(s, b)) for s, b in zip(D.set, D.base)])
     D["主"] = D.id.isin(main); D["same"] = (D["then"] == D["now"]) & D["now"].isin(["○", "×"])
-    D["good"] = (D.v == "yes") & (D.why == "") & D.same & D.主
+    D["合う"] = (D.v == "yes") & (D.why == "") & D.same; D["good"] = D["合う"] & D.主
     newest = D.drop_duplicates(["item", "id"], keep="last"); bad_later = set(zip(newest.item[newest.v != "yes"], newest.id[newest.v != "yes"]))
-    D.loc[[(k, i) in bad_later for k, i in zip(D["item"], D.id)], "good"] = False
+    D.loc[[(k, i) in bad_later for k, i in zip(D["item"], D.id)], ["good", "合う"]] = False
     out = []
     for (k, p), q in D[(D.v == "yes") & (D.why == "") & D.主].groupby(["item", "pic"], sort=True):
         w = q[q.good].drop_duplicates("id"); src_ = "見た時の列(git の昔の表か絵の一覧の表)" if q.set.iloc[0] not in ("FXPIC", "FR") else "絵を描いた時の控え(step_fx_pic_scenes)" if q.set.iloc[0] == "FXPIC" else "絵のマスで写した答え"
@@ -71,8 +71,12 @@ def run(x=None, mode="plan"):
     for k in ITEMS:
         w = D[(D["item"] == k) & D.good].drop_duplicates("id", keep="last"); v = x[k][x["主"]]; r = dict(項目=k)
         for a in ("○", "×"): r["主の" + a] = int((v == a).sum()); r["見た" + a] = int((w.now == a).sum()); r["足りない" + a] = max(0, min(2, r["主の" + a]) - r["見た" + a])
+        o = D[(D["item"] == k) & D["合う"] & ~D.主].drop_duplicates("id", keep="last"); u = x[k][~x["主"]]
+        for a in ("○", "×"): r["主の外の" + a] = int((u == a).sum()); r["外の見た" + a] = int((o.now == a).sum())
         need.append(r)
-    N = pd.DataFrame(need); N["足りない計"] = N["足りない○"] + N["足りない×"]; N.to_csv(T / "step_fx_d15_need.csv", index=False)
+    N = pd.DataFrame(need)
+    # つないだ表で数えた回だけ、その表の指紋を書く(step_fn_docs は指紋が違う物を読まない)
+    N["表の指紋"] = ps.sha(T / "step_ck_items3.csv.gz") if x.get("mode") == "check" else ""; N["足りない計"] = N["足りない○"] + N["足りない×"]; N.to_csv(T / "step_fx_d15_need.csv", index=False)
     drop = D[(D.v == "yes") & D.主].drop_duplicates(["set", "base"])
     return N, dict(見直しの場面=len(ch), 見直しの絵=int(ch.pic.nunique()), 見た時の答えが分からない場面=int((last["then"] == "").sum()), 絵の行=len(out), yesの絵=len(drop), 指紋などで落ちた絵=int((drop.why != "").sum()), 理由=drop.why[drop.why != ""].value_counts().to_dict())
 
