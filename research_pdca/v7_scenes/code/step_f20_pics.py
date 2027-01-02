@@ -710,7 +710,7 @@ def page(sc, ans, pno, path):
         ch = min(h - .55, 5.4); tf, marks = parts[0]
         if c == "a": views = [(tf, SPAN[tf], False, .75, 6.0, ""), (tf, 30, True, 7.5, 2.55, "直近30本を大きく")]
         elif c == "h": views = [("M5", SPAN["M5"], False, .75, 5.0, ""), ("M1", SPAN["M1"], True, 6.45, 3.3, "")]
-        elif c == "e" and is_slant(sc) and tf != "M5":
+        elif c == "e" and is_slant(sc) and tf != table("step_ee_line").set_index("id").at[sc.i, "tf"]:      # 線の足が違う時だけ、線の足の図を足す
             r_ = table("step_ee_line").set_index("id").loc[sc.i]
             n5 = sc.d.n_at(r_["tf"], sc.T) - int(np.searchsorted(np.asarray(sc.d.end[r_["tf"]], "datetime64[ns]"), utc(r_["時刻1"]), "left")) + 12
             views = [(tf, SPAN[tf], False, .75, 4.6, ""), (r_["tf"], n5, False, 5.95, 3.8, "線の両端と触れ")]

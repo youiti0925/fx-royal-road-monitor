@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+sys.path.append(str(Path(__file__).resolve().parent))          # step_fb5 などは隣の部品を名前で読む
 import picture_gate as PG  # noqa: E402
 
 H24, H1_ = pd.Timedelta("24h"), pd.Timedelta("60min")
