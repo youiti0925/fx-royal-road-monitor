@@ -12,7 +12,7 @@ import step_kb_build as KB
 import step_kc_wave as KC
 
 SCENES, ANS, OUT = V / "tables/step_kb_scenes.csv.gz", V / "tables/step_kb_answer.json", V / "tables/step_kb_trades.csv.gz"
-SHA = "8ebfd70f7962d077e536c0f2a9f3ac64ae1a6ca443313aebf72396abf3340ca8"  # 追記 44 で固定
+SHA = "9da5d472f7c6094273ae2277c6dfe13d8f5df406c2f8408dae975fe425e1576a"  # 追記 44 で固定
 B = next(getattr(E, n) for n in ("Bars", "Book", "M1") if hasattr(E, n))(KB.A.load()[0])
 
 

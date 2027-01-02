@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順KB: 追記 41B の入る場面 4 つ(F1 だまし返し・F2 はね返り・F3 抜けた次の足・F4 手前のもみ合い)の場面表。勝ち負けは作らない・数えない。
-線は王道と同じ線の表(scene_lines_halfyear・2y_extra)。まとめ = items45.ranked、1 分足の確かめ = step_bj_e2.e2_find、損切り = step_ei.line_stops(s6)、利確 = step_rc2_forms.targets、
+線は王道と同じ線の表(scene_lines_halfyear・2y_extra)。まとめ = この中の line_order、1 分足の確かめ = step_bj_e2.e2_find、損切り = step_ei.line_stops(s6)、利確 = step_rc2_forms.targets、
 2 倍 = step_ei.ratio、重ならない = step_bn_events.holding(形ごと)。
 python3 -B step_kb_build.py cand                 形ごとの合図(線の表から)
 python3 -B step_kb_build.py price 秒 番目 全部   入る所・損切り・利確(続きから)
@@ -26,11 +26,13 @@ read = J.read
 FORMS = ("F1", "F2", "F3", "F4")
 START, END = np.datetime64("2022-02-11", "ns"), np.datetime64("2024-02-01", "ns")
 EPS = 1e-9
+RANK = {"1": 0, "2": 1, "3": 1, "4": 2, "5": 2}      # items45.RANK と同じ(5 は水平)
+TF_UP = dict(H4=0, H1=1, M15=2, M5=3)
 MAX_BARS = 48          # F1: 抜けてから内側へ戻るまで待つ 5 分足の本数(主が抜けの後を追う長さ after_break.MAX_BARS)
 BOX_N, BOX_ATR = 6, 2.0  # F4: もみ合い 6 本以上(追記 41)。幅 = 5 分足 ATR×2(主の横ばい L6 と同じ数)
 TOUCH_N = 6            # F2: 触れてから離れるまでの線の足の本数(読みの touch_events の TOUCH_N)
 NOTE = ("# 実験。観測専用 / 売買未使用。手順KB(追記 41B)の入る場面。勝ち負けは無い。作り方 code/step_kb_build.py。"
-        " AI の仮: ①まとめ = 同じ合図の時刻・同じ向きで 1 つ。線は items45.ranked(戻りで触れた値段はどの線も無い扱い: 斜め→首→水平、上の足、値段の小さい方)。"
+        " AI の仮: ①まとめ = 同じ合図の時刻・同じ向きで 1 つ。線は 斜め→首→水平、上の足、買いは値段の小さい方・売りは大きい方(items45.ranked の順で値段だけ向きで裏返した。戻りで触れた値段の近さは使わない)。"
         "②F1: 抜けた足の後 48 本までの 5 分足の終値が線の内側(0 より中)へ戻った時が合図。底探しの始まりは抜けた足。"
         "③F2: 線の表の種類 5(水平の線で止まって返した・4 時間足の流れと同じ向きだけ)。触れてから合図まで 5 分足の終値が線の反対側へ 3 pips より出ていない物。"
         "④F4: 抜けた足の前の 5 分足 6 本以上が、終値の幅 5 分 ATR×2 の中で、終値が線の内側 ATR×2 以内。抜けた足の終値がその高値(売りは安値)も越える。"
@@ -115,22 +117,21 @@ def cand():
 _IT = []
 
 
+def line_order(r, sg):
+    """斜め→首→水平、上の足、値段は買いなら小さい方・売りなら大きい方(上下を裏返しても同じ線になる)、次に a_t・b_t・種類。"""
+    return (RANK[r.type], TF_UP.get(r.tf, 9), sg * float(r.line_px), r.a_t, r.b_t, r.type)
+
+
 def grouped():
-    """同じ合図の時刻・同じ向きを 1 つに(主の items45.ranked)。-> {(形, 番号): 合図の行}"""
-    IT = _load("kb_items45", "items45.py"); IT.touch_gap = lambda *_a: float("inf")
+    """同じ合図の時刻・同じ向きを 1 つに。並べ方(line_order)は items45.ranked と同じ順で、値段だけ向きで裏返す。-> {(形, 番号): 合図の行}"""
     R = lines(); key = {(r.p, r.id, r.line_id): r for r in R.assign(p=R.p).itertuples(index=False)}
-    rank = dict(IT.RANK, **{"5": 2})
     C = pickle.loads((WORK / "cand.pkl").read_bytes()); out = {}
     for f in FORMS:
         G = {}
         for x in C[f]: G.setdefault((x["sig"], x["sg"]), []).append(x)
         for n, ((sig, sg), xs) in enumerate(sorted(G.items())):
             rows = [key[(x["p"], x["scene"], x["line_id"])] for x in xs]
-            k = 0
-            if len(rows) > 1:
-                g = pd.DataFrame([r._asdict() for r in rows]); top = IT.ranked(None, None, g, sg, rank)[0]
-                k = next(k for k, r in enumerate(rows) if (r.p, r.id, r.line_id) == (top.p, top.id, top.line_id))
-            x, rep = xs[k], rows[k]
+            k = min(range(len(rows)), key=lambda i: line_order(rows[i], sg)); x, rep = xs[k], rows[k]
             out[(f, n)] = dict(x, 形=f, 線の数=len(xs), 線=rep._asdict())
     return out
 
