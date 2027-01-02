@@ -2,6 +2,7 @@
 形 = ピンバー(ひげ ≧ 値幅A×0.5・実体の2倍以上・反対のひげの2倍以上)か、片側の長いひげ(ひげ > 実体・ひげ ≧ A×0.5・反対側は「実体より長くて A×0.5 以上」ではない)。
 長短の比べは 0.0001 円の整数(決め 52)。当てる所:K24 のピンバー、K41 のひげの足、逆向きの足の逆のひげ、K42_戻りの後 の「逆の長いひげなし」。
 K24 の「帯の外で閉じたひげの足」・大きい足・包み足・はらみ足は変えない。前の答え = step_wk1_cols。勝ち負けは読まない。入る時刻より後の足は使わない。
+決め 85:どの形の足でも、終値がその時の線から入る向きと逆の側へ帯の幅より外にある足は、反転の足に数えない(次の足を見る)。当てる所:K24 と、K40 の足を使わない行の K41。K40 は変えない。
 K41 が読む K40 の表の名前は step_ck_swap.GB。下書きで試す時は環境変数 WK2_GB に表の道を入れる。
 python3 -B step_wk2.py part 秒 / table / check 秒 / blind / bars / osc / diff3   (表は scratch に書く)"""
 import gzip, hashlib, importlib.util, os, pickle, sys, time
@@ -21,7 +22,12 @@ SWAP = L("wk2_swap", "step_ck_swap.py")
 GB = os.environ.get("WK2_GB") or str(H / "tables" / f"{SWAP.GB}.csv.gz")      # K40 の表(絶対の道)
 GBNAME = Path(GB).name.split(".")[0]
 TAG = "" if GB == str(H / "tables/step_gb4_cols.csv.gz") else "_" + hashlib.sha256(Path(GB).read_bytes()).hexdigest()[:8]
-OUT = W / f"step_wk2_cols{TAG}.csv.gz"; PART = W / f"part{TAG}.pkl"; ALT = W / f"alt{TAG}.pkl"
+OUT = W / f"step_wk2_cols{TAG}_85.csv.gz"; PART = W / f"part{TAG}_85.pkl"; ALT = W / f"alt{TAG}_85.pkl"
+
+
+def far(c, line, w, sg):
+    """決め 85:終値が線から入る向きと逆の側へ、帯の幅より外。"""
+    return sg * (float(c) - line) < -w - 1e-9
 
 
 def shape(o, h, l, c, A, side):
@@ -43,7 +49,7 @@ def signs_from(J, sg, line, w, start, n, tset):
         k = J.candle(j)
         if k["engulf"] == sg: out.append((j, "b"))
         if k["colour"] == sg and k["body"] >= 2 - EPS: out.append((j, "c"))
-    return out
+    return [x for x in out if not far(c[x[0]], line(x[0]), w, sg)]          # 決め 85
 
 
 def against(E, T, sg, floor):
@@ -76,11 +82,16 @@ def env():
 
         class B3(Base):
             rule = True
+            scene = None          # 決め 85:K40 の足を使わない行の (線, 帯の幅)
 
             def shapes(self, tf, j, sg):
                 if not self.rule: return super().shapes(tf, j, sg)
                 raw, ratio = FD.Bars.shapes(self, tf, j, sg)
-                df, atr = self.tf(tf); o, h, l, c = (float(df[q].iat[j]) for q in "ohlc"); s = shape(o, h, l, c, float(atr[j]), sg); side = "下" if sg > 0 else "上"
+                df, atr = self.tf(tf); o, h, l, c = (float(df[q].iat[j]) for q in "ohlc")
+                if self.scene:
+                    line, w = self.scene; end = E["J"].b5["end"]; t = E["V"].end[tf][j]; k = int(np.searchsorted(end, t)); assert end[k] == t
+                    if far(c, line(k), w, sg): return [], ratio
+                s = shape(o, h, l, c, float(atr[j]), sg); side = "下" if sg > 0 else "上"
                 head = [f"{side}ヒゲピンバー"] if s == "pin" else [f"片側の長い{side}ヒゲ"] if s else []
                 self.seen.append((tf, j, wick(o, h, l, c, sg), wick(o, h, l, c, sg) / (float(atr[j]) * 10000)))
                 return head + [x for x in raw if "ヒゲ" not in x], ratio
@@ -93,7 +104,11 @@ def one(E, i, rule=True, check=True):
     FD = E["FD"]; FD.signs_from = signs_from if rule else E["old_signs"]; E["bars"].rule = rule
     E["src"] = E["src_new"] if rule else E["src_wk1"]          # 決めを外す時は wk1 と同じ K40
     W1.against, W1.after_return = (against, after_return) if rule else E["wk1"]
+    E["bars"].scene = None
+    if rule and E["src"].at[i, "K40_side"] != OK:
+        p = F7.core(E, i); E["bars"].scene = (p["line"], p["w"])
     o = W1.one(E, i, check=check)
+    E["bars"].scene = None
     if rule and o["K24_時刻"] and ("ピンバー" in o["K24_足"] or "片側の長いひげ" in o["K24_足"]):          # 十字の印はどちらの名前でも同じ式(受け入れる形は 1 つ)
         b = E["J"].b5; j = int(np.searchsorted(b["end"], ns(o["K24_時刻"]))); op, h, l, c = (float(b[k][j]) for k in "ohlc")
         o["K24_cross"] = OK if min(min(op, c) - l, h - max(op, c)) > abs(c - op) + EPS else NG
@@ -123,7 +138,7 @@ def table():
     X["逆向きの足_新"] = X["逆向きの足"]; X = X.reset_index()
     line = L("wk2_marks", "step_marks.py").write_head(H / "tables", [("step_wk1_cols", list(old.columns[1:])), ("step_fr7_cols", ["戻りの始まり", "確かめた足", "抜けの始まり"] if "抜けの始まり" in rd("step_fr7_cols.csv.gz").columns else ["戻りの始まり", "確かめた足"])])
     gbc = ["K40_新", "K40_足の時刻", "K40_足の分足"]; line += f" {GBNAME}[{','.join(gbc)}]={L('wk2_marks2', 'step_marks.py').mark(GB, gbc)}"
-    head = line + f" / K41 が読んだ K40 = {GBNAME}。実験・観測専用。勝ち負けは読んでいない。手順WK2(決め 76)。_前 = step_wk1_cols の答え。_下限なし の列は wk1 のまま。作り方 code/step_wk2.py\n"
+    head = line + f" / K41 が読んだ K40 = {GBNAME}。実験・観測専用。勝ち負けは読んでいない。手順WK2(決め 76・85)。_前 = step_wk1_cols の答え。_下限なし の列は wk1 のまま。作り方 code/step_wk2.py\n"
     OUT.write_bytes(gzip.compress((head + X.fillna("").to_csv(index=False)).encode(), mtime=0)); print(len(X), "行", OUT)
     for name, q in (("全部", X), ("主", X[X.組 == "主"])):
         for c in ("K24", "K41", "逆向きの足", "K42_戻りの後"):
@@ -166,7 +181,7 @@ def check(sec):
                 if out and tail > EPS and tail >= .5 * abs(c - o) - EPS and round(tail * 10000) + 1e-6 >= .5 * atr * 10000: got.append("帯の外")
                 if Lo[m] <= v + w + EPS and Hi[m] >= v - w - EPS and kind(o, h, l, c, atr, sg): got.append("ひげ")
                 if K["engulf"] == sg or (K["colour"] == sg and K["body"] >= 2 - EPS) or (out and K["inside"] and K["colour"] == sg): got.append("ほか")
-                if got:
+                if got and not sg * (c - v) < -w - 1e-9:
                     k24 = OK; hits.append(m)
                     cross = "" if "ひげ" not in got else OK if min(min(o, c) - l, h - max(o, c)) > abs(c - o) + EPS else NG
                     break
@@ -175,6 +190,9 @@ def check(sec):
             tf = {"5分足": "M5", "15分足": "M15"}[g["足の分足"]]; js = [int(np.searchsorted(d.end[tf], ns(g["足の時刻"])))]
         elif k24 == OK: tf, js = "M5", range(sd, nd)
         else: tf, js = "M5", [nd - 1]
+        if g["K40_side"] != OK:          # 決め 85(別の書き方):線の値を足の終わりの時刻の 5 分足で読む
+            lf = F.line_for(E, i, sg); br = E["br"]; ww = F7.F5.band(E["C"], "M5" if br.at[i, "線の種類"] == "水平" else br.at[i, "線の足"], T)
+            js = [j for j in js if not sg * (float(d.arr[tf][3][j]) - lf(int(np.flatnonzero(end == d.end[tf][j])[0]))) < -ww - 1e-9]
         k41 = OK if any(any(feats(tf, j, sg)[:4]) for j in js) else NG
         f = feats("M5", nd - 1, -sg); A = float(d.X["atr"]["M5"][nd - 1]); o, h, l, c = (d.arr["M5"][q][nd - 1] for q in range(4))
         ag = "有" if (f[4] == -sg and float(f"{abs(c - o) / A:.2f}") >= 1.0) or kind(o, h, l, c, A, -sg) else "無し"

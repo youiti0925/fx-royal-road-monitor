@@ -146,6 +146,28 @@ def run(budget, k, n, off=False):
     p.write_bytes(pickle.dumps(mine)); print("済", len(mine), f"{time.time() - t0:.0f}秒", flush=True)
 
 
+def note53(Z):
+    """首の線の場面で、場面の首の型でない型を見ている行の K38_理由 に、決め 53 と首の型が落ちた数字を足す(答えは替えない。D70)。"""
+    c, old, _Y, d, _d2, _X, _T3, _base = G.context(); F.patch(True); n = 0
+    Z = Z.set_index("id")
+    for i in sorted(c["N"]):
+        r = c["G"].loc[i].to_dict(); c2 = G.fix_scene(d, r, c); q = c2["Q"][i]; sc = G.cands(d, r, c2)[0]; t, _rl, _why = G.choose(d, r, c2, old[i])
+        if t and S2.sig(t) == S2.sig(sc): continue
+        a, w = S4.k38(d, r, sc); assert a == NG, (i, w)                     # 形を通る首の型を別の型に替えた行は無い
+        top = "山" in q["name"] or q["name"] == "三尊"; tf = q["tf"]; lim = []
+        if not q["extreme"]:
+            first = int(np.searchsorted(d.end[tf], np.datetime64(q["tops"][0][0], "ns"))); seg = d.arr[tf][1 if top else 2][max(first - 20, 0):first]
+            px = [p for _t, p in q["tops"]]; tip = max(px) if top else min(px); ext = float(seg.max() if top else seg.min())
+            lim.append(f"左の20本の{'高値' if top else '安値'} {ext:.3f} が型の{'高値' if top else '安値'} {tip:.3f} を {abs(ext - tip) * 100:.1f}pips 越える")
+        if q["head"] is not None and q["head"] < .5 - read.EPS: lim.append(f"頭が肩より {q['head']:.2f}ATR(0.5 以上が要る)")
+        if q["broke"]: lim.append("崩れている")
+        assert lim, (i, w)
+        tail = "決め 53 で、形も抜けも通る別の型を見る" if G.passes(d, r, t) else "形も抜けも通る型は無く、決め 53 の「無ければ今の順」で抜けが○の型を見る"
+        Z.at[i, "K38_理由"] += f"。場面の首の型({q['name']} {tf}足)は形の決まりを通らない({'・'.join(lim)})ので、{tail}"; n += 1
+    F.patch(False); F.LOG.clear(); print("決め 53 の文を足した行", n)
+    return Z.reset_index()
+
+
 def table(off=False):
     """fs11 の table() と同じ作り方。出す先は scratch。_前 は fs12 の答え、_決め は 74。"""
     path = OUT / "step_fs13_off.csv.gz" if off else C.TAB / "step_fs13_cols.csv.gz"
@@ -158,6 +180,7 @@ def table(off=False):
     assert list(Z.columns) == ["id", *A.columns]
     for k in KS:
         Z[f"{k}_前"] = A[f"{k}_main"].reindex(Z.id).to_numpy(); Z[f"{k}_決め"] = np.where(Z[f"{k}_main"] != Z[f"{k}_前"], "81" if k == "K25" else "74", "")
+    if not off: Z = note53(Z)
     path.write_bytes(gzip.compress((head + Z.to_csv(index=False)).encode(), mtime=0))
     if off:
         cols = [x for x in A.columns if not x.endswith(("_前", "_決め"))]

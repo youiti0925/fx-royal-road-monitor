@@ -34,3 +34,9 @@ research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,35d46a9cf6e8332d,2027-01-02T
 research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,d24d7fc504baff57,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版から替わったのは K41 の 16 行だけ(答え ×→○ 3)で、全部 gb5 の K40 が替わった行と AI が数えた。生の足からの計算し直しは係が確かめ中
 research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,5adf3d49d0702403,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版(_gb4)から替わったのは K41 の理由・時刻・名前だけで、○× は 0 行と AI が数えた
 research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,f2cf0be09941ecd5,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。替わったのは K40_先からの距離 90 行だけで、gb5 の K40 が替わった行の中と AI が数えた
+research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,a459117919731c99,2027-01-02T06:18:23,決め 53 の理由の文を 8 行に足した版。前の版(_v1)との違いは K38_理由 の 8 行だけで、答えの列は 0 と AI が数えた
+research_pdca/v7_scenes/tables/step_dd9_after_0.csv.gz,f4d1c67c520efedc,2027-01-02T06:20:25,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_dd9_after_1.csv.gz,f59cc6145376e593,2027-01-02T06:20:25,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_dd9_after_2.csv.gz,40e5075463d5628b,2027-01-02T06:20:26,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
+research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,708e55f2c3d81431,2027-01-02T06:26:42,決め 53 の理由の文を 8 行に足した版(書き方を「決め 53」にそろえた)。_v1 との違いは K38_理由 の 8 行だけで答えの列は 0 と AI が数えた
+research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,7a536f4727104a0b,2027-01-02T06:28:45,決め 85(線の向こう側で閉じた足は返した足に数えない)の版。_no85 との違いは 5 行(主 R1341 R2581)だけと AI が数えた。別の書き方は係が全 2892 行で違い 0
