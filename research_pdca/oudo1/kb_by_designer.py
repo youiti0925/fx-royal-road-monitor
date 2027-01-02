@@ -37,7 +37,7 @@ def count():
     def run(x):
         o = pd.DataFrame([dict(zip(("出た時刻", "出た値段", "理由", "R"), walk(r, r["入る時刻_utc"], float(r["入る値段"]), float(r["損切り"]), float(r["利確"])))) for r in x.to_dict("records")], index=x.index)
         return pd.concat([x, o], axis=1)
-    judge = lambda y: KC.judge_c2(y["入る時刻_utc"].values.astype("datetime64[m]").astype(np.int64), y.R.to_numpy(float), 4000)
+    judge = lambda y: KC.judge_c2(pd.to_datetime(y["入る時刻_utc"]).values.astype("datetime64[m]").astype(np.int64), y.R.to_numpy(float), 4000)
     for f in ("F1", "F2", "F3", "F4"):
         y = run(X[(X["形"] == f) & (X["入る時刻_utc"] < CUT)]); n = len(y); y = y[(y["出た時刻"] != "") & (y["出た時刻"] < CUT)]
         res[f] = judge(y) | dict(またいで外した=n - len(y), 勝=int((y.R > 0).sum())); keep.append(y)
