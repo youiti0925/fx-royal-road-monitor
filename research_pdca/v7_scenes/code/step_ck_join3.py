@@ -4,6 +4,7 @@ python -B step_ck_join3.py --join     問題が0の時だけ step_ck_items3.csv.
 python -B step_ck_join3.py --selftest 理由・内訳が ○× と別の元だと止まる事などを、仮の小さい表で確かめる
 表の名前・列の名前はこのプログラムに書かない(設定の表の列の見出しと id だけを知っている)。"""
 import gzip
+import re
 import hashlib
 import importlib.util
 import io
@@ -202,7 +203,21 @@ SHAPES = ("e2", "c", "c_cf")
 RECORD = {"step_fz_marks": ("足が無くて遅れた分", "理由_足欠け", "合図の足から入るまでの分", "理由_分", "山の内側へ戻っている", "理由_戻り", "入る値段と山の差pips", "理由_値段差", "戻った1分足の数", "理由_戻り足数")}
 NAMES = "step_fs8_names"          # 型の名前(縦持ち: id・型を見る項目・前の名前・新しい名前)。記録の列。○× は変わらない
 EXTRA = {}                        # 表の行をそのまま 1 id 1 欄にまとめた記録の列
+NG = "×"
+NOTES = []                        # 止めないで出す照らし
 BEFORE = {}                       # 前の値の列
+LASTP = {}                        # つなぎに使った設定(作り直しの確かめで同じ物を使う)
+WHY = {"K27": "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27の足", "K42": "抜けの始まり+前に外で閉じた本数+K42_確認の足の時刻"}
+NEXT = {  # 表: (答えを替える項目, 理由の文だけ替える項目, 値の列)
+    "step_gb2_cols": (("K09", "K31", "K40", "K36", "K29", "K30", "ax_fib", "ax_flip"), (), ("K09_main_届いた物=K09_届いた物_新", "軸_戻り距離pips", "軸_役割の線距離pips=軸_役割の線距離pips_新", "K36_日足の帯も入れる", "ax_flip_日足の帯も入れる", "K30_日足の帯も入れる", "K29_日足の帯も入れる")),      # 後の4つは比べる列
+    "step_it2_cols": (("K18", "K45"), ("K44",), ()),      # K45 が変わると 2 段目の K47〜K50 も変わる
+    "step_fr5_brk": (("K27", "K42"), (), ()),
+    "step_fr6_cols": (("K20", "K24", "K41", "K43"), ("K28",), ()),
+    "step_fs11_cols": (("K25", "K33", "K34", "K38", "K39", "逆の型"), (), ("K38_name", "K38_side", "K38_kind", "K38_dir", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_main", "K33_main_状態", "型の線までATR", "軸_型の値段", "軸_型_距離pips", "軸_型の近さ", "K25_state", "K25_内訳")),
+    "step_tr_k23k22": (("K22", "K23"), (), ()),
+    "step_tr2_k06k01": (("K06", "K01"), (), ("K01_味方の数", "K01_逆の数")),      # K47〜K49 の列は答えに使わず照らすだけ(check_k01)
+    "step_tr_k57": (("K57",), (), ()),                                            # K57_前 はこの表の物(元の step_fr_cols の K57_前 とは別の意味)
+}
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
            "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX")}
@@ -210,7 +225,7 @@ WHY27 = "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K2
 WHY42 = "抜けの始まり+前に外で閉じた本数+K42_確認の足の時刻"
 
 
-def newer(tab, P, ids, bad):
+def newer(tab, P, ids, bad, before=None):
     """後から来る表を設定に差し込む。行が足りない・id が違う・列が無い・言葉が違う時は bad に足す(つながない)。"""
     USED.clear(); BEFORE.clear(); P = [dict(x) for x in P]; base = {i for v in ids.values() for i in v}
 
@@ -237,13 +252,10 @@ def newer(tab, P, ids, bad):
         P[:] = [x for x in P if not (x["項目"] == k and x["形"] == sh and x["種類"] == "値")]
         P.append({**{c: "" for c in P[0]}, "項目": k, "種類": "値", "形": sh, "元の表": table, "列": col, "決まり": note})
 
-    t, full = open_("step_fr5_brk", ("e2",), ("K27_main", "K42_main", *WHY27.split("+"), *WHY42.split("+")))
-    if t is not None:
-        for k, why in (("K27", WHY27), ("K42", WHY42)):
-            for x in rows(k, full): x.update(元の表="step_fr5_brk", 列=f"{k}_main", 理由の表="step_fr5_brk", 理由の列=why, 理由の答えの列=f"{k}_main")
 
-    old = [x for x in P if "step_fs4_cols" in (x["元の表"], x["理由の表"], x["内訳の表"])]
-    need = {x["列"] for x in old if x["元の表"] == "step_fs4_cols"} | {c for x in old if x["理由の表"] == "step_fs4_cols" for c in x["理由の列"].split("+") if c}
+    old = [x for x in P if {"step_fs4_cols", "step_fs9_cols"} & {x["元の表"], x["理由の表"], x["内訳の表"]} and x["項目"][:3] in ("K33", "K34", "K38", "K39") and x["種類"] in ("答え", "値")]
+    FS = ("step_fs4_cols", "step_fs9_cols")
+    need = {x["列"] for x in old if x["元の表"] in FS} | {c for x in old if x["理由の表"] in FS for c in x["理由の列"].split("+") if c}
     near = ("軸_型の値段", "軸_型_距離pips", "軸_型の近さ")
     names = ("K38_name", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_dir")        # fs9 で型の名前が新しくなる値の列。前の値は _前 に残す
     t, full = open_("step_fs9_cols", SHAPES, (*sorted(need), *near, *names)) if old else (None, ())
@@ -265,7 +277,8 @@ def newer(tab, P, ids, bad):
         for sh in full:
             for c in near: value(c, sh, "step_fs9_cols", c, "軸Bの近さ(2 段目の K29・K30・ax_pat が読む)")
             for c in names:
-                for x in rows(c, (sh,), "値"): value(c + "_前", sh, x["元の表"], x["列"], "前の名前の値")
+                for x in rows(c, (sh,), "値"):
+                    if x["元の表"] not in FS: value(c + "_前", sh, x["元の表"], x["列"], "前の名前の値")
                 value(c, sh, "step_fs9_cols", c, "型の名前が新しい方")
         f = next((q for q in (tab / "step_ee_marks.csv.gz", tab / "step_ee_marks.csv") if q.exists()), None)
         if f is not None:                                             # K38_dir の前の値(つないだ事が無い列。無い行は空)
@@ -337,16 +350,185 @@ def newer(tab, P, ids, bad):
             for x in rows("K09", full): x.update(元の表=name, 列="K09_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K09_理由", 理由の答えの列="K09_main")
             for x in rows("K40", full): x.update(元の表=name, 列="K40_side2", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K40_side2_理由", 理由の答えの列="K40_side2")
             for sh in full: value("K09_main_届いた物", sh, name, "K09_main_届いた物", "届いた線の材料")
+    if any(x["項目"] == "K50" and x["種類"] == "二段" for x in P):       # K50 の問1 の材料
+        t, full = open_("step_q1_flow", SHAPES, ("場面の足の流れ", "場面の足の形"))
+        if USED["step_q1_flow"] is None: bad.append("新しい表 step_q1_flow がまだ無い(場面の足の流れ・場面の足の形が無い。K50 の問1 は作らない)")
+        for sh in full or ():
+            if t is not None:
+                for c in ("場面の足の流れ", "場面の足の形"): value(c, sh, "step_q1_flow", c, "K50 の問1 の材料")
+    if before is None or not any(x["項目"] == "K31" and x["種類"] == "答え" for x in P): return P
+
+    # 次の元(TWO_RULES)。無ければ止まる。「前の答え」が今のつなぎの答えと 1 行でも違えば止まる(古い元から作っていないかの確かめ)
+    for name, (items, texts, values) in NEXT.items():
+        if name == "step_it2_cols":                                   # 決め44: it3(it2 に平均線・問4 を足した版)が元。出来るまでは it2 で試せる(止まる)
+            if (tab / "step_it3_cols.csv.gz").exists() or (tab / "step_it3_cols.csv").exists(): name = "step_it3_cols"
+            else: bad.append("新しい表 step_it3_cols がまだ無い(平均線・問4。今は step_it2_cols で試している)")
+        cols = ["id"]
+        pairs = [(v.split("=")[0], v.split("=")[-1]) for v in values]       # (つなぎの列, 元の表の列)
+        t, full = open_(name, ("e2",) if name == "step_fr5_brk" else SHAPES, [c for _, c in pairs])
+        if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い({'・'.join(items + texts)})")
+        if t is None: continue
+        t = t.set_index("id", drop=False)
+        for k in items + texts:
+            ans = next((c for c in (f"{k}_main", f"{k}_新", k) if c in t), None)
+            why = WHY.get(k) if name == "step_fr5_brk" else next((c for c in (f"{k}_理由", f"{k}_main_理由", f"{k}_文") if c in t), None)
+            prev = next((c for c in (f"{k}_前", f"前の_{k}_main", f"前の_{k}", f"{k}_main_前") if c in t), None)
+            miss = [w for w, c in (("前の答え", prev), ("理由", why)) if c is None] + (["答え"] if k in items and ans is None else [])
+            if miss: bad.append(f"新しい表 {name}: {k} の列が無い({'・'.join(miss)})"); continue
+            for sh in full:
+                if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
+                d = [i for i in ids[sh] if before[k].get(i, "") != t.at[i, prev]]
+                if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {k}/{sh} {len(d)}行 {d[:3]}")
+                for x in [x for x in P if x["項目"] == k and x["形"] == sh and x["種類"] in ("答え", "二段")]:
+                    if k == "K06" and "分からない" not in x["許す言葉"]: x["許す言葉"] += "|分からない"      # 決め43: 足の無い日をまたぐと 24 時間の動きを測れない
+                    if k in texts: x.update(理由の表=name, 理由の列=why, 理由の答えの列=ans or prev)
+                    else: x.update(種類="答え", 元の表=name, 列=ans, 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列=why, 理由の答えの列=ans)
+        for sh in full:
+            for c, tc in pairs: value(c, sh, name, tc, "次の元の値")
+        if name == "step_it3_cols":
+            for c in ("平均線", "問4"):
+                if f"{c}_新" not in t or f"{c}_前" not in t: bad.append(f"新しい表 {name}: {c} の列が無い({c}_新・{c}_前)"); continue
+                for sh in full:
+                    d = [i for i in ids[sh] if before.get(c, {}).get(i, "") != t.at[i, f"{c}_前"]]
+                    if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {c}/{sh} {len(d)}行 {d[:3]}")
+                    value(c, sh, name, f"{c}_新", "次の元の値")
+        if name == "step_gb2_cols":       # 軸は GB2 がこの答えから作る。前の軸の表(step_ea_axes)との照合は外す(gb_k31 の受け口と同じ)
+            P = [x for x in P if not (x["項目"] in items and x["種類"] == "照合")]
     return P
 
 
-def build(tab):
+TYPES = "(上昇三角|下降三角|対称三角|上昇ウェッジ|下降ウェッジ)"
+
+
+def rename_text(tab, got):
+    """型の抜けの理由(記録の列)の型の名前を step_fs8_names の新しい名前にする(照らし方は step_fs10_stale と同じ: 初めに出る名前)。"""
+    t = load(tab, NAMES); c = got.get("型の抜けの理由")
+    if t is None or not c or not {"id", "前の名前", "新しい名前"} <= set(t.columns): return
+    new = t.drop_duplicates(["id", "前の名前"]).set_index(["id", "前の名前"])["新しい名前"].to_dict()
+    for i, v in c.items():
+        m = re.search(TYPES, v)
+        if m and new.get((i, m[1])): c[i] = v.replace(m[1], new[i, m[1]])
+
+
+RH3_ANSWER = "○"   # step_rh3_one_answer の理由を書いた時の答え(表に答えの列が無いのでここに置く。4 つとも全行○だった)
+
+
+def check_rh3(tab, ids, got, bad):
+    """三角の「全部同じ」の理由(step_rh3_one_answer)が、つないだ答えと食い違えば止まる。"""
+    c = load(tab, "step_rh3_one_answer")
+    if c is None: return
+    for r in c.itertuples():
+        sh = r.where.split("=", 1)[-1]
+        if sh not in ids or r.column not in got: continue
+        d = [i for i in ids[sh] if got[r.column].get(i) != RH3_ANSWER]
+        if d: bad.append(f"{r.column}/{sh}: 全部{RH3_ANSWER}の理由(step_rh3_one_answer)があるのに違う答え {len(d)}行 {d[:3]}")
+
+
+def keep_reason(got, before):
+    """次の元の理由の欄が空で、答えが今のつなぎと同じ行は、今の理由を残す(GB2 の K36 は変わらない行の理由が空)。"""
+    if before is None: return
+    for name, (items, texts, _) in NEXT.items():
+        for k in items:
+            why = got.get(f"{k}_理由")
+            if not why: continue
+            for i, w in why.items():
+                if not w and got.get(k, {}).get(i) == before.get(k, {}).get(i): why[i] = before.get(f"{k}_理由", {}).get(i, "")
+
+
+def drop_stale_reason(got):
+    """逆向きの足の理由(step_fc_cols の前の決め方の文)が今の 有・無 と合わない行。
+    文に書いてある足の時刻・実体・ひげ(step_fc2_cols と同じ直前の 5 分足)から、ひげが実体以下なら今の決まりの文にする。それ以外は空(理由なし)。"""
+    v, w = got.get("逆向きの足"), got.get("逆向きの足_line_理由")
+    if not v or not w: return
+    for i, t in w.items():
+        if not t or ("有" if t.startswith("逆向きの") else "無し") == v.get(i): continue
+        m = re.search(r"(5分足[0-9\-T:]+): 実体([0-9.]+)ATR(\([^)]*\)) 逆向きのひげ([0-9.]+)ATR", t)
+        ok = m and v.get(i) == "無し" and float(m[4]) <= float(m[2])
+        w[i] = f"逆向きの足は無い。{m[1]}: 実体{m[2]}ATR{m[3]} 逆向きのひげ{m[4]}ATR(実体より長くない)" if ok else ""
+
+
+NEED_MARKS = {"step_gb2_cols": ("step_fr6_cols", "step_fs11_cols"), "step_fr6_cols": ("step_gb2_cols",)}   # 表: 印に必ず入る元の表
+
+
+def check_marks(tab, P, bad):
+    """元の表の 1 行目の「使った列の印」(code/step_marks.py)が今の表と違えば止まる。互いに読む表は印が無くても止まる。"""
+    M = module(tab, "step_marks")
+    names = {x["元の表"] for x in P if x["元の表"]} | {x["理由の表"] for x in P if x["理由の表"]} | set(USED)
+    for name in sorted(names):
+        f = tab / f"{name}.csv.gz"
+        if not f.exists(): continue
+        head = M.read_head(f); listed = {n for n, _, _ in head}
+        for src in NEED_MARKS.get(name, ()):
+            if src not in listed: bad.append(f"{name}: 印が無い({src} のどの列を使ったか)")
+        for src, cols in (M.check(f, tab) or []):
+            bad.append(f"{name}: 使った {src} の列 {','.join(cols)} が今の表と違う(作り直しが要る)")
+
+
+def k48_c_reason(tab, ids, got):
+    """三角の確かめる前の行(形=c)の K48 が全部×の時の理由。数はここで数える(手で書かない)。"""
+    if "c" not in ids or {got.get("K48", {}).get(i) for i in ids["c"]} != {NG}: return ""
+    M = module(tab, "step_ck_stage2"); n = {}; none = 0
+    for i in ids["c"]:
+        bad = [k for k, x in M.eight({c: v.get(i, "") for c, v in got.items()}).items() if x["a"] == NG]
+        none += not bad
+        for k in bad: n[k] = n.get(k, 0) + 1
+    if none: return ""
+    return f"{len(ids['c'])} 行とも逆の印が 1 つ以上ある(K47 の 8 項目の式。重なりあり): " + "・".join(f"{k} {x}" for k, x in sorted(n.items(), key=lambda a: -a[1]))
+
+
+CHECK_ONLY = ("K47_ファンダ", "K47", "K48", "K47_賛成の数", "K47_反対の数", "K47_分からない数")
+
+
+def check_k01(tab, got, bad):
+    """K01 の新しい表: 味方>逆 と K01 の答えが全行で合う事を確かめる(違えば止まる)。内訳の通貨の強さもこの表の値にする。
+    K47〜K49 はこの表の列を使わず、2 段目の答えと照らして違う行を出すだけ(止めない)。"""
+    t = load(tab, "step_tr2_k06k01")
+    if t is None or "K01_新" not in t: return
+    t = t.set_index("id", drop=False); k01 = got.get("K01", {})
+    d = [i for i, a in k01.items() if i not in t.index or ("○" if int(t.at[i, "K01_味方の数"]) > int(t.at[i, "K01_逆の数"]) else "×") != a]
+    if d: bad.append(f"K01: 味方>逆 と答えが合わない {len(d)}行 {d[:3]}")
+    inner, cb = got.get("K01_内訳", {}), 0
+    for i, w in inner.items():
+        if not w or i not in t.index: continue
+        inner[i] = re.sub(r"K01_通貨の強さ=\S*", f"K01_通貨の強さ={t.at[i, 'K01_通貨の強さ']}", w)
+        m = re.search(r"中銀の姿勢:.*?入る向きに(味方|逆)", t.at[i, "K01_理由"]); o = re.search(r"K01_中銀=(味方|逆)", w)
+        cb += bool(m and o and m[1] != o[1])
+    NOTES.append(f"K01_内訳の中銀(古い内訳の表)が K01 の理由の文と違う {cb}行(内訳は記録だけ)")
+    for k in CHECK_ONLY:
+        if f"{k}_新" not in t: continue
+        d = [i for i, a in got.get(k, {}).items() if i in t.index and t.at[i, f"{k}_新"] != a]
+        NOTES.append(f"照らし(止めない) {k}: step_tr2_k06k01 と違う {len(d)}行 {d[:12]}")
+
+
+WAIT_WHY = (("戻った足が無い", "確かめた足の後に線の帯へ戻った足が無い"), ("戻った足がまだ無い", "確かめの足の後に線の帯へ戻った足が無い"),
+            ("離れていない", "帯の外で終値が付いておらず戻りが数えられない"), ("まだ確かめの足", "抜けの確かめの足がまだ無い"), ("戻りが無い", "入る時刻までに戻りが無い"))
+
+
+def wait_reasons(ids, got):
+    """三角の形で K24・K40・K43 が全部「まだ」の時の理由。1 行ずつの理由を数えて書く。言葉に当てはまらない行が 1 つでもあれば書かない(門で止まる)。"""
+    out = {}
+    for k in ("K24", "K40", "K43"):
+        for sh in ("c", "c_cf"):
+            if sh not in ids or {got.get(k, {}).get(i) for i in ids[sh]} != {"まだ"}: continue
+            n = {}
+            for i in ids[sh]:
+                t = got.get(f"{k}_理由", {}).get(i, ""); w = next((w for key, w in WAIT_WHY if key in t), None)
+                if w is None: break
+                n[w] = n.get(w, 0) + 1
+            else:
+                out[k, f"形={sh}"] = (f"{len(ids[sh])} 行とも、抜けてから入るまでに線へ戻る足がまだ出ていない(1 行ずつの理由を数えた: " + "・".join(f"{w} {x} 行" for w, x in sorted(n.items(), key=lambda a: -a[1])) + ")", None)
+    return out
+
+
+def build(tab, nxt=True):
     P = plan(tab)
     bad, cache, ids = [], {}, {}
     for p in (x for x in P if x["種類"] == "行"):
         t = pick(tab, p, [], bad, "元", cache)
         if t is not None: ids[p["形"]] = list(t.index)
-    P = newer(tab, P, ids, bad)
+    before = None                                       # 今のつなぎの答え(次の元を当てる前)。次の元の「前の答え」と照らす
+    if nxt and any(x["項目"] == "K31" and x["種類"] == "答え" for x in P): before = build(tab, False)[2]
+    P = newer(tab, P, ids, bad, before); LASTP[tab] = P
     got, moved = {}, {}
     for p in (x for x in P if x["種類"] in ("答え", "値")):
         k, shape = p["項目"], p["形"]
@@ -431,6 +613,11 @@ def build(tab):
             if got[k].get(i) != "分からない": continue
             if t.at[i, p["列"]]: got.setdefault(f"{k}_理由", {})[i] = t.at[i, p["列"]]
             else: lost.setdefault(k, []).append(i)
+    check_marks(tab, P, bad)
+    keep_reason(got, before)
+    drop_stale_reason(got)
+    rename_text(tab, got)
+    check_rh3(tab, ids, got, bad)
     for (k, shape), res in second(tab, P, ids, got, bad).items():
         p = next(x for x in P if x["種類"] == "二段" and x["項目"] == k and x["形"] == shape)
         allow = set(p["許す言葉"].split("|")); other = sorted({a for a, _ in res.values() if a not in allow})
@@ -438,6 +625,7 @@ def build(tab):
         got.setdefault(k, {}).update({i: a for i, (a, _) in res.items()}); got.setdefault(f"{k}_理由", {}).update({i: w for i, (_, w) in res.items()})
         moved[k, shape] = f"二段|{p['列']}"
     words(tab, got, bad)
+    if nxt: NOTES.clear(); check_k01(tab, got, bad)
     for k, x in lost.items(): bad.append(f"{k}: 分からないの言葉が取れない {len(x)}行 {x[:3]}")
     for k in sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")}):
         d = [i for i, a in got.get(k, {}).items() if a == "分からない" and not got.get(f"{k}_理由", {}).get(i)]
@@ -517,6 +705,9 @@ def sources(tab, P, ids, got, text_made_rows=None):
     allk = sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")})
     cols = allk + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組") if c in got]
     why = reasons(tab); added = set(add_rows(tab)["id"]) if add_paths(tab) else set()
+    text = k48_c_reason(tab, ids, got) if "K48" in got else ""
+    if text: why["K48", "形=c"] = (text, None)
+    why.update(wait_reasons(ids, got))
     rows, made = [], {}
     for c in cols:
         for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
@@ -559,7 +750,7 @@ def gate(folder, table):
 
 def verify(tab, X):
     """試験: つないだ後の表の列だけから、頼る項目を作り直して数える。-> 違う数"""
-    P = plan(tab)
+    P = LASTP.get(tab) or plan(tab)
     ids = {s: list(g.id) for s, g in X.groupby("形")}; got = {c: dict(zip(X.id, X[c])) for c in X.columns if c not in ("id", "形")}
     bad = []; res = second(tab, P, ids, got, bad)
     n = sum(got[k][i] != a for (k, _), r in res.items() for i, (a, _w) in r.items())
@@ -599,7 +790,7 @@ def selftest():
         W(PLAN[:-4], [row(項目="行", 種類="行", 形="e2", 元の表="a"), k]); W("old", dict(id=["1", "2"], x=["○", "×"]))
         def new(**c): W("step_fw_k36why", c); return run(d, False)
         W("a", dict(id=["1", "2"], x=["○", "×"]))
-        assert new(id=["1", "2"], K36_turn=["○", "×"], 理由=["p", "q"]) == [] and USED["step_fw_k36why"] and USED["step_fr5_brk"] is None, "新しい表を使わない"
+        assert new(id=["1", "2"], K36_turn=["○", "×"], 理由=["p", "q"]) == [] and USED["step_fw_k36why"], "新しい表を使わない"
         for word, c in (("行が足りない", dict(id=["1"], K36_turn=["○"], 理由=["p"])), ("id が違う", dict(id=["1", "2", "9"], K36_turn=["○", "×", "×"], 理由=list("pqr"))),
                         ("違う元", dict(id=["1", "2"], K36_turn=["×", "×"], 理由=["p", "q"])), ("列が無い", dict(id=["1", "2"], 理由=["p", "q"]))):
             assert any(word in b for b in new(**c)), word + " で止まらない"
@@ -614,5 +805,5 @@ if __name__ == "__main__":
             if r.returncode: sys.exit("つながない(照らした表の指紋)\n" + r.stdout + r.stderr)
             print(r.stdout.strip())
         bad = run(TAB, "--join" in sys.argv)
-        print("問題", len(bad)); print("\n".join(bad))
+        print("問題", len(bad)); print("\n".join(bad + NOTES))
         sys.exit(1 if bad else 0)
