@@ -25,7 +25,7 @@ add7,帯の中なら0,v7_scenes/code/step_tr_k23k22.py:142,0.0,0.0,合う
 add8,隣り合う2本,v7_scenes/code/step_tr3_cols.py:275,1,1,合う
 add9,帯の外に出た量が0より大,v7_scenes/code/step_fr7_cols.py:42,EPS,EPS,合う
 K23帯,3 pips未満は±1.5 pips,v7_scenes/code/step_ap_table.py:45,Z,Z,合う
-K23帯,4時間足60本,v7_scenes/code/step_as_table.py:89,60,60,合う
+K23帯,4時間足600本,v7_scenes/code/step_gb2.py:117,600,600,合う
 K23帯,1時間足240本,v7_reading/code/read.py:19,240,240,合う
 K23抜け値段,0.0006円,v7_scenes/code/step_af_table.py:90,6e-4,6e-4,合う
 K23触れ,6時間(4時間足は2本),v7_scenes/code/step_af_table.py:28,2,2,合う
@@ -39,7 +39,7 @@ K23止まり戻り,0.5倍,v7_scenes/code/step_bc2_table.py:29,.5,.5,合う
 K23ひげ,1.0倍,v7_scenes/code/step_bc5_table.py:24,1.0,1.0,合う
 K23抜け4本,4本,v7_scenes/code/step_as_table.py:46,4,4,合う
 同じ出来事,30分以内,v7_scenes/code/step_bn_events.py:20,30,30,合う
-同じ出来事,0.25倍,v7_scenes/code/step_bn_events.py:19,.25,.25,合う
+同じ出来事,4分の1以内,v7_scenes/code/step_bn_events.py:19,.25,.25,合う
 K38点,2点以上,v7_scenes/code/step_ds_cols.py:137,2,2,合う
 重なり,10本以上,v6/code/v6h.py:66,10,10,合う
 K20山谷,2個以上,v7_scenes/code/step_dq2_k20.py:46,2,2,合う

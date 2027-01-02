@@ -28,6 +28,7 @@ import pandas as pd  # noqa: E402
 TAB = FOLDER / "tables"
 TABLE = TAB / "step_ck_items3.csv.gz"          # 45 項目をつないだ最後の表
 MAIN = TAB / "step_dw7_main.csv.gz"            # 場面・損切り・利確・組(追記 17)
+MARKS2 = "step_ee_marks2.csv.gz"                # 分けて見る印の表(今の主の表 dw7 で作り直した物)
 PLUS = TAB / "step_dw8_main.csv.gz"            # 流し忘れた 3 日の 5 場面を足した物(FIX 335・336)。「5 場面を足した時の合計」の 1 行だけに使う
 PLUS_SHA = "a0614ad6503693fa6f5e20ba09574462260c47bf7ba821a207f910da0a855bc8"     # 数える前に git に入れた物。中身が変われば止まる
 PLUS_IDS = ("X6850", "X6851", "X6852", "X6853", "X6854")
@@ -126,15 +127,8 @@ def orders():
 
 
 def marks_table(tab=None):
-    """印の表。step_ee_marks に無い行は step_dw6_add4(縦持ち)から足して読む。元の表は書き換えない。列が足りない行があれば止まる(空で埋めない)。"""
-    tab = tab or TAB; M = read(tab / "step_ee_marks.csv.gz"); add = tab / "step_dw6_add4.csv"
-    if not add.exists(): return M
-    a = read(add); a = a[(a["元の表の名前"] == "step_ee_marks") & ~a["id"].isin(M["id"]) & (a["列"] != "id")]
-    if not len(a): return M
-    W = a.pivot(index="id", columns="列", values="値").reset_index()
-    lack = [c for c in M.columns if c != "利確が窓で飛んだ" and (c not in W or W[c].isna().any())]
-    stop_if(lack, f"増えた {len(W)} 行の印の列が足りない {len(lack)}列 {lack[:6]}")
-    return pd.concat([M, W], ignore_index=True).fillna("")
+    """印の表。今の主の表 step_dw7_main から作り直した step_ee_marks2 だけを読む(code/step_ee2_marks.py。F812)。古い表は読まない。"""
+    return read((tab or TAB) / MARKS2)
 
 
 def scenes(M):
@@ -166,6 +160,16 @@ def same_rows(T, M):
     lack = set(scenes(M)) - set(T.id); stop_if(lack, f"数える場面なのに 45 項目の表に無い {len(lack)} {sorted(lack)[:5]}")
 
 
+def same_marks(X, T, M):
+    """印の表が、今の場面の表・45 項目の表と同じ物から作られているか(F812: 前の損切りの表で作ったまま数える所だった)。"""
+    stop_if(X["id"].duplicated().any() or set(X["id"]) != set(M["id"]), "印の表の場面が、場面の表と違う")
+    X, t, m = X.set_index("id"), T.set_index("id"), M.set_index("id").loc[X["id"]]
+    for a, b, src in (("向き", "向き", m), ("組_合わせ", "組_合わせ", m), ("組_三角だけ", "組_三角だけ", m), ("根拠の数", "axis_n", t), ("K38_name", "K38_name", t), ("K38_dir", "K38_dir", t), ("K48_all8", "K48", t), ("差_pips", "差_pips", t)):
+        k = [i for i in X.index if i in src.index]; x, y = X.loc[k, a], src.loc[k, b]
+        bad = (x.astype(float) - y.astype(float)).abs() > 1e-6 if a in ("差_pips", "根拠の数") else x != y
+        stop_if(bad.any(), f"印の表の {a} が、今の表と違う {int(bad.sum())} 行 {list(bad.index[bad])[:5]}")
+
+
 _PASSED = []
 
 
@@ -174,7 +178,7 @@ def gates():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     if _PASSED: return
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
-    same_rows(read(TABLE), M)
+    same_rows(read(TABLE), M); same_marks(marks_table(), read(TABLE), M)
     looked_gate.require(FOLDER, scenes(M) + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS)); _PASSED.append(True)
 
 
@@ -198,7 +202,7 @@ def main():
     except (Exception, SystemExit) as e:          # 途中まで書けた物は、この回で作った物だけ(前からある時は gates が止めている)
         shapes = {}; out["降り方 B・C・D"] = {"出せなかった": str(e)}
         for mode in SHAPES: shape_path(mode).unlink(missing_ok=True)
-    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
+    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), MARKS2: sha(TAB / MARKS2), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
     (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 
