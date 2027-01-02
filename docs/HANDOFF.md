@@ -36,10 +36,10 @@
 - 同じ言葉の決めは `v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(100 件)。決める前に `python3 -B scripts/past_item.py 項目 言葉` で前の記録を探す。
 - 全部の場面の絵 471 枚・2,682 場面は AI が開いて `LOOKED.csv` に書いた(入る 572・入らない 2,110。357)。
 
-**数えるまでの残り(この順。392):**
+**数えるまでの残り(この順。393):**
 1. 3 組目の 20 場面(`v7_scenes/FINAL20B.md`)は見終わり、違い 0(`LOOK_F20C_BY_DESIGNER.csv`)。
-2. 決め 99(同じ 4 時間足の山と谷の順)が抜けている列を、BI aa52207ea3626fa59 が全部調べている(`tables/step_bi99_missing.csv`)。今分かっているのは K27 の主 2 行。○× だけで主の 17 行以下なら、確認の紙の【弱点】に書いて数える。損益が変わる行があれば直して別の 20(M782 M783)。
-3. 一覧の紙の古い数を HA a9896050afb68029e が数え直している。
+2. 決め 99 が抜けていたのは K27 の主 2 行だけ。弱点として確認の紙と PREREG 追記 37 に書いた(損益が変わる行は 0)。
+3. 一覧の紙の数・書類の通し稽古は済み。数える直前に、見せた紙と表が替わっていないかを照らす(393)。
 4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` を初めて読む係に読ませる。見せる絵 11 枚:`step_bn_owner/OWN_01〜06_v3`・`step_la/HABA_01_v3`・`step_sp/SHAPE_01_v3 SHAPE_02_v4 SWING_01_v5 SWING_02_v5`。
 5. `step_ok_pack.py build research_pdca/oudo1` → `royal_freeze_by_designer.py 2575` → コミット → 所有者の OK(秒までの時刻付きの見出しで記録)→ `step_ok_pack.py ok M番号 research_pdca/oudo1` → コミット → `scripts/study_gate.py` PASS → `royal_count.py` で 1 回だけ数える → `draft_count/RUN_AFTER_COUNT.md`。
 6. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29・34〜36 を、結果の横に必ず書く。早く入る形は先の足を知った選びになるので判定しない(369)。
@@ -52,7 +52,7 @@
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。851 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。853 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。

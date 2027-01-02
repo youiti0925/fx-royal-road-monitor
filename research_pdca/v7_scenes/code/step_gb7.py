@@ -75,7 +75,7 @@ _ns = dict(DOW.__dict__); exec(_src, _ns); DIR99 = _ns["direction"]
 HELD0 = read.h4_held
 
 
-# K08 K31(この下の関数がこの項目を決める所か部品)
+# K08 K31 K12(この下の関数がこの項目を決める所か部品)
 def h4_held(d):
     if not ON["on99"]: return HELD0(d)
     def f():

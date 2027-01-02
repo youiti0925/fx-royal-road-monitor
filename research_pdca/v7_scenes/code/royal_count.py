@@ -27,6 +27,20 @@ def papers():
     study_gate.require(STUDY)
 
 
+def shown(study=None):
+    """所有者に見せた紙・表が、返事の後に替わっていないか。紙と表の指紋を書いた DESIGN.md は、返事より前にコミットした物のままか。"""
+    import datetime as dt
+    import re
+    import subprocess
+    study = Path(study or STUDY); git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    sp = importlib.util.spec_from_file_location("okpack", FOLDER / "code/step_ok_pack.py"); P = importlib.util.module_from_spec(sp); sp.loader.exec_module(P)
+    P.paper_unchanged(study); P.tables_unchanged(study); d = str(study / "DESIGN.md")
+    said = dt.datetime.fromisoformat(re.search(r"(?m)^timestamp: (\S+)", (study / "OWNER_APPROVAL.md").read_text(encoding="utf-8")).group(1).replace("Z", "+00:00"))
+    last = git("log", "-1", "--format=%cI", "--", d)
+    if not last or git("status", "--porcelain", "--", d) or dt.datetime.fromisoformat(last.replace("Z", "+00:00")) >= said:
+        raise SystemExit("数えない: 紙と表の指紋(DESIGN.md)が、所有者の返事より前にコミットした物と違う")
+
+
 papers()
 import conditions_gate  # noqa: E402
 import looked_gate  # noqa: E402
@@ -238,6 +252,7 @@ def gates():
     # K61 数える回の絵を、AI が 1 枚ずつ開いて書いた記録があるか(looked_gate)
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     if _PASSED: return
+    shown()
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
     verified([TABLE, MAIN, TAB / MARKS2, K23_TABLE]); same_rows(read(TABLE), M); same_marks(marks_table(), read(TABLE), M); same_k23(read(TABLE), read(K23_TABLE))
     looked_gate.require(FOLDER, scenes(M) + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS)); _PASSED.append(True)

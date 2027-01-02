@@ -73,6 +73,25 @@ def recount(m, t, src):
     return o
 
 
+# まだ調べが終わっていない数(未決)。終わったら、この 1 か所だけを直す
+PENDING = {"weak": 2}      # 未決:【弱点】の「2 場面」。BI の調べが終わっていない
+LEDGER = H.parents[1] / "docs/research/RESULTS_LEDGER.md"
+# 結果の一覧の行から取る数: 値の名前 -> 正規表現(一覧の中でちょうど 1 か所)
+RECORDS = {"seen48": r"王道・先を隠した絵 (\d+) 枚\(", "seen96": r"隠した時点までの絵 \d+ 枚=(\d+) 場面とも",
+           "seen24": r"王道・似た波形の (\d+) 場面\(", "seen854": r"個分に初めて届いた (\d+) 回では"}
+
+
+def records():
+    """表の外の数: 前の作りの結果の表の行の数(id の列だけを読む。勝ち負けの列は読まない)と、結果の一覧の行の数。"""
+    t = LEDGER.read_text(encoding="utf-8"); o = {}
+    for k, pat in RECORDS.items():
+        hit = re.findall(pat, t)
+        assert len(hit) == 1, ("結果の一覧の行が 1 つに決まらない", k, len(hit))
+        o[k] = int(hit[0])
+    o["prev"] = len(pd.read_csv(TAB / "step_de_result_after.csv.gz", comment="#", dtype=str, usecols=["id"]))
+    return o
+
+
 def values(src):
     m = rd(TAB / "step_dw7_main.csv.gz"); m = m[m["組_合わせ"] == "主"]
     t = rd(src).reindex(m.index)
@@ -105,6 +124,10 @@ def values(src):
     v.update(recount(m, t, src)); v.update(haba(t.loc[m.index]))
     with (H / "draft_count/owner_sheet_v6_assump.csv").open(encoding="utf-8") as f:
         v["n_ai"] = sum(a["分け"].startswith("AI") for a in csv.DictReader(f))
+    k01 = t["K01"] == "○"
+    v.update(tri=(~line).sum(), buy=(m["向き"] == "買い").sum(), buyok=(k01 & (m["向き"] == "買い")).sum(),
+             sell=(m["向き"] == "売り").sum(), sellok=(k01 & (m["向き"] == "売り")).sum())
+    v.update(records()); v.update(PENDING)
     return {k: f"{int(x):,}" for k, x in v.items()}
 
 
@@ -137,7 +160,9 @@ for paper, tpl in (
     (S, "何割戻ったかで見ると、{a20n}場面のうち{a20}場面"), (S, "半分だけ外にすると、{n}場面のうち{stop}場面"),
     (S, "半分まで広げると{a03n}場面のうち{a03w}場面、0.15倍に狭めると{a03s}場面"), (S, "1倍にすると{a08n}場面のうち{a08s}場面、3倍にすると{a08w}場面"),
     (S, "線の{line}場面のうち{again}場面は"), (S, "買い{surge_buy}・売り{surge_sell}の{surge}場面"), (S, "{n}場面のうち、その形が出たかで"),
-    (P, "2024 年 1 月の {n} か所"), (P, "{n} か所の中の"), (P, "か所の中の {k11} か所)"), (P, "{n} か所のうち"), (P, "のうち {small} か所は、1 時間足の小さい"), (P, "守ると約 {left4} か所。"), (P, "だけを守ると {only5} か所。"), (P, "5 つ全部を守ると {left5} か所です"), (P, "今の {n} か所の大部分"),
+    (P, "2024 年 1 月の {n} か所"), (P, "{n} か所の中の"), (P, "か所の中の {k11} か所)"), (P, "{n} か所のうち"), (P, "のうち {small} か所は、1 時間足の小さい"), (P, "守ると、約 {left4} か所"), (P, "だけを守ると、{only5} か所"), (P, "5 つ全部を守ると、{left5} か所"), (P, "今の {n} か所の大部分"),
+    (P, "前の作りで見つけた {prev} か所の中にも"), (P, "その {prev} か所には"), (P, "一部(絵 {seen48} 枚の回、別の {seen96} か所、似た形の {seen24} か所、比べる相手の {seen854} 回)"),
+    (P, "{n} 場面のうち {weak} 場面で"), (P, "買いが {buy} のうち {buyok}、売りが {sell} のうち {sellok} です"), (P, "(線の所 {line}、三角 {tri})"),
     (P, "全部そろう所は {k48} か所(1 つも無い)"), (P, "全部そろう所は {four} か所しか無い"), (P, "幅を半分(0.5 本分)にすると {haba05} か所、今の 1 本分で {haba10} か所、倍の 2 本分で {haba20} か所"), (P, "線の所 {line} か所が {nth1} か所に減る"), (P, "私が決めた細かい数字 {n_ai} 個(一覧"),
     (Q, "(150.50円も入れる)にすると:{a04n}場面のうち{a04}場面"), (Q, "「後押しあり」にすると:{a00n}場面のうち{a00}場面"),
     (Q, "何割戻ったかで見ると:{a20n}場面のうち{a20}場面"), (Q, "半分だけ外にすると:{n}場面のうち{stop}場面"),
@@ -146,8 +171,7 @@ for paper, tpl in (
 ):
     SPOTS += spots(paper, tpl)
 NOT_TABLE = ("AIが12場面",)
-# 短い紙の、先に開いた結果の数(表の数でない記録の数)。この言葉の直後の数は見ない
-SEEN_BEFORE = ("前の作りの ", "前の作りで見つけた ", "試すために、", "絵 48 枚、", "似た形の ", "比べる相手の ")       # 表の数でない物: AI が開いた絵の場面の数
+# 先に開いた結果の数(表の外の数)も、records() と PENDING から取り直す。言葉で飛ばさない
 
 
 # 稽古の表の印: (紙, 稽古の時の文, 本番の時の文, 何か所)
@@ -218,7 +242,7 @@ def typed(folder):
         if name == P:                                                # 短い紙は「か所」で書くので、「N か所」と 3 桁以上の数を全部見る
             for m in re.finditer(r"(?<![\d,.])\d[\d,]*", t):
                 n, after = int(m[0].replace(",", "")), t[m.end():].lstrip(" ")[:2]
-                if t[:m.start()].endswith(SEEN_BEFORE): continue
+                if n == 1 and t[m.end():].startswith(" か所ずつ"): continue      # 「1 か所ずつ」は数ではない
                 if after.startswith("円") or after.startswith("本") or re.match(r"\.\d", t[m.end():]) or n in (2022, 2024) or not (after == "か所" or n >= 100): continue
                 if not any(a <= m.start() and m.end() <= b for a, b in done):
                     out.append((name, m[0], t[max(0, m.start() - 14):m.end() + 1].replace("\n", " ")))

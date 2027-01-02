@@ -22,6 +22,7 @@ def rd(name):
     return G_pd.read_csv(TAB / name, comment="#", dtype=str, keep_default_na=False)
 
 
+# K12(決め99 を入れた日足・4時間足の流れ)
 def vals(G, B, d, t, side, on):
     G.ON["on99"] = on
     return {k: str(v) for k, v in B.bar_cols(d, G.np.datetime64(t[:16], "ns"), 1 if side == "買い" else -1).items()}

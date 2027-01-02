@@ -110,6 +110,7 @@ _more("K25", ("決", "step_bi25.py:fix_path"), ("部", "pivots_tie_by_designer.p
 _more("K27", ("決", "step_bi27.py:one"), ("部", "pivots_tie_by_designer.py:pivots"))            # 決め92・94
 _more("K57", ("決", "step_bi57.py:measure"), ("部", "pivots_tie_by_designer.py:pivots"))        # 決め92
 _more("K39", ("決", "step_bi39.py:reorder"))                                                   # 決め100
+_more("K12", ("部", "step_gb7.py:h4_held"), ("部", "step_bh2_table.py:vals"))             # 決め99 を入れた足の流れ
 for _k in ("K47", "K48", "K50"):
     _more(_k, ("決", "step_ck_stage3.py:todoke"))                                              # 決め95
 # 確かめ方の証拠の今の版(門は場所にプログラムしか認めないので、FIDELITY の note に書く)
