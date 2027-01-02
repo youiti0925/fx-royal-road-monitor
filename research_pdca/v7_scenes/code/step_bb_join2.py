@@ -42,7 +42,7 @@ NEW = {**{k: ("step_gb4_cols", f"{k}_新") for k in ("K09", "K31", "K36", "K40")
        **{k: ("step_fs12_cols", f"{k}_main") for k in ("K25", "K33", "K34", "K38", "K39")},
        **{k: ("step_fs12_cols", k) for k in ("K25_内訳", "K25_state", "K38_name", "K38_side", "K38_kind", "K38_型の向き", "K38_入る向きと型の向きが同じ", "型の線までATR", "K33_main_状態", "軸_型の近さ")},
        "K38_main": ("step_fs12_cols", "K38_main"),
-       **{k: ("step_fr7_cols", k) for k in ("K24", "K28", "K41", "K43")},
+       **{k: ("step_fr7_cols", k) for k in ("K24", "K28", "K41")}, "K43": ("step_fr8_cols", "K43"),
        "K20": ("step_tr3_cols", "K20"), "K23": ("step_tr3_cols", "K23_新"), "K57": ("step_tr3_cols", "K57"),
        "K06": ("step_tr4_k06k01", "K06_新"), "K01": ("step_tr4_k06k01", "K01_新"), "K01_味方の数": ("step_tr4_k06k01", "K01_味方の数"), "K01_逆の数": ("step_tr4_k06k01", "K01_逆の数"),
        "K18": ("step_it3_cols", "K18_新"), "K45": ("step_it3_cols", "K45_新"), "平均線": ("step_it3_cols", "平均線_新"), "問4": ("step_it3_cols", "問4_新"),

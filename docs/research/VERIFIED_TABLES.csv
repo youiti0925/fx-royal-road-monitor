@@ -48,3 +48,5 @@ research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,6bc67d3867904e64,2027-01-02
 research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,3d953f386ee6ea57,2027-01-02T08:17:20,"dw7 で作り直した印の表。別の人が 2,892 行×25 列を作り直して違い 0。今の 45 項目の表・場面の表と同じ列は違い 0(374)"
 research_pdca/v7_scenes/tables/step_fr8_cols.csv.gz,dbe95c24f2ad274f,2027-01-02T08:32:24,"K43 を決め 87(抜けた後の一番先から入る直前の戻りまで)で作り直した表。AI の別の計算 k43last と主 1,693 行で答え・深さとも違い 0。絵 FR8_K43_01〜04 を開いた(375)"
 research_pdca/v7_scenes/tables/step_sd_strict.csv.gz,5c676477e428047e,2027-01-02T08:47:21,"型の触れの幅を 4 分の 1 にした K38 の比べる列。別の人が幅の所を書き直して 2,892 行作り直し、答え・型の名前・理由とも違い 0。主で ○348→339(376)"
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fa6a453accba855c,2027-01-02T08:59:18,戻りの深さ(決め 87)と型の幅 ±0.25 の列を入れ直した 45 項目の表。AI 本人が前の表と全列を比べ、替わったのは K43(主 70)・K50(主 1)・問2(主 50)とその理由・内訳だけ。K43 は step_fr8_cols と、K38_strict は step_sd_strict と違い 0(378)
+research_pdca/v7_scenes/tables/step_wd_words_v8.csv.gz,faaecf1f4b134583,2027-01-02T08:59:18,"理由の文の版 8。K43 の全行と K50 の 87 行だけが版 7 と違う。AI が K43 の 2,892 行の深さと答えを step_fr8_cols と比べて違い 0。一番長い文 80 字(378)"

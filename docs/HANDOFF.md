@@ -31,13 +31,13 @@
 
 **数える表:**
 - 場面 `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693 = 線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106)。形は「線を抜けて戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。
-- 45 項目の ○× `tables/step_ck_items3.csv.gz`(本物で 1 回だけつないだ。368)。列ごとの出どころは `v7_scenes/TABLE_SOURCES.csv`。もうつなぎ直さない(元の表を替えたら門が止まる)。理由の文は全部 `step_wd_words_v7`(370)。
+- 45 項目の ○× `tables/step_ck_items3.csv.gz`(戻りの深さを入れ直した版。指紋 fa6a453accba855c。378)。列ごとの出どころは `v7_scenes/TABLE_SOURCES.csv`。もうつなぎ直さない(元の表を替えたら門が止まる)。理由の文は全部 `step_wd_words_v8`。
 - 同じ言葉の決めは `v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(90 件)。決める前に `python3 -B scripts/past_item.py 項目 言葉` で前の記録を探す。
 - 全部の場面の絵 471 枚・2,682 場面は AI が開いて `LOOKED.csv` に書いた(入る 572・入らない 2,110。357)。
 
 **数えるまでの残り(この順):**
 1. 最後の絵は全部開いた(322 マス。合う 321・半分 1。373)。半分の 1 つが D71。
-2. D71:`step_fr8_cols`(決め 87)と `step_sd_strict` は照らし済み。1 回だけ `step_ck_items3` へ入れ直している(終わったら `TABLE_SOURCES.csv`・`verified_tables.py add`・`step_ee_marks2` と `step_cu_pre2` の照らし)。D65 は数えた後。
+2. D71:つなぎ直しは済み、AI が全列を比べた(378)。残りは、K43・K50 の絵の確かめ直し(D15 の道具)と、不具合の一覧で閉じる事。D65 は数えた後。
 3. 項目を「入っている」へ上げる → `step_fn_docs.py` → `step_as_numbers.py` → `step_os8_check.py`。
 4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` は出来た(2 段。初めて読む係が「いいよか番号で答えられる」と答えた。372)。見本の絵 6 枚(`docs/research/v7_scenes/step_bn_owner/OWN_01〜06_v3.png`。AI が開いた)と一緒に見せる。
 5. 封をする(`royal_freeze_by_designer.py`)→ コミット → 所有者に紙と絵を見せて OK をもらう。
@@ -46,17 +46,16 @@
 
 | 動いている係(Sonnet) | 仕事 |
 |---|---|
-| BI aa52207ea3626fa59 | 戻りの深さ(D71)と型の幅 ±0.25 を `step_ck_items3` へつなぐ本番。合図は出した(377)。終わったら AI が自分で数え直す |
-| a127615a05934068f | 数えた後の 1 回ずつの記録 `step_cu_post.py` の穴(F817)。つなぎの後に `step_cu_pre2` を作り直す |
-| ワークフロー wf_75195c7e-ce4 | 所有者に見せる細かい決めの一覧を、全部の行もう一度照らす(376)。終わったら HA a9896050afb68029e が直す |
-| ワークフロー wf_32b8ca32-e76 | 良くなるかもしれない案(M774)の道具の 2 回目の直し。決めは `IDEA_PLAN.md` の直し 2。勝ち負けは開かない。終わったら一覧 IDEAS.csv の状態を替える |
+| BI aa52207ea3626fa59 | つなぎ直しの後の点検(step_fx_defects・D15・絵の描き直し R1579・控えの作り直し) |
+| HA a9896050afb68029e | 細かい決めの文の残り 33 行と、指紋の書き直し、step_os8_check を通す(378) |
+| ワークフロー wf_32b8ca32-e76 | 良くなるかもしれない案(M774)の道具の 2 回目の直し。直しは済み、別の人が照らしている。終わったら一覧 IDEAS.csv の状態を替え、表を登録する |
 手の空いた係:最後の絵 BP a90f433ba9cb4f086、不具合の点検 BA ae02d203cc1ed091d、見本の絵 BN a97dc9adf7caf9d72、費用と比べる形 BC a26c4262641788e8f、帯 BD aefba7212e596130d、型 BB a359b59f6e0e86037、つなぎ BQ a2dcf1cf54b5a9cea、理由の文 BM a9c32a2cc233f4ef1、文だけの作り直し HN a494ca654f33793aa・FZ3 a06d8ca571626965f。
 
 **目標との距離(勝ち負けは使っていない計算):** 今の形は 1 年に約 859 回入り、利確が損切りの約 3.3 倍。1 回 1% の賭けで 2 倍にするには、1 回の平均が損切り幅の +0.10 倍(勝率 約 25%)要る。勝率 70% とは両立しない形。所有者に言った(M755 の後)。
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。819 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。821 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。

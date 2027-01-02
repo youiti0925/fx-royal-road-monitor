@@ -15,23 +15,23 @@ def load(n):
 
 
 N = load("step_wd6_new"); W = load("step_wd_words")
-W.check()                                                              # 古い表で作った文なら、ここで止まる
+V17 = load("step_wd17_k43"); assert N.SWAP.WORDS == V17.NEW; V17.check_sha()          # 古い表で作った文なら、ここで止まる(v8 の sha)
 pd = W.pd
 rd = lambda n: pd.read_csv(TAB / f"{n}.csv.gz", comment="#", dtype=str, keep_default_na=False)
 got, _bad = W.load([]); T = N.load(TAB, W.PLAN, got); main = {r["id"]: r for r in rd("step_dw7_main").to_dict("records")}
-words = rd("step_wd_words_v7")
+words = rd(N.SWAP.WORDS); V43 = {r["id"]: r for r in rd("step_wd17_k43").to_dict("records")}          # K43 の文の一番先・戻りの時刻と値段
 COL = N.FIELDS
 NUM = re.compile(r"\d+/\d+ \d\d:\d\d|-?\d+(?:\.\d+)?")
 # 文の決まりの言葉に出る数(表の値ではない)。項目ごと
 FIXED = dict(K06="24", K09="4", K20="23", K22="2 1 5", K23="4 3 1", K24="0.3 0.50", K25="2 5 15 1", K28="0.3", K29="3", K30="3 2",
              K31="50 61.8 78.6 4 15 24 1", K33="20 2 15 5 1 4", K34="2 0.5 1.5 15 5 1 4", K36="2 1 4", K38="20 2 15 5 1 4", K39="4 3 15 5 1",
-             K40="4 5 15 1", K41="1 0.50", K43="1 2 0.3 1.0", K45="15 5 120 2 20 3 140 1", K47="8", K48="8 3", K57="3 1 4 5", K42="1")
+             K40="4 5 15 1", K41="1 0.50", K43="0 1 2 0.3 1.0", K45="15 5 120 2 20 3 140 1", K47="8", K48="8 3", K57="3 1 4 5", K42="1")
 
 
 def allowed(k, i):
     """その行の表の値に出る数と時刻(日本時間に直した物)"""
     out_n, out_t = [], set()
-    srcs = [T[k][i], main[i]] + ([T["K33"][i]] if k in ("K29", "K30") else []) + ([T["wick"].get(i, {})] if k == "K41" else []) + ([T["k25w"].get(i, {})] if k == "K25" else []) + ([T["k24c"].get(i, {})] if k == "K40" else []) + T["once"].get((i, k), [])
+    srcs = [T[k][i], main[i]] + ([T["K33"][i]] if k in ("K29", "K30") else []) + ([T["wick"].get(i, {})] if k == "K41" else []) + ([T["k25w"].get(i, {})] if k == "K25" else []) + ([T["k24c"].get(i, {})] if k == "K40" else []) + T["once"].get((i, k), []) + ([V43.get(i, {})] if k == "K43" else [])
     for x in T["once"].get((i, k), []) if k == "K09" else []:   # 決め83: 戻りの先と線の差(pips)を別に出し直す
         for p in T[k][i]["K09_届いた物_値段"].split("、"): srcs.append(dict(d=f"{abs(float(p) - float(x['値段'])) * 100:.1f}"))
     if k == "K09":                                       # 日足の帯の端から入る値段までの距離(文の pips)を別に出し直す
@@ -68,6 +68,7 @@ def read(rows):
             if m and ([x == "○" for x in m.groups()[:3]] != axes or int(m[4]) != sum(axes)): bad.append((i, k, "軸の○×か数が表と違う"))
             continue
         if k == "K25": body = re.sub(r"\d+本の線", "", body)
+        if k == "K43": body = re.sub(r"(先 ?(\d+/\d+) \d\d:\d\d ?から戻り ?)(\d\d:\d\d)", r"\1\2 \3", body)          # 同じ日は日付を 1 回だけ書く
         nums, times = allowed(k, i); fixed = [float(x) for x in FIXED.get(k, "").split()]
         for x in NUM.findall(body):
             if " " in x:
@@ -82,7 +83,7 @@ rows = list(words[["id", "項目", "答え", "理由_言葉"]].itertuples(index=
 cant = words[words.理由_言葉.str.startswith("作れない") | words.理由_言葉.str.contains("。→|理由も書けない|まだ空")].項目.value_counts().to_dict()   # 中身の無い文も数える
 if "--break" in sys.argv:
     pick = []
-    for k, f in (("K43", lambda s: re.sub(r"深さ[\d.]+", "深さ9.87", s)), ("K33", lambda s: s[:-1] + ("×" if s[-1] != "×" else "○")),
+    for k, f in (("K43", lambda s: re.sub(r"=[\d.]+本分", "=9.87本分", s)), ("K33", lambda s: s[:-1] + ("×" if s[-1] != "×" else "○")),
                  ("K45", lambda s: s.replace("買い", "＿").replace("売り", "買い").replace("＿", "売り"))):
         n = next(n for n, r in enumerate(rows) if r[1] == k and f(r[3]) != r[3] and "逆" not in r[3]); i, k_, a, s = rows[n]
         rows[n] = (i, k_, a, f(s)); pick.append((i, k_))

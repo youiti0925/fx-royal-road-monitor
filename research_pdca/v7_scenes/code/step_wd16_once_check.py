@@ -9,7 +9,7 @@ import pandas as pd
 
 H = Path(__file__).resolve().parent.parent
 rd = lambda p: pd.read_csv(p, comment="#", dtype=str, keep_default_na=False)
-g = rd(H / "tables/step_gb5_cols.csv.gz").set_index("id"); w = rd(H / "tables/step_wd_words_v7.csv.gz").set_index(["id", "項目"]); old = rd(sys.argv[1]).set_index(["id", "項目"])
+g = rd(H / "tables/step_gb5_cols.csv.gz").set_index("id"); sys.path.insert(0, str(H / "code")); import step_ck_swap as SW; w = rd(H / f"tables/{SW.WORDS}.csv.gz").set_index(["id", "項目"]); old = rd(sys.argv[1]).set_index(["id", "項目"])
 main = rd(H / "tables/step_dw7_main.csv.gz").set_index("id")
 p = pickle.loads(Path("/tmp/claude-0/s/297670254253/scratchpad/gb4/row.pkl").read_bytes()); p = p[1] if isinstance(p, tuple) else p
 ids = [i for i in g.index if "決め83" in g.at[i, "K09_理由"]]

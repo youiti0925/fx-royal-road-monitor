@@ -4,15 +4,17 @@ from pathlib import Path
 
 GB = "step_gb5_cols"          # K09・K31・K40・K36・K29・K30・ax_fib・ax_flip
 FS = "step_fs13_cols"         # K25・K33・K34・K38・K39・逆の型
-FR = "step_fr7_cols"          # K24・K28・K41・K43
+FR = "step_fr7_cols"          # K24・K28・K41
+K43T = "step_fr8_cols"        # K43(決め 87)。比べる列 K43_1回目の戻り・K43_前の戻りの後から と深さもこの表から
+K38S = "step_sd_strict"       # K38_strict(型の触れの幅 ±0.25 の答え。比べる列。○ の数に入れない)
 TR3 = "step_tr3_cols"         # K20・K23・K57
 TR4 = "step_tr4_k06k01"       # K06・K01
 K14T = "step_fa4_k14"         # K14(決め 68)。列は step_fa2_cols と同じで、K14 を読む所だけ替える
 K45T = "step_it4_k45"         # K45(決め 68)。列は step_it3_cols と同じ+K45 の内訳。K18・K44・平均線・問4 もこの表から
-WK = "step_wk2_cols"          # K24・K41・逆向きの足・比べる列 K42_戻りの後(決め 69)。K28・K43・戻りの始まりは FR のまま
+WK = "step_wk2_cols"          # K24・K41・逆向きの足・比べる列 K42_戻りの後(決め 69)。K28・戻りの始まりは FR のまま(K43 は K43T)
 K23T = "step_tr5_k23"        # K23(決め 70)。TR3 の後に当てる。照らす列は K23_前
-PENDING = (K14T, K45T, WK, K23T)    # 無い間は本番のつなぎが止まる。写しの稽古だけは repo の根に REHEARSAL_COPY という印を置けば今の表で通る
-WORDS = "step_wd_words_v7"    # 理由の言葉の表(step_ck_plainwhy が読む)。作り直したら名前をここで替える
+PENDING = (K14T, K45T, WK, K23T, K38S)    # 無い間は本番のつなぎが止まる。写しの稽古だけは repo の根に REHEARSAL_COPY という印を置けば今の表で通る
+WORDS = "step_wd_words_v8"    # 理由の言葉の表(step_ck_plainwhy が読む)。作り直したら名前をここで替える
 # 決め 72〜77 で名前が替わったら、上の GB・FS・WK・K23T の字を替えるだけ。PRIOR = 印が前の版を読んでいる表を通してよいかを、使った列の中身を数えて見る相手
 PRIOR = {"step_gb5_cols": "step_gb4_cols", "step_fs13_cols": "step_fs12_cols", "step_wk2_cols": "step_wk1_cols"}
 EXTRA = "step_ck_extra"       # K40_先からの距離・K24 の離れた幅(GB と FR から作る: python3 -B code/step_ck_extra.py)
@@ -20,10 +22,11 @@ EXTRA = "step_ck_extra"       # K40_先からの距離・K24 の離れた幅(GB 
 TR3_BEFORE = {"K23": ("step_tr_k23k22", "K23_新"), "K57": ("step_tr_k57", "K57"), "K20": ("step_fr6_cols", "K20")}
 K23_BEFORE = {"K23": (TR3, "K23_新")}     # step_tr5_k23 の K23_前 と照らす表と列
 WK_BEFORE = {"K24": (FR, "K24"), "K41": (FR, "K41")}   # step_wk1_cols の _前 と照らす表と列(表が来たら列の名前を確かめる)
-NEW = (GB, FS, FR, TR3, TR4, EXTRA, K14T, K45T, WK, K23T)        # つなぐ前に、AI 本人が照らした指紋(docs/research/VERIFIED_TABLES.csv)が要る表
+K43_BEFORE = {"K43": (FR, "K43")}     # step_fr8_cols の K43_1回目の戻り と照らす表と列
+NEW = (GB, FS, FR, TR3, TR4, EXTRA, K14T, K45T, WK, K23T, K43T, K38S)        # つなぐ前に、AI 本人が照らした指紋(docs/research/VERIFIED_TABLES.csv)が要る表
 PREV = "step_ck_items2"    # --check が比べる「前につないだ表」(tables/。--prev 道 で替えられる)
 FIXED = ("K56", "K49_line2", "K49_line2_前", "問1")    # 6 表の外で、元や決まりを直した列。--check の違いの分け方では別に数える
-NEED_MARKS = {GB: (FR, FS), FR: (GB,), EXTRA: (GB, FR), K14T: ("step_fa2_cols",), K45T: ("step_it3_cols", K14T), K23T: (GB,)}      # 1 行目の「使った列の印」に必ず入る元の表
+NEED_MARKS = {GB: (FR, FS), FR: (GB,), EXTRA: (GB, FR), K14T: ("step_fa2_cols",), K45T: ("step_it3_cols", K14T), K23T: (GB,), K43T: (FR,)}      # 1 行目の「使った列の印」に必ず入る元の表
 
 
 if __name__ == "__main__":

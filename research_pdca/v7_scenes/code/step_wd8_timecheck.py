@@ -13,7 +13,8 @@ utc = lambda s: datetime.strptime(s.replace("T", " ")[:16], "%Y-%m-%d %H:%M").re
 
 
 def main(broken=False):
-    w = rd("step_wd_words_v7"); M = by("step_dw7_main"); sys.path.insert(0, str(ROOT / "code")); import step_ck_swap as SW
+    sys.path.insert(0, str(ROOT / "code")); import step_ck_swap as SW
+    w = rd(SW.WORDS); v43 = by("step_wd17_k43"); M = by("step_dw7_main"); sys.path.insert(0, str(ROOT / "code")); import step_ck_swap as SW
     wk = by(SW.WK); fr, fr5, fs, gb = by(SW.FR), by("step_fr5_brk"), by(SW.FS), by(SW.GB)
     V = rd("step_wd2_values"); hill = {r.id: r.値 for r in V.itertuples() if r.項目 == "K54" and r.値の名前 == "山谷の時刻"}
     ev = pd.read_csv(ROOT.parent / "funda_data/data/k02_k03_events.csv", dtype=str)
@@ -55,6 +56,7 @@ def main(broken=False):
         if k == "K40": take(gb[i]["K40_足の時刻"] + " " + gb[i]["K40_理由"] + " " + wk[i]["K24_時刻"])
         if k in ("K09", "K40") and (i, k) in once: take(once[i, k] + " " + gb[i]["K09_届いた物_時刻"])
         if k == "K54" and i in hill: take(hill[i])
+        if k == "K43" and i in v43: take(v43[i]["一番先の時刻_utc"] + " " + v43[i]["戻りの時刻_utc"])
         return out
 
     n = collections.Counter(); bad = collections.defaultdict(list); later = collections.Counter()
@@ -66,7 +68,8 @@ def main(broken=False):
         rows[hit[2]] = (*rows[hit[2]][:2], rows[hit[2]][2].replace("(日本時間)", ""))
     for i, k, s in rows:
         entry = utc(M[i]["入る時刻_utc"]); ej = entry.astimezone(JST)
-        times = re.findall(r"(\d+)/(\d+) (\d\d?):(\d\d)", s)
+        full_s = re.sub(r"(先 ?(\d+/\d+) \d\d:\d\d ?から戻り ?)(\d\d:\d\d)", r"\1\2 \3", s) if k == "K43" else s          # 同じ日は日付を 1 回だけ書く
+        times = re.findall(r"(\d+)/(\d+) (\d\d?):(\d\d)", full_s)
         if s.count("日本時間") != (1 if times else 0): bad["印"].append((i, k, s))
         for mo, d in re.findall(r"(?<![\d/.])(\d{1,2})/(\d{1,2})(?![\d/ ]| \d\d:)", s) if k in ("K02", "K05") else []:
             n["日付だけ"] += 1

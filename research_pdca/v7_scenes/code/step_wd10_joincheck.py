@@ -15,7 +15,7 @@ J.module = lambda tab, name: types.SimpleNamespace(plain=lambda g, t: ({}, [])) 
 P, _ids, got, _m, _b = J.build(H / "tables")
 waiting = [x for x in P if x["項目"] == "K23" and x["種類"] == "答え" and x["元の表"] != SW.K23T]
 if waiting: print("注意: つなぎはまだ K23 に", SW.K23T, "を使っていない(下の K23 の違いはそのため)")
-w = rd(H / "tables/step_wd_words_v7.csv.gz")
+w = rd(H / f"tables/{SW.WORDS}.csv.gz")
 args = [a for a in sys.argv[1:] if a != "--break"]
 if "--break" in sys.argv: w.loc[0, "答え"] = "×" if w.loc[0, "答え"] != "×" else "○"
 bad = collections.Counter(k for i, k, a in zip(w["id"], w["項目"], w["答え"]) if got.get(k, {}).get(i) != a)

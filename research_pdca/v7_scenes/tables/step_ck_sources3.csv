@@ -1,5 +1,5 @@
 file,指紋,種類
-research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,274fcf1408d914df,つないだ表
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fa6a453accba855c,つないだ表
 research_pdca/materials/CORE.csv,d2d6f5db91957d3c,読んだ時の指紋
 research_pdca/v4/CONDITIONS_USED.csv,d8dd148f3d35d313,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_as2_ema.csv.gz,5bc35092be969fba,読んだ時の指紋
@@ -65,6 +65,7 @@ research_pdca/v7_scenes/tables/step_fr2_words.csv.gz,745ebc619297226b,読んだ�
 research_pdca/v7_scenes/tables/step_fr5_brk.csv.gz,830f11b0c57b61cc,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_fr6_cols.csv.gz,dd4d73a784953dec,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,5adf3d49d0702403,照らした指紋
+research_pdca/v7_scenes/tables/step_fr8_cols.csv.gz,dbe95c24f2ad274f,照らした指紋
 research_pdca/v7_scenes/tables/step_fr_cols.csv.gz,2bbab20e2001b6f3,照らした指紋
 research_pdca/v7_scenes/tables/step_fs12_cols.csv.gz,87bac7310827c036,照らした指紋
 research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,708e55f2c3d81431,照らした指紋
@@ -91,6 +92,7 @@ research_pdca/v7_scenes/tables/step_rh2_one_answer.csv,c11db2dc535360f9,読ん�
 research_pdca/v7_scenes/tables/step_rh2_same.csv,9078b46d62bdc21b,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_rh3_one_answer.csv,b3b5dd133160f59c,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_rh3_tri4.csv.gz,38559b1a1c976c43,照らした指紋
+research_pdca/v7_scenes/tables/step_sd_strict.csv.gz,5c676477e428047e,照らした指紋
 research_pdca/v7_scenes/tables/step_tr3_cols.csv.gz,8006b2478ed85e5e,照らした指紋
 research_pdca/v7_scenes/tables/step_tr4_k06k01.csv.gz,9bb50c18734a150d,照らした指紋
 research_pdca/v7_scenes/tables/step_tr5_k23.csv.gz,fbc7d5272275a3ea,照らした指紋
@@ -99,6 +101,6 @@ research_pdca/v7_scenes/tables/step_tr_k57.csv.gz,292b528ca44526af,照らした�
 research_pdca/v7_scenes/tables/step_wd2_values.csv.gz,54c4040d897ac1ed,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_wd3_k54add.csv,d72e0f0dad2ed020,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_wd4_k54mark.csv,32a8aa80cef27ad8,読んだ時の指紋
-research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,e447f987e5f224f2,照らした指紋
+research_pdca/v7_scenes/tables/step_wd_words_v8.csv.gz,faaecf1f4b134583,読んだ時の指紋
 research_pdca/v7_scenes/tables/step_wk1_cols.csv.gz,f40966b37f451599,照らした指紋
 research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,7a536f4727104a0b,照らした指紋

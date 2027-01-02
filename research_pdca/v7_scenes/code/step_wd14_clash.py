@@ -6,7 +6,8 @@ from pathlib import Path
 import pandas as pd
 
 H = Path(__file__).resolve().parent.parent
-w = pd.read_csv(H / "tables/step_wd_words_v7.csv.gz", comment="#", dtype=str, keep_default_na=False)
+sys.path.insert(0, str(H / "code")); import step_ck_swap as SW
+w = pd.read_csv(H / f"tables/{SW.WORDS}.csv.gz", comment="#", dtype=str, keep_default_na=False)
 S = collections.defaultdict(dict)
 for i, k, s in zip(w.id, w["項目"], w["理由_言葉"]): S[i][k] = s
 if "--break" in sys.argv: S["R0007"]["K14"] = "111.111を割った"; S["R0007"]["K54"] = "111.111は割っていない"

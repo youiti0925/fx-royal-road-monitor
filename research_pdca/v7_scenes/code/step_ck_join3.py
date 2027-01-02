@@ -216,7 +216,8 @@ NEXT = {  # 表: (答えを替える項目, 理由の文だけ替える項目, �
                       "K36_決め47", "K09_決め47", "K40_決め47", "K30_決め47", "K29_決め47")),      # 日足の帯も と 決め47 は比べる列
     "step_it2_cols": (("K18", "K45"), ("K44",), ()),      # K45 が変わると 2 段目の K47〜K50 も変わる
     "step_fr5_brk": (("K27", "K42"), (), ()),
-    SW.FR: (("K24", "K28", "K41", "K43"), (), ("K41_name", "K24_cross")),
+    SW.FR: (("K24", "K28", "K41"), (), ("K41_name", "K24_cross")),
+    SW.K43T: (("K43",), (), ()),      # 決め 87。_前 には表の K43_1回目の戻り を使い、SW.FR の K43 と照らす(SW.K43_BEFORE)
     SW.FS: (("K25", "K33", "K34", "K38", "K39", "逆の型"), (), ("K38_name", "K38_side", "K38_kind", "K38_dir", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_main", "K33_main_状態", "型の線までATR", "軸_型の値段", "軸_型_距離pips", "軸_型の近さ", "K25_state", "K25_内訳")),
     "step_tr_k23k22": (("K22",), (), ()),
     SW.TR4: (("K06", "K01"), (), ("K01_味方の数", "K01_逆の数")),      # K47〜K49 の列は答えに使わず照らすだけ(check_k01)
@@ -228,14 +229,16 @@ NEXT = {  # 表: (答えを替える項目, 理由の文だけ替える項目, �
 BREAK = {      # 答えを次の表に替えた項目の内訳は、同じ表の列にする(plan3 の古い内訳の表を使わない)。K01 は古い内訳と理由が全行で同じ、K14・K45 は stale_breakdown
     SW.TR4: {"K06": "K06_印+K06_下げATR+K06_上げATR"}, SW.GB: {"K09": "K09_4時間の線+K09_日足の線+K09_日足の帯+K09_届いた物_新", "K40": "K40_足の時刻+K40_足の分足+K40_足の種類+K40_帯の名前+K40_帯_下+K40_帯_上"},
     "step_tr_k23k22": {"K22": "K22_場面の足+K22_形で足りる+K22_距離_終値から+K22_距離_入る値段から"}, SW.TR3: {"K23": "K23_場面の線+K23_場面の条件数_新+K23_役割の線_まん中+K23_役割の条件数_新+K23_近い_新"},
-    "step_fr5_brk": {"K27": "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き"}, SW.FR: {"K43": "K43_回数+K43_深さ+K43_戻って触れた足"},
+    "step_fr5_brk": {"K27": "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き"}, SW.K43T: {"K43": "K43_回数+K43_深さ+K43_戻って触れた足"},
     SW.K45T: {"K45": "K45_足+K45_状態+K45_RSI+K45_MACD+K45_シグナル+K45_ヒスト"}}
 BREAK[SW.K23T] = {"K23": "+".join(f"{a}_{b}" for a, bs in (("場面の線", ("値段", "条件1", "条件2", "条件3", "条件4", "条件数")), ("役割の帯", ("下", "上", "条件数", "近い"))) for b in bs)}
 K14_BREAK = "K14_足+K14_main_値段+K14_main_山谷の足+K14_main_割った足"
 BREAK_OLD_OK = ("K01",)      # 新しい表に金利・中銀・リスクの列が無い。古い内訳と理由の文が全行で同じ(中銀は check_k01 が毎回照らす)
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
-           "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX")}
+           "step_as2_vix": ("K01_VIX", "K47_ファンダ_VIX", "リスクの向き_VIX"),
+           SW.K43T: ("K43_1回目の戻り", "K43_1回目の深さ", "K43_前の戻りの後から", "K43_前の戻りの後からの深さ"),
+           SW.K38S: ("K38_strict",)}
 WHY27 = "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27の足"
 WHY42 = "抜けの始まり+前に外で閉じた本数+K42_確認の足の時刻"
 
@@ -322,6 +325,7 @@ def newer(tab, P, ids, bad, before=None):
         if t is not None:
             for sh in full:
                 for c in cols: value(c, sh, name, c, "比べる列。○×の数・判定に入れない")
+    if USED.get(SW.K38S) is None and any(x["項目"] == "K38" and x["種類"] == "答え" for x in P) and not rehearsal(): bad.append(f"新しい表 {SW.K38S} がまだ無い(K38_strict)")
     for name, cols in RECORD.items():
         t, full = open_(name, SHAPES, cols)
         if t is not None:
@@ -403,13 +407,13 @@ def newer(tab, P, ids, bad, before=None):
         for k in items + texts:
             ans = next((c for c in (f"{k}_main", f"{k}_新", k) if c in t), None)
             why = WHY.get(k) if name == "step_fr5_brk" else next((c for c in (f"{k}_理由", f"{k}_main_理由", f"{k}_文") if c in t), None)
-            prev = next((c for c in (f"{k}_前", f"前の_{k}_main", f"前の_{k}", f"{k}_main_前") if c in t), None)
+            prev = "K43_1回目の戻り" if name == SW.K43T and "K43_1回目の戻り" in t else next((c for c in (f"{k}_前", f"前の_{k}_main", f"前の_{k}", f"{k}_main_前") if c in t), None)
             miss = [w for w, c in (("前の答え", prev), ("理由", why)) if c is None] + (["答え"] if k in items and ans is None else [])
             if miss: bad.append(f"新しい表 {name}: {k} の列が無い({'・'.join(miss)})"); continue
             for sh in full:
                 if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
                 was = before[k]
-                of = {SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE}.get(name)
+                of = {SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE, SW.K43T: SW.K43_BEFORE}.get(name)
                 if of:                                              # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
                     o, c = of[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
                 if name in SW.PRIOR and not k.startswith("ax_"):       # 置き直した表の _前 は、1 つ前の版(PRIOR)の答え
@@ -1012,8 +1016,8 @@ def selftest():
         T = lambda **c: pd.DataFrame(dict(id=["1", "2", "3", "4"], **c))
         R = ripple(T(K40=list("○○○○"), K49=list("○○○○"), K10=list("○○○○")), T(K40=list("×○○○"), K49=list("××○○"), K10=list("○○×○")), {"K49"})
         assert dict(zip(R.id, R["区分"])) == {"1": "元の表", "2": "どちらでもない", "3": "どちらでもない"} and R["替わった元の項目"].iloc[0] == "K40", R
-    one = lambda src: [{"項目": "K43", "種類": "答え", "元の表": SW.FR, "内訳の表": src}]
-    bad = []; check_breakdown(one(SW.FR), bad); assert bad == [], bad
+    one = lambda src: [{"項目": "K43", "種類": "答え", "元の表": SW.K43T, "内訳の表": src}]
+    bad = []; check_breakdown(one(SW.K43T), bad); assert bad == [], bad
     check_breakdown(one("step_dl2_detail"), bad); assert len(bad) == 1 and "内訳が答えと違う表" in bad[0], bad      # わざと古い表に戻すと止まる
     print("selftest OK")
 
