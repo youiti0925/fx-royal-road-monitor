@@ -16,3 +16,4 @@ research_pdca/v7_scenes/tables/step_tr_k06k01.csv.gz,d853e323d947b9e5,2027-01-01
 research_pdca/v7_scenes/tables/step_tr_k57.csv.gz,292b528ca44526af,2027-01-01T20:42:52,"K57。係 2 人の 2 通りで 2,892 行とも同じ。替わったのは 6 行"
 research_pdca/v7_scenes/tables/step_tr2_k06k01.csv.gz,a3bf20ae6af21160,2027-01-01T20:47:37,step_tr_k06k01 に決め 43 の 3 行だけを足した版。ほかの列は同じ
 research_pdca/v7_scenes/tables/step_it3_cols.csv.gz,705ac784b9f6e717,2027-01-01T21:06:47,"平均線の並びを AI(設計)が 1 分足から 2,026 行で作り直し、違い 0(check_it3_by_designer)。K18・K45 は係の別の書き方で違い 0。絵 IT_01〜03 の 12 場面が目と合う"
+research_pdca/v7_scenes/tables/step_fs12_cols.csv.gz,87bac7310827c036,2027-01-02T02:08:13,"FS11 と 2,892 行×41 列を照らし、替わった行は決め 53〜55・60 のとおり。絵 9 枚"
