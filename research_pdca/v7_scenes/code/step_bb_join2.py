@@ -48,7 +48,10 @@ NEW = {**{k: ("step_gb4_cols", f"{k}_新") for k in ("K09", "K31", "K36", "K40")
        "K18": ("step_it3_cols", "K18_新"), "K45": ("step_it3_cols", "K45_新"), "平均線": ("step_it3_cols", "平均線_新"), "問4": ("step_it3_cols", "問4_新"),
        "K27": ("step_fr5_brk", "K27_main"), "K42": ("step_fr5_brk", "K42_main"), "K22": ("step_tr_k23k22", "K22_新"),
        "K41_name": ("step_fr7_cols", "K41_name"), "K24_cross": ("step_fr7_cols", "K24_cross"), "K40_先からの距離": ("step_ck_extra", "K40_先からの距離")}
-ALL_ITEMS = None
+# 決め 68(step_fa4_k14・step_it4_k45)・決め 69(step_wk1_cols)。表の 1 行目の文が言う差し替え
+NEW.update({"K14": ("step_fa4_k14", "K14_main"), "K14_抜けた幅pips": ("step_fa4_k14", "K14_抜けた幅pips"), "K45": ("step_it4_k45", "K45_新"), "K18": ("step_it4_k45", "K18_新"),
+            "平均線": ("step_it4_k45", "平均線_新"), "問4": ("step_it4_k45", "問4_新"), "K24": ("step_wk1_cols", "K24"), "K41": ("step_wk1_cols", "K41"),
+            "K41_name": ("step_wk1_cols", "K41_name"), "K24_cross": ("step_wk1_cols", "K24_cross"), "逆向きの足": ("step_wk1_cols", "逆向きの足_新")})
 
 
 def first_stage():
