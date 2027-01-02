@@ -47,7 +47,7 @@
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
-| BN a97dc9adf7caf9d72 | 全部の場面を見る紙 FH2(471 枚)を scratchpad に描いている。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(62 枚・372 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
+| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(113 枚・659 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
 | FZ3 a06d8ca571626965f | 直した K23・K57・K20・K09・K40 を、文だけから作り直して照らしている | `step_tr4_k06k01`(理由の文)・`assumptions_add_350.csv` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
 | 済み:ワークフロー wf_b24394b4-884・wf_1fc426a6-3aa | 文だけから作り直して裁いた。表の間違いは決め 51〜58(350) | `draft_count/items_text_{pattern,line,big}.csv` |
