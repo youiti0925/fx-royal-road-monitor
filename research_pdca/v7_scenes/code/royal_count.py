@@ -171,8 +171,8 @@ _PASSED = []
 
 def gates():
     """本物の足に触る前に必ず通す物。1 つでも通らなければ止まる。同じ動きの中では 1 回だけ。"""
-    if _PASSED: return
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
+    if _PASSED: return
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
     same_rows(read(TABLE), M)
     looked_gate.require(FOLDER, scenes(M) + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS)); _PASSED.append(True)
@@ -192,9 +192,12 @@ def main():
         try: out[name] = job()                    # 参考の行が止まっても、数えた事は必ず記録に残す(黙ってもう 1 度数えない)
         except (Exception, SystemExit) as e: out[name] = {"出せなかった": str(e)}
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip")
-    try: shapes = shape_tables(R, M, G, B, E2)    # 並べるだけの表。作れなくても、数えた事は必ず記録に残す
-    except (Exception, SystemExit) as e: shapes = {}; out["降り方 B・C・D"] = {"出せなかった": str(e)}
-    for mode, t in shapes.items(): t.to_csv(shape_path(mode), index=False, compression="gzip")
+    try:                                          # 並べるだけの表。作れなくても・書けなくても、数えた事は必ず記録に残す
+        shapes = shape_tables(R, M, G, B, E2)
+        for mode, t in shapes.items(): t.to_csv(shape_path(mode), index=False, compression="gzip")
+    except (Exception, SystemExit) as e:          # 途中まで書けた物は、この回で作った物だけ(前からある時は gates が止めている)
+        shapes = {}; out["降り方 B・C・D"] = {"出せなかった": str(e)}
+        for mode in SHAPES: shape_path(mode).unlink(missing_ok=True)
     out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
     (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))

@@ -23,6 +23,16 @@ LIMIT = 90_000
 BLACK, RED, GREEN, BLUE, GREY = (0, 0, 0), (221, 0, 0), (0, 128, 0), (26, 79, 208), (110, 110, 110)
 
 
+def label_place(bbox, x, y, ahead, area, taken):
+    """丸の字を置く所。上下 → 左右の順にずらして、先に置いた物と重ならず枠に入る所。-> (中心, 四角)"""
+    hit = lambda a, b: a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+    for dy in (-22, 22, -40, 40, -58, 58, -76, 76):
+        for dx in (0, 90, -90, 180, -180):
+            xy = (min(max(x + dx, area[0] + 72), area[2] - 72), y + ahead * dy); box = bbox(xy)
+            if box[1] >= area[1] and box[3] <= area[3] and not any(hit(box, t) for t in taken): return xy, box
+    raise ValueError("字を重ねずに置く所がない")
+
+
 def after_panel(r, m, sc):
     """入った後。足は多すぎる時は 5・15・60 分にまとめる。"""
     im = Image.new("RGB", (WR, HC), (255, 255, 255)); g = ImageDraw.Draw(im); F = P.F
@@ -50,11 +60,17 @@ def after_panel(r, m, sc):
     ig, ib = (good.idxmax(), bad.idxmin()) if s > 0 else (good.idxmin(), bad.idxmax())
     mfe, mae = 100 * s * (good[ig] - E), 100 * s * (bad[ib] - E)
     ix = lambda t: int(b.index.get_indexer([t.floor(f"{step}min")])[0])
+    taken = []                                             # 先に置いた字と丸の四角。字はここに重ねない
+    if r["出た時刻"]:
+        x = X(ix(end)); g.line([(x, py0), (x, py1)], fill=GREY, width=1)
+        xy, word = (min(x + 3, px1 - 90), py0 + 2), f"ここで{r['理由']}"; g.text(xy, word, font=F[14], fill=BLACK); taken.append(g.textbbox(xy, word, font=F[14]))
+    marks = []
     for k, val, word, col, ahead in ((ig, good[ig], f"一番得 {mfe:+.1f}pips", GREEN, s), (ib, bad[ib], f"一番損 {mae:+.1f}pips", RED, -s)):
         x, y = X(ix(m.t[k])), Y(min(max(val, lo), hi)); g.ellipse([x - 6, y - 6, x + 6, y + 6], outline=col, width=3)
-        xy = (min(max(x, 80), px1 - 80), y - ahead * 22); g.rectangle(g.textbbox(xy, word, font=F[14], anchor="mm"), fill=(255, 255, 255)); g.text(xy, word, font=F[14], fill=col, anchor="mm")
-    if r["出た時刻"]:
-        x = X(ix(end)); g.line([(x, py0), (x, py1)], fill=GREY, width=1); g.text((min(x + 3, px1 - 90), py0 + 2), f"ここで{r['理由']}", font=F[14], fill=BLACK)
+        taken.append((x - 8, y - 8, x + 8, y + 8)); marks.append((x, y, word, col, ahead))
+    for x, y, word, col, ahead in marks:
+        xy, box = label_place(lambda q: g.textbbox(q, word, font=F[14], anchor="mm"), x, y, ahead, (px0, py0 - 12, px1, py1), taken)
+        g.rectangle(box, fill=(255, 255, 255)); g.text(xy, word, font=F[14], fill=col, anchor="mm"); taken.append(box)
     for i in range(0, len(b), max(1, len(b) // 6)): g.text((max(X(i), px0 + 30), py1 + 6), P.jst(b.index[i], "%d日%H:%M"), font=F[11], fill=GREY, anchor="ma")
     minutes = int((end - m.t.iat[0]) / pd.Timedelta(minutes=1)) + 1
     g.text((8, 10), f"入った後({step}分足)  {r['勝ち負け']} {'' if r['勝ち負け'] == 'まだ' else f'{r[chr(112) + chr(105) + chr(112) + chr(115)]:+.1f}pips'}  {r['理由']}まで {minutes}分", font=F[18], fill=RED if r["勝ち負け"] == "負け" else BLACK)

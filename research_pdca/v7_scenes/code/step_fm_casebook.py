@@ -18,6 +18,7 @@ scratchpad/fm の FAKE_ で始まり 1 行目が「# にせの結果」の物だ
  - 似ている度合いは %。向き(12 個中)・言葉(5 個中)は % に直す。「何日分」は相手の入る日(UTC)の数。30 日分未満は「まだ分からない」。良い時・悪い時の欄は、今の場面が 30 回未満の時も。
  - 後半の事例集は前半(2023-01-31 まで)に入った場面だけ。主の表は相手も今の場面も「主」。「主+重ね」は別の行。"""
 import importlib.util
+import re
 import sys
 import zlib
 from pathlib import Path
@@ -336,7 +337,12 @@ def pics(path=None):
         h = fig.get_figheight(); y = lambda inch: 1 - inch / h
         text, skip = ai_eye(looked, sid); n = 75 if fig.get_figwidth() >= 16 else 62
         fig.text(.5, y(.2), NOTICE, fontsize=15, ha="center", va="center")
-        fig.text(.5, y(.4), "\n".join(text[i:i + n] for i in range(0, len(text), n)), fontsize=13, ha="center", va="top", color="#d32f2f" if skip else "#000")
+        lines = [""]
+        for w in re.findall(r"[0-9A-Za-z.]+|.", text):      # 数字や pips の途中では折らない
+            if len(lines[-1]) + len(w) > n: lines.append("")
+            lines[-1] += w
+        assert "".join(lines) == text
+        fig.text(.5, y(.4), "\n".join(lines), fontsize=13, ha="center", va="top", color="#d32f2f" if skip else "#000")
         if skip: fig.text(.008, y(.3), SKIP, fontsize=28, color="#d32f2f", va="center")
     path = path or fake_path(True); R = load_results(path); fk = is_fake(path); times = scene_times(); P = load_pairs(); w = Way(P, way_rows(R, MAIN_WAY))
     res = pd.Series(w.pips, index=P["ids"]); n_, k_, m_, v_ = w.partners(); isk = m_ == REPS.index("骨組み")
@@ -353,9 +359,11 @@ def pics(path=None):
     it = pd.read_csv(TAB / "step_ck_items.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
     counted = None if fk else pd.read_csv(path, comment="#").set_index("id")
 
+    jst = lambda t, f="%H:%M": (pd.Timestamp(t) + pd.Timedelta(hours=9)).strftime(f)   # 絵の時刻は全部日本時間(UTC+9)
+
     def candle(ax, k, bar, flip):
         op, hi, lo, cl = bar; up = (cl >= op) != flip                 # 逆に描く時は色も見た目の上げ下げに合わせる
-        col = "#d32f2f" if up else "#1565c0"; ax.plot([k, k], [lo, hi], color=col, lw=.7)
+        col = "#0a8a3a" if up else "#cc2222"; ax.plot([k, k], [lo, hi], color=col, lw=.7)       # 緑=上げ・赤=下げ(振り返りの絵と同じ)
         ax.add_patch(plt.Rectangle((k - .35, min(op, cl)), .7, max(abs(cl - op), .002), color=col))
 
     def draw(ax, sid, after=False, flip=False, lines=True):
@@ -369,21 +377,23 @@ def pics(path=None):
             for k, bar in enumerate(bars): candle(ax, 72 + k, bar, flip)
             right = 72 + len(bars); ax.axvspan(71.5, right - .5, color="#9e9e9e", alpha=.18, zorder=0)
             ax.plot([71.5], [E], marker=">", ms=9, color="#000", ls="none", zorder=5); ax.plot([72 + kx], [ex], marker="X", ms=10, color="#ff9800", mec="#000", ls="none", zorder=5)
-            ax.text(.5, -.02, ("灰色 = 入った後(作り物の足・にせ)" if fk else "灰色 = 入った後") + "\n▶入った所 ×降りた所", transform=ax.transAxes, fontsize=7, ha="center", va="top")
+            ax.text(.5, -.07 if lines else -.09, ("灰色 = 入った後(作り物の足・にせ)" if fk else "灰色 = 入った後") + "\n▶入った所 ×降りた所", transform=ax.transAxes, fontsize=7, ha="center", va="top")
         if lines:                                                      # 字は線と重ねず、右の余白へ
             for v, col, nm in ((x.入る値段, "#000", "入る"), (x.損切り, "#d32f2f", "損切り"), (x.利確, "#2e7d32", "利確")):
                 ls = "--" if nm != "入る" else "-"; nm = IF_WORDS[nm]
                 ax.axhline(v, color=col, lw=.8, ls=ls)
                 ax.annotate(f"{nm} {v:.3f}", (1.008, v), xycoords=("axes fraction", "data"), fontsize=8, va="center", ha="left", color=col, annotation_clip=False)
         else: ax.axhline(E, color="#000", lw=.7)
-        ax.set_xlim(-1, right); ax.set_xticks([]); ax.tick_params(labelsize=7); ax.grid(alpha=.15)
+        ax.set_xlim(-1, right); ax.tick_params(labelsize=7); ax.grid(alpha=.15)
+        ticks = [k for k in (range(0, right, 12) if lines else (0, 48)) if a + k < len(end)]           # 足の始まりの時刻(日本時間)
+        ax.set_xticks(ticks); ax.set_xticklabels([jst(end[a + k] - np.timedelta64(5, "m"), "%d日%H:%M" if lines else "%H:%M") for k in ticks])
         if flip: ax.invert_yaxis()
 
     x = M.loc[i]; sg = 1 if x.向き == "買い" else -1
-    head = f"場面の札(組: {group_label('主')})  {i}  {x.向き}  入る時刻 {str(times[i])[:16]} UTC  {headline(sg, x.入る値段, x.損切り, x.利確)}"
-    fig = plt.figure(figsize=(16, 12.4)); G = fig.add_gridspec(3, 5, height_ratios=[2.2, 1.7, 1.8], hspace=.42, wspace=.3, top=.835, bottom=.1)
-    banner(fig, i); fig.suptitle(f"{tag}\n{head}", fontsize=14, y=1 - 1.05 / 12.4)
-    ax = fig.add_subplot(G[0, :3]); draw(ax, i); ax.set_title("入る前の絵(5分足 72 本。入る時刻より後は描かない)", fontsize=10, loc="left")
+    head = f"場面の札(組: {group_label('主')})  {i}  {x.向き}  入る時刻 {jst(times[i], "%Y-%m-%d %H:%M")}(日本時間)  {headline(sg, x.入る値段, x.損切り, x.利確)}"
+    fig = plt.figure(figsize=(16, 12.4)); G = fig.add_gridspec(3, 5, height_ratios=[2.2, 1.7, 1.8], hspace=.42, wspace=.3, top=.852, bottom=.13)
+    banner(fig, i); fig.suptitle(f"{tag}\n{head}", fontsize=14, y=1 - .9 / 12.4)
+    ax = fig.add_subplot(G[0, :3]); draw(ax, i); ax.set_title("入る前の絵(5分足 72 本。入る時刻より後は描かない。時刻は日本時間)  緑=上げ・赤=下げ", fontsize=10, loc="left")
     ax = fig.add_subplot(G[0, 3:]); ax.axis("off")
     marks = it.loc[i][[c_ for c_ in it.columns if len(c_) == 3 and c_[0] == "K" and c_[1:].isdigit()]].value_counts() if i in it.index else pd.Series(dtype=int)
     ax.text(.14, 1, "状況の言葉(古い → 今):\n" + str(words.get(i, "言葉が無い")).replace(" → ", " →\n", 2) + "\n\n45 項目の表: " + ("・".join(f"{k} {v}" for k, v in marks.items() if k in ("○", "×", "まだ", "分からない", "対象外")) or "行が無い"), va="top", fontsize=10, transform=ax.transAxes)
@@ -396,7 +406,7 @@ def pics(path=None):
     tb.auto_set_font_size(False); tb.set_fontsize(9)
     for k, r in enumerate(near.itertuples()):
         ax = fig.add_subplot(G[2, k]); flip = M.at[r.相手, "向き"] != x.向き; draw(ax, r.相手, after=True, flip=flip, lines=False); v = res[r.相手]
-        ax.set_title(f"似た場面{k + 1}: {r.相手} {M.at[r.相手, '向き']}" + ("(上下を逆に描いた)" if flip else "") + f"\n{r.相手の日}  度合い {r.度合い:.1f}%\n{'勝ち' if v > 0 else '負け'} {v:+.1f}pips{nise}", fontsize=9, color="#2e7d32" if v > 0 else "#d32f2f")
+        ax.set_title(f"似た場面{k + 1}: {r.相手} {M.at[r.相手, '向き']}" + ("(上下を逆に描いた)" if flip else "") + f"\n{jst(times[r.相手], "%Y-%m-%d")}(日本時間)  度合い {r.度合い:.1f}%\n{'勝ち' if v > 0 else '負け'} {v:+.1f}pips{nise}", fontsize=9, color="#2e7d32" if v > 0 else "#d32f2f")
     n5 = res.reindex(near.相手); best = []; me = P["pos"][i]
     for way, g_ in R.groupby(WAY, sort=False):                    # この場面の相手(60% 以上の全部)で、やり方ごとの平均
         ww = Way(P, g_); a_, b_, c_, _v = ww.partners(); sel = (a_ == me) & (c_ == REPS.index("骨組み"))
@@ -410,10 +420,10 @@ def pics(path=None):
     fig.text(.01, .012, RULE, fontsize=9)
     save(plt, fig, "FM_CARD_01.png")
 
-    fig, ax = plt.subplots(figsize=(14, 7.4))                        # 札の場面自身の入った後は、別の絵(本物は数え終わった後だけ)
+    fig, ax = plt.subplots(figsize=(14, 7))                          # 札の場面自身の入った後は、別の絵(本物は数え終わった後だけ)
     draw(ax, i, after=True); v = res[i]
     ax.set_title(f"{tag}  2 枚目: 入った後\n{head}\n{'勝ち' if v > 0 else '負け'} {v:+.1f}pips{nise}  主のやり方(すぐ・今・持つ・入り直し無し)", fontsize=12)
-    banner(fig, i); fig.subplots_adjust(right=.88, top=.7)
+    banner(fig, i); fig.subplots_adjust(right=.88, top=.77, bottom=.1)
     save(plt, fig, "FM_CARD_01_AFTER.png")
 
     T = band_table(w)

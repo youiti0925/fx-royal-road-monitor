@@ -47,7 +47,7 @@
 | BM a9c32a2cc233f4ef1 | 理由の文の時刻を日本時間にそろえる・K17 の文の直し(360)。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:比べる形の確率は主とそろった(追記 27)。19 の形は差だけ並べる | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
-| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 471 枚・2,682 場面を全部開いて `LOOKED.csv` に書き終えた(入る 572・入らない 2,110。357)。決めは `LOOK_GUIDE_FH2.md`**。今は数えるプログラムの通しの稽古と、見せる絵に「機械が見つけた場面・AI の目」を書く直し | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
+| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 471 枚・2,682 場面を全部開いて `LOOKED.csv` に書き終えた(入る 572・入らない 2,110。357)。決めは `LOOK_GUIDE_FH2.md`**。済み:数えるプログラムの通しの稽古(作り物。360)と、見せる絵の色・時刻・「AI の目」 | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
 | FZ3 a06d8ca571626965f | 済み:K29・K30 も文だけで違い 0(359) | `step_tr4_k06k01` |
 | 済み:ワークフロー wf_fe01adde-b29 | 45 項目の別の目の点検(Fable。60 場面)。指摘 39:直す 1(決め 69)・直さない 5・数えた結果に弱い所として付ける 10(360) | `docs/research/fable_review2/JUDGED.md` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
