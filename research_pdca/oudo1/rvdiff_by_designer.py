@@ -36,7 +36,7 @@ L = pd.read_csv(V / "tables/LOOK_RV_BY_DESIGNER.csv", dtype=str); L = L[L["絵"]
 b = pd.read_csv(V / "BUNRUI_royal1.csv", dtype=str).fillna(""); nm = b.name.str.replace("_cf", "", regex=False); lab = nm.map(L)
 assert lab.notna().all() and ((lab == "勝ち") == (b["勝ち負け"] == "勝ち")).all(), "勝ち負けと見た記録が合わない"
 for c in ("入る時が悪い", "逃げる所だった", "両方", "価値が無い"): b[c] = np.where(lab == c, "○", "")
-b["分からない"] = np.where(lab == "分からない", "○", ""); b["見えた事"] = nm.map(pd.read_csv(V / "tables/LOOK_RV_BY_DESIGNER.csv", dtype=str).set_index("id")["見えた事"])
+b["分からない"] = np.where(lab == "分からない", "○", ""); b["見えた事"] = nm.map(pd.read_csv(V / "tables/LOOK_RV_BY_DESIGNER.csv", dtype=str).set_index("id").iloc[:, 3])
 b.to_csv(V / "BUNRUI_royal1.csv", index=False, encoding="utf-8")
 O = pd.DataFrame(out); O.to_csv(V / "tables/ROYAL1_RVDIFF.csv", index=False, encoding="utf-8"); print(O.to_string()); print(lab.value_counts())
 W, X = D[D["勝"]], D[~D["勝"]]
