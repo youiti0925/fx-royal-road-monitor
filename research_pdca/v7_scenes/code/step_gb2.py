@@ -35,7 +35,7 @@ PAT_NOW = "step_fs9_cols.csv.gz"           # 今のつなぎが型に使って�
 USED = [("step_dw7_main", ["形", "向き", "組_合わせ", "入る時刻_utc", "入る値段"]), ("step_gb_k31", ["K31_main", "軸_戻り距離pips"]),
         ("step_gb_dep", ["K09_main", "K09_main_届いた物", "K40_side2", "K40_side2_足の時刻", "軸_戻り距離pips"]), ("step_fw_k36why", ["K36_turn"]),
         ("step_fr6_cols", ["戻りの始まり"]), ("step_fs11_cols", ["K33_main", "軸_型の近さ", "軸_型の値段"]), ("step_fs9_cols", ["K33_main", "軸_型の近さ"]),
-        ("step_ea_axes", ["atr_h1_pips", "flip_dist_pips"]), ("step_gb2_cols_v1", ["K09_新"])]          # 読んだ表と列(印は使った列だけの中身)
+        ("step_ea_axes", ["atr_h1_pips", "flip_dist_pips"]), ("step_gb2_cols_v1", ["K09_新"]), ("step_gb2_cols_v4", ["K36_新", "K09_新", "K40_新", "K30_新", "K29_新"])]          # 読んだ表と列(印は使った列だけの中身)
 
 
 def verify():
@@ -558,12 +558,14 @@ def out():
     save(W / "bars.pkl", BR)
     save(W / "win.pkl", WIN)
     Y = pd.DataFrame(rows_).fillna("")
+    V4 = rd("step_gb2_cols_v4.csv.gz").set_index("id"); assert sorted(V4.index) == sorted(Y.id)
+    for it in ("K36", "K09", "K40", "K30", "K29"): Y[it + "_決め47"] = V4.loc[Y.id, it + "_新"].values          # 決め50の前の答え(比べる列)
     for c_ in TIME_COLS:                                                          # 入る時刻より後の時刻が無い事
         bad_ = [i for i, v, t in zip(Y.id, Y[c_], Y["入る時刻_utc"]) for x in v.split("、") if x and x[:16].replace(" ", "T") > t.replace(" ", "T")]
         assert not bad_, (c_, bad_[:5])
     for it in ("K09", "K40", "K36"): assert not ((Y[it + "_新"] == OK) & (Y[it + "_理由"] == "")).any(), it + " が ○ なのに理由が空の行がある"
     assert len(Y) == 2892 and not Y.id.duplicated().any() and not any((Y[c] == "").any() for c in Y.columns if c.endswith("_新") and c.startswith(("K", "ax")) and c != "K09_届いた物_新")
-    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。決め50=使う抜けより前の同じ向きの抜けの後に手前側で閉じたら、止まりはその後から数え直す(K36 と日足の役割の帯)。K36_数え直し後の止まり回数=代表の帯。K36=決め47(候補の帯を1本ずつ判定。代表は入る値段に一番近い帯、同じなら狭い方)、抜け前の出入り回数=代表の帯で2回目の止まりから抜けまでに1時間足の終値が反対側へ出て戻った回数。決め48=三角(c・c_cf)で戻りが無い行の K40 は まだ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
+    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。決め50=使う抜けより前の同じ向きの抜けの後に手前側で閉じたら、止まりはその後から数え直す(K36 と日足の役割の帯)。K36_数え直し後の止まり回数=代表の帯。主は決め50の版。K36・K09・K40・K30・K29 の _決め47 は決め50の前の版(step_gb2_cols_v4)の答えで、比べる列。K36=決め47(候補の帯を1本ずつ判定。代表は入る値段に一番近い帯、同じなら狭い方)、抜け前の出入り回数=代表の帯で2回目の止まりから抜けまでに1時間足の終値が反対側へ出て戻った回数。決め48=三角(c・c_cf)で戻りが無い行の K40 は まだ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
     print("届き方の書き直しと前の違い(5分足版)", len(chk["reach5"]), chk["reach5"][:5], "| 日足の山谷の値", len(chk["daily"]), "| K09 の日足の線の有無", len(chk["namesD"]), chk["namesD"][:5])
     v1 = V1.reindex(Y.id); m = Y.組.isin(["主", "重ね"]).values
     for it in ("K09", "K40"):

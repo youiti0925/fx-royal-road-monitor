@@ -37,11 +37,11 @@
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | 帯の判定は決め 50 の版で固めた(絵も見た。347)。比べる列(決め 47 の答え)を足して終わり | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
-| BI aa52207ea3626fa59 | FR6 の仕上げ:K28 の 53 行(F742)・三角の始まり 4 行・157 行の調べ・決まりの文 `draft_count/items_text_break.csv` | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
+| BD aefba7212e596130d | 帯の判定は決め 50 の版で固めた(347)。別の係の照らしで残る 42 行の原因と、決まりの文の直し | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
+| BI aa52207ea3626fa59 | 済み:抜け・戻りの表の最後の版と決まりの文(347) | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 済み:型と収束の最後の版。次はつないだ後の別のつなぎの照らし(FL) | `step_fs11_cols`:K25 K33 K34 K38 K39・逆の型 |
-| BQ a2dcf1cf54b5a9cea | 写しの試し。門で残る「全部同じ答え」の理由を足す。「全部そろった」を待つ | `code/step_ck_join3.py` |
-| HN a494ca654f33793aa | 帯の判定を文だけから照らす(`code/step_gb2_blind_c.py`)。次に K24・K41 の照らし | — |
+| BQ a2dcf1cf54b5a9cea | 最後の版で、写しの上で最初から最後まで流す。問題 0 なら「全部そろった」を送って本番 | `code/step_ck_join3.py` |
+| HN a494ca654f33793aa | 抜け・戻りの 8 つを、新しい文だけから照らす。次に帯の判定を新しい文でもう 1 度 | `code/step_frb_blind.py`・`step_gb2_blind_c.py` |
 | BA ae02d203cc1ed091d | 済み:所有者に見せる紙 v5(1 枚目 10 個・細かい 169 個。仮の数は全部で 193、うち AI 188)。数字はつないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で入れ直す | `draft_count/OWNER_SHEET_v5*.md` |
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
