@@ -15,6 +15,7 @@ import step_os4_sheet as O      # noqa: E402  v5 の照らしの部品(プログ
 import step_os8_v6 as V6        # noqa: E402
 import step_os8_update as U   # noqa: E402  紙の数を表から取る
 import step_os8_pairs as PR     # noqa: E402  数+何の数かの組の照らし
+import step_os8_where as WH    # noqa: E402  書類が指す作りが今の出どころか
 S = "v7_scenes/code/"
 
 # (番号, 紙や一覧に書いた数, プログラム, 正規表現(群1), プログラムの数がこうであるはず)
@@ -264,6 +265,8 @@ def main():
     rows, bad = check_links(links)
     bad += same_counts()
     num = numbering(); bad += num
+    old_refs, n_refs = WH.stale(); bad += old_refs
+    print("指す先を照らした行", n_refs, "古い", len(old_refs), old_refs[:3])
     print("紙の番号の違い", len(num), num)
     wait, pbad = check_pending(); bad += pbad
     print("つないだ後に確かめる", len(wait)); [print("  ", w) for w in wait]
@@ -325,6 +328,13 @@ def main():
                 assert numbering(Path(tmp)), ("番号を変えても止まらない", paper)
                 qq.write_text(tt, encoding="utf-8")
             print("止まった 紙の番号")
+            fd = Path(tmp) / "FIDELITY_v2.csv"; ft = fd.read_text(encoding="utf-8")
+            assert "code/step_tr3_cols.py" in ft and not WH.stale(Path(tmp))[0]
+            fd.write_text(ft.replace("code/step_tr3_cols.py", "code/step_dq2_k20.py"), encoding="utf-8")
+            hit = [x for x in WH.stale(Path(tmp))[0] if x[2] == "K20"]
+            assert hit, "K20 を昔の作りに戻しても止まらない"
+            fd.write_text(ft, encoding="utf-8")
+            print("止まった 指す先を昔の作りに戻す", hit[0][4:])
             q.write_text(t + "\n試し:777 か所\n", encoding="utf-8")
             assert [x[1] for x in U.typed(tmp)] == ["777"], "手で打った数を足しても止まらない"
             print("止まった 手で打った数を足す")

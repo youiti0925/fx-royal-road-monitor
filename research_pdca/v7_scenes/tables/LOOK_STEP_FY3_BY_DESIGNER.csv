@@ -222,3 +222,161 @@ docs/research/v7_scenes/step_fy/FY_L50.png,K36,X4144,×,yes,帯の上で何度�
 docs/research/v7_scenes/step_fy/FY_L50.png,K36,X4212,まだ,yes,帯を上へ抜けた後、02:00 と 03:00 の安値 144.12 は帯の上の端 144.03 まで下りていない
 docs/research/v7_scenes/step_fy/FY_L50.png,K36,X4280,○,yes,床だった帯を 09:35 に下へ抜け、17:00 に下から触れて返した所の売り
 docs/research/v7_scenes/step_fy/FY_L50.png,K36,X4428,×,yes,下へ抜けた後、7/21 の大きい上げで 18:00 と 20:00 の 1 時間足が帯の上で閉じている
+docs/research/v7_scenes/step_fy/FY_L03_v2.png,K02,X4922,○,yes,入る 8/29 22:00 は指標と発言の記録がある日の中
+docs/research/v7_scenes/step_fy/FY_L03_v2.png,K17,X4922,○,yes,12:30 の山 146.39 と 20:30 の山 147.05 を結ぶ線。間は 8 時間 = 96 本。途中 14:25 の山も線に触れている
+docs/research/v7_scenes/step_fy/FY_L03_v2.png,K42,X4922,○,yes,21:00 に斜めの線を上へ抜け、21:20 の大きい陽線(普段の 1.64 本分)で確かめている。抜けた線が斜めで描かれた
+docs/research/v7_scenes/step_fy/FY_L03_v2.png,K01,X1319,○,yes,売りの味方 3・逆 1 で多い方が味方。文と数が合う
+docs/research/v7_scenes/step_fy/FY_L20_v2.png,K18,X1824,○,yes,場面の線は 1 本 0.07 pips の下り。割れていない相手も 0.07 で、より急な線は無い。割れた線は薄い点線になり見分けられる
+docs/research/v7_scenes/step_fy/FY_L20_v2.png,K20,X1824,○,yes,入る値段のそばに、条件だけで消えた線は描かれていない
+docs/research/v7_scenes/step_fy/FY_L20_v2.png,K23,X1824,対象外,yes,場面の線は斜めで、近くに水平の線も帯も無い
+docs/research/v7_scenes/step_fy/FY_L20_v2.png,K24,X1824,○,yes,斜めの線を 10:15 に下へ抜け、31.8 pips 離れた後、13:50 に線の帯まで戻ってひげで返し、帯の外で閉じた。線が斜めに直った
+docs/research/v7_scenes/step_fy/FY_L21_v3.png,K18,X5599,○,yes,場面の線 0.07 と、割れていない相手 0.06(水色)。割れた 17 本は薄い点線で比べないと分かる
+docs/research/v7_scenes/step_fy/FY_L21_v3.png,K39,X5599,○,yes,上昇ウェッジの 2 本の線と、線に合う点が 8 つ中 6 つ。丸の所の高値・安値は線の近く
+docs/research/v7_scenes/step_fy/FY_L21_v3.png,K20,R2196,○,yes,そばに消えた線は無い
+docs/research/v7_scenes/step_fy/FY_L21_v3.png,K25,R2196,○,yes,5 分足は下げの後の横ばいで、上と下の線が寄る形は見えない
+docs/research/v7_scenes/step_fy/FY_L23_v2.png,K20,X1665,○,yes,場面の線 135.302 が描かれ、そばに消えた線は無い
+docs/research/v7_scenes/step_fy/FY_L23_v2.png,K20,X3253,×,yes,131.996 と 133.551 を結ぶ青い線が入る値段のそば 133.727 を通る。場面の線(133.87)も出るように直った
+docs/research/v7_scenes/step_fy/FY_L23_v2.png,K20,X3482,×,yes,135.952 と 136.191 を結ぶ線が右端で 136.632、入る 136.607 のすぐそば
+docs/research/v7_scenes/step_fy/FY_L23_v2.png,K20,X6026,○,yes,場面の線 147.476 のほかに、そばで消えた線は無い
+docs/research/v7_scenes/step_fy/FY_L27_v2.png,K23,X6064,○,yes,場面の線 146.812 は入る値段の 2.9 pips 下。丸の 3 か所で止まっていて、抜けて戻った線。4 条件とも満たす
+docs/research/v7_scenes/step_fy/FY_L27_v2.png,K24,R0220,×,yes,14:05 に 143.519 を上へ抜け、16:35 に線まで戻ったが、その後は小さい足だけで返す足が無い
+docs/research/v7_scenes/step_fy/FY_L27_v2.png,K24,R0414,×,yes,斜めの線を 21:15 に下へ抜け、23:50 に線の帯へ戻った。返す形の足は出ないまま下がっている。線が斜めに直った
+docs/research/v7_scenes/step_fy/FY_L27_v2.png,K24,R0781,×,yes,07:15 に 148.985 を下へ抜け、09:55 に大きい陽線で線まで戻った。はっきり返す足は無い
+docs/research/v7_scenes/step_fy/FY_L31_v2.png,K24,X5044,○,yes,06:15 に 147.633 を下へ抜け、07:00 に戻り、07:15 に上ひげの長い足で返した。離れた幅は 2.7 pips と小さい
+docs/research/v7_scenes/step_fy/FY_L31_v2.png,K25,X1838,×,yes,15 分足の下降ウェッジの上の線を 23:15 に大きい陽線で上へ抜けた後の売りで、抜けた向きと逆。2 つの見方が分かるように直った
+docs/research/v7_scenes/step_fy/FY_L31_v2.png,K25,X2316,○,yes,大きい下げの後の横ばいで、狭くなる 2 本の線は無い
+docs/research/v7_scenes/step_fy/FY_L31_v2.png,K25,X2435,まだ,yes,上昇ウェッジの下の線 136.977 のすぐ下 136.975 に来た所で、終値で抜けた足はまだ無い
+docs/research/v7_scenes/step_fy/FY_L32_v2.png,K25,X2552,×,yes,1 時間足の対称三角を 8/27 00:00 に上へ抜けた後の売りで、逆向き。三角の 2 本の線が出るように直った
+docs/research/v7_scenes/step_fy/FY_L32_v2.png,K25,X3116,×,yes,1 時間足の上昇ウェッジの中(上 133.935・下 132.817、入る 132.998)で、まだ抜けていない
+docs/research/v7_scenes/step_fy/FY_L32_v2.png,K25,X5240,○,yes,5 分足は横ばいで、狭くなる 2 本の線は無い
+docs/research/v7_scenes/step_fy/FY_L32_v2.png,K25,X5879,○,yes,15 分足は段々に下がっていて、狭くなる形は無い
+docs/research/v7_scenes/step_fy/FY_L35_v2.png,K28,BL0446,まだ,yes,斜めの線 148.072 の上で閉じたのは 14:40 の足 1 本だけで、入る時と同じ。次の足がまだ無い
+docs/research/v7_scenes/step_fy/FY_L35_v2.png,K28,X0195,○,yes,115.187 を 11:40 に下へ出て、少し行き来した後 12:25 で決まった
+docs/research/v7_scenes/step_fy/FY_L35_v2.png,K28,X1043,○,yes,129.765 を 03:25 に上へ出て、03:30 も上で閉じた
+docs/research/v7_scenes/step_fy/FY_L35_v2.png,K28,X2704,○,yes,137.675 を 15:40 に下へ出て、16:00 で決まった
+docs/research/v7_scenes/step_fy/FY_L36_v2.png,K29,R2431,×,yes,買い。窓を開けて上がった後の高い所で、近くに戻りの帯も型の線も役割の線も描かれていない
+docs/research/v7_scenes/step_fy/FY_L36_v2.png,K29,X0634,×,yes,買い。上げの一番先で入る所で、根拠の線が 1 つも無い
+docs/research/v7_scenes/step_fy/FY_L36_v2.png,K29,X1377,×,yes,売り。上げの一番先 134.394 で、根拠の線が 1 つも無い
+docs/research/v7_scenes/step_fy/FY_L36_v2.png,K29,X2429,○,yes,売り 135.134 のすぐ上に型の線 135.269、役割の帯 135.344〜135.590、半値の帯 134.889〜135.951 の中。3 つそろう
+docs/research/v7_scenes/step_fy/FY_L37_v2.png,K29,X3651,×,yes,買い。135.5 を上へ出た先で、近くに根拠の線は描かれていない
+docs/research/v7_scenes/step_fy/FY_L37_v2.png,K29,X4350,×,yes,買い。大きい下げの後の横ばいの中で、根拠の線は無い
+docs/research/v7_scenes/step_fy/FY_L37_v2.png,K30,R0123,×,yes,売り。上げの後の最初の下げの途中で、根拠の線は無い
+docs/research/v7_scenes/step_fy/FY_L37_v2.png,K30,R0906,○,yes,買い 147.143 が役割の帯 146.661〜147.236 の中で、型の線 147.002 が 14.1 pips 下。2 つそろう。型の線が下降三角の抜けた線だと分かるように直った
+docs/research/v7_scenes/step_fy/FY_L38_v2.png,K30,R1235,○,yes,買い 139.767 が半値の帯 139.412〜139.954 と役割の帯 139.588〜139.920 の両方の中
+docs/research/v7_scenes/step_fy/FY_L38_v2.png,K30,R1806,○,yes,買い 133.217。二つの底の首の線 133.185 が 3.2 pips 下、役割の帯 133.011〜133.199 がすぐ下。線の中身が分かるように直った
+docs/research/v7_scenes/step_fy/FY_L38_v2.png,K30,X0351,×,yes,買い。上げの一番先 118.766 で、根拠の線は無い
+docs/research/v7_scenes/step_fy/FY_L38_v2.png,K30,X1098,○,yes,売り 129.336 が役割の帯 129.069〜129.555 の中で、半値の帯 129.431〜129.884 がすぐ上
+docs/research/v7_scenes/step_fy/FY_L39_v2.png,K30,X2244,○,yes,売り 135.128 が半値の帯 134.889〜135.951 と役割の帯 135.021〜135.469 の中
+docs/research/v7_scenes/step_fy/FY_L39_v2.png,K30,X2246,○,yes,売り 134.833 は 2 つの帯の下の端から 5〜19 pips 下。許した幅の中。帯から返した後の売り
+docs/research/v7_scenes/step_fy/FY_L39_v2.png,K30,X2290,×,yes,大きく落ちた直後の買い 132.611 で、根拠の線は無い
+docs/research/v7_scenes/step_fy/FY_L39_v2.png,K30,X2327,×,yes,三尊の首の線 133.262 が 4.6 pips 上にあるだけで 1 つ。2 つに足りない
+docs/research/v7_scenes/step_fy/FY_L80_v2.png,K24,X5084,○,yes,07:05 に 146.837 を上へ抜け、41 pips 離れてから 09:55 に線まで戻り、下ひげで返した
+docs/research/v7_scenes/step_fy/FY_L80_v2.png,K24,X5240,○,yes,斜めの線を 07:05 に下へ抜け、07:45 に戻り 07:50 に前の足を包む足で返した。離れた幅は 3.1 pips と小さい
+docs/research/v7_scenes/step_fy/FY_L80_v2.png,K40,R1593,○,yes,02:05 の下ひげの先 137.819 が 4 時間足の線 137.855 を下へ越えて返している。入る所は線の 18.4 pips 上
+docs/research/v7_scenes/step_fy/FY_L80_v2.png,K40,X0190,○,yes,05:45 の下ひげの先 114.899 が戻りの帯の下の端 114.931 を越えて、帯の中で閉じた
+docs/research/v7_scenes/step_fy/FY_L51.png,K36,X4436,×,yes,帯 141.609〜141.774 を 7/21 の大きい上げで上へ抜けた後の売り。売りなら下へ抜けた帯が要るので順が逆
+docs/research/v7_scenes/step_fy/FY_L51.png,K36,X5015,×,yes,帯 146.441〜146.535 は抜ける前に床として止めた所が無い(0 回)。その後 8/30 に下へ抜けただけ
+docs/research/v7_scenes/step_fy/FY_L51.png,K38,R1012,×,yes,11-09 の 145.20 と 145.17 の二つの底。売りなので向きが逆
+docs/research/v7_scenes/step_fy/FY_L51.png,K38,R1027,×,yes,146.45・146.57・146.45 の三尊。買いなので向きが逆。首の線は右下がりが急だが答えには効かない
+docs/research/v7_scenes/step_fy/FY_L52.png,K38,R2686,×,yes,二つの底 134.95 より下 134.88 が左の 20 本の中(21:15 のひげ)にある。底の端ではない
+docs/research/v7_scenes/step_fy/FY_L52.png,K38,X1045,×,yes,129.86 と 129.82 の小さい二つの底。売りなので逆
+docs/research/v7_scenes/step_fy/FY_L52.png,K38,X1822,×,yes,旗の柱 135.57→136.36 より、その後の下げ 135.13 までの方が大きい(154%)。旗とは言えない
+docs/research/v7_scenes/step_fy/FY_L52.png,K38,X1824,×,yes,135.13 のあたりに三つの底。売りなので逆
+docs/research/v7_scenes/step_fy/FY_L53.png,K38,X2326,×,yes,底 132.882 より 0.4 pips 低い足が左 20 本の中(07:15 の 132.878)にある。わずかな差だが、下げの端でも無い所の小さい底なので × で合う
+docs/research/v7_scenes/step_fy/FY_L53.png,K38,X3727,○,yes,137.93・138.00・137.92 の三尊で、売り。左 20 本に頭 138.00 を越える足は無い
+docs/research/v7_scenes/step_fy/FY_L53.png,K38,X3745,×,yes,上げの先の小さい行き来だけで、型の形は見えない
+docs/research/v7_scenes/step_fy/FY_L53.png,K38,X4448,×,yes,2 本の線がそろった後、上の線だけに 6 回触れ、下の線には 1 回も触れていない。青緑の印は上だけ
+docs/research/v7_scenes/step_fy/FY_L54.png,K38,X4709,×,yes,144.28 に並ぶ二つの山。買いなので逆
+docs/research/v7_scenes/step_fy/FY_L54.png,K38,X5097,×,yes,145.9 に並ぶ二つの底。首 146.157 を上へ抜けた後の売りなので逆
+docs/research/v7_scenes/step_fy/FY_L54.png,K38,X5453,×,yes,148.57 と 148.54 の二つの底。売りなので逆
+docs/research/v7_scenes/step_fy/FY_L54.png,K38,X5582,×,yes,149.32 と 149.34 の二つの底。売りなので逆
+docs/research/v7_scenes/step_fy/FY_L55.png,K38,X6447,×,yes,143.72 に並ぶ二つの山。買いなので逆
+docs/research/v7_scenes/step_fy/FY_L55.png,K38,X6833,○,yes,下降ウェッジの 2 本の線に、そろった後 上 5・下 4 の触れ。上へ抜けた後の売りだが、線の型はどちら向きでも型として数える決めで、逆向きは K25 の × に出ている
+docs/research/v7_scenes/step_fy/FY_L55.png,K39,R0591,×,yes,二つの山 145.065 の左 20 本に、もっと高い足(09:55 の 145.107)がある。山の端ではない
+docs/research/v7_scenes/step_fy/FY_L55.png,K39,R0619,○,yes,145.50 に並ぶ二つの底と、間の山 145.764 の 3 点とも合う
+docs/research/v7_scenes/step_fy/FY_L56.png,K39,R1109,○,yes,139.1・137.65・139.0 の逆三尊。頭は 1 本の長いひげだが、5 点のうち 4 点が合う
+docs/research/v7_scenes/step_fy/FY_L56.png,K39,R1632,×,yes,136.28 と 136.31 の二つの山。左 20 本に 136.6 の高い足があり、山の端ではない
+docs/research/v7_scenes/step_fy/FY_L56.png,K39,X0200,×,yes,114.74 と 114.71 の小さい二つの底。骨組みにすると間の山が小さく、3 点のうち 1 点しか合わない
+docs/research/v7_scenes/step_fy/FY_L56.png,K39,X0643,○,yes,上の線 4 点・下の線 4 点の対称三角で、8 点とも線に合う。下へ抜けた後の売り
+docs/research/v7_scenes/step_fy/FY_L57.png,K39,X0672,×,yes,126.68 に並ぶ二つの山だが、間の谷が浅く近いので、骨組みの 3 点のうち 1 点しか合わない
+docs/research/v7_scenes/step_fy/FY_L57.png,K39,X0769,×,yes,128.49 と 128.47 の小さい二つの底。左 20 本に 128.43 の低い足がある
+docs/research/v7_scenes/step_fy/FY_L57.png,K39,X1083,○,yes,129.45 と 129.42 の二つの山と、間の谷 129.152 の 3 点とも合う
+docs/research/v7_scenes/step_fy/FY_L57.png,K39,X1350,○,yes,132.95 と 133.00 の二つの山と谷 132.788。上げの先にある小さい山で、3 点とも合う
+docs/research/v7_scenes/step_fy/FY_L58.png,K39,X1609,○,yes,136.05 に 2 回止まった二つの底と首 136.171。首を越えた後の買い
+docs/research/v7_scenes/step_fy/FY_L58.png,K39,X2350,×,yes,133.53 と 133.58 の二つの山。左 20 本に 133.7 あたりの高い足があり、山の端ではない
+docs/research/v7_scenes/step_fy/FY_L58.png,K39,X3186,○,yes,131.23 と 131.24 の二つの山と谷 131.145。下げの後の戻りの先
+docs/research/v7_scenes/step_fy/FY_L58.png,K39,X3537,○,yes,134.31 に並ぶ二つの山と谷 134.240。05:35 の 134.35 は 20 本より前なので数えない決めどおり
+docs/research/v7_scenes/step_fy/FY_L59.png,K39,X3790,×,yes,140.07 と 140.10 の二つの山。左 20 本の 07:05 に 140.10 を越える足があり、形の決まりに合わない
+docs/research/v7_scenes/step_fy/FY_L59.png,K39,X4028,○,yes,上の線がほぼ平ら、下の線が上向きの上昇三角。8 点のうち 6 点が合う
+docs/research/v7_scenes/step_fy/FY_L59.png,K39,X4763,×,yes,上昇ウェッジの 8 点のうち 5 点で、6 点に足りない
+docs/research/v7_scenes/step_fy/FY_L59.png,K39,X4861,○,yes,144.57 と 144.54 の二つの底と首 144.722。首を越えた後の買い
+docs/research/v7_scenes/step_fy/FY_L60.png,K39,X5051,○,yes,下降ウェッジの 9 点のうち 8 点が線に合う。上へ抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L60.png,K39,X5263,○,yes,148.40 と 148.41 の二つの山と谷 148.342。首を割った後の売り
+docs/research/v7_scenes/step_fy/FY_L60.png,K39,X5516,×,yes,149.79 あたりに 3 つ並ぶだけで、真ん中の頭が高くない。三尊とは言えない
+docs/research/v7_scenes/step_fy/FY_L60.png,K39,X5863,○,yes,149.22 と 149.19 の二つの底と首 149.604。首を越えた後の買い
+docs/research/v7_scenes/step_fy/FY_L61.png,K39,X6607,○,yes,145.91 と 145.93 の二つの山と谷 145.734。上げの先にあり 3 点とも合う
+docs/research/v7_scenes/step_fy/FY_L61.png,K39,X6705,○,yes,148.14・148.22・148.16 の三尊で、真ん中が一番高い。5 点とも合う
+docs/research/v7_scenes/step_fy/FY_L61.png,K40,R0743,×,yes,大きく落ちた後の戻り 148.449 の上に、止まる線が 1 本も無い。返す足も出ていない
+docs/research/v7_scenes/step_fy/FY_L61.png,K40,R0918,×,yes,下げの端 147.227 の 24 pips 下に 4 時間足の線 146.985。届いておらず、返す足も無い
+docs/research/v7_scenes/step_fy/FY_L62.png,K40,R1279,×,yes,戻りの端 139.294 に対して線は 138.05 で、124 pips も離れている。返す足も無い
+docs/research/v7_scenes/step_fy/FY_L62.png,K40,X2621,×,yes,戻りの端 136.605 に対して線は 136.918。31 pips 届いていない
+docs/research/v7_scenes/step_fy/FY_L62.png,K40,X2912,○,yes,10:30 の 15 分足の陽線が前の足を包み、先 132.400 は日足の戻りの帯 131.301〜132.563 の中。帯が 126 pips と広い
+docs/research/v7_scenes/step_fy/FY_L62.png,K40,X3990,×,yes,戻りの端 139.411 に対して線は 140.249。84 pips 届いていない
+docs/research/v7_scenes/step_fy/FY_L63.png,K40,X4325,×,yes,戻りの端 138.397 に対して線は 137.423。97 pips 離れている
+docs/research/v7_scenes/step_fy/FY_L63.png,K40,X4830,×,yes,戻りの端 145.857 に対して線は 146.560。70 pips 離れている
+docs/research/v7_scenes/step_fy/FY_L63.png,K40,X5335,×,yes,戻りの端 149.735 の上の線は日足の 151.944 だけで、遠い
+docs/research/v7_scenes/step_fy/FY_L63.png,K40,X6411,×,yes,戻りの端 141.411 に対して日足の線は 140.949。46 pips 離れている
+docs/research/v7_scenes/step_fy/FY_L64.png,K41,BL0211_cf,×,yes,線を上へ抜けた後の足は小さく、包む足でも長いひげでもない
+docs/research/v7_scenes/step_fy/FY_L64.png,K41,R0997,×,yes,入る時の足はまだ閉じておらず、その前の 2 本も小さい足だけ
+docs/research/v7_scenes/step_fy/FY_L64.png,K41,R2038,○,yes,19:30 の足の上ひげが斜めの線の帯に届いて下で閉じた
+docs/research/v7_scenes/step_fy/FY_L64.png,K41,X1292,×,yes,戻りの先の足の上ひげは 3.4 pips で、普段の足の 0.48 本分。半分に少しだけ足りない
+docs/research/v7_scenes/step_fy/FY_L65.png,K41,X3636,○,yes,12:35 の陽線の実体が、前の小さい陰線の実体を包んでいる
+docs/research/v7_scenes/step_fy/FY_L65.png,K41,X4335,○,yes,14:40 の陽線が斜めの線 138.50 の所で前の足を包んで返した
+docs/research/v7_scenes/step_fy/FY_L65.png,K41,X6145,×,yes,線の所で小さい足が並び、入る時の足は陰線だが前の陰線に続くだけで、包む形でも長いひげでもない
+docs/research/v7_scenes/step_fy/FY_L65.png,K41,X6821,×,yes,ひげは 1.7 pips で普段の 0.44 本分。小さい足が並ぶだけ
+docs/research/v7_scenes/step_fy/FY_L66.png,K42,R0267,○,yes,143.363 を抜けた後、16:30 に閉じた 5 分足の実体が普段の 1.28 本分。15 分足で見ても大きい陽線
+docs/research/v7_scenes/step_fy/FY_L66.png,K42,R2103,×,yes,02:20 に 128.188 を抜けた後、陽線は小さい足ばかりで、一番大きくても 0.88 本分
+docs/research/v7_scenes/step_fy/FY_L66.png,K42,X0300,○,yes,18:35 の陽線の実体が 1.02 本分。ぎりぎりだが 1 本分を越えている
+docs/research/v7_scenes/step_fy/FY_L66.png,K42,X6223,×,yes,01:00 に 141.769 を下へ抜けた後、陰線は一番大きくても 0.88 本分
+docs/research/v7_scenes/step_fy/FY_L67.png,K43,R1266,○,yes,10:40 に 138.795 を下へ抜け、1 回戻って返した。深さ 0.96 本分で 1 本分以内
+docs/research/v7_scenes/step_fy/FY_L67.png,K43,R1579,○,half,○ の元は 13:25 の 1 回目の浅い戻り(0.48 本分)。入る直前の 2 回目の戻りは 135.88 から 135.53 まで 35 pips で、普段の 6 本分くらい深い。帯や足の項目は「入る直前の戻り」を見るのに、深さだけ 1 回目を見ている
+docs/research/v7_scenes/step_fy/FY_L67.png,K43,X1252,×,yes,10:55 に斜めの線を下へ抜け、線まで 1 回戻った。深さ 1.26 本分で 1 本分を越える
+docs/research/v7_scenes/step_fy/FY_L67.png,K44,R0258,○,yes,入る決まりに指標の条件は入っていない。線と 5 分足だけで同じ時刻・値段になる
+docs/research/v7_scenes/step_fy/FY_L68.png,K43,X3754,×,yes,18:45 に 138.394 を上へ抜け、138.59 まで離れて 138.39 まで戻った。深さ 2.03 本分で深過ぎる
+docs/research/v7_scenes/step_fy/FY_L68.png,K56,X3754,○,yes,入る 138.451、損切り 138.380(7.1 pips)、利確 138.682(23.1 pips)で 3.25 倍
+docs/research/v7_scenes/step_fy/FY_L68.png,K45,R1026,×,yes,15 分足は上向きなのに売り。MACD はまだ 0 より上でシグナルとほぼ同じ。味方は 3 つのうち 1 つだけ
+docs/research/v7_scenes/step_fy/FY_L68.png,K54,R1026,○,yes,損切り 146.464 は 00:45 の山 146.454 の 1 pip 外。ただし 23:40 の 146.57 の高値よりは内側
+docs/research/v7_scenes/step_fy/FY_L69.png,K44,X0411,○,yes,入る決まりに指標の条件は入っていない
+docs/research/v7_scenes/step_fy/FY_L69.png,K44,X2073,○,yes,入る決まりに指標の条件は入っていない
+docs/research/v7_scenes/step_fy/FY_L69.png,K44,X5412,○,yes,入る決まりに指標の条件は入っていない
+docs/research/v7_scenes/step_fy/FY_L69.png,K45,R2569,×,yes,15 分足は上向きなのに売り。MACD は 0 より上でシグナルより上。売りの味方は差が縮んだ 1 つだけ
+docs/research/v7_scenes/step_fy/FY_L70.png,K45,X3886,○,yes,15 分足は横ばい。RSI 49 で真ん中、MACD がシグナルより上で買い側
+docs/research/v7_scenes/step_fy/FY_L70.png,K45,X5320,分からない,yes,5 分足は下向きで売りだが、値段はもう平均線より上まで戻っている。MACD は 2/3 なので、どちらとも言えない
+docs/research/v7_scenes/step_fy/FY_L70.png,K45,X5645,分からない,yes,15 分足は下向きで買い。MACD は上向きに変わったが 0 より下。2/3 なのでどちらとも言えない
+docs/research/v7_scenes/step_fy/FY_L70.png,K47,X0121,○,yes,8 つの確かめが全部書いてある(○ 1・× 3・分からない 4)。書いてあるかを見る項目
+docs/research/v7_scenes/step_fy/FY_L71.png,K47,X1589,○,yes,8 つの確かめが全部書いてある(○ 2・× 3・分からない 3)
+docs/research/v7_scenes/step_fy/FY_L71.png,K47,X2877,○,yes,8 つの確かめが全部書いてある(○ 3・× 4・分からない 1)
+docs/research/v7_scenes/step_fy/FY_L71.png,K47,X4202,○,yes,8 つの確かめが全部書いてある(○ 2・× 4・分からない 2)
+docs/research/v7_scenes/step_fy/FY_L71.png,K48,R0014,×,yes,8 つのうち ○ は 4 つ。全部そろっていないので ×
+docs/research/v7_scenes/step_fy/FY_L73.png,K52,R0814,○,yes,売り 146.615、損切り 146.807、利確 146.000 が入る時に決まっていて絵に出ている
+docs/research/v7_scenes/step_fy/FY_L73.png,K52,X4200,○,yes,買い 143.959、損切り 143.748、利確 144.991 が入る時に決まっている
+docs/research/v7_scenes/step_fy/FY_L73.png,K52,X4210,○,yes,買い 144.393、損切り 144.227、利確 144.991 が入る時に決まっている
+docs/research/v7_scenes/step_fy/FY_L73.png,K52,X6033,○,yes,売り 147.810、損切り 147.945、利確 147.273 が入る時に決まっている
+docs/research/v7_scenes/step_fy/FY_L74.png,K53,R1301,○,yes,売りの損切り 137.870 は斜めの線 137.750 の 12 pips 上。要る 7.3 pips より外
+docs/research/v7_scenes/step_fy/FY_L74.png,K53,X1352,○,yes,買いの損切り 132.640 は線 132.669 の 2.9 pips 下。水平の線は外に出ていればよい決め
+docs/research/v7_scenes/step_fy/FY_L74.png,K53,X1723,×,yes,損切り 136.597 は斜めの線の 4.1 pips 下で、要る 4.7 pips に少し足りない。文の線 136.638 と絵の 136.642 の差は、線を読む時刻の差で 0.4 pips
+docs/research/v7_scenes/step_fy/FY_L74.png,K53,X3407,×,yes,損切り 134.404 は斜めの線 134.397 の 0.7 pips 上だけ。線のほぼ上に置いてある
+docs/research/v7_scenes/step_fy/FY_L75.png,K54,R0050,○,yes,損切り 140.575 は 00:00 の山 140.565 の 1 pip 外
+docs/research/v7_scenes/step_fy/FY_L75.png,K54,R1448,○,yes,損切り 137.699 は 17:45 の山 137.689 の 1 pip 外
+docs/research/v7_scenes/step_fy/FY_L75.png,K54,X0153,○,yes,損切り 115.343 は 12:20 の山 115.333 の 1 pip 外
+docs/research/v7_scenes/step_fy/FY_L75.png,K56,X1580,○,yes,17.3 pips の損切りと 41.9 pips の利確で 2.42 倍
+docs/research/v7_scenes/step_fy/FY_L76.png,K56,X2351,○,yes,9.8 pips の損切りと 27.7 pips の利確で 2.83 倍
+docs/research/v7_scenes/step_fy/FY_L76.png,K56,X5889,×,yes,16.2 pips と 27.0 pips で 1.67 倍。題にも「見送り」と出ている
+docs/research/v7_scenes/step_fy/FY_L76.png,K56,X5964,○,yes,23.8 pips と 55.2 pips で 2.32 倍
+docs/research/v7_scenes/step_fy/FY_L76.png,K57,R0807,○,yes,利確 146.000 は 1 円の節目そのもの
+docs/research/v7_scenes/step_fy/FY_L77.png,K57,R2159,○,yes,利確 127.760 は 1 時間足の山谷の値段。4 時間足でも 1/18 の下ひげの先の近く
+docs/research/v7_scenes/step_fy/FY_L77.png,K57,R2441,×,yes,利確 132.706 の前後 3 pips に大きい線は無い。1 時間足の小さい山谷だけ
+docs/research/v7_scenes/step_fy/FY_L77.png,K57,X0561,×,yes,利確 122.429 の前後 3 pips に、まだ抜けていない大きい線は無い
+docs/research/v7_scenes/step_fy/FY_L77.png,K57,X1355,×,yes,利確 132.896 は上げの先の小さい山で、大きい線は前後 3 pips に無い
+docs/research/v7_scenes/step_fy/FY_L78.png,K59,BL0183_cf,まだ,yes,勝ち負けをまだ見ていないので、振り返りは書けない
+docs/research/v7_scenes/step_fy/FY_L78.png,K59,R1636,まだ,yes,勝ち負けをまだ見ていないので、振り返りは書けない

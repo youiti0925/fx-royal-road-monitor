@@ -135,11 +135,13 @@ def d64_table(x, SW):
         if n not in got:
             q_ = next((q for q in (T / f"{n}.csv.gz", T / f"{n}.csv") if q.exists()), None)
             got[n] = rd(q_.name).drop_duplicates("id").set_index("id") if q_ else None
+            if n == "step_dl2_detail" and (T / "step_fx_d64_add.csv").exists():      # 後から増えた場面の 5 要素(code/step_fx_d64_add.py。元の表に無い行だけ足す)
+                add = rd("step_fx_d64_add.csv").set_index("id"); got[n] = pd.concat([got[n], add[~add.index.isin(got[n].index)]])
         t = got[n]
         old = t[col].reindex(ids).fillna("") if t is not None and col in t.columns else pd.Series("", index=ids)
         now = d64_now(k, e, c)
         if now is None:
-            v = old; src = f"{n}:{col}"; kind = "古い記録(今の答えの元に無い)"; miss = list(ids[v == ""]); diff = ""
+            v = old; src = f"{n}:{col}" + ("+step_fx_d64_add" if n == "step_dl2_detail" and (T / "step_fx_d64_add.csv").exists() else ""); kind = "古い記録(今の答えの元に無い)"; miss = list(ids[v == ""]); diff = ""
         else:
             v = now; src = "step_ck_items3(答え・理由・内訳)"; kind = "今の表"; miss = list(ids[v == ""])
             cmp_ = old.replace("True", "円の組") if k == "K05" else old if e != "三つの山・三つの底" else pd.Series(np.where(old.str.startswith("三つの"), old.str[:4], "三つの型でない"), index=ids)

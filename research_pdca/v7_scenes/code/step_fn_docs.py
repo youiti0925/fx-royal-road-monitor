@@ -14,6 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]; TAB = HERE / "tables"; OUT = HERE / "draft_count"
 sys.path.insert(0, str(ROOT / "scripts"))
 import conditions_gate  # noqa: E402  (項目の一覧を読むだけ)
+sys.path.insert(0, str(HERE / "code"))
+import step_os8_where as W  # noqa: E402
 
 OK, NG = "○", "×"
 
@@ -61,19 +63,11 @@ def zero_reason(k, a, sources):
 
 
 def where(plan, k, item_refs):
-    """今の主の列を作るプログラムの ファイル:行(列の名前が最初に出る行)。"""
-    out = []
-    for p in plan:
-        if p["項目"] != k or p["種類"] not in ("答え", "二段"): continue
-        table, col = p["元の表"], p["列"]
-        files = [f for f in (HERE / "code" / f"{table}.py", HERE / "code" / f"{table}_by_designer.py") if f.exists()]
-        if not files: out.append(f"(表 {table}:{col}。作るプログラムの名前が表と違う=未確認)"); continue
-        f = files[0]; lines = f.read_text(encoding="utf-8").splitlines()
-        want = (f"def {col}(",) if p["種類"] == "二段" else (col, k)
-        n = next((n for w in want for n, x in enumerate(lines, 1) if w in x), None)
-        s = f"{f.relative_to(ROOT)}:{n}" if n else f"{f.relative_to(ROOT)}(行は未確認)"
-        if s not in out: out.append(s)
-    return "; ".join(out + [f"前の控え {x}" for x in item_refs])
+    """今の主の列を作る表とプログラム(TABLE_SOURCES.csv の今の出どころ)。昔の場所は、今の作りが読む部品でなければ「前の控え」。"""
+    if not W.current(k): return "; ".join(f"前の控え {x}" for x in item_refs)
+    ok = set().union(*[W.parts(s) for *_x, s in W.current(k)])
+    part = [x for x in item_refs if re.sub(r".*/|\.py.*", "", x) in ok]
+    return "; ".join([W.now_text(k)] + (["中で使う前の部品 " + part[0]] + part[1:] if part else []) + [f"前の控え {x}" for x in item_refs if x not in part])
 
 
 def notes():
@@ -242,6 +236,10 @@ def main(path):
     for r in read(OUT / "ASSUMPTIONS_draft.csv") + read(OUT / "assump_add_v5.csv"):      # assump_add は手順OS6(step_os4_sheet.py が書く)
         if r["basis"] != "ai_assumption" or re.search(r"主[0-9]|重ね[0-9]", r["value"]): continue
         ass.append(dict(r, 資料=r.get("note", ""), 変えると変わる主の行="数えていない", 比べた列="", 所有者の答え="", 出どころ=r.get("出どころ") or "前の下書き(今の決まりと合うか未確認)"))
+
+    for r in ass:                                                     # 前の下書きから足した行の場所も、今の作りに直す
+        ks = [k for k in W.keys(r["item"]) if W.current(k)]
+        if ks and {s for k in ks for *_x, s in W.current(k)} - W.refs(r["where_used"])[1]: r["where_used"] = W.rewrite(r["where_used"], ks, W.P)
 
     # 所有者の 1 枚: 同じ決めは 1 つ。変わる行の多い順。K43 の深さは必ず入れる。多くて 10 個
     options = {}

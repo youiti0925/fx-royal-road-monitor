@@ -136,8 +136,8 @@ def counts():
         put("k48n", h["行"].sum(), "step_k48_hist.csv 行の合計")
     t = rd(items.name if items.exists() else "step_fb_cols.csv.gz").reindex(m.index).fillna("")
     put("four", (t["K23"] == "○").sum(), ("step_ck_items3" if items.exists() else "step_fb_cols") + ".csv.gz K23=○(主)")
-    d = rd("step_dl2_detail.csv.gz").reindex(m.index).fillna("")
-    put("broke3", (d["K23_場面の線_抜け3回未満"] == "×").sum(), "step_dl2_detail.csv.gz K23_場面の線_抜け3回未満=×(主)")
+    d = rd("step_tr5_k23.csv.gz").reindex(m.index).fillna("")      # 今の K23 の表。条件4 = 抜けた回数が 3 回未満
+    put("broke3", (d["場面の線_条件4"] == "×").sum(), "step_tr5_k23.csv.gz 場面の線_条件4=×(主)")
     z = rd("step_fz_marks.csv.gz").reindex(both).fillna("")
     put("inside", (z["山の内側へ戻っている"] == "○").sum(), "step_fz_marks.csv.gz 山の内側へ戻っている=○(主+重ね)")
     late = z["足が無くて遅れた分"].astype(int)
