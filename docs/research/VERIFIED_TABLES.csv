@@ -19,3 +19,6 @@ research_pdca/v7_scenes/tables/step_it3_cols.csv.gz,705ac784b9f6e717,2027-01-01T
 research_pdca/v7_scenes/tables/step_fs12_cols.csv.gz,87bac7310827c036,2027-01-02T02:08:13,"FS11 と 2,892 行×41 列を照らし、替わった行は決め 53〜55・60 のとおり。絵 9 枚"
 research_pdca/v7_scenes/tables/step_tr3_cols.csv.gz,8006b2478ed85e5e,2027-01-02T02:15:03,"FZ3 が文だけから K20・K23 を 2,892 行で作り直し、○×・帯・条件の数・距離とも違い 0(最後の 20 を含む。AI が照らしを動かした)。K57 は係の別の書き方で違い 0"
 research_pdca/v7_scenes/tables/step_gb4_cols.csv.gz,64eac32f9119cdcc,2027-01-02T03:20:51,"決め 65・66 の版(02:46)。別の書き方と 2,892 行で違い 0、文だけの作り直し(FZ3)で K36・K31・K09・K40 の ○× と帯の端・足の時刻が違い 0、後の足を消す試し 40 行も 0。AI が絵 GB4_08〜13 を開いて合った。K29・K30 は文が足りず、○× は違い 0 だが文だけの確かめではない(358・359)"
+research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,83aed448c35c9501,2027-01-02T03:39:10,"決め 64・67 と今の gb4 の版(03:32)。K41・戻りの別の書き方と 2,892 行で違い 0、後の足を替える試し 40 行 0。前の版との違いは K41 の X2925 と、gb4 で替わった行の理由・足、X3092・X5320 の深さだけ(AI が表を並べて確かめた)。絵 FR7_01〜08"
+research_pdca/v7_scenes/tables/step_tr4_k06k01.csv.gz,9bb50c18734a150d,2027-01-02T03:39:10,○× は照らし済みの step_tr2_k06k01 と全行同じ(AI が確かめた)。替えたのは理由の文だけ
+research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,4b168d4a2e9fa77e,2027-01-02T03:39:10,今の gb4・fr7 で作り直した版。K40 の距離の空きと、K24 の離れた幅。前の版との違いは gb4 で替わった行

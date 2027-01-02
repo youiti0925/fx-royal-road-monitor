@@ -35,6 +35,7 @@ FROZEN = TAB / "royal1_frozen.csv"             # 入る前に決めた損切り�
 EXTRA = ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組")
 EXEMPT = ("K59",)                              # 数えた後に書く(M703)
 SKIP4 = ("K03", "K05", "K06", "K08")           # 追記 12 で横に並べる形
+SHAPES = ("xB", "xC", "xD")                    # 並べるだけの降り方(入り直し無し)
 EPS = 1e-6
 
 
@@ -144,14 +145,36 @@ def scenes(M):
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def shape_path(mode): return TAB / f"ROYAL1_TRADES_{mode}.csv.gz"
+
+
+def shape_tables(R, M, G, B, E2):
+    """降り方 B・C・D の 1 回 1 行の表。列と行と組は主の表 R のまま(持っている・いないは当て直さない)。出た所と理由だけ降り方ごと。"""
+    F = _load("rc_forms", "step_rc_forms.py"); q = M[M.id.isin(R.id)]
+    X = F.forms(q, G, B, E2, F.make_lines(q), only=SHAPES); X = X[X["入り直し"] == "無し"]; out = {}
+    for mode in SHAPES:
+        p = X[X["形"] == mode].set_index("id"); stop_if(set(p.index) != set(R.id) or p.index.duplicated().any(), f"{mode} の回が主の表と違う")
+        p = p.loc[list(R.id)]
+        out[mode] = R.assign(理由=p["理由"].values, 出た時刻=p["出た時刻"].values, 出た値段=["" if pd.isna(v) else f"{float(v):.3f}" for v in p["出た値段"]], 利確が窓で飛んだ="", 始値との差_pips="")
+    return out
+
+
+def same_rows(T, M):
+    """45 項目の表と場面の表が、同じ場面を 1 行ずつ持つか。数え始める前に見る。"""
+    for n, t in (("45 項目の表", T), ("場面の表", M)): stop_if(t["id"].duplicated().any(), f"{n}に同じ場面が 2 行ある {sorted(t.id[t.id.duplicated()])[:5]}")
+    lack = set(T.id) - set(M.id); stop_if(lack, f"45 項目の表にあるのに場面の表に無い {len(lack)} {sorted(lack)[:5]}")
+    lack = set(scenes(M)) - set(T.id); stop_if(lack, f"数える場面なのに 45 項目の表に無い {len(lack)} {sorted(lack)[:5]}")
+
+
 _PASSED = []
 
 
 def gates():
     """本物の足に触る前に必ず通す物。1 つでも通らなければ止まる。同じ動きの中では 1 回だけ。"""
     if _PASSED: return
-    done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json") if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
+    done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
+    same_rows(read(TABLE), M)
     looked_gate.require(FOLDER, scenes(M) + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS)); _PASSED.append(True)
 
 
@@ -169,7 +192,10 @@ def main():
         try: out[name] = job()                    # 参考の行が止まっても、数えた事は必ず記録に残す(黙ってもう 1 度数えない)
         except (Exception, SystemExit) as e: out[name] = {"出せなかった": str(e)}
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip")
-    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), "royal1_frozen.csv": sha(FROZEN)}
+    try: shapes = shape_tables(R, M, G, B, E2)    # 並べるだけの表。作れなくても、数えた事は必ず記録に残す
+    except (Exception, SystemExit) as e: shapes = {}; out["降り方 B・C・D"] = {"出せなかった": str(e)}
+    for mode, t in shapes.items(): t.to_csv(shape_path(mode), index=False, compression="gzip")
+    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
     (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 

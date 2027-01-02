@@ -38,7 +38,7 @@
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
 | BD aefba7212e596130d | 済み:帯の表(358)と、K29・K30 の決めの文(359) | 新しい表 `step_gb4_cols`(K09 K31 K40 K36 K29 K30 と軸) |
-| BI aa52207ea3626fa59 | K41 は付けた(359)。決め 67 を、番号の名指しでなく決まりに直している | K27 K42 = `step_fr5_brk`、K24 K28 K41 K43 = `step_fr7_cols` |
+| BI aa52207ea3626fa59 | 済み:K41・決め 67(359)。つなぐ前に要る 6 表は全部照らした | K27 K42 = `step_fr5_brk`、K24 K28 K41 K43 = `step_fr7_cols` |
 | BB a359b59f6e0e86037 | 済み:別の書き方のつなぎ `step_bb_join2.py`(稽古と違い 0)。本番の表でもう 1 度流す | `step_fs12_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | つなぐ練習は済み(358)。今は、つないだ後の全部の工程を写しで通す稽古。BI と FZ3 が済んだら「全部そろった」を送る | `code/step_ck_join3.py`・K40 の距離 = `step_ck_extra` |
 | HN a494ca654f33793aa | 済み:K23・K57・K20 の直し(決め 56〜58)。最後の 20 場面にも今の決まりを当てた(355) | 新しい表 `step_tr3_cols` |
@@ -48,7 +48,7 @@
 | BC a26c4262641788e8f | 済み:比べる形の確率は主とそろった(追記 27)。19 の形は差だけ並べる | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
 | BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 471 枚・2,682 場面を全部開いて `LOOKED.csv` に書き終えた(入る 572・入らない 2,110。357)。決めは `LOOK_GUIDE_FH2.md`**。今は数えるプログラムの通しの稽古と、見せる絵に「機械が見つけた場面・AI の目」を書く直し | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
-| FZ3 a06d8ca571626965f | K29・K30 を文だけから作り直して照らし中。ほかは違い 0 | `step_tr4_k06k01` |
+| FZ3 a06d8ca571626965f | 済み:K29・K30 も文だけで違い 0(359) | `step_tr4_k06k01` |
 | ワークフロー wf_fe01adde-b29 | 45 項目の別の目の点検(Fable。60 場面を答えを見せずに読む → 表と照らす。359)。指摘は AI が生の足で確かめてから直す | 包みは scratchpad の `fable2`・`fable2_ans` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
 | 済み:ワークフロー wf_b24394b4-884・wf_1fc426a6-3aa | 文だけから作り直して裁いた。表の間違いは決め 51〜58(350) | `draft_count/items_text_{pattern,line,big}.csv` |

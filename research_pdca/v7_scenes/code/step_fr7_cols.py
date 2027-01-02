@@ -4,7 +4,7 @@
 
 ほかの係が使う口: last_return(行) -> dict(抜けの始まり, 確かめた足, 戻りの始まり, 戻りの終わり, 戻りの回数, 帯の幅_pips)。
 python3 -B step_fr7_cols.py part 秒 / table / k41 [K40の表] / check 秒 / diff
-K41 は K40 を読む。K41 = 引数の K40 の表(既定 step_gb4_cols。BD が確かめ中の間は仮)、K41_gb2 = fr6 と同じ step_gb2_cols(戻りの変更だけの差)。"""
+K41 は K40 を読む。K41 = 引数の K40 の表(既定 step_gb4_cols)、K41_gb2 = fr6 と同じ step_gb2_cols(戻りの変更だけの差)。"""
 import gzip, importlib.util, pickle, sys, time
 from pathlib import Path
 T0 = time.time(); sys.dont_write_bytecode = True
@@ -49,6 +49,19 @@ def core(E, i):
 
 
 F.core = core
+# 決め 67: 場面の足は 1 つ。場面を見つけた時の表(items45)の tf 列(三角は三角の足)。K43 の深さの ATR に使う。
+# step_dl2_detail の 足_場 は古い線の行の足(step_dl2_build.py:116 → :84)で、X3092・X5320 の 2 行だけ items45 の tf と違う。
+# 後で足した 4 行(items45 の同じ番号が別の場面)は前のまま(step_bi_table.setup)。
+ADDED = ("R0625", "R2410", "R2444", "X5027")
+_scene_tf = F.scene_tf
+
+
+def scene_tf(E, i):
+    if E["M"].at[i, "形"] == "e2" and i not in ADDED: return E["C"]["it"].at[i, "tf"]
+    return _scene_tf(E, i)
+
+
+F.scene_tf = scene_tf
 
 
 def env():
@@ -89,7 +102,7 @@ def put(X, head, gb):
 
 
 def head_text(gb):
-    return f"# 実験・観測専用。勝ち負けは読んでいない。手順FR7(決め 64)。_fr6 = 直す前(step_fr6_cols)の答え。K41 は {gb} の K40 を読んだ(BD の確かめが済むまで仮)。K41_gb2 = 同じ戻りで step_gb2_cols の K40 を読んだ物。K20・K28 は fr6 と同じ。\n"
+    return f"# 実験・観測専用。勝ち負けは読んでいない。手順FR7(決め 64)。_fr6 = 直す前(step_fr6_cols)の答え。K41 は {gb} の K40 を読んだ(決め 65・66 の版)。K41_gb2 = 同じ戻りで step_gb2_cols の K40 を読んだ物。K20・K28 は fr6 と同じ。\n"
 
 
 def k41_cols(E, src, i, x):
@@ -195,9 +208,60 @@ def check(sec):
     print("別の書き方", len(done), "行の違い", {k: (len(v), v[:6]) for k, v in bad.items()})
 
 
+def c41(gb=GB):
+    """K41 の別の書き方(step_fd_check.alt_k41)。全行。K40 は gb、戻りと K24 は表の値。"""
+    assert L("fr7_marks", "step_marks.py").check(TAB, H / "tables") == [], "表の印が今の元の表と違う"
+    E = env(); X = rd(TAB.name).set_index("id"); CK = L("fr7_chk", "step_fd_check.py"); d = E["C"]["d"]; G = k40(gb); atrs = {t: E["bars"].tf(t)[1] for t in ("M5", "M15")}; bad = []
+    for i, x in X.iterrows():
+        g = G.loc[i]; v = CK.alt_k41(d, atrs, 1 if x.向き == "買い" else -1, x.入る時刻_utc, g["K40_side"], g["足の時刻"], g["足の分足"], x.K24, x.戻りの始まり)
+        if v[0] != x.K41: bad.append((i, x.K41, v[0]))
+    print("K41 別の書き方", len(X), "行 違い", len(bad), bad[:8])
+
+
+def blind(gb=GB):
+    """40 行(主の線 30・確かめる三角 10、id の sha256 順): 入る時刻より後の足の値をでたらめに替えて K24・K43・戻り・K41 を作り直す。"""
+    import hashlib
+    E = env(); X = rd(TAB.name).set_index("id"); J = E["J"]; d = E["C"]["d"]; src = k40(gb)
+    order = sorted(X.index[X.組 != "比べる"], key=lambda i: hashlib.sha256(i.encode()).hexdigest())
+    rows = [i for i in order if X.at[i, "形"] == "e2" and X.at[i, "組"] == "主"][:30] + [i for i in order if X.at[i, "形"] == "c_cf"][:10]
+    for t in ("M5", "M15"): E["bars"].tf(t)
+
+    def poison(T):
+        undo = []; tot = 0
+
+        def bad(a, e):
+            n = min(len(a), len(e)); m = np.flatnonzero(np.asarray(e)[:n] > T); v = np.array(a, copy=True); v[m] = 500.0 + np.arange(len(m)) % 7; return v, len(m)
+        for tf in list(d.arr):
+            q = d.arr[tf]; e = d.end[tf]; new = [bad(a, e) for a in q]; tot += sum(n for _, n in new)
+            d.arr[tf] = type(q)(v for v, _ in new) if isinstance(q, (tuple, list)) else np.array([v for v, _ in new]); undo.append((d.arr, tf, q))
+        for B in {id(x): x for x in [J.b5, *J.B.values()]}.values():
+            for c in "ohlc": undo.append((B, c, B[c])); B[c], n = bad(B[c], B["end"]); tot += n
+        for t in ("M5", "M15"):
+            df = E["bars"].tf(t)[0]
+            for c in "ohlc": undo.append((df, c, df[c].values.copy())); v, n = bad(df[c].values, d.end[t]); df[c] = v; tot += n
+        return undo, tot
+
+    def answers(i):
+        o = returns(E, i)[2]; x = dict(X.loc[i]); x.update(K24=o["K24"], 戻りの始まり=o["戻りの始まり"])
+        return dict(K24=o["K24"], K43=o["K43"], 戻りの始まり=o["戻りの始まり"], 戻りの回数=o["戻りの回数"], K41=k41_cols(E, src, i, x)["K41"])
+
+    def run(back):
+        bad, hit, changed = [], 0, 0
+        for i in rows:
+            undo, tot = poison(ns(X.at[i, "入る時刻_utc"]) - np.timedelta64(back, "m")); changed += tot > 0
+            try: got = answers(i); diff_ = [(i, k, X.at[i, k], v) for k, v in got.items() if X.at[i, k] != v]
+            except Exception as ex: diff_ = [(i, type(ex).__name__)]
+            finally:
+                for box, k, v in reversed(undo): box[k] = v
+            bad += diff_; hit += bool(diff_)
+        return bad, hit, changed
+    bad, _, changed = run(0); _, hit, _ = run(60)
+    print("後の足を替えた行", changed, "/", len(rows), "違い", len(bad), bad[:6], "| 確かめ: 1 時間前から替えると変わる行", hit)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "part": part(float(a[1]))
     elif a[0] == "check": check(float(a[1]))
-    elif a[0] in ("table", "k41"): globals()[a[0]](*a[1:])
+    elif a[0] in ("table", "k41", "c41", "blind"): globals()[a[0]](*a[1:])
     else: diff()

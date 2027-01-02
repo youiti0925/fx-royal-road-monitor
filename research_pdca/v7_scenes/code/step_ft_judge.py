@@ -176,8 +176,8 @@ def sha_bytes(b): return hashlib.sha256(b).hexdigest()
 
 def fingerprints(result):
     """ROYAL1_RESULT.json の「指紋」だけを取り出す(数は読まない・出さない)。無ければ止まる。"""
-    try: got = json.loads(Path(result).read_text(encoding="utf-8"))["指紋"]; return {k: str(got[k]) for k in PRINTED}
-    except (OSError, ValueError, KeyError, TypeError): sys.exit(f"止まる: {Path(result).name} に指紋が無い({'、'.join(PRINTED)})")
+    try: got = json.loads(Path(result).read_text(encoding="utf-8"))["指紋"]; return {k: str(got[k]) for k in PRINTED} | {k: str(v) for k, v in got.items()}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError): sys.exit(f"止まる: {Path(result).name} に指紋が無い({'、'.join(PRINTED)})")
 
 
 def read_table(p, want=None):
@@ -200,9 +200,10 @@ def main(password):
     for mode in ("xA", "xB", "xC", "xD"):
         p = TAB / ("ROYAL1_TRADES.csv.gz" if mode == "xA" else f"ROYAL1_TRADES_{mode}.csv.gz")
         if not p.exists():
-            if mode == "xA": sys.exit(f"止まる: 無い {p}")
+            if mode == "xA" or p.name in want: sys.exit(f"止まる: 無い {p}")
             continue
-        q, cols = join(T, read_table(p, want.get(p.name))); rows += judge(q, cols, S, mode)
+        if p.name not in want: sys.exit(f"止まる: 指紋の無い表(数えた時に書いた物でない) {p.name}")
+        q, cols = join(T, read_table(p, want[p.name])); rows += judge(q, cols, S, mode)
     pd.DataFrame(rows).to_csv(out, index=False, encoding="utf-8"); txt.write_text(draft(rows), encoding="utf-8"); print(draft(rows))
 
 

@@ -39,5 +39,38 @@ def main(out):
         fig.tight_layout(); fig.savefig(name, dpi=100); plt.close(fig); print(name)
 
 
+def k41(out):
+    """FR7_05〜08: K41 が fr6 から替わった場面(○→× 2・×→○ 2。FINAL32 は使わない。X2925 は gb4 の決め 65・66 で替わった行)。"""
+    import hashlib, re
+    out = Path(out); E = R.env(); C = E["C"]; d = C["d"]; b = E["J"].b5; e5 = d.end["M5"]
+    X = rd("step_fr7_cols.csv.gz").set_index("id"); O = rd("step_fr6_cols.csv.gz").set_index("id")
+    K = {n: R.k40(f"step_{n}_cols.csv.gz") for n in ("gb2", "gb4")}
+    ban = set(re.findall(r"(?:BL|R|X)\d{4}", (H / "FINAL32.md").read_text(encoding="utf-8")))
+    order = sorted((i for i in X.index if i not in ban and X.at[i, "形"] == "e2" and X.at[i, "組"] != "比べる" and X.at[i, "K41"] != O.at[i, "K41"]),
+                   key=lambda i: (i != "X2925", X.at[i, "組"] != "主", hashlib.sha256(i.encode()).hexdigest()))
+    rows = [i for i in order if X.at[i, "K41"] == "×"][:2] + [i for i in order if X.at[i, "K41"] == "○"][:2]
+    for num, i in enumerate(rows, 5):
+        name = out / f"FR7_{num:02d}.png"; assert not name.exists(), f"上書きしない: {name}"
+        p = R.core(E, i); x, o = X.loc[i], O.loc[i]; jd = lambda j: int(np.searchsorted(e5, b["end"][j])); brk, n = jd(p["brk"]), jd(p["n"] - 1) + 1; a = max(brk - 24, 0)
+        fig, ax = plt.subplots(figsize=(16, 8.5)); P.base(C, ax, i, a, n); lv = [p["line"](j) for j in range(p["brk"], p["n"])]
+        ax.fill_between(range(brk - a, brk - a + len(lv)), [v - p["w"] for v in lv], [v + p["w"] for v in lv], color="#a855f7", alpha=.18)
+        P.box(ax, d, brk, a, "#b91c1c", "抜け始め", up=p["sg"] > 0)
+        for s0, s1 in p["runs"]: ax.axvspan(jd(s0) - a - .5, jd(s1) - a + .5, color="#f59e0b", alpha=.25)
+        def bar(t, mins, col, word, up):
+            end = int(np.searchsorted(e5, ns(t))); k0 = max(int(np.searchsorted(e5, ns(t) - np.timedelta64(mins, "m"), "right")), a)
+            lo, hi = float(d.arr["M5"][2][k0:end + 1].min()), float(d.arr["M5"][1][k0:end + 1].max()); y0, y1 = ax.get_ylim(); pad = (y1 - y0) * (.012 if up else .004)
+            ax.add_patch(plt.Rectangle((k0 - a - .55, lo - pad), end - k0 + 1.1, hi - lo + 2 * pad, fill=False, ec=col, lw=2, zorder=6))
+            ax.annotate(word, (end - a, hi + pad if up else lo - pad), xytext=(-90, 34 if up else -40), textcoords="offset points", color=col, fontsize=9, fontweight="bold", arrowprops=dict(arrowstyle="->", color=col))
+        why = []
+        for tab, row, col, word, up in (("gb2", o, "#6b7280", "前に見た足", True), ("gb4", x, "#1d4ed8", "今見た足", False)):
+            g = K[tab].loc[i]; mins = 15 if row["K41_足の時刻"] and row["K41_足の時刻"] == g["足の時刻"] and g["足の分足"] == "15分足" else 5
+            if row["K41_足の時刻"]: bar(row["K41_足の時刻"], mins, col, f"{word}({mins}分足 {row['K41_name']})", up)
+            why.append(f"{'前' if tab == 'gb2' else '今'}: 三角・帯の反転の足(K40)={g['K40_side']} {g['足の時刻'][11:]} {g['足の分足']} / {row['K41_理由']}")
+        r = C["M"].set_index("id").loc[i]; st = "" if r["損切り"] == "" else "\n" + PG.headline(p["sg"], float(r["入る値段"]), float(r["損切り"]), float(r["利確"]))
+        ax.set_title(f"{i}({x['組']}・{x['向き']})  足の型(K41) 前 {o['K41']} → 今 {x['K41']}  入る {x['入る時刻_utc'].replace('T', ' ')} UTC(実験・観測専用。時刻は UTC)\n" + "\n".join(why) + st, fontsize=10, loc="left")
+        fig.tight_layout(); fig.savefig(name, dpi=100); plt.close(fig); print(name, i, o["K41"], x["K41"])
+    print("替わった行(比べる以外・線・FINAL32 を除く)", len(order), {v: sum(X.at[i, "K41"] == v for i in order) for v in "○×"})
+
+
 if __name__ == "__main__":
-    main(sys.argv[1])
+    k41(sys.argv[1]) if sys.argv[2:] == ["k41"] else main(sys.argv[1])
