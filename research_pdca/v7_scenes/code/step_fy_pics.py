@@ -273,6 +273,7 @@ class Tool:
 
     def cell(self, name, i, col, item=None):
         """つないだ後は、つないだ表にある列はそこから。無い列(線・帯・時刻)は項目の出どころの表から直接。"""
+        if not self.plan_mode and col.endswith("_理由") and col in old_reasons().columns: return str(old_reasons().at[i, col]) if i in self.I3.index else ""
         if not self.plan_mode and col in self.I3.columns: return str(self.I3.at[i, col]) if i in self.I3.index else ""
         name = self.real(name)
         t = self.table(name)
@@ -582,6 +583,7 @@ class Tool:
         """-> (斜めの線 [(足, ln, 色, 太さ, 名前)], 平らな線 [(値段, 名前, 太い)], 時刻 [(t, 名前)], 注 [])"""
         sl, flat, times, notes = [], [], [], []
         if k == "K57" and why.startswith("前から") and not self.cell("@K57", i, "K57_近い線の値段"):
+            if "に置いた" in self.said(k, i, a, why): flat.append((float(self.B.at[i, "利確"]), "利確の値段にある山谷", True))
             if "の値段に置いてある" in self.said(k, i, a, why): flat.append((float(self.B.at[i, "利確"]), "利確の値段にある山谷", True))
             return sl, flat, times, notes
         if k == "K05":

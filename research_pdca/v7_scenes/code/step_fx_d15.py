@@ -45,6 +45,11 @@ def run(x=None, mode="plan"):
         v = per.get((z.絵, z.項目), verdict.get(z.絵))
         if v is None or z.項目 not in x["項目一覧"]: continue
         base = stem(z.絵); path_of["FXPIC", base] = z.絵; rows.append((z.項目, z.id, v, now_t, "FXPIC", base, z.見せた答え, x[z.項目].get(z.id, "")))
+    # 手順 FY の絵: 1 マスずつの記録(絵・項目・場面・見せた答え・yes/half)。half/no はそのマスだけ落ちる。後の行(描き直し _v2)が勝つ
+    fy = F.rd("LOOK_STEP_FY3_BY_DESIGNER.csv"); rows = [r for r in rows if r[5] not in {stem(v) for v in fy.picture}]
+    for z in fy.itertuples():
+        if z.item not in x["項目一覧"]: continue
+        base = stem(z.picture); path_of["FY3", base] = z.picture; rows.append((z.item, z.id, z.match, now_t, "FY3", base, z.answer, x[z.item].get(z.id, "")))
     D = pd.DataFrame(rows, columns=["item", "id", "v", "t", "set", "base", "then", "now"]).sort_values("t", kind="stable")
     def file_ok(s, b):
         cands = [path_of[s, b]] if (s, b) in path_of else png.get(b, [])
@@ -60,7 +65,7 @@ def run(x=None, mode="plan"):
     D.loc[[(k, i) in bad_later for k, i in zip(D["item"], D.id)], ["good", "合う"]] = False
     out = []
     for (k, p), q in D[(D.v == "yes") & (D.why == "") & D.主].groupby(["item", "pic"], sort=True):
-        w = q[q.good].drop_duplicates("id"); src_ = "見た時の列(git の昔の表か絵の一覧の表)" if q.set.iloc[0] not in ("FXPIC", "FR") else "絵を描いた時の控え(step_fx_pic_scenes)" if q.set.iloc[0] == "FXPIC" else "絵のマスで写した答え"
+        w = q[q.good].drop_duplicates("id"); src_ = "1 マスずつの記録(FY)" if q.set.iloc[0] == "FY3" else "見た時の列(git の昔の表か絵の一覧の表)" if q.set.iloc[0] not in ("FXPIC", "FR") else "絵を描いた時の控え(step_fx_pic_scenes)" if q.set.iloc[0] == "FXPIC" else "絵のマスで写した答え"
         out.append(dict(項目=k, 絵=p, **{"○の場面の数": int((w.now == "○").sum()), "×の場面の数": int((w.now == "×").sum())},
                         いつの列の絵か=time.strftime("%m-%d %H:%M UTC", time.gmtime(int(q.t.max()))) + " の記録・" + src_, 今の主の答えと同じか=f"{int(q.drop_duplicates('id').same.sum())}/{q.id.nunique()}"))
     pd.DataFrame(out).to_csv(T / "step_fx_d15.csv", index=False)

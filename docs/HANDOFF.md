@@ -11,7 +11,7 @@
 - **儲かる方法はまだ見つかっていない。今の作り(45 項目をそろえた王道)の勝ち負けは、まだ 1 回も数えていない。** 前の作りの王道は、同じ期間で何度も数えている(12/23 royal・12/27 royal_repair・royal_sma・12/29 v3 など。どれも勝てると言えない)。今までの数字は全部「実験」。
 - 段階(`docs/STAGE.txt`):**45項目を直す**。この後:見て数える → 負けを調べる → 勢いの降り方 → 王道の後 → 取引の準備。
 - 45 項目の紙(`CONDITIONS_USED_v2.csv`)の数は、最後の絵の後に作り直す(今は 入っている 26・半分 18・入っていない 1)。K59(振り返り)は数えた後に書く(M703)。
-- 直っていない不具合 3:D15・D64(最後の絵の後)・D65(数えた後)(`docs/research/DEFECTS.csv`。D35・D45 は 371 で閉じた)。0 になるまで新しい入り方・損切り・利確を作らない。
+- 直っていない不具合 2:D64(BA がしている)・D65(数えた後)(`docs/research/DEFECTS.csv`。D35・D45・D15 は 371・372 で閉じた)。0 になるまで新しい入り方・損切り・利確を作らない。
 - 手法の名前(M730。返事では必ず【名前】を付ける):**王道**=資料の 45 項目/**線と箱**=線・箱・帯の所で入る形(前の名前は「別ルート」。古い記録の `v8_timing116`・`v9_maride`・dride)/**ボリンジャー**=ボリンジャーバンドで入る形(`bb_playbook`・r 番号)/**1分スキャル**=1 分足で短く取る形(`scalp_*`)。
 - 線と箱・1分スキャル・ボリンジャーの売買の形は止めている(M697)。ボリンジャーは、勢いを見るヒントの表(固定済み)だけ(M764 M775 M776)。ブログなどの 2 回目の調べは済み(`web_methods/BB2_REPORT.md`。新しい見方 10 個 = 案 I323〜I332。王道を数えた後に作る)。
 
@@ -37,9 +37,9 @@
 
 **数えるまでの残り(この順):**
 1. 最後の絵:L01〜L50 は開いた(223 マス、答えの間違い 0、描き方の直し 12 マス)。BP が直した `_v2` と残り約 26 枚を置く → AI が全部開いて `LOOK_STEP_FY3_BY_DESIGNER.csv` に書く。
-2. 不具合 D15・D64 を閉じる(BA。D15 は FY の記録を足す、D64 は要素を今の答えの理由から作り直す)。D65 は数えた後。
+2. 不具合 D64 を閉じる(BA。3 行の計算と、三つの山・底の絵 1 枚)。D65 は数えた後。
 3. 項目を「入っている」へ上げる → `step_fn_docs.py` → `step_as_numbers.py` → `step_os8_check.py`。
-4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` を、中身を知らない係に見本の絵 6 枚(`docs/research/v7_scenes/step_bn_owner/OWN_01〜06_v2.png`。AI が開いた)と一緒に読ませる。
+4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` は出来た(2 段。初めて読む係が「いいよか番号で答えられる」と答えた。372)。見本の絵 6 枚(`docs/research/v7_scenes/step_bn_owner/OWN_01〜06_v3.png`。AI が開いた)と一緒に見せる。
 5. 封をする(`royal_freeze_by_designer.py`)→ コミット → 所有者に紙と絵を見せて OK をもらう。
 6. OK の後:`OWNER_COUNT_NO.csv`(M497)と `OWNER_EXEMPT.csv`(K59 だけ。M703)を作る → **最後に見る 20 場面(`v7_scenes/FINAL20B.md`。取り直した。371)**を 1 回だけ見る → `code/royal_count.py` で 1 回だけ数える → `step_ft_judge`・`step_go_money`・費用を引いた成績 `step_cost_side.py`(追記 30)・比べる形 19・案の比べ(追記 28)。
 7. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29 を、結果の横に必ず書く。早く入る形(e0・e1・E の案)は先の足を知った選びになるので判定しない(369)。
@@ -47,7 +47,7 @@
 | 動いている係(Sonnet) | 仕事 |
 |---|---|
 | BP a90f433ba9cb4f086 | 最後の絵の直しと残り。`code/step_fy_pics.py`・`step_fy_list_v3.csv` |
-| BA ae02d203cc1ed091d | 不具合 D15・D64 の点検 `code/step_fx_defects.py`・`step_fx_d15.py` |
+| BA ae02d203cc1ed091d | 不具合 D64 の点検 `code/step_fx_defects.py`・`step_fx_d15.py` |
 | HA a9896050afb68029e | 所有者に見せる紙 `draft_count/OWNER_SHEET_v6*`・点検 `step_os8_check.py` |
 | ワークフロー wf_e1b1ef4a-689 | 良くなるかもしれない案(M774)の列 49・形 49・賭け方 9 の道具の直し。決めは `IDEA_PLAN.md` の直し 1。勝ち負けは開かない。終わったら F806(もう割れ)を直す |
 手の空いた係:見本の絵 BN a97dc9adf7caf9d72、費用と比べる形 BC a26c4262641788e8f、帯 BD aefba7212e596130d、返した足 BI aa52207ea3626fa59、型 BB a359b59f6e0e86037、つなぎ BQ a2dcf1cf54b5a9cea、理由の文 BM a9c32a2cc233f4ef1、文だけの作り直し HN a494ca654f33793aa・FZ3 a06d8ca571626965f。
@@ -56,7 +56,7 @@
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。808 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。809 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。

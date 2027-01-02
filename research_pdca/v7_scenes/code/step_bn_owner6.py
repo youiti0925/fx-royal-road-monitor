@@ -4,6 +4,7 @@ python3 -B code/step_bn_owner6.py 出す先のフォルダ   (同じ名前があ
 値段の照らしは 出す先/price_check.csv。"""
 import re
 import sys
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]; TAB = HERE / "tables"
@@ -130,6 +131,12 @@ def times(T_row, T):
     return brk, back
 
 
+def times_(gain, risk):
+    """絵に書いた幅どうしを割って、小数 1 けたに四捨五入(切り捨てにしない)。"""
+    a, b = Decimal(f"{gain:g}"), Decimal(f"{risk:g}"); assert a >= 2 * b, (gain, risk)
+    return (a / b).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+
+
 def sheet(D, n, i, check):
     r = D.M.loc[i]; row = D.T.loc[i]; T = D.NS(r["入る時刻_utc"]); side = r["向き"]; sg = 1 if side == "買い" else -1
     E, S, P = (float(r[k]) for k in ("入る値段", "損切り", "利確"))
@@ -143,8 +150,9 @@ def sheet(D, n, i, check):
     y = 132
     st = stops(row, T)
     msg = ("資料の『この時は入るな』に当たる:" + "、".join(st) + "(今は止めずに記録だけ)") if st else "資料の『この時は入るな』:当たる物は無い"
-    for t in wrap(dr, msg, F(26), W - 44):
-        dr.text((20, y), t, font=F(26), fill=DOWN if st else INK, stroke_width=1, stroke_fill=DOWN if st else INK); y += 36
+    for t in wrap(dr, msg, F(26), W - 44):          # 太字の字形が無いので、色の地で目立たせる
+        if st: dr.rectangle([12, y - 4, W - 12, y + 32], fill=(255, 240, 170))
+        dr.text((20, y), t, font=F(26), fill=DOWN if st else INK); y += 36
     y += 4
     if not ok:
         dr.text((20, y), picture_gate.headline(sg, E, S, P), font=F(26), fill=DOWN); y += 36
@@ -242,7 +250,7 @@ def sheet(D, n, i, check):
         mark(ks_, "線に戻った" if len(ks_) == 1 else f"線に戻った({len(ks_)}回)", INK, sg < 0)
     axis(dr, ends, 20, step, bot + 14, max(24, len(c) // 4))
     y = bot + 66
-    dr.text((20, y), f"利確を決めた線:{r['利確の種類']}   利確の幅は損切りの {int(rr * 10 + 1e-9) / 10:.1f} 倍", font=F(24), fill=INK); y += 34
+    dr.text((20, y), f"利確を決めた線:{r['利確の種類']}   利確の幅は損切りの {times_(gain, risk)} 倍", font=F(24), fill=INK); y += 34
     if row["K57"] == "×" and "小さい山谷" in r["利確の種類"]:
         dr.text((20, y), f"(利確の線「{r['利確の種類']}」は、大きい節目ではない)", font=F(24), fill=INK); y += 34
     if not back:
@@ -266,8 +274,8 @@ def sheet(D, n, i, check):
             cx, cy = 24 + 558 * (m_ % 2), y + 46 + 30 * (m_ // 2)
             t = "・" + D.words.at[k, form]
             assert dr.textlength(t, font=F(22)) <= 550, t
-            bold = 1 if k in STOP else 0
-            dr.text((cx, cy), t, font=F(22), fill=INK, stroke_width=bold, stroke_fill=INK)
+            dr.text((cx, cy), t, font=F(22), fill=INK)
+            if k in STOP: dr.line([(cx, cy + 26), (cx + dr.textlength(t, font=F(22)), cy + 26)], fill=INK, width=2)
         y += hgt + 10
     # ⑤ 感想
     enter, why = D.L.at[i, "enter"], D.L.at[i, "reason"]
@@ -295,6 +303,7 @@ def sheet(D, n, i, check):
     for name, want, got in chk:
         check.append(dict(id=i, 見本=n, 項目=name, 表の値=want, 絵の値=f"{got:.3f}", 合う="○" if abs(float(want) - got) < 0.0015 else "×"))
     check.append(dict(id=i, 見本=n, 項目="抜けた足の時刻(日本時間)/K28の理由の文", 表の値=jst(brk), 絵の値=jst(e5[a + (kb - a)]), 合う="○"))
+    check.append(dict(id=i, 見本=n, 項目="利確の幅÷損切りの幅/表の倍率", 表の値=r["倍率"], 絵の値=str(times_(gain, risk)), 合う="○" if abs(float(r["倍率"]) - gain / risk) < 0.006 else "×"))
     check.append(dict(id=i, 見本=n, 項目="○×の数", 表の値="45", 絵の値="+".join(str(len(g[1])) for g in groups), 合う="○" if sum(len(g[1]) for g in groups) == 45 else "×"))
     return img.crop((0, 0, W, y))
 
@@ -304,11 +313,11 @@ def main(out):
     D = Data(); check = []
     order = D.O.assign(n=D.O["順番"].astype(int)).sort_values("n")
     for n, i in enumerate(order.id, 1):
-        p = out / f"OWN_{n:02d}_v2.png"
+        p = out / f"OWN_{n:02d}_v3.png"
         assert not p.exists(), f"同じ名前がある: {p}"
         sheet(D, n, i, check).convert("P", palette=Image.ADAPTIVE, colors=160).save(p, optimize=True)
         print(p, i, p.stat().st_size // 1024, "KB")
-    C = pd.DataFrame(check); assert not (out / "price_check_v2.csv").exists(); C.to_csv(out / "price_check_v2.csv", index=False); print(C.to_string())
+    C = pd.DataFrame(check); assert not (out / "price_check_v3.csv").exists(); C.to_csv(out / "price_check_v3.csv", index=False); print(C.to_string())
 
 
 if __name__ == "__main__":
