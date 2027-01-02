@@ -83,3 +83,4 @@ research_pdca/v7_scenes/tables/step_wk2g7_cols.csv.gz,120d8bd048b3e92a,2027-01-0
 research_pdca/v7_scenes/tables/step_wd_words_v10.csv.gz,86d32550b62c85b9,2027-01-02T13:42:18,"130,560 文。v9 と違う 18 項目から各 2 つ、36 文を AI 本人が読み、答えと合っていた。作れない文・空は 0"
 research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,b3219b3fd8c2f6bd,2027-01-02T13:44:58,決め 92〜100 を入れてつないだ表。13 項目の答えは照らした元の表と AI 本人の突き合わせで違い 0。別の書き方でも 45 項目 違い 0。入る所・損切り・利確は不変。前の表との点検で出た 17 行は全部 決め 99(2023-08-31〜09-05)
 research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,01cb5f74ccd460f9,2027-01-02T13:46:21,つなぎ直しの後。替わったのは 根拠の数 の 74 行だけで、45 項目の表の axis_n が替わった 74 行と同じ数
+research_pdca/v7_scenes/tables/step_cu_pre2.csv.gz,2013ba8ab5ec4da2,2027-01-02T14:50:48,"今の 45 項目・場面の表と 2,575 行を照らし違い 0(394)"
