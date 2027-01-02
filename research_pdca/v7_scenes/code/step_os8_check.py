@@ -74,7 +74,7 @@ WHERE = {
     11: "逆向きの型にも味方と同じ形の条件", 12: "交わって終わった三角は使わない", 13: "型があるのに形が合わなければ", 14: "形の崩れは、終値が1 pipより大きく", 15: "収束からの抜けも値段が外にあるだけでは",
     16: "収束の中は1つ上の足でも", 17: "近さは入る値段から帯の端まで測り", 19: "週・日・4時間・1時間足は左右5本", 20: "800本より昔の日足の山", 21: "取引のある1時間足24本で測る",
     22: "米国の日付で前の日まで", 23: "型の味方は型の完成だけ", 24: "ダウの向きは1つにまとめる", 25: "間の深さは、型の完成や形の答えには入れない", 26: "終値が少しでも割ったら不合格",
-    27: "押し安値を割ったかは、場面の足", 28: "抜けの確かめは5分足", 29: "ローソク足の味方は確かめの足", 30: "平均線はいつも軸の1つ", 31: "週足の山谷は200本の中は左右2本", 33: "反転の足のひげの長さは前に決めた形",
+    27: "押し安値を割ったかは、場面の足", 28: "抜けの確かめは5分足", 29: "ローソク足の味方は確かめの足", 30: "平均線はいつも軸の1つ", 31: "週足の山谷は200本の中は左右2本", 33: "反転の足のひげには下限を付けた",
     35: "上の足の線が「越えられた」は", 36: "反転の足は、ひげが実体の半分以上", 37: "日足の線も4時間足と同じく", 38: "線が引けた時より前の抜けからも", 39: "抜けが決まった足は", 40: "5場面は探し忘れていた分",
     41: "線が一番急か一番外かを比べる相手", 42: "平均線の並びが入る向きと逆なら平均線は味方と数えず", 43: "120時間より長い穴", 44: "平均線の軸と、最後の確認の問い4", 45: "三角の両側に置く計画の線の値段",
     46: "戻りが浅いかの印は", 47: "支えの帯は1本ずつ見て", 48: "三角の戻り前は「まだ」", 50: "抜ける前に2回以上止まった物だけ", 52: "ひげは0.0001円まで比べる", 53: "型は形が合う物を先に選ぶ",
@@ -149,8 +149,8 @@ IMPL = {
     62: ("プログラムの直しではない(文に足すだけ)", [], "足した文とコードが同じかは確かめていない"),
     63: ("入っている", [(S + "step_gb4.py", r"# 決め63"), (S + "step_gb4_roleD.py", r"^def prior\(")], ""),
     64: ("入っている", [(S + "step_fr7_cols.py", r"# 決め 64")], ""),
-    65: ("作り直し中", [(S + "step_gb4.py", r"# 決め65")], "コードはある。BD が確かめ中"),
-    66: ("作り直し中", [(S + "step_gb4.py", r"^def patch66\(")], "コードはある。BD が確かめ中"),
+    65: ("入っている", [(S + "step_gb4.py", r"# 決め65")], "決定の表は済(02:46 の版)"),
+    66: ("入っている", [(S + "step_gb4.py", r"^def patch66\(")], "決定の表は済(02:46 の版)"),
 }
 
 
@@ -224,21 +224,35 @@ def gate_other(broken=0):
     return words, src != ITEMS3[0]
 
 
-def other_bad(texts, broken=0):
+def other_bad(texts, broken=0, extra=""):
     """2 つの紙(平易な紙は書き方が違うので、数と言葉を別に探す)。"""
     words, rehearsal = gate_other(broken)
     nums = [re.search(r"[\d,]+", w)[0] for w in words[:4]]
     bad = []
     for name, t in texts:
-        bad += [("ほかの入るなの数が違う", name, n) for n in nums if not re.search(rf"(?<![\d,]){n}(?!\d)", t)]
+        bad += [("ほかの入るなの数が違う", name, n) for n in nums if not re.search(rf"(?<![\d,]){n}(?!\d)", t + (extra if name.endswith("plain.md") else ""))]
         bad += [("ほかの入るなの数が違う", name, words[4])] if words[4] not in t else []
         if ("稽古の表" in t) != rehearsal: bad.append(("稽古の表の印が合わない", name, rehearsal))
     return bad, words, rehearsal
 
 
+def gate69(broken=0):
+    """決め 69(ひげの下限)で、下限なしから答えが変わる主の場面の数を step_wk1_cols から数える。勝ち負けは読まない。"""
+    rd_ = lambda f: pd.read_csv(D.parent / "tables" / f, comment="#", dtype=str, keep_default_na=False).drop_duplicates("id").set_index("id")
+    m = rd_("step_dw7_main.csv.gz"); m = m[m["組_合わせ"] == "主"]
+    w = rd_("step_wk1_cols.csv.gz").reindex(m.index); assert not w["K24"].isna().any()
+    out = []
+    for k, was, now in (("K24", "○", "×"), ("K41", "○", "×"), ("逆向きの足", "有", "無し")):
+        ch = w[k] != w[k + "_下限なし"]
+        assert ((w[ch][k + "_下限なし"] == was) & (w[ch][k] == now)).all(), ("向きが片方でない", k)
+        out.append(f"{int(ch.sum()) + broken:,}場面")
+    return out
+
+
 def plain_lost(now):
-    """前の版(_v3)の数が、平易な紙と別の紙を合わせた中に全部あるか。"""
-    return sorted(tok((D / "OWNER_SHEET_v6_plain_v3.md").read_text(encoding="utf-8")) - tok(now))
+    """前の版(_v5)の数が、平易な紙と別の紙を合わせた中に全部あるか。"""
+    old = re.sub(r"(全部書[^(]*)\(\d+個\)", r"\1", re.sub(r"変わる\d+個", "変わる", (D / "OWNER_SHEET_v6_plain_v5.md").read_text(encoding="utf-8")))   # 一覧の個数は same_counts が照らす
+    return sorted(tok(old) - tok(now))
 
 
 def main():
@@ -265,9 +279,11 @@ def main():
     bad += same_counts()
     papers = [(n, (D / n).read_text(encoding="utf-8")) for n in ("OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md")]
     detail = (D / "OWNER_SHEET_v6_plain_detail.md").read_text(encoding="utf-8")
-    four = gate4(); bad += [("入るな4つの数が違う", n, w) for n, t in papers for w in four if w not in t]
+    four = gate4(); bad += [("入るな4つの数が違う", n, w) for n, t in papers for i, w in enumerate(four) if w not in (t + (detail if i and n.endswith("plain.md") else ""))]
     print("入るなの4つ(表から数えた):", four)
-    ob, words, reh = other_bad(papers); bad += ob
+    ob, words, reh = other_bad(papers, extra=detail); bad += ob
+    w69 = gate69(); bad += [("決め69の数が違う", n, w) for n, t in papers for w in w69 if w not in t]
+    print("決め69で変わる場面(表から数えた。K24・K41・逆向きの足):", w69)
     print("ほかの入るな(表から数えた" + ("・稽古の表" if reh else "") + "):", words)
     lost3 = plain_lost(papers[1][1] + detail); bad += [("前の版の数が 2 つの紙に無い", x) for x in lost3]
     print("平易な紙 2 枚を合わせた数の抜け", len(lost3), lost3)
@@ -298,7 +314,8 @@ def main():
     if "--break" in sys.argv:
         assert same_counts(1), "紙の数を 1 つずらしても止まらない"
         assert any(w not in t for _n, t in papers for w in gate4(1)), "残りの場面数をずらしても止まらない"
-        assert other_bad(papers, 1)[0], "ほかの入るなの数をずらしても止まらない"
+        assert other_bad(papers, 1, detail)[0], "ほかの入るなの数をずらしても止まらない"
+        assert any(w not in t for _n, t in papers for w in gate69(1)), "決め69の数をずらしても止まらない"
         print("わざと変えた数で止まった" if bad else "止まらなかった"); sys.exit(0 if bad else 1)
     for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items), ("owner_sheet_v6_pairs.csv", pairs)):
         with (D / f).open("w", encoding="utf-8", newline="") as fh:

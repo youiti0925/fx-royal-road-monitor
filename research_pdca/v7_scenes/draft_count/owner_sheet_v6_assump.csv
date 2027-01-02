@@ -1,250 +1,252 @@
 仮のid,項目,数字,紙の番号,分け,引用,根拠の場所
-A00,K01,味方と逆が同じ数は×,31,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
-A01,K03,前後60分,18 30,AI の仮(資料の数字を一部使う),60分以内の高インパクト指標,research_pdca/materials/CORE.csv:4
-A02,K06,ATR の3倍・24時間,18,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
+A00,K01,味方と逆が同じ数は×,32,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
+A01,K03,前後60分,19 31,AI の仮(資料の数字を一部使う),60分以内の高インパクト指標,research_pdca/materials/CORE.csv:4
+A02,K06,ATR の3倍・24時間,19,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
 A03,K09,線の幅=4時間足ATR の0.25倍,8,AI の仮,,v7_scenes/code/step_fa2_cols.py:1
 A04,K10,1円刻みのキリ番,4,AI の仮(資料の数字を一部使う),"1.10000, 160.00 等への近接",docs/doctrine_v7.md:164
-A05,K10,場面の足(5分・15分)の ATR,18,AI の仮,,v7_scenes/code/step_dw6_k10.py:1
-A06,K17・K18,触れの幅0.25倍・間4本,12,AI の仮,,v7_scenes/code/step_fa_cols.py:45
-A07,K20,浅い=0.3倍・そば=2倍,12,AI の仮,,v7_scenes/code/step_dq2_k20.py:1; v7_scenes/code/step_dq2_k20_tri.py:1
+A05,K10,場面の足(5分・15分)の ATR,19,AI の仮,,v7_scenes/code/step_dw6_k10.py:1
+A06,K17・K18,触れの幅0.25倍・間4本,13,AI の仮,,v7_scenes/code/step_fa_cols.py:45
+A07,K20,浅い=0.3倍・そば=2倍,13,AI の仮,,v7_scenes/code/step_dq2_k20.py:1; v7_scenes/code/step_dq2_k20_tri.py:1
 A08,K22,5分足ATR の2倍,9,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
-A09,K23,役割の線の近さ=1時間足ATR1本,12,AI の仮,,未確認(表の名前からはたどれない)
-A10,K27,10本ずつ,13,AI の仮,,v7_scenes/code/step_fo_cols.py:1
-A11,K29・K30,1時間足ATR1本以内で重なる,12,AI の仮,,v7_scenes/code/step_ck_stage2.py:113
-A12,K31,78.6%・帯まで0.5倍・24本・250本,13,AI の仮(資料の数字を一部使う),最終ライン. その先 = トレンド失効,docs/doctrine_v7.md:125
-A13,K33,山の差0.5倍・間4本・210本,14,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
-A14,K34,間の振れ1.5倍,14,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
-A15,K36,離れた=1倍・3本・3pips,12,AI の仮,,v7_scenes/code/step_ea_k36.py:1; v7_scenes/code/step_cx2_trirows5.py(行は未確認)
-A16,K38,ゆるい幅0.5倍・旗の戻り100%,13,AI の仮,,v7_scenes/code/step_fs9_cols.py:88
-A17,K39,4分の3・左右2本,12 15,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
-A18,K40,±3pips・入る直前の戻りの中の足だけ(決め4),12,AI の仮,,v7_scenes/code/step_fg_k40.py:1
-A19,K42,抜けてから入るまでのどの足でもよい,14,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
-A20,K43,深さを抜けた後の端から測る,6 31,AI の仮(資料の数字を一部使う),深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44
-A21,K45,120本・20%・48本・0.2・10本,18,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
-A22,K57,主な=1時間足の小さい山谷以外、または利確の前後3pipsに大きい線(4時間足は抜かれていない物だけ),12,AI の仮,,v7_scenes/code/step_fr_cols.py:1
+A09,K23,役割の線の近さ=1時間足ATR1本,13,AI の仮,,未確認(表の名前からはたどれない)
+A10,K27,10本ずつ,14,AI の仮,,v7_scenes/code/step_fo_cols.py:1
+A11,K29・K30,1時間足ATR1本以内で重なる,13,AI の仮,,v7_scenes/code/step_ck_stage2.py:113
+A12,K31,78.6%・帯まで0.5倍・24本・250本,14,AI の仮(資料の数字を一部使う),最終ライン. その先 = トレンド失効,docs/doctrine_v7.md:125
+A13,K33,山の差0.5倍・間4本・210本,15,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
+A14,K34,間の振れ1.5倍,15,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
+A15,K36,離れた=1倍・3本・3pips,13,AI の仮,,v7_scenes/code/step_ea_k36.py:1; v7_scenes/code/step_cx2_trirows5.py(行は未確認)
+A16,K38,ゆるい幅0.5倍・旗の戻り100%,14,AI の仮,,v7_scenes/code/step_fs9_cols.py:88
+A17,K39,4分の3・左右2本,13 16,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
+A18,K40,±3pips・入る直前の戻りの中の足だけ(決め4),13,AI の仮,,v7_scenes/code/step_fg_k40.py:1
+A19,K42,抜けてから入るまでのどの足でもよい,15,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
+A20,K43,深さを抜けた後の端から測る,6 32,AI の仮(資料の数字を一部使う),深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44
+A21,K45,120本・20%・48本・0.2・10本,19,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
+A22,K57,主な=1時間足の小さい山谷以外、または利確の前後3pipsに大きい線(4時間足は抜かれていない物だけ),13,AI の仮,,v7_scenes/code/step_fr_cols.py:1
 A23,K41,片側のひげは実体より長い物だけ,資1,資料の文,片側のヒゲが実体より明確に長い足。,research_pdca/materials/CORE.csv:42
-A24,山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,15,AI の仮(資料の数字を一部使う),スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義。,research_pdca/materials/CORE.csv:17
-A25,水平の線を拾う本数,H4 60/H1 240/M15 960,13,AI の仮,,v7_reading/code/read.py:18;v7_reading/code/read.py:19
-A26,強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,12,AI の仮(資料の数字を一部使う),実体抜けの幅は ATR×0.3 以上を目安。,research_pdca/materials/CORE.csv:29
-A27,様子見にする戻りの深さ,61.8%(DEEP),14,AI の仮,,v7_reading/code/read.py:22
-A28,斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,13,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
-A29,大きい波の始点を探す本数,250本(別に500・1000),13,AI の仮,,v7_reading/code/read.py:225;v7_reading/code/read.py:228
-A30,線の窓,210・120・60本,13,AI の仮,,v6/code/v6h.py:17
-A31,持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,12,AI の仮(資料の数字を一部使う),最小値がろうそくの本数20以上離れていてタッチ数が2回,research_pdca/materials/owner_messages.txt:242
-A32,型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,14,AI の仮,,v6/code/v6h.py:71
-A33,触れ(止めた)の定義,6本以内・ATR×1.0,12,AI の仮,,v5/code/v5.py:23
-A34,ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,14,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
-A35,場面の期間,2022-02-11〜2024-01-31,19,AI の仮,,v7_scenes/code/scenes.py:22
-A36,場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,19,AI の仮(資料の数字を一部使う),ドル円、5分足,research_pdca/materials/owner_messages.txt:717
-A37,返しを待つ長さ,48本(5分足),13,AI の仮,,v7_scenes/code/scenes.py:219
-A38,戻って返したの帯,±0.25ATR,12,AI の仮,,v7_scenes/code/scenes.py:219
-A39,同じ抜けのまとめ,60分以内・10pips以内,19,AI の仮,,v7_scenes/code/scenes.py:237
-A40,K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,18,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
+A24,山谷の左右の本数,週・日・4h・1h=5、15分・5分=2,16,AI の仮(資料の数字を一部使う),スケールは micro(2-2)、swing(5-5)、major(10-10) の3段階で定義。,research_pdca/materials/CORE.csv:17
+A25,水平の線を拾う本数,H4 60/H1 240/M15 960,14,AI の仮,,v7_reading/code/read.py:18;v7_reading/code/read.py:19
+A26,強い離れ・抜け・戻し・帯・触れ,STRONG 1.0ATR/BREAK 0.3ATR/BROKE_BACK 0.10/Z ±3pips/TOUCH 1pip,13,AI の仮(資料の数字を一部使う),実体抜けの幅は ATR×0.3 以上を目安。,research_pdca/materials/CORE.csv:29
+A27,様子見にする戻りの深さ,61.8%(DEEP),15,AI の仮,,v7_reading/code/read.py:22
+A28,斜めの線を読む範囲・首の高さの差,LINE_BACK 24本/DOUBLE_ATR 0.5,14,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
+A29,大きい波の始点を探す本数,250本(別に500・1000),14,AI の仮,,v7_reading/code/read.py:225;v7_reading/code/read.py:228
+A30,線の窓,210・120・60本,14,AI の仮,,v6/code/v6h.py:17
+A31,持ち主の線:端の間隔・触れ,20本以上・2回以上・触れの幅0.25ATR・触れの間4本,13,AI の仮(資料の数字を一部使う),最小値がろうそくの本数20以上離れていてタッチ数が2回,research_pdca/materials/owner_messages.txt:242
+A32,型の収束・平行の区分,幅75%以下=収束/125%まで平行/傾き25%以内=平ら,15,AI の仮,,v6/code/v6h.py:71
+A33,触れ(止めた)の定義,6本以内・ATR×1.0,13,AI の仮,,v5/code/v5.py:23
+A34,ローソク足の型の倍率,pin: 幅0.5ATR・ひげ2倍/包み足0.5ATR/大陽線2ATR/確認1ATR,15,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
+A35,場面の期間,2022-02-11〜2024-01-31,20,AI の仮,,v7_scenes/code/scenes.py:22
+A36,場面の足・ATR,水平の線は5分足で追う。代表が1h/4hなら15分,20,AI の仮(資料の数字を一部使う),ドル円、5分足,research_pdca/materials/owner_messages.txt:717
+A37,返しを待つ長さ,48本(5分足),14,AI の仮,,v7_scenes/code/scenes.py:219
+A38,戻って返したの帯,±0.25ATR,13,AI の仮,,v7_scenes/code/scenes.py:219
+A39,同じ抜けのまとめ,60分以内・10pips以内,20,AI の仮,,v7_scenes/code/scenes.py:237
+A40,K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,19,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
 A41,K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,8,AI の仮,,v7_checks/code/checks.py:39
-A42,K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,13 4,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38
-A43,K14 押し安値を探す範囲,直近500本の5分足,13,AI の仮,,v7_reading/code/read.py:283
-A44,K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,18,AI の仮(資料の数字を一部使う),3回以上ブレイクされた線は信頼度大幅低下,docs/doctrine_v7.md:165
-A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,13,AI の仮,,v7_items/code/items.py:376;v7_scenes/code/step_bi_table.py:250
+A42,K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,14 4,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38
+A43,K14 押し安値を探す範囲,直近500本の5分足,14,AI の仮,,v7_reading/code/read.py:283
+A44,K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,19,AI の仮(資料の数字を一部使う),3回以上ブレイクされた線は信頼度大幅低下,docs/doctrine_v7.md:165
+A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,14,AI の仮,,v7_items/code/items.py:376;v7_scenes/code/step_bi_table.py:250
 A46,K29/K30 軸,2つ以上で○・値段の差は記録だけ,資2,資料の文,`2軸`: ダブル根拠 = 候補(ロット控えめ),research_pdca/materials/CORE.csv:31
-A47,K30/K29 同じ値段の幅(step_bd3),0.25ATR,12,AI の仮,,v7_scenes/code/step_bd3_table.py:19
-A48,K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,12,AI の仮,,v7_items/code/items.py:597;v7_items/code/items.py:760
-A49,K40 帯,場面の線±0.25ATR・K36±3pips・入る直前の戻りの中の5分と15分の足(決め4),12,AI の仮,,v7_items/code/items.py:706;v7_items/code/items.py:788
-A50,K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,12,AI の仮,,v7_items/code/items.py:711;v7_scenes/code/step_bb6_table.py:35
-A51,K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),13,AI の仮,,v7_scenes/code/step_be_rows.py:80;v7_scenes/code/step_be_table.py:205
-A52,K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,18,AI の仮(資料の数字を一部使う),[移動平均線]25 EMAに上からタッチして反発,research_pdca/materials/drive/masterclass_technical/READING.md:20
-A53,K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),18,AI の仮(資料の数字を一部使う),`見送り`: 2軸以下 / `採用候補`: 3-4軸,research_pdca/materials/CORE.csv:50
-A54,K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,18,AI の仮(資料の数字を一部使う),VIX,research_pdca/materials/drive/owner_10steps_テキスト.txt:23
-A55,K08 日足の大下げ,日足ATR×2/×3・72/120本,18,AI の仮,,v7_scenes/code/step_bh_table.py:31
-A56,入る位置 e2 の待ち時間,30分,13,AI の仮,,v7_scenes/code/step_bj_table.py:16
-A57,e2 の山谷,1分足の左右2本,15,AI の仮,,v7_scenes/code/step_bj_e2.py:23
-A58,主な組,e2×s6×t10×持つ(xA),19,AI の仮(資料の数字を一部使う),5分足で合ってる,research_pdca/materials/owner_messages.txt:1661
-A59,降り方 xC,20本平均線の逆,20,AI の仮,,v7_scenes/code/royal_engine_by_designer.py:24
-A60,入り直し,1回だけ,20,AI の仮,,v7_scenes/code/royal_engine_by_designer.py:94
-A61,三角の抜けた後を見る長さ,5分足48本,13,AI の仮,,v7_scenes/code/step_bl_table.py:16
-A62,でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md
-A63,口座の計算,1回の損=元手の1%・1万通貨,19,AI の仮(資料の数字を一部使う),2じゃない？,research_pdca/materials/owner_messages.txt:1605
-A64,主に数える組み合わせ,e2×s6×t10×持つ(xA),19,AI の仮(資料の数字を一部使う),5分足で合ってる,research_pdca/materials/owner_messages.txt:1661
-A65,同じ抜けは先に入った1回,event_id,19,AI の仮,,v7_scenes/PREREG_ROYAL1.md:55
-A66,時計では降りない・同じ1分で両方なら損切り,M496,19,AI の仮,,v7_scenes/PREREG_ROYAL1.md:19
-A67,損切りが手数料の3倍未満の印,3倍,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:45
-A68,線から入る値段の離れの区切り,5分足ATRの1倍・2倍,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:45
-A69,足の穴の区切り,1日以上・1時間足60本の中,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:46
-A70,押しの大きさの区切り,1分足2本分,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:23
-A71,入るまでが長い印,5分,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:50
-A72,利確が遠い印,100 pips,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:58
-A73,でたらめとの比べ・効いたの基準,200個/30回以上/2つの年で同じ向き/Holm 5%,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:31
-A74,年の分け方,2022-02-11〜01-31 と 02-01〜01-31,19,AI の仮,,v7_scenes/PREREG_ROYAL1.md:13
-A75,数える期間(PREREG),2022-02-11〜2024-01-31,19,AI の仮,,v7_scenes/PREREG_ROYAL1.md:12
-A76,元手の計算,1回の損=元手の1%・1万通貨,19,AI の仮(資料の数字を一部使う),2じゃない？,research_pdca/materials/owner_messages.txt:1605
-A77,上位の勝ちを抜く数,上位5回,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:30
+A47,K30/K29 同じ値段の幅(step_bd3),0.25ATR,13,AI の仮,,v7_scenes/code/step_bd3_table.py:19
+A48,K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,13,AI の仮,,v7_items/code/items.py:597;v7_items/code/items.py:760
+A49,K40 帯,場面の線±0.25ATR・K36±3pips・入る直前の戻りの中の5分と15分の足(決め4),13,AI の仮,,v7_items/code/items.py:706;v7_items/code/items.py:788
+A50,K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,13,AI の仮,,v7_items/code/items.py:711;v7_scenes/code/step_bb6_table.py:35
+A51,K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),14,AI の仮,,v7_scenes/code/step_be_rows.py:80;v7_scenes/code/step_be_table.py:205
+A52,K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,19,AI の仮(資料の数字を一部使う),[移動平均線]25 EMAに上からタッチして反発,research_pdca/materials/drive/masterclass_technical/READING.md:20
+A53,K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),19,AI の仮(資料の数字を一部使う),`見送り`: 2軸以下 / `採用候補`: 3-4軸,research_pdca/materials/CORE.csv:50
+A54,K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,19,AI の仮(資料の数字を一部使う),VIX,research_pdca/materials/drive/owner_10steps_テキスト.txt:23
+A55,K08 日足の大下げ,日足ATR×2/×3・72/120本,19,AI の仮,,v7_scenes/code/step_bh_table.py:31
+A56,入る位置 e2 の待ち時間,30分,14,AI の仮,,v7_scenes/code/step_bj_table.py:16
+A57,e2 の山谷,1分足の左右2本,16,AI の仮,,v7_scenes/code/step_bj_e2.py:23
+A58,主な組,e2×s6×t10×持つ(xA),20,AI の仮(資料の数字を一部使う),5分足で合ってる,research_pdca/materials/owner_messages.txt:1661
+A59,降り方 xC,20本平均線の逆,21,AI の仮,,v7_scenes/code/royal_engine_by_designer.py:24
+A60,入り直し,1回だけ,21,AI の仮,,v7_scenes/code/royal_engine_by_designer.py:94
+A61,三角の抜けた後を見る長さ,5分足48本,14,AI の仮,,v7_scenes/code/step_bl_table.py:16
+A62,でたらめの比べ・見分ける基準,200個/年ごと30回以上/Holm 5%,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md
+A63,口座の計算,1回の損=元手の1%・1万通貨,20,AI の仮(資料の数字を一部使う),2じゃない？,research_pdca/materials/owner_messages.txt:1605
+A64,主に数える組み合わせ,e2×s6×t10×持つ(xA),20,AI の仮(資料の数字を一部使う),5分足で合ってる,research_pdca/materials/owner_messages.txt:1661
+A65,同じ抜けは先に入った1回,event_id,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:55
+A66,時計では降りない・同じ1分で両方なら損切り,M496,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:19
+A67,損切りが手数料の3倍未満の印,3倍,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:45
+A68,線から入る値段の離れの区切り,5分足ATRの1倍・2倍,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:45
+A69,足の穴の区切り,1日以上・1時間足60本の中,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:46
+A70,押しの大きさの区切り,1分足2本分,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:23
+A71,入るまでが長い印,5分,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:50
+A72,利確が遠い印,100 pips,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:58
+A73,でたらめとの比べ・効いたの基準,200個/30回以上/2つの年で同じ向き/Holm 5%,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:31
+A74,年の分け方,2022-02-11〜01-31 と 02-01〜01-31,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:13
+A75,数える期間(PREREG),2022-02-11〜2024-01-31,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:12
+A76,元手の計算,1回の損=元手の1%・1万通貨,20,AI の仮(資料の数字を一部使う),2じゃない？,research_pdca/materials/owner_messages.txt:1605
+A77,上位の勝ちを抜く数,上位5回,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:30
 A78,K22 斜めの線が近い幅,ATR×2,9,AI の仮,,v7_scenes/code/step_bm3_build.py:99
-A79,型の「平ら」,型の高さの10%以内,14,AI の仮,,v7_scenes/code/step_bu_neck.py:61
-A80,首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,14,AI の仮,,v7_scenes/code/step_bu_neck.py:29
-A81,K29 戻りの帯が近い幅,1時間足ATR×1,12,AI の仮,,v7_scenes/code/step_bm3_k29.py:20
+A79,型の「平ら」,型の高さの10%以内,15,AI の仮,,v7_scenes/code/step_bu_neck.py:61
+A80,首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,15,AI の仮,,v7_scenes/code/step_bu_neck.py:29
+A81,K29 戻りの帯が近い幅,1時間足ATR×1,13,AI の仮,,v7_scenes/code/step_bm3_k29.py:20
 A82,K53 二つの山・底の損切り,直近の5分足の山谷の外なら○,資3,所有者の言葉,5分足で合ってる,research_pdca/materials/owner_messages.txt:1661
-A83,損切りが直前の値より内側の印,直前の5分足12本,20,AI の仮,,v7_scenes/code/step_bm3_build.py:79
-A84,K34 の主の列の幅,body05(0.5ATR),14,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
-A85,線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,20,AI の仮,,v7_scenes/CASEBOOK_PLAN.md
+A83,損切りが直前の値より内側の印,直前の5分足12本,21,AI の仮,,v7_scenes/code/step_bm3_build.py:79
+A84,K34 の主の列の幅,body05(0.5ATR),15,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
+A85,線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,21,AI の仮,,v7_scenes/CASEBOOK_PLAN.md
 M01,K55・K53,損切り=5分足の山谷の1pip外,7 資3,AI の仮(資料の数字を一部使う),「少し」は: ATRの0.5倍,research_pdca/materials/owner_messages.txt:727
-M02,全部の ATR,期間14(ならし1/14),13,AI の仮,,v7_scenes/code/step_ed_engine.py:58
-M03,K24,抜けた線の外で閉じた足はひげが実体の0.5倍以上,14,AI の仮,,v7_scenes/code/step_fd_cols.py:55; v7_scenes/code/step_fp3.py:74
-M04,ローソク足(逆向きの足),逆向きの大きい足=実体 ATR の1倍以上,14,AI の仮,,v7_scenes/code/step_cx2_trirows5.py:102; v7_scenes/code/step_fc2.py:67
-M05,K39,点が合う=ATR の0.25倍・前後2本,12,AI の仮,,v7_scenes/code/step_fb2.py:81
-M06,K38・K25 三角,重なりが10本以上,13,AI の仮,,v7_scenes/code/step_cx2b.py:78
-M07,K57 近い線,利確と線の差6pips以内=同じ,12,AI の仮,,v7_scenes/code/step_fr_cols.py:92
-M08,K02,終わりの時刻が無い発言は始まり+60分まで,18,AI の仮,,v7_scenes/code/step_cx2b.py:105
-M09,K05,158円以上・24時間,18,AI の仮(資料の数字を一部使う),USD/JPY 158-162帯等,research_pdca/materials/CORE.csv:6
-N01,足の区切り,日足・週足は22時、4時間足は2・6・10・14・18・22時(世界時),22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N02,項目の判定で使う4時間足の区切り,ニューヨーク17・21・1・5・9・13時,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N03,足と指数平均の始まり,足は2022-02-11から。日足は2015年から。1時間・4時間は前の足も使う。ATRは1/14,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N04,流れと形の決め,高値・安値の差1pip以内は同じ。崩れは1pipより大きく,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N05,同じ時刻の順と持っている扱い,入る時刻→足の大きさ→先に抜けた方→id。同じ1分は持っている扱い,26,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N06,越えられた目印の損切り,越えた先の一番端の1pip外,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N07,利確の壁の下限,0.05 pipsを超えて先,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N08,利確の壁に使う山谷の本数,1時間足の小さい山谷は左右2本・500本。週足は左右2本・200本。日足は左右5本・800本。200本より昔の週足は左右5本,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N09,越えたの見方,同じ足の終値が1pip超、5分足の終値が1pip以上,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N10,1円の壁を外す条件,入る前24時間に5分足の終値が3回以上反対へ,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N11,上の足で引けるの見方,4時間足600本の左右2本、日足800本の左右5本、4時間ATRの0.25倍以内,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N12,役割が変わった線の戻り,終値が元の側へ10pips超戻ったら外す・抜け3回未満・反対側で2回以上,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N13,首の線の選び方,2本以上・4本以上離れる。3点から見る。最後の山+3の足から読む,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N14,斜めの線の条件,山4個以上・線を割るは0.1pip超・born−3以下,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N15,三角の線の細かい決め,山4個未満は線なし・0.001円超で割る・1点目の4本後から2点目の4本前,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N16,三角の形の呼び名,傾きが左端の幅の25%以下は平ら、幅75%以下はすぼまり、125%以下は平行、旗は手前の2倍の動き,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N17,深い戻りは様子見,戻りが0.618より大きい,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N18,大きい足の向き(日足と4時間足)の判定,日足が様子見かレンジなら4時間足だけ。週足と1時間足は使わない,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N19,波の形・場面の足の決め,崩れは形なし。山谷は2つずつ。4つの足でそろえば合格,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N20,押し安値を探す範囲と割り方,直近500本。終値が少しでも下なら不合格(1pipの余裕なし),28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N21,指標を使わず同じ場面が出るか,線の値段の差0.0005円未満,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N22,指標の読み方の細かい数,1000本、140本未満は分からない、120本、20%(24本)、10本前、49本・48本前・0.2、3本前、5本中3本、平均線20・75本、標準偏差1倍と2倍、MACD 12・26・9、RSI 14・70・30・下げが0なら100,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N23,発言の時刻が分からない時,FOMC会見は表の値・MOFはT-12時間・T・T+14時間,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N24,指標の前後に避ける時刻,日銀の総裁会見は日本時間15:30・欧州中銀は14:30か14:45・前後60分,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N25,強い言葉・介入の時間,24時間・時刻不明の会見は前14時間・後13時間・始まり+24時間,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N26,米の小売売上高,避ける指標に入れず記録だけ,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N27,まとめの点の区分,5=本命、3〜4=候補、2以下=見送り。同じ数は分からない,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N28,目安の数,"月1,100 pips・1年500万円・勝率70%",32,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N29,選び直しの回数と幅,"52週・10,000回・90%・種20270103と20270102",32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N30,判定の基準,5%・30回・2つの年で同じ向き・比べる形は18,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N31,比べる形の数,値段の形9・降り方の形10・入り直し3通り・xCは20本,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N32,損切りを広げる比べる形,5分足ATRの0.5倍外,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N33,1円の壁の別の数え方,1時間足の終値・上下3 pips・直近240本・2時間以内は1回・3回以上,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N34,差が広い時の印,3 pips以上・損切り幅の3割超・前の20営業日の真ん中の2倍・損切り幅3 pips未満,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N35,似ている場面の出し方,5分24本・12個・20個・24時間・200回(種20270120)・20日・50/60/70%・1〜5/6〜10/11〜20番,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N36,負けの振り返りの数,0.25倍・15分と30分・4時間・損切り幅1つ分・20営業日の2倍・5%・6本,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N37,戻りの帯・根拠の帯の部品,K09とK40はK31と同じ帯の部品。日足も同じ。反転の足は直前の戻りの中,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N38,抜け・戻りの部品,越えたは5分足も見る。抜けの始まりと戻った回数は1つ。抜けは終値と次の足,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N39,型と逆の型の条件,逆の型にも形の決まり。終わった三角は使わない。型があり形が不合格なら骨組みも不合格,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N40,近さの測り方・急な値動き・使う日,帯の端から。斜めの線は入る値段。急な値動きは1時間足24本。材料は前の日まで,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N41,ダウの向き・抜けた足の形・週足の山谷,ダウの向きは1つ。週足は200本の中で左右2本、昔は左右5本。反転のひげは手順FD,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N42,三角の確かめの足と番号,5分足の0.3倍、次の足がさらに外、その次の1分足の始値。線は足の番号で延ばす,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N43,流し忘れた3日の扱い,2023-12-25・12-26・2024-01-02の5場面は主に入れず、足した時の合計を横に1行,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N44,根拠3つと最後の確認の問い,3つ全部・2つ以上・問いは1・2・3・5・6(4は書くだけ),31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N45,三角の辺が平ら(形の項目の対象外に使う),2点の値段の差が0.25×ATR以下,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N46,損切りが根拠の線より外かの見方,水平は少しでも外、首は右肩か5分足の山谷の外、斜めと三角は0.5×5分ATR以上,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N47,利確と損切りの幅の比,2倍以上で○,27,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N48,一番急か一番外かを比べる相手,終値で割れた線は外す,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N49,トレンドの時の平均線の味方,平均線の向きが逆なら味方にしない。MACDが2つ以上味方なら分からない,17,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N50,線の抜けの取り方,水平は上下3pips・斜めは2点目の3本先から・何回でも,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N51,同じ時刻の場面の数え方,同じ時刻・同じ向きは1場面,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N52,代表の線の選び方,斜め→首→水平・戻りが近い→大きい足,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N53,場面の種類,線の戻りの返しと三角の抜けの2種類,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N54,斜めの線に足す線,三角などの型の2本の線も足す,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N55,抜けの失敗と戻りの見方,内へ0.3倍で失敗・ひげが1pip以内で戻り,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N56,返しの足,前の足の高値超え・入る向きの色・線から0.25倍,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N57,近い水平の線のまとめ方,3pips以内は順に並べて1本,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N58,同じ三角のまとめ方,4点が全部同じ物だけ1つ,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N59,どの組を使うか,最初の1組・ウェッジや旗が先なら拾わない,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N60,旗の手前の動きの測り方,旗と同じ本数・左端の2本のまん中から,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N61,点が無い時の次の探し先,別の線は試さず次の範囲,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N62,三角を探す足,5分足と15分足,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N63,前の時点の線の割れの見方,その時点までの足だけ,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N64,越える山の選び方,まだ終値で越えられていない一番新しい山,26,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N65,入らない場合,底割れ・線の元の側へ戻る・30分超え,26,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N66,三角の抜けを測る普段の値幅,抜けの1本目の足の物,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N67,損切りに使う山谷,線より損切り側で一番新しい物,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N68,日足・週足の壁,越えた物も使う,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N69,800本より昔の日足の壁,越えられていない物は壁,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N70,手前の壁に線を入れない,線は壁にしない,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N71,入った瞬間に損切りの外,消さずに始値で負け,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N72,勝ち負けと勝率の数え方,0は勝ちにせず分母に入れる・まだは除く,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N73,型の線の触れの幅,半分まで許す読み方が主,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N74,条件のそろい方の数え方,○の個数,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N75,一番に確かめる問い,○が多いほど良いか・2年同じ向き・5%,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N76,必要な○の数,前の年で決めて後の年で1回,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N77,ダウの印,流れと形の両方,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N78,支え・抵抗の印,届いた線か役割の線。帯だけ・三角の線は数えない,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N79,指標が待ちの時,分からない,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N80,損切りの位置の印,線より外で利確が2倍以上,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N81,上の足が様子見の時,分からない,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N82,根拠の数え方,入る値段から1時間足の普段の値幅1本以内,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N83,山谷が足りない足,様子見,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N84,売りの場面の値段,買値で判定,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N85,押し安値の選び方,山を超えていればその後の安値・なければ2つの山の間,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N86,押し安値の両端の足,1分足で順番が分かる時だけ入れる,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N87,指標を見る足,線の足。1時間・4時間は15分。三角は見つけた足,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N88,条件を測る足,代表の線の足。1時間・4時間は15分,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N89,斜めの線の形を調べる時点,抜けた時点,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N90,一番端から始まる線,後ろ側の点だけが一番端なら数えない,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N91,損切りを比べる線の行,戻りが一番古い回,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N92,避ける指標のPMI,ISMの製造業とサービス業,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N93,時刻不明の介入と158円の順,介入がはっきり当たれば不合格、時刻不明の介入は分からないが先,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N94,急な値動きのデータの穴,120時間より長い穴をまたぐ時は分からない,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N95,平均線の軸と問い4の向き,平均線の並びが逆なら合格にしない,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N96,三角の両側の計画の線の値段,閉じた足の本数の番号・丸める前で比べる・線ちょうどは入れない,20,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N97,戻りが浅いかの印,高値は抜けた足まで・戻しは高値の後だけを主,20,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-N98,急に上がった直後の買い・売り,24時間で3倍以上の上げでも不合格にせず印だけ,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
-V01,日足の区切りを変えた時,日足は日本時間の朝7時(世界時22時)で区切る。ニューヨーク17時(夏は朝6時)にはしない。理由: 指定が無く、違いは静かな1時間だけで、変えると全部の条件を作り直す事になる(区切り自体は「足の区切り」の行にある),17,AI の仮,,決め59
-V02,K06 急騰の後の売り,急騰の印の時、売りは×にしない(×にするのは、急落の印の買いと売り、上げの後の急落の買いだけ)。理由: 資料が急騰の後の決まりを書いていない,17,AI の仮,,決め21・手順FA
-V03,K06 測る足の数え方,24時間は、取引のある1時間足24本(入る時刻までの作りかけ1本を含む)で数える。普段の値幅は窓の直前の4時間足ATR。理由: 週明けは時計の24時間だと足が足りない,18,AI の仮,,決め21
-V04,K01 材料の向きの読み方,中銀: 米の利上げは円安、日銀の引き締めは円高。通貨の強さ: 直近20日の合計でドルが円より強ければ円安。株: S&P500が20日で上がれば円安(リスクの向きの目安)。理由: 向きを数にするために決めた。VIXとドル指数は集めていない,18,AI の仮,,checks.py k01
-V05,K01 通貨の強さを使える日,通貨の強さは、値の日付の翌日から使う(元のH.10が実際に公表されるのは翌週)。理由: 公表日で絞ると値が古くなる。実際に動かす時は値段から自分で作る必要がある,18,AI の仮,,決め22
-V06,K01 中銀の発表を使う時刻,中銀の決定は、入る時刻より前なら同じ日の物も使う(ほかの日ごとの値はニューヨークの前の日まで)。理由: 発表は時刻が分かる,18,AI の仮,,決め22
-V07,K23 役割が変わった帯の近さの測り方,近さは、入る値段から帯の端まで測る(帯の中なら0)。まん中では測らない。理由: 帯は幅のある物,12,AI の仮,,決め17
-V08,K20 隣の足の触れ,隣り合う2本の足の山谷は、1回の触れと数える。理由: 5分隣の2本は同じ1か所,12,AI の仮,,決め58
-V09,K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値が1本でもあれば「一度離れた」とする(離れた幅は0より大きければよい)。その後に帯へ届いた足を戻りと数える。理由: 幅の数字が資料に無いので足していない,12,AI の仮,,items_text_break.csv K24 戻り
-V10,抜けを確かめる足の種類,5分足だけで見る,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V11,今の値段に使う物,買値や売値の終値でなく、入る値段を使う(帯の中か外かを見る所),12,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V12,流れがはっきりしているか,場面の足の高安の流れと山谷の形が同じ向き(上か下)なら合格。向きは問わない,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V13,役割が変わった帯の選び方,重なる帯をまとめず1本ずつ見て、1本でも条件がそろえば合格。代表は入る値段に一番近い帯(同じなら狭い方),17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V14,三角で戻りがまだ無い時の反転の足,不合格でなく「まだ」にする,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V15,帯の端ちょうどの終値,小数のまま比べる(整数に直さない),12,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V16,帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V17,日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V18,反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V19,見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V20,すぼまる2本の線の中,型として見ている2本の線がすぼまり、まだ抜けず間に居る時は収束の中と数える,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V21,逆向きの型のまだと不合格,味方と同じ。まだ抜けていない首の型にも形の条件を当て、抜け失敗は不合格,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V22,割れた帯,割れたかを先に見て、割れた帯は近い線に入れない。三角の平らな辺の4時間足の山谷は左右5本,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V23,利確の前後の大きい線,利確の前後3 pipsに、まだ越えられていない1時間足の山谷(左右5本)があっても合格,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V24,収束の中と数える三角,形が合う三角だけ収束の中と数える,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V25,ちょうどの値段・同じ距離の時,ちょうど0.001円の差は超えたに数えない。帯が同じ距離なら値段の低い帯を代表にする,12,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V26,プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V27,前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V28,線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V29,1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V30,使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V31,持つ量の上限,1回に持つ量は元手の25倍まで。抑えない数も横に並べる,19,AI の仮,,draft_count/PREREG_clean.md:74
-V32,まとめ方(週),1週ごとと4週ごとの2通りで見て、まぐれの疑いが強く出る方を使う,32,AI の仮,,draft_count/PREREG_clean.md:101
-V33,週が少ない時,週が20に足りない時は、傾きと必要な数を出さない,32,AI の仮,,draft_count/PREREG_clean.md:102
-V34,年の回数が少ない時,どちらかの年が30回に足りない時は、傾きと必要な数を出さない,32,AI の仮,,draft_count/PREREG_clean.md:102
-V35,場面の足が2つある時の普段の幅,使う線の足1つだけを、帯の幅・反転の足・戻りの深さで使う,17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
-V36,比べる形の確率と幅の出し方,"選び直し10,000回・種20270102・両側。日ごとと4週ごとの確率は大きい方、90%の幅は広い方。確かめる年が20週か30回に足りなければ出さない。4つの比べは数の分だけ厳しくした5%",32,AI の仮,,PREREG_ROYAL1.md:230
-V37,役割の帯の作り方,直近の4時間足60本と1時間足240本の山谷。普段の値幅の半分以内の先端は同じ帯。幅3pips未満は中心±1.5pips,12,AI の仮,,"research_pdca/v7_scenes/code/step_ap_table.py:38,45; research_pdca/v7_scenes/code/step_as_table.py:89"
-V38,同じ抜けとまとめる値段差,値段の差0.0006円未満の同じ種類の行は同じ線として、一番早い抜けた時刻を使う,12,AI の仮,,research_pdca/v7_scenes/code/step_af_table.py:90
-V39,線の触れのまとまり,固まりの最初の足から6時間ぶん(15分24本・1時間6本・4時間2本)より後なら新しい固まり,13,AI の仮,,"research_pdca/v7_scenes/code/step_af_table.py:28; research_pdca/v7_scenes/code/step_bc2_table.py:46,50"
-V40,触れを分ける離れ,次の固まりまでの終値が線から普段の値幅の2.0倍以上離れなければ同じ1回,12,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:43; research_pdca/v7_scenes/code/step_bc4_table.py:43
-V41,線の抜けの回数のまとめ,側が替わった足は、前に数えた足から2時間ぶん(15分8本・1時間2本・4時間は毎回)より後なら別の1回,13,AI の仮,,research_pdca/v7_scenes/code/step_bc3_table.py:36; research_pdca/v7_scenes/code/step_af_table.py:27
-V42,旗の柱の探し方,旗の最初の点より前の一番新しい逆側の点(0.8ATRの折れ線・左右3本・最初の点の170本前の足から),14,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111
-V43,型の点を照らす骨組みの動きの幅,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,14,AI の仮,,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138
-V44,型の点を照らす骨組みの目立ち,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の一番古い足の20本前から,15,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72"
-V45,線で止まったと数える戻りの幅,固まりの前後で線から普段の値幅の0.5倍以上の戻り(need=0.5×ATR),12,AI の仮,,research_pdca/v7_scenes/code/step_bc2_table.py:29
-V46,一瞬のひげを止まりから除く幅,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る物は除く,12,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:24
-V47,役割の帯の抜けを1時間足で確かめる本数,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),13,AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46"
-V48,三角の抜けと線を同じ出来事とみなす幅,30分以内・線の値段差0.25×5分足ATR以内,12,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20"
-V49,型の2本の線に要る点の数,2本がそろった後の点が上2点以上かつ下2点以上,14,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71
-V50,三角・旗の線の重なりの本数,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,14,AI の仮,,research_pdca/v6/code/v6h.py:66
-V51,引ける線の条件(幅の中の山谷),触れ2回以上、または幅の中の山谷2個以上,12,AI の仮,,research_pdca/v7_scenes/code/step_dq2_k20.py:46
+M02,全部の ATR,期間14(ならし1/14),14,AI の仮,,v7_scenes/code/step_ed_engine.py:58
+M03,K24,抜けた線の外で閉じた足はひげが実体の0.5倍以上。加えて、ひげはその足の普段の値幅の0.5倍以上(決め69),15,AI の仮,,v7_scenes/code/step_fd_cols.py:55; v7_scenes/code/step_fp3.py:74
+M04,ローソク足(逆向きの足),逆向きの大きい足=実体 ATR の1倍以上,15,AI の仮,,v7_scenes/code/step_cx2_trirows5.py:102; v7_scenes/code/step_fc2.py:67
+M05,K39,点が合う=ATR の0.25倍・前後2本,13,AI の仮,,v7_scenes/code/step_fb2.py:81
+M06,K38・K25 三角,重なりが10本以上,14,AI の仮,,v7_scenes/code/step_cx2b.py:78
+M07,K57 近い線,利確と線の差6pips以内=同じ,13,AI の仮,,v7_scenes/code/step_fr_cols.py:92
+M08,K02,終わりの時刻が無い発言は始まり+60分まで,19,AI の仮,,v7_scenes/code/step_cx2b.py:105
+M09,K05,158円以上・24時間,19,AI の仮(資料の数字を一部使う),USD/JPY 158-162帯等,research_pdca/materials/CORE.csv:6
+N01,足の区切り,日足・週足は22時、4時間足は2・6・10・14・18・22時(世界時),23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N02,項目の判定で使う4時間足の区切り,ニューヨーク17・21・1・5・9・13時,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N03,足と指数平均の始まり,足は2022-02-11から。日足は2015年から。1時間・4時間は前の足も使う。ATRは1/14,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N04,流れと形の決め,高値・安値の差1pip以内は同じ。崩れは1pipより大きく,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N05,同じ時刻の順と持っている扱い,入る時刻→足の大きさ→先に抜けた方→id。同じ1分は持っている扱い,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N06,越えられた目印の損切り,越えた先の一番端の1pip外,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N07,利確の壁の下限,0.05 pipsを超えて先,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N08,利確の壁に使う山谷の本数,1時間足の小さい山谷は左右2本・500本。週足は左右2本・200本。日足は左右5本・800本。200本より昔の週足は左右5本,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N09,越えたの見方,同じ足の終値が1pip超、5分足の終値が1pip以上,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N10,1円の壁を外す条件,入る前24時間に5分足の終値が3回以上反対へ,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N11,上の足で引けるの見方,4時間足600本の左右2本、日足800本の左右5本、4時間ATRの0.25倍以内,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N12,役割が変わった線の戻り,終値が元の側へ10pips超戻ったら外す・抜け3回未満・反対側で2回以上,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N13,首の線の選び方,2本以上・4本以上離れる。3点から見る。最後の山+3の足から読む,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N14,斜めの線の条件,山4個以上・線を割るは0.1pip超・born−3以下,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N15,三角の線の細かい決め,山4個未満は線なし・0.001円超で割る・1点目の4本後から2点目の4本前,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N16,三角の形の呼び名,傾きが左端の幅の25%以下は平ら、幅75%以下はすぼまり、125%以下は平行、旗は手前の2倍の動き,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N17,深い戻りは様子見,戻りが0.618より大きい,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N18,大きい足の向き(日足と4時間足)の判定,日足が様子見かレンジなら4時間足だけ。週足と1時間足は使わない,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N19,波の形・場面の足の決め,崩れは形なし。山谷は2つずつ。4つの足でそろえば合格,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N20,押し安値を探す範囲と割り方,直近500本。終値が少しでも下なら不合格(1pipの余裕なし),29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N21,指標を使わず同じ場面が出るか,線の値段の差0.0005円未満,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N22,指標の読み方の細かい数,1000本、140本未満は分からない、120本、20%(24本)、10本前、49本・48本前・0.2、3本前、5本中3本、平均線20・75本、標準偏差1倍と2倍、MACD 12・26・9、RSI 14・70・30・下げが0なら100,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N23,発言の時刻が分からない時,FOMC会見は表の値・MOFはT-12時間・T・T+14時間,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N24,指標の前後に避ける時刻,日銀の総裁会見は日本時間15:30・欧州中銀は14:30か14:45・前後60分,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N25,強い言葉・介入の時間,24時間・時刻不明の会見は前14時間・後13時間・始まり+24時間,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N26,米の小売売上高,避ける指標に入れず記録だけ,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N27,まとめの点の区分,5=本命、3〜4=候補、2以下=見送り。同じ数は分からない,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N28,目安の数,"月1,100 pips・1年500万円・勝率70%",33,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N29,選び直しの回数と幅,"52週・10,000回・90%・種20270103と20270102",33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N30,判定の基準,5%・30回・2つの年で同じ向き・比べる形は18,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N31,比べる形の数,値段の形9・降り方の形10・入り直し3通り・xCは20本,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N32,損切りを広げる比べる形,5分足ATRの0.5倍外,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N33,1円の壁の別の数え方,1時間足の終値・上下3 pips・直近240本・2時間以内は1回・3回以上,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N34,差が広い時の印,3 pips以上・損切り幅の3割超・前の20営業日の真ん中の2倍・損切り幅3 pips未満,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N35,似ている場面の出し方,5分24本・12個・20個・24時間・200回(種20270120)・20日・50/60/70%・1〜5/6〜10/11〜20番,34,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N36,負けの振り返りの数,0.25倍・15分と30分・4時間・損切り幅1つ分・20営業日の2倍・5%・6本,34,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N37,戻りの帯・根拠の帯の部品,K09とK40はK31と同じ帯の部品。日足も同じ。反転の足は直前の戻りの中,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N38,抜け・戻りの部品,越えたは5分足も見る。抜けの始まりと戻った回数は1つ。抜けは終値と次の足,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N39,型と逆の型の条件,逆の型にも形の決まり。終わった三角は使わない。型があり形が不合格なら骨組みも不合格,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N40,近さの測り方・急な値動き・使う日,帯の端から。斜めの線は入る値段。急な値動きは1時間足24本。材料は前の日まで,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N41,ダウの向き・抜けた足の形・週足の山谷,ダウの向きは1つ。週足は200本の中で左右2本、昔は左右5本。反転のひげは手順FD(長さの下限は決め69。決め33は取り消し),18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N42,三角の確かめの足と番号,5分足の0.3倍、次の足がさらに外、その次の1分足の始値。線は足の番号で延ばす,26,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N43,流し忘れた3日の扱い,2023-12-25・12-26・2024-01-02の5場面は主に入れず、足した時の合計を横に1行,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N44,根拠3つと最後の確認の問い,3つ全部・2つ以上・問いは1・2・3・5・6(4は書くだけ),32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N45,三角の辺が平ら(形の項目の対象外に使う),2点の値段の差が0.25×ATR以下,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N46,損切りが根拠の線より外かの見方,水平は少しでも外、首は右肩か5分足の山谷の外、斜めと三角は0.5×5分ATR以上,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N47,利確と損切りの幅の比,2倍以上で○,28,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N48,一番急か一番外かを比べる相手,終値で割れた線は外す,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N49,トレンドの時の平均線の味方,平均線の向きが逆なら味方にしない。MACDが2つ以上味方なら分からない,18,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N50,線の抜けの取り方,水平は上下3pips・斜めは2点目の3本先から・何回でも,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N51,同じ時刻の場面の数え方,同じ時刻・同じ向きは1場面,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N52,代表の線の選び方,斜め→首→水平・戻りが近い→大きい足,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N53,場面の種類,線の戻りの返しと三角の抜けの2種類,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N54,斜めの線に足す線,三角などの型の2本の線も足す,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N55,抜けの失敗と戻りの見方,内へ0.3倍で失敗・ひげが1pip以内で戻り,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N56,返しの足,前の足の高値超え・入る向きの色・線から0.25倍,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N57,近い水平の線のまとめ方,3pips以内は順に並べて1本,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N58,同じ三角のまとめ方,4点が全部同じ物だけ1つ,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N59,どの組を使うか,最初の1組・ウェッジや旗が先なら拾わない,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N60,旗の手前の動きの測り方,旗と同じ本数・左端の2本のまん中から,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N61,点が無い時の次の探し先,別の線は試さず次の範囲,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N62,三角を探す足,5分足と15分足,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N63,前の時点の線の割れの見方,その時点までの足だけ,25,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N64,越える山の選び方,まだ終値で越えられていない一番新しい山,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N65,入らない場合,底割れ・線の元の側へ戻る・30分超え,27,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N66,三角の抜けを測る普段の値幅,抜けの1本目の足の物,26,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N67,損切りに使う山谷,線より損切り側で一番新しい物,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N68,日足・週足の壁,越えた物も使う,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N69,800本より昔の日足の壁,越えられていない物は壁,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N70,手前の壁に線を入れない,線は壁にしない,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N71,入った瞬間に損切りの外,消さずに始値で負け,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N72,勝ち負けと勝率の数え方,0は勝ちにせず分母に入れる・まだは除く,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N73,型の線の触れの幅,半分まで許す読み方が主,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N74,条件のそろい方の数え方,○の個数,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N75,一番に確かめる問い,○が多いほど良いか・2年同じ向き・5%,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N76,必要な○の数,前の年で決めて後の年で1回,33,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N77,ダウの印,流れと形の両方,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N78,支え・抵抗の印,届いた線か役割の線。帯だけ・三角の線は数えない,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N79,指標が待ちの時,分からない,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N80,損切りの位置の印,線より外で利確が2倍以上,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N81,上の足が様子見の時,分からない,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N82,根拠の数え方,入る値段から1時間足の普段の値幅1本以内,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N83,山谷が足りない足,様子見,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N84,売りの場面の値段,買値で判定,23,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N85,押し安値の選び方,山を超えていればその後の安値・なければ2つの山の間,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N86,押し安値の両端の足,1分足で順番が分かる時だけ入れる,29,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N87,指標を見る足,線の足。1時間・4時間は15分。三角は見つけた足,30,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N88,条件を測る足,代表の線の足。1時間・4時間は15分,22,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N89,斜めの線の形を調べる時点,抜けた時点,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N90,一番端から始まる線,後ろ側の点だけが一番端なら数えない,24,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N91,損切りを比べる線の行,戻りが一番古い回,28,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N92,避ける指標のPMI,ISMの製造業とサービス業,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N93,時刻不明の介入と158円の順,介入がはっきり当たれば不合格、時刻不明の介入は分からないが先,31,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N94,急な値動きのデータの穴,120時間より長い穴をまたぐ時は分からない,19,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N95,平均線の軸と問い4の向き,平均線の並びが逆なら合格にしない,32,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N96,三角の両側の計画の線の値段,閉じた足の本数の番号・丸める前で比べる・線ちょうどは入れない,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N97,戻りが浅いかの印,高値は抜けた足まで・戻しは高値の後だけを主,21,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+N98,急に上がった直後の買い・売り,24時間で3倍以上の上げでも不合格にせず印だけ,19,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)
+V01,日足の区切りを変えた時,日足は日本時間の朝7時(世界時22時)で区切る。ニューヨーク17時(夏は朝6時)にはしない。理由: 指定が無く、違いは静かな1時間だけで、変えると全部の条件を作り直す事になる(区切り自体は「足の区切り」の行にある),18,AI の仮,,決め59
+V02,K06 急騰の後の売り,急騰の印の時、売りは×にしない(×にするのは、急落の印の買いと売り、上げの後の急落の買いだけ)。理由: 資料が急騰の後の決まりを書いていない,18,AI の仮,,決め21・手順FA
+V03,K06 測る足の数え方,24時間は、取引のある1時間足24本(入る時刻までの作りかけ1本を含む)で数える。普段の値幅は窓の直前の4時間足ATR。理由: 週明けは時計の24時間だと足が足りない,19,AI の仮,,決め21
+V04,K01 材料の向きの読み方,中銀: 米の利上げは円安、日銀の引き締めは円高。通貨の強さ: 直近20日の合計でドルが円より強ければ円安。株: S&P500が20日で上がれば円安(リスクの向きの目安)。理由: 向きを数にするために決めた。VIXとドル指数は集めていない,19,AI の仮,,checks.py k01
+V05,K01 通貨の強さを使える日,通貨の強さは、値の日付の翌日から使う(元のH.10が実際に公表されるのは翌週)。理由: 公表日で絞ると値が古くなる。実際に動かす時は値段から自分で作る必要がある,19,AI の仮,,決め22
+V06,K01 中銀の発表を使う時刻,中銀の決定は、入る時刻より前なら同じ日の物も使う(ほかの日ごとの値はニューヨークの前の日まで)。理由: 発表は時刻が分かる,19,AI の仮,,決め22
+V07,K23 役割が変わった帯の近さの測り方,近さは、入る値段から帯の端まで測る(帯の中なら0)。まん中では測らない。理由: 帯は幅のある物,13,AI の仮,,決め17
+V08,K20 隣の足の触れ,隣り合う2本の足の山谷は、1回の触れと数える。理由: 5分隣の2本は同じ1か所,13,AI の仮,,決め58
+V09,K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値が1本でもあれば「一度離れた」とする(離れた幅は0より大きければよい)。その後に帯へ届いた足を戻りと数える。理由: 幅の数字が資料に無いので足していない,13,AI の仮,,items_text_break.csv K24 戻り
+V10,抜けを確かめる足の種類,5分足だけで見る,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V11,今の値段に使う物,買値や売値の終値でなく、入る値段を使う(帯の中か外かを見る所),13,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V12,流れがはっきりしているか,場面の足の高安の流れと山谷の形が同じ向き(上か下)なら合格。向きは問わない,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V13,役割が変わった帯の選び方,重なる帯をまとめず1本ずつ見て、1本でも条件がそろえば合格。代表は入る値段に一番近い帯(同じなら狭い方),18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V14,三角で戻りがまだ無い時の反転の足,不合格でなく「まだ」にする,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V15,帯の端ちょうどの終値,小数のまま比べる(整数に直さない),13,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V16,帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V17,日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V18,反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V19,見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V20,すぼまる2本の線の中,型として見ている2本の線がすぼまり、まだ抜けず間に居る時は収束の中と数える,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V21,逆向きの型のまだと不合格,味方と同じ。まだ抜けていない首の型にも形の条件を当て、抜け失敗は不合格,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V22,割れた帯,割れたかを先に見て、割れた帯は近い線に入れない。三角の平らな辺の4時間足の山谷は左右5本,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V23,利確の前後の大きい線,利確の前後3 pipsに、まだ越えられていない1時間足の山谷(左右5本)があっても合格,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V24,収束の中と数える三角,形が合う三角だけ収束の中と数える,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V25,ちょうどの値段・同じ距離の時,ちょうど0.001円の差は超えたに数えない。帯が同じ距離なら値段の低い帯を代表にする,13,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V26,プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V27,前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V28,線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V29,1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V30,使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V31,持つ量の上限,1回に持つ量は元手の25倍まで。抑えない数も横に並べる,20,AI の仮,,draft_count/PREREG_clean.md:74
+V32,まとめ方(週),1週ごとと4週ごとの2通りで見て、まぐれの疑いが強く出る方を使う,33,AI の仮,,draft_count/PREREG_clean.md:101
+V33,週が少ない時,週が20に足りない時は、傾きと必要な数を出さない,33,AI の仮,,draft_count/PREREG_clean.md:102
+V34,年の回数が少ない時,どちらかの年が30回に足りない時は、傾きと必要な数を出さない,33,AI の仮,,draft_count/PREREG_clean.md:102
+V35,場面の足が2つある時の普段の幅,使う線の足1つだけを、帯の幅・反転の足・戻りの深さで使う,18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V36,比べる形の確率と幅の出し方,"選び直し10,000回・種20270102・両側。日ごとと4週ごとの確率は大きい方、90%の幅は広い方。確かめる年が20週か30回に足りなければ出さない。4つの比べは数の分だけ厳しくした5%",33,AI の仮,,PREREG_ROYAL1.md:230
+V37,役割の帯の作り方,直近の4時間足60本と1時間足240本の山谷。普段の値幅の半分以内の先端は同じ帯。幅3pips未満は中心±1.5pips,13,AI の仮,,"research_pdca/v7_scenes/code/step_ap_table.py:38,45; research_pdca/v7_scenes/code/step_as_table.py:89"
+V38,同じ抜けとまとめる値段差,値段の差0.0006円未満の同じ種類の行は同じ線として、一番早い抜けた時刻を使う,13,AI の仮,,research_pdca/v7_scenes/code/step_af_table.py:90
+V39,線の触れのまとまり,固まりの最初の足から6時間ぶん(15分24本・1時間6本・4時間2本)より後なら新しい固まり,14,AI の仮,,"research_pdca/v7_scenes/code/step_af_table.py:28; research_pdca/v7_scenes/code/step_bc2_table.py:46,50"
+V40,触れを分ける離れ,次の固まりまでの終値が線から普段の値幅の2.0倍以上離れなければ同じ1回,13,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:43; research_pdca/v7_scenes/code/step_bc4_table.py:43
+V41,線の抜けの回数のまとめ,側が替わった足は、前に数えた足から2時間ぶん(15分8本・1時間2本・4時間は毎回)より後なら別の1回,14,AI の仮,,research_pdca/v7_scenes/code/step_bc3_table.py:36; research_pdca/v7_scenes/code/step_af_table.py:27
+V42,旗の柱の探し方,旗の最初の点より前の一番新しい逆側の点(0.8ATRの折れ線・左右3本・最初の点の170本前の足から),15,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111
+V43,型の点を照らす骨組みの動きの幅,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,15,AI の仮,,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138
+V44,型の点を照らす骨組みの目立ち,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の一番古い足の20本前から,16,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72"
+V45,線で止まったと数える戻りの幅,固まりの前後で線から普段の値幅の0.5倍以上の戻り(need=0.5×ATR),13,AI の仮,,research_pdca/v7_scenes/code/step_bc2_table.py:29
+V46,一瞬のひげを止まりから除く幅,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る物は除く,13,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:24
+V47,役割の帯の抜けを1時間足で確かめる本数,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),14,AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46"
+V48,三角の抜けと線を同じ出来事とみなす幅,30分以内・線の値段差0.25×5分足ATR以内,13,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20"
+V49,型の2本の線に要る点の数,2本がそろった後の点が上2点以上かつ下2点以上,15,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71
+V50,三角・旗の線の重なりの本数,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,15,AI の仮,,research_pdca/v6/code/v6h.py:66
+V51,引ける線の条件(幅の中の山谷),触れ2回以上、または幅の中の山谷2個以上,13,AI の仮,,research_pdca/v7_scenes/code/step_dq2_k20.py:46
 V52,抜けた後の戻りの回数と深さ,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),資,資料,"depth ATR x0.3 to 1.0, one or two returns",research_pdca/v7_scenes/code/step_fr6_cols.py:133
 V53,戻りの帯の割合,日足・4時間足の波(足1本以上)の50〜61.8%の帯,資,資料,Fibonacci 50-61.8% zone,"research_pdca/v7_scenes/code/step_gb2.py:71,469"
-V54,壁までの距離がちょうど3倍の時,3×ATRより大きい時だけ合格。ちょうど同じは不合格,12,AI の仮,,research_pdca/v7_scenes/code/step_dw6_k10.py:55
-V55,急な下げと上げが同じ大きさの時,下げが上げ以上なら急落(同じ大きさも急落),12,AI の仮,,research_pdca/v7_scenes/code/step_tr_k06k01.py:51
+V54,壁までの距離がちょうど3倍の時,3×ATRより大きい時だけ合格。ちょうど同じは不合格,13,AI の仮,,research_pdca/v7_scenes/code/step_dw6_k10.py:55
+V55,急な下げと上げが同じ大きさの時,下げが上げ以上なら急落(同じ大きさも急落),13,AI の仮,,research_pdca/v7_scenes/code/step_tr_k06k01.py:51
 V56,介入の帯より上の値段,値段が158.000以上の買いは不合格。上の端は置かず、162より上も不合格,資,資料,158-162帯 = 介入警戒、162超 = 介入リスク極大。…介入リスク帯ではロング(円売り)を控え,research_pdca/v7_guard/code/d05_06.py:138
+V57,ひげで数える反転の足の下限,ひげがその足の分足の普段の値幅の0.5倍以上の時だけ数える(決め69。決め33は取り消し),12,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V58,場面の足を1つにそろえる,どの項目も、場面を見つけた時の足1つ。入る時刻で線を選び直した足は使わない(決め68),17,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv

@@ -125,7 +125,7 @@ K34 の主の列の幅,body05(0.5ATR),ai_assumption,,research_pdca/v7_scenes/cod
 抜け・戻りの部品,越えたは5分足も見る。抜けの始まりと戻った回数は1つ。抜けは終値と次の足,ai_assumption,,,,数えていない,,,手順OS6 N38,
 型と逆の型の条件,逆の型にも形の決まり。終わった三角は使わない。型があり形が不合格なら骨組みも不合格,ai_assumption,,,,数えていない,,,手順OS6 N39,
 近さの測り方・急な値動き・使う日,帯の端から。斜めの線は入る値段。急な値動きは1時間足24本。材料は前の日まで,ai_assumption,,,,数えていない,,,手順OS6 N40,/ 斜めの線の近さは数なし: 測り始める所の選び方だけ
-ダウの向き・抜けた足の形・週足の山谷,ダウの向きは1つ。週足は200本の中で左右2本、昔は左右5本。反転のひげは手順FD,ai_assumption,,,,数えていない,,,手順OS6 N41,
+ダウの向き・抜けた足の形・週足の山谷,ダウの向きは1つ。週足は200本の中で左右2本、昔は左右5本。反転のひげは手順FD(長さの下限は決め69。決め33は取り消し),ai_assumption,,,,数えていない,,,手順OS6 N41,
 三角の確かめの足と番号,5分足の0.3倍、次の足がさらに外、その次の1分足の始値。線は足の番号で延ばす,ai_assumption,,,,数えていない,,,手順OS6 N42,
 流し忘れた3日の扱い,2023-12-25・12-26・2024-01-02の5場面は主に入れず、足した時の合計を横に1行,ai_assumption,,,,数えていない,,,手順OS6 N43,
 根拠3つと最後の確認の問い,3つ全部・2つ以上・問いは1・2・3・5・6(4は書くだけ),ai_assumption,,,,数えていない,,,手順OS6 N44,
@@ -197,7 +197,7 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 役割が変わった帯の選び方,重なる帯をまとめず1本ずつ見て、1本でも条件がそろえば合格。代表は入る値段に一番近い帯(同じなら狭い方),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号47(状態: 済(347)),
 三角で戻りがまだ無い時の反転の足,不合格でなく「まだ」にする,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号48(状態: 済(347)),
 帯の端ちょうどの終値,小数のまま比べる(整数に直さない),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号49(状態: 決めた),数なし: 比べ方の選び方だけ
-帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号50(状態: 済。決め 47 の答えは比べる列で残す(),
+帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号50(状態: 済。決め 47 の答えは比べる列で残す(347)),
 日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号51(状態: 作業中),数なし: ほかの帯の決まりをそのまま当てる
 反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号52(状態: 作業中),
 見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号53(状態: 作業中),
@@ -210,13 +210,13 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号62(状態: 作業中),数なし: コードの中身を文に写すだけで値は変えない
 前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号63(状態: 作業中),数なし: 探し始める所の選び方だけ
 線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号64(状態: 作業中),数なし: どの足で見るかの選び方だけ
-1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号65(状態: 作業中),
-使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号66(状態: 作業中),数なし: 探し始める所の選び方だけ
+1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号65(状態: 済(02:46 の版)),
+使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号66(状態: 済(02:46 の版)),数なし: 探し始める所の選び方だけ
 持つ量の上限,1回に持つ量は元手の25倍まで。抑えない数も横に並べる,ai_assumption,,draft_count/PREREG_clean.md:74,,数えていない,,,draft_count/PREREG_clean.md:74,
 まとめ方(週),1週ごとと4週ごとの2通りで見て、まぐれの疑いが強く出る方を使う,ai_assumption,,draft_count/PREREG_clean.md:101,,数えていない,,,draft_count/PREREG_clean.md:101 / PREREG_ROYAL1.md:230(追記27 でも同じ数),
 週が少ない時,週が20に足りない時は、傾きと必要な数を出さない,ai_assumption,,draft_count/PREREG_clean.md:102,,数えていない,,,draft_count/PREREG_clean.md:102 / PREREG_ROYAL1.md:230(追記27 でも同じ数),
 年の回数が少ない時,どちらかの年が30回に足りない時は、傾きと必要な数を出さない,ai_assumption,,draft_count/PREREG_clean.md:102,,数えていない,,,draft_count/PREREG_clean.md:102 / PREREG_ROYAL1.md:230(追記27 でも同じ数),
-場面の足が2つある時の普段の幅,使う線の足1つだけを、帯の幅・反転の足・戻りの深さで使う,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号67(状態: 係に渡す),数なし: どの足の幅を使うかの選び方だけ
+場面の足が2つある時の普段の幅,使う線の足1つだけを、帯の幅・反転の足・戻りの深さで使う,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号67(状態: 済(03:32 の版。足が替わったのは 2693 行のうち X3092・X5320 だけで ○× 0)),数なし: どの足の幅を使うかの選び方だけ
 比べる形の確率と幅の出し方,"選び直し10,000回・種20270102・両側。日ごとと4週ごとの確率は大きい方、90%の幅は広い方。確かめる年が20週か30回に足りなければ出さない。4つの比べは数の分だけ厳しくした5%",ai_assumption,,PREREG_ROYAL1.md:230,,数えていない,,,PREREG_ROYAL1.md 追記27,数なし: 数は前の決まりと同じ(下の行にある)
 役割の帯の作り方,直近の4時間足60本と1時間足240本の山谷。普段の値幅の半分以内の先端は同じ帯。幅3pips未満は中心±1.5pips,ai_assumption,,"research_pdca/v7_scenes/code/step_ap_table.py:38,45; research_pdca/v7_scenes/code/step_as_table.py:89",,,数えていない,,3回以上などの4条件は資料(K23)にあるが、この数は資料に無い。今の表(step_tr3_cols / step_fs12_cols)が使っている,
 同じ抜けとまとめる値段差,値段の差0.0006円未満の同じ種類の行は同じ線として、一番早い抜けた時刻を使う,ai_assumption,,research_pdca/v7_scenes/code/step_af_table.py:90,,,数えていない,,資料に数は無い。今の表(step_tr3_cols / step_fs12_cols)が使っている,
@@ -238,3 +238,5 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 壁までの距離がちょうど3倍の時,3×ATRより大きい時だけ合格。ちょうど同じは不合格,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k10.py:55,,,数えていない,,3倍は資料。ちょうどの扱いは資料に無い。今の表が使っている,
 急な下げと上げが同じ大きさの時,下げが上げ以上なら急落(同じ大きさも急落),ai_assumption,,research_pdca/v7_scenes/code/step_tr_k06k01.py:51,,,数えていない,,資料に決めは無い。今の表が使っている,
 介入の帯より上の値段,値段が158.000以上の買いは不合格。上の端は置かず、162より上も不合格,doctrine,158-162帯 = 介入警戒、162超 = 介入リスク極大。…介入リスク帯ではロング(円売り)を控え,research_pdca/v7_guard/code/d05_06.py:138,,,数えていない,,資料(doctrine_v7 252行目)。今の表が使っている,
+ひげで数える反転の足の下限,ひげがその足の分足の普段の値幅の0.5倍以上の時だけ数える(決め33は取り消し),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号69(状態: 済),
+場面の足を1つにそろえる,どの項目も、場面を見つけた時の足1つ。入る時刻で線を選び直した足は使わない,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号68(状態: 済(step_fa4_k14・step_it4_k45。替わったのは 2 場面だけ)),

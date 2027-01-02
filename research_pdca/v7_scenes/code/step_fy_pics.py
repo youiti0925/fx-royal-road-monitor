@@ -63,7 +63,7 @@ def joined_sources(f):
 
 NOW = plan_sources()
 AUX = {"k20_line": "step_dq2_k20", "k20_line_tri": "step_dq2_k20_tri", "k33_neck": "step_dt_k33", "tri": "step_bl_tri",
-       "words": next(n for n in ("step_wd_words_v4", "step_wd_words_v3", "step_wd_words_v2", "step_wd_words") if (TAB / f"{n}.csv.gz").exists())}
+       "words": J3.SW.WORDS}   # 理由の言葉の表。名前を決める所は step_ck_swap.py だけ
 
 
 # 項目ごとの描き方: tf=足 / px=値段の列(表, 列, 名前) / t=時刻の列 / val=横に字で出す列(表, [列]) / parse=理由の文の値段も線にする
@@ -196,7 +196,9 @@ def _own(k, val=(), t=(), px=()):
 
 _own("K27", "K27_値幅の比 K27_値幅が縮んだ K27_線の向こうに注文 K27_上の足と同じ向き K27_step10".split(), [("抜けの始まり", "抜けの始まり")])
 _own("K42", (), [("抜けの始まり", "抜けの始まり"), ("K42_確認の足の時刻", "確認の足")])
+assert NOW.get("K24") == J3.SW.WK and NOW.get("K41") == J3.SW.WK, ("K24・K41 の出どころが WK の表になっていない", NOW.get("K24"), NOW.get("K41"))
 _own("K20"); _own("K28", (), [("抜けの始まり", "抜けの始まり")]); _own("K24", (), [("抜けの始まり", "抜けの始まり"), ("確かめた足", "抜けを確かめた足"), ("戻りの始まり", "戻りの始まり"), ("K24_時刻", "返した足")])
+SPEC["K24"]["t"] = [(J3.SW.FR, c, n) if c != "K24_時刻" else (tab_, c, n) for tab_, c, n in SPEC["K24"]["t"]]
 _own("K41", (), [("K41_足の時刻", "数えた足")]); _own("K43", "K43_回数 K43_深さ".split(), [("抜けの始まり", "抜けの始まり")])
 _own("K09", ["K09_届いた物_新"], px=[("K09_届いた物_下端", "届いた物の下"), ("K09_届いた物_上端", "届いた物の上")]); _own("K31"); _own("K36", px=[("K36_帯の下", "帯の下"), ("K36_帯の上", "帯の上")]); _own("K29"); _own("K30")
 _own("K40", "K40_足の分足 K40_足の種類 K40_帯の名前".split(), [("K40_足の時刻", "反転の足")], [("K40_帯_下", "帯の下"), ("K40_帯_上", "帯の上")])
@@ -230,7 +232,8 @@ class Tool:
         txt = (HERE / "FINAL32.md").read_text(encoding="utf-8"); ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", txt)); assert len(ban) >= 32
         ban |= set(rd("step_bj_used_for_check").id); self.ban = ban | {i + "_cf" for i in ban}
         self.seen = set(rd("step_fr4_cover")["場面"])
-        w = rd(AUX["words"]); self.words = {} if w is None else {(r["id"], r["項目"]): (r["理由_言葉"], r["答え"]) for r in w.to_dict("records")}
+        w = rd(AUX["words"]); assert w is not None, ("言葉の表が無い(step_ck_swap.WORDS)", AUX["words"])
+        self.words = {} if w is None else {(r["id"], r["項目"]): (r["理由_言葉"], r["答え"]) for r in w.to_dict("records")}
         self.I = _load("fy_ba", "step_ba_table.py").M.I; self.ind = _load("fy_mi", "../../missing_items/code/items.py"); self.ck = None; self.sc = {}; self.cz = None; self.need = set(); self.dropped = {}
         self.names = {}                                      # 三角・ウェッジの新しい名前(step_fs8_names。○× は変わらない)
         t = rd("step_fs8_names")
@@ -302,6 +305,10 @@ class Tool:
 
     def said(self, k, i, a, why):
         """画面に出す理由の文。元の表が決まった項目は表の文。表の文が出どころの名前だけの項目は言葉の表(答えが同じ時だけ)。"""
+        if not self.plan_mode:                               # つないだ後は言葉の表(日本時間)の文だけ。無い・答えが違う行は止まる
+            if k == "K05": return self.k05_said(i, a)
+            w_ = self.words.get((i, k))
+            return w_[0] if w_ and w_[1] == a else NO_WORDS
         own = clean(human(k, why))
         if k == "K05":
             t_ = self.k05_said(i, a)
@@ -743,6 +750,15 @@ class Tool:
                     j = min(range(j0_, j1_ + 1), key=lambda j_: (max(l[j_] - g_["px"], g_["px"] - h[j_], 0), min(abs(h[j_] - g_["px"]), abs(l[j_] - g_["px"]))))
                     reach(h, l, j, g_["px"], f"K23 {i} {'A' if key == 'a' else 'B'}{q + 1}"); stops.append((j, g_["px"], f"{'A' if key == 'a' else 'B'}{q + 1}", "#e65100" if key == "a" else "#0d47a1", key)); a0 = max(0, min(a0, j - 3))
         for ln, _n in shape: a0 = max(0, min(a0, max(int(ln[0]) - 3, n - 260)))
+        dropped = []
+        if k == "K24":          # ひげが短くて数えなかった足。(足の番号, ひげの先, 時刻, pips, 普段の値幅の何本分)
+            for q in dict.fromkeys(x for x in self.cell("@K24", i, "K24_ひげで落とした足").split(";") if x):
+                t_, pp, ratio = q.split(" "); t_ = np.datetime64(t_, "ns"); j = int(np.searchsorted(end, t_, "left"))
+                assert j < n and end[j] == t_, ("K24: 落とした足の時刻の足が無い", i, q, tf)
+                wick = min(o[j], c[j]) - l[j] if sg > 0 else h[j] - max(o[j], c[j])
+                assert abs(100 * wick - float(pp[:-4])) < .051, ("K24: 落とした足のひげの長さが表と違う", i, q, round(100 * float(wick), 2))
+                dropped.append((j, float(l[j] if sg > 0 else h[j]), t_, pp[:-4], ratio))
+                if n - j < 400: a0 = max(0, min(a0, j - 8))
         for t, _lab in times:
             j = int(np.searchsorted(end, t, "left"))
             if j < n and n - j < 400: a0 = max(0, min(a0, j - 8))
@@ -821,6 +837,9 @@ class Tool:
             if lo < yy[-1] < hi: labels.append([(yy[-1] - lo) / (hi - lo), f"{name}(右端) {yy[-1]:.3f}", "#6a1b9a"])
         if k == "K25" and not shape and a == "○": ax.text(.5, .95, "狭くなる形(三角・くさび)が無い", transform=ax.transAxes, ha="center", va="top", fontsize=13, color="#6a1b9a")
         if E is not None: hline(E, "入る", "black", .9, "--")
+        for j, v, _t, _p, _r in dropped:
+            if j >= a0: ax.plot([j - a0], [v], "x", ms=9, mew=2, color="#d500f9", zorder=6)
+        if dropped: notes.append(f"紫の×=ひげが短くて数えなかった足 {len(dropped)}本(日本時間): " + "、".join(f"{jst(t_)[-5:]}(ひげ{pp}pips={r_}本分)" for _j, _v, t_, pp, r_ in dropped[:6]) + ("ほか" if len(dropped) > 6 else "") + "。数えた足は青の帯")
         if st is not None and k in ("K20", "K28", "K47", "K52", "K53", "K54", "K56"): hline(st, "損切り", "#6a1b9a", 1.4, ":")
         if tp is not None and k in ("K10", "K47", "K52", "K56", "K57"): hline(tp, "利確", "#2471a3", 1.4, "--")
         for r_, (j, v) in enumerate(marks):
@@ -917,7 +936,7 @@ class Tool:
         assert said != NO_WORDS, ("理由が人の言葉になっていない", i)
 
         if k in ("K33", "K34", "K38", "K39") and (m_ := SHAPE.search(why)): vals.insert(0, f"型の名前: {self.rename(i, k, m_[1])}")
-        body = [("答え " + a, 15, {"○": "#1b5e20", "×": "#b71c1c"}.get(a, "#6d4c41")), ("理由(時刻は「日本時間」と書いた物のほかは UTC=−9時間):", 8, "gray"), (wrap(plain(self.rename(i, k, said))), 9, "black")]
+        body = [("答え " + a, 15, {"○": "#1b5e20", "×": "#b71c1c"}.get(a, "#6d4c41")), ("理由(時刻は「日本時間」と書いた物のほかは UTC=−9時間):" if self.plan_mode else "理由:", 8, "gray"), (wrap(plain(self.rename(i, k, said))), 9, "black")]
         if vals: body.append(("\n".join(wrap(v) for v in vals), 8.5, "#263238"))
         if measured or notes: body.append(("\n".join(wrap(plain(v)) for v in list(measured) + list(notes)), 8.5, "#4a148c"))
         if k in ("K47", "K48"):
@@ -990,7 +1009,7 @@ class Tool:
             elif k == "K45": self.k45(g[r, 0], fig.add_subplot(g[r, 2]), fig, k, i, a, why)
             else: self.panel(fig.add_subplot(g[r, 0]), fig.add_subplot(g[r, 2]), k, i, a, why)
         fig.text(.045, 1 - .22 / H, f"{k}  実験・観測専用(入ってよいではない)。右端が入る時(後の足は描かない)。" + ("試し: つなぐ前の元の列" if self.plan_mode else "つないだ後の表 step_ck_items3"), fontsize=12, va="top")
-        fig.text(.045, (.62 if note else .08) / H, "緑=上げ・赤=下げ。時刻は日本時間(足の終わりの時刻。右の理由の文で UTC と断った所は除く)。\n入る値段は、買いは買値(Ask)・売りは売値(Bid)。足と線は売値(Bid)。", fontsize=8.5, color="#37474f", va="bottom")
+        fig.text(.045, (.62 if note else .08) / H, "緑=上げ・赤=下げ。時刻は日本時間(足の終わりの時刻" + ("。右の理由の文で UTC と断った所は除く" if self.plan_mode else "") + ")。\n入る値段は、買いは買値(Ask)・売りは売値(Bid)。足と線は売値(Bid)。", fontsize=8.5, color="#37474f", va="bottom")
         if note: fig.text(.045, .08 / H, "\n".join(textwrap.wrap(plain(note), 110)[:2]), fontsize=9, color="#b71c1c", va="bottom")
         buf = io.BytesIO(); fig.savefig(buf, format="png"); plt.close(fig); data = buf.getvalue(); q = 256
         while len(data) > 300000 and q >= 8:
