@@ -40,7 +40,7 @@
 1. 3 組目の 20 場面(`v7_scenes/FINAL20B.md`)は見終わり、違い 0(`LOOK_F20C_BY_DESIGNER.csv`)。
 2. 決め 99 が抜けていたのは K27 の主 2 行だけ。弱点として確認の紙と PREREG 追記 37 に書いた(損益が変わる行は 0)。
 3. 紙・一覧・書類の通し稽古は済み。数える直前に、見せた紙と表が替わっていないかを照らす(393)。
-4. `research_pdca/oudo1/` を作り、2,575 場面の損切り・利確に封をしてコミットした。**所有者に紙 2 つと絵 11 枚を送り、OK を待つ所。紙・一覧・対応表・数える表・oudo1 は、返事が来るまで 1 文字も替えない**(替えたら build からやり直して見せ直す)。
+4. `research_pdca/oudo1/` を作り、2,575 場面の損切り・利確に封をしてコミットした。**所有者に紙 2 つと絵 11 枚を送った。返事は M787「直したい所がある」。どこかを聞いている所(数えない)。紙・一覧・対応表・数える表・oudo1 は、返事が来るまで 1 文字も替えない**(替えたら build からやり直して見せ直す)。
 5. 返事(1 行が一字一句合う物)が来たら、秒までの時刻付きの見出しで owner_messages.txt に書く → `step_ok_pack.py ok M番号 research_pdca/oudo1` → `git add -f` してコミット → `scripts/study_gate.py research_pdca/oudo1` PASS → `royal_count.py` で 1 回だけ数える → `draft_count/RUN_AFTER_COUNT.md`。
 6. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29・34〜36 を、結果の横に必ず書く。早く入る形は先の足を知った選びになるので判定しない(369)。
 
