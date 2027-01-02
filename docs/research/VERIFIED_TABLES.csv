@@ -18,3 +18,4 @@ research_pdca/v7_scenes/tables/step_tr2_k06k01.csv.gz,a3bf20ae6af21160,2027-01-0
 research_pdca/v7_scenes/tables/step_it3_cols.csv.gz,705ac784b9f6e717,2027-01-01T21:06:47,"平均線の並びを AI(設計)が 1 分足から 2,026 行で作り直し、違い 0(check_it3_by_designer)。K18・K45 は係の別の書き方で違い 0。絵 IT_01〜03 の 12 場面が目と合う"
 research_pdca/v7_scenes/tables/step_fs12_cols.csv.gz,87bac7310827c036,2027-01-02T02:08:13,"FS11 と 2,892 行×41 列を照らし、替わった行は決め 53〜55・60 のとおり。絵 9 枚"
 research_pdca/v7_scenes/tables/step_tr3_cols.csv.gz,8006b2478ed85e5e,2027-01-02T02:15:03,"FZ3 が文だけから K20・K23 を 2,892 行で作り直し、○×・帯・条件の数・距離とも違い 0(最後の 20 を含む。AI が照らしを動かした)。K57 は係の別の書き方で違い 0"
+research_pdca/v7_scenes/tables/step_gb4_cols.csv.gz,64eac32f9119cdcc,2027-01-02T03:20:51,"決め 65・66 の版(02:46)。別の書き方と 2,892 行で違い 0、文だけの作り直し(FZ3)で K36・K31・K09・K40 の ○× と帯の端・足の時刻が違い 0、後の足を消す試し 40 行も 0。AI が絵 GB4_08〜13 を開いて合った。K29・K30 は文が足りず、○× は違い 0 だが文だけの確かめではない(358・359)"

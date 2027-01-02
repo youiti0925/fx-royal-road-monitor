@@ -235,3 +235,6 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 引ける線の条件(幅の中の山谷),触れ2回以上、または幅の中の山谷2個以上,ai_assumption,,research_pdca/v7_scenes/code/step_dq2_k20.py:46,,,数えていない,,資料・所有者の言葉にこの数は見つからない。今の表が使っている,
 抜けた後の戻りの回数と深さ,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),doctrine,"depth ATR x0.3 to 1.0, one or two returns",research_pdca/v7_scenes/code/step_fr6_cols.py:133,,,数えていない,,資料(K43)の数。今の表が使っている,
 戻りの帯の割合,日足・4時間足の波(足1本以上)の50〜61.8%の帯,doctrine,Fibonacci 50-61.8% zone,"research_pdca/v7_scenes/code/step_gb2.py:71,469",,,数えていない,,資料(K29・K31)の数。今の表が使っている,
+壁までの距離がちょうど3倍の時,3×ATRより大きい時だけ合格。ちょうど同じは不合格,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k10.py:55,,,数えていない,,3倍は資料。ちょうどの扱いは資料に無い。今の表が使っている,
+急な下げと上げが同じ大きさの時,下げが上げ以上なら急落(同じ大きさも急落),ai_assumption,,research_pdca/v7_scenes/code/step_tr_k06k01.py:51,,,数えていない,,資料に決めは無い。今の表が使っている,
+介入の帯より上の値段,値段が158.000以上の買いは不合格。上の端は置かず、162より上も不合格,doctrine,158-162帯 = 介入警戒、162超 = 介入リスク極大。…介入リスク帯ではロング(円売り)を控え,research_pdca/v7_guard/code/d05_06.py:138,,,数えていない,,資料(doctrine_v7 252行目)。今の表が使っている,

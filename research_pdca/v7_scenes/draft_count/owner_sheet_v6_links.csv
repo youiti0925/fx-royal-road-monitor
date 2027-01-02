@@ -44,3 +44,6 @@ K38点,2点以上,v7_scenes/code/step_ds_cols.py:137,2,2,合う
 K20山谷,2個以上,v7_scenes/code/step_dq2_k20.py:46,2,2,合う
 K43,0.3〜1.0倍,v7_scenes/code/step_fr6_cols.py:132,0.3,0.3,合う
 戻り帯,50〜61.8%,v7_scenes/code/step_gb2.py:71,.618,.618,合う
+壁ちょうど,3倍,v7_scenes/code/step_dw6_k10.py:65,EPS,EPS,合う
+急落同じ,同じ大きさは急落,v7_scenes/code/step_tr_k06k01.py:51,>=,>=,合う
+介入の上,158円以上,v7_guard/code/d05_06.py:107,158,158,合う

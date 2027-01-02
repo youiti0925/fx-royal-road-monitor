@@ -17,3 +17,9 @@ K09,数え直しと回のまとめ(決め65),触れた足のまとめは数え�
 K09,使う抜けと抜け返し(決め66),使う抜けと抜け返しは、帯の山谷の確定を待たず、見る本数の最初の足が閉じた後から探す。入る時刻までに閉じた足だけ使う,v7_scenes/code/step_gb4.py patch66; v7_scenes/code/step_gb4_roleD.py used_from(),R2677
 K40,数え直しと回のまとめ(決め65),触れた足のまとめは数え始めの足から1回だけ。回の最初の足が戻りの足より後(抜け返しの後は抜け返しの足以後)の回だけを数える。切った所でまとめ直さない(役割が変わった帯。K09・K40も同じ帯を読む),v7_scenes/code/step_gb4.py visits; v7_scenes/code/step_gb4_roleD.py count(),R0172
 K40,使う抜けと抜け返し(決め66),使う抜けと抜け返しは、帯の山谷の確定を待たず、見る本数の最初の足が閉じた後から探す。入る時刻までに閉じた足だけ使う,v7_scenes/code/step_gb4.py patch66; v7_scenes/code/step_gb4_roleD.py used_from(),R2677
+K29,役割の替わった線,3つの軸が全部立てば○。K36が○の代表の帯と入る値段の距離(pips 1桁)が、1時間足ATR(pips 1桁に丸め)以内(ちょうど含む)なら軸が立つ。帯の中は0。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_gb2.py:499-509,R0899
+K29,戻りの帯,3つの軸が全部立てば○。K31が○の4時間足の戻り50〜61.8%の帯と入る値段の距離(pips 1桁)が、1時間足ATR以内なら軸が立つ。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_bd_table.py:45-48; v7_scenes/code/step_gb2.py:498-504,X3133
+K29,型の線,3つの軸が全部立てば○。K33が○の型の線(線の型は入る向きの線の入る時刻の値、首の型は首)と入る値段の距離が、1時間足ATR以内なら軸が立つ。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_fs5.py:32-35; v7_scenes/code/step_fs11.py:351-353; v7_scenes/code/step_gb2.py:501,X2363
+K30,役割の替わった線,2つ以上の軸が立てば○。K36が○の代表の帯と入る値段の距離(pips 1桁)が、1時間足ATR(pips 1桁に丸め)以内(ちょうど含む)なら軸が立つ。帯の中は0。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_gb2.py:499-509,R0899
+K30,戻りの帯,2つ以上の軸が立てば○。K31が○の4時間足の戻り50〜61.8%の帯と入る値段の距離(pips 1桁)が、1時間足ATR以内なら軸が立つ。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_bd_table.py:45-48; v7_scenes/code/step_gb2.py:498-504,X3133
+K30,型の線,2つ以上の軸が立てば○。K33が○の型の線(線の型は入る向きの線の入る時刻の値、首の型は首)と入る値段の距離が、1時間足ATR以内なら軸が立つ。詳しくは notes/step_k29_k30_rule.md,v7_scenes/code/step_fs5.py:32-35; v7_scenes/code/step_fs11.py:351-353; v7_scenes/code/step_gb2.py:501,X2363

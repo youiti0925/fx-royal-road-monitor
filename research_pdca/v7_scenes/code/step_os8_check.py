@@ -2,9 +2,12 @@
 python3 -B step_os8_check.py            照らして owner_sheet_v6_links.csv(数とプログラムの行)と owner_sheet_v6_where.csv(番号ごとの紙の文・入り具合)を書く
 python3 -B step_os8_check.py --break    書いた数を 1 つわざと変えて、止まるのを見る(書かない)"""
 import csv
+import importlib.util
 import re
 import sys
 from pathlib import Path
+
+import pandas as pd
 sys.dont_write_bytecode = True
 H = Path(__file__).resolve().parents[1]; R = H.parent; D = H / "draft_count"
 sys.path.insert(0, str(H / "code"))
@@ -60,6 +63,9 @@ LINKS = [
     ("K20山谷", "2個以上", S + "step_dq2_k20.py", r'q\["within"\] >= (\d)\): continue', "2"),
     ("K43", "0.3〜1.0倍", S + "step_fr6_cols.py", r"if 1 <= k <= 2 and (0\.3) - EPS <= depth", "0.3"),
     ("戻り帯", "50〜61.8%", S + "step_gb2.py", r"Fp - st \* \.5 \* size, Fp - st \* (\.618) \* size", ".618"),
+    ("壁ちょうど", "3倍", S + "step_dw6_k10.py", r"sg \* \(x\[0\] - E\) <= 3 \* a \+ (EPS)", "EPS"),
+    ("急落同じ", "同じ大きさは急落", S + "step_tr_k06k01.py", r'else "急落" if fall (>=) rise', ">="),
+    ("介入の上", "158円以上", "v7_guard/code/d05_06.py", r"price >= (158)", "158"),
 ]
 # 番号 -> 紙の本文の文(その一部)。無い番号は書かない
 WHERE = {
@@ -81,16 +87,17 @@ WHERE = {
     "K23帯": "線の帯は4時間足60本", "K23抜け値段": "値段の差が0.0006円未満", "K23触れ": "線の触れは6時間ぶんで1まとまり(4時間足だけは2本=8時間)", "K23離れ": "離れた幅が普段の値幅の2倍に届かなければ", "K23抜け回数": "線の抜けは、2時間以内", "旗の柱": "旗の柱は、普段の値幅の0.8倍", "K39骨組み": "型の点を確かめる折れ線は",
     "K39目立ち": "型の山谷は、5本の中の高安の差", "K23止まり戻り": "線で止まったと数えるのは", "K23ひげ": "一瞬のひげ1本が線を", "K23抜け4本": "1時間足4本の終値が続けて", "同じ出来事": "三角の抜けと線の場面は",
     "K38点": "型の2本の線は、そろった後に", "重なり": "三角と旗は重なり10本以上", "K20山谷": "引ける線は、触れ2回以上か", "K43": "抜けた後の戻りは1〜2回", "戻り帯": "根拠の帯は、直近の大きい波の50〜61.8%",
+    "壁ちょうど": "壁までがちょうど普段の値幅の3倍なら", "急落同じ": "下げと上げが同じ大きさの時は", "介入の上": "162円より上も同じ",
 }
 # items_text の数のうち、仮の数でない物(理由つき)
 NOT_ASSUMP = [
     (r"20(15|19|2\d)(年|週)?|0?0|07|03|0分", "日付・時刻・足の区切り"),
     (r"2869(場面)?|2892|112|360|610|2226|1286|33|367|9585|2697|2460|2753|139|138|89|1180|387", "場面や行を数えた数"),
-    (r"162|151\.452", "例として書いた値段"),
+    (r"151\.452", "今の場面の一番大きい値段(説明の例)"),
     (r"100倍", "円から pips への書き直し"),
     (r"0\.000000001円?|0\.000001円", "計算の誤差の遊び"),
     (r"1度", "確かめた回数"),
-    (r"0\.75|1\.25|0\.1|158\.000", "一覧に別の書き方がある(75%・125%・10%・158円)"),
+    (r"0\.75|1\.25|0\.1|158\.000", "一覧に別の書き方がある(75%・125%・10%・158円以上)"),
     (r"800|200|600|2\.0|0\.01|0\.03円?|0本|2個|23本|499本|35分|11本|0\.3本", "一覧に別の書き方がある(800本・200本・2倍・1pip・3pips・24本・500本・5〜35分・左右5本・0.3)か、条件の向きの数"),
 ]
 # 文で読んで、一覧に無かった決め: (items_text の名前, 行, 何の数, 一覧にあれば当たる言葉)
@@ -166,6 +173,74 @@ def check_links(links):
     return rows, bad
 
 
+def same_counts(broken=0):
+    """3 つの紙(1 枚目・細かい一覧・平易な紙)の数が同じか。違えば返す(止まる)。数え元は細かい一覧の ・ と 資 の行と、仮の表の行。
+    ASSUMPTIONS_v6 は行の分け方が仮の表と違うので行数は比べず、足した仮(V の行)が名前で入っているかを見る。"""
+    rd_ = lambda n: (D / n).read_text(encoding="utf-8")
+    sheet, lst, plain = rd_("OWNER_SHEET_v6.md"), rd_("OWNER_SHEET_v6_list.md"), rd_("OWNER_SHEET_v6_plain.md")
+    n = sum(1 for l in lst.splitlines() if l.startswith("   ・") or re.match(r"資\d+\. ", l)) + broken
+    bad = [("数が違う", name, got, n) for name, t in (("1枚目", sheet), ("平易な紙", plain)) for got in [int(re.search(r"全部書[^(]*\((\d+)個\)", t)[1])] if got != n]
+    asm = list(csv.DictReader((D / "owner_sheet_v6_assump.csv").open(encoding="utf-8")))
+    m = re.search(r"仮は(\d+)個", lst)
+    if int(m[1]) != len(asm): bad.append(("数が違う", "一覧の頭の仮の数", int(m[1]), len(asm)))
+    items = {r["item"] for r in csv.DictReader(rd_("ASSUMPTIONS_v6.csv").splitlines()[1:])}
+    start = next(i for i, a in enumerate(asm) if a["仮のid"] == "V10")
+    bad += [("ASSUMPTIONS_v6 に無い", a["仮のid"], a["項目"], "") for a in asm[start:] if a["仮のid"].startswith("V") and int(a["仮のid"][1:]) > 34 and a["項目"] not in items]
+    return bad
+
+
+def gate4(broken=0):
+    """資料が「入るな」と書く 4 つ(K08 上の足・K03 発表・K05 介入・K06 急落)の × を、主の場面で表から数え直し、2 つの紙の数と照らす。勝ち負けは読まない。"""
+    sp = importlib.util.spec_from_file_location("step_ck_join3", D.parent / "code" / "step_ck_join3.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
+    T = D.parent / "tables"; m = J.load(T, "step_dw7_main"); m = m[m["組_合わせ"] == "主"]
+    col = lambda tab, c: J.load(T, tab).drop_duplicates("id").set_index("id").reindex(m["id"])[c].values
+    def x(tab, c, cf=None):
+        v = col(tab, c)
+        if cf: v = [b if f == "c_cf" else a for a, b, f in zip(v, col(cf, c), m["形"])]
+        assert all(a in ("○", "×", "分からない") for a in v), ("答えの無い行", tab, c)
+        return [a == "×" for a in v]
+    four = (x("step_ck_items", "K08", "step_cx2_trirows5"), x("step_dw6_k03", "K03"), x("step_ck_items", "K05", "step_cx2_trirows5"), x(J.SW.TR4, "K06_新"))
+    left = sum(not any(t) for t in zip(*four)) + broken
+    n = [f"{sum(v):,}" for v in four]
+    return f"{len(m):,}場面のうち約{left:,}場面が残", "・".join(n)
+
+
+# 資料のほかの「入るな」を数える表。本番の表(tables/)が無い間だけ稽古の表を読み、紙に「稽古の表」と書いてある事を求める
+ITEMS3 = (D.parent / "tables" / "step_ck_items3.csv.gz", Path("/tmp/claude-0/s/297670254253/scratchpad/bq_full/research_pdca/v7_scenes/tables/step_ck_items3.csv.gz"))
+
+
+def gate_other(broken=0):
+    """壁 K10・狭まる途中 K25・抜けの 3 サイン K27・根拠 K30 の × と、4 つ+これ全部を守った時の残り。勝ち負けは読まない。"""
+    sp = importlib.util.spec_from_file_location("step_ck_join3", D.parent / "code" / "step_ck_join3.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
+    m = J.load(D.parent / "tables", "step_dw7_main"); m = m[m["組_合わせ"] == "主"]
+    src = next((p for p in ITEMS3 if p.exists()), None)
+    assert src, "つないだ表が無いので、ほかの「入るな」の数を照らせない"
+    t = pd.read_csv(src, comment="#", dtype=str, keep_default_na=False).drop_duplicates("id").set_index("id").reindex(m["id"])
+    cols = "K08 K03 K05 K06 K10 K25 K27 K30".split()
+    assert not t[cols].isna().any().any(), "つないだ表に無い行がある"
+    ng = t[cols] == "×"
+    n = [int(ng[c].sum()) + broken for c in ("K10", "K25", "K27", "K30")]
+    words = [f"{w}{v:,}" for w, v in zip(("壁", "狭まる途中", "無し", "1つ以下"), n)] + [f"残りは{int((~ng.any(axis=1)).sum()) + broken:,}場面"]
+    return words, src != ITEMS3[0]
+
+
+def other_bad(texts, broken=0):
+    """2 つの紙(平易な紙は書き方が違うので、数と言葉を別に探す)。"""
+    words, rehearsal = gate_other(broken)
+    nums = [re.search(r"[\d,]+", w)[0] for w in words[:4]]
+    bad = []
+    for name, t in texts:
+        bad += [("ほかの入るなの数が違う", name, n) for n in nums if not re.search(rf"(?<![\d,]){n}(?!\d)", t)]
+        bad += [("ほかの入るなの数が違う", name, words[4])] if words[4] not in t else []
+        if ("稽古の表" in t) != rehearsal: bad.append(("稽古の表の印が合わない", name, rehearsal))
+    return bad, words, rehearsal
+
+
+def plain_lost(now):
+    """前の版(_v3)の数が、平易な紙と別の紙を合わせた中に全部あるか。"""
+    return sorted(tok((D / "OWNER_SHEET_v6_plain_v3.md").read_text(encoding="utf-8")) - tok(now))
+
+
 def main():
     text = (D / "OWNER_SHEET_v6.md").read_text(encoding="utf-8") + (D / "OWNER_SHEET_v6_list.md").read_text(encoding="utf-8")
     T = text.splitlines()
@@ -187,9 +262,18 @@ def main():
     links = LINKS
     if "--break" in sys.argv: links = [(k, w, f, p, want + "9" if k == "A25" else want) for k, w, f, p, want in LINKS]
     rows, bad = check_links(links)
+    bad += same_counts()
+    papers = [(n, (D / n).read_text(encoding="utf-8")) for n in ("OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md")]
+    detail = (D / "OWNER_SHEET_v6_plain_detail.md").read_text(encoding="utf-8")
+    four = gate4(); bad += [("入るな4つの数が違う", n, w) for n, t in papers for w in four if w not in t]
+    print("入るなの4つ(表から数えた):", four)
+    ob, words, reh = other_bad(papers); bad += ob
+    print("ほかの入るな(表から数えた" + ("・稽古の表" if reh else "") + "):", words)
+    lost3 = plain_lost(papers[1][1] + detail); bad += [("前の版の数が 2 つの紙に無い", x) for x in lost3]
+    print("平易な紙 2 枚を合わせた数の抜け", len(lost3), lost3)
     where = []
     new_id = {n: f"V{j:02d}" for j, (n, *_x) in enumerate(V6.NEW, 10)}
-    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回", "K23帯", "K23抜け値段", "K23触れ", "K23離れ", "K23抜け回数", "旗の柱", "K39骨組み", "K39目立ち", "K23止まり戻り", "K23ひげ", "K23抜け4本", "同じ出来事", "K38点", "重なり", "K20山谷", "K43", "戻り帯"]:
+    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回", "K23帯", "K23抜け値段", "K23触れ", "K23離れ", "K23抜け回数", "旗の柱", "K39骨組み", "K39目立ち", "K23止まり戻り", "K23ひげ", "K23抜け4本", "同じ出来事", "K38点", "重なり", "K20山谷", "K43", "戻り帯", "壁ちょうど", "急落同じ", "介入の上"]:
         a = WHERE.get(key)
         hit = [(i, s) for i, s in enumerate(T, 1) if a and a in s]
         assert not a or hit, ("紙にこの文が無い", key, a)
@@ -212,6 +296,9 @@ def main():
     for x in lost: print("  ", x["分け"], x["表"], x["行"], x["数"], x["文"][:60])
     print("紙に無い番号", [w["番号"] for w in where if w["紙の文"] == "無し"])
     if "--break" in sys.argv:
+        assert same_counts(1), "紙の数を 1 つずらしても止まらない"
+        assert any(w not in t for _n, t in papers for w in gate4(1)), "残りの場面数をずらしても止まらない"
+        assert other_bad(papers, 1)[0], "ほかの入るなの数をずらしても止まらない"
         print("わざと変えた数で止まった" if bad else "止まらなかった"); sys.exit(0 if bad else 1)
     for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items), ("owner_sheet_v6_pairs.csv", pairs)):
         with (D / f).open("w", encoding="utf-8", newline="") as fh:
