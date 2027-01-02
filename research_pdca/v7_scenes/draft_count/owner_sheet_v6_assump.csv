@@ -2,7 +2,7 @@
 A00,K01,味方と逆が同じ数は×,32,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
 A01,K03,前後60分,19 31,AI の仮(資料の数字を一部使う),60分以内の高インパクト指標,research_pdca/materials/CORE.csv:4
 A02,K06,ATR の3倍・24時間,19,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
-A03,K09,線の幅=4時間足ATR の0.25倍(上の足の線と役割の帯。K09 の「届いた」と K40 の反転の足で同じ 1 つの数。決め75),8,AI の仮,,v7_scenes/code/step_fa2_cols.py:1
+A03,K09,線の幅=4時間足ATR の0.25倍,8,AI の仮,,v7_scenes/code/step_fa2_cols.py:1
 A04,K10,1円刻みのキリ番,4,AI の仮(資料の数字を一部使う),"1.10000, 160.00 等への近接",docs/doctrine_v7.md:164
 A05,K10,場面の足(5分・15分)の ATR,19,AI の仮,,v7_scenes/code/step_dw6_k10.py:1
 A06,K17・K18,触れの幅0.25倍・間4本,13,AI の仮,,v7_scenes/code/step_fa_cols.py:45
@@ -17,7 +17,7 @@ A14,K34,間の振れ1.5倍,15,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は�
 A15,K36,離れた=1倍・3本・3pips,13,AI の仮,,v7_scenes/code/step_ea_k36.py:1; v7_scenes/code/step_cx2_trirows5.py(行は未確認)
 A16,K38,ゆるい幅0.5倍・旗の戻り100%,14,AI の仮,,v7_scenes/code/step_fs9_cols.py:88
 A17,K39,4分の3・左右2本,13 16,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
-A18,K40,入る直前の戻りの中の足だけ(決め4)。上の足の線と役割の帯の幅は K09 の行の数(決め75。前の±3pipsはやめた),13,AI の仮,,v7_scenes/code/step_fg_k40.py:1
+A18,K40,±3pips・入る直前の戻りの中の足だけ(決め4),13,AI の仮,,v7_scenes/code/step_fg_k40.py:1
 A19,K42,抜けてから入るまでのどの足でもよい,15,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
 A20,K43,深さを抜けた後の端から測る,6 32,AI の仮(資料の数字を一部使う),深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44
 A21,K45,120本・20%・48本・0.2・10本,19,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
@@ -48,7 +48,7 @@ A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅�
 A46,K29/K30 軸,2つ以上で○・値段の差は記録だけ,資2,資料の文,`2軸`: ダブル根拠 = 候補(ロット控えめ),research_pdca/materials/CORE.csv:31
 A47,K30/K29 同じ値段の幅(step_bd3),0.25ATR,13,AI の仮,,v7_scenes/code/step_bd3_table.py:19
 A48,K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,13,AI の仮,,v7_items/code/items.py:597;v7_items/code/items.py:760
-A49,K40 帯,場面の線±0.25ATR・上の足の線と役割の帯は K09 の行の幅(決め75)・入る直前の戻りの中の5分と15分の足(決め4),13,AI の仮,,v7_items/code/items.py:706;v7_items/code/items.py:788
+A49,K40 帯,場面の線±0.25ATR・K36±3pips・入る直前の戻りの中の5分と15分の足(決め4),13,AI の仮,,v7_items/code/items.py:706;v7_items/code/items.py:788
 A50,K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,13,AI の仮,,v7_items/code/items.py:711;v7_scenes/code/step_bb6_table.py:35
 A51,K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),14,AI の仮,,v7_scenes/code/step_be_rows.py:80;v7_scenes/code/step_be_table.py:205
 A52,K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,19,AI の仮(資料の数字を一部使う),[移動平均線]25 EMAに上からタッチして反発,research_pdca/materials/drive/masterclass_technical/READING.md:20
@@ -253,3 +253,6 @@ V58,場面の足を1つにそろえる,どの項目も、場面を見つけた�
 V59,上の足が逆の時の4時間足の戻りの帯,4時間足の保つ向きが入る向きと逆なら使わない(様子見は今のまま。決め72),18,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
 V60,片側の長いひげの形,ひげが実体より長く(資料)、反対側のひげは長くない時だけ。下限は「ひげで数える反転の足の下限」の行。ピンバーの名はローソク足の型の倍率の行の倍率以上の物だけ(決め76),15,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
 V61,抜けた時刻で区切る所の足,どの項目も抜けの始まりの足(横の線の4条件と斜めの線も。決め77),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V62,もみ合いの帯がそばの役割の帯,外さない。重なりの割合は比べる列(決め84),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V63,向こう側で閉じた返しの足,線の帯の幅より外で、入る向きと逆の側に閉じた足は反転の足に数えない(決め85),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V64,8つの合図に全部賛成が無い,8つとも賛成の時だけ○、反対があれば×、反対は無く分からない物があれば分からない。○の数に入れない(決め86),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv

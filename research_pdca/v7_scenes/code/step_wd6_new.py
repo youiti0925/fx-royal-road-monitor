@@ -36,6 +36,12 @@ def load(tab, P, got):
     T["k24c"], T["k40c"] = ix(SWAP.WK), ix(SWAP.GB)
     T["neck"] = {r["id"]: r for r in pd.read_csv(tab / "step_wd13_neck.csv", dtype=str, keep_default_na=False).to_dict("records")}
     T["k38"] = ix(SWAP.FS)
+    T["once"] = {}                                                            # 決め83(code/step_wd15_once.py)
+    for r in pd.read_csv(tab / "step_wd15_once.csv", dtype=str, keep_default_na=False).to_dict("records"): T["once"].setdefault((r["id"], r["項目"]), []).append(r)
+    nm = {}                                                                   # 三角・ウェッジの名前は 10% の方(手順FS8)
+    for r in pd.read_csv(tab / "step_fs8_names.csv.gz", comment="#", dtype=str, keep_default_na=False).to_dict("records"):
+        if r["型の足"]: nm.setdefault((r["id"], TFJ[r["型の足"]], r["前の名前"].split("(")[0]), set()).add(r["新しい名前"].split("(")[0])
+    T["names"] = {k: next(iter(v)) for k, v in nm.items() if len(v) == 1 and next(iter(v)) != k[2]}
     return T
 
 
@@ -165,7 +171,8 @@ def register(F, W):
         if t in fixed: return f"{head}{fixed[t]}{mark(a)}", NG
         m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d)\(UTC\)の(\d+)分足の(.+?)が(.+?\)|.+?)に触れた", t)
         if not m: return None
-        return f"{head}{md(m[1])}の{m[3].split('・')[0]}が{m[4]}に触れた{mark(a)}", OK
+        at = re.sub(r"\(([\d.]+)〜\1、", r"(\1、", m[4].replace("前後 3.0 pips まで", "前後3pips"))
+        return f"{head}{md(m[1])}の{m[3].split('・')[0]}が{at}に触れた{mark(a)}", OK
 
     def short(pips, n):
         n = "0.50本分弱" if float(n) >= 0.5 else f"{n}本分"
@@ -287,7 +294,16 @@ def register(F, W):
         return s, again
     F["K48"] = k48x
     F["K49"], F["K50"] = k49x, k50
-    k40_0 = F["K40"]
+    k40_base = F["K40"]
+
+    def k40_0(c):                                                             # 決め83 の線に触れた行
+        s, again = k40_base(c)
+        v = c.X["new"]["once"].get((c.i, "K40"))
+        m = re.search(r"(\d+/\d+ \d\d:\d\d)の(.+?)が.+に触れた", s)
+        if not v or not m: return s, again
+        x = v[0]; brk = W.jst(x["越えた_utc"]); name = ("日足" if x["足"] == "D" else "4時間足") + "の線" + x["値段"]
+        return f"{m[1]}の{m[2]}が{brk}に一度だけ越えた{name}に触れた→{s.rsplit('→', 1)[1]}", again
+    F["K40"] = k40_0
 
     def k40x(c):
         s, again = k40_0(c)
@@ -297,13 +313,16 @@ def register(F, W):
         if five and k4["K40_足の時刻"] == k2["K24_時刻"]: return s, again          # 同じ足
         a, b = W.jst(k4["K40_足の時刻"]), W.jst(k2["K24_時刻"])
         if b.split()[0] == a.split()[0]: b = b.split()[1]
-        body, ans = s.rsplit("→", 1); body = body.replace("(日本時間)", "")
+        body, ans = s.rsplit("→", 1); body = W.plain(body.replace("(日本時間)", ""))     # 後の言い換えを先に当てて長さを決める
         if not five: body = body.replace(f"{a}の", f"{a}の15分足の", 1)
         add = f"。帯で待つ項目は最初の5分足{b}を見ている→{ans}"
         head = "帯の中で反転の足が出てから入る決まり。"
-        room = W.LIMIT - len("(日本時間)") - 8                                   # 後で足される分と、言葉の言い換えで伸びる分
+        room = W.LIMIT - len("(日本時間)")                                        # 後で足される分
         if len(body + add) > room: body = body.replace(head, "")
-        if len(body + add) > room: body = re.sub(r"\([\d.]+〜[\d.]+\)", "", body)
+        if len(body + add) > room: body = re.sub(r"\([\d.]+[^()]*\)", "", body)
+        if len(body + add) > room: add = f"。帯で待つ項目は5分足{b}を見る→{ans}"
+        if len(body + add) > room: body = body.replace("一度だけ越えた", "一度越えた").replace("4時間足の線", "線").replace("日足の線", "線")
+        if len(body + add) > room: add = f"。帯で待つ方は{b}→{ans}"
         return body + add, again
     F["K40"] = k40x
 
@@ -362,7 +381,7 @@ def register(F, W):
 
     @item("K38")
     def k38(c, r):
-        a = r["K38_main"]; t = r["K38_理由"]; head = "見分ける型かを見る決まり。"
+        a = r["K38_main"]; t = r["K38_理由"].split("。場面の首の型")[0]; head = "見分ける型かを見る決まり。"   # 首の型の話は下の決め53の言い添えで
         if t == NONE: return f"{head}どの型も無い{mark(a)}", NG
         p = shape(t)
         if not p: return None
@@ -404,6 +423,8 @@ def register(F, W):
                 elif why.startswith("値段が線の外にあるだけ"): s = f"{tf}は線の外にいるだけで確かめた抜けが無い"
                 else: return None
                 out.append(s); res.append(v); continue
+            m = re.fullmatch(r"三角の抜け\((M5|M15|H1)足\)=(○|×|まだ): (入る向きの線|逆の線)を確かめ済みで抜けた\((\d\d-\d\d \d\d:\d\d)\)", p)   # step_fs13
+            if m: out.append(f"{TFJ[m[1]]}の三角の{'線を入る向きへ' if m[3] == '入る向きの線' else '逆の線を'}{md(m[4])}抜けた"); res.append(m[2]); continue
             m = re.fullmatch(r"収束の中\(K33 が見る 2 本の線\)=(○|×|まだ)\((.+)\)", p)
             if m and m[2] == "まだ抜けず間に居る": out.append("型の2本の線はまだ抜けず間に居る"); res.append(m[1]); continue
             if p == "三角の抜け=○(前のまま)": out.append("三角の線の抜けは確かめ済み"); res.append(OK); continue
@@ -424,7 +445,9 @@ def register(F, W):
                 s = f"{tf}の{sh}は{w}"
             out.append(("上の足の" if where == "上の足の収束" and sh != "なし" else "") + s); res.append(v)
         again = NG if NG in res else "まだ" if "まだ" in res else OK
-        return f"収束の中は入らず抜けた方へ入る決まり。{'。'.join(out)}{mark(a)}", again
+        body = "。".join(out)
+        if len(body) + len("(日本時間)→まだ") > W.LIMIT: body = re.sub(r"\(上[\d.]+<下[\d.]+\)", "", body)
+        return f"収束の中は入らず抜けた方へ入る決まり。{body}{mark(a)}", again
 
     @item("K22")
     def k22(c, r):
@@ -553,6 +576,47 @@ def register(F, W):
             return (("" if cut else head) + f"利確{tp}の3pips以内に1時間足の大きい山谷(左右5本)・4時間足・日足・週足・1円のどれも無い"
                     + ("(抜けた分は除く)" if cut else "") + mark(a)), NG
         return None
+
+    # 決め 83: 一度だけ越えた上の足の線。K09 が数えたのは場面の戻り(K09_届いた物_時刻・値段)なので、その戻りを書く
+    def came(c, x):
+        """-> (戻りの先の値段, 時刻 UTC) K09_届いた物 の中のこの線の分"""
+        r = c.X["new"]["K09"][c.i]
+        v = [z.split("、") for z in (r["K09_届いた物_新"], r["K09_届いた物_値段"], r["K09_届いた物_時刻"])]
+        for name, p, t in zip(*v):
+            if name.endswith(x["値段"]) and name.startswith("日足" if x["足"] == "D" else "4時間足"): return p, t
+        return None
+
+    k09_0 = F["K09"]
+
+    def k09x(c):
+        s, again = k09_0(c)
+        v = c.X["new"]["once"].get((c.i, "K09"))
+        if not v or again != OK: return s, again
+        sg = 1 if c.side == "買い" else -1; cand = []
+        for x in v:
+            n = came(c, x)
+            if n: cand.append((max(sg * (float(n[0]) - float(x["値段"])) * 100, 0.0), x, n))
+        if not cand: return s, again
+        far, x, (ext, t) = min(cand, key=lambda z: z[0])                      # 線が複数なら近い方
+        tf = "日足" if x["足"] == "D" else "4時間足"; p = x["値段"]; B = W.jst(x["越えた_utc"]); C_ = W.jst(t); M = x["幅pips"]
+        near = f"線の{far:.1f}pips手前" if far > 0 else "線に触れた"; short = f"{far:.1f}pips手前" if far > 0 else "線に触れた"
+        forms = (f"{tf}の線{p}を{B}に終値で一度だけ越えた。今回の戻りは{C_}に{ext}まで({near}。近いと数える幅{M}pips以内)",
+                 f"{tf}の線{p}を{B}に終値で一度だけ越えた。戻りは{C_}に{ext}まで({near}・幅{M}pips以内)",
+                 f"{tf}の線{p}を{B}に終値で一度越えた。戻りは{C_}の{ext}({short}・幅{M}以内)",
+                 f"{tf}線{p}は{B}終値で一度越え。戻り{C_}の{ext}は{short}(幅{M}内)",
+                 f"線{p}は{B}終値で一度越え。戻り{C_}の{ext}は{short}(幅{M}内)")
+        body = next((f for f in forms if len(f) + len("(日本時間)→○") <= W.LIMIT), forms[-1])
+        return f"{body}→{s.rsplit('→', 1)[1]}", again
+    F["K09"] = k09x
+
+    # 名前は 10% の方で 1 つにする
+    def renamed(f0):
+        def f(c):
+            s, again = f0(c)
+            s = re.sub(r"(5分足|15分足|1時間足)の(対称三角|上昇三角|下降三角|上昇ウェッジ|下降ウェッジ)", lambda m: f"{m[1]}の" + c.X["new"]["names"].get((c.i, m[1], m[2]), m[2]), s)
+            return s, again
+        return f
+    F["K25"] = renamed(F["K25"])
 
     # 決め 53 の言い添え(上の @item より後に当てる)
     def neck(k, f0):

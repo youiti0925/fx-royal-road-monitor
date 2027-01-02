@@ -6,3 +6,12 @@ docs/research/v7_scenes/step_ix/IX_m2_02.png,half,X1660 X4272 X1441 X4548。足�
 docs/research/v7_scenes/step_ix/IX_tf_01.png,yes,X0507 R0666 R1902 R1225。時間帯の色・指標の時刻と 30 分の向き・今日の高安が絵と合う。R1902 の T8・T9 が年末の休みだけで空なのは直させる
 docs/research/v7_scenes/step_ix/IX_tf_02.png,yes,X5799 X1855 X4470 X5444。ロンドン 16 時の前・指標の向き・今日の幅が絵と合う
 docs/research/v7_scenes/step_ix/IX_m2_02_v2.png,yes,X1660 X4272 X1441 X4548。前の絵と同じ 4 場面で、波の始まりの字の場所だけ直した物。値は同じ。X4272 の 4 時間足「上」は 61.8% 戻すまで保つ決まりのとおり
+docs/research/v7_scenes/step_ix/IX_l_01_v2.png,yes,X2842 X1695 X0185 X4922。線・抜け始め・一番進んだ所・戻りの所、前の日と週の高安が足と合う。横ばいの本数は終値の幅が普段の 2 本分なので、X1695 のような下げの途中も 7 本と数える。多い時だけ横ばいと読める
+docs/research/v7_scenes/step_ix/IX_l_02_v2.png,yes,X4449 R2677 X2308 X0708。R2677 の横ばい 14 本は目でも横ばい。X0708 の戻りの段 1 と、1 時間足の谷を一緒に抜けた印は絵と合う。R2677 の始値は日が替わった直後で分からない
+docs/research/v7_scenes/step_ix/IX_l_01.png,yes,X2842 X1695 X0185 X4922。v2 と同じ 4 場面で、字も値も同じ
+docs/research/v7_scenes/step_ix/IX_l_02.png,half,X4449 R2677 X2308 X0708。R2677 の始値が分からない理由を「データの穴」と書いていた。本当は日が替わった直後でまだ足が無いから。v2 で直っている
+docs/research/v7_scenes/step_ix/IX_BT_01.png,half,"X0769 X4716 BL0211_cf X3111。線の値段は表と合う。題の字が左で切れる。P6(前の波の幅)は大きい流れ全部の幅で 1,381 pips も先になり 使い物にならない(AI の決め方が悪い。直す)"
+docs/research/v7_scenes/step_ix/IX_BT_01_v2.png,half,X0769 X4716 BL0211_cf X3111。字の切れは直った。P6 は同じ。X4716 を表で照らしたら、売りの「8 割の値段」が逆向き(145.638)だった。直す
+docs/research/v7_scenes/step_ix/IX_BX_01.png,yes,作り物の値段。X1〜X18 の動き方 18 個。損切りの動き・降りる所・結果を 1 つずつ手で計算して合う(X4 +1.5・X17 3 つの平均 +1.63)。買いの例だけ。字が重なる
+docs/research/v7_scenes/step_ix/IX_BX_01_v2.png,yes,作り物の値段。X1〜X18。v1 と同じ 18 個で、字の重なりを減らした物。売りの例は無いので、上下を逆にした試しで確かめる必要がある
+docs/research/v7_scenes/step_ix/IX_BSBE_01.png,half,X5227 X3153 R2656 X0355。損切りの 9 つの形の値段は絵の足と合う。ただし S6(直近 2 日の端の外)が今日の足を入れておらず、X5227 の売りで今日もう付けた高値 148.46 より内側の 148.369 に置いている。直す。入り方の形(E)は絵に出ていない

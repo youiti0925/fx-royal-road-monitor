@@ -14,3 +14,10 @@ D35,docs/research/v7_scenes/step_fx/FX_07.png,K40,4 場面,,yes,反転の足の�
 D70,docs/research/v7_scenes/step_fx/FX_08.png,K33 K38,2 場面(1 段目・3 段目),2 場面(2 段目・4 段目),yes,首の線の場面が、その首を作った型で答えている。FX_06 と合わせて ○ 4・× 4
 D21,docs/research/v7_scenes/step_fx/FX_09.png,K24 K43,X2603 X3369,X1735 X2794,yes,戻りの後に小さいひげの足で返して ○、戻ったが型の足が無く ×。戻り 1 回目で浅い物は ○、3 回目で深い物は ×。矢印の足は全部、線の帯に掛かっている
 D45,docs/research/v7_scenes/step_fx/FX_11.png,K24,X3912 X4346 R1867 R1708 X3273 X3027,,yes,6 場面とも、線から 5.6〜28.6 pips 離れた後に帯へ戻り、触れて返している。離れた終値の矢印も線からの幅も合う
+D48,docs/research/v7_scenes/step_fp4/FP4_01_v2.png,K24 K40,R0306,,yes,K24 は 10:10、K40 は 10:20 の足。2 本とも線の帯に届き、文と合う
+D48,docs/research/v7_scenes/step_fp5/FP5_01_D48.png,K24,,R2581 X3064,yes,線の向こう側で閉じた足を返した足に数えない
+D15,docs/research/v7_scenes/step_fp5/FP5_02_D15_K29.png,K29,X2429,,yes,根拠 3 つが入る値段のそばにある
+D15,docs/research/v7_scenes/step_fp5/FP5_03_D15_K30.png,K30,R0906 R1235,,yes,根拠 2 つが入る値段のそばにある
+D15,docs/research/v7_scenes/step_fp5/FP5_04_D15_K45.png,K45,R0007 R0018,,yes,20 本平均と MACD が売りの味方
+D15,docs/research/v7_scenes/step_fp5/FP5_05_D15_K49_v2.png,K49,,R0009 R0033,yes,5 つのうち ○ が 2 つと 1 つで見送り
+D15,docs/research/v7_scenes/step_fp5/FP5_06_D15_K50_v2.png,K50,R0208 R1248,,half,問 2〜6 は合う。問 1 の材料が絵に無い

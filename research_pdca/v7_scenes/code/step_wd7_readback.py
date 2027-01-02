@@ -31,7 +31,9 @@ FIXED = dict(K06="24", K09="4", K20="23", K22="2 1 5", K23="4 3 1", K24="0.3 0.5
 def allowed(k, i):
     """その行の表の値に出る数と時刻(日本時間に直した物)"""
     out_n, out_t = [], set()
-    srcs = [T[k][i], main[i]] + ([T["K33"][i]] if k in ("K29", "K30") else []) + ([T["wick"].get(i, {})] if k == "K41" else []) + ([T["k25w"].get(i, {})] if k == "K25" else []) + ([T["k24c"].get(i, {})] if k == "K40" else [])
+    srcs = [T[k][i], main[i]] + ([T["K33"][i]] if k in ("K29", "K30") else []) + ([T["wick"].get(i, {})] if k == "K41" else []) + ([T["k25w"].get(i, {})] if k == "K25" else []) + ([T["k24c"].get(i, {})] if k == "K40" else []) + T["once"].get((i, k), [])
+    for x in T["once"].get((i, k), []) if k == "K09" else []:   # 決め83: 戻りの先と線の差(pips)を別に出し直す
+        for p in T[k][i]["K09_届いた物_値段"].split("、"): srcs.append(dict(d=f"{abs(float(p) - float(x['値段'])) * 100:.1f}"))
     if k == "K09":                                       # 日足の帯の端から入る値段までの距離(文の pips)を別に出し直す
         px = float(main[i]["入る値段"])
         for lo, hi in re.findall(r"日足の戻りの帯\(([\d.]+)〜([\d.]+)\)", T[k][i]["K09_理由"]): srcs.append(dict(d=f"{max(float(lo) - px, px - float(hi), 0) * 100:.0f}"))

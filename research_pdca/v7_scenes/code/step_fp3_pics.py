@@ -69,6 +69,7 @@ def d39():
     save(fig, "FP_D39_01.png", "4 時間足の波の始点。緑の帯=今の探す範囲(流れの端から前へ 250 本)。灰=高値〜安値、黒=終値")
 
 def d48():
+    raise SystemExit("D48 の列(step_fp2)は使わない。今の理由は step_fp4_d48、絵は step_fp4_pics.py")
     FD = L("ppfd", "step_fd_cols.py"); J = FD.judge_new(); a_ = rd("step_fd_cols.csv.gz").set_index("id"); g = rd("step_fg_k40.csv.gz").set_index("id"); M = rd("step_dw7_main.csv.gz"); X = rd("step_fp2_cols.csv.gz").set_index("id")
     P = M[(M.組_合わせ == "主") & (M.形 == "e2")].set_index("id")
     u = [i for i in P.index if X.at[i, "D48_帯"]]

@@ -13,12 +13,13 @@ H = Path(__file__).resolve().parents[1]; R = H.parent; D = H / "draft_count"
 sys.path.insert(0, str(H / "code"))
 import step_os4_sheet as O      # noqa: E402  v5 の照らしの部品(プログラムの数・表の数)
 import step_os8_v6 as V6        # noqa: E402
+import step_os8_update as U   # noqa: E402  紙の数を表から取る
 import step_os8_pairs as PR     # noqa: E402  数+何の数かの組の照らし
 S = "v7_scenes/code/"
 
 # (番号, 紙や一覧に書いた数, プログラム, 正規表現(群1), プログラムの数がこうであるはず)
 LINKS = [
-    ("75", "0.25", "v7_checks/code/checks.py", r"^TOL_ATR = (\.\d+)", ".25"),      # K09 の幅。K40 を同じ幅にする方は PENDING
+    ("K09幅", "0.25", "v7_checks/code/checks.py", r"^TOL_ATR = (\.\d+)", ".25"),      # K09 の幅(K40 は 3 pips のまま=決め 75 は取り消し)
     ("28", "5分足", S + "step_fo_cols.py", r'n5 = d\.n_at\("(M5)", T\); i0', "M5"),
     ("50", "2回以上", S + "step_gb4_roleD.py", r"if len\(st\) < (\d+): base", "2"),
     ("50", "2回以上", S + "step_as_table.py", r'\["v6"\]\["stops"\] < (\d+) else', "2"),
@@ -98,6 +99,7 @@ NOT_ASSUMP = [
     (r"100倍", "円から pips への書き直し"),
     (r"0\.000000001円?|0\.000001円", "計算の誤差の遊び"),
     (r"1度", "確かめた回数"),
+    (r"304|557行?", "記録の番号・替わらなかった行の数"),
     (r"0\.75|1\.25|0\.1|158\.000", "一覧に別の書き方がある(75%・125%・10%・158円以上)"),
     (r"800|200|600|2\.0|0\.01|0\.03円?|0本|2個|23本|499本|35分|11本|0\.3本", "一覧に別の書き方がある(800本・200本・2倍・1pip・3pips・24本・500本・5〜35分・左右5本・0.3)か、条件の向きの数"),
 ]
@@ -159,7 +161,6 @@ IMPL = {
 # 入った後は、行の並びが空か、行の数が違えば止める
 PENDING = [
     ("72", "step_gb5_cols", [(S + "step_gb5.py", r'if "(72)" in on and o', "72")]),
-    ("75", "step_gb5_cols", [(S + "step_gb5.py", r'TOL\[i\] = o\["(tol)"\]', "tol")]),      # K40 は K09 の幅(tol)をそのまま使う
     ("76", "step_wk2_cols", [(S + "step_wk2.py", r"w >= half and w >= (\d+) \* b and w >= \d+ \* other: return .pin.", "2"),
                             (S + "step_wk2.py", r"half = .*, (0\.\d+) \* float\(A\) \* 10000", "0.5")]),
 ]
@@ -211,70 +212,12 @@ def same_counts(broken=0):
     return bad
 
 
-def gate4(broken=0):
-    """資料が「入るな」と書く 4 つ(K08 上の足・K03 発表・K05 介入・K06 急落)の × を、主の場面で表から数え直し、2 つの紙の数と照らす。勝ち負けは読まない。"""
-    sp = importlib.util.spec_from_file_location("step_ck_join3", D.parent / "code" / "step_ck_join3.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
-    T = D.parent / "tables"; m = J.load(T, "step_dw7_main"); m = m[m["組_合わせ"] == "主"]
-    col = lambda tab, c: J.load(T, tab).drop_duplicates("id").set_index("id").reindex(m["id"])[c].values
-    def x(tab, c, cf=None):
-        v = col(tab, c)
-        if cf: v = [b if f == "c_cf" else a for a, b, f in zip(v, col(cf, c), m["形"])]
-        assert all(a in ("○", "×", "分からない") for a in v), ("答えの無い行", tab, c)
-        return [a == "×" for a in v]
-    four = (x("step_ck_items", "K08", "step_cx2_trirows5"), x("step_dw6_k03", "K03"), x("step_ck_items", "K05", "step_cx2_trirows5"), x(J.SW.TR4, "K06_新"))
-    left = sum(not any(t) for t in zip(*four)) + broken
-    n = [f"{sum(v):,}" for v in four]
-    return f"{len(m):,}場面のうち約{left:,}場面が残", "・".join(n)
-
-
-# 資料のほかの「入るな」を数える表。本番の表(tables/)が無い間だけ稽古の表を読み、紙に「稽古の表」と書いてある事を求める
-ITEMS3 = (D.parent / "tables" / "step_ck_items3.csv.gz", Path("/tmp/claude-0/s/297670254253/scratchpad/bq_full/research_pdca/v7_scenes/tables/step_ck_items3.csv.gz"))
-
-
-def gate_other(broken=0):
-    """壁 K10・狭まる途中 K25・抜けの 3 サイン K27・根拠 K30 の × と、4 つ+これ全部を守った時の残り。勝ち負けは読まない。"""
-    sp = importlib.util.spec_from_file_location("step_ck_join3", D.parent / "code" / "step_ck_join3.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
-    m = J.load(D.parent / "tables", "step_dw7_main"); m = m[m["組_合わせ"] == "主"]
-    src = next((p for p in ITEMS3 if p.exists()), None)
-    assert src, "つないだ表が無いので、ほかの「入るな」の数を照らせない"
-    t = pd.read_csv(src, comment="#", dtype=str, keep_default_na=False).drop_duplicates("id").set_index("id").reindex(m["id"])
-    cols = "K08 K03 K05 K06 K10 K25 K27 K30".split()
-    assert not t[cols].isna().any().any(), "つないだ表に無い行がある"
-    ng = t[cols] == "×"
-    n = [int(ng[c].sum()) + broken for c in ("K10", "K25", "K27", "K30")]
-    words = [f"{w}{v:,}" for w, v in zip(("壁", "狭まる途中", "無し", "1つ以下"), n)] + [f"残りは{int((~ng.any(axis=1)).sum()) + broken:,}場面"]
-    return words, src != ITEMS3[0]
-
-
-def other_bad(texts, broken=0, extra=""):
-    """2 つの紙(平易な紙は書き方が違うので、数と言葉を別に探す)。"""
-    words, rehearsal = gate_other(broken)
-    nums = [re.search(r"[\d,]+", w)[0] for w in words[:4]]
-    bad = []
-    for name, t in texts:
-        bad += [("ほかの入るなの数が違う", name, n) for n in nums if not re.search(rf"(?<![\d,]){n}(?!\d)", t + (extra if name.endswith("plain.md") else ""))]
-        bad += [("ほかの入るなの数が違う", name, words[4])] if words[4] not in t else []
-        if ("稽古の表" in t) != rehearsal: bad.append(("稽古の表の印が合わない", name, rehearsal))
-    return bad, words, rehearsal
-
-
-def gate69(broken=0):
-    """決め 69(ひげの下限)で、下限なしから答えが変わる主の場面の数を step_wk1_cols から数える。勝ち負けは読まない。"""
-    rd_ = lambda f: pd.read_csv(D.parent / "tables" / f, comment="#", dtype=str, keep_default_na=False).drop_duplicates("id").set_index("id")
-    m = rd_("step_dw7_main.csv.gz"); m = m[m["組_合わせ"] == "主"]
-    w = rd_("step_wk1_cols.csv.gz").reindex(m.index); assert not w["K24"].isna().any()
-    out = []
-    for k, was, now in (("K24", "○", "×"), ("K41", "○", "×"), ("逆向きの足", "有", "無し")):
-        ch = w[k] != w[k + "_下限なし"]
-        assert ((w[ch][k + "_下限なし"] == was) & (w[ch][k] == now)).all(), ("向きが片方でない", k)
-        out.append(f"{int(ch.sum()) + broken:,}場面")
-    return out
-
-
 def plain_lost(now):
     """前の版(_v5)の数が、平易な紙と別の紙を合わせた中に全部あるか。"""
     old = re.sub(r"(全部書[^(]*)\(\d+個\)", r"\1", re.sub(r"変わる\d+個", "変わる", (D / "OWNER_SHEET_v6_plain_v5.md").read_text(encoding="utf-8")))   # 一覧の個数は same_counts が照らす
-    return sorted(tok(old) - tok(now))
+    f = D / U.REPLACED                                          # step_os8_update が表の数に替えた前の値(単位つきも外す)
+    gone = {x.replace(",", "") for x in (f.read_text(encoding="utf-8").split() if f.exists() else [])}
+    return sorted(x for x in tok(old) - tok(now) - {"0"} if x.replace("場面", "") not in gone)      # 0 は「0場面」と書き方が変わった
 
 
 def main():
@@ -284,6 +227,8 @@ def main():
     for r in mp: assert T[int(r["紙の行"]) - 1] == r["紙の文"], ("対応表の行が紙と違う", r["紙の行"])
     # v5 から来た行: プログラムの数と表の数を取り直す
     counts = O.counts(); old_bad = []; np_, nc = 0, 0
+    ubad, uv, real = U.run(D, write=False)
+    counts.update({k: (uv[k], "つないだ表") for k in ("k48", "k48n", "four", "broke3")})     # 古い表でなく、つないだ表の数で照らす
     asm = list(csv.DictReader((D / "owner_sheet_v6_assump.csv").open(encoding="utf-8")))
     ai = sum(a["分け"].startswith("AI") for a in asm); own = dict(n_all=str(len(asm)), n_ai=str(ai), n_doc=str(len(asm) - ai))
     for r in mp:
@@ -301,14 +246,12 @@ def main():
     bad += same_counts()
     wait, pbad = check_pending(); bad += pbad
     print("つないだ後に確かめる", len(wait)); [print("  ", w) for w in wait]
-    papers = [(n, (D / n).read_text(encoding="utf-8")) for n in ("OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md")]
     detail = (D / "OWNER_SHEET_v6_plain_detail.md").read_text(encoding="utf-8")
-    four = gate4(); bad += [("入るな4つの数が違う", n, w) for n, t in papers for i, w in enumerate(four) if w not in (t + (detail if i and n.endswith("plain.md") else ""))]
-    print("入るなの4つ(表から数えた):", four)
-    ob, words, reh = other_bad(papers, extra=detail); bad += ob
-    w69 = gate69(); bad += [("決め69の数が違う", n, w) for n, t in papers for w in w69 if w not in t]
-    print("決め69で変わる場面(表から数えた。K24・K41・逆向きの足):", w69)
-    print("ほかの入るな(表から数えた" + ("・稽古の表" if reh else "") + "):", words)
+    papers = [(n, (D / n).read_text(encoding="utf-8")) for n in ("OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md")]
+    bad += ubad
+    print("表から取る紙の数(" + ("本番の表" if real else "稽古の表") + "):", len(U.SPOTS), "か所、違い", len(ubad), ubad[:5])
+    hand = U.typed(D); print("表から取り直せていない「N場面」", len(hand), sorted({x[1] for x in hand}))
+    bad += [("手で打ったままの数", x[0], x[1]) for x in hand]
     lost3 = plain_lost(papers[1][1] + detail); bad += [("前の版の数が 2 つの紙に無い", x) for x in lost3]
     print("平易な紙 2 枚を合わせた数の抜け", len(lost3), lost3)
     where = []
@@ -337,9 +280,29 @@ def main():
     print("紙に無い番号", [w["番号"] for w in where if w["紙の文"] == "無し"])
     if "--break" in sys.argv:
         assert same_counts(1), "紙の数を 1 つずらしても止まらない"
-        assert any(w not in t for _n, t in papers for w in gate4(1)), "残りの場面数をずらしても止まらない"
-        assert other_bad(papers, 1, detail)[0], "ほかの入るなの数をずらしても止まらない"
-        assert any(w not in t for _n, t in papers for w in gate69(1)), "決め69の数をずらしても止まらない"
+        import shutil, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for f in D.glob("*"):
+                if f.is_file(): shutil.copy(f, tmp)
+            q = Path(tmp) / "OWNER_SHEET_v6_plain.md"; t = q.read_text(encoding="utf-8")
+            # 数の種類ごとに 1 つ、前の数(または違う数)を戻して止まるのを見る
+            for kind, key, now, old in (("分母", "n", uv["n"] + "場面のうち約", "1,621場面のうち約"), ("今の表の列", "four", uv["four"] + "場面しか", "157場面しか"),
+                                        ("表から毎回作り直す数", "surge", "、" + uv["surge"] + "場面が変わ", "、218場面が変わ"), ("足から数える数", "stop", uv["stop"] + "場面で利確", "274場面で利確"),
+                                        ("決めた時の比べ", "a04", uv["a04"] + "場面で答え", "495場面で答え"), ("決めた時のひげ", "k24", "出たかは" + uv["k24"], "出たかは451")):
+                assert t.count(now) == 1, ("試す場所が無い", kind, now)
+                q.write_text(t.replace(now, old), encoding="utf-8")
+                hit = [x for x in U.run(tmp)[0] if x[:3] == ("数が違う", q.name, key)]
+                assert hit, ("戻しても止まらない", kind)
+                print("止まった", kind, hit[0][3], "→ 正しくは", hit[0][4])
+            q.write_text(t + "\n試し:777場面\n", encoding="utf-8")
+            assert [x[1] for x in U.typed(tmp)] == ["777"], "手で打った数を足しても止まらない"
+            print("止まった 手で打った数を足す")
+            q.write_text(t, encoding="utf-8")
+            m2 = Path(tmp) / "owner_sheet_v6_map.csv"; mt = m2.read_text(encoding="utf-8")
+            assert "four=" + uv["four"] in mt
+            m2.write_text(mt.replace("four=" + uv["four"], "four=157", 1), encoding="utf-8")
+            assert any(x[0] == "対応表の数が違う" for x in U.run(tmp)[0]), "対応表の数を戻しても止まらない"
+            print("止まった 対応表の数")
         print("わざと変えた数で止まった" if bad else "止まらなかった"); sys.exit(0 if bad else 1)
     for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items), ("owner_sheet_v6_pairs.csv", pairs)):
         with (D / f).open("w", encoding="utf-8", newline="") as fh:

@@ -46,14 +46,14 @@ def context(mode):
     # 読み先は今の表。作り直しで名前が替わる表は step_ck_swap.py から取る
     SW = L("fxsw", "step_ck_swap.py"); cur = lambda n: tb(f"{n}.csv.gz")
     k14, wk, fr, gb4, fsn, ex = (cur(n) for n in (SW.K14T, SW.WK, SW.FR, SW.GB, SW.FS, SW.EXTRA))
-    p2, fs0, gbk = cur("step_fp2_cols"), cur("step_fs_cols"), cur("step_gb_k31")
+    p4, fs0, gbk = cur("step_fp4_d48"), cur("step_fs_cols"), cur("step_gb_k31")
     for n, c in (("K14_抜けた幅", "K14_抜けた幅pips"), ("K14_割った足", "K14_割った足"), ("K14_値段", "K14_main_値段")): x[n] = k14[c].copy()
     x["K24_時刻"] = wk.K24_時刻.str[:16]
     for n in ("戻りの始まり", "離れた足"): x[n] = fr[n].str[:16]
     x["K41_足の時刻"] = wk.K41_足の時刻.str[:16]
     x["K43_戻り足"] = fr.K43_戻って触れた足.copy(); x["K24_帯pips"] = fr.帯の幅_pips.copy(); x["K24_away_pips"] = ex.K24_離れた幅pips.copy()
     x["K40_足の時刻"] = gb4.K40_足の時刻.str[:16]; x["K40_先からの距離_pips"] = ex.K40_先からの距離.copy()
-    x["D48_理由"] = p2.D48_理由.copy()
+    x["D48_理由"] = p4.D48_理由.reindex(wk.index).fillna("")       # 表は足が違う行だけ(step_fp4_d48)
     for n in ("端", "500本", "1000本"): x["K31_" + n] = gbk["K31_" + n].copy()
     x["帯下"], x["帯上"] = gb4.K31_帯の下端.copy(), gb4.K31_帯の上端.copy()
     x["K31_始点_t"], x["K31_端_t"] = gb4.K31_波の始まりの時刻.str[:16], gb4.K31_波の終わりの時刻.str[:16]
@@ -301,7 +301,7 @@ CHECKS = [  # (不具合, 条件, 調べ方, 関数, 間違える関数, 満た�
  ("D36", "K14× の行に、割った足(絵の印の元)がある", "K14T の K14_割った足", c_d36, b_d36, "割った足を出す"),
  ("D39", "端の行に、500・1000 本に広げた始点が並んでいる", "step_gb_k31 K31_端・K31_500本・K31_1000本", c_d39_wide, b_d39w, "広げた始点の列"),
  ("D45", "K24○ は帯の外で閉じて離れ、その後に戻っている(決め 64)", "FR の離れた足・戻りの始まり", c_d45, b_d45, "離れていない ○ を直す"),
- ("D48", "K24○・K40○ で足が違う行は、理由の文がある", "step_fp2 D48_理由", c_d48_why, b_d48w, "三角の新しい K24 の行の理由の文(step_fp2 の作り直し)"),
+ ("D48", "K24○・K40○ で足が違う行は、理由の文がある", "step_fp4_d48 D48_理由", c_d48_why, b_d48w, "python3 -B code/step_fp4_d48.py で作り直す"),
  ("D48", "K40○ の行で、K41 が見た足は K40 の足", "WK の K41_足の時刻と GB の K40_足の時刻", c_d48_k41, b_d48k, "K41 を作り直す"),
  ("D48", "同じ帯で足が違う行は、選び方の違いが理由の文にある(設計者の決め: X3530 は今のまま)", "D48_理由 の「同じ帯」", c_d48_same, b_d48s, "理由の文"),
  ("D39", "始点と端の間に、端より 3 pips より先の値段が無い", "4 時間足の高値(安値)を始点から端の手前まで見る", c_k31_over, b_k31_over, "K31 の波の直し(BD の step_gb_k31)"),

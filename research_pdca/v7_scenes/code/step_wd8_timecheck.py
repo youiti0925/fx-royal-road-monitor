@@ -31,6 +31,10 @@ def main(broken=False):
     orig = J.module; J.module = lambda tab, name: types.SimpleNamespace(plain=lambda g, t: ({}, [])) if name == "step_ck_plainwhy" else orig(tab, name)
     got = J.build(TAB)[2]
 
+    once = {}
+    for r in pd.read_csv(TAB / "step_wd15_once.csv", dtype=str, keep_default_na=False).itertuples():
+        once[r.id, r.項目] = once.get((r.id, r.項目), "") + f" {r.越えた_utc} {r.初めて戻った_utc}"
+
     def full(s, entry):                       # 月日だけの時刻: 入る時刻より後にならない年
         t = utc(f"{entry.year}-{s}")
         return t if t <= entry + timedelta(days=1) else utc(f"{entry.year - 1}-{s}")
@@ -48,7 +52,8 @@ def main(broken=False):
         if k == "K42": take(fr5[i]["K42_確認の足の時刻"] + " " + fr5[i]["抜けの始まり"])
         if k in ("K25", "K33"): take(fs[i][f"{k}_理由"])
         if k == "K36": take(gb[i]["K36_理由"])
-        if k == "K40": take(gb[i]["K40_足の時刻"] + " " + gb[i]["K40_理由"])
+        if k == "K40": take(gb[i]["K40_足の時刻"] + " " + gb[i]["K40_理由"] + " " + wk[i]["K24_時刻"])
+        if k in ("K09", "K40") and (i, k) in once: take(once[i, k] + " " + gb[i]["K09_届いた物_時刻"])
         if k == "K54" and i in hill: take(hill[i])
         return out
 

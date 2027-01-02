@@ -40,3 +40,6 @@ research_pdca/v7_scenes/tables/step_dd9_after_1.csv.gz,f59cc6145376e593,2027-01-
 research_pdca/v7_scenes/tables/step_dd9_after_2.csv.gz,40e5075463d5628b,2027-01-02T06:20:26,入った後の記録。AI が別に書いた check_step_dd9_by_designer.py で 260 場面を作り直し、違い 0
 research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,708e55f2c3d81431,2027-01-02T06:26:42,決め 53 の理由の文を 8 行に足した版(書き方を「決め 53」にそろえた)。_v1 との違いは K38_理由 の 8 行だけで答えの列は 0 と AI が数えた
 research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,7a536f4727104a0b,2027-01-02T06:28:45,決め 85(線の向こう側で閉じた足は返した足に数えない)の版。_no85 との違いは 5 行(主 R1341 R2581)だけと AI が数えた。別の書き方は係が全 2892 行で違い 0
+research_pdca/v7_scenes/tables/step_fp4_k40part.csv.gz,8ded0096858e6433,2027-01-02T06:35:16,K24 の足 1 本を K40 の部品に通した答え。80 行(決め 85 の wk2 で作り直し)。AI が R1669 X0975 の文と数字を絵と照らした
+research_pdca/v7_scenes/tables/step_fp4_d48.csv.gz,18fdd47ef705b522,2027-01-02T06:35:16,K24 と K40 が別の足の 79 行。AI が wk2 と gb5 から数え直して同じ 79 行、文の型 2 つを絵と照らした
+research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,e447f987e5f224f2,2027-01-02T06:45:51,理由の文の最後の版(決め 83・85・86 と fs13 の決め 53 の文)。130140 行。AI が 7 場面の文と K09 の一度越えの 88 行の時刻・値段を gb5 と照らした

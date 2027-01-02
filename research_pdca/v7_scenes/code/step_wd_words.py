@@ -1014,7 +1014,7 @@ def jst_mark(s):
 def main(argv):
     if argv == ["--check"]: return check()
     import subprocess
-    for f in ("step_wd4_k54mark.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd9_wk.py"):            # K54 と K41 の材料を今の表で作り直す
+    for f in ("step_wd4_k54mark.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd15_once.py", "step_wd9_wk.py"):            # K54 と K41 の材料を今の表で作り直す
         subprocess.run([sys.executable, "-B", "-"], input=(HERE / "code" / f).read_text(), text=True, cwd=HERE / "code", check=True)
     read0, seen = pd.read_csv, {}
 
@@ -1063,7 +1063,7 @@ def main(argv):
         with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as z:
             head = "# 実験。観測専用 / 売買未使用。手順WD。45項目の理由を読める言葉にした。答えは変えていない。勝ち負けは無い。作り方 code/step_wd_words.py\n"
             z.write((head + out.to_csv(index=False)).encode())
-    for f in [HERE / "code" / n for n in ("step_wd_words.py", "step_wd6_new.py", "step_wd9_wk.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd4_k54mark.py", "step_ck_join3.py", "step_ck_swap.py")] + [TAB / "step_ck_plan3.csv", OUT]: seen[f.resolve()] = sha(f)
+    for f in [HERE / "code" / n for n in ("step_wd_words.py", "step_wd6_new.py", "step_wd9_wk.py", "step_wd11_mark.py", "step_wd12_k25.py", "step_wd13_neck.py", "step_wd15_once.py", "step_wd4_k54mark.py", "step_ck_join3.py", "step_ck_swap.py")] + [TAB / "step_ck_plan3.csv", OUT]: seen[f.resolve()] = sha(f)
     SHA.write_text("file,sha256\n" + "".join(f"{p.relative_to(HERE)},{h}\n" for p, h in sorted(seen.items())))
     names = re.compile(r"step_|K\d\d|\.csv|_[a-z]{2,}|列")
     empty = out[(out.理由_言葉.str.len() < 12)]

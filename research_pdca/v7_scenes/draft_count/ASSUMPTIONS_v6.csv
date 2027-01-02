@@ -3,7 +3,7 @@ item,value,basis,quote,where_used,資料,変えると変わる主の行,比べ�
 K01,味方と逆が同じ数は×,ai_assumption,,(表 step_ck_items:K01。作るプログラムの名前が表と違う=未確認); (表 step_ck_items:K01。作るプログラムの名前が表と違う=未確認); research_pdca/v7_scenes/code/step_cx2_trirows5.py(行は未確認),向きを記録して環境に使う(同数の扱いは無い),同じ数は○: 369行(×→○ 369、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表,
 K03,前後60分,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:1,60分と30分の両方(K04),前後30分: 18行(×→○ 18、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表,
 K06,ATR の3倍・24時間,ai_assumption,,research_pdca/v7_scenes/code/step_fa_cols.py:100,急落の時(数字は無い),2倍: 327行(×→○ 0、○→× 327、比べた主 1693) / 4倍: 167行(×→○ 167、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表,
-K09,線の幅=4時間足ATR の0.25倍(上の足の線と役割の帯。K09 の「届いた」と K40 の反転の足で同じ 1 つの数。決め75),ai_assumption,,research_pdca/v7_scenes/code/step_fa2_cols.py:1,届いた所(幅は無い),0.15倍: 102行(×→○ 0、○→× 102、比べた主 1693) / 0.5倍: 210行(×→○ 210、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表,
+K09,線の幅=4時間足ATR の0.25倍,ai_assumption,,research_pdca/v7_scenes/code/step_fa2_cols.py:1,届いた所(幅は無い),0.15倍: 102行(×→○ 0、○→× 102、比べた主 1693) / 0.5倍: 210行(×→○ 210、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表,
 K10,1円刻みのキリ番,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k10.py:1,キリ番(刻みは無い),2倍: 241行(×→○ 241、○→× 0、比べた主 1693) / 4倍: 251行(×→○ 0、○→× 251、比べた主 1693) / 50銭刻み: 496行(×→○ 0、○→× 496、比べた主 1693),,,ITEMS45_NOW の今の表,
 K10,場面の足(5分・15分)の ATR,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k10.py:1,ATR の3倍(足は無い),2倍: 241行(×→○ 241、○→× 0、比べた主 1693) / 4倍: 251行(×→○ 0、○→× 251、比べた主 1693) / 50銭刻み: 496行(×→○ 0、○→× 496、比べた主 1693),,,ITEMS45_NOW の今の表,
 K17・K18,触れの幅0.25倍・間4本,ai_assumption,,research_pdca/v7_scenes/code/step_fa_cols.py:45,端20本以上・触れ2回以上(幅は無い=K19),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表,
@@ -18,7 +18,7 @@ K34,間の振れ1.5倍,ai_assumption,,research_pdca/v7_scenes/code/step_fs9_cols
 K36,離れた=1倍・3本・3pips,ai_assumption,,research_pdca/v7_scenes/code/step_ea_k36.py:1; research_pdca/v7_scenes/code/step_cx2_trirows5.py(行は未確認),2回止まって強く抜ける(数字は無い),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表,
 K38,ゆるい幅0.5倍・旗の戻り100%,ai_assumption,,research_pdca/v7_scenes/code/step_fs9_cols.py:88,型を読める・読めないを書く,数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表,
 K39,4分の3・左右2本,ai_assumption,,research_pdca/v7_scenes/code/step_fs9_cols.py(行は未確認),形として認識(数字は無い),左右3本: 123行(○が+1 -122、比べた主 1690),step_fb5_k39:K39_左右2本_山谷→K39_左右3本_山谷,,ITEMS45_NOW の今の表,
-K40,入る直前の戻りの中の足だけ(決め4)。上の足の線と役割の帯の幅は K09 の行の数(決め75。前の±3pipsはやめた),ai_assumption,,research_pdca/v7_scenes/code/step_fg_k40.py:1,帯の中の反転の足(幅は無い),前の数え方: 78行(○が+78 -0、比べた主 1693) / 5pips: 43行(×→○ 43、○→× 0、比べた主 1693),step_fg_k40:K40_side→K40_前の主,,ITEMS45_NOW の今の表,
+K40,±3pips・入る直前の戻りの中の足だけ(決め4),ai_assumption,,research_pdca/v7_scenes/code/step_fg_k40.py:1,帯の中の反転の足(幅は無い),前の数え方: 78行(○が+78 -0、比べた主 1693) / 5pips: 43行(×→○ 43、○→× 0、比べた主 1693),step_fg_k40:K40_side→K40_前の主,,ITEMS45_NOW の今の表,
 K42,抜けてから入るまでのどの足でもよい,ai_assumption,,research_pdca/v7_scenes/code/step_fo_cols.py:113,確かめの足は実体ATR1倍以上(いつの足かは無い),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表,
 K43,深さを抜けた後の端から測る,ai_assumption,,(表 step_ck_items:K43。作るプログラムの名前が表と違う=未確認); (表 step_ck_items:K43。作るプログラムの名前が表と違う=未確認); research_pdca/v7_scenes/code/step_cx2_trirows5.py:121,深さ0.3〜1.0倍(測り始めは無い),深さ÷抜けた動きの高さ(線から一番離れた所まで)が0.3〜1.0倍: 366行(×→○ 132、○→× 234、比べた主 1658) / 深さ÷抜けた後に進んだ幅(抜けた足の終値から)が0.3〜1.0倍: 311行(×→○ 8、○→× 303、比べた主 1658) / 深さ÷5分足のATR が0.3〜1.0倍(場面の足のATRは今の形そのもの): 276行(×→○ 1、○→× 275、比べた主 1658),,,ITEMS45_NOW の今の表,
 K45,120本・20%・48本・0.2・10本,ai_assumption,,(表 step_ck_items:K45。作るプログラムの名前が表と違う=未確認); (表 step_ck_items:K45。作るプログラムの名前が表と違う=未確認); research_pdca/v7_scenes/code/step_cx2_trirows5.py(行は未確認),状態で読み分ける(しきいは K46 で所有者が決める),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表,
@@ -49,7 +49,7 @@ K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の�
 K29/K30 軸,2つ以上で○・値段の差は記録だけ,ai_assumption,,research_pdca/v7_items/code/items.py:551;research_pdca/v7_items/code/items.py:546,,数えていない,,,前の下書き(今の決まりと合うか未確認),
 K30/K29 同じ値段の幅(step_bd3),0.25ATR,ai_assumption,,research_pdca/v7_scenes/code/step_bd3_table.py:19,,数えていない,,,前の下書き(今の決まりと合うか未確認),
 K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,ai_assumption,,research_pdca/v7_items/code/items.py:597;research_pdca/v7_items/code/items.py:760,,数えていない,,,前の下書き(今の決まりと合うか未確認),
-K40 帯,場面の線±0.25ATR・上の足の線と役割の帯は K09 の行の幅(決め75)・入る直前の戻りの中の5分と15分の足(決め4),ai_assumption,,research_pdca/v7_items/code/items.py:706;research_pdca/v7_items/code/items.py:788,,数えていない,,,前の下書き(今の決まりと合うか未確認),
+K40 帯,場面の線±0.25ATR・K36±3pips・入る直前の戻りの中の5分と15分の足(決め4),ai_assumption,,research_pdca/v7_items/code/items.py:706;research_pdca/v7_items/code/items.py:788,,数えていない,,,前の下書き(今の決まりと合うか未確認),
 K24 戻りの帯,場面の線±0.25ATR・反転の足の決め方4通り,ai_assumption,,research_pdca/v7_items/code/items.py:711;research_pdca/v7_scenes/code/step_bb6_table.py:35,,数えていない,,,前の下書き(今の決まりと合うか未確認),
 K39 前のアプリと同じ点,同じ足の同じ山谷(最大1000本),ai_assumption,,research_pdca/v7_scenes/code/step_be_rows.py:80;research_pdca/v7_scenes/code/step_be_table.py:205,,数えていない,,,前の下書き(今の決まりと合うか未確認),
 K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,ai_assumption,,research_pdca/v7_checks/code/checks.py:209;research_pdca/v7_checks/code/checks.py:223,70/30 だけ CORE K45 の文。K46は所有者待ち,数えていない,,,前の下書き(今の決まりと合うか未確認),
@@ -193,23 +193,23 @@ K20 隣の足の触れ,隣り合う2本の足の山谷は、1回の触れと数�
 K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値が1本でもあれば「一度離れた」とする(離れた幅は0より大きければよい)。その後に帯へ届いた足を戻りと数える。理由: 幅の数字が資料に無いので足していない,ai_assumption,,research_pdca/v7_scenes/code/step_fr6_cols.py,CORE K24「ゾーン到達 + ローソク足の反転兆し確認後にエントリー」(離れる幅は無い),数えていない,,,items_text_break.csv K24 戻り,数なし: 幅の数字を足さないという決め
 抜けを確かめる足の種類,5分足だけで見る,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号28(状態: 決めた・所有者に見せる),
 今の値段に使う物,買値や売値の終値でなく、入る値段を使う(帯の中か外かを見る所),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号32(状態: 決めた),数なし: 使う値段の選び方だけ
-流れがはっきりしているか,場面の足の高安の流れと山谷の形が同じ向き(上か下)なら合格。向きは問わない,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号34(状態: 未),数なし: 合格にする形の選び方だけ
+流れがはっきりしているか,場面の足の高安の流れと山谷の形が同じ向き(上か下)なら合格。向きは問わない,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号34(状態: 済(判定は入っている。列「問1」だけ古いので替える。362)),数なし: 合格にする形の選び方だけ
 役割が変わった帯の選び方,重なる帯をまとめず1本ずつ見て、1本でも条件がそろえば合格。代表は入る値段に一番近い帯(同じなら狭い方),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号47(状態: 済(347)),
 三角で戻りがまだ無い時の反転の足,不合格でなく「まだ」にする,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号48(状態: 済(347)),
 帯の端ちょうどの終値,小数のまま比べる(整数に直さない),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号49(状態: 決めた),数なし: 比べ方の選び方だけ
 帯で止まった回数の数え始め,使う抜けより前に抜けて戻っていたら、戻りの後から数え直す。2回未満は不合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号50(状態: 済。決め 47 の答えは比べる列で残す(347)),
-日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号51(状態: 作業中),数なし: ほかの帯の決まりをそのまま当てる
-反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号52(状態: 作業中),
-見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号53(状態: 作業中),
-すぼまる2本の線の中,型として見ている2本の線がすぼまり、まだ抜けず間に居る時は収束の中と数える,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号54(状態: 作業中),
-逆向きの型のまだと不合格,味方と同じ。まだ抜けていない首の型にも形の条件を当て、抜け失敗は不合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号55(状態: 作業中),
-割れた帯,割れたかを先に見て、割れた帯は近い線に入れない。三角の平らな辺の4時間足の山谷は左右5本,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号56(状態: 作業中),
-利確の前後の大きい線,利確の前後3 pipsに、まだ越えられていない1時間足の山谷(左右5本)があっても合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号57(状態: 作業中),
-収束の中と数える三角,形が合う三角だけ収束の中と数える,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号60(状態: 作業中),
+日足の役割が変わった帯,ほかの足の帯と同じ決まりを全部当てる(足と値幅は日足),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号51(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),数なし: ほかの帯の決まりをそのまま当てる
+反転の足の長さの比べ方,体とひげは0.0001円の整数で比べる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号52(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+見る型の選び方,抜けだけでなく形も合う型を先に選ぶ。終わった三角は先に外す。無ければ今の順,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号53(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+すぼまる2本の線の中,型として見ている2本の線がすぼまり、まだ抜けず間に居る時は収束の中と数える,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号54(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+逆向きの型のまだと不合格,味方と同じ。まだ抜けていない首の型にも形の条件を当て、抜け失敗は不合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号55(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+割れた帯,割れたかを先に見て、割れた帯は近い線に入れない。三角の平らな辺の4時間足の山谷は左右5本,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号56(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+利確の前後の大きい線,利確の前後3 pipsに、まだ越えられていない1時間足の山谷(左右5本)があっても合格,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号57(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
+収束の中と数える三角,形が合う三角だけ収束の中と数える,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号60(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),
 ちょうどの値段・同じ距離の時,ちょうど0.001円の差は超えたに数えない。帯が同じ距離なら値段の低い帯を代表にする,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号61(状態: 済み),
-プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号62(状態: 作業中),数なし: コードの中身を文に写すだけで値は変えない
-前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号63(状態: 作業中),数なし: 探し始める所の選び方だけ
-線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号64(状態: 作業中),数なし: どの足で見るかの選び方だけ
+プログラムにだけあった細かい決め,戻りの先・波の向きと端・日足の波・戻りの取り方・止まったの幅などを文に書き写した(値は変えない。写した中身は1つずつ照らしていない),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号62(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),数なし: コードの中身を文に写すだけで値は変えない
+前の抜けを探し始める所,帯の山谷が確定する前でも、見る本数の初めから探す,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号63(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),数なし: 探し始める所の選び方だけ
+線から離れたを見る足,確かめた足か後の足の終値が帯の外にある時。戻りはその足より後から数える。無ければまだ,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号64(状態: 済(362 で 2 人が別々に照らし、つなぐ予定の表に入っている)),数なし: どの足で見るかの選び方だけ
 1回の止まりのまとめ方,3本より近い触れは1回。切る前の全部の足で一度だけまとめる,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号65(状態: 済(02:46 の版)),
 使う抜けを探し始める所,抜けと抜け返しも、見る本数の初めから探す(入る時刻までの足だけ),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号66(状態: 済(02:46 の版)),数なし: 探し始める所の選び方だけ
 持つ量の上限,1回に持つ量は元手の25倍まで。抑えない数も横に並べる,ai_assumption,,draft_count/PREREG_clean.md:74,,数えていない,,,draft_count/PREREG_clean.md:74,
@@ -240,6 +240,9 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 介入の帯より上の値段,値段が158.000以上の買いは不合格。上の端は置かず、162より上も不合格,doctrine,158-162帯 = 介入警戒、162超 = 介入リスク極大。…介入リスク帯ではロング(円売り)を控え,research_pdca/v7_guard/code/d05_06.py:138,,,数えていない,,資料(doctrine_v7 252行目)。今の表が使っている,
 ひげで数える反転の足の下限,ひげがその足の分足の普段の値幅の0.5倍以上の時だけ数える(決め33は取り消し),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号69(状態: 済),
 場面の足を1つにそろえる,どの項目も、場面を見つけた時の足1つ。入る時刻で線を選び直した足は使わない,ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号68(状態: 済(step_fa4_k14・step_it4_k45。替わったのは 2 場面だけ)),
-上の足が逆の時の4時間足の戻りの帯,4時間足の保つ向きが入る向きと逆なら使わない(様子見は今のまま。決め72),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号72(状態: 係に渡す),
-片側の長いひげの形,ひげが実体より長く(資料)、反対側のひげは長くない時だけ。下限は「ひげで数える反転の足の下限」の行。ピンバーの名はローソク足の型の倍率の行の倍率以上の物だけ(決め76),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号76(状態: 係に渡す),
-抜けた時刻で区切る所の足,どの項目も抜けの始まりの足(横の線の4条件と斜めの線も。決め77),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号77(状態: 係に渡す),
+上の足が逆の時の4時間足の戻りの帯,4時間足の保つ向きが入る向きと逆なら使わない(様子見は今のまま。決め72),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号72(状態: 済(絵 GB5_03 と AI の別計算)),
+片側の長いひげの形,ひげが実体より長く(資料)、反対側のひげは長くない時だけ。下限は「ひげで数える反転の足の下限」の行。ピンバーの名はローソク足の型の倍率の行の倍率以上の物だけ(決め76),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号76(状態: 済(絵 WK2_01)),
+抜けた時刻で区切る所の足,どの項目も抜けの始まりの足(横の線の4条件と斜めの線も。決め77),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号77(状態: 済(数えて 0 行)),
+もみ合いの帯がそばの役割の帯,外さない。重なりの割合は比べる列(決め84),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号84(状態: 済(絵 GB5_07)),
+向こう側で閉じた返しの足,線の帯の幅より外で、入る向きと逆の側に閉じた足は反転の足に数えない(決め85),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号85(状態: 済),
+8つの合図に全部賛成が無い,8つとも賛成の時だけ○、反対があれば×、反対は無く分からない物があれば分からない。○の数に入れない(決め86),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号86(状態: 決めた・所有者に見せる),
