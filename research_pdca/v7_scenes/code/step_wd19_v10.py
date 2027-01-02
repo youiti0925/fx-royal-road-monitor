@@ -32,8 +32,17 @@ def now_shape(s):
     return s
 
 
+def not_conv(why):
+    """決め 96: 収束する形でない 2 本(旗)の行の文。step_wd6_new の型に無い書き方なので、ここで作る。当てはまらなければ None。"""
+    m = re.fullmatch(r"抜け\(2本の線 (M5|M15|H1)足\)=対象外: 2 本の線の間にいるが、収束する形ではない\((.+?)\)ので見ない\(決め96\) / 収束の線=○\(足=(M5|M15|H1)、形=(.+?)、状態=収束なし\)", why)
+    if not m: return None
+    tf = {"M5": "5分足", "M15": "15分足", "H1": "1時間足"}
+    return f"収束の中は入らず抜けた方へ入る決まり。{tf[m[1]]}の2本の線は収束する形でないので見ない。{tf[m[3]]}の{m[4]}はすぼまる型でないので数えない→○"
+
+
 def said(clause):
     """文の一節が言っている答え。言い切れない一節は None。"""
+    if "収束する形でないので見ない" in clause: return "対象外"
     if "収束の形なし" in clause or "収束の形は無い" in clause or "数えない" in clause: return OK
     if "逆の線を" in clause or "逆へ抜けた" in clause: return NG
     if "入る向きへ" in clause or "抜けは確かめ済み" in clause: return OK
@@ -47,7 +56,7 @@ def check_k25(rows):
     """rows = [(id, 答え, 文, K25_理由)]。-> (違いの一覧, 言い切れず照らせない一節の数)。材料の =○×まだ と文の一節を順に照らし、全体の答えも照らす。"""
     bad, unsure = [], 0
     for i, a, s, why in rows:
-        parts = why.split(" / "); want = [m[1] for p in parts if (m := re.search(r"=(○|×|まだ)", p))]
+        parts = why.split(" / "); want = [m[1] for p in parts if (m := re.search(r"=(○|×|まだ|対象外)", p))]
         body = s.split("決まり。", 1)[-1].rsplit("→", 1)[0].replace("(日本時間)", ""); cl = [c for c in body.split("。") if c]
         if len(want) != len(parts) or len(cl) != len(want): bad.append((i, "材料の数と文の数が違う", len(want), len(cl))); continue
         for w, c in zip(want, cl):
@@ -77,11 +86,18 @@ def build():
         X[key] = {r["id"]: r for r in pd.read_csv(TAB / fn, comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     sp = importlib.util.spec_from_file_location("wd_fs9", H / "code/step_fs9_read.py"); sp.loader.exec_module(importlib.util.module_from_spec(sp))
     rows, off, cant = {}, collections.defaultdict(list), collections.Counter()
+    items, sl, W18 = ITEMS, {}, None
+    if (TAB / "step_sl_k23b.csv.gz").exists():               # K36 が替わって K23 を作り直した時は K23 の文も(斜めの線の行は step_wd18_v9.slope)
+        items = ITEMS + ("K23",); sp = importlib.util.spec_from_file_location("wd19_w18", H / "code/step_wd18_v9.py"); W18 = importlib.util.module_from_spec(sp); sp.loader.exec_module(W18)
+        sl = {r["id"]: r for r in pd.read_csv(TAB / "step_sl_k23b.csv.gz", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     for i in got["K01"]:
         c = W.C(i, got, X)
-        for k in ITEMS:
+        for k in items:
             if not got.get(k, {}).get(i): continue
-            s, again = W.F[k](c); s = W.plain(re.sub(r"\s+", " ", s).strip())
+            t = not_conv(newT["K25"][i]["K25_理由"]) if k == "K25" else None
+            if k == "K23" and (n := sl[i])["形"] == "e2" and n["場面の線の種類"] == "斜め": t = W18.slope(n)
+            s, again = (t, got[k][i]) if t else W.F[k](c)
+            s = W.plain(re.sub(r"\s+", " ", s).strip())
             if k == "K25": s = now_shape(s)
             s = W.jst_mark(s)
             if len(s) > W.LIMIT and "。" in s: s = s.split("。", 1)[1]
@@ -105,6 +121,11 @@ def main():
             if (out.at[p, "答え"], out.at[p, "理由_言葉"]) != (a, s): out.at[p, "答え"], out.at[p, "理由_言葉"] = a, s; n[k] += 1
         else: add.append(dict(id=i, 項目=k, 答え=a, 理由_言葉=s)); n[k] += 1
     out = pd.concat([out, pd.DataFrame(add)], ignore_index=True) if add else out
+    TIE = load("wd19_tie", "step_ck_tie.py"); at = {(i, k): p for p, (i, k) in enumerate(zip(out["id"], out["項目"]))}
+    for (i, k), (a, v) in TIE.read(TAB).items():
+        p = at[i, k]; assert out.at[p, "答え"] == a, ("答えが違う", i, k)
+        t = TIE.sentence(k, v, out.at[p, "理由_言葉"]); assert len(t) <= W.LIMIT, (i, k, len(t))
+        if t != out.at[p, "理由_言葉"]: out.at[p, "理由_言葉"] = t; n[k] += 1
     head = "# 実験。観測専用 / 売買未使用。手順WD19(v10)。v9 の K31・K27・K57・K09・K40・K25・K47・K50 の行を決め 92〜97 の表から作り直した。勝ち負けは無い。作り方 code/step_wd19_v10.py\n"
     (TAB / "step_wd_words_v10.csv.gz").write_bytes(gzip.compress((head + out.to_csv(index=False)).encode(), mtime=0))
     k = [(i, s) for (i, k), (_a, s) in rows.items() if k == "K25" and MORE in s]

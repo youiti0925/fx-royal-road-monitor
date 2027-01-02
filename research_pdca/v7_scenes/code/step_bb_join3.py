@@ -1,137 +1,237 @@
-"""BB の照らし 3: TABLE_SOURCES.csv の書き方だけを頼りに、つないだ表を元の表から作り直して 1 マスずつ比べる。
-つなぐプログラムは読まない・呼ばない。勝ち負けは読まない・計算しない。
-使い方: python3 -B step_bb_join3.py [つないだ表] [--break 列名]  違いがあれば終了コード 1。
-理由の列は TABLE_SOURCES.csv に書いていないので、答えの列と同じ元の表の「項目名_理由」と比べる(この決めは BB)。
-"""
-import csv, hashlib, os, sys
+"""実験。観測専用 / 売買未使用。手順BB join3(step_bb_join2 の写し + 決め 92〜97 の新しい表と決め 95): つなぎの「別の書き方」。step_ck_join3・step_ck_build・step_ck_stage2 のコードは使わない。
+1段目 = step_ck_plan3.csv の 項目・形・元の表・列・絞り、その上に新しい表(下の NEW)。2段目 = RULES_STAGE2_BY_DESIGNER.md と決めの表の文から。
+出力は scratchpad/bb_join3/ だけ。勝ち負けは読まない。
+python3 -B step_bb_join3.py [照らす表の道]"""
+import collections, csv, io, os, re, sys
+from pathlib import Path
 import pandas as pd
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SC = os.path.dirname(HERE)
-ROOT = os.path.dirname(os.path.dirname(SC))
-args = sys.argv[1:]
-brk = None
-if '--break' in args:
-    k = args.index('--break'); brk = args[k + 1]; del args[k:k + 2]
-path = args[0] if args else os.path.join(SC, 'tables', 'step_ck_items3.csv.gz')
+HERE = Path(__file__).resolve().parents[1]
+TAB = Path(os.environ.get("BB_TAB") or HERE / "tables")          # 稽古と同じ入力で照らす時だけ BB_TAB
+SC = Path("/tmp/claude-0/s/297670254253/scratchpad")
+OUT = SC / "bb_join3"
+WAIT, DK, OK, NG, YET = "材料待ち", "分からない", "○", "×", "まだ"
+_c = {}
 
 
-def read(p):
-    return pd.read_csv(p, comment='#', dtype=str, keep_default_na=False)
+def load(n):
+    if n not in _c:
+        p = next((TAB / f"{n}{s}" for s in (".csv.gz", ".csv") if (TAB / f"{n}{s}").exists()), None)
+        x = pd.read_csv(p, comment="#", dtype=str, keep_default_na=False) if p else None
+        add = TAB / f"step_dw6_add4__{n}.csv"
+        if x is not None and add.exists():
+            y = pd.read_csv(add, comment="#", dtype=str, keep_default_na=False)
+            x = pd.concat([x, y[~y.id.isin(x.id)]], ignore_index=True).fillna("")
+        if x is not None and n == "step_fa_cols":            # 増えた 4 行の列は step_fa2_add4(その表の 1 行目の文。設定の表には無い)
+            y = load("step_fa2_add4").set_index("id")
+            for k in set(y.columns) & set(x.columns):
+                m = x.id.isin(y.index) & (x[k] == ""); x.loc[m, k] = x.id[m].map(y[k])
+        _c[n] = x
+    return _c[n]
 
 
-J = read(path).set_index('id', drop=False)
-assert J.index.is_unique
-R = list(csv.DictReader(open(os.path.join(SC, 'TABLE_SOURCES.csv'), encoding='utf-8-sig')))
-S, bad_sha = {}, []
-for r in R:
-    s = r['source']
-    if not s or ';' in r['key']:
-        continue
-    if s not in S:
-        f = os.path.join(ROOT, s)
-        h = hashlib.sha256(open(f, 'rb').read()).hexdigest()
-        if not h.startswith(r['sha256']):
-            bad_sha.append(s)
-        S[s] = read(f)
-        assert S[s]['id'].is_unique or 'rh3_tri4' in s or 'fs8_names' in s, s
-        if S[s]['id'].is_unique:
-            S[s] = S[s].set_index('id', drop=False)
-if brk:
-    i = J.index[7]
-    J.loc[i, brk] = J.loc[i, brk] + '壊'
-
-shape = J['形']
-cover = {}
-out = []   # (id, column, joined, source value, source)
+def col(n, c):
+    x = load(n)
+    assert x is not None and c in x.columns, (n, c)
+    return dict(zip(x.id, x[c]))
 
 
-def cmp(col, ids, src, scol):
-    t = S[src]
-    miss = ids.difference(t.index)
-    for i in miss:
-        out.append((i, col, J.at[i, col], '(元の表に行が無い)', src))
-    ids = ids.difference(miss)
-    a, b = J.loc[ids, col], t.loc[ids, scol]
-    for i in ids[(a.values != b.values)]:
-        out.append((i, col, a[i], b[i], src))
+# 新しい表(step_ck_swap の名前)と、後の決めで答え直した表。項目 -> (表, 列)。全部の形に当てる
+NEW = {**{k: ("step_gb4_cols", f"{k}_新") for k in ("K09", "K31", "K36", "K40")},
+       "K09_main_届いた物": ("step_gb4_cols", "K09_届いた物_新"), "軸_戻り距離pips": ("step_gb4_cols", "軸_戻り距離pips"), "軸_役割の線距離pips": ("step_gb4_cols", "軸_役割の線距離pips_新"),
+       **{k: ("step_fs12_cols", f"{k}_main") for k in ("K25", "K33", "K34", "K38", "K39")},
+       **{k: ("step_fs12_cols", k) for k in ("K25_内訳", "K25_state", "K38_name", "K38_side", "K38_kind", "K38_型の向き", "K38_入る向きと型の向きが同じ", "型の線までATR", "K33_main_状態", "軸_型の近さ")},
+       "K38_main": ("step_fs12_cols", "K38_main"),
+       **{k: ("step_fr7_cols", k) for k in ("K24", "K28", "K41")}, "K43": ("step_fr8_cols", "K43"),
+       "K20": ("step_tr3_cols", "K20"), "K23": ("step_tr3_cols", "K23_新"), "K57": ("step_tr3_cols", "K57"),
+       "K06": ("step_tr4_k06k01", "K06_新"), "K01": ("step_tr4_k06k01", "K01_新"), "K01_味方の数": ("step_tr4_k06k01", "K01_味方の数"), "K01_逆の数": ("step_tr4_k06k01", "K01_逆の数"),
+       "K18": ("step_it3_cols", "K18_新"), "K45": ("step_it3_cols", "K45_新"), "平均線": ("step_it3_cols", "平均線_新"), "問4": ("step_it3_cols", "問4_新"),
+       "K27": ("step_fr5_brk", "K27_main"), "K42": ("step_fr5_brk", "K42_main"), "K22": ("step_tr_k23k22", "K22_新"),
+       "K41_name": ("step_fr7_cols", "K41_name"), "K24_cross": ("step_fr7_cols", "K24_cross"), "K40_先からの距離": ("step_ck_extra", "K40_先からの距離")}
+# 決め 68(step_fa4_k14・step_it4_k45)・決め 69(step_wk1_cols)。表の 1 行目の文が言う差し替え
+NEW.update({"K14": ("step_fa4_k14", "K14_main"), "K14_抜けた幅pips": ("step_fa4_k14", "K14_抜けた幅pips"), "K45": ("step_it4_k45", "K45_新"), "K18": ("step_it4_k45", "K18_新"),
+            "平均線": ("step_it4_k45", "平均線_新"), "問4": ("step_it4_k45", "問4_新"), "K24": ("step_wk1_cols", "K24"), "K41": ("step_wk1_cols", "K41"),
+            "K41_name": ("step_wk1_cols", "K41_name"), "K24_cross": ("step_wk1_cols", "K24_cross"), "逆向きの足": ("step_wk1_cols", "逆向きの足_新")})
 
 
-items = []
-LONG, long_cols = {}, set()
-for r in R:
-    c = r['column']
-    if c.startswith('入力:') or not r['source']:
-        continue
-    if ';' in r['key']:                         # 長い形(id と項目の組で 1 行)
-        f = os.path.join(ROOT, r['source'])
-        if not hashlib.sha256(open(f, 'rb').read()).hexdigest().startswith(r['sha256']):
-            bad_sha.append(r['source'])
-        if r['source'] not in LONG:
-            LONG[r['source']] = read(f)
-        k, v = r['key'].split(';')[1].split('=')
-        t = LONG[r['source']]; t = t[t[k] == v].set_index('id')[r['source_column']]
-        assert t.index.is_unique and not len(J.index.difference(t.index)), c
-        a = J[c]; b = t.loc[J.index]
-        for i in J.index[a.values != b.values]:
-            out.append((i, c, a[i], b[i], r['source']))
-        long_cols.add(c)
-        continue
-    assert r['key'] == 'id'
-    w = r['where'].split('=', 1)[1]
-    ids = J.index[shape == w]
-    cover.setdefault(c, set()).add(w)
-    cmp(c, ids, r['source'], r['source_column'])
-    items.append((c, w, ids, r['source'], r['source_column']))
-print('長い形の出どころで照らした理由の列', len(long_cols))
-assert all(v == set(shape) for v in cover.values()), 'TABLE_SOURCES に書いていない形がある'
+# 決め 69 の後の表(つないだ時の TABLE_SOURCES.csv の出どころに合わせた。2026-01-02)
+NEW = {k: (("step_gb5_cols", c) if t == "step_gb4_cols" else ("step_fs13_cols", c) if t == "step_fs12_cols" else ("step_wk2_cols", c) if t == "step_wk1_cols" else (t, c)) for k, (t, c) in NEW.items()}
+NEW.update({"K23": ("step_sl_k23", "K23"), "K41_足の時刻": ("step_wk2_cols", "K41_足の時刻"), "線を終値で抜けた": ("step_gb5_cols", "線を終値で抜けた_新"),
+            "逆向きの足_line_理由": ("step_wk2_cols", "逆向きの足_理由")})
 
-import re
-K = [c for c in cover if re.fullmatch(r'K\d\d', c)]
-# 理由の列
-reason_cols = [c for c in J.columns if c.endswith('_理由') or c.endswith('_内訳')]
-unused = {r['column'] for r in R if not r['source'] and r['one_answer_reason'].startswith('使わない')}
-print('使わないと書いてある理由・内訳の列', len(unused), '/ 出どころも「使わない」も無い列', [c for c in reason_cols if c not in unused and c not in long_cols])
-nosrc = {}
-done = 0
-for c, w, ids, src, scol in items:
-    for suf in ('_理由', '_内訳'):
-        rc = c + suf
-        if rc not in J.columns or rc in long_cols or rc in unused:
+# 決め 92・93・94・96・97 の新しい表。表がある物だけ当てる(列が無い物は前の表のまま)
+def _has(n): return (TAB / f"{n}.csv.gz").exists()
+
+
+if _has("step_gb6_cols"): NEW = {k: (("step_gb6_cols", c) if t == "step_gb5_cols" else (t, c)) for k, (t, c) in NEW.items()}
+if _has("step_bi57_cols"): NEW["K57"] = ("step_bi57_cols", "K57")
+if _has("step_bi27_cols"): NEW["K27"] = ("step_bi27_cols", "K27_main")
+if _has("step_bi25_cols"): NEW.update({"K25": ("step_bi25_cols", "K25_main"), "K25_内訳": ("step_bi25_cols", "K25_内訳"), "K25_state": ("step_bi25_cols", "K25_state")})
+if _has("step_sl_k23b"): NEW["K23"] = ("step_sl_k23b", "K23")
+
+# 記録の列: つなぐ側と同じ元に(答えと同じ表の理由・決め 44 / K31 を決めた表)
+NEW.update({"問4_理由": (NEW["問4"][0], "問4_理由"), "K31_端": ("step_gb6_k31d" if _has("step_gb6_k31d") else "step_gb_k31", "K31_端")})
+
+
+def rename_types(D):
+    """型の抜けの理由(記録の列)の型の名前を step_fs8_names の新しい名前に(初めに出る名前だけ)。"""
+    t = pd.read_csv(TAB / "step_fs8_names.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    at = {}
+    for i, a, b in zip(t["id"], t["前の名前"], t["新しい名前"]): at.setdefault((i, a), b)
+    def one(i, v):
+        m = re.search("上昇三角|下降三角|対称三角|上昇ウェッジ|下降ウェッジ", v)
+        return v[:m.start()] + at.get((i, m[0]), m[0]) + v[m.end():] if m else v
+    D["型の抜けの理由"] = [one(i, v) for i, v in zip(D["id"], D["型の抜けの理由"])]
+
+
+def first_stage():
+    L = [l for l in open(TAB / "step_ck_plan3.csv", encoding="utf-8") if not l.startswith("#")]
+    P = list(csv.DictReader(io.StringIO("".join(L))))
+    alias = {r["項目"]: r["元の表"] for r in P if r["種類"] == "別名"}
+    base_name = next(r["元の表"] for r in P if r["種類"] == "土台")
+    M = load(base_name); base = M.set_index("id").to_dict("index")
+    rows = {i: {"id": i, "形": f} for i, f in zip(M.id, M["形"])}
+    src = {}
+    for r in P:
+        if r["種類"] not in ("答え", "値"):
             continue
-        if rc in S[src].columns:
-            cmp(rc, ids, src, rc); done += 1
-        else:
-            nosrc.setdefault((rc, src), []).append(w)
-# 元の表に同じ名前が無い理由の列は、どの元の表のどの列と全マス同じかを探して出す(出どころの記録が無い所)
-guess = {}
-for (rc, src), ws in nosrc.items():
-    for w in ws:
-        ids = J.index[shape == w]
-        a = J.loc[ids, rc].values
-        hit = None
-        for s, t in S.items():
-            if t.index.name != 'id' or len(ids.difference(t.index)):
-                continue
-            for x in t.columns:
-                if x.startswith(rc.rsplit('_', 1)[0]) and x.endswith(rc.rsplit('_', 1)[1]) or x == rc:
-                    if (t.loc[ids, x].values == a).all():
-                        hit = (os.path.basename(s), x); break
-            if hit:
-                break
-        guess.setdefault((rc, hit, int((a != '').sum()) > 0), []).append(w)
+        item, f, t, c, cond = r["項目"], r["形"], r["元の表"], r["列"], r["絞り"]
+        t = base_name if t == "@土台" else alias.get(t, t)
+        if item in NEW:
+            t, c, cond = *NEW[item], ""
+        look = {}
+        for n in t.split("+"):
+            x = load(n)
+            if x is None or c not in x.columns: continue
+            if cond:
+                k, v = cond.split("=", 1)
+                if k != "形" and k in x.columns: x = x[x[k] == v]
+            for i, v in zip(x.id, x[c]): look.setdefault(i, v)
+        src.setdefault(item, set()).add(f"{t}:{c}")
+        for i, x in rows.items():
+            if x["形"] == f: x[item] = look.get(i, WAIT)
+    for i, x in rows.items():
+        for k, (n, c) in NEW.items():                       # 設定の表に行の無い項目・列
+            if k not in x: x[k] = col(n, c).get(i, WAIT)
+    rh = load("step_rh3_tri4")                              # 手順RH3: 三角で調べずに ○ だった K22・K52・K54(決まりの文は無い)
+    diff = collections.Counter()
+    for i, k, v in zip(rh.id, rh["項目"], rh["答え"]):
+        if rows[i].get(k) != v:
+            diff[k] += 1
+            if k != "K22": rows[i][k] = v
+    print("RH3 の表と今の値の違い", dict(diff), "(K22 は後の決め 18 の表を使う)")
+    return rows, base, P, src
 
-print('sha256 の違い', bad_sha)
-print('行', len(J), '45 項目の答えの列', len(K), 'TABLE_SOURCES の列', len(cover), 'x 形', len(items))
-print('理由・内訳の列: 表に', len(reason_cols), '本。同じ元の表で照らした', done, '組')
-for k, v in sorted(guess.items(), key=str):
-    print('  出どころの記録なし', k[0], v, '全マス同じ列' if k[1] else '同じ列が見つからない', k[1] or '', '' if k[2] else '(空)')
-never = [c for c in reason_cols if c not in unused | long_cols and not any(c in (x + '_理由', x + '_内訳') for x in cover)]
-print('  項目の列が TABLE_SOURCES に無い理由の列', never)
-print('違いのマス', len(out))
-df = pd.DataFrame(out, columns=['id', 'column', 'joined', 'source_value', 'source'])
-if len(df):
-    print(df.groupby(['column', 'source']).size().to_string())
-    df.to_csv(os.environ.get('BB_OUT', '/tmp/bb_join3_diff.csv'), index=False)
-    print(df.head(5).to_string())
-sys.exit(1 if out or bad_sha else 0)
+
+def f(v):
+    try: return float(v)
+    except (ValueError, TypeError): return None
+
+
+def agree(v):
+    return v if v in (OK, NG, WAIT) else DK
+
+
+def both_ok(a, b):
+    return NG if NG in (a, b) else OK if a == b == OK else WAIT if WAIT in (a, b) else DK
+
+
+def second_stage(x, base, T):
+    i = x["id"]; a = lambda k: x.get(k, WAIT); o = {}
+    A = f(T["atr"].get(i, ""))
+    def near(k):
+        d = f(a(k)); return d is not None and A is not None and abs(d) <= A + 1e-9
+    o["ax_fib"] = OK if a("K31") == OK and near("軸_戻り距離pips") else NG
+    o["ax_pat_m162"] = OK if a("K33") == OK and a("軸_型の近さ") == OK else NG
+    o["ax_flip"] = OK if a("K36") == OK and near("軸_役割の線距離pips") else NG
+    n = [o["ax_fib"], o["ax_pat_m162"], o["ax_flip"]].count(OK)
+    o["axis_n"] = str(n); o["K29"] = OK if n == 3 else NG; o["K30"] = OK if n >= 2 else NG
+    o["item_n"] = str([a("K31"), a("K33"), a("K36")].count(OK))
+    reach = a("K09_main_届いた物")
+    o["届いた線"] = WAIT if reach == WAIT else OK if any(x and "戻りの帯" not in x for x in reach.split("、")) else NG      # 決め 95: 戻りの帯のほかは全部、支え・抵抗
+    o["逆の型"] = T["gyaku"].get(i, WAIT)
+    nl = NG if a("線を終値で抜けた") == OK else DK
+    nomat = a("戻りの先") == NG and a("線を終値で抜けた") != OK
+    o["線なしの答え"] = "" if o["届いた線"] == OK else nl
+    sr = OK if OK in (o["届いた線"], a("K36")) else nl
+    k08, same = a("K08"), a("上の同じ向き"); opp = T["opp"].get(i, WAIT)
+    if k08 == NG: up = NG if opp == "有" else DK
+    else: up = OK if k08 == same == OK else DK
+    k15 = a("K15"); dow = agree(k15)
+    gy = o["逆の型"] == OK
+    kata = OK if a("K33") == OK and not gy else NG if gy and a("K33") != OK else DK
+    pro = OK in (a("K40"), a("K42")); con = a("逆向きの足") not in ("無し", DK, "", WAIT)
+    candle = OK if pro and not con else NG if con and not pro else DK
+    k45 = a("K45"); ind = k45 if k45 in (OK, NG) else DK
+    y, m = f(a("K01_味方の数")), f(a("K01_逆の数"))
+    fund = OK if y > m else NG if m > y else DK
+    k53 = a("K53"); loss = OK if k53 == OK and base[i]["2倍以上"] == OK else NG
+    o["損切りの位置"] = loss
+    eight = [up, dow, sr, kata, candle, ind, fund, loss]
+    for k, v in zip(["K47_上の足の向き", "K47_ダウの形", "K47_支え・抵抗", "K47_型", "K47_ローソク足", "K47_指標", "K47_ファンダ", "K47_損切りの位置"], eight):
+        o[k] = v
+    o["K47"] = OK if all(v != "" for v in eight) else WAIT
+    o["K47_賛成の数"], o["K47_反対の数"], o["K47_分からない数"] = (str(eight.count(v)) for v in (OK, NG, DK))
+    o["K48_反対が0"] = OK if NG not in eight else NG
+    o["K48"] = NG if NG in eight else DK if any(v != OK for v in eight) else OK
+    osc_raw = a("オシレーター"); osc = osc_raw if osc_raw in (OK, NG) else DK
+    five = [both_ok(dow, up), OK, agree(a("平均線")), osc, candle]
+
+    def k49(v, raw_osc):
+        yes = v.count(OK); rest = sum(YET in e or e == WAIT for e in v[:3] + [raw_osc] + v[4:])
+        return OK if yes >= 3 else NG if yes + rest < 3 else DK
+    o["K49"] = k49(five, osc_raw)
+    o["K49_ダウ場面だけ"] = a("ダウ")
+    o["K49_line2_文の形"] = k49([five[0], o["届いた線"]] + five[2:], osc_raw)
+    k43 = a("K43")
+    q1 = OK if T["flow"][i] == T["shape"][i] and T["flow"][i] in ("上", "下") else NG
+    q2 = OK if OK in (sr, k43) else DK if nomat else YET if k43 == YET else NG
+    q3 = both_ok(up, dow)
+    q5 = OK if OK in (a("K36"), candle) else NG
+    qs = [q1, q2, q3, q5, k53]
+    o["K50_問1"] = q1
+    o["K50"] = NG if NG in qs else YET if YET in qs else DK if any(q != OK for q in qs) else OK
+    return o
+
+
+def build():
+    rows, base, P, src = first_stage()
+    fa = load("step_ck_facts_all")
+    T = dict(atr=col("step_ea_axes", "atr_h1_pips"), gyaku=col("step_fs13_cols", "逆の型_main"), opp=col("step_k47_facts", "K47_上の逆"),
+             flow=col("step_q1_flow", "場面の足の流れ"), shape=col("step_q1_flow", "場面の足の形"))
+    made = None
+    for i, x in rows.items():
+        o = second_stage(x, base, T)
+        made = made or list(o)
+        x.update(o)
+    D = pd.DataFrame(list(rows.values())); D[[c for c in D.columns if c.startswith("K49_line2")]] = D[[c for c in D.columns if c.startswith("K49_line2")]].fillna(""); D = D.fillna(WAIT).replace({"K49_line2": {WAIT: ""}})
+    rename_types(D)
+    OUT.mkdir(exist_ok=True)
+    D.to_csv(OUT / os.environ.get("BB_OUT", "bb_items.csv.gz"), index=False, compression={"method": "gzip", "mtime": 0})
+    return D, P, src, made
+
+
+def compare(D, P, path):
+    O = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False).set_index("id"); D = D.set_index("id")
+    F32 = set(re.findall(r"\b(?:BL|R|X)\d{4}(?:_cf)?\b", (HERE / "FINAL32.md").read_text()))
+    last = {b.replace("_cf", "") for b in F32}
+    assert set(D.index) == set(O.index), (len(D), len(O))
+    O = O.loc[D.index]
+    items = [k for k in dict.fromkeys(r["項目"] for r in P if r["種類"] in ("答え", "値", "二段")) if re.fullmatch(r"K\d\d", k)]
+    kinds = {"45項目": items, "ほかの列": [c for c in D.columns if c in O.columns and c not in items and c != "形"]}
+    print("項目数", len(items), "相手に無い項目", [k for k in items if k not in O.columns], "自分に無い", [k for k in items if k not in D.columns])
+    main = O.index.to_series().map(lambda i: i.replace("_cf", "") not in last)
+    for name, ks in kinds.items():
+        res = []
+        for k in ks:
+            d = (D[k] != O[k]) & main
+            n32 = int(((D[k] != O[k]) & ~main).sum())
+            if d.any() or n32:
+                res.append(k)
+                print(name, k, "違い", int(d.sum()), "最後の20", n32, dict(collections.Counter(zip(D[k][d], O[k][d])).most_common(4)), list(d[d].index[:3]))
+        print(name, "違いのある列", len(res), "/", len(ks))
+
+
+if __name__ == "__main__":
+    D, P, src, made = build()
+    compare(D, P, sys.argv[1] if len(sys.argv) > 1 else SC / "repocopy/research_pdca/v7_scenes/tables/step_ck_items3.csv.gz")

@@ -377,11 +377,13 @@ def newer(tab, P, ids, bad, before=None):
         if USED[name] is None: bad.append(f"新しい表 {name} がまだ無い(要る列 {'・'.join(cols)})")
         if t is not None:
             for x in rows("K31", full): x.update(元の表=name, 列="K31_main", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=name, 理由の列="K31_main_理由", 理由の答えの列="K31_main")
+            dn = SW.K31D                                             # 内訳の列の出どころ(無い間は name と同じ)
+            if dn != name: open_(dn, SHAPES, cols[2:3] + cols[4:])
             for sh in full:
                 value("軸_戻り距離pips", sh, name, "軸_戻り距離pips", "軸の材料。K31 を決めた帯までの距離")
-                value("K31_端", sh, name, "K31_端", "確かめ用")
-                for c in ("K31_始点", "K31_帯下", "K31_帯上"): value(c, sh, name, c, "記録の列")
-                for k, c in deep: value(k, sh, name, c, "比べる列。○×の数・判定に入れない")
+                value("K31_端", sh, dn, "K31_端", "確かめ用")
+                for c in ("K31_始点", "K31_帯下", "K31_帯上"): value(c, sh, dn, c, "記録の列")
+                for k, c in deep: value(k, sh, dn, c, "比べる列。○×の数・判定に入れない")
             P[:] = [x for x in P if not (x["項目"] == "K31" and x["種類"] == "照合")]   # 軸の古い表の K31 とは照らさない(軸は 2 段目で作る)
         name = "step_gb_dep"          # K09 の 3 列と K40 の列は全行。K40 の主は K40_side2(K31 と同じ始点・失効の帯)
         cols = ("K09_main", "K09_理由", "K09_main_届いた物", "K40_side2", "K40_side2_理由")
@@ -435,7 +437,7 @@ def newer(tab, P, ids, bad, before=None):
             for sh in full:
                 if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
                 was = before[k]
-                of = {SW.K57T: SW.TR3_BEFORE, SW.K27T: {"K27": ("step_fr5_brk", "K27_main")}, SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE, SW.K43T: SW.K43_BEFORE}.get(name)
+                of = {SW.K57T: SW.TR3_BEFORE, SW.K27T: {"K27": ("step_fr5_brk", "K27_main")}, SW.K25T: {"K25": (SW.FS, "K25_main")}, SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE, SW.K43T: SW.K43_BEFORE}.get(name)
                 if of:                                              # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
                     o, c = of[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
                 if name in SW.PRIOR and not k.startswith("ax_"):       # 置き直した表の _前 は、1 つ前の版(PRIOR)の答え
@@ -481,6 +483,15 @@ def newer(tab, P, ids, bad, before=None):
     for x in P:                           # 決め 95: 届いた線は種類で拾う
         if x["項目"] == "届いた線" and x["種類"] == "二段": x["元の表"] = "step_ck_stage3"
     return P
+
+
+def tie_break(tab, got):
+    """決め 92 で向きの字だけ替わる K07・K13 の内訳(部品 step_ck_tie)。"""
+    T = module(tab, "step_ck_tie")
+    for (i, k), (a, v) in T.read(tab).items():
+        if got.get(k, {}).get(i) != a: raise ValueError(f"{k} の答えが step_bi_tie_diff と違う {i}")
+        c = got.get(f"{k}_内訳")
+        if c and c.get(i): c[i] = T.breakdown(k, v, c[i])
 
 
 TYPES = "(上昇三角|下降三角|対称三角|上昇ウェッジ|下降ウェッジ)"
@@ -829,6 +840,7 @@ def build(tab, nxt=True):
     keep_reason(got, before)
     drop_stale_reason(got)
     rename_text(tab, got)
+    tie_break(tab, got)
     check_rh3(tab, ids, got, bad)
     for (k, shape), res in second(tab, P, ids, got, bad).items():
         p = next(x for x in P if x["種類"] == "二段" and x["項目"] == k and x["形"] == shape)

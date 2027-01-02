@@ -3,13 +3,14 @@
 場所: `cd research_pdca/v7_scenes/code`。重い物は 1 つずつ。時間は作り物での稽古の実測(本物は未実測。読む物が増える分、長くなる)。
 段ごとの読む表・出す表・止まる条件は `tables/step_rh2_list.csv`。図(流れの分かれ道)はプログラムが無いので、この中に無い。
 
-## 数える前(所有者の承認の後)
+## 数える前
 | 順 | 命令 | 時間 |
 |---|---|---|
-| a | `python3 -B step_ok_pack.py build ../../oudo1`(この後コミット) | 未実測 |
-| b | `python3 -B step_ok_pack.py ok M番号 ../../oudo1`(M番号=所有者の返事。この後コミット) | 未実測 |
-| c | `python3 -B ../../../scripts/study_gate.py ../../oudo1` | 未実測 |
-| d | `python3 -B royal_freeze_by_designer.py 2575`(封。この後コミット。数が違えば止まる) | 数秒 |
+| a | `python3 -B step_ok_pack.py build ../../oudo1` | 未実測 |
+| b | `python3 -B royal_freeze_by_designer.py 2575`(封。数が違えば止まる)。a と b をコミット | 数秒 |
+| c | 所有者に確認の紙と絵を見せ、返事を原文のまま秒までの時刻付きで `owner_messages.txt` に書く | - |
+| d | `python3 -B step_ok_pack.py ok M番号 ../../oudo1`(M番号=所有者の返事。この後コミット) | 未実測 |
+| e | `python3 -B ../../../scripts/study_gate.py ../../oudo1`(PASS でなければ数えない) | 未実測 |
 
 ## 数える(1 回だけ)
 | 順 | 命令 | 時間(稽古) |
@@ -34,6 +35,8 @@
 | 11-1 | `python3 -B step_rv_tables.py --許し 王道を1回数えた後` | 10〜100 秒 |
 | 11-2 | `python3 -B step_rv_m1.py --許し 王道を1回数えた後` | 30 秒〜4 分 |
 | 11-3 | `python3 -B step_rv_pics.py --許し 王道を1回数えた後 --ページ 1-100`(101-200、…と続ける) | 12 枚で 34 秒。全部(約 430 枚・約 110MB)で 20 分〜1.5 時間 |
+| 12-1 | `python3 -B step_iz_compare.py outcomes 秒 --作業 DIR`(案の比べ。済むまで同じ命令を繰り返す。DIR は repo の外) | 1 分ずつ |
+| 12-2 | `python3 -B step_iz_compare.py compare --作業 DIR`(1 回だけ。`tables/IZ_COMPARE*` をコミット) | 未実測 |
 
 報告は 1 の中で作られる(`ROYAL1_RESULT.json`)。別の命令は無い。
 

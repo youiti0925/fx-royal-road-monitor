@@ -68,3 +68,4 @@ research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T1
 research_pdca/v7_scenes/tables/step_bi27_cols.csv.gz,211c0eebb2ffa325,2027-01-02T11:56:18,AI 本人の別計算(首の線 387 行)と問 3・K27 とも違い 0。首以外は変化なし
 research_pdca/v7_scenes/tables/step_bi57_cols.csv.gz,e98b7d58479e7fd3,2027-01-02T11:56:18,今の表と違うのは主 2 行だけ(X3033 X3318)。AI 本人の別計算と同じ
 research_pdca/v7_scenes/tables/step_bi25_cols.csv.gz,38377afb086254ff,2027-01-02T11:56:18,今の表と違うのは K25 の 3 行だけ(X1822 X1824 X1825)
+research_pdca/v7_scenes/tables/step_gb6_cols.csv.gz,ccec9e5bf516b9af,2027-01-02T12:07:48,K31 は AI 本人の別計算 188 行と向き・始まり・先・深さが同じ。K09 の 4 行は別の人の計算と同じ。K36 の主 3 行は 1 時間足を読んで決まりどおり

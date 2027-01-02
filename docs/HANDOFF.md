@@ -47,9 +47,10 @@
 
 | 動いている係(Sonnet) | 仕事 |
 |---|---|
-| BD aefba7212e596130d | 決め 92・93・97 で K31 K09 K40 K29 K30 K36(`step_gb6`) |
-| BQ a2dcf1cf54b5a9cea | つなぎ直しの稽古(`scratchpad/join91/j4_run.sh`)・理由の文 v10 |
+| BD aefba7212e596130d | K31 の内訳の列 `step_gb6_k31d`・K36 K09 K40 の別の数え直し 60 行 |
+| BQ a2dcf1cf54b5a9cea | つなぎ直しの稽古(写し `scratchpad/join91/copy`、`code/step_flow4.sh`)。K36 が替わるので K23 も |
 | 調べの組 wf_e8226752-728 | 残りは買いと売りの鏡だけ |
+`step_gb6_cols` は照らして採用(388)。次は本番のつなぎ → 新しい 20 場面。
 K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見せる絵の描き直しは `step_bn_redraw.py check → draw`。
 **案の比べに足した 659 場面**(`docs/research/v7_scenes/step_fh3/` 110 枚)は AI 本人が全部見て `LOOKED_FH3.csv` に書いた(入る 192・入らない 467。384)。
 案の一覧 `docs/research/IDEAS.csv`:332 個のうち、表か道具が出来た物 236。直し 3 の点検は違い 0。
@@ -59,7 +60,7 @@ K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。844 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。845 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。

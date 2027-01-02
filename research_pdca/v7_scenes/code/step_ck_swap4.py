@@ -20,7 +20,7 @@ TR4 = "step_tr4_k06k01"       # K06・K01
 K14T = "step_fa4_k14"         # K14(決め 68)。列は step_fa2_cols と同じで、K14 を読む所だけ替える
 K45T = "step_it4_k45"         # K45(決め 68)。列は step_it3_cols と同じ+K45 の内訳。K18・K44・平均線・問4 もこの表から
 WK = "step_wk2_cols"          # K24・K41・逆向きの足・比べる列 K42_戻りの後(決め 69)。K28・戻りの始まりは FR のまま(K43 は K43T)
-K23T = "step_sl_k23"         # K23(決め 91)。TR3 の後に当てる。K23_前 は step_tr5_k23 の K23
+K23T = "step_sl_k23b" if (_V7 / "tables/step_sl_k23b.csv.gz").exists() else "step_sl_k23"   # K36 が替わった時の作り直し(step_k23_gb6)があればそれ。 K23(決め 91)。TR3 の後に当てる。K23_前 は step_tr5_k23 の K23
 LA = "step_la_k31a"           # 記録の列 K32_A50・K32_A38
 K57T = _use("step_bi57_cols", None)   # K57(決め 92)。TR3 の後に当てる。列は step_tr3_cols の K57* と同じ
 K27T = _use("step_bi27_cols", None)   # K27(決め 92・94)。fr5 の後に当てる。表の形は step_fr5_brk の K27* と同じと仮定(違えば止まる)
@@ -28,11 +28,12 @@ K25T = _use("step_bi25_cols", None)   # K25(決め 92・96)。FS の後に当て
 PENDING = tuple(x for x in (K14T, K45T, WK, K23T, K38S, K57T, K27T, K25T) if x)    # 無い間は本番のつなぎが止まる。写しの稽古だけは repo の根に REHEARSAL_COPY という印を置けば今の表で通る
 WORDS = _use("step_wd_words_v10", "step_wd_words_v9")   # 理由の言葉の表(step_ck_plainwhy が読む)。作り直したら名前をここで替える
 # 決め 72〜77 で名前が替わったら、上の GB・FS・WK・K23T の字を替えるだけ。PRIOR = 印が前の版を読んでいる表を通してよいかを、使った列の中身を数えて見る相手
-PRIOR = {"step_gb5_cols": "step_gb4_cols", "step_gb6_cols": "step_gb4_cols", "step_bi25_cols": "step_fs12_cols", "step_fs13_cols": "step_fs12_cols", "step_wk2_cols": "step_wk1_cols"}
+K31D = "step_gb6_k31d" if (_V7 / "tables/step_gb6_k31d.csv.gz").exists() else "step_gb_k31"   # K31 の内訳の列(端・始点・帯・深さ)。決め 92 で替わった物が出来ればそれ
+PRIOR = {"step_gb5_cols": "step_gb4_cols", "step_gb6_cols": "step_gb4_cols", "step_fs13_cols": "step_fs12_cols", "step_wk2_cols": "step_wk1_cols"}
 EXTRA = "step_ck_extra4" if GB == "step_gb6_cols" else "step_ck_extra"   # K40_先からの距離・K24 の離れた幅(GB と FR から作る: python3 -B code/step_ck_extra.py)
 # TR3 の _前 の列と照らす、前の段の表と列
 TR3_BEFORE = {"K23": ("step_tr_k23k22", "K23_新"), "K57": ("step_tr_k57", "K57"), "K20": ("step_fr6_cols", "K20")}
-K23_BEFORE = {"K23": ("step_tr5_k23", "K23")}     # step_sl_k23 の K23_前 と照らす表と列
+K23_BEFORE = {"K23": ("step_tr6_k23" if K23T == "step_sl_k23b" else "step_tr5_k23", "K23")}     # step_sl_k23 の K23_前 と照らす表と列
 WK_BEFORE = {"K24": (FR, "K24"), "K41": (FR, "K41")}   # step_wk1_cols の _前 と照らす表と列(表が来たら列の名前を確かめる)
 K43_BEFORE = {"K43": (FR, "K43")}     # step_fr8_cols の K43_1回目の戻り と照らす表と列
 NEW = (GB, FS, FR, TR3, TR4, EXTRA, K14T, K45T, WK, K23T, K43T, K38S, LA) + tuple(x for x in (K57T, K27T, K25T) if x)        # つなぐ前に、AI 本人が照らした指紋(docs/research/VERIFIED_TABLES.csv)が要る表
