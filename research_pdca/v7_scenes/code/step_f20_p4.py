@@ -128,10 +128,15 @@ class P4:
             _a, _b, d = N.M.A3.A.load()
             m.k36_wrap(N)
             return m.K36All(N), d
-        A, d = self.mod("k36", make)
-        r = self.row("step_dw7_main", sc.i)
-        o = A.one(d, r["入る時刻_utc"][:16], r["向き"], float(r["入る値段"]))
-        x = self.row("step_gb5_cols", sc.i)
+        G6 = self.L("f20_gb6", "step_gb6.py")        # read.pivots を差し替える(下の印が False の間は元のまま)
+        was = G6.NOW["on92"]; G6.NOW["on92"] = True
+        try:
+            A, d = self.mod("k36", make)
+            r = self.row("step_dw7_main", sc.i)
+            o = A.one(d, r["入る時刻_utc"][:16], r["向き"], float(r["入る値段"]))
+        finally:
+            G6.NOW["on92"] = was
+        x = self.row(self.F.SW.GB, sc.i)
         num = lambda v: "" if v in ("", None) else f"{float(v):.3f}"
         assert (num(o["band_lo"]), num(o["band_hi"]), str(o["n_stop"])) == (num(x["K36_帯の下"]), num(x["K36_帯の上"]), str(x["K36_数え直し後の止まり回数"])), \
             ("K36: 呼んだ帯・回数が表と違う", sc.i, o["band_lo"], o["band_hi"], o["n_stop"])
@@ -177,7 +182,8 @@ class P4:
         Fr = self.L("f20_fr5", "step_fr5_brk.py")
         C = self.mod("fr5c", Fr.setup)
         d, i = C["d"], sc.i
-        tab = self.row("step_fr5_brk", i)
+        tab = dict(self.row("step_fr5_brk", i))
+        now = self.row(self.F.SW.K27T, i)
         start, tf, sg = tab["抜けの始まり"], tab["K27の足"], sc.sg
         with contextlib.redirect_stdout(io.StringIO()):
             if self.row("step_dw7_main", i)["形"] == "e2":
@@ -194,11 +200,22 @@ class P4:
             o = Fr.BI.k27_cols(d, s, start)
         ref, i0, i1, a10, gap = Fr.KB.step10(d, tf, start, sg)
         _lv, _A, near, other = Fr.BI.I.k27_cluster(s["xl"], s["e"], ref)
+        G6 = self.L("f20_gb6", "step_gb6.py")
+        was = G6.NOW["on92"]; G6.NOW["on92"] = True      # 決め92: 消えた同値の山谷(1時間足より上)も数える
+        try:
+            _lv, _A, near, other = Fr.BI.I.k27_cluster(s["xl"], s["e"], ref)
+        finally:
+            G6.NOW["on92"] = was
         if s["rep"].type == "4":
             k_ = Fr.BI.S.pivot_i(d, s["rep"].tf, s["rep"].a_t)
             end = d.end[s["rep"].tf]
             other = [q for q in near if not (end[k_ - 1] < d.end[tf][q] <= end[k_])]
-        got = (a10, "○" if float(o["k27_squeeze_ratio_10"]) < 1 else "×", o["k27_stops_other"], o["k27_dir_brk"])
+        if s["rep"].type in ("2", "3"):              # 決め94: 首を作った山谷(首の値段と同じ)は数えない
+            px_ = d.arr[tf][1 if sg > 0 else 2]
+            other = [q for q in other if abs(float(px_[q]) - _lv) > 5e-4]
+        assert ("○" if other else "×") == now["K27_線の向こうに注文"], ("K27: 問3 の山谷が今の表と違う", i, len(other), now["K27_線の向こうに注文"])
+        tab.update({k: v for k, v in now.items() if k.startswith("K27_") and k in tab})
+        got = (a10, "○" if float(o["k27_squeeze_ratio_10"]) < 1 else "×", now["K27_線の向こうに注文"], o["k27_dir_brk"])
         want = (tab["K27_step10"], tab["K27_値幅が縮んだ"], tab["K27_線の向こうに注文"], tab["K27_上の足と同じ向き"])
         assert got == want and abs(float(o["k27_squeeze_ratio_10"]) - float(tab["K27_値幅の比"])) < 5e-4, ("K27: 呼んだ答えが表と違う", i, got, want, o["k27_squeeze_ratio_10"])
         h, l = d.arr[tf][1], d.arr[tf][2]

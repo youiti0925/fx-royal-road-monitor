@@ -16,6 +16,10 @@ def _load(n, f):
     sp = importlib.util.spec_from_file_location(n, HERE / "code" / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+SW = _load("f20_sw", "step_ck_swap4.py")          # 今の表の名前はつなぎの道具の一覧が正
+K23_TABLE = SW.K23T
+
+
 DB = _load("f20_db", "step_db_tri.py"); np, pd = DB.np, DB.pd
 import matplotlib
 matplotlib.use("Agg")
@@ -39,7 +43,6 @@ BOTTOM = "K01 K02 K03 K05 K06 K13 K44 K45 K47 K48 K49 K50 K54 K59".split()
 TFJ = {"M1": "1分足", "M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足", "D": "日足", "W": "週足"}
 TFR = {v: k for k, v in TFJ.items()}
 KEEP = None                                   # 読んでよい場面。load_all の中で必ず設定する
-K23_TABLE = "step_sl_k23"                     # K23 の場面の線・帯の表(決め 91: 場面の線 = 入る根拠の線)
 
 
 def check_items(items):
@@ -230,7 +233,7 @@ def computed(sc, c, M):
             if "4時間" in lab or "日足" in lab: M.add("level", f"K08 {lab}", None, v=float(px), color="#37474f", ls="-.", far=True)
         for txt in notes: M.add("note", f"K08 {txt}", None)
         for k, col in (("K09", "#ef6c00"), ("K36", "#8d6e63")):
-            have = D.cell("step_gb5_cols", i, "K09_届いた物_種類" if k == "K09" else "K36_帯の下端")
+            have = D.cell(SW.GB, i, "K09_届いた物_種類" if k == "K09" else "K36_帯の下端")
             if have: continue
             g.t.zones = []; notes = []
             lines, tip = g.t.near(k, i, sc.T, sc.sg, g.why(k, i), notes)
@@ -441,21 +444,21 @@ def chart_marks(sc, c):
     D, i = sc.D, sc.i; M = Marks(sc); common(M); tf = sc.tf
     if c == "a":
         tf = "D"; M.level("step_dw6_k10", "K10_壁", "K10 手前の壁(" + D.cell("step_dw6_k10", i, "K10_壁の種類") + ")", color="#8d6e63")
-        M.level("step_tr3_cols", "K57_近い線の値段", "K57 利確の近くの節目(" + D.cell("step_tr3_cols", i, "K57_近い線の種類") + ")", color="#00897b")
+        M.level(SW.K57T, "K57_近い線の値段", "K57 利確の近くの節目(" + D.cell(SW.K57T, i, "K57_近い線の種類") + ")", color="#00897b")
         M.add("level", "利確(K52 K57)", ("step_dw7_main", i, "利確"), v=sc.TP, color="#2471a3", ls="--")
     elif c == "b":
-        tf = "H4"; g = "step_gb5_cols"
+        tf = "H4"; g = SW.GB
         kinds, tfs, lo, hi = (D.cell(g, i, f"K09_届いた物_{x}").split("、") for x in ("種類", "足", "下端", "上端"))
         for q, kind in enumerate(kinds):
             if not kind: continue
             if float(hi[q]) - float(lo[q]) < 5e-4: M.add("level", f"K09 届いた物: {kind}", (g, i, "K09_届いた物_下端"), v=float(lo[q]), color="#ef6c00", ls="-")
             else: M.add("band", f"K09 届いた物: {kind}", (g, i, "K09_届いた物_下端,K09_届いた物_上端"), lo=float(lo[q]), hi=float(hi[q]), color="#ef6c00")
         M.band(g, "K36_帯の下端", "K36_帯の上端", "K36 役割が変わった帯(" + TFJ.get(D.cell(g, i, "K36_帯の足"), "") + ")")
-        k = "step_gb_k31"; M.band(k, "K31_帯下", "K31_帯上", "K31 戻りの帯(50〜61.8%)", color="#5e35b1")
+        k = SW.K31D; M.band(k, "K31_帯下", "K31_帯上", "K31 戻りの帯(50〜61.8%)", color="#5e35b1")
         M.when(k, "K31_始点_t", "K31 大きい波の始点", "H4", price_col="K31_始点")
         M.when(k, "K31_端_t", "K31 大きい波の先", "H4", price_col="K31_端の値段")
     elif c == "c":
-        tf = "H1"; g = "step_gb5_cols"
+        tf = "H1"; g = SW.GB
         names, vals = (D.cell(g, i, x).split("、") for x in ("K29K30_根拠", "K29K30_根拠の値段"))
         for nm, v in zip(names, vals):
             if not nm: continue
