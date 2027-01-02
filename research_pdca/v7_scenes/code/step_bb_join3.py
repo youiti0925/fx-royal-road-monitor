@@ -63,7 +63,10 @@ NEW.update({"K23": ("step_sl_k23", "K23"), "K41_足の時刻": ("step_wk2_cols",
 def _has(n): return (TAB / f"{n}.csv.gz").exists()
 
 
-if _has("step_gb6_cols"): NEW = {k: (("step_gb6_cols", c) if t == "step_gb5_cols" else (t, c)) for k, (t, c) in NEW.items()}
+_gs = importlib.util.spec_from_file_location("bb_gbname", HERE / "code/step_ck_gbname.py"); GN = importlib.util.module_from_spec(_gs); _gs.loader.exec_module(GN)
+if _has(GN.GB): NEW = {k: ((GN.GB, c) if t == "step_gb5_cols" else (t, c)) for k, (t, c) in NEW.items()}
+if _has(GN.GB) and "K08_新" in pd.read_csv(TAB / f"{GN.GB}.csv.gz", comment="#", nrows=0).columns: NEW["K08"] = (GN.GB, "K08_新")
+if _has("step_bi39_cols"): NEW["K39"] = ("step_bi39_cols", "K39_main")
 if _has("step_bi57_cols"): NEW["K57"] = ("step_bi57_cols", "K57")
 if _has("step_bi27_cols"): NEW["K27"] = ("step_bi27_cols", "K27_main")
 if _has("step_bi25_cols"): NEW.update({"K25": ("step_bi25_cols", "K25_main"), "K25_内訳": ("step_bi25_cols", "K25_内訳"), "K25_state": ("step_bi25_cols", "K25_state")})
@@ -72,8 +75,8 @@ if _has("step_sl_k23b"): NEW["K23"] = ("step_sl_k23b", "K23")
 # 記録の列: つなぐ側と同じ元に(答えと同じ表の理由・決め 44 / K31 を決めた表)
 NEW.update({"問4_理由": (NEW["問4"][0], "問4_理由"), "K31_端": ("step_gb_k31", "K31_端")})
 # K31 の内訳の列は決め 92・93 の波で作り直した表から(列の対応は つなぐ側と同じ)
-if _has("step_gb6_k31d"):
-    NEW.update({k: ("step_gb6_k31d", c) for k, c in (("K31_端", "K31_端"), ("K31_始点", "K31_始点"), ("K31_帯下", "K31_帯下"), ("K31_帯上", "K31_帯上"),
+if GN.K31D != "step_gb_k31":
+    NEW.update({k: (GN.K31D, c) for k, c in (("K31_端", "K31_端"), ("K31_始点", "K31_始点"), ("K31_帯下", "K31_帯下"), ("K31_帯上", "K31_帯上"),
                 ("K31_深さ_入る時刻", "K31_深さ_入る時刻"), ("K31_61_8超_入る時刻", "K31_61_8超"), ("K31_78_6超_入る時刻", "K31_78_6超"))})
 
 

@@ -41,3 +41,9 @@ item,value,basis,quote,where_used
 決め 96 2 本の線の間で × にするのは収束の型だけ,"96; 2; 3",ai_assumption,,PREREG 4 章
 決め 97 帯から遠いの絞りを当てる項目,"97; 1",ai_assumption,,PREREG 4 章
 追記 35・決め 92〜97 を写した時の記録の数,"1,756; 659; 774; 16",ai_assumption,,PREREG 6 章
+決め 98 帯にまとめる順(近いものから)と幅,98; 0.5,ai_assumption,,PREREG 4 章
+決め 99・100 山と谷が同じ足の時の順,99; 100,ai_assumption,,PREREG 4 章
+確かめを終える線(記録だけの違い 17 場面 = 1%),17; 1,ai_assumption,,PREREG 4 章・8 章
+所有者の言葉の番号 M781,M781,owner,確認やけど、なんで終わらんがか教えて。,PREREG 8 章
+所有者の言葉の番号 M782,M782,owner,小さい違いなら弱点に書いて数えていいよ,PREREG 8 章
+所有者の言葉の番号 M783,M783,owner,小さいってどれぐらいのこと言っとるんかわからんけどな。損害出るんやったら直せや。,PREREG 8 章

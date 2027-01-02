@@ -61,6 +61,7 @@ def view_h4(d, T):
     return d.m(("gb6view", str(T)), f)
 
 
+# K31 K09 K40(この下の関数がこの項目を決める所か部品)
 def wave93(d, tf, T, look=read.BIG_LOOK):
     if tf != "H4" or not NOW["on93"]: return ORIG_WAVE(d, tf, T, look)
     v = view_h4(d, T); i = d.n_at("H4", T) - 1
@@ -93,6 +94,7 @@ def pull(var):
     return S
 
 
+# K09 K40(この下の関数がこの項目を決める所か部品)
 def far_code(src):
     """決め97: 遠いだけで落ちた帯を k36 の結果に別の欄 far として残し(K36 の答えは変えない)、K09 の届き(roles4)と K40 の帯だけが読む。"""
     def rep(a, b):

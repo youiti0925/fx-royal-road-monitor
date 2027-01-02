@@ -15,6 +15,7 @@ def kinds(text):
     return out
 
 
+# K47 K48 K50(この下の関数がこの項目を決める所か部品)
 def todoke(r):
     for k in ("K09", "三角の線"):
         if r.get(k, "") == "": raise ValueError(f"材料が無い: {k}")

@@ -20,6 +20,7 @@ def side(a, k):
     return out
 
 
+# K25 K27 K57(この下の関数がこの項目を決める所か部品)
 def pivots(d, tf, read):
     """(山, 谷)。5 分足・15 分足は今のまま(同じ値段は両方)。"""
     if tf in ("M15", "M5"): return read.pivots(d, tf)

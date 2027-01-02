@@ -12,6 +12,7 @@ CTX = {"oc": None}
 LOG = []                                                   # 1 回の呼び出しごと: (どの部品, 足, 陽, 陰, 同, 鏡で違う)
 
 
+# K39(この下の関数がこの項目を決める所か部品)
 def reorder(out, o, c):
     ties = [0, 0, 0]; res = []; k = 0
     while k < len(out):

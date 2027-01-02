@@ -1,5 +1,6 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順IZ: 王道を 1 回数えた後に、案(列 49・形 49・賭け方 9)をまとめて比べる(IDEA_PLAN と直し 1〜36、PREREG_ROYAL1.md 追記 28・29・33・35)。
 追記 35:e0・e1・E3_e0・E8_e0・E6・G8 も 2,415 場面(主に入らない場面は主 = 0)で比べ、形と同じ 1 つの組。e0 の値段は tables/step_iz_e0e1.csv.gz(code/step_iz_e0e1.py)。
+この 6 形は、その形だけで続けて売買して同じ向きを持っている場面を 0(決め 88)。持っている間 = その形の走らせた結果の終わりの足が閉じるまでで、数える時に自動で決まる。
 今ある step_ix_* は直さず呼ぶだけ。案は 1 つ = 1 行で必ず出る。答えは 残った / 残らない / 回数不足 / 判定しない の 4 つ。
 
 本物(門を全部通った後だけ。1 分ずつ、済むまで同じ命令を繰り返す):
@@ -52,6 +53,7 @@ DECISIONS = {
     "まぐれの数え方": ("「まぐれでも良く見える数」の「良く見える」は、良い向きで 5% の列の数でよいか", ("良い向きで5%",), "良い向きで5%"),
     "G1の丸の数": ("G1 の ○ の数は、王道の一番目と同じ項目(止める 4 項目と K59 を除く)で数えるか", ("一番目と同じ", "全部"), "一番目と同じ"),
     "賭け方の当たり": ("賭け方 G1〜G9 は何がどうなれば「残った」か(計画に当たりの決め方が無い)", ("数を並べるだけ",), "数を並べるだけ"),
+    "早く入る形の持っている間": ("早く入る 6 形で、その形だけで続けて売買して同じ向きを持っている場面はどう数えるか", ("0(入らない)。入った事にした差は横に並べるだけ",), "0(入らない)。入った事にした差は横に並べるだけ"),
     "G8の線の所": ("G8 の「線の所で入る」はどの値段を使うか", ("場面が分かった時(e0)の値段",), "場面が分かった時(e0)の値段"),
 }
 
@@ -142,6 +144,14 @@ TABLES = ("step_iz_e0e1.csv.gz", "step_ix_count.csv.gz", "step_ix_tf.csv.gz", "s
           "step_ix_bsbe.csv.gz", "step_ix_bsbe_all.csv.gz", "step_ix_bt.csv.gz", "step_ix_bx.csv.gz", "step_dw7_main.csv.gz")
 
 
+def same_as_counted(tab=None):
+    """王道を数えた時の表と同じ中身か(ROYAL1_RESULT.json の指紋)。"""
+    tab = tab or TAB
+    J = json.loads((tab / "ROYAL1_RESULT.json").read_text(encoding="utf-8"))["指紋"]
+    for f in ("ROYAL1_TRADES.csv.gz", "step_ck_items3.csv.gz", "step_dw7_main.csv.gz"):
+        stop_if(hashlib.sha256((tab / f).read_bytes()).hexdigest() != J.get(f), f"数えた時と指紋が違う {f}")
+
+
 def gates_real():
     gate_counted()
     import os
@@ -154,9 +164,7 @@ def gates_real():
     D7 = rd(TAB / "step_dw7_main.csv.gz")
     looked_gate.require(FOLDER, list(D7.id[D7["形"].isin(["e2", "c_cf"]) & D7["組_合わせ"].isin(["主", "重ね"])]))
     verified([TAB / t for t in TABLES])
-    J = json.loads((TAB / "ROYAL1_RESULT.json").read_text(encoding="utf-8"))["指紋"]
-    for f in ("ROYAL1_TRADES.csv.gz", "step_ck_items3.csv.gz", "step_dw7_main.csv.gz"):
-        stop_if(hashlib.sha256((TAB / f).read_bytes()).hexdigest() != J.get(f), f"数えた時と指紋が違う {f}")
+    same_as_counted()
     entry = dict(zip(D7.id, D7.入る時刻_utc))
     for t in ("step_ix_tf.csv.gz", "step_ix_l.csv.gz", "step_ix_m1.csv.gz", "step_ix_m2.csv.gz"): no_later_bars(t, rd(TAB / t), entry)
 
@@ -246,28 +254,73 @@ def e_pairs(B, 足, A, n, base, D):
     return pairs(rows), full
 
 
-def e0_pairs(B, 足, A, E, name, base):
+TFRANK = dict(W=0, D=1, H4=2, H1=3, M15=4, M5=5)     # step_bn_events と同じ(同じ分に 2 つある時の順)
+
+
+def order_keys(ids, ev, tri):
+    """同じ分に 2 つある時の順 = (線の足の順, 抜けの時刻)。線は step_bn_events、三角(番号の前の部分が step_bl_tri)は線の足だけ。"""
+    return {i: (TFRANK[ev.line_tf[i]], ev.brk_t[i]) if i in ev.index else (TFRANK[tri.tf[i.split("_")[0]]], "") for i in ids}
+
+
+def held(parts):
+    """決め 88: 同じ向きを持っている間は新しく入らない。parts = [(入る時刻, 順の鍵, 場面 id, 向き, 終わりの時刻か None)]。
+    持っている = 終わりの足が閉じる(終わりの時刻 + 1 分)より前(step_bn_events.holding と同じ)。
+    -> 入れない (場面 id, 入る時刻) の集まり。場面の一番目の分が入れなければ、その場面の後の分も入れない。"""
+    open_, out, dead, seen = [], set(), set(), set()
+    for t, _key, i, sg, end in sorted(parts, key=lambda v: (v[0], v[1], v[2])):
+        first = i not in seen; seen.add(i)
+        if i in dead: out.add((i, t)); continue
+        open_ = [q for q in open_ if q[2] is None or q[2] > t]
+        if any(q[1] == sg and q[0] != i for q in open_):
+            out.add((i, t))
+            if first: dead.add(i)
+            continue
+        open_.append((i, sg, None if end is None else end + np.timedelta64(1, "m")))
+    return out
+
+
+def e0_pairs(B, 足, A, E, name, main, res, rank):
     """追記 35 の足した形。2,415 場面の全部。E = step_iz_e0e1(番号 (id, 形))。A = step_ix_bsbe_all。主に入らない場面は 主 = 0。
-    その時に入れない(2 倍に足りない・置けない・合図が来ない・三角には無い)= 0。
-    E3_e0・E8_e0 は、e0 までにその合図がある場面だけ e0 に入る。E6 = e0 と主を半分ずつ。G8 = e0 が 3 分の 1、主が 3 分の 2。"""
-    f = "e1" if name == "e1" else "e0"
-    rows = []
+    main = {id: 主の場面}、res = {id: 主の走らせた結果}、rank = {id: (足の順, 抜けの時刻)}。
+    その時に入れない(2 倍に足りない・置けない・合図が来ない・三角には無い)= 0。同じ向きをこの形で持っている = 0(決め 88)。
+    E3_e0・E8_e0 は、e0 までにその合図がある場面だけ e0 に入る。E6 = e0 と主を半分ずつ。G8 = e0 が 3 分の 1、主が 3 分の 2。
+    -> 列 id・主R・形R・形R重ね込み(持っていても入った事にした値。判定に使わない)。"""
+    f = "e1" if name == "e1" else "e0"; two = name in ("E6", "G8"); share = {"E6": .5, "G8": 1 / 3}.get(name, 1.0)
+    got, parts = [], []
     for i, r in A.iterrows():
-        main_R = base.get(i) if r["主の組"] == "主" else 0.0
+        ismain = r["主の組"] == "主"; sg = 1 if r["向き"] == "買い" else -1
+        main_R = (None if res[i]["できない"] else res[i]["R"]) if ismain else 0.0
+        stop_if(i not in rank, f"{i}: 順の鍵が無い")
         signal = True
         if name in ("E3_e0", "E8_e0"):
             st = r[f"{name}_状態"]
             stop_if(st not in ("入る", "見送り(2倍に足りない)", "置けない", "利確が無い", "対象外", "入らない"), f"{name}: 知らない状態 {st}")
             signal = st not in ("対象外", "入らない")
-        w = E.loc[(i, f)]; v = 0.0
+        w = E.loc[(i, f)]; early = None
         stop_if(w["状態"] not in ("入る", "見送り(2倍に足りない)", "置けない", "利確が無い", "合図が来ない", "三角には無い"), f"{f}: 知らない状態 {w['状態']}")
         if signal and w["状態"] == "入る":
-            v = _sim(B, 足, B.場面(1 if r["向き"] == "買い" else -1, w["入る時刻_utc"], w["入る値段"], w["損切り"], w["利確"], id=i))[0]
-        if name in ("E6", "G8"):
-            share = .5 if name == "E6" else 1 / 3
-            v = None if v is None or main_R is None else share * v + (1 - share) * main_R
-        rows.append((i, main_R, v))
-    return pairs(rows)
+            sc = B.場面(sg, w["入る時刻_utc"], w["入る値段"], w["損切り"], w["利確"], id=i)
+            R, o = _sim(B, 足, sc)
+            if R is not None or not o["できない"]:
+                early = (np.datetime64(w["入る時刻_utc"], "ns"), R); parts.append((early[0], rank[i], i, sg, o["出た時刻"]))
+            else: early = (None, None)                               # 走らせられない
+        late = None
+        if two and ismain and main_R is not None:
+            late = np.datetime64(main[i].入る時刻, "ns"); parts.append((late, rank[i], i, sg, res[i]["出た時刻"]))
+        got.append((i, main_R, early, late))
+    no = held(parts)
+    rows, n_held = [], 0
+    for i, main_R, early, late in got:
+        v = 0.0 if early is None else early[1]
+        if main_R is None or v is None: continue
+        plain = share * v + (1 - share) * main_R if two else v
+        skip_early = early is not None and (i, early[0]) in no
+        skip_late = late is not None and (i, late) in no
+        now = (share * (0.0 if skip_early else v) + (1 - share) * (0.0 if skip_late else main_R)) if two else (0.0 if skip_early else v)
+        n_held += skip_early or skip_late
+        rows.append((i, main_R, now, plain))
+    q = pd.DataFrame(rows, columns=["id", "主R", "形R", "形R重ね込み"]); q.attrs["持っている"] = int(n_held)
+    return q
 
 
 def r_pairs(B, M, 足, main, Q, P, n, results):
@@ -325,7 +378,7 @@ def holm(p):
 
 
 def _row(番号, **kw):
-    base = dict(番号=番号, 何回=0, 何回前の年=0, 何回後の年=0, どう数えたか="", 答え=NOJ, 理由="", 差R=None, 幅下=None, 幅上=None, 前の年の差=None, 後の年の差=None, p=None, 割り増しp=None)
+    base = dict(番号=番号, 何回=0, 何回前の年=0, 何回後の年=0, どう数えたか="", 答え=NOJ, 理由="", 差R=None, 幅下=None, 幅上=None, 前の年の差=None, 後の年の差=None, p=None, 割り増しp=None, 参考_持っていても入った差R=None)
     return base | kw
 
 
@@ -420,11 +473,13 @@ def compare_forms(got, when, D, full=()):
         how = "全部の場面で 1 場面ずつの R の差(主に入らない場面は主 = 0)" if k in full else "主と同じ場面で 1 場面ずつの R の差"
         if k not in got: rows[k] = _row(k, どう数えたか=how, 答え=SHORT, 理由="比べる場面が 1 つも無い"); continue
         q = got[k]; t = pd.to_datetime(q.id.map(when)); d = (q.形R - q.主R).values.astype(float); prev = (t < MID).values
+        if "持っている" in q.attrs: how += f"。この形で同じ向きを持っている {q.attrs['持っている']} 場面は入らない = 0(決め 88)"
         if q.attrs.get("外した"): how += f"。利確が 2 倍に足りなくなる {q.attrs['外した']} 場面は外した"
         data[k] = (d, t, prev)
         allp = test_value(d, None, t)
         r = _row(k, 何回=len(d), 何回前の年=int(prev.sum()), 何回後の年=int((~prev).sum()), どう数えたか=how, 差R=float(d.mean()) if len(d) else None,
                  幅下=None if allp is None else allp["lo"], 幅上=None if allp is None else allp["hi"])
+        if "形R重ね込み" in q: r["参考_持っていても入った差R"] = float((q.形R重ね込み - q.主R).mean())
         rows[k] = r
         if len(d) == 0 or allp is None or min(prev.sum(), (~prev).sum()) < MIN_YEAR:
             r.update(答え=SHORT, 理由=f"全体 {MIN_WEEKS} 週・各年 {MIN_YEAR} 場面が要る(前 {int(prev.sum())}・後 {int((~prev).sum())})"); continue
@@ -524,7 +579,10 @@ def outcomes(sec, work):
     for k in TODO:
         if k in got: continue
         if time.time() - t0 > sec: break
-        if k in E0_FORMS: got[k] = (e0_pairs(B, 足, A, E, k, base), True); p.write_bytes(pickle.dumps(got)); continue
+        if k in E0_FORMS:
+            ev = rd(TAB / "step_bn_events.csv.gz").set_index("id")
+            rank = order_keys(A.index, ev, rd(TAB / "step_bl_tri.csv.gz").set_index("id"))
+            got[k] = (e0_pairs(B, 足, A, E, k, main, got["base"], rank), True); p.write_bytes(pickle.dumps(got)); continue
         n = int(k[1:])
         if k[0] == "S": got[k] = (s_pairs(B, M, 足, main, S, n, base), False)
         elif k[0] == "P": got[k] = (p_pairs(B, BT, 足, main, T, n, base, D), False)

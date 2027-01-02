@@ -10,10 +10,12 @@ L=${LOG:-/tmp/claude-0/s/297670254253/scratchpad/flow4}; mkdir -p "$L"
 run() { echo "== $*"; nice timeout 590 python3 -B "$@"; }
 have() { [ -f "tables/$1.csv.gz" ]; }
 loop() { for _ in $(seq 1 60); do out=$(nice timeout 100 python3 -B "$@"); echo "$out" | tail -1; echo "$out" | grep -q '2892 */ *2892' && return 0; done; return 1; }
-for t in step_gb6_cols step_bi57_cols step_bi27_cols step_bi25_cols; do have $t || { echo "まだ無い: $t"; [ -f ../../REHEARSAL_COPY ] || exit 1; }; done
+GB=$(python3 -B -c 'import sys; sys.path.insert(0,"code"); import step_ck_gbname as g; print(g.GB)')
+echo "戻りの帯の表: $GB"
+for t in $GB step_bi57_cols step_bi27_cols step_bi25_cols step_bi39_cols; do have $t || { echo "まだ無い: $t"; [ -f ../../REHEARSAL_COPY ] || exit 1; }; done
 case "${1:-}" in
 make)
-  if have step_gb6_cols; then
+  if have $GB; then
     if python3 -B code/step_k23_gb6.py need; then echo "K36 は同じ: K23 は作り直さない"
     else
       loop code/step_k23_gb6.py bands 60; loop code/step_k23_gb6.py four 60; run code/step_k23_gb6.py write1

@@ -4,6 +4,7 @@ python -B step_ck_join4.py            点検だけ(問題を全部並べる。�
 python -B step_ck_join4.py --join     問題が0の時だけ step_ck_items3.csv.gz と step_ck_diff3.csv を書く
 python -B step_ck_join4.py --selftest 理由・内訳が ○× と別の元だと止まる事などを、仮の小さい表で確かめる
 表の名前・列の名前はこのプログラムに書かない(設定の表の列の見出しと id だけを知っている)。"""
+import csv
 import gzip
 import re
 import hashlib
@@ -236,11 +237,12 @@ BREAK = {      # 答えを次の表に替えた項目の内訳は、同じ表の
     SW.K45T: {"K45": "K45_足+K45_状態+K45_RSI+K45_MACD+K45_シグナル+K45_ヒスト"}}
 BREAK[SW.K23T] = {"K23": "+".join(f"{a}_{b}" for a, bs in (("場面の線", ("値段", "条件1", "条件2", "条件3", "条件4", "条件数")), ("役割の帯", ("下", "上", "条件数", "近い"))) for b in bs)}
 K14_BREAK = "K14_足+K14_main_値段+K14_main_山谷の足+K14_main_割った足"
-LATER = ((SW.K57T, "K57", SW.TR3), (SW.K27T, "K27", "step_fr5_brk"), (SW.K25T, "K25", SW.FS))   # 決め 92・94・96 の表(表, 項目, 前の段の表)
+LATER = ((SW.K57T, "K57", SW.TR3), (SW.K27T, "K27", "step_fr5_brk"), (SW.K25T, "K25", SW.FS), (SW.K39T, "K39", SW.FS))   # 決め 92・94・96・100 の表(表, 項目, 前の段の表)
 if SW.K57T: NEXT[SW.K57T] = (("K57",), (), ())          # _前 は step_tr3_cols と同じ(前の段の答え = SW.TR3_BEFORE)
 if SW.K27T:
     NEXT[SW.K27T] = (("K27",), (), ()); BREAK[SW.K27T] = BREAK["step_fr5_brk"]
 if SW.K25T: NEXT[SW.K25T] = (("K25",), (), ("K25_内訳", "K25_state"))
+if SW.K39T: NEXT[SW.K39T] = (("K39",), (), ())
 BREAK_OLD_OK = ("K01",)      # 新しい表に金利・中銀・リスクの列が無い。古い内訳と理由の文が全行で同じ(中銀は check_k01 が毎回照らす)
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
@@ -437,7 +439,7 @@ def newer(tab, P, ids, bad, before=None):
             for sh in full:
                 if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
                 was = before[k]
-                of = {SW.K57T: SW.TR3_BEFORE, SW.K27T: {"K27": ("step_fr5_brk", "K27_main")}, SW.K25T: {"K25": (SW.FS, "K25_main")}, SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE, SW.K43T: SW.K43_BEFORE}.get(name)
+                of = {SW.K57T: SW.TR3_BEFORE, SW.K27T: {"K27": ("step_fr5_brk", "K27_main")}, SW.K25T: {"K25": (SW.FS, "K25_main")}, SW.K39T: {"K39": (SW.FS, "K39_main")}, SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE, SW.K43T: SW.K43_BEFORE}.get(name)
                 if of:                                              # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
                     o, c = of[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
                 if name in SW.PRIOR and not k.startswith("ax_"):       # 置き直した表の _前 は、1 つ前の版(PRIOR)の答え
@@ -472,6 +474,7 @@ def newer(tab, P, ids, bad, before=None):
             elif must and not rehearsal(): bad.append(f"新しい表 {name}: 列が無い {col}(決め 73。step_ck_facts_all の値のままつながない)")
         if name == SW.GB:                 # 軸は GB がこの答えから作る。前の軸の表(step_ea_axes)との照合は外す(gb_k31 の受け口と同じ)
             P = [x for x in P if not (x["項目"] in items and x["種類"] == "照合")]
+    k08_from_gb(tab, P, ids, before, bad, open_, SHAPES)
     for name, item, old in LATER:         # 前の段の表から写していた値の列・内訳も、新しい表の同じ名前の列にする
         t = load(tab, name) if name else None
         if t is None: continue
@@ -483,6 +486,47 @@ def newer(tab, P, ids, bad, before=None):
     for x in P:                           # 決め 95: 届いた線は種類で拾う
         if x["項目"] == "届いた線" and x["種類"] == "二段": x["元の表"] = "step_ck_stage3"
     return P
+
+
+def k08_from_gb(tab, P, ids, before, bad, open_, shapes):
+    """決め 99: 戻りの帯の表に K08_新・K08_理由 がある時だけ、K08 の答えと理由はそこから。「決め99なし」の答えが今のつなぎと違えば止まる。"""
+    f = tab / f"{SW.GB}.csv.gz"
+    if not f.exists() or "K08_新" not in head_cols(f): return
+    t, full = open_(SW.GB, shapes, ["K08_新", "K08_理由", "K08_決め99なし"])
+    if t is None: bad.append(f"新しい表 {SW.GB}: K08 の列が読めない"); return
+    t = t.set_index("id", drop=False)
+    for sh in full:
+        d = [i for i in ids[sh] if before.get("K08", {}).get(i, "") != t.at[i, "K08_決め99なし"]]
+        if d: bad.append(f"新しい表 {SW.GB}: K08(決め99なし)が今のつなぎと違う {sh} {len(d)}行 {d[:3]}")
+        for x in P:
+            if x["項目"] == "K08" and x["形"] == sh and x["種類"] in ("答え", "二段"):
+                x.update(種類="答え", 元の表=SW.GB, 列="K08_新", 絞り="", 鍵の直し="", 上書きの表="", 上書きの列="", 上書きの規則="", 理由の表=SW.GB, 理由の列="K08_理由", 理由の答えの列="K08_新")
+
+
+def head_cols(f):
+    with gzip.open(f, "rt", encoding="utf-8") as fh:
+        return next(x for x in fh if not x.startswith("#")).rstrip("\n").split(",")
+
+
+FEET_RE = r"(日足|4時間足)=(上|下|様子見)\(形(上|下|レンジ・崩れ)\)"
+
+
+def k08_facts(tab, got, bad):
+    """K08 の足の向きから作る事実 2 つ(上の同じ向き・K47_上の逆)を、決め 99 の向き(戻りの帯の表の K08_理由)で作り直す。替わる行は NOTES に数を出す。"""
+    f = tab / f"{SW.GB}.csv.gz"
+    if not f.exists() or "K08_理由" not in head_cols(f): return
+    with gzip.open(f, "rt", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(x for x in fh if not x.startswith("#")))
+    n = {"上の同じ向き": [], "K47_上の逆": []}
+    for r in rows:
+        i, why = r["id"], r["K08_理由"]
+        feet = {a: (b, c) for a, b, c in re.findall(FEET_RE, why)}
+        if len(feet) != 2: bad.append(f"K08_理由 から日足・4時間足の向きが読めない {i}"); return
+        want, opp = ("上", "下") if r["向き"] == "買い" else ("下", "上")
+        new = {"上の同じ向き": "○" if want in (feet["日足"][0], feet["4時間足"][0]) else NG, "K47_上の逆": "有" if any(opp in v for v in feet.values()) else "無"}
+        for c, v in new.items():
+            if got.get(c, {}).get(i) and got[c][i] != v: n[c].append(i); got[c][i] = v
+    NOTES.append("決め99の向きで作り直して替わった行: " + "・".join(f"{c} {len(v)}" for c, v in n.items()))
 
 
 def tie_break(tab, got):
@@ -842,6 +886,7 @@ def build(tab, nxt=True):
     rename_text(tab, got)
     tie_break(tab, got)
     check_rh3(tab, ids, got, bad)
+    k08_facts(tab, got, bad)
     for (k, shape), res in second(tab, P, ids, got, bad).items():
         p = next(x for x in P if x["種類"] == "二段" and x["項目"] == k and x["形"] == shape)
         allow = set(p["許す言葉"].split("|")); other = sorted({a for a, _ in res.values() if a not in allow})

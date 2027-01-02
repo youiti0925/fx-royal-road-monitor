@@ -71,3 +71,4 @@ research_pdca/v7_scenes/tables/step_bi25_cols.csv.gz,38377afb086254ff,2027-01-02
 research_pdca/v7_scenes/tables/step_gb6_cols.csv.gz,ccec9e5bf516b9af,2027-01-02T12:07:48,K31 は AI 本人の別計算 188 行と向き・始まり・先・深さが同じ。K09 の 4 行は別の人の計算と同じ。K36 の主 3 行は 1 時間足を読んで決まりどおり
 research_pdca/v7_scenes/tables/step_gb6_k31d.csv.gz,a8b316de05dea787,2027-01-02T12:13:21,"K31 の内訳。波がある 1,408 行は gb6 と始点・端・帯が同じ(作業役の照らし)。答えが同じで内訳だけ替わる行のうち始点が空の 17 行を AI 本人が見た(2023-08-31〜09-05 の 1 か所)"
 research_pdca/v7_scenes/tables/step_bi39_cols.csv.gz,93a942639d54de8c,2027-01-02T12:32:40,K39 の答えが替わるのは主 1 行 R1852 だけ。別の作業役が主 952 行を別に当てた数と同じ
+research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T12:44:57,"早く入る形の入る時刻・値段・損切り・利確。AI 本人が別のプログラム(check_iz_e0e1_by_designer.py)で分足から照らし、値段 4,471 と水平の線の損切り 2,926 で違い 0。斜めの線の 1,089 行の損切りは照らしていない"

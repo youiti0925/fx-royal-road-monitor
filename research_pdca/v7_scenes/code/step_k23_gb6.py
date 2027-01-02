@@ -9,8 +9,11 @@ sys.dont_write_bytecode = True
 H = Path(__file__).resolve().parents[1]; TAB = H / "tables"
 import pandas as pd
 
-GB = os.environ.get("STANDIN", "step_gb6_cols"); VAR = os.environ.get("VAR", "both")
-SC = "scratchpad/tr6" + ("_try" if "STANDIN" in os.environ else "")
+_gs = importlib.util.spec_from_file_location("k23_gbname", H / "code/step_ck_gbname.py"); GN = importlib.util.module_from_spec(_gs); _gs.loader.exec_module(GN)
+GB = os.environ.get("STANDIN", GN.GB); VAR = os.environ.get("VAR", "both")
+_f = H / f"tables/{GB}.csv.gz"
+TAG = "_" + __import__("hashlib").sha256(_f.read_bytes()).hexdigest()[:8] if _f.exists() else ""   # 控えは元の表の中身ごと(表が作り直されたら使い回さない)
+SC = "scratchpad/tr6" + TAG + ("_try" if "STANDIN" in os.environ else "")
 COLS = ["K36_新", "K36_帯の足", "K36_帯の下端", "K36_帯の上端", "K36_○の帯の本数"]
 rd = lambda n: pd.read_csv(TAB / f"{n}.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
 
@@ -34,6 +37,8 @@ def module(name, file, pairs, extra=None):
 
 
 def gb6():
+    if GB == "step_gb7_cols":                               # 決め 98(帯のまとめ)・99(保つ向き)を step_gb7 の差し替えで入れる。帯が表と同じかは check_gb が毎行見る
+        sp = importlib.util.spec_from_file_location("k23_gb7base", H / "code/step_gb7.py"); G7 = importlib.util.module_from_spec(sp); sp.loader.exec_module(G7); G7.use(VAR); return G7.g
     sp = importlib.util.spec_from_file_location("k23_gb6base", H / "code/step_gb6.py"); G = importlib.util.module_from_spec(sp); sp.loader.exec_module(G); G.use(VAR); return G
 
 
@@ -43,10 +48,11 @@ def tr6(G, name="k23_tr6"):
                                              ('N = m._load("tr5ea", "step_ea_k36.py")', 'm = WRAP(m); N = m._load("tr5ea", "step_ea_k36.py")')], {"WRAP": G.wrap})
 
 
+# K23(この下の関数がこの項目を決める所か部品)
 def sl(G):
     T5 = tr6(G, "k23_sl_tr6")
     pairs = [('T5 = _mod("sl_tr5", "step_tr5_k23.py")', "T5 = TR6"), ('rd("step_tr5_k23.csv.gz")', 'rd("step_tr6_k23.csv.gz")'), ('("step_tr5_k23", [', '("step_tr6_k23", ['),
-             ('OUT = TAB / "step_sl_k23.csv.gz"', 'OUT = TAB / "step_sl_k23b.csv.gz"'), ('scratchpad/sline/k23z")', 'scratchpad/sline/k23b")'),
+             ('OUT = TAB / "step_sl_k23.csv.gz"', 'OUT = TAB / "step_sl_k23b.csv.gz"'), ('scratchpad/sline/k23z")', f'scratchpad/sline/k23b{TAG}")'),
              ('("step_gb4_cols", gb)', f'("{GB}", gb)'),
              ('g4, g5 = (rd(f"{n}.csv.gz").set_index("id")[gb] for n in ("step_gb4_cols", "step_gb5_cols")); assert (g4 == g5.reindex(g4.index)).all().all(), "gb4 と gb5 の K36 の列が違う"', "")]
     return module("k23_sl", "step_sl_k23.py", pairs, {"TR6": T5})

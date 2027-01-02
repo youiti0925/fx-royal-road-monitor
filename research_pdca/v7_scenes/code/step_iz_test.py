@@ -1,5 +1,6 @@
 """実験。観測専用 / 売買未使用。step_iz_compare の確かめ。作り物だけ(本物の値段・本物の表の結果は開かない。場面の id は SYN)。
-python3 -B step_iz_test.py gate|hand|sim|plant|noise 始め 数   (省くと gate・hand・sim・plant と noise 0 20)"""
+python3 -B step_iz_test.py gate|hand|mutate|reprint|sim|plant|noise 始め 数   (省くと gate・hand・mutate・reprint・sim・plant と noise 0 20)"""
+import gzip
 import hashlib
 import pickle
 import sys
@@ -105,23 +106,117 @@ def hand():
         return {"id": i, "向き": "買い", "主の組": group, "E1_状態": st, "E1_時刻": str(ts[2])[:16], "E1_値段": "99.98", "E1_損切り": "99.93", "E1_利確": "100.18", "E1_途中入り": "", "E1_主より": before}
     A = pd.DataFrame([e("SYN1", "主", "入る", "前"), e("SYN2", "e2 が来ない", "入らない", ""), e("SYN3", "e2 が来ない", "入る", "主は入らない")]).set_index("id")
     q, full = Z.e_pairs(B, 足, A, 1, base, D); q = q.set_index("id")
-    ok("手7 前に入る形は全部の場面・主に無い場面は主 0", full and list(q.主R) == [2, 0, 0] and np.allclose(q.形R, [4, 0, 4]), q.to_dict())
-    # e0 の表(3 場面): SYN1 と SYN3 は 99.98 で入る(+4R)、SYN2 は 2 倍に足りない(0)
+    ok("手7 前に入る形は全部の場面・主に無い場面は主 0", full and np.allclose(q.主R, [2, 0, 0]) and np.allclose(q.形R, [4, 0, 4]), q.to_dict())
+    # e0 の表(3 場面)。3 つは同じ分に入るので、向きを 買い・売り・買い にして重ならない形で先に確かめる
     def w(i, st): return dict(id=i, 形="e0", 状態=st, 入る時刻_utc=str(ts[2])[:16], 入る値段="99.98", 損切り="99.93", 利確="100.18")
     E = pd.DataFrame([w("SYN1", "入る"), w("SYN2", "見送り(2倍に足りない)"), w("SYN3", "入る")]).set_index(["id", "形"])
-    q = Z.e0_pairs(B, 足, A, E, "E6", base); ok("手8 E6 = 半分ずつ: (4+2)/2, (0+0)/2, (4+0)/2", np.allclose(q.形R, [3, 0, 2]) and list(q.主R) == [2, 0, 0], q.to_dict())
-    q = Z.e0_pairs(B, 足, A, E, "e0", base); ok("手8b e0: 4, 0(2倍に足りない), 4。主に無い場面は主 0", np.allclose(q.形R, [4, 0, 4]) and list(q.主R) == [2, 0, 0], q.to_dict())
-    q = Z.e0_pairs(B, 足, A, E, "G8", base); ok("手8c G8 = e0 3 分の 1 + 主 3 分の 2: 8/3, 0, 4/3", np.allclose(q.形R, [8 / 3, 0, 4 / 3]), q.to_dict())
-    A3 = A.assign(E3_e0_状態=["対象外", "入る", "入る"])
-    q = Z.e0_pairs(B, 足, A3, E, "E3_e0", base); ok("手8d E3_e0: 合図が無い場面は 0、合図があっても e0 が 2 倍に足りなければ 0", np.allclose(q.形R, [0, 0, 4]), q.to_dict())
-    E1 = E.rename(index={"e0": "e1"}, level=1).assign(状態=["合図が来ない", "三角には無い", "入る"])
-    q = Z.e0_pairs(B, 足, A, E1, "e1", base); ok("手8e e1: 来ない・三角は 0", np.allclose(q.形R, [0, 0, 4]), q.to_dict())
+    res = {"SYN1": B.走らせる(足, main["SYN1"])}; rank = {f"SYN{k}": (3, "") for k in (1, 2, 3)}
+    later = {"SYN1": B.場面(1, ts[2], 99.98, 99.93, 100.18, id="SYN1")}                 # 主は e0 と同じ分(自分とは重ならない)
+    res2 = {"SYN1": res["SYN1"]}
+    run = lambda name, A_=A, E_=E, m=later: Z.e0_pairs(B, 足, A_, E_, name, m, res2, rank)
+    A1 = A.assign(向き=["買い", "買い", "売り"]); E1s = E.copy(); E1s.loc[("SYN3", "e0"), ["入る値段", "損切り", "利確"]] = ["99.98", "100.03", "99.78"]
+    # SYN3 は売り 99.98・損切り 100.03 → 3 本目の高値 100.10 で -1R
+    q = run("E6", A1, E1s); ok("手8 E6 = 半分ずつ: (4+2)/2, (0+0)/2, (-1+0)/2", np.allclose(q.形R, [3, 0, -.5]) and np.allclose(q.主R, [2, 0, 0]), q.to_dict())
+    q = run("e0", A1, E1s); ok("手8b e0: 4, 0(2倍に足りない), -1。主に無い場面は主 0", np.allclose(q.形R, [4, 0, -1]) and np.allclose(q.主R, [2, 0, 0]), q.to_dict())
+    q = run("G8", A1, E1s); ok("手8c G8 = e0 3 分の 1 + 主 3 分の 2: 8/3, 0, -1/3", np.allclose(q.形R, [8 / 3, 0, -1 / 3]), q.to_dict())
+    A3 = A1.assign(E3_e0_状態=["対象外", "入る", "入る"])
+    q = run("E3_e0", A3, E1s); ok("手8d E3_e0: 合図が無い場面は 0、合図があっても e0 が 2 倍に足りなければ 0", np.allclose(q.形R, [0, 0, -1]), q.to_dict())
+    e1t = E1s.rename(index={"e0": "e1"}, level=1).assign(状態=["合図が来ない", "三角には無い", "入る"])
+    q = run("e1", A1, e1t); ok("手8e e1: 来ない・三角は 0", np.allclose(q.形R, [0, 0, -1]), q.to_dict())
+    overlap(B, ts, 足)
     A5 = A.rename(columns=lambda c: c.replace("E1_", "E5_")).assign(E5_主より="後")
     q, full = Z.e_pairs(B, 足, A5, 5, base, D); ok("手9 後に入る形は主の場面だけ", not full and list(q.id) == ["SYN1"])
     # 10. 入り直し: 主が損切り(-1R)の後、R2 は反対へ。R2 の作りを置き換えて +2R を足す → 形R = +1
     loss = {"SYN1": dict(できない=None, R=-1.0, 終わった=True, 理由="損切り")}
     fake = types.SimpleNamespace(R2=lambda P, q, r: B.場面(1, ts[2], 99.98, 99.93, 100.08, id="SYN1"))
     q = Z.r_pairs(B, fake, 足, main, {"SYN1": {}}, None, 2, loss); ok("手10 R2 は主 -1 に +2 を足して +1", q.主R[0] == -1 and abs(q.形R[0] - 1) < 1e-9, q.to_dict())
+
+
+def overlap(B, ts, 足):
+    """重なる場面(決め 88)。手の足: 100.000 の買いは 4 本目(ts[3])で利確に届く → その足が閉じる ts[4] まで持っている。"""
+    ids = ["SYN1", "SYN2", "SYN3", "SYN4", "SYN5"]
+    def row(i, side, k, px, stop, tp): return dict(id=i, 形="e0", 状態="入る", 入る時刻_utc=str(ts[k])[:16], 入る値段=px, 損切り=stop, 利確=tp)
+    E = pd.DataFrame([row("SYN1", 1, 0, "100.00", "99.90", "100.20"),          # +2R
+                      row("SYN2", 1, 2, "99.98", "99.93", "100.18"),           # 持っている → 0(入れば +4R)
+                      row("SYN3", -1, 2, "99.98", "100.03", "99.78"),          # 反対向き → 入る -1R
+                      row("SYN4", 1, 3, "100.08", "99.98", "100.23"),          # 利確の足の中でまだ持っている → 0(入れば 0 でない)
+                      row("SYN5", 1, 4, "100.22", "100.21", "100.25")]).set_index(["id", "形"])   # 閉じた後 → 入る
+    A = pd.DataFrame(dict(id=ids, 向き=["買い", "買い", "売り", "買い", "買い"], 主の組=["e2 が来ない"] * 5)).set_index("id")
+    rank = {i: (3, "") for i in ids}
+    q = Z.e0_pairs(B, 足, A, E, "e0", {}, {}, rank)
+    five = B.走らせる(足, B.場面(1, ts[4], 100.22, 100.21, 100.25, id="SYN5"))["R"]
+    ok("手11 重なる: SYN2・SYN4 は 0、反対向きと閉じた後は入る", len(q) == 5 and np.allclose(q.形R[:4], [2, 0, -1, 0]) and five is not None and np.isclose(q.形R.iloc[-1], five) and five != 0 and q.attrs["持っている"] == 2, (q.to_dict(), five))
+    ok("手11b 重ね込みの列は入った事にした値", np.allclose(q.形R重ね込み[:3], [2, 4, -1]) and q.形R重ね込み[3] != 0, q.to_dict())
+    ok("手11c pickle の後も数が残る", pickle.loads(pickle.dumps(q)).attrs["持っている"] == 2)
+    # 半分ずつの形: 主の分だけが重なる時は主の半分だけ 0。一番目の分が重なれば場面ごと 0
+    T = lambda k: ts[k].to_datetime64().astype("datetime64[ns]")
+    no = Z.held([(T(0), (3, ""), "a", 1, T(1)), (T(3), (3, ""), "b", 1, T(5)), (T(4), (3, ""), "a", 1, T(5))])      # a の後の分は b を持っている
+    ok("手11d 後の分だけ重なる", no == {("a", T(4))}, no)
+    no = Z.held([(T(0), (3, ""), "a", 1, None), (T(1), (3, ""), "b", 1, T(2)), (T(4), (3, ""), "b", 1, T(5))])
+    ok("手11e 一番目が重なれば後の分も入れない・終わっていなければ持ち続ける", no == {("b", T(1)), ("b", T(4))}, no)
+    no = Z.held([(T(1), (4, ""), "a", 1, T(3)), (T(1), (3, ""), "b", 1, T(3))])
+    ok("手11f 同じ分は大きい足が先", no == {("a", T(1))}, no)
+
+
+def mutate():
+    """わざと間違えた作りで、手の答えが「違」になる(見つけられる)事を見る。"""
+    global NG
+    real = Z.held
+    def never(parts): return set()
+    def no_minute(parts): return real([(t, k, i, s, None if e is None else e - np.timedelta64(1, "m")) for t, k, i, s, e in parts])
+    def any_side(parts): return real([(t, k, i, 1, e) for t, k, i, _s, e in parts])
+    B = Z._load("ix_base_mu", "step_ix_base.py"); ts = pd.date_range("2001-03-05 10:00", periods=6, freq="1min")
+    rows = [(100.00, 100.02, 99.99, 100.01), (100.01, 100.03, 99.94, 99.98), (99.98, 100.10, 99.97, 100.08), (100.08, 100.25, 100.05, 100.22), (100.22, 100.23, 100.2, 100.21), (100.21, 100.22, 100.2, 100.2)]
+    dd = {"t": ts}
+    for j, k in enumerate(("Open", "High", "Low", "Close")): dd["Bid" + k] = [r[j] for r in rows]; dd["Ask" + k] = [r[j] for r in rows]
+    足 = B.足(pd.DataFrame(dd))
+    for name, f in (("重なりを見ない", never), ("足が閉じる前に手放す", no_minute), ("向きを見ない", any_side)):
+        Z.held = f; before = NG
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()): overlap(B, ts, 足)
+        found = NG - before; NG = before; Z.held = real
+        ok(f"わざと間違え「{name}」を手の答えが見つける({found} 個違う)", found > 0)
+    d = Path(tempfile.mkdtemp())
+    A = pd.DataFrame(dict(id=["SYN1"], 向き=["買い"], 主の組=["e2 が来ない"])).set_index("id")
+    E = pd.DataFrame([dict(id="SYN1", 形="e0", 状態="たぶん")]).set_index(["id", "形"])
+    must_stop("知らない状態", lambda: Z.e0_pairs(B, 足, A, E, "e0", {}, {}, {"SYN1": (3, "")}))
+    must_stop("順の鍵が無い", lambda: Z.e0_pairs(B, 足, A, E, "e0", {}, {}, {}))
+
+
+def reprint():
+    """○× の表の指紋が替わった時: 指紋の門は、記録を足すまで止まり、足せば通る。G1 の ○ の数は新しい表の中身を読む(表も記録も作り物)。"""
+    import ast, json, verified_tables
+    # royal_count は読み込むだけで数える門が動くので、指紋の門の関数だけを取り出して動かす
+    src = (HERE / "royal_count.py").read_text(encoding="utf-8")
+    f = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "verified")
+    ns = dict(Path=Path, ROOT=Z.ROOT, verified_tables=verified_tables, stop_if=Z.stop_if, read=Z.rd, pd=pd)
+    exec(compile(ast.Module(body=[f], type_ignores=[]), "royal_count.py", "exec"), ns); RC = types.SimpleNamespace(verified=ns["verified"])
+    d = Path(tempfile.mkdtemp()); t = d / "step_ck_items3.csv.gz"; book = d / "book.csv"
+    X = pd.DataFrame(dict(id=["SYN1", "SYN2"], 形="e2", K01=["○", "×"], K02=["○", "○"], K03=["○", "○"], K59=["○", "○"]))
+    def put(x): t.write_bytes(gzip.compress(x.to_csv(index=False).encode(), mtime=0))
+    def note(): 
+        with open(book, "a") as h: h.write(f"{t.resolve()},{verified_tables.sha(t.read_bytes())},x,作り物\n")
+    book.write_text("table,sha,when_utc,what\n"); put(X); note(); old = verified_tables.sha(t.read_bytes())
+    Z.verified([t], book); RC.verified([t], book)
+    put(X.assign(K01="○"))
+    ok("指紋が替わった", verified_tables.sha(t.read_bytes()) != old)
+    must_stop("案の比べ: 替わった表(記録前)", lambda: Z.verified([t], book))
+    must_stop("数える道具: 替わった表(記録前)", lambda: RC.verified([t], book))
+    note(); Z.verified([t], book); RC.verified([t], book); ok("記録の行を足せば 2 つとも通る(一番下の行を読む)", True)
+    for f in ("ROYAL1_TRADES.csv.gz", "step_dw7_main.csv.gz"): (d / f).write_bytes(b"x")
+    def result(): (d / "ROYAL1_RESULT.json").write_text(json.dumps(dict(指紋={f: hashlib.sha256((d / f).read_bytes()).hexdigest() for f in ("ROYAL1_TRADES.csv.gz", "step_ck_items3.csv.gz", "step_dw7_main.csv.gz")})))
+    result(); Z.same_as_counted(d); ok("数えた時と同じ指紋は通る", True)
+    put(X); must_stop("数えた後に ○× の表を作り直した", lambda: Z.same_as_counted(d))
+    # G1: 新しい表の ○ の数を読む
+    keep = Z.TAB; Z.TAB = d
+    try:
+        class G:
+            def 並び(self, 足, both): return pd.DataFrame(dict(id=["SYN1", "SYN2"]))
+            def G1(self, q): return q
+        B = types.SimpleNamespace(主の場面=lambda *a: [])
+        a = list(Z._money(B, G(), None, {}, "G1", Z.fake_decisions()).丸の数); put(X.assign(K01="○")); b = list(Z._money(B, G(), None, {}, "G1", Z.fake_decisions()).丸の数)
+        ok("G1 の丸の数は表の中身どおり(K01・K02 → 2,1 → 2,2)", a == [2, 1] and b == [2, 2], (a, b))
+    finally: Z.TAB = keep
 
 
 # ---------------- 値段の上で step_ix_* を呼ぶ(作り物の足)----------------
@@ -227,8 +322,8 @@ def noise(start, count):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a: gate(); hand(); sim(); plant(); noise(0, 20)
+    if not a: gate(); hand(); mutate(); reprint(); sim(); plant(); noise(0, 20)
     elif a[0] == "noise": noise(int(a[1]), int(a[2]))
-    else: dict(gate=gate, hand=hand, sim=sim, plant=plant)[a[0]]()
+    else: dict(gate=gate, hand=hand, mutate=mutate, reprint=reprint, sim=sim, plant=plant)[a[0]]()
     print("違い", NG)
     sys.exit(1 if NG else 0)

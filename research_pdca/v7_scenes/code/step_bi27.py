@@ -18,6 +18,7 @@ def load():
     return F, C
 
 
+# K27(この下の関数がこの項目を決める所か部品)
 def one(F, C, x, M):
     """x = step_fr5_brk の行。-> 元の数え直し(base)・首の点なし・山谷を足した版。"""
     d = C["d"]; i = x["id"]; r = M[i]; sg = 1 if r["向き"] == "買い" else -1; brk = np.datetime64(x["抜けの始まり"][:16], "ns"); o = {"id": i}

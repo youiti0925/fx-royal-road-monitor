@@ -11,7 +11,7 @@ H = Path(__file__).resolve().parents[1]; TAB = H / "tables"
 sys.path.insert(0, str(H / "code"))
 import pandas as pd
 
-ITEMS = ("K31", "K27", "K57", "K09", "K40", "K25", "K47", "K50", "K29", "K30", "K36")
+ITEMS = ("K31", "K27", "K57", "K09", "K40", "K25", "K47", "K50", "K29", "K30", "K36", "K39", "K08")
 OK, NG, WAIT = "○", "×", "まだ"
 TFS = ("5分足", "15分足", "1時間足", "4時間足")
 
@@ -91,6 +91,7 @@ def build():
         sp = importlib.util.spec_from_file_location("wd19_w18", H / "code/step_wd18_v9.py"); W18 = importlib.util.module_from_spec(sp); sp.loader.exec_module(W18)
         sl = {r["id"]: r for r in pd.read_csv(TAB / "step_sl_k23b.csv.gz", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     for i in got["K01"]:
+        if got.get("K08_理由", {}).get(i): got["K08_理由"][i] = re.sub(r"(週|日足|4時間足|1時間足)=", r"\1", got["K08_理由"][i])   # 決め99 の表の書き方を言葉の部品の型に
         c = W.C(i, got, X)
         for k in ITEMS:
             if not got.get(k, {}).get(i): continue

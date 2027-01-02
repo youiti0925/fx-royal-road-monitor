@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[3]
 V = "research_pdca/v7_scenes"
 DRAFT = REPO / V / "draft_count"
+TABDIR = REPO / V / "tables"
 MESSAGES = REPO / "research_pdca/materials/owner_messages.txt"
 # 型の見本と、山と谷の見本(絵を描き直したら版の番号だけ替える)
 SAMPLE_VER = dict(SHAPE_01="v3", SHAPE_02="v4", SWING_01="v5", SWING_02="v5")
@@ -90,9 +91,33 @@ _spots("K63", ("決", "royal_count.py:papers"), ("出", "royal_count.py:head"))
 _spots("K65", ("決", "step_bn_common.py:breakeven"), ("出", "step_ed_report.py:basic"), ("出", "step_cost_side.py:table"), ("出", "step_go_money.py:be"))
 _spots("K66", ("出", "step_ed_report.py:report"), ("出", "step_go_money.py:report"), ("部", "step_bn_common.py"), ("部", "step_ed_report.py:main_numbers"))
 _spots("K70", ("出", "royal_count.py:head"), ("部", "step_cost_side.py:main"))
+# 決め 92〜100(2027-01-02)の新しいプログラム。前からの場所は部品としてそのまま残し、新しく答えを決める所を足す。
+# ファイルか「# Kxx」の印が無い間は place() が止まる。
+def _more(key, *rows):
+    have = SPOTS.get(key, [])
+    SPOTS[key] = have + [x for x in (_at(r, f) for r, f in rows) if x not in have]
+
+
+_more("K08", ("決", "step_gb7.py:k08_one"), ("部", "step_gb7.py:h4_held"))                     # 決め99
+_more("K31", ("決", "step_gb7.py:h4_held"), ("部", "step_gb6.py:wave93"))                       # 決め93・99
+_more("K36", ("決", "step_gb7.py:zones98"))                                                    # 決め98
+_more("K29", ("決", "step_gb7.py:zones98"), ("部", "step_gb7.py:use"))                          # 決め92・93・98・99
+_more("K30", ("決", "step_gb7.py:zones98"), ("部", "step_gb7.py:use"))
+_more("K09", ("決", "step_gb6.py:far_code"), ("部", "step_gb6.py:wave93"), ("決", "step_gb7.py:pull"))      # 決め93・97〜99
+_more("K40", ("決", "step_gb6.py:far_code"), ("部", "step_gb6.py:wave93"), ("決", "step_gb7.py:pull"))
+_more("K23", ("部", "step_k23_gb6.py:sl"))                                                     # K36 が替わった時の作り直し
+_more("K25", ("決", "step_bi25.py:fix_path"), ("部", "pivots_tie_by_designer.py:pivots"))       # 決め92・96
+_more("K27", ("決", "step_bi27.py:one"), ("部", "pivots_tie_by_designer.py:pivots"))            # 決め92・94
+_more("K57", ("決", "step_bi57.py:measure"), ("部", "pivots_tie_by_designer.py:pivots"))        # 決め92
+_more("K39", ("決", "step_bi39.py:reorder"))                                                   # 決め100
+for _k in ("K47", "K48", "K50"):
+    _more(_k, ("決", "step_ck_stage3.py:todoke"))                                              # 決め95
 # 確かめ方の証拠の今の版(門は場所にプログラムしか認めないので、FIDELITY の note に書く)
 _SP = " ".join(SAMPLES) + " research_pdca/v7_scenes/notes/step_sp_oldapp.md"
 EVIDENCE = {"K13": _SP, "K14": "tests/test_k14_wick.py", "K38": "research_pdca/v7_scenes/notes/K38_KATA_ICHIRAN_v2.md", "K39": _SP}
+_TIE = "research_pdca/v7_scenes/code/pivots_tie_by_designer.py(決め92 の共通の山谷)"
+for _k in "K10 K09 K40 K36 K29 K30 K31 K23 K33 K34 K38 K39 K13 K15 K07 K08 K14".split():
+    EVIDENCE[_k] = (EVIDENCE.get(_k, "") + " " + _TIE).strip()
 ROLE = {"決": "決める所", "部": "元になる部品", "出": "結果に出す所"}
 
 PAPERS = ("OWNER_SHEET_v6_plain.md", "OWNER_SHEET_v6_list.md")          # 所有者に見せる紙 2 つ
@@ -152,6 +177,8 @@ def place(spec, key, shared):
     -> "research_pdca/ファイル:関数"。同じ関数を 3 個より多い番号が使う時と関数が無い指定は、印の行の番号にする。"""
     name, _, func = spec.partition(":")
     path = REPO / "research_pdca" / name
+    if not path.is_file():
+        stop(f"{key}: {name} が無い")
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     nodes = [n for n in ast.walk(ast.parse(text)) if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
@@ -200,6 +227,28 @@ def sha16(path):
     return hashlib.sha256(gzip.decompress(data) if path.suffix == ".gz" else data).hexdigest()[:16]
 
 
+def few():
+    """数える表の主の行で、○ か × が 30 回に足りない項目(○× の数だけ。勝ち負けは読まない)。"""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import conditions_gate
+    with gzip.open(TABDIR / "step_ck_items3.csv.gz", "rt", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(x for x in f if not x.startswith("#")) if r["数える組"] == "主"]
+    ids = conditions_gate.required_ids()
+    lo = [k for k in ids if sum(r.get(k) == "○" for r in rows) < 30]
+    lx = [k for k in ids if k not in lo and sum(r.get(k) == "×" for r in rows) < 30]
+    return f"○ が足りない {' '.join(lo) or '無し'}、× が足りない {' '.join(lx) or '無し'}"
+
+
+TABLE_NAMES = ("step_ck_items3.csv.gz", "step_dw7_main.csv.gz")
+
+
+def tables_unchanged(out):
+    design = (out / "DESIGN.md").read_text(encoding="utf-8")
+    bad = [n for n in TABLE_NAMES if f"- {n}: {sha16(TABDIR / n)}\n" not in design]
+    if bad:
+        stop("build の後に数える表が替わった(または指紋が無い): " + " ".join(bad))
+
+
 def build(out):
     if (out / "OWNER_APPROVAL.md").exists():
         stop("承認がもうある。PREREG や絵を作り直すと承認は無効になる。消すかどうかは人が決める")
@@ -208,6 +257,9 @@ def build(out):
     if re.search(r"(?m)^## ", history.partition("\n")[2]):
         stop("PREREG_clean.md の「消えた決まり」の後ろに別の章がある。切り方を直す")
     prereg = head.rstrip() + "\n\n## この決まりで使うプログラム(数える時と、数えた後)\n\n" + "".join(f"- {p}\n" for p in programs())
+    prereg = prereg.replace("{{30回に足りない項目}}", few())
+    if "{{" in prereg:
+        stop("PREREG に埋まっていない所がある")
     (out / "charts").mkdir(parents=True, exist_ok=True)
     (out / "PREREG.md").write_text(prereg, encoding="utf-8")
     for name in CHARTS:
@@ -238,8 +290,8 @@ def build(out):
     write_csv(out / "ASSUMPTIONS.csv", A, FIVE)
     (out / "SOURCES.md").write_text(SOURCES, encoding="utf-8")
 
-    tables = REPO / V / "tables"
-    prints = [f"- {n}: {sha16(tables / n)}" for n in ("step_ck_items3.csv.gz", "step_dw7_main.csv.gz") if (tables / n).is_file()]
+    tables = TABDIR
+    prints = [f"- {n}: {sha16(tables / n)}" for n in TABLE_NAMES if (tables / n).is_file()]
     (out / "DESIGN.md").write_text(
         "# この調査フォルダについて\n\n表と直しの記録は research_pdca/v7_scenes。今の作りの勝ち負けはまだ数えていない。同じ期間は前の作りの王道で何度も数えた。\n"
         "このフォルダには数える前の書類だけを置く。結果が別の所で先に作られていない事は、門(study_gate.py)では分からない。\n\n"
@@ -360,6 +412,7 @@ def ok(mid, out):
     sys.path.insert(0, str(REPO / "scripts"))
     import conditions_gate
     paper_unchanged(out)
+    tables_unchanged(out)
     A = read_csv(out / "ASSUMPTIONS.csv")
     waiting = [r for r in A if r["basis"] in ("ai_assumption", "textbook_candidate")]
     off = not_on_paper(waiting)

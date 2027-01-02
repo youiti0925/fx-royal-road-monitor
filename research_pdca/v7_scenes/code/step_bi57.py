@@ -35,6 +35,7 @@ def cand(i):
     return any(s == (0 if sg > 0 else 1) and t <= T and abs(round(p, 3) - tp) <= .03 + 1e-9 for _tf, s, t, p in add)
 
 
+# K57(この下の関数がこの項目を決める所か部品)
 def measure(i, tie):
     """-> K57 の列(step_tr3_cols の形)。"""
     HK.ON["tie"] = tie; d.memo.clear(); d3.memo.clear()

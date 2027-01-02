@@ -19,6 +19,7 @@ def fix_lines(d, X, i):
     got = _fl(d, X, i); LAST["src"] = got[3]; return got
 
 
+# K25(この下の関数がこの項目を決める所か部品)
 def fix_path(d, X, r, tf, U, D, old):
     v, w = _fp(d, X, r, tf, U, D, old)
     if MODE["96"] and LAST["src"] == "線" and v == NG and "間にいる" in w:
