@@ -54,3 +54,13 @@ research_pdca/v7_scenes/tables/step_sl_k23.csv.gz,20c9ade7ad38be9f,2027-01-02T09
 research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,f811fe92cb1d31ca,2027-01-02T09:58:29,"4時間足の最後の一区切りの戻りの帯(記録だけ)。AI 本人が1,205行で帯・答え・時刻が違い0、先の値段は閉じていない最後の5分足の中だけの3行が違う(決めのとおり)(check_step_la_by_designer)"
 research_pdca/v7_scenes/tables/step_wd_words_v9.csv.gz,ca6e374c43685678,2027-01-02T09:58:29,言葉の表。AI 本人が v8 と比べ、替わったのは K17 392・K22 2・K23 308 と、足した問2 420 だけ。10 行を読んで決めと合う
 research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,3d07bcb64f55199d,2027-01-02T10:04:10,45項目の○×(K23 を入る根拠の線に・言葉 v9・A の戻りの帯を足した)。AI 本人が前の表と320列を比べ、替わったのは K17の文392・K22の文2・K23 129(主85)と文と内訳・問2の文420 だけ。ほかの項目の答えは 0 行。元の表との違い 0
+research_pdca/v7_scenes/tables/step_ix_tf.csv.gz,d54043271a72cb0e,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_l.csv.gz,6f7b0a350e753aaf,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_m1.csv.gz,739adc2facfdd60f,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_m2.csv.gz,9f80f772f82f4ff6,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bsbe.csv.gz,00f3982727985898,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bsbe_all.csv.gz,c18cd7b7b3518508,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bt.csv.gz,346010315db33236,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_bx.csv.gz,58e3321cd2c01d2b,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_count.csv.gz,ee4cabbcdfb27000,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない
+research_pdca/v7_scenes/tables/step_ix_count_corr.csv.gz,120f1ad9c442cb0e,2027-01-02T10:28:11,良くなるかもしれない案の表。別の点検役が別の書き方で照らして違い 0(直し 3 まで。FIX 383)。AI 本人は行の数と番号の重なり無しと、置いた絵を見た。勝ち負けは入っていない

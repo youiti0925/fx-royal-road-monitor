@@ -262,8 +262,10 @@ def hand_one(m, f, q, name):
         day = lambda x: (x + pd.Timedelta("2h")).date()
         z = idx(T); days = []
         k = z - 1
-        back = m.iloc[max(z - 8000, 0):z]; d = pd.Series((back.index + pd.Timedelta("2h")).date, index=back.index)
-        use = sorted({v for v in d.values if v < day(T)})[-2:] + [day(T)]
+        back = m.iloc[max(z - 8000, 0):z]
+        営業日 = lambda v: v + pd.Timedelta(days={5: -1, 6: 1}.get(v.weekday(), 0))        # 日曜の夜の足は月曜の分(営業日に数えない)
+        d = pd.Series([営業日(v) for v in (back.index + pd.Timedelta("2h")).date], index=back.index)
+        use = sorted({v for v in d.values if v < 営業日(day(T))})[-2:] + [営業日(day(T))]
         v = back[d.isin(use).values]
         return "使う", round(float(v.BidLow.min() - .01 if sg > 0 else v.BidHigh.max() + .01), 3)
     if name == "E6": return ("入る", str(e0)[:16].replace(' ', 'T'), q["e0px"])
@@ -361,12 +363,15 @@ def hand(sec):
     t0 = time.time(); P = R.load_real(); Q = R.get_Q(P); m, f = raw()
     names = ["S6", "S7", "E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E1_e0", "E2_e0", "E4_e0"]
     rows = pickle.loads((WORK / "rows.pkl").read_bytes())
-    p = WORK / "hand.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
+    last = set(next(l for l in (M.FOLDER / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:")).split(":", 1)[1].split())
+    assert len(last) == 20, "最後に見る 20 場面が読めない"
+    last = {i.replace("_cf", "") for i in last}                          # 最後に見る 20 場面は手の答えに使わない(直し 3 の 31)
+    p = WORK / "hand_l20b.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
     widths = [(q["T"], abs(q["E"] - q["stop"])) for q in Q.values() if q["主"]]
     for name in names:
         for sg in (1, -1):
             got = done.setdefault((name, sg), [])
-            cand = sorted(i for i, q in Q.items() if q["主"] and not q["三角"] and q["s"] == sg and (name.split("_")[0] not in ("E2", "E3", "E4", "E5") or q["kind"] == "水平"))
+            cand = sorted(i for i, q in Q.items() if i.replace("_cf", "") not in last and q["主"] and not q["三角"] and q["s"] == sg and (name.split("_")[0] not in ("E2", "E3", "E4", "E5") or q["kind"] == "水平"))
             cand = [cand[j] for j in np.random.RandomState(20270102).permutation(len(cand))]
             for i in cand:
                 if len(got) >= 3 or time.time() - t0 > sec: break

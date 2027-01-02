@@ -224,6 +224,9 @@ def numbering(d=D):
     bad = []
     for name in (U.S, U.P, U.Q):
         t = (d / name).read_text(encoding="utf-8")
+        if name == U.P:      # 短い紙は、大きい決めが 1〜5、小さい決めが 小1〜小8(ほかの紙の 5〜12 と同じ物)
+            t = re.sub(r"(?m)^5\. 私が絵を見て.*$", "", t)
+            t = re.sub(r"(?m)^小(\d)\. ", lambda m: f"{int(m[1]) + 4}. ", t)
         heads = re.findall(r"(?m)^(\d+)\. (.*)$", t)
         if [int(n) for n, _ in heads] != list(range(1, 13)): bad.append(("番号の並び", name, [n for n, _ in heads])); continue
         bad += [("番号と中身が違う", name, n, x[:30]) for n, x in heads if not re.search(TOPIC[int(n)], x)]

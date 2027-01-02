@@ -401,3 +401,89 @@ docs/research/v7_scenes/step_fy/FY_L83.png,K38,X1684,×,yes,丸 1・2 の左 20 
 docs/research/v7_scenes/step_fy/FY_L83.png,K39,X1684,×,yes,K38 が × なので骨組みも ×。理由の文と絵が合う
 docs/research/v7_scenes/step_fy/FY_L83.png,K31,X3659,×,yes,波は 129.64→137.77。半分〜61.8% の帯は 132.75〜133.71 で、入る 136.05 は帯よりずっと上
 docs/research/v7_scenes/step_fy/FY_L83.png,K31,BL0137_cf,対象外,yes,145.9 から 140.3 まで急に落ちた後の売り。日足は上で、4 時間足も「保つ向き」は上のまま(大きい波の 61.8% までは戻していない)。売りは流れに逆らうので、売りの戻りの帯は使わない
+docs/research/v7_scenes/step_fy/FY_L84.png,K23,X5599,対象外,half,入る 149.997 の点線だけで、入る根拠の斜めの線が描いていない。対象外の理由「斜めの線なので当てない」を目で確かめられない。斜めの線を入れた絵をもう一度描かせる
+docs/research/v7_scenes/step_fy/FY_L84.png,K23,R2196,対象外,half,入る 129.565 の点線だけ。131.5 から落ちた後の戻しの途中と分かるが、根拠の斜めの線が無いので、対象外でよいかはこの絵では言えない。次の絵で見る
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,X0300,○,yes,首の線 115.903 は水平。3/9 の頭と 3/10 の押しの両方が触れていて、4 条件とも○が絵と合う
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,X5528,×,yes,首の線 149.79 は横ばいの頭の所で、足が 10 回以上またいでいる。抜けが多いので × が合う。倍率も 1.4 で見送りの字が出ている
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,X1212,対象外,yes,127.9 から下がる線。丸 2 つとも山の上。水平の線ではない
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,X5324,対象外,yes,149.3 から少し下がる下の線。丸 2 つは谷の下。割れた後の戻しの売り
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,X5599,対象外,yes,149.9 から少し上がる上の線。丸 2 つは山の上。前の絵(L84)に無かった線が描けている
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R2196,対象外,yes,130.3 から 129.6 へ急に下がる線。丸 2 つは山。前の絵(L84)に無かった線が描けている
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0072,対象外,yes,141.5 から 144.5 へ上がる下の線。丸 2 つは谷の下
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0096,対象外,yes,145.0 から下がる上の線。直前に大きく抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0421,対象外,yes,141.8 から 144.6 へ上がる下の線。割れて線の下で入る
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0631,対象外,yes,145.8 から少し上がる上の線。丸 2 つは山。大きい足で抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0705,対象外,yes,149.2 あたりを少し上がる上の線。抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L85.png,K23,R0778,対象外,yes,149.4 から下がる上の線。線の所で入る
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R0831,対象外,yes,146.5 のほぼ水平に見える上の線(下がりは 0.03 円ほど)。作りは斜めの線なので対象外のまま。目では水平の線と区別しにくい
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R0867,対象外,yes,146 から 148.5 へ上がる線。丸 2 つは小さい山
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R1301,対象外,yes,138.5 から 137.8 へ下がる下の線。大きい下げで割った所
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R1410,対象外,yes,135.6 から 136.7 へ上がる下の線。丸 2 つは高い所の小さい谷
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R2063,対象外,yes,129.2 から 127.5 へ下がる線。丸 2 つは谷の下
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R2528,対象外,yes,131.9 から下がる上の線。線のすぐ上で入る
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,R2621,対象外,yes,134.9 から下がる線。丸 2 つは小さい戻りの山
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,X0030,対象外,yes,115.55 から 115.72 へ上がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,X0052,対象外,yes,115.6 から 115.3 へ下がる下の線。割った後の戻しの売り
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,X0351,対象外,yes,118.25 から 118.6 へ上がる上の線。大きい足で抜けた後
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,X0353,対象外,yes,118.55 から 118.73 へ上がる下の線。割った後に線まで戻した所
+docs/research/v7_scenes/step_fy/FY_L86.png,K23,X0355,対象外,yes,117.7 から 118.6 へ上がる下の線。丸 2 つは谷の下
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0391,対象外,yes,120.9 から 120.8 へ少し下がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0490,対象外,yes,121.65 から 121.98 へ上がる下の線。大きく割って全部戻した所の売り
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0492,対象外,yes,121.78 から 122.2 へ上がる下の線。X0490 と同じ朝の別の線
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0596,対象外,yes,124.05 から 123.99 へほとんど水平に下がる上の線。丸 2 つは山。作りは斜めの線
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0669,対象外,yes,125.95 から 126.25 へ上がる上の線。抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0708,対象外,yes,128.6 から 128.0 へ急に下がる下の線。割った後の戻しの売り
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0740,対象外,yes,129.4 から 128.2 へ下がる上の線。丸 2 つは山
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0846,対象外,yes,129.3 から 129.9 へ上がる上の線。丸 2 つは直前の山
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0878,対象外,yes,130.8 から 129.9 へ下がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X0973,対象外,yes,130.35 から 131.1 へ急に上がる下の線。割った所の売り
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X1027,対象外,yes,130.33 から 129.8 へ下がる下の線。大きい下げの後の戻し
+docs/research/v7_scenes/step_fy/FY_L87.png,K23,X1158,対象外,yes,127.75 から 128.0 へ上がる上の線。抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1252,対象外,yes,127.1 から 126.85 へ急に下がる下の線
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1278,対象外,yes,127.2 から 127.45 へ上がる上の線。抜けて線まで戻した所
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1338,対象外,yes,130.68 から 130.9 へ上がる下の線。高い所の横ばいで割った
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1524,対象外,yes,132.8 から 132.0 へ下がる下の線。下げ続けた後
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1606,対象外,yes,135.05 から 136.4 へ上がる下の線。割った所の売り
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1675,対象外,yes,135.2 から 134.9 へ下がる下の線。割った後に戻した所
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1684,対象外,yes,135.1 から 135.24 へ上がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1723,対象外,yes,136.3 から 136.63 へ上がる上の線。丸 2 つは山
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1861,対象外,yes,136.2 から 135.9 へ下がる上の線。線の上で小さく止まる
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1938,対象外,yes,137.75 から 137.15 へ下がる上の線。役割が変わった帯 136.592〜137.003 は入る所 137.272 から離れているので数えないで合う
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X1947,対象外,yes,137.35 から 137.95 へ急に上がる上の線
+docs/research/v7_scenes/step_fy/FY_L88.png,K23,X2555,対象外,yes,137.3 から 138.5 へ上がる下の線。割った所の売り
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X2663,対象外,yes,137.1 から 135.95 へ下がる上の線。丸 2 つは山
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X2973,対象外,yes,130.6 から 129.95 へ下がる下の線。割った後の戻し
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X3092,対象外,yes,132.3 から 133.0 へ上がる下の線。割った後に線の近くまで戻した
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X3415,対象外,yes,133.97 から 134.3 へ上がる下の線。割った所
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X3424,対象外,yes,134.0 から 133.65 へ下がる下の線。割った後の戻し
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X3620,対象外,yes,134.6 から 134.13 へ下がる上の線。線のすぐ上
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X3958,対象外,yes,139.6 から 140.1 へ上がる上の線。大きい上げの後
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X4028,対象外,yes,139.33 から 139.57 へ上がる下の線。横ばいの中で割った
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X4078,対象外,yes,140.38 から 140.22 へ下がる上の線。大きい足で抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X4603,対象外,yes,143.2 から 143.1 へ少し下がる下の線。大きい下げで割った
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X4675,対象外,yes,141.8 から 143.37 へ上がる下の線。割った所
+docs/research/v7_scenes/step_fy/FY_L89.png,K23,X5049,対象外,yes,147.49 から 147.54 へほとんど水平に上がる下の線。割って線まで戻した。作りは斜めの線
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X5320,対象外,yes,149.25 から 149.03 へ下がる下の線。割った後に大きく戻した所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X5444,対象外,yes,149.53 から 148.87 へ下がる上の線。丸 2 つは山
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X5584,対象外,yes,149.82 から 149.72 へ下がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X5995,対象外,yes,147.48 から 147.26 へ下がる上の線。線の上で入る
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X6321,対象外,yes,143.53 から 143.03 へ下がる下の線。割った所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X6543,対象外,yes,145.22 から 145.66 へ上がる下の線。割った所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X6562,対象外,yes,145.5 から 145.72 へ上がる上の線。大きい足で抜けた後の荒い所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X6661,対象外,yes,148.53 から 148.16 へ下がる上の線。抜けて戻した所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,X6818,対象外,yes,147.72 から 147.53 へ下がる下の線。割った後の戻し
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,R0608,対象外,yes,145.53 から 145.68 へ上がる上の線
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,R1361,対象外,yes,137.73 から 138.13 へ上がる下の線。大きい下げで割って戻した所
+docs/research/v7_scenes/step_fy/FY_L90.png,K23,R1751,対象外,yes,132.92 から 132.84 へ下がる上の線。役割が変わった帯 132.369〜132.719 は入る所 132.913 から離れているので数えないで合う
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,R2038,対象外,yes,132.3 から 131.1 へ下がる下の線。割った後の戻し
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X0429,対象外,yes,122.9 から 123.68 へ上がる下の線。割って線まで戻した所
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X0983,対象外,yes,130.68 から 130.42 へ下がる下の線。割った後の戻し
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X1628,対象外,yes,136.18 から 135.55 へ下がる下の線
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X1775,対象外,yes,135.2 から 135.05 へ下がる下の線。割った後の荒い往復
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X4709,対象外,yes,143.85 から 144.1 へ上がる上の線。大きい足で抜けた後
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X4870,対象外,yes,145.22 から 145.19 へほとんど水平の上の線。作りは斜めの線。目では水平の線と区別しにくい
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,R0698,対象外,yes,149.09 から 148.9 へ下がる上の線。抜けた後の買い
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X0515,対象外,yes,121.6 から 122.3 へ上がる上の線。上げ続けた端で入る
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X3062,対象外,yes,131.87 から 132.67 へ上がる下の線。割った後の売りで、線から 0.26 円下
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X3407,対象外,yes,133.55 から 134.38 へ上がる下の線。割った所
+docs/research/v7_scenes/step_fy/FY_L91.png,K23,X4204,対象外,yes,144.08 から 143.98 へ下がる上の線。抜けた後の買いで、線から 0.23 円上

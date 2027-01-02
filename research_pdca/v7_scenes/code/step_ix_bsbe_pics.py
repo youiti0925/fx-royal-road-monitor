@@ -1,7 +1,8 @@
-"""実験。観測専用 / 売買未使用。本物の 8 場面(主 4 + 主に無い 4。IX_BSBE_02・03 とは別の場面)に E1〜E8(と E1・E2・E3・E4・E8 の _e0)の入る所を、主の入る所と並べて描く。
-足は主の入る時(主が無い場面は場面が分かった時 e0)までしか描かない(直し 2 の 26。F815)。それより遅い案は印を置かず、時刻だけを字で書く(値段・損切り・利確・状態は書かない)。
-入る値段が決まらない案は「入る時刻なし」(_e0 と「もう越えている」は e0 で分かるので状態を書く)。
-python3 -B step_ix_bsbe_pics.py  -> docs/research/v7_scenes/step_ix/IX_BSBE_04_v2.png・05_v2.png(同じ名前があれば止まる)。part / merge の後に。"""
+"""実験。観測専用 / 売買未使用。本物の 16 場面(IX_BSBE_02・03 の 8 と、04・05 の 8)に E1〜E8(と E1・E2・E3・E4・E8 の _e0)の入る所を、主の入る所と並べて描く。
+足は主の入る時(主が無い場面は場面が分かった時 e0)までしか描かない(直し 2 の 26。F815)。
+描いた足より後の案は、主がある場面では時刻だけ。主が無い場面では時刻も書かない(後で起きた・起きなかった事が字で分かるため。値段・損切り・利確・状態は書かない)。
+e0 の時点で分かる状態(「もう越えている」、_e0 の対象外、「e0 の前にもうそろっていた」)は書く。
+python3 -B step_ix_bsbe_pics.py  -> docs/research/v7_scenes/step_ix/IX_BSBE_02_v4・03_v4・04_v3・05_v3.png(同じ名前があれば止まる)。part / merge の後に。"""
 import importlib.util
 import sys
 from pathlib import Path
@@ -27,7 +28,8 @@ R = _load("ix_bsbe_real", "step_ix_bsbe_real.py")
 G = M.picture_gate
 font_manager.fontManager.addfont("/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf")
 plt.rcParams.update({"font.family": ["DejaVu Sans", "IPAGothic"], "axes.unicode_minus": False, "font.size": 9})
-OUTS = [M.ROOT / f"docs/research/v7_scenes/step_ix/IX_BSBE_0{n}_v2.png" for n in (4, 5)]
+OUTS = [M.ROOT / f"docs/research/v7_scenes/step_ix/IX_BSBE_{n}.png" for n in ("02_v4", "03_v4", "04_v3", "05_v3")]
+組02_03 = [["R2427", "X3738", "X5692", "X5045"], ["X2127", "R2159", "X0331", "X0985"]]      # 前の版の IX_BSBE_02・03 と同じ場面
 JST = np.timedelta64(9, "h")
 FORMS = ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
 COL = dict(E1="#1f77b4", E2="#9467bd", E3="#8c564b", E4="#e377c2", E5="#ff7f0e", E6="#17becf", E7="#7f7f7f", E8="#bcbd22")
@@ -46,8 +48,11 @@ def main():
     P = R.load_real(); Q = R.get_Q(P)
     X = pd.read_csv(M.OUT_ALL, comment="#", dtype=str, keep_default_na=False).set_index("id")
     last = set(__import__("re").findall(r"[RX][0-9]{4}|BL[0-9]{4}", (M.FOLDER / "FINAL20B.md").read_text(encoding="utf-8")))
-    SCENES = pick(X, last)
-    assert not set(sum(SCENES, [])) & (last | 前の場面), "最後に見る場面と前の場面は描かない"
+    S45 = pick(X, last)
+    assert S45 == [["X1963", "X5680", "R2300", "X0180"], ["X6832", "R1313", "X5754", "X5059"]], ("04・05 の場面が前の版と違う", S45)
+    assert not set(sum(S45, [])) & 前の場面
+    SCENES = 組02_03 + S45
+    assert not set(sum(SCENES, [])) & last, "最後に見る場面は描かない"
     for ids, out in zip(SCENES, OUTS): draw(P, Q, X, ids, out)
 
 
@@ -97,7 +102,7 @@ def draw(P, Q, X, ids, out):
             e, st, tp = q["E"], q["stop"], q["tp"]; head = "主の入る時: "
             ax.plot(pos(NS_(q["T"])), e, marker="*", color="black", ms=15, ls="none", zorder=5)
         else:
-            e, st, tp = float(r["E6_値段"]), float(r["E6_損切り"]), float(r["E6_利確"]); head = f"主は入らない(e2 の結果 {r['e2の結果']})。場面が分かった時(e0): "
+            e, st, tp = float(r["E6_値段"]), float(r["E6_損切り"]), float(r["E6_利確"]); head = ("(e0 の前にもうそろっていた)" if r["e2の結果"] == "e0 の前にそろっていた" else "") + "場面が分かった時(e0): "
         px = [p for _t, p in shown.values()]
         lows = [b[2] for b in bars]; highs = [b[1] for b in bars]
         lo, hi = min(lows + px + [st]), max(highs + px + [st]); pad = .06 * (hi - lo)
@@ -113,9 +118,11 @@ def draw(P, Q, X, ids, out):
             ax.plot(x, p, marker=MARK[f[:2]], mfc="none", mec=COL[f[:2]], mew=1.6, ms=8 + 2.5 * n, ls="none", zorder=4)
         handles = []
         for f in LEG:
-            if r[f + "_時刻"] == "": word = f"{f} {r[f + '_状態']}" if f.endswith("_e0") or "もう越えている" in r[f + "_状態"] else f"{f} 入る時刻なし"
-            elif f not in shown:
-                word = f"{f} {jst(r[f + '_時刻'])}  [時刻だけ: 描いた足より後]"
+            if f not in shown:
+                t_, st_ = r[f + "_時刻"], r[f + "_状態"]
+                if "もう越えている" in st_ or (f.endswith("_e0") and t_ == ""): word = f"{f} {st_}"                  # e0 で分かる事
+                elif q["主"] and t_ != "": word = f"{f} {jst(t_)}  [時刻だけ: 描いた足より後]"
+                else: word = f"{f} (時刻は書かない)"                                              # 後で起きた・起きなかったを字にしない
             else:
                 when = "" if not q["主"] else f"(主より{r[f + '_主より']})" if r[f + "_主より"] != "同じ" else "(主と同じ分)"
                 state = "" if r[f + "_状態"] == "入る" else f"  {r[f + '_状態']}"
@@ -125,7 +132,7 @@ def draw(P, Q, X, ids, out):
         ax.set_ylim(y0, y1); ax.set_xlim(-1, N + .5)
         ticks = list(range(0, len(ends), max(len(ends) // 8, 1))); ax.set_xticks(ticks); ax.set_xticklabels([jst(ends[k]) for k in ticks], fontsize=7.5)
         ax.set_title(f"{i} {'買い' if s > 0 else '売り'} {q['name']} {jst(q['e0'], '%Y-%m-%d')}(日本時間)\n{head}{G.headline(s, e, st, tp)}", fontsize=9.5, loc="left")
-    fig.suptitle(f"{G.NOTICE}。5分足。足は主の入る時(主が無い場面は分かった時)まで。それより遅い案は時刻だけ。点線=場面の線、黒★=主の入る所、印=E1〜E8 の入る所\n"
+    fig.suptitle(f"{G.NOTICE}。5分足。足は主の入る時(主が無い場面は分かった時)まで。それより遅い案は時刻だけ(主が無い場面は時刻も書かない)。点線=場面の線、黒★=主の入る所、印=E1〜E8 の入る所\n"
                  "E1 大きい足の次 / E2 2回目に触れてから / E3 下げ線を抜けた / E4 山の値段に逆指値 / E5 越えた山に指値 / E6 分かった時 / E7 値段の差が戻ってから / E8 −1σから中へ / _e0 = 分かった時かそれより前の合図で分かった時に入る(判定しない)", fontsize=10, x=.02, ha="left", y=.945)
     fig.savefig(out, dpi=85, bbox_inches="tight")
     from PIL import Image                                             # 色を 64 に落として 300KB 以下にする(この場で新しく作った絵だけ)

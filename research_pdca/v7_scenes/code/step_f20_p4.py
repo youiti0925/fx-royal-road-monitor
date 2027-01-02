@@ -219,7 +219,7 @@ class P4:
         head = re.search(r"見る型=([^(（]+)[(（](M5|M15|H1|H4)足[)）]", why)
         pts = re.findall(r"(\d\d-\d\d \d\d:\d\d) (\d{2,3}\.\d+)", why.split("線の点")[-1].split("。")[0]) if "線の点" in why else []
         if not head:
-            if "見る型が無い" in why or "型が無い" in why:
+            if "見る型が無い" in why or "型が無い" in why or "どの型も無い" in why:
                 return None, ["K38・K39: 見る型が無いので、線がそろった時刻も型の点も無い。"]
             return None, [f"K38 の線がそろった時刻・K39 の合った点: 出せない(理由の文から型と点が読めない: {why[:60]})"]
         if not pts:
@@ -473,7 +473,7 @@ def figures(P, sc, ans, path):
     c = closes.iloc[-N:]
     assert c.index[-1] <= pd.Timestamp(sc.T), "入った後の足が混じった"
     x = np.arange(len(c))
-    boxes = [(.75, 3.0, "終値と 20本・75本の平均"), (3.95, 1.25, "MACD(線=MACD・シグナル、棒=ヒスト)"), (5.4, .75, "RSI")]
+    boxes = [(.75, 2.7, "終値と 20本・75本の平均"), (3.9, 1.1, "MACD(線=MACD・シグナル、棒=ヒスト)"), (5.45, .75, "RSI")]
     for k, (top, hh, name) in enumerate(boxes):
         ax = fig.add_axes([.75 / F.W, (y - top - hh + .45) / H, 8.9 / F.W, hh / H])
         if k == 0:
