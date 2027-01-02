@@ -2,12 +2,13 @@
 最初に、本物の門ではこの調査が止まる事を確かめる。その後の試験だけ、門を「作り物しか数えない」印付きの物に置き換える。"""
 import importlib.util
 import sys
+import tempfile
 import types
 from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(HERE.parents[1] / "scripts"))
 import study_gate as real
-try: real.require(HERE); STOPPED = False
+try: real.require(HERE.parent / "oudo1"); STOPPED = False      # 数える前の書類の置き場。所有者の OK が出た後は、ここは止まらない(下の papers の試しは続く)
 except SystemExit: STOPPED = True
 import numpy as np, pandas as pd
 
@@ -58,8 +59,20 @@ def fresh():
     return n + 1
 
 
+def told():
+    """報告の頭(K63 K64 K67〜K69)。決まりの紙に 2 行が無い・弱い所が 10 個でない時は止まる。所有者の OK が無い置き場では、本物の門で止まる。"""
+    with tempfile.TemporaryDirectory() as d:
+        old, R.STUDY = R.STUDY, Path(d); sg, R.study_gate = R.study_gate, real
+        try:
+            n = stops(R.papers, "FAIL"); p = R.STUDY / "PREREG.md"; p.write_text("- 前の回で分かった負けの原因:あ\n", encoding="utf-8"); n += stops(R.before, "2 行が無い")
+            p.write_text("- 前の回で分かった負けの原因:あ\n- 今回それを直すために変える所:い\n", encoding="utf-8"); assert [x[-1] for x in R.before()] == ["あ", "い"]
+            z = R.head(["A", "B_cf", "C"], pd.DataFrame({"id": ["A", "B_cf", "C"], "組": ["主", "主", "重ね"]})); assert z["決まりの指紋"] == R.sha(p) and "見つけた場面 3(うち三角 1)" in z["回数"] and z["回数"].endswith("主 2")
+            assert len(R.weak()["弱い所"]) == 10; return n + 3
+        finally: R.STUDY, R.study_gate = old, sg
+
+
 def main():
-    assert STOPPED, "本物の門で止まらない"; n = 1 + fresh()
+    n = told() + fresh(); print("本物の置き場の門で止まるか", STOPPED)
     h = pd.DataFrame([dict(id=a, 向き=b, 入る時刻=c, 出た時刻=d) for a, b, c, d in (("A", "買い", "10:00", "10:30"), ("B", "買い", "10:30", "11:00"), ("C", "買い", "10:31", ""), ("D", "売り", "10:30", "12:00"), ("E", "買い", "23:00", "23:01"))])
     assert R.hold(h, dict.fromkeys("ABCDE", 0)) == ["A", "D", "C"]       # 出た分と同じ分は、まだ持っている。終わっていない回の後は入らない
     for seed in (20270201, 20270202):

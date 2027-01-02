@@ -17,7 +17,17 @@ ROOT = FOLDER.parents[1]
 os.chdir(ROOT)                                 # 値段の足は repo の一番上からの道で読む。どこから動かしても同じにする
 sys.path.insert(0, str(ROOT / "scripts"))
 import study_gate  # noqa: E402
-study_gate.require(FOLDER)
+
+STUDY = FOLDER.parent / "oudo1"                # 数える前の書類 5 つ(PREREG・FIDELITY・ASSUMPTIONS・SOURCES・OWNER_APPROVAL)と見本の絵の置き場
+
+
+def papers():
+    """書類と所有者の OK。通らなければ、値動きを開く前に止まる。"""
+    # K60 見本の絵と所有者の OK / K62 読んだ資料と AI が決めた物の一覧 / K63 決まりを結果より先に git へ入れたか
+    study_gate.require(STUDY)
+
+
+papers()
 import conditions_gate  # noqa: E402
 import looked_gate  # noqa: E402
 import table_gate  # noqa: E402
@@ -131,6 +141,34 @@ def marks_table(tab=None):
     return read((tab or TAB) / MARKS2)
 
 
+def scope():
+    # K68 波形と王道が先。時間帯の手法は最後
+    return "王道(資料の 45 項目)。時間帯で選ぶ手法ではない。結果を見て、別の手法に替えない"
+
+
+def head(names, R):
+    # K64 何を調べたか(通貨・足・期間・回数・入る理由)を、普通の日本語で一番上に書く
+    kind = R["id"].str.endswith("_cf"); n = int((R["組"] == "主").sum())
+    return {"手法": scope(), "通貨と期間": "ドル円 2022-02-11〜2024-01-31(前にも何度も使った期間。良い数でも、勝てる証拠とは言わない)",
+            "足": "線は日足〜5 分足、場面は 5 分足と 15 分足、入る形は 1 分足",
+            "回数": f"線を抜けて戻って返した所と、三角を抜けた所。見つけた場面 {len(names)}(うち三角 {int(kind.sum())})、同じ向きを持っていない時に入る主 {n}",
+            "入る理由": "線を抜けた → 線へ戻った → 1 分足が前の山(売りは谷)を越えた。三角は、外で閉じて、次の足も外へ進んだ。条件の ○× は止めずに記録だけ。止めるのは、利確が損切りの 2 倍に足りない時だけ",
+            "費用": "買値と売値の差は引いてある。注文のずれと、日をまたぐ金利は引いていない(step_cost_side が次の行に出す)", "決まりの指紋": sha(STUDY / "PREREG.md")}
+
+
+def before():
+    # K67 悪い結果の後に別の手法へ飛ばない。前の回の負けの原因と、今回変えた所を、結果の前に出す
+    t = (STUDY / "PREREG.md").read_text(encoding="utf-8").splitlines(); out = [x[2:] for x in t if x.startswith(("- 前の回で分かった負けの原因", "- 今回それを直すために変える所"))]
+    stop_if(len(out) != 2, "PREREG に、前の回の負けの原因と、今回変える所の 2 行が無い"); return out
+
+
+def weak():
+    # K69 分からない事・弱い所を先に言う。確かめた物と、確かめていない物を分ける
+    t = (ROOT / "docs/research/fable_review2/JUDGED.md").read_text(encoding="utf-8").split("## 知らせる", 1)[1].split("\n## ", 1)[0]
+    k = [x.split(". ", 1)[1].replace("**", "") for x in t.splitlines() if x[:1].isdigit() and ". " in x[:4]]; stop_if(len(k) != 10, f"弱い所の一覧が 10 個でない {len(k)}")
+    return {"弱い所": k, "確かめていない物": ["別の期間でも同じか(この後、使っていない期間で 1 回だけ)", "楽天など本物の業者の値段・差・注文のずれ", "ドル円の外", "勝ち負けの理由(1 回ずつの振り返りは、この後に書く)"]}
+
+
 def scenes(M):
     """数える場面の id(主と重ね)。"""
     return list(M.id[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])])
@@ -175,6 +213,7 @@ _PASSED = []
 
 def gates():
     """本物の足に触る前に必ず通す物。1 つでも通らなければ止まる。同じ動きの中では 1 回だけ。"""
+    # K61 数える回の絵を、AI が 1 枚ずつ開いて書いた記録があるか(looked_gate)
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     if _PASSED: return
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
@@ -183,7 +222,7 @@ def gates():
 
 
 def main():
-    gates(); M = read(MAIN); names = scenes(M)
+    gates(); M = read(MAIN); names = scenes(M); told = {"前の回": before(), **weak()}      # 書けない物があれば、数える前に止まる
     stop_if(hashlib.sha256(PLUS.read_bytes()).hexdigest() != PLUS_SHA, "流し忘れた 5 場面の表が、数える前に決めた物と違う"); W = read(PLUS)
     c = M[(M["形"] == "c") & (M["2倍以上"] == "○")]; look_c = list(c.id)   # 抜けた足で入る三角(比べるための参考の 1 行)。数えるなら、その絵も先に見る
     look = read(FOLDER / "LOOKED.csv").set_index("name")["enter"].to_dict(); T = read(TABLE); stop_if(set(names) - set(T.id), "45 項目の表に無い場面がある")
@@ -195,6 +234,7 @@ def main():
     for name, job in (("抜けた足で入る三角(参考の1行)", lambda: break_line(c, G, B, E2, S, look)), ("流し忘れた5場面を足した時の合計(参考の1行)", lambda: plus_line(M, W, PLUS_IDS, orders(), G, B, E2, S))):
         try: out[name] = job()                    # 参考の行が止まっても、数えた事は必ず記録に残す(黙ってもう 1 度数えない)
         except (Exception, SystemExit) as e: out[name] = {"出せなかった": str(e)}
+    out = {"はじめに": head(names, R) | told} | out
     R.to_csv(TAB / "ROYAL1_TRADES.csv.gz", index=False, compression="gzip")
     try:                                          # 並べるだけの表。作れなくても・書けなくても、数えた事は必ず記録に残す
         shapes = shape_tables(R, M, G, B, E2)

@@ -380,3 +380,19 @@ docs/research/v7_scenes/step_fy/FY_L77.png,K57,X0561,×,yes,利確 122.429 の�
 docs/research/v7_scenes/step_fy/FY_L77.png,K57,X1355,×,yes,利確 132.896 は上げの先の小さい山で、大きい線は前後 3 pips に無い
 docs/research/v7_scenes/step_fy/FY_L78.png,K59,BL0183_cf,まだ,yes,勝ち負けをまだ見ていないので、振り返りは書けない
 docs/research/v7_scenes/step_fy/FY_L78.png,K59,R1636,まだ,yes,勝ち負けをまだ見ていないので、振り返りは書けない
+docs/research/v7_scenes/step_fy/FY_L67_v2.png,K43,R1266,○,yes,売り。10:40 に下へ抜け、10:55 の一番下から線の所まで 12 pips ほど戻して返した。1 本分より少し浅い
+docs/research/v7_scenes/step_fy/FY_L67_v2.png,K43,R1579,×,yes,買い。14:10 に 135.87 まで伸びた後、線のすぐ上まで 35 pips 落ちている。目で見ても浅い戻りではない。前の版の ○ は間違いだった
+docs/research/v7_scenes/step_fy/FY_L67_v2.png,K43,X1252,×,yes,売り。11:10 の下の端から斜めの線の所まで 9 pips。小さく見えるが、この足の普段の値幅の 1.26 本分で境を越える
+docs/research/v7_scenes/step_fy/FY_L67_v2.png,K44,R0258,○,yes,指標だけで入らない決まり。前の版と同じ
+docs/research/v7_scenes/step_fy/FY_L72_v2.png,K48,X1287,×,yes,15 分足の山と谷がそろって下がっていないのでダウが ×。前の版と同じ
+docs/research/v7_scenes/step_fy/FY_L72_v2.png,K48,X6400,×,yes,上の足とダウが逆で ×。前の版と同じ
+docs/research/v7_scenes/step_fy/FY_L72_v2.png,K50,X1036,○,yes,山 2 つ・谷 2 つの丸がどちらも切り上がり、4 時間足の大きい波も上。前の版と同じ
+docs/research/v7_scenes/step_fy/FY_L72_v2.png,K50,X5784,×,yes,山と谷は切り上がっていて問 1 は合う。抜けた後の戻りが 2.9 本分と深く、支える線の問が ×。前の版の ○ から替わった
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K50,X1890,○,yes,15 分足の山 2 つ・谷 2 つの丸が切り上がり、4 時間足の大きい波も上。線は抜けて戻って返した
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K50,X2701,○,yes,山も谷も切り上がり。線 137.102 を抜けて 2 回戻って返した。4 時間足の大きい波も上
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K50,X3077,○,yes,山も谷も切り下がり。4 時間足の大きい波も下。抜けた線へ 1 回戻って返した
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K50,X6542,×,half,×(支える線)は合う。ただし横の線の 4 条件(K23)は 145.674 で数え、絵と戻りの項目の線は 145.708(二つの山の首)。線が 2 つある(D72)
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K43,X1890,○,yes,先 136.084・戻り 135.936 で 14.8 pips。5 分足の数字でも同じ。題は 15 分足だが文は 5 分足と書いてある
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K43,X2701,○,yes,先 137.166・戻り 137.065 で 10.1 pips。戻り 2 回。5 分足の数字でも同じ
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K43,X3077,○,yes,先 132.361・戻り 132.467 で 10.6 pips。5 分足の数字でも同じ
+docs/research/v7_scenes/step_fy/FY_K50_look4.png,K43,X6542,×,yes,先 145.607・戻り 145.699 で 9.2 pips。普段の足 3.8 pips の 2.44 本分で深すぎ。5 分足の数字でも同じ
