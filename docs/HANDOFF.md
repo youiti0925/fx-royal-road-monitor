@@ -28,12 +28,12 @@
 5. 試した事を引き出す:`python3 -B scripts/exp.py find 言葉` → `show 番号`。その回の絵も出る。無作為 12 件の試しで、記録 12・プログラム 12・表 11・結果 10・原因 8・絵 7 が出た(古い回に穴。P26)。一覧は `docs/research/EXPERIMENTS.csv`(結果の一覧を足したら `make` で作り直す)。新しく試す前に必ず引く。
 
 ## 4. 今している事(2027-01-02)
-**所有者 M763 M771 M773「止まらず並列で王道を終わらせて」・M774「良くなる可能性は全部試して記録残して」。** 使用量の上限に当たると全部止まり、この会話は予約では起こせない。止まったら所有者の一言で再開し、係は SendMessage で続きから(M147 M753 M756)。
+**所有者 M763 M771 M773 M780 M785「止まらず並列で王道を終わらせて」・M774「良くなる可能性は全部試して記録残して」。** 使用量の上限に当たると全部止まり、この会話は予約では起こせない。止まったら所有者の一言で再開し、係は SendMessage で続きから(M147 M753 M756)。
 
 **数える表:**
 - 場面 `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693 = 線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106)。形は「線を抜けて戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。
 - 45 項目の ○× `tables/step_ck_items3.csv.gz`(指紋 3d07bcb64f55199d。382。水平線の 4 条件は入る根拠の線で数えた物)。列ごとの出どころは `v7_scenes/TABLE_SOURCES.csv`。理由の文は `step_wd_words_v9`。
-- 同じ言葉の決めは `v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(97 件)。決める前に `python3 -B scripts/past_item.py 項目 言葉` で前の記録を探す。
+- 同じ言葉の決めは `v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(100 件)。決める前に `python3 -B scripts/past_item.py 項目 言葉` で前の記録を探す。
 - 全部の場面の絵 471 枚・2,682 場面は AI が開いて `LOOKED.csv` に書いた(入る 572・入らない 2,110。357)。
 
 **数えるまでの残り(この順。379):**
@@ -45,15 +45,8 @@
 6. 封をする(`royal_freeze_by_designer.py`)→ コミット → 所有者の OK(時刻付きの見出しで記録)→ `OWNER_COUNT_NO.csv`(M497)・`OWNER_EXEMPT.csv`(K59。M703)→ `code/royal_count.py` で 1 回だけ数える → `step_ft_judge`・`step_go_money`・`step_cost_side.py`(追記 30)・比べる形 19・案の比べ(追記 28)。
 7. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29 を、結果の横に必ず書く。早く入る形(e0・e1・E の案)は先の足を知った選びになるので判定しない(369)。
 
-| 動いている係(Sonnet) | 仕事 |
-|---|---|
-| BD aefba7212e596130d | 決め 98(帯のまとめ)・99(同じ足の山谷)→ `step_gb7_cols` `step_gb7_k31d` |
-| BI aa52207ea3626fa59 | 決め 100(骨組み)→ `step_bi39_cols`、残りの項目の上下の鏡 |
-| BP a90f433ba9cb4f086 | 絵の道具の読み先を新しい表へ |
-| BQ a2dcf1cf54b5a9cea | 待ち。gb7・bi39 が来たら稽古 → 本番(`code/step_flow4.sh`。gb6 での稽古は問題 0) |
-| 調べの組 wf_e8226752-728 | 鏡で見つけた 3 つの裏取り中(389) |
+**いま:** 決め 98・99・100 の表(`step_gb7_cols` `step_gb7_k31d` `step_bi39_cols`)は照らして登録済み(390)。裏返しの調べも終わり。本番の `bash research_pdca/v7_scenes/code/step_flow4.sh make` を流し、K23 を作り直している → できた 3 つを照らして登録 → `words` → 登録 → `check` → `join`。BQ a2dcf1cf54b5a9cea が写しで先を稽古中。
 終わりの線(M782 M783):損益が変わる違いは 1 場面でも直す。○× だけで主の 1%(17)以下なら弱点に書いて数える(`owner_decisions.md` の最後)。
-次は gb7・bi39 を照らす → 稽古 → 本番のつなぎ → 新しい 20 場面。
 K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見せる絵の描き直しは `step_bn_redraw.py check → draw`。
 **案の比べに足した 659 場面**(`docs/research/v7_scenes/step_fh3/` 110 枚)は AI 本人が全部見て `LOOKED_FH3.csv` に書いた(入る 192・入らない 467。384)。
 案の一覧 `docs/research/IDEAS.csv`:332 個のうち、表か道具が出来た物 236。直し 3 の点検は違い 0。

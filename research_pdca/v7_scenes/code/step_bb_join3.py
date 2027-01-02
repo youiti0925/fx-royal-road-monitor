@@ -2,6 +2,7 @@
 1段目 = step_ck_plan3.csv の 項目・形・元の表・列・絞り、その上に新しい表(下の NEW)。2段目 = RULES_STAGE2_BY_DESIGNER.md と決めの表の文から。
 出力は scratchpad/bb_join3/ だけ。勝ち負けは読まない。
 python3 -B step_bb_join3.py [照らす表の道]"""
+import importlib.util
 import collections, csv, io, os, re, sys
 from pathlib import Path
 import pandas as pd
@@ -201,11 +202,28 @@ def second_stage(x, base, T):
     return o
 
 
+def k08_feet(rows, opp):
+    """決め 99 の向き(戻りの帯の表の K08_理由)で 上の同じ向き・K47_上の逆 を作り直す(つなぐ側と別の読み方: 字の位置で切る)。表に K08_理由 が無ければ何もしない。"""
+    if not _has(GN.GB) or "K08_理由" not in pd.read_csv(TAB / f"{GN.GB}.csv.gz", comment="#", nrows=0).columns: return
+    t = pd.read_csv(TAB / f"{GN.GB}.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=["id", "向き", "K08_理由"])
+    for i, side, why in zip(t["id"], t["向き"], t["K08_理由"]):
+        day = why.split("日足=", 1)[1].split("・4時間足=")[0]
+        h4 = why.split("4時間足=", 1)[1].split("・1時間足=")[0]
+        want, bad = ("上", "下") if side == "買い" else ("下", "上")
+        up = "有" if any(v.startswith(bad) or f"(形{bad})" in v for v in (day, h4)) else "無"
+        opp[i] = up
+        x = rows[i]
+        if x.get("K47_上の逆"): x["K47_上の逆"] = up
+        if x.get("上の同じ向き"): x["上の同じ向き"] = "○" if day.startswith(want) or h4.startswith(want) else "×"
+
+
 def build():
     rows, base, P, src = first_stage()
+    k08_feet(rows, T_opp := {})
     fa = load("step_ck_facts_all")
     T = dict(atr=col("step_ea_axes", "atr_h1_pips"), gyaku=col("step_fs13_cols", "逆の型_main"), opp=col("step_k47_facts", "K47_上の逆"),
              flow=col("step_q1_flow", "場面の足の流れ"), shape=col("step_q1_flow", "場面の足の形"))
+    T["opp"] = {**T["opp"], **T_opp}
     made = None
     for i, x in rows.items():
         o = second_stage(x, base, T)
