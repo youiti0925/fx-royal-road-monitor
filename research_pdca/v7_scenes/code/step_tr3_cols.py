@@ -212,7 +212,7 @@ def k57_one(K, d, i, mine=False):
     return near
 
 
-def k57_new(i, near):
+def k57_new(i, near):  # K57
     x = TK.loc[i].to_dict(); out = {c: v for c, v in x.items() if c.startswith("K57")}
     cols = ("K57_近い線の種類", "K57_近い線の値段", "K57_差pips", "K57_線の側", "K57_近い線の全部")
     out["K57_前"] = x["K57"]
@@ -292,7 +292,7 @@ def k20_one(env, i, mine=False):
     return res
 
 
-def k20_new(i, g):
+def k20_new(i, g):  # K20
     x = F6.loc[i].to_dict(); out = {c: v for c, v in x.items() if c.startswith("K20")}
     out["K20_前"] = x["K20"]
     if g is None: return out

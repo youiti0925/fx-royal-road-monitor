@@ -44,7 +44,7 @@ def n_at(b, T):
     return int(np.searchsorted(b["end"], T, "right"))
 
 
-def measure(o, h, l, c, A):
+def measure(o, h, l, c, A):  # K06
     """step_fa_cols.k06_state の 58〜68 行と同じ式。足の並び(o,h,l,c)と普段の値幅 A を受ける。"""
     df = np.maximum.accumulate(h) - l; ri = h - np.minimum.accumulate(l)
     fall, rise = float(df.max()), float(ri.max()); jf, jr = int(df.argmax()), int(ri.argmax())
@@ -64,7 +64,7 @@ def clock24(H1, H4, T):
     return r
 
 
-def traded24(m, t, H1, H4, T, atr_clock=False):
+def traded24(m, t, H1, H4, T, atr_clock=False):  # K06
     """決め21: 作りかけの1時間足(入る時刻より前の1分足)と、その前の閉じた足を合わせて24本。"""
     n = n_at(H1, T); hour = T.astype("datetime64[h]").astype("datetime64[ns]")
     i, j = int(np.searchsorted(t, hour)), int(np.searchsorted(t, T)); forming = int(j > i)
@@ -83,7 +83,7 @@ def traded24(m, t, H1, H4, T, atr_clock=False):
     return r
 
 
-def k06_answer(r, buy):
+def k06_answer(r, buy):  # K06
     """今の答えの付け方: 印が急落なら両方 ×。買いは、急騰の印でも下げが3倍以上で下げの方が後なら ×。ほかは ○。"""
     if r["state"] == "急落": return NG
     return NG if buy and r["state"] == "急騰" and r["after"] else OK
@@ -105,7 +105,7 @@ def count(a):
     return sum(v == "味方" for v in a.values()), sum(v == "逆" for v in a.values())
 
 
-def k01_answer(g, b):
+def k01_answer(g, b):  # K01
     return UNK if g + b == 0 else OK if g > b else NG
 
 
@@ -121,7 +121,7 @@ def run(work):
     # 今の式の通貨の強さは UTC の日付。新しい式は NY の日付(ほかの式は同じ関数をそのまま使う)
     cur = D["cur"][D["cur"].date < LIMIT]; D["cur"] = cur
 
-    def new_k01(T, sg):
+    def new_k01(T, sg):  # K01
         day = CK.ny_date(T); D2 = dict(D, cur=cur[cur.usable_from <= day])      # k01 の中の UTC の日付の絞りは NY の日付以上なので、この絞りだけが効く
         return mats(CK, T, sg, D2)
 

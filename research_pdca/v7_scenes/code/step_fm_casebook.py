@@ -71,7 +71,7 @@ def is_fake(p):
 def gate(path):
     """本物の結果は、門を全部通るまで開かない。通らなければ SystemExit。"""
     sys.path.insert(0, str(ROOT / "scripts"))
-    import study_gate; study_gate.require(HERE)
+    import study_gate; study_gate.require(HERE.parent / "oudo1")
     import conditions_gate; conditions_gate.require(HERE)
     import looked_gate
     sp = importlib.util.spec_from_file_location("fm_rc", HERE / "code/royal_count.py"); R = importlib.util.module_from_spec(sp); sp.loader.exec_module(R)

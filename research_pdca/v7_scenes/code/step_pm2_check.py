@@ -28,6 +28,7 @@ ROOT = FOLDER.parents[1]
 EPS, PIP, SEED, NBOOT = 1e-9, 0.01, 20270101, 2000
 _sp2 = importlib.util.spec_from_file_location("pm2_boot2", Path(__file__).resolve().parent / "step_boot2.py")
 B2 = importlib.util.module_from_spec(_sp2); _sp2.loader.exec_module(B2)
+_sp_bn = importlib.util.spec_from_file_location("pm2_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = importlib.util.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 SIDE = {"買い": 1, "売り": -1}
 Y1 = (np.datetime64("2022-02-11"), np.datetime64("2023-02-01"))
 Y2 = (np.datetime64("2023-02-01"), np.datetime64("2024-02-01"))
@@ -290,7 +291,7 @@ def compare(a, b):
     q = B2.two(d, np.ones(len(d), bool), None, times) if len(d) >= B2.MIN_N and B2.weeks(times) >= B2.MIN_WEEKS else dict(p=None, 幅下=None, 幅上=None)
     def one(g):
         w, l = g.pips[g.pips > EPS], g.pips[g.pips < -EPS]
-        return dict(pips=float(g.pips.sum()), R=float(g.R.sum()), 勝率=float(len(w) / len(g)), 平均の勝ち=float(w.mean()) if len(w) else np.nan, 平均の損=float(l.mean()) if len(l) else np.nan)
+        return dict(pips=float(g.pips.sum()), R=float(g.R.sum()), 勝率=float(len(w) / len(g)), 損益分岐の勝率=BN.breakeven(g)["損益分岐の勝率"], 平均の勝ち=float(w.mean()) if len(w) else np.nan, 平均の損=float(l.mean()) if len(l) else np.nan)
     return dict(n=int(len(d)), R差の平均=float(d.mean()), 下=q["幅下"], 上=q["幅上"], p=q["p"], pips差=float((B.pips - A.pips).sum()), 主=one(A), 比べる形=one(B))
 
 
@@ -298,7 +299,7 @@ def run_real():
     """本物の表の入口。royal_count の後だけ。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     import conditions_gate
     banner = conditions_gate.require(FOLDER)
     res = FOLDER / "tables/ROYAL1_TRADES.csv.gz"

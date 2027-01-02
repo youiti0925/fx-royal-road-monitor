@@ -53,7 +53,7 @@ def line_entry(d, Tm, g, sg):
     return I.given_line(d, Tm, tf, ln, sg, born, pat=1, N=N or max(read.v6h.WINDOWS), a_t=a_t, b_t=b_t), N
 
 
-def k02_k05(T_, side, px, new):
+def k02_k05(T_, side, px, new):  # K02
     """step_bg2_table.main の1行分と同じ呼び方"""
     r, w, e, iv, ann, gap = new; G = BG.G; T_ = pd.Timestamp(T_)
     a = G.d05(T_, r, e); b = G.d06(T_, side, px, w, iv)

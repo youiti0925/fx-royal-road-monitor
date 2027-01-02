@@ -1,7 +1,9 @@
 """実験。観測専用 / 売買未使用。手順IX(M9・M10・M16〜M22)の手の確かめ。部品を呼ばず、生の1分足から足を作り直して数え、表と比べる。
 番号ごとに3場面(○×や値が偏らないように選ぶ。2022-06 以後=窓より前の足が要らない場面)。勝ち負けは読まない。
 python3 -B step_ix_m2_hand.py
-python3 -B step_ix_m2_hand.py changed  (直して値が変わった番号ごとに、変わった行から買い・売りを含む3場面)"""
+python3 -B step_ix_m2_hand.py changed  (直して値が変わった番号ごとに、変わった行から買い・売りを含む3場面)
+python3 -B step_ix_m2_hand.py naoshi2  (直し 2 の 18・20・21: M16 の直した行の全部、三角の 35 行の線の値段を 2 点から数え直して M17・M20、M19 の直した行から買い・売り)
+python3 -B step_ix_m2_hand.py naoshi3  (直し 3 の 29: M19 の替わった行の全部と、値段まで違う行)"""
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -17,6 +19,8 @@ for y in (2022, 2023, 2024):
         x = ch.loc[k].drop(columns="DateTime"); x.columns = list("ohlc"); x.index = pd.DatetimeIndex(t[k]); P.append(x)
         if not k.all(): break
 M1 = pd.concat(P).sort_index(); M1 = M1[~M1.index.duplicated()]
+LAST20 = set(next(l for l in (Path(__file__).resolve().parents[1] / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:")).split(":", 1)[1].split())
+assert len(LAST20) == 20, "最後に見る 20 場面が読めない"
 
 
 def bars(tf, T):
@@ -65,8 +69,79 @@ def kind(b, a, i, sg):
     return bool(pin == sg or eng == sg or one or harami or strong), bool(harami), bool(wick > body and wick >= .5 * A - 1e-9)
 
 
+def naoshi2():
+    X = rd("step_ix_m2.csv.gz"); M = rd("step_dw7_main.csv.gz"); bl = rd("step_bl_tri.csv.gz"); tc = rd("step_cx2_tri_confirmed.csv.gz")
+    K = rd("step_gb5_cols.csv.gz"); bad = []; n = 0
+
+    def same(m, i, hand, tab, note=""):
+        nonlocal n
+        n += 1; ok = str(hand) == str(tab)
+        print(m, i, X.at[i, "向き"], "手", hand, "表", tab, "" if ok else "違う", note)
+        if not ok: bad.append((m, i))
+
+    for i in X.index[(X.M16 != X.M16_前2) & ~X.index.isin(LAST20)]:
+        T = pd.Timestamp(M.at[i, "入る時刻_utc"]); sg = 1 if M.at[i, "向き"] == "買い" else -1
+        b = bars("M5", T); v = b.l.values if sg > 0 else b.h.values; O = pivots(b.h.values if sg > 0 else -b.l.values, 2, both=True); Q = []
+        for q in pivots(-v if sg > 0 else v, 2, both=True):
+            if not Q or abs(v[q] - v[Q[-1]]) > 1e-9 or any(Q[-1] < o < q for o in O): Q.append(q)
+        Q = Q[-2:]
+        same("M16", i, "○" if sg * (v[Q[1]] - v[Q[0]]) > 1e-9 else "×", X.at[i, "M16"], f"{b.index[Q[0]]} {v[Q[0]]} → {b.index[Q[1]]} {v[Q[1]]}(前 {X.at[i, 'M16_前2']})")
+    for i in X.index[(X.形 == "c_cf") & ~X.index.isin(LAST20)]:
+        T = pd.Timestamp(M.at[i, "入る時刻_utc"]); sg = 1 if M.at[i, "向き"] == "買い" else -1
+        k = i.split("_")[0]; r = bl.loc[k]; side = "upper" if tc.at[k, "確かめ_向き"] == "上" else "lower"
+        tb = bars(r["tf"], T); cnt = lambda t: int((tb.index <= pd.Timestamp(t)).sum())
+        a, z = cnt(r[f"{side}_a_t"]), cnt(r[f"{side}_b_t"]); pa, pz = float(r[f"{side}_a_px"]), float(r[f"{side}_b_px"])
+        lp = pz + (pz - pa) / (z - a) * (len(tb) - z)
+        same("線の値段", i, abs(lp - float(X.at[i, "M17_線の値段"])) <= .0015, True, f"手 {lp:.3f} 表 {X.at[i, 'M17_線の値段']}({side} の線。抜けた側の印 c_side={r['c_side']})")
+        h1, h4 = bars("H1", T), bars("H4", T); A = atr(h1).iloc[-1]
+        v = [h1.c.iloc[-20:].mean(), h1.c.iloc[-75:].mean(), h4.c.iloc[-20:].mean(), h4.c.iloc[-75:].mean()]
+        if X.at[i, "M17"] != "": same("M17", i, sum(abs(x - lp) <= .25 * A + 1e-9 for x in v), X.at[i, "M17"])
+        if X.at[i, "M20"] != "分からない":
+            at = atr(h1); hit = False
+            for q in range(max(len(h1) - 250, 1), len(h1)):
+                if sg * (h1.c.iloc[q] - h1.o.iloc[q]) < 1.5 * at.iloc[q] - 1e-9 or sg * (h1.c.iloc[q - 1] - h1.o.iloc[q - 1]) >= -1e-9: continue
+                lo, hi = h1.l.iloc[q - 1], h1.h.iloc[q - 1]
+                if not (sg * (h1.c.iloc[q:] - (lo if sg > 0 else hi)) < -1e-9).any() and lo - 1e-9 <= lp <= hi + 1e-9: hit = True
+            same("M20", i, "○" if hit else "×", X.at[i, "M20"])
+    rs = np.random.RandomState(7); ch = X[(X.M19 != X.M19_前2) & ~X.index.isin(LAST20)]
+    print("M19 直した行", len(ch), ch.向き.value_counts().to_dict())
+    for i in [i for s_ in ("買い", "売り") for i in rs.choice(ch.index[ch.向き == s_], min(3, int((ch.向き == s_).sum())), replace=False)]:
+        a, b = X.at[i, "M19_波の始まりの時刻"], K.at[i, "K31_波の始まりの時刻"][:16]
+        same("M19", i, "分からない" if a != b else X.at[i, "M19_前2"], X.at[i, "M19"], f"M19 の始まり {a} {X.at[i, 'M19_波の始まりの値段']} / 45項目 {b} {K.at[i, 'K31_波の始まりの値段']}")
+    print("調べた", n, "違い", len(bad), bad)
+
+
+def naoshi3():
+    """直し 3 の 29: 直し 3 の前と答えが替わった行の全部と、値段まで違う行。表の波の始まり・終わりの時刻だけ借り、4時間足は生の1分足から作る。
+    波の始まりの値段は、M19 の時刻の足と 45 項目の表の時刻の足の安値(売りは高値)で確かめる。"""
+    X = rd("step_ix_m2.csv.gz"); K = rd("step_gb5_cols.csv.gz"); M = rd("step_dw7_main.csv.gz"); bad = []; cnt = {}
+    rows = X.index[((X.M19 != X.M19_前3) | X.M19_理由.str.startswith("波の始まり")) & ~X.index.isin(LAST20)]
+    for i in rows:
+        T = pd.Timestamp(M.at[i, "入る時刻_utc"]); sg = 1 if M.at[i, "向き"] == "買い" else -1
+        b = bars("H4", T); at = lambda t: int(np.searchsorted(b.index.values, np.datetime64(t[:16]), "left"))
+        t1, t2 = X.at[i, "M19_波の始まりの時刻"], K.at[i, "K31_波の始まりの時刻"]
+        p1, p2 = float(X.at[i, "M19_波の始まりの値段"]), float(K.at[i, "K31_波の始まりの値段"])
+        ext = (b.l if sg > 0 else b.h).values
+        # 時刻の書き方は足の区切りで違うので、その前後 1 本の端に値段がある事を見る
+        near = lambda t, p: any(abs(ext[j] - p) <= .0015 for j in range(max(at(t) - 1, 0), min(at(t) + 2, len(b))))
+        start_ok = near(t1, p1)
+        if abs(p1 - p2) > 5e-4: ans = "分からない"; note = f"値段が違う M19 {p1} / 45項目 {p2}"
+        else:
+            s, z = at(t1), at(X.at[i, "M19_波の終わりの時刻"])
+            v = b.h.values if sg > 0 else -b.l.values
+            j = [q for q in pivots(v, 5) if q < s][-1]; seg = (sg * b.c.iloc[s:z + 1]).max()
+            ans = "○" if seg > v[j] + 1e-9 else "×"
+            note = f"始まり {p1} = {p2}({t1} / {t2[:16]}) 足の端にある {start_ok} 前の山谷 {b.index[j]} {sg * v[j]:.3f} 波の一番先の終値 {sg * seg:.3f}"
+        ok = ans == X.at[i, "M19"] and start_ok
+        cnt[(M.at[i, "向き"], ans)] = cnt.get((M.at[i, "向き"], ans), 0) + 1
+        print("M19", i, M.at[i, "向き"], "手", ans, "表", X.at[i, "M19"], "" if ok else "違う", note)
+        if not ok: bad.append(i)
+    print("調べた", len(rows), cnt, "違い", len(bad), bad)
+
+
 def main():
     X = rd("step_ix_m2.csv.gz"); M = rd("step_dw7_main.csv.gz"); k47 = rd("step_k47_facts.csv.gz")
+    X = X[~X.index.isin(LAST20)]                   # 最後に見る 20 場面は手の答えに使わない(直し 3 の 31)
     late = X[X.入る時刻_utc >= "2022-06-01"]
     rs = np.random.RandomState(7)
 
@@ -109,8 +184,9 @@ def main():
                 check(m, i, cnt, " ".join(txt)); continue
             if m == "M16":
                 b = bars("M5", T); v = b.l.values if sg > 0 else b.h.values; Q = []
-                for q in pivots(-v if sg > 0 else v, 2, both=True):       # 同じ値のとなりの谷は1つにまとめる(古い方)
-                    if not Q or abs(v[q] - v[Q[-1]]) > 1e-9: Q.append(q)
+                O = pivots(b.h.values if sg > 0 else -b.l.values, 2, both=True)
+                for q in pivots(-v if sg > 0 else v, 2, both=True):       # 同じ値で間に反対の山(谷)が無いとなりの谷は1つにまとめる(古い方)
+                    if not Q or abs(v[q] - v[Q[-1]]) > 1e-9 or any(Q[-1] < o < q for o in O): Q.append(q)
                 Q = Q[-2:]
                 check(m, i, "○" if sg * (v[Q[1]] - v[Q[0]]) > 1e-9 else "×", f"{b.index[Q[0]]} {v[Q[0]]} → {b.index[Q[1]]} {v[Q[1]]}"); continue
             lp = float(X.at[i, "M17_線の値段"])
@@ -158,4 +234,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    {"naoshi2": naoshi2, "naoshi3": naoshi3}.get("".join(sys.argv[1:]), main)()

@@ -106,7 +106,7 @@ def one(d, H1, H4, r):
     # K17・K18
     flat = (r["name_b"].startswith("上昇三角") and sg > 0) or (r["name_b"].startswith("下降三角") and sg < 0)
     for k in ("K17", "K18"):
-        o[f"{k}_new"] = NA if flat else r[k]; o[f"{k}_old"] = r[k]
+        o[f"{k}_new"] = NA if flat else r[k]; o[f"{k}_old"] = r[k]  # K17
     o.update(K17_18_型=r["name_b"], K17_18_why="抜けた辺が平ら(水平の線)。斜めの線の決まりは当てない" if flat else "")
     # K01
     why = r["K01_why"]

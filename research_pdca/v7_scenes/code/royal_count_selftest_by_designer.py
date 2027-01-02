@@ -59,6 +59,23 @@ def fresh():
     return n + 1
 
 
+def proved():
+    """照らした記録。記録が無い表・照らした後に替わった表で止まり、一番新しい指紋と同じなら通る。"""
+    with tempfile.TemporaryDirectory() as d:
+        t, b = Path(d) / "t.csv", Path(d) / "b.csv"; t.write_text("id\nA\n", encoding="utf-8"); k = R.verified_tables.sha(t.read_bytes())
+        b.write_text("table,sha,when_utc,what\n", encoding="utf-8"); n = stops(lambda: R.verified([t], b), "照らした記録が無い")
+        b.write_text(f"table,sha,when_utc,what\n{t},{k},x,y\n", encoding="utf-8"); R.verified([t], b)
+        b.write_text(f"table,sha,when_utc,what\n{t},{k},x,y\n{t},{'0' * 16},x,y\n", encoding="utf-8"); n += stops(lambda: R.verified([t], b), "中身が替わった")
+    R.verified([R.MAIN, R.TAB / R.MARKS2]); return n + 2
+
+
+def same_k23():
+    """4 条件の数の表が 45 項目の表と違えば止まる(答えが違う・場面が足りない)。読む表の名前は、傾きを出す道具と同じ。"""
+    T = pd.DataFrame({"id": ["A", "B"], "K23": ["○", "×"]}); R.same_k23(T, T.iloc[::-1])
+    n = stops(lambda: R.same_k23(T, T.assign(K23=["○", "対象外"])), "45 項目の表と違う 1 行") + stops(lambda: R.same_k23(T, T.iloc[:1]), "場面が、45 項目の表と違う")
+    assert R.K23_TABLE.name == R._load("rc_rep_k23", "step_ed_report.py").K23_TABLE; return n + 2
+
+
 def told():
     """報告の頭(K63 K64 K67〜K69)。決まりの紙に 2 行が無い・弱い所が 10 個でない時は止まる。所有者の OK が無い置き場では、本物の門で止まる。"""
     with tempfile.TemporaryDirectory() as d:
@@ -67,12 +84,12 @@ def told():
             n = stops(R.papers, "FAIL"); p = R.STUDY / "PREREG.md"; p.write_text("- 前の回で分かった負けの原因:あ\n", encoding="utf-8"); n += stops(R.before, "2 行が無い")
             p.write_text("- 前の回で分かった負けの原因:あ\n- 今回それを直すために変える所:い\n", encoding="utf-8"); assert [x[-1] for x in R.before()] == ["あ", "い"]
             z = R.head(["A", "B_cf", "C"], pd.DataFrame({"id": ["A", "B_cf", "C"], "組": ["主", "主", "重ね"]})); assert z["決まりの指紋"] == R.sha(p) and "見つけた場面 3(うち三角 1)" in z["回数"] and z["回数"].endswith("主 2")
-            assert len(R.weak()["弱い所"]) == 10; return n + 3
+            w = R.weak(); assert len(w["弱い所"]) == 10 and len(w["確かめた物"]) == 5 and w["確かめていない物"]; assert "60 分" in z["印だけで止めない条件"] and "楽天の値段ではない" in z["値段の元"]; return n + 5
         finally: R.STUDY, R.study_gate = old, sg
 
 
 def main():
-    n = told() + fresh(); print("本物の置き場の門で止まるか", STOPPED)
+    n = told() + proved() + same_k23() + fresh(); print("本物の置き場の門で止まるか", STOPPED)
     h = pd.DataFrame([dict(id=a, 向き=b, 入る時刻=c, 出た時刻=d) for a, b, c, d in (("A", "買い", "10:00", "10:30"), ("B", "買い", "10:30", "11:00"), ("C", "買い", "10:31", ""), ("D", "売り", "10:30", "12:00"), ("E", "買い", "23:00", "23:01"))])
     assert R.hold(h, dict.fromkeys("ABCDE", 0)) == ["A", "D", "C"]       # 出た分と同じ分は、まだ持っている。終わっていない回の後は入らない
     for seed in (20270201, 20270202):
@@ -87,6 +104,7 @@ def main():
             n += 1
         a = out["主"]["混ぜた"]["全体"]; assert a["回数"] == len(ids); y, z = (out[k]["混ぜた"]["全体"]["回数"] for k in ("絵を見て 入る とした回(主のうち)", "絵を見て 入らない とした回(主のうち)")); assert y + z == len(ids)
         assert out["三角だけの主"]["三角"]["全体"]["回数"] == (M["組_三角だけ"] == "主").sum()
+        over = next(v for k, v in out.items() if k.startswith("重ね")); w = int(((M["組_合わせ"] == "重ね") & M["形"].isin(["e2", "c_cf"])).sum()); assert w > 0 and over["混ぜた"]["全体"]["回数"] == w == len(X) - len(ids); n += 1
         five = tuple(M.id[20:25]); less = M[~M.id.isin(five)].reset_index(drop=True); v = R.plus_line(less, M, five, {k: w for k, w in order.items() if k not in five}, G, B, E2, REP)
         same = X[X.id.isin(R.hold(X, order | {i: (9, "") for i in five}))]; assert v["合計"] == REP.one_line(same) and v["合計"]["回数"] == len(same) and set(v["そのうち入る回"]) == set(same.id) & set(five); n += 1
         n += stops(lambda: R.plus_line(less, M, five[:4], order, G, B, E2, REP), "足す場面が決めた物と違う"); bad = M.copy(); bad.loc[0, "損切り"] = "1.000"; n += stops(lambda: R.plus_line(less, bad, five, order, G, B, E2, REP), "前からある行が違う")

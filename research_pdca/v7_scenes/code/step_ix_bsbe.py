@@ -1,11 +1,16 @@
-"""実験。観測専用 / 売買未使用。IDEA_SPEC の BS(S1〜S9 損切り)と BE(E1〜E8 入り方・R1・R2 入り直し)。土台 = step_ix_base.py。直し 1 の 9・12・13・14・15 の版。
+"""実験。観測専用 / 売買未使用。IDEA_SPEC の BS(S1〜S9 損切り)と BE(E1〜E8 入り方・R1・R2 入り直し)。土台 = step_ix_base.py。直し 1 の 9・12・13・14・15、直し 2 の 22・23、直し 3 の 30 の版。
 python3 -B step_ix_bsbe_parts.py build     E の損切りと利確の部品(主の道具)を 2022〜2024 のファイルだけから作り直す
 python3 -B step_ix_bsbe.py test            作り物の足だけ(手の例・先の足/逆向きの間違いが落ちる・royal の sim と同じ)
 python3 -B step_ix_bsbe.py part 秒         本物の場面(主 1,693 + e2 が来なかった場面)。時間が来たら止まる。済むまで繰り返す。勝ち負けは計算しない
 python3 -B step_ix_bsbe.py merge           -> tables/step_ix_bsbe.csv.gz(主の S・E)と step_ix_bsbe_all.csv.gz(全部の場面の E)
-python3 -B step_ix_bsbe.py mirror 秒 / cut 秒 / hand   鏡の試し・後の足を消す・生の足から手で(step_ix_bsbe_check.py)
+python3 -B step_ix_bsbe.py mirror 秒 / mirror parts 秒 / cut 秒 / hand 秒   鏡の試し・後の足を消す・生の足から手で(step_ix_bsbe_check.py)
 確かめの中身は step_ix_bsbe_test.py と step_ix_bsbe_check.py、絵は step_ix_bsbe_pics.py。
 本物の足では 走らせる を呼ばない。R1・R2 の起きた回は主の結果を使うので本物では動かさない。
+E1・E2・E4(直し 3 の 30): E3・E8 と同じ分け方。主の列は e0 より後に閉じた合図。E1 = 5 分足の閉じた時刻が e0 より後、E2 = e0 より後の分で新しく山を越えた(前の分は越えていない。AI の仮)。
+ E4 = e0 の分の始値がもう注文の値段以上なら主の列は「対象外(もう越えている)」、_e0 で e0 の始値。e0 の分の途中で届いた分は主の列(時刻は e0 の分、値段は注文の値段)。
+E3・E8(直し 2 の 22): 主の列は、場面が分かった時(e0)より後に閉じた 1 分足の最初の合図。合図 = 抜けた・戻った「その時」で、E3 は前の分が線の上でなく今の分が上(AI の仮)、E8 は外に出て中へ閉じた組。
+ e0 より前に合図が出ていて e0 で入る形は、中身が e0 なので _e0 の列(判定しない。追記 29)。
+R1(直し 2 の 23): 損切りは主の決まり s6、利確が損切りの 2 倍に足りなければ見送り。今までの形は R1_前。
 買いで書いた説明。売りは上下が逆。値段の決まりで資料・指示に無い所は「AI の仮」。
 
 S: 関数は dict(状態=使う/対象外/分からない/置けない, 損切り=値段) を返す。利確は主のまま。
@@ -25,7 +30,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent; FOLDER = HERE.parent; ROOT = FOLDER.parents[1]; TAB = FOLDER / "tables"
-WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ixf_bsbe")
+WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ix3/bsbe_e0")
 OUT = TAB / "step_ix_bsbe.csv.gz"
 OUT_ALL = TAB / "step_ix_bsbe_all.csv.gz"
 
@@ -284,14 +289,18 @@ def 触れ(P, q):
     return jt, P.k(P.e5[jt] - M5)
 
 
-def E1(P, q, 前も=False):
-    """線に触れた足から 48 本まで: 入る向きの実体が 5 分足 ATR 以上の足が閉じた次の始値。"""
+def E1(P, q, 前も=False, e0版=False):
+    """線に触れた足から 48 本まで: 入る向きの実体が 5 分足 ATR 以上の足が閉じた次の始値。
+    主の列は閉じた時刻が e0 より後の足(直し 3 の 30)。e0版 = e0 かそれより前に閉じた足があれば e0 の始値(無ければ対象外)。"""
     sg = sg_(q); x = 触れ(P, q)
     if x is None: return E結果("対象外")
     jt, a = x; m = P.B["M5"]
     for j in range(jt, min(jt + 48, len(P.e5))):
         if sg * (m["c"][j] - m["o"][j]) >= m["atr"][j] - 1e-9:
-            return 合図で入る(P, q, sg, P.k(P.e5[j]), a, 前も)
+            先の合図 = P.e5[j] <= NS(q["e0"])
+            if e0版: return 合図で入る(P, q, sg, P.k(P.e5[j]), a, False) if 先の合図 else E結果("対象外")
+            if 前も or not 先の合図: return 合図で入る(P, q, sg, P.k(P.e5[j]), a, 前も)
+    if e0版: return E結果("対象外")
     if P.holed(P.t[a], P.e5[min(jt + 47, len(P.e5) - 1)]): return E結果("分からない")
     return E結果("入らない")
 
@@ -328,9 +337,10 @@ def 触れた1分(P, q, sg, k, 幅=.25):
     return lo[k] <= sg * q["線"](P, j) + 幅 * atr + 1e-9           # 「線に触れる」= 0.25×ATR(直し 1 の 15)
 
 
-def E2(P, q, 前も=False, 幅=.25):
+def E2(P, q, 前も=False, 幅=.25, e0版=False):
     """線に触れて 0.5×ATR(5分足)以上離れ、もう一度触れて、そこから主の e2 と同じ山越え。触れた足から 48 本まで。
-    線の向こうで閉じても止めない(印の列)。底を割ったら山は作り直し(e2 の形そのもの)。"""
+    線の向こうで閉じても止めない(印の列)。底を割ったら山は作り直し(e2 の形そのもの)。
+    主の列は e0 より後の分で新しく越えた所(直し 3 の 30)。e0版 = e0 より前に形がそろっていれば e0 の始値(e0 の分の足は見ない)。無ければ対象外。"""
     sg = sg_(q); x = 触れ(P, q)
     if x is None: return E結果("対象外")
     jt, a = x; m = P.B["M5"]; hi, _, _ = P.view(sg)
@@ -341,21 +351,25 @@ def E2(P, q, 前も=False, 幅=.25):
         if left is None:
             if k >= P.k(P.e5[jt]) and hi[k] >= away - 1e-9: left = k
         elif k > left and 触れた1分(P, q, sg, k, 幅): second = k; break
-    if second is None: return E結果("分からない" if P.holed(P.t[a], P.t[min(end, P.n - 1)]) else "入らない")
-    k0 = P.k(q["e0"]); done = False; bot = None
+    if second is None:
+        if e0版: return E結果("対象外")
+        return E結果("分からない" if P.holed(P.t[a], P.t[min(end, P.n - 1)]) else "入らない")
+    k0 = P.k(q["e0"]); done = False; bot = None; 前の分 = False
     for k, ok, _h, b in 山越え(P, sg, second, end):
+        if e0版 and k >= k0: break                                        # e0 の分の足で底が変わっても、e0 の始値で決める時には分からない
         if bot is None or b != bot: bot, done = b, False                  # 底を割ったら、前にそろった形は消える
         if 前も:
             if ok: return 成行(P, q, sg, max(k + 1, 触れ後(P, q)), a)
             continue
-        if k >= k0 and done: return 成行(P, q, sg, k0, a)
-        if ok:
-            if k >= k0: return 成行(P, q, sg, k + 1, a)
-            done = True
+        if k >= k0:
+            if ok and not 前の分: return 成行(P, q, sg, k + 1, a)
+        elif ok: done = True
+        前の分 = ok
+    if e0版: return 成行(P, q, sg, k0, a) if done else E結果("対象外")
     return E結果("分からない" if P.holed(P.t[a], P.t[min(end, P.n - 1)]) else "入らない")
 
 
-def E3(P, q, 前も=False, 幅=.25):
+def E3(P, q, 前も=False, 幅=.25, e0版=False):
     """抜けて一番進んだ所から線に触れる所までの 1 分足の山 2 点の下がる線(一番急でない物)を、1 分足の終値が抜けた次の始値。
     山は、抜ける足より前に右の 2 本が閉じた物だけ。一番進んだ所は触れた足の終わりまでから選び、入るのはその後。"""
     sg = sg_(q); x = 触れ(P, q)
@@ -368,26 +382,41 @@ def E3(P, q, 前も=False, 幅=.25):
     t1 = next((k for k in range(p + 1, z) if 触れた1分(P, q, sg, k, 幅)), z - 1)
     end = P.k(P.e5[min(jt + 47, len(P.e5) - 1)])
     piv = [i for i in range(max(p, 2), min(t1 + 1, P.n - 2)) if hi[i] > hi[i - 1] and hi[i] > hi[i - 2] and hi[i] >= hi[i + 1] and hi[i] >= hi[i + 2]]
-    any_line = False
+    any_line = False; 上 = False; ke = P.k(q["e0"])
+    pv = np.array(piv, int); ph = np.asarray(hi[pv], float); used = 0; best = None          # best = (傾き, 始めの山の番号)。山が増えた分だけ足す(長い場面で遅くならないように)
     for k in range(t1, min(end, P.n)):
-        use = [i for i in piv if i + 2 < k]
-        lines = [((hi[j] - hi[i]) / (j - i), i) for n, i in enumerate(use) for j in use[n + 1:] if hi[j] < hi[i] - 1e-9]
-        if not lines: continue
-        any_line = True; sl, i = max(lines)
-        if cl[k] > hi[i] + sl * (k - i) + 1e-9:
-            return 合図で入る(P, q, sg, k + 1, a, 前も)
+        while used < len(pv) and pv[used] + 2 < k:
+            j, hj = pv[used], ph[used]; m_ = hj < ph[:used] - 1e-9
+            if m_.any():
+                i_ = pv[:used][m_]; sl_ = np.round((hj - ph[:used][m_]) / (j - i_), 9)      # 同じ傾きは小数の誤差で入れ替わらないように丸める(鏡の試し)
+                top = float(sl_.max()); c = (top, int(i_[sl_ == top].max()))
+                if best is None or c > best: best = c
+            used += 1
+        if best is None: continue
+        any_line = True; sl, i = best
+        前の分, 上 = 上, bool(cl[k] > hi[i] + sl * (k - i) + 1e-9)
+        if e0版:
+            if k >= ke: break                                              # e0 より前に合図は無かった
+            if 上: return 合図で入る(P, q, sg, k + 1, a, False)
+        elif 前も:
+            if 上: return 合図で入る(P, q, sg, k + 1, a, True)
+        elif k >= ke and 上 and not 前の分:
+            return 合図で入る(P, q, sg, k + 1, a, False)
+    if e0版: return E結果("対象外")
     if P.holed(P.t[a], P.t[min(end, P.n - 1)]): return E結果("分からない")
     return E結果("入らない" if any_line else "対象外")
 
 
-def E4(P, q, 前も=False):
+def E4(P, q, 前も=False, e0版=False):
     """e2 の形の今の山の値段 +0.1 pip に逆指値(買いは Ask が届いた分)。山はその分の前の足までで分かる物(後で入れ替わる前の山にも置く)。
-    置くのは e0 から(前も=True は山が分かった所から)。e0+30 分まで。e0 より後に底を割ったら取り消し(主の e2 と同じ形)。線の向こうで閉じても止めない(印)。"""
+    置くのは e0 から(前も=True は山が分かった所から)。e0+30 分まで。e0 より後に、置いた注文の形の底を割ったら取り消し(主の e2 と同じ)。線の向こうで閉じても止めない(印)。
+    直し 3 の 30: e0 の分の始値がもう注文の値段以上なら、主の列は「対象外(もう越えている)」、e0版 はその始値で入る(そうでなければ e0版は対象外)。"""
     sg = sg_(q); x = 触れ(P, q)
     if x is None: return E結果("対象外")
     _jt, a = x; ke = P.k(q["e0"])
-    if ke >= P.n: return E結果("入らない")
-    start = min(a, ke); limit = P.t[ke] + np.timedelta64(30, "m"); hi, lo, _ = P.view(sg)
+    if ke >= P.n and not 前も: return E結果("対象外" if e0版 else "入らない")
+    start = min(a, ke); limit = (P.t[ke] if ke < P.n else NS(q["e0"])) + np.timedelta64(30, "m")        # 前も=True は e0 の前で入るので、足が e0 まで無くても探す
+    hi, lo, _ = P.view(sg)
     山, bot = None, None
     gen = 山越え(P, sg, start, P.n)
     for k in range(start, P.n):
@@ -397,11 +426,17 @@ def E4(P, q, 前も=False):
         if now is not None and (前も or k >= ke) and (前も is False or k >= 触れ後(P, q)):
             level = sg * float(hi[now]) + sg * .001
             o, h = (P.ao[k], P.ah[k]) if sg > 0 else (P.bo[k], P.bl[k])
+            if not 前も and k == ke and sg * (o - level) >= -EPS:             # e0 の時にもう越えている
+                if P.holed(P.t[start], P.t[k]): return E結果("分からない")
+                return E結果("入る", P.t[k], o) if e0版 else E結果("対象外(もう越えている)")
+            if e0版: break
             if sg * (h - level) >= -EPS:
                 if P.holed(P.t[start], P.t[k]): return E結果("分からない")
                 mid = sg * (o - level) < -EPS; return E結果("入る", P.t[k], level if mid else o, bool(mid))
-        if k >= ke and bot is not None and lo[k] < lo[bot] - 1e-9: return E結果("入らない")
+        if e0版 and k >= ke: break
+        if k >= ke and 山 is not None and lo[k] < lo[bot] - 1e-9: return E結果("入らない")        # 置いた注文は、その形の底を割ったら取り消し
         山, bot = h2, b2
+    if e0版: return E結果("対象外")
     if P.holed(P.t[start], limit): return E結果("分からない")
     return E結果("入らない")
 
@@ -453,19 +488,22 @@ def E7(P, q):
     return E結果("入らない")
 
 
-def E8(P, q, 前も=False):
+def E8(P, q, 前も=False, e0版=False):
     """線に触れた後、1 分足の終値が 20 本 −1σ(売りは +1σ)の外に出て、入る向きの足で中へ閉じた次の始値。触れた足から 48 本まで。"""
     sg = sg_(q); x = 触れ(P, q)
     if x is None: return E結果("対象外")
     jt, a = x; end = P.k(P.e5[min(jt + 47, len(P.e5) - 1)])
     lo_i = max(a - 20, 0); c = pd.Series(sg * P.bc[lo_i:min(end, P.n)])
-    band = (c.rolling(20).mean() - c.rolling(20).std(ddof=0)).values; c = c.values; out = False
+    band = (c.rolling(20).mean() - c.rolling(20).std(ddof=0)).values; c = c.values; out = False; ke = P.k(q["e0"])
     for k in range(a, min(end, P.n)):
+        if e0版 and k >= ke: break
         i = k - lo_i
         if not np.isfinite(band[i]): continue
         if c[i] < band[i] - 1e-9: out = True
         elif out and c[i] > band[i] + 1e-9 and sg * (P.bc[k] - P.bo[k]) > 1e-9:
+            if not (前も or e0版 or k >= ke): out = False; continue              # e0 より前の合図は e0版の物。次の組を待つ
             return 合図で入る(P, q, sg, k + 1, a, 前も)
+    if e0版: return E結果("対象外")
     if P.holed(P.t[a], P.t[min(end, P.n - 1)]): return E結果("分からない")
     return E結果("入らない")
 
@@ -474,6 +512,7 @@ E_FORMS = dict(E1=E1, E2=E2, E3=E3, E4=E4, E5=E5, E6=E6, E7=E7, E8=E8)
 E_ALT = dict(E1=True, E2=True, E3=True, E4=True, E8=True)          # _別 で使う 前も=True(e0 より前の合図で入る = 後知り)
 E_01 = ("E2", "E3")                                                # 触れる幅 0.1×ATR の版(_01)
 E_前に入る = ("E1", "E2", "E3", "E4", "E6", "E8")                  # 主より前に入る回がある形
+E_E0 = ("E1", "E2", "E3", "E4", "E8")                                # e0 かそれより前の合図で e0 に入る形(_e0。判定しない)
 
 
 def E全部(P, q):
@@ -484,10 +523,12 @@ def E全部(P, q):
             out[name] = E結果("対象外")
             if name in E_ALT: out[name + "_別"] = E結果("対象外")
             if name in E_01: out[name + "_01"] = E結果("対象外")
+            if name in E_E0: out[name + "_e0"] = E結果("対象外")
             continue
         out[name] = f(P, q)
         if name in E_ALT: out[name + "_別"] = f(P, q, 前も=True)
         if name in E_01: out[name + "_01"] = f(P, q, 幅=.1)
+        if name in E_E0: out[name + "_e0"] = f(P, q, e0版=True)
     return out
 
 
@@ -530,15 +571,15 @@ def e2主(P, q):
 
 
 # ================= R(入り直し) =================
-def R1(P, q, r):
-    """主が損切りになった後、値段がいったん線の正しい側(触れる幅の外)へ丸ごと戻ってから線に触れ、主の e2 と同じ形が出たら 1 回だけ入る。
+def R1_前(P, q, r):
+    """直し 2 の前の形。主が損切りになった後、値段がいったん線の正しい側(触れる幅の外)へ丸ごと戻ってから線に触れ、主の e2 と同じ形が出たら 1 回だけ入る。
     取り消しは e2 と同じ(触れた 5 分足が閉じた時から 30 分・底を割る・5 分足が線の向こうで閉じる)。r = 主の走らせた結果(作り物だけ)。
     損切り = 入る時の一番新しい 5 分足の押し安値(戻り高値)の 1 pip 外(AI の仮)。利確は主。戻り・触れは切られてから 5 分足 48 本まで。"""
     sg = sg_(q)
     if r is None or not r["終わった"] or r["理由"] != "損切り": return E結果("対象外") | dict(損切り=None)
     no = lambda st="入らない": E結果(st) | dict(損切り=None)
     x = P.k(r["出た時刻"]); jx = P.j5(x); end = P.k(P.e5[min(jx + 48, len(P.e5) - 1)])
-    back = next((k for k in range(x + 1, min(end, P.n)) if not 触れた1分(P, q, sg, k) and sg * (P.view(sg)[1][k] - sg * q["線"](P, P.j5(k))) > 0), None)
+    back = next((k for k in range(x + 1, min(end, P.n)) if not 触れた1分(P, q, sg, k) and P.view(sg)[1][k] - sg * q["線"](P, P.j5(k)) > 0), None)
     if back is None: return no("分からない" if P.holed(P.t[x], P.t[min(end, P.n - 1)]) else "入らない")
     first = next((k for k in range(back + 1, min(end, P.n)) if 触れた1分(P, q, sg, k)), None)
     if first is None: return no("分からない" if P.holed(P.t[x], P.t[min(end, P.n - 1)]) else "入らない")
@@ -554,6 +595,28 @@ def R1(P, q, r):
     if st is None or not sg * (px - st) > EPS or not sg * (q["tp"] - px) > EPS:
         return E結果("置けない", P.t[ke], px) | dict(損切り=st)
     return E結果("入る", P.t[ke], px) | dict(損切り=st)
+
+
+def 主の損切り(P, q, T):
+    """主の損切りの決まり(s6r。step_ba3_table.swing_stop と step_ei.repair と同じ)を、値段 P の足で出す。-> 値段 か None。
+    T までに右の 2 本が閉じた 5 分足の押し安値(売りは戻り高値。同じ値も山谷)のうち、線の損切り側の一番新しい物。その足の始まりから T までの 1 分足がもう越えていたら越えた先の端。その 1 pip 外。"""
+    sg = sg_(q); m = P.B["M5"]; n = P.nclosed("M5", T); v = m["l"] if sg > 0 else -m["h"]
+    for p in range(n - 3, 1, -1):
+        if v[p] <= v[p - 2:p + 3].min() and sg * q["線"](P, p) - v[p] > EPS:
+            x = P.bl if sg > 0 else -P.bh                                   # 売りも Bid の高値(主と同じ)
+            y = x[P.k(P.e5[p] - M5):P.k(T)]
+            return round(sg * (min(float(v[p]), float(y.min())) - PIP), 3)
+    return None
+
+
+def R1(P, q, r):
+    """R1_前 と同じ所で入る。損切りは主の決まり(主の損切り。入る時まで)、利確は主。利確が損切りの 2 倍に足りなければ見送り(直し 2 の 23)。"""
+    o = R1_前(P, q, r)
+    if o["t"] is None: return o
+    sg = sg_(q); px = o["値段"]; st = 主の損切り(P, q, o["t"])
+    o = o | dict(損切り=st)
+    if st is None or not sg * (px - st) > EPS or not sg * (q["tp"] - px) > EPS: return o | dict(状態="置けない")
+    return o | dict(状態="入る" if picture_gate.check(sg, px, st, q["tp"])[0] else "見送り(2倍に足りない)")
 
 
 def R2値(q):

@@ -37,7 +37,7 @@ def back():
     (W / "back.pkl").write_bytes(pickle.dumps(got)); print("戻った足", len(got), "新しく引いた", len(need))
 
 
-def k27_tri(d, C, r):
+def k27_tri(d, C, r):  # K27
     """線の場面と同じ関数(step_bi_table.k27_cols と step_dn5_k27b.step10)を三角の抜けた辺で呼ぶ。"""
     i = r["id"]; sg = 1 if r["向き"] == "買い" else -1; q = C["bl"].loc[i.replace("_cf", "")]; tf = q.tf; brk = C["dn4"].at[i, "抜けた足"]
     assert brk and brk <= r["入る時刻_utc"][:16] and C["dn4"].at[i, "足"] == tf, (i, brk, tf)

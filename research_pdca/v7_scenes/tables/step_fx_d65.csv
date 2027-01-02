@@ -1,9 +1,9 @@
 決まり,要素,プログラム,列・形,値のある行数,元の行数,無い物
 1,1a 主の損切り(直近の山谷の外),code/step_ei.py:46,step_dw7_main 損切り,1693,主 1693,
 1,1b 越えた目印の損切りを置き直す,code/step_ei.py:31,step_dw7_main 直した理由,50,主 1693(当たった行だけ),
-1,1c 別の損切り s5・s6b・s6h(比べる形),code/step_rc_run.py:154,step_rc2_forms・step_rc3_s6h 損切り,s5 1693・s6b 1693・s6h 1693,主 1693,
-1,1d 直す前の損切り s6_old(比べる形),code/step_rc_run.py:70,step_dw7_main 損切り_前(実行の時に組む),1690,主 1693,
-4,4a 主は損切りか利確まで持つ xA,code/royal_count.py:67,ROYAL1_TRADES(まだ無い),0,本物の行は 0(数えた後に作る。入力の主 1693 場面),
+1,1c 別の損切り s5・s6b・s6h(比べる形),code/step_rc_run_r29.py:176,step_rc2_forms・step_rc3_s6h 損切り,s5 1693・s6b 1693・s6h 1693,主 1693,
+1,1d 直す前の損切り s6_old(比べる形),code/step_rc_run_r29.py:76,step_dw7_main 損切り_前(実行の時に組む),1690,主 1693,
+4,4a 主は損切りか利確まで持つ xA,code/royal_count.py:68,ROYAL1_TRADES(まだ無い),0,本物の行は 0(数えた後に作る。入力の主 1693 場面),
 4,4b 形で降りる xB・xC・xD,code/step_rc_forms.py:13,ROYAL1_COMPARE_legs(まだ無い),0,本物の行は 0(数えた後に作る。入力の主 1693 場面),
 4,4c 降りた後の入り直し hold・same,code/step_ed_engine.py:125,同上(1 回だけ),0,本物の行は 0(数えた後に作る。入力の主 1693 場面),
 4,4d 勢いが無ければ降りる,code/step_pm_prob.py:227,ROYAL1_PM_LEGS(まだ無い)。入った後の記録は step_dd_all_after_*,0,本物の行は 0(数えた後に作る。入力の主 1693 場面),

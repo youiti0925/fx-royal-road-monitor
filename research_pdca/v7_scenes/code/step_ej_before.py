@@ -69,6 +69,7 @@ TERCILES = ("下", "中", "上")
 BOOT, SEED, ALPHA, MIN_N = 10000, 20270102, .05, 30        # 仮3・仮4(30 は決まりの文)
 _sp2 = importlib.util.spec_from_file_location("ej_boot2", Path(__file__).resolve().parent / "step_boot2.py")
 B2 = importlib.util.module_from_spec(_sp2); _sp2.loader.exec_module(B2)
+_sp_bn = importlib.util.spec_from_file_location("ej_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = importlib.util.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 SEEN, UNDECIDED = "差があるように見える", "まだ決められない"
 ENTER = ("入る", "e0 の前にそろっていた")
 
@@ -97,7 +98,7 @@ class _Rows:
 
 def _stats(z):
     n = len(z); w = int((z.pips > 0).sum()); l = int((z.pips < 0).sum())
-    return dict(回数=n, 勝ち=w, 負け=l, 勝率=w / n if n else np.nan, 平均R=float(z.R.mean()) if n else np.nan, pips=round(float(z.pips.sum()), 1))
+    return dict(回数=n, 勝ち=w, 負け=l, 勝率=w / n if n else np.nan, 損益分岐の勝率=BN.breakeven(z)["損益分岐の勝率"], 平均R=float(z.R.mean()) if n else np.nan, pips=round(float(z.pips.sum()), 1))
 
 
 def table(trades_with_R, e2j, cols=COLS):
@@ -224,7 +225,7 @@ def run_real():
     """本物の表で数える入口。門 2 つを通し、数えた結果の表が無ければ止まる。-> (table, judge)"""
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     import conditions_gate
     conditions_gate.require(FOLDER)
     res = TAB / "ROYAL1_TRADES.csv.gz"

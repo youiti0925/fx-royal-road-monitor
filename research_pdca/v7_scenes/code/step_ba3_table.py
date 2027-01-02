@@ -31,7 +31,7 @@ def line_fn(d, T, r, sg):
     return lambda j: float(r.line_px)
 
 
-def swing_stop(d, T, sg, fn, wing, before=None):
+def swing_stop(d, T, sg, fn, wing, before=None):  # K54
     """返した足(5分足の n5-1)より前の、確定した5分足の押し安値(買い)/戻り高値(売り)で、線の損切り側にある一番新しい物。-> (番号, 値段) か None。"""
     n5 = d.n_at("M5", T); x = (d.arr["M5"][2] if sg > 0 else d.arr["M5"][1])[:n5] * sg
     last = n5 - 1 - wing

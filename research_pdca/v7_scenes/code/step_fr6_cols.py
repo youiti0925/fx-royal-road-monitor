@@ -56,7 +56,7 @@ def core(E, i):
     atf = br.at[i, "線の足"] if br.at[i, "線の種類"] != "水平" else "M5"; w = F5.band(E["C"], atf, T)
     out = lambda j: sg * (float(c[j]) - line(j)); dec = reach = None
     for j in range(brk, n):
-        if out(j) >= 0.3 * float(A[j]) - EPS:
+        if out(j) >= 0.3 * float(A[j]) - EPS:  # K28
             reach = j
             if j + 1 < n and sg * (c[j + 1] - c[j]) > EPS: dec = j; break
     # 決め 39: 強く閉じた足 = j(線の外 0.3 本分)。確かめた足 = さらに外で閉じた次の足 j+1。戻りはその次 j+2 から
@@ -274,7 +274,7 @@ def table():
             o["K20"] = new[0]; o["K20_理由"] = f"今の表に無い行なので数えた: 消えた線 {new[1]} 本のうち入る値段のそば {new[2]} 本" if new[0] != "分からない" else f"数えられない: {new[1]}"
         if o["K20"] == "数えない": o["K20_理由"] = "主でも K23 数えでも落ちた行。答えは要らない"
         if not o["K20"]: o["K20"] = "分からない"; o["K20_理由"] = "今の表に答えが無く、数え直しもできていない"
-        o["K28"] = OK if o["確かめ"] == OK else WAIT          # 理由に合わせる: 確かめの足が無ければ まだ
+        o["K28"] = OK if o["確かめ"] == OK else WAIT          # 理由に合わせる: 確かめの足が無ければ まだ K28
         o["K28_理由"] = o["K28_文"] + ("。確かめの足がある → ○" if o["確かめ"] == OK else "。抜けの始まりから数えると確かめの足(強く閉じた次の足がさらに外)がまだ無い → まだ")
         for it in ("K20", "K24", "K41", "K43", "K28"):
             if o[it] == o[it + "_前"]: continue

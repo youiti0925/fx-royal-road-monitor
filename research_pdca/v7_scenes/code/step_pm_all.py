@@ -187,7 +187,7 @@ def real():
     stop_if(not (TAB / CK).exists(), f"まだつないでいない(つなぎの表 {CK} が無い)")
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     stop_if(getattr(study_gate, "SYNTHETIC_ONLY", False), "試験用の門では本物を動かさない")
     import conditions_gate
     banner = conditions_gate.require(FOLDER)

@@ -436,7 +436,7 @@ def k43(x, sg, line):
 
 
 # ======================= インジケーター =======================
-def indicators(x):
+def indicators(x):  # K46
     c = x.c
     s20, s75 = c.rolling(20).mean(), c.rolling(75).mean()
     sd = c.rolling(20).std(ddof=0)
@@ -447,7 +447,7 @@ def indicators(x):
                 mac=mac, sig=sig, his=mac - sig, rsi=rsi)                                      # [A23]
 
 
-def market_state(x):
+def market_state(x):  # K46
     """[A22] -> dict(state = トレンド/レンジ/スクイーズ/不明, ...)"""
     if len(x) < 140:
         return dict(state="不明", 理由="足が足りない")

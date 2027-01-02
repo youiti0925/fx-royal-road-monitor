@@ -57,7 +57,7 @@ def swings(d, T, tf):
     return sorted(q for q in H if q + read.WING[tf] <= n - 1)[-2:], sorted(q for q in L if q + read.WING[tf] <= n - 1)[-2:]
 
 
-def k13(d, T, tf):
+def k13(d, T, tf):  # K13
     H, L = swings(d, T, tf)
     if len(H) < 2 or len(L) < 2: return UNK, ""
     s, broke = read.shape_info(d, T, tf); h, l = d.arr[tf][1], d.arr[tf][2]

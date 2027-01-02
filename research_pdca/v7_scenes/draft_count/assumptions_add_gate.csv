@@ -1,0 +1,35 @@
+item,value,basis,quote,where_used
+所有者の言葉の番号 M260 と月の目安,"M260; 月 1,100 pips",owner,"一月1,100pipsだろうね普通",PREREG 目安と並べて書く
+所有者の言葉の番号 M416,M416,owner,2じゃない？,PREREG 元手の割合の所
+所有者の言葉の番号 M497,M497,owner,良いよ全部出せばいいよ,PREREG 入る・入らないを分けて数える
+所有者の言葉の番号 M601,M601,owner,それでいいよ、大事な区切りだけFableも使って,PREREG 数える前の点検
+所有者の言葉の番号 M703,M703,owner,振り返りは数えた後でいいよ,PREREG 45 項目の免除と振り返り
+所有者の言葉の番号 M707,M707,owner,テンプレートマッチングみたいにね,PREREG 付録 A
+所有者の言葉の番号 M236,M236,owner,一年500万稼げるようになりたい,PREREG 目安と並べて書く
+所有者の言葉の番号 M524,M524,owner,確認だけど減っていったっていってるけどおかしくない？,PREREG 水平の線の段の比べ
+円の 1 pip の大きさ,0.01,ai_assumption,,PREREG 線の場面の見つけ方
+水平の線の帯の幅(線の上下。円),0.03,ai_assumption,,PREREG 線の場面の見つけ方
+「効いた」の判定の狙い(まぐれの割合 %),2.5,ai_assumption,,PREREG 7 章
+利確が遠すぎる印の幅(pips),100,ai_assumption,,PREREG 6 章
+1 年あたりの倍を出す時の 1 年の日数,365,ai_assumption,,PREREG 3 章
+1 日・1 週の回数を割る月〜金の日数,253; 261; 514,ai_assumption,,PREREG 3 章・7 章
+条件の列が無い日の場面(日本の日付 12 月 26 日など)を入れない,12; 26,ai_assumption,,PREREG 1 章
+降りるマスを前の年で決める時の確かめの幅(%),97.5,ai_assumption,,PREREG 6 章
+決まりの番号 34(番号は AI の付けた物),34,ai_assumption,,PREREG 数えた後
+作り物で測った「効いた」の出方と必要な数(測った値),0.04; 46; 42; 31; 25; 49; 0.2; 0.3; 74; 3; 6; 8; 53; 83,ai_assumption,,PREREG 5 章・付録
+前の回の結果,17.6; 17.2; 51; 42,ai_assumption,,PREREG 0 章
+今の表の場面と行の数,"9,585; 12,840; 2,697; 1,658; 829; 210; 6,888; 1,693; 35; 882; 65; 2,000; 2,415; 460; 722",ai_assumption,,PREREG 1 章・6 章・線の場面の見つけ方
+抑えた回の数,98; 742,ai_assumption,,PREREG 3 章
+表の端ちょうどの組の数,"4,532; 227",ai_assumption,,PREREG 付録
+後の値動きが写っていた場面の数,164,ai_assumption,,PREREG 7 章
+場面の番号と値段の例(データの名前),R0921; 148; X3223; X3224; R1243; X0262; R1746; X6850; X6854; X0565,ai_assumption,,PREREG 例と、印を付ける回
+ヒントの表の 1 行の値の違い,0.102; 0.116,ai_assumption,,PREREG 付録 A
+追記の番号(前の控えの節の名前),27; 32,ai_assumption,,PREREG 似ている場面の文
+列の名前の中の番号(K38_main など),38,ai_assumption,,PREREG 型の列
+指紋の方式の名前 sha256 の中の数,256,ai_assumption,,PREREG 指紋の決まり
+三角の見つけ方の行の数,446,ai_assumption,,PREREG 三角の見つけ方
+時刻の中の数(夜 23 時・日本時間 5:55 に多い、という記録),23; 55,ai_assumption,,PREREG 2 章・6 章
+でたらめと比べる時の乱数の種,20270101; 20270104,ai_assumption,,PREREG 5 章
+所有者の言葉の番号 M743,M743,owner,後からでもいいけど、結局同時にやってデータが得られて効率良いならやっていいよ並列で,PREREG 9 章
+所有者の言葉の番号 M745,M745,owner,「似た波形の時、こうしたら良かった・悪かった」も同時にできるんじゃない？,PREREG 9 章
+数える前にもう開いた結果の場面の数,"96; 67; 854; 2,749; 1,690; 1,655",ai_assumption,,PREREG 9 章

@@ -221,7 +221,7 @@ LABEL.update({"K09_届いた物_新": "届いた物", "K40_足の分足": "反�
 # 理由の文の中の数字 = 欄の数字 の確かめ(列 -> 文からの取り方)
 NUMS = {"K06": {"K06_下げATR": r"下げ([\d.]+)本分", "K06_上げATR": r"上げ([\d.]+)本分"},
         "K01": {"K01_味方の数": ("→ 入る向きに味方",), "K01_逆の数": ("→ 入る向きに逆",)},
-        "K43": {"K43_回数": r"回数 (\d+) 回", "K43_深さ": r"深さ ([\d.]+) 本分"},
+        "K43": {"K43_回数": r"戻り(\d+)回", "K43_深さ": r"=([\d.]+)本分"},
         "K47": {"K47_賛成の数": r"○(\d+)", "K47_反対の数": r"×(\d+) ", "K47_分からない数": r"分からない(\d+)"},
         "K57": {"K57_近い線の値段": r"節目 ([\d.]+)"},
         "K23": {"場面の線_値段": r"場面の線 ([\d.]+)", "役割の帯_下": r"役割が変わった帯 ([\d.]+)", "役割の帯_上": r"役割が変わった帯 [\d.]+〜([\d.]+)"}}
@@ -234,7 +234,10 @@ _OLD = []
 def old_reasons():
     if not _OLD:
         raw = subprocess.run(["git", "-C", str(ROOT), "show", f"{REASON_REV}:research_pdca/v7_scenes/tables/step_ck_items3.csv.gz"], capture_output=True, check=True).stdout
-        _OLD.append(pd.read_csv(io.BytesIO(raw), compression="gzip", dtype=str, keep_default_na=False, comment="#").set_index("id", drop=False))
+        o = pd.read_csv(io.BytesIO(raw), compression="gzip", dtype=str, keep_default_na=False, comment="#").set_index("id", drop=False)
+        now = rd("step_ck_items3").set_index("id", drop=False)          # 決め87 で答えが替わった 2 項目だけ今の表の文にする(ほかの項目は下の answers() が古い版と照らして止める)
+        for c in ("K43", "K43_理由", "K50", "K50_理由"): o.loc[now.index, c] = now[c]
+        _OLD.append(o)
     return _OLD[0]
 
 
@@ -246,8 +249,10 @@ class Tool:
         if not plan: self.I3 = rd("step_ck_items3"); assert self.I3 is not None, "つないだ後の表 step_ck_items3 がまだ無い(--plan で試す)"; self.I3 = self.I3.set_index("id")
         b = rd("step_bm_items"); self.tf = dict(zip(b.id, b.tf))
         t = rd("step_db_tri_both"); self.tf.update({k + "_cf": v for k, v in zip(t.id, t.tf)})
-        txt = (HERE / "FINAL32.md").read_text(encoding="utf-8"); ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})\b", txt)); assert len(ban) >= 32
-        ban |= set(rd("step_bj_used_for_check").id); self.ban = ban | {i + "_cf" for i in ban}
+        # 弾くのは今の「最後の 20」(FINAL20B.md の「- 20 場面:」の行)。前の 20(FINAL32.md)はふつうの場面(FINAL20B.md に固定)
+        line = next(l for l in (HERE / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:"))
+        ban = set(re.findall(r"\b(?:R\d{4}|X\d{4}|BL\d{4})(?:_cf)?\b", line)); assert len(ban) == 20, ("FINAL20B.md の場面が 20 でない", len(ban))
+        ban |= {i.replace("_cf", "") for i in ban} | set(rd("step_bj_used_for_check").id); self.ban = ban | {i + "_cf" for i in ban}
         self.seen = set(rd("step_fr4_cover")["場面"])
         w = rd(AUX["words"]); assert w is not None, ("言葉の表が無い(step_ck_swap.WORDS)", AUX["words"])
         self.words = {} if w is None else {(r["id"], r["項目"]): (r["理由_言葉"], r["答え"]) for r in w.to_dict("records")}
@@ -946,6 +951,9 @@ class Tool:
         if slant:
             self.flags.add((k, i, "①"))
             lines = [q for q in lines if q[1] != "理由の文の値段"]
+        km = self.k43_marks(i) if k in ("K43", "K50") else None
+        if km: a0 = max(0, min(a0, int(np.searchsorted(end, km["peak"][0], "left")) - 6, *([int(np.searchsorted(end, km["line"][0][0], "left")) - 12] if k == "K50" else [])))
+        if km and k == "K43" and getattr(self, "zoom43", False): a0 = max(0, int(np.searchsorted(end, km["line"][0][0], "left")) - 36)          # 抜けの 3 時間前から
         xs = np.arange(a0, n); fb = self.forming(tf, T); nx = len(xs) + (1 if fb else 0)
         if k == "K57" and tp is not None: ax.axhspan(tp - .03, tp + .03, color="#2471a3", alpha=.15)
         for p, j in enumerate(xs):
@@ -1147,6 +1155,17 @@ class Tool:
             have_ = len(self.zones) + len(lines) + len(slines) + len(shape) + len(shape33) + len(stops) + len(marks) + len(times) + len(pts27) + len(bands_)
             assert have_ or (a != "○" and (self.noline or k == "K40" or re.search("無い|引けない|届いていない", self.said(k, i, a, why)))), ("項目を決めている線・帯・足が絵に 1 つも無い", i, a)
             if not have_ and k == "K40": notes.append("支えの帯に触れて返した反転の足が無いので、帯と足の値段は表に無い")
+        if km:          # K43 = 支える線の問: 抜けた後の一番先と、入る直前の戻りの一番深い所(code/step_fr8_cols.measure)
+            X = lambda t_: int(np.searchsorted(end, t_, "left")) - a0
+            if k == "K50":
+                lx = [(X(t_), v_) for t_, v_ in km["line"] if X(t_) >= 0]; ax.plot([p_ for p_, _v in lx], [v_ for _p, v_ in lx], color="#6a1b9a", lw=1.6, ls="--", zorder=2.5)
+            (tp_, vp), (td, vd) = km["peak"], km["deep"]
+            for v_ in (vp, vd): lo, hi = min(lo, v_ - .07 * (hi - lo)), max(hi, v_ + .07 * (hi - lo))
+            ax.plot([X(tp_), X(td)], [vp, vd], color="#00838f", lw=1.4, ls=":", zorder=5)
+            for (t_, v_), lab, up, dx in (((tp_, vp), f"抜けた後の一番先 {vp:.3f}", sg > 0, -46), ((td, vd), f"戻りの一番深い所 {vd:.3f}", sg < 0, -40)):
+                ax.plot([X(t_)], [v_], "o", ms=12, mfc="none", mec="#00838f", mew=2.2, zorder=7)
+                if k == "K43": ax.annotate(lab, (X(t_), v_), (dx - 30, 11 if up else -18), textcoords="offset points", fontsize=8.5, color="#00838f", ha="center", bbox=dict(fc="white", ec="none", pad=.1), zorder=8)
+            if k == "K50": notes.append(f"青緑の丸と紫の破線=支える線の問(K43。下の段の 5 分足に大きく描いた)。支える線の問: {self.cell('step_ck_items3', i, '問2_理由')}")
         ax.set_xlim(-1, nx + .5); ax.set_ylim(lo, hi)
         if k == "K57" and tp is not None and len(xs):                       # 利確の前後を大きく(右の字の下)
             z = tx.inset_axes([0, 0, .8, .4])
@@ -1171,6 +1190,16 @@ class Tool:
         # 右の字
         measured = [f"{lab}は入る値段の{'上へ' if v >= E else '下へ'} {100 * abs(v - E):.1f}pips" for v, lab, bold in lines if bold and E is not None]
         self.text(tx, k, i, a, why, measured, notes)
+
+    def k43_marks(self, i):
+        """今の表の K43 と同じ測り方(決め 87)の一番先・戻り・線。戻りが無ければ None。表の深さと違えば止まる。"""
+        if not hasattr(self, "fr8"): self.fr8 = _load("fy_fr8", "step_fr8_cols.py"); self.fr8_env = self.fr8.F7.env()
+        S, E = self.fr8, self.fr8_env; p = S.F7.core(E, i); m = S.measure(E, p, "main")
+        t = self.I3.loc[i]; assert (m["ans"] if m else "まだ") == t["K43"], ("K43: 絵の道具の作り直しが表と違う", i)
+        if not m: return None
+        assert f"={m['depth']}本分" in t["K43_理由"], ("K43: 深さが理由の文と違う", i, m["depth"])
+        end = np.asarray(E["J"].b5["end"], "datetime64[ns]")
+        return dict(ans=t["K43"], peak=(end[m["peak"]], m["peak_px"]), deep=(end[m["deep"]], m["deep_px"]), line=[(end[j], float(p["line"](j))) for j in range(p["brk"], p["n"])])
 
     def q1_marks(self, i, tf_unused, T, a0, out, lines):
         """K50 の問1 の材料: 場面の足の確定した山2つ・谷2つ(形)と、保っている押し安値・戻り高値(流れ)。表 step_q1_flow と照らす。"""
@@ -1464,7 +1493,7 @@ class Tool:
 
     def draw(self, k, rows, note, path, pad4=True):
         assert rows, ("場面が 0 個。絵を置かない", k)
-        assert not [i for i, _a, _w in rows if i in self.ban], ("FINAL32(最後の 20 を含む)の場面が混じった", k)
+        assert not [i for i, _a, _w in rows if i in self.ban], ("最後の 20(FINAL20B)の場面が混じった", k)
         six = k in ("K13", "K15"); rows = [rows[0], rows[2] if k == "K15" and len(rows) > 2 else rows[-1]] if six and pad4 and len(rows) > 2 else rows
         nr = max(len(rows), 1); H = (6.4 if six else 5.4 if k == "K45" else 4.1) * nr + 1.2
         fig = plt.figure(figsize=(15, H), dpi=88); g = fig.add_gridspec(nr, 3, width_ratios=[2.0, .4, 1], left=.045, right=.985, top=1 - 1.0 / H, bottom=(1.3 if note else .75) / H, hspace=.2 if six else .32, wspace=.02)
@@ -1494,7 +1523,7 @@ class Tool:
 
     def page(self, rows, name, path):
         """まぜた紙。rows=[(項目, id, 答え, 理由, 見る所)]。"""
-        assert rows and not [r for r in rows if r[1] in self.ban], ("空か、FINAL32 の場面が混じった", name)
+        assert rows and not [r for r in rows if r[1] in self.ban], ("空か、最後の 20(FINAL20B)の場面が混じった", name)
         hs = [6.4 if r[0] in ("K13", "K15") else 5.4 if r[0] == "K45" else 4.1 for r in rows]; H = sum(hs) + 1.2
         fig = plt.figure(figsize=(15, H), dpi=88); g = fig.add_gridspec(len(rows), 3, width_ratios=[2.0, .4, 1], height_ratios=hs, left=.045, right=.985, top=1 - 1.0 / H, bottom=.75 / H, hspace=.32, wspace=.02)
         self.mixed = True; txs = []
@@ -1553,7 +1582,7 @@ class Tool:
         print("(d) D61・D65 の × の行(場面の id があれば足す):", [(r["不具合"], r["行の数"], str(r["例"])) for r in bad.to_dict("records")], flush=True)
         for r in bad.to_dict("records"):
             for m_ in re.finditer(r"\b((?:R|X|BL)\d{4}(?:_cf)?):(K\d\d)", str(r["例"])): add(m_[2], m_[1], "d", r["条件"])
-        if lost: print("描かない(FINAL32・確かめに使った行・表に無い):", len(lost), lost, flush=True)
+        if lost: print("描かない(最後の 20・確かめに使った行・表に無い):", len(lost), lost, flush=True)
         return want
 
     @staticmethod

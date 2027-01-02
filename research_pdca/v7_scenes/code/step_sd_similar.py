@@ -224,7 +224,7 @@ def stale(D, end):
 def gates():
     """royal_count と同じ門。「もう数えてある」の止めだけは、数えた後に出す道具なので入れない。1 つでも通らなければ止まる。"""
     sys.path.insert(0, str(ROOT / "scripts"))
-    import study_gate; study_gate.require(HERE)
+    import study_gate; study_gate.require(HERE.parent / "oudo1")
     import conditions_gate; conditions_gate.require(HERE)
     import table_gate; import looked_gate
     RC = _load("sd_rc", "royal_count.py"); table_gate.require(HERE, RC.TABLE, RC.must()); M = RC.read(RC.MAIN); RC.same_rows(RC.read(RC.TABLE), M)

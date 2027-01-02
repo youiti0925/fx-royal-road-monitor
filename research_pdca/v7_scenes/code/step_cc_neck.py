@@ -26,7 +26,7 @@ def base():
     return A.merge(rd("step_bi2_table.csv.gz", ["id", "k38_name_slope", "k38_lines"]), on="id", validate="1:1")
 
 
-def neck_cols(d, T, tf, name):
+def neck_cols(d, T, tf, name):  # K35
     o = dict(neck_is_extreme=NA, neck_head_out=NA, head_out_atr="", mark_a_t="", mark_b_t="", head_t="", top_px="", neck_px="", over_t="", name_found="")
     kind = name.split("(")[0]
     if kind not in NECK: return o

@@ -34,3 +34,9 @@ docs/research/v7_scenes/step_ix/IX_BSBE_04.png,yes,X1963 X5680 R2300 X0180。足
 docs/research/v7_scenes/step_ix/IX_BSBE_04_v2.png,yes,X1963 X5680 R2300 X0180。主より前に入る案(E4 E6 E8)の印が足の中の値段と合い、2 倍に足りない物は見送りと出ている。遅い案の値段は出ていない
 docs/research/v7_scenes/step_ix/IX_BSBE_05.png,yes,X6832 R1313 X5754 X5059。主に入らない場面は、場面が分かった時で足が止まっている
 docs/research/v7_scenes/step_ix/IX_BSBE_05_v2.png,yes,X6832 R1313 X5754 X5059。前の版と中身は同じで、利確の字の重なりが直った。R1313 は首の線 138.57 を割った後の売り、利確は枠の外と書いてある
+docs/research/v7_scenes/step_ix/IX_L8_01.png,half,R0321 X3428 X1705 X6223。段の数は合うが、右の小さい絵の時刻の字が重なって読めず、組にならない山・谷の印も無い。描き直し
+docs/research/v7_scenes/step_ix/IX_L8_01_v2.png,half,灰色の印が足りて読めるが、右の小さい絵の値段と「入るならここ」の字が重なる
+docs/research/v7_scenes/step_ix/IX_L8_01_v3.png,yes,R0321 は 21:25 の足の中で山 21:21 が先・谷 21:25 が後なので 2 段のまま。X3428 は 07:01 の同じ 1 分に山と谷があり先後が分からないので 4→3。X1705 は谷が先で 1→0。X6223 は谷 02:41 が先・山 02:44 が後で 2→3。1 分足の絵と合う
+docs/research/v7_scenes/step_ix/IX_L10_M16_01.png,half,X5517 X0995 X5955 X4778。答えは合うが、X5517 の上の線 3 本の字が重なる
+docs/research/v7_scenes/step_ix/IX_L10_M16_01_v2.png,yes,X5517 は入る 149.672 と利確 149.848 の間に前の週の高値 149.829。X0995 は 130.344 と 129.536 の間に前の日の安値 130.111。X5955 は谷が 148.882→148.784 で切り上がらず。X4778 は山が 145.730→145.794 で切り下がらず。4 つとも目で見た答えと同じ
+docs/research/v7_scenes/step_ix/IX_L8_01_v4.png,yes,v3 と同じ 4 場面。右の字が見やすくなっただけで、段の数 2・3・0・3 と山谷の時刻は v3 と同じ

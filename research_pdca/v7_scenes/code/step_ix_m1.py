@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 CODE = Path(__file__).resolve().parent; TAB = CODE.parent / "tables"; ROOT = CODE.parents[2]
-WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ixf_m")
+WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ix2/ix1721")
 OUT = TAB / "step_ix_m1.csv.gz"
 END = pd.Timestamp("2024-02-01")
 UNK = "分からない"

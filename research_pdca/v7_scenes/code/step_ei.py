@@ -28,7 +28,7 @@ def arrays(m1):
     return dict(t=m1.t.values.astype("datetime64[ns]"), bl=m1.BidLow.values.astype(float), bh=m1.BidHigh.values.astype(float), ah=m1.AskHigh.values.astype(float), al=m1.AskLow.values.astype(float))
 
 
-def repair(m, d, sg, p, Te):
+def repair(m, d, sg, p, Te):  # K55
     """目印の5分足 p の始まりから、Te より前に閉じた1分足まで。-> dict(前, 新, 山谷, 端, 越えた, 足)"""
     start = d.end["M5"][p] - M5; i0 = int(np.searchsorted(m["t"], start, "left")); i1 = int(np.searchsorted(m["t"], Te, "left"))
     swing = float(d.arr["M5"][2 if sg > 0 else 1][p]); x = m["bl" if sg > 0 else "bh"][i0:i1]
@@ -43,7 +43,7 @@ def placed(sg, E, stop):
     return stop if stop is not None and sg * (E - stop) > 1e-9 else None
 
 
-def line_stops(m, d, s, Te):
+def line_stops(m, d, s, Te):  # K54
     """-> {s6, s6b: repair の結果 か None}"""
     ib = int(np.searchsorted(d.end["M5"], np.datetime64(s["r"].time_utc, "ns"), "left")); o = {}
     for name, before in (("s6", None), ("s6b", ib)):
@@ -101,7 +101,7 @@ def hold(m, ev, conf, bl, rows):
     return {i: "主" if h == "×" else "重ね" for i, h in zip(U.id, H.held_same_side)}
 
 
-def ratio(sg, E, stop, tp):
+def ratio(sg, E, stop, tp):  # K56
     rk, gn, rr = V.ratio(sg, E, stop, tp)
     return round(float(rr), 2), gn > 0 and gn - 2 * rk >= -1e-9
 

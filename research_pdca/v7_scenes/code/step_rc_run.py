@@ -160,7 +160,7 @@ def tables_now():
 def run_real():
     os.chdir(ROOT)
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     import conditions_gate
     import looked_gate
     conditions_gate.require(FOLDER)

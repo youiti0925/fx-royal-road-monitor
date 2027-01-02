@@ -69,7 +69,7 @@ def gate_now(d, X, r, T, tf, U, D, src, plain):
     return bool(pick) or (not brks and width(ne) > 0)
 
 
-def k25_now(d, d2, X, r):
+def k25_now(d, d2, X, r):  # K25
     i = r["id"]; T, s = C.when(r); price = float(r["入る値段"]); a = X["fa2"].at[i, "K25_main"]; parts, why, bad = [], [], []
     tf_tri = None
     if r["形"] == "c_cf":

@@ -80,12 +80,12 @@ def start_of(C, r, brk, sg, T):
     return p
 
 
-def k42(C, s, T, sg):
+def k42(C, s, T, sg):  # K42
     d = C["d"]; n5 = d.n_at("M5", T); bars = I._m5(dict(d=d), s, n5); got = [d.end["M5"][s + k] for k, b in enumerate(bars) if BI.MI.confirm(b, sg)]
     return OK if got else NG, str(got[-1])[:16] if got else ""
 
 
-def k27(C, i, r, start, old):
+def k27(C, i, r, start, old):  # K27
     """値幅の比・step10・上の足は毎回この場で数える。注文は線の足の本数(ref)が前と同じなら同じ物。違う行と、見本(id の sha256 が 00〜0c で始まる)は step_bi_table.k27_cols で引き直す。"""
     d = C["d"]; x = C["it"].loc[i]; sg = 1 if r["向き"] == "買い" else -1; tf = C["k27"].at[i, "足"]; st = KB.step10(d, tf, start, sg)
     ref, ref0 = (d.n_at(tf, ns(t) - np.timedelta64(5, "m")) for t in (start, old)); h, l = d.arr[tf][1], d.arr[tf][2]
@@ -113,7 +113,7 @@ def one(C, r):
         finally: dn.at[i, "抜けた足"] = now
         b = dict(比=str(m["K27_値幅の比"]), 縮=m["K27_値幅が縮んだ"], step10=m["K27_step10"], 注文=m["K27_線の向こうに注文"], 上=m["K27_上の足と同じ向き"], 引き直し=OK); box = ""; k27tf = m["K27_足"]
     o_, h_, l_, c_ = (float(d.arr["M5"][k][p["s"]]) for k in range(4))
-    new27 = OK if (b["step10"], b["縮"], b["注文"], b["上"]) == (OK,) * 4 else NG
+    new27 = OK if (b["step10"], b["縮"], b["注文"], b["上"]) == (OK,) * 4 else NG  # K27
     return {"id": i, "形": r["形"], "組": r["組_合わせ"], "向き": r["向き"], "線の種類": p["kind"], "線の足": p["tf"], "K27の足": k27tf, "帯の幅_pips": round(100 * p["w"], 1),
             "前の抜けた足": old, "前の決まり(幅なし)の始まり": at(p["s0"]), "抜けの始まり": start, "前に外で閉じた本数": p["j"] - p["s"], "前の抜けた足が線の外": OK if p["out"] else NG,
             "帯より深く戻った足がある": OK if p["deep"] else NG, "始まりの足の線の値": round(p["line"], 3), "始まりの足の実体÷普段の幅": round(abs(c_ - o_) / float(d.X["atr"]["M5"][p["s"]]), 2),

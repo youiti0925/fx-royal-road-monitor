@@ -95,13 +95,33 @@ def 良い数():
     return R.reset_index(), cut
 
 
+def with_prev2(X, path, keys):
+    """<列>_前2(直し 2 の前)はそのまま写す。今の表と違う列は、その答えを <列>_前3 に残す(直し 3。_前3 がもう有る列はそのまま写す)。行は keys でつなぐ。無かった行の前の値は空。"""
+    if not path.exists(): return X
+    old = rd(path.name)
+    main = [c for c in X.columns if c not in keys and not c.endswith(("_前2", "_前3"))]
+    new = X.astype(str).set_index(keys); old = old.set_index(keys)
+    for c in main:
+        if c + "_前2" in old.columns: X[c + "_前2"] = old[c + "_前2"].reindex(new.index).fillna("").values
+        if c + "_前3" in old.columns: X[c + "_前3"] = old[c + "_前3"].reindex(new.index).fillna("").values
+        elif c in old.columns:
+            was = old[c].reindex(new.index).fillna("")
+            x, y = pd.to_numeric(was, errors="coerce"), pd.to_numeric(new[c], errors="coerce")
+            if not ((was == new[c]) | ((x - y).abs() < 1e-9)).all(): X[c + "_前3"] = was.values
+    return X
+
+
 def build():
     R, cut = 良い数()
     names = sorted(set(FILES.values()))
     head = ("# 実験。観測専用 / 売買未使用。良いはずの側に入った列の数(37 列)。勝ち負けは無い。作り方 code/step_ix_count.py。 "
             "読んだ表と指紋: " + " ".join(f"{n}={fingerprint(n)}" for n in names) + " 。 数の列の分け目(前の年のまん中): "
             + " ".join(f"{c}={side}{'=' if inc else ''}{mid:g}" for c, (side, mid, inc) in cut.items()) + "\n")
-    OUT.write_bytes(gzip.compress((head + R.to_csv(index=False)).encode(), mtime=0))
+    base = list(R.columns)
+    W = with_prev2(R.copy(), OUT, ["id", "向き", "入る時刻_utc"])
+    OUT.write_bytes(gzip.compress((head + W.to_csv(index=False)).encode(), mtime=0))
+    for c in base:
+        if c + "_前3" in W: print("直し3の前と違う", c, int((W[c].astype(str) != W[c + "_前3"].astype(str)).sum()), "行")
     prev = (R["入る時刻_utc"] >= PREV[0]) & (R["入る時刻_utc"] < PREV[1])
     print("指紋", {n: fingerprint(n) for n in names})
     print("行", len(R), "前の年", int(prev.sum()), "後の年", int((~prev).sum()))
@@ -156,7 +176,12 @@ def corr():
     names = sorted(set(FILES.values()))
     head = ("# 実験。観測専用 / 売買未使用。順位の相関の大きさが 0.8 以上の組(両方に値がある行 30 以上)。勝ち負けは無い。作り方 code/step_ix_count.py corr。 "
             "読んだ表と指紋: " + " ".join(f"{n}={fingerprint(n)}" for n in names) + "\n")
-    OUTC.write_bytes(gzip.compress((head + pd.DataFrame(P, columns=["列", "相手", "順位の相関", "両方ある行"]).to_csv(index=False)).encode(), mtime=0))
+    W = with_prev2(pd.DataFrame(P, columns=["列", "相手", "順位の相関", "両方ある行"]), OUTC, ["列", "相手"])
+    if OUTC.exists():
+        was = {(a, b) for a, b in rd(OUTC.name)[["列", "相手"]].values}; now = {(a, b) for a, b, *_ in P}
+        print("組の出入り: 無くなった", sorted(was - now), "増えた", sorted(now - was))
+        assert not was - now, "無くなった組がある。前の答えを残す行を作ってから書く"
+    OUTC.write_bytes(gzip.compress((head + W.to_csv(index=False)).encode(), mtime=0))
 
 
 def test():

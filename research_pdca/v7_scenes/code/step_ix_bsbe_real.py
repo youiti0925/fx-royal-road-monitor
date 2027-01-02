@@ -1,7 +1,8 @@
 """実験。観測専用 / 売買未使用。step_ix_bsbe の本物の場面(python3 -B step_ix_bsbe.py part 秒 / merge)。入る時までに決まる値段と、入り方に当たった所だけ。勝ち負けは計算しない。
-場面 = 主の 1,693 + e2 が来なかった場面(step_bj_e2 の e2_status が「入らない(...)」)のうち、主と同じ拾い方・重なりの決まりを e0 の時刻で当てて残る物
-(= step_ef2_e0 の組_合わせが「主」。step_ei.table2 → step_ef.build が、線の場面の全部に e0 の時刻・損切り・利確・2倍以上・持っていたら入らない を当てた表)。"""
+場面 = 主の 1,693 + e0 の主の組(step_ef2_e0 の組_合わせが「主」。step_ei.table2 → step_ef.build が、線の場面の全部に e0 の時刻・損切り・利確・2倍以上・持っていたら入らない を当てた表)のうち主に無い物の全部:
+ (ア) e2 が来なかった場面(step_bj_e2 の e2_status が「入らない(...)」)、(イ) e2 は来たが主に入っていない場面(直し 2 の 24。理由を列に書く)。どちらも主は「入らない = 0」。"""
 import gzip
+import io
 import pickle
 import sys
 import time
@@ -79,13 +80,31 @@ def ふだんの差(P, k):
 
 
 def scene_rows():
-    """-> (主の表の行 {id: 行}, 主の id の列, 足した id の列, ef2_e0)"""
+    """-> (主の表の行 {id: 行}, 主の id の列, 足した id の列(e2 が来ない の後に e2 は来た), ef2_e0)"""
     main = rd("step_dw7_main.csv.gz"); main = main[main["組_合わせ"] == "主"]
     e2 = rd("step_bj_e2.csv.gz").set_index("id"); e0 = rd("step_ef2_e0.csv.gz").set_index("id", drop=False)
-    add = e0[(e0["組_合わせ"] == "主") & e0.id.map(e2.e2_status).str.startswith(ENTER_NG)]
-    ids = list(main.id); added = sorted(add.id)
-    assert len(ids) == 1693 and not set(ids) & set(added)
+    ids = list(main.id)
+    rest = e0[(e0["組_合わせ"] == "主") & ~e0.id.isin(ids)]
+    no = rest.id.map(e2.e2_status).str.startswith(ENTER_NG)
+    added = sorted(rest.id[no]) + sorted(rest.id[~no])
+    assert len(ids) == 1693 and not set(ids) & set(added) and len(added) == len(set(added))
+    assert (int(no.sum()), int((~no).sum())) == (460, 262), (int(no.sum()), int((~no).sum()))
     return {r["id"]: r for r in main.to_dict("records")}, ids, added, e0
+
+
+def 入らない理由(i, ev, sg, table):
+    """e2 は来たのに主に無い訳。主の表に行があればその組、無ければ主の損切り(s6r)と利確を e2 の時刻で出して 2 倍を見る(step_ei.table と同じ順)。勝ち負けは見ない。"""
+    if i in table.index:
+        g = table.at[i, "組_合わせ"]
+        if g == "重ね": return "持っている間(同じ向きを持っている。主の表の組 = 重ね)"
+        assert g.startswith("落ちた") and table.at[i, "2倍以上"] == "×", (i, g)
+        return "2倍に届かない(主の表の組 = 落ちた)"
+    T, E = ev["e2_t"][:16], float(ev["e2_px"]); st = PT.line_stop(i, T)
+    if st is None or not sg * (E - st) > EPS: return "損切りが置けない(主の表に行が無い)"
+    tp = PT.targets(T, sg, E)
+    if tp is None or not sg * (tp - E) > EPS: return "利確が無い(主の表に行が無い)"
+    if 二倍(sg, E, st, tp) != "○": return "2倍に届かない(主の表に行が無い)"
+    return "2倍に届かない(主の表に行が無い。ここの 2022 年からの足では壁が足りず利確が作り直せない。主の作りは古い週足の壁も使う)"      # 損切りも利確もある行が無いのは 2 倍だけ(step_ei.table)
 
 
 def materials(P):
@@ -97,6 +116,7 @@ def materials(P):
     I = pd.concat([rd(f"items45_{p}.csv.gz").assign(p=p) for p in ("halfyear", "2y_extra")]).set_index("id")
     S = pd.concat([pd.read_csv(TAB / (f"scene_lines_{p}.csv.gz" if (TAB / f"scene_lines_{p}.csv.gz").exists() else f"scene_lines_{p}.csv"), comment="#", dtype=str, keep_default_na=False).assign(p=p) for p in ("halfyear", "2y_extra")])
     S = S[S.after_outcome == "戻って返した"]; G = {k: v for k, v in S.groupby(["p", "after_back_t", "side", "line_id"], sort=False)}
+    table = rd("step_dw7_main.csv.gz").set_index("id"); PT.parts()
     widths = [(r["入る時刻_utc"], abs(float(r["入る値段"]) - float(r["損切り"]))) for r in MAIN.values()]
     kinds = {"1": "斜め", "2": "首", "3": "首", "4": "水平", "5": "水平"}
     out = {}
@@ -123,6 +143,10 @@ def materials(P):
                 q.update(底=None, 山=None, 線値=None, ふだん差=None)
         q["線"] = 線(q | dict(b_px=q["b_px_線"]))
         if not main: q["brk"] = 抜けの始まり(P, q | dict(b_px=q["b_px_線"]), bn.at[i, "brk_t"][:16], q["e0"])
+        if not main:
+            came = not e2.at[i, "e2_status"].startswith(ENTER_NG)
+            q.update(組="e2 は来たが主に入っていない" if came else "e2 が来ない", 理由=入らない理由(i, e2.loc[i], s, table) if came else "e2 が来ない",
+                     e2時刻=e2.at[i, "e2_t"][:16] if came else "")
         if main:
             q.update(T=r["入る時刻_utc"], E=float(r["入る値段"]), stop=float(r["損切り"]), tp=float(r["利確"]))
             q["固定幅"] = M.固定幅_前まで(q["T"], widths)
@@ -182,7 +206,8 @@ def 二倍(sg, e, st, tp):
 def e_row(P, q, memo):
     """1 場面の E の全部の形。-> 行(dict)"""
     sg = q["s"]
-    o = dict(id=q["id"], 形=q["形"], 向き="買い" if sg > 0 else "売り", 主の組="主" if q["主"] else "e2 が来ない", e2の結果=q["e2の結果"],
+    o = dict(id=q["id"], 形=q["形"], 向き="買い" if sg > 0 else "売り", 主の組="主" if q["主"] else q["組"], e2の結果=q["e2の結果"],
+             主に入っていない理由="" if q["主"] else q["理由"], e2の時刻="" if q["主"] else q["e2時刻"],
              主_時刻=q["T"] or "", 主_値段="" if q["E"] is None else q["E"], 主_損切り="" if q["stop"] is None else q["stop"], 主_利確="" if q["tp"] is None else q["tp"],
              場面の時刻_e0=q["e0"], 抜けの始まり=q["brk"] or "", 線に触れた足=q["触"] or "")
     for name, r in M.E全部(P, q).items():
@@ -253,13 +278,30 @@ def part(sec):
 
 
 HEAD_S = ("# 実験。観測専用 / 売買未使用。IDEA_SPEC の BS(S1〜S9)と BE(E1〜E8・R1・R2)。主の 1,693 場面。勝ち負けは無い。作り方 code/step_ix_bsbe.py(直し 1 の 9・12〜15 の版)。"
-          " S の値段は入る時までに決まる(利確は主)。E の損切り・利確はその形で入る時までの足で主と同じ決まり(列 _出し方)。幅の差は + が主より遠い。\n")
-HEAD_A = ("# 実験。観測専用 / 売買未使用。E の形の比べ用。主の 1,693 場面 + e2 が来なかった場面(主と同じ拾い方・重なりの決まりを e0 の時刻で当てた物)。勝ち負けは無い。"
-          " 主の組「e2 が来ない」は主では 入らない=0。来なかった場面は AI がまだ絵を見ていないので、主より前に入る形の勝ち負けは出さない(直し 1 の 14)。"
+          " S の値段は入る時までに決まる(利確は主)。E の損切り・利確はその形で入る時までの足で主と同じ決まり(列 _出し方)。幅の差は + が主より遠い。"
+          " 直し 2 の 22・直し 3 の 30:E1・E2・E3・E4・E8 は e0 より後の合図。_e0 = e0 かそれより前の合図で e0 に入る形(中身は e0。判定しない)。_前2 = 直し 2 の前、_前3 = 直し 3 の前の答え。\n")
+HEAD_A = ("# 実験。観測専用 / 売買未使用。E の形の比べ用。主の 1,693 場面 + e0 の主の組で主に無い場面(e2 が来ない 460・e2 は来たが主に入っていない 262)。e0 の主の組は全部 1 行ずつある。勝ち負けは無い。"
+          " 主の組が「主」でない行は主では 入らない=0。足した場面は AI がまだ絵を見ていないので、主より前に入る形の勝ち負けは出さない(直し 1 の 14・直し 2 の 24)。"
+          " 直し 2 の 22・直し 3 の 30:E1・E2・E3・E4・E8 は e0 より後の合図。_e0 = e0 かそれより前の合図で e0 に入る形(中身は e0。判定しない)。_前2 = 直し 2 の前、_前3 = 直し 3 の前の答え。"
           " _別 = 場面が分かる前の合図で入る(後知り)。_01 = 線に触れる幅 0.1×ATR。作り方 code/step_ix_bsbe.py。\n")
 
 
+def 前3を残す(path, X):
+    """今ある表と答えが違う列は、前の答えを `_前3` の名前で残す(直し 3)。もうある _前・_前2・_前3 は上書きしない。足した行は空。"""
+    X = pd.read_csv(io.StringIO(X.to_csv(index=False)), dtype=str, keep_default_na=False)
+    if not path.exists(): return X
+    old = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False)
+    assert set(old.id) <= set(X.id), "前の表にある場面が無くなる"
+    old = old.set_index("id"); both = X.id.isin(old.index).values; add = {}
+    for c in old.columns:
+        if c.endswith(("_前", "_前2", "_前3")): add[c] = X.id.map(old[c]).fillna("")
+        elif c + "_前3" in old.columns: continue
+        elif c not in X.columns or (X[c].values[both] != old[c].reindex(X.id[both]).values).any(): add[c + "_前3"] = X.id.map(old[c]).fillna("")
+    return pd.concat([X, pd.DataFrame(add, index=X.index)], axis=1)
+
+
 def write(path, head, X):
+    X = 前3を残す(path, X)
     path.write_bytes(gzip.compress((head + X.to_csv(index=False, lineterminator="\n")).encode(), mtime=0))
 
 
@@ -267,7 +309,13 @@ def merge():
     P = load_real(); Q = get_Q(P); done = pickle.loads((WORK / "rows.pkl").read_bytes())
     assert len(done) == len(Q), (len(done), len(Q))
     ids = [i for i, q in Q.items() if q["主"]]
-    A = pd.DataFrame([done[i]["e"] for i in Q]); write(M.OUT_ALL, HEAD_A, A)
+    A = pd.DataFrame([done[i]["e"] for i in Q])
+    e0 = rd("step_ef2_e0.csv.gz"); want = set(e0.id[e0["組_合わせ"] == "主"])
+    n = A.id.value_counts()
+    assert not A.id.duplicated().any() and all(n.get(i, 0) == 1 for i in want), "e0 の主の組が 1 行ずつになっていない"
+    print("e0 の主の組", len(want), "全部 1 行ずつある。足した表の主の組", A.主の組.value_counts().to_dict())
+    print("主に入っていない理由", A[A.主の組 == "e2 は来たが主に入っていない"].主に入っていない理由.value_counts().to_dict())
+    write(M.OUT_ALL, HEAD_A, A)
     X = pd.DataFrame([done[i]["s"] | {k: v for k, v in done[i]["e"].items() if k.startswith("E")} | dict(id=i, 形=done[i]["e"]["形"], 向き=done[i]["e"]["向き"], 入る時刻_utc=Q[i]["T"]) for i in ids])
     first = ["id", "形", "向き", "入る時刻_utc"]; X = X[first + [c for c in X.columns if c not in first]]
     write(M.OUT, HEAD_S, X)
@@ -281,7 +329,7 @@ def summary(A, X):
         d = pd.to_numeric(X[n + "_幅の差pips"], errors="coerce").dropna()
         print(n, X[n + "_状態"].value_counts().to_dict(), "2倍に足りない", int((X[n + "_2倍"] == "2倍に足りない").sum()), "幅の差", q(d.values))
     add = A.主の組 != "主"
-    print("場面", len(A), "主", int((~add).sum()), "足した(e2 が来ない)", int(add.sum()), A[add].e2の結果.value_counts().to_dict())
+    print("場面", len(A), "主", int((~add).sum()), "足した(主に無い e0 の主の組)", int(add.sum()), A[add].e2の結果.value_counts().to_dict())
     for n in [c[:-3] for c in A.columns if c.endswith("_状態")]:
         ok = A[n + "_状態"] == "入る"
         print(n, "主の場面", A[~add][n + "_状態"].value_counts().to_dict(), "| 足した場面", A[add][n + "_状態"].value_counts().to_dict(), "| 入る回の 主より", A[ok & ~add][n + "_主より"].value_counts().to_dict(),

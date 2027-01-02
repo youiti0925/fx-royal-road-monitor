@@ -39,7 +39,7 @@ def differs(a, b):
     return out
 
 
-def main(sec):
+def main(sec):  # K44
     M = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#")
     M = M[M.組_合わせ.isin(["主", "重ね"])].set_index("id", drop=False); assert len(M) == 2575 and M.index.is_unique
     old = old_rows(); todo_all = [i for i in M.id if i not in old or differs(old[i], M.loc[i])]

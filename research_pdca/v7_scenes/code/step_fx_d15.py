@@ -51,6 +51,11 @@ def run(x=None, mode="plan"):
         if z.item not in x["項目一覧"]: continue
         base = stem(z.picture); path_of["FY3", base] = z.picture; rows.append((z.item, z.id, z.match, now_t, "FY3", base, z.answer, x[z.item].get(z.id, "")))
     D = pd.DataFrame(rows, columns=["item", "id", "v", "t", "set", "base", "then", "now"]).sort_values("t", kind="stable")
+    # 見た時の答えの読み違い(絵に前の答えも書いてある)は控えで直す。絵と見た記録(LOOK_*)は触らない
+    for z in F.rd("step_fx_seen_fix.csv").itertuples():
+        hit = (D.base == stem(z.絵)) & (D["item"] == z.項目) & (D.id == z.id)
+        assert hit.any(), ("step_fx_seen_fix の行が記録に無い", z.絵, z.id)
+        D.loc[hit, "then"] = z.見た時の答え
     def file_ok(s, b):
         cands = [path_of[s, b]] if (s, b) in path_of else png.get(b, [])
         if len(cands) != 1: return ("", "絵が無い" if not cands else "同じ名前の絵が複数")

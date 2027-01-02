@@ -143,7 +143,7 @@ class Env:
             o.update(lo=round(lo, 3), hi=round(hi, 3), mid_atr=round(gap / A1, 3), edge_atr=round(edge / A1, 3), near=bool(gap < A1 - 1e-9), near_edge=bool(edge <= A1 + 1e-9))
         return o
 
-    def k22(self, d, r):
+    def k22(self, d, r):  # K22
         np, read = self.B5.np, self.B5.read
         T = np.datetime64(r["入る時刻_utc"][:16], "ns"); tf = self.tf[r["id"]]; px = float(r["入る値段"])
         q = read.pattern(d, T, tf); L = read.slants(d, T, tf); read.add_pattern_lines(d, T, tf, L, q)

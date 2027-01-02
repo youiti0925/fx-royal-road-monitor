@@ -179,7 +179,7 @@ def assemble(outdir):
         V[v]["K40_新48"] = V[v]["K40_新"].where(~none, WAIT)
     X = V["no75"][list(g4.columns)].copy()          # 本の答え = 決め72 だけの型(75 は取り消し)
     for it in ITEMS: X[it + "_前"] = g4[it + "_新"]
-    X.loc[none, "K40_新"] = WAIT; X.loc[none, "K40_理由"] = WHY48
+    X.loc[none, "K40_新"] = WAIT; X.loc[none, "K40_理由"] = WHY48  # K40
     for it in ITEMS:
         dec = g4[it + "_決め"]
         ch = (V["no75"][it + "_新"] != V["none"][it + "_新"]) if it != "K40" else (V["no75"].K40_新48 != V["none"].K40_新48)

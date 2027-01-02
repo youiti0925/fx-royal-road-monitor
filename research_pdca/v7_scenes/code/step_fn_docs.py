@@ -218,7 +218,7 @@ def main(path):
         check.append(dict(数=f"{name} 変わる行", 一回目=n, 二回目=len(a - b)))
     ass = []
     var = read(TAB / "step_fn3_variants.csv") if (TAB / "step_fn3_variants.csv").exists() else []
-    done = [v for v in var if v["主の×→○"] != ""]
+    done = [v for v in var if v["主の×→○"] != "" and not v.get("印", "").startswith("古い控え")]          # 控えが古い行の数は紙に出さない
     moved = lambda v: int(v["主の×→○"]) + int(v["主の○→×"]) + int(v["そのほかの変化"])
     text = lambda v: f"{v['変えた数字']}: {moved(v)}行(×→○ {v['主の×→○']}、○→× {v['主の○→×']}、比べた主 {v['比べた主']})"
     used_var = set()

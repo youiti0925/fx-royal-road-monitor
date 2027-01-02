@@ -22,6 +22,7 @@ FRACTIONS, BOOT, SEED = (0.01, 0.02), 10000, 20270103          # 1%(主)と 2% �
 LEVERAGE = 25                                                 # 追記25
 GOAL_PIPS, GOAL_WIN, GOAL_YEN = 1100, 0.70, 5_000_000
 SCRATCH = Path("/tmp/claude-0/s/297670254253/scratchpad/go")
+_sp_bn = importlib.util.spec_from_file_location("go_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = importlib.util.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 _sp = importlib.util.spec_from_file_location("go_boot2", Path(__file__).resolve().parent / "step_boot2.py")
 B2 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B2)          # 4 週の分け方・20 週 30 回の線
 
@@ -88,6 +89,11 @@ def boot(q, f, rng):
     return (lo, float(np.quantile(s, 0.5)), hi), float((s >= 2).mean()), float((s4 >= 2).mean())
 
 
+def be(q):  # K65
+    """勝率の横の損益分岐(K65)。式は step_bn_common.breakeven。"""
+    return {k: None if v is None else round(v, 4) for k, v in BN.breakeven(q).items()}
+
+
 def report(q):
     """q = 終わった主の回(in・out・R・pips・入る値段・損切り)。-> (賭け方ごとの表, 月ごとの表, まとめ)"""
     rng = np.random.default_rng(SEED)
@@ -99,7 +105,7 @@ def report(q):
         for name, p in parts:
             p = p.reset_index(drop=True); eq, dd, most, risk, over = run(p, f)
             row = {"1回に賭ける割合": f, "期間": name, "回数": len(p), "元手の倍": round(eq, 3), "一番大きい減り": round(dd, 3), "負けが続いた最大": losses(p),
-                   "勝率": round(float((p.pips > 0).mean()), 4) if len(p) else np.nan, "70%までの差": round(GOAL_WIN - float((p.pips > 0).mean()), 4) if len(p) else np.nan,
+                   "勝率": round(float((p.pips > 0).mean()), 4) if len(p) else np.nan, **be(p), "70%までの差": round(GOAL_WIN - float((p.pips > 0).mean()), 4) if len(p) else np.nan,
                    "同時に持った最大": most, "同時に乗った賭けの最大(元手の割合)": round(risk, 3), "持っている時に入った回数": over}
             free = run(p, f, cap=False)
             row |= {"元手の倍_上限なし": round(free[0], 3), "一番大きい減り_上限なし": round(free[1], 3), "25倍で抑えた回数": int((cap_ratio(p) < f - 1e-12).sum())}
@@ -124,7 +130,7 @@ def report(q):
     else:
         ci_r = ci_w = "足りない"
     summary = {"回数": len(q), "1回の平均(損切り幅の倍)": round(float(q.R.mean()), 4), "同_週と4週の広い方の幅90%": ci_r,
-               "勝率": round(float((q.pips > 0).mean()), 4), "勝率_幅90%": ci_w,
+               "勝率": round(float((q.pips > 0).mean()), 4), **be(q), "勝率_幅90%": ci_w, "70%の注": BN.K66_NOTE,  # K66
                "月の平均pips(端の月も1か月)": round(float(mo.pips.mean()), 1), "1100pips以上の月": f"{int((mo.pips >= GOAL_PIPS).sum())}/{len(mo)}",
                "注": "2022-02 は 11 日から。過去の値の選び直しは先の保証ではない"}
     t = pd.DataFrame(rows); t.insert(0, "組", RH.MAIN_NAME); mo.insert(0, "組", RH.MAIN_NAME)
@@ -135,6 +141,7 @@ def from_trades(T):
     T = T[T["組"] == "主"]; done = T[T["出た値段"] != ""]
     s = np.where(done["向き"] == "買い", 1, -1); E, x, st = (done[c].astype(float).to_numpy() for c in ("入る値段", "出た値段", "損切り"))
     pips = 100 * s * (x - E); q = pd.DataFrame({"in": pd.to_datetime(done["入る時刻"]), "out": pd.to_datetime(done["出た時刻"]), "R": pips / (100 * np.abs(E - st)), "pips": pips, "入る値段": E, "損切り": st})
+    if "利確" in done.columns: q["利確"] = done["利確"].astype(float).to_numpy()
     return q.reset_index(drop=True), len(T) - len(done)
 
 
@@ -180,7 +187,7 @@ def fake():
         win = rng.random(len(m)) < (1 + mu) / (1 + m); R = np.where(win, m, -1.0)
         q = pd.DataFrame({"in": t, "out": t + pd.to_timedelta(np.ceil(rng.exponential(60, len(m))), unit="min"), "R": R, "pips": R * w, "入る値段": E, "損切り": E - w / 100}).sort_values("in").reset_index(drop=True)
         o, mo, sm = report(q); o.to_csv(SCRATCH / f"money_fake_{mu}.csv", index=False); mo.to_csv(SCRATCH / f"money_fake_{mu}_month.csv")
-        print(f"--- 作り物 平均 {mu:+}", sm); print(o[["1回に賭ける割合", "期間", "元手の倍", "一番大きい減り", "負けが続いた最大", "勝率", "同時に持った最大", "同時に乗った賭けの最大(元手の割合)", "2倍に届いた割合(過去の選び直し。先の保証ではない)"]].to_string(index=False))
+        print(f"--- 作り物 平均 {mu:+}", sm); print(o[["1回に賭ける割合", "期間", "元手の倍", "一番大きい減り", "負けが続いた最大", "勝率", "損益分岐の勝率", "同時に持った最大", "同時に乗った賭けの最大(元手の割合)", "2倍に届いた割合(過去の選び直し。先の保証ではない)"]].to_string(index=False))
 
 
 def main():
@@ -188,7 +195,7 @@ def main():
     if d:
         T = RH.read(d, "ROYAL1_TRADES.csv.gz"); q, open_n = from_trades(T); o, mo, sm = report(q)
         o.to_csv(RH.out(d, "step_go_money.csv"), index=False); mo.to_csv(RH.out(d, "step_go_money_month.csv"))
-        print(sm | {"まだ終わらない回(入れていない)": open_n}); print(o[["組", "1回に賭ける割合", "期間", "回数", "元手の倍", "勝率"]].to_string(index=False)); return
+        print(sm | {"まだ終わらない回(入れていない)": open_n}); print(o[["組", "1回に賭ける割合", "期間", "回数", "元手の倍", "勝率", "損益分岐の勝率", "先に決めた幅の損益分岐"]].to_string(index=False)); return
     if "--試し" in sys.argv: return test()
     if "--作り物" in sys.argv: return fake()
     import step_rv_tables as R

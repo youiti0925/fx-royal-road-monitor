@@ -12,7 +12,7 @@ O = M[["id"]].copy()
 # 直した列
 against = M["bx_8_ファンダ"] == "合わない"
 # K13 の主の列
-O["K13_fix"] = np.where(M.K13 == UNK, M.bx_K13, M.K13)                          # 崩れた形も分類に数える
+O["K13_fix"] = np.where(M.K13 == UNK, M.bx_K13, M.K13)                          # 崩れた形も分類に数える K13
 O["K47_funda_K01"] = M["bx_8_ファンダ"]                                          # K47 のファンダは K01 の4項目の多い方
 O["K48_fix"] = np.where(against, NG, M.K48)                                       # K01 で逆が多ければ割れている
 O["K49_line2"] = M.bx_K49_L2                                                     # 比べる列(ウ): 線の軸は別の線が同じ帯にある時だけ

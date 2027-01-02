@@ -43,7 +43,7 @@ def old_walls(CY, d, T, sg, E):
     return [(float(p), int(q)) for p, q, g in zip(px, P, gone) if not g]
 
 
-def old_weeks(CY, d, T, sg, E):
+def old_weeks(CY, d, T, sg, E):  # K58
     """-> [(値段, 足の番号)] 200本より昔の、まだ越えられていない週足の山谷(入る向きの先)。越えたの決まりは週足の終値(AV.broken_mask)。"""
     n = d.n_at("W", T); P = np.array(sorted(CY.read.pivots(d, "W")[0 if sg > 0 else 1]), int); P = P[P < n - 200]
     px = d.arr["W"][1 if sg > 0 else 2][P]; ok = sg * (px - E) > CY.EPS; P, px = P[ok], px[ok]
@@ -52,7 +52,7 @@ def old_weeks(CY, d, T, sg, E):
     return [(float(p), int(q)) for p, q in zip(px[keep], P[keep])]
 
 
-def one(CY, d, r, tf):
+def one(CY, d, r, tf):  # K10
     T = NS(r["入る時刻_utc"]); E = float(r["入る値段"]); sg = 1 if r["向き"] == "買い" else -1
     yen = float(np.floor(E + 1e-9) + 1 if sg > 0 else np.ceil(E - 1e-9) - 1)
     day = lambda t, q: str(d.end[t][q])[:10]

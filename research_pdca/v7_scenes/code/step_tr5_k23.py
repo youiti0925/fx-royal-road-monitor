@@ -111,7 +111,7 @@ def flat_of(i):
     return ""
 
 
-def answer(sh, flat, a, bands):
+def answer(sh, flat, a, bands):  # K23
     near = any(b["near"] for b in bands); full = any(b["near"] and b["bits"][1] == 4 for b in bands)
     if sh == "e2":
         an = None if a is None else a["bits"][1]

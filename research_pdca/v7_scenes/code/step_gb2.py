@@ -59,7 +59,7 @@ def save(p, got):
 
 
 # ---------------- 帯の部品(K31 と同じ決まり。tf = H4 か D) ----------------
-def wave_of(d, tf, T):
+def wave_of(d, tf, T):  # K31 K32
     """read.wave_big。端より 3pips を越えて先の値段が始点と端の間にあれば、最後に越えた足の後ろの一番反対の端を始点にする。"""
     w = G.ORIG(d, tf, T)
     if w["dir"] == 0 or not w.get("ok"): return w, False
@@ -72,7 +72,7 @@ def wave_of(d, tf, T):
     return dict(w, start_px=start, start_t=str(t[j])[:16], depth=round(float(st * (Fp - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1]), True
 
 
-def band(d, tf, T, sg, px, wick=False):
+def band(d, tf, T, sg, px, wick=False):  # K31 K32
     """-> dict(use=帯を根拠の帯として使えるか, ans=今の値段が帯の中か触れて返して近い(○/×/対象外), why, lo, hi)。step_bd_table.a_axis と同じ式。"""
     if "D" not in d.X["atr"]:                       # 日足の ATR は読みの部品に無いので、4時間足と同じ式(足の型の部品の atr)で作る
         x = pd.DataFrame(dict(zip("ohlc", d.arr["D"]), t=d.end["D"])); d.X["atr"]["D"] = np.asarray(BD.I.CANDLE.atr(x), float)
@@ -129,7 +129,7 @@ def restart(d, T, sg, lo, hi, breaks_at, bi):
     return max(back) + 1 if back else 0
 
 
-class K36All:
+class K36All:  # K36
     """決め47: 候補の帯(1時間足 240 本・4時間足 600 本、入る値段から4時間足の値幅以内で入る向きの側)を 1 本ずつ別に判定する。帯ごとの決まりは今までと同じ(turned)。"""
     def __init__(self, N):
         self.N = N; self.K = N.K; self.orig = self.K.AU.read_all; self.c = {}
@@ -293,7 +293,7 @@ def once(d, T, sg, v, s, q, tf="H4"):
     return bool(len(up) and not (c[up[0]:] <= -.01 + 1e-6).any())
 
 
-def reach(o, sg, v):
+def reach(o, sg, v):  # K09
     """K09 の届き方(step_by_k09.answer): 入る時の終値が支える側で、戻りの先から入るまでの足が線に届くか、戻りの先が ATR4h の 4 分の 1 以内。"""
     wl, wh, _ = o["win"]
     if wl is None or sg * (o["close"] - v) < -EPS: return False
@@ -375,7 +375,7 @@ def is_rev36(k, sg):
     return bool(k["pin"] == sg or k["engulf"] == sg or one_side or ("はらみ足" in k["names"] and k["colour"] == sg) or ("大陽線" if sg > 0 else "大陰線") in k["names"])
 
 
-def k40_eval(d, r, bars_, zones, I, kind36=True):
+def k40_eval(d, r, bars_, zones, I, kind36=True):  # K40
     """zones = [(下, 上, 名前, 線の値段 or None=帯)]。step_fg_k40.one と同じ側の決まり・同じ選び方。-> dict"""
     sg, T = SG(r), TS(r); close = float(d.arr["M5"][3][d.n_at("M5", T) - 1])
     edge = lambda z: z[3] if z[3] is not None else z[0] if sg > 0 else z[1]
@@ -491,7 +491,7 @@ def out():
         why40 = e37["why"]
         if e37["name"] == "日足の役割が変わった帯":
             x = next(x for x in ROLE[i] if f"{x['lo']:.3f}" == e37["lo"] and f"{x['hi']:.3f}" == e37["hi"]); why40 += "。" + RD.words(d, x)
-        new = ev[-1]; old_foot_t = D.at[i, "K40_side2_足の時刻"]
+        new = ev[-1]; old_foot_t = D.at[i, "K40_side2_足の時刻"]  # K40
         if new["ans"] == OK and not (new["t"] and start.get(i) and new["t"] >= start[i][:16]): chk["before"].append(i)
         q.update(K40_新=new["ans"], K40_前=p40, K40_理由=why40, K40_決め="・".join(dec), K40_足の時刻=new["t"], K40_足の分足=new["tf"], K40_足の種類=new["kind"], K40_帯の名前=new["name"], K40_帯_下=new["lo"], K40_帯_上=new["hi"], K40_前の足の時刻=old_foot_t,
                  K40_戻りの始まり=start.get(i, ""), K40_確認サイズも数える=e4["ans"], K40_戻りの範囲を使わない=free36["ans"], K40_戻りの範囲の元=src)
@@ -511,7 +511,7 @@ def out():
         q.update(軸_戻り距離pips="" if n31["ans"] == NA else dist31, 軸_役割の線距離pips_新="" if fd_new is None else fd_new)
         for nm, v0, v1, why in (("ax_fib", yn(a0[0]), yn(a1[0]), "K31 が ○ で帯まで1時間足ATR以内"), ("ax_flip", yn(a0[1]), yn(a1[1]), "K36 が ○ で帯まで1時間足ATR以内"),
                                 ("K30", yn(a0[2] >= 2), yn(a1[2] >= 2), f"根拠の軸 {a1[2]} 個(2個以上で○)"), ("K29", yn(a0[2] == 3), yn(a1[2] == 3), f"根拠の軸 {a1[2]} 個(3個で○)")):
-            q.update({nm + "_新": v1, nm + "_前": v0, nm + "_理由": why, nm + "_決め": ("3" if n31["ans"] != p31 else "") + ("・5" if p36 != n36 else "") if v0 != v1 else ""})
+            q.update({nm + "_新": v1, nm + "_前": v0, nm + "_理由": why, nm + "_決め": ("3" if n31["ans"] != p31 else "") + ("・5" if p36 != n36 else "") if v0 != v1 else ""})  # K29 K30
             q[nm + "_決め"] = q[nm + "_決め"].strip("・")
         def bandcols(nm, band_):
             if band_ is None: q.update({nm + "_帯の下": "", nm + "_帯の上": "", nm + "_帯の幅_円": "", nm + "_入る値段が帯の中": "", nm + "_手前の端に触れた": ""}); return

@@ -151,7 +151,7 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
     if k13 == UNK:
         st = [C["dow"][f_][BX.R.n_at(C["B"][f_], T) - 1] for f_ in BX.WING]
         k13 = OK if all(len(h) == 2 and len(l) == 2 for _v, h, l in st) else UNK
-    A["K13"] = k13
+    A["K13"] = k13  # K13
     for k_, f_ in (("m5", "M5"), ("scene", s["tf"]), ("h4", "H4"), ("d", "D")):
         got = BI.pull_tf(d, T, f_, sg)
         rec[f"k14_{k_}_px"] = "" if got is None else str(round(got[0], 3)); rec[f"k14_{k_}_held"] = UNK if got is None else BI.yn(not got[1])
@@ -240,7 +240,7 @@ def run_line(C, i, T_s, px, stop, tp, bp_row, d=None):
         K36=f"役割が変わった帯 {row.k36v7_tf} {row.k36v7_lo}〜{row.k36v7_hi}(step_au k36_v8={k8})", K38=f"首の型={bin_}、線の型={name or 'なし'}",
         K40=str({k: v for k, v in h.items() if k.startswith("K40_harami_")}), K41=f"K40の足の名前={h.get('K40_harami_candle_name', '')}", K42=str(A["K42"]) + f"(抜けた足={str(srep.time_utc)[:16]}から)",
         K43="" if not bbt else f"戻って返した={bbt[0]['k43_returns_ok']}、深さ={bbt[1]['k43_depth_ok_movepre_scene']}", K44="場面で決まる(step_be_k44)",
-        K52=f"損切り {stop} 利確 {tp}", K54=f"損切り {stop}")
+        K52=f"損切り {stop} 利確 {tp}", K54=f"損切り {stop}")  # K52
     for k, v in (("K29", mat), ("K30", mat)):
         WY[k] = " ".join(f"{a}={b}" for a, b in v.items() if a != "m_k33_why_old")
     WY.update(price[1])
@@ -349,8 +349,8 @@ def price_stage(C, i, A_time, T_s, px, stop, tp, bp_row, d=None):
     # K10・K52〜K57
     xx = SimpleNamespace(id=i, time_utc=T_s, side=side, tf=tf, rep_line_id=rep.line_id)
     mm = N2.money(d, C["c"], xx, {(T_s, side, rep.line_id): g[g.line_id == rep.line_id]}, px, stop, tp)
-    for k in ("K10", "K53", "K54", "K56", "K57"): A[k] = mm[k]
-    A["K52"] = OK if stop is not None and tp is not None else "置けない"
+    for k in ("K10", "K53", "K54", "K56", "K57"): A[k] = mm[k]  # K54
+    A["K52"] = OK if stop is not None and tp is not None else "置けない"  # K52
     ba3 = C["ba3"].loc[i]
     sw = C["swing"].get(i) if C.get("swing") else (ba3.s6_swing_px if ba3.s6_ok == "置ける" else "")
     if rep.type == "2" and stop is not None and sw:

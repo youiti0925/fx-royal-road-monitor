@@ -48,7 +48,7 @@ class Engine:
         else: return None
         w = np.flatnonzero(hit); return int(j[w[0]]) if len(w) else None
 
-    def sim(self, s, k0, stop, tp, style='xA', line=None, chunk=4000):
+    def sim(self, s, k0, stop, tp, style='xA', line=None, chunk=4000):  # K58
         """-> (理由, 出た 1 分足, 値段, 5 分足)。同じ 1 分足で両方に届いたら損切り。窓が開いて越えたら始値。"""
         o, bad, good, _ = self.side(s); n = len(self.t); a = k0
         while a < n:

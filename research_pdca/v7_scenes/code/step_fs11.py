@@ -90,7 +90,7 @@ def answers(d, r, c, old, cur):
     o = S4.one(d, r, c, old, cur); e = S5.extra(d, r, c, old, o) if o["new"]["K33"] == OK or o["name"] in S2.DOUBLE else dict(k34=None, px=None)
     if e["k34"] is not None:
         diff, depth, inner = e["k34"]; a = diff <= .5 + 1e-9; b = depth >= 1.5 - 1e-9; k = inner is not None and inner >= .5
-        o["new"]["K34"] = OK if a and b and k else NG
+        o["new"]["K34"] = OK if a and b and k else NG  # K34
         head = o["why"]["K34"].split("。", 1)[0]
         o["why"]["K34"] = f"{head}。高さの差 {diff:.2f}ATR(0.5以内={'○' if a else '×'})・間の深さ {depth:.2f}ATR(1.5以上={'○' if b else '×'})・間の足の実体が首の内側へ {'—' if inner is None else f'{inner:.2f}'}ATR(0.5以上={'○' if k else '×'})"
     if o["new"]["K38"] == NG and "形の決まり" in o["why"]["K38"]:
@@ -118,7 +118,7 @@ def new_types(d, r, c, old, cur):
         finally: S4.pick = real
         obj, found = t, True; hit.append("12")
     if o["t"] and o["new"]["K38"] == NG and o["new"]["K39"] != NG:
-        o["new"]["K39"] = NG; o["why"]["K39"] = o["why"]["K39"].split("。", 1)[0] + "。K38=× なので ×(型はあるが形の決まりに合わない)"; hit.append("13")
+        o["new"]["K39"] = NG; o["why"]["K39"] = o["why"]["K39"].split("。", 1)[0] + "。K38=× なので ×(型はあるが形の決まりに合わない)"; hit.append("13")  # K39
     o["hit"] = hit; o["obj"] = obj if found else S4.pick(d, r, c, old)[0]
     return o
 
@@ -146,7 +146,7 @@ def conf(xd, T, tf, ln, s):
     return got, e
 
 
-def conv(d, d2, X, T, tf, sg, price, new):
+def conv(d, d2, X, T, tf, sg, price, new):  # K25
     """1 つの足の収束。-> (状態, 名前)。new=True は抜けを確かめ済みだけにする。"""
     xd = d2 if tf == "H1" else d; q = read.pattern(xd, T, tf)
     if q["name"] not in X["CONV"]: return "収束なし", q["name"]

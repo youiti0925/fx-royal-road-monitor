@@ -88,7 +88,7 @@ def main():
     if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     out = TAB / "step_fq_first_real.csv"
     if out.exists(): sys.exit(f"止まる: もうある {out}")
     sc = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#", dtype=str); sc = sc[sc["組_合わせ"] == "主"]

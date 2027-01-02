@@ -19,7 +19,7 @@ class Indicator(Exception):
     pass
 
 
-def block():
+def block():  # K44
     """読み込んだ全部のモジュールから、指標の関数を「呼んだら止まる物」に差し替える。-> 差し替えた名前"""
     def stop(*a, **k):
         raise Indicator("指標の関数が呼ばれた")

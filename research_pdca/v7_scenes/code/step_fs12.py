@@ -89,7 +89,7 @@ def two_lines(d, r, c, tf):
     return D.line(d, y, "upper"), D.line(d, y, "lower")
 
 
-def inside54(d, r, c, X, obj, st, name_new):
+def inside54(d, r, c, X, obj, st, name_new):  # K25
     """決め 54: K33 が見る型が収束する 2 本の線で、まだ抜けず間に居る。"""
     if obj is None or obj["kind"] != "線" or name_new not in X["CONV"] or "まだ抜けていない" not in st: return False
     if S4.k38(d, r, obj)[0] != OK: return False          # 決め 60: 形の決まりが × の線の型は三角と呼ばない
@@ -141,7 +141,7 @@ def one(d, X, r, c, old, Y, T3, base):
     F.patch(True)
     name = obj["name"].split("(")[0] if obj else ""
     if q["new"] != NG and inside54(d, r, c2, X, obj, new["st"], NR.seen(i, name) if name else ""):
-        q = dict(q, new=NG, why=q["why"] + " / 収束の中(K33 が見る 2 本の線)=×(まだ抜けず間に居る)", hit=q["hit"] + ["54"])
+        q = dict(q, new=NG, why=q["why"] + " / 収束の中(K33 が見る 2 本の線)=×(まだ抜けず間に居る)", hit=q["hit"] + ["54"])  # K25
     F.patch(False); F.LOG.clear()
     why = base["rev"][2]["K33_逆向きの型の理由"]
     if re.search("首の型=(○|まだ)|首の型=×\\(抜け失敗|三つの山・底=(○|まだ)|旗の線=(○|まだ)|旗の線=×\\(抜けていない", why):

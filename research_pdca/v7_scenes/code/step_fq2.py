@@ -148,7 +148,7 @@ def join(path, real):
     if real:
         sys.path.insert(0, str(ROOT / "scripts"))
         import study_gate, conditions_gate, looked_gate  # noqa: E401
-        study_gate.require(FOLDER); conditions_gate.require(FOLDER)
+        study_gate.require(FOLDER.parent / "oudo1"); conditions_gate.require(FOLDER)
         m = pd.read_csv(f.MAIN, comment="#", dtype=str)
         looked_gate.require(FOLDER, list(m.id[m["形"].isin(["e2", "c_cf"]) & m["組_合わせ"].isin(["主", "重ね"])]))
         if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")

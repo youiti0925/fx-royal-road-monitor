@@ -19,6 +19,8 @@ CODE = Path(__file__).resolve().parent; TAB = CODE.parent / "tables"; ROOT = COD
 O = pd.read_csv(TAB / "step_ix_tf.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
 H = dt.timedelta(hours=1); M = dt.timedelta(minutes=1); DAY = dt.timedelta(days=1)
 U = ZoneInfo("UTC")
+LAST20 = set(next(l for l in (Path(__file__).resolve().parents[1] / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:")).split(":", 1)[1].split())
+assert len(LAST20) == 20, "最後に見る 20 場面が読めない"
 
 
 def cut():
@@ -141,7 +143,9 @@ def hand():
                 atr = tr if atr is None else atr + (tr - atr) / 14
             w = [q for q in between(T - 4 * DAY, T) if label(q[0]) == today]
             if not w: return "今日の足がまだ無い"
-            if touch(days[sorted(days)[-14]][3], T): return "分からない"
+            k14 = sorted(days)[-14]                                   # 直し 3 の 28: 窓の始まりは 14 日目。月曜は土曜 0 時、ほかは前の日の 22:00
+            s14 = dt.datetime(k14.year, k14.month, k14.day) - (2 * DAY if k14.weekday() == 0 else 2 * H)
+            if touch(s14, T): return "分からない"
             return round((max(max(q[1] for q in w), tp) - min(min(q[2] for q in w), tp)) / atr, 3)
         if col == "F1":
             c = [(a, n) for a, n in ann if n in US and T - 24 * H <= a < T]
@@ -172,7 +176,7 @@ def hand():
         ids = []
 
         def add(pool):
-            pool = [i for i in pool if i not in ids]
+            pool = [i for i in pool if i not in ids and i not in LAST20]
             if not pool: return
             have = {main[i]["向き"] for i in ids}; other = [i for i in pool if main[i]["向き"] not in have]
             ids.append(rng.choice(other or pool))
@@ -183,10 +187,15 @@ def hand():
             for g in sorted(val.unique(), key=lambda g: (g in ("対象外", "無", "0"), g))[:3]: add(list(val[val == g].index))
         while len(ids) < 3: add(list(val.index))
         if len({main[i]["向き"] for i in ids}) < 2: add(list(val.index))
+        if col == "T9":                                                # 直し 2 で直した行(全部)と、入る時刻がちょうど 22:00 の行
+            if col + "_前2" in O.columns: ids += [i for i in O.index[O[col] != O[col + "_前2"]] if i not in ids and i not in LAST20]
+            if col + "_前3" in O.columns: ids += [i for i in O.index[O[col] != O[col + "_前3"]] if i not in ids and i not in LAST20]
+            ids += [i for i in O.index[O["入る時刻_utc"].str[11:16] == "22:00"] if i not in ids and i not in LAST20]
         for i in ids:
             a, b = answer(i, col), O.at[i, col]
-            if b == "" and col in ("T8", "T9"): b = "分からない"
-            if a in ("分からない",) or b == "分からない": same = str(a) == b
+            if b == "" and col == "T9" and O.at[i, "T9_理由"] == "今日の足がまだ無い": b = "今日の足がまだ無い"
+            elif b == "" and col in ("T8", "T9"): b = "分からない"
+            if a in ("分からない", "今日の足がまだ無い") or b in ("分からない", "今日の足がまだ無い"): same = str(a) == b
             else: same = abs(float(a) - float(b)) <= (0.04 if col == "T7" else 0.0015) if col in ("T7", "T8", "T9") else str(a) == b
             bad += not same; n += 1
             print(col, i, main[i]["向き"], O.at[i, "入る時刻_utc"][:16], "手", a, "表", b, "" if same else "違う")

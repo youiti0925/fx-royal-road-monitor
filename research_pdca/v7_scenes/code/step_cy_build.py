@@ -19,7 +19,7 @@ OK, NG, EPS = V.OK, V.NG, 5e-4
 AV = A3.V; START = AV.start_of; read = V.read
 
 
-def walls(d, T, sg, E, old_h1=True, old_d=True):
+def walls(d, T, sg, E, old_h1=True, old_d=True):  # K58
     """-> [(値段, 種類)] 入る値段 E より先の壁。old_h1=False は比べる用(1時間足を 2022-02-11 より後だけ)。"""
     AV.start_of = lambda d_, tf, n: 0 if (tf == "H1" and old_h1) or (tf == "D" and old_d) else START(d_, tf, n)   # D: 持っている日足の全部(終値で越えられていない物)
     try: got = [(p, src) for p, src, gone in A3.pivots_alive(d, T, sg) if not gone]
@@ -31,7 +31,7 @@ def walls(d, T, sg, E, old_h1=True, old_d=True):
     return [(round(float(p), 3), s) for p, s in got if sg * (p - E) > EPS]
 
 
-def nearest(W, sg):
+def nearest(W, sg):  # K57
     """-> (利確, 種類)。同じ値段の壁は種類を全部書く。"""
     p = min((w for w, _s in W), key=lambda w: sg * w)
     return p, "・".join(sorted({s for w, s in W if abs(w - p) < 1e-9}))

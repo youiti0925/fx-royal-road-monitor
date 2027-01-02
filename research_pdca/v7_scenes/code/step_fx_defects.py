@@ -42,6 +42,7 @@ def context(mode):
     blank = pd.Series("", index=ix, dtype=object)
     x = {"mode": mode, "main": main, "主": main.組_合わせ == "主", "形": main.形, "項目一覧": items}
     for k in items: x[k] = G.get(k, blank).copy()
+    x["K43_理由"] = G.get("K43_理由", blank).copy()
     x["材料"] = {k: mat.get(k, blank) for k in items}
     # 読み先は今の表。作り直しで名前が替わる表は step_ck_swap.py から取る
     SW = L("fxsw", "step_ck_swap.py"); cur = lambda n: tb(f"{n}.csv.gz")
@@ -166,7 +167,12 @@ def d64_seen(x):
     return out
 
 # ---------------- 重い材料(足から) ----------------
+def d71_text():
+    """決め 87・64 の文だけから書いた作り方(step_fr8_cols.text_only)の全部の行。-> {id: (答え, 深さ, 回数)}"""
+    S = L("fxfr8", "step_fr8_cols.py"); E = S.F7.env(); return {i: S.text_only(E, i) for i in E["M"].index}
+
 def heavy(x):
+    x["K43_文だけ"] = d71_text()
     A = L("fxa", "step_cx2_trirows3.py").D.A; _m1, _c, d = A.load(); main = x["main"]
     d3 = rd("step_fp3_d03.csv"); order = []
     for r in d3.itertuples():
@@ -219,8 +225,8 @@ def d65_table(x):
     def add(no, el, at_, col, n, of, lack=""): R.append((no, el, at_, col, str(n), of, lack))
     add(1, "1a 主の損切り(直近の山谷の外)", where("step_ei.py", "def line_stops"), "step_dw7_main 損切り", filled(main.損切り), f"主 {N}")
     add(1, "1b 越えた目印の損切りを置き直す", where("step_ei.py", "def repair"), "step_dw7_main 直した理由", filled(main.直した理由), f"主 {N}(当たった行だけ)")
-    add(1, "1c 別の損切り s5・s6b・s6h(比べる形)", where("step_rc_run.py", "def tables_now"), "step_rc2_forms・step_rc3_s6h 損切り", f"s5 {n2.get('s5', 0)}・s6b {n2.get('s6b', 0)}・s6h {filled(s6h[s6h.id.isin(ids)].損切り)}", f"主 {N}")
-    add(1, "1d 直す前の損切り s6_old(比べる形)", where("step_rc_run.py", "def old_rows"), "step_dw7_main 損切り_前(実行の時に組む)", filled(main.損切り_前), f"主 {N}")
+    add(1, "1c 別の損切り s5・s6b・s6h(比べる形)", where("step_rc_run_r29.py", "def tables_now"), "step_rc2_forms・step_rc3_s6h 損切り", f"s5 {n2.get('s5', 0)}・s6b {n2.get('s6b', 0)}・s6h {filled(s6h[s6h.id.isin(ids)].損切り)}", f"主 {N}")
+    add(1, "1d 直す前の損切り s6_old(比べる形)", where("step_rc_run_r29.py", "def old_rows"), "step_dw7_main 損切り_前(実行の時に組む)", filled(main.損切り_前), f"主 {N}")
     add(4, "4a 主は損切りか利確まで持つ xA", where("royal_count.py", '"xA"'), "ROYAL1_TRADES(まだ無い)", 0, later)
     add(4, "4b 形で降りる xB・xC・xD", where("step_rc_forms.py", "SHAPES = "), "ROYAL1_COMPARE_legs(まだ無い)", 0, later)
     add(4, "4c 降りた後の入り直し hold・same", where("step_ed_engine.py", "def trade("), "同上(1 回だけ)", 0, later)
@@ -325,6 +331,14 @@ def c_d70_type(x):
     bad = [i for i, t in x["首_型"].items() if x["首"][i] != OK or (f"見る型={t}(" not in x["K38_首理由"][i] and "決め 53" not in x["K38_首理由"][i] + x["K38_首決め"][i])]
     return bad, len(x["首_型"])
 
+def c_d71(x):
+    """つないだ表の K43 が文だけの作り方と全行同じで、理由の文の深さ(=◯本分)も同じ。"""
+    bad = []
+    for i, (a, d, _n) in x["K43_文だけ"].items():
+        m = re.search(r"=([\d.]+)本分", x["K43_理由"].get(i, ""))
+        if x["K43"].get(i, "") != a or (float(m[1]) if m else None) != (float(d) if d else None): bad.append(i)
+    return bad, len(x["K43_文だけ"])
+
 def c_k31_over(x):
     o = x["K31_超え"]; return list(o.index[o > 0.03 + 1e-9]), len(o)          # 設計者の決め: 3 pips 以内のずれは残す(値は円)
 def b_k31_over(x):
@@ -365,6 +379,8 @@ def b_d64two(x): _d64(x, next(k for k, r in x["D64"].items() if r.両方ある�
 def b_d64rows(x): _d64(x, next(k for k, r in x["D64"].items() if not r.欠けた行), 欠けた行=1)
 def b_d64seen(x):
     x["D64見た"] = dict(x["D64見た"]); x["D64見た"][next(f for f in x["D64"] if f"{f[0]}:{f[1]}" not in SKIP)] = (0, 0, 0, 0)
+def b_d71(x): put(x, "K43", first(x, x["K43"] == OK), NG)
+def b_d71d(x): i = first(x, x["K43"] == OK); put(x, "K43_理由", i, re.sub(r"=[\d.]+本分", "=9.87本分", x["K43_理由"][i]))
 def b_d65(x):
     t = x["D65表"].copy(); t.loc[t.index[t.無い物 == ""][0], "無い物"] = "わざと"; x["D65表"] = t
 def b_d70s(x): put(x, "K34_首理由", first(x, x["首"] == OK), "見る型=でたらめ(H9足)")
@@ -397,6 +413,8 @@ CHECKS = [  # (不具合, 条件, 調べ方, 関数, 間違える関数, 満た�
  ("D64", "要素ごとに ○ と × の両方(分類の列は値が 2 種以上)。無ければ理由", "step_fx_d64.csv の両方あるか・片方の理由", c_d64_two, b_d64two, "片方の理由"),
  ("D64", "要素の値が主の行で欠けていない", "step_fx_d64.csv の欠けた行", c_d64_rows, b_d64rows, "古い記録しか無い要素の欠け"),
  ("D65", "決まり 1・4・14・25・30・34 の要素ごとに、形か列がある", "step_fx_d65.csv(数えた後に並べる道具と入る前の列)", c_d65, b_d65, "表の「無い物」の行"),
+ ("D71", "K43 の答えと理由の深さが、文だけから書いた作り方と全行同じ", "step_fr8_cols.text_only", c_d71, b_d71, "つなぎ直す(K43 の出どころと言葉の表)"),
+ ("D71", "同じ(深さだけ壊す試し)", "step_fr8_cols.text_only", c_d71, b_d71d, "言葉の表を作り直す"),
  ("D70", "首の線の場面は K33・K34・K38・K39 が同じ型の点を見る", "FS の理由の文の見る型", c_d70_same, b_d70s, "4 項目の型をそろえる"),
  ("D70", "首の線の場面の型が首の型と同じ。違う行は文に「決め 53」", "場面の線の名前と FS の K38_理由・K38_決め", c_d70_type, b_d70t, "首の行の漏れを足す"),
 ]

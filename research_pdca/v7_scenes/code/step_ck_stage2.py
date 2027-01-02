@@ -72,7 +72,7 @@ def losspos(r):
     return a, f"損切りの置き方={r['K53']}、2倍以上={r['2倍以上']}(入る {r['入る値段']} 損切り {r['損切り']} 利確 {r['利確']} = {r['倍率']}倍)"
 
 
-def axes3(r):
+def axes3(r):  # K37
     """3つの根拠の軸(step_dp_axes の決まり: 軸○ = その項目が○ で、根拠が入る値段から1時間足ATR1本以内。K30=2個以上、K29=3個とも)。
     距離はつなぎの列(戻りの帯は K31 を決めた表の帯、型は step_fb2 の ax_pat_fb2=M162 まで入れた近さ、役割の線は step_ea_axes)。"""
     need(r, "K31", "K33", "K36", "軸_ATRpips", "軸_型の近さ")
@@ -103,7 +103,7 @@ def ax_pat(r): return axes3(r)[1], _axis_why(r)[1]
 def ax_flip(r): return axes3(r)[2], _axis_why(r)[1]
 
 
-def axis_n(r):
+def axis_n(r):  # K51 K30
     n, w = _axis_why(r); return str(n), w
 
 
@@ -151,12 +151,12 @@ def sr_with_tri(r):
     return _col("支え・抵抗")(r)
 
 
-def k47(r):
+def k47(r):  # K47 K51
     v = eight(r)
     return OK, f"8項目とも記録: " + "".join(f" {a}{sum(x['a'] == a for x in v.values())}" for a in (OK, NG, UNK)) + facts_text(r)
 
 
-def k48(r):
+def k48(r):  # K48
     v = eight(r); bad = [k for k, x in v.items() if x["a"] == NG]; un = [f"{k}({x['why']})" for k, x in v.items() if x["a"] != OK and x["a"] != NG]
     if bad: return NG, "割れている: " + "、".join(bad) + facts_text(r)
     if un: return UNK, "×は無いが分からない項目がある: " + "、".join(un) + facts_text(r)
@@ -199,7 +199,7 @@ def k49_dow_scene(r):
 k47_dow_before = k49_dow_scene          # K47_ダウ形_前: 前の「ダウの形」(場面の足の形だけ)
 
 
-def k49(r):
+def k49(r):  # K49 K51
     ax = axes(r); x = C.k49(ax)[0]
     un = [f"{k}({v['why']})" for k, v in ax.items() if v["a"] == UNK]
     n = sum(v["a"] == OK for v in ax.values()); kubun = "本命" if n >= 5 else "候補" if n >= 3 else "見送り"
@@ -259,7 +259,7 @@ def chk_q(r):
     return "、".join(f"問{n}: 列 {r[f'問{n}']} / K50 の中 {used.get(n)}" for n in "123456" if r[f"問{n}"] != used.get(n))
 
 
-def k50(r):
+def k50(r):  # K50
     q = questions(r); x = C.k50(q)
     un = [f"{k}: {v['why']}" for k, v in q.items() if v["a"] == UNK]
     six = " ".join(f"問{n}={v['a']}" for n, v in enumerate(q.values(), 1))

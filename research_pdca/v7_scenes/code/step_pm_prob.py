@@ -42,6 +42,7 @@ import pandas as pd
 
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
+_sp_bn = importlib.util.spec_from_file_location("pm_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = importlib.util.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
 CODE = FOLDER / "code"
 TAB = FOLDER / "tables"
 
@@ -360,7 +361,7 @@ def compare(a, b):
     out.update(日の数=len(set(day)), 違う場面=int((np.abs(d) > 1e-9).sum()), 差R=float(d.mean()), 差R下=q["幅下"], 差R上=q["幅上"])
     for name, x in (("主", A), ("その形", B)):
         win, lose = x.pips[x.pips > 1e-9], x.pips[x.pips < -1e-9]                          # 仮12
-        out[name] = dict(平均R=float(x.R.mean()), pips=round(float(x.pips.sum()), 1), 勝ち=len(win), 負け=len(lose), 勝率=len(win) / len(x),
+        out[name] = dict(平均R=float(x.R.mean()), pips=round(float(x.pips.sum()), 1), 勝ち=len(win), 負け=len(lose), 勝率=len(win) / len(x), 損益分岐の勝率=BN.breakeven(x)["損益分岐の勝率"],
                          平均のもうけpips=float(win.mean()) if len(win) else None, 平均の損pips=float(lose.mean()) if len(lose) else None)
     return out
 
@@ -381,7 +382,7 @@ def run_real():
     """本物。数えるプログラム(royal_count.py)が ROYAL1_TRADES を出した後に 1 回だけ。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     import conditions_gate
     banner = conditions_gate.require(FOLDER)
     table = TAB / "ROYAL1_TRADES.csv.gz"

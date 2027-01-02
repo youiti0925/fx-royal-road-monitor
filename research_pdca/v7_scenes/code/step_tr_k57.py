@@ -35,7 +35,7 @@ def tagged(d, T, sg, E):
     return [(round(p, 3), s, t) for p, s, t in out]
 
 
-def row(d, r, prev):
+def row(d, r, prev):  # K57
     """-> {版: step_fr_cols.one の結果}。新には、帯の中で外した線を覚える。"""
     T = np.datetime64(r["入る時刻_utc"][:16], "ns"); sg = 1 if r["向き"] == "買い" else -1
     assert T < np.datetime64("2024-02-01")

@@ -113,7 +113,7 @@ def main():
             elif steepest: why = f"同じ{N}本で引けて割れていないほかの線は{len(live)}本。場面の線({steep * 100:.2f}pips/本)より急な線は無い → ○{picked}{tail}"
             elif outer: why = f"一番外の{peak}から始まる線 → ○{tail}"
             else: why = f"一番急でも一番外からでもない(場面 {steep * 100:.2f}pips/本、割れていない一番急な線 {top * 100:.2f}) → ×{tail}"
-        o.update(K18_新=new, K18_前=old, K18_理由=why, K18_割れた線の本数=broken)
+        o.update(K18_新=new, K18_前=old, K18_理由=why, K18_割れた線の本数=broken)  # K18
         # ---- K45
         tf = foot[i]; c = bars[tf]; c = c[c.index <= T].iloc[-1000:]
         x = pd.DataFrame(dict(o=c, h=c, l=c, c=c))          # k45 が使うのは終値だけ

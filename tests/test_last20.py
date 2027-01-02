@@ -51,3 +51,26 @@ def test_the_worker_hint_names_them():
     sys.path.insert(0, str(R / "scripts"))
     import mistakes
     assert "X3106" in mistakes.last20("v7_scenes の絵を作る") and mistakes.last20("天気を調べる") == ""
+
+
+def wrong_reader(src):
+    """FINAL20B.md を読む行のうち、三角(BL)を拾わない読み方(F832)。"""
+    return [x.strip()[:120] for x in src.splitlines() if "FINAL20B.md" in x and "findall(" in x and "BL" not in x]
+
+
+def test_every_tool_reads_the_triangles_too():
+    bad = [f"{Path(f).name}: {x}" for f in glob.glob(str(S / "code/*.py")) for x in wrong_reader(Path(f).read_text(encoding="utf-8"))]
+    assert not bad, "最後の 20 場面の読み方が三角を落としている: " + " / ".join(bad)
+    assert wrong_reader('A = re.findall(r"X\\d{4}", (H / "FINAL20B.md").read_text())')
+
+
+def test_the_last_look_tool_uses_the_same_twenty():
+    """描く道具の FINAL が、ここの 20 と同じか(本文に出てくる古い番号が混じって、数だけ 20 になっていた。F832)。"""
+    import ast
+    src = (S / "code/step_f20_pics.py").read_text(encoding="utf-8")
+    env = {"re": re, "HERE": S, "Path": Path}
+    for n in ast.parse(src).body:
+        names = {t.id for t in n.targets if isinstance(t, ast.Name)} if isinstance(n, ast.Assign) else set()
+        if names & {"FINAL", "FINAL_LINE"}:
+            exec(compile(ast.Module([n], []), "f20", "exec"), env)
+    assert {x.replace("_cf", "") for x in env["FINAL"]} == reserved((S / "FINAL20B.md").read_text(encoding="utf-8"))

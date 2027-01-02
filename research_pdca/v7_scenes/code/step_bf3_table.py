@@ -42,7 +42,7 @@ def touches(ln):
 
 
 # K15 の主の列(K15_big)
-def derive(y, d, ctx):
+def derive(y, d, ctx):  # K15
     """y = 2回目の列(と tf, side, time_utc)。ctx() = その行の場面の線(斜めの線の行だけ呼ぶ)。"""
     T = np.datetime64(y["time_utc"], "ns"); sg = 1 if y["side"] == "買い" else -1; o = {}
     o["K15_big"] = "○" if y["K15"] == "○" and y["K15_shape"] == "○" else "×"

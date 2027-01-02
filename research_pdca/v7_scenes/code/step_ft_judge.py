@@ -192,7 +192,7 @@ def main(password):
     if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     out, txt = TAB / "JUDGE_ROYAL1.csv", TAB / "JUDGE_ROYAL1.txt"
     if out.exists(): sys.exit(f"止まる: もうある {out}")
     want = fingerprints(TAB / "ROYAL1_RESULT.json")

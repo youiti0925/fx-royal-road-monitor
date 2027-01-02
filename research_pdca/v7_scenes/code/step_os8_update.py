@@ -1,6 +1,6 @@
 """実験。観測専用 / 売買未使用。確認の紙の数を、つないだ表から取って照らす・書き替える。勝ち負けは読まない。
 python3 -B code/step_os8_update.py [--write] [--dir 紙のフォルダ] [--items つないだ表]
---write が無ければ照らすだけ(違えば exit 1)。本番の表 tables/step_ck_items3.csv.gz が出来たら、--write の 1 回で数と「稽古の表」の印が替わる。"""
+--write が無ければ照らすだけ(違えば exit 1)。数は tables/step_ck_items3.csv.gz から取る(表をつなぎ直したら --write を流す)。"""
 import csv
 import hashlib
 import importlib.util
@@ -12,7 +12,6 @@ import pandas as pd
 H = Path(__file__).resolve().parents[1]
 TAB = H / "tables"
 REAL = TAB / "step_ck_items3.csv.gz"
-REHEARSAL = Path("/tmp/claude-0/s/297670254253/scratchpad/bq_full/research_pdca/v7_scenes/tables/step_ck_items3.csv.gz")
 S, P, Q = "OWNER_SHEET_v6.md", "OWNER_SHEET_v6_plain.md", "OWNER_SHEET_v6_plain_detail.md"
 N = r"([\d,]+)"
 REPLACED = "owner_sheet_v6_replaced.csv"
@@ -23,9 +22,25 @@ def rd(p):
 
 
 def source(items=None):
-    p = Path(items) if items else next((x for x in (REAL, REHEARSAL) if x.exists()), None)
-    assert p and p.exists(), "つないだ表が無いので数を照らせない"
-    return p, p != REHEARSAL
+    p = Path(items) if items else REAL
+    assert p.exists(), "つないだ表が無いので数を照らせない"
+    return p, True
+
+
+def haba(t):
+    """K37 の幅を 0.5・1・2 本分にした時に、理由が 2 つ以上になる数(step_ck_stage2.axes3 と同じ計算で幅だけ替える)。t = 主の行。"""
+    s = importlib.util.spec_from_file_location("os8u_st2", H / "code/step_ck_stage2.py"); C = importlib.util.module_from_spec(s); s.loader.exec_module(C)
+    o = {}
+    for key, k in (("haba05", .5), ("haba10", 1), ("haba20", 2)):
+        n = 0
+        for r in t.to_dict("records"):
+            atr, dist = float(r["軸_ATRpips"]), r["軸_型_距離pips"]
+            q = dict(r, 軸_ATRpips=str(atr * k))
+            if dist not in ("", "対象外"): q["軸_型の近さ"] = "○" if float(dist) <= atr * k + 1e-9 else "×"
+            n += C.axes3(q).count("○") >= 2
+        o[key] = n
+    assert o["haba10"] == (t["K30"] == "○").sum(), "幅 1 本分の数が K30 と違う"
+    return o
 
 
 def recount(m, t, src):
@@ -84,7 +99,9 @@ def values(src):
     v["left5"] = (~(four | ng["K30"])).sum()                      # 1 番の 5 つを全部守った時に残る数
     assert (t["K30"] == "○").sum() == len(m) - ng["K30"].sum(), "K30 に ○ × 以外がある"
     v["small"] = (m["利確の種類"] == "1時間足の小さい山谷").sum()    # 壁が 1 時間足の小さい山谷だけの行
-    v.update(recount(m, t, src))
+    bh = rd(TAB / "step_bh_table.csv.gz").reindex(m.index)       # K11: 日足の並びがそろわず、流れは逆なのに K08 が ○
+    v["k11"] = ((~bh["k08_d_shape"].isin(["上", "下"])) & (bh["k08_d_flow"] == m["向き"].map({"買い": "下", "売り": "上"})) & (t["K08"] == "○")).sum()
+    v.update(recount(m, t, src)); v.update(haba(t.loc[m.index]))
     with (H / "draft_count/owner_sheet_v6_assump.csv").open(encoding="utf-8") as f:
         v["n_ai"] = sum(a["分け"].startswith("AI") for a in csv.DictReader(f))
     return {k: f"{int(x):,}" for k, x in v.items()}
@@ -119,15 +136,17 @@ for paper, tpl in (
     (S, "何割戻ったかで見ると、{a20n}場面のうち{a20}場面"), (S, "半分だけ外にすると、{n}場面のうち{stop}場面"),
     (S, "半分まで広げると{a03n}場面のうち{a03w}場面、0.15倍に狭めると{a03s}場面"), (S, "1倍にすると{a08n}場面のうち{a08s}場面、3倍にすると{a08w}場面"),
     (S, "線の{line}場面のうち{again}場面は"), (S, "買い{surge_buy}・売り{surge_sell}の{surge}場面"), (S, "{n}場面のうち、その形が出たかで"),
-    (P, "2024 年 1 月の {n} か所"), (P, "{n} か所のうち"), (P, "のうち {small} か所は、1 時間足の小さい"), (P, "守ると約 {left4} か所。"), (P, "(5 つめが {reason1} か所に当たる)"), (P, "5 つとも守ると {left5} か所だけ"),
-    (P, "全部そろう所は {k48} か所(1 つも無い)"), (P, "全部そろう所は {four} か所しか無い"), (P, "線の所 {line} か所が {nth1} か所に減る"), (P, "私が決めた細かい数字 {n_ai} 個(一覧"),
+    (P, "2024 年 1 月の {n} か所"), (P, "{n} か所の中の"), (P, "か所の中の {k11} か所)"), (P, "{n} か所のうち"), (P, "のうち {small} か所は、1 時間足の小さい"), (P, "守ると約 {left4} か所、"), (P, "(5 つめだけで {reason1} か所が消えます)"), (P, "5 つとも守ると {left5} か所に減ります"),
+    (P, "全部そろう所は {k48} か所(1 つも無い)"), (P, "全部そろう所は {four} か所しか無い"), (P, "0.5 本分で {haba05} か所、1 本分(今)で {haba10} か所、2 本分で {haba20} か所"), (P, "線の所 {line} か所が {nth1} か所に減る"), (P, "私が決めた細かい数字 {n_ai} 個(一覧"),
     (Q, "(150.50円も入れる)にすると:{a04n}場面のうち{a04}場面"), (Q, "「後押しあり」にすると:{a00n}場面のうち{a00}場面"),
     (Q, "何割戻ったかで見ると:{a20n}場面のうち{a20}場面"), (Q, "半分だけ外にすると:{n}場面のうち{stop}場面"),
     (Q, "半分までに広げると{a03n}場面のうち{a03w}場面、0.15倍に狭めると{a03s}場面"), (Q, "1倍にすると{a08n}場面のうち{a08s}場面、3倍にすると{a08w}場面"),
     (Q, "横の線の{line}場面のうち{again}場面は、"), (Q, "買い{surge_buy}・売り{surge_sell}の、合わせて{surge}場面"), (Q, "数えることにすると:{n}場面のうち、そうした"),
 ):
     SPOTS += spots(paper, tpl)
-NOT_TABLE = ("AIが12場面",)       # 表の数でない物: AI が開いた絵の場面の数
+NOT_TABLE = ("AIが12場面",)
+# 短い紙の、先に開いた結果の数(表の数でない記録の数)。この言葉の直後の数は見ない
+SEEN_BEFORE = ("前の版の ", "か所には、", "絵 48 枚、", "似た形の ", "比べる相手の ")       # 表の数でない物: AI が開いた絵の場面の数
 
 
 # 稽古の表の印: (紙, 稽古の時の文, 本番の時の文, 何か所)
@@ -198,7 +217,8 @@ def typed(folder):
         if name == P:                                                # 短い紙は「か所」で書くので、「N か所」と 3 桁以上の数を全部見る
             for m in re.finditer(r"(?<![\d,.])\d[\d,]*", t):
                 n, after = int(m[0].replace(",", "")), t[m.end():].lstrip(" ")[:2]
-                if after.startswith("円") or n in (2022, 2024) or not (after == "か所" or n >= 100): continue
+                if t[:m.start()].endswith(SEEN_BEFORE): continue
+                if after.startswith("円") or after.startswith("本") or re.match(r"\.\d", t[m.end():]) or n in (2022, 2024) or not (after == "か所" or n >= 100): continue
                 if not any(a <= m.start() and m.end() <= b for a, b in done):
                     out.append((name, m[0], t[max(0, m.start() - 14):m.end() + 1].replace("\n", " ")))
     return out

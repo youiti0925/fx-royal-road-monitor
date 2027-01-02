@@ -217,7 +217,7 @@ def run():
     """数える入口。royal_count.py が結果を出した後に呼ぶ。-> 1 行 = 1 つの計画(合計はしない)。何も書かない。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     import conditions_gate
     conditions_gate.require(FOLDER)
     royal = TAB / "ROYAL1_TRADES.csv.gz"

@@ -38,6 +38,7 @@ def _load(name, file):
     sp = importlib.util.spec_from_file_location(name, FOLDER / "code" / file); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+BN = _load("cost_bn", "step_bn_common.py")
 FT = _load("cost_ft", "step_ft_judge.py")         # 指紋の読み方と許しの言葉(判定の道具と同じ物)
 GO = _load("cost_go", "step_go_money.py")         # 元手の倍(1%・25 倍の上限)
 NY = ZoneInfo("America/New_York")
@@ -107,6 +108,7 @@ def trades(T):
     sg = np.where(done["向き"] == "買い", 1, -1)
     if (sg * (E - S) <= 0).any(): stop("損切りが反対側に無い")
     q = pd.DataFrame({"id": done.id, "向き": done["向き"], "in": t_in, "out": t_out, "pips": (100 * sg * (X - E)).round(4), "入る値段": E, "損切り": S})
+    if "利確" in done.columns: q["利確"] = pd.to_numeric(done["利確"]).astype(float)       # 先に決めた幅の損益分岐(K65)に使う
     return q, len(T) - len(done)
 
 
@@ -121,7 +123,7 @@ def table(q, bar_t, bar_close, rates):
             p = z[m].reset_index(drop=True); k = len(p)
             win, lose = int((p.pips > 1e-9).sum()), int((p.pips < -1e-9).sum())
             eq, dd = GO.run(p, BET)[:2] if k else (1.0, 0.0)
-            out.append({"出し方": name, "期間": period, "回数": k, "勝ち": win, "負け": lose, "勝率": win / k if k else None, "pips": round(float(p.pips.sum()), 2),
+            out.append({"出し方": name, "期間": period, "回数": k, "勝ち": win, "負け": lose, "勝率": win / k if k else None, **BN.breakeven(p), "pips": round(float(p.pips.sum()), 2),  # K65
                         "1回の平均R": float(p.R.mean()) if k else None, "元手の倍(1%)": float(eq), "一番大きい減り": float(dd),
                         "金利の回分": int(n[m].sum()) if fee else 0, "金利pips": round(float(pay[m].sum()), 2) if fee else 0.0})
     return pd.DataFrame(out)
@@ -131,7 +133,8 @@ def text(res, open_n, mode):
     def line(name, period):
         r = res[(res["出し方"] == name) & (res["期間"] == period)].iloc[0]
         if not r["回数"]: return f"{name} {period}: 回が無い"
-        return (f"{name} {period}: {r['回数']} 回 {r['勝ち']} 勝 {r['負け']} 敗 勝率 {100 * r['勝率']:.1f}% {r['pips']:+.1f} pips 1 回の平均 {r['1回の平均R']:+.3f}R "
+        pct = lambda v: "出せない" if v is None or pd.isna(v) else f"{100 * v:.1f}%"
+        return (f"{name} {period}: {r['回数']} 回 {r['勝ち']} 勝 {r['負け']} 敗 勝率 {100 * r['勝率']:.1f}%(損益分岐 {pct(r['損益分岐の勝率'])}・先に決めた幅では {pct(r['先に決めた幅の損益分岐'])}) {r['pips']:+.1f} pips 1 回の平均 {r['1回の平均R']:+.3f}R "
                 f"元手 {r['元手の倍(1%)']:.3f} 倍 一番大きい減り {100 * r['一番大きい減り']:.1f}%")
     L = [f"降り方 {mode}。まだ終わらない回 {open_n}(入れていない)。", "主:" + line("費用なし", "全期間"), "費用を足した成績:" + line(BOTH, "全期間")]
     for period in ("全期間", "2022年", "2023年"):
@@ -146,13 +149,13 @@ def bars():
     return m.t.values.astype("datetime64[ns]"), m.BidClose.values.astype(float)
 
 
-def main(password, tab=None, get_bars=bars):
+def main(password, tab=None, get_bars=bars):  # K70
     tab = tab or TAB
     if password != FT.PASSWORD: stop("本物は、王道を 1 回数えた後だけ。--許し の言葉が要る")
     result = tab / "ROYAL1_RESULT.json"
     if not result.exists(): stop("王道をまだ 1 回数えていない")
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     out, txt = tab / "ROYAL1_COST_SIDE.csv", tab / "ROYAL1_COST_SIDE.txt"
     if out.exists() or txt.exists(): stop(f"もうある {out.name}")
     want = FT.fingerprints(result)

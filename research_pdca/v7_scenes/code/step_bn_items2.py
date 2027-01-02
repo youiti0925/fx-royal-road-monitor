@@ -191,7 +191,7 @@ def run(d, c, ids):
 
 
 # ---------------- K44(指標を外して探し直し) ----------------
-def run_k44():
+def run_k44():  # K44
     KB = _load("v7bn2k44", HERE / "code/step_be_k44.py")
     m1, c, d = A.load(); R = N1.tri_rows(); order = N1.tris(d); d2 = KB.stripped(d); got = KB.block(); assert got
     out = {}

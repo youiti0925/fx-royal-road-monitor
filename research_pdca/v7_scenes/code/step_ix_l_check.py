@@ -98,6 +98,30 @@ def swings(B, k, last=10**9, first=0):
     return hi, lo
 
 
+LAST20 = set(next(l for l in (Path(__file__).resolve().parents[1] / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:")).split(":", 1)[1].split())
+assert len(LAST20) == 20, "最後に見る 20 場面が読めない"
+
+
+# 直し 3 の 33(L8): 生の 1 分足・5 分足から AI が手で数えた答え(足の終わりの UTC)。同じ 5 分足に山と谷がある時は 1 分足の先後で並べる。
+#  R0321(買い) 12:25 の足は山が 1 分目・谷が 5 分目 = 山が先。谷 11:50→山 12:10、谷 12:25→山 12:50 の 2 段(12:25/12:25 は組でない)
+#  R0516(買い) 20:00 の足は山が 2 分目・谷が 5 分目 = 山が先。谷 19:40→山 20:00、谷 20:00→山 20:20 の 2 段
+#  X1705(売り) 17:05 の足は谷が 1 分目・山が 4 分目 = 谷が先。この山の後に谷が無いので 0 段
+#  X3428(買い) 22:05 の足は山も谷も同じ 1 分 = 先後が分からない。その組は数えず、21:35・21:50・22:45 で終わる 3 段
+HAND_L8 = {"R0321": (2, "11:50/12:10 12:25/12:50"), "R0516": (2, "19:40/20:00 20:00/20:20"),
+           "X1705": (0, ""), "X3428": (3, "21:20/21:35 21:40/21:50 22:30/22:45")}
+
+
+def hand():
+    import step_ix_l as S
+    Q = {q["id"]: q for q in S.materials()}; B = S.build_bars(S.load_m1()); bad = 0
+    for i, want in HAND_L8.items():
+        o = S.one(B, Q[i]); got = (o["L8"], o["L8_点"]); ok = got == want
+        bad += not ok
+        print("手の答え L8", i, Q[i]["向き"], "手", want, "道具", got, "○" if ok else "違う")
+    print("手の答え L8 違い", bad)
+    return bad
+
+
 def main():
     X = pd.read_csv(TAB / "step_ix_l.csv.gz", comment="#", dtype=str, keep_default_na=False)
     M = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#", dtype=str, keep_default_na=False); M = M[M["組_合わせ"] == "主"].set_index("id")
@@ -117,7 +141,7 @@ def main():
         unk = X[(X[k] == UNK) | X[k + "_理由"].str.startswith(UNK)]
         ids = []
         def add(pool):
-            pool = pool[~pool.id.isin(ids)]
+            pool = pool[~pool.id.isin(ids) & ~pool.id.isin(LAST20)]
             if not len(pool): return
             have = {M.at[i, "向き"] for i in ids}
             other = pool[~pool["向き"].isin(have)]
@@ -132,7 +156,10 @@ def main():
 
     for num in range(1, 15):
         k = f"L{num}"
-        for i in choose(num):
+        ids_ = choose(num)
+        if k + "_前2" in X.columns: ids_ += [i for i in X.id[X[k] != X[k + "_前2"]] if i not in ids_]      # 直し 2 で直した行は全部
+        if num in (9, 10, 11, 12, 13): ids_ += [i for i in X.id[X["入る時刻_utc"].str[11:16] == "22:00"] if i not in ids_]
+        for i in ids_:
             i = str(i); row = X[X.id == i].iloc[0]; q = Q[i]; r = M.loc[i]
             sg = 1 if r["向き"] == "買い" else -1; T = T_(r["入る時刻_utc"]); E, SL, TP = float(r["入る値段"]), float(r["損切り"]), float(r["利確"])
             m5 = closed(B["M5"], T); e5 = [b["end"] for b in m5]
@@ -147,7 +174,7 @@ def main():
             nb = len([b for b in lt if b["end"] <= bs])
             note = ""
             lts = lambda j: le[j] - timedelta(minutes=MINS[q["ltf"]])        # 線の足の始まり
-            day = tradeday(T - timedelta(minutes=1)); mon = day - timedelta(day.weekday())
+            day = tradeday(T); mon = day - timedelta(day.weekday())       # 直し 2 の 19: 入る時刻がちょうど 22:00 なら新しい日
 
             def prevwin(d_, mo_):
                 p = d_ - timedelta(3 if d_.weekday() == 0 else 1)
@@ -249,17 +276,36 @@ def main():
                         a_, b_ = (lo_, hi_) if sg > 0 else (hi_, lo_)
                         if a_: ev.append((j, 0))
                         if b_: ev.append((j, 1))
-                    # 同じ値段のとなり合う山(谷)は 1 つ(同じ種類の並びで、前に残した物と同じ値なら落とす)
+                    # 直し 3 の 33: 同じ足に山と谷があれば 1 分足の先後。同じ 1 分なら両方の順で数えて少ない方。
+                    # 同じ値段のとなり合う山(谷)は 1 つ(間に反対の種類が無ければ落とす。直し 2 の 18)。typ 0 = 買いは谷・売りは山
                     val_ = lambda j, typ: m5[j]["l"] if (typ == 0) == (sg > 0) else m5[j]["h"]
-                    kept, last = [], {}
-                    for j, t_ in sorted(ev):
-                        if t_ in last and abs(val_(j, t_) - last[t_]) < 1e-9: continue
-                        last[t_] = val_(j, t_); kept.append((j, t_))
-                    ev = kept
-                    cnt, have = 0, None
-                    for j, typ in sorted(ev):
-                        if typ == 0: have = j
-                        elif have is not None: cnt += 1; have = None
+                    def first_in(j, typ):
+                        x = m[bisect.bisect_left(mt, e5[j] - timedelta(minutes=5)):bisect.bisect_left(mt, e5[j])]
+                        col = 3 if (typ == 0) == (sg > 0) else 2
+                        for n_, r_ in enumerate(x):
+                            if r_[col] == val_(j, typ): return n_
+                        raise AssertionError((i, e5[j]))
+                    both = sorted({j for j, t_ in ev if t_ == 0} & {j for j, t_ in ev if t_ == 1})
+                    unk_ = [j for j in both if first_in(j, 0) == first_in(j, 1)]
+                    counts = []
+                    for mask in range(2 ** len(unk_)):
+                        key = {}
+                        for j, t_ in ev:
+                            if j in unk_: key[j, t_] = (j, t_ ^ (mask >> unk_.index(j) & 1))
+                            elif j in both: key[j, t_] = (j, first_in(j, t_))
+                            else: key[j, t_] = (j, 0)
+                        seq = sorted(ev, key=key.get)
+                        kept, last, since = [], {}, {}
+                        for j, t_ in seq:
+                            other = 1 - t_
+                            if t_ in last and abs(val_(j, t_) - last[t_]) < 1e-9 and not since.get(t_): since[other] = True; continue
+                            last[t_] = val_(j, t_); since[t_] = False; since[other] = True; kept.append(t_)
+                        cnt, have = 0, False
+                        for t_ in kept:
+                            if t_ == 0: have = True
+                            elif have: cnt += 1; have = False
+                        counts.append(cnt)
+                    cnt = min(counts)
                     v = str(cnt); note = f"{p}..{tch}"
             elif k == "L12":
                 v = "有" if any(min(E, TP) + 1e-9 < x < max(E, TP) - 1e-9 for x in range(100, 200, 5)) else "無"; note = f"E{E} TP{TP}"
@@ -277,7 +323,7 @@ def main():
             print(k, i, r["向き"], "表", t, "別", v, "○" if same else "違う", note[:200])
             if not same: diff.append((k, i, t, v))
     print("調べた", done, "違い", len(diff), diff)
-    return len(diff)
+    return len(diff) + hand()
 
 
 if __name__ == "__main__":

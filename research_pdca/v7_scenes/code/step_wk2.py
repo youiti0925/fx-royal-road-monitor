@@ -100,7 +100,7 @@ def env():
     return E
 
 
-def one(E, i, rule=True, check=True):
+def one(E, i, rule=True, check=True):  # K24 K41
     FD = E["FD"]; FD.signs_from = signs_from if rule else E["old_signs"]; E["bars"].rule = rule
     E["src"] = E["src_new"] if rule else E["src_wk1"]          # 決めを外す時は wk1 と同じ K40
     W1.against, W1.after_return = (against, after_return) if rule else E["wk1"]

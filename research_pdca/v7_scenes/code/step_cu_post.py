@@ -153,7 +153,7 @@ def gates():
     """順番:数えた後の 2 つがあるか → study_gate → conditions_gate → looked_gate。-> royal_count(数える場面の選び方)"""
     for n in NEED: stop_if(not (TAB / n).exists(), f"tables/{n} が無い(王道をまだ 1 回数えていない)")
     import study_gate
-    study_gate.require(HERE)
+    study_gate.require(HERE.parent / "oudo1")
     import conditions_gate
     import looked_gate
     sp = importlib.util.spec_from_file_location("cu2rc", HERE / "code/royal_count.py"); C = importlib.util.module_from_spec(sp); sp.loader.exec_module(C)

@@ -199,7 +199,7 @@ def row(x, B, HOL, W, S, rate):
     else:
         med = float(np.median([v for _, v in used])); val = round(tp_pips / med, 3)
         o["T8_ふだんの幅pips"] = round(med, 1); o["T8_一番古い日"] = f"{used[-1][0]:%Y-%m-%d}"; o["T8_穴を飛ばすと"] = val
-        if crosses(used[-1][0] + tod, T): o["T8"] = ""; o["T8_理由"] = "データの穴・年末をまたぐ"
+        if crosses(used[-1][0] + tod, T): o["T8"] = ""; o["T8_理由"] = "データの穴をまたぐ(年末・年始の休みは穴ではない)"
         else: o["T8"] = val
     # T9
     day = today_label(T); g = B.day; prevd = g[g.index < day]
@@ -211,7 +211,8 @@ def row(x, B, HOL, W, S, rate):
     else:
         hi, lo = r[0], r[1]; val = round((max(hi, tp) - min(lo, tp)) / atr, 3)
         o["T9_今日の高値"], o["T9_今日の安値"] = hi, lo; o["T9_今の幅/ATR"] = round((hi - lo) / atr, 3); o["T9_穴を飛ばすと"] = val
-        if crosses(pd.Timestamp(prevd.t.iloc[-PERIOD["T9"]]), T): o["T9"] = ""; o["T9_理由"] = "データの穴・年末をまたぐ"
+        first = prevd.index[-PERIOD["T9"]]                  # 窓の始まりは 14 日目。その日の始まりの予定の時刻で見る(直し 2 の 17・直し 3 の 28。月曜は土曜 0 時、ほかは前の日の 22:00)
+        if crosses(first - (2 * D1 if first.dayofweek == 0 else pd.Timedelta("2h")), T): o["T9"] = ""; o["T9_理由"] = "データの穴をまたぐ(年末・年始の休みは穴ではない)"
         else: o["T9"] = val
     # F1
     us = [w for w in W if w[1] in US_NAMES]; a_, names = newest(us, T, 24); o["F1_指標"] = o["F1_発表_utc"] = o["F1_予想との向き"] = ""
@@ -265,22 +266,24 @@ def inputs():
 HEAD = ("# 実験。観測専用 / 売買未使用。手順IX 担当 T1〜T9・F1〜F4。場面=step_dw7_main(組_合わせ=主)の id・形・向き・入る時刻_utc・入る値段・利確。F3=step_k47_facts の K01_金利。"
         "足=data/ohlc/fxcm_m1 USDJPY 2022〜2024-01(Bid)。指標=code/step_dw6_k03_by_designer.windows()(funda_data/data/k02_k03_events.csv・step_cx2a_fomc_times・news_surprise/data/events.csv の ISM)。"
         "予想との向き=news_surprise/data/events.csv(CPI・雇用統計・ISM)。祝日=step_ix_tf_holidays。T3 の 5・10 の日と月末は祝日でも前の平日へ。T6 の日銀の結果は会合の結果の日の 12:00(日本)を予定の時刻とする(会見 15:30 は一覧のまま)。"
-        "F1 の大きい米国の指標に小売は入れない。穴は step_ix_base.HOLES の 1 つだけ。<列>_前 = 直す前の答え。勝ち負けは無い。作り方 code/step_ix_tf.py\n")
+        "F1 の大きい米国の指標に小売は入れない。穴は step_ix_base.HOLES の 1 つだけ。<列>_前 = 直し 1 の前の答え、<列>_前2 = 直し 2 の前の答え、<列>_前3 = 直し 3 の前の答え。T9 の遡る窓の始まりは 14 日目の、始まりの予定の時刻(直し 3 の 28)。勝ち負けは無い。作り方 code/step_ix_tf.py\n")
 
 MAIN = [f"T{i}" for i in range(1, 10)] + [f"F{i}" for i in range(1, 5)]
 OUT = TAB / "step_ix_tf.csv.gz"
 
 
 def with_prev(O):
-    """前の表と違う列は、前の答えを <列>_前 に残す。_前 がもう有る列はそのまま写す。"""
+    """<列>_前(直し 1 の前)・_前2(直し 2 の前)はそのまま写す。今の表と違う列は、その答えを <列>_前3 に残す(_前3 がもう有る列はそのまま写す)。"""
     if not OUT.exists(): return O
     old = pd.read_csv(OUT, comment="#", dtype=str, keep_default_na=False)
     new = pd.read_csv(io.StringIO(O.to_csv(index=False)), dtype=str, keep_default_na=False)
     assert list(old.id) == list(new.id)
     for k in MAIN:
         x, y = pd.to_numeric(old[k], errors="coerce"), pd.to_numeric(new[k], errors="coerce")
-        v = old[k + "_前"] if k + "_前" in old.columns else old[k] if not ((old[k] == new[k]) | ((x - y).abs() < 1e-9)).all() else None
-        if v is not None: O.insert(list(O.columns).index(k) + 1, k + "_前", v.values)
+        v3 = old[k + "_前3"] if k + "_前3" in old.columns else old[k] if not ((old[k] == new[k]) | ((x - y).abs() < 1e-9)).all() else None
+        if v3 is not None: O.insert(list(O.columns).index(k) + 1, k + "_前3", v3.values)
+        for s in ("_前2", "_前"):
+            if k + s in old.columns: O.insert(list(O.columns).index(k) + 1, k + s, old[k + s].values)
     return O
 
 

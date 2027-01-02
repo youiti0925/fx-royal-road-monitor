@@ -29,12 +29,14 @@ sys.dont_write_bytecode = True
 _ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(_ROOT / "scripts"))
 import study_gate  # noqa: E402
-study_gate.require(Path(__file__).resolve().parents[1])        # 一番最初に門。通らなければここで止まる
+study_gate.require(Path(__file__).resolve().parents[2] / "oudo1")        # 一番最初に門。通らなければここで止まる
 
 import importlib.util  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+_sp_bn = importlib.util.spec_from_file_location("edr_bn", Path(__file__).resolve().parent / "step_bn_common.py"); BN = importlib.util.module_from_spec(_sp_bn); _sp_bn.loader.exec_module(BN)
+breakeven = BN.breakeven          # K65: 式は step_bn_common の 1 か所だけ
 _sp = importlib.util.spec_from_file_location("edr_engine", Path(__file__).resolve().parent / "step_ed_engine.py"); E = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(E)
 
 RES = ["id", "向き", "入る時刻", "出た時刻", "理由", "入る値段", "出た値段", "損切り", "利確"]
@@ -47,6 +49,8 @@ CALLED = {"混ぜた": "合わせた主", "線": "線だけ", "三角": "主の�
 DRAWS, BOOT, SEED_RAND, SEED_BOOT = 200, 10000, 20270101, 20270102
 MIN_N = 30      # 30回以上
 LEVERAGE = 25   # 持つ量は元手の25倍まで(追記25)
+K23_TABLE = "step_sl_k23.csv.gz"      # 水平の線の条件数を読む表(tables/ の下)。差し替える時はこの 1 行だけ
+K23_COL = "場面の線_条件数"            # 役割の帯の条件数は混ぜない。斜めの線の場面は空(決め 91)
 NOT_COUNTED = ("K03", "K05", "K06", "K08", "K59")      # 「○の数」に入れない(追記20)。step_ft_judge の STOP4・EXEMPT と同じ
 TRADING_DAYS = int(np.busday_count("2022-02-11", "2024-02-01"))
 SPLIT = ["線からの離れ区分", "損切りが手数料の3倍に足りない", "損切りが直前の底の内側", "越えた足から5分より長い", "キリ番なら2倍に足りない",
@@ -93,11 +97,11 @@ def prepare(results, items, marks):
     return X, cols
 
 
-def basic(q):
+def basic(q):  # K65
     """回数・勝ち負け・勝率・pips・平均R(終わった回で)。"""
     z = q[q.done]; n = len(z); w = int((z.pips > 0).sum()); l = int((z.pips < 0).sum())
     return dict(回数=len(q), 終わった=n, まだ=int((~q.done).sum()), 勝ち=w, 負け=l, ゼロ=n - w - l,
-                勝率=w / n if n else None, pips=round(float(z.pips.sum()), 1), 平均R=float(z.R.mean()) if n else None)
+                勝率=w / n if n else None, **breakeven(z), pips=round(float(z.pips.sum()), 1), 平均R=float(z.R.mean()) if n else None)
 
 
 def cap_ratio(z):
@@ -105,7 +109,7 @@ def cap_ratio(z):
     return (LEVERAGE * (z["入る値段"] - z["損切り"]).abs() / z["入る値段"]).values
 
 
-def money(q, f, cap=True):
+def money(q, f, cap=True):  # K58
     """元手1から。1回の損 = 入る時の元手の f(cap の時は25倍までに抑える)。-> (元手の倍, 一番大きい落ち込み(割合))"""
     z = q[q.done]; events = []; share = np.minimum(f, cap_ratio(z)) if cap else np.full(len(z), f)
     for k, r in enumerate(z.itertuples()):
@@ -122,7 +126,7 @@ def money(q, f, cap=True):
     return eq, worst
 
 
-def main_numbers(q, days=(END - START).days, weekdays=TRADING_DAYS, year_row=False):
+def main_numbers(q, days=(END - START).days, weekdays=TRADING_DAYS, year_row=False):  # K66
     """days = 期間の暦の日数、weekdays = その月〜金の日数。year_row でなければ全期間の行(1年あたりで出す)。"""
     o = basic(q); z = q[q.done]
     for f, name in ((.01, "1%"), (.02, "2%")):
@@ -279,22 +283,63 @@ def one_group(q, cols, bars, boot, draws, W=None, names=(), looked=None, count=(
     o = dict(全体=main_numbers(q), 年ごと=years(q), でたらめ=random_compare(q, bars, draws), 項目ごと=item_compare(q, cols, boot, judge=judge))
     o["○の数ごと"] = {int(k): basic(g) for k, g in q.groupby((q[list(count)] == "○").sum(axis=1))}
     o["○の数ごと_数えた項目"] = list(count)
-    o["根拠の数ごと"] = {str(k): basic(g) for k, g in q.groupby(q["根拠の数"].astype(str))}
+    o["根拠の数ごと"] = {str(k): basic(g) for k, g in q.groupby(q["根拠の数"].astype(str))}  # K30
     o["印の付いた回"] = {m: basic(q[q[m] == "○"]) for m in MARKS}
     if "始値との差_pips" in q.columns:
         d = pd.to_numeric(q["始値との差_pips"].replace("", "0"), errors="raise"); o["印の付いた回"]["利確が窓で飛んだ"]["始値で数えた時との差pips"] = round(float(d[q["利確が窓で飛んだ"] == "○"].sum()), 1)
+    if "上の足" in q.columns:       # K12: 日足と 4 時間足の流れが逆の回は別の組(並べるだけ。主も判定も変えない)
+        cl = q["上の足"] == "食い違う"
+        o["上の足の食い違い"] = {"食い違わない回": basic(q[~cl]), "食い違う回": basic(q[cl]), "様子見がある回の数(食い違いに数えない)": int(q["様子見あり"].sum())}
     o.update(side_numbers(q, W)); o["分けて見る列"] = dict(注=SPLIT_NOTE, 行=split_rows(q, W, names))
     if looked is not None: o["先に写った×入る"] = seen_cross(q, looked)
     return o
 
 
-def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS, extra=None, looked=None, judge=False):
+def add_tf(X, extra):  # K12
+    """K12: extra(step_ck_items3)の K08_理由 から 上の足・様子見あり を X に足す。本物で列か文が読めなければ止まる。"""
+    fake = getattr(study_gate, "SYNTHETIC_ONLY", False)
+    if extra is None or "K08_理由" not in extra.columns:
+        stop_if(not fake, "上の足の向きを読む列 K08_理由 が無い"); return X
+    got = [BN.tf_flows(s) for s in extra.set_index("id").loc[X.id.values, "K08_理由"]]
+    bad = [i for i, g in zip(X.id, got) if g is None]
+    stop_if(bad, f"K08_理由 から上の足の向きが読めない {len(bad)} {bad[:5]}")
+    return X.assign(上の足=[BN.tf_split(g) for g in got], 様子見あり=["様子見" in g for g in got])
+
+
+def k23_slope(X, k23=None):
+    """PREREG_clean 5 節: 水平の線の 4 条件は満たした数(0〜4)を段にして、傾きで 1 つだけ見る。比べるだけ(判定に入れない)。
+    傾きは step_ft_judge の slope(週でまとめる)。数が空の場面と、まだ終わらない回は入れない。"""
+    if k23 is None:
+        if getattr(study_gate, "SYNTHETIC_ONLY", False): return None        # 試験では本物の表を開かない。作り物は引数で渡す
+        path = Path(__file__).resolve().parents[1] / "tables" / K23_TABLE
+        stop_if(not path.exists(), f"水平の線の条件数の表が無い {K23_TABLE}")
+        k23 = pd.read_csv(path, comment="#", dtype=str, keep_default_na=False)
+    stop_if(not {"id", K23_COL} <= set(k23.columns), f"{K23_TABLE} に列 id・{K23_COL} が無い")
+    stop_if(k23.id.duplicated().any(), f"{K23_TABLE} に同じ id が2回ある")
+    got = k23.set_index("id")[K23_COL]; miss = set(X.id) - set(got.index); stop_if(miss, f"{K23_TABLE} に行が無い {len(miss)} {sorted(miss)[:5]}")
+    v = got.loc[X.id.values].astype(str).values; stop_if(not set(v) <= {"", "0", "1", "2", "3", "4"}, f"{K23_COL} が 0〜4 でも空でもない")
+    sp = importlib.util.spec_from_file_location("edr_ft", Path(__file__).resolve().parent / "step_ft_judge.py"); J = importlib.util.module_from_spec(sp); sp.loader.exec_module(J)
+    use = X.done.values.astype(bool) & (v != ""); z = X[use]; n = v[use].astype(float); R = z.R.values.astype(float)
+    ys = [((z.t_in >= a) & (z.t_in < b)).values for _y, a, b in YEARS]
+    row = dict(読んだ表=K23_TABLE, 回数=len(z), 回数2022=int(ys[0].sum()), 回数2023=int(ys[1].sum()), 数が空で入れない回=int((v == "").sum()),
+               数ごとの回数={int(k): int((n == k).sum()) for k in sorted(set(n))}, 注="並べるだけ。判定には使わない。")
+    one = J.slope(R, n, J.weeks(z), J.blocks(z)) if len(z) else None; yy = [J.beta(R[m], n[m]) for m in ys]
+    if one is None or None in yy or min(int(m.sum()) for m in ys) < J.MIN_YEAR: return row | dict(傾き=None, 出せない理由=J.SHORT)
+    return row | {"傾き": one["b"], "幅下": one["lo"], "幅上": one["hi"], "傾き2022": yy[0], "傾き2023": yy[1], "2年とも同じ向き": (yy[0] > 0) == (yy[1] > 0), "p": one["p"],
+                  "向き": "多いほど良い" if one["b"] > 0 else "多いほど悪い"}
+
+
+def report(results, items, marks, bars, 目標="大きい波は週1回以上/小さい波は1日数回", boot=BOOT, draws=DRAWS, extra=None, looked=None, judge=False, k23=None):
     X, cols = prepare(results, items, marks)
     stop_if(looked is None and not getattr(study_gate, "SYNTHETIC_ONLY", False), "絵を見た記録(looked)が渡っていない")
     W, names = split_table(X, cols, marks, extra)
+    X = add_tf(X, extra)
     out = {}; count = counted_items(X, cols)
     for name, form in GROUPS:
         q = X if form is None else X[X["形"] == form]
-        if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked, count, judge and name == "混ぜた"))
+        if len(q): out[name] = dict(呼び名="三角だけで並べた主" if set(X["形"]) == {"c_cf"} else CALLED[name], 入る形="、".join(BN.ENTRY_NAME[k] for k in BN.ENTRY_NAME if k in set(q["形"])), **one_group(q.reset_index(drop=True), cols, bars, boot, draws, W, names, looked, count, judge and name == "混ぜた"))  # K43
     out["目標(回数)"] = 目標; out["営業日の数"] = TRADING_DAYS
+    out["70%の注"] = BN.K66_NOTE          # K66
+    got = k23_slope(X, k23) if judge else None         # judge=True は主の 1 回だけ
+    if got is not None: out["水平の線の条件数の傾き(並べるだけ)"] = got
     return out

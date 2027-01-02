@@ -29,7 +29,7 @@ def repair(kept, sw, n):
         if not moved: return kept
 
 
-def skel(DR, d, tf, n, first, k):
+def skel(DR, d, tf, n, first, k):  # K39
     """-> (直した骨組み, 直す前, 確定した山谷, ATR)。添字は足の番号。"""
     s = max(0, first - 20); _, h, l, c = (v[s:n] for v in d.arr[tf])
     pr = DR.old_port.Prep(SimpleNamespace(h=np.asarray(h, float), l=np.asarray(l, float), c=np.asarray(c, float)), lb=k)

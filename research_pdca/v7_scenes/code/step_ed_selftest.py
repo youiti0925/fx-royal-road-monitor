@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import study_gate as real  # noqa: E402
 try:
-    real.require(HERE); STOPPED = False
+    real.require(HERE.parent / "oudo1"); STOPPED = False
 except SystemExit:
     STOPPED = True
 
@@ -115,6 +115,16 @@ def numbers(R):
     eq(d["でたらめの平均R"], (-5 + 2 * 3) / 7, "でたらめ 下"); eq(d["上から何パーセント"], 0.0, "上から 下の世界")
 
 
+def break_even(R):
+    """K65 の手の答え 5 回。R = +2, +3, -1, -1, -0.4。利確の幅 ÷ 損切りの幅 = 2, 3, 2, 4, 2.5(損切り 10pips、買い 150.000)。
+    勝ちの平均 2.5R、負けの平均の損 0.8R → 損益分岐の勝率 = 0.8 / 3.3。先に決めた幅 = (1/3 + 1/4 + 1/3 + 1/5 + 2/7) / 5。"""
+    q = pd.DataFrame(dict(done=True, R=[2.0, 3.0, -1.0, -1.0, -.4], 入る値段=150.0, 損切り=149.9, 利確=[150.2, 150.3, 150.2, 150.4, 150.25])); q["pips"] = q.R * 10
+    a = R.basic(q)
+    eq(a["勝率"], .4, "手5回 勝率"); eq(a["損益分岐の勝率"], 8 / 33, "手5回 損益分岐"); eq(a["先に決めた幅の損益分岐"], (1/3 + 1/4 + 1/3 + 1/5 + 2/7) / 5, "手5回 幅の損益分岐")
+    eq(R.basic(q[q.R > 0])["損益分岐の勝率"], None, "負けが無い時は出さない"); eq(R.basic(q.drop(columns=["利確"]))["先に決めた幅の損益分岐"], None, "幅の列が無い時")
+    names = list(a); eq(names.index("損益分岐の勝率"), names.index("勝率") + 1, "勝率のすぐ横")
+
+
 def broken(R):
     res, items, marks = tables(R); bars = world(R, True)
     run = lambda a=res, b=items, c=marks: R.report(a, b, c, bars, boot=10, draws=2)
@@ -150,12 +160,90 @@ def statistics(R):
     assert wrong <= 2 and strong == trials
 
 
+def tool(name, file):
+    sp = importlib.util.spec_from_file_location(name, HERE / "code" / file); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+def beside_every_rate():
+    """K65 の手の答え(ほかの道具)。買い 3 回、損切り 10pips・利確 30pips、+20・−10・−10 pips(R = 2・−1・−1)→ 損益分岐 1/3、幅では 1/4。
+    ずれ 1.0pips を引くと R = 1.9・−1.1・−1.1 → 1.1/3.0。"""
+    sys.path.insert(0, str(HERE / "code"))
+    rows = [dict(id=f"SYN{i}", 向き="買い", 入る時刻=f"2022-03-0{i}T10:00", 出た時刻=f"2022-03-0{i}T11:00", 理由="利確" if w > 0 else "損切り", 入る値段="150.000", 出た値段=f"{150 + w / 100:.3f}",
+                 損切り="149.900", 利確="150.300", 組="主") for i, w in enumerate((20, -10, -10), 1)]
+    T = pd.DataFrame(rows)
+    C = tool("st_cost", "step_cost_side.py"); bar_t, close = C.fake_bars(); q, open_n = C.trades(T); res = C.table(q, bar_t, close, C.rate_table())
+    for name, real in (("費用なし", 1 / 3), ("ずれ1.0", 1.1 / 3)):
+        r = res[(res["出し方"] == name) & (res["期間"] == "全期間")].iloc[0]
+        eq(float(r["損益分岐の勝率"]), real, "費用 " + name + " 損益分岐"); eq(float(r["先に決めた幅の損益分岐"]), .25, "費用 幅の損益分岐")
+    eq("勝率 33.3%(損益分岐 36.7%・先に決めた幅では 25.0%)" in C.text(res, open_n, "xA"), True, "費用の文")
+    G = tool("st_go", "step_go_money.py"); o, _mo, sm = G.report(G.from_trades(T.assign(出た値段=T["出た値段"]))[0])
+    r = o[(o["期間"] == "全期間(約2年)") & (o["1回に賭ける割合"] == .01)].iloc[0]
+    eq(float(r["損益分岐の勝率"]), .3333, "お金の表 損益分岐"); eq(float(r["先に決めた幅の損益分岐"]), .25, "お金の表 幅"); eq(sm["損益分岐の勝率"], .3333, "お金のまとめ 損益分岐")
+    eq(list(o.columns).index("損益分岐の勝率"), list(o.columns).index("勝率") + 1, "お金の表 勝率のすぐ横"); eq("損益分岐70%になるまでやり続けろ" in sm["70%の注"], True, "お金のまとめ K66")
+    z = pd.DataFrame(dict(pips=[20.0, -10, -10], R=[2.0, -1, -1]))
+    eq(float(tool("st_ej", "step_ej_before.py")._stats(z)["損益分岐の勝率"]), 1 / 3, "EJ の表 損益分岐")
+    a = pd.DataFrame(dict(id=["SYN1", "SYN2", "SYN3"], R=z.R, pips=z.pips, 理由=["利確", "損切り", "損切り"], 入った時刻=["2022-03-01T10:00", "2022-03-02T10:00", "2022-03-03T10:00"]))
+    for file, key in (("step_pm_prob.py", "主"), ("step_pm2_check.py", "主")):
+        eq(float(tool("st_" + file[:-3], file).compare(a, a)[key]["損益分岐の勝率"]), 1 / 3, file + " 損益分岐")
+
+
+def why(d, h, mid="、4時間足は"):
+    return f"上の足に逆らわない決まり。買い。日足は流れ{d}・並び上{mid}流れ{h}・並び上→×"
+
+
+def higher_frames(R):
+    """K12・K43・K66 の手の答え。食い違う = SYN01(上/下。+30pips)・SYN02(下/上。−10)・三角 SYNT2(下/上。+30)。様子見 = SYN03・SYN04(食い違いに数えない)。"""
+    res, items, marks = tables(R); flows = {i: why("上", "上") for i in res.id}
+    flows.update(SYN01=why("上", "下"), SYN02=why("下", "上", "でそろわないので4時間足だけで決める。"), SYN03=why("上", "様子見"), SYN04=why("様子見", "様子見"), SYNT2=why("下", "上", "__抜けでそろわないので4時間足だけで決める。"))
+    extra = pd.DataFrame(dict(id=list(flows), K08_理由=list(flows.values())))
+    out = R.report(res, items, marks, world(R, True), boot=10, draws=2, extra=extra)
+    for g, n_yes, pips_yes, n_no, pips_no, yoko in (("混ぜた", 3, 50.0, 9, 50.0, 2), ("線", 2, 20.0, 6, 40.0, 2), ("三角", 1, 30.0, 3, 10.0, 0)):
+        t = out[g]["上の足の食い違い"]
+        eq(t["食い違う回"]["回数"], n_yes, g + " 食い違う"); eq(t["食い違う回"]["pips"], pips_yes, g + " 食い違う pips"); eq(t["食い違わない回"]["回数"], n_no, g + " 食い違わない")
+        eq(t["食い違わない回"]["pips"], pips_no, g + " 食い違わない pips"); eq(t["様子見がある回の数(食い違いに数えない)"], yoko, g + " 様子見")
+    eq(out["混ぜた"]["全体"]["回数"], 12, "主は分けても 12 のまま")
+    stops(lambda: R.report(res, items, marks, world(R, True), boot=10, draws=2, extra=extra.assign(K08_理由="読めない文")), "K08_理由 が読めない")
+    eq(out["線"]["入る形"], "戻りを待つ(retest)", "線の入る形"); eq(out["三角"]["入る形"], "抜けを確かめて入る(breakout)", "三角の入る形"); eq(out["混ぜた"]["入る形"], "戻りを待つ(retest)、抜けを確かめて入る(breakout)", "混ぜた入る形")
+    eq(any(r["列"] == "入る形" for r in out["混ぜた"]["分けて見る列"]["行"]), False, "線・三角の分けと重ねて出さない")
+    note = out["70%の注"]; quote = "損益分岐70%になるまでやり続けろ"
+    eq(quote in note and "M133" in note and "70% の意味は所有者に確かめていない。勝率の目安として横に書くだけ。" in note, True, "K66 の文")
+    said = (ROOT / "research_pdca/materials/owner_messages.txt").read_text(encoding="utf-8"); eq(quote in said.split("===== M133 ")[1].split("=====", 2)[1], True, "M133 の原文にある")
+    S = tool("st_tfs", "step_bn_tfsplit.py")
+    M = pd.DataFrame(dict(id=["SYNa", "SYNb_cf", "SYNc", "SYNd"], 形=["e2", "c_cf", "e2", "c"], 組_合わせ=["主", "重ね", "外", "主"]))
+    C = pd.DataFrame(dict(id=M.id, K08_理由=[why("上", "下"), why("下", "様子見"), why("上", "上"), why("上", "上")]))
+    B = pd.DataFrame(dict(id=["SYNa"], k08_d_flow=["上"], k08_h4_flow=["下"]))
+    t, n_bh = S.build(M, C, B)
+    eq("|".join(",".join(x) for x in t[["id", "入る形", "上の足", "様子見あり"]].values), "SYNa,戻りを待つ(retest),食い違う,|SYNb_cf,抜けを確かめて入る(breakout),食い違わない,○", "小さい表の行"); eq(n_bh, 1, "BH と照らした数")
+    stops(lambda: S.build(M, C, B.assign(k08_h4_flow="上")), "BH と違う流れ")
+
+
+def line_slope(R):
+    """条件数の傾きの手の答え。1 週に 1 回、前の年 40・後の年 40。数 n = 0〜4 を順に、R = −1 + 0.5 n ちょうど → 傾き 0.5(2 年とも)、ずれが無いので p=0。
+    数が空の回(R=99)と、まだの回は入れない。役割の帯の数の列は混ぜない。"""
+    t = list(pd.date_range("2022-02-14 10:00", periods=40, freq="7D")) + list(pd.date_range("2023-02-06 10:00", periods=40, freq="7D"))
+    n = [k % 5 for k in range(80)]
+    X = pd.DataFrame(dict(id=[f"SYN{k}" for k in range(80)] + ["SYNx", "SYNy"], done=[True] * 81 + [False], R=[-1 + .5 * v for v in n] + [99.0, None], t_in=t + [t[0], t[1]]))
+    K = pd.DataFrame({"id": X.id, R.K23_COL: [str(v) for v in n] + ["", "4"], "役割の帯_条件数": "4"})
+    o = R.k23_slope(X, K)
+    for k, v in (("回数", 80), ("回数2022", 40), ("回数2023", 40), ("数が空で入れない回", 1), ("傾き", .5), ("傾き2022", .5), ("傾き2023", .5), ("幅下", .5), ("幅上", .5), ("p", 0.0), ("2年とも同じ向き", True), ("向き", "多いほど良い")):
+        eq(o[k], v, "条件数の傾き " + k)
+    eq("判定" in o, False, "判定は出さない")
+    few = R.k23_slope(X.iloc[:50], K); eq(few["傾き"], None, "後の年が 30 回に足りない"); eq(few["出せない理由"], "回数が足りず決められない", "理由")
+    stops(lambda: R.k23_slope(X, K.iloc[1:]), "行が足りない"); stops(lambda: R.k23_slope(X, K.assign(**{R.K23_COL: "5"})), "5 は無い")
+    for f in ("step_tr5_k23.csv.gz", R.K23_TABLE):          # 列の名前だけ見る(中は読まない)
+        eq({"id", R.K23_COL} <= set(pd.read_csv(HERE / "tables" / f, comment="#", nrows=0).columns), True, f + " の列")
+    res, items, marks = tables(R); k = pd.DataFrame({"id": res.id, R.K23_COL: "2"}); bars = world(R, True)
+    key = "水平の線の条件数の傾き(並べるだけ)"
+    eq(R.report(res, items, marks, bars, boot=10, draws=2, judge=True, k23=k)[key]["回数"], 11, "主の report に 1 行")
+    eq(key in R.report(res, items, marks, bars, boot=10, draws=2, k23=k), False, "主でない report には出さない")
+
+
 def main():
     print("本物の門で止まった:", STOPPED)
     if STOPPED: stops(lambda: load("edreport_real"), "本物の門のまま読み込む")
     stub = types.ModuleType("study_gate"); stub.SYNTHETIC_ONLY = True; stub.require = lambda _d: None; sys.modules["study_gate"] = stub
     R = load()
-    numbers(R); broken(R); statistics(R)
+    numbers(R); break_even(R); beside_every_rate(); higher_frames(R); line_slope(R); broken(R); statistics(R)
     print("合った確かめ", OK_COUNT)
 
 

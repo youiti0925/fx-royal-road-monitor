@@ -82,7 +82,7 @@ def inputs():
     return M, {i: t.get(i, a.get(i, "")) for i in M.id}
 
 
-def one(d, r, prev, fn=walls):
+def one(d, r, prev, fn=walls):  # K57
     T = np.datetime64(r["入る時刻_utc"][:16], "ns"); sg = 1 if r["向き"] == "買い" else -1; E = float(r["入る値段"]); tp = float(r["利確"])
     got = near(fn(d, T, sg, E), tp); al = near(fn(d, T, sg, E, True), tp)
     o = dict(id=r["id"], 形=r["形"], 組=r["組_合わせ"], 向き=r["向き"], 入る時刻_utc=r["入る時刻_utc"], 入る値段=r["入る値段"], 利確=r["利確"], 利確の種類=r["利確の種類"],

@@ -34,7 +34,7 @@ def daily_atr(d, T):
     return float(np.asarray(read.upper.gen.atr(pd.DataFrame(dict(o=o, h=h, l=l, c=c))))[-1])
 
 
-def bar_cols(d, T, sg):
+def bar_cols(d, T, sg):  # K08 K11 K12
     """足から作る列(K08 の向きと 3日・5日の下げ)"""
     o = {}; view, shape = {}, {}
     held = read.h4_held(d)

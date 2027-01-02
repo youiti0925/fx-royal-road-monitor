@@ -1,7 +1,7 @@
 """実験。観測専用 / 売買未使用。手順IX: 案の列 M9・M10・M16〜M22(主の場面、入る時刻まで)。勝ち負けは読まない・出さない。
 決め IDEA_SPEC_BY_DESIGNER.csv。文に無くて読み方を決めた所(AI の読み):
  ・足は閉じた物だけ(閉じた時刻 <= 入る時刻)。1・5・15分・1時間・4時間・日足の区切りは read.py の部品のまま。
- ・線の値段: e2 は step_bj_e2 の e2_line_px。三角(c_cf)は step_bl_tri の抜けた側の線を入る時刻の足まで延ばす。
+ ・線の値段: e2 は step_bj_e2 の e2_line_px。三角(c_cf)は step_bl_tri の、確かめた向き(step_cx2_tri_confirmed の確かめ_向き)の側の線を入る時刻の足まで延ばす(直し 2 の 20)。
  ・M9: 横ばい = 流れが様子見 か 形がレンジ・崩れ(items の k08「様子見かレンジ」と同じ)。主は (b): 日足が横ばいなら4時間足の流れ、ほかは (a)。
    (c) はどちらか横ばいなら ×、ほかは (a)。
  ・M10: 山 = 左の k 本より高く右の k 本以上(read.pivots と同じ式)、右の k 本が閉じて確定。2つずつ無ければ分からない。
@@ -14,11 +14,13 @@
    大きい足より後の終値が帯の向こう(買いは下)に出た帯は外す。線の値段が帯の中(端を含む)なら ○。
  ・M21: step_fa2_cols.level(5分足・両端の足の中は1分足の順番)と k14_pack。
  ・M22: 最後に閉じた1分・5分・15分足のどれかが step_gb2.is_rev36(K40・K41 の決め36の一覧)なら ○。
- ・M16: 同じ値のとなり合う谷(山)は 1 つにまとめる(古い方を残す)。まとめてから直近の 2 つ(IDEA_PLAN 直し 1 の 7)。
+ ・M16: 同じ値で、間に反対側の山(谷)が無いとなり合う谷(山)は 1 つにまとめる(古い方を残す)。まとめてから直近の 2 つ(IDEA_PLAN 直し 1 の 7・直し 2 の 18)。
+ ・M19: 波の始まりの値段が 45 項目の表(step_gb5_cols の K31_波の始まりの値段)と違う行は「分からない」(直し 2 の 21・直し 3 の 29。2021 年の足が要るので作れない)。
+   値段が同じで足の区切りの時刻だけ違う行は、同じ波なので ○× を出す。
  ・データの穴(step_ix_base.HOLES の 1 つだけ。直し 1 の 1)が計算に使う窓に入る行は分からない(M9 は表の流れのまま)。市場の休みは分からないにしない。
    ATR のならしの初めは窓に数えない。
  ・足は data/ohlc/fxcm_m1 の 2022〜2024-01 だけから作る(v4.prepare。2021 年以前の足は開かない)。
- ・前の版の値は M番号_前 の列に残す。
+ ・直し 1 の前の値は M番号_前、直し 2 の前の値は M番号_前2、直し 3 の前の値は M番号_前3 の列に残す。
 python3 -B step_ix_m2.py test [秒] / build [秒] / out / cut [秒] / mirror [秒] / m16 / corr は step_ix_count.py
 """
 import gzip
@@ -43,7 +45,7 @@ GB2 = _load("ix_gb2", "step_gb2.py"); GK = GB2.G                    # K31(gb_k31
 FA2 = _load("ix_fa2", "step_fa2_cols.py")                           # K14(level・k14_pack)
 BH = _load("ix_bh", "step_bh_table.py")                             # M9 の作り直し(確かめ)
 CANDLE = read.v5.items
-WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ixf_m")
+WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ix3/col2829")
 B = _load("ix_base", "step_ix_base.py")
 
 
@@ -83,7 +85,8 @@ def main_rows():
 
 def tables():
     e2 = rd("step_bj_e2.csv.gz").set_index("id")
-    return dict(e2=e2, tri=rd("step_cx2_trirows5.csv.gz").set_index("id"), bl=rd("step_bl_tri.csv.gz").set_index("id"), k47=rd("step_k47_facts.csv.gz").set_index("id"))
+    return dict(e2=e2, tri=rd("step_cx2_trirows5.csv.gz").set_index("id"), bl=rd("step_bl_tri.csv.gz").set_index("id"), k47=rd("step_k47_facts.csv.gz").set_index("id"),
+                tc=rd("step_cx2_tri_confirmed.csv.gz").set_index("id"), k31=rd("step_gb5_cols.csv.gz").set_index("id"))
 
 
 def read_m1():
@@ -167,8 +170,8 @@ def piv_k(d, tf, k):
 
 def line_px(d, r, T, tab):
     if r["形"] == "e2": return float(tab["e2"].at[r["id"], "e2_line_px"])
-    b = tab["bl"].loc[tab["tri"].at[r["id"], "元のid"]]
-    side = "upper" if b["c_side"] == "上" else "lower"
+    i = tab["tri"].at[r["id"], "元のid"]; b = tab["bl"].loc[i]
+    side = "upper" if tab["tc"].at[i, "確かめ_向き"] == "上" else "lower"
     slope = float(b[f"{side}_slope_pips_per_bar"]) / 100
     return float(b[f"{side}_b_px"]) + slope * (d.n_at(b["tf"], T) - d.n_at(b["tf"], ns(b[f"{side}_b_t"])))
 
@@ -200,11 +203,11 @@ def m10(d, T, sg):
     return sum(got[f"左右{k}"] == OK for k in (2, 5, 10)), got, ""
 
 
-def merge_same(P, a):
-    """山谷の番号の並び P(古い順)で、同じ値がとなり合う物は 1 つにする(古い方を残す)。"""
+def merge_same(P, a, 反対):
+    """山谷の番号の並び P(古い順)で、同じ値がとなり合い、間(両端の足は含めない)に反対側の山谷(反対)が無い物は 1 つにする(古い方を残す)。"""
     Q = []
     for p in P:
-        if Q and abs(a[p] - a[Q[-1]]) <= EPS: continue
+        if Q and abs(a[p] - a[Q[-1]]) <= EPS and not any(Q[-1] < j < p for j in 反対): continue
         Q.append(p)
     return Q
 
@@ -214,7 +217,10 @@ def m16(d, T, sg, merge=True):
     P = memo(d, ("m5p", sg), lambda: np.array(sorted(read.pivots(d, "M5")[1 if sg > 0 else 0])))
     P = P[P + read.WING["M5"] <= n - 1]
     a = d.arr["M5"][2 if sg > 0 else 1]
-    if merge: P = merge_same(P[-200:], a)
+    if merge:
+        O = memo(d, ("m5p", -sg), lambda: np.array(sorted(read.pivots(d, "M5")[1 if -sg > 0 else 0])))
+        O = O[O + read.WING["M5"] <= n - 1]
+        P = merge_same(P[-200:], a, O[-400:])
     P = P[-2:]
     if len(P) < 2: return UNK, {}, "谷が2つ無い"
     o = dict(前の時刻=st(d.end["M5"][P[0]]), 前の値段=round(float(a[P[0]]), 3), 後の時刻=st(d.end["M5"][P[1]]), 後の値段=round(float(a[P[1]]), 3))
@@ -255,7 +261,7 @@ def m18(d, T, sg):
     return yn(tw or harami or wick), o, ""
 
 
-def m19(d, T, sg, px, h4flow):
+def m19(d, T, sg, px, h4flow, k31_px):
     a = GK.answer(d, T, sg, px)
     if not a["ok"]: return NA, {}, "4時間足の波が読めない"
     w = a["w"]
@@ -269,6 +275,7 @@ def m19(d, T, sg, px, h4flow):
     j = int(P[-1]); v = float((h if sg > 0 else l)[j]); seg = c[s:z + 1]
     far = float(seg.max() if sg > 0 else seg.min()) if len(seg) else float("nan")
     o.update(前の山谷の時刻=st(e4[j]), 前の山谷の値段=round(v, 3), 一番先の終値="" if not len(seg) else round(far, 3))
+    if k31_px == "" or abs(float(w["start_px"]) - float(k31_px)) > 5e-4: return UNK, o, "波の始まりの値段が45項目の表(K31)と違う(2021年の足が要る)"
     if crosses(bstart(d, "H4", j), T): return UNK, o, "データの穴をまたぐ"
     return (OK if len(seg) and sg * (far - v) > EPS else NG), o, ""
 
@@ -315,7 +322,7 @@ def m22(d, T, sg):
     return (OK if got else NG), o, ""
 
 
-def one(d, r, tab, m9_vals=None, lp=None):
+def one(d, r, tab, m9_vals=None, lp=None, k31_px=None):
     T = ns(r["入る時刻_utc"]); sg = 1 if r["向き"] == "買い" else -1; px = float(r["入る値段"])
     if lp is None: lp = line_px(d, r, T, tab)
     o = dict(id=r["id"], 形=r["形"], 向き=r["向き"], 入る時刻_utc=r["入る時刻_utc"])
@@ -323,7 +330,7 @@ def one(d, r, tab, m9_vals=None, lp=None):
         k = tab["k47"].loc[r["id"]]; m9_vals = (k["日_流れ"], k["日_形"], k["4時間_流れ"], k["4時間_形"])
     v, mat = m9(m9_vals, sg)
     res = dict(M9=(v, mat, ""), M10=m10(d, T, sg), M16=m16(d, T, sg), M17=m17(d, T, lp), M18=m18(d, T, sg),
-               M19=m19(d, T, sg, px, m9_vals[2]), M20=m20(d, T, sg, lp), M21=m21(d, T, sg), M22=m22(d, T, sg))
+               M19=m19(d, T, sg, px, m9_vals[2], tab["k31"].at[r["id"], "K31_波の始まりの値段"] if k31_px is None else k31_px), M20=m20(d, T, sg, lp), M21=m21(d, T, sg), M22=m22(d, T, sg))
     for m in ORDER:
         v, mat, why = res[m]
         o[m] = v; o[f"{m}_理由"] = why
@@ -346,7 +353,8 @@ HEAD = ("# 実験。観測専用 / 売買未使用。手順IX(M9・M10・M16〜M
         "使った表と列: step_dw7_main(id,形,向き,入る時刻_utc,入る値段,組_合わせ) step_bj_e2(e2_line_px) "
         "step_cx2_trirows5(元のid) step_bl_tri(tf,c_side,upper/lower の b_t・b_px・slope) step_k47_facts(日_流れ,日_形,4時間_流れ,4時間_形) "
         "部品: step_gb_k31.answer(M19) step_fa2_cols.level・k14_pack(M21) step_gb2.is_rev36(M22) missing_items.candle(M18,M22)。"
-        "足は data/ohlc/fxcm_m1 2022〜2024(2024-02-01 より前)だけ。穴の決め = code/step_ix_base.py。M番号_前 = 直す前の値。\n")
+        "足は data/ohlc/fxcm_m1 2022〜2024(2024-02-01 より前)だけ。穴の決め = code/step_ix_base.py。M番号_前 = 直し 1 の前の値、M番号_前2 = 直し 2 の前の値、M番号_前3 = 直し 3 の前の値。"
+        "直し 2: M16 は間に反対側の山谷が無い同じ値だけまとめる・M17 と M20 の三角の線は step_cx2_tri_confirmed の確かめ_向きの側・M19 は波の始まりの値段が step_gb5_cols の K31_波の始まりの値段と違えば分からない(直し 3 の 29。時刻だけの違いは数える)。\n")
 
 
 def read_out():
@@ -359,6 +367,10 @@ def out():
     old = read_out().set_index("id")
     for m in ORDER:
         X[f"{m}_前"] = X.id.map(old[f"{m}_前"] if f"{m}_前" in old.columns else old[m]).values
+        now = old[m].reindex(X.id).values
+        if f"{m}_前2" in old.columns: X[f"{m}_前2"] = X.id.map(old[f"{m}_前2"]).values
+        if f"{m}_前3" in old.columns: X[f"{m}_前3"] = X.id.map(old[f"{m}_前3"]).values
+        elif (X[m].values != now).any(): X[f"{m}_前3"] = now
     OUT.write_bytes(gzip.compress((HEAD + X.to_csv(index=False)).encode(), mtime=0))
     for m in ORDER:
         s = X[m]
@@ -431,7 +443,8 @@ def mirror(budget):
         r2 = dict(r, 向き=flip[r["向き"]]); r2["入る値段"] = str(-float(r["入る値段"]))
         k = tab["k47"].loc[r["id"]]
         vals = (FLIPW.get(k["日_流れ"], k["日_流れ"]), k["日_形"], FLIPW.get(k["4時間_流れ"], k["4時間_流れ"]), k["4時間_形"])
-        new = one(d2, r2, tab, m9_vals=vals, lp=-lp)
+        k31 = tab["k31"].at[r["id"], "K31_波の始まりの値段"]
+        new = one(d2, r2, tab, m9_vals=vals, lp=-lp, k31_px="" if k31 == "" else str(-float(k31)))
         new["M20_入った帯の下"], new["M20_入った帯の上"] = new["M20_入った帯の上"], new["M20_入った帯の下"]
         row = full[r["id"]]
         got[r["id"]] = [(c, row[c], new[c]) for c in COLS if c != "向き" and not same_cell(c, row[c], new[c])]
@@ -445,8 +458,10 @@ def mirror(budget):
 def synthetic():
     """手で作った山谷で、M16 のまとめ方を確かめる。-> 違いの数"""
     a = np.array([10.0, 9.0, 9.0, 9.0, 8.0, 8.5, 8.5])
-    cases = [(merge_same([0, 1, 2, 3], a), [0, 1]), (merge_same([0, 1, 4, 5, 6], a), [0, 1, 4, 5]),
-             (merge_same([1, 4, 2], a), [1, 4, 2]), (merge_same([], a), [])]
+    cases = [(merge_same([0, 1, 2, 3], a, []), [0, 1]), (merge_same([0, 1, 4, 5, 6], a, []), [0, 1, 4, 5]),
+             (merge_same([1, 4, 2], a, []), [1, 4, 2]), (merge_same([], a, []), []),
+             (merge_same([1, 3], a, [2]), [1, 3]), (merge_same([1, 2, 3], a, [0]), [1]), (merge_same([1, 3], a, [3]), [1]),     # 間に反対側があれば残す・外や端なら 1 つ
+             (merge_same([1, 2, 3], a, [2.5]), [1, 3])]
     bad = [(i, x, y) for i, (x, y) in enumerate(cases) if list(x) != y]
     return len(bad), bad
 

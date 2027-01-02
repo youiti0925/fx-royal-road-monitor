@@ -35,7 +35,7 @@ def derive(r, brk, d, c):
     k, why = r["K17"], r["K17_why"]
     if k == "×":
         k = "○" if "一番外は線の終わり側" in why and "本=×" not in why and "回=×" not in why else "×"
-    o["K17_both"] = k
+    o["K17_both"] = k  # K17
     # D54
     k, why = r["K25"], r["K25_why"]; o["K25_side"], o["k25_crossed"] = k, ""
     if k in ("○", "×"):

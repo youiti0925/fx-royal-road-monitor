@@ -73,7 +73,7 @@ def s_table(d):
 def s_gates(d):
     import conditions_gate, looked_gate, study_gate, table_gate
     _M, L = live(); names = list(L.id)
-    for label, f in (("study_gate", lambda: study_gate.require(F)), ("conditions_gate", lambda: conditions_gate.require(F)), ("looked_gate", lambda: looked_gate.require(F, names))):
+    for label, f in (("study_gate", lambda: study_gate.require(F.parent / "oudo1")), ("conditions_gate", lambda: conditions_gate.require(F)), ("looked_gate", lambda: looked_gate.require(F, names))):
         try: f(); sys.exit(f"本物の門 {label} が通ってしまった")
         except SystemExit as e:
             if "通ってしまった" in str(e): raise
@@ -191,33 +191,33 @@ def s_rep(d, part):
 
 def s_own(d):
     """s6_old と「その形だけで組んだ組」。主と重ねの本物の値段(入る時の値だけ)と、にせの出た時刻。"""
-    stub_count(); C = load("rh4rco", "step_rc_run.py"); R = load("rh4rcx", "royal_count.py"); M, A = live()
+    stub_count(); C = load("rh4rco", "step_rc_run_r29.py"); R = load("rh4rcx", "royal_count.py"); M, A = live()
     old = C.old_rows(A); old = old[(old["作れない理由"] == "") & (old["2倍以上"] == "○")]
     legs = lambda z: pd.DataFrame({"id": z.id.values, "出た時刻": (pd.to_datetime(z["入る時刻_utc"]) + pd.Timedelta("1h")).dt.strftime("%Y-%m-%dT%H:%M").values})
     X = pd.concat([legs(A).assign(形=m, 入り直し=n) for m, n in C.EXIT_FORMS])
     own = C.own_groups(A, X, {"s6_old": (old, legs(old))}, R.orders(), R.hold)
     F_ = pd.read_csv(d / "rc_fake.csv"); F_["R"] = F_.R.astype(float); forms = load("rh4frm", "step_rc_forms.py")
     text, Cm = C.report(forms, F_, pd.DataFrame(dict(id=F_.id.unique())), None, fake=True, boot=2000, own=own)
-    assert (len(Cm) == 18) and "判定" not in Cm.columns and "s6_old" in set(Cm["形"]) and "その形だけで組んだ組" in text and len(own) == 18, (len(own), Cm["比べた形の数"].unique())
-    RH.out(d, "SYN_COMPARE_with_own.txt").write_text(text, encoding="utf-8"); print("18 形・s6_old・その形だけの組", len(own), "行")
+    assert (len(Cm) == 16) and not set(Cm["形"]) & set(C.HELD) and "判定" not in Cm.columns and "s6_old" in set(Cm["形"]) and "その形だけで組んだ組" in text and len(own) == 18, (len(own), Cm["比べた形の数"].unique())
+    RH.out(d, "SYN_COMPARE_with_own.txt").write_text(text, encoding="utf-8"); print("16 形(e0・e1 は判定しない)・s6_old・その形だけの組", len(own), "行")
 
 
 def s_check(d):
     """出る物がそろっているか。"""
     go = rd(d / "step_go_money.csv"); bets = sorted(set(go["1回に賭ける割合"].astype(float))); assert bets == [.01, .02], bets
-    C = rd(d / "rc" / "SAKUMONO_COMPARE.csv"); assert "判定" not in C.columns and "s6_old" in set(C["形"]) and len(C) == 18, len(C)
+    C = rd(d / "rc" / "SAKUMONO_COMPARE.csv"); assert "判定" not in C.columns and "s6_old" in set(C["形"]) and not {"e0", "e1"} & set(C["形"]) and len(C) == 16, len(C)
     rep = [json.loads((d / f"SYN_ROYAL1_REPORT_{p}.json").read_text(encoding="utf-8")) for p in range(3)]
     n = sum(len(x) for x in rep); assert n == 6, n
     pics = list(d.glob("RV_FAKE_*.png")); assert len(pics) == rv_pages(), (len(pics), rv_pages())
     assert not list(d.glob("RV_*_v2.png")), "同じ名前の絵が 2 回描かれた"
-    print("賭け 1%・2% だけ / 比べる形 18(s6_old 込み) / 数える日の組 6 / 振り返りの絵", len(pics), "枚")
+    print("賭け 1%・2% だけ / 比べる形 16(s6_old 込み。e0・e1 は判定しない) / 数える日の組 6 / 振り返りの絵", len(pics), "枚")
 
 
 def s_rcdata(d):
-    C = load("rh4rc", "step_rc_run.py"); rng = np.random.default_rng(5); rows = []
+    C = load("rh4rc", "step_rc_run_r29.py"); rng = np.random.default_rng(5); rows = []
     for k in range(400):
         when = pd.Timestamp("2022-03-01 10:00" if k < 200 else "2023-03-01 10:00") + pd.Timedelta(days=k % 200)
-        for f, n in [("xA", "無し")] + C.EXIT_FORMS + [(f, "無し") for f in C.PRICE_FORMS]:
+        for f, n in [("xA", "無し")] + C.EXIT_FORMS + [(f, "無し") for f in C.COMPARE_FORMS]:
             rows.append(dict(id=f"SYN{k}", 形=f, 入り直し=n, 何回目=1, 入った時刻=str(when), 入った値段=100.0, 損切り=99.9, R=2.0 if rng.random() < .33 else -1.0))
     pd.DataFrame(rows).to_csv(d / "rc_fake.csv", index=False); print("比べる形の作り物", len(rows), "行")
 
@@ -251,7 +251,7 @@ def chain(d):
     P = RH.OPT; own = lambda s: [sys.executable, "-B", ME, str(d), "--段", s]
     pages = rv_pages(); cut = [round(pages * i / 3) for i in range(4)]
     return [("つないだ表", [own("table")]), ("門", [own("gates")]), ("royal_count", [own("count")]), ("結果の表 5 組+c(3 つに分けて並列)", [own(f"rep{i}") for i in range(3)]), ("ft_judge", [own("judge")]),
-            ("go_money", [cmd("step_go_money.py", P, d)]), ("rc 値段の表(本物の入る値段だけ)", [cmd("step_rc_run.py", "prices")]), ("rc_run の材料", [own("rcdata")]), ("rc_run", [cmd("step_rc_run.py", "--作り物", d / "rc_fake.csv", "--出力", d / "rc")]), ("rc 18形とその形だけの組", [own("own")]),
+            ("go_money", [cmd("step_go_money.py", P, d)]), ("rc 値段の表(本物の入る値段だけ)", [cmd("step_rc_run_r29.py", "prices")]), ("rc_run の材料", [own("rcdata")]), ("rc_run", [cmd("step_rc_run_r29.py", "--作り物", d / "rc_fake.csv", "--出力", d / "rc")]), ("rc 16形とその形だけの組", [own("own")]),
             ("rv 表", [cmd("step_rv_tables.py", P, d)]), ("rv 1分", [cmd("step_rv_m1.py", P, d)]),
             ("rv 絵(3 つに分けて並列)", [cmd("step_rv_pics.py", P, d, "--ページ", f"{cut[i] + 1}-{cut[i + 1]}") for i in range(3)]),
             ("fm 作り物", [cmd("step_fm_casebook.py", P, d, "fake")]), ("fm run", [cmd("step_fm_casebook.py", P, d, "run", d / "FAKE_royal.csv")]),
@@ -305,7 +305,7 @@ def breaks(d):
     stops("見た記録が 1 枚足りない", "見た記録がない", lambda: looked_gate.require(q, names))
     q = b / "looked_c"; q.mkdir(); L_ = rd(d / "LOOKED.csv"); L_[L_.name != c_rows(M).id.iloc[0]].to_csv(q / "LOOKED.csv", index=False)
     stops("c の絵の記録が 1 枚足りない", "見た記録がない", lambda: looked_gate.require(q, names + list(c_rows(M).id)))
-    C_ = load("rh4rcb", "step_rc_run.py")
+    C_ = load("rh4rcb", "step_rc_run_r29.py")
     stops("損切り_前 の列が無い", "損切り_前", lambda: C_.old_rows(L.drop(columns="損切り_前")))
     q = b / "cond"; q.mkdir(); c = rd(d / "CONDITIONS_USED.csv"); c.loc[0, "in_reading"] = "part"; c.to_csv(q / "CONDITIONS_USED.csv", index=False)
     stops("45 項目の 1 つが半分", c.loc[0, "id"], lambda: conditions_gate.require(q))
@@ -318,7 +318,7 @@ def breaks(d):
     G, B, Ms, Ts, mk, od, rep = S.world(20270202, 60)
     stops("royal_count に本物の id", "作り物の場面しか", lambda: R.trades(Ms.assign(id=Ms.id.str.replace("SYN", "R")), G, B, S.E2))
     x = pd.read_csv(d / "rc_fake.csv"); x.assign(id=x.id.str.replace("SYN", "R")).to_csv(b / "rc_real.csv", index=False)
-    stops("rc_run に本物の id", "SYN", run(*cmd("step_rc_run.py", "--作り物", b / "rc_real.csv", "--出力", b / "rc")))
+    stops("rc_run に本物の id", "SYN", run(*cmd("step_rc_run_r29.py", "--作り物", b / "rc_real.csv", "--出力", b / "rc")))
     for a in res: print("合" if a[1] else "違", a[0], "|", a[2])
     pd.DataFrame(res, columns=["壊した物", "止まった", "出た言葉"]).to_csv(d / "breaks.csv", index=False)
     print("壊した", len(res), "通り、違い", sum(not a[1] for a in res))

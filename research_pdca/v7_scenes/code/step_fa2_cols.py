@@ -35,7 +35,7 @@ def base():
     return rows
 
 
-def level(d, T, tf, sg, fine):
+def level(d, T, tf, sg, fine):  # K14
     """step_bi3_table.level の作り。fine=True は両端の足の中を1分足の順番で見る(read.pull の inside と同じ決まり)。
     -> (値段, 足 j, 終値で割った最初の足 or None) か None"""
     n = d.n_at(tf, T); _, h, l, c = d.arr[tf]

@@ -89,7 +89,7 @@ def selftest():
 if "--selftest" in sys.argv: selftest()
 if "--merged" in sys.argv:
     merged(Path(sys.argv[sys.argv.index("--merged") + 1]) if len(sys.argv) > sys.argv.index("--merged") + 1 else TAB / "step_ck_items3.csv.gz")
-READERS = ["step_ed_report.py", "royal_count.py", "step_ft_judge.py", "step_rc_run.py", "step_rc_forms.py", "step_rc2_forms.py", "step_rc3_near.py", "step_rc3_s6h.py", "step_rc4_both.py",
+READERS = ["step_ed_report.py", "royal_count.py", "step_ft_judge.py", "step_rc_run_r29.py", "step_rc_forms.py", "step_rc2_forms.py", "step_rc3_near.py", "step_rc3_s6h.py", "step_rc4_both.py",
            "step_fq_first.py", "step_fq2.py", "step_fq_hint_join.py", "step_fq_pic.py"]
 SRC_OK = {"K33", "K34", "K38", "K39"}                                  # 答えの正しい元は step_fs9_cols(照らし済み)
 P = pd.read_csv(TAB / "step_ck_plan3.csv", comment="#", dtype=str, keep_default_na=False)

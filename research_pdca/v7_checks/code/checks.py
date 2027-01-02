@@ -90,7 +90,7 @@ def jp_known(jp, day):
     return (float(s.iat[-1]), s.index[-1]) if len(s) else (None, None)
 
 
-def k01(T, sg, D):
+def k01(T, sg, D):  # K01
     """-> (まとめの答え, 4つの部分, K47のファンダ用の答え)"""
     day = ny_date(T); parts = {}
     # 金利: 米10年−日10年の20営業日の変化(missing_items A01)。日ごとの値は NY の前の日まで

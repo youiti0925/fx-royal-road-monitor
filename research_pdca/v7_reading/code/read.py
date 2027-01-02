@@ -15,8 +15,9 @@ JST = np.timedelta64(9, "h")
 EPS = 1e-9
 
 TFS = ("W", "D", "H4", "H1", "M15", "M5")
-WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)
+WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)  # K16
 LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)
+# K26: 次の行の BREAK_ATR(抜けとみなす幅)
 STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01
 LINE_BACK, DOUBLE_ATR = 24, 0.5
 DEEP = .618                                                  # これより深く終値で戻したら様子見(M447。AI の仮定)
@@ -57,7 +58,7 @@ def prep(c):
 
 
 # ---------------- 山谷と流れ ----------------
-def pivots(d, tf):
+def pivots(d, tf):  # K16
     """(山の足の集合, 谷の足の集合)。足 j は j+WING が閉じて確定。"""
     def f():
         k = WING[tf]; _, h, l, _ = d.arr[tf]
@@ -228,7 +229,7 @@ BIG_LOOK = 250                              # 始点を探す本数。○ の絵
 WIDE_LOOK = (500, 1000)                     # D39: 始点を探す範囲を広げて比べる本数(指示の数)
 
 
-def wave_big(d, tf, T, look=BIG_LOOK):
+def wave_big(d, tf, T, look=BIG_LOOK):  # K31 K32
     """向き=M166 の流れそのまま(h4_held ではない)。端=その向きになってからの一番先。始点=端の足から前へ 250 本の中の
     一番低い所(下げは高い所)。triple2_draft/code_round2/draw_round2.py の waves() と同じ。値段と時刻は5分足で細かくする
     (5分足が無い昔の足は上の足の値と閉じた時刻)。"""
@@ -397,7 +398,7 @@ def merge(lines):
 
 
 # ---------------- 斜めの線・型・抜けの状態 ----------------
-def state_of(d, T, tf, ln, sg, born):
+def state_of(d, T, tf, ln, sg, born):  # K26
     """線(tf の足で持つ)を、引けた時より後の5分足で読む。sg=+1: 上の線の上抜け、-1: 下の線の下抜け。"""
     n5 = d.n_at("M5", T); o, h, l, c = d.arr["M5"]; a5 = d.X["atr"]["M5"]
     z0 = d.n_at("M5", d.end[tf][born - 1])
@@ -525,7 +526,7 @@ def pattern(d, T, tf):
                 touch_u_shared=u, touch_d_shared=v, old=first["name"], pick=pick)
 
 
-def necks(d, T, tf):
+def necks(d, T, tf):  # K35
     """二つの山(底)・三尊(逆三尊)。一番新しい確定した山(谷)2つ・3つから。首 = 間の一番安い(高い)所。
     D30: 首を終値で抜ける前に、終値が一番高い山(低い底)を1pip超えて越えたら取り消す。首を抜けた後に越えたら「抜け失敗」扱いで名前に出す。"""
     n = d.n_at(tf, T); o, h, l, c = d.arr[tf]; A = float(d.X["atr"][tf][n - 1]); out = {}
@@ -577,7 +578,7 @@ def walls(d, T):
 
 
 # ---------------- 形の呼び名(流れとは別) ----------------
-def shape_info(d, T, tf):
+def shape_info(d, T, tf):  # K13
     """確定した最後の2つの山と2つの谷。両方切り上げ=+1、両方切り下げ=-1、それ以外=0(レンジ)。
     崩れ(D37。AI の仮定): 上(+1)は最後の確定した谷より後の閉じた足の終値がその谷を1pipより大きく下回ったら 0、下(-1)は最後の確定した山を
     終値で1pipより大きく上回ったら 0。ひげは数えない。反対の形へは返さない。-> (形, 崩れ dict(px=割った山谷の値段, t=最初に割った足) か None)"""

@@ -123,12 +123,16 @@ def value(col, T, sg, E, SL):
     return v / risk, f"動き{v * 100:.1f}pips SL幅{risk * 100:.1f}"
 
 
+LAST20 = set(next(l for l in (Path(__file__).resolve().parents[1] / "FINAL20B.md").read_text(encoding="utf-8").splitlines() if l.startswith("- 20 場面:")).split(":", 1)[1].split())
+assert len(LAST20) == 20, "最後に見る 20 場面が読めない"
+
+
 def main():
     X = list(csv.DictReader(l for l in gzip.open(TAB / "step_ix_m1.csv.gz", "rt") if not l.startswith("#")))
     M = {r["id"]: r for r in csv.DictReader(l for l in gzip.open(TAB / "step_dw7_main.csv.gz", "rt") if not l.startswith("#"))}
     rnd = random.Random(7); bad = 0; only = sys.argv[1:] == ["changed"]
     for col in ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M11", "M12", "M13", "M14", "M15"):
-        ok = [r for r in X if r[col] not in ("", "分からない")]
+        ok = [r for r in X if r[col] not in ("", "分からない") and r["id"] not in LAST20]
         if only:
             ok = [r for r in ok if r[col] != r[col + "_前"]]
             if not ok: continue

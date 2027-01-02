@@ -90,15 +90,17 @@ def k40():
 
 
 def k43():
-    cur, M, main, t0 = context(); ids = set(main)
-    N = L("j_bb2", "step_bb2_table.py"); R, ev = N.load(); (S / "bb_load").mkdir(exist_ok=True); _, c = N.S.load(str(S / "bb_load")); d = N.read.prep(c); out = []
-    for r in R[R.id.isin(ids)].itertuples():
-        o,more=N.columns(d,ev[(r.lk,r.side,r.brk_t)],r.time_utc,r.tf)
-        x,e,g=more['x'],more['e'],more['geo']; sg=x['sg']; i,n5,line=N.I._after_break(x,e); _,h,l,cl=d.arr['M5']
-        far=h if sg>0 else l; p=g['peak2']; pre=float(sg*(far[p]-(l if sg>0 else h)[g['deep2']]))
-        out.append(dict(id=r.id,pre_pips=100*pre,height_pips=float(100*sg*(far[p]-line(p))),after_pips=float(100*sg*(far[p]-cl[i])),
-            ok_ret=o['k43_returns_ok'],ok_scene=o['k43_depth_ok_movepre_scene'],ok_m5=o['k43_depth_ok_movepre_m5']))
-        if len(out)%300==0: print(len(out), int(time.time() - t0), flush=True)
+    """決め 87 の深さ(抜けた後の一番先→入る直前の戻り)で、分母だけを変える。戻り 1〜2 回の決まりは同じ。"""
+    cur, M, main, t0 = context()
+    G = L("j_fr8", "step_fr8_cols.py"); E = G.F7.env(); b = E["J"].b5; d = E["C"]["d"]; out = []
+    for i in main:
+        p = G.F7.core(E, i); m = G.measure(E, p, "main")
+        if not m: continue
+        sg, brk = p["sg"], p["brk"]; depth = sg * (m["peak_px"] - m["deep_px"])
+        a5 = float(G.F5.read.atr_i(d, "M5", d.n_at("M5", b["end"][m["back"]]) - 1 - d.off.get("M5", 0)))
+        height = sg * (m["peak_px"] - p["line"](brk)); after = sg * (m["peak_px"] - float(b["c"][brk]))
+        ans = lambda den: OK if 1 <= len(p["runs"]) <= 2 and den > 0 and .3 - 1e-9 <= depth / den <= 1 + 1e-9 else NG
+        out.append(dict(id=i, base=m["ans"], a_height=ans(height), a_after=ans(after), a_m5=ans(a5)))
     save("k43", out, t0)
 
 
@@ -151,23 +153,21 @@ def table():
         mism = sum(base[i] != cur.at[i, item] for i in ids)
         up = sum(base[i] == NG and var[i] == OK for i in ids); down = sum(base[i] == OK and var[i] == NG for i in ids)
         out.append({"項目": item, "決めた数字": now, "変えた数字": alt, "主の×→○": up, "主の○→×": down, "そのほかの変化": sum(base[i] != var[i] for i in ids) - up - down,
-                    "比べた主": len(ids), "作り直しが今の答えと違う行": mism, "どう数えたか": how})
+                    "比べた主": len(ids), "作り直しが今の答えと違う行": mism, "どう数えたか": how,
+                    "印": f"古い控え(作り直しが今の表と {mism} 行違う。紙に出さない)" if mism else ""})
 
     def skip(item, now, alt, why):
         out.append({"項目": item, "決めた数字": now, "変えた数字": alt, "主の×→○": "", "主の○→×": "", "そのほかの変化": "", "比べた主": "", "作り直しが今の答えと違う行": "", "どう数えたか": "数えていない: " + why})
 
     v = lambda n: pd.read_csv(S / f"v_{n}.csv", dtype=str, keep_default_na=False) if (S / f"v_{n}.csv").exists() else None
-    # K43
-    q = v("k43"); now = "戻りの深さ÷場面の足のATR が0.3〜1.0倍"
+    # K43(決め 87)
+    q = v("k43"); now = "戻りの深さ(抜けた後の一番先から入る直前の戻りの一番深い所まで)÷場面の足のATR が0.3〜1.0倍・戻り1〜2回"
     if q is None: skip("K43", now, "3通り", "控えが無い")
     else:
-        q = q.set_index("id"); num = lambda c: q[c].astype(float)
-        both = lambda dp: {i: NG if NG in (q.at[i, "ok_ret"], dp[i]) else OK if q.at[i, "ok_ret"] == OK and dp[i] == OK else "分からない" for i in q.index}
-        base = both(q["ok_scene"].to_dict())
-        ratio = lambda den: {i: OK if den[i] > 0 and .3 - 1e-9 <= num("pre_pips")[i] / den[i] <= 1 + 1e-9 else NG for i in q.index}
-        add("K43", now, "深さ÷抜けた動きの高さ(線から一番離れた所まで)が0.3〜1.0倍", base, both(ratio(num("height_pips"))), "step_bb2_table.columns の位置から。区切り0.3〜1.0をそのまま比に当てるのは AI の仮")
-        add("K43", now, "深さ÷抜けた後に進んだ幅(抜けた足の終値から)が0.3〜1.0倍", base, both(ratio(num("after_pips"))), "同上。分母だけ違う")
-        add("K43", now, "深さ÷5分足のATR が0.3〜1.0倍(場面の足のATRは今の形そのもの)", base, both(q["ok_m5"].to_dict()), "step_bb2_table.columns の depth_ok_movepre_m5")
+        q = q.set_index("id"); base = q["base"].to_dict()
+        add("K43", now, "同じ深さ÷抜けた動きの高さ(線から一番先まで)が0.3〜1.0倍", base, q["a_height"].to_dict(), "code/step_fr8_cols.measure の先と戻り。分母だけ違う。戻りがある行だけ")
+        add("K43", now, "同じ深さ÷抜けた後に進んだ幅(抜けた足の終値から一番先まで)が0.3〜1.0倍", base, q["a_after"].to_dict(), "同上。分母だけ違う")
+        add("K43", now, "同じ深さ÷5分足のATR が0.3〜1.0倍(場面の足のATRは今の形そのもの)", base, q["a_m5"].to_dict(), "同上。分母だけ違う")
     # K03
     K = L("j_k03", "step_dw6_k03_by_designer.py"); W = K.windows()
     def k03(mins):
@@ -184,8 +184,9 @@ def table():
             return {i: NG if hit(i) else OK for i in q.index}
         for m in (2, 4): add("K06", "4時間足ATRの3倍(24時間)", f"{m}倍", k06(3), k06(m), "step_fa_cols.k06_state の倍率だけ。入る時刻で作り直し。前の段の印(返した時刻の物)は入れていない")
     # K01
-    fo = rd("step_fo_cols.csv.gz").set_index("id"); base = {i: cur.at[i, "K01"] for i in main if i in fo.index}
-    add("K01", "味方と逆が同じ数は×", "同じ数は○", base, {i: OK if a == NG and fo.at[i, "K01_味方の数"] == fo.at[i, "K01_逆の数"] and fo.at[i, "K01_味方の数"] not in ("", "0") else a for i, a in base.items()}, "step_fo_cols の味方の数・逆の数(0と0は数えない)")
+    fo = cur                                                              # 味方と逆の数は今の表(前は step_fo_cols の古い控えで 1 行ずれた)
+    base = {i: cur.at[i, "K01"] for i in main if i in fo.index}
+    add("K01", "味方と逆が同じ数は×", "同じ数は○", base, {i: OK if a == NG and fo.at[i, "K01_味方の数"] == fo.at[i, "K01_逆の数"] and fo.at[i, "K01_味方の数"] not in ("", "0") else a for i, a in base.items()}, "今の表の味方の数・逆の数(0と0は数えない)")
     # K10
     t = rd("step_dw6_k10.csv.gz").set_index("id"); ids = [i for i in main if i in t.index]
     d = {i: float(t.at[i, "K10_距離pips"]) for i in ids}; a = {i: float(t.at[i, "K10_ATR_pips"]) for i in ids}

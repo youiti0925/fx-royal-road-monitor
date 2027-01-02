@@ -72,7 +72,7 @@ def assemble(on):
         for i in X.index[flip]:
             vs = [("4時間足の線", "H4", float(v)) for v in base.at[i, "K09_一度だけの線"].split()] + [("日足の線", "D", float(v)) for v in base.at[i, "K09_一度だけの線_日足"].split()]
             names = "、".join(f"{k} {v:.3f}" for k, _t, v in vs)
-            X.at[i, "K09_新"] = OK; X.at[i, "K09_届いた物_新"] = names; X.at[i, "K09_理由"] = f"届いた物: {names}(一度だけ越えて戻った線。決め83)"
+            X.at[i, "K09_新"] = OK; X.at[i, "K09_届いた物_新"] = names; X.at[i, "K09_理由"] = f"届いた物: {names}(一度だけ越えて戻った線。決め83)"  # K09
             for c, v in m.k09_details(d, rows[i], WF(rows[i]), [(k, t, v, v) for k, t, v in vs]).items(): X.at[i, c] = v
         X["K09_決め"] = add83("K09_決め", flip)
         p = pickle.loads((S / "line73.pkl").read_bytes()); assert len(p) == 2892

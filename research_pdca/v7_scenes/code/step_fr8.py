@@ -30,7 +30,7 @@ def rows():
     return out
 
 
-def k14_one(A, W, d, r):
+def k14_one(A, W, d, r):  # K14
     T = np.datetime64(r["T"], "ns"); sg, tf = r["sg"], r["tf"]; old, new = A.both(d, T, sg, tf)
     diff = old["px"] != new["px"]; word = "安値" if sg > 0 else "高値"
     o = dict(K14_足=tf, K14_main=new["ans"], K14_前の作り=old["ans"], K14_main_値段=str(new["px"]), K14_前の値段=str(old["px"]), K14_main_山谷の足=new["t"], K14_main_割った足=new["brk"],
@@ -95,7 +95,7 @@ def k45_env():
     m = T2.m1_bid(); return T2, MI, {tf: T2.closes(m, k) for tf, k in (("M5", 5), ("M15", 15))}
 
 
-def k45_one(MI, bars, r):
+def k45_one(MI, bars, r):  # K45
     """step_it2 の K45 と step_it3 の平均線・問4 を、足 r['tf'] 1 つで。"""
     T = pd.Timestamp(r["T"]); sg, tf, side = r["sg"], r["tf"], r["side"]
     c = bars[tf]; c = c[c.index <= T].iloc[-1000:]; x = pd.DataFrame(dict(o=c, h=c, l=c, c=c))

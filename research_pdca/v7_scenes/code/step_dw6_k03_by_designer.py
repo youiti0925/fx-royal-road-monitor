@@ -34,7 +34,7 @@ def main():
     for i, x in m.iterrows():
         T = pd.Timestamp(x["入る時刻_utc"][:16]); hit = {}
         for k, name, a, b in W:
-            if a - H <= T <= b + H: hit.setdefault(k, []).append(f"{name} {a:%Y-%m-%d %H:%M} UTC({'中' if a <= T <= b and b > a else f'{abs((a - T).total_seconds()) / 60:.0f}分' + ('前に入る' if T < a else '後に入る')})")
+            if a - H <= T <= b + H: hit.setdefault(k, []).append(f"{name} {a:%Y-%m-%d %H:%M} UTC({'中' if a <= T <= b and b > a else f'{abs((a - T).total_seconds()) / 60:.0f}分' + ('前に入る' if T < a else '後に入る')})")  # K04
         sq = lambda *ks: "×" if any(k in hit for k in ks) else "○"
         out.append(dict(id=i, 入る時刻_utc=x["入る時刻_utc"], K03=sq(*hit) if hit else "○", K03_理由=" / ".join(s for v in hit.values() for s in v) or "前後60分に名前のある発表・会見が無い",
                         K03_発表とFOMC会見=sq("発表", "会見FOMC"), K03_発表だけ=sq("発表"), K03_前=c.get(i, t3.get(i, ""))))

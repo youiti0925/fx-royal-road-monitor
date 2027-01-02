@@ -31,6 +31,7 @@ papers()
 import conditions_gate  # noqa: E402
 import looked_gate  # noqa: E402
 import table_gate  # noqa: E402
+import verified_tables  # noqa: E402
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -108,13 +109,13 @@ def count(T, M, marks, order, G, B, E2, report, looked=None):
     tri = list(M.id[(M["形"] == "c_cf") & (M["組_三角だけ"] == "主")]); Rt = R.loc[[i for i in R.index if i.endswith("_cf")]]
     stop_if(set(hold(Rt, order)) != set(tri), "三角だけの組が表と違う")
     four = hold(R[~(items.loc[R.index, list(SKIP4)] == "×").any(axis=1)], order)
-    out = {"主": part(main, R, judge=True), "三角だけの主": part(tri, R), "K03・K05・K06・K08 の × を除いて当て直した形": part(four, R)}
+    out = {"主": part(main, R, judge=True), "三角だけの主": part(tri, R), "重ね(同じ向きを持っている時に出た回。主に混ぜず、別に数える)": part(list(live.id[live["組_合わせ"] == "重ね"]), R), "K03・K05・K06・K08 の × を除いて当て直した形": part(four, R)}
     if looked is not None:
         yes = [i for i in main if looked[i] == "yes"]; out["絵を見て 入る とした回(主のうち)"] = part(yes, R); out["絵を見て 入らない とした回(主のうち)"] = part([i for i in main if looked[i] != "yes"], R)
     return R.assign(組=["主" if i in set(main) else "重ね" for i in R.id], 三角だけの主=["○" if i in set(tri) else "" for i in R.id]), out
 
 
-def sealed(M, names, table=None):
+def sealed(M, names, table=None):  # K52
     """損切り・利確・入る値段・入る時刻・向きが、数える前に git に入れた封と同じか。違う・無い・作り直した時は止まる(K52)。"""
     z = _load("rc_freeze", "../../v7_guard/code/freeze.py").load_frozen(table or FROZEN); q = M.set_index("id").loc[names]
     stop_if(set(z) != set(names), f"封の場面と数える場面が違う {len(set(z) ^ set(names))}")
@@ -150,10 +151,12 @@ def head(names, R):
     # K64 何を調べたか(通貨・足・期間・回数・入る理由)を、普通の日本語で一番上に書く
     kind = R["id"].str.endswith("_cf"); n = int((R["組"] == "主").sum())
     return {"手法": scope(), "通貨と期間": "ドル円 2022-02-11〜2024-01-31(前にも何度も使った期間。良い数でも、勝てる証拠とは言わない)",
-            "足": "線は日足〜5 分足、場面は 5 分足と 15 分足、入る形は 1 分足",
+            "足": "線は日足〜5 分足、場面は 5 分足と 15 分足。線の所は 1 分足で入り、三角は次の 5 分足か 15 分足を確かめてから入る",
+            "値段の元": "FXCM という会社の過去の値段。楽天の値段ではない",  # K70
+            "印だけで止めない条件": "大きな発表と中央銀行の会見は、前後 60 分に印(60 分は AI が選んだ数字。確認の紙の K04)。日足と 4 時間足の向きが食い違う回は、組を分けて出す(確認の紙の K12)",  # K04
             "回数": f"線を抜けて戻って返した所と、三角を抜けた所。見つけた場面 {len(names)}(うち三角 {int(kind.sum())})、同じ向きを持っていない時に入る主 {n}",
             "入る理由": "線を抜けた → 線へ戻った → 1 分足が前の山(売りは谷)を越えた。三角は、外で閉じて、次の足も外へ進んだ。条件の ○× は止めずに記録だけ。止めるのは、利確が損切りの 2 倍に足りない時だけ",
-            "費用": "買値と売値の差は引いてある。注文のずれと、日をまたぐ金利は引いていない(step_cost_side が次の行に出す)", "決まりの指紋": sha(STUDY / "PREREG.md")}
+            "費用": "買値と売値の差は引いてある。注文のずれと、日をまたぐ金利は引いていない(引いた時の数は、この後の費用の表)", "決まりの指紋": sha(STUDY / "PREREG.md")}  # K63
 
 
 def before():
@@ -166,7 +169,9 @@ def weak():
     # K69 分からない事・弱い所を先に言う。確かめた物と、確かめていない物を分ける
     t = (ROOT / "docs/research/fable_review2/JUDGED.md").read_text(encoding="utf-8").split("## 知らせる", 1)[1].split("\n## ", 1)[0]
     k = [x.split(". ", 1)[1].replace("**", "") for x in t.splitlines() if x[:1].isdigit() and ". " in x[:4]]; stop_if(len(k) != 10, f"弱い所の一覧が 10 個でない {len(k)}")
-    return {"弱い所": k, "確かめていない物": ["別の期間でも同じか(この後、使っていない期間で 1 回だけ)", "楽天など本物の業者の値段・差・注文のずれ", "ドル円の外", "勝ち負けの理由(1 回ずつの振り返りは、この後に書く)"]}
+    sure = ["1 回ずつの勝ち負けは、別々に書いた 2 つのプログラムで同じ答え", "入る値段は、入る時刻の 1 分足の始まりの値段と同じ", "損切り・利確・入る時刻は、数える前に記録した物と同じ",
+            "数える場面の絵は全部、数える前に AI が見て「入る・入らない」を書いた", "条件の ○× の表は、作った係とは別の係が、決まりの文から作り直して照らした"]      # どれも、違えばここまで来る前に止まる
+    return {"弱い所": k, "確かめた物": sure, "確かめていない物": ["別の期間でも同じか(この後、使っていない期間で 1 回だけ)", "楽天など本物の業者の値段・差・注文のずれ", "ドル円の外", "勝ち負けの理由(1 回ずつの振り返りは、この後に書く)"]}
 
 
 def scenes(M):
@@ -208,6 +213,23 @@ def same_marks(X, T, M):
         stop_if(bad.any(), f"印の表の {a} が、今の表と違う {int(bad.sum())} 行 {list(bad.index[bad])[:5]}")
 
 
+def verified(paths, book=None):
+    """照らし終わった表か。照らした記録(docs/research/VERIFIED_TABLES.csv)の一番新しい指紋と、今の中身が違えば止まる。"""
+    V = read(book or ROOT / "docs/research/VERIFIED_TABLES.csv")
+    for p in paths:
+        name = str(Path(p).resolve().relative_to(ROOT)) if Path(p).resolve().is_relative_to(ROOT) else str(p); q = V[V["table"] == name]
+        stop_if(not len(q) or verified_tables.sha(Path(p).read_bytes()) != q["sha"].iloc[-1], f"照らした記録が無いか、照らした後に中身が替わった表 {name}")
+
+
+K23_TABLE = TAB / "step_sl_k23.csv.gz"   # 水平の線の 4 条件の数(0〜4)を読む表。step_ed_report.K23_TABLE と同じ名前でなければ試験が落ちる
+
+
+def same_k23(T, K):
+    """4 条件の数の表が、45 項目の表の K23 を作った物と同じか。答えが 1 行でも違えば止まる。"""
+    x = K.set_index("id")["K23"]; stop_if(not x.index.is_unique or set(x.index) != set(T["id"]), "水平の線の 4 条件の表の場面が、45 項目の表と違う")
+    y = T.set_index("id")["K23"]; bad = y != x.loc[y.index]; stop_if(bad.any(), f"水平の線の 4 条件の表の答えが、45 項目の表と違う {int(bad.sum())} 行 {list(bad.index[bad])[:5]}")
+
+
 _PASSED = []
 
 
@@ -217,7 +239,7 @@ def gates():
     done = [p for p in (TAB / "ROYAL1_TRADES.csv.gz", TAB / "ROYAL1_RESULT.json", *map(shape_path, SHAPES)) if p.exists()]; stop_if(done, f"もう 1 回数えてある {done}")
     if _PASSED: return
     conditions_gate.require(FOLDER); table_gate.require(FOLDER, TABLE, must()); M = read(MAIN)
-    same_rows(read(TABLE), M); same_marks(marks_table(), read(TABLE), M)
+    verified([TABLE, MAIN, TAB / MARKS2, K23_TABLE]); same_rows(read(TABLE), M); same_marks(marks_table(), read(TABLE), M); same_k23(read(TABLE), read(K23_TABLE))
     looked_gate.require(FOLDER, scenes(M) + list(M.id[(M["形"] == "c") & (M["2倍以上"] == "○")]) + list(PLUS_IDS)); _PASSED.append(True)
 
 
@@ -242,7 +264,7 @@ def main():
     except (Exception, SystemExit) as e:          # 途中まで書けた物は、この回で作った物だけ(前からある時は gates が止めている)
         shapes = {}; out["降り方 B・C・D"] = {"出せなかった": str(e)}
         for mode in SHAPES: shape_path(mode).unlink(missing_ok=True)
-    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), MARKS2: sha(TAB / MARKS2), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
+    out["指紋"] = {"step_ck_items3.csv.gz": sha(TABLE), "ROYAL1_TRADES.csv.gz": sha(TAB / "ROYAL1_TRADES.csv.gz"), "step_dw7_main.csv.gz": sha(MAIN), MARKS2: sha(TAB / MARKS2), K23_TABLE.name: sha(K23_TABLE), "royal1_frozen.csv": sha(FROZEN)} | {shape_path(m).name: sha(shape_path(m)) for m in shapes}
     (TAB / "ROYAL1_RESULT.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(json.dumps({k: v.get("混ぜた", v.get("三角", {})).get("全体", v) if "混ぜた" in v or "三角" in v else v for k, v in out.items()}, ensure_ascii=False, indent=1, default=str))
 

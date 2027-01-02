@@ -6,6 +6,7 @@ python3 -B step_ix_l.py test [1〜7]         (手の答え step_ix_l_check・鏡
 穴と市場の休みは step_ix_base.py の決め(HOLES・穴にかかる)だけを使う。"""
 import gzip
 import io
+import itertools
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -13,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]; TAB = HERE / "tables"
-WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ixf_tfl")
+WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ix2/ix1721")
 OUT = TAB / "step_ix_l.csv.gz"
 sys.path.insert(0, str(HERE / "code"))
 import step_ix_base as IX                               # noqa: E402  穴の決めはここだけ
@@ -84,6 +85,7 @@ def build_bars(m):
     mon = day - pd.to_timedelta(day.dayofweek, unit="D")
     g = agg(x, mon); B["W"] = pack(g, g.index + pd.Timedelta("4D22h"), g.index - pd.Timedelta("2D")); B["W"]["key"] = g.index.values.astype("datetime64[ns]")
     B["m1"] = (m.t.values.astype("datetime64[ns]"), m.o.values)
+    B["m1hl"] = (m.h.values, m.l.values)
     return B
 
 
@@ -104,13 +106,53 @@ def holed(a, z):
     return IX.穴にかかる(a, z)
 
 
-def merge_same(P, px):
-    """同じ値段のとなり合う山(谷)は 1 つ(直し 1 の 7)。M16(step_ix_m2.merge_same)と同じ決め: 山谷の並びで前に残した物と同じ値なら落とす(古い方を残す)。"""
+def merge_same(P, px, 反対):
+    """同じ値段のとなり合う山(谷)は 1 つ(直し 1 の 7・直し 2 の 18)。M16(step_ix_m2.merge_same)と同じ決め: 前に残した物と同じ値で、
+    その 2 つの間(両端の足は含めない)に反対側の山谷が無ければ落とす(古い方を残す)。反対 = 反対側の山谷の足の番号。"""
     out = []
     for k in (int(x) for x in P):
-        if out and abs(px[k] - px[out[-1]]) <= EPS: continue
+        if out and abs(px[k] - px[out[-1]]) <= EPS and not any(out[-1] < j < k for j in 反対): continue
         out.append(k)
     return out
+
+
+# ---------------- L8: 同じ 5 分足の中の先後(直し 3 の 33) ----------------
+def order_in_bar(B, j):
+    """5分足 j の高値と安値のどちらが先に付いたか(1分足で、その値が初めて付いた分を比べる)。-> "h" / "l" / ""(同じ 1 分で分からない)"""
+    t = B["m1"][0]; h, l = B["m1hl"]; e = B["M5"]["end"][j]
+    i0, i1 = int(np.searchsorted(t, e - MIN5, "left")), int(np.searchsorted(t, e, "left"))
+    x, y = int(np.argmax(h[i0:i1])), int(np.argmin(l[i0:i1]))
+    return "h" if x < y else "l" if y < x else ""
+
+
+def merge_seq(seq, val):
+    """merge_same と同じ決めを、時間の順に並べた [(足の番号, 側)] に当てる(同じ足の中の先後も「間」に数える)。val = {側: 値の並び}。"""
+    out, last = [], {}
+    for n, (j, k) in enumerate(seq):
+        if k in last:
+            m = last[k]
+            if abs(val[k][j] - val[k][seq[m][0]]) <= EPS and not any(u != k for _, u in seq[m + 1:n]): continue
+        last[k] = n; out.append((j, k))
+    return out
+
+
+def count_stages(B, bb, tt, val, 買い):
+    """戻りの段の数。bb = 先に来るべき側(買いは谷)の足の番号、tt = 反対側。-> (段の数, [(a の足, b の足)], 同じ 1 分で先後が分からない足)
+    同じ足に両方ある時は 1 分足の先後で並べる。分からない足は両方の順で数え、少ない方(どちらの順でも数えられる段だけ。分からない組は数えない)。"""
+    order = {j: order_in_bar(B, j) for j in set(bb) & set(tt)}
+    unk = sorted(j for j, v in order.items() if not v)
+    a_value = "l" if 買い else "h"
+    best = None
+    for ch in itertools.product((True, False), repeat=len(unk)):
+        a_first = {j: v == a_value for j, v in order.items() if v}; a_first.update(zip(unk, ch))
+        seq = sorted([(j, "a") for j in bb] + [(j, "b") for j in tt], key=lambda e: (e[0], 0 if (e[1] == "a") == a_first.get(e[0], True) else 1))
+        have, pts = None, []
+        for j, k in merge_seq(seq, val):
+            if k == "a": have = j
+            elif have is not None: pts.append((have, j)); have = None
+        rank = (len(pts), sum(x == y and x in unk for x, y in pts))
+        if best is None or rank < best[0]: best = (rank, pts)
+    return best[0][0], best[1], unk
 
 
 # ---------------- 場面の材料(前の表) ----------------
@@ -169,8 +211,9 @@ def prev_of(B, tf, key):
     return float(b["h"][n - 1]), float(b["l"][n - 1]), holed(NS(a), NS(z))
 
 
-def keys(t):
-    d = day_key(pd.DatetimeIndex([pd.Timestamp(t) - pd.Timedelta("1min")]))[0]
+def keys(t, 入る時=False):
+    """t が属する取引の日と週。足の閉じた時刻はその足の日(1 分戻す)。入る時刻は、ちょうど 22:00 なら新しい日が始まったと見る(直し 2 の 19)。"""
+    d = day_key(pd.DatetimeIndex([pd.Timestamp(t) - pd.Timedelta("0min" if 入る時 else "1min")]))[0]
     return NS(d), NS(d - pd.Timedelta(days=d.dayofweek)), d
 
 
@@ -298,16 +341,14 @@ def one(B, q):
         H, L = pivots(m5, 2, n5)
         top, bot = (H, L) if sg > 0 else (L, H)                       # 戻りの途中: まず戻り方向の先(買いは谷)、次に反対(山)
         vb_, vt_ = (m5["l"], m5["h"]) if sg > 0 else (m5["h"], m5["l"])
-        ev = sorted([(j, "a") for j in merge_same([j for j in bot if p < j < tch], vb_)] + [(j, "b") for j in merge_same([j for j in top if p < j < tch], vt_)])
-        pairs, have, pts = 0, False, []
-        for j, k in ev:
-            if k == "a": have = j
-            elif have is not False: pairs += 1; pts.append(f"{str(e5[have])[11:16]}/{str(e5[j])[11:16]}"); have = False
+        bb, tt = [j for j in bot if p < j < tch], [j for j in top if p < j < tch]
+        pairs, got, unk = count_stages(B, bb, tt, {"a": vb_, "b": vt_}, sg > 0)
+        why = f"同じ1分に山と谷がある足 {' '.join(str(e5[j])[11:16] for j in unk)}(UTC)は先後が分からない。どちらの順でも数えられる段だけを数えた" if unk else ""
         if holed(brk_start, T): put("L8", "", "分からない: データの穴をまたぐ"); o["L8_点"] = ""
-        else: put("L8", pairs, ""); o["L8_点"] = " ".join(pts)
+        else: put("L8", pairs, why); o["L8_点"] = " ".join(f"{str(e5[x])[11:16]}/{str(e5[y])[11:16]}" for x, y in got)
 
     # L9〜L12(入る日より前の日・週)
-    dk, wk, day = keys(q["入る時刻_utc"])
+    dk, wk, day = keys(q["入る時刻_utc"], 入る時=True)
     pd_, pw_ = prev_of(B, "D", dk), prev_of(B, "W", wk)
     def place(x):
         h, l = x[0], x[1]; lead, far_ = (h, l) if sg > 0 else (l, h)
@@ -357,8 +398,9 @@ HEAD = ("# 実験。観測専用 / 売買未使用。L1〜L14(IDEA_SPEC の線�
         " 使った表と列: step_dw7_main(id,形,向き,入る時刻_utc,入る値段,損切り,利確,組_合わせ) step_fr7_cols(抜けの始まり,確かめた足,戻りの始まり)"
         " step_bj_e2(e2_line_px,e2_bottom_px,e2_peak_px) step_bl_tri(tf,upper/lower_a_t,a_px,b_t,b_px) step_cx2_tri_confirmed(確かめ_向き) items45_halfyear・2y_extra(tf,rep_line_id,time_utc)"
         " scene_lines_halfyear・2y_extra(type,name,tf,a_t,a_px,b_t,b_px,line_px) step_d65_lines(線の種類 = 照らすだけ)。値段は data/ohlc/fxcm_m1/USDJPY_m1_2022〜2024(2024-02-01 より前だけ)。"
-        " L10・L11・L12 は 有・無(良いはずの側は 無)。L3=触れた数(まとめない)、L3_まとめ=4本未満を 1 つにした数。L7 の起点は線の値段。L8 は同じ値段のとなり合う山谷を 1 つにする。"
-        "L9 は前の日だけ(前の週は L9_前の週)。L13 の週と月曜の始まりは土曜 0 時(UTC)より後の最初の足。穴は step_ix_base.HOLES の 1 つだけ(市場の休みは分からないにしない)。<列>_前 = 直す前の答え。\n")
+        " L10・L11・L12 は 有・無(良いはずの側は 無)。L3=触れた数(まとめない)、L3_まとめ=4本未満を 1 つにした数。L7 の起点は線の値段。L8 は間に反対側の山谷が無い同じ値段の山谷だけを 1 つにする(直し 2 の 18)。L9〜L13 は、入る時刻がちょうど 22:00 なら新しい日が始まったと見る(直し 2 の 19)。"
+        "L9 は前の日だけ(前の週は L9_前の週)。L13 の週と月曜の始まりは土曜 0 時(UTC)より後の最初の足。穴は step_ix_base.HOLES の 1 つだけ(市場の休みは分からないにしない)。L8 は、同じ 5 分足に山と谷がある時は 1 分足の先後で並べ、同じ 1 分で分からない組は数えない(直し 3 の 33。1 分足の先後は初めてその値が付いた分で比べる=AI の仮)。"
+        "<列>_前 = 直し 1 の前の答え、<列>_前2 = 直し 2 の前の答え、<列>_前3 = 直し 3 の前の答え。\n")
 
 
 def frame(rows):
@@ -378,14 +420,16 @@ MAIN = COLS
 
 
 def with_prev(X):
-    """前の表と違う列は、前の答えを <列>_前 に残す。_前 がもう有る列はそのまま写す。"""
+    """<列>_前(直し 1 の前)と <列>_前2(直し 2 の前)はそのまま写す。今の表と違う列は、その答えを <列>_前3 に残す(直し 3。_前3 がもう有る列はそのまま写す)。"""
     if not OUT.exists(): return X
     old = pd.read_csv(OUT, comment="#", dtype=str, keep_default_na=False).set_index("id")
     new = pd.read_csv(io.StringIO(text(X)), dtype=str, keep_default_na=False).set_index("id")
     assert list(old.index) == list(new.index)
     for k in MAIN:
-        v = old[k + "_前"] if k + "_前" in old.columns else old[k] if not same_col(old[k], new[k]) else None
-        if v is not None: X.insert(list(X.columns).index(k) + 1, k + "_前", v.values)
+        v3 = old[k + "_前3"] if k + "_前3" in old.columns else old[k] if not same_col(old[k], new[k]) else None
+        if v3 is not None: X.insert(list(X.columns).index(k) + 1, k + "_前3", v3.values)
+        for s in ("_前2", "_前"):
+            if k + s in old.columns: X.insert(list(X.columns).index(k) + 1, k + s, old[k + s].values)
     return X
 
 

@@ -49,7 +49,7 @@ def mode(argv=None, extra=()):
     if a.p != PASSWORD: sys.exit("止まる: 本物は王道を 1 回数えた後だけ。--許し の言葉が要る(試しは --作り物)")
     if not (TAB / "ROYAL1_RESULT.json").exists(): sys.exit("止まる: 王道をまだ 1 回数えていない")
     import study_gate
-    study_gate.require(FOLDER)
+    study_gate.require(FOLDER.parent / "oudo1")
     return a
 
 

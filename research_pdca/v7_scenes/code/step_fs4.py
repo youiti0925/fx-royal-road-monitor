@@ -39,7 +39,7 @@ def brk_txt(state, brk):
     return f"抜け失敗({hm(brk)} に抜けた後、中へ戻って閉じた)"
 
 
-def state3(d, r, t):
+def state3(d, r, t):  # K33
     """K33: 首・三つ・線に同じ決まり。-> (答え, 文, 抜けの読みに使った物 or None)"""
     T, s = C.when(r)
     if t["side"] and t["side"] != s: return NG, "入る向きと逆の型", None
@@ -78,7 +78,7 @@ def state3(d, r, t):
     return ans, f"首 {neck:.3f}: {brk_txt(st, j['brk_t'])}{extra}", ("首", tf, neck, b_t, top)
 
 
-def k38(d, r, t):
+def k38(d, r, t):  # K38
     if t.get("scene"):
         q = t["scene"]; _T, s = C.when(r)
         if t["side"] != s: return NG, "入る向きと逆の型"
@@ -141,7 +141,7 @@ def one(d, r, c, old, cur):
     if a38 == NG:
         new["K39"] = NG if cur["K39"] in (OK, NG) else NA; why["K39"] = f"{head}。K38={NG} なので{'×' if new['K39'] == NG else '照らさない(対象外)'}"
     else:
-        n = d.n_at(t["tf"], _T); pts = t["pts"]; sk = B5.skel(DR, d, t["tf"], n, min(p[0] for p in pts), 2); hit = sum(B5.flags(sk[0], pts, sk[3]))
+        n = d.n_at(t["tf"], _T); pts = t["pts"]; sk = B5.skel(DR, d, t["tf"], n, min(p[0] for p in pts), 2); hit = sum(B5.flags(sk[0], pts, sk[3]))  # K39
         new["K39"] = OK if 4 * hit >= 3 * len(pts) else NG; why["K39"] = f"{head}。K38={OK}。型の点を左右2本の骨組みで照らした {hit}/{len(pts)}(4分の3以上で○)"
     return dict(new=new, why=why, t=S2.sig(t), name=t["name"], rule=rule, key=key, kind=t["kind"])
 

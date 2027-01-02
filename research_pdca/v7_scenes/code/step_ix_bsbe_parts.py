@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent; FOLDER = HERE.parent; ROOT = FOLDER.parents[1]; TAB = FOLDER / "tables"
-WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ixf_bsbe")
+WORK = Path("/tmp/claude-0/s/297670254253/scratchpad/ix2/bsbe")
 FROM, END = pd.Timestamp("2022-02-11"), pd.Timestamp("2024-02-01")
 _read_csv = pd.read_csv
 

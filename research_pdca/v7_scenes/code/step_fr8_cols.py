@@ -19,7 +19,7 @@ TAB = H / "tables/step_fr8_cols.csv.gz"
 NEW = ("K43_1回目の戻り", "K43_1回目の深さ", "K43_前の戻りの後から", "K43_前の戻りの後からの深さ")
 
 
-def measure(E, p, which):
+def measure(E, p, which):  # K43
     """which = "main"(決め 87:抜けた後の一番先から入る直前の戻りまで)/ "first"(1 回目の戻り)/ "prev"(前の戻りの後から)。戻りが無ければ None。"""
     if not p["runs"]: return None
     b = E["J"].b5; c, h, l, end = b["c"], b["h"], b["l"], b["end"]; sg, brk, n, runs = p["sg"], p["brk"], p["n"], p["runs"]; d = E["C"]["d"]

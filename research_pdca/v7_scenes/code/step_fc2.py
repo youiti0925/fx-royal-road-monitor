@@ -39,7 +39,7 @@ class Ctx:
         return float(r.a_px) + (float(r.b_px) - float(r.a_px)) / (b - a) * (idx - a)
 
 
-def k53(C, i, d, B=None):
+def k53(C, i, d, B=None):  # K53
     """-> (答え, 線, 要る値段幅, 元の式の種類, 表の線との照らし)。丸めない線・丸めない ATR・許しは誤差の 1e-6 だけ。"""
     x = C.X.main.loc[i]; sg = 1 if x.向き == "買い" else -1; stop = float(x.損切り); a5 = float(d.X["atr"]["M5"][d.n_at("M5", np.datetime64(x.入る時刻_utc[:16], "ns")) - 1])
     if i.endswith("_cf") or x.形 == "c":

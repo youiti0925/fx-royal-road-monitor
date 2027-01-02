@@ -101,7 +101,7 @@ def confirmed(d, tf, up, n):
     return sorted(q for q in read.pivots(d, tf)[0 if up else 1] if q + read.WING[tf] <= n - 1)
 
 
-def owner_lines(d, tf, up, born, N, pairs=False):
+def owner_lines(d, tf, up, born, N, pairs=False):  # K19 K21
     """K18・K20 用。所有者の決まりだけで引ける線を全部: 窓の一番外の山(谷) s と、20本以上離れた山(谷)、間に2回以上触れる。
     山谷は read の物。幅・触れ方の数字は v6h.line_of_side と同じ。-> (s, [dict(a,b,slope,touches,within,cross,dead)])
     pairs=True は触れが2回に満たない組も返す(within = 間4本の決まりを外した、幅の中の山谷の数)。"""
@@ -132,7 +132,7 @@ def shape_word(R, t):
     return f"崩れた({'谷' if b['dir'] > 0 else '山'} {b['px']:.3f} を終値で{'割った' if b['dir'] > 0 else '超えた'}。{b['t']})"
 
 
-def k07(x):
+def k07(x):  # K07
     R = x["R"]; got = [R["view"].get(t) for t in ("W", "D", "H4", "H1")]
     txt = " ".join(f"{TFJ[t]}{ARROW.get(v, '無し')}" for t, v in zip(("W", "D", "H4", "H1"), got))
     return yn(all(v in ARROW for v in got)), f"4つの足の流れ: {txt}"
@@ -187,7 +187,7 @@ def _window(x):
     return e, kind, s, lines
 
 
-def k17(x):
+def k17(x):  # K17
     if flat_line(x, "引き方(一番外から・20本以上・間に2回)"): return flat_line(x, "引き方(一番外から・20本以上・間に2回)")
     w = _window(x)
     if w is None: return UNK, "場面の線が無い(読みに入る向きの側の線が無い)"
