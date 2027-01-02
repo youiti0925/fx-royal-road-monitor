@@ -1,0 +1,62 @@
+読む表,列,plan3にある,表にある
+45項目の表,K01,True,True
+45項目の表,K02,True,True
+45項目の表,K03,True,True
+45項目の表,K05,True,True
+45項目の表,K06,True,True
+45項目の表,K07,True,True
+45項目の表,K08,True,True
+45項目の表,K09,True,True
+45項目の表,K10,True,True
+45項目の表,K13,True,True
+45項目の表,K14,True,True
+45項目の表,K15,True,True
+45項目の表,K17,True,True
+45項目の表,K18,True,True
+45項目の表,K20,True,True
+45項目の表,K22,True,True
+45項目の表,K23,True,True
+45項目の表,K24,True,True
+45項目の表,K25,True,True
+45項目の表,K27,True,True
+45項目の表,K28,True,True
+45項目の表,K29,True,True
+45項目の表,K30,True,True
+45項目の表,K31,True,True
+45項目の表,K33,True,True
+45項目の表,K34,True,True
+45項目の表,K36,True,True
+45項目の表,K38,True,True
+45項目の表,K39,True,True
+45項目の表,K40,True,True
+45項目の表,K41,True,True
+45項目の表,K42,True,True
+45項目の表,K43,True,True
+45項目の表,K44,True,True
+45項目の表,K45,True,True
+45項目の表,K47,True,True
+45項目の表,K48,True,True
+45項目の表,K49,True,True
+45項目の表,K50,True,True
+45項目の表,K52,True,True
+45項目の表,K53,True,True
+45項目の表,K54,True,True
+45項目の表,K56,True,True
+45項目の表,K57,True,True
+45項目の表,利確,True,True
+45項目の表,損切り,True,True
+45項目の表,入る値段,True,True
+45項目の表,入る時刻_utc,True,True
+45項目の表,数える組,True,True
+場面の表 dw7,id,,True
+場面の表 dw7,形,,True
+場面の表 dw7,組_合わせ,,True
+場面の表 dw7,組_三角だけ,,True
+場面の表 dw7,向き,,True
+場面の表 dw7,入る値段,,True
+場面の表 dw7,損切り,,True
+場面の表 dw7,利確,,True
+場面の表 dw7,入る時刻_utc,,True
+印の表 ee_marks,id,,True
+印の表 ee_marks,形,,True
+印の表 ee_marks,根拠の数,,True
