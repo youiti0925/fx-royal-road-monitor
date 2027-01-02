@@ -26,6 +26,8 @@ R = list(csv.DictReader(open(os.path.join(SC, 'TABLE_SOURCES.csv'), encoding='ut
 S, bad_sha = {}, []
 for r in R:
     s = r['source']
+    if not s or ';' in r['key']:
+        continue
     if s not in S:
         f = os.path.join(ROOT, s)
         h = hashlib.sha256(open(f, 'rb').read()).hexdigest()
@@ -56,9 +58,24 @@ def cmp(col, ids, src, scol):
 
 
 items = []
+LONG, long_cols = {}, set()
 for r in R:
     c = r['column']
-    if c.startswith('入力:'):
+    if c.startswith('入力:') or not r['source']:
+        continue
+    if ';' in r['key']:                         # 長い形(id と項目の組で 1 行)
+        f = os.path.join(ROOT, r['source'])
+        if not hashlib.sha256(open(f, 'rb').read()).hexdigest().startswith(r['sha256']):
+            bad_sha.append(r['source'])
+        if r['source'] not in LONG:
+            LONG[r['source']] = read(f)
+        k, v = r['key'].split(';')[1].split('=')
+        t = LONG[r['source']]; t = t[t[k] == v].set_index('id')[r['source_column']]
+        assert t.index.is_unique and not len(J.index.difference(t.index)), c
+        a = J[c]; b = t.loc[J.index]
+        for i in J.index[a.values != b.values]:
+            out.append((i, c, a[i], b[i], r['source']))
+        long_cols.add(c)
         continue
     assert r['key'] == 'id'
     w = r['where'].split('=', 1)[1]
@@ -66,18 +83,21 @@ for r in R:
     cover.setdefault(c, set()).add(w)
     cmp(c, ids, r['source'], r['source_column'])
     items.append((c, w, ids, r['source'], r['source_column']))
+print('長い形の出どころで照らした理由の列', len(long_cols))
 assert all(v == set(shape) for v in cover.values()), 'TABLE_SOURCES に書いていない形がある'
 
 import re
 K = [c for c in cover if re.fullmatch(r'K\d\d', c)]
 # 理由の列
 reason_cols = [c for c in J.columns if c.endswith('_理由') or c.endswith('_内訳')]
+unused = {r['column'] for r in R if not r['source'] and r['one_answer_reason'].startswith('使わない')}
+print('使わないと書いてある理由・内訳の列', len(unused), '/ 出どころも「使わない」も無い列', [c for c in reason_cols if c not in unused and c not in long_cols])
 nosrc = {}
 done = 0
 for c, w, ids, src, scol in items:
     for suf in ('_理由', '_内訳'):
         rc = c + suf
-        if rc not in J.columns:
+        if rc not in J.columns or rc in long_cols or rc in unused:
             continue
         if rc in S[src].columns:
             cmp(rc, ids, src, rc); done += 1
@@ -106,7 +126,7 @@ print('行', len(J), '45 項目の答えの列', len(K), 'TABLE_SOURCES の列',
 print('理由・内訳の列: 表に', len(reason_cols), '本。同じ元の表で照らした', done, '組')
 for k, v in sorted(guess.items(), key=str):
     print('  出どころの記録なし', k[0], v, '全マス同じ列' if k[1] else '同じ列が見つからない', k[1] or '', '' if k[2] else '(空)')
-never = [c for c in reason_cols if not any(c in (x + '_理由', x + '_内訳') for x in cover)]
+never = [c for c in reason_cols if c not in unused | long_cols and not any(c in (x + '_理由', x + '_内訳') for x in cover)]
 print('  項目の列が TABLE_SOURCES に無い理由の列', never)
 print('違いのマス', len(out))
 df = pd.DataFrame(out, columns=['id', 'column', 'joined', 'source_value', 'source'])

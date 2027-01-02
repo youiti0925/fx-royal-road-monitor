@@ -1,6 +1,7 @@
 """実験。観測専用 / 売買未使用。つないだ理由の文の直し(○× は変えない。勝ち負けは読まない)。つなぎ(step_ck_join3)の理由がそろった後に 1 回呼ぶ。
 ・K54 は損切りの置き場所の文を値の表から作る(k54_why)。
 ・ほかの項目は、表の名前・列の名前・英字の言葉が残る行だけ、同じ言葉の表(答えが同じ行)に替える。K01 は理由が新しいので言葉だけ直す。"""
+import hashlib
 import re
 from pathlib import Path
 import importlib.util
@@ -70,4 +71,21 @@ def plain(got, tab):
             else: new = fix(new)
             if new != t: got[col][i] = new; n[k] = n.get(k, 0) + 1
             if BAD.search(new): left.append((k, i, new))
+    # 45 項目の理由の出どころは言葉の表の 1 つだけ(設計者の決め 2027-01-02)。K59 は今のまま。答えが違う行は上で止まる
+    for (i, k), (a, t) in words.items():
+        col = f"{k}_理由"
+        if k != "K59" and col in got and got.get(k, {}).get(i) == a and got[col].get(i) != t:
+            got[col][i] = t; n[k] = n.get(k, 0) + 1
     return n, left
+
+
+NOT_USED = "使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)"
+
+
+def source_rows(tab, cols, root):
+    """TABLE_SOURCES.csv に足す、理由・内訳の列の行。cols = つないだ表の列の名前。45 項目(K59 は除く)の理由は言葉の表、ほかは「使わない」。"""
+    f = Path(tab) / f"{SW.WORDS}.csv.gz"; src = str(f.resolve().relative_to(root)); h = hashlib.sha256(f.read_bytes()).hexdigest()
+    ours = [c for c in cols if re.fullmatch(r"K\d\d_理由", c) and c != "K59_理由"]
+    rows = [dict(column=c, where="", source=src, source_column="理由_言葉", key=f"id;項目={c[:3]}", sha256=h, one_answer_reason="") for c in ours]
+    return rows + [dict(column=c, where="", source="", source_column="", key="", sha256="", one_answer_reason=NOT_USED)
+                   for c in cols if c.endswith(("_理由", "_内訳")) and c not in ours]

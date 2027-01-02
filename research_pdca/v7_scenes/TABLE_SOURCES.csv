@@ -264,3 +264,98 @@ item_n,形=c_cf,research_pdca/v7_scenes/tables/step_ck_made.csv.gz,item_n,id,8e4
 入力:step_tr3_cols,,research_pdca/v7_scenes/tables/step_tr3_cols.csv.gz,使った,id,1cf40b770d8f9491b4ba30f33a25fa8226b3bbe31a32bb701b828b6a38d302b9,
 入力:step_tr5_k23,,research_pdca/v7_scenes/tables/step_tr5_k23.csv.gz,使った,id,d4933af903f1c5894fbb612283db8b1defb5289698da094bb0de06a1d7e7498c,
 入力:step_wk2_cols,,research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,使った,id,629c2089168b1d74e036725538479938590573a6561df35e80db49d9c5bda089,
+K01_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K01,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K02_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K02,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K03_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K03,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K05_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K05,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K06_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K06,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K07_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K07,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K08_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K08,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K09_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K09,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K10_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K10,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K13_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K13,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K14_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K14,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K15_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K15,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K17_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K17,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K18_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K18,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K20_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K20,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K22_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K22,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K23_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K23,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K24_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K24,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K25_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K25,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K27_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K27,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K28_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K28,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K31_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K31,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K33_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K33,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K34_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K34,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K36_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K36,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K38_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K38,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K39_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K39,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K40_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K40,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K41_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K41,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K42_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K42,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K43_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K43,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K44_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K44,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K45_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K45,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K29_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K29,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K30_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K30,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K52_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K52,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K53_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K53,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K54_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K54,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K56_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K56,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K57_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K57,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K47_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K47,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K48_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K48,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K49_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K49,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K50_理由,,research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,理由_言葉,id;項目=K50,b1508920c147c8615d0f8f3ef9b241b70cd021a3289d406211818d91874b4961,
+K01_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K05_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K06_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K07_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K09_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K13_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K14_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K22_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K23_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K27_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K40_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K43_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K45_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+逆の型_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+ax_fib_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+ax_flip_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K59_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K20_k28_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+ダイバ_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K33_逆向き_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問4_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K25_内訳,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+逆向きの足_line_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+届いた線_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+線なしの答え_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+損切りの位置_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+ax_pat_m162_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+axis_n_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+item_n_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問1_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問2_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問3_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問5_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+問6_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_上の足の向き_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_ダウの形_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_支え・抵抗_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_型_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_ローソク足_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_指標_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_ファンダ_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_損切りの位置_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+支え抵抗_三角の線も数える_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K49_ダウ場面だけ_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K49_line2_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_賛成の数_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_反対の数_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_分からない数_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K48_反対が0_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K47_ダウ形_前_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)
+K50_問1_前_理由,,,,,,使わない(数えるプログラム royal_count・step_ft_judge・step_pm_all・step_rv_tables も紙 step_fn_docs も読まない)

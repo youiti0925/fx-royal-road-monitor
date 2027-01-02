@@ -936,6 +936,8 @@ def sources(tab, P, ids, got, text_made_rows=None):
         src = "" if f is None else str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
         rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った(記録の列。○×に入れない)" if n in RECORD or n == NAMES or n in COMPARE else "使った", key="id",
                          sha256="" if f is None else hashlib.sha256(f.read_bytes()).hexdigest(), one_answer_reason=""))
+    if (tab / f"{SW.WORDS}.csv.gz").exists():                          # 理由・内訳の列の出どころ
+        rows += module(tab, "step_ck_plainwhy").source_rows(tab, [c for c in got], ROOT)
     out = (tab.parent if tab.name == "tables" else tab) / "TABLE_SOURCES.csv"
     pd.DataFrame(rows, columns="column,where,source,source_column,key,sha256,one_answer_reason".split(",")).to_csv(out, index=False)
     return out

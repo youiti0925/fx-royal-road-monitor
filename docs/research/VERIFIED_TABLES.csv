@@ -44,3 +44,4 @@ research_pdca/v7_scenes/tables/step_fp4_k40part.csv.gz,8ded0096858e6433,2027-01-
 research_pdca/v7_scenes/tables/step_fp4_d48.csv.gz,18fdd47ef705b522,2027-01-02T06:35:16,K24 と K40 が別の足の 79 行。AI が wk2 と gb5 から数え直して同じ 79 行、文の型 2 つを絵と照らした
 research_pdca/v7_scenes/tables/step_wd_words_v7.csv.gz,e447f987e5f224f2,2027-01-02T06:45:51,理由の文の最後の版(決め 83・85・86 と fs13 の決め 53 の文)。130140 行。AI が 7 場面の文と K09 の一度越えの 88 行の時刻・値段を gb5 と照らした
 research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fc88187f7909720e,2027-01-02T06:56:45,45 項目を本物で 1 つにつないだ表。AI が 18 項目を元の表と別の書き方で比べて違い 0・不具合の戻り 0・写しと 1 マスも違わない(368)
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,6bc67d3867904e64,2027-01-02T07:16:06,45 項目をつないだ表の、理由の文だけを 1 つの元(step_wd_words_v7)に替えた。AI 本人が照らして、答え 45 項目の違い 0・替わった列は理由の 40 列だけ・文の最後の答えと表の答えの違い 0(370)
