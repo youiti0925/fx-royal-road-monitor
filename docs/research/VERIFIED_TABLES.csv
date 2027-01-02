@@ -47,3 +47,4 @@ research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fc88187f7909720e,2027-01-02
 research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,6bc67d3867904e64,2027-01-02T07:16:06,45 項目をつないだ表の、理由の文だけを 1 つの元(step_wd_words_v7)に替えた。AI 本人が照らして、答え 45 項目の違い 0・替わった列は理由の 40 列だけ・文の最後の答えと表の答えの違い 0(370)
 research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,3d953f386ee6ea57,2027-01-02T08:17:20,"dw7 で作り直した印の表。別の人が 2,892 行×25 列を作り直して違い 0。今の 45 項目の表・場面の表と同じ列は違い 0(374)"
 research_pdca/v7_scenes/tables/step_fr8_cols.csv.gz,dbe95c24f2ad274f,2027-01-02T08:32:24,"K43 を決め 87(抜けた後の一番先から入る直前の戻りまで)で作り直した表。AI の別の計算 k43last と主 1,693 行で答え・深さとも違い 0。絵 FR8_K43_01〜04 を開いた(375)"
+research_pdca/v7_scenes/tables/step_sd_strict.csv.gz,5c676477e428047e,2027-01-02T08:47:21,"型の触れの幅を 4 分の 1 にした K38 の比べる列。別の人が幅の所を書き直して 2,892 行作り直し、答え・型の名前・理由とも違い 0。主で ○348→339(376)"
