@@ -1,599 +1,460 @@
-行番号,紙の文の頭,ファイル,文字列,数字,種類
-6,自分で線を引く時は、山(谷)どうしを20本以上離,v6/code/v6h.py,if abs(e - s) < 20: continue                     # 線の片端は窓の一番外の山/谷(K17)。どちら側の端でもよい(AI の読み方),20,控え
-6,自分で線を引く時は、山(谷)どうしを20本以上離,v6/code/v6h.py,if len(L) < 4: return None,4,控え
-6,自分で線を引く時は、山(谷)どうしを20本以上離,v6/code/v6h.py,if len(touches) < 2: continue,2,控え
-6,自分で線を引く時は、山(谷)どうしを20本以上離,v6/code/v6h.py,"tol = .25 * float(c.X[""atr""][tf][n - 1])",4分の1,控え
-7,戻りが「浅い」は普段の値幅の0.3倍、線の「そば,v7_scenes/code/step_dq2_k20.py,そば = 入る時の線の値段が入る値段から 5分足ATR×2 以内。深さ・まだ抜けていない は 0.3 本分で測る: 主 = 線の足の ATR(その足ごと)、別 = 入る時の 5分足 ATR。,0.3,控え
-7,戻りが「浅い」は普段の値幅の0.3倍、線の「そば,v7_scenes/code/step_dq2_k20.py,そば = 入る時の線の値段が入る値段から 5分足ATR×2 以内。深さ・まだ抜けていない は 0.3 本分で測る: 主 = 線の足の ATR(その足ごと)、別 = 入る時の 5分足 ATR。,2,控え
-8,役割が変わった線が「近い」は、1時間足の普段の値,v7_scenes/code/step_tr5_k23.py,"A1 = float(E.B5.N.read.atr_i(d, ""H1"", d.n_at(""H1"", T) - 1 - d.off.get(""H1"", 0)))",1,控え
-9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",3,控え
-9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,v7_scenes/code/step_ar_table.py,"LEAVE, MOMI, WIDE, CROSS_N = 1.0, 4, 1.0, 120",1,控え
-9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",0.3,控え
-9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,v7_scenes/code/step_tr5_k23.py,"out[""a""] = dict(px=round(px, 4), tf=stf, bits=line4(E, d, T, stf, px, np.datetime64(rec[""k23_line_t""], ""ns""), sg, stf))",4,控え
-10,線の「止まった」は、6本以内に普段の値幅の1倍は,v5/code/v5.py,"TOUCH_N, TOUCH_OUT = 6, 1.0    # 触れて N 本以内に、同じ側へ 足ATR×1.0 以上離れて終値 = 1回",6,控え
-10,線の「止まった」は、6本以内に普段の値幅の1倍は,v5/code/v5.py,"TOUCH_N, TOUCH_OUT = 6, 1.0    # 触れて N 本以内に、同じ側へ 足ATR×1.0 以上離れて終値 = 1回",1,控え
-11,型の点が「合う」は、普段の値幅の4分の1以内で前,v7_scenes/code/step_fb5.py,"return [any(kd == kk and abs(i - j) <= 2 and abs(p - pp) <= .25 * atr + 1e-9 for j, pp, kk in zz) for i, p, kd in pts]",4分の1,控え
-11,型の点が「合う」は、普段の値幅の4分の1以内で前,v7_scenes/code/step_fb5.py,"return [any(kd == kk and abs(i - j) <= 2 and abs(p - pp) <= .25 * atr + 1e-9 for j, pp, kk in zz) for i, p, kd in pts]",2,控え
-11,型の点が「合う」は、普段の値幅の4分の1以内で前,,,4分の3,控えなし
-12,抜けた後に戻ったと見る帯は、線の上下に普段の値幅,v7_scenes/code/step_fr5_brk.py,"z = C[""BARS""][atf]; return max(0.25 * float(z[""w""][int((z[""end""] <= T).sum()) - 1]), 0.01)",4分の1,控え
-12,抜けた後に戻ったと見る帯は、線の上下に普段の値幅,v7_scenes/code/step_fr5_brk.py,"z = C[""BARS""][atf]; return max(0.25 * float(z[""w""][int((z[""end""] <= T).sum()) - 1]), 0.01)",1,控え
-13,反転の足を探す所:帯まで来てから反転の足を待つ項,v7_scenes/code/step_gb5.py,73: 新しい列 線を終値で抜けた_新 = 戻りの先から 4時間足の値幅×0.25 以内の、4時間足600本・日足の山谷に、その足の終値で 1pip 以上抜けた物がある。,4分の1,控え
-13,反転の足を探す所:帯まで来てから反転の足を待つ項,v7_scenes/code/step_wk2.py,"j = d.n_at(""M5"", np.datetime64(T[:16], ""ns"")) - 1; o, h, l, c = (float(d.arr[""M5""][q][j]) for q in range(4))",1,控え
-13,反転の足を探す所:帯まで来てから反転の足を待つ項,v7_scenes/code/step_wk2.py,"A = k[""atr_pips""] / 100; iw = wick(o, h, l, c, -sg); r = iw / (A * 10000); head = f""入る直前の 5 分足 {str(d.end['M5'][j])[:16]}(UTC):""",5,控え
-13,反転の足を探す所:帯まで来てから反転の足を待つ項,v7_scenes/code/step_wk2.py,js = [j for j in js if not sg * (float(d.arr[tf][3][j]) - lf(int(np.flatnonzero(end == d.end[tf][j])[0]))) < -ww - 1e-9],3,控え
-13,反転の足を探す所:帯まで来てから反転の足を待つ項,v7_scenes/code/step_wk2.py,"tf = {""5分足"": ""M5"", ""15分足"": ""M15""}[g[""足の分足""]]; js = [int(np.searchsorted(d.end[tf], ns(g[""足の時刻""])))]",15,控え
-14,抜けた後の戻りの反転の足の決め方は1通り(下の反,v7_scenes/code/step_wk2.py,H = Path(__file__).resolve().parents[1],1,控え
-14,抜けた後の戻りの反転の足の決め方は1通り(下の反,v7_scenes/code/step_wk2.py,"j = d.n_at(""M5"", np.datetime64(T[:16], ""ns"")) - 1; o, h, l, c = (float(d.arr[""M5""][q][j]) for q in range(4))",4,控え
-15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,v7_reading/code/read.py,"return np.array([p for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]), .25 * A",4分の1,控え
-15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,v7_reading/code/read.py,"n = d.n_at(tf, T); o, h, l, c = d.arr[tf]; a, b, touches = int(ln[0]), int(ln[2]), list(ln[4])",4,控え
-15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,v7_reading/code/read.py,HERE = Path(__file__).resolve().parents[1],1,控え
-15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,v7_reading/code/read.py,"now_ret=round(float(st * (F - now) / size), 3), depth=round(float(st * (F - pb) / size), 3),",3,控え
-16,利確の先で大きいと見る線は、1時間足の小さい山谷,v7_scenes/code/step_fr_cols.py,"got = [(round(abs(p - tp) * 100, 1), ORDER.index(s), p) for p, s in ws if abs(p - tp) <= TOL + 1e-9]",1,控え
-16,利確の先で大きいと見る線は、1時間足の小さい山谷,v7_scenes/code/step_fr_cols.py,"return [(round(p, 3), s) for p, s in out]",3,控え
-16,利確の先で大きいと見る線は、1時間足の小さい山谷,v7_scenes/code/step_fr_cols.py,"else f""利確 {tp:.3f} の前後3pipsに日足・週足・4時間足の山谷も1円の節目も無い"")",4,控え
-17,支えと抵抗の入れ替わりは、出入りを3本あけて別と,v7_scenes/code/step_dv_k36turn.py,if k and j - ix[k - 1] < 3: groups[-1][1] = int(j),3,控え
-18,斜めの線の近さは、今の足の終値でなく、入る値段か,,,,数字なし
-19,帯の中か外かを見る値段は、戻りの深さの帯では入る,v7_scenes/code/step_gb5.py,"JT = {""5分足"": ""M5"", ""15分足"": ""M15""}",5,控え
-20,帯の端ちょうどの終値は、丸めずに小数のまま比べる,,,,数字なし
-21,隣り合う2本の足の山谷は、1回の触れと数える。,,,2,控えなし
-21,隣り合う2本の足の山谷は、1回の触れと数える。,v7_scenes/code/step_tr3_cols.py,return 0 if not len(hit) else 1 + int((np.diff(hit) > gap).sum()),1,控え
-22,0.001円ちょうどの差は超えたにしない。,v7_scenes/code/step_tr3_cols.py,"old = ""cross = bool((ob > .001).any()); aft = bool((oa > .001).any() or ol > .001)""; assert src.count(old) == 1",0.001,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,v7_scenes/code/step_gb2.py,1 4時間足の戻りの帯は K31 の部品1つ(始点の取り直し・失効・足1本より短い波は使わない)。2 日足も同じ決まり(近さ=日足ATRの半分、触れ=15分足144本以内。AIの仮)。,4,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,v7_scenes/code/step_gb2.py,"if tf == ""H4"" and look == 60: look = 600; calls[0] += 1",600,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",1,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,v7_reading/code/read.py,"LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)",240,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,v7_scenes/code/step_gb2.py,3 失効は終値で78.6%超えだけ(ひげの × をやめる)。4 K40 は入る直前の戻り(K24 と同じ範囲)の反転の足。5 4時間足の線=600本の中のまだ越えられていない山谷+役割が変わった線(K36)。,3,控え
-23,役割が変わった線の帯は4時間足600本・1時間足,,,1.5,控えなし
-24,値段の差が0.0006円未満の同じ種類の線は、一,v7_scenes/code/step_af_table.py,"same = g[g.type.isin([""4""] if flat[0].type == ""4"" else [""2"", ""3""]) & ((g.line_px.astype(float) - px).abs() < 6e-4)]",0.0006,控え
-25,触れの間に離れた幅が普段の値幅の2倍に届かなけれ,v7_scenes/code/step_bc5_table.py,通り過ぎた幅が その1本前の足の ATR(線の足)×1.0(nowick1)または ×0.5(nowick05)を超える。2本以上かけて付けた山谷は除かない。,2,控え
-25,触れの間に離れた幅が普段の値幅の2倍に届かなけれ,v7_scenes/code/step_bc4_table.py,"p = out[-1][-1]; gap = np.abs(cl[p[""last""] + 1:c[""first""]] - px)",1,控え
-26,線で止まったと数えるのは、普段の値幅の0.5倍以,v7_scenes/code/step_bc2_table.py,"KS = ((""k05"", .5), (""k10"", 1.0))",0.5,控え
-27,一瞬のひげ1本が線を普段の値幅の1.0倍より超え,v7_scenes/code/step_bc5_table.py,"WS = ((""1"", 1.0), (""05"", 0.5))",1,控え
-27,一瞬のひげ1本が線を普段の値幅の1.0倍より超え,v7_scenes/code/step_bc5_table.py,"WS = ((""1"", 1.0), (""05"", 0.5))",1.0,控え
-28,同じ抜けからの行はまとめない。同じ向きを持ってい,v7_scenes/code/step_bn_events.py,hit = [g for g in open_[r.side] if abs(r.line_px - g[1]) <= band + EPS],1,控え
-29,引ける線は、触れ2回以上か、幅の中の山谷2個以上,v7_scenes/code/step_dq2_k20.py,そば = 入る時の線の値段が入る値段から 5分足ATR×2 以内。深さ・まだ抜けていない は 0.3 本分で測る: 主 = 線の足の ATR(その足ごと)、別 = 入る時の 5分足 ATR。,2,控え
-30,キリ番などの壁までがちょうど普段の値幅の3倍なら,v7_scenes/code/step_dw6_k10.py,"ans = lambda x: ""×"" if sg * (x[0] - E) <= 3 * a + EPS else ""○""",3,控え
-31,急な下げと上げが同じ大きさの時は急落とする(1本,v7_scenes/code/step_tr_k06k01.py,"i_f, i_r = int(h[:jf + 1].argmax()), int(l[:jr + 1].argmin())",1,控え
-34,水平の線を拾うのは、4時間足60本・1時間足24,,,4,控えなし
-34,水平の線を拾うのは、4時間足60本・1時間足24,v7_reading/code/read.py,"LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)",60,控え
-34,水平の線を拾うのは、4時間足60本・1時間足24,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",1,控え
-34,水平の線を拾うのは、4時間足60本・1時間足24,v7_reading/code/read.py,"LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)",240,控え
-34,水平の線を拾うのは、4時間足60本・1時間足24,,,15,控えなし
-34,水平の線を拾うのは、4時間足60本・1時間足24,v7_reading/code/read.py,"LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)",960,控え
-35,大きい波の始まりは250本の中(500本・100,v7_reading/code/read.py,BIG_LOOK = 250                              # 始点を探す本数。○ の絵を作った時の数(数字は AI の案),250,控え
-35,大きい波の始まりは250本の中(500本・100,v7_reading/code/read.py,"WIDE_LOOK = (500, 1000)                     # D39: 始点を探す範囲を広げて比べる本数(指示の数)",500,控え
-35,大きい波の始まりは250本の中(500本・100,v7_reading/code/read.py,"WIDE_LOOK = (500, 1000)                     # D39: 始点を探す範囲を広げて比べる本数(指示の数)",1000,控え
-35,大きい波の始まりは250本の中(500本・100,v7_reading/code/read.py,一番低い所(下げは高い所)。triple2_draft/code_round2/draw_round2.py の waves() と同じ。値段と時刻は5分足で細かくする,5,控え
-35,大きい波の始まりは250本の中(500本・100,v7_scenes/code/step_fr8.py,"low, verb = (""押し安値"", ""割"") if sg > 0 else (""戻り高値"", ""越え""); foot = dict(M5=""5分足"", M15=""15分足"")[tf]",15,控え
-36,斜めの線を引く範囲は210本・120本・60本。,v6/code/v6h.py,"WINDOWS = (210, 120, 60)                                    # 持ち主の線の窓(v4.tlines と同じ)",210,控え
-36,斜めの線を引く範囲は210本・120本・60本。,v6/code/v6h.py,"WINDOWS = (210, 120, 60)                                    # 持ち主の線の窓(v4.tlines と同じ)",120,控え
-36,斜めの線を引く範囲は210本・120本・60本。,v6/code/v6h.py,"WINDOWS = (210, 120, 60)                                    # 持ち主の線の窓(v4.tlines と同じ)",60,控え
-36,斜めの線を引く範囲は210本・120本・60本。,v7_reading/code/read.py,"LINE_BACK, DOUBLE_ATR = 24, 0.5",24,控え
-37,昔の山谷(利確の壁)は、日足は持っている全部(ま,v7_scenes/code/step_cy_build.py,壁(入る時刻までに右側の足が閉じて決まった物だけ): 日足・週足の山谷(stops.dw_swings。K10 と同じ一覧)、越えられていない1時間足・4時間足・日足の山谷(日足は持っている全部の期間)と1時間足の小さい山谷,4,控え
-37,昔の山谷(利確の壁)は、日足は持っている全部(ま,v7_scenes/code/step_cy_build.py,"if abs(tp - float(r.target)) > 1e-6 or kind != r.target_kind: bad.append((r.id, tp, r.target))",600,控え
-38,抜けて戻るのは5分足48本まで待つ。入る形ができ,,,5,控えなし
-38,抜けて戻るのは5分足48本まで待つ。入る形ができ,v7_items/code/after_break.py,MAX_BARS = 48,48,控え
-38,抜けて戻るのは5分足48本まで待つ。入る形ができ,v7_scenes/code/step_bj_table.py,"PIP, EPS, WAIT_MIN = .01, 1e-9, 30",30,控え
-39,抜ける前の「ため」は、直前10本の幅がその前10,v7_scenes/code/step_fr5_brk.py,"wid = lambda a, b: float(h[a:b].max() - l[a:b].min()); ratio = round(wid(ref - 10, ref) / wid(ref - 20, ref - 10), 3)",10,控え
-39,抜ける前の「ため」は、直前10本の幅がその前10,v7_items/code/items.py,"near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]",100,控え
-39,抜ける前の「ため」は、直前10本の幅がその前10,v7_items/code/items.py,"near = [q for q in confirmed(d, tf, sg > 0, ref) if q >= ref - 100 and abs(d.arr[tf][1 if sg > 0 else 2][q] - lv) <= .5 * A + EPS]",0.5,控え
-40,型の点は、型の一番古い点の20本前からの左右2本,v7_scenes/code/step_fb5.py,"s = max(0, first - 20); _, h, l, c = (v[s:n] for v in d.arr[tf])",20,控え
-40,型の点は、型の一番古い点の20本前からの左右2本,v7_scenes/code/step_fb5.py,"return [any(kd == kk and abs(i - j) <= 2 and abs(p - pp) <= .25 * atr + 1e-9 for j, pp, kk in zz) for i, p, kd in pts]",2,控え
-41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,v7_scenes/code/step_gb2.py,"(f""帯まで{JA[tf]}ATRの半分より遠い"", float(f""{dist / tfatr:.2f}"") <= .5 + 1e-9), (f""帯に触れたのが15分足{FRESH[tf]}本より前"", fresh), (""帯の向こう側に抜けたまま"", inside or turned)) if not ok]",15,控え
-41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,v7_scenes/code/step_gb2.py,"UNIT = dict(H4=48, D=288); FRESH = dict(H4=24, D=144); JA = dict(H4=""4時間足"", D=""日足"")",24,控え
-41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,v7_scenes/code/step_gb2.py,"ax.plot([k - a, k - a], [l[k - a], h[k - a]], color=""black"", lw=2.5)",250,控え
-41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,v7_scenes/code/step_gb2.py,"if BD.I.void_at(dict(d=d, R=dict(T=str(T)[:19])), w, tf) is not None: o[""why""] = ""失効(終値で78.6%より深く戻した)""; return o",78.6,控え
-42,斜めの線を読む範囲は24本、首の高さの差は普段の,v7_reading/code/read.py,"LINE_BACK, DOUBLE_ATR = 24, 0.5",24,控え
-42,斜めの線を読む範囲は24本、首の高さの差は普段の,v7_scenes/code/step_fs2.py,"_a, _t, _e, pole, back = DS.flag_parts(d, t[""tf""], q[""shape""], t[""name""], T); why = f""旗の柱の戻りが {100 * back / pole if pole else 999:.0f}%(100%まで)""",100,控え
-43,「普段の値幅」は直近14本の値幅をならした物。三,,,14,控えなし
-43,「普段の値幅」は直近14本の値幅をならした物。三,,,2,控えなし
-43,「普段の値幅」は直近14本の値幅をならした物。三,v6/code/v6h.py,"if span < 10: return ""なし"", None",10,控え
-44,線の触れは6時間ぶんで1まとまり(4時間足だけは,v7_scenes/code/step_af_table.py,"W6 = {""M15"": 24, ""H1"": 6, ""H4"": 2}",6,控え
-44,線の触れは6時間ぶんで1まとまり(4時間足だけは,v7_scenes/code/step_bc2_table.py,"side = np.where(x > read.Z, 1, np.where(x < -read.Z, -1, 0)); dist = np.abs(x); w = AF.W6[tf]",1,控え
-44,線の触れは6時間ぶんで1まとまり(4時間足だけは,v7_scenes/code/step_af_table.py,"PERH = {""M15"": 4, ""H1"": 1, ""H4"": .25}",4,控え
-44,線の触れは6時間ぶんで1まとまり(4時間足だけは,v7_scenes/code/step_af_table.py,"W6 = {""M15"": 24, ""H1"": 6, ""H4"": 2}",2,控え
-44,線の触れは6時間ぶんで1まとまり(4時間足だけは,,,8,控えなし
-45,線の抜けは、2時間以内(15分足8本)の行き来を,v7_scenes/code/step_bc3_table.py,if start is None or i - start > int(2 * AF.PERH[tf]): k += 1; start = i,2,控え
-45,線の抜けは、2時間以内(15分足8本)の行き来を,,,15,控えなし
-45,線の抜けは、2時間以内(15分足8本)の行き来を,,,8,控えなし
-45,線の抜けは、2時間以内(15分足8本)の行き来を,v7_scenes/code/step_bc3_table.py,"side = np.where(x > read.Z, 1, np.where(x < -read.Z, -1, 0)); at = np.flatnonzero(side != 0); s = side[at]",1,控え
-46,1時間足4本の終値が続けて線の向こうなら、抜けた,v7_scenes/code/step_as_table.py,b = sg * (c[h0 - 1:n1] - edge) > Z + EPS,1,控え
-46,1時間足4本の終値が続けて線の向こうなら、抜けた,v7_scenes/code/step_as_table.py,"C += [(h0 + int(i), e1[h0 + int(i)], ""1時間足4本"") for i in np.flatnonzero(~b[:-4] & b[1:-3] & b[2:-2] & b[3:-1] & b[4:])]",4,控え
-49,二つの山(底)は4本以上離れ、高さの差が普段の値,v7_reading/code/read.py,if e - a >= 4 and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:,4,控え
-49,二つの山(底)は4本以上離れ、高さの差が普段の値,v7_reading/code/read.py,"LINE_BACK, DOUBLE_ATR = 24, 0.5",0.5,控え
-49,二つの山(底)は4本以上離れ、高さの差が普段の値,,,5,控えなし
-49,二つの山(底)は4本以上離れ、高さの差が普段の値,v7_reading/code/read.py,"f1_upper=int(bool((np.abs(UP - L) <= UPW + EPS).any())), f2_touch3=int(len(got) >= 3), f3_round=int(abs(L - np.round(L)) <= .20 + EPS))",20,控え
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,v7_scenes/code/step_fs11.py,"diff, depth, inner = e[""k34""]; a = diff <= .5 + 1e-9; b = depth >= 1.5 - 1e-9; k = inner is not None and inner >= .5",1.5,控え
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,,,2,控えなし
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,,,301,控えなし
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,,,62,控えなし
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,v7_scenes/code/step_fs11.py,"head = o[""why""][""K34""].split(""。"", 1)[0]",1,控え
-50,二つの山の型は、間の振れが普段の値幅の1.5倍以,,,39,控えなし
-51,波の6割1分8厘より深く戻したら「様子見」。,,,6,控えなし
-51,波の6割1分8厘より深く戻したら「様子見」。,v7_reading/code/read.py,"if len(q) < 2 or step(p[q[0]], p[q[1]]) != sg: return False",1,控え
-51,波の6割1分8厘より深く戻したら「様子見」。,,,8,控えなし
-52,型の「平ら」は、2本の線がそろった時から抜けた時,v7_scenes/code/step_cc_neck.py,"mu, ml = (float(ln[3] * (ln[2] - ln[0])) for ln in (U, Dn))",2,控え
-52,型の「平ら」は、2本の線がそろった時から抜けた時,v7_scenes/code/step_cc_neck.py,"u, l = (0 if abs(v) <= 0.1 * H + EPS else 1 if v > 0 else -1 for v in (mu, ml))",1,控え
-53,三角の線:右端の幅が左端の75%以下ならすぼまる,v6/code/v6h.py,"conv, par = wn <= .75 * w0 + EPS, .75 * w0 < wn <= 1.25 * w0",75,控え
-53,三角の線:右端の幅が左端の75%以下ならすぼまる,v6/code/v6h.py,"conv, par = wn <= .75 * w0 + EPS, .75 * w0 < wn <= 1.25 * w0",125,控え
-53,三角の線:右端の幅が左端の75%以下ならすぼまる,v6/code/v6h.py,"h, l = c.arr[tf][1], c.arr[tf][2]",1,控え
-53,三角の線:右端の幅が左端の75%以下ならすぼまる,v6/code/v6h.py,slope = lambda s: 0 if abs(s * span) <= .25 * w0 else int(np.sign(s)),25,控え
-53,三角の線:右端の幅が左端の75%以下ならすぼまる,v6/code/v6h.py,"TREND_LOOK_MIN, SHORT_FLAG = 2.0, 100",100,控え
-54,三尊の「はっきりした形」は、頭が肩より普段の値幅,v7_scenes/code/step_cc_neck.py,"mx = float(x[j]); win = x[max(0, a - 20):b + 1]; over = np.flatnonzero(win > mx + EPS)",20,控え
-55,ローソク足の形は、ピンバーと呼ぶひげは実体の2倍,v7_scenes/code/step_fs5.py,"if key[0] == ""線"": out[""px""] = (float(read.v6h.at(key[2], d.n_at(key[1], T))), ""抜けた線の入る時刻の値"")",2,控え
-55,ローソク足の形は、ピンバーと呼ぶひげは実体の2倍,v7_scenes/code/step_fs11.py,"head = o[""why""][""K34""].split(""。"", 1)[0]",1,控え
-55,ローソク足の形は、ピンバーと呼ぶひげは実体の2倍,v7_reading/code/read.py,"P = sorted(q for q in pivots(d, tf)[0 if sg > 0 else 1] if q + WING[tf] <= n - 1 and q >= n - 210)",210,控え
-55,ローソク足の形は、ピンバーと呼ぶひげは実体の2倍,v7_scenes/code/step_fs11.py,"diff, depth, inner = e[""k34""]; a = diff <= .5 + 1e-9; b = depth >= 1.5 - 1e-9; k = inner is not None and inner >= .5",1.5,控え
-55,ローソク足の形は、ピンバーと呼ぶひげは実体の2倍,v7_scenes/code/step_fs11.py,"diff, depth, inner = e[""k34""]; a = diff <= .5 + 1e-9; b = depth >= 1.5 - 1e-9; k = inner is not None and inner >= .5",0.5,控え
-56,抜けを確かめる大きい足は、抜けてから入るまでのど,,,,数字なし
-57,反転の足は、ひげが実体の半分以上でよいのは、抜け,v7_scenes/code/step_wk2.py,"if k[""colour""] == sg and k[""body""] >= 2 - EPS: out.append((j, ""c""))",2,控え
-57,反転の足は、ひげが実体の半分以上でよいのは、抜け,v7_scenes/code/step_wk2.py,"if sg * (near[j] - line(j)) <= w + EPS and sg * (c[j] - line(j)) > w + EPS and wk > EPS and wk >= 0.5 * body - EPS: out.append((j, ""a""))",0.5,控え
-57,反転の足は、ひげが実体の半分以上でよいのは、抜け,v7_scenes/code/step_wk2.py,"j = d.n_at(""M5"", np.datetime64(T[:16], ""ns"")) - 1; o, h, l, c = (float(d.arr[""M5""][q][j]) for q in range(4))",1,控え
-58,旗の柱は、普段の値幅の0.8倍で描く折れ線で、1,,,0.8,控えなし
-58,旗の柱は、普段の値幅の0.8倍で描く折れ線で、1,,,170,控えなし
-59,型の点を確かめる折れ線は、普段の値幅の0.8倍以,v7_scenes/code/step_fb5.py,"if abs(p - pp) >= .8 * atr: kept.append((j, p, kind))",0.8,控え
-60,型の2本の線は、そろった後に上下それぞれ2点以上,v7_scenes/code/step_ds_cols.py,"u = [int(np.searchsorted(d.end[tf], np.datetime64(t, ""ns""), ""left"")) for t in s[key]]; px = d.arr[tf][1 if up else 2]; add = []",2,控え
-61,三角と旗は重なり10本以上で、上下に触れが1点以,v6/code/v6h.py,"if span < 10: return ""なし"", None",10,控え
-61,三角と旗は重なり10本以上で、上下に触れが1点以,v7_reading/code/read.py,"q, pick, name = first, 1, NO_NAME",1,控え
-64,週・日・4時間・1時間足は左右5本、15分・5分,v7_scenes/code/step_ba3_table.py,"for tf, src in ((""H1"", ""1時間足の山谷""), (""H4"", ""4時間足の山谷""), (""D"", ""日足の山谷""), (""H1s"", ""1時間足の小さい山谷"")):",4,控え
-64,週・日・4時間・1時間足は左右5本、15分・5分,v7_scenes/code/step_ba3_table.py,"for tf, src in ((""H1"", ""1時間足の山谷""), (""H4"", ""4時間足の山谷""), (""D"", ""日足の山谷""), (""H1s"", ""1時間足の小さい山谷"")):",1,控え
-64,週・日・4時間・1時間足は左右5本、15分・5分,v7_reading/code/read.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",5,控え
-64,週・日・4時間・1時間足は左右5本、15分・5分,,,15,控えなし
-64,週・日・4時間・1時間足は左右5本、15分・5分,v7_reading/code/read.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",2,控え
-65,入る所の山と谷は、1分足の左右2本で決める。型の,v7_scenes/code/step_bj_e2.py,return x[p] > x[p - 1] and x[p] > x[p - 2] and x[p] >= x[p + 1] and x[p] >= x[p + 2],1,控え
-65,入る所の山と谷は、1分足の左右2本で決める。型の,v7_scenes/code/step_bj_e2.py,return x[p] > x[p - 1] and x[p] > x[p - 2] and x[p] >= x[p + 1] and x[p] >= x[p + 2],2,控え
-65,入る所の山と谷は、1分足の左右2本で決める。型の,,,3,控えなし
-65,入る所の山と谷は、1分足の左右2本で決める。型の,,,1690,控えなし
-65,入る所の山と谷は、1分足の左右2本で決める。型の,,,123,控えなし
-66,型の点を確かめる骨組みの山谷だけは、前後2本を合,v7_scenes/code/step_fs4.py,"n = d.n_at(t[""tf""], _T); pts = t[""pts""]; sk = B5.skel(DR, d, t[""tf""], n, min(p[0] for p in pts), 2); hit = sum(B5.flags(sk[0], pts, sk[3]))",2,控え
-66,型の点を確かめる骨組みの山谷だけは、前後2本を合,v6/code/v6h.py,"m = s.rolling(5, center=True).max().values",5,控え
-66,型の点を確かめる骨組みの山谷だけは、前後2本を合,wave2/code/old_port.py,"def swings(pr, s, e, lb=3, min_prom=0.3):",0.3,控え
-69,5分足が線の外へ戻って閉じるまでは入らない。先に,,,5,控えなし
-69,5分足が線の外へ戻って閉じるまでは入らない。先に,v7_scenes/code/step_bj_e2.py,if h < p and cl[h + 1:p + 1].max() <= hi[h] + EPS:      # 押しより前に終値で越えていない山のうち、一番新しい物,1,控え
-69,5分足が線の外へ戻って閉じるまでは入らない。先に,v7_scenes/code/step_bj_e2.py,p = k - 2                                   # この足が閉じた時に確定する山谷,2,控え
-69,5分足が線の外へ戻って閉じるまでは入らない。先に,,,2487,控えなし
-69,5分足が線の外へ戻って閉じるまでは入らない。先に,,,1424,控えなし
-70,山を越えた後に値段が山の下へ戻っていても入る(2,,,2575,控えなし
-70,山を越えた後に値段が山の下へ戻っていても入る(2,,,65,控えなし
-71,1分足が無い時は次にある足で入る(6場面、最大4,,,1,控えなし
-71,1分足が無い時は次にある足で入る(6場面、最大4,,,6,控えなし
-71,1分足が無い時は次にある足で入る(6場面、最大4,,,4,控えなし
-72,三角の「次の足も同じ向き」は、次の5分足の終値が,,,5,控えなし
-72,三角の「次の足も同じ向き」は、次の5分足の終値が,v7_scenes/code/step_cx2_tri_confirmed.py,"return ""確かになった"", sg, i, i + 1",1,控え
-73,流れの始まりは、途中でもっと先の値段が付いたら、,,,,数字なし
-74,押し安値を割ったかは、場面の足(5分か15分)で,v7_scenes/code/step_fr8.py,"low, verb = (""押し安値"", ""割"") if sg > 0 else (""戻り高値"", ""越え""); foot = dict(M5=""5分足"", M15=""15分足"")[tf]",5,控え
-74,押し安値を割ったかは、場面の足(5分か15分)で,v7_scenes/code/step_fr8.py,"low, verb = (""押し安値"", ""割"") if sg > 0 else (""戻り高値"", ""越え""); foot = dict(M5=""5分足"", M15=""15分足"")[tf]",15,控え
-74,押し安値を割ったかは、場面の足(5分か15分)で,,,2575,控えなし
-74,押し安値を割ったかは、場面の足(5分か15分)で,,,807,控えなし
-74,押し安値を割ったかは、場面の足(5分か15分)で,v7_scenes/code/step_fr8.py,"HERE = Path(__file__).resolve().parents[1]; TAB = HERE / ""tables""; ROOT = HERE.parents[1]",1,控え
-75,どの項目でも「場面の足」は、場面を見つけた時の足,v7_scenes/code/step_fr8.py,"HERE = Path(__file__).resolve().parents[1]; TAB = HERE / ""tables""; ROOT = HERE.parents[1]",1,控え
-75,どの項目でも「場面の足」は、場面を見つけた時の足,v7_scenes/code/step_fr8.py,"W = load(""k14w"", HERE / ""code/step_fa2_k14w.py""); m1, c = A.S.load(A.A.CACHE); assert str(m1.t.max()) < ""2024-02-01""; d = A.read.prep(c)",2,控え
-76,型の首と、役割が変わった線が同じ線でも、根拠は2,v7_scenes/code/step_ck_stage2.py,"need(r, ""K53"", ""2倍以上"", ""入る値段"", ""損切り"", ""利確"", ""倍率"")",2,控え
-76,型の首と、役割が変わった線が同じ線でも、根拠は2,v7_scenes/code/step_ck_stage2.py,"return n, f""軸{n}/3(戻りの帯{f}・型{p}・役割の線{l}。項目○で入る値段から1時間足ATR {r['軸_ATRpips']}pips以内)""",1,控え
-80,戻りの帯は、終値で78.6%を超えて戻した時だけ,v7_scenes/code/step_gb2.py,"if BD.I.void_at(dict(d=d, R=dict(T=str(T)[:19])), w, tf) is not None: o[""why""] = ""失効(終値で78.6%より深く戻した)""; return o",78.6,控え
-81,上の足(4時間足)の向きが入る向きと逆の時は、4,v7_scenes/code/step_gb5.py,72: 4時間足の戻りの帯は、K08 が見る 4時間足の向き(step_bh_table.bar_cols の k08_h4_flow)が入る向きと逆なら「波が入る向きに無い」。,4,控え
-82,上の足の線は、4時間足600本の中の、まだ越えら,v7_scenes/code/step_gb5.py,"for tf, ls, name in ((""H4"", L4_, ""4時間足の線""), (""D"", LD_, ""日足の山谷"")):",4,控え
-82,上の足の線は、4時間足600本の中の、まだ越えら,v7_scenes/code/step_gb2.py,"return [(float(d.arr[""H4""][1 if s > 0 else 2][q]), s, q) for P, s in zip(read.pivots(d, ""H4""), (1, -1)) for q in sorted(P) if n - 600 <= q and q + read.WING[""H4""] <= n - 1]",600,控え
-83,上の足の線が「越えられた」は、4時間足・日足の終,,,4,控えなし
-83,上の足の線が「越えられた」は、4時間足・日足の終,v7_scenes/code/step_gb2.py,"c = d.arr[tf][3][q + 1:d.n_at(tf, T)]",1,控え
-83,上の足の線が「越えられた」は、4時間足・日足の終,,,2,控えなし
-84,日足の線も4時間足と同じく、終値でまだ越えられて,v7_scenes/code/step_gb4_roleD.py,"if int((np.diff(sd) != 0).sum()) >= 4: word = ""×""; info[""why""] = ""もみ合い""",4,控え
-84,日足の線も4時間足と同じく、終値でまだ越えられて,v7_scenes/code/step_gb5.py,if q >= 2: S1 = end5[q],2,控え
-85,2本の線の型の抜けは、線が引けた時より前の抜けか,v7_scenes/code/step_fs11.py,"return min(old, int(np.searchsorted(d.end[""M5""], d.end[tf][max(int(ln[2]) - 1, 0)], ""right"")))",2,控え
-86,抜けが決まった足は、普段の値幅の0.3倍外で閉じ,v7_scenes/code/step_fr7_cols.py,if out(j) >= 0.3 * float(A[j]) - EPS:,0.3,控え
-87,型の首の抜けも、線と同じく5分足の終値と5分足の,,,5,控えなし
-88,間の深さは、型の完成や形の答えには入れない(深さ,,,,数字なし
-89,戻りの帯は1つの部品を使い回し、日足の帯も根拠の,v7_scenes/code/step_gb2.py,"return dict(w, start_px=start, start_t=str(t[j])[:16], depth=round(float(st * (Fp - pb) / size), 3), band_lo_px=band[0], band_hi_px=band[1]), True",1,控え
-90,越えたは5分足の終値も見る。抜けの始まりと戻りの,v7_scenes/code/step_fs11.py,"n = d.n_at(tf, np.datetime64(e[""brk_t""], ""ns"") - np.timedelta64(5, ""m""))",5,控え
-90,越えたは5分足の終値も見る。抜けの始まりと戻りの,v7_scenes/code/step_fs11.py,"e = read.state_of(xd, T, tf, ln, s, int(ln[2]) + read.WING[tf] + 1)",1,控え
-91,逆向きの型にも味方と同じ形の条件を当て、2本が交,v7_scenes/code/step_fs4.py,"if o[""after""]: return NG, f""三角が終わった後の抜け({hm(brk)}。2本が交わった後)"", None",2,控え
-92,役割が変わった線の近さは入る値段から帯の端まで測,v7_scenes/code/step_tr5_k23.py,"A1 = float(E.B5.N.read.atr_i(d, ""H1"", d.n_at(""H1"", T) - 1 - d.off.get(""H1"", 0)))",0,控え
-92,役割が変わった線の近さは入る値段から帯の端まで測,v7_scenes/code/step_tr5_k23.py,"A1 = float(E.B5.N.read.atr_i(d, ""H1"", d.n_at(""H1"", T) - 1 - d.off.get(""H1"", 0)))",1,控え
-92,役割が変わった線の近さは入る値段から帯の端まで測,v7_scenes/code/step_tr_k06k01.py,a = n - (24 - forming),24,控え
-92,役割が変わった線の近さは入る値段から帯の端まで測,v7_scenes/code/step_tr5_k23.py,"c = B5.count5(d, T, tf, px, lt, sg, stf or tf)[0]; n = int(c[""n_1_k05""]); f2, f5 = E.f1(d, T, tf, float(px), 2), E.f1(d, T, tf, float(px), 5)",5,控え
-93,ダウの向きは1つにまとめる。週足の山谷は200本,v7_stops/code/stops.py,"got += [dict(px=float(p), name=name, tf=tf, q=a + i, side=1 if float(p) == float(h[i]) else -1)",1,控え
-93,ダウの向きは1つにまとめる。週足の山谷は200本,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",200,控え
-93,ダウの向きは1つにまとめる。週足の山谷は200本,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",2,控え
-93,ダウの向きは1つにまとめる。週足の山谷は200本,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",5,控え
-93,ダウの向きは1つにまとめる。週足の山谷は200本,,,12,控えなし
-94,線が一番急か一番外かを比べる相手からは、終値で割,,,,数字なし
-95,平均線の並びが入る向きと逆なら平均線は味方と数え,,,2,控えなし
-96,支えの帯は1本ずつ見て、抜ける前に2回以上止まっ,v7_scenes/code/step_gb4_roleD.py,"for j in range(bi + 1, n):",1,控え
-96,支えの帯は1本ずつ見て、抜ける前に2回以上止まっ,v7_scenes/code/step_tr5_k23.py,"M = rd(""step_dw7_main.csv.gz"").set_index(""id"", drop=False); assert len(M) == 2892 and M[""入る時刻_utc""].max() < ""2024-02-01""",2,控え
-97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,,,,数字なし
-98,抜けの確かめは5分足。利確の前後3 pipsの大,v7_scenes/code/step_dt_k33.py,"name, neck, av, at, bv, bt = m[1], float(m[2]), float(m[3]), m[4], float(m[5]), m[6]",5,控え
-98,抜けの確かめは5分足。利確の前後3 pipsの大,v7_scenes/code/step_dt_k33.py,"name, neck, av, at, bv, bt = m[1], float(m[2]), float(m[3]), m[4], float(m[5]), m[6]",3,控え
-98,抜けの確かめは5分足。利確の前後3 pipsの大,v7_scenes/code/step_tr3_cols.py,"差を 0.0001 円に丸めてから比べると 0.00103 円のような本当に超えた物まで「超えない」になる(X6660・X6662・X6663)ので、丸めない。""""""",0.0001,控え
-99,流れが明確かは、流れと山谷の形が同じ向きなら合格,,,,数字なし
-100,日足の役割が変わった帯も、ほかの帯と同じ決まりで,v7_scenes/code/step_gb4_roleD.py,"if len(st) < 2: base = ""×""; info[""why""] = ""止まり不足""",2,控え
-101,プログラムにだけあった細かい決めは、文に書き写し,,,,数字なし
-102,帯の前の抜けは、帯の山谷が決まる前も含め、見る本,,,,数字なし
-103,線から離れたは、確かめた足か後の足が、帯の外で閉,,,,数字なし
-104,止まりは3本より近い触れを1回とし、切る前の足で,v7_scenes/code/step_gb4_roleD.py,if G_ and j - G_[-1][1] < 3: G_[-1][1] = j,3,控え
-104,止まりは3本より近い触れを1回とし、切る前の足で,v7_scenes/code/step_gb4_roleD.py,"k = int(np.searchsorted(near, b, ""left"")) - 1",1,控え
-105,使う抜けも、見る本数の初めから探す(入る時刻まで,,,,数字なし
-106,抜けた後、帯の外で1本閉じれば離れたと数える(離,v7_scenes/code/step_fr7_cols.py,if j + 1 < n and sg * (c[j + 1] - c[j]) > EPS: dec = j; break,1,控え
-107,帯の幅は線の足(水平の線は5分足)、戻りの深さは,,,5,控えなし
-110,急落は、直近24時間の下げが普段の値幅の3倍以上,v7_scenes/code/step_tr_k06k01.py,"n = n_at(H1, T); last = H1[""end""][n - 1]; ref = last - np.timedelta64(24, ""h"")",24,控え
-110,急落は、直近24時間の下げが普段の値幅の3倍以上,v7_scenes/code/step_bh_table.py,"for days, bars in ((3, 72), (5, 120)):",3,控え
-110,急落は、直近24時間の下げが普段の値幅の3倍以上,v7_scenes/code/step_bh_table.py,"for days, bars in ((3, 72), (5, 120)):",5,控え
-111,キリ番までの近さは、場面の足(5分か15分)の普,,,5,控えなし
-111,キリ番までの近さは、場面の足(5分か15分)の普,,,15,控えなし
-111,キリ番までの近さは、場面の足(5分か15分)の普,v7_scenes/code/step_dw6_k10.py,"ans = lambda x: ""×"" if sg * (x[0] - E) <= 3 * a + EPS else ""○""",3,控え
-112,指標は、直近120本の下2割なら「待ち」、48本,missing_items/code/items.py,"I = indicators(x); w = I[""width""].iloc[-120:]",120,控え
-112,指標は、直近120本の下2割なら「待ち」、48本,missing_items/code/items.py,"return dict(s20=s20, s75=s75, up=s20 + 2 * sd, dn=s20 - 2 * sd, up1=s20 + sd, dn1=s20 - sd, width=4 * sd / s20,",2,控え
-112,指標は、直近120本の下2割なら「待ち」、48本,missing_items/code/items.py,"(""A11"", ""K28 抜けは直近48本の中の一番新しいものを見る。48本より前に抜けて今も線の先なら不明"", ""24本 / 96本""),",48,控え
-112,指標は、直近120本の下2割なら「待ち」、48本,missing_items/code/items.py,"st = ""スクイーズ"" if pct <= 20 else ""トレンド"" if order else ""レンジ"" if eff <= .20 else ""不明""",0.2,控え
-112,指標は、直近120本の下2割なら「待ち」、48本,,,10,控えなし
-113,指標は、発表の前後60分を避ける印にする(資料に,v7_scenes/code/step_dw6_k03_by_designer.py,会見 = FOMC は始まり60分前〜終わり60分後(FRB の予定表)。日銀(会合の日 15:30 日本時間)・ECB(14:45、2022-07 より前は 14:30 中央欧州)は終わりの時刻が無いので始まりの前後60分。,60,控え
-113,指標は、発表の前後60分を避ける印にする(資料に,v7_scenes/code/step_dw6_k03_by_designer.py,会見 = FOMC は始まり60分前〜終わり60分後(FRB の予定表)。日銀(会合の日 15:30 日本時間)・ECB(14:45、2022-07 より前は 14:30 中央欧州)は終わりの時刻が無いので始まりの前後60分。,30,控え
-114,円を売る向き(買い)は、値段が158円以上か、直,v7_guard/code/d05_06.py,"out = dict(price=price, to_158_pips=round(100 * (158 - price), 1), band=""158円以上"" if price >= 158 else ""158円より下"",",158,控え
-114,円を売る向き(買い)は、値段が158円以上か、直,v7_guard/code/d05_06.py,"out.update(stage_24h=label(now_st) if len(recent) else ""24時間に為替の文なし"", stage_prev=label(prev_st) if len(before) else ""前の文なし"",",24,控え
-115,まとめの点は8つの印と5つの軸で見る。軸は○が3,v7_scenes/code/step_ck_stage2.py,"return str(sum(x == want for x in a) if want else sum(x not in (OK, NG) for x in a)), ""K47 の 8 項目の数(比べる列)""",8,控え
-115,まとめの点は8つの印と5つの軸で見る。軸は○が3,v7_scenes/code/step_ck_stage2.py,"n = sum(v[""a""] == OK for v in ax.values()); kubun = ""本命"" if n >= 5 else ""候補"" if n >= 3 else ""見送り""",5,控え
-115,まとめの点は8つの印と5つの軸で見る。軸は○が3,v7_checks/code/checks.py,"if lo >= 3: return A(OK, txt), lo, hi",3,控え
-115,まとめの点は8つの印と5つの軸で見る。軸は○が3,v7_checks/code/checks.py,"if hi <= 2: return A(NG, txt), lo, hi",2,控え
-116,日足の大下げ(72本・120本で2倍・3倍)は比,v7_scenes/code/step_bh_table.py,"for days, bars in ((3, 72), (5, 120)):",72,控え
-116,日足の大下げ(72本・120本で2倍・3倍)は比,v7_scenes/code/step_bh_table.py,"for days, bars in ((3, 72), (5, 120)):",120,控え
-116,日足の大下げ(72本・120本で2倍・3倍)は比,v7_scenes/code/step_bh_table.py,"o[f""k06_fall{days}d_pips""] = round(100 * fall, 1); o[f""k06_fall{days}d_datr""] = round(fall / atr, 2)",2,控え
-116,日足の大下げ(72本・120本で2倍・3倍)は比,v7_scenes/code/step_bh_table.py,"for days, bars in ((3, 72), (5, 120)):",3,控え
-117,線は3回抜かれたら弱い(資料)。キリ番は20 p,v7_items/code/items.py,"return (bool((np.abs(UP - px) <= UPW + EPS).any()), stops >= 3, bool(abs(px - np.round(px)) <= .20 + EPS), breaks < 3)",3,控え
-117,線は3回抜かれたら弱い(資料)。キリ番は20 p,v7_items/code/items.py,if abs(e - s) < 20: continue,20,控え
-118,終わりの時刻が分からない発言は、始まりから60分,v7_guard/code/d05_06.py,m = int(round(sec / 60)),60,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"s20, s75 = c.rolling(20).mean(), c.rolling(75).mean()",20,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"s20, s75 = c.rolling(20).mean(), c.rolling(75).mean()",75,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,if len(x) < 25:,25,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"rsi = 100 - 100 / (1 + d.clip(lower=0).ewm(alpha=1/14, adjust=False).mean() / (-d.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean())",14,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"(""A25"", ""K45 レンジの読み: RSI 70以上は売りに賛成・30以下は買いに賛成、間は MACD のクロスで読む"", ""RSIだけ""),",70,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"(""A25"", ""K45 レンジの読み: RSI 70以上は売りに賛成・30以下は買いに賛成、間は MACD のクロスで読む"", ""RSIだけ""),",30,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",12,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",26,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",9,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"return dict(s20=s20, s75=s75, up=s20 + 2 * sd, dn=s20 - 2 * sd, up1=s20 + sd, dn1=s20 - sd, width=4 * sd / s20,",2,控え
-119,平均線は20本と75本(25本も並べる)、RSI,missing_items/code/items.py,"I = indicators(x); w = I[""width""].iloc[-120:]",120,控え
-120,世の中の怖がり具合は米国株の指数の20日の動きで,v7_checks/code/checks.py,"if len(u) > 20 and jp_known(D[""jp10""], day)[0] is not None and jp_known(D[""jp10""], u.index[-21] + pd.Timedelta(""1D""))[0] is not None:",20,控え
-121,急な値動きを測る24本の中に、足のデータの無い1,,,24,控えなし
-121,急な値動きを測る24本の中に、足のデータの無い1,,,120,控えなし
-122,急に上がった直後(取引のある24時間の上げが4時,v7_scenes/code/step_tr_k06k01.py,"n = n_at(H1, T); last = H1[""end""][n - 1]; ref = last - np.timedelta64(24, ""h"")",24,控え
-122,急に上がった直後(取引のある24時間の上げが4時,,,4,控えなし
-122,急に上がった直後(取引のある24時間の上げが4時,v7_scenes/code/step_tr_k06k01.py,"state = ""なし"" if max(fall, rise) < 3 * A else ""急落"" if fall >= rise else ""急騰""",3,控え
-122,急に上がった直後(取引のある24時間の上げが4時,,,93,控えなし
-122,急に上がった直後(取引のある24時間の上げが4時,,,126,控えなし
-122,急に上がった直後(取引のある24時間の上げが4時,v7_scenes/code/step_tr_k06k01.py,"return dict(state=state, fall=round(fall / A, 2), rise=round(rise / A, 2), after=after, pips=round(100 * float(A), 1))",2,控え
-123,中央銀行は、米の利上げは円安、日銀の引き締めは円,,,,数字なし
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/build.py,"GROUP_MIN, GROUP_PIPS = 60, (10, 5, 20)             # group_px(10pips)と別の幅の列(AI の仮定)",5,控え
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/step_bn_events.py,hit = [g for g in open_[r.side] if abs(r.line_px - g[1]) <= band + EPS],1,控え
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/step_bn_events.py,"TFRANK = dict(W=0, D=1, H4=2, H1=3, M15=4, M5=5)",4,控え
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/step_bn_events.py,"WINDOWS = (15, 30, 60)                       # 同じ出来事にまとめる分。主は30。AIの仮",15,控え
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/step_bn_events.py,"WINDOWS = (15, 30, 60)                       # 同じ出来事にまとめる分。主は30。AIの仮",30,控え
-126,水平の線は5分足で追う(線が1時間足・4時間足の,v7_scenes/code/step_bn_events.py,BAND = .25                                   # 線の帯(5分足ATRの倍数)。名前の「平ら」は線の足のATR。AIの仮,4分の1,控え
-127,入る所・損切り・利確・持ち方の組は、先に1つに決,v7_scenes/code/royal_count.py,"K = [c for c in T.columns if len(c) == 3 and c[0] == ""K"" and c[1:].isdigit() and c not in EXEMPT]",1,控え
-127,入る所・損切り・利確・持ち方の組は、先に1つに決,v7_scenes/code/royal_count.py,"main = list(live.id[live[""組_合わせ""] == ""主""]); mine = hold(R, order); stop_if(set(mine) != set(main), f""持っている・いないを当て直すと、主の組が表と違う {len(set(mine) ^ set(main))} 回 {sorted(set(mine) ^ set(main))[:5]}"")",5,控え
-127,入る所・損切り・利確・持ち方の組は、先に1つに決,v7_scenes/code/step_ei.py,"return round(float(rr), 2), gn > 0 and gn - 2 * rk >= -1e-9",2,控え
-128,時間が来ても降りない。同じ1分で損切りと利確の両,v7_scenes/code/royal_engine_by_designer.py,"m = pd.read_csv(x); m['t'] = pd.to_datetime(m.DateTime, format='%m/%d/%Y %H:%M:%S.%f'); L.append(m[m.t < '2024-02-01'])",1,控え
-129,1回の損は元手の1%と2%の両方を並べる。1万通,v7_scenes/code/step_ed_report.py,while i < len(events) and events[i][0] == t and events[i][2] is not None: eq += bet[events[i][1]] * events[i][2]; i += 1; moved = True,1,控え
-129,1回の損は元手の1%と2%の両方を並べる。1万通,v7_scenes/code/step_ed_report.py,while i < len(events) and events[i][0] == t and events[i][2] is not None: eq += bet[events[i][1]] * events[i][2]; i += 1; moved = True,2,控え
-130,数える期間は2022-02-11〜2024-01,v7_scenes/code/step_ed_report.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",2022-02-11,控え
-130,数える期間は2022-02-11〜2024-01,,,2024-01-31,控えなし
-130,数える期間は2022-02-11〜2024-01,v7_scenes/code/step_ed_report.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",01,控え
-130,数える期間は2022-02-11〜2024-01,,,31,控えなし
-130,数える期間は2022-02-11〜2024-01,v7_scenes/code/step_ed_report.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",02,控え
-130,数える期間は2022-02-11〜2024-01,v7_scenes/code/step_ed_report.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",2,控え
-131,1回に持つ量は元手の25倍まで。抑えない数も横に,v7_scenes/code/step_ed_report.py,"TRADING_DAYS = int(np.busday_count(""2022-02-11"", ""2024-02-01""))",1,控え
-131,1回に持つ量は元手の25倍まで。抑えない数も横に,v7_scenes/code/step_ed_report.py,LEVERAGE = 25   # 持つ量は元手の25倍まで(追記25),25,控え
-134,降り方は、20本の平均線が逆になったら降りる形も,v7_scenes/code/step_ed_engine.py,"if mode == ""xC"" and first >= 20: armed = gap(first - 1) >= -1e-6                      # 入った時にもう反対側なら、一度戻ってから",20,控え
-134,降り方は、20本の平均線が逆になったら降りる形も,v7_scenes/code/step_ed_engine.py,"追記7: 形で降りた後、入ってから降りるまでの一番良い終値を5分足の終値が越えたら1回だけ。元の損切り・利確に先に届いたら終わり。""""""",1,控え
-135,たまたまでないかは、でたらめに入る形200個と比,v7_scenes/code/step_ed_report.py,"DRAWS, BOOT, SEED_RAND, SEED_BOOT = 200, 10000, 20270101, 20270102",200,控え
-135,たまたまでないかは、でたらめに入る形200個と比,v7_scenes/code/step_ed_report.py,MIN_N = 30      # 30回以上,30,控え
-135,たまたまでないかは、でたらめに入る形200個と比,v7_scenes/code/step_ed_report.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",2,控え
-135,たまたまでないかは、でたらめに入る形200個と比,v7_scenes/code/step_ed_report.py,"o[""上位5回を抜いたpips""] = round(float(z.pips.sort_values(ascending=False).iloc[5:].sum()), 1)",5,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_ee_marks.py,"for c in ""線からの離れ区分 損切りが手数料の3倍に足りない 損切りが直前の底の内側 越えた足から5分より長い キリ番なら2倍に足りない 利確100pips超 スプレッドで2倍を割る 押しの大きさ K38_dir K48_all8"".split():",3,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_ee_marks.py,"for c in ""線からの離れ区分 損切りが手数料の3倍に足りない 損切りが直前の底の内側 越えた足から5分より長い キリ番なら2倍に足りない 利確100pips超 スプレッドで2倍を割る 押しの大きさ K38_dir K48_all8"".split():",5,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_ee_marks.py,"o[""線からの離れ区分""] = ""分からない"" if np.isnan(a) else ""1本まで"" if a <= 1 else ""1〜2本"" if a <= 2 else ""2本より上""",1,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_ee_marks.py,"for c in ""線からの離れ区分 損切りが手数料の3倍に足りない 損切りが直前の底の内側 越えた足から5分より長い キリ番なら2倍に足りない 利確100pips超 スプレッドで2倍を割る 押しの大きさ K38_dir K48_all8"".split():",2,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_bp_cards.py,"st = bars(D, ""H1"", 60, Te, False)[4]",60,控え
-136,印を付ける区切り:損切りが手数料の3倍未満/線か,v7_scenes/code/step_ee_marks.py,"o[""キリ番なら2倍に足りない""] = yn(s * (float(t7) - E) * 100 < 2 * risk - 1e-9) if t7 != """" else ""対象外""",100,控え
-137,似た場面は、骨組み・勢い(5分足24本)・足ごと,v7_scenes/code/step_cs_near.py,"相手は線の場面 2,377 だけ(三角は絵だけ、なので混ぜない)。同じ日 = 入る時刻の UTC の日。言葉の点 = 5 つの言葉のうち同じ場所で同じ言葉の数。",5,控え
-137,似た場面は、骨組み・勢い(5分足24本)・足ごと,v7_scenes/code/step_bk_similar_sample_by_designer.py,"ok=T<T[z]-np.timedelta64(24,'h');sc=100*(1-np.sqrt(((X[ok]-X[z])**2).mean(1))/base);dd=day[ok]",24,控え
-137,似た場面は、骨組み・勢い(5分足24本)・足ごと,v7_scenes/code/step_eb2.py,"(WORK / f""check_{i}.pkl"").write_bytes(pickle.dumps(res)); print(res, diff[:4], flush=True)",4,控え
-137,似た場面は、骨組み・勢い(5分足24本)・足ごと,v7_scenes/code/step_eb2.py,似せ方・0% の基準・表し方・20個・24時間・同じ日は step_eb / step_cs_near のまま(呼ぶだけ)。変えるのは土台の行と、損切りが変わった行の終わった時刻だけ。,20,控え
-138,(王道の主の答えには関係しない比べる形)三角の両,,,,数字なし
-139,(王道の主の答えには関係しない降り方の比べ)戻り,,,,数字なし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,1,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,0.5,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,1.0,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,2.0,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,3,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,0.3,控えなし
-140,数えた後、主の成績の横に、注文のずれ(1往復で0,,,0,控えなし
-143,水平の線は、5分足の終値が線の上下3 pipsの,v7_reading/code/read.py,"WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)",5,控え
-143,水平の線は、5分足の終値が線の上下3 pipsの,v7_scenes/code/scenes.py,"Ts = key_t(T); close = float(d.arr[""M5""][3][n5 - 1])",3,控え
-143,水平の線は、5分足の終値が線の上下3 pipsの,v7_scenes/code/scenes.py,"return d.n_at(tf, d.end[""M5""][n5 - 2])",2,控え
-143,水平の線は、5分足の終値が線の上下3 pipsの,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",1,控え
-144,同じ時刻に同じ向きで返した線が何本あっても、場面,,,1,控えなし
-145,1つの場面に線が何本もある時は、斜めの線、型の首,v7_scenes/code/items45.py,"RANK = {""1"": 0, ""2"": 1, ""3"": 1, ""4"": 2}",1,控え
-146,場面は「線を抜けて、戻って、返した所」と「三角を,v7_scenes/code/royal_count.py,その後:道具 2 つ(royal_engine_by_designer・step_ed_engine)で 1 回ずつたどり、1 つでも違えば止まる。持っている・いないも自分で当て直し、表と違えば止まる。,2,控え
-147,斜めの線には、三角などの型を作る2本の線も足して,v7_scenes/code/scenes.py,"return d.n_at(tf, d.end[""M5""][n5 - 2])",2,控え
-148,抜けが決まる前は、終値が少しでも内へ戻れば失敗。,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",0.3,控え
-148,抜けが決まる前は、終値が少しでも内へ戻れば失敗。,v7_reading/code/read.py,if not dist[i] > 0: i += 1; continue                       # 線の内側,1,控え
-149,戻りの後は、5分足が前の足の高値を超えて閉じ(売,,,5,控えなし
-149,戻りの後は、5分足が前の足の高値を超えて閉じ(売,v7_items/code/items.py,"if sg * (c[j] - far[j - 1]) > EPS and sg * (c[j] - o[j]) > EPS and sg * (c[j] - line(j)) > .25 * atr_at(x, d.end[""M5""][j]) + EPS:",0.25,控え
-150,場面を5分足で見るか15分足で見るかは、代表の線,v7_scenes/code/step_dw6_k10.py,週足 200 本より昔の、週足の終値(と今の週の 5 分足の終値)でまだ越えられていない週足の山谷を足す。K10_日足だけ = 日足の古い壁だけを足した答え。,5,控え
-150,場面を5分足で見るか15分足で見るかは、代表の線,,,15,控えなし
-150,場面を5分足で見るか15分足で見るかは、代表の線,v7_scenes/code/items45.py,"base_row = now_row if now_e is not None else ranked(d, T, g, sg, {""2"": 0, ""3"": 0, ""4"": 1, ""1"": 2})[0]",1,控え
-150,場面を5分足で見るか15分足で見るかは、代表の線,v7_scenes/code/items45.py,"base_row = now_row if now_e is not None else ranked(d, T, g, sg, {""2"": 0, ""3"": 0, ""4"": 1, ""1"": 2})[0]",4,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,v4/code/v4.py,"D[""end""] = D.t + pd.Timedelta(""22h""); W[""end""] = W.t + pd.Timedelta(""4D22h"")",22,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,v4/code/v4.py,"K10=""日足・週足の壁/キリ番が近い"", K14=""押し安値を実体で割った"", K15=""ダウの向きと同じ"", K23=""横線の4つの条件"",",4,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,sheet20/code/gen.py,"day = day + pd.to_timedelta(np.where(day.dt.dayofweek == 6, 1, np.where(day.dt.dayofweek == 5, -1, 0)), unit=""D"")",1,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,sheet20/code/gen.py,"day = day + pd.to_timedelta(np.where(day.dt.dayofweek == 6, 1, np.where(day.dt.dayofweek == 5, -1, 0)), unit=""D"")",5,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,zone_year2/check/own.py,"ny = m.t.dt.tz_localize(""UTC"").dt.tz_convert(""America/New_York"").dt.tz_localize(None) + pd.Timedelta(""7h"")",9,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,zone_year2/check/own.py,if i >= 13: a[i] = v,13,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,v4/code/v4.py,return (ny.dayofweek == 4 and ny.hour >= 16) or (ny.dayofweek == 6 and ny.hour <= 17),17,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,sheet20/code/gen.py,ids: s01..s20 (default all). --v2 draws the v2 sample scene (2023-09-21 20:05 UTC buy) into the scratch folder for the must-pass.,21,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,zone_year2/check/own.py,"CUT = pd.Timestamp(""2024-02-01"")",2,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,sheet20/code/gen.py,"day = day + pd.to_timedelta(np.where(day.dt.dayofweek == 6, 1, np.where(day.dt.dayofweek == 5, -1, 0)), unit=""D"")",6,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,zone_year2/check/own.py,"if (int(line[6:10]), int(line[:2])) >= (2024, 2):",10,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,zone_year2/check/own.py,v = tr[i] if i == 0 else v + (tr[i] - v) / 14,14,控え
-153,足の閉じる時刻は、日足と週足が22時。4時間足は,,,18,控えなし
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,,,4,控えなし
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,,,17,控えなし
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,sheet20/code/gen.py,ids: s01..s20 (default all). --v2 draws the v2 sample scene (2023-09-21 20:05 UTC buy) into the scratch folder for the must-pass.,21,控え
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,zone_year2/check/own.py,"pc = np.r_[d[""c""][0], d[""c""][:-1]]",1,控え
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,sheet20/code/gen.py,"day = day + pd.to_timedelta(np.where(day.dt.dayofweek == 6, 1, np.where(day.dt.dayofweek == 5, -1, 0)), unit=""D"")",5,控え
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,,,9,控えなし
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,,,13,控えなし
-154,上の足の向きを見る時の4時間足は、ニューヨーク時,,,2,控えなし
-155,足は2022-02-11から使う。日足・週足は2,sheet20/code/gen.py,"T0, TEND = pd.Timestamp(""2022-02-11""), pd.Timestamp(""2024-02-01"")",2022-02-11,控え
-155,足は2022-02-11から使う。日足・週足は2,,,2015,控えなし
-155,足は2022-02-11から使う。日足・週足は2,,,2021,控えなし
-155,足は2022-02-11から使う。日足・週足は2,sheet20/code/gen.py,"T0, TEND = pd.Timestamp(""2022-02-11""), pd.Timestamp(""2024-02-01"")",1,控え
-155,足は2022-02-11から使う。日足・週足は2,v7_scenes/code/step_cy_build.py,"OK, NG, EPS = V.OK, V.NG, 5e-4",4,控え
-155,足は2022-02-11から使う。日足・週足は2,,,14,控えなし
-155,足は2022-02-11から使う。日足・週足は2,,,14分の1,控えなし
-155,足は2022-02-11から使う。日足・週足は2,sheet20/code/gen.py,ids: s01..s20 (default all). --v2 draws the v2 sample scene (2023-09-21 20:05 UTC buy) into the scratch folder for the must-pass.,2023,控え
-156,流れを読む時は、山と次の山(谷と次の谷)の差が1,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",1,控え
-157,条件の○×は、売りの場面でも買値の1分足だけで判,v7_reading/code/read.py,HERE = Path(__file__).resolve().parents[1],1,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_reading/code/read.py,"utf, k, last = (""D"", 5, 800) if tf == ""H4"" else (""H4"", 2, 600)",2,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_scenes/code/step_tr5_k23.py,帯は step_gb4.py が使う K36All をそのまま呼んで取る(帯の作り方・抜け・止まり・割れは K23 で持たない)。4 条件・near・場面の線・c / c_cf の扱いは step_tr3_cols と同じ部品。,4,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_reading/code/read.py,"utf, k, last = (""D"", 5, 800) if tf == ""H4"" else (""H4"", 2, 600)",600,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_reading/code/read.py,"utf, k, last = (""D"", 5, 800) if tf == ""H4"" else (""H4"", 2, 600)",800,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_reading/code/read.py,"utf, k, last = (""D"", 5, 800) if tf == ""H4"" else (""H4"", 2, 600)",5,控え
-160,線が上の足でも引けるかの左右2本(4時間足600,v7_reading/code/read.py,"return np.array([p for p, _ in upper.pivots_k(pd.DataFrame(dict(o=o, h=h, l=l, c=c)), k)]), .25 * A",4分の1,控え
-161,役割が変わった線は、抜けが3回未満、反対側で2回,v7_reading/code/read.py,"if r[""breaks""] < 3 and len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:",3,控え
-161,役割が変わった線は、抜けが3回未満、反対側で2回,v7_reading/code/read.py,"if r[""breaks""] < 3 and len(before) >= 2 and not (up * c5[z:n5] < up * L - BROKE_BACK - EPS).any() and up * (now - L) >= -BROKE_BACK - EPS:",2,控え
-161,役割が変わった線は、抜けが3回未満、反対側で2回,,,10,控えなし
-162,三尊・二つの山の首の線は、山の間を2本以上(二つ,v7_reading/code/read.py,if e - b >= 2 and b - a >= 2 and hi[b] > hi[a] and hi[b] > hi[e] and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:,2,控え
-162,三尊・二つの山の首の線は、山の間を2本以上(二つ,v7_reading/code/read.py,if e - a >= 4 and abs(hi[a] - hi[e]) <= DOUBLE_ATR * A + EPS:,4,控え
-162,三尊・二つの山の首の線は、山の間を2本以上(二つ,v7_reading/code/read.py,"a, b, e = P[-3:]",3,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v6/code/v6h.py,if len(L) < 4: return None,4,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v6/code/v6h.py,"if (yc[a:z] > y[a] + sl * (np.arange(a, z) - a) + .001).any(): continue",0.1,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v6/code/v6h.py,L = L[(L >= n - N) & (L <= n - 3)],2,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v7_reading/code/read.py,"for born in range(n, max(n - LINE_BACK, 60), -1):",23,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v7_reading/code/read.py,"LINE_BACK, DOUBLE_ATR = 24, 0.5",24,控え
-163,斜めの線は山(谷)が4個以上ある時に引き、終値が,v7_reading/code/read.py,"for born in range(n, max(n - LINE_BACK, 60), -1):",60,控え
-164,三角の辺が平らかは、線の2点の値段の差が普段の値,v7_scenes/code/step_bn_events.py,"TFRANK = dict(W=0, D=1, H4=2, H1=3, M15=4, M5=5)",2,控え
-164,三角の辺が平らかは、線の2点の値段の差が普段の値,v7_scenes/code/step_bn_events.py,BAND = .25                                   # 線の帯(5分足ATRの倍数)。名前の「平ら」は線の足のATR。AIの仮,4分の1,控え
-164,三角の辺が平らかは、線の2点の値段の差が普段の値,v7_scenes/code/step_bn_events.py,BAND = .25                                   # 線の帯(5分足ATRの倍数)。名前の「平ら」は線の足のATR。AIの仮,25,控え
-164,三角の辺が平らかは、線の2点の値段の差が普段の値,v7_scenes/code/step_tr5_k23.py,"if sh == ""c_cf"": return NG if ""平らな辺の4条件=×"" in TR.at[i, ""K23_理由""] else """"",4,控え
-165,水平の線が3 pips以内に何本もある時は、決め,v7_reading/code/read.py,"q = sorted(lines, key=lambda x: (x[""role""] == 0, x[""breaks""] >= 3, -x[""f1_upper""], -x[""stops""], -np.datetime64(x[""bar_t""], ""m"").astype(int), rank[x[""tf""]], x[""dist_pips""]))",3,控え
-165,水平の線が3 pips以内に何本もある時は、決め,v7_reading/code/read.py,"rank = {""H4"": 0, ""H1"": 1, ""M15"": 2}",1,控え
-166,斜めの線の形の条件は、線を抜けた時点でその線を引,,,,数字なし
-167,一番高い山(安い谷)が線の後ろ側の点になる線は、,,,,数字なし
-170,三角の線は、山(谷)が4個未満なら引かない。終値,v6/code/v6h.py,if len(L) < 4: return None,4,控え
-170,三角の線は、山(谷)が4個未満なら引かない。終値,v6/code/v6h.py,"if (yc[a:z] > y[a] + sl * (np.arange(a, z) - a) + .001).any(): continue",0.001,控え
-170,三角の線は、山(谷)が4個未満なら引かない。終値,v6/code/v6h.py,"端の間を終値で割らない。alive なら今(n-1)まで割っていない。-> (a, 値a, b, 傾き, [触れた足]) / None。値段は上の線=高値、下の線=安値。""""""",1,控え
-170,三角の線は、山(谷)が4個未満なら引かない。終値,v6/code/v6h.py,if len(touches) < 2: continue,2,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,slope = lambda s: 0 if abs(s * span) <= .25 * w0 else int(np.sign(s)),25,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,"conv, par = wn <= .75 * w0 + EPS, .75 * w0 < wn <= 1.25 * w0",75,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,"conv, par = wn <= .75 * w0 + EPS, .75 * w0 < wn <= 1.25 * w0",125,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,"TREND_LOOK_MIN, SHORT_FLAG = 2.0, 100",100,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,"TREND_LOOK_MIN, SHORT_FLAG = 2.0, 100",2,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v7_reading/code/read.py,"LINE_BACK, DOUBLE_ATR = 24, 0.5",24,控え
-171,左端の幅に対して、傾きが25%以内は平ら、右の幅,v6/code/v6h.py,"h, l = c.arr[tf][1], c.arr[tf][2]",1,控え
-172,三角は、上と下の線を作る4つの点が全部同じ物だけ,,,4,控えなし
-172,三角は、上と下の線を作る4つの点が全部同じ物だけ,v7_scenes/code/step_bl_scan.py,"if key not in got: got[key] = dict(tf=tf, n_found=i + 1, ago=q[""ago""], name=q[""name""], U=U, Dn=Dn, seen=1, last=i + 1, names={q[""name""]})",1,控え
-173,三角は、足が閉じるたびに新しい時点から順に探し、,v7_reading/code/read.py,"for born in range(n, max(n - LINE_BACK, 60), -1):",1,控え
-173,三角は、足が閉じるたびに新しい時点から順に探し、,v7_reading/code/read.py,"return sum(int(k) >= left for k in (ln[0], ln[2], *ln[4]))",2,控え
-174,旗の手前の大きい動きは、旗と同じ本数だけ前の足で,v6/code/v6h.py,"z = max(0, left - span); mid = (at(U, left) + at(D, left)) / 2",2,控え
-175,選ばれた2本に左端より後の点が無い時は、別の線は,v6/code/v6h.py,if len(touches) < 2: continue,2,控え
-176,三角は5分足と15分足の2つで探す。,,,5,控えなし
-176,三角は5分足と15分足の2つで探す。,,,15,控えなし
-176,三角は5分足と15分足の2つで探す。,,,2,控えなし
-177,少し前の時点で三角の線を引く時は、線を割ったかを,,,,数字なし
-180,三角は、5分足の終値が線の外へ普段の値幅の0.3,v7_reading/code/read.py,"WING = dict(W=5, D=5, H4=5, H1=5, M15=2, M5=2)",5,控え
-180,三角は、5分足の終値が線の外へ普段の値幅の0.3,v7_reading/code/read.py,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",0.3,控え
-180,三角は、5分足の終値が線の外へ普段の値幅の0.3,v7_scenes/code/step_cx2_tri_confirmed.py,"for i in range(int(np.searchsorted(e5, NS(y.found_t), ""right"")), len(C) - 1):",1,控え
-180,三角は、5分足の終値が線の外へ普段の値幅の0.3,v7_scenes/code/step_cx2_tri_confirmed.py,"m1, c, d = A.load(); assert str(m1.t.max()) < ""2024-02-01""",2,控え
-181,三角の抜けを確かめる普段の値幅の0.3倍は、抜け,v7_scenes/code/step_cx2_tri_confirmed.py,確かめ = 5分足の終値が線から 5分足ATR×0.3 以上外へ出て、次の5分足の終値も同じ向き(次の足も線の外)。入る = その次の1分足の始値。戻ったら次に確かになるまで待つ。2本の線が交わるまでに無ければ入らない。,0.3,控え
-181,三角の抜けを確かめる普段の値幅の0.3倍は、抜け,v7_scenes/code/step_cx2_tri_confirmed.py,"return ""確かになった"", sg, i, i + 1",1,控え
-184,同じ時刻に重なった場面は、入る時刻、足の大きい順,v7_scenes/code/royal_count.py,"K = [c for c in T.columns if len(c) == 3 and c[0] == ""K"" and c[1:].isdigit() and c not in EXEMPT]",1,控え
-185,入る合図で越える山は、押しより前の山のうち、その,,,,数字なし
-186,合図の前に値段が押しの底(売りは天井)を割った時,,,5,控えなし
-186,合図の前に値段が押しの底(売りは天井)を割った時,v7_scenes/code/step_bj_table.py,"PIP, EPS, WAIT_MIN = .01, 1e-9, 30",30,控え
-189,損切りの目印の山谷を、入る前の1分足がもう越えて,v7_scenes/code/step_ei.py,"swing = float(d.arr[""M5""][2 if sg > 0 else 1][p]); x = m[""bl"" if sg > 0 else ""bh""][i0:i1]",1,控え
-190,利確の壁は、入る値段より0.05 pipsを超え,v7_scenes/code/step_ei.py,"if other == """" or abs(mine - float(other)) > .05:",0.05,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_scenes/code/step_ba3_table.py,"for tf, src in ((""H1"", ""1時間足の山谷""), (""H4"", ""4時間足の山谷""), (""D"", ""日足の山谷""), (""H1s"", ""1時間足の小さい山谷"")):",1,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_scenes/code/step_ba3_table.py,"px = d.arr[tf][1 if sg > 0 else 2][P]; keep = ~V.broken_mask(d, tf, T, P, px, sg); P, px = P[keep], px[keep]",2,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_scenes/code/step_ba3_table.py,"P = V.V6H.local(d, tf, sg > 0); P = P[(P >= max(n - 500, V.start_of(d, ""H1"", n))) & (P <= n - 3)]",500,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",5,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",800,控え
-191,利確の壁には、1時間足の小さい山谷(左右2本、新,v7_stops/code/stops.py,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",200,控え
-192,「もう越えた」壁は、その足の終値が1 pipを超,v7_scenes/code/step_dw6_k10.py,"n = d.n_at(""W"", T); P = np.array(sorted(CY.read.pivots(d, ""W"")[0 if sg > 0 else 1]), int); P = P[P < n - 200]",1,控え
-192,「もう越えた」壁は、その足の終値が1 pipを超,,,5,控えなし
-192,「もう越えた」壁は、その足の終値が1 pipを超,v7_scenes/code/step_dw6_k10.py,"n = d.n_at(""W"", T); P = np.array(sorted(CY.read.pivots(d, ""W"")[0 if sg > 0 else 1]), int); P = P[P < n - 200]",200,控え
-193,1円ちょうどの値段は、入る前の24時間に5分足の,v7_scenes/code/step_dw6_k10.py,yen = float(np.floor(E + 1e-9) + 1 if sg > 0 else np.ceil(E - 1e-9) - 1),1,控え
-193,1円ちょうどの値段は、入る前の24時間に5分足の,v7_scenes/code/step_ba_table.py,"e = d.end[""M5""]; a = int(np.searchsorted(e, T - np.timedelta64(24, ""h""), ""right"")); b = d.n_at(""M5"", T)",24,控え
-193,1円ちょうどの値段は、入る前の24時間に5分足の,,,5,控えなし
-193,1円ちょうどの値段は、入る前の24時間に5分足の,v7_scenes/code/step_ba_table.py,"s = np.sign(np.round(d.arr[""M5""][3][a:b] - px, 6)); s = s[s != 0]",3,控え
-194,線を「抜けた時刻」で区切る所は、抜けの始まりの足,v7_scenes/code/step_tr5_k23.py,"out[""a""] = dict(px=round(px, 4), tf=stf, bits=line4(E, d, T, stf, px, np.datetime64(rec[""k23_line_t""], ""ns""), sg, stf))",4,控え
-194,線を「抜けた時刻」で区切る所は、抜けの始まりの足,v7_scenes/code/step_tr5_k23.py,"A1 = float(E.B5.N.read.atr_i(d, ""H1"", d.n_at(""H1"", T) - 1 - d.off.get(""H1"", 0)))",0,控え
-195,もみ合いの帯がそばにある、役割が変わった帯も外さ,,,,数字なし
-196,反転の足が、入る向きと逆の側へ、線の帯の幅より外,,,,数字なし
-197,8つの合図が全部賛成の場面は1つも無い。反対が無,,,8,控えなし
-197,8つの合図が全部賛成の場面は1つも無い。反対が無,,,1,控えなし
-198,損切りが根拠の線より外かは、水平の線は少しでも外,v7_scenes/code/step_fc2.py,"t = C.why.get(i, """"); m = re.search(r""直近の5分足の山谷 ([\d.]+) の外に"", t)",5,控え
-198,損切りが根拠の線より外かは、水平の線は少しでも外,v7_scenes/code/step_fc2.py,"need = .5 * a5; return OK if sg * (line - stop) >= need - EPS6 else NG, line, need, ""三角の線"", gap",0.5,控え
-199,利確の幅が損切りの幅の2倍以上なら合格(あなたの,v7_scenes/code/step_ei.py,"OUT = [""id"", ""形"", ""向き"", ""入る時刻_utc"", ""入る値段"", ""損切り"", ""利確"", ""利確の種類"", ""倍率"", ""2倍以上"", ""組_合わせ"", ""組_三角だけ""]",2,控え
-200,損切りに使う5分足の山(谷)は、抜けた線より損切,v7_scenes/code/step_ei.py,"M5 = np.timedelta64(5, ""m"")",5,控え
-200,損切りに使う5分足の山(谷)は、抜けた線より損切,v7_scenes/code/step_ba3_table.py,"n5 = d.n_at(""M5"", T); x = (d.arr[""M5""][2] if sg > 0 else d.arr[""M5""][1])[:n5] * sg",1,控え
-201,日足と週足の大きい山(谷)は、一度越えた後でも利,,,,数字なし
-202,800本より昔の日足の山(谷)も、まだ一度も越え,,,800,控えなし
-203,手前の壁が近いかを見る時、斜めの線・水平の線・型,,,,数字なし
-204,代表の線が何度も抜けている時は、戻って触れたのが,,,,数字なし
-207,流れの中で、端から戻した割合が6割1分8厘(0.,,,6,控えなし
-207,流れの中で、端から戻した割合が6割1分8厘(0.,v7_reading/code/read.py,"if len(q) < 2 or step(p[q[0]], p[q[1]]) != sg: return False",1,控え
-207,流れの中で、端から戻した割合が6割1分8厘(0.,,,8,控えなし
-207,流れの中で、端から戻した割合が6割1分8厘(0.,v7_reading/code/read.py,DEEP = .618                                                  # これより深く終値で戻したら様子見(M447。AI の仮定),0.618,控え
-208,上の足の向きの合否は、日足と4時間足だけで決める,,,4,控えなし
-208,上の足の向きの合否は、日足と4時間足だけで決める,v7_scenes/code/step_bh_table.py,"i = d.n_at(tf, T) - 1",1,控え
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,,,6,控えなし
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,v7_scenes/code/step_bx_check.py,"WING = dict(D=5, H4=5, H1=5, M15=2)",5,控え
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,v7_scenes/code/step_ck_build.py,"k13 = OK if all(len(h) == 2 and len(l) == 2 for _v, h, l in st) else UNK",2,控え
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,,,4,控えなし
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,v7_scenes/code/step_ck_build.py,"st = [C[""dow""][f_][BX.R.n_at(C[""B""][f_], T) - 1] for f_ in BX.WING]",1,控え
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,,,15分の4,控えなし
-209,波の点が読めるかは、6つの足(週〜5分)の山と谷,,,15,控えなし
-210,押し安値(戻り高値)は場面の足(15分の場面は1,v7_scenes/code/step_fr8.py,"low, verb = (""押し安値"", ""割"") if sg > 0 else (""戻り高値"", ""越え""); foot = dict(M5=""5分足"", M15=""15分足"")[tf]",15,控え
-210,押し安値(戻り高値)は場面の足(15分の場面は1,v7_scenes/code/step_fa2_cols.py,"P = sorted(q for q in read.pivots(d, tf)[0 if sg > 0 else 1] if q + read.WING[tf] <= n - 1 and q >= n - 500)",500,控え
-210,押し安値(戻り高値)は場面の足(15分の場面は1,v7_scenes/code/step_fa2_cols.py,"P = sorted(q for q in read.pivots(d, tf)[0 if sg > 0 else 1] if q + read.WING[tf] <= n - 1 and q >= n - 500)",1,控え
-211,山と谷が足りなくて向きが読めない足は、「分からな,,,,数字なし
-212,押し安値は、今の値段が直近の山を超えていればその,v7_scenes/code/step_fa2_cols.py,"if P and n - 1 - P[-1] >= 2 and cl[n - 1] > hi[P[-1]] + 1e-9: got = (P[-1], n - 1)",2,控え
-213,押し安値を探す時、区切りの両端の足は、1分足で高,v7_scenes/code/step_fa2_cols.py,if got is None or got[1] - got[0] < 2: return None,1,控え
-216,指標なしで場面を探し直して同じ場面が出るかは、線,v7_scenes/code/step_be_k44.py,"and abs(e[""a_px""] - float(r.a_px)) < .0005)           # 同じ足の山と谷の線を取り違えない",0.0005,控え
-217,指標は直近1000本まで(140本未満は分からな,v7_scenes/code/step_fr8.py,"c = bars[tf]; c = c[c.index <= T].iloc[-1000:]; x = pd.DataFrame(dict(o=c, h=c, l=c, c=c))",1000,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,if len(x) < 140:,140,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"s20, s75 = c.rolling(20).mean(), c.rolling(75).mean()",20,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"s20, s75 = c.rolling(20).mean(), c.rolling(75).mean()",75,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"rsi = 100 - 100 / (1 + d.clip(lower=0).ewm(alpha=1/14, adjust=False).mean() / (-d.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean())",1,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"return dict(s20=s20, s75=s75, up=s20 + 2 * sd, dn=s20 - 2 * sd, up1=s20 + sd, dn1=s20 - sd, width=4 * sd / s20,",2,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",12,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",26,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"mac = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean(); sig = mac.ewm(span=9, adjust=False).mean()",9,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"rsi = 100 - 100 / (1 + d.clip(lower=0).ewm(alpha=1/14, adjust=False).mean() / (-d.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean())",14,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,if r >= 70 or r <= 30:,70,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,if r >= 70 or r <= 30:,30,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,sd = c.rolling(20).std(ddof=0),0,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"rsi = 100 - 100 / (1 + d.clip(lower=0).ewm(alpha=1/14, adjust=False).mean() / (-d.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean())",100,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"I = indicators(x); w = I[""width""].iloc[-120:]",120,控え
-217,指標は直近1000本まで(140本未満は分からな,v7_scenes/code/step_fr8.py,"if sum(w < width[-1] for w in width) <= 24: return ""まだ"", ""スクイーズ"", num",24,控え
-217,指標は直近1000本まで(140本未満は分からな,v7_scenes/code/step_fr8.py,"mac = ema(x, 2 / 13) - ema(x, 2 / 27); sig = ema(mac, 2 / 10); his = mac - sig",10,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,c = x.c.iloc[-49:].values,49,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"(""A11"", ""K28 抜けは直近48本の中の一番新しいものを見る。48本より前に抜けて今も線の先なら不明"", ""24本 / 96本""),",48,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"st = ""スクイーズ"" if pct <= 20 else ""トレンド"" if order else ""レンジ"" if eff <= .20 else ""不明""",0.2,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"walk_up = int((last5 > I[""up1""].iloc[-5:].values).sum()) >= 3",3,控え
-217,指標は直近1000本まで(140本未満は分からな,missing_items/code/items.py,"walk_up = int((last5 > I[""up1""].iloc[-5:].values).sum()) >= 3",5,控え
-218,指標は線の足で見る(1時間や4時間の線は15分足,v7_scenes/code/items45.py,"gap = {r.line_id: touch_gap(d, T, r, sg) for r in g.itertuples()} if len(g) > 1 else {}",1,控え
-218,指標は線の足で見る(1時間や4時間の線は15分足,v7_scenes/code/items45.py,"base_row = now_row if now_e is not None else ranked(d, T, g, sg, {""2"": 0, ""3"": 0, ""4"": 1, ""1"": 2})[0]",4,控え
-218,指標は線の足で見る(1時間や4時間の線は15分足,v7_scenes/code/items45.py,"BANDS = dict(v2=""±3pips(場面探しと同じ)"", v3=""±0.25×15分足ATR"")",15,控え
-218,指標は線の足で見る(1時間や4時間の線は15分足,v7_scenes/code/items45.py,"K43_back_bars=(back - i, ""抜けた5分足から返した足までの本数""),",5,控え
-221,時刻の分からない発言は、米国と日銀はその日の内、,v7_guard/code/d05_06.py,"days = {str((T + pd.Timedelta(f""{h}h"")).date()) for h in (-12, 0, 14)}",12,控え
-221,時刻の分からない発言は、米国と日銀はその日の内、,v7_guard/code/d05_06.py,"days = {str((T + pd.Timedelta(f""{h}h"")).date()) for h in (-12, 0, 14)}",14,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if x.type == ""BOJ"": s = utc(x.date_local, ""15:30"", ""Asia/Tokyo""); W.append((""会見"", ""日銀総裁の会見"", s, s))",15,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if x.type == ""BOJ"": s = utc(x.date_local, ""15:30"", ""Asia/Tokyo""); W.append((""会見"", ""日銀総裁の会見"", s, s))",30,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if x.type == ""ECB"": s = utc(x.date_local, ""14:30"" if x.date_local < ""2022-07-01"" else ""14:45"", ""Europe/Berlin""); W.append((""会見"", ""ECB総裁の会見"", s, s))",14,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if x.type == ""ECB"": s = utc(x.date_local, ""14:30"" if x.date_local < ""2022-07-01"" else ""14:45"", ""Europe/Berlin""); W.append((""会見"", ""ECB総裁の会見"", s, s))",2022-07-01,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if x.type == ""ECB"": s = utc(x.date_local, ""14:30"" if x.date_local < ""2022-07-01"" else ""14:45"", ""Europe/Berlin""); W.append((""会見"", ""ECB総裁の会見"", s, s))",45,控え
-222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,v7_scenes/code/step_dw6_k03_by_designer.py,"if a - H <= T <= b + H: hit.setdefault(k, []).append(f""{name} {a:%Y-%m-%d %H:%M} UTC({'中' if a <= T <= b and b > a else f'{abs((a - T).total_seconds()) / 60:.0f}分' + ('前に入る' if T < a else '後に入る')})"")",60,控え
-223,円の強い言葉や「介入した」会見は、場面の前24時,v7_guard/code/d05_06.py,"H1, H24 = pd.Timedelta(""60min""), pd.Timedelta(""24h"")",24,控え
-223,円の強い言葉や「介入した」会見は、場面の前24時,v7_guard/code/d05_06.py,"LADDER = ((1, ""注視"", r""注視""), (2, ""憂慮"", r""憂慮""), (3, ""過度な変動は望ましくない"", r""過度[なの]変動[^。、]{0,8}(?:望ましくな|好ましくな)""),",0,控え
-223,円の強い言葉や「介入した」会見は、場面の前24時,v7_guard/code/d05_06.py,"return t0 - pd.Timedelta(""14h"") <= hi and t1 + pd.Timedelta(""12h"") + H1 >= lo",14,控え
-223,円の強い言葉や「介入した」会見は、場面の前24時,v7_guard/code/d05_06.py,"return t0 - pd.Timedelta(""14h"") <= hi and t1 + pd.Timedelta(""12h"") + H1 >= lo",13,控え
-224,米の小売売上高は、資料に名前が無いので避ける指標,v7_scenes/code/step_dw6_k03_by_designer.py,会見 = FOMC は始まり60分前〜終わり60分後(FRB の予定表)。日銀(会合の日 15:30 日本時間)・ECB(14:45、2022-07 より前は 14:30 中央欧州)は終わりの時刻が無いので始まりの前後60分。,60,控え
-224,米の小売売上高は、資料に名前が無いので避ける指標,,,10,控えなし
-224,米の小売売上高は、資料に名前が無いので避ける指標,,,6,控えなし
-225,避ける「PMI」は米国の景気の指数(ISMの製造,,,2,控えなし
-225,避ける「PMI」は米国の景気の指数(ISMの製造,v7_scenes/code/step_dw6_k03_by_designer.py,"if a - H <= T <= b + H: hit.setdefault(k, []).append(f""{name} {a:%Y-%m-%d %H:%M} UTC({'中' if a <= T <= b and b > a else f'{abs((a - T).total_seconds()) / 60:.0f}分' + ('前に入る' if T < a else '後に入る')})"")",60,控え
-226,買いで、時刻不明の「介入した」会見が当たる時は、,v7_guard/code/d05_06.py,"out = dict(price=price, to_158_pips=round(100 * (158 - price), 1), band=""158円以上"" if price >= 158 else ""158円より下"",",158,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"return OK, f""8項目とも記録: "" + """".join(f"" {a}{sum(x['a'] == a for x in v.values())}"" for a in (OK, NG, UNK)) + facts_text(r)",8,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"return n, f""軸{n}/3(戻りの帯{f}・型{p}・役割の線{l}。項目○で入る値段から1時間足ATR {r['軸_ATRpips']}pips以内)""",1,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"n = sum(v[""a""] == OK for v in ax.values()); kubun = ""本命"" if n >= 5 else ""候補"" if n >= 3 else ""見送り""",5,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"return n, f""軸{n}/3(戻りの帯{f}・型{p}・役割の線{l}。項目○で入る値段から1時間足ATR {r['軸_ATRpips']}pips以内)""",3,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"v = eight(r); need(r, ""K15"", ""K43"", ""問4"", ""K53""); sr, up, c = v[""支え・抵抗""], v[""上の足の向き""], v[""ローソク足""]",4,控え
-229,8つの印は、1つでも反対なら不合格、分からないが,v7_scenes/code/step_ck_stage2.py,"_sp = importlib.util.spec_from_file_location(""cks2_checks"", Path(__file__).resolve().parents[2] / ""v7_checks/code/checks.py"")",2,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,"sg, T = m.SG(r), m.TS(r); close = float(d.arr[""M5""][3][d.n_at(""M5"", T) - 1]); tol = TOL[r[""id""]]; Z = []",3,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,"e, tf, k, z = min((h for h in hit if h[0] == last), key=lambda h: (abs(tip(h[2]) - (h[3][0] + h[3][1]) / 2), h[3][2]))",2,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,読み漏れの直し: 1時間足の値幅は step_dw6_add4__step_ea_axes の 4 行も読む。,1,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,"JT = {""5分足"": ""M5"", ""15分足"": ""M15""}",5,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,"OK, NG, NA, WAIT, EPS = ""○"", ""×"", ""対象外"", ""まだ"", 1e-6",6,控え
-230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,v7_scenes/code/step_gb5.py,72: 4時間足の戻りの帯は、K08 が見る 4時間足の向き(step_bh_table.bar_cols の k08_h4_flow)が入る向きと逆なら「波が入る向きに無い」。,4,控え
-231,ダウの向きは、高値と安値の流れと直近の山谷の形の,,,,数字なし
-232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,v7_scenes/code/step_gb5.py,読み漏れの直し: 1時間足の値幅は step_dw6_add4__step_ea_axes の 4 行も読む。,1,控え
-232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,v7_scenes/code/step_gb5.py,"JT = {""5分足"": ""M5"", ""15分足"": ""M15""}",5,控え
-233,指標が値幅の狭まりで「待ち」の時は、指標の印を反,,,,数字なし
-234,「損切りの位置」の印は、損切りが根拠の線より外で,v7_scenes/code/step_ck_stage2.py,"_sp = importlib.util.spec_from_file_location(""cks2_checks"", Path(__file__).resolve().parents[2] / ""v7_checks/code/checks.py"")",2,控え
-235,上の足が様子見なだけで逆を向いていない時は、「反,,,,数字なし
-236,根拠(戻りの帯・型・役割の線)は、○で、しかも入,v7_scenes/code/step_gb2.py,1 4時間足の戻りの帯は K31 の部品1つ(始点の取り直し・失効・足1本より短い波は使わない)。2 日足も同じ決まり(近さ=日足ATRの半分、触れ=15分足144本以内。AIの仮)。,1,控え
-237,平均線の軸と、最後の確認の問い4も、平均線の並び,v7_scenes/code/step_fr8.py,K14 -> tables/step_fa4_k14.csv.gz(step_fa2_cols と同じ列) / K45・平均線・問4 -> tables/step_it4_k45.csv.gz(step_it3_cols と同じ列 + K45 の内訳)。今の表は変えない。勝ち負けは読まない。,4,控え
-240,"目安として月1,100 pips、1年500万円",v7_scenes/code/step_go_money.py,"GOAL_PIPS, GOAL_WIN, GOAL_YEN = 1100, 0.70, 5_000_000",1100,控え
-240,"目安として月1,100 pips、1年500万円",v7_scenes/code/step_ed_report.py,"per = max(m, 0.0) ** (365 / days); o[f""1年あたりの倍({name})""] = per; o[f""1年で2倍までの差({name})""] = 2 - per",1,控え
-240,"目安として月1,100 pips、1年500万円",v7_scenes/code/step_go_money.py,"else: row[""年500万円に要る元手_円""] = int(round(GOAL_YEN / (eq - 1))) if eq > 1 else ""増えていないので届かない""",500,控え
-240,"目安として月1,100 pips、1年500万円",v7_scenes/code/step_ed_report.py,"o[""70%までの差""] = None if o[""勝率""] is None else .70 - o[""勝率""]",70,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,v7_scenes/code/step_go_money.py,"s = np.exp(w[rng.integers(0, len(w), (BOOT, 52))].sum(1))",52,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,v7_scenes/code/step_go_money.py,"幅(5%・95%)は週と 4 週のまとまりの広い方。まん中は週。足りない・割れない時は全部 None。""""""",4,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,v7_scenes/code/step_go_money.py,"FRACTIONS, BOOT, SEED = (0.01, 0.02), 10000, 20270103          # 1%(主)と 2% だけ",10000,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,v7_scenes/code/step_go_money.py,"summary = {""回数"": len(q), ""1回の平均(損切り幅の倍)"": round(float(q.R.mean()), 4), ""同_週と4週の広い方の幅90%"": ci_r,",90,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,v7_scenes/code/step_ed_report.py,"- 項目の確率(追記25):日を選び直した p_日(10,000回・種20270102)と、4週のまとまり(2022-02-11 の週の月曜から28日ずつ)を選び直した p_4週(10,000回・種20270104 = 日の種+2)の大きい方が p。Holm はこの p で。",20270102,控え
-241,結果の幅は、週(52週)や日のまとまりと、4週の,,,20270105,控えなし
-242,「効いた」は項目の比べだけで言う。5%の基準(い,v7_scenes/code/step_rc_forms.py,make_lines(rows) -> {id: f(5分足が終わる時刻) = 線の値段}(入る前に決まった線。足の番号でなく時刻から引く),5,控え
-242,「効いた」は項目の比べだけで言う。5%の基準(い,v7_scenes/code/step_rc_forms.py,"forms(rows, G, B, E2, lines, trades=None) -> 1 回 1 行の表。道具 2 つで別々に計算し、1 つでも違えば止まる。trades を渡すと xA も照らす。",2,控え
-242,「効いた」は項目の比べだけで言う。5%の基準(い,v7_scenes/code/step_rc_forms.py,"追記 27:差と幅を並べるだけ(確率・割り増し・良し悪しの判定は出さない)。幅(90%)は日と 4 週のまとまりの広い方。全体 20 週・各年 30 場面に足りなければ「足りない」。""""""",30,控え
-242,「効いた」は項目の比べだけで言う。5%の基準(い,,,19,控えなし
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,EPS = 1e-9        # 小数の誤差(追記7「ちょうど届いたら届いた」),9,控え
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,step_cn_engine.py を元に PREREG_ROYAL1.md の追記7・10・15 の文どおりにした(設計者の道具の写しではない)。本物の値動きは読まない。,10,控え
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,"for p in range(j - 3, 1, -1):",3,控え
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,"- 入り直しの損切りの「直近の山谷」は、xB と同じで、右の2本が合図の5分足より前に終わった物。""""""",2,控え
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,"if mode == ""xC"" and first >= 20: armed = gap(first - 1) >= -1e-6                      # 入った時にもう反対側なら、一度戻ってから",20,控え
-243,比べる形は、値段を変える9と降り方の10(入り直,v7_scenes/code/step_ed_engine.py,"if side * (c[j] - line[j]) < -0.25 * F[""atr""][j] - EPS: yield j",0.25,控え
-244,比べる形の1つに、損切りを目印の5分足の普段の値,,,1,控えなし
-244,比べる形の1つに、損切りを目印の5分足の普段の値,,,5,控えなし
-244,比べる形の1つに、損切りを目印の5分足の普段の値,,,0.5,控えなし
-245,1円の壁の別の数え方も比べる:1時間足の終値で線,v7_scenes/code/step_ef.py,piv = [x for x in w if x[1] != YEN]; k1 = float(np.floor(E + EPS) + 1 if sg > 0 else np.ceil(E - EPS) - 1),1,控え
-245,1円の壁の別の数え方も比べる:1時間足の終値で線,v7_scenes/code/step_ef.py,while f(k) >= 3: k += sg,3,控え
-245,1円の壁の別の数え方も比べる:1時間足の終値で線,v7_reading/code/read.py,"LEVEL_LOOK = dict(H4=60, H1=240, M15=960)                    # 水平の線を拾う範囲(本)",240,控え
-245,1円の壁の別の数え方も比べる:1時間足の終値で線,v7_scenes/code/step_ef.py,"for name, yens in ((""t7"", [k1]), (""t9"", [v for v in (k1 + sg * k for k in range(4)) if REAL(d, T, v) < 2])):",2,控え
-246,買値と売値の差が3 pips以上、損切り幅の3割,v7_scenes/code/step_ee_marks.py,"""先に結果の時期が写った"": ""○"" if base in leak else """", ""差が3pips以上"": ""○"" if sp >= 3 - 1e-9 else """", ""足の穴"": ""○"" if hole else """"})",3,控え
-246,買値と売値の差が3 pips以上、損切り幅の3割,v7_scenes/code/step_cr_record.py,days = sp.index.normalize().unique()[-20:]; usual = pips(sp[sp.index.normalize().isin(days)].median()) if len(days) == 20 else None,20,控え
-246,買値と売値の差が3 pips以上、損切り幅の3割,v7_scenes/code/step_cr_record.py,pre_spread_wide=UNK if usual is None or now is None else yn(now > 2 * usual + 1e-9)),2,控え
-247,日本の日付の2023-12-25・12-26・2,,,2023-12-25,控えなし
-247,日本の日付の2023-12-25・12-26・2,,,12,控えなし
-247,日本の日付の2023-12-25・12-26・2,,,26,控えなし
-247,日本の日付の2023-12-25・12-26・2,,,2024-01-02,控えなし
-247,日本の日付の2023-12-25・12-26・2,v7_scenes/code/royal_count.py,"R = trades(c, G, B, E2); tf = read(TAB / ""step_bl_tri.csv.gz"").set_index(""id"")[""tf""]; rank = {""W"": 0, ""D"": 1, ""H4"": 2, ""H1"": 3, ""M15"": 4, ""M5"": 5}",5,控え
-247,日本の日付の2023-12-25・12-26・2,v7_scenes/code/royal_count.py,"R = trades(c, G, B, E2); tf = read(TAB / ""step_bl_tri.csv.gz"").set_index(""id"")[""tf""]; rank = {""W"": 0, ""D"": 1, ""H4"": 2, ""H1"": 3, ""M15"": 4, ""M5"": 5}",1,控え
-248,入った瞬間にもう損切りの外だった回(売り3回)は,v7_scenes/code/step_ed_engine.py,"for p in range(j - 3, 1, -1):",3,控え
-249,勝ちはもうけが0より大きい回。ちょうど0は勝ちに,v7_scenes/code/step_ed_report.py,- 勝率の分母は終わった回(勝ち+負け+0ちょうど)。,0,控え
-250,型の○×は、型の線の触れを普段の値幅の半分まで許,,,4分の1,控えなし
-251,条件がどれだけそろったかは、割合ではなく○の個数,,,,数字なし
-252,一番に確かめるのは「○の個数が多い場面ほど1回の,v7_scenes/code/step_ft_judge.py,追記 25:傾きの確率は「週でまとめた正規」と「4 週でまとめた t(自由度 = まとまりの数 − 1)」の大きい方、幅は広い方。,1,控え
-252,一番に確かめるのは「○の個数が多い場面ほど1回の,v7_scenes/code/step_ft_judge.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",2,控え
-252,一番に確かめるのは「○の個数が多い場面ほど1回の,v7_scenes/code/step_ft_judge.py,"if not (b > 0 and p < .05): return row | dict(備考=""前の年の傾きが良い向きの 5% でない"")",5,控え
-253,「○が何個以上必要か」は、前の年ではっきり傾きが,v7_scenes/code/step_ft_judge.py,追記 25:傾きの確率は「週でまとめた正規」と「4 週でまとめた t(自由度 = まとまりの数 − 1)」の大きい方、幅は広い方。,1,控え
-254,成績のぶれは、1週ごとと4週ごとの2通りで見て、,v7_scenes/code/step_ft_judge.py,追記 25:傾きの確率は「週でまとめた正規」と「4 週でまとめた t(自由度 = まとまりの数 − 1)」の大きい方、幅は広い方。,1,控え
-254,成績のぶれは、1週ごとと4週ごとの2通りで見て、,v7_scenes/code/step_ft_judge.py,追記 25:傾きの確率は「週でまとめた正規」と「4 週でまとめた t(自由度 = まとまりの数 − 1)」の大きい方、幅は広い方。,4,控え
-254,成績のぶれは、1週ごとと4週ごとの2通りで見て、,v7_scenes/code/step_ft_judge.py,"START, MID, END = (pd.Timestamp(x) for x in (""2022-02-11"", ""2023-02-01"", ""2024-02-01""))",2,控え
-255,週が20に足りないか、どちらかの年が30回に足り,v7_scenes/code/step_ft_judge.py,週が 20 に足りないか、どちらかの年が 30 回に足りなければ出さない。数えた時の表の指紋(ROYAL1_RESULT.json)が違えば止まる。,20,控え
-255,週が20に足りないか、どちらかの年が30回に足り,v7_scenes/code/step_ft_judge.py,週が 20 に足りないか、どちらかの年が 30 回に足りなければ出さない。数えた時の表の指紋(ROYAL1_RESULT.json)が違えば止まる。,30,控え
-256,比べる形も、日ごとと4週ごとの大きい方で出し、回,v7_scenes/code/step_rc_forms.py,"k0 = ix.get_loc(t); stop_if(abs(float(G.side(s)[3][k0]) - entry) > 5e-4, f""{i}: 入る値段が、その時の始値と違う"")",4,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"相手は線の場面 2,377 だけ(三角は絵だけ、なので混ぜない)。同じ日 = 入る時刻の UTC の日。言葉の点 = 5 つの言葉のうち同じ場所で同じ言葉の数。",5,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"N, PRE = 20, 24",24,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,12,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"N, PRE = 20, 24",20,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"EXTRA = (""勢い重み"", ""勢い1分"", ""言葉2倍境"")             # 参考の列",1,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,if len(before) > 200:,200,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,20270120,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"k = np.flatnonzero(ok); v = np.round(self.scores(i, method)[k], 6)           # 丸めるのは、足し算の最後の桁の差で同じ点の順が変わるため",6,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,10,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,11,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,root = lambda v: (1 if v > 0 else -1 if v < 0 else 0) * abs(v) ** .5,50,控え
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,60,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,,,70,控えなし
-259,似ている場面は、5分足24本の勢いや足ごとの向き,v7_scenes/code/step_cs_near.py,"o.update(pre_move=f""{v:.3f}"", pre_word=pre_word(v, 1.5, 4), pre_word2=pre_word(v, 3, 8), pre_flag=Q.flag(end, a - PRE, a, 5))",4,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,A5 = float(atr5(five)[-1]) if len(five) else np.nan; near = .25 * A5                 # 追記9の1,0.25,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,"for n in (15, 30):",15,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,"miss30 = b.missing(T - 30 * MIN, T); o[""pre_missing_min_30""] = miss30",30,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,return (ny.weekday == 4) & (ny.hour >= 17) | (ny.weekday == 5) | (ny.weekday == 6) & (ny.hour < 17),4,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cu_join.py,step_cr_record の post・cand・record は呼ばない。1分足は入る時刻より前で切ってから渡す。勝ち負けは計算しない。,1,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,"for i in range(2, len(v) - 2):",2,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,days = sp.index.normalize().unique()[-20:]; usual = pips(sp[sp.index.normalize().isin(days)].median()) if len(days) == 20 else None,20,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,"line={""px"":値} か {""values"":Series(5分足の始まり→値)}, brk_t(抜けた時刻), items={""K.."":""×""}(任意),",5,控え
-260,負けの振り返りは、線に触れたは普段の値幅の0.2,v7_scenes/code/step_cr_record.py,return (ny.weekday == 4) & (ny.hour >= 17) | (ny.weekday == 5) | (ny.weekday == 6) & (ny.hour < 17),6,控え
+行番号,紙の文の頭,紙の行の指紋,種類,ファイル,指紋,文字列,記録
+6,自分で線を引く時は、山(谷)どうしを20本以上離,ce04d8e076dd11d4,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v6/code/v6h.py:40-68(line_of_side)
+7,戻りが「浅い」は普段の値幅の0.3倍、線の「そば,a565a0dc4cf53c22,ファイル,v7_scenes/code/step_dq2_k20.py,b6ed8341608c574a,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dq2_k20.py(今の表はstep_tr3_cols)
+8,役割が変わった線が「近い」は、1時間足の普段の値,1c902631ef56b0dc,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr5_k23.py:102; step_gb2.py(axes); step_fs11.py:353
+8,役割が変わった線が「近い」は、1時間足の普段の値,1c902631ef56b0dc,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr5_k23.py:102; step_gb2.py(axes); step_fs11.py:353
+8,役割が変わった線が「近い」は、1時間足の普段の値,1c902631ef56b0dc,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr5_k23.py:102; step_gb2.py(axes); step_fs11.py:353
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/notes/step_k36_rule.md; /home/user/fx-royal-road-monitor/resear
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,ファイル,v7_scenes/code/step_ap_table.py,bb71ab7fc442ffa4,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_ap_table.py
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,ファイル,v7_scenes/code/step_ar_table.py,599153e867b85b45,,2027-01-02 2 回目の判定の係が読んだ: step_ar_table.py:38-43 (Z=.03で触れ、LEAVE=1.0)、notes/step_k36_rule.md の 3・5・7・9・10。表 step_gb5_cols の R0351(主)は H4の帯140.577〜
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,ファイル,v7_scenes/code/step_as_table.py,c98be5273379a0e5,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_as_table.py
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/notes/step_k36_rule.md; /home/user/fx-royal-road-monitor/resear
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,文字列,v7_reading/code/read.py,,"STRONG, BREAK_ATR, BROKE_BACK, Z, TOUCH = 1.0, 0.3, 0.10, 0.03, 0.01",2027-01-02 直した係が開いて確かめた
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,文字列,v7_scenes/code/step_ap_table.py,,"P.sort(); w = .5 * float(d.X[""atr""][tf][n - 1 - d.off.get(tf, 0)]); G_ = []",2027-01-02 直した係が開いて確かめた
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,文字列,v7_scenes/code/step_ar_table.py,,"LEAVE, MOMI, WIDE, CROSS_N = 1.0, 4, 1.0, 120",2027-01-02 直した係が開いて確かめた
+9,支えと抵抗の入れ替わり:帯は山谷の実体からひげ先,fdc60d26608ad826,文字列,v7_scenes/code/step_as_table.py,,"C += [(h0 + int(i), e1[h0 + int(i)], ""1時間足4本"") for i in np.flatnonzero(~b[:-4] & b[1:-3] & b[2:-2] & b[3:-1] & b[4:])]",2027-01-02 直した係が開いて確かめた
+10,線の「止まった」は、6本以内に普段の値幅の1倍は,a1c101f20391a4dd,ファイル,v5/code/v5.py,ac2fb83a5db65838,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v5/code/v5.py:23,126-144"
+11,型の点が「合う」は、普段の値幅の4分の1以内で前,9fae4f4b52c5095f,ファイル,v7_scenes/code/step_fb5.py,a9eebd9c8ed4dc3e,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:42-43; step_fs4.py:144-145
+11,型の点が「合う」は、普段の値幅の4分の1以内で前,9fae4f4b52c5095f,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:42-43; step_fs4.py:144-145
+12,抜けた後に戻ったと見る帯は、線の上下に普段の値幅,8e8d82ccf86c98a7,ファイル,v7_scenes/code/step_fd_cols.py,c113a069b382aa09,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr5_brk.py:41-42; step_fd_cols.py:41
+12,抜けた後に戻ったと見る帯は、線の上下に普段の値幅,8e8d82ccf86c98a7,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr5_brk.py:41-42; step_fd_cols.py:41
+13,反転の足を探す所:帯まで来てから反転の足を待つ項,0acd166bee641443,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_gb2.py
+13,反転の足を探す所:帯まで来てから反転の足を待つ項,0acd166bee641443,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_wk2.py:40-55; step_gb5.py(oneのzones・pull)
+13,反転の足を探す所:帯まで来てから反転の足を待つ項,0acd166bee641443,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_wk2.py:40-55; step_gb5.py(oneのzones・pull)
+13,反転の足を探す所:帯まで来てから反転の足を待つ項,0acd166bee641443,文字列,v7_scenes/code/step_gb2.py,,"zr = Zs[-1] + [(x[""lo""], x[""hi""], ""日足の役割が変わった帯"", None) for x in ROLE[i]]",2027-01-02 直した係が開いて確かめた
+14,抜けた後の戻りの反転の足の決め方は1通り(下の反,ede65a7b824cc829,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_wk2.py:40-55; draft_count/ASSUMPTIONS_v6.csv:53; draf
+15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,398c78d5a72a9402,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py(upper_swings); step_gb5.py(tol, zones); notes/ste"
+15,「同じ値段」と見る幅は普段の値幅の4分の1。役割,398c78d5a72a9402,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py(upper_swings); step_gb5.py(tol, zones); notes/ste"
+16,利確の先で大きいと見る線は、1時間足の小さい山谷,1a3dc4f7d704c923,ファイル,v7_scenes/code/step_fr_cols.py,4261b299f7b20390,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr_cols.py:62-66,92; step_tr3_cols.py:220-222"
+16,利確の先で大きいと見る線は、1時間足の小さい山谷,1a3dc4f7d704c923,ファイル,v7_scenes/code/step_tr3_cols.py,d6f34ad19aca3947,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr_cols.py:62-66,92; step_tr3_cols.py:220-222"
+17,支えと抵抗の入れ替わりは、出入りを3本あけて別と,637ed94654887704,ファイル,v7_scenes/code/step_cx2_k36.py,6bf5c3ba1d788b16,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dv_k36turn.py:28-32; step_gb4_roleD.py:33; step_cx2_k
+17,支えと抵抗の入れ替わりは、出入りを3本あけて別と,637ed94654887704,ファイル,v7_scenes/code/step_dv_k36turn.py,54cde5d08c15b1a5,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dv_k36turn.py:28-32; step_gb4_roleD.py:33; step_cx2_k
+17,支えと抵抗の入れ替わりは、出入りを3本あけて別と,637ed94654887704,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dv_k36turn.py:28-32; step_gb4_roleD.py:33; step_cx2_k
+18,斜めの線の近さは、今の足の終値でなく、入る値段か,cdd96f4e1d912b3e,ファイル,v7_scenes/code/step_tr_k23k22.py,8ccfb1a832ab14ce,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr_k23k22.py:205-215
+19,帯の中か外かを見る値段は、戻りの深さの帯では入る,60f0c905843fe90e,ファイル,v7_scenes/code/step_dn5_k40.py,9cf665ee552594b7,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py:100-101,296-300; step_gb5.py(one: close); step"
+19,帯の中か外かを見る値段は、戻りの深さの帯では入る,60f0c905843fe90e,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py:100-101,296-300; step_gb5.py(one: close); step"
+19,帯の中か外かを見る値段は、戻りの深さの帯では入る,60f0c905843fe90e,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py:100-101,296-300; step_gb5.py(one: close); step"
+20,帯の端ちょうどの終値は、丸めずに小数のまま比べる,53cf0b335c7bc177,ファイル,v5/code/v5.py,ac2fb83a5db65838,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv:50; /home/user/fx-royal-roa
+21,隣り合う2本の足の山谷は、1回の触れと数える。,575aa37229df6ab9,ファイル,v7_scenes/code/step_tr3_cols.py,d6f34ad19aca3947,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr3_cols.py:250-255(K20)
+22,0.001円ちょうどの差は超えたにしない。役割が,280e4b572c577ece,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_gb2.py
+22,0.001円ちょうどの差は超えたにしない。役割が,280e4b572c577ece,ファイル,v7_scenes/code/step_tr3_cols.py,d6f34ad19aca3947,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr3_cols.py:71-80,242-248; step_tr5_k23.py:97-106"
+22,0.001円ちょうどの差は超えたにしない。役割が,280e4b572c577ece,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr3_cols.py:71-80,242-248; step_tr5_k23.py:97-106"
+22,0.001円ちょうどの差は超えたにしない。役割が,280e4b572c577ece,文字列,v7_scenes/code/step_gb2.py,,"key = lambda r: (-r[""rank""], max(r[""lo""] - px, px - r[""hi""], 0.0), r[""hi""] - r[""lo""], r[""lo""])",2027-01-02 直した係が開いて確かめた
+23,役割が変わった線の帯は4時間足600本・1時間足,99dbc76da335dcdd,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py(k36_wrap); notes/step_k36_rule.md; /home/user/
+23,役割が変わった線の帯は4時間足600本・1時間足,99dbc76da335dcdd,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py(k36_wrap); notes/step_k36_rule.md; /home/user/
+23,役割が変わった線の帯は4時間足600本・1時間足,99dbc76da335dcdd,文字列,v7_scenes/code/step_gb2.py,,"if tf == ""H4"" and look == 60: look = 600; calls[0] += 1",2027-01-02 直した係が開いて確かめた
+24,値段の差が0.0006円未満の同じ種類の線は、一,8db672a4040dd0af,ファイル,v7_scenes/code/step_af_table.py,889277ff20e4ff98,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_af_table.py:90-92
+25,触れの間に離れた幅が普段の値幅の2倍に届かなけれ,eb6f0b1d2faf44a9,ファイル,v7_scenes/code/step_bc4_table.py,8a9a36aff74c0e2c,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bc4_table.py:35-44; step_bc5_table.py
+25,触れの間に離れた幅が普段の値幅の2倍に届かなけれ,eb6f0b1d2faf44a9,ファイル,v7_scenes/code/step_bc5_table.py,8dc6c2aa8f7912b8,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bc4_table.py:35-44; step_bc5_table.py
+26,線で止まったと数えるのは、普段の値幅の0.5倍以,65b2caeb8e1fb9bf,ファイル,v7_scenes/code/step_bc2_table.py,9d2695c131ac46cc,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bc2_table.py:29; step_tr5_k23.py:82-86
+26,線で止まったと数えるのは、普段の値幅の0.5倍以,65b2caeb8e1fb9bf,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bc2_table.py:29; step_tr5_k23.py:82-86
+27,一瞬のひげ1本が線を普段の値幅の1.0倍より超え,920f2ae5dfc72905,ファイル,v7_scenes/code/step_bc5_table.py,8dc6c2aa8f7912b8,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bc5_table.py:24
+28,同じ抜けからの行はまとめない。同じ向きを持ってい,2f721dc3fed5dfd8,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bn_events.py:19-20,122-131; royal_count.py:76-82; ste"
+28,同じ抜けからの行はまとめない。同じ向きを持ってい,2f721dc3fed5dfd8,ファイル,v7_scenes/code/step_bn_events.py,313a089a0eb06797,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bn_events.py:19-20,122-131; royal_count.py:76-82; ste"
+28,同じ抜けからの行はまとめない。同じ向きを持ってい,2f721dc3fed5dfd8,ファイル,v7_scenes/code/step_dy_group.py,f337650afcd2d434,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_bn_events.py:19-20,122-131; royal_count.py:76-82; ste"
+29,引ける線は、触れ2回以上か、幅の中の山谷2個以上,e2ca04c2a71480dd,ファイル,v7_scenes/code/step_dq2_k20.py,b6ed8341608c574a,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dq2_k20.py(cands)
+30,キリ番などの壁までがちょうど普段の値幅の3倍なら,11031bd65b155b91,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_dw6_k10.py:65
+31,急な下げと上げが同じ大きさの時は急落とする(1本,d70490a06f1f2f11,ファイル,v7_scenes/code/step_tr_k06k01.py,e1b37105967d5815,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_tr_k06k01.py:49-53
+34,水平の線を拾うのは、4時間足60本・1時間足24,da5b19fd3120e54f,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:18-22
+35,大きい波の始まりは250本の中(500本・100,252ebeaf42094bce,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:228,617; step_fa2_cols.py:43,137; step_fr8.py(ste"
+35,大きい波の始まりは250本の中(500本・100,252ebeaf42094bce,ファイル,v7_scenes/code/step_fa2_cols.py,8067edd090068ce8,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:228,617; step_fa2_cols.py:43,137; step_fr8.py(ste"
+35,大きい波の始まりは250本の中(500本・100,252ebeaf42094bce,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:228,617; step_fa2_cols.py:43,137; step_fr8.py(ste"
+36,斜めの線を引く範囲は210本・120本・60本。,8964d1ecda0e1bc1,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v6/code/v6h.py:17; /home/user/fx-royal-road-monitor/research_pdca/v7_read
+36,斜めの線を引く範囲は210本・120本・60本。,8964d1ecda0e1bc1,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v6/code/v6h.py:17; /home/user/fx-royal-road-monitor/research_pdca/v7_read
+37,昔の山谷(利確の壁)は、日足は直近800本の山谷,07a1cd8430f29380,ファイル,v7_scenes/code/step_cy_build.py,6d9740a1e468c10c,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_cy_build.py:2-3,22-30,40-47; step_dw6_k10.py"
+37,昔の山谷(利確の壁)は、日足は直近800本の山谷,07a1cd8430f29380,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_cy_build.py:2-3,22-30,40-47; step_dw6_k10.py"
+37,昔の山谷(利確の壁)は、日足は直近800本の山谷,07a1cd8430f29380,ファイル,v7_stops/code/stops.py,8e7af1b61770b2f3,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_stops/code/stops.py
+37,昔の山谷(利確の壁)は、日足は直近800本の山谷,07a1cd8430f29380,文字列,v7_scenes/code/step_cy_build.py,,"AV.start_of = lambda d_, tf, n: 0 if (tf == ""H1"" and old_h1) or (tf == ""D"" and old_d) else START(d_, tf, n)   # D: 持っている日足の全部(終値で越えられていない物)",2027-01-02 直した係が開いて確かめた
+37,昔の山谷(利確の壁)は、日足は直近800本の山谷,07a1cd8430f29380,文字列,v7_stops/code/stops.py,,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",2027-01-02 直した係が開いて確かめた
+38,抜けて戻るのは5分足48本まで待つ。入る形ができ,a148ab68f1899ea1,ファイル,v7_items/code/after_break.py,4fd3c7b9233f749c,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_items/code/after_break.py:100; v7_scenes/code/scenes.py:219-231; step_
+38,抜けて戻るのは5分足48本まで待つ。入る形ができ,a148ab68f1899ea1,ファイル,v7_scenes/code/scenes.py,7b2580dfab108913,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_items/code/after_break.py:100; v7_scenes/code/scenes.py:219-231; step_
+38,抜けて戻るのは5分足48本まで待つ。入る形ができ,a148ab68f1899ea1,ファイル,v7_scenes/code/step_bj_table.py,56064486cbd474ae,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_items/code/after_break.py:100; v7_scenes/code/scenes.py:219-231; step_
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,ファイル,v7_items/code/items.py,1174342027a2e3fa,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr5_brk.py:55-65; step_bi_table.py:250-265; /home/use
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,ファイル,v7_scenes/code/step_bi_table.py,e608c0b3564e0275,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr5_brk.py:55-65; step_bi_table.py:250-265; /home/use
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,ファイル,v7_scenes/code/step_dn5_k27b.py,f1b95d07485aea5b,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_dn5_k27b.py
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fr5_brk.py:55-65; step_bi_table.py:250-265; /home/use
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,文字列,v7_scenes/code/step_dn5_k27b.py,,gap = 100 * sg * (float(px[i1]) - float(px[i0])),2027-01-02 直した係が開いて確かめた
+39,抜ける前の「ため」は、直前10本の一番安い所がそ,fa44f08948f82c4b,文字列,v7_scenes/code/step_fr5_brk.py,,"wid = lambda a, b: float(h[a:b].max() - l[a:b].min()); ratio = round(wid(ref - 10, ref) / wid(ref - 20, ref - 10), 3)",2027-01-02 直した係が開いて確かめた
+40,型の点は、型の一番古い点の20本前からの左右2本,8888122f741fafc3,ファイル,v7_scenes/code/step_be_rows.py,5bb2e092925ea2e4,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:32-43; step_fs4.py:144-145; step_be_rows.py:80
+40,型の点は、型の一番古い点の20本前からの左右2本,8888122f741fafc3,ファイル,v7_scenes/code/step_bl_table.py,fa861d79473e4824,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:32-43; step_fs4.py:144-145; step_be_rows.py:80
+40,型の点は、型の一番古い点の20本前からの左右2本,8888122f741fafc3,ファイル,v7_scenes/code/step_fb5.py,a9eebd9c8ed4dc3e,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:32-43; step_fs4.py:144-145; step_be_rows.py:80
+40,型の点は、型の一番古い点の20本前からの左右2本,8888122f741fafc3,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_fb5.py:32-43; step_fs4.py:144-145; step_be_rows.py:80
+41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,2e4d1dec982ec147,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py:26,62-105; step_gb5.py(K31_新=h4)"
+41,戻りの帯は、帯まで普段の値幅の半分以内、15分足,2e4d1dec982ec147,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_scenes/code/step_gb2.py:26,62-105; step_gb5.py(K31_新=h4)"
+42,斜めの線を読む範囲は24本、首の高さの差は普段の,29d84bfadd481200,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:21,538-545; v7_scenes/code/step_ds_cols.py:128; s"
+42,斜めの線を読む範囲は24本、首の高さの差は普段の,29d84bfadd481200,ファイル,v7_scenes/code/step_ds_cols.py,92481118ef8ea3cb,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:21,538-545; v7_scenes/code/step_ds_cols.py:128; s"
+42,斜めの線を読む範囲は24本、首の高さの差は普段の,29d84bfadd481200,ファイル,v7_scenes/code/step_fs2.py,316fe13cb74c9c71,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v7_reading/code/read.py:21,538-545; v7_scenes/code/step_ds_cols.py:128; s"
+43,「普段の値幅」は直近14本の値幅をならした物。三,bfdc1fa6d5f9d8e0,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,"2027-01-02 1 回目の照合の係が読んだ: /home/user/fx-royal-road-monitor/research_pdca/v6/code/v6h.py:66; draft_count/PREREG_clean.md:126,13番の決まり"
+44,線の触れは6時間ぶんで1まとまり(4時間足だけは,f27c08f059ce481e,ファイル,v7_scenes/code/step_af_table.py,889277ff20e4ff98,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_af_table.py:28; step_bc2_table.py:46-51
+44,線の触れは6時間ぶんで1まとまり(4時間足だけは,f27c08f059ce481e,ファイル,v7_scenes/code/step_bc2_table.py,9d2695c131ac46cc,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_af_table.py:28; step_bc2_table.py:46-51
+45,線の抜けは、2時間以内(15分足8本)の行き来を,5059ab88daef1a84,ファイル,v7_scenes/code/step_bc3_table.py,a9a00824e4e27e47,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bc3_table.py:28-37(step_bc5_table.py:37-47 から使う)
+45,線の抜けは、2時間以内(15分足8本)の行き来を,5059ab88daef1a84,ファイル,v7_scenes/code/step_bc5_table.py,8dc6c2aa8f7912b8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bc3_table.py:28-37(step_bc5_table.py:37-47 から使う)
+46,1時間足4本の終値が続けて線の向こうなら、抜けた,c44562914148ef84,ファイル,v7_scenes/code/step_as_table.py,c98be5273379a0e5,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_as_table.py:45-46(step_gb4.py が使う)
+46,1時間足4本の終値が続けて線の向こうなら、抜けた,c44562914148ef84,ファイル,v7_scenes/code/step_gb4.py,50a94f56129f0727,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_as_table.py:45-46(step_gb4.py が使う)
+49,二つの山(底)は4本以上離れ、高さの差が普段の値,dd899647a57fab03,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:542; draft_count/PREREG_clean.md:175
+50,二つの山の型は、間の振れが普段の値幅の1.5倍以,c41355b3cb0a36e0,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:92; draft_count/ASSUMPTIONS_v6.csv(K34の行)
+51,波の6割1分8厘より深く戻したら「様子見」。,8e59c7854d63afc5,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:22,127-163"
+52,型の「平ら」は、2本の線がそろった時から抜けた時,5b77dff10ad4f447,ファイル,v7_scenes/code/step_cc_neck.py,943f75d64df253d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs8_names.py(name_of); step_cc_neck.py:57
+52,型の「平ら」は、2本の線がそろった時から抜けた時,5b77dff10ad4f447,ファイル,v7_scenes/code/step_fs8_names.py,d29c4fdd942faf1e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs8_names.py(name_of); step_cc_neck.py:57
+53,三角の線:右端の幅が左端の75%以下ならすぼまる,b74f5fa19106f430,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: v6/code/v6h.py:64-89
+53,三角の線:右端の幅が左端の75%以下ならすぼまる,b74f5fa19106f430,文字列,v6/code/v6h.py,,"conv, par = wn <= .75 * w0 + EPS, .75 * w0 < wn <= 1.25 * w0",2027-01-02 直した係が開いて確かめた
+53,三角の線:右端の幅が左端の75%以下ならすぼまる,b74f5fa19106f430,文字列,v6/code/v6h.py,,slope = lambda s: 0 if abs(s * span) <= .25 * w0 else int(np.sign(s)),2027-01-02 直した係が開いて確かめた
+54,三尊の「はっきりした形」は、頭が肩より普段の値幅,d98a2a8583f77608,ファイル,v7_scenes/code/step_cc_neck.py,943f75d64df253d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cc_neck.py:37-43; step_fs.py scene()
+54,三尊の「はっきりした形」は、頭が肩より普段の値幅,d98a2a8583f77608,ファイル,v7_scenes/code/step_fs.py,79ecb1124d08a033,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cc_neck.py:37-43; step_fs.py scene()
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:90-95; step_fs5.py extra(); v7_reading/code/read.py:534; step_wk2.py shape(); draft_count/AS
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:90-95; step_fs5.py extra(); v7_reading/code/read.py:534; step_wk2.py shape(); draft_count/AS
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,ファイル,v7_scenes/code/step_fs5.py,5f43e0a7bff30ebd,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:90-95; step_fs5.py extra(); v7_reading/code/read.py:534; step_wk2.py shape(); draft_count/AS
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:90-95; step_fs5.py extra(); v7_reading/code/read.py:534; step_wk2.py shape(); draft_count/AS
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,文字列,v7_scenes/code/step_fs11.py,,"diff, depth, inner = e[""k34""]; a = diff <= .5 + 1e-9; b = depth >= 1.5 - 1e-9; k = inner is not None and inner >= .5",2027-01-02 直した係が開いて確かめた
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,文字列,v7_scenes/code/step_wk2.py,,"if w >= half and w >= 2 * b and w >= 2 * other: return ""pin""",2027-01-02 直した係が開いて確かめた
+55,ローソク足の形は、ピンバーと呼ぶのは、ひげが実体,6f3cbccef8fe7302,文字列,v7_scenes/code/step_wk2.py,,"w, other, b, half = wick(o, h, l, c, side), wick(o, h, l, c, -side), abs(px(c) - px(o)), 0.5 * float(A) * 10000 - 1e-6",2027-01-02 直した係が開いて確かめた
+56,抜けを確かめる大きい足は、抜けてから入るまでのど,aa856f7d9b4e0dd3,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fr5_brk.py:83-86
+57,反転の足は、ひげが実体の半分以上でよいのは、抜け,5f5b85609a821cbe,ファイル,v7_scenes/code/step_wk1.py,467f7ad548437f34,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_wk2.py:40-66; step_wk1.py:22,70-72"
+57,反転の足は、ひげが実体の半分以上でよいのは、抜け,5f5b85609a821cbe,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_wk2.py:40-66; step_wk1.py:22,70-72"
+58,旗の柱は、普段の値幅の0.8倍で描く折れ線で、1,f3afe703f8f3838a,ファイル,v7_scenes/code/step_dr_cols.py,f61147c67748af5e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ds_cols.py:94-97; step_dr_cols.py:107-112
+58,旗の柱は、普段の値幅の0.8倍で描く折れ線で、1,f3afe703f8f3838a,ファイル,v7_scenes/code/step_ds_cols.py,92481118ef8ea3cb,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ds_cols.py:94-97; step_dr_cols.py:107-112
+59,型の点を確かめる折れ線は、普段の値幅の0.8倍以,8368c46de3dc92a2,ファイル,v7_scenes/code/step_fb5.py,a9eebd9c8ed4dc3e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fb5.py skel(); wave2/code/old_port.py zigzag
+59,型の点を確かめる折れ線は、普段の値幅の0.8倍以,8368c46de3dc92a2,ファイル,wave2/code/old_port.py,33f2b90f4dd7ec54,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fb5.py skel(); wave2/code/old_port.py zigzag
+60,型の2本の線は、そろった後に上下それぞれ2点以上,11b850a7563d3dfa,ファイル,v7_scenes/code/step_ds_cols.py,92481118ef8ea3cb,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ds_cols.py:128-137; step_fs2.py shape()
+60,型の2本の線は、そろった後に上下それぞれ2点以上,11b850a7563d3dfa,ファイル,v7_scenes/code/step_fs2.py,316fe13cb74c9c71,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ds_cols.py:128-137; step_fs2.py shape()
+61,三角と旗は重なり10本以上で、上下に触れが1点以,ab8c3fb1f285ca3d,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: v6/code/v6h.py:66; v7_reading/code/read.py:520-523
+61,三角と旗は重なり10本以上で、上下に触れが1点以,ab8c3fb1f285ca3d,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v6/code/v6h.py:66; v7_reading/code/read.py:520-523
+64,週・日・4時間・1時間足は左右5本、15分・5分,26d5a0f29c694cda,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,"2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:24,565; v7_scenes/code/step_ba3_table.py:63-66; v6/code/v6h.py:22-28; PREREG_clean.md(利確t10の2と3)"
+64,週・日・4時間・1時間足は左右5本、15分・5分,26d5a0f29c694cda,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:24,565; v7_scenes/code/step_ba3_table.py:63-66; v6/code/v6h.py:22-28; PREREG_clean.md(利確t10の2と3)"
+64,週・日・4時間・1時間足は左右5本、15分・5分,26d5a0f29c694cda,ファイル,v7_scenes/code/step_ba3_table.py,1ee05ddb8f7ab679,,"2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:24,565; v7_scenes/code/step_ba3_table.py:63-66; v6/code/v6h.py:22-28; PREREG_clean.md(利確t10の2と3)"
+65,入る所の山と谷は、1分足の左右2本で決める。型の,e814e59531c42a1e,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:23-28; v6/code/v6h.py:22-28; ASSUMPTIONS_v6.csv:20
+65,入る所の山と谷は、1分足の左右2本で決める。型の,e814e59531c42a1e,ファイル,v7_scenes/code/step_bj_e2.py,b7b1b5d54655492c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:23-28; v6/code/v6h.py:22-28; ASSUMPTIONS_v6.csv:20
+66,型の点を確かめる骨組みの山谷だけは、前後2本を合,4f2b7b28a89ecde6,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 2 回目の判定の係が読んだ: wave2/code/old_port.py:72(min_prom=0.3); step_fb5.py:32-36 skel; step_fs4.py:144(K39だけが呼ぶ); v6/code/v6h.py:22-28 と read.
+66,型の点を確かめる骨組みの山谷だけは、前後2本を合,4f2b7b28a89ecde6,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: wave2/code/old_port.py:56; v7_scenes/code/step_fb5.py skel(); v7_reading/code/read.py:58-70; ASSUMPTIONS_v6.csv:228
+66,型の点を確かめる骨組みの山谷だけは、前後2本を合,4f2b7b28a89ecde6,ファイル,v7_scenes/code/step_fb5.py,a9eebd9c8ed4dc3e,,2027-01-02 1 回目の照合の係が読んだ: wave2/code/old_port.py:56; v7_scenes/code/step_fb5.py skel(); v7_reading/code/read.py:58-70; ASSUMPTIONS_v6.csv:228
+66,型の点を確かめる骨組みの山谷だけは、前後2本を合,4f2b7b28a89ecde6,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,2027-01-02 2 回目の判定の係が読んだ: wave2/code/old_port.py:72(min_prom=0.3); step_fb5.py:32-36 skel; step_fs4.py:144(K39だけが呼ぶ); v6/code/v6h.py:22-28 と read.
+66,型の点を確かめる骨組みの山谷だけは、前後2本を合,4f2b7b28a89ecde6,ファイル,wave2/code/old_port.py,33f2b90f4dd7ec54,,2027-01-02 1 回目の照合の係が読んだ: wave2/code/old_port.py:56; v7_scenes/code/step_fb5.py skel(); v7_reading/code/read.py:58-70; ASSUMPTIONS_v6.csv:228
+69,5分足が線の外へ戻って閉じるまでは入らない。先に,72a3fce6bf2c3d3c,ファイル,v7_scenes/code/step_bj_e2.py,b7b1b5d54655492c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:41-75; tables/step_bj_e2.csv.gz; step_dw7_main
+70,山を越えた後に値段が山の下へ戻っていても入る(2,aa01ae104afe2296,場所なし,,,,
+71,1分足が無い時は次にある足で入る(6場面、最大4,8f9ee3c5ee696816,場所なし,,,,
+72,三角の「次の足も同じ向き」は、次の5分足の終値が,25cfe2fd7bcced72,ファイル,v7_scenes/code/step_cx2_tri_confirmed.py,0dd11ea0d20a3a3e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cx2_tri_confirmed.py:41
+73,流れの始まりは、途中でもっと先の値段が付いたら、,7b32822e9ed28cda,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:62-72(wave_of)
+74,押し安値を割ったかは、場面の足(5分か15分)で,3f7a258bbaaea19e,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: tables/step_fa4_k14.csv.gz; code/step_fr8.py(k14); owner_sheet_v6_map.csv
+75,どの項目でも「場面の足」は、場面を見つけた時の足,66d544c418c7053b,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,2027-01-02 1 回目の照合の係が読んだ: TWO_RULES_DECISIONS_BY_DESIGNER.csv 68; code/step_fr8.py; step_fr7_cols.py:52-64
+75,どの項目でも「場面の足」は、場面を見つけた時の足,66d544c418c7053b,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: TWO_RULES_DECISIONS_BY_DESIGNER.csv 68; code/step_fr8.py; step_fr7_cols.py:52-64
+76,型の首と、役割が変わった線が同じ線でも、根拠は2,edb48d44de226e96,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ck_stage2.py:75-91
+80,戻りの帯は、終値で78.6%を超えて戻した時だけ,793f4f12f4157c50,ファイル,v7_items/code/items.py,1174342027a2e3fa,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:75-105; v7_items/code/items.py:471-479
+80,戻りの帯は、終値で78.6%を超えて戻した時だけ,793f4f12f4157c50,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:75-105; v7_items/code/items.py:471-479
+81,上の足(4時間足)の向きが入る向きと逆の時は、4,c411ebb3877b3d1a,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb5.py one() 254-301
+82,上の足の線は、4時間足600本の中の、まだ越えら,e67ea3a5cee7ce76,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:268-286; step_gb5.py:262-276
+82,上の足の線は、4時間足600本の中の、まだ越えら,e67ea3a5cee7ce76,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:268-286; step_gb5.py:262-276
+83,上の足の線が「越えられた」は、4時間足・日足の終,003080dad126d094,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:283-286; step_gb5_83.py; tables/step_gb5_cols の先頭の行
+83,上の足の線が「越えられた」は、4時間足・日足の終,003080dad126d094,ファイル,v7_scenes/code/step_gb5_83.py,b4463dbb415742f3,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:283-286; step_gb5_83.py; tables/step_gb5_cols の先頭の行
+84,日足の線も4時間足と同じく、終値でまだ越えられて,5fac8e5f6e42ff3f,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:274-280; step_gb4_roleD.py; step_gb5.py:266-272
+84,日足の線も4時間足と同じく、終値でまだ越えられて,5fac8e5f6e42ff3f,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:274-280; step_gb4_roleD.py; step_gb5.py:266-272
+84,日足の線も4時間足と同じく、終値でまだ越えられて,5fac8e5f6e42ff3f,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb2.py:274-280; step_gb4_roleD.py; step_gb5.py:266-272
+85,2本の線の型の抜けは、線が引けた時より前の抜けか,6e9d908277cf1ba1,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:32-41; step_fr5_brk.py:65-69
+85,2本の線の型の抜けは、線が引けた時より前の抜けか,6e9d908277cf1ba1,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:32-41; step_fr5_brk.py:65-69
+86,抜けが決まった足は、普段の値幅の0.3倍外で閉じ,962b2a98a6b33ffd,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fr7_cols.py:35-43
+87,型の首の抜けも、線と同じく5分足の終値と5分足の,979544741b0f7f11,ファイル,v7_scenes/code/step_dt_k33.py,c7bc4de0686f3b66,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:19-20,57-66; step_dt_k33.py:52-58"
+87,型の首の抜けも、線と同じく5分足の終値と5分足の,979544741b0f7f11,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs11.py:19-20,57-66; step_dt_k33.py:52-58"
+88,間の深さは、型の完成や形の答えには入れない(深さ,a54ad14527d86770,ファイル,v7_scenes/code/step_cc_neck.py,943f75d64df253d1,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs4.py state3(); step_fs2.py shape(); step_cc_neck.py:29-44
+88,間の深さは、型の完成や形の答えには入れない(深さ,a54ad14527d86770,ファイル,v7_scenes/code/step_fs2.py,316fe13cb74c9c71,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs4.py state3(); step_fs2.py shape(); step_cc_neck.py:29-44
+88,間の深さは、型の完成や形の答えには入れない(深さ,a54ad14527d86770,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fs4.py state3(); step_fs2.py shape(); step_cc_neck.py:29-44
+89,戻りの帯は1つの部品を使い回し、日足の帯も根拠の,9fee917670693839,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb2.py:75(band),378-490(K40の帯)。TWO_RULES決め1"
+90,越えたは5分足の終値も見る。抜けの始まりと戻りの,af81efc058717264,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr3_cols.py(K57),step_fr5_brk.py,step_fr7_cols.py,step_fs11.py:140-204,step_fs13.py:55-100。決め6,7,9,15,16,38,81"
+90,越えたは5分足の終値も見る。抜けの始まりと戻りの,af81efc058717264,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr3_cols.py(K57),step_fr5_brk.py,step_fr7_cols.py,step_fs11.py:140-204,step_fs13.py:55-100。決め6,7,9,15,16,38,81"
+90,越えたは5分足の終値も見る。抜けの始まりと戻りの,af81efc058717264,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr3_cols.py(K57),step_fr5_brk.py,step_fr7_cols.py,step_fs11.py:140-204,step_fs13.py:55-100。決め6,7,9,15,16,38,81"
+90,越えたは5分足の終値も見る。抜けの始まりと戻りの,af81efc058717264,ファイル,v7_scenes/code/step_fs13.py,d86ef99ea1334963,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr3_cols.py(K57),step_fr5_brk.py,step_fr7_cols.py,step_fs11.py:140-204,step_fs13.py:55-100。決め6,7,9,15,16,38,81"
+90,越えたは5分足の終値も見る。抜けの始まりと戻りの,af81efc058717264,ファイル,v7_scenes/code/step_tr3_cols.py,d6f34ad19aca3947,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr3_cols.py(K57),step_fr5_brk.py,step_fr7_cols.py,step_fs11.py:140-204,step_fs13.py:55-100。決め6,7,9,15,16,38,81"
+91,逆向きの型にも味方と同じ形の条件を当て、2本が交,0ab8f50004577601,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs12.py:102(reverse55),step_fs4.py:42-60,140-145,step_ck_stage2.py。決め12,13,55"
+91,逆向きの型にも味方と同じ形の条件を当て、2本が交,0ab8f50004577601,ファイル,v7_scenes/code/step_fs12.py,ddf71cdde84aa559,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs12.py:102(reverse55),step_fs4.py:42-60,140-145,step_ck_stage2.py。決め12,13,55"
+91,逆向きの型にも味方と同じ形の条件を当て、2本が交,0ab8f50004577601,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs12.py:102(reverse55),step_fs4.py:42-60,140-145,step_ck_stage2.py。決め12,13,55"
+92,役割が変わった線の近さは入る値段から帯の端まで測,64bc9fe2a3826cec,ファイル,v7_checks/code/checks.py,6b6f9c919f01e3ff,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr5_k23.py:90-102,step_tr_k06k01.py:67,124-126,v7_checks/code/checks.py:93-113,code/step_fr5_brk.py"
+92,役割が変わった線の近さは入る値段から帯の端まで測,64bc9fe2a3826cec,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr5_k23.py:90-102,step_tr_k06k01.py:67,124-126,v7_checks/code/checks.py:93-113,code/step_fr5_brk.py"
+92,役割が変わった線の近さは入る値段から帯の端まで測,64bc9fe2a3826cec,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr5_k23.py:90-102,step_tr_k06k01.py:67,124-126,v7_checks/code/checks.py:93-113,code/step_fr5_brk.py"
+92,役割が変わった線の近さは入る値段から帯の端まで測,64bc9fe2a3826cec,ファイル,v7_scenes/code/step_tr_k06k01.py,e1b37105967d5815,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr5_k23.py:90-102,step_tr_k06k01.py:67,124-126,v7_checks/code/checks.py:93-113,code/step_fr5_brk.py"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_checks/code/checks.py,6b6f9c919f01e3ff,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_scenes/code/step_wk1.py,467f7ad548437f34,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+93,ダウの向きは1つにまとめる。週足の山谷は200本,0f47e291c495a045,ファイル,v7_stops/code/stops.py,8e7af1b61770b2f3,,"2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82,code/step_dw6_k10.py:46-52,v7_reading/code/read.py:18,code/step_wk2.py(shape),step_wk1.py(k"
+94,線が一番急か一番外かを比べる相手からは、終値で割,b33bfb8466a68e9c,ファイル,v7_scenes/code/step_it2.py,946e4fdb33970e49,,2027-01-02 1 回目の照合の係が読んだ: code/step_it2.py:93-116(今の表step_it4_k45のK18_新)。決め41
+95,平均線の並びが入る向きと逆なら平均線は味方と数え,da44c2b397fb2907,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: code/step_fr8.py:98(k45_one)
+96,支えの帯は1本ずつ見て、抜ける前に2回以上止まっ,254268d4fa3bbb0c,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,"2027-01-02 1 回目の照合の係が読んだ: notes/step_k36_rule.md 9・11・17,code/step_gb2.py:132(K36All),step_gb4_roleD.py:44-55,step_tr5_k23.py。決め56"
+96,支えの帯は1本ずつ見て、抜ける前に2回以上止まっ,254268d4fa3bbb0c,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,"2027-01-02 1 回目の照合の係が読んだ: notes/step_k36_rule.md 9・11・17,code/step_gb2.py:132(K36All),step_gb4_roleD.py:44-55,step_tr5_k23.py。決め56"
+96,支えの帯は1本ずつ見て、抜ける前に2回以上止まっ,254268d4fa3bbb0c,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 1 回目の照合の係が読んだ: notes/step_k36_rule.md 9・11・17,code/step_gb2.py:132(K36All),step_gb4_roleD.py:44-55,step_tr5_k23.py。決め56"
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,ファイル,v7_scenes/code/step_dn_cols.py,4cc4bb8f2b3f0c05,,"2027-01-02 1 回目の照合の係が読んだ: code/step_dn_cols.py:22,step_fs12.py:92-99(決め54・60),step_fs11.py:149-159。決め48,53"
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,"2027-01-02 1 回目の照合の係が読んだ: code/step_dn_cols.py:22,step_fs12.py:92-99(決め54・60),step_fs11.py:149-159。決め48,53"
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,ファイル,v7_scenes/code/step_fs12.py,ddf71cdde84aa559,,"2027-01-02 1 回目の照合の係が読んだ: code/step_dn_cols.py:22,step_fs12.py:92-99(決め54・60),step_fs11.py:149-159。決め48,53"
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_gb5.py
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,文字列,v7_scenes/code/step_dn_cols.py,,"CONV = (""上昇三角"", ""下降三角"", ""対称三角"", ""上昇ウェッジ"", ""下降ウェッジ"")",2027-01-02 直した係が開いて確かめた
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,文字列,v7_scenes/code/step_fs12.py,,"if passes(d, r, x): return x, ""a○"", ""53""",2027-01-02 直した係が開いて確かめた
+97,型は形が合う物を先に選ぶ。収束は形の合う三角とウ,a2dc5822179f3a17,文字列,v7_scenes/code/step_gb5.py,,48: 戻りが無い行(step_fr7_cols の 戻りの始まり が空)の K40 は、どの形でも まだ。,2027-01-02 直した係が開いて確かめた
+98,抜けの確かめは5分足。利確の前後3 pipsの大,ab21c8b4a75405c7,ファイル,v7_scenes/code/step_dt_k33.py,c7bc4de0686f3b66,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs4.py:76,step_dt_k33.py:31-58,step_tr3_cols.py(K57),step_wk2.py。決め52,57"
+98,抜けの確かめは5分足。利確の前後3 pipsの大,ab21c8b4a75405c7,ファイル,v7_scenes/code/step_fs4.py,4c7ad9db8baf9e12,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs4.py:76,step_dt_k33.py:31-58,step_tr3_cols.py(K57),step_wk2.py。決め52,57"
+98,抜けの確かめは5分足。利確の前後3 pipsの大,ab21c8b4a75405c7,ファイル,v7_scenes/code/step_tr3_cols.py,d6f34ad19aca3947,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs4.py:76,step_dt_k33.py:31-58,step_tr3_cols.py(K57),step_wk2.py。決め52,57"
+98,抜けの確かめは5分足。利確の前後3 pipsの大,ab21c8b4a75405c7,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fs4.py:76,step_dt_k33.py:31-58,step_tr3_cols.py(K57),step_wk2.py。決め52,57"
+99,流れが明確かは、流れと山谷の形が同じ向きなら合格,77567c9e76608678,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: code/step_ck_stage2.py:217(q1)。決め34
+100,日足の役割が変わった帯も、ほかの帯と同じ決まりで,3420a5458507b513,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4_roleD.py 冒頭の説明(1-8行)。決め51(8,9,10,12,13,15,16)"
+101,プログラムにだけあった細かい決めは、文に書き写し,c6c55871722c7dae,場所なし,,,,
+102,帯の前の抜けは、帯の山谷が決まる前も含め、見る本,2bcbe142bf9f7bab,ファイル,v7_scenes/code/step_gb4.py,50a94f56129f0727,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4_roleD.py:58(prior),step_gb4.py(patch),notes/step_k36_rule.md 9。決め63"
+102,帯の前の抜けは、帯の山谷が決まる前も含め、見る本,2bcbe142bf9f7bab,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4_roleD.py:58(prior),step_gb4.py(patch),notes/step_k36_rule.md 9。決め63"
+103,線から離れたは、確かめた足か後の足が、帯の外で閉,6d2e726b3570e829,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,2027-01-02 1 回目の照合の係が読んだ: code/step_fr7_cols.py:42。決め64
+104,止まりは3本より近い触れを1回とし、切る前の足で,dae3060ddb1d3562,ファイル,v7_scenes/code/step_gb4.py,50a94f56129f0727,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4_roleD.py(stop_list),step_gb4.py,notes/step_k36_rule.md 9。決め65"
+104,止まりは3本より近い触れを1回とし、切る前の足で,dae3060ddb1d3562,ファイル,v7_scenes/code/step_gb4_roleD.py,15bd153061c13a8f,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4_roleD.py(stop_list),step_gb4.py,notes/step_k36_rule.md 9。決め65"
+105,使う抜けも、見る本数の初めから探す(入る時刻まで,e912e710fc45451d,ファイル,v7_scenes/code/step_gb4.py,50a94f56129f0727,,"2027-01-02 1 回目の照合の係が読んだ: code/step_gb4.py(patch66),notes/step_k36_rule.md 7。決め66"
+106,抜けた後、帯の外で1本閉じれば離れたと数える(離,fddb7584019e6cfb,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,2027-01-02 1 回目の照合の係が読んだ: code/step_fr7_cols.py:42
+107,帯の幅は線の足(水平の線は5分足)、戻りの深さは,1f3ab613659df3fb,ファイル,v7_scenes/code/step_fr5_brk.py,b196bf819fe8b9de,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fr7_cols.py:59-64(scene_tf),step_fr6_cols.py:130-131(K43の深さ),step_fr5_brk.py:40-42(帯),step_fr7_cols.py core(at"
+107,帯の幅は線の足(水平の線は5分足)、戻りの深さは,1f3ab613659df3fb,ファイル,v7_scenes/code/step_fr6_cols.py,3280a034d469c946,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fr7_cols.py:59-64(scene_tf),step_fr6_cols.py:130-131(K43の深さ),step_fr5_brk.py:40-42(帯),step_fr7_cols.py core(at"
+107,帯の幅は線の足(水平の線は5分足)、戻りの深さは,1f3ab613659df3fb,ファイル,v7_scenes/code/step_fr7_cols.py,1518f93f70ce086a,,"2027-01-02 1 回目の照合の係が読んだ: code/step_fr7_cols.py:59-64(scene_tf),step_fr6_cols.py:130-131(K43の深さ),step_fr5_brk.py:40-42(帯),step_fr7_cols.py core(at"
+110,急落は、取引のある直近24時間(週末を除く)の下,6748df95fc2fb27a,ファイル,v7_scenes/code/step_bh_table.py,7d3f59e8872e5df6,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr_k06k01.py:40-70,step_bh_table.py(比べる列),draft_count/ASSUMPTIONS_v6.csv 43・58"
+110,急落は、取引のある直近24時間(週末を除く)の下,6748df95fc2fb27a,ファイル,v7_scenes/code/step_tr_k06k01.py,e1b37105967d5815,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr_k06k01.py:40-70,step_bh_table.py(比べる列),draft_count/ASSUMPTIONS_v6.csv 43・58"
+110,急落は、取引のある直近24時間(週末を除く)の下,6748df95fc2fb27a,文字列,v7_scenes/code/step_tr_k06k01.py,,"state = ""なし"" if max(fall, rise) < 3 * A else ""急落"" if fall >= rise else ""急騰""",2027-01-02 直した係が開いて確かめた
+110,急落は、取引のある直近24時間(週末を除く)の下,6748df95fc2fb27a,文字列,v7_scenes/code/step_tr_k06k01.py,,a = n - (24 - forming),2027-01-02 直した係が開いて確かめた
+111,キリ番までの近さは、場面の足(5分か15分)の普,3797360a9ada1aac,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: code/step_dw6_k10.py:55-66
+112,指標は、直近120本の下2割なら「待ち」、48本,7b123f79986530fa,ファイル,missing_items/code/items.py,f91b8b6dfd83bf99,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-461,code/step_fr8.py:98"
+112,指標は、直近120本の下2割なら「待ち」、48本,7b123f79986530fa,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-461,code/step_fr8.py:98"
+113,指標は、発表の前後60分を避ける印にする(資料に,565ecd05ef90e6bf,ファイル,v7_scenes/code/step_dw6_k03_by_designer.py,da02daf1be7fa646,,"2027-01-02 1 回目の照合の係が読んだ: code/step_dw6_k03_by_designer.py:1-11,37"
+114,円を売る向き(買い)は、値段が158円以上か、直,0b5aca799dd58f93,ファイル,v7_guard/code/d05_06.py,5b84b8acb250623d,,"2027-01-02 1 回目の照合の係が読んだ: v7_guard/code/d05_06.py:107-150,code/step_bn_items.py:56-64"
+114,円を売る向き(買い)は、値段が158円以上か、直,0b5aca799dd58f93,ファイル,v7_scenes/code/step_bn_items.py,e9091472cbebea98,,"2027-01-02 1 回目の照合の係が読んだ: v7_guard/code/d05_06.py:107-150,code/step_bn_items.py:56-64"
+115,まとめの点は8つの印と5つの軸で見る。軸は○が3,318c9769db562626,ファイル,v7_checks/code/checks.py,6b6f9c919f01e3ff,,"2027-01-02 1 回目の照合の係が読んだ: v7_checks/code/checks.py:350-356(k49),code/step_ck_stage2.py:166-215"
+115,まとめの点は8つの印と5つの軸で見る。軸は○が3,318c9769db562626,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,"2027-01-02 1 回目の照合の係が読んだ: v7_checks/code/checks.py:350-356(k49),code/step_ck_stage2.py:166-215"
+116,日足の大下げは比べる記録だけで、合否に使わない。,47d266936136af18,ファイル,v7_scenes/code/step_bh_table.py,7d3f59e8872e5df6,,"2027-01-02 1 回目の照合の係が読んだ: code/step_ck_build.py(K08),step_bh_table.py:28,60-66,draft_count/ASSUMPTIONS_v6.csv 58"
+116,日足の大下げは比べる記録だけで、合否に使わない。,47d266936136af18,ファイル,v7_scenes/code/step_ck_build.py,1bed81d97958b724,,"2027-01-02 1 回目の照合の係が読んだ: code/step_ck_build.py(K08),step_bh_table.py:28,60-66,draft_count/ASSUMPTIONS_v6.csv 58"
+116,日足の大下げは比べる記録だけで、合否に使わない。,47d266936136af18,文字列,v7_scenes/code/step_bh_table.py,,"for days, bars in ((3, 72), (5, 120)):",2027-01-02 直した係が開いて確かめた
+116,日足の大下げは比べる記録だけで、合否に使わない。,47d266936136af18,文字列,v7_scenes/code/step_bh_table.py,,"for x in (2, 3): o[f""k06_big{days}d_x{x}""] = ""大下げ"" if fall / atr >= x else ""なし""",2027-01-02 直した係が開いて確かめた
+117,線は3回抜かれたら弱い(資料)。キリ番は20 p,f39ac0be3fb42f57,ファイル,v7_items/code/items.py,1174342027a2e3fa,,"2027-01-02 1 回目の照合の係が読んだ: v7_items/code/items.py:310,313-319,code/step_tr5_k23.py:80-86"
+117,線は3回抜かれたら弱い(資料)。キリ番は20 p,f39ac0be3fb42f57,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 1 回目の照合の係が読んだ: v7_items/code/items.py:310,313-319,code/step_tr5_k23.py:80-86"
+118,終わりの時刻が分からない発言は、始まりから60分,a6d1653cada57cd9,ファイル,v7_guard/code/d05_06.py,5b84b8acb250623d,,"2027-01-02 1 回目の照合の係が読んだ: code/step_bg2_table.py:27,v7_guard/code/d05_06.py:30"
+118,終わりの時刻が分からない発言は、始まりから60分,a6d1653cada57cd9,ファイル,v7_scenes/code/step_bg2_table.py,fdefe28369e369d7,,"2027-01-02 1 回目の照合の係が読んだ: code/step_bg2_table.py:27,v7_guard/code/d05_06.py:30"
+119,平均線は20本と75本(25本も並べる)、強さの,123aed77cd3cda0e,ファイル,missing_items/code/items.py,f91b8b6dfd83bf99,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-461,code/step_fr8.py(k45_one、last 1000),step_as2.py"
+119,平均線は20本と75本(25本も並べる)、強さの,123aed77cd3cda0e,ファイル,v7_scenes/code/step_as2.py,1d5c9e4a56e82e38,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-461,code/step_fr8.py(k45_one、last 1000),step_as2.py"
+119,平均線は20本と75本(25本も並べる)、強さの,123aed77cd3cda0e,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-461,code/step_fr8.py(k45_one、last 1000),step_as2.py"
+120,世の中の怖がり具合は米国株の指数の20日の動きで,9f9bbc267d2e0fe5,ファイル,v7_checks/code/checks.py,6b6f9c919f01e3ff,,"2027-01-02 1 回目の照合の係が読んだ: v7_checks/code/checks.py:93-130,code/step_as2.py"
+120,世の中の怖がり具合は米国株の指数の20日の動きで,9f9bbc267d2e0fe5,ファイル,v7_scenes/code/step_as2.py,1d5c9e4a56e82e38,,"2027-01-02 1 回目の照合の係が読んだ: v7_checks/code/checks.py:93-130,code/step_as2.py"
+121,急な値動きを測る24本の中に、足のデータの無い1,067d78edd1b7d2dc,ファイル,v7_scenes/code/step_tr2_k06_by_designer.py,cd4597c9f8a78d4e,,2027-01-02 1 回目の照合の係が読んだ: code/step_tr2_k06_by_designer.py
+122,急に上がった直後(取引のある24時間の上げが4時,f871dcb737b225ec,ファイル,v7_scenes/code/step_tr_k06k01.py,e1b37105967d5815,,"2027-01-02 1 回目の照合の係が読んだ: code/step_tr_k06k01.py:51-54,tables/step_tr4_k06k01 と step_dw7_main で数え直し"
+123,中央銀行は、米の利上げは円安、日銀の引き締めは円,9ed8739f96590ae8,ファイル,v7_checks/code/checks.py,6b6f9c919f01e3ff,,2027-01-02 1 回目の照合の係が読んだ: v7_checks/code/checks.py:106-111
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,ファイル,v7_scenes/code/build.py,966a27df711c88d4,,"2027-01-02 2 回目の判定の係が読んだ: step_bn_events.py:19-20(BAND .25、主は30分)と events()、build.py:24,233。主には、抜けが60分以内・線の差10 pips以内なのに別の抜けとして数えた組がある(私の数えで86組。例 "
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,ファイル,v7_scenes/code/items45.py,0ca2665b883e117c,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/items45.py
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,ファイル,v7_scenes/code/step_bn_events.py,313a089a0eb06797,,"2027-01-02 1 回目の照合の係が読んだ: code/step_bn_events.py:19-20,122-131、event_id=event_id_30"
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,文字列,v7_scenes/code/items45.py,,"return I.given_line(d, T, ""M5"", (0, L, 0, 0.0, []), sg, i0, a_t=r.a_t, b_t=r.a_t), ""水平の線"", S.TF_ATR_FLAT",2027-01-02 直した係が開いて確かめた
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,文字列,v7_scenes/code/items45.py,,"tf = base_row.tf if base_row.tf in (""M15"", ""M5"") else ""M15""",2027-01-02 直した係が開いて確かめた
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,文字列,v7_scenes/code/step_bn_events.py,,BAND = .25                                   # 線の帯(5分足ATRの倍数)。名前の「平ら」は線の足のATR。AIの仮,2027-01-02 直した係が開いて確かめた
+126,水平の線の抜けと戻りは5分足で追う。項目の判定に,0a3f1ecd5fba5291,文字列,v7_scenes/code/step_bn_events.py,,"WINDOWS = (15, 30, 60)                       # 同じ出来事にまとめる分。主は30。AIの仮",2027-01-02 直した係が開いて確かめた
+127,入る所・損切り・利確・持ち方の組は、先に1つに決,ee8053a2301ac6fc,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,"2027-01-02 1 回目の照合の係が読んだ: code/royal_count.py:76-96,step_ei.py:92-101,step_bn_events.py:152-173,draft_count/PREREG_clean.md 2"
+127,入る所・損切り・利確・持ち方の組は、先に1つに決,ee8053a2301ac6fc,ファイル,v7_scenes/code/step_bn_events.py,313a089a0eb06797,,"2027-01-02 1 回目の照合の係が読んだ: code/royal_count.py:76-96,step_ei.py:92-101,step_bn_events.py:152-173,draft_count/PREREG_clean.md 2"
+127,入る所・損切り・利確・持ち方の組は、先に1つに決,ee8053a2301ac6fc,ファイル,v7_scenes/code/step_ei.py,86b1dd8bfbcaac85,,"2027-01-02 1 回目の照合の係が読んだ: code/royal_count.py:76-96,step_ei.py:92-101,step_bn_events.py:152-173,draft_count/PREREG_clean.md 2"
+128,時間が来ても降りない。同じ1分で損切りと利確の両,70805f62cb37e6f3,ファイル,v7_scenes/code/royal_engine_by_designer.py,e45f04c55930eb03,,"2027-01-02 1 回目の照合の係が読んだ: code/royal_engine_by_designer.py(Engine.sim),step_ed_engine.py(hit),PREREG_clean.md:64"
+128,時間が来ても降りない。同じ1分で損切りと利確の両,70805f62cb37e6f3,ファイル,v7_scenes/code/step_ed_engine.py,1fd67b673dd06953,,"2027-01-02 1 回目の照合の係が読んだ: code/royal_engine_by_designer.py(Engine.sim),step_ed_engine.py(hit),PREREG_clean.md:64"
+129,1回の損は元手の1%と2%の両方を並べる。1万通,55b196303bd774a8,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ed_report.py:108,125"
+130,数える期間は2022-02-11〜2024-01,8f9e601902c66402,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ed_report.py:43-44
+131,1回に持つ量は元手の25倍まで。抑えない数も横に,0230d4ad56910b9a,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ed_report.py:49,108"
+134,降り方は、20本の平均線が逆になったら降りる形も,de7b0d6730923ebf,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,2027-01-02 2 回目の判定の係が読んだ: step_ed_engine.py:125-145 の trade は入り直し1回。step_pm_prob.py:265-285 の ride は while True で何度でも。royal_count.py:38 は xB・xC・xD
+134,降り方は、20本の平均線が逆になったら降りる形も,de7b0d6730923ebf,ファイル,v7_scenes/code/royal_engine_by_designer.py,e45f04c55930eb03,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_engine_by_designer.py; step_ed_engine.py; step_pm_prob.py:265(ride); step_pm_all.py; 
+134,降り方は、20本の平均線が逆になったら降りる形も,de7b0d6730923ebf,ファイル,v7_scenes/code/step_ed_engine.py,1fd67b673dd06953,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_engine_by_designer.py; step_ed_engine.py; step_pm_prob.py:265(ride); step_pm_all.py; 
+134,降り方は、20本の平均線が逆になったら降りる形も,de7b0d6730923ebf,ファイル,v7_scenes/code/step_pm_all.py,ac7fb187b36b50a4,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_engine_by_designer.py; step_ed_engine.py; step_pm_prob.py:265(ride); step_pm_all.py; 
+134,降り方は、20本の平均線が逆になったら降りる形も,de7b0d6730923ebf,ファイル,v7_scenes/code/step_pm_prob.py,e82ff2aaa45c5497,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_engine_by_designer.py; step_ed_engine.py; step_pm_prob.py:265(ride); step_pm_all.py; 
+135,たまたまでないかは、でたらめに入る形200個と比,febe68edc7f9c748,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ed_report.py:48,139,148"
+136,印を付ける区切り:損切りが手数料の3倍未満/線か,f51d8cb2c6eb7ba8,ファイル,v7_scenes/code/step_bm3_build.py,7cd0f0b8383522c7,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ee_marks.py:72,97; step_bp_cards.py:381; step_bm3_build.py(古いstop_inside_recent)"
+136,印を付ける区切り:損切りが手数料の3倍未満/線か,f51d8cb2c6eb7ba8,ファイル,v7_scenes/code/step_bp_cards.py,f2088bf761f70860,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ee_marks.py:72,97; step_bp_cards.py:381; step_bm3_build.py(古いstop_inside_recent)"
+136,印を付ける区切り:損切りが手数料の3倍未満/線か,f51d8cb2c6eb7ba8,ファイル,v7_scenes/code/step_ee_marks.py,0e3f76a9cd5d1e02,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ee_marks.py:72,97; step_bp_cards.py:381; step_bm3_build.py(古いstop_inside_recent)"
+137,似た場面は、骨組み・勢い(5分足24本)・足ごと,7cc2edcaf949a3c4,ファイル,v7_scenes/code/step_bk_similar_sample_by_designer.py,b831fcc65121fb0d,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_eb2.py; step_cs_near.py; step_fm_pairs.py; draft_count/PREREG_clean.md 付録A(218-226行); 
+137,似た場面は、骨組み・勢い(5分足24本)・足ごと,7cc2edcaf949a3c4,ファイル,v7_scenes/code/step_cs_near.py,65c7eff19db5ac36,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_eb2.py; step_cs_near.py; step_fm_pairs.py; draft_count/PREREG_clean.md 付録A(218-226行); 
+137,似た場面は、骨組み・勢い(5分足24本)・足ごと,7cc2edcaf949a3c4,ファイル,v7_scenes/code/step_eb2.py,7c7861ae334ae9bb,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_eb2.py; step_cs_near.py; step_fm_pairs.py; draft_count/PREREG_clean.md 付録A(218-226行); 
+137,似た場面は、骨組み・勢い(5分足24本)・足ごと,7cc2edcaf949a3c4,ファイル,v7_scenes/code/step_fm_pairs.py,1655f320d73768b9,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_eb2.py; step_cs_near.py; step_fm_pairs.py; draft_count/PREREG_clean.md 付録A(218-226行); 
+138,(王道の主の答えには関係しない比べる形)三角の両,49eb114c8954c35f,ファイル,v7_scenes/code/step_tw4_build.py,275f8e87d5ca5708,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_tw4_build.py:20
+139,(王道の主の答えには関係しない降り方の比べ)戻り,a32c8dafdbb7f863,ファイル,v7_scenes/code/step_ej_j5c.py,cd89e868fd580a6f,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ej_j5c.py
+140,数えた後、主の成績の横に、注文のずれ(1往復で0,3eeff4f9e55a28e0,ファイル,v7_scenes/code/step_cost_side.py,52659809059926cb,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_cost_side.py:45-46
+143,水平の線は、5分足の終値が線の上下3 pipsの,d22edb87da2f2e9a,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:20; research_pdca/v7_scenes/code/scenes.py:51-57
+143,水平の線は、5分足の終値が線の上下3 pipsの,d22edb87da2f2e9a,ファイル,v7_scenes/code/scenes.py,7b2580dfab108913,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:20; research_pdca/v7_scenes/code/scenes.py:51-57
+144,同じ時刻に同じ向きで返した線が何本あっても、場面,5841eaf781f6b418,ファイル,v7_scenes/code/items45.py,0ca2665b883e117c,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/items45.py:48
+145,1つの場面に線が何本もある時は、斜めの線、型の首,4671fd4f1732e6c7,ファイル,v7_scenes/code/items45.py,0ca2665b883e117c,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/items45.py:61,125; step_bn_events.py:63付近"
+145,1つの場面に線が何本もある時は、斜めの線、型の首,4671fd4f1732e6c7,ファイル,v7_scenes/code/step_bn_events.py,313a089a0eb06797,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/items45.py:61,125; step_bn_events.py:63付近"
+146,場面は「線を抜けて、戻って、返した所」と「三角を,ba22a86dfed11a30,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_count.py; tables/step_dw7_main.csv.gz
+147,斜めの線には、三角などの型を作る2本の線も足して,e850d563d114b379,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/scenes.py:57(slant_neck); research_pdca/v7_reading/code/read.py:465
+147,斜めの線には、三角などの型を作る2本の線も足して,e850d563d114b379,ファイル,v7_scenes/code/scenes.py,7b2580dfab108913,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/scenes.py:57(slant_neck); research_pdca/v7_reading/code/read.py:465
+148,抜けが決まる前は、終値が少しでも内へ戻れば失敗。,1261ffa551ef0da5,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:400-434(BREAK_ATR=0.3, TOUCH=0.01); PREREG_clean.md 決まり15"
+149,戻りの後は、5分足が前の足の高値を超えて閉じ(売,d06aa6937d73231e,ファイル,v7_items/code/items.py,1174342027a2e3fa,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_items/code/items.py:71(fix_back)
+150,場面を5分足で見るか15分足で見るかは、代表の線,e95ee38e3998c4e8,ファイル,v7_scenes/code/items45.py,0ca2665b883e117c,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/items45.py:147付近; step_dw6_k10.py
+150,場面を5分足で見るか15分足で見るかは、代表の線,e95ee38e3998c4e8,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/items45.py:147付近; step_dw6_k10.py
+153,足の閉じる時刻は、日足と週足が22時。4時間足は,8c4028de9b95eb39,ファイル,sheet20/code/gen.py,3340ba1fee6dcf25,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/zone_year2/check/own.py:28-42; research_pdca/sheet20/code/gen.py:72-81; PREREG_clean.md 決まり1
+153,足の閉じる時刻は、日足と週足が22時。4時間足は,8c4028de9b95eb39,ファイル,v4/code/v4.py,029c151cb18f899c,,2027-01-02 2 回目の判定の係が読んだ: zone_year2/check/own.py の bars(H4 は NY+7h で区切る)。v4/code/v4.py の prepare と v6c.pre_bars が使う。step_bn_events.csv.gz の4時間足の線
+153,足の閉じる時刻は、日足と週足が22時。4時間足は,8c4028de9b95eb39,ファイル,zone_year2/check/own.py,5a9e3fecfc9aa6a3,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/zone_year2/check/own.py:28-42; research_pdca/sheet20/code/gen.py:72-81; PREREG_clean.md 決まり1
+153,足の閉じる時刻は、日足と週足が22時。4時間足は,8c4028de9b95eb39,文字列,v4/code/v4.py,,"D[""end""] = D.t + pd.Timedelta(""22h""); W[""end""] = W.t + pd.Timedelta(""4D22h"")",2027-01-02 直した係が開いて確かめた
+153,足の閉じる時刻は、日足と週足が22時。4時間足は,8c4028de9b95eb39,文字列,zone_year2/check/own.py,,"ny = m.t.dt.tz_localize(""UTC"").dt.tz_convert(""America/New_York"").dt.tz_localize(None) + pd.Timedelta(""7h"")",2027-01-02 直した係が開いて確かめた
+154,上の足の向きを見る時の4時間足は、ニューヨーク時,7d8e1ab72de0b4a7,ファイル,sheet20/code/gen.py,3340ba1fee6dcf25,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/zone_year2/check/own.py:28-42; research_pdca/sheet20/code/gen.py:74
+154,上の足の向きを見る時の4時間足は、ニューヨーク時,7d8e1ab72de0b4a7,ファイル,zone_year2/check/own.py,5a9e3fecfc9aa6a3,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/zone_year2/check/own.py:28-42; research_pdca/sheet20/code/gen.py:74
+155,足は2022-02-11から使う。日足・週足は2,95b4f2ce9d966515,ファイル,sheet20/code/gen.py,3340ba1fee6dcf25,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/sheet20/code/gen.py:18; step_cy_build.py:22; research_pdca/v7_reading/code/read.py:333付近; PREREG_clean.md 
+155,足は2022-02-11から使う。日足・週足は2,95b4f2ce9d966515,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/sheet20/code/gen.py:18; step_cy_build.py:22; research_pdca/v7_reading/code/read.py:333付近; PREREG_clean.md 
+155,足は2022-02-11から使う。日足・週足は2,95b4f2ce9d966515,ファイル,v7_scenes/code/step_cy_build.py,6d9740a1e468c10c,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/sheet20/code/gen.py:18; step_cy_build.py:22; research_pdca/v7_reading/code/read.py:333付近; PREREG_clean.md 
+156,流れを読む時は、山と次の山(谷と次の谷)の差が1,da080fc2363c756d,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:20-21,74,119-123,538-543"
+157,条件の○×は、売りの場面でも買値の1分足だけで判,d24ae75afa715419,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py(read_data:600)
+160,線が上の足でも引けるかの左右2本(4時間足600,a59429c53f046c5b,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:315-320,388; v7_scenes/code/step_tr5_k23.py"
+160,線が上の足でも引けるかの左右2本(4時間足600,a59429c53f046c5b,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:315-320,388; v7_scenes/code/step_tr5_k23.py"
+161,役割が変わった線は、抜けが3回未満、反対側で2回,677fb8623d6a0234,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:375
+162,三尊・二つの山の首の線は、山の間を2本以上(二つ,4ae4772d1ec61a17,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:537-552
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:32-57; research_pdca/v7_reading/code/read.py:504; PREREG_clean.md 決まり11,12"
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:32-57; research_pdca/v7_reading/code/read.py:504; PREREG_clean.md 決まり11,12"
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,文字列,v6/code/v6h.py,,if len(L) < 4: return None,2027-01-02 直した係が開いて確かめた
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,文字列,v6/code/v6h.py,,"if (yc[a:z] > y[a] + sl * (np.arange(a, z) - a) + .001).any(): continue",2027-01-02 直した係が開いて確かめた
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,文字列,v6/code/v6h.py,,L = L[(L >= n - N) & (L <= n - 3)],2027-01-02 直した係が開いて確かめた
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,文字列,v7_reading/code/read.py,,"for born in range(n, max(n - LINE_BACK, 60), -1):",2027-01-02 直した係が開いて確かめた
+163,斜めの線は山(谷)が4個以上ある時に引き、終値が,b4a332825657c5c0,文字列,v7_reading/code/read.py,,"LINE_BACK, DOUBLE_ATR = 24, 0.5",2027-01-02 直した係が開いて確かめた
+164,三角の辺が平らかは、線の2点の値段の差が普段の値,800f268ddc111d87,ファイル,v7_scenes/code/step_bn_events.py,313a089a0eb06797,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bn_events.py:19,34-40; step_fa_cols.py:104-110; step_bn_items2.py:153-160"
+164,三角の辺が平らかは、線の2点の値段の差が普段の値,800f268ddc111d87,ファイル,v7_scenes/code/step_bn_items2.py,b5c0c583b77ea99e,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bn_events.py:19,34-40; step_fa_cols.py:104-110; step_bn_items2.py:153-160"
+164,三角の辺が平らかは、線の2点の値段の差が普段の値,800f268ddc111d87,ファイル,v7_scenes/code/step_fa_cols.py,f51cb2bd1aeb29c9,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bn_events.py:19,34-40; step_fa_cols.py:104-110; step_bn_items2.py:153-160"
+164,三角の辺が平らかは、線の2点の値段の差が普段の値,800f268ddc111d87,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,"2027-01-02 2 回目の判定の係が読んだ: step_bn_events.py:19,34-40(0.25×ATR)。step_fa_cols.py:107-110、step_tr5_k23.py:106-128。BL0014(上昇三角)は K17_new=対象外(前は○)、K18_"
+165,水平の線が3 pips以内に何本もある時は、決め,e0292389b93b2fe8,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:385-396
+166,斜めの線の形の条件は、線を抜けた時点でその線を引,8d14d75824bf2719,ファイル,v7_items/code/items.py,1174342027a2e3fa,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_items/code/items.py(owner_lines, _window, k17, k18); v7_scenes/code/step_it_levels_blind.py:345-372; st"
+166,斜めの線の形の条件は、線を抜けた時点でその線を引,8d14d75824bf2719,ファイル,v7_scenes/code/step_it2.py,946e4fdb33970e49,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_items/code/items.py(owner_lines, _window, k17, k18); v7_scenes/code/step_it_levels_blind.py:345-372; st"
+166,斜めの線の形の条件は、線を抜けた時点でその線を引,8d14d75824bf2719,ファイル,v7_scenes/code/step_it_levels_blind.py,a9b04905a9aa4550,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_items/code/items.py(owner_lines, _window, k17, k18); v7_scenes/code/step_it_levels_blind.py:345-372; st"
+167,一番高い山(安い谷)が線の後ろ側の点になる線は、,b1ba2380090a1f8d,ファイル,v7_items/code/items.py,1174342027a2e3fa,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_it2.py:93-115; v7_items/code/items.py(k18)
+167,一番高い山(安い谷)が線の後ろ側の点になる線は、,b1ba2380090a1f8d,ファイル,v7_scenes/code/step_it2.py,946e4fdb33970e49,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_it2.py:93-115; v7_items/code/items.py(k18)
+170,三角の線は、山(谷)が4個未満なら引かない。終値,869a14cd4aaa7a78,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:32-57
+171,左端の幅に対して、傾きが25%以内は平ら、右の幅,2418f0bb51cc72be,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:18,63-90; v7_reading/code/read.py:21,504; v7_scenes/code/step_bu_neck.py:17,62-73"
+171,左端の幅に対して、傾きが25%以内は平ら、右の幅,2418f0bb51cc72be,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:18,63-90; v7_reading/code/read.py:21,504; v7_scenes/code/step_bu_neck.py:17,62-73"
+171,左端の幅に対して、傾きが25%以内は平ら、右の幅,2418f0bb51cc72be,ファイル,v7_scenes/code/step_bu_neck.py,2e2b393c406aceae,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:18,63-90; v7_reading/code/read.py:21,504; v7_scenes/code/step_bu_neck.py:17,62-73"
+172,三角は、上と下の線を作る4つの点が全部同じ物だけ,a44a6a3843033a13,ファイル,v7_scenes/code/step_bl_scan.py,9a5e49ea7733023a,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bl_scan.py:23-25; step_bl_table.py:74-75
+172,三角は、上と下の線を作る4つの点が全部同じ物だけ,a44a6a3843033a13,ファイル,v7_scenes/code/step_bl_table.py,fa861d79473e4824,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bl_scan.py:23-25; step_bl_table.py:74-75
+173,三角は、足が閉じるたびに新しい時点から順に探し、,d71d05ee52c5dc5b,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:496-525; v7_scenes/code/step_bl_scan.py:21-22
+173,三角は、足が閉じるたびに新しい時点から順に探し、,d71d05ee52c5dc5b,ファイル,v7_scenes/code/step_bl_scan.py,9a5e49ea7733023a,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_reading/code/read.py:496-525; v7_scenes/code/step_bl_scan.py:21-22
+174,旗の手前の大きい動きは、旗と同じ本数だけ前の足で,14cc30a22b42480b,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v6/code/v6h.py:73-77
+175,選ばれた2本に左端より後の点が無い時は、別の線は,939e5e11ea023245,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:513-526; v6/code/v6h.py:32-57
+175,選ばれた2本に左端より後の点が無い時は、別の線は,939e5e11ea023245,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:513-526; v6/code/v6h.py:32-57
+176,三角は5分足と15分足の2つで探す。,9ae1b716813c6798,ファイル,v7_scenes/code/step_bl_scan.py,9a5e49ea7733023a,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bl_scan.py:41-46; tables/step_bl_tri.csv.gz
+177,少し前の時点で三角の線を引く時は、線を割ったかを,322def95574680a5,ファイル,v6/code/v6h.py,0de4e17d2e34c276,,2027-01-02 1 回目の照合の係が読んだ: v6/code/v6h.py:54-55; v7_reading/code/read.py:501-510
+177,少し前の時点で三角の線を引く時は、線を割ったかを,322def95574680a5,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v6/code/v6h.py:54-55; v7_reading/code/read.py:501-510
+180,三角は、5分足の終値が線の外へ普段の値幅の0.3,c7b9936b726fc0ac,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cx2_tri_confirmed.py:36-69; v7_reading/code/read.py:20
+180,三角は、5分足の終値が線の外へ普段の値幅の0.3,c7b9936b726fc0ac,ファイル,v7_scenes/code/step_cx2_tri_confirmed.py,0dd11ea0d20a3a3e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cx2_tri_confirmed.py:36-69; v7_reading/code/read.py:20
+181,三角の抜けを確かめる普段の値幅の0.3倍は、抜け,9d56acd69a835d35,ファイル,v7_scenes/code/step_cx2_tri_confirmed.py,0dd11ea0d20a3a3e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cx2_tri_confirmed.py:46
+184,同じ時刻に重なった場面は、入る時刻、足の大きい順,166b5f06249581bd,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/royal_count.py:81-89,145-149"
+185,入る合図で越える山は、押しより前の山のうち、その,b94385b9d2d7dd1a,ファイル,v7_scenes/code/step_bj_e2.py,b7b1b5d54655492c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:52-57
+186,合図の前に値段が押しの底(売りは天井)を割った時,2af1415860c13d4d,ファイル,v7_scenes/code/step_bj_e2.py,b7b1b5d54655492c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:41-49; step_bj_table.py:16
+186,合図の前に値段が押しの底(売りは天井)を割った時,2af1415860c13d4d,ファイル,v7_scenes/code/step_bj_table.py,56064486cbd474ae,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bj_e2.py:41-49; step_bj_table.py:16
+189,損切りの目印の山谷を、入る前の1分足がもう越えて,94d2ee40ebc2ffa7,ファイル,v7_scenes/code/step_ei.py,86b1dd8bfbcaac85,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ei.py:31-40 → tables/step_dw7_main
+190,利確の壁は、入る値段より0.05 pipsを超え,04d9803278172015,ファイル,v7_scenes/code/step_cy_build.py,6d9740a1e468c10c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cy_build.py:24-48; step_ei.py(step_ef.targets)
+190,利確の壁は、入る値段より0.05 pipsを超え,04d9803278172015,ファイル,v7_scenes/code/step_ei.py,86b1dd8bfbcaac85,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cy_build.py:24-48; step_ei.py(step_ef.targets)
+191,利確の壁には、1時間足の小さい山谷(左右2本、新,c63da13aab436da8,ファイル,v7_scenes/code/step_ba3_table.py,1ee05ddb8f7ab679,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:60-73; v7_stops/code/stops.py:75-82; step_dw6_k10.py:46-53; step_fe.py; step_fe2.py:22-
+191,利確の壁には、1時間足の小さい山谷(左右2本、新,c63da13aab436da8,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:60-73; v7_stops/code/stops.py:75-82; step_dw6_k10.py:46-53; step_fe.py; step_fe2.py:22-
+191,利確の壁には、1時間足の小さい山谷(左右2本、新,c63da13aab436da8,ファイル,v7_scenes/code/step_fe.py,e9bc0f2042fb298b,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:60-73; v7_stops/code/stops.py:75-82; step_dw6_k10.py:46-53; step_fe.py; step_fe2.py:22-
+191,利確の壁には、1時間足の小さい山谷(左右2本、新,c63da13aab436da8,ファイル,v7_scenes/code/step_fe2.py,a78265d2037358e2,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:60-73; v7_stops/code/stops.py:75-82; step_dw6_k10.py:46-53; step_fe.py; step_fe2.py:22-
+191,利確の壁には、1時間足の小さい山谷(左右2本、新,c63da13aab436da8,ファイル,v7_stops/code/stops.py,8e7af1b61770b2f3,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:60-73; v7_stops/code/stops.py:75-82; step_dw6_k10.py:46-53; step_fe.py; step_fe2.py:22-
+192,「もう越えた」壁は、その足の終値が1 pipを超,fbd4168fa0f14d61,ファイル,v7_scenes/code/step_av_table.py,a8190c265a5e653e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_dw6_k10.py:46-53; step_av_table.py:42-48; step_ba3_table.py:50-57
+192,「もう越えた」壁は、その足の終値が1 pipを超,fbd4168fa0f14d61,ファイル,v7_scenes/code/step_ba3_table.py,1ee05ddb8f7ab679,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_dw6_k10.py:46-53; step_av_table.py:42-48; step_ba3_table.py:50-57
+192,「もう越えた」壁は、その足の終値が1 pipを超,fbd4168fa0f14d61,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_dw6_k10.py:46-53; step_av_table.py:42-48; step_ba3_table.py:50-57
+192,「もう越えた」壁は、その足の終値が1 pipを超,fbd4168fa0f14d61,文字列,v7_scenes/code/step_av_table.py,,"return np.maximum(suf[np.asarray(Q_) + 1], tail) - sg * px > read.TOUCH + EPS",2027-01-02 直した係が開いて確かめた
+192,「もう越えた」壁は、その足の終値が1 pipを超,fbd4168fa0f14d61,文字列,v7_scenes/code/step_ba3_table.py,,"return np.maximum(got, old) - sg * np.asarray(px) >= PIP - EPS",2027-01-02 直した係が開いて確かめた
+193,1円ちょうどの値段は、入る前の24時間に5分足の,d7460d09fbb19e6d,ファイル,v7_scenes/code/step_ba_table.py,7571f87ab2ed6d9b,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba_table.py:71-74; step_dw4_target3.py:36-40; step_ef.py(targets); step_dw6_k10.py:57-60
+193,1円ちょうどの値段は、入る前の24時間に5分足の,d7460d09fbb19e6d,ファイル,v7_scenes/code/step_dw4_target3.py,90e38307c117df1e,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba_table.py:71-74; step_dw4_target3.py:36-40; step_ef.py(targets); step_dw6_k10.py:57-60
+193,1円ちょうどの値段は、入る前の24時間に5分足の,d7460d09fbb19e6d,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba_table.py:71-74; step_dw4_target3.py:36-40; step_ef.py(targets); step_dw6_k10.py:57-60
+193,1円ちょうどの値段は、入る前の24時間に5分足の,d7460d09fbb19e6d,ファイル,v7_scenes/code/step_ef.py,f8e4fbd650808edd,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba_table.py:71-74; step_dw4_target3.py:36-40; step_ef.py(targets); step_dw6_k10.py:57-60
+194,線を「抜けた時刻」で区切る所は、抜けの始まりの足,f9257bcccd17c425,ファイル,v7_scenes/code/step_tr5_k23.py,c9219c71bc9bb958,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_tr5_k23.py:92-97; TWO_RULES_DECISIONS_BY_DESIGNER.csv 77番; draft_count/items_text_tr6.csv:2-4
+194,線を「抜けた時刻」で区切る所は、抜けの始まりの足,f9257bcccd17c425,文字列,v7_scenes/code/step_tr5_k23.py,,"out[""a""] = dict(px=round(px, 4), tf=stf, bits=line4(E, d, T, stf, px, np.datetime64(rec[""k23_line_t""], ""ns""), sg, stf))",2027-01-02 直した係が開いて確かめた
+195,もみ合いの帯がそばにある、役割が変わった帯も外さ,e595dd0f5b02bfa9,ファイル,v7_scenes/code/step_gb5_83.py,b4463dbb415742f3,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb5_83.py:92-105; step_gb5_k36near.py:85
+195,もみ合いの帯がそばにある、役割が変わった帯も外さ,e595dd0f5b02bfa9,ファイル,v7_scenes/code/step_gb5_k36near.py,42c8d46152dc4d9b,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_gb5_83.py:92-105; step_gb5_k36near.py:85
+196,反転の足が、入る向きと逆の側へ、線の帯の幅より外,e086d9182df5a1e2,ファイル,v7_scenes/code/step_wk2.py,58fcb93abc9907f9,,"2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_wk2.py:28-31,52,83-90 (tables/step_wk2_cols)"
+197,8つの合図が全部賛成の場面は1つも無い。反対が無,2a10445003da2343,場所なし,,,,
+198,損切りが根拠の線より外かは、水平の線は少しでも外,4d0e29f753ed7a08,ファイル,v7_scenes/code/step_fc2.py,6dc891da08a234f8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fc2.py:48-68
+199,利確の幅が損切りの幅の2倍以上なら合格(あなたの,02784215d31ef3d3,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ei.py(ratio)/step_cv_build.py:125-127; royal_count.py:72; scripts/picture_gate.py
+199,利確の幅が損切りの幅の2倍以上なら合格(あなたの,02784215d31ef3d3,ファイル,v7_scenes/code/step_cv_build.py,ced9fbcac1675d06,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ei.py(ratio)/step_cv_build.py:125-127; royal_count.py:72; scripts/picture_gate.py
+199,利確の幅が損切りの幅の2倍以上なら合格(あなたの,02784215d31ef3d3,ファイル,v7_scenes/code/step_ei.py,86b1dd8bfbcaac85,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ei.py(ratio)/step_cv_build.py:125-127; royal_count.py:72; scripts/picture_gate.py
+200,損切りに使う5分足の山(谷)は、抜けた線より損切,e1b0abd4cb6a4318,ファイル,v7_scenes/code/royal_engine_by_designer.py,e45f04c55930eb03,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:34-47; step_ei.py:31-40; royal_engine_by_designer.py:36-66
+200,損切りに使う5分足の山(谷)は、抜けた線より損切,e1b0abd4cb6a4318,ファイル,v7_scenes/code/step_ba3_table.py,1ee05ddb8f7ab679,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:34-47; step_ei.py:31-40; royal_engine_by_designer.py:36-66
+200,損切りに使う5分足の山(谷)は、抜けた線より損切,e1b0abd4cb6a4318,ファイル,v7_scenes/code/step_ei.py,86b1dd8bfbcaac85,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ba3_table.py:34-47; step_ei.py:31-40; royal_engine_by_designer.py:36-66
+201,日足の直近800本と週足の直近200本の大きい山,65b5302d24d92a8b,ファイル,v7_scenes/code/step_cy_build.py,6d9740a1e468c10c,,2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82; step_cy_build.py:31
+201,日足の直近800本と週足の直近200本の大きい山,65b5302d24d92a8b,ファイル,v7_stops/code/stops.py,8e7af1b61770b2f3,,2027-01-02 1 回目の照合の係が読んだ: v7_stops/code/stops.py:75-82; step_cy_build.py:31
+201,日足の直近800本と週足の直近200本の大きい山,65b5302d24d92a8b,文字列,v7_stops/code/stops.py,,"for tf, name, k, last in ((""D"", ""日足の山谷"", 5, 800), (""W"", ""週足の山谷"", 2, 200)):",2027-01-02 直した係が開いて確かめた
+202,800本より昔の日足の山(谷)も、まだ一度も越え,2ff7216dab226522,ファイル,v7_scenes/code/step_ba3_table.py,1ee05ddb8f7ab679,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cy_build.py:24-30; step_ba3_table.py:60-73
+202,800本より昔の日足の山(谷)も、まだ一度も越え,2ff7216dab226522,ファイル,v7_scenes/code/step_cy_build.py,6d9740a1e468c10c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_cy_build.py:24-30; step_ba3_table.py:60-73
+203,手前の壁が近いかを見る時、斜めの線・水平の線・型,b1a8bc9edf5d4fb1,ファイル,v7_scenes/code/step_dw6_k10.py,992e42b962b782d4,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_dw6_k10.py:55-64
+204,代表の線が何度も抜けている時は、戻って触れたのが,c272311d3df77498,ファイル,v7_scenes/code/step_fc2.py,6dc891da08a234f8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fc2.py:25-46
+207,流れの中で、端から戻した割合が6割1分8厘(0.,de700b7fca869f1a,ファイル,v7_reading/code/read.py,25f8a7b676181612,,"2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:22,127-163"
+208,上の足の向きの合否は、日足と4時間足だけで決める,d459b4fe628801ac,ファイル,v7_scenes/code/step_bh_table.py,7d3f59e8872e5df6,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bh_table.py:37-55 (K08_strict_fs); step_ck_build.py:134
+208,上の足の向きの合否は、日足と4時間足だけで決める,d459b4fe628801ac,ファイル,v7_scenes/code/step_ck_build.py,1bed81d97958b724,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_bh_table.py:37-55 (K08_strict_fs); step_ck_build.py:134
+209,波の点が読めるかは、6つの足(週〜5分)の山と谷,f45069642d7ba159,ファイル,v7_scenes/code/step_bx_check.py,792670fae9bfa13b,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ck_build.py:149-154; step_bx_check.py:15
+209,波の点が読めるかは、6つの足(週〜5分)の山と谷,f45069642d7ba159,ファイル,v7_scenes/code/step_ck_build.py,1bed81d97958b724,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_ck_build.py:149-154; step_bx_check.py:15
+210,押し安値(戻り高値)は場面の足(15分の場面は1,6655db0678bb3730,ファイル,v7_scenes/code/step_fa2_cols.py,8067edd090068ce8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fa2_cols.py:37-64; step_fr8.py:23-46 (tables/step_fa4_k14)
+210,押し安値(戻り高値)は場面の足(15分の場面は1,6655db0678bb3730,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fa2_cols.py:37-64; step_fr8.py:23-46 (tables/step_fa4_k14)
+211,山と谷が足りなくて向きが読めない足は、「分からな,4ce0f3fff154cba2,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:74-102; step_bh_table.py:37-55; items_text_flow.csv K07/K08
+211,山と谷が足りなくて向きが読めない足は、「分からな,4ce0f3fff154cba2,ファイル,v7_scenes/code/step_bh_table.py,7d3f59e8872e5df6,,2027-01-02 1 回目の照合の係が読んだ: v7_reading/code/read.py:74-102; step_bh_table.py:37-55; items_text_flow.csv K07/K08
+212,押し安値は、今の値段が直近の山を超えていればその,878e1082196c3924,ファイル,v7_scenes/code/step_fa2_cols.py,8067edd090068ce8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fa2_cols.py:37-47
+213,押し安値を探す時、区切りの両端の足は、1分足で高,8ccda5b0ce9b4c83,ファイル,v7_scenes/code/step_fa2_cols.py,8067edd090068ce8,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_fa2_cols.py:50-57
+216,指標なしで場面を探し直して同じ場面が出るかは、線,1a32b3c66cb452f0,ファイル,v7_scenes/code/step_be_k44.py,62f0ae75bb416206,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_be_k44.py:50-52; step_do_k44.py; step_fi2_k44.py
+216,指標なしで場面を探し直して同じ場面が出るかは、線,1a32b3c66cb452f0,ファイル,v7_scenes/code/step_do_k44.py,567c518dc9b1e359,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_be_k44.py:50-52; step_do_k44.py; step_fi2_k44.py
+216,指標なしで場面を探し直して同じ場面が出るかは、線,1a32b3c66cb452f0,ファイル,v7_scenes/code/step_fi2_k44.py,bbf6aa75ab481b38,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_be_k44.py:50-52; step_do_k44.py; step_fi2_k44.py
+217,指標は直近1000本まで(140本未満は分からな,69719291118f024a,ファイル,missing_items/code/items.py,f91b8b6dfd83bf99,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-470,485-499; v7_scenes/code/step_fr8.py:198-222"
+217,指標は直近1000本まで(140本未満は分からな,69719291118f024a,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,"2027-01-02 1 回目の照合の係が読んだ: missing_items/code/items.py:439-470,485-499; v7_scenes/code/step_fr8.py:198-222"
+218,指標は線の足で見る(1時間や4時間の線は15分足,6f62dfec00081613,ファイル,v7_scenes/code/items45.py,0ca2665b883e117c,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/items45.py:132-145; step_fr8.py:23-29
+218,指標は線の足で見る(1時間や4時間の線は15分足,6f62dfec00081613,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/items45.py:132-145; step_fr8.py:23-29
+221,時刻の分からない発言は、米国と日銀はその日の内、,3538f37e98676fa0,ファイル,v7_guard/code/d05_06.py,5b84b8acb250623d,,2027-01-02 1 回目の照合の係が読んだ: v7_guard/code/d05_06.py:48-75; step_bn_items.py:56-69; step_cx2a_fomc_times.csv
+221,時刻の分からない発言は、米国と日銀はその日の内、,3538f37e98676fa0,ファイル,v7_scenes/code/step_bn_items.py,e9091472cbebea98,,2027-01-02 1 回目の照合の係が読んだ: v7_guard/code/d05_06.py:48-75; step_bn_items.py:56-69; step_cx2a_fomc_times.csv
+222,日銀の総裁会見は日本時間15:30、欧州中銀は欧,bf95261a97e12311,ファイル,v7_scenes/code/step_dw6_k03_by_designer.py,da02daf1be7fa646,,2027-01-02 1 回目の照合の係が読んだ: v7_scenes/code/step_dw6_k03_by_designer.py:16-39 (tables/step_dw6_k03)
+223,円の強い言葉や「介入した」会見は、場面の前24時,e5d23f7fa9d7f5c9,ファイル,v7_guard/code/d05_06.py,5b84b8acb250623d,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_guard/code/d05_06.py (may_be_between, d06); research_pdca/v7_scenes/code/step_bg2_table.py announced_at"
+223,円の強い言葉や「介入した」会見は、場面の前24時,e5d23f7fa9d7f5c9,ファイル,v7_scenes/code/step_bg2_table.py,fdefe28369e369d7,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_guard/code/d05_06.py (may_be_between, d06); research_pdca/v7_scenes/code/step_bg2_table.py announced_at"
+223,円の強い言葉や「介入した」会見は、場面の前24時,e5d23f7fa9d7f5c9,ファイル,v7_scenes/code/step_bn_items.py,e9091472cbebea98,,2027-01-02 2 回目の判定の係が読んだ: research_pdca/v7_guard/code/d05_06.py may_be_between: 「t1 = t0 if known_time else day + 24h / return t0 - 14h <= hi and 
+223,円の強い言葉や「介入した」会見は、場面の前24時,e5d23f7fa9d7f5c9,ファイル,v7_scenes/code/step_ck_merge.py,fb431cba3edf4dfb,,2027-01-02 2 回目の判定の係が読んだ: research_pdca/v7_guard/code/d05_06.py may_be_between: 「t1 = t0 if known_time else day + 24h / return t0 - 14h <= hi and 
+223,円の強い言葉や「介入した」会見は、場面の前24時,e5d23f7fa9d7f5c9,文字列,v7_guard/code/d05_06.py,,"return t0 - pd.Timedelta(""14h"") <= hi and t1 + pd.Timedelta(""12h"") + H1 >= lo",2027-01-02 直した係が開いて確かめた
+224,米の小売売上高は、資料に名前が無いので避ける指標,c3e37ad08611636d,ファイル,v7_scenes/code/step_dw6_k03_by_designer.py,da02daf1be7fa646,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:18; step_os4_sheet.py:154-156; tables/step_dw7_main.csv.gz
+224,米の小売売上高は、資料に名前が無いので避ける指標,c3e37ad08611636d,ファイル,v7_scenes/code/step_os4_sheet.py,e8eed47e19fab345,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:18; step_os4_sheet.py:154-156; tables/step_dw7_main.csv.gz
+225,避ける「PMI」は米国の景気の指数(ISMの製造,0d9603e035254c13,ファイル,v7_scenes/code/step_dw6_k03_by_designer.py,da02daf1be7fa646,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:11,27-28,37"
+226,買いで、時刻不明の「介入した」会見が当たる時は、,ef2afe77463a0bde,ファイル,v7_guard/code/d05_06.py,5b84b8acb250623d,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bg2_table.py announced_at; research_pdca/v7_guard/code/d05_06.py d06; step_ck_merge.py
+226,買いで、時刻不明の「介入した」会見が当たる時は、,ef2afe77463a0bde,ファイル,v7_scenes/code/step_bg2_table.py,fdefe28369e369d7,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bg2_table.py announced_at; research_pdca/v7_guard/code/d05_06.py d06; step_ck_merge.py
+226,買いで、時刻不明の「介入した」会見が当たる時は、,ef2afe77463a0bde,ファイル,v7_scenes/code/step_ck_merge.py,fb431cba3edf4dfb,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_bg2_table.py announced_at; research_pdca/v7_guard/code/d05_06.py d06; step_ck_merge.py
+229,8つの印は、1つでも反対なら不合格、分からないが,7b7b9893a36ecda0,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ck_stage2.py eight(), k48, k49"
+230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,7f4e5448cfb673cd,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: step_gb5.py 約300行; step_ck_stage2.py questions(); research_pdca/v7_checks の k50
+230,根拠の3つ(戻りの帯・型・役割の線)が全部そろう,7f4e5448cfb673cd,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: step_gb5.py 約300行; step_ck_stage2.py questions(); research_pdca/v7_checks の k50
+231,ダウの向きは、高値と安値の流れと直近の山谷の形の,bf55dfa644d86448,ファイル,v7_scenes/code/step_bf3_table.py,2615547b485a209f,,2027-01-02 1 回目の照合の係が読んだ: step_bf3_table.py:48; step_ck_build.py:140
+231,ダウの向きは、高値と安値の流れと直近の山谷の形の,bf55dfa644d86448,ファイル,v7_scenes/code/step_ck_build.py,1bed81d97958b724,,2027-01-02 1 回目の照合の係が読んだ: step_bf3_table.py:48; step_ck_build.py:140
+232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,53fa214dcf03768a,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 直した係(3 回目の指摘の後に開いた)が読んだ: v7_scenes/code/step_ck_stage2.py
+232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,53fa214dcf03768a,ファイル,v7_scenes/code/step_gb5.py,c80e9f0dfec5c7d1,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_gb5.py line73()/new73() 約123-175行; tables/step_gb5_cols.csv.gz
+232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,53fa214dcf03768a,文字列,v7_scenes/code/step_ck_stage2.py,,"if r[""届いた線""] == OK or r[""K36""] == OK: sr = A(OK, ""届いた線か役割が変わった線(K36)"")",2027-01-02 直した係が開いて確かめた
+232,「支え・抵抗」の印は、戻りで線に届いたか、役割が,53fa214dcf03768a,文字列,v7_scenes/code/step_gb5.py,,a_ = len(out) > 0; b_ = sg * (now - v) < -EPS,2027-01-02 直した係が開いて確かめた
+233,指標が値幅の狭まりで「待ち」の時は、指標の印を反,b67e690ec4214884,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: step_ck_stage2.py eight()
+234,「損切りの位置」の印は、損切りが根拠の線より外で,813fe4adc584b4ae,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: step_ck_stage2.py losspos()
+235,上の足が様子見なだけで逆を向いていない時は、「反,8beeee9e1573385b,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: step_ck_stage2.py eight()
+236,根拠(戻りの帯・型・役割の線)は、○で、しかも入,9e7c0b881c7db2de,ファイル,v7_scenes/code/step_ck_stage2.py,897eba3174b59ff9,,2027-01-02 1 回目の照合の係が読んだ: step_gb2.py 約499-511行; step_fs11.py 約353行; step_ck_stage2.py axes3()
+236,根拠(戻りの帯・型・役割の線)は、○で、しかも入,9e7c0b881c7db2de,ファイル,v7_scenes/code/step_fs11.py,1c986a415da3821f,,2027-01-02 1 回目の照合の係が読んだ: step_gb2.py 約499-511行; step_fs11.py 約353行; step_ck_stage2.py axes3()
+236,根拠(戻りの帯・型・役割の線)は、○で、しかも入,9e7c0b881c7db2de,ファイル,v7_scenes/code/step_gb2.py,7522851ebe9f24a2,,2027-01-02 1 回目の照合の係が読んだ: step_gb2.py 約499-511行; step_fs11.py 約353行; step_ck_stage2.py axes3()
+237,平均線の軸と、最後の確認の問い4も、平均線の並び,fffbed31ecb70ce7,ファイル,v7_scenes/code/step_fr8.py,8b36e0408252aca6,,2027-01-02 1 回目の照合の係が読んだ: step_fr8.py 約123-130行; step_it4_k45
+240,"目安として月1,100 pips、1年500万円",dc7788f3174e0ddb,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_go_money.py:23; step_ed_report.py:136
+240,"目安として月1,100 pips、1年500万円",dc7788f3174e0ddb,ファイル,v7_scenes/code/step_go_money.py,4a5f459385c35ad0,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_go_money.py:23; step_ed_report.py:136
+241,結果の幅は、週(52週)や日のまとまりと、4週の,6aa5122b7e13e3df,ファイル,v7_scenes/code/step_boot2.py,76f18075dfc4c47d,,"2027-01-02 1 回目の照合の係が読んだ: step_go_money.py:21,83-86,121; step_ed_report.py SEED_BOOT/item_compare; step_boot2.py"
+241,結果の幅は、週(52週)や日のまとまりと、4週の,6aa5122b7e13e3df,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: step_go_money.py:21,83-86,121; step_ed_report.py SEED_BOOT/item_compare; step_boot2.py"
+241,結果の幅は、週(52週)や日のまとまりと、4週の,6aa5122b7e13e3df,ファイル,v7_scenes/code/step_go_money.py,4a5f459385c35ad0,,"2027-01-02 1 回目の照合の係が読んだ: step_go_money.py:21,83-86,121; step_ed_report.py SEED_BOOT/item_compare; step_boot2.py"
+241,結果の幅は、週(52週)や日のまとまりと、4週の,6aa5122b7e13e3df,文字列,v7_scenes/code/step_go_money.py,,"FRACTIONS, BOOT, SEED = (0.01, 0.02), 10000, 20270103          # 1%(主)と 2% だけ",2027-01-02 直した係が開いて確かめた
+241,結果の幅は、週(52週)や日のまとまりと、4週の,6aa5122b7e13e3df,文字列,v7_scenes/code/step_go_money.py,,"s = np.exp(w[rng.integers(0, len(w), (BOOT, 52))].sum(1))",2027-01-02 直した係が開いて確かめた
+242,「効いた」は項目の比べだけで言う。5%の基準(い,5ba4caa806480d9e,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,2027-01-02 1 回目の照合の係が読んだ: step_ed_report.py item_compare 約150-190行; step_rc_forms.py compare(); PREREG_ROYAL1.md 追記22/23/27; draft_count/PREREG_cl
+242,「効いた」は項目の比べだけで言う。5%の基準(い,5ba4caa806480d9e,ファイル,v7_scenes/code/step_rc_forms.py,18a2e9ebea4876b7,,2027-01-02 1 回目の照合の係が読んだ: step_ed_report.py item_compare 約150-190行; step_rc_forms.py compare(); PREREG_ROYAL1.md 追記22/23/27; draft_count/PREREG_cl
+243,比べる形は、値段を変える9と降り方の10(入り直,f2623b4d76c15ab7,ファイル,v7_scenes/code/royal_engine_by_designer.py,e45f04c55930eb03,,2027-01-02 1 回目の照合の係が読んだ: step_rc_run.py; step_ed_engine.py signal(); royal_engine_by_designer.py exit_bar; PREREG_clean.md §6
+243,比べる形は、値段を変える9と降り方の10(入り直,f2623b4d76c15ab7,ファイル,v7_scenes/code/step_ed_engine.py,1fd67b673dd06953,,2027-01-02 1 回目の照合の係が読んだ: step_rc_run.py; step_ed_engine.py signal(); royal_engine_by_designer.py exit_bar; PREREG_clean.md §6
+243,比べる形は、値段を変える9と降り方の10(入り直,f2623b4d76c15ab7,ファイル,v7_scenes/code/step_rc_run.py,ab2920e4261c8e70,,2027-01-02 1 回目の照合の係が読んだ: step_rc_run.py; step_ed_engine.py signal(); royal_engine_by_designer.py exit_bar; PREREG_clean.md §6
+244,比べる形の1つに、損切りを目印の5分足の普段の値,06615384b23fc38d,ファイル,v7_scenes/code/step_rc3_s6h.py,45326e66f4e2599c,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_rc3_s6h.py:30-32
+245,1円の壁の別の数え方も比べる:1時間足の終値で線,b4d4d2a703211f04,ファイル,v7_reading/code/read.py,25f8a7b676181612,,2027-01-02 1 回目の照合の係が読んだ: step_bc3_table.py breaks_all; step_ef.py:53-58; v7_reading/code/read.py:19-20
+245,1円の壁の別の数え方も比べる:1時間足の終値で線,b4d4d2a703211f04,ファイル,v7_scenes/code/step_bc3_table.py,a9a00824e4e27e47,,2027-01-02 1 回目の照合の係が読んだ: step_bc3_table.py breaks_all; step_ef.py:53-58; v7_reading/code/read.py:19-20
+245,1円の壁の別の数え方も比べる:1時間足の終値で線,b4d4d2a703211f04,ファイル,v7_scenes/code/step_ef.py,f8e4fbd650808edd,,2027-01-02 1 回目の照合の係が読んだ: step_bc3_table.py breaks_all; step_ef.py:53-58; v7_reading/code/read.py:19-20
+246,買値と売値の差が3 pips以上、損切り幅の3割,cad754d05d0b799e,ファイル,v7_scenes/code/step_cr_record.py,0d700ce8ab7f7b51,,"2027-01-02 1 回目の照合の係が読んだ: step_ee_marks.py:67; step_ed_report.py:22,58,242-249; step_cr_record.py 約143-148行; PREREG_clean.md:140"
+246,買値と売値の差が3 pips以上、損切り幅の3割,cad754d05d0b799e,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: step_ee_marks.py:67; step_ed_report.py:22,58,242-249; step_cr_record.py 約143-148行; PREREG_clean.md:140"
+246,買値と売値の差が3 pips以上、損切り幅の3割,cad754d05d0b799e,ファイル,v7_scenes/code/step_ee_marks.py,0e3f76a9cd5d1e02,,"2027-01-02 1 回目の照合の係が読んだ: step_ee_marks.py:67; step_ed_report.py:22,58,242-249; step_cr_record.py 約143-148行; PREREG_clean.md:140"
+247,日本の日付の2023-12-25・12-26・2,48603c40d4c3d640,ファイル,v7_scenes/code/royal_count.py,e1a66e015176cfb0,,"2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/royal_count.py:31-33,212-217; tables/step_dw8_main.csv.gz"
+248,入った瞬間にもう損切りの外だった回(売り3回)は,5c3a8504208fb3b0,ファイル,v7_scenes/code/royal_engine_by_designer.py,e45f04c55930eb03,,2027-01-02 1 回目の照合の係が読んだ: step_ed_engine.py hit(); royal_engine_by_designer.py sim; tables/step_dw7_main.csv.gz
+248,入った瞬間にもう損切りの外だった回(売り3回)は,5c3a8504208fb3b0,ファイル,v7_scenes/code/step_ed_engine.py,1fd67b673dd06953,,2027-01-02 1 回目の照合の係が読んだ: step_ed_engine.py hit(); royal_engine_by_designer.py sim; tables/step_dw7_main.csv.gz
+249,勝ちはもうけが0より大きい回。ちょうど0は勝ちに,2a389c3e79f11ee7,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_ed_report.py basic()
+250,型の○×は、型の線の触れを普段の値幅の半分まで許,f3757b3f9fcad17d,ファイル,v7_scenes/code/step_ds_cols.py,92481118ef8ea3cb,,"2027-01-02 1 回目の照合の係が読んだ: step_fs2.py:88-115; step_ds_cols.py:128,175-176; step_ed_report.py:35-37; TABLE_SOURCES.csv K38"
+250,型の○×は、型の線の触れを普段の値幅の半分まで許,f3757b3f9fcad17d,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,"2027-01-02 1 回目の照合の係が読んだ: step_fs2.py:88-115; step_ds_cols.py:128,175-176; step_ed_report.py:35-37; TABLE_SOURCES.csv K38"
+250,型の○×は、型の線の触れを普段の値幅の半分まで許,f3757b3f9fcad17d,ファイル,v7_scenes/code/step_fs2.py,316fe13cb74c9c71,,"2027-01-02 1 回目の照合の係が読んだ: step_fs2.py:88-115; step_ds_cols.py:128,175-176; step_ed_report.py:35-37; TABLE_SOURCES.csv K38"
+251,条件がどれだけそろったかは、割合ではなく○の個数,5eb686a105690c41,ファイル,v7_scenes/code/step_ed_report.py,28bdc5cb874138c8,,2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py slope_row; step_ed_report.py ○の数ごと
+251,条件がどれだけそろったかは、割合ではなく○の個数,5eb686a105690c41,ファイル,v7_scenes/code/step_ft_judge.py,b727a73ea1c126a4,,2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py slope_row; step_ed_report.py ○の数ごと
+252,一番に確かめるのは「○の個数が多い場面ほど1回の,410bfd3ec97eaee6,ファイル,v7_scenes/code/step_ft_judge.py,b727a73ea1c126a4,,"2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py slope(), verdict()"
+253,「○が何個以上必要か」は、前の年ではっきり傾きが,8cb932dc621c4e82,ファイル,v7_scenes/code/step_ft_judge.py,b727a73ea1c126a4,,2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py needed()
+254,成績のぶれは、1週ごとと4週ごとの2通りで見て、,35a808412895ed8d,ファイル,v7_scenes/code/step_ft_judge.py,b727a73ea1c126a4,,2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py slope()
+255,週が20に足りないか、どちらかの年が30回に足り,850bd90ef74b74d4,ファイル,v7_scenes/code/step_ft_judge.py,b727a73ea1c126a4,,2027-01-02 1 回目の照合の係が読んだ: step_ft_judge.py
+256,比べる形も、日ごとと4週ごとの大きい方で出し、回,615389acb174425d,ファイル,v7_scenes/code/step_boot2.py,76f18075dfc4c47d,,2027-01-02 1 回目の照合の係が読んだ: step_rc_forms.py compare(); step_boot2.py
+256,比べる形も、日ごとと4週ごとの大きい方で出し、回,615389acb174425d,ファイル,v7_scenes/code/step_rc_forms.py,18a2e9ebea4876b7,,2027-01-02 1 回目の照合の係が読んだ: step_rc_forms.py compare(); step_boot2.py
+259,似ている場面は、5分足24本の勢いや足ごとの向き,a313f38df2a6ed51,ファイル,v7_scenes/code/step_cs_near.py,65c7eff19db5ac36,,"2027-01-02 1 回目の照合の係が読んだ: step_cs_near.py:26-27,105-117; step_cw_eval.py:21-22; step_cw_paths.py; step_fm_casebook.py; PREREG_ROYAL1.md 追記8・16"
+259,似ている場面は、5分足24本の勢いや足ごとの向き,a313f38df2a6ed51,ファイル,v7_scenes/code/step_cw_eval.py,3dd8465dbe46d22c,,"2027-01-02 1 回目の照合の係が読んだ: step_cs_near.py:26-27,105-117; step_cw_eval.py:21-22; step_cw_paths.py; step_fm_casebook.py; PREREG_ROYAL1.md 追記8・16"
+259,似ている場面は、5分足24本の勢いや足ごとの向き,a313f38df2a6ed51,ファイル,v7_scenes/code/step_cw_paths.py,e86984d14b359d6c,,"2027-01-02 1 回目の照合の係が読んだ: step_cs_near.py:26-27,105-117; step_cw_eval.py:21-22; step_cw_paths.py; step_fm_casebook.py; PREREG_ROYAL1.md 追記8・16"
+259,似ている場面は、5分足24本の勢いや足ごとの向き,a313f38df2a6ed51,ファイル,v7_scenes/code/step_eb2.py,7c7861ae334ae9bb,,2027-01-02 2 回目の判定の係が読んだ: step_cs_near.py near: 「ok = … (self.t <= self.t[j] - H24) & ~isnat(e) & (e <= self.t[j])」。step_eb2.py:168「入る時刻 <= T - 24
+259,似ている場面は、5分足24本の勢いや足ごとの向き,a313f38df2a6ed51,ファイル,v7_scenes/code/step_fm_casebook.py,3928c6f65dacb389,,"2027-01-02 1 回目の照合の係が読んだ: step_cs_near.py:26-27,105-117; step_cw_eval.py:21-22; step_cw_paths.py; step_fm_casebook.py; PREREG_ROYAL1.md 追記8・16"
+260,負けの振り返りは、線に触れたは普段の値幅の0.2,4ba73731c0678c03,ファイル,v7_scenes/code/step_cr_record.py,0d700ce8ab7f7b51,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_cr_record.py; step_cu_join.py:2; step_rv_tables.py; step_rv_m1.py; PREREG_ROYAL1.md 追記
+260,負けの振り返りは、線に触れたは普段の値幅の0.2,4ba73731c0678c03,ファイル,v7_scenes/code/step_cu_join.py,0b874e44d1b66df1,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_cr_record.py; step_cu_join.py:2; step_rv_tables.py; step_rv_m1.py; PREREG_ROYAL1.md 追記
+260,負けの振り返りは、線に触れたは普段の値幅の0.2,4ba73731c0678c03,ファイル,v7_scenes/code/step_rv_m1.py,14065be9db081580,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_cr_record.py; step_cu_join.py:2; step_rv_tables.py; step_rv_m1.py; PREREG_ROYAL1.md 追記
+260,負けの振り返りは、線に触れたは普段の値幅の0.2,4ba73731c0678c03,ファイル,v7_scenes/code/step_rv_tables.py,02e32bc2a63cda60,,2027-01-02 1 回目の照合の係が読んだ: research_pdca/v7_scenes/code/step_cr_record.py; step_cu_join.py:2; step_rv_tables.py; step_rv_m1.py; PREREG_ROYAL1.md 追記

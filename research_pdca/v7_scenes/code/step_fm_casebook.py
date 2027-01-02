@@ -356,7 +356,7 @@ def pics(path=None):
     _m1, _c, d = V.A.load(); assert str(d.end["M5"][-1])[:10] <= "2024-02-01"
     o, h, l, c = d.arr["M5"]; end = d.end["M5"]
     words = pd.concat([pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False)[["id", "words5"]] for f in ("step_de_ways.csv.gz", "step_eb2_new_mats.csv.gz")]).drop_duplicates("id").set_index("id").words5
-    it = pd.read_csv(TAB / "step_ck_items.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
+    it = pd.read_csv(TAB / "step_ck_items3.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
     counted = None if fk else pd.read_csv(path, comment="#").set_index("id")
 
     jst = lambda t, f="%H:%M": (pd.Timestamp(t) + pd.Timedelta(hours=9)).strftime(f)   # 絵の時刻は全部日本時間(UTC+9)

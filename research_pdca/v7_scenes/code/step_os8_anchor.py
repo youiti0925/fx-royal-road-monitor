@@ -1,171 +1,153 @@
-"""実験。観測専用 / 売買未使用。手順OS8 の足し: 細かい決めの一覧の数字が、プログラムと離れて古くならないための控え。
-控え draft_count/owner_sheet_v6_anchor.csv は、一覧の行ごとに「どのプログラムのどの 1 行に、その数が書いてあるか」を持つ。
-照らし(step_os8_check.py が毎回呼ぶ): (1) その 1 行が今もそのファイルにある (2) そのファイルが今の表の作りから読まれている
-(3) 一覧の行の数字と控えの数字が同じ。数字の無い行は「数字なし」、場所を機械で拾えなかった数は「控えなし」と書いて数える。
-限り: 場所は一覧を照らした係の調べた所から機械で拾った。小さい数(1・2 など)は、値が同じでも別の決めの行を指していることがある。
-「控えなし」の数は、プログラムが変わっても気付けない。
-python3 -B code/step_os8_anchor.py build SRC_DIR | check | demo"""
-import csv, json, re, sys
+"""実験。観測専用 / 売買未使用。手順OS8 の足し: 細かい決めの一覧が、プログラムと離れて古くならないための控え。
+控え draft_count/owner_sheet_v6_anchor.csv は 2 種類の行を持つ。
+ 「ファイル」= 一覧のその行を決めているプログラム(人か係が読んだ場所)と、そのファイルの指紋(sha256 の先 16 字)と、誰が・いつ・何を見たか。
+ 「文字列」= 人が場所を確かめた数や決まりだけ。そのファイルに、その 1 行が今もあるか。
+照らし(step_os8_check.py が毎回呼ぶ): ファイルが 1 つでも替わったら「この紙の何行目を読み直す」と出して止まる。紙の行が替わっても止まる。
+限り: ファイルの指紋は、関係ない所の直しでも止まる。読んだ場所の外(そのファイルが読む別のファイル)の直しは、その別のファイルを控えていなければ気付けない。
+指紋を書き直すのは restamp だけ。替わった行と ファイル の組ごとに、記録(日付入り、行ごとに別の文)が要る。
+python3 -B code/step_os8_anchor.py build SRC_DIR | check | restamp NOTES.csv(行番号,ファイル,記録) | demo"""
+import csv, hashlib, json, re, sys
 from pathlib import Path
 
 H = Path(__file__).resolve().parents[1]; R = H.parent; D = H / "draft_count"
 PAPER = D / "OWNER_SHEET_v6_list.md"; OUT = D / "owner_sheet_v6_anchor.csv"
-DIRS = ["v7_scenes/code", "v7_checks/code", "v7_reading/code", "v6/code", "v7_guard/code", "v7_items/code", "missing_items/code", "wave2/code", "v4/code", "zone_year2/check"]
-HEAD = ["行番号", "紙の文の頭", "ファイル", "文字列", "数字", "種類"]
-NUM = re.compile(r"\d{4}-\d\d-\d\d|\d+分の\d+|\d+(?:,\d{3})+|\d*\.\d+|\d+")
+DIRS = ["v7_scenes/code", "v7_checks/code", "v7_reading/code", "v6/code", "v7_guard/code", "v7_items/code", "missing_items/code", "wave2/code", "v4/code", "zone_year2/check", "v7_stops/code"]
+HEAD = ["行番号", "紙の文の頭", "紙の行の指紋", "種類", "ファイル", "指紋", "文字列", "記録"]
+S, CHK, RD, V6 = "v7_scenes/code/", "v7_checks/code/checks.py", "v7_reading/code/read.py", "v6/code/v6h.py"
+# 人が開いて場所を確かめた物だけ: (一覧の行, ファイル, その中の 1 行の一部)
+HAND = [
+    (9, RD, "BROKE_BACK, Z, TOUCH ="), (9, S + "step_ar_table.py", "LEAVE, MOMI, WIDE, CROSS_N ="), (9, S + "step_ap_table.py", "w = .5 * float"), (9, S + "step_as_table.py", '"1時間足4本"'),
+    (13, S + "step_gb2.py", 'zr = Zs[-1] + [(x["lo"], x["hi"], "日足の役割が変わった帯"'),
+    (22, S + "step_gb2.py", 'key = lambda r: (-r["rank"]'),
+    (23, S + "step_gb2.py", "look = 600"),
+    (37, "v7_stops/code/stops.py", '("D", "日足の山谷", 5, 800), ("W", "週足の山谷", 2, 200)'), (37, S + "step_cy_build.py", '(tf == "D" and old_d)'), (201, "v7_stops/code/stops.py", '("D", "日足の山谷", 5, 800), ("W", "週足の山谷", 2, 200)'),
+    (39, S + "step_dn5_k27b.py", 'gap = 100 * sg * (float(px[i1]) - float(px[i0]))'), (39, S + "step_fr5_brk.py", "wid = lambda a, b:"),
+    (53, V6, "conv, par = wn <= .75"), (53, V6, "slope = lambda s"),
+    (55, S + "step_wk2.py", 'if w >= half and w >= 2 * b and w >= 2 * other: return "pin"'), (55, S + "step_wk2.py", "0.5 * float(A) * 10000"), (55, S + "step_fs11.py", 'diff, depth, inner = e["k34"]'),
+    (97, S + "step_dn_cols.py", 'CONV = ("上昇三角"'), (97, S + "step_fs12.py", "if passes(d, r, x)"), (97, S + "step_gb5.py", "どの形でも まだ"),
+    (110, S + "step_tr_k06k01.py", 'state = "なし" if max(fall, rise) < 3 * A'), (110, S + "step_tr_k06k01.py", "a = n - (24 - forming)"),
+    (116, S + "step_bh_table.py", "for days, bars in ((3, 72), (5, 120)):"), (116, S + "step_bh_table.py", "for x in (2, 3):"),
+    (126, "v7_scenes/code/items45.py", "S.TF_ATR_FLAT"), (126, "v7_scenes/code/items45.py", 'tf = base_row.tf if base_row.tf in ("M15", "M5") else "M15"'), (126, S + "step_bn_events.py", "BAND = .25"), (126, S + "step_bn_events.py", "WINDOWS = (15, 30, 60)"),
+    (153, "v4/code/v4.py", 'pd.Timedelta("22h")'), (153, "zone_year2/check/own.py", 'pd.Timedelta("7h")'),
+    (163, V6, "if len(L) < 4"), (163, V6, "+ .001).any()"), (163, V6, "L <= n - 3"), (163, RD, "range(n, max(n - LINE_BACK, 60)"), (163, RD, "LINE_BACK, DOUBLE_ATR ="),
+    (192, S + "step_ba3_table.py", ">= PIP - EPS"), (192, S + "step_av_table.py", "> read.TOUCH + EPS"),
+    (194, S + "step_tr5_k23.py", 'np.datetime64(rec["k23_line_t"]'),
+    (223, "v7_guard/code/d05_06.py", 'return t0 - pd.Timedelta("14h")'),
+    (232, S + "step_ck_stage2.py", 'if r["届いた線"] == OK or r["K36"] == OK:'), (232, S + "step_gb5.py", "b_ = sg * (now - v) < -EPS"),
+    (241, S + "step_go_money.py", "FRACTIONS, BOOT, SEED ="), (241, S + "step_go_money.py", "(BOOT, 52)"),
+]
 
 
-S_, R_, V6 = "v7_scenes/code/", "v7_reading/code/read.py", "v6/code/v6h.py"
-MI_ = "missing_items/code/items.py"
-# 直した行の主な数は、行を人が選んだ(行番号, 数) -> (ファイル, その行の中の文字列)。数え間違いの多い所だけ。
-HAND = {
-    (9, "3"): (R_, "BROKE_BACK, Z, TOUCH ="), (9, "1"): (S_ + "step_ar_table.py", "LEAVE, MOMI, WIDE, CROSS_N ="), (9, "0.3"): (R_, "STRONG, BREAK_ATR,"),
-    (23, "600"): (S_ + "step_gb2.py", "look = 600"),
-    (53, "75"): (V6, "conv, par = wn <= .75"), (53, "125"): (V6, "conv, par = wn <= .75"), (53, "25"): (V6, "slope = lambda s"),
-    (55, "1.5"): (S_ + "step_fs11.py", 'diff, depth, inner = e["k34"]'), (55, "0.5"): (S_ + "step_fs11.py", 'diff, depth, inner = e["k34"]'),
-    (153, "22"): ("v4/code/v4.py", 'pd.Timedelta("22h")'), (153, "9"): ("zone_year2/check/own.py", 'pd.Timedelta("7h")'),
-    (163, "4"): (V6, "if len(L) < 4"), (163, "0.1"): (V6, "+ .001).any()"), (163, "2"): (V6, "L <= n - 3"), (163, "23"): (R_, "range(n, max(n - LINE_BACK, 60)"),
-    (163, "24"): (R_, "LINE_BACK, DOUBLE_ATR ="), (163, "60"): (R_, "range(n, max(n - LINE_BACK, 60)"),
-    (223, "14"): ("v7_guard/code/d05_06.py", 'return t0 - pd.Timedelta("14h")'), (223, "13"): ("v7_guard/code/d05_06.py", 'return t0 - pd.Timedelta("14h")'),
-    (223, "24"): ("v7_guard/code/d05_06.py", 'H1, H24 = pd.Timedelta'),
-    (217, "1000"): (S_ + "step_fr8.py", "1000"), (241, "10000"): (S_ + "step_go_money.py", "FRACTIONS, BOOT, SEED ="),
-    (241, "52"): (S_ + "step_go_money.py", "(BOOT, 52)"),
-}
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def nums(text):
-    return [x.replace(",", "") for x in NUM.findall(re.sub(r"^\s*・", "", text))]
+def body(line):
+    return re.sub(r"^\s*・", "", line)
 
 
-def values(tok):
-    if "分の" in tok: a, b = tok.split("分の"); return {int(b) / int(a)}
-    v = float(tok); return {v}
-
-
-def scaled(tok):
-    """書き方が違う同じ数(pips と円、% と割合)。そのままの値で見つからない時だけ使う。"""
-    return set() if "分の" in tok or "-" in tok else {float(tok) / 100}
-
-
-def code_values(line):
-    return {float(x) for x in re.findall(r"(?<![A-Za-z_\d])(\d*\.\d+|\d+)(?![A-Za-z_\d])", line.replace("6e-4", "0.0006").replace("1e-", "")) }
-
-
-def hit(tok, line, loose):
-    if re.match(r"\d{4}-", tok): return tok in line
-    want = scaled(tok) if loose else values(tok)
-    line = line.split("#")[0]                                   # 行の後ろの注の数は数えない
-    return any(abs(a - b) < 1e-9 for a in code_values(line) for b in want)
+def read_file(p):
+    return p.read_text(encoding="utf-8")
 
 
 def find_file(name):
-    p = R / name
-    if p.is_file(): return p
-    p = H / name
-    if p.is_file(): return p
+    for p in (R / name, H / name):
+        if p.is_file(): return p
     return next((R / d / Path(name).name for d in DIRS if (R / d / Path(name).name).is_file()), None)
 
 
-def places(text):
-    """「a/b.py:10-20,33; c.py」-> [(ファイル, [(始め, 終り)])]"""
-    out = []
-    for m in re.finditer(r"([\w./\-]*\w\.py)(?::([\d,\-]+))?", text):
-        f = find_file(m[1].lstrip("/").split("research_pdca/")[-1])
-        if not f: continue
-        spans = [(int(a), int(b or a)) for a, b in re.findall(r"(\d+)(?:-(\d+))?", m[2] or "")]
-        out.append((f, spans))
-    return out
+def files_in(text):
+    got = [find_file(m.lstrip("/").split("research_pdca/")[-1]) for m in re.findall(r"[\w./\-]*\w\.py", text)]
+    return [str(f.relative_to(R)) for f in got if f]
 
 
-def used_scripts():
-    sys.path.insert(0, str(H / "code"))
-    import step_os8_where as W
-    W.MADE_BY.setdefault("step_wd_words_v7", "step_wd_words")
-    got = [W.MADE_BY.get(t, t) for t in {r["source"].split("/")[-1].split(".")[0] for r in W.read(H / "TABLE_SOURCES.csv") if r["source"]}]
-    seeds = {s for s in got if (H / "code" / f"{s}.py").exists()} | {"step_ei", "royal_count", "step_bn_events", "step_go_money", "step_ft_judge", "step_pm_prob", "step_ed_engine",
-            "step_ed_report", "step_ee_marks", "step_rc_forms", "step_cs_near", "step_eb2", "step_eb2_similar"}
-    return set().union(*[W.parts(s) for s in seeds])
+def load_rows():
+    with OUT.open(encoding="utf-8", newline="") as f: return list(csv.DictReader(f))
 
 
-def live(f, used):
-    return not f.name.startswith("step_") or f.stem in used
-
-
-def build(src):
-    src = Path(src); refs = {}
-    for x in json.loads((src / "first_all.json").read_text(encoding="utf-8")): refs.setdefault(int(x["line"]), []).append(x.get("where", ""))
-    for x in json.loads((src / "result.json").read_text(encoding="utf-8"))["real"]: refs[int(x["line"])].insert(0, x.get("evidence", ""))
-    L = PAPER.read_text(encoding="utf-8").split("\n"); used = used_scripts(); rows = []
-    for n in sorted(refs):
-        head = re.sub(r"^\s*・", "", L[n - 1])[:24]; toks = list(dict.fromkeys(nums(L[n - 1])))
-        if not toks: rows.append([n, head, "", "", "", "数字なし"]); continue
-        ps = [p for t in refs[n] for p in places(t) if live(p[0], used)]
-        for tok in toks:
-            got = None
-            h = HAND.get((n, tok))
-            if h:
-                f = find_file(h[0]); got = next(((f, x.strip()) for x in f.read_text(encoding="utf-8").split("\n") if h[1] in x), None)
-                assert got, ("手で選んだ行が無い", n, tok, h)
-            # 近い所から順: 書かれた行 → その前後 5 行 → ファイル全部(行の番号が無い時だけ)。まずそのままの値、次に 100 分の 1
-            for loose in (False, True):
-                if got: break
-                for pad in (0, 5, None):
-                    for f, spans in ps:
-                        S = f.read_text(encoding="utf-8").split("\n")
-                        if pad is None:
-                            # 行の番号がある時にファイル全部を探すのは、紛れにくい数(20 以上か小数)だけ
-                            if spans and not ("." in tok or (tok.isdigit() and int(tok) >= 20)): continue
-                            idx = range(len(S))
-                        else: idx = [i for a, b in spans for i in range(max(0, a - 1 - pad), min(len(S), b + pad))]
-                        got = next(((f, S[i].strip()) for i in idx if S[i].strip() and not S[i].lstrip().startswith(("#", '"""', "assert", "print", "stop_if")) and hit(tok, S[i], loose)), None)
-                        if got: break
-                    if got: break
-                if got: break
-            rows.append([n, head, str(got[0].relative_to(R)), got[1], tok, "控え"] if got else [n, head, "", "", tok, "控えなし"])
+def save(rows):
     with OUT.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f); w.writerow(HEAD); w.writerows(rows)
-    print(count(rows))
+        w = csv.DictWriter(f, HEAD); w.writeheader(); w.writerows(rows)
 
 
 def count(rows):
-    k = lambda s: [r for r in rows if r[5] == s]
-    return (f"一覧の {len({int(r[0]) for r in rows})} 行。数の控え {len(k('控え'))} 個({len({r[0] for r in k('控え')})} 行)、"
-            f"控えなし {len(k('控えなし'))} 個({len({r[0] for r in k('控えなし')})} 行)、数字なし {len(k('数字なし'))} 行")
+    k = lambda s: [r for r in rows if r["種類"] == s]; lines = {r["行番号"] for r in rows}
+    return (f"一覧の {len(lines)} 行。ファイルの控え {len(k('ファイル'))} 組({len({r['行番号'] for r in k('ファイル')})} 行・{len({r['ファイル'] for r in k('ファイル')})} ファイル)、"
+            f"人が確かめた文字列の控え {len(k('文字列'))} 個({len({r['行番号'] for r in k('文字列')})} 行)、プログラムの場所が無い {len(k('場所なし'))} 行")
 
 
-def check(paper=None, read=None):
+def build(src):
+    src = Path(src); seen = {}
+    for x in json.loads(read_file(src / "first_all.json")): seen.setdefault(int(x["line"]), []).append(("1 回目の照合の係", x.get("where", "")))
+    for x in json.loads(read_file(src / "result.json"))["real"]: seen.setdefault(int(x["line"]), []).append(("2 回目の判定の係", x.get("evidence", "")))
+    for n, f, _s in HAND: seen.setdefault(n, []).append(("直した係(3 回目の指摘の後に開いた)", f))
+    L = read_file(PAPER).split("\n"); rows = []
+    for n in sorted(seen):
+        base = {"行番号": n, "紙の文の頭": body(L[n - 1])[:24], "紙の行の指紋": sha(L[n - 1])}
+        got = {}
+        for who, t in seen[n]:
+            for f in files_in(t): got.setdefault(f, f"2027-01-02 {who}が読んだ: {t[:120]}")
+        if not got: rows.append({**base, "種類": "場所なし", "ファイル": "", "指紋": "", "文字列": "", "記録": ""})
+        for f, note in got.items(): rows.append({**base, "種類": "ファイル", "ファイル": f, "指紋": sha(read_file(R / f)), "文字列": "", "記録": note})
+    for n, f, part in HAND:
+        hit = next((x.strip() for x in read_file(R / f).split("\n") if part in x), None)
+        assert hit, ("手で選んだ行が無い", n, f, part)
+        rows.append({"行番号": n, "紙の文の頭": body(L[n - 1])[:24], "紙の行の指紋": sha(L[n - 1]), "種類": "文字列", "ファイル": f, "指紋": "", "文字列": hit, "記録": "2027-01-02 直した係が開いて確かめた"})
+    rows.sort(key=lambda r: (r["行番号"], r["種類"], r["ファイル"])); save(rows); print(count(rows))
+
+
+def check(paper=None, read=read_file):
     """-> (違いの並び, 数えた文)。paper = 一覧の行(試しで差し替える)、read = ファイルを読む口(試しで写しに差し替える)。"""
-    L = paper or PAPER.read_text(encoding="utf-8").split("\n"); read = read or (lambda p: p.read_text(encoding="utf-8"))
-    with OUT.open(encoding="utf-8", newline="") as f: rows = list(csv.reader(f))[1:]
-    used = used_scripts(); bad = []; by = {}
-    for r in rows: by.setdefault(int(r[0]), []).append(r)
-    for n, rs in by.items():
-        if n > len(L) or not re.sub(r"^\s*・", "", L[n - 1]).startswith(rs[0][1]): bad.append(("控えの行が一覧と違う", n)); continue
-        a, b = set(nums(L[n - 1])), {r[4] for r in rs if r[4]}
-        if a != b: bad.append(("紙の数字が控えと違う", n, "紙だけ", sorted(a - b), "控えだけ", sorted(b - a)))
-        for r in rs:
-            if r[5] != "控え": continue
-            p = R / r[2]
-            if not p.is_file() or not live(p, used): bad.append(("控えのファイルが今の作りに無い", n, r[2])); continue
-            if r[3] not in [x.strip() for x in read(p).split("\n")]: bad.append(("プログラムの行が変わった", n, r[2], r[3][:80], "数", r[4]))
+    L = paper or read_file(PAPER).split("\n"); rows = load_rows(); bad = []; changed = {}; paper_bad = set(); cache = {}
+    def text(f):
+        if f not in cache: cache[f] = read(R / f) if (R / f).is_file() else None
+        return cache[f]
+    for r in rows:
+        n = int(r["行番号"])
+        if n > len(L) or sha(L[n - 1]) != r["紙の行の指紋"]: paper_bad.add(n)
+        if r["種類"] == "ファイル":
+            t = text(r["ファイル"])
+            if t is None or sha(t) != r["指紋"]: changed.setdefault(r["ファイル"], []).append(n)
+            if not re.search(r"\d{4}-\d\d-\d\d", r["記録"]): bad.append(("読んだ記録が無い", n, r["ファイル"]))
+        elif r["種類"] == "文字列":
+            if r["文字列"] not in [x.strip() for x in (text(r["ファイル"]) or "").split("\n")]: bad.append(("確かめた 1 行がプログラムから消えた。紙の行を読み直す", n, r["ファイル"], r["文字列"][:70]))
+    bad += [("プログラムが替わった。紙のこの行を読み直す", f, sorted(ns)) for f, ns in sorted(changed.items())]
+    if paper_bad: bad.append(("紙の行が替わった。プログラムと読み直す", sorted(paper_bad)))
     return bad, count(rows)
 
 
+def restamp(notes):
+    with open(notes, encoding="utf-8-sig", newline="") as f: N = {(int(x["行番号"]), x["ファイル"]): x["記録"].strip() for x in csv.DictReader(f)}
+    L = read_file(PAPER).split("\n"); rows = load_rows(); need = []
+    for r in rows:
+        n = int(r["行番号"])
+        stale = sha(L[n - 1]) != r["紙の行の指紋"] or (r["種類"] == "ファイル" and sha(read_file(R / r["ファイル"])) != r["指紋"])
+        if stale: need.append(r)
+    used = {}
+    for r in need:
+        key = (int(r["行番号"]), r["ファイル"]); note = N.get(key, "")
+        assert len(note) >= 20 and re.search(r"\d{4}-\d\d-\d\d", note), ("この行の記録(誰が・日付・何を見た)が無い", key)
+        assert used.setdefault(note, key[0]) == key[0], ("別の行と同じ記録は使えない", key)
+    for r in need:
+        n = int(r["行番号"]); r["記録"] = N[(n, r["ファイル"])]; r["紙の行の指紋"] = sha(L[n - 1]); r["紙の文の頭"] = body(L[n - 1])[:24]
+        if r["種類"] == "ファイル": r["指紋"] = sha(read_file(R / r["ファイル"]))
+    save(rows); print("書き直した", len(need), "組")
+
+
 def demo():
-    """(1) プログラムの写しの数を 1 つ変える (2) 紙の数を 1 つ変える。どちらも止まること。"""
-    with OUT.open(encoding="utf-8", newline="") as f: rows = list(csv.reader(f))[1:]
-    r = next(r for r in rows if r[2].endswith("step_bn_events.py") and r[3].startswith("BAND"))
-    p = R / r[2]; copy = p.read_text(encoding="utf-8").replace(r[3], r[3].replace(".25", ".30"))
-    bad, _ = check(read=lambda q: copy if q == p else q.read_text(encoding="utf-8"))
-    print("プログラムの写しの .25 を .30 に:", len(bad), "件で止まる", bad[:2])
-    L = PAPER.read_text(encoding="utf-8").split("\n"); n = int(r[0]); assert "30分" in L[n - 1]
-    L[n - 1] = L[n - 1].replace("30分", "60分")
-    bad2, _ = check(paper=L); print("紙の 30分 を 60分 に:", len(bad2), "件で止まる", bad2[:2])
-    assert bad and bad2
+    """ファイルを 1 つ(写し)替える / 紙の行を 1 つ替える。どちらも止まり、読み直す行の番号が出ること。"""
+    f = S + "step_bn_events.py"; p = R / f
+    bad, _ = check(read=lambda q: read_file(q).replace("BAND = .25", "BAND = .30") if q == p else read_file(q))
+    got = [b for b in bad if b[0].startswith("プログラムが替わった")]
+    print("step_bn_events.py の写しの .25 を .30 に:", "止まる。読み直す行", got[0][2] if got else None)
+    L = read_file(PAPER).split("\n"); L[125] = L[125].replace("30分", "60分")
+    bad2, _ = check(paper=L); print("紙の 126 行の 30分 を 60分 に:", "止まる", bad2[-1] if bad2 else None)
+    assert got and 126 in got[0][2] and bad2
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "build": build(sys.argv[2])
+    elif sys.argv[1] == "restamp": restamp(sys.argv[2])
     elif sys.argv[1] == "demo": demo()
     else:
         bad, text = check(); print(text); print("違い", len(bad), bad[:8]); assert not bad

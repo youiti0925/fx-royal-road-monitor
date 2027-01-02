@@ -44,7 +44,7 @@ A41,K09 届いた幅,戻りの先から場面までの5分足が線をまたぐ�
 A42,K10/K57 キリ番・山谷,次の1円/日足は持っている全部・4h600本,14 5,AI の仮,,(表 step_dw6_k10:K10) v7_scenes/code/step_dw6_k10.py:1; (表 step_tr3_cols:K57) v7_scenes/code/step_tr3_cols.py:1; 中で使う前の部品 v7_scenes/code/step_ba_table.py:38
 A43,K14 押し安値を探す範囲,直近500本の、場面の足(5分か15分。決め68),14,AI の仮,,v7_reading/code/read.py:283
 A44,K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,19,AI の仮(資料の数字を一部使う),3回以上ブレイクされた線は信頼度大幅低下,docs/doctrine_v7.md:165
-A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,14,AI の仮,,(表 step_fr5_brk:K27_main) v7_scenes/code/step_fr5_brk.py:121; 中で使う前の部品 v7_scenes/code/step_bi_table.py:250
+A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1、かつ直前10本の一番安い所がその前10本より上(売りは一番高い所が下),14,AI の仮,,(表 step_fr5_brk:K27_main) v7_scenes/code/step_fr5_brk.py:121; 中で使う前の部品 v7_scenes/code/step_bi_table.py:250
 A46,K29/K30 軸,2つ以上で○・値段の差は記録だけ,資2,資料の文,`2軸`: ダブル根拠 = 候補(ロット控えめ),research_pdca/materials/CORE.csv:31
 A47,K30/K29 同じ値段の幅(step_bd3),0.25ATR,13,AI の仮,,(表 step_gb5_cols:K30_新) v7_scenes/code/step_gb5.py:301; (表 step_gb5_cols:K29_新) v7_scenes/code/step_gb5.py:301; 中で使う前の部品 v7_scenes/code/step_bd3_table.py:19
 A48,K36 役割の線の範囲・幅,4時間足ATR1本分以内/±3pips,13,AI の仮,,v7_items/code/items.py:597;v7_items/code/items.py:760
@@ -54,7 +54,7 @@ A51,K39 前のアプリと同じ点,型の一番古い点の20本前からの左
 A52,K45 指標の設定,SMA20/75・RSI14(70/30)・MACD12-26-9・BB20 2σ・下位20%・0.20・1000本,19,AI の仮(資料の数字を一部使う),[移動平均線]25 EMAに上からタッチして反発,research_pdca/materials/drive/masterclass_technical/READING.md:20
 A53,K47〜K50 まとめ方,8項目・5軸(3以上○、2以下×),19,AI の仮(資料の数字を一部使う),`見送り`: 2軸以下 / `採用候補`: 3-4軸,research_pdca/materials/CORE.csv:50
 A54,K01 ファンダの向き,金利差20営業日・通貨の強さ20日・S&P500 20日,19,AI の仮(資料の数字を一部使う),VIX,research_pdca/materials/drive/owner_10steps_テキスト.txt:23
-A55,K08 日足の大下げ,日足ATR×2/×3・72/120本(比べる列の数。今の主のK08は日足と4時間足の向きで決め、日足の下げ幅は見ない),19,AI の仮,,(表 step_ck_made:K08) v7_scenes/code/step_ck_join3.py(行は未確認); (表 step_ck_items:K08) v7_scenes/code/step_ck_merge.py(行は未確認); (表 step_cx2_trirows5:K08) v7_scenes/code/step_cx2_trirows5.py(行は未確認); 中で使う前の部品 v7_scenes/code/step_bh_table.py:31
+A55,K08 日足の大下げ,日足ATR×2/×3・1時間足72/120本(比べる列の数。今の主のK08は日足と4時間足の向きで決め、日足の下げ幅は見ない),19,AI の仮,,(表 step_ck_made:K08) v7_scenes/code/step_ck_join3.py(行は未確認); (表 step_ck_items:K08) v7_scenes/code/step_ck_merge.py(行は未確認); (表 step_cx2_trirows5:K08) v7_scenes/code/step_cx2_trirows5.py(行は未確認); 中で使う前の部品 v7_scenes/code/step_bh_table.py:31
 A56,入る位置 e2 の待ち時間,30分,14,AI の仮,,v7_scenes/code/step_bj_table.py:16
 A57,e2 の山谷,1分足の左右2本,16,AI の仮,,v7_scenes/code/step_bj_e2.py:23
 A58,主な組,e2×s6×t10×持つ(xA),20,AI の仮(資料の数字を一部使う),5分足で合ってる,research_pdca/materials/owner_messages.txt:1661

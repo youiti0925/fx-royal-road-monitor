@@ -38,7 +38,7 @@ def need_mu(m, n_year, f):
 
 def scenes():
     x = pd.read_csv(TAB / "step_dw7_main.csv.gz", comment="#", dtype=str); x = x[x["組_合わせ"] == "主"]
-    spread = pd.read_csv(TAB / "step_ee_marks.csv.gz", comment="#", dtype=str, usecols=["id", "差_pips"])
+    spread = pd.read_csv(TAB / "step_ee_marks2.csv.gz", comment="#", dtype=str, usecols=["id", "差_pips"])
     x = x.merge(spread, on="id", how="left", validate="1:1")
     E, st, tp = (x[c].astype(float).to_numpy() for c in ("入る値段", "損切り", "利確"))
     w = 100 * np.abs(E - st); g = 100 * np.abs(tp - E); s = pd.to_numeric(x["差_pips"], errors="coerce").to_numpy(float)
