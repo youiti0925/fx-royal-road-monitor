@@ -1,5 +1,5 @@
 """実験・観測専用。全部の場面を見た記録を付ける道具(設計した AI 用)。勝ち負けは読まない。
-next 数      まだ見ていない紙を、scratchpad/fh2_out から docs へ移して場所を出す(最後の 20 が載る紙は --last を付けるまで出さない)
+next 数      まだ見ていない紙を、scratchpad/fh2_out から docs へ移して場所を出す(番号の順。最後に見る 20 場面の紙も飛ばさない。飛ばすと後の紙で先が見える。○× は描いていないので直しには使えない)
 add         標準入力「紙.場所 y|n 見えた事」を LOOKED.csv に足す(紙の 6 場面がそろっていない・理由が短い・同じ文は止まる)
 count       何枚・何場面を見たか"""
 import csv, hashlib, re, shutil, sys
@@ -19,14 +19,14 @@ def pic(n, d): return sorted(d.glob(f"FH2_{n:04d}*.png"), key=lambda p: (len(p.s
 
 cmd = sys.argv[1]
 if cmd == "count":
-    print("見た紙", len(seen), "/", len(plan), " 場面", len(have), "/", sum(map(len, plan.values())), " 入る", sum(r["enter"] == "yes" for r in rows), " 入らない", sum(r["enter"] == "no" for r in rows), " 最後に見る紙", len(late - seen))
+    print("見た紙", len(seen), "/", len(plan), " 場面", len(have), "/", sum(map(len, plan.values())), " 入る", sum(r["enter"] == "yes" for r in rows), " 入らない", sum(r["enter"] == "no" for r in rows), " 最後の 20 が載る紙の残り", len(late - seen))
 elif cmd == "next":
     k = int(sys.argv[2]); got = []
     for n in sorted(plan):
-        if n in seen or (n in late) != ("--last" in sys.argv) or len(got) >= k: continue
+        if n in seen or len(got) >= k: continue
         if not pic(n, DOC):
             p = pic(n, SRC)
-            if not p: continue
+            if not p: break
             shutil.copy2(p[-1], DOC / p[-1].name)
         got.append(str(pic(n, DOC)[-1]))
     print("\n".join(got) or "出せる紙が無い")
