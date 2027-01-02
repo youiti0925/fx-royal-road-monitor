@@ -85,7 +85,7 @@ NOT_USED = "使わない(数えるプログラム royal_count・step_ft_judge・
 def source_rows(tab, cols, root):
     """TABLE_SOURCES.csv に足す、理由・内訳の列の行。cols = つないだ表の列の名前。45 項目(K59 は除く)の理由は言葉の表、ほかは「使わない」。"""
     f = Path(tab) / f"{SW.WORDS}.csv.gz"; src = str(f.resolve().relative_to(root)); h = hashlib.sha256(f.read_bytes()).hexdigest()
-    ours = [c for c in cols if re.fullmatch(r"K\d\d_理由", c) and c != "K59_理由"]
-    rows = [dict(column=c, where="", source=src, source_column="理由_言葉", key=f"id;項目={c[:3]}", sha256=h, one_answer_reason="") for c in ours]
+    ours = [c for c in cols if re.fullmatch(r"(K\d\d|問2)_理由", c) and c != "K59_理由"]
+    rows = [dict(column=c, where="", source=src, source_column="理由_言葉", key=f"id;項目={c[:-3]}", sha256=h, one_answer_reason="") for c in ours]
     return rows + [dict(column=c, where="", source="", source_column="", key="", sha256="", one_answer_reason=NOT_USED)
                    for c in cols if c.endswith(("_理由", "_内訳")) and c not in ours]

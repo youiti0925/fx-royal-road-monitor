@@ -22,7 +22,7 @@ V = "research_pdca/v7_scenes"
 DRAFT = REPO / V / "draft_count"
 MESSAGES = REPO / "research_pdca/materials/owner_messages.txt"
 # 型の見本と、山と谷の見本(絵を描き直したら版の番号だけ替える)
-SAMPLE_VER = dict(SHAPE_01="v2", SHAPE_02="v2", SWING_01="v4", SWING_02="v4")
+SAMPLE_VER = dict(SHAPE_01="v3", SHAPE_02="v4", SWING_01="v5", SWING_02="v5")
 SAMPLES = [f"docs/research/v7_scenes/step_sp/{n}_{v}.png" for n, v in SAMPLE_VER.items()]
 CHARTS = [f"docs/research/v7_scenes/step_bn_owner/OWN_0{i}_v3.png" for i in range(1, 7)] + SAMPLES
 C = f"{V}/code/"
@@ -41,10 +41,9 @@ SIMPLE = {
     "K55": "step_ei.py:repair", "K56": "step_ei.py:ratio", "K60": "royal_count.py:papers", "K61": "royal_count.py:gates",
     "K62": "royal_count.py:papers", "K64": "royal_count.py:head", "K67": "royal_count.py:before", "K68": "royal_count.py:scope",
     "K69": "royal_count.py:weak"}
-# K23 は別の係が直し中(決め91)。表につないだら下の行を ("決", S + "step_sl_k23.py:write"), ("部", S + "step_tr5_k23.py:answer") に替え、
-# step_sl_k23.py の write に「# K23」の印を付ける。
+# K23 は決め91(場面の線 = 入る根拠の線)の表につないだ。答えは step_sl_k23.py の write が step_tr5_k23 の式で作る。
 SPOTS = {k: [("決", S + v)] for k, v in SIMPLE.items()}
-SPOTS["K23"] = [("決", S + "step_tr5_k23.py:answer")]
+SPOTS["K23"] = [("決", S + "step_sl_k23.py:write"), ("部", S + "step_tr5_k23.py:answer")]
 SPOTS["K07"] = [("決", "v7_items/code/items.py:k07")]
 
 
@@ -91,6 +90,9 @@ _spots("K63", ("決", "royal_count.py:papers"), ("出", "royal_count.py:head"))
 _spots("K65", ("決", "step_bn_common.py:breakeven"), ("出", "step_ed_report.py:basic"), ("出", "step_cost_side.py:table"), ("出", "step_go_money.py:be"))
 _spots("K66", ("出", "step_ed_report.py:report"), ("出", "step_go_money.py:report"), ("部", "step_bn_common.py"), ("部", "step_ed_report.py:main_numbers"))
 _spots("K70", ("出", "royal_count.py:head"), ("部", "step_cost_side.py:main"))
+# 確かめ方の証拠の今の版(門は場所にプログラムしか認めないので、FIDELITY の note に書く)
+_SP = " ".join(SAMPLES) + " research_pdca/v7_scenes/notes/step_sp_oldapp.md"
+EVIDENCE = {"K13": _SP, "K14": "tests/test_k14_wick.py", "K38": "research_pdca/v7_scenes/notes/K38_KATA_ICHIRAN_v2.md", "K39": _SP}
 ROLE = {"決": "決める所", "部": "元になる部品", "出": "結果に出す所"}
 
 PAPERS = ("OWNER_SHEET_v6_plain.md", "OWNER_SHEET_v6_list.md")          # 所有者に見せる紙 2 つ
@@ -180,7 +182,8 @@ def where_of(key):
 
 def roles(key):
     got = places(key)
-    return " / ".join(f"{ROLE[r]}: " + " ".join(x for q, x in got if q == r) for r in ROLE if any(q == r for q, _x in got))
+    got_ev = f" / 証拠: {EVIDENCE[key]}" if key in EVIDENCE else ""
+    return " / ".join(f"{ROLE[r]}: " + " ".join(x for q, x in got if q == r) for r in ROLE if any(q == r for q, _x in got)) + got_ev
 
 
 def programs():

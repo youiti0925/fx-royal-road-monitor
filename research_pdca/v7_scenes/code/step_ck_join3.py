@@ -332,6 +332,9 @@ def newer(tab, P, ids, bad, before=None):
             for sh in full:
                 for c in cols: value(c, sh, name, c, "記録の列。○×の数・判定に入れない")
 
+    if any(x["元の表"] == SW.LA for x in P):
+        USED[SW.LA] = next((q for q in (tab / f"{SW.LA}.csv.gz", tab / f"{SW.LA}.csv") if q.exists()), None)
+
     EXTRA.clear(); f = next((q for q in (tab / f"{NAMES}.csv.gz", tab / f"{NAMES}.csv") if q.exists()), None); USED[NAMES] = f
     t = None if f is None else load(tab, NAMES)                      # まだ無い間は何も足さない
     if t is not None:
@@ -827,11 +830,26 @@ def build(tab, nxt=True):
         if late and rehearsal():
             left = [x for x in left if x not in late]; NOTES.append(f"稽古: 言葉の表の作り直し待ち {dict(Counter(k for k, _, _ in late))}")
         if left: bad.append(f"理由に表や列の名前が残る・K54 の文が作れない・言葉の表の答えが違う {len(left)}行 {[(k, i, t[:60]) for k, i, t in left[:3]]}")
+    if nxt: check_k23(tab, ids, got, bad)
     got.update(EXTRA); got.update(BEFORE)
     A = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
     bad += left_over(tab, P, got)
     return P, ids, got, moved, bad
+
+
+def check_k23(tab, ids, got, bad):
+    """K23 の答えが、元の表の 4 条件の ○×・役割の帯の「近い」と合うか(線の場面 e2)。合わなければ止まる。"""
+    t = load(tab, SW.K23T)
+    if t is None or "場面の線_条件1" not in t or "K23" not in got or not any(x == "K23" for x in got): return
+    t = t.set_index("id"); ng = []
+    for i in ids.get("e2", []):
+        r = t.loc[i]; n = sum(r[f"場面の線_条件{k}"] == "○" for k in "1234") if r["場面の線_値段"] else None
+        b = re.findall(r"条件([○×]{4}) 近い=([○×])", r["K23_役割の帯_全部"])
+        near = any(x == "○" for _, x in b); full = any(x == "○" and c == "○○○○" for c, x in b)
+        want = "対象外" if n is None and not near else "○" if n == 4 or full else "×"
+        if got["K23"].get(i) != want or (n is not None and str(n) != r["場面の線_条件数"]): ng.append(i)
+    if ng: bad.append(f"K23 の答えと 4 条件の数が合わない {len(ng)}行 {ng[:3]}")
 
 
 def diff(tab, P, ids, got):
@@ -907,7 +925,7 @@ def reasons(tab):
 def sources(tab, P, ids, got, text_made_rows=None):
     """門(scripts/table_gate.py)の TABLE_SOURCES.csv を書く。そのまま写した列は元の表、道具の中で作った列(2段目・上書き・2表の足し合わせ・鍵の直し)は made の表。"""
     allk = sorted({x["項目"] for x in P if x["種類"] in ("答え", "二段")})
-    cols = allk + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組") if c in got]
+    cols = allk + [c for c in ("利確", "損切り", "入る値段", "入る時刻_utc", "数える組", "K32_A50", "K32_A38") if c in got]      # K32_A* は記録の列(門は見ない)
     why = reasons(tab); added = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     text = k48_c_reason(tab, ids, got) if "K48" in got else ""
     if text: why["K48", "形=c"] = (text, None)
@@ -938,7 +956,7 @@ def sources(tab, P, ids, got, text_made_rows=None):
         r["source"] = str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
     for n, f in USED.items():                                          # 門は見ない行。どの表を使ったかの記録
         src = "" if f is None else str(f.resolve().relative_to(ROOT)) if f.resolve().is_relative_to(ROOT) else str(f.resolve())
-        rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った(記録の列。○×に入れない)" if n in RECORD or n == NAMES or n in COMPARE else "使った", key="id",
+        rows.append(dict(column=f"入力:{n}", where="", source=src, source_column="まだ無い(元のまま)" if f is None else "使った(記録の列。○×に入れない)" if n in RECORD or n in (NAMES, SW.LA) or n in COMPARE else "使った", key="id",
                          sha256="" if f is None else hashlib.sha256(f.read_bytes()).hexdigest(), one_answer_reason=""))
     if (tab / f"{SW.WORDS}.csv.gz").exists():                          # 理由・内訳の列の出どころ
         rows += module(tab, "step_ck_plainwhy").source_rows(tab, [c for c in got], ROOT)

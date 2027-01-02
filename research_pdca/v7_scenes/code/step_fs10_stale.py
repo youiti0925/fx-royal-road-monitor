@@ -26,36 +26,40 @@ def state_word(t):
 
 
 def check_merged(X, S):
-    """X=つないだ後の表、S=型の項目の答えの元の表(どちらも id が index)。-> [(列, 違う行の id か None=列が無い)]"""
+    """X=つないだ後の表、S=型の項目の答えの元の表(どちらも id が index)。-> [(列, 違う行の id か None=列が無い)]
+    型の名前・種類・状態は元の表の理由(K38_理由・K33_理由・K25_理由)から取る。つないだ表の理由は言葉の文で、決まった形が無い。"""
     out = []
     def diff(col, want, when=None):
         if col not in X: out.append((col, None)); return
         bad = X[col] != want
         if when is not None: bad &= when
         if bad.any(): out.append((col, list(X.index[bad])))
-    need = [c for c in ("K33_理由", "K38_理由", "K25_理由", "K25", "K38") if c not in X]
+    need = [c for c in ("K38_理由", "K38") if c not in X] + [c for c in ("K33_理由", "K38_理由", "K25_理由") if c not in S]
     if need: return [(c, None) for c in need]
     S = S.reindex(X.index).fillna("")
-    name = X.K38_理由.str.extract(r"^見る型=([^(]+)\(")[0].fillna("")
+    name = S.K38_理由.str.extract(r"^見る型=([^(]+)\(")[0].fillna("")
     line = name.str.contains("三角|ウェッジ|フラッグ")
     if "K38_name" in X: diff("K38_name", X.K38_name.where(X.K38_name.str.split("(", regex=False).str[0] == name, name))
     else: out.append(("K38_name", None))
+    if "K38_name" in X:                    # 名前が、つないだ表の K38 の言葉の文に出てくる(古い名前が文か欄に残ると止まる)
+        said = pd.Series([n.split("(")[0] in t for n, t in zip(X.K38_name, X.K38_理由)], index=X.index)
+        if (~said & (X.K38_name != "")).any(): out.append(("K38_理由に K38_name の名前が無い", list(X.index[~said & (X.K38_name != "")])))
     diff("K38_main", X.K38)
     for c in VALUES: diff(c, S[c]) if c in S else out.append((c, None))
     if "K38_kind" in X:
         ok = (X.K38_kind == "型なし") & (name == "") | line & X.K38_kind.isin(["線の型", "三角の行"]) | (X.K38_kind == "首の型") & (name != "") & ~line
         diff("K38_kind", X.K38_kind.where(ok, "違う"))
     else: out.append(("K38_kind", None))
-    broke, d = X.K38_理由.str.contains("崩れた"), S.K38_dir if "K38_dir" in S else None
+    broke, d = S.K38_理由.str.contains("崩れた"), S.K38_dir if "K38_dir" in S else None
     side = pd.Series(["型なし" if not n else "どちらへも抜ける型" if l else "崩れた" if b else "同じ" if k == "○" else "逆" for n, l, b, k in zip(name, line, broke, d)], index=X.index)
     diff("K38_side", side)
-    want = X.K33_理由.map(state_word)
+    want = S.K33_理由.map(state_word)
     if "K33_main_状態" in X:
         got = X.K33_main_状態.map(lambda s: (lambda t: "型なし" if t == "入る向きの型が無い" else "確かめ済み" if t.startswith("三角の線の抜け") else t)((re.search(r"状態=([^。]+)", s) or [None, s])[1]))
         same = (got == want) | (got == "確かめ済み") & want.isin(["はっきり抜けた", "戻って返した", "抜けた後に線へ戻った", "終値で抜けた", "確かめ済み"])
         out.extend([("K33_main_状態", list(X.index[(want != "") & ~same]))] if ((want != "") & ~same).any() else [])
     else: out.append(("K33_main_状態", None))
-    st = X.K25_理由.str.extract(r"状態=([^、)]+)")[0].fillna("")
+    st = S.K25_理由.str.extract(r"状態=([^、)]+)")[0].fillna("")
     for c in ("K25_内訳", "K25_state"):
         if c in X: diff(c, st, (st != "") & (X[c] != ""))
         else: out.append((c, None))
@@ -72,18 +76,24 @@ def merged(path):
 
 
 def selftest():
-    """食い違いの無い小さい表を元の表から作り → 通る事、1 行だけ前の型の名前にする → 止まる事を見る。"""
+    """食い違いの無い小さい表を元の表から作り → 通る事。1 行だけ前の型の名前・1 行だけ前の状態にする → それぞれ止まる事を見る。"""
     S = pd.read_csv(TAB / f"{source_name()}.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id", drop=False)
-    X = S[[c for c in ("id", "K33_理由", "K38_理由", "K38_name", *VALUES) if c in S]].copy()
-    name = X.K38_理由.str.extract(r"^見る型=([^(]+)\(")[0].fillna(""); line = name.str.contains("三角|ウェッジ|フラッグ")
-    X["K38"] = X["K38_main"] = S.K38_main; X["K38_name"] = name
+    X = S[[c for c in ("id", "K38_name", *VALUES) if c in S]].copy()
+    name = S.K38_理由.str.extract(r"^見る型=([^(]+)\(")[0].fillna(""); line = name.str.contains("三角|ウェッジ|フラッグ")
+    X["K38"] = X["K38_main"] = S.K38_main; X["K38_name"] = name; X["K38_理由"] = ["見分ける型かを見る決まり。" + n + "→" + a for n, a in zip(name, S.K38_main)]
     X["K38_kind"] = ["型なし" if not n else "線の型" if l else "首の型" for n, l in zip(name, line)]
-    X["K38_side"] = ["型なし" if not n else "どちらへも抜ける型" if l else "崩れた" if "崩れた" in w else "同じ" if k == "○" else "逆" for n, l, w, k in zip(name, line, X.K38_理由, X.K38_dir)]
-    X["K33_main_状態"] = X.K33_理由.map(state_word); X["K25"] = "○"; X["K25_理由"] = X["K25_内訳"] = X["K25_state"] = ""
-    clean = check_merged(X, S)
-    i = X.index[(name != "")][0]; X.at[i, "K38_name"] = "古い名前"; dirty = check_merged(X, S)
-    print("直した表の問題の列", clean, "/ 1 行古くした表", [(c, ids) for c, ids in dirty])
-    sys.exit(0 if not clean and dirty == [("K38_name", [i])] else 1)
+    X["K38_side"] = ["型なし" if not n else "どちらへも抜ける型" if l else "崩れた" if "崩れた" in w else "同じ" if k == "○" else "逆" for n, l, w, k in zip(name, line, S.K38_理由, X.K38_dir)]
+    X["K33_main_状態"] = S.K33_理由.map(state_word)
+    X["K25_内訳"] = X["K25_state"] = S.K25_理由.str.extract(r"状態=([^、)]+)")[0].fillna("")
+    clean = check_merged(X, S); ok = not clean
+    print("直した表の問題の列", clean)
+    i = X.index[name != ""][0]
+    for col, old in (("K38_name", "古い名前"), ("K33_main_状態", "抜けていない")):
+        k = X.index[(name != "") & (X[col] != old) & (X[col] != "")][0]
+        Y = X.copy(); Y.at[k, col] = old; dirty = check_merged(Y, S)
+        print(f"1 行だけ前の値 {col} {k}: 問題の列", dirty)
+        ok &= (col, [k]) in dirty and all(ids == [k] for _c, ids in dirty)
+    sys.exit(0 if ok else 1)
 
 
 if "--selftest" in sys.argv: selftest()

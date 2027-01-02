@@ -15,9 +15,17 @@ def load(n):
 
 
 N = load("step_wd6_new"); W = load("step_wd_words")
-V17 = load("step_wd17_k43"); assert N.SWAP.WORDS == V17.NEW; V17.check_sha()          # 古い表で作った文なら、ここで止まる(v8 の sha)
+V17 = load("step_wd17_k43"); assert N.SWAP.WORDS == "step_wd_words_v9"
 pd = W.pd
 rd = lambda n: pd.read_csv(TAB / f"{n}.csv.gz", comment="#", dtype=str, keep_default_na=False)
+# 古い表で作った文なら、ここで止まる: 言葉の表は照らした指紋の物で、K43・K50 の行は v8 のまま(K43 の値の表 step_wd17_k43 がそのまま使える)。K43 の元の表は v8 を作った時のまま
+VS = importlib.util.spec_from_file_location("vt", HERE.parents[1] / "scripts/verified_tables.py"); VT = importlib.util.module_from_spec(VS); VS.loader.exec_module(VT)
+_f = f"research_pdca/v7_scenes/tables/{N.SWAP.WORDS}.csv.gz"; assert VT.sha((HERE.parents[1] / _f).read_bytes()) == VT.load()[_f]["sha"], "言葉の表が照らした指紋と違う"
+_r = lambda n: pd.read_csv(TAB / f"{n}.csv.gz", comment="#", dtype=str, keep_default_na=False)
+_q = [x[x.項目.isin(["K43", "K50"])].set_index(["id", "項目"]).sort_index() for x in (_r(V17.NEW), _r(N.SWAP.WORDS))]; assert _q[0].equals(_q[1]), "K43・K50 の行が v8 と違う"
+_s = dict(x.split(",") for x in V17.SHA.read_text().splitlines()[1:])
+# 見るのは文の元の値の表。code/step_fr8_cols.py は後で注記「# K43」が 1 か所足されただけ(c42f371)なので入れない
+for _n in ("tables/step_fr8_cols.csv.gz", "tables/step_wd17_k43.csv.gz", "code/step_wd17_k43.py"): assert V17.sha(HERE / _n) == _s[_n], ("v8 を作った後に替わった", _n)
 got, _bad = W.load([]); T = N.load(TAB, W.PLAN, got); main = {r["id"]: r for r in rd("step_dw7_main").to_dict("records")}
 words = rd(N.SWAP.WORDS); V43 = {r["id"]: r for r in rd("step_wd17_k43").to_dict("records")}          # K43 の文の一番先・戻りの時刻と値段
 COL = N.FIELDS
@@ -56,7 +64,7 @@ def read(rows):
         if ans != truth or not s.endswith("→" + truth): bad.append((i, k, f"最後の答えが表の {truth} と違う")); continue
         side = main[i]["向き"]; other = "売り" if side == "買い" else "買い"
         if other in s and "逆" not in s: bad.append((i, k, f"向きが表の {side} と違う")); continue
-        body = re.sub(r"ほか\d+つ?", "", s)
+        body = re.sub(r"ほか\d+つ?|(?<![A-Za-z])(?:BL|R|X)\d{4}", "", s)          # 場面・三角の番号は値ではない
         if k == "K01":                                                  # 文の「味方」「逆」を材料ごとに数え直す
             cnt = tuple(len(re.findall(r"(?:金利|中銀|通貨の強さ|リスク)" + w, s)) for w in ("味方", "逆"))
             m = re.search(r"味方(\d)・逆(\d)→", s); want = (int(T[k][i]["K01_味方の数"]), int(T[k][i]["K01_逆の数"]))

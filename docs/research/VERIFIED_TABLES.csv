@@ -50,3 +50,7 @@ research_pdca/v7_scenes/tables/step_fr8_cols.csv.gz,dbe95c24f2ad274f,2027-01-02T
 research_pdca/v7_scenes/tables/step_sd_strict.csv.gz,5c676477e428047e,2027-01-02T08:47:21,"型の触れの幅を 4 分の 1 にした K38 の比べる列。別の人が幅の所を書き直して 2,892 行作り直し、答え・型の名前・理由とも違い 0。主で ○348→339(376)"
 research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,fa6a453accba855c,2027-01-02T08:59:18,戻りの深さ(決め 87)と型の幅 ±0.25 の列を入れ直した 45 項目の表。AI 本人が前の表と全列を比べ、替わったのは K43(主 70)・K50(主 1)・問2(主 50)とその理由・内訳だけ。K43 は step_fr8_cols と、K38_strict は step_sd_strict と違い 0(378)
 research_pdca/v7_scenes/tables/step_wd_words_v8.csv.gz,faaecf1f4b134583,2027-01-02T08:59:18,"理由の文の版 8。K43 の全行と K50 の 87 行だけが版 7 と違う。AI が K43 の 2,892 行の深さと答えを step_fr8_cols と比べて違い 0。一番長い文 80 字(378)"
+research_pdca/v7_scenes/tables/step_sl_k23.csv.gz,20c9ade7ad38be9f,2027-01-02T09:58:29,"水平線の4条件(決め91)。AI 本人が線の値段・条件1・条件3・条件の数・答えを2,330行で別に計算して違い0(check_step_sl_by_designer)。条件2・4は別の人が2,697行を作り直し、ちょうど3.0 pips の7行は帯の中にそろえた"
+research_pdca/v7_scenes/tables/step_la_k31a.csv.gz,f811fe92cb1d31ca,2027-01-02T09:58:29,"4時間足の最後の一区切りの戻りの帯(記録だけ)。AI 本人が1,205行で帯・答え・時刻が違い0、先の値段は閉じていない最後の5分足の中だけの3行が違う(決めのとおり)(check_step_la_by_designer)"
+research_pdca/v7_scenes/tables/step_wd_words_v9.csv.gz,ca6e374c43685678,2027-01-02T09:58:29,言葉の表。AI 本人が v8 と比べ、替わったのは K17 392・K22 2・K23 308 と、足した問2 420 だけ。10 行を読んで決めと合う
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,3d07bcb64f55199d,2027-01-02T10:04:10,45項目の○×(K23 を入る根拠の線に・言葉 v9・A の戻りの帯を足した)。AI 本人が前の表と320列を比べ、替わったのは K17の文392・K22の文2・K23 129(主85)と文と内訳・問2の文420 だけ。ほかの項目の答えは 0 行。元の表との違い 0

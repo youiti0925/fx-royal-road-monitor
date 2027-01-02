@@ -43,6 +43,7 @@ def fixes(d): return " ".join(s.split(".")[0] for s in HIST if re.search(rf"(?<!
 out, rows = [], []
 def ids(m, n=5): return " ".join(main.index[m][:n])
 def add(d, expr, m, look, note="", count=None, unit="行", some=None):
+    if d not in OPEN.index: return          # 閉じた(fixed)件の証拠は集めない
     n = int(m.sum()) if count is None else count
     out.append({"番号": d, "done_when": OPEN.at[d, "done_when"], "式": expr, "満たさない数": n, "単位": unit, "うち主": int((m & 主).sum()) if count is None else "",
                 "id5つ": ids(m) if some is None else some, "直しのFIX": fixes(d), "絵で見る": look, "注": note})

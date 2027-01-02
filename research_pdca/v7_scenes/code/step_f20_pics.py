@@ -36,10 +36,10 @@ ITEMS = "K01 K02 K03 K05 K06 K07 K08 K09 K10 K13 K14 K15 K17 K18 K20 K22 K23 K24
 CHARTS = {1: [("a", "日足", "K07 K10 K52 K57"), ("b", "4時間足", "K08 K09 K15 K31 K36"), ("c", "1時間足", "K29 K30 K40"), ("d", "場面の足", "K14")],
           2: [("e", "場面の足: 斜めの線・水平の線と帯", "K17 K18 K20 K22 K23"), ("f", "型", "K25 K33 K34 K38 K39"), ("g", "5分足: 抜けと戻り", "K24 K27 K28 K41 K42 K43"), ("h", "5分足と1分足: 入る値段・損切り・利確", "K53 K56")]}
 BOTTOM = "K01 K02 K03 K05 K06 K13 K44 K45 K47 K48 K49 K50 K54 K59".split()
-TFJ = {"M1": "1分足", "M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足", "D": "日足"}
+TFJ = {"M1": "1分足", "M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足", "D": "日足", "W": "週足"}
 TFR = {v: k for k, v in TFJ.items()}
 KEEP = None                                   # 読んでよい場面。load_all の中で必ず設定する
-K23_TABLE = "step_tr5_k23"                    # K23 の場面の線・帯の表。差し替え(決め 91 の step_sl_k23)はこの 1 か所
+K23_TABLE = "step_sl_k23"                     # K23 の場面の線・帯の表(決め 91: 場面の線 = 入る根拠の線)
 
 
 def check_items(items):
@@ -72,7 +72,7 @@ class Data:
         check_items(ITEMS)
         self.ids = ids; self.d = DB.A.load()[2]
         self.items = table("step_ck_items3").set_index("id"); self.main = table("step_dw7_main").set_index("id")
-        w = table("step_wd_words_v8"); self.words = {(r["id"], r["項目"]): (r["答え"], r["理由_言葉"]) for r in w.to_dict("records")}
+        w = table("step_wd_words_v9"); self.words = {(r["id"], r["項目"]): (r["答え"], r["理由_言葉"]) for r in w.to_dict("records")}
         self.src = read(HERE / "TABLE_SOURCES.csv")
         self.cache = {}; self.override = override or {}
 
@@ -267,16 +267,13 @@ def computed(sc, c, M):
             for one in q[key].split(";"):
                 m_ = re.match(r"(\w+) ([\d\-T:]+)@([\d.]+)→([\d\-T:]+)@([\d.]+)", one)
                 M.add("line", f"{nm}({TFJ[m_[1]]})", None, pts=[(utc(m_[2]), float(m_[3])), (utc(m_[4]), float(m_[5]))], tf=m_[1], color=col, dots=True)
-        v = D.cell(K23_TABLE, i, "場面の線_値段")
-        if v:
-            got = g.t.k23(i).get("a")
-            if got is None or abs(got["px"] - float(v)) >= 2e-3: na(M, "K23 の止まった所", "今の表の線を、止まりを数えるプログラムで同じ値段に引き直せない")
-            else:
-                E = np.asarray(sc.d.end[got["tf"]], "datetime64[ns]"); o_, h, l, c_ = sc.d.arr[got["tf"]]
-                for k, (a_, b_) in enumerate(got["stops"], 1):
-                    j0, j1 = np.searchsorted(E, [a_, b_]); j1 = min(max(j1, j0), sc.d.n_at(got["tf"], sc.T) - 1)
-                    j = min(range(j0, j1 + 1), key=lambda j_: max(l[j_] - got["px"], got["px"] - h[j_], 0))
-                    M.add("time", f"K23 止まった所{k}", None, t=E[j], tf=got["tf"], color="#ad1457")
+        if D.cell(K23_TABLE, i, "場面の線_値段"):
+            tf23, px23, stops = sc.p4.k23(sc)
+            E = np.asarray(sc.d.end[tf23], "datetime64[ns]"); o_, h, l, c_ = sc.d.arr[tf23]
+            for k, (a_, b_) in enumerate(stops, 1):
+                j0, j1 = np.searchsorted(E, [a_, b_]); j1 = min(max(j1, j0), sc.d.n_at(tf23, sc.T) - 1)
+                j = min(range(j0, j1 + 1), key=lambda j_: max(l[j_] - px23, px23 - h[j_], 0))
+                M.add("time", f"K23 止まった所{k}", None, t=E[j], tf=tf23, color="#ad1457")
         brk = D.cell("step_fr5_brk", i, "抜けの始まり")
         if brk: M.add("time", "K23 場面の線の抜けの始まり", ("step_fr5_brk", i, "抜けの始まり"), t=utc(brk), tf="M5", color="#ad1457")
     elif c == "f":
@@ -404,7 +401,7 @@ def chart_marks(sc, c):
             if float(hi[q]) - float(lo[q]) < 5e-4: M.add("level", f"K09 届いた物: {kind}", (g, i, "K09_届いた物_下端"), v=float(lo[q]), color="#ef6c00", ls="-")
             else: M.add("band", f"K09 届いた物: {kind}", (g, i, "K09_届いた物_下端,K09_届いた物_上端"), lo=float(lo[q]), hi=float(hi[q]), color="#ef6c00")
         M.band(g, "K36_帯の下端", "K36_帯の上端", "K36 役割が変わった帯(" + TFJ.get(D.cell(g, i, "K36_帯の足"), "") + ")")
-        k = "step_gb_k31"; M.band(k, "K31_帯下", "K31_帯上", "K31 戻りの帯(38.2〜61.8%)", color="#5e35b1")
+        k = "step_gb_k31"; M.band(k, "K31_帯下", "K31_帯上", "K31 戻りの帯(50〜61.8%)", color="#5e35b1")
         M.when(k, "K31_始点_t", "K31 大きい波の始点", "H4", price_col="K31_始点")
         M.when(k, "K31_端_t", "K31 大きい波の先", "H4", price_col="K31_端の値段")
     elif c == "c":
@@ -425,7 +422,14 @@ def chart_marks(sc, c):
     elif c == "e":
         add_scene_line(M)
         g = K23_TABLE; t = D.tab(g)
-        if "場面の線_値段" in t.columns: M.level(g, "場面の線_値段", "K23 場面の水平の線", color="#ad1457")
+        kind = D.cell(g, i, "場面の線の種類")
+        if D.cell(g, i, "場面の線_値段"):
+            assert kind == "水平", ("水平でない線に値段がある", i, kind)
+            M.level(g, "場面の線_値段", "K23 入る根拠の線(水平。4条件を数えた線)", color="#ad1457")
+            bits = "".join(D.cell(g, i, f"場面の線_条件{k}") for k in (1, 2, 3, 4))
+            M.add("note", f"K23 入る根拠の線の4条件 {bits} = {D.cell(g, i, '場面の線_条件数')}/4", None)
+        else:
+            M.add("note", f"K23 {'対象外' if D.items.at[i, 'K23'] == '対象外' else '場面の線の4条件は数えない'}(斜めの線の場面。場面の線の種類={kind})。K23={D.items.at[i, 'K23']}", None)
         if "役割の帯_下" in t.columns: M.band(g, "役割の帯_下", "役割の帯_上", "K23 役割が変わった帯", color="#ad1457")
     elif c == "f":
         f = "step_fs13_cols"; seen = set()
@@ -630,7 +634,7 @@ def page(sc, ans, pno, path):
     H = sum(r[-1] for r in rows) + len(bottom) * LH + 1.0
     fig = plt.figure(figsize=(W, H), dpi=DPI)
     head = PG.headline(sc.sg, sc.E, sc.SL, sc.TP)
-    fig.text(.3 / W, 1 - .22 / H, f"{sc.i}  {'買い' if sc.sg > 0 else '売り'}  入る {jst(sc.T)}(日本時間)  {head}  {pno}/3", fontsize=13)
+    fig.text(.3 / W, 1 - .22 / H, f"{sc.i}  {'買い' if sc.sg > 0 else '売り'}  入る {jst(sc.T)}(日本時間)  {head}  {pno}/5", fontsize=13)
     fig.text(.3 / W, 1 - .45 / H, "実験・観測専用(入ってよいではない)。緑=上げ・赤=下げ。時刻は日本時間(足の終わり)。右端の薄い足=作りかけ(入る分の始値まで)。足と線は売値(Bid)。[番号]は絵の印。勝ち負けは無い。", fontsize=8.5, color="#444444")
     y = H - .6
     txt = lambda x, yy, s, col="#111111", size=8.5: fig.text(x / W, yy / H, s, fontsize=size, color=col, va="top")
@@ -657,6 +661,12 @@ def page(sc, ans, pno, path):
         y -= h
         fig.add_artist(plt.Line2D([.01, .99], [(y + .06) / H] * 2, color="#bbbbbb", lw=.6, transform=fig.transFigure))
     for line, col in bottom: txt(.3, y - .05, line, col); y -= LH
+    for t_ in fig.texts:                                               # 絵に出した ○× を、つないだ表の今の答えと照らす
+        m_ = re.match(r"(K\d\d)  (\S+)  ", t_.get_text())
+        if not m_: continue
+        want = sc.D.items.at[sc.i, m_[1]]
+        if m_[2] != want: plt.close(fig); raise AssertionError(("絵の答えが items3 と違う", sc.i, m_[1], m_[2], want))
+        sc.drawn[m_[1]] = m_[2]
     wrong = [c_ for c_ in sc.checks if not c_["ok"]]
     if wrong: plt.close(fig); raise AssertionError(("印が表・1 分足と違う", sc.i, wrong[:4]))
     fig.canvas.draw()
@@ -672,19 +682,24 @@ def page(sc, ans, pno, path):
     assert path.stat().st_size <= 300 * 1024, ("1 枚が 300KB を超える", path.name, path.stat().st_size)
 
 
-def make(D, i, out, geo, suffix=""):
+def make(D, i, out, geo, suffix="", p4=None):
     shown = [k for p in CHARTS.values() for _c, _n, s in p for k in s.split()] + BOTTOM
     assert set(shown) == set(ITEMS) and len(ITEMS) == 45, "45 項目が全部は出ない"
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    ans = D.answers(i); sc = Scene(D, i); sc.geo = geo; sc.na = []
-    for p in PAGES: assert not (out / f"{i}_{p}{suffix}.png").exists(), ("同じ名前の絵がある。上書きしない", i)
+    ans = D.answers(i); sc = Scene(D, i); sc.geo = geo; sc.na = []; sc.p4 = p4; sc.drawn = {}
+    for p in (1, 2, 3, 4, 5): assert not (out / f"{i}_{p}{suffix}.png").exists(), ("同じ名前の絵がある。上書きしない", i)
     for p in PAGES: page(sc, ans, p, out / f"{i}_{p}{suffix}.png")
+    assert sorted(sc.drawn) == sorted(ITEMS), ("絵に出た項目が 45 でない", len(sc.drawn), sorted(set(ITEMS) - set(sc.drawn)))
+    print(i, "絵の ○× と items3 の答え: 照らした", len(sc.drawn), "個、違い", sum(sc.drawn[k] != D.items.at[i, k] for k in ITEMS))
+    P4_.figures(p4, sc, ans, out / f"{i}_4{suffix}.png"); P4_.words(p4, sc, ans, out / f"{i}_5{suffix}.png")
     if sc.na: print(i, "取れない", sc.na)
     (out / f"{i}{suffix}.check.json").write_text(json.dumps(sc.checks, ensure_ascii=False, indent=1), encoding="utf-8")
     bad = [c for c in sc.checks if not c["ok"]]
-    print(i, "絵 3 枚。照らした印", len(sc.checks), "違い", len(bad), bad[:6], flush=True)
+    print(i, "絵 5 枚。照らした印", len(sc.checks), "違い", len(bad), bad[:6], flush=True)
     return sc
 
+
+P4_ = _load("f20_p4", "step_f20_p4.py")
 
 if __name__ == "__main__":
     args = sys.argv[1:]; assert args and args[0] == "--out", __doc__
@@ -694,4 +709,5 @@ if __name__ == "__main__":
     ids = FINAL if final else rest
     D = Data(ids, final)
     geo = Geo(D)
-    for i in ids: make(D, i, out, geo, suffix)
+    p4 = P4_.P4(sys.modules[__name__], geo)
+    for i in ids: make(D, i, out, geo, suffix, p4)

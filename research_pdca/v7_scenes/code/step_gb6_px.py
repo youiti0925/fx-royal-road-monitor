@@ -150,29 +150,27 @@ def final(mode):
 
 
 # ---------------- K23(役割の帯 = K36 が ○ の帯) ----------------
-def k23(mode, sec):
-    T5 = L("gb6tr5", "step_tr5_k23.py"); K36 = load(mode, None, "k36_4_both.pkl")
-    old = T5.rd("step_tr5_k23.csv.gz").set_index("id"); TR = T5.TR; four = T5.get("four")
-    p = BASE / mode / "k23.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}; E = None
-    for i in T5.M.id:
-        if i in done: continue
-        if time.time() - T0 > float(sec): break
-        T, sg, price = T5.TS(i); sh = T5.M.at[i, "形"]; x = old.loc[i]
-        a = None if x["場面の線_条件数"] == "" else dict(bits=("", int(x["場面の線_条件数"])))
-        flat = T5.flat_of(i); want = [(t, lo, hi) for t, lo, hi in K36[i]["ok"]]
-        have = {(b["tf"], b["lo"], b["hi"]): b for b in four[i]["d"]}
-        bands = []
-        for tf, lo, hi in want:
-            b = have.get((tf, lo, hi))
-            if b is None:
-                if E is None:
-                    K, E = T5.four_env(); d = E.d
-                stf = (E.recs[i]["k23_tf"] or None) if sh == "e2" else None
-                A1 = float(E.B5.N.read.atr_i(E.d, "H1", E.d.n_at("H1", T) - 1 - E.d.off.get("H1", 0))); edge = max(lo - price, price - hi, 0.0)
-                b = dict(tf=tf, lo=lo, hi=hi, near=bool(edge <= A1 + 1e-9), bits=T5.line4(E, E.d, T, tf, round((lo + hi) / 2, 4), None, sg, stf))
-            bands.append(b)
-        done[i] = T5.answer(sh, flat, a, bands)
-    p.write_bytes(pickle.dumps(done)); print("k23", mode, len(done))
+def k23(mode, sec, i="0", n="1"):
+    """決め91(step_sl_k23): 場面の線 = 入る根拠になった線(斜めなら水平の場面の線は無い)、帯の幅は ZW。帯はこの mode の K36 が ○ の帯。数え方と答えは step_tr5_k23 の部品。"""
+    T5 = L("gb6tr5", "step_tr5_k23.py"); SL = L("gb6sl", "step_sl_k23.py"); K36 = load(mode, None, "k36_4_both.pkl"); G = SL.entry_lines()
+    p = BASE / mode / f"k23_{i}_{n}.pkl"; done = pickle.loads(p.read_bytes()) if p.exists() else {}
+    todo = [x for x in T5.M.id[int(i)::int(n)] if x not in done]
+    if todo:
+        K, E = T5.four_env(); SL.set_z(); d = E.d; assert all(str(d.end[tf].max())[:16] <= "2024-02-01T00:00" for tf in d.end), "2024-02-01 00:00 UTC 以降の足がある"
+        for x in todo:
+            if time.time() - T0 > float(sec): break
+            T, _sg, _price = T5.TS(x); sh = T5.M.at[x, "形"]
+            if sh == "e2":
+                g = G[x]
+                E.recs = {x: dict(k23_tf="", k23_px="", k23_line_t="") if g["kind"] == "斜め" else dict(k23_tf=g["tf"] if g["tf"] in E.B5.N.read.LEVEL_LOOK else "M15", k23_px=g["px"], k23_line_t=g["lt"])}
+            r = T5.four_one(E, d, x, [(t, lo, hi, str(T)) for t, lo, hi in K36[x]["ok"]])
+            done[x] = T5.answer(sh, T5.flat_of(x), r["a"], r["d"])
+        p.write_bytes(pickle.dumps(done))
+        assert E.B5.read.Z == SL.ZW and E.B5.N.read.Z == SL.ZW and not SL.set_z(), "後から Z=.03 の部品が読み込まれた"
+    got = {}
+    for q in (BASE / mode).glob(f"k23_*_{n}.pkl"): got.update(pickle.loads(q.read_bytes()))
+    if len(got) == len(T5.M): (BASE / mode / "k23.pkl").write_bytes(pickle.dumps(got))
+    print("k23", mode, i, len(done), "/ 全部", len(got))
 
 
 def line73(mode, sec):

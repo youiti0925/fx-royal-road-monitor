@@ -102,7 +102,7 @@ def write():
             g = done[i]["four"]; a, ds = g["a"], g["d"]; flat = ""
             why = T5.reason(i, flat, a, ds)
             if L[i]["kind"] == "斜め": why = why.replace("場面の水平の線は無い", "場面の線は斜めの線なので、場面の水平の線は無い(決め91)")
-            o.update(K23=T5.answer("e2", flat, a, ds), K23_理由=why, 場面の線_値段="" if not a else str(a["px"]), 場面の線_足="" if not a else a["tf"])
+            o.update(K23=T5.answer("e2", flat, a, ds), K23_理由=why, 場面の線_値段="" if not a else str(a["px"]), 場面の線_足="" if not a else a["tf"])  # K23
             for k in range(4): o[f"場面の線_条件{k + 1}"] = "" if not a else a["bits"][0][k]
             o["場面の線_条件数"] = "" if not a else str(a["bits"][1])
             b = ds[0] if ds else None

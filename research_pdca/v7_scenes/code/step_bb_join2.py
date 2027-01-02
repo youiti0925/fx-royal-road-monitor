@@ -56,7 +56,7 @@ NEW.update({"K14": ("step_fa4_k14", "K14_main"), "K14_抜けた幅pips": ("step_
 
 # 決め 69 の後の表(つないだ時の TABLE_SOURCES.csv の出どころに合わせた。2026-01-02)
 NEW = {k: (("step_gb5_cols", c) if t == "step_gb4_cols" else ("step_fs13_cols", c) if t == "step_fs12_cols" else ("step_wk2_cols", c) if t == "step_wk1_cols" else (t, c)) for k, (t, c) in NEW.items()}
-NEW.update({"K23": ("step_tr5_k23", "K23"), "K41_足の時刻": ("step_wk2_cols", "K41_足の時刻"), "線を終値で抜けた": ("step_gb5_cols", "線を終値で抜けた_新"),
+NEW.update({"K23": ("step_sl_k23", "K23"), "K41_足の時刻": ("step_wk2_cols", "K41_足の時刻"), "線を終値で抜けた": ("step_gb5_cols", "線を終値で抜けた_新"),
             "逆向きの足_line_理由": ("step_wk2_cols", "逆向きの足_理由")})
 
 

@@ -236,7 +236,7 @@ def old_reasons():
         raw = subprocess.run(["git", "-C", str(ROOT), "show", f"{REASON_REV}:research_pdca/v7_scenes/tables/step_ck_items3.csv.gz"], capture_output=True, check=True).stdout
         o = pd.read_csv(io.BytesIO(raw), compression="gzip", dtype=str, keep_default_na=False, comment="#").set_index("id", drop=False)
         now = rd("step_ck_items3").set_index("id", drop=False)          # 決め87 で答えが替わった 2 項目だけ今の表の文にする(ほかの項目は下の answers() が古い版と照らして止める)
-        for c in ("K43", "K43_理由", "K50", "K50_理由"): o.loc[now.index, c] = now[c]
+        for c in ("K23", "K23_理由", "K43", "K43_理由", "K50", "K50_理由"): o.loc[now.index, c] = now[c]
         _OLD.append(o)
     return _OLD[0]
 
@@ -725,6 +725,7 @@ class Tool:
         slines, flat, times2, notes2 = self.item_lines(k, i, a, why, T, sg)
         if slines: tf = slines[0][0]
         k23 = self.k23(i) if k == "K23" else {}
+        if k == "K23" and not self.cell(J3.SW.K23T, i, "場面の線_値段"): k23.pop("a", None)          # 決め91:斜めの線の場面に水平の場面の線は無い。前の線の点は描かない
         if k23:
             first = min((t_[0] for g_ in k23.values() for t_ in g_["stops"]), default=T)
             for tf in ([q["tf"] for q in k23.values()][:1] + ["H1", "H4", "D"]):
