@@ -1,5 +1,5 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順DI: 45項目の ○× と入った後の動きを、1行1場面でつなぐ。勝ち負けの合計・割合・平均は出さない。
-入力: つないだ表 tables/step_ck_items3.csv.gz(○×。三角の確かめ後の行 形=c_cf も入っている)、step_dd_all_after_{0..3,cf}.csv.gz(1分ごとの記録)
+入力: つないだ表 tables/step_ck_items3.csv.gz(○×。三角の確かめ後の行 形=c_cf も入っている)、step_dd9_after_{0,1,2}.csv.gz(1分ごとの記録。今の入り方で取り直した物。code/step_dd9.py)
 出力: tables/step_di_join_after.csv.gz(キー = id・形・入る時刻。入った後の結果が入っている)
 後_ の列: 記録の分数 / 最後の分 / 打ち切り(1440) / 最後のもうけ / 一番の得 / 一番の損(損切り幅=1) / 印が最初に出た分とその時のもうけ。
 利確と損切りのどちらに着いたかの列は無い(記録は着く足の手前で終わる)。画面には行数・重なり・つながらない行だけ出す。
@@ -40,40 +40,34 @@ def moves(g):
 def main():
     A3 = read("step_ck_items3.csv.gz")
     assert A3.id.is_unique, "つないだ表の id が重なっている"
-    I = A3[A3["形"] != "c_cf"].copy()
-    I["三角の行"] = np.where(I["形"] == "c", "比べる(前の形)", "")
-    cf = C.cf_trades().assign(形="c_cf")
-    R = A3[A3["形"] == "c_cf"]
-    cf = cf.merge(R.drop(columns=[c for c in R.columns if c in cf.columns and c != "id"]), on="id", how="left")
-    has_cf = set(R.id)
-    cf["三角の行"] = "主(確かめてから)"
-    X = pd.concat([I, cf], ignore_index=True).fillna("")
+    X = A3.fillna("")
+    X["三角の行"] = np.where(X["形"] == "c", "比べる(前の形)", np.where(X["形"] == "c_cf", "主(確かめてから)", ""))
     X["役"] = np.where(X["形"] == "c", "比べる", "主")
-    # 記録は step_cy_trades(と確かめ後の表)の入り方で作った。○× の表の入り方と違えばつながない
-    old = pd.read_csv(TAB / "step_cy_trades.csv.gz", skiprows=1, dtype=str, keep_default_na=False)
-    old = pd.concat([old[["id", "向き", "入る時刻_utc", "入る値段", "損切り", "利確"]], C.cf_trades()]).set_index("id")
-    rec = pd.concat([pd.read_csv(TAB / f"step_dd_all_after_{k}.csv.gz") for k in (0, 1, 2, 3, "cf")])
+    # 記録を作った時の入り方。○× の表の入り方と違えばつながない
+    part = lambda n, **kw: pd.concat([pd.read_csv(TAB / f"step_dd9_{n}_{k}.csv.gz", **kw) for k in (0, 1, 2)])
+    old = part("entries", dtype=str, keep_default_na=False).set_index("id")
+    rec = part("after")
     G = {i: moves(g) for i, g in rec.groupby("id", sort=False)}
     # r1(1個分に届いた)は、記録の 2 桁丸めで 0.995〜0.999 が届いた事になるので、丸める前の印の表があればそちらを使う(三角の確かめ後は丸めた値のまま)
-    S = read("step_dd_signs_after.csv.gz").set_index("id")
+    S = part("signs", dtype=str, keep_default_na=False).set_index("id")
     at = {i: dict(zip(g["min"], g.pl_R)) for i, g in rec[rec.id.isin(S.index)].groupby("id", sort=False)}
-    t_in = pd.read_csv(TAB / "step_cy_trades.csv.gz", skiprows=1, usecols=["id", "入る時刻_utc"]).set_index("id")["入る時刻_utc"]
+    t_in = old["入る時刻_utc"]
     for i in at:
         t = S.at[i, "r1_time"]
         m_ = "" if t == "" else int((pd.Timestamp(t) - pd.Timestamp(t_in[i])).total_seconds() // 60)
         G[i]["後_r1_分"], G[i]["後_r1_もうけR"] = m_, ("" if t == "" else at[i][m_])
 
     def state(r):
+        if r.get("数える組", "").startswith("落ちた"): return "落ちた行(数えない)は記録していない"
         o = old.loc[r.id] if r.id in old.index else None
         if o is None: return "入り方の表に無い(記録が要る)"
         if o["入る時刻_utc"][:16] != r["入る時刻_utc"][:16] or any(abs(float(o[c]) - float(r[c])) > 5e-4 for c in ("入る値段", "損切り", "利確")):
             return "○× の表と入り方が違う(記録の取り直しが要る)"
         if r.id in G: return ""
-        if r.get("数える組", "").startswith("落ちた"): return "落ちた行(数えない)は記録していない"
         return "最初の1分足で損切りか利確に届く(記録0分)"
 
     X["つながらない理由"] = [state(r) for _, r in X.iterrows()]
-    X["○×の有無"] = ["有" if (r.形 != "c_cf" or r.id in has_cf) else "無(三角の確かめ後の45項目の表がまだ無い)" for r in X.itertuples()]
+    X["○×の有無"] = "有"                # つないだ表には三角の確かめ後の行も入っている
     keys = lambda f: set(pd.read_csv(TAB / f).id)
     base = lambda i: i.replace("_cf", "")
     for col, ids in (("印_FINAL32の最後20", set(A.FINAL20)), ("印_隠した48", keys("step_dd_blind_key_after.csv")), ("印_確かめ96", keys("step_dd_c_key_after.csv"))):
@@ -85,10 +79,10 @@ def main():
         if c.endswith("分") or c.endswith("分数") or c.endswith("1440"): X[c] = X[c].map(lambda v: "" if v == "" or pd.isna(v) else int(v)).astype(object)
     first = KEY + ["役", "三角の行", "数える組", "つながらない理由", "○×の有無", "印_FINAL32の最後20", "印_隠した48", "印_確かめ96"]
     X = X[first + [c for c in X.columns if c not in first]]
-    assert not X.duplicated(KEY).any() and len(X) == len(I) + len(cf)
+    assert not X.duplicated(KEY).any() and len(X) == len(A3)
     path = TAB / "step_di_join_after.csv.gz"
     X.to_csv(path, index=False, compression=A.GZ)
-    print(f"○× の表 {len(I)} 行 + 確かめ後の三角 {len(cf)} 行 = 出力 {len(X)} 行、列 {X.shape[1]}、{path.stat().st_size // 1000} KB")
+    print(f"○× の表 {len(A3)} 行(確かめ後の三角 {int((X['形'] == 'c_cf').sum())}) = 出力 {len(X)} 行、列 {X.shape[1]}、{path.stat().st_size // 1000} KB")
     print("キー(id・形・入る時刻)の重なり 0、記録の側だけにある id", len(set(rec.id) - set(X.id)))
     print("つながった行", int((X["つながらない理由"] == "").sum()), " つながらない理由:", X["つながらない理由"][X["つながらない理由"] != ""].value_counts().to_dict())
     m = X[(X["役"] == "主") & ~X["数える組"].str.startswith("落ちた")]

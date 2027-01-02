@@ -2,17 +2,17 @@
 表が作り直しになったら、ここの名前を替えるだけ。python3 -B code/step_ck_swap.py  今の名前と、表があるかを出す"""
 from pathlib import Path
 
-GB = "step_gb4_cols"          # K09・K31・K40・K36・K29・K30・ax_fib・ax_flip
-FS = "step_fs12_cols"         # K25・K33・K34・K38・K39・逆の型
+GB = "step_gb5_cols"          # K09・K31・K40・K36・K29・K30・ax_fib・ax_flip
+FS = "step_fs13_cols"         # K25・K33・K34・K38・K39・逆の型
 FR = "step_fr7_cols"          # K24・K28・K41・K43
 TR3 = "step_tr3_cols"         # K20・K23・K57
 TR4 = "step_tr4_k06k01"       # K06・K01
 K14T = "step_fa4_k14"         # K14(決め 68)。列は step_fa2_cols と同じで、K14 を読む所だけ替える
 K45T = "step_it4_k45"         # K45(決め 68)。列は step_it3_cols と同じ+K45 の内訳。K18・K44・平均線・問4 もこの表から
-WK = "step_wk1_cols"          # K24・K41・逆向きの足・比べる列 K42_戻りの後(決め 69)。K28・K43・戻りの始まりは FR のまま
+WK = "step_wk2_cols"          # K24・K41・逆向きの足・比べる列 K42_戻りの後(決め 69)。K28・K43・戻りの始まりは FR のまま
 K23T = "step_tr5_k23"        # K23(決め 70)。TR3 の後に当てる。照らす列は K23_前
 PENDING = (K14T, K45T, WK, K23T)    # 無い間は本番のつなぎが止まる。写しの稽古だけは repo の根に REHEARSAL_COPY という印を置けば今の表で通る
-WORDS = "step_wd_words_v6"    # 理由の言葉の表(step_ck_plainwhy が読む)。作り直したら名前をここで替える
+WORDS = "step_wd_words_v7"    # 理由の言葉の表(step_ck_plainwhy が読む)。作り直したら名前をここで替える
 # 決め 72〜77 で名前が替わったら、上の GB・FS・WK・K23T の字を替えるだけ。PRIOR = 印が前の版を読んでいる表を通してよいかを、使った列の中身を数えて見る相手
 PRIOR = {"step_gb5_cols": "step_gb4_cols", "step_fs13_cols": "step_fs12_cols", "step_wk2_cols": "step_wk1_cols"}
 EXTRA = "step_ck_extra"       # K40_先からの距離・K24 の離れた幅(GB と FR から作る: python3 -B code/step_ck_extra.py)

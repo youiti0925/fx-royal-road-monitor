@@ -30,3 +30,7 @@ research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,658223e58eb92526,2027-01-02T
 research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,2e28750cf3981888,2027-01-02T05:37:29,置き直し(決め 75 は取り消し)。決め 72 は AI の別計算で全行合う・決め 48 の 4 行・決め 73 は絵 GB5_04。gb4 から替わった行は K31 201 K09 8 K40 6 K30 8 K29 2
 research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,6ec72a054c21c63c,2027-01-02T05:42:57,決め 76。wk1 との違いを AI が 1 列ずつ数え、K41 の 17 行は 5 分足から作り直して全部「反対側のひげも実体より長く 0.5 本分以上」の十字の足と確かめた(chk76_by_designer.py)。逆向きの足の 4 行は数だけ。K24 の答えは 0
 research_pdca/v7_scenes/tables/step_fs13_cols.csv.gz,a2b33c3bc7186dd7,2027-01-02T05:48:29,決め 74・81。fs12 と 1 列ずつ比べ、答えが替わるのは K25 R0372 と 逆の型 4 行だけ。R0372 は 15 分足を AI が描いて見た(二つの山で、はっきりした収束は無い)。絵 FS13_01・02
+research_pdca/v7_scenes/tables/step_gb5_cols.csv.gz,35d46a9cf6e8332d,2027-01-02T06:10:27,決め 83 を入れた版。前の版(step_gb5_cols_no83)から K09 ×→○ 88・K40 ×→○ 15・線を終値で抜けた_新 ×→○ 7 だけ替わり K29 K30 K31 K36 は 0 と AI が数えた。K40 の 6 場面を 1 分足から組み直して 6 つ合った。絵 GB5_05・06・07
+research_pdca/v7_scenes/tables/step_wk2_cols.csv.gz,d24d7fc504baff57,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版から替わったのは K41 の 16 行だけ(答え ×→○ 3)で、全部 gb5 の K40 が替わった行と AI が数えた。生の足からの計算し直しは係が確かめ中
+research_pdca/v7_scenes/tables/step_fr7_cols.csv.gz,5adf3d49d0702403,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。前の版(_gb4)から替わったのは K41 の理由・時刻・名前だけで、○× は 0 行と AI が数えた
+research_pdca/v7_scenes/tables/step_ck_extra.csv.gz,f2cf0be09941ecd5,2027-01-02T06:14:30,決め 83 の gb5 で作り直し。替わったのは K40_先からの距離 90 行だけで、gb5 の K40 が替わった行の中と AI が数えた

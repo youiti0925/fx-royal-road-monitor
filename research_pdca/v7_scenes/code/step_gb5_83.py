@@ -51,7 +51,7 @@ def line73(sec):
 
 def assemble(on):
     """tables の gb5 に、型 no75(決め83 あり/なし)の K40 と、K09・線を終値で抜けた を書き直して乗せる。off は gb5 と全部同じになるはず。"""
-    X = G.rd0("step_gb5_cols.csv.gz").set_index("id", drop=False); base = X.copy()
+    X = G.rd0("step_gb5_cols_no83.csv.gz").set_index("id", drop=False); base = X.copy()
     V = pd.read_csv(S / f"cols16_no75_{on}.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id", drop=False).loc[X.id]
     none = X.id.map(G.rd0("step_fr7_cols.csv.gz").set_index("id")["戻りの始まり"]) == ""
     cols = [c for c in X.columns if c.startswith("K40_") and c in V.columns and c not in ("K40_前", "K40_決め", "K40_決め47")]
@@ -78,7 +78,7 @@ def assemble(on):
         p = pickle.loads((S / "line73.pkl").read_bytes()); assert len(p) == 2892
         for c, k in (("線を終値で抜けた_新", "new"), ("線を終値で抜けた_新_その線", "line"), ("線を終値で抜けた_通り抜けも届いた", "through")): X[c] = [p[i][k] for i in X.index]
     X = X.fillna("").reset_index(drop=True); base = base.reset_index(drop=True)
-    head = (G.TAB / "step_gb5_cols.csv.gz"); head = gzip.decompress(head.read_bytes()).decode().split("\n", 1)[0]
+    head = (G.TAB / "step_gb5_cols_no83.csv.gz"); head = gzip.decompress(head.read_bytes()).decode().split("\n", 1)[0]
     head += " / 決め83(案)の下書き(code/step_gb5_83.py)。一度だけ越えて戻った 4時間足・日足の線も生きている線に数える(K09・K40・線を終値で抜けた_新)。比べる列の一部は gb5 のまま。"
     out = S / f"step_gb5_83_{on}.csv.gz"; out.write_bytes(gzip.compress((head + "\n" + X.to_csv(index=False)).encode(), mtime=0))
     print(out, len(X), "行", len(X.columns), "列", hashlib.sha256(out.read_bytes()).hexdigest()[:16])
@@ -86,6 +86,31 @@ def assemble(on):
     for it in ("K09_新", "K40_新", "K30_新", "K29_新", "線を終値で抜けた_新", "K36_新"):
         for nm, mk in (("全部", base.組 == base.組), ("主", base.組 == "主")):
             print(it, nm, int((X[it][mk] != base[it][mk]).sum()), pd.Series([f"{a}→{b}" for a, b in zip(base[it][mk], X[it][mk]) if a != b], dtype=str).value_counts().to_dict())
+
+
+def place():
+    """下書き(決め83)に K36_もみ合いの帯との重なり を足して、tables/step_gb5_cols.csv.gz に置く。前の物は step_gb5_cols_no83。"""
+    old = G.TAB / "step_gb5_cols_no83.csv.gz"; assert old.exists()
+    X = pd.read_csv(S / "step_gb5_83_on.csv.gz", comment="#", dtype=str, keep_default_na=False)
+    p = pickle.loads((S / "k36all.pkl").read_bytes()); assert len(p) == len(X) == 2892 and all(v["same"] for v in p.values())
+    X["K36_もみ合いの帯との重なり"] = [p[i]["val"] for i in X.id]
+    assert ((X["K36_もみ合いの帯との重なり"] == "") == (X["K36_帯の下端"] == "")).all()
+    M = G.M; g4 = G.rd0("step_gb4_cols.csv.gz")
+    used = [(n, c) for n, c, _m in M.read_head(G.TAB / "step_gb4_cols.csv.gz")] + [("step_gb4_cols", [c for c in g4.columns if c != "id"])]
+    head = M.write_head(G.TAB, used) + " " + M.write_head(G.TAB, [("step_dw6_add4__step_ea_axes", ["atr_h1_pips", "flip_dist_pips"])]).split(": ", 1)[1]
+    sha = lambda f: hashlib.sha256((H / "code" / f).read_bytes()).hexdigest()[:12]
+    tools = " ".join(f"{f}={sha(f)}" for f in ("step_gb5.py", "step_gb5_83.py", "step_gb5_k36near.py", "step_gb4.py", "step_gb2.py"))
+    head += (f" / 道具の指紋: {tools} / 実験・観測専用。勝ち負けは読んでいない。手順GB5 = step_gb4 の作りに 決め48(線の場面にも)・72・73・83(75 は取り消し。K40 の線の幅は前後 3 pips)。"
+             "決め83: 一度だけ越えて、初めて戻って触れた上の足の線も数える(K09・K40・線を終値で抜けた_新。K36 は二度のまま)。決め73 の起点 = 戻りの先の前の 5 分足の山(売りは谷)。_起点 の時刻は UTC。"
+             "_前 = step_gb4_cols の *_新。_決め72なし・K40_線の幅0.25 は決め83 も無しの版(step_gb5_cols_no83 の列)。K36_もみ合いの帯との重なり は比べる列(答えは替えない)。")
+    assert "\n" not in head
+    q = G.TAB / "step_gb5_cols.csv.gz"; q.write_bytes(gzip.compress((head + "\n" + X.to_csv(index=False)).encode(), mtime=0))
+    Y = pd.read_csv(q, comment="#", dtype=str, keep_default_na=False); assert Y.equals(X) and M.check(q, G.TAB) == []
+    O = pd.read_csv(old, comment="#", dtype=str, keep_default_na=False); assert list(O.id) == list(Y.id)
+    print(q, len(Y), "行", len(Y.columns), "列", hashlib.sha256(q.read_bytes()).hexdigest()[:16], "| no83", hashlib.sha256(old.read_bytes()).hexdigest()[:16], "印の食い違い", M.check(q, G.TAB))
+    for it in ("K09_新", "K40_新", "K36_新", "K31_新", "K30_新", "K29_新", "線を終値で抜けた_新"):
+        print(" 違い", it, "全部", int((O[it] != Y[it]).sum()), "主", int(((O[it] != Y[it]) & (Y.組 == "主")).sum()))
+    z = Y["K36_もみ合いの帯との重なり"]; print(" 重なり 空", int((z == "").sum()), "0より上", int((z.replace("", "0").astype(float) > 0).sum()), "K36○で0.5以上", int(((Y.K36_新 == "○") & (z.replace("", "0").astype(float) >= .5)).sum()))
 
 
 def one(E, r):
@@ -152,16 +177,20 @@ def indsum():
 
 def cut(n0, n1):
     """40 行(K09 か K40 か 73 が gb5 と替わる行 20・ほか 20): 入る時刻より後の分足を消した足で作り直して比べる。"""
-    E = env83(); m = E["m"]; X = pd.read_csv(S / "step_gb5_83_on.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")
-    B = G.rd0("step_gb5_cols.csv.gz").set_index("id"); m1, _c = m.G.S.load(m.G.FA.CACHE); assert str(m1.t.max()) < "2024-02-01"
+    E = env83(); m = E["m"]; X = pd.read_csv(G.TAB / "step_gb5_cols.csv.gz", comment="#", dtype=str, keep_default_na=False).set_index("id")       # 置いた物
+    B = G.rd0("step_gb5_cols_no83.csv.gz").set_index("id"); m1, _c = m.G.S.load(m.G.FA.CACHE); assert str(m1.t.max()) < "2024-02-01"
     rows = {r["id"]: r for r in m.main_rows()}; order = sorted(X.index, key=lambda i: hashlib.sha256(i.encode()).hexdigest())
-    ch = [i for i in order if any(X.at[i, c] != B.at[i, c] for c in ("K09_新", "K40_新", "線を終値で抜けた_新"))]; sel = ch[:20] + [i for i in order if i not in ch[:20]][:20]
+    ch = [i for i in order if any(X.at[i, c] != B.at[i, c] for c in ("K09_新", "K40_新", "線を終値で抜けた_新"))]; ov = [i for i in order if X.at[i, "K36_もみ合いの帯との重なり"] not in ("", "0.000") and i not in ch[:20]][:10]
+    sel = ch[:20] + ov; sel += [i for i in order if i not in sel][:40 - len(sel)]
+    ks = importlib.util.spec_from_file_location("gb583ks", H / "code/step_gb5_k36near.py"); KN = importlib.util.module_from_spec(ks); ks.loader.exec_module(KN); km, _N, KA, kone = KN.tool()
     bad, n = [], 0; d_full = E["d"]
     for i in sel[int(n0):int(n1)]:
         if time.time() - T0 > 50: break
         r = rows[i]; Ts = pd.Timestamp(r["入る時刻_utc"][:16]); d2 = m.read.prep(m.read.v5.C(m1[m1.t < Ts].reset_index(drop=True), Ts))
         E["d"] = d2; E["WF"] = m.win_maker(d2); v = one(E, r); E["d"] = d_full; n += 1
         bad += [(i, k, X.at[i, k], w) for k, w in v.items() if w != X.at[i, k]]
+        w = KN.frac(KN.cand(kone, KA, d2, r)[1], d2, km.TS(r))
+        if w != X.at[i, "K36_もみ合いの帯との重なり"]: bad.append((i, "重なり", X.at[i, "K36_もみ合いの帯との重なり"], w))
     print("後の足を消す試し", n0, "から", n, "行 違い", len(bad), bad[:6])
 
 

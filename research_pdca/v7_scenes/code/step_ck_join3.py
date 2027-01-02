@@ -412,6 +412,8 @@ def newer(tab, P, ids, bad, before=None):
                 of = {SW.TR3: SW.TR3_BEFORE, SW.WK: SW.WK_BEFORE, SW.K23T: SW.K23_BEFORE}.get(name)
                 if of:                                              # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
                     o, c = of[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
+                if name in SW.PRIOR and not k.startswith("ax_"):       # 置き直した表の _前 は、1 つ前の版(PRIOR)の答え
+                    y = load(tab, SW.PRIOR[name]); c = next(x for x in (f"{k}_main", f"{k}_新", k) if x in y); was = dict(zip(y["id"], y[c]))
                 d = [i for i in ids[sh] if was.get(i, "") != t.at[i, prev]]
                 if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {k}/{sh} {len(d)}行 {d[:3]}")
                 for x in [x for x in P if x["項目"] == k and x["形"] == sh and x["種類"] in ("答え", "二段")]:
@@ -558,7 +560,7 @@ def check_sources3(path, root, bad):
 def ripple(old, new, later):
     """later = 設定の「二段」の項目(後の段で計算する物)。前につないだ表と今の表を行ごとに比べる(理由の欄は比べない)。区分 = 元の表 / 波及 / どちらでもない。-> DataFrame(id, 区分, 替わった元の項目, 替わった列)
     元の表 = SW.NEW の表が答える項目が替わった行。波及 = その後の段の項目だけが替わり、同じ行で SW.NEW の表の項目か値も替わった行。"""
-    items, values = set(), {"K40_先からの距離"}
+    items, values = set(), {"K40_先からの距離", "線を終値で抜けた"}      # 線を… は K でない名前の、SW.GB の値の列
     for name in SW.NEW:
         if name in NEXT:
             items |= set(NEXT[name][0]); values |= {v.split("=")[0] for v in NEXT[name][2]}
@@ -672,6 +674,20 @@ def wait_reasons(ids, got):
                 n[w] = n.get(w, 0) + 1
             else:
                 out[k, f"形={sh}"] = (f"{len(ids[sh])} 行とも、抜けてから入るまでに線へ戻る足がまだ出ていない(1 行ずつの理由を数えた: " + "・".join(f"{w} {x} 行" for w, x in sorted(n.items(), key=lambda a: -a[1])) + ")", None)
+    return out
+
+
+def k29_reasons(tab, ids, got):
+    """K29 がある形で全部×の時の理由。K29 を取った表(SW.GB)の 1 行ずつの「根拠の軸 N 個」を数えて書く。読めない行・3 個の行があれば書かない(門で止まる)。"""
+    g = load(tab, SW.GB); out = {}
+    if g is None: return out
+    text = dict(zip(g["id"], g["K29_理由"]))
+    for sh, rows in ids.items():
+        if {got.get("K29", {}).get(i) for i in rows} != {NG}: continue
+        m = [re.search(r"根拠の軸 (\d+) 個\(3個で○\)", text.get(i, "")) for i in rows]
+        if not all(m) or max(int(x[1]) for x in m) >= 3: continue
+        n = Counter(int(x[1]) for x in m)
+        out["K29", f"形={sh}"] = (f"調べている(1 行ずつ根拠の軸を数えた。○ は 3 個): {len(rows)} 行の内訳は " + "・".join(f"{a} 個 {n[a]} 行" for a in sorted(n)) + f"。3 個の行が無いので全部×({SW.GB} の K29_理由)", None)
     return out
 
 
@@ -892,6 +908,7 @@ def sources(tab, P, ids, got, text_made_rows=None):
     text = k48_c_reason(tab, ids, got) if "K48" in got else ""
     if text: why["K48", "形=c"] = (text, None)
     why.update(WAIT or wait_reasons(ids, got))
+    if "K29" in got: why.update(k29_reasons(tab, ids, got))
     rows, made = [], {}
     for c in cols:
         for p in (x for x in P if x["項目"] == c and x["種類"] in ("答え", "値", "二段") and x["形"] in ids):
