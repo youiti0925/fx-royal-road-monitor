@@ -121,15 +121,33 @@ def k36_wrap(N):
     return calls
 
 
+def restart(d, T, sg, lo, hi, breaks_at, bi):
+    """決め50: 使う抜け(bi)より前の同じ向きの抜けの後に手前側で閉じた1時間足があれば、止まりはその足の次から数え直す。-> 数え始めの1時間足の番号(無ければ 0)。"""
+    c = d.arr["H1"][3][:d.n_at("H1", T)]
+    near = np.flatnonzero((c < lo - .03 - EPS) if sg > 0 else (c > hi + .03 + EPS))
+    back = [int(near[k]) for b in breaks_at if b < bi for k in [int(np.searchsorted(near, b, "left"))] if k < len(near) and near[k] < bi]
+    return max(back) + 1 if back else 0
+
+
 class K36All:
     """決め47: 候補の帯(1時間足 240 本・4時間足 600 本、入る値段から4時間足の値幅以内で入る向きの側)を 1 本ずつ別に判定する。帯ごとの決まりは今までと同じ(turned)。"""
     def __init__(self, N):
         self.N = N; self.K = N.K; self.orig = self.K.AU.read_all; self.c = {}
+        dv = N.N; old_answer, old_visits = dv.OLD_ANSWER, dv.visits
+        def answer(d_, T_, tf, *a):
+            self.tf = tf; return old_answer(d_, T_, tf, *a)
+        def visits(d_, T_, sg_, lo, hi, i0, bi):                    # 決め50
+            if bi is not None:
+                tf = self.tf
+                first = next((q for a_, b_, q in self.K.AS.Q.A.zones(d_, T_, tf, 60 if tf == "H4" else self.K.read.LEVEL_LOOK["H1"])[0] if a_ == lo and b_ == hi), None)
+                if first is not None: i0 = max(i0, restart(d_, T_, sg_, lo, hi, [x[1] for x in self.K.breaks(d_, T_, tf, lo, hi, first, sg_)], bi))
+            return old_visits(d_, T_, sg_, lo, hi, i0, bi)
+        dv.OLD_ANSWER, dv.visits = answer, visits
         def ra(d_, T_, sg_):
             if "res" not in self.c: self.c["res"] = self.orig(d_, T_, sg_)
             res = self.c["res"]; now = float(d_.arr["M5"][3][d_.n_at("M5", T_) - 1]); C = self.K.AU.A.candidates(res[1], now, sg_); self.c["n"] = len(C)
             if not C: return res
-            b_ = C[self.c["i"]]; new = dict(res[0], k36_v8=self.K.AU.split(b_["v6"]["ans"], b_, now))
+            b_ = C[self.c["i"]]; self.tf = b_["tf"]; new = dict(res[0], k36_v8=self.K.AU.split(b_["v6"]["ans"], b_, now))
             return (new, res[1], b_) + tuple(res[3:])
         self.K.AU.read_all = ra
 
@@ -140,10 +158,12 @@ class K36All:
             if rp is None: break
             g = o["again"]; v = rp["v6"]; word = self.K.table_word(o["kept"]); stops = g["stops"] if g else [x["at"] for x in V if x["ok"]]
             brk = g["t"] if g else v["brk_t"]; kr = g["kr"] if g else v["kr"]
-            band_ = f"{rp['tf']}の帯 {rp['lo']:.3f}〜{rp['hi']:.3f}"; r = dict(tf=rp["tf"], lo=float(rp["lo"]), hi=float(rp["hi"]), word=word, bounce="", n_stop=len(stops))
+            first = next(q for a_, b_, q in self.K.AS.Q.A.zones(d, T, rp["tf"], 60 if rp["tf"] == "H4" else self.K.read.LEVEL_LOOK["H1"])[0] if a_ == rp["lo"] and b_ == rp["hi"])     # 帯の一番早い山谷の足(rp["a"] は見る範囲の始まり)
+            band_ = f"{rp['tf']}の帯 {rp['lo']:.3f}〜{rp['hi']:.3f}"; r = dict(tf=rp["tf"], lo=float(rp["lo"]), hi=float(rp["hi"]), word=word, bounce="", n_stop=len(stops),
+                     first=str(d.end[rp["tf"]][first])[:16], stop_t=[str(e[j])[:16] for j in stops], brk_t="" if brk is None else str(brk)[:16], ret_t="" if kr is None else str(e[kr])[:16])
             if word == OK:
                 assert brk is not None and kr is not None and len(stops) >= 2, (ts, brk, kr, stops)
-                r["why"] = (f"{band_}(最初の山谷の足 {jst(d.end[rp['tf']][rp['a']])}): " + "・".join(jst(e[j]) for j in stops) + f" に {len(stops)} 回止まり、{jst(brk)} に抜け" + ("(一度抜け返された後のやり直し)" if g else "") + f"、{jst(e[kr])} の1時間足で反対側から支えた(UTC の足の終わり)")
+                r["why"] = (f"{band_}(最初の山谷の足 {jst(d.end[rp['tf']][first])}): " + "・".join(jst(e[j]) for j in stops) + f" に {len(stops)} 回止まり、{jst(brk)} に抜け" + ("(一度抜け返された後のやり直し)" if g else "") + f"、{jst(e[kr])} の1時間足で反対側から支えた(UTC の足の終わり)")
                 bi = int(np.searchsorted(e, np.datetime64(brk, "ns"), "left")); c = d.arr["H1"][3][sorted(stops)[1] + 1:bi]
                 side_ = [1 if sg * (x - (r["hi"] if sg > 0 else r["lo"])) > EPS else -1 if sg * (x - (r["lo"] if sg > 0 else r["hi"])) < -EPS else 0 for x in c]
                 side_ = [x for x in side_ if x]; r["bounce"] = sum(1 for j in range(1, len(side_)) if side_[j - 1] == 1 and side_[j] == -1)
@@ -158,10 +178,10 @@ class K36All:
             if self.c["i"] >= self.c["n"]: break
         key = lambda r: (-r["rank"], max(r["lo"] - px, px - r["hi"], 0.0), r["hi"] - r["lo"], r["lo"])
         oks = sorted((r for r in got if r["word"] == OK), key=key)
-        if not got: return dict(K36_turn=NG, reason="", why="入る値段の近くに候補の帯が無い", band_tf="", band_lo="", band_hi="", ok=[], n_band=0, bounce="")
+        if not got: return dict(K36_turn=NG, reason="", why="入る値段の近くに候補の帯が無い", band_tf="", band_lo="", band_hi="", ok=[], n_band=0, bounce="", n_stop="")
         top = sorted(got, key=key)[0]
         return dict(K36_turn=top["word"], reason="", why=top["why"], band_tf=top["tf"], band_lo=round(top["lo"], 3), band_hi=round(top["hi"], 3),
-                    ok=[(r["tf"], round(r["lo"], 3), round(r["hi"], 3)) for r in oks], n_band=len(got), bounce=top["bounce"])
+                    ok=[(r["tf"], round(r["lo"], 3), round(r["hi"], 3)) for r in oks], n_band=len(got), bounce=top["bounce"], n_stop=top["n_stop"], draw={q: top[q] for q in ("first", "stop_t", "brk_t", "ret_t")})
 
 
 def k36(budget):
@@ -439,7 +459,7 @@ def out():
                  K09_一度だけ越えて戻った線_日足=OK if oncD else NG, K09_一度だけの線_日足=" ".join(f"{v:.3f}" for v in oncD), K09_日足の帯=o["d"]["ans"], K09_日足の帯_理由=o["d"]["why"] + ("(近さ=日足ATRの半分・触れ=15分足144本以内は AI の仮)"))
         # K36
         p36, n36 = K36.at[i, "K36_turn"], k["K36_turn"]
-        q.update(K36_新=n36, K36_前=p36, K36_理由=k["why"], K36_決め="5・47" if p36 != n36 else "", **{"K36_○の帯の本数": len(k["ok"]), "K36_候補の帯の本数": k["n_band"], "K36_抜け前の出入り回数": k["bounce"]})
+        q.update(K36_新=n36, K36_前=p36, K36_理由=k["why"], K36_決め="5・47・50" if p36 != n36 else "", **{"K36_○の帯の本数": len(k["ok"]), "K36_候補の帯の本数": k["n_band"], "K36_抜け前の出入り回数": k["bounce"], "K36_数え直し後の止まり回数": k["n_stop"]})
         # K40
         form = r["形"]; lines_old = [(float(v["px"]) - Z_, float(v["px"]) + Z_, L4, float(v["px"])) for v in FG.K40.h4_px(d, T)]
         daily = [(v - Z_, v + Z_, "日足の山谷", v) for v in o["daily"]]; daily_new = [z for z in daily if z[3] in aliveD]
@@ -543,7 +563,7 @@ def out():
         assert not bad_, (c_, bad_[:5])
     for it in ("K09", "K40", "K36"): assert not ((Y[it + "_新"] == OK) & (Y[it + "_理由"] == "")).any(), it + " が ○ なのに理由が空の行がある"
     assert len(Y) == 2892 and not Y.id.duplicated().any() and not any((Y[c] == "").any() for c in Y.columns if c.endswith("_新") and c.startswith(("K", "ax")) and c != "K09_届いた物_新")
-    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。K36=決め47(候補の帯を1本ずつ判定。代表は入る値段に一番近い帯、同じなら狭い方)、抜け前の出入り回数=代表の帯で2回目の止まりから抜けまでに1時間足の終値が反対側へ出て戻った回数。決め48=三角(c・c_cf)で戻りが無い行の K40 は まだ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
+    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。決め50=使う抜けより前の同じ向きの抜けの後に手前側で閉じたら、止まりはその後から数え直す(K36 と日足の役割の帯)。K36_数え直し後の止まり回数=代表の帯。K36=決め47(候補の帯を1本ずつ判定。代表は入る値段に一番近い帯、同じなら狭い方)、抜け前の出入り回数=代表の帯で2回目の止まりから抜けまでに1時間足の終値が反対側へ出て戻った回数。決め48=三角(c・c_cf)で戻りが無い行の K40 は まだ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
     print("届き方の書き直しと前の違い(5分足版)", len(chk["reach5"]), chk["reach5"][:5], "| 日足の山谷の値", len(chk["daily"]), "| K09 の日足の線の有無", len(chk["namesD"]), chk["namesD"][:5])
     v1 = V1.reindex(Y.id); m = Y.組.isin(["主", "重ね"]).values
     for it in ("K09", "K40"):

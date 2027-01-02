@@ -10,3 +10,5 @@ docs/research/v7_scenes/step_gb2/K36_kaeri3.png,no,2023-07-19 は 6/15 と 7/12 
 docs/research/v7_scenes/step_gb2/K36_mada.png,yes,4 場面とも抜けた後、帯まで戻っていない。まだ で合う
 docs/research/v7_scenes/step_gb2/K40_ok.png,yes,4 場面とも、枠の足(ひげの長い足・包み足)が帯に触れている。帯そのものが正しいかはこの絵では見えない
 docs/research/v7_scenes/step_gb2/K09_ok.png,yes,4 場面とも、丸の足が上の足の帯の中か、すぐそば(題の幅の中)まで届いている
+docs/research/v7_scenes/step_gb2/K36_k50_maru_batsu.png,half,2023-03-29 と 2022-07-01 は × で合う。2023-09-11 と 2022-08-23 は、抜けた後の戻りで 1 度割ってから抜け直した形で、目では ○ とも読める。割れたら × の決まりとは合うので × のままにし、前の答えを比べる列で残す
+docs/research/v7_scenes/step_gb2/K36_k50_maru3.png,yes,4 場面とも、古い止まりを除いても、直前に 2 回以上止められた所を抜けて、戻って支えられている

@@ -37,6 +37,14 @@ def visits(d, T, sg, lo, hi, i0, bi):
     return out
 
 
+def restart(d, T, sg, lo, hi, K, bi):
+    """決め50: 使う抜けより前の同じ向きの抜けの後に手前側で閉じた日足があれば、その次から数え直す。"""
+    c = d.arr["D"][3][:d.n_at("D", T)]; near = [j for j in range(len(c)) if sg * (c[j] - (lo if sg > 0 else hi)) < -Z - EPS]
+    back = [next((j for j in near if b <= j < bi), None) for b in K if b < bi]
+    back = [j for j in back if j is not None]
+    return max(back) + 1 if back else 0
+
+
 def roles(d, T, sg):
     """-> 今も生きている、役割が変わった日足の帯の一覧 dict(lo, hi, first, stops, brk, ret)(足の番号)。"""
     if "D" not in d.X["atr"]: B.band(d, "D", T, sg, float(d.arr["M5"][3][d.n_at("M5", T) - 1]))
@@ -46,7 +54,7 @@ def roles(d, T, sg):
         if not K: continue
         bi = K[-1]
         if any(x > bi for x in breaks(d, T, lo, hi, bi + 1, -sg)): continue               # 抜け返された
-        stops = visits(d, T, sg, lo, hi, q, bi)
+        stops = visits(d, T, sg, lo, hi, max(q, restart(d, T, sg, lo, hi, K, bi)), bi)          # 決め50
         if len(stops) < 2: continue
         edge_far = lo if sg > 0 else hi; near = hi if sg > 0 else lo; kr = None
         for j in range(bi + 1, n):                                                        # 抜けた後、反対側から帯に触れて手前で閉じ返した足

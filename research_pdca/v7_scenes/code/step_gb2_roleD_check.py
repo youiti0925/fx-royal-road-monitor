@@ -38,7 +38,12 @@ def roles(bars, n, now, sg):
         if bi is None or any(beyond(-sg, z) for z in range(bi + 1, n)): continue
         side = lambda k: 1 if c[k] > hi + E else -1 if c[k] < lo - E else 0
         touch = lambda k: h[k] >= lo - .03 - E and l[k] <= hi + .03 + E
-        stops = []; j = q
+        back = 0                                  # 決め50: 前の抜けの後に手前側で閉じた足の次から
+        for b0 in range(q + 6, bi):
+            if beyond(sg, b0):
+                j = next((k for k in range(b0, bi) if sg * (c[k] - (lo if sg > 0 else hi)) < -.03 - E), None)
+                if j is not None: back = max(back, j + 1)
+        stops = []; j = max(q, back)
         while j < n:
             if not touch(j): j += 1; continue
             a = b = j; k = j + 1

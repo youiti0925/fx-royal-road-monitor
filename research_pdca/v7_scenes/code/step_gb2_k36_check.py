@@ -80,6 +80,16 @@ def stops(T, sg, lo, hi, i0, end):
     return got
 
 
+def again_from(T, sg, lo, hi, K, bi):
+    """決め50: 使う抜けより前の抜けの後、手前側で閉じた足の次(無ければ 0)。"""
+    c = C["H1"]; far = lo if sg > 0 else hi; out = 0
+    for _l, b, _t in K:
+        if bi is None or b >= bi: continue
+        for j in range(b, min(bi, n_at("H1", T))):
+            if sg * (c[j] - far) < -Z - E: out = max(out, j + 1); break
+    return out
+
+
 def support(T, sg, lo, hi, bi, nstop):
     """-> (base, 支えた足)。抜けた後、帯から1時間足の値幅1本分離れた足が出てから、帯に触れて抜けた側で閉じた足。"""
     n1 = n_at("H1", T); now = C["M5"][n_at("M5", T) - 1]; c, h, l = C["H1"], H["H1"], L["H1"]; far = lo if sg > 0 else hi; near = hi if sg > 0 else lo
@@ -99,7 +109,7 @@ def support(T, sg, lo, hi, bi, nstop):
 def judge(T, sg, tf, lo, hi, first, a, atr4):
     n1 = n_at("H1", T); now = C["M5"][n_at("M5", T) - 1]; e1 = END["H1"]
     K = breaks(T, tf, lo, hi, first, sg); t = latest(K)[2] if K else None; bi = None if t is None else int(np.searchsorted(e1, t, "left"))
-    i0 = max(1, int(np.searchsorted(e1, END[tf][a], "left"))); st = stops(T, sg, lo, hi, i0, bi)
+    i0 = max(1, int(np.searchsorted(e1, END[tf][a], "left"))); st = stops(T, sg, lo, hi, max(i0, again_from(T, sg, lo, hi, K, bi)), bi)
     base, _kr = support(T, sg, lo, hi, bi, len(st))
     atr1 = ATR1[n1 - 1]; x = C["H1"][max(0, n1 - 120):n1]; sd = [1 if v > hi + atr1 + E else -1 if v < lo - atr1 - E else 0 for v in x]; sd = [v for v in sd if v]
     momi = sum(1 for j in range(1, len(sd)) if sd[j] != sd[j - 1]) >= 4
@@ -112,7 +122,7 @@ def judge(T, sg, tf, lo, hi, first, a, atr4):
     rbi, rt = max(back, key=lambda x: x[2])[1:]
     again = sorted((x for x in K if x[2] > rt), key=lambda x: (x[1], x[2]))
     if not again: return "×"
-    bi2 = again[0][1]; st2 = stops(T, sg, lo, hi, rbi, min(bi2, n1))
+    bi2 = again[0][1]; st2 = stops(T, sg, lo, hi, max(rbi, again_from(T, sg, lo, hi, K, bi2)), min(bi2, n1))
     base2, _k = support(T, sg, lo, hi, bi2, max(len(st2), 2))
     return word if base2 == "○" and len(st2) >= 2 else "×"
 

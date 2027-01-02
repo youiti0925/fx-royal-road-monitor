@@ -33,11 +33,11 @@
 
 **列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜347 にある。
 
-**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(50 件。50 は作業中)。全部そろえてから 1 回だけつなぐ。
+**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(50 件。全部済み)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | 絵 6 枚を見て、止まりの数え始めを直している(決め 50。347)。K09・K40 の決まりの文も書く。直った絵を AI が見るまで使わない | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md` |
+| BD aefba7212e596130d | 帯の判定は決め 50 の版で固めた(絵も見た。347)。比べる列(決め 47 の答え)を足して終わり | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
 | BI aa52207ea3626fa59 | FR6 の仕上げ:K28 の 53 行(F742)・三角の始まり 4 行・157 行の調べ・決まりの文 `draft_count/items_text_break.csv` | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 済み:型と収束の最後の版。次はつないだ後の別のつなぎの照らし(FL) | `step_fs11_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | 写しの試し。門で残る「全部同じ答え」の理由を足す。「全部そろった」を待つ | `code/step_ck_join3.py` |
