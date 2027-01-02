@@ -47,13 +47,10 @@
 
 | 動いている係(Sonnet) | 仕事 |
 |---|---|
-| BD aefba7212e596130d | 決め 92・93 で K31 K09 K40 K29 K30 K36(`step_gb6`) |
-| BQ a2dcf1cf54b5a9cea | 表のつなぎ直しの道具と決め 95・理由の文 v10(稽古まで) |
-| 門の係 ab9aa39d786475765 | 先に決める文・書類を決め 92〜97 に合わせる |
-| BN a97dc9adf7caf9d72 | 見せる見本の絵 11 枚が古くなるかを調べる |
-| BI aa52207ea3626fa59 | 決め 96 の K25(`step_bi25_cols`)と、決め 92 で K57 など、決め 94 で K27(`step_bi57_cols`・`step_bi27_cols`) |
-| BP a90f433ba9cb4f086 | 20 場面の絵の道具(斜めの線の 1 本ずれ) |
-| 調べの組 wf_e8226752-728 | 決まりが片側だけに当たっていないかを探す。残りは買いと売りの鏡だけ |
+| BD aefba7212e596130d | 決め 92・93・97 で K31 K09 K40 K29 K30 K36(`step_gb6`) |
+| BQ a2dcf1cf54b5a9cea | つなぎ直しの稽古(`scratchpad/join91/j4_run.sh`)・理由の文 v10 |
+| 調べの組 wf_e8226752-728 | 残りは買いと売りの鏡だけ |
+K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見せる絵の描き直しは `step_bn_redraw.py check → draw`。
 **案の比べに足した 659 場面**(`docs/research/v7_scenes/step_fh3/` 110 枚)は AI 本人が全部見て `LOOKED_FH3.csv` に書いた(入る 192・入らない 467。384)。
 案の一覧 `docs/research/IDEAS.csv`:332 個のうち、表か道具が出来た物 236。直し 3 の点検は違い 0。
 手の空いた係:HA a9896050afb68029e(確認の紙)・BQ a2dcf1cf54b5a9cea(表のつなぎ)・HN a494ca654f33793aa(案の絵)・門の係 ab9aa39d786475765(つないだ後に通し稽古)、不具合の点検 BA ae02d203cc1ed091d、見本の絵 BN a97dc9adf7caf9d72、費用と比べる形 BC a26c4262641788e8f、理由の文 BM a9c32a2cc233f4ef1、文だけの作り直し FZ3 a06d8ca571626965f。
@@ -62,7 +59,7 @@
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。843 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。844 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。
