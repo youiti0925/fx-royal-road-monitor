@@ -193,7 +193,7 @@ def main(path):
         vs = [v for v in done if v["項目"] == k]
         ass.append(dict(item=k, value=vs[0]["決めた数字"], basis="ai_assumption", quote="", where_used=where(plan, k, []), 資料="", 変えると変わる主の行=" / ".join(map(text, vs)),
                         比べた列="step_fn3_variants.csv", 所有者の答え="", 出どころ="手順FN3"))
-    for r in read(OUT / "ASSUMPTIONS_draft.csv") + read(OUT / "assump_add.csv"):      # assump_add は手順OS6(step_os4_sheet.py が書く)
+    for r in read(OUT / "ASSUMPTIONS_draft.csv") + read(OUT / "assump_add_v5.csv"):      # assump_add は手順OS6(step_os4_sheet.py が書く)
         if r["basis"] != "ai_assumption" or re.search(r"主[0-9]|重ね[0-9]", r["value"]): continue
         ass.append(dict(r, 資料=r.get("note", ""), 変えると変わる主の行="数えていない", 比べた列="", 所有者の答え="", 出どころ=r.get("出どころ") or "前の下書き(今の決まりと合うか未確認)"))
 

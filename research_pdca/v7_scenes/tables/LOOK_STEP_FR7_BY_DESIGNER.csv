@@ -1,0 +1,5 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_fr7/FR7_01.png,yes,確かめた足はまだ線の帯の中。その後も帯の中にいて、外で閉じたのは入る直前の足だけ。離れて戻った形はまだ無いので、まだが正しい
+docs/research/v7_scenes/step_fr7/FR7_02.png,yes,確かめた足は帯の端で閉じている。次の足も帯の中。帯の外へ出たのは2本後で、その後は戻らずに落ちた。まだが正しい
+docs/research/v7_scenes/step_fr7/FR7_03.png,half,離れた足の終値は帯の外に0.3pipsほどしか出ていない。次の足のひげが帯に触れて戻りと数えた。目では離れたと言いにくいが、決まりの通りで2行だけなので残す
+docs/research/v7_scenes/step_fr7/FR7_04.png,yes,帯の外で大きめの陰線が閉じ、次の足が長い上ひげで線まで戻って返された。戻りと反転の印の場所は目で見ても合っている

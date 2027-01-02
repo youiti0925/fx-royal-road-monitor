@@ -1,0 +1,25 @@
+番号,書いた数,プログラム,行の数,あるはず,照らし
+28,5分足,v7_scenes/code/step_fo_cols.py:75,M5,M5,合う
+50,2回以上,v7_scenes/code/step_gb4_roleD.py:81,2,2,合う
+50,2回以上,v7_scenes/code/step_as_table.py:94,2,2,合う
+52,0.0001円,v7_scenes/code/step_gb4.py:39,10000,10000,合う
+56,左右5本,v7_scenes/code/step_tr_k23k22.py:135,5,5,合う
+57,3 pips,v7_scenes/code/step_tr3_cols.py:211,.03,.03,合う
+57,左右5本,v7_scenes/code/step_tr3_cols.py:205,5,5,合う
+58,隣り合う2本,v7_scenes/code/step_tr3_cols.py:275,1,1,合う
+61,0.001円,v7_scenes/code/step_tr3_cols.py:247,.001,.001,合う
+65,3本より近い,v7_scenes/code/step_gb4_roleD.py:33,3,3,合う
+A25,25倍,v7_scenes/code/step_go_money.py:21,25,25,合う
+A4週,4週,v7_scenes/code/step_ft_judge.py:21,28,28,合う
+A20週,20週,v7_scenes/code/step_ft_judge.py:22,20,20,合う
+A30回,30回,v7_scenes/code/step_ft_judge.py:22,30,30,合う
+add1,世界時22時(朝7時),v4/code/v4.py:55,22,22,合う
+add2,急騰の印の売りは×にしない,v7_scenes/code/step_tr_k06k01.py:89,OK,OK,合う
+add3,1時間足24本,v7_scenes/code/step_tr_k06k01.py:71,24,24,合う
+add4,直近20日(通貨の強さ),v7_checks/code/checks.py:117,20,20,合う
+add4,S&P500が20日,v7_checks/code/checks.py:126,21,21,合う
+add5,値の日付の翌日から,v7_checks/code/checks.py:115,usable_from,usable_from,合う
+add6,入る時刻より前なら同じ日も,v7_checks/code/checks.py:106,<,<,合う
+add7,帯の中なら0,v7_scenes/code/step_tr_k23k22.py:142,0.0,0.0,合う
+add8,隣り合う2本,v7_scenes/code/step_tr3_cols.py:275,1,1,合う
+add9,帯の外に出た量が0より大,v7_scenes/code/step_fr7_cols.py:42,EPS,EPS,合う

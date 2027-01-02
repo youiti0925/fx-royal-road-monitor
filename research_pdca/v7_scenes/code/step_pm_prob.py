@@ -74,6 +74,7 @@ def _load(name, file):
     sp = importlib.util.spec_from_file_location(name, CODE / file); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+B2 = _load("pm_boot2", "step_boot2.py")          # 確率と幅(追記 27)
 E2 = _load("pm_ed", "step_ed_engine.py")      # 1 分足の道具(当たり方・xA・xC)。読み込むだけでは値動きを読まない
 
 
@@ -303,17 +304,60 @@ def main_legs(trades, exits_xA):
     return pd.DataFrame(out, columns=LEG_COLS)
 
 
-def compare(a, b, boot=BOOT, seed=SEED):
-    """a = 主の回の表、b = 比べる形。両方にある場面だけ。1 場面 = 全部の回の和(どれかが「まだ」なら数えない)。差は b − a。"""
-    _guard([*a["id"], *b["id"]])
+def _paired(a, b):
+    """-> (主の場面ごとの R・pips, その形の同じ, id)。両方にあって「まだ」の無い場面だけ。"""
     def scenes(x):
         g = x.groupby("id")[["R", "pips"]].agg(lambda v: np.nan if v.isna().any() else v.sum()); return g.dropna()
-    A, B = scenes(a), scenes(b); ids = A.index.intersection(B.index); A, B = A.loc[ids], B.loc[ids]
+    A, B = scenes(a), scenes(b); ids = A.index.intersection(B.index); return A.loc[ids], B.loc[ids], ids
+
+
+def holm(p):
+    """-> 割り増した確率(渡した順のまま)。step_ed_report.holm と同じ。"""
+    m = len(p); order = np.argsort(p, kind="stable"); out = np.empty(m); run = 0.0
+    for k, i in enumerate(order):
+        run = max(run, (m - k) * p[i]); out[i] = min(1.0, run)
+    return [float(v) for v in out]
+
+
+SEEN4, NOTYET4 = "後の 1 年でも差があった", "まだ分からない"
+
+
+def enough(times):
+    """追記 27:確かめる回が 30 に足りないか、週が 20 に足りなければ、確率も幅も出さない。"""
+    return len(times) >= B2.MIN_N and B2.weeks(times) >= B2.MIN_WEEKS
+
+
+def _mean2(d, times):
+    if not enough(times): return dict(p_日=None, p_4週=None, p=None, 幅下=None, 幅上=None)
+    return B2.two(d, np.ones(len(d), bool), None, times)
+
+
+def holm_four(base, forms):
+    """手順 PM の 4 つ(追記 27)。forms = {形の名前: 後の 1 年の回の表}。確率は日と 4 週のまとまりの大きい方に Holm、
+    5% を切った時だけ「後の 1 年でも差があった」、ほかは「まだ分からない」。確率が出ない形は、1 として 4 つの中に数える。"""
+    stop_if(len(forms) != 4, f"ホルムは 4 つ。渡された形 {len(forms)}")
+    _guard([*base["id"], *(i for x in forms.values() for i in x["id"])])
+    rows = []
+    for name, x in forms.items():
+        A, B, ids = _paired(base, x)
+        d = (B.R - A.R).values.astype(float)
+        times = base.drop_duplicates("id").set_index("id").loc[ids, "入った時刻"].values
+        rows.append({"形": name, "同じ場面": len(ids), "週の数": B2.weeks(times), "差R": float(d.mean()) if len(ids) else None, **_mean2(d, times)})
+    for r, v in zip(rows, holm([1.0 if r["p"] is None else r["p"] for r in rows])):
+        r["ホルム"] = None if r["p"] is None else v
+        r["言葉"] = SEEN4 if r["ホルム"] is not None and r["ホルム"] < .05 else NOTYET4
+    return rows
+
+
+def compare(a, b):
+    """a = 主の回の表、b = 比べる形。両方にある場面だけ。1 場面 = 全部の回の和(どれかが「まだ」なら数えない)。差は b − a。"""
+    _guard([*a["id"], *b["id"]])
+    A, B, ids = _paired(a, b)
     out = dict(同じ場面=len(ids))
     if not len(ids): return out
     day = a.drop_duplicates("id").set_index("id").loc[ids, "入った時刻"].str[:10].values.astype(str)
-    d = (B.R - A.R).values.astype(float); lo, hi = _edges(d, day, boot, seed)
-    out.update(日の数=len(set(day)), 違う場面=int((np.abs(d) > 1e-9).sum()), 差R=float(d.mean()), 差R下=lo, 差R上=hi)
+    d = (B.R - A.R).values.astype(float); q = _mean2(d, day)
+    out.update(日の数=len(set(day)), 違う場面=int((np.abs(d) > 1e-9).sum()), 差R=float(d.mean()), 差R下=q["幅下"], 差R上=q["幅上"])
     for name, x in (("主", A), ("その形", B)):
         win, lose = x.pips[x.pips > 1e-9], x.pips[x.pips < -1e-9]                          # 仮12
         out[name] = dict(平均R=float(x.R.mean()), pips=round(float(x.pips.sum()), 1), 勝ち=len(win), 負け=len(lose), 勝率=len(win) / len(x),
@@ -375,7 +419,7 @@ def analyse(trades, M, exits_xA):
     st = states(trades, M); hv = hold_value(st, exits_xA); cells = fit(st, hv, YEAR1)
     ids = {k: set(trades.id[_between(trades["入る時刻_utc"], y)]) for k, y in (("前", YEAR1), ("後", YEAR2))}
     part = lambda x, k: x[x.id.isin(ids[k])]
-    result, legs = {}, []
+    result, legs, four = {}, [], {}
     for table in TABLES:
         c = cells[cells["表"] == table]; n_down = int(c["降りる"].sum())
         for reentry in (False, True):
@@ -384,7 +428,8 @@ def analyse(trades, M, exits_xA):
             result[name] = {"降りるマスの数": n_down, "メモ": "" if n_down else "降りるマスが無い = 主と同じ",
                             "後の1年": compare(part(base, "後"), part(x, "後")), "作った期間(前の1年)": compare(part(base, "前"), part(x, "前")),
                             "作った期間・月を1つずつ抜いた": compare(part(base, "前"), lomo), "抜いた時の降りるマスの数": n}
-            legs.append(x.assign(形=name))
+            legs.append(x.assign(形=name)); four[name] = part(x, "後")
+    result["後の1年の4つ(ホルム)"] = holm_four(part(base, "後"), four)
     x = ride(trades, M); legs.append(x.assign(形="xR"))
     result["xR"] = {"後の1年": compare(part(base, "後"), part(x, "後")), "前の1年": compare(part(base, "前"), part(x, "前"))}
     result["注"] = "良くても結果とは書かない。次の決めた期間で 1 回だけ確かめる候補"
@@ -599,6 +644,30 @@ def test_trap():
         print(f"作り物(戻る仕掛け) {table}: 降りるマス {int(c['降りる'].sum())}、主との差R(作り物・作った期間) {r['差R']:+.3f}")
 
 
+def test_holm():
+    """追記 27 の比べを、手で答えを出した 3 例と「足りない時は出さない」で。40 回 = 1 週に 1 回、4 週のまとまり 10 個。"""
+    assert np.allclose(holm([.01, .04, .03, .005]), [.03, .06, .06, .02])
+    days = [str(t.date()) + "T10:00" for t in pd.date_range("2023-02-06", periods=40, freq="7D")]      # 02-06 は 4 週の区切り
+    base = pd.DataFrame(dict(id=[f"SYN{i}" for i in range(40)], 入った時刻=days, R=0.0, pips=0.0))
+    form = lambda v: base.assign(R=v, pips=v)
+    got = holm_four(base, {"どれも上": form([.5] * 40), "同じ": form([0.0] * 40), "初めの4週だけ": form([1.0] * 4 + [0.0] * 36), "どれも下": form([-.5] * 40)})
+    up, same, one, down = got; t = 2 / 10001
+    assert [r["同じ場面"] for r in got] == [40] * 4 and np.allclose([r["差R"] for r in got], [.5, 0, .1, -.5])
+    # 例1 どの回も +0.5(下は −0.5): 選び直しの平均は 0 をまたがない -> 2/10001、幅は 0.5〜0.5、Holm 4 倍
+    assert abs(up["p"] - t) < 1e-12 and abs(down["p"] - t) < 1e-12 and (up["幅下"], up["幅上"]) == (.5, .5) and abs(up["ホルム"] - 4 * t) < 1e-12 and up["言葉"] == down["言葉"] == SEEN4
+    # 例2 差が全部 0 -> 1
+    assert same["p"] == same["ホルム"] == 1.0 and same["言葉"] == NOTYET4
+    # 例3 初めの 4 週だけ +1: 日では 0.9^40 の 2 倍 = 約 0.030、4 週では 0.9^10 の 2 倍 = 約 0.70。大きい方なので「まだ分からない」
+    assert abs(one["p_日"] - 2 * .9 ** 40) < .008 and abs(one["p_4週"] - 2 * .9 ** 10) < .03 and one["p"] == one["p_4週"] and one["言葉"] == NOTYET4, one
+    # 足りない: 29 回、または 30 回でも 19 週 -> 確率も幅も出ない
+    few = base.iloc[:29]; crowd = base.iloc[:30].assign(入った時刻=[days[i % 19] for i in range(30)])
+    for b_ in (few, crowd):
+        x = b_.assign(R=.5, pips=.5); r = holm_four(b_, {k: x for k in "abcd"})[0]; c = compare(b_, x)
+        assert r["p"] is None and r["ホルム"] is None and r["幅下"] is None and r["言葉"] == NOTYET4 and c["差R下"] is None and c["差R上"] is None, (r, c)
+    assert compare(base, form([.5] * 40))["差R下"] == .5
+    print("追記 27 の比べ: 手の答え 3 例と、足りない時に出ない事が合った")
+
+
 def test_layout():
     """決まり 1〜11 の並べ方が最後まで通るか(後の 1 年の場面が無くても止まらない)。"""
     m1 = fake_m1(22, end="2022-06-01", revert=0.02, sd=0.02); M = Market(m1); tr = fake_trades(m1, 22, 250); x = xa_of(tr, M)
@@ -655,7 +724,7 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "test"
     if what == "test":
         # 1 つの命令を 1 分以内にするため、名前を指して分けて動かせる(名前が無ければ全部)
-        parts = dict(guard=test_guard, hand=test_hand, gate=test_gate, others=test_against_others, future=test_future, trap=test_trap, layout=test_layout)
+        parts = dict(guard=test_guard, hand=test_hand, gate=test_gate, others=test_against_others, future=test_future, trap=test_trap, holm=test_holm, layout=test_layout)
         for name in sys.argv[2:] or list(parts):
             parts[name](); print("通った:", name, flush=True)
     elif what == "random":

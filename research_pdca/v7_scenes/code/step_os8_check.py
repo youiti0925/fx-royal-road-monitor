@@ -1,0 +1,192 @@
+"""実験。観測専用 / 売買未使用。手順OS8 の照らし: v6 の紙と一覧の数を、数を決めているプログラムの行と比べる。勝ち負けは読まない。
+python3 -B step_os8_check.py            照らして owner_sheet_v6_links.csv(数とプログラムの行)と owner_sheet_v6_where.csv(番号ごとの紙の文・入り具合)を書く
+python3 -B step_os8_check.py --break    書いた数を 1 つわざと変えて、止まるのを見る(書かない)"""
+import csv
+import re
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+H = Path(__file__).resolve().parents[1]; R = H.parent; D = H / "draft_count"
+sys.path.insert(0, str(H / "code"))
+import step_os4_sheet as O      # noqa: E402  v5 の照らしの部品(プログラムの数・表の数)
+import step_os8_v6 as V6        # noqa: E402
+S = "v7_scenes/code/"
+
+# (番号, 紙や一覧に書いた数, プログラム, 正規表現(群1), プログラムの数がこうであるはず)
+LINKS = [
+    ("28", "5分足", S + "step_fo_cols.py", r'n5 = d\.n_at\("(M5)", T\); i0', "M5"),
+    ("50", "2回以上", S + "step_gb4_roleD.py", r"if len\(st\) < (\d+): base", "2"),
+    ("50", "2回以上", S + "step_as_table.py", r'\["v6"\]\["stops"\] < (\d+) else', "2"),
+    ("52", "0.0001円", S + "step_gb4.py", r"\* (\d+)\)\) for q in range\(4\)\)", "10000"),
+    ("56", "左右5本", S + "step_tr_k23k22.py", r"self\.f1\(d, T, tf, float\(lv\), 2\), self\.f1\(d, T, tf, float\(lv\), (\d+)\)", "5"),
+    ("57", "3 pips", S + "step_tr3_cols.py", r"for p in P if abs\(round\(p, 3\) - tp\) <= (\.\d+) \+ 1e-9", ".03"),
+    ("57", "左右5本", S + "step_tr3_cols.py", r"for k in range\(j - (\d+), j\)\)", "5"),
+    ("58", "隣り合う2本", S + "step_tr3_cols.py", r'for name, gap in \(\("今", 0\), \("新", (\d+)\)', "1"),
+    ("61", "0.001円", S + "step_tr3_cols.py", r'\(ob > (\.\d+) \+ 1e-9\)\.any\(\)\); aft', ".001"),
+    ("65", "3本より近い", S + "step_gb4_roleD.py", r"j - G_\[-1\]\[1\] < (\d+): G_", "3"),
+    ("A25", "25倍", S + "step_go_money.py", r"^LEVERAGE = (\d+)", "25"),
+    ("A4週", "4週", S + "step_ft_judge.py", r"^BLOCK_DAYS = (\d+)", "28"),
+    ("A20週", "20週", S + "step_ft_judge.py", r"^MIN_WEEKS, MIN_YEAR = (\d+), \d+", "20"),
+    ("A30回", "30回", S + "step_ft_judge.py", r"^MIN_WEEKS, MIN_YEAR = \d+, (\d+)", "30"),
+    ("add1", "世界時22時(朝7時)", "v4/code/v4.py", r'D\["end"\] = D\.t \+ pd\.Timedelta\("(\d+)h"\)', "22"),
+    ("add2", "急騰の印の売りは×にしない", S + "step_tr_k06k01.py", r'return NG if buy and r\["state"\] == "急騰" and r\["after"\] else (OK)', "OK"),
+    ("add3", "1時間足24本", S + "step_tr_k06k01.py", r"a = n - \((\d+) - forming\)", "24"),
+    ("add4", "直近20日(通貨の強さ)", "v7_checks/code/checks.py", r"w = c\.iloc\[-(\d+):\]; diff", "20"),
+    ("add4", "S&P500が20日", "v7_checks/code/checks.py", r"ch = float\(s\.iat\[-1\] / s\.iat\[-(\d+)\] - 1\)", "21"),
+    ("add5", "値の日付の翌日から", "v7_checks/code/checks.py", r'c = D\["cur"\]\[D\["cur"\]\.(usable_from) <= T', "usable_from"),
+    ("add6", "入る時刻より前なら同じ日も", "v7_checks/code/checks.py", r'D\[k\]\[D\[k\]\.datetime_utc (<) T\]\.sort_values', "<"),
+    ("add7", "帯の中なら0", S + "step_tr_k23k22.py", r"edge = max\(lo - px, px - hi, (0\.0)\)", "0.0"),
+    ("add8", "隣り合う2本", S + "step_tr3_cols.py", r'for name, gap in \(\("今", 0\), \("新", (\d+)\)', "1"),
+    ("add9", "帯の外に出た量が0より大", S + "step_fr7_cols.py", r"if out\(j\) > w \+ (EPS)\), None\) if ok", "EPS"),
+]
+# 番号 -> 紙の本文の文(その一部)。無い番号は書かない
+WHERE = {
+    1: "戻りの帯は1つの部品を使い回し", 2: "戻りの帯は1つの部品を使い回し", 3: "終値で78.6%を超えて戻した時だけ", 4: "反転の足は入る直前の戻りの中", 5: "4時間足600本の中の、まだ越えられていない",
+    6: "越えたは5分足の終値も見る", 7: "抜けの始まりと戻りの回数は全部同じ所", 8: "4分の1か1 pipの大きい方", 9: "抜けの始まりと戻りの回数は全部同じ所", 10: "型の首の抜けも",
+    11: "逆向きの型にも味方と同じ形の条件", 12: "交わって終わった三角は使わない", 13: "型があるのに形が合わなければ", 14: "形の崩れは、終値が1 pipより大きく", 15: "収束からの抜けも値段が外にあるだけでは",
+    16: "収束の中は1つ上の足でも", 17: "近さは入る値段から帯の端まで測り", 19: "週・日・4時間・1時間足は左右5本", 20: "800本より昔の日足の山", 21: "取引のある1時間足24本で測る",
+    22: "米国の日付で前の日まで", 23: "型の味方は型の完成だけ", 24: "ダウの向きは1つにまとめる", 25: "間の深さは、型の完成や形の答えには入れない", 26: "終値が少しでも割ったら不合格",
+    27: "押し安値を割ったかは、場面の足", 28: "抜けの確かめは5分足", 29: "ローソク足の味方は確かめの足", 30: "平均線はいつも軸の1つ", 31: "週足の山谷は200本の中は左右2本", 33: "反転の足のひげの長さは前に決めた形",
+    35: "上の足の線が「越えられた」は", 36: "反転の足は、ひげが実体の半分以上", 37: "日足の線も4時間足と同じく", 38: "線が引けた時より前の抜けからも", 39: "抜けが決まった足は", 40: "5場面は探し忘れていた分",
+    41: "線が一番急か一番外かを比べる相手", 42: "平均線の並びが入る向きと逆なら平均線は味方と数えず", 43: "120時間より長い穴", 44: "平均線の軸と、最後の確認の問い4", 45: "三角の両側に置く計画の線の値段",
+    46: "戻りが浅いかの印は", 47: "支えの帯は1本ずつ見て", 48: "三角の戻り前は「まだ」", 50: "抜ける前に2回以上止まった物だけ", 52: "ひげは0.0001円まで比べる", 53: "型は形が合う物を先に選ぶ",
+    54: "収束は形の合う三角だけ", 55: "逆向きの型にも味方と同じ形の条件", 56: "割れた帯は使わない", 57: "利確の前後3 pipsの大きい線も数える", 59: "足の閉じる時刻は、日足と週足が22時", 60: "収束は形の合う三角だけ",
+    "add1": "足の閉じる時刻は、日足と週足が22時", "add2": "急に上がった直後に買う・売る", "add3": "取引のある1時間足24本で測る", "add5": "米国の日付で前の日まで", "add6": "中央銀行の姿勢は入る時刻より前の発表",
+    "add7": "近さは入る値段から帯の端まで測り", "A25": "元手の25倍まで", "A4週": "4週ごとの2通り", "A20週": "週が20に足りないか", "A30回": "30回に足りない時は",
+    18: "斜めの線の近さは、今の足の終値でなく", 32: "帯の中か外かを見る「今の値段」", 34: "流れが明確かは、流れと山谷の形", 49: "帯の端ちょうどの終値は", 51: "日足の役割が変わった帯にも",
+    58: "隣り合う2本の足の山谷は", 61: "0.001円ちょうどの差は", 62: "プログラムにだけあった細かい決め", 63: "帯の前の抜けは", 64: "線から離れたは、確かめた足か後の足", 65: "止まりは3本より近い触れ",
+    66: "使う抜けも、見る本数の初めから", 67: "場面の足が2つある時は", "add4": "中央銀行は、米の利上げは円安", "add8": "隣り合う2本の足の山谷は", "add9": "抜けた後、帯の外で1本閉じれば", "A27": "比べる形も、日ごとと4週ごと",
+}
+# items_text の数のうち、仮の数でない物(理由つき)
+NOT_ASSUMP = [
+    (r"20(15|19|2\d)(年|週)?|0?0|07|03|0分", "日付・時刻・足の区切り"),
+    (r"2869(場面)?|2892|112|360|610|2226|1286|33|367|9585|2697|2460|2753|139|138|89|1180|387", "場面や行を数えた数"),
+    (r"162|151\.452", "例として書いた値段"),
+    (r"100倍", "円から pips への書き直し"),
+    (r"0\.000000001円?|0\.000001円", "計算の誤差の遊び"),
+    (r"1度", "確かめた回数"),
+    (r"800|200|600|2\.0|0\.01|0\.03円?|0本|2個|23本|499本|35分|11本|0\.3本", "一覧に別の書き方がある(800本・200本・2倍・1pip・3pips・24本・500本・5〜35分・左右5本・0.3)か、条件の向きの数"),
+]
+# 文で読んで、一覧に無かった決め: (items_text の名前, 行, 何の数, 一覧にあれば当たる言葉)
+BY_HAND = [
+    ("line", 14, "同じ抜けとまとめる値段差 0.0006 未満", r"0\.0006|0\.06 ?pips"),
+    ("line", 15, "帯の元: 直近60本(4時間)・240本(1時間)、0.5×ATR 以内は同じ帯、3pips 未満なら±1.5pips", r"1\.5 ?pips"),
+    ("line", 23, "触れのまとまりは6時間ぶん", r"6時間"),
+    ("line", 25, "2.0×ATR 離れないと同じ1回", r"離れ.{0,20}(2倍|2本分)"),
+    ("line", 26, "抜けの回数は2時間ぶんで1回", r"抜け.{0,30}2時間"),
+    ("pattern", 31, "旗の柱は 0.8ATR の骨組み・170本前から", r"0\.8|170本"),
+]
+UNIT = r"(pips?|%|円|本|回|週|日分|日|年|倍|か月|時間|分|点|度|個|場面|分の\d+)"
+
+
+def tok(s):
+    s = re.sub(r"`[^`]*`|(?:決まり|決め|規則) ?\d+(?:・\d+)*|\d{4}-\d\d-\d\d[T ]?[\d:]*|(?<![\d.])[A-Za-z_]+\d[\w.]*|\d+ ?分足|\d+ ?時間足", "", s).replace(",", "")
+    return {m[1] + (m[2] or "").replace("pips", "pip") for m in re.finditer(r"(\d+(?:\.\d+)?) ?" + UNIT + "?", s)}
+
+
+def items_check(paper):
+    """items_text の全部の表の数が一覧(紙・細かい一覧・ASSUMPTIONS_v6)のどこかにあるか。字が同じかで見るので、同じ数の別の決めは見落とす。"""
+    have = tok(paper + "\n" + "\n".join((D / "ASSUMPTIONS_v6.csv").read_text(encoding="utf-8").splitlines()[1:]))
+    out, files = [], {}
+    for f in sorted(D.glob("items_text_*.csv")):
+        name = f.stem[len("items_text_"):]; files[name] = list(csv.DictReader(f.open(encoding="utf-8-sig")))
+        for i, r in enumerate(files[name], 1):
+            for t in sorted(tok(r["文"]) - have):
+                why = next((w for pat, w in NOT_ASSUMP if re.fullmatch(pat, t)), "")
+                out.append(dict(表=name, 行=i, 項目=r["項目"], 数=t, 分け="仮の数でない" if why else "一覧に無い", 理由=why))
+    for name, i, what, pat in BY_HAND:
+        if not re.search(pat, paper):
+            out.append(dict(表=name, 行=i, 項目=files[name][i - 1]["項目"], 数=what, 分け="一覧に無い", 理由="文で読んで確かめた"))
+    return out, len(files)
+# 決め 51〜66 がプログラムに入っているか: 番号 -> (分け, 行を探す (ファイル, 正規表現) の並び, ひとこと)
+IMPL = {
+    51: ("入っている", [(S + "step_gb4_roleD.py", r"^def judge\(")], "日足の帯に順の決まりを全部当てている"),
+    52: ("入っている(K40 の足だけ)", [(S + "step_gb4.py", r"^def exact_bar\(")], "K24・K41 の足の比べ方は確かめていない"),
+    53: ("入っている", [(S + "step_fs12.py", r"^def choose\(")], ""),
+    54: ("入っている", [(S + "step_fs12.py", r"^def inside54\(")], ""),
+    55: ("入っている", [(S + "step_fs12.py", r"^def reverse55\(")], ""),
+    56: ("入っている", [(S + "step_tr3_cols.py", r"決め56"), (S + "step_tr3_cols.py", r"^def broken_of\(")], "三角の平らな辺は答えが変わらない理由を控えで扱う"),
+    57: ("入っている", [(S + "step_tr3_cols.py", r"^def k57_one\(")], ""),
+    58: ("入っている(K20 だけ)", [(S + "step_tr3_cols.py", r"^def within_n\(")], "K18・K28 が同じ部品かは確かめていない"),
+    59: ("入っている(区切りは変えない)", [("v4/code/v4.py", r'D\["end"\] = D\.t \+ pd\.Timedelta\("22h"\)')], "替わる行の数は一覧に書いた"),
+    60: ("入っている", [(S + "step_fs12.py", r"決め 60")], ""),
+    61: ("入っている", [(S + "step_tr3_cols.py", r"^def patch_tie\("), (S + "step_tr3_cols.py", r"^def patch_int\(")], ""),
+    62: ("プログラムの直しではない(文に足すだけ)", [], "足した文とコードが同じかは確かめていない"),
+    63: ("入っている", [(S + "step_gb4.py", r"# 決め63"), (S + "step_gb4_roleD.py", r"^def prior\(")], ""),
+    64: ("入っている", [(S + "step_fr7_cols.py", r"# 決め 64")], ""),
+    65: ("作り直し中", [(S + "step_gb4.py", r"# 決め65")], "コードはある。BD が確かめ中"),
+    66: ("作り直し中", [(S + "step_gb4.py", r"^def patch66\(")], "コードはある。BD が確かめ中"),
+}
+
+
+def find(f, pat):
+    for no, line in enumerate((R / f).read_text(encoding="utf-8").splitlines(), 1):
+        m = re.search(pat, line)
+        if m:
+            g = next((x for x in m.groups() if x is not None), None) if m.groups() else ""
+            return no, g
+    return None, None
+
+
+def check_links(links):
+    rows, bad = [], []
+    for key, written, f, pat, want in links:
+        no, got = find(f, pat)
+        ok = no is not None and got == want
+        rows.append(dict(番号=key, 書いた数=written, プログラム=f"{f}:{no}" if no else f, 行の数=got or "", あるはず=want, 照らし="合う" if ok else "違う・行が無い"))
+        if not ok: bad.append((key, written, f, no, got, want))
+    return rows, bad
+
+
+def main():
+    text = (D / "OWNER_SHEET_v6.md").read_text(encoding="utf-8") + (D / "OWNER_SHEET_v6_list.md").read_text(encoding="utf-8")
+    T = text.splitlines()
+    mp = list(csv.DictReader((D / "owner_sheet_v6_map.csv").open(encoding="utf-8")))
+    for r in mp: assert T[int(r["紙の行"]) - 1] == r["紙の文"], ("対応表の行が紙と違う", r["紙の行"])
+    # v5 から来た行: プログラムの数と表の数を取り直す
+    counts = O.counts(); old_bad = []; np_, nc = 0, 0
+    asm = list(csv.DictReader((D / "owner_sheet_v6_assump.csv").open(encoding="utf-8")))
+    ai = sum(a["分け"].startswith("AI") for a in asm); own = dict(n_all=str(len(asm)), n_ai=str(ai), n_doc=str(len(asm) - ai))
+    for r in mp:
+        for k, v in re.findall(r"(\w+)=([^@]+)@\S+", r["プログラム"]):
+            np_ += 1; got = O.prog(k)[0]
+            if got != v or v not in r["紙の文"]: old_bad.append((r["紙の行"], k, v, got))
+        for k, v in re.findall(r"(\w+)=([\d,]+)", r["数の出どころ"]):
+            if k in counts:
+                nc += 1
+                now = own.get(k, counts[k][0])
+                if now != v: old_bad.append((r["紙の行"], k, v, now))
+    links = LINKS
+    if "--break" in sys.argv: links = [(k, w, f, p, want + "9" if k == "A25" else want) for k, w, f, p, want in LINKS]
+    rows, bad = check_links(links)
+    where = []
+    new_id = {n: f"V{j:02d}" for j, (n, *_x) in enumerate(V6.NEW, 10)}
+    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回"]:
+        a = WHERE.get(key)
+        hit = [(i, s) for i, s in enumerate(T, 1) if a and a in s]
+        assert not a or hit, ("紙にこの文が無い", key, a)
+        st, refs, memo = IMPL.get(key, ("", [], "")) if isinstance(key, int) else ("", [], "")
+        lines = []
+        for f, pat in refs:
+            no, _g = find(f, pat); assert no, ("プログラムの行が無い", key, f, pat); lines.append(f"{f}:{no}")
+        vid = new_id.get(key, f"V{int(key[3:]):02d}" if str(key).startswith("add") else "")
+        assert not vid or any(x["仮のid"] == vid for x in asm), vid
+        where.append(dict(番号=key, 仮のid=vid, 紙の行=hit[0][0] if hit else "", 紙の文=hit[0][1].strip()[:80] if hit else "無し", プログラム入り=st, プログラムの行=" ".join(lines), ひとこと=memo))
+    print("v5 からの行: プログラムの数", np_, "表の数", nc, "違い", len(old_bad), old_bad[:5])
+    print("足した物とプログラムの行", len(rows), "違い", len(bad), bad)
+    items, nf = items_check(text)
+    miss = [x for x in items if x["分け"] == "一覧に無い"]
+    print("items_text の表", nf, "一覧に無い数", len(miss), "(仮の数でないと分けた", len(items) - len(miss), ")")
+    for x in miss: print("  ", x["表"], x["行"], x["項目"], x["数"])
+    print("紙に無い番号", [w["番号"] for w in where if w["紙の文"] == "無し"])
+    if "--break" in sys.argv:
+        print("わざと変えた数で止まった" if bad else "止まらなかった"); sys.exit(0 if bad else 1)
+    for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items)):
+        with (D / f).open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(data[0])); w.writeheader(); w.writerows(data)
+    # gb4 は作り直し中なので、無い数があっても止めない
+    sys.exit(1 if bad or old_bad or any(x["表"] != "gb4" for x in miss) else 0)
+
+
+if __name__ == "__main__":
+    main()

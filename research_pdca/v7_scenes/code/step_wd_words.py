@@ -1,7 +1,7 @@
 """実験。観測専用 / READY通知不可 / 売買未使用。手順WD: 45項目の理由を、人が読める言葉(80字まで)にする。勝ち負けは読まない。
 
 python -B step_wd_words.py [つないだ表.csv.gz]
-  -> tables/step_wd_words.csv.gz(id・項目・答え・理由_言葉)、違いと値が無い物の一覧を画面に出す。
+  -> tables/step_wd_words_v3.csv.gz(id・項目・答え・理由_言葉)、違いと値が無い物の一覧を画面に出す。
 答えは変えない。表を渡すと、答え・理由・内訳はその表の列(K??, K??_理由, K??_内訳)を使う。
 """
 import collections
@@ -99,6 +99,9 @@ def k01(c):
     return f"材料は味方が逆より多いと○。{c.side}に{body}(味方{good}・逆{bad}){mark(c.a('K01'))}", again
 
 
+K02H = "その日の危ない予定の記録がそろっているかを見る決まり。"
+
+
 @item("K02")
 def k02(c):
     a = c.a("K02"); t = c.text("K02")
@@ -107,12 +110,12 @@ def k02(c):
         if m and w:
             d = pd.Timestamp(w[1]); org = {"BOJ": "日銀", "FED": "米連銀", "FRB": "米連銀", "MOF": "財務省"}.get(m[1], m[1])
             who = re.sub(r",.*", "", m[2]).strip()
-            return f"危ない予定は時刻で避ける決まり。{d.month}/{d.day}の{org}({who[-16:]})の話は時刻が不明{mark(a)}", a
+            return f"{K02H}{d.month}/{d.day}の{org}({who[-16:]})の話は時刻が不明{mark(a)}", a
         c.miss("K02", "時刻不明の発言の中身")
-        return f"危ない予定は時刻で避ける決まり。時刻の分からない発言がある{mark(a)}", a
+        return f"{K02H}時刻の分からない発言がある{mark(a)}", a
     if a == OK:
-        return f"危ない予定の表で避ける決まり。{jst_of_entry(c)}は指標と発言の記録がこの日を覆う{mark(a)}", a
-    return f"危ない予定の表で避ける決まり。この日は記録が覆っていない{mark(a)}", a
+        return f"{K02H}{jst_of_entry(c)}は指標と発言の記録がこの日を覆う{mark(a)}", a
+    return f"{K02H}この日は記録が覆っていない{mark(a)}", a
 
 
 def jst_of_entry(c):
@@ -196,6 +199,7 @@ def k08(c):
     again = h[0] == want and not against(h) if wait else not against(d) and not against(h) and want in (d[0], h[0])
 
     def s(x): return f"{x[0]}(形{x[1].split('・')[0]})"
+    if wait: return f"{head}{c.side}。日足は様子見かレンジなので4時間足だけで決める:{s(h)}{mark(a)}", yn(again)
     return f"{head}{c.side}で日足の流れ{s(d)}・4時間足{s(h)}{mark(a)}", yn(again)
 
 
@@ -232,8 +236,8 @@ def k13(c):
         m = re.search(r"6つの足の並び: (\S+)", t)
         if m: v = list(zip(("週", "日", "4時間", "1時間", "15分", "5分"), m[1].split("・")))
     if len(v) < 6: c.miss("K13", "6つの足の形")
-    body = "・".join(f"{n.replace('時間', 'h').replace('分', 'm')}{x}" for n, x in v)
-    return f"高安の並びで足ごとに形を分ける決まり。{body}{mark(a)}", yn(len(v) == 6) if v else None
+    body = "・".join(f"{n.replace('時間', 'h').replace('分', 'm')}{x.replace('を下へ抜けた', '下抜け').replace('を上へ抜けた', '上抜け')}" for n, x in v)
+    return f"形は問わず、日・4h・1h・15mに山谷が2つずつあれば○。記録:{body}{mark(a)}", yn(len(v) == 6) if v else None
 
 
 @item("K14")
@@ -287,6 +291,12 @@ def k18(c):
 @item("K20")
 def k20(c):
     a = c.a("K20"); t = c.why("K20")
+    if "前のまま" in t: t = c.X["dq"].get(c.i, {}).get("理由", "") or t              # 数え直していない行は元の数えの文
+    q = c.X["dq"].get(c.i) or c.X["dqt"].get(c.i) or {}
+    if "前のまま" in t and a == OK and q.get("本数") == "0": return f"足した条件で要る線を消さない決まり。入る値段のそばで消えた線は0本{mark(a)}", OK
+    n = re.search(r"消えた線 (\d+) 本のうち入る値段のそば (\d+) 本", t)
+    if n and a in (OK, NG):
+        return f"足した条件で要る線を消さない決まり。消えた線{n[1]}本のうち入る値段のそばは{n[2]}本{mark(a)}", yn(n[2] == "0")
     if a == NA: return "足した条件で要る線を消さない決まり。この行は線を引き直さないので当てない→対象外", NA
     if a == "数えない": return "主の数え方でも予備の数え方でも落ちた行。答えは要らない→数えない", a
     m = re.search(r"(\d+分足|\d+時間足)の線 (\d{4}-\d\d-\d\d \d\d:\d\d)\(UTC\) ([\d.]+) → .*?今の線の値段 ([\d.]+).*?そういう線は(\d+)本", t)
@@ -358,6 +368,15 @@ def k23(c):
 @item("K24")
 def k24(c):
     a = c.a("K24"); t = c.why("K24")
+    m = re.search(r"線 ([\d.]+) を (\d\d)-(\d\d) (\d\d:\d\d) に抜け始め", t)      # step_fr6_cols の形。時刻は日本時間のまま
+    if m:
+        head = f"帯へ戻るのを待つ決まり。{m[1]}を{int(m[2])}/{int(m[3])} {m[4]}抜け始め、"
+        r2 = re.search(r"(\d\d)-(\d\d) (\d\d:\d\d) の(?:帯の外で閉じた)?([^で]+?)で返した", t)
+        if r2: return f"{head}{int(r2[1])}/{int(r2[2])} {r2[3]}に{r2[4].split('・')[0]}で返した{mark(a)}", OK
+        if "反転の足が無い" in t: return f"{head}帯へ戻ったが反転の足が無い{mark(a)}", NG
+        if "まだ確かめの足" in t: return f"{head}抜けを確かめる足がまだ無い{mark(a)}", WAIT
+        if "戻った足が無い" in t: return f"{head}帯へはまだ戻っていない{mark(a)}", WAIT
+        if "一度も付いていない" in t: return f"{head}帯の外で終値がまだ付いていない{mark(a)}", WAIT
     m = re.search(r"線 ([\d.]+) を (\d\d)-(\d\d) (\d\d:\d\d) に抜けて .*?。([\d.]+) pips 離れ(.*) → ", t)
     if m:
         px, mo, dy, hm, far, rest = m.groups(); when = f"{int(mo)}/{int(dy)} {hm}"
@@ -436,6 +455,11 @@ def k27(c):
 @item("K28")
 def k28(c):
     a = c.a("K28"); t = c.text("K28"); head = "線は実体がATR0.3本以上外で閉じ次の足も同じ向きで抜け。"
+    new = c.why("K28") or c.X["fr6"].get(c.i, {}).get("K28_文", "")                    # 抜けの始まりから作り直した文(時刻は UTC)
+    m = re.search(r"外へ出た足 (\S+?)、決めた足 (まだ無い|[\dT:-]+)", new)
+    if m:
+        if m[2] == "まだ無い": return f"{head}{jst(m[1])}に外へ出たが、確かめの足がまだ無い{mark(a)}", None
+        return f"{head}{jst(m[1])}に外へ出て{jst(m[2])}の足で決まった{mark(a)}", OK if a == OK else None
     m = re.search(r"抜け幅(-?[\d.]+)pips=5分ATRの(-?[\d.]+)倍", t)
     if m and "届いた足は無い" in t:
         return f"0.3ATR以上外で閉じて抜け。線の外の足は{m[1]}pips={m[2]}本分で届かない{mark(a)}", NG
@@ -452,9 +476,17 @@ def k28(c):
     c.miss("K28", "抜け幅"); return f"{head}{mark(a)}", None
 
 
+def axes(c):
+    """3つの軸の ○×(戻りの帯・型・役割の線)。表に 3 つそろっていなければ空。"""
+    v = [c.got.get(k, {}).get(c.i, "") for k in ("ax_fib", "ax_pat_m162", "ax_flip")]
+    return f"戻りの帯{v[0]}・型{v[1]}・役割の線{v[2]}で、" if all(x in (OK, NG) for x in v) else ""
+
+
 @item("K29")
 def k29(c):
     a = c.a("K29"); t = c.why("K29")
+    n = re.search(r"根拠の軸 (\d) 個", t)
+    if n: return f"帯・型・役割の線の3つがそろう決まり。{axes(c)}そろったのは{n[1]}/3{mark(a)}", yn(n[1] == "3")
     m = re.search(r"軸(\d)/3\(戻りの帯([○×])・型([○×])・役割の線([○×])", t)
     if not m: c.miss("K29", "3つの軸"); return f"戻りの帯・型・役割の線の3つがそろう決まり{mark(a)}", None
     return f"帯・型・役割の線の3つがそろう決まり。帯{m[2]}型{m[3]}線{m[4]}で{m[1]}/3{mark(a)}", yn(m[1] == "3")
@@ -463,6 +495,8 @@ def k29(c):
 @item("K30")
 def k30(c):
     a = c.a("K30"); t = c.why("K30")
+    n = re.search(r"根拠の軸 (\d) 個", t)
+    if n: return f"3軸が2つ以上で候補の決まり。{axes(c)}そろったのは{n[1]}/3{mark(a)}", yn(int(n[1]) >= 2)
     m = re.search(r"軸(\d)/3\(戻りの帯([○×])・型([○×])・役割の線([○×])", t)
     if not m: c.miss("K30", "3つの軸"); return f"軸が2つ以上で候補の決まり{mark(a)}", None
     return f"3軸が2つ以上で候補。戻りの帯{m[2]}・型{m[3]}・役割の線{m[4]}で{m[1]}/3{mark(a)}", yn(int(m[1]) >= 2)
@@ -560,6 +594,11 @@ def k34(c):
 @item("K36")
 def k36(c):
     a = c.a("K36"); t = c.why("K36"); head = "抜けた支え抵抗が逆の役で働く決まり。"
+    old = c.X["fw"].get(c.i, {})
+    if not t and old.get("K36_turn") == a: t = old.get("理由", "")              # 答えが変わっていない行は元の理由の文
+    if t == "抜け返された": return f"抜けた帯が逆の役で働く決まり。抜けた後、反対へ抜け返された{mark(a)}", NG
+    if not t or ("帯が無い" in t and a != NG):
+        c.miss("K36", "答えを替えた行の理由の文"); return f"{head}答えを作り直した行で、理由の文がまだ無い{mark(a)}", None
     m = re.search(r"帯([\d.]+)〜([\d.]+)\((\w+?足)\)", t)
     if "帯が無い" in t:
         n = re.search(r"入る時刻の5分足の終値\)([\d.]+)", t)
@@ -638,7 +677,13 @@ def k40_src(c):
 
 @item("K40")
 def k40(c):
-    a = c.a("K40"); head = "根拠の帯の中で反転の足が出てから入る決まり。"
+    a = c.a("K40"); head = "根拠の帯の中で反転の足が出てから入る決まり。"; t = c.why("K40"); h2 = "帯の中で反転の足が出てから入る決まり。"      # step_gb2_cols の形
+    m = re.search(r"(\d{4}-\d\d-\d\dT\d\d:\d\d)\(UTC\)の(?:\d+分足)の(.+?)が(.+?)\(([\d.]+)〜([\d.]+)\)に触れた", t)
+    if m: return f"{h2}{jst(m[1])}の{m[2].split('・')[0]}が{m[3]}{m[4]}〜{m[5]}に触れた{mark(a)}", OK
+    new = {"反転の足はあるが根拠の帯・線に触れない": "反転の足はあるが帯や線に触れていない", "反転の足が無い": "見た足に反転の足が無い", "触れたが終値が反対側": "帯に触れたが終値が反対側",
+           "見る足が無い": "見る足が無い", "根拠の帯・線が1つも無い": "根拠の帯も線も無い", "入る時刻までに戻りが無い": "入る時刻までに線へ戻っていない"}
+    for k, v in new.items():
+        if t.startswith(k): return f"{h2}{v}{mark(a)}", NG if k != "根拠の帯・線が1つも無い" else UNK
     pre, why, t, kind, band, px = k40_src(c)
     head = "帯の中で反転の足が出てから入る決まり。" + pre
     if a == OK and t:
@@ -654,6 +699,11 @@ def k41(c):
     a = c.a("K41"); t = c.why("K41") or ""
     m = re.search(r"K41_source=(\S*) K41_bar_t=(\S*) K41_name=(\S*)", t)
     head = "確かめの足は名前と形が決まった物を使う決まり。"
+    n = re.search(r"見た足: (\S+?)\((\d+) 本\)。(?:(\S+) の (\S+) → ○|数える形の足が無い)", t)      # step_fr6_cols の形
+    if n:
+        place = {"K24の戻りの足": "戻りの足", "K40の足": "帯の中の足", "今の足": "今の足"}.get(n[1], "足")
+        if n[3]: return f"{head}{place}は{jst(n[3])}の{n[4].split('・')[0]}{mark(a)}", OK
+        return f"{head}{place}{n[2]}本に名前の付く形が無い{mark(a)}", NG
     if not m: c.miss("K41", "足の名前"); return f"{head}{mark(a)}", None
     src, when, name = m.groups()
     place = {"K24の戻りの足": "戻りの足", "K40の足": "帯の中の足", "今の足": "今の足"}.get(src, "足")
@@ -682,6 +732,11 @@ def k42(c):
 def k43(c):
     a = c.a("K43"); d = kv(c.det("K43")); head = "戻り1〜2回・深さATR0.3〜1.0で返す決まり。"
     if a == NA: return f"{head}抜けた足で入る形で戻りを待たないので当てない→対象外", NA
+    t = c.why("K43"); m = re.search(r"戻った回数 (\d+) 回.*?深さ (-?[\d.]+) 本分", t)      # step_fr6_cols の形
+    if m:
+        dep = float(m[2]); edge = dep in (.3, 1.0)
+        return f"{head}戻り{m[1]}回・深さ{m[2]}本分{'(丸める前は範囲の外)' if edge and a == NG else ''}{mark(a)}", None if edge else yn(m[1] in ("1", "2") and .3 <= dep <= 1.0)
+    if "戻った足がまだ無い" in t: return f"{head}確かめの後、線の帯へ戻った足がまだ無い{mark(a)}", WAIT
     n, dep = d.get("K43_回数", ""), d.get("K43_深さ_ATR", "")
     if not n or not dep: c.miss("K43", "戻りの回数と深さ"); return f"{head}{mark(a)}", None
     edge = float(dep) in (.3, 1.0)
@@ -700,13 +755,28 @@ BB = {"収縮中(歩いていない)": "ボリンジャーの幅が狭まる", "
 
 @item("K45")
 def k45(c):
-    a = c.a("K45"); v = c.vals("K45"); t = c.text("K45")
-    if not v:
-        c.miss("K45", "指標の値"); return f"指標は相場の状態で読み分ける決まり。この行は指標の値が無い{mark(a)}", None
-    again = {"味方": OK, "逆": NG}.get(v["指標"], WAIT if v["状態"] == "スクイーズ" else UNK)
-    bb = BB.get(v["BB"], v["BB"])
-    st = {"スクイーズ": "幅が縮み切った状態", "決まらない": "どの状態とも言えない"}.get(v["状態"], v["状態"])
-    return f"指標は状態で読む決まり。{st}、RSI{v['RSI']}・MACD{v['MACD']}、{bb}で{v['指標']}{mark(a)}", again
+    """決まり(items_text_indi.csv の K45)の通った枝だけを書く。材料は step_wd5_k45.py"""
+    a = c.a("K45"); x = c.X["k45"].get(c.i)
+    if x is None:
+        if a == UNK: return f"指標を読む足が140本に足りないので分からない{mark(a)}", UNK
+        c.miss("K45", "指標の値"); return f"指標の枝の材料が無い{mark(a)}", None
+    st, tf, want = x["状態"], x["足"], x["枝の答え"]
+    if st == "スクイーズ": return f"{tf}足:帯の幅が直近120本の下から2割以内(縮み切り)なので待つ{mark(a)}", want
+    if st == "不明": return f"{tf}足:トレンドでもレンジでもなく、状態が決まらないので分からない{mark(a)}", want
+    d = int(x["MACD差"])
+    if st == "レンジ":
+        if x["RSI帯"] != "真ん中":
+            return f"{tf}足はレンジ({c.side})。RSI{x['RSI']}は{x['RSI帯']}なので逆向きに読む{mark(a)}", want
+        pos = {1: "上", -1: "下", 0: "同じ所"}[d]
+        return f"{tf}足はレンジ({c.side})。RSI{x['RSI']}は真ん中なのでMACDで見る。MACDが合図線の{pos}{mark(a)}", want
+    side = {1: "上", -1: "下", 0: "同じ"}[int(x["終値の側"])]; slope = {1: "上向き", -1: "下向き", 0: "横ばい"}[int(x["平均の向き"])]
+    head = f"{tf}足はトレンド。終値は20本平均の{side}・平均は{slope}・MACD3つ中{x['MACD味方数']}つが{c.side}向き"
+    ma = c.sg * int(x["終値の側"]) > 0 and c.sg * int(x["平均の向き"]) > 0
+    macd = int(x["MACD味方数"]) >= 2
+    if ma and macd and x["逆の帯歩き"] == "1": tail = "。逆の帯の外を歩くので分からない"
+    elif ma != macd: tail = "。片方だけで分からない"
+    else: tail = mark(a)
+    return head + tail, want
 
 
 def marks8(t):
@@ -718,7 +788,7 @@ def marks8(t):
 def k47(c):
     a = c.a("K47"); t = c.why("K47"); m = marks8(t)
     if not m: c.miss("K47", "8項目の数"); return f"8項目を味方・逆・不明で記録する決まり{mark(a)}", None
-    return f"入る前に8項目を味方・逆・不明で記録する決まり。味方{m[1]}・逆{m[2]}・不明{m[3]}{mark(a)}", yn(sum(map(int, m.groups())) == 8)
+    return f"入る前に8項目を味方・逆・不明で記録する決まり。8つとも記録(味方{m[1]}・逆{m[2]}・不明{m[3]}){mark(a)}", yn(sum(map(int, m.groups())) == 8)
 
 
 @item("K48")
@@ -755,13 +825,14 @@ def k49(c):
 @item("K50")
 def k50(c):
     a = c.a("K50"); t = c.why("K50")
-    q = dict(re.findall(r"問(\d)=(○|×|分からない)", t))
+    q = dict(re.findall(r"問(\d)=(○|×|まだ|分からない)", t))
     names = {"1": "流れ", "2": "支える線", "3": "上下の足", "5": "反転の足", "6": "損切り場所"}
     head = "6問に×があれば待つ決まり(指標の問は記録だけ)。"
     if len(q) < 6: c.miss("K50", "6問の答え"); return f"{head}{mark(a)}", None
     ng = [names[k] for k in names if q[k] == NG]; un = [names[k] for k in names if q[k] == UNK]
-    again = NG if ng else UNK if un else OK
-    body = f"×は{'・'.join(ng)}" if ng else f"不明は{'・'.join(un)}" if un else "5問とも○"
+    wait = [names[k] for k in names if q[k] == WAIT]
+    again = NG if ng else WAIT if wait else UNK if un else OK
+    body = f"×は{'・'.join(ng)}" if ng else f"まだは{'・'.join(wait)}" if wait else f"不明は{'・'.join(un)}" if un else "5問とも○"
     return f"{head}{body}{mark(a)}", again
 
 
@@ -788,6 +859,16 @@ def k53(c):
 @item("K54")
 def k54(c):
     a = c.a("K54"); v = c.vals("K54"); head = "固定幅だけの損切りは不可。"
+    x = c.X["k54mark"].get(c.i)
+    if x:                                        # 目印を越えていた行(PREREG_clean 50 行目)。step_wd4_k54mark.csv
+        mk, end = float(x["目印"]), float(x["一番端"])
+        hill, broke = ("谷", "割った") if c.sg > 0 else ("山", "越えた")
+        return f"目印の{hill}{mk:.3f}を{broke}ので、その先の一番端{end:.3f}の1pip外{c.sl:.3f}が損切り{mark(a)}", yn(c.sg * (end - c.sl) > 1e-9)
+    x = c.X["k54add"].get(c.i)
+    if not v and x:                                                    # 後で足した 4 行(step_wd3_k54add)
+        px, when = float(x["元の値段"]), jst(x["元の5分足"])
+        if x["元は確定した5分足の山谷"] == OK: return f"{head}損切り{c.sl:.3f}は{when}の山谷{px:.3f}の外{mark(a)}", yn(c.sg * (px - c.sl) > 1e-9)
+        return f"{head}損切り{c.sl:.3f}は{when}の足の端{px:.3f}の外。山谷はまだ未確定{mark(a)}", None
     if not v:
         c.miss("K54", "損切りの元の山谷の値段・時刻"); return f"{head}損切り{c.sl:.3f}の元の山谷の記録が無い{mark(a)}", None
     px = float(v["山谷の値段"])
@@ -860,7 +941,7 @@ def gate(rows):
 
 # 文の値を読む表。答え・理由の表は join が決める。表が新しくなったらここを直す
 SRC = dict(bn="step_bn_items2", bg="step_bg2_table", dl="step_dl_detail", bf3="step_bf3_table", fo="step_fr5_brk",
-           cx="step_cx2b_cols", m="step_dw7_main", fg="step_fg_k40", gb="step_gb_dep")
+           cx="step_cx2b_cols", m="step_dw7_main", fg="step_fg_k40", gb="step_gb_dep", dq="step_dq2_k20", fr6="step_fr6_cols", fw="step_fw_k36why", dqt="step_dq2_k20_tri")
 
 
 def load(argv):
@@ -873,11 +954,45 @@ def load(argv):
     return got, bad
 
 
+OUT = TAB / "step_wd_words_v3.csv.gz"
+SHA = TAB / "step_wd_words_v3_sha.csv"
+
+
+def sha(p):
+    import hashlib
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def check():
+    """文を作った時の表と今の表が同じか。違えば止まる(古い表で作った文を使わない)"""
+    if not SHA.exists(): sys.exit("止める: sha の記録が無い。作り直す")
+    old = [x.split(",") for x in SHA.read_text().splitlines()[1:]]
+    ng = [n for n, h in old if not (HERE / n).exists() or sha(HERE / n) != h]
+    if ng: sys.exit("止める: 文を作った後に変わった表・文がある " + " ".join(ng))
+    print("sha 一致", len(old), "個")
+
+
 def main(argv):
+    if argv == ["--check"]: return check()
+    import subprocess
+    for f in ("step_wd4_k54mark.py",):                             # K54 の材料を今の表で作り直す
+        subprocess.run([sys.executable, "-B", "-"], input=(HERE / "code" / f).read_text(), text=True, cwd=HERE / "code", check=True)
+    read0, seen = pd.read_csv, {}
+
+    def read1(p, *a, **k):                                           # 読んだ表の sha を控える
+        if isinstance(p, (str, Path)) and Path(p).resolve().is_relative_to(HERE): seen.setdefault(Path(p).resolve(), sha(p))
+        return read0(p, *a, **k)
+    pd.read_csv = read1
     got, bad = load(argv)
+    spn = importlib.util.spec_from_file_location("wd_new", HERE / "code/step_wd6_new.py"); N = importlib.util.module_from_spec(spn); spn.loader.exec_module(N)
+    newT = N.load(TAB); N.apply(got, newT); N.register(F, sys.modules[__name__])
     X = dict({k: rd(n) for k, n in SRC.items()}, v={})
+    X["new"] = newT
+    X["k54add"] = {r["id"]: r for r in pd.read_csv(TAB / "step_wd3_k54add.csv", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     for r in pd.read_csv(TAB / "step_wd2_values.csv.gz", comment="#", dtype=str, keep_default_na=False).itertuples():
         X["v"].setdefault((r.id, r.項目), {})[r.値の名前] = r.値
+    for key, fn in (("k54mark", "step_wd4_k54mark.csv"),):
+        X[key] = {r["id"]: r for r in pd.read_csv(TAB / fn, comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     sp9 = importlib.util.spec_from_file_location("wd_fs9", HERE / "code/step_fs9_read.py"); FS9 = importlib.util.module_from_spec(sp9); sp9.loader.exec_module(FS9)
     ids = list(got["K01"])
     rows, diff, nochk = [], collections.defaultdict(list), collections.Counter()
@@ -887,6 +1002,9 @@ def main(argv):
             if i not in got.get(k, {}):
                 MISS[(k, "答えそのもの(つなぎの表に無い)")].add(i)
                 rows.append((i, k, "", "答えがまだ無いので理由も書けない")); continue
+            if not got[k][i]:                                   # 作り直しの途中で答えが空の行
+                MISS[(k, "答えが空")].add(i)
+                rows.append((i, k, "", "答えを作り直している途中で、まだ空")); continue
             s, again = f(c)
             if k == "K22" and c.tri and re.search(FS9.TYPE, s): s = re.sub(FS9.TYPE, FS9.tri(i), s)
             s = plain(re.sub(r"\s+", " ", s).strip())
@@ -895,11 +1013,15 @@ def main(argv):
             elif again != got[k][i]: diff[(k, got[k][i], again)].append(i)
     gate((i, k, s) for i, k, _a, s in rows)
     out = pd.DataFrame(rows, columns=["id", "項目", "答え", "理由_言葉"])
-    with open(TAB / "step_wd_words.csv.gz", "wb") as fh:
+    ch = [str(p.relative_to(HERE)) for p, h in seen.items() if sha(p) != h]
+    if ch: sys.exit("止める: 作っている間に表が書き替わった " + " ".join(ch))
+    with open(OUT, "wb") as fh:
         import gzip
         with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as z:
             head = "# 実験。観測専用 / 売買未使用。手順WD。45項目の理由を読める言葉にした。答えは変えていない。勝ち負けは無い。作り方 code/step_wd_words.py\n"
             z.write((head + out.to_csv(index=False)).encode())
+    for f in [HERE / "code" / n for n in ("step_wd_words.py", "step_wd6_new.py")] + [OUT]: seen[f.resolve()] = sha(f)
+    SHA.write_text("file,sha256\n" + "".join(f"{p.relative_to(HERE)},{h}\n" for p, h in sorted(seen.items())))
     names = re.compile(r"step_|K\d\d|\.csv|_[a-z]{2,}|列")
     empty = out[(out.理由_言葉.str.len() < 12)]
     named = out[out.理由_言葉.str.contains(names)]

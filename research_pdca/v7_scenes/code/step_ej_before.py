@@ -31,7 +31,8 @@
   仮3 p の線が文に無い: ホルムの後の p が 0.05 より小さいことも条件にする(PREREG_ROYAL1 の項目の比べと同じ)。
       p の線を使わない字面どおりの読みは judge の「字面の読み」の列に並べて出す(判定には使わない)。
   仮4 p の出し方: PREREG_ROYAL1 の「項目ごとの比べ」と、それを実装した step_ed_report.item_compare に合わせる。
-      終わった回の入った日(UTC。日付の順)を単位に 10,000 回選び直し(np.random.RandomState、種 20270102)、
+      追記 27:終わった回の入った日(UTC)と 4 週のまとまりを単位に 10,000 回ずつ選び直し(種 20270102)、確率は大きい方・90% 幅は広い方(step_boot2)。
+      各組が各年 30 回・週が 20 に足りなければ出さない。
       p = 2×min((差≤0 の回+1)/(B+1), (差≥0 の回+1)/(B+1))。前後 2 年を合わせて 1 つ。
   仮5 判定は e2_j3〜e2_j6 の 4 列(e2_j1・e2_j2 は表にだけ出す)。ホルムの数は、p が出ない列があっても 4 のまま。
       e2_j5 は step_ej_j5c の新しい答え(決め 46: 高値は今の抜けの始まりの足まで・戻しは高値の後だけ・戻し÷上げ < 0.5 を 0.001 円の整数で比べる。ちょうど半分は ×)。
@@ -47,8 +48,8 @@
 python -B step_ej_before.py test            作り物の試験(1 分以内)
 python -B step_ej_before.py fp 開始 終了    仕込まない時に「差があるように見える」と出る回数(試行の番号の範囲。合わせて 0〜300)
 """
+import importlib.util
 import sys
-from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -66,6 +67,8 @@ YEARS = ("前の1年", "後の1年")
 MARKS, UNK = ("○", "×"), "分からない"
 TERCILES = ("下", "中", "上")
 BOOT, SEED, ALPHA, MIN_N = 10000, 20270102, .05, 30        # 仮3・仮4(30 は決まりの文)
+_sp2 = importlib.util.spec_from_file_location("ej_boot2", Path(__file__).resolve().parent / "step_boot2.py")
+B2 = importlib.util.module_from_spec(_sp2); _sp2.loader.exec_module(B2)
 SEEN, UNDECIDED = "差があるように見える", "まだ決められない"
 ENTER = ("入る", "e0 の前にそろっていた")
 
@@ -146,28 +149,19 @@ def _holm(p):
     return out
 
 
-@lru_cache(maxsize=64)
-def _draws(D, boot, seed):
-    """日の選び直しの重み(同じ日数・回数・種なら同じ物を使い回す)。"""
-    W = np.random.RandomState(seed).multinomial(D, np.full(D, 1 / D), size=boot).astype(float)
-    W.setflags(write=False)
-    return W
-
-
 def judge(tab, boot=BOOT, seed=SEED):
-    """table() の結果 -> 列ごとに 差(○-× / 上-下)・p・ホルム・判断。日(UTC)をまとまりに選び直す。"""
+    """table() の結果 -> 列ごとに 差(○-× / 上-下)・p・ホルム・判断。日(UTC)と 4 週のまとまりを選び直して大きい方(追記 27)。"""
     kept = tab.attrs.get("ej")
     stop_if(kept is None, "table() が返した表ではない")
     z, cols = kept.rows, [c for c in kept.kinds if c not in NOT_TESTED]
-    days, code = np.unique(z.day.values, return_inverse=True); D = len(days)
-    W = _draws(D, boot, seed) if D else None
+    times = pd.to_datetime(z.day.values); n_weeks = B2.weeks(times)
     R, year = z.R.values.astype(float), z["年"].values
     rows = []
     for c in cols:
         hi, lo = MARKS if kept.kinds[c] == "印" else ("上", "下")
         groups = MARKS if kept.kinds[c] == "印" else TERCILES
         a, b = (z[c] == hi).values, (z[c] == lo).values
-        r = dict(列=c, 比べる=f"{hi}-{lo}", 差R=np.nan, p=np.nan)
+        r = dict(列=c, 比べる=f"{hi}-{lo}", 差R=np.nan, p=np.nan, p_日=np.nan, p_4週=np.nan, 幅下=np.nan, 幅上=np.nan)
         diffs = []
         for y in YEARS:
             ya, yb = a & (year == y), b & (year == y)
@@ -176,12 +170,9 @@ def judge(tab, boot=BOOT, seed=SEED):
         r["一番少ない組の回数"] = min(int(((z[c] == g).values & (year == y)).sum()) for g in groups for y in YEARS)
         if a.any() and b.any():
             r["差R"] = float(R[a].mean() - R[b].mean())
-            sa, sb = (np.bincount(code, weights=np.where(m, R, 0.0), minlength=D) for m in (a, b))
-            na, nb = (np.bincount(code, weights=m.astype(float), minlength=D) for m in (a, b))
-            NA, NB, SA, SB = (W @ np.column_stack([na, nb, sa, sb])).T      # 重みの表を写さず、1 回の掛け算で出す
-            ok = (NA > 0) & (NB > 0)
-            d = SA[ok] / NA[ok] - SB[ok] / NB[ok]; n = len(d)
-            r["p"] = min(1.0, 2 * min((int((d <= 1e-12).sum()) + 1) / (n + 1), (int((d >= -1e-12).sum()) + 1) / (n + 1)))
+            # 追記 27:日と 4 週のまとまりの大きい方。各組が各年 30 回・週が 20 に足りなければ出さない
+            if r["一番少ない組の回数"] >= MIN_N and n_weeks >= B2.MIN_WEEKS:
+                r.update(B2.two(R, a, b, times, reps=boot, seed=seed))
         r["同じ向き"] = bool(min(diffs) > 1e-12 or max(diffs) < -1e-12) and not np.isnan(diffs).any()   # 仮13
         r["30以上"] = bool(r["一番少ない組の回数"] >= MIN_N)
         rows.append(r)

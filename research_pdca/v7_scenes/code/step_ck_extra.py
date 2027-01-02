@@ -1,13 +1,17 @@
 """実験。観測専用 / 売買未使用。K40 の足の先から帯までの距離と、K24 の帯からの離れた幅を 1 分足(Bid)から数える。勝ち負けは読まない。
 fr6・gb2 のコードは呼ばない(別の計算)。表の時刻だけ使う。時刻は UTC で足の終わり。使う足は入る時刻より前だけ。
-python3 -B code/step_ck_extra.py -> tables/step_ck_extra.csv.gz"""
+python3 -B code/step_ck_extra.py -> tables/step_ck_extra.csv.gz(読む表の名前は step_ck_swap.py。足の置き場は環境変数 OHLC_DIR で替えられる)"""
 import gzip
 import importlib.util
+import os
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-H = Path(__file__).resolve().parents[1]; TAB = H / "tables"; DATA = H.parents[1] / "data/ohlc"; LIMIT = pd.Timestamp("2024-02-01")
+H = Path(__file__).resolve().parents[1]; TAB = H / "tables"; DATA = Path(os.environ.get("OHLC_DIR", H.parents[1] / "data/ohlc")); LIMIT = pd.Timestamp("2024-02-01")
+_sw = importlib.util.spec_from_file_location("step_ck_swap", Path(__file__).resolve().parent / "step_ck_swap.py"); SW = importlib.util.module_from_spec(_sw); _sw.loader.exec_module(SW)
+_mk = importlib.util.spec_from_file_location("step_marks", Path(__file__).resolve().parent / "step_marks.py"); MK = importlib.util.module_from_spec(_mk); _mk.loader.exec_module(MK)
 rd = lambda f: pd.read_csv(TAB / f, comment="#", dtype=str, keep_default_na=False)
 
 
@@ -37,7 +41,8 @@ def main():
     e5 = B["M5"].index.values.astype("datetime64[ns]"); c5 = B["M5"].c.values
     ends = {tf: b.index.values.astype("datetime64[ns]") for tf, b in B.items()}
     T = lambda s: np.datetime64(s, "ns")
-    M = rd("step_dw7_main.csv.gz").set_index("id", drop=False); G = rd("step_gb2_cols.csv.gz").set_index("id"); F = rd("step_fr6_cols.csv.gz").set_index("id")
+    M = rd("step_dw7_main.csv.gz").set_index("id", drop=False); gb = SW.GB; print("K40 の足の表", gb, "戻りの表", SW.FR)   # 名前は step_ck_swap.py。表が替わったら作り直す
+    G = rd(f"{gb}.csv.gz").set_index("id"); F = rd(f"{SW.FR}.csv.gz").set_index("id")
     br = rd("step_fr5_brk.csv.gz").set_index("id")
     it = pd.concat([rd(f"items45_{p}.csv.gz") for p in ("halfyear", "2y_extra")]).set_index("id")
     sl = pd.concat([rd(f"scene_lines_{p}.csv") for p in ("halfyear", "2y_extra")]).drop_duplicates(["after_back_t", "side", "line_id"]).set_index(["after_back_t", "side", "line_id"])
@@ -78,11 +83,12 @@ def main():
         out.append(o)
     X = pd.DataFrame(out); assert len(X) == 2892 and X.id.is_unique
     head = "# 実験。観測専用 / 売買未使用。手順 CK extra(code/step_ck_extra.py)。pips。K40=足の入る向きと逆の端から帯まで(帯の中は 0)。K24=確かめた足の後〜戻りの前の 5 分足の終値が帯の入る側の端から一番離れた幅(正=外)。「確かめた足も含む」の列は、確かめた足の終値も入れた同じ数。勝ち負けは無い。\n"
-    (TAB / "step_ck_extra.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
+    head = MK.write_head(TAB, [(gb, ["K40_足の時刻", "K40_足の分足", "K40_帯_下", "K40_帯_上"]), (SW.FR, ["戻りの始まり", "確かめた足", "帯の幅_pips"])]) + "\n" + head
+    (TAB / f"{SW.EXTRA}.csv.gz").write_bytes(gzip.compress((head + X.to_csv(index=False)).encode(), mtime=0))
     ch = np.array(check)
     print("K40 の距離あり", (X.K40_先からの距離 != "").sum(), "帯の中(0)", (X.K40_先からの距離 == "0.0").sum(), "K24 あり", (X.K24_離れた幅pips != "").sum(), "間の足が無い", len(empty), empty[:5])
     print("線の値の照らし", len(ch), "0.1pips 超の違い", int((ch > 0.0011).sum()), "最大", round(float(ch.max()), 4))
-    K = rd("step_fr6_cols.csv.gz"); ok = K[(K.K24 == "○")].id
+    K = rd(f"{SW.FR}.csv.gz"); ok = K[(K.K24 == "○")].id
     for col in ("K24_離れた幅pips", "K24_離れた幅_確かめた足も含むpips"):
         v = pd.to_numeric(X.set_index("id")[col], errors="coerce").reindex(ok)
         print("K24○の行", len(ok), col, "正でない/空", int((~(v > 0)).sum()), "うち空", int(v.isna().sum()), list(ok[~(v > 0).values])[:8])

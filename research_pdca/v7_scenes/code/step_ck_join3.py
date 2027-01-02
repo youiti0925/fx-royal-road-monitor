@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 import pandas as pd
+
+_sw = importlib.util.spec_from_file_location("step_ck_swap", Path(__file__).resolve().parent / "step_ck_swap.py"); SW = importlib.util.module_from_spec(_sw); _sw.loader.exec_module(SW)
 sys.dont_write_bytecode = True
 TAB = Path(__file__).resolve().parents[1] / "tables"
 PLAN = "step_ck_plan3.csv"
@@ -209,14 +211,15 @@ BEFORE = {}                       # 前の値の列
 LASTP = {}                        # つなぎに使った設定(作り直しの確かめで同じ物を使う)
 WHY = {"K27": "K27_値幅の比+K27_値幅が縮んだ+K27_線の向こうに注文+K27_上の足と同じ向き+K27_step10+K27の足", "K42": "抜けの始まり+前に外で閉じた本数+K42_確認の足の時刻"}
 NEXT = {  # 表: (答えを替える項目, 理由の文だけ替える項目, 値の列)
-    "step_gb2_cols": (("K09", "K31", "K40", "K36", "K29", "K30", "ax_fib", "ax_flip"), (), ("K09_main_届いた物=K09_届いた物_新", "軸_戻り距離pips", "軸_役割の線距離pips=軸_役割の線距離pips_新", "K36_日足の帯も入れる", "ax_flip_日足の帯も入れる", "K30_日足の帯も入れる", "K29_日足の帯も入れる")),      # 後の4つは比べる列
+    SW.GB: (("K09", "K31", "K40", "K36", "K29", "K30", "ax_fib", "ax_flip"), (), ("K09_main_届いた物=K09_届いた物_新", "軸_戻り距離pips", "軸_役割の線距離pips=軸_役割の線距離pips_新", "K36_日足の帯も入れる", "ax_flip_日足の帯も入れる", "K30_日足の帯も入れる", "K29_日足の帯も入れる",
+                      "K36_決め47", "K09_決め47", "K40_決め47", "K30_決め47", "K29_決め47")),      # 日足の帯も と 決め47 は比べる列
     "step_it2_cols": (("K18", "K45"), ("K44",), ()),      # K45 が変わると 2 段目の K47〜K50 も変わる
     "step_fr5_brk": (("K27", "K42"), (), ()),
-    "step_fr6_cols": (("K20", "K24", "K41", "K43"), ("K28",), ()),
-    "step_fs11_cols": (("K25", "K33", "K34", "K38", "K39", "逆の型"), (), ("K38_name", "K38_side", "K38_kind", "K38_dir", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_main", "K33_main_状態", "型の線までATR", "軸_型の値段", "軸_型_距離pips", "軸_型の近さ", "K25_state", "K25_内訳")),
-    "step_tr_k23k22": (("K22", "K23"), (), ()),
-    "step_tr2_k06k01": (("K06", "K01"), (), ("K01_味方の数", "K01_逆の数")),      # K47〜K49 の列は答えに使わず照らすだけ(check_k01)
-    "step_tr_k57": (("K57",), (), ()),                                            # K57_前 はこの表の物(元の step_fr_cols の K57_前 とは別の意味)
+    SW.FR: (("K24", "K28", "K41", "K43"), (), ("K41_name", "K24_cross")),
+    SW.FS: (("K25", "K33", "K34", "K38", "K39", "逆の型"), (), ("K38_name", "K38_side", "K38_kind", "K38_dir", "K38_型の向き", "K38_入る向きと型の向きが同じ", "K38_main", "K33_main_状態", "型の線までATR", "軸_型の値段", "軸_型_距離pips", "軸_型の近さ", "K25_state", "K25_内訳")),
+    "step_tr_k23k22": (("K22",), (), ()),
+    SW.TR4: (("K06", "K01"), (), ("K01_味方の数", "K01_逆の数")),      # K47〜K49 の列は答えに使わず照らすだけ(check_k01)
+    SW.TR3: (("K23", "K57", "K20"), (), ()),      # 決め56〜58。_前 は前の段の表(SW.TR3_BEFORE)の答えと照らす
 }
 COMPARE = {"step_fp3_k31": ("K31_深さ_入る時刻", "K31_61_8超_入る時刻", "K31_78_6超_入る時刻"),
            "step_as2_ema": ("EMA25_場面の足_答え", "K49_EMA25_場面の足", "EMA25_1時間足_答え", "K49_EMA25_1時間足"),
@@ -358,6 +361,9 @@ def newer(tab, P, ids, bad, before=None):
                 for c in ("場面の足の流れ", "場面の足の形"): value(c, sh, "step_q1_flow", c, "K50 の問1 の材料")
     if before is None or not any(x["項目"] == "K31" and x["種類"] == "答え" for x in P): return P
 
+    for x in P:      # K40 の足の先から帯までの距離は、GB の足と帯から 1 分足で数え直した表にする
+        if x["項目"] == "K40_先からの距離" and x["元の表"] == "step_fg_k40": x.update(元の表=SW.EXTRA, 列="K40_先からの距離")
+
     # 次の元(TWO_RULES)。無ければ止まる。「前の答え」が今のつなぎの答えと 1 行でも違えば止まる(古い元から作っていないかの確かめ)
     for name, (items, texts, values) in NEXT.items():
         if name == "step_it2_cols":                                   # 決め44: it3(it2 に平均線・問4 を足した版)が元。出来るまでは it2 で試せる(止まる)
@@ -377,7 +383,10 @@ def newer(tab, P, ids, bad, before=None):
             if miss: bad.append(f"新しい表 {name}: {k} の列が無い({'・'.join(miss)})"); continue
             for sh in full:
                 if k not in before: bad.append(f"新しい表 {name}: 今のつなぎの答えが作れず照らせない {k}"); break
-                d = [i for i in ids[sh] if before[k].get(i, "") != t.at[i, prev]]
+                was = before[k]
+                if name == SW.TR3:                                  # この表の _前 は、つなぎの最初の答えでなく前の段の表の答え
+                    o, c = SW.TR3_BEFORE[k]; y = load(tab, o); was = dict(zip(y["id"], y[c]))
+                d = [i for i in ids[sh] if was.get(i, "") != t.at[i, prev]]
                 if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {k}/{sh} {len(d)}行 {d[:3]}")
                 for x in [x for x in P if x["項目"] == k and x["形"] == sh and x["種類"] in ("答え", "二段")]:
                     if k == "K06" and "分からない" not in x["許す言葉"]: x["許す言葉"] += "|分からない"      # 決め43: 足の無い日をまたぐと 24 時間の動きを測れない
@@ -392,7 +401,7 @@ def newer(tab, P, ids, bad, before=None):
                     d = [i for i in ids[sh] if before.get(c, {}).get(i, "") != t.at[i, f"{c}_前"]]
                     if d: bad.append(f"新しい表 {name}: 前の答えが今のつなぎと違う {c}/{sh} {len(d)}行 {d[:3]}")
                     value(c, sh, name, f"{c}_新", "次の元の値")
-        if name == "step_gb2_cols":       # 軸は GB2 がこの答えから作る。前の軸の表(step_ea_axes)との照合は外す(gb_k31 の受け口と同じ)
+        if name == SW.GB:                 # 軸は GB がこの答えから作る。前の軸の表(step_ea_axes)との照合は外す(gb_k31 の受け口と同じ)
             P = [x for x in P if not (x["項目"] in items and x["種類"] == "照合")]
     return P
 
@@ -447,7 +456,22 @@ def drop_stale_reason(got):
         w[i] = f"逆向きの足は無い。{m[1]}: 実体{m[2]}ATR{m[3]} 逆向きのひげ{m[4]}ATR(実体より長くない)" if ok else ""
 
 
-NEED_MARKS = {"step_gb2_cols": ("step_fr6_cols", "step_fs11_cols"), "step_fr6_cols": ("step_gb2_cols",)}   # 表: 印に必ず入る元の表
+NEED_MARKS = SW.NEED_MARKS   # 表: 印に必ず入る元の表
+
+
+def check_sha(files, record, root, bad):
+    """files の中身の指紋が、AI 本人が照らした時の指紋(record = verified_tables.load())と同じでなければ止まる。"""
+    V = importlib.util.spec_from_file_location("vt", ROOT / "scripts/verified_tables.py"); M = importlib.util.module_from_spec(V); V.loader.exec_module(M)
+    for f in files:
+        key = str(f.resolve().relative_to(root.resolve()))
+        if not f.exists(): bad.append(f"{f.name}: 表が無い")
+        elif key not in record: bad.append(f"{f.name}: 照らした指紋が無い(VERIFIED_TABLES.csv)")
+        elif M.sha(f.read_bytes()) != record[key]["sha"]: bad.append(f"{f.name}: 照らした指紋が古い(照らした後に中身が替わった)")
+
+
+def verified():
+    V = importlib.util.spec_from_file_location("vt", ROOT / "scripts/verified_tables.py"); M = importlib.util.module_from_spec(V); V.loader.exec_module(M)
+    return M.load()
 
 
 def check_marks(tab, P, bad):
@@ -482,7 +506,7 @@ CHECK_ONLY = ("K47_ファンダ", "K47", "K48", "K47_賛成の数", "K47_反対�
 def check_k01(tab, got, bad):
     """K01 の新しい表: 味方>逆 と K01 の答えが全行で合う事を確かめる(違えば止まる)。内訳の通貨の強さもこの表の値にする。
     K47〜K49 はこの表の列を使わず、2 段目の答えと照らして違う行を出すだけ(止めない)。"""
-    t = load(tab, "step_tr2_k06k01")
+    t = load(tab, SW.TR4)
     if t is None or "K01_新" not in t: return
     t = t.set_index("id", drop=False); k01 = got.get("K01", {})
     d = [i for i, a in k01.items() if i not in t.index or ("○" if int(t.at[i, "K01_味方の数"]) > int(t.at[i, "K01_逆の数"]) else "×") != a]
@@ -497,7 +521,7 @@ def check_k01(tab, got, bad):
     for k in CHECK_ONLY:
         if f"{k}_新" not in t: continue
         d = [i for i, a in got.get(k, {}).items() if i in t.index and t.at[i, f"{k}_新"] != a]
-        NOTES.append(f"照らし(止めない) {k}: step_tr2_k06k01 と違う {len(d)}行 {d[:12]}")
+        NOTES.append(f"照らし(止めない) {k}: {SW.TR4} と違う {len(d)}行 {d[:12]}")
 
 
 WAIT_WHY = (("戻った足が無い", "確かめた足の後に線の帯へ戻った足が無い"), ("戻った足がまだ無い", "確かめの足の後に線の帯へ戻った足が無い"),
@@ -640,6 +664,11 @@ def build(tab, nxt=True):
                 if w: d.append(f"{i}:{w}")
             except (KeyError, ValueError): err += 1
         if d or err: bad.append(f"{p['項目']}/{shape}: 食い違い {len(d)}行 {d[:2]}" + (f"、列が無くて見られない {err}行" if err else ""))
+    if nxt and tab == TAB:
+        check_sha([tab / f"{n}.csv.gz" for n in SW.NEW], verified(), ROOT, bad)
+        n_, left = module(tab, "step_ck_plainwhy").plain(got, tab)          # 理由の文の直し(○× は変えない)
+        NOTES.append(f"理由の直し {n_}")
+        if left: bad.append(f"理由に表や列の名前が残る・K54 の文が作れない {len(left)}行 {[(k, i) for k, i, _ in left[:3]]}")
     got.update(EXTRA); got.update(BEFORE)
     A = set(add_rows(tab)["id"]) if add_paths(tab) else set()
     got["足した行"] = {i: "足した" if i in A else "もと" for v in ids.values() for i in v}
@@ -794,6 +823,11 @@ def selftest():
         for word, c in (("行が足りない", dict(id=["1"], K36_turn=["○"], 理由=["p"])), ("id が違う", dict(id=["1", "2", "9"], K36_turn=["○", "×", "×"], 理由=list("pqr"))),
                         ("違う元", dict(id=["1", "2"], K36_turn=["×", "×"], 理由=["p", "q"])), ("列が無い", dict(id=["1", "2"], 理由=["p", "q"]))):
             assert any(word in b for b in new(**c)), word + " で止まらない"
+    with tempfile.TemporaryDirectory() as d:                          # 照らした後に替わった表・控えの無い表は止まる
+        d = Path(d); f = d / "t.csv.gz"; f.write_bytes(gzip.compress(b"id,x\n1,a\n", mtime=0)); ok = {"t.csv.gz": {"sha": hashlib.sha256(b"id,x\n1,a\n").hexdigest()[:16]}}
+        bad = []; check_sha([f], ok, d, bad); assert bad == [], bad
+        f.write_bytes(gzip.compress(b"id,x\n1,b\n", mtime=0)); check_sha([f], ok, d, bad); assert len(bad) == 1 and "古い" in bad[0], bad
+        bad = []; check_sha([f], {}, d, bad); assert len(bad) == 1 and "無い" in bad[0], bad
     print("selftest OK")
 
 

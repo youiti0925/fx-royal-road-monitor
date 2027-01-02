@@ -24,6 +24,9 @@ def _load(name, f):
     sp = importlib.util.spec_from_file_location(name, CODE / f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
 
+B2 = _load("rcf_boot2", "step_boot2.py")
+
+
 class _At:
     """step_ed_engine の line[j](j = その道具の 5 分足の番号)を、足が終わる時刻から引く。"""
     def __init__(self, f, end): self.f, self.end = f, end
@@ -110,7 +113,6 @@ def compare(X, marks, boot=10000, seed=20270102, total=None):
     for form, name in keys:
         og = X[(X["形"] == form) & (X["入り直し"] == name)]; other = scene(og); k = main.index.intersection(other.index)
         d = other[k] - main[k]; when = pd.to_datetime(base.loc[k, "入った時刻"])
-        days, code = np.unique(when.dt.strftime("%Y-%m-%d").values, return_inverse=True); D = len(days)
         row = dict(形=form, 入り直し=name, 同じ場面=len(k), 主の平均R=float(main[k].mean()) if len(k) else None, その形の平均R=float(other[k].mean()) if len(k) else None,
                    差R=float(d.mean()) if len(k) else None, 違う場面=int((d.abs() > 1e-9).sum()), 比べた形の数=m)
         ys = [((when >= p) & (when < q)).values for p, q in ((START, MID), (MID, END))]
@@ -118,14 +120,13 @@ def compare(X, marks, boot=10000, seed=20270102, total=None):
         narrow = ((width.loc[k] < 3 - 1e-9).values) | ((wide(og).loc[k] < 3 - 1e-9).values)      # 主か、その形の損切りが 3pips 未満
         row.update(損切り3pips未満の場面=int(narrow.sum()), それを除いた差R=float(d.values[~narrow].mean()) if (~narrow).any() else None,
                    それを除いた主の平均R=float(main[k].values[~narrow].mean()) if (~narrow).any() else None, それを除いたその形の平均R=float(other[k].values[~narrow].mean()) if (~narrow).any() else None, p=None, 幅下=None, 幅上=None)
-        if D:
-            W = np.random.RandomState(seed).multinomial(D, np.full(D, 1 / D), size=boot).astype(float)
-            b = (W @ np.bincount(code, d.values, D)) / (W @ np.bincount(code, minlength=D).astype(float))
-            row.update(幅下=float(np.quantile(b, .05)), 幅上=float(np.quantile(b, .95)),
-                       p=min(1.0, 2 * min((int((b <= 1e-12).sum()) + 1) / (boot + 1), (int((b >= -1e-12).sum()) + 1) / (boot + 1))))
+        q = dict(p_日=None, p_4週=None, p=None, 幅下=None, 幅上=None)          # 追記 27:日と 4 週のまとまりの大きい方。足りなければ出さない
+        if all(m_.sum() >= B2.MIN_N for m_ in ys) and B2.weeks(when.values) >= B2.MIN_WEEKS:
+            q = B2.two(d.values.astype(float), np.ones(len(d), bool), None, when.values, reps=boot, seed=seed)
+        row.update(q)
         rows.append(row)
     # Holm:比べる形の数 m で割り増す
-    order = sorted((i for i in range(len(rows)) if rows[i]["p"] is not None), key=lambda i: rows[i]["p"]); run = 0.0
+    order = sorted((i for i in range(len(rows)) if rows[i].get("p") is not None), key=lambda i: rows[i]["p"]); run = 0.0
     for rank, i in enumerate(order): run = max(run, (m - rank) * rows[i]["p"]); rows[i]["割り増しp"] = min(1.0, run)
     for row in rows:
         enough = row["場面2022"] >= 30 and row["場面2023"] >= 30

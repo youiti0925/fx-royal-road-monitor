@@ -1,0 +1,37 @@
+実験の番号,見つけた原因の文,場所,確かさ
+E001,その向きに 1.5ATR の損切り・利確で売買すると、コストの分だけ負ける。,docs/research/waveform_shape.md:165,書いてある
+E003,**本物の線と、でたらめな位置にずらした線（偽の線）とで、成績に差がありません。** 差はすべて誤差の幅が0をまたぎます。つまり今回の規則で引いた水平線・斜め線は、「そこに線があること」自体が成績を良くしている証拠がありません。マイナスの大きさは、でたらめな時刻に入った場合（-0.04〜-0.10R、ほぼコスト分）と同じ程度です。,docs/research/recognition_v2.md:9,近い文だけ
+E005,- トレンドを見ていなかったのは事実で、直すべき点です。ただし「順方向に絞るだけ」では負けは消えません。入る場所(線の質、損切りの置き場所、戻しすぎの判定)のほうが効いている可能性が高いです。,docs/research/trend_first.md:223,近い文だけ
+E006,,,見つからない
+E007,,,見つからない
+E008,,,見つからない
+E011,高得点で負けた4枚、低得点で勝った4枚、普通の4枚を見ました。**読み手の読み方はほぼ正しく、間違っていたのは「そう読めれば勝てる」という前提のほうでした。**,docs/research/image_context.md:72,書いてある
+E025,,,見つからない
+E027,,,見つからない
+E050,,,見つからない
+E079,,,見つからない
+E080,,,見つからない
+E090,,,見つからない
+E091,"- 3 枚だけで言った「原因は 4 つ」は取り消す。「入る合図に力がない」も、この壊れた利確込みの数字で言っていた。言い直す:まず利確と損切りの置き方が壊れている。 ｜ ""Cause found in the previous round (broad_outcome, four_causes, small_final): the entry signal — after a counter-move, one H1/M15 bar closing back in the trend direction — has no edge (about 45% wins with equal-size wins and losses; no better than random entry times). Filters and exits were changed, the signal was not.""",research_pdca/broad_review/REVIEW_BY_EYE.md:18 ; research_pdca/signal_rebuild/PREREG.md:2,書いてある
+E093,"""Cause found in the previous round (broad_outcome, four_causes, small_final): the entry signal — after a counter-move, one H1/M15 bar closing back in the trend direction — has no edge (about 45% wins with equal-size wins and losses; no better than random entry times). Filters and exits were changed, the signal was not.""",research_pdca/signal_rebuild/PREREG.md:2,書いてある
+E104,,,見つからない
+E105,,,見つからない
+E106,,,見つからない
+E108,,,見つからない
+E109,5 日分のヒントは半年分では続かなかった。,docs/research/RESULTS_LEDGER.md:1240,近い文だけ
+E110,原因(AI の読み):入り方・降り方ではなく、場面の表の「買い・売りの向き」に力が無い。同じ時刻に買いと売りが両方出ている表で、向きは半々。入り方と降り方で動かせるのは 1 回 0.3〜0.5 pips で、費用と同じ大きさ。向きが当たる場面を先に見つけないと、入り方・降り方では勝ちにならない。,docs/research/RESULTS_LEDGER.md:1322,近い文だけ
+E111,原因(AI の読み):入り方・降り方ではなく、場面の表の「買い・売りの向き」に力が無い。同じ時刻に買いと売りが両方出ている表で、向きは半々。入り方と降り方で動かせるのは 1 回 0.3〜0.5 pips で、費用と同じ大きさ。向きが当たる場面を先に見つけないと、入り方・降り方では勝ちにならない。,docs/research/RESULTS_LEDGER.md:1322,近い文だけ
+E115,線の場面でない、ただの急な動きは続かない。,docs/research/RESULTS_LEDGER.md:1249,近い文だけ
+E116,"出方だけ変える(全部入る):−1,990、−1,866。出方だけでは勝てない。",docs/research/RESULTS_LEDGER.md:1256,近い文だけ
+E120,,,見つからない
+E122,動いた向きについて行くだけでは勝てない。,docs/research/RESULTS_LEDGER.md:1279,近い文だけ
+E123,「1 日の流れと逆に急に動いた時に、流れの向きへ入る」は 2 年で +544 pips(501 回)だが、最初の半年以外は 50〜57% で、ほぼ費用の分だけ。これ以上、絵から絞る手がかりは見つかっていない。,docs/research/RESULTS_LEDGER.md:1286,近い文だけ
+E125,,,見つからない
+E128,原因(AI の読み):入り方・降り方ではなく、場面の表の「買い・売りの向き」に力が無い。同じ時刻に買いと売りが両方出ている表で、向きは半々。入り方と降り方で動かせるのは 1 回 0.3〜0.5 pips で、費用と同じ大きさ。向きが当たる場面を先に見つけないと、入り方・降り方では勝ちにならない。,docs/research/RESULTS_LEDGER.md:1322,近い文だけ
+E214,- 分かった事:別ルートの dride37・dride39 と同じ結果。(1) 2 時間後に得している回は見分けられるが、損切りを元の所に置いたままなので半分以上が得を返して負ける。(2) 切られた所で反対へ入るのは負け。,docs/research/RESULTS_LEDGER.md:2151,書いてある
+E215,- 分かった事:別ルートの dride37・dride39 と同じ結果。(1) 2 時間後に得している回は見分けられるが、損切りを元の所に置いたままなので半分以上が得を返して負ける。(2) 切られた所で反対へ入るのは負け。,docs/research/RESULTS_LEDGER.md:2151,書いてある
+E229,- 負けの原因:(1) 5 分足の流れが続いている途中で逆に入る(37 回)。絵では見えるが、今の列に「5 分足の階段」を測る物が無い。(2) 1 倍前後まで行って止まり、長い時間かけて戻される(42 回)。 ｜ - 分かった事:「流れに逆らって入った」は、入った後に流れが続いたのを見てそう見えただけで、入る前の形は勝った回と同じ。入る前の絵で答えた時(dride45)も当たらなかった。この入り方は、入る前の数字 22 列でも私の目でも、勝ち負けを見分けられない。,docs/research/RESULTS_LEDGER.md:2363 ; docs/research/RESULTS_LEDGER.md:2385,書いてある
+E316,- 残っている負けの原因:(1) 進まない負けが 17 回で一番多い。入る前の絵では見分けられていない。(2) 2 回目以降は 38%。(3) 2023 年前半と売りが弱い。,docs/research/RESULTS_LEDGER.md:2979,書いてある
+E325,- 負けの 1 回ずつ(絵で見た):急落・急騰の直後に逆らって入った(R009 R024)、もみ合いで入り直しを重ねて全部切られた(R020 R022 R028)、伸びたが 2 倍に届かず戻った(R017)、細い帯ですぐ抜けた(R002 R004)。,docs/research/RESULTS_LEDGER.md:3240,書いてある
+E328,場面を使い切った事が分かった。,docs/research/RESULTS_LEDGER.md:3396,近い文だけ
+E329,- 前の回で分かった負けの原因:(1) 勝ちは AI が絵で「入る」と選んだ回に集まるが、機械の列では真似られない(dride102:11 列とも真似られない)。(2) 1 時間足・4 時間足の帯の場面は、結果を隠して確かめられる物を使い切った。,research_pdca/v9_maride/PREREG_dride103.md:3,書いてある

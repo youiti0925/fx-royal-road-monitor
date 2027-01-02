@@ -1,6 +1,6 @@
-"""実験。観測専用 / 売買未使用。手順OS4・OS5: 所有者に見せる紙 OWNER_SHEET_v4.md、対応表 owner_sheet_v4_map.csv、仮の表 owner_sheet_v4_assump.csv を作る。
-紙に無い仮・決まりの文の数が 1 つでもあれば止まる(手順OS6: draft_count/owner_sheet_v4_numbers.csv と assump_add.csv。控え step_os6_spec.py)。
-仮の突き合わせ(仮の一覧 = draft_count/ASSUMPTIONS_v2.csv の全行 + step_as_numbers.csv の漏れ M。ASSUMP に紙の行を答える)。勝ち負けは読まない。
+"""実験。観測専用 / 売買未使用。手順OS4・OS5: 所有者に見せる紙 OWNER_SHEET_v5.md、対応表 owner_sheet_v5_map.csv、仮の表 owner_sheet_v5_assump.csv を作る。
+紙に無い仮・決まりの文の数が 1 つでもあれば止まる(手順OS6: draft_count/owner_sheet_v5_numbers.csv と assump_add.csv。控え step_os6_spec.py)。
+仮の突き合わせ(仮の一覧 = draft_count/ASSUMPTIONS_v5.csv の全行 + step_as_numbers.csv の漏れ M。ASSUMP に紙の行を答える)。勝ち負けは読まない。
 python -B step_os4_sheet.py            書く(v3 は読むだけ)
 python -B step_os4_sheet.py --check    紙・対応表・プログラムを読み直して照らす(違えば止まる)
 python -B step_os4_sheet.py --break 名前  紙の中の 1 つの数字をわざと変えて、照らしが止まるのを見る(書かない)
@@ -17,8 +17,8 @@ sys.dont_write_bytecode = True
 H = Path(__file__).resolve().parents[1]
 R = H.parent                                    # research_pdca
 sys.path.insert(0, str(H / "code")); sys.path.insert(0, str(H.parents[1] / "scripts"))
-MD, MAP = H / "draft_count/OWNER_SHEET_v4.md", H / "draft_count/owner_sheet_v4_map.csv"
-ASM = H / "draft_count/owner_sheet_v4_assump.csv"
+MD, MAP = H / "draft_count/OWNER_SHEET_v5.md", H / "draft_count/owner_sheet_v5_map.csv"
+ASM = H / "draft_count/owner_sheet_v5_assump.csv"
 TAB = H / "tables"
 
 # ---------------- プログラムの数: 名前 -> (ファイル, 正規表現(群1が数), 控えの値, 言葉にする形) ----------------
@@ -158,6 +158,12 @@ def counts():
     nth = pd.to_numeric(ev2.reindex(main.index[main["組_合わせ"] == "主"])["nth_same_line"], errors="coerce")
     assert nth.notna().sum() == int(C["line"][0].replace(",", "")), "線の主の数と同じ線の何回目の数が合わない"
     put("again", (nth >= 2).sum(), "step_bn_events.csv.gz nth_same_line>=2(主の線)")
+    k6 = pd.read_csv(TAB / "step_tr2_k06k01.csv.gz", dtype=str, comment="#", keep_default_na=False).set_index("id")
+    x = main[main["組_合わせ"] == "主"]
+    k6 = k6.reindex(x.index); mark = k6["K06_印"] == "急騰"; up = mark & (k6["K06_新"] == "○")          # すでに×の行は「変わる」に数えない
+    put("surge_ng", (mark & ~up).sum(), "step_tr2_k06k01.csv.gz 急騰の印で、もう不合格の主")
+    for k, sel in (("surge", up), ("surge_buy", up & (x["向き"] == "買い")), ("surge_sell", up & (x["向き"] == "売り"))):
+        put(k, sel.sum(), "step_tr2_k06k01.csv.gz K06_印=急騰(主)")
     # 損切りを「山(谷)から普段の値幅の半分だけ外」にした時(足の値を読んで数える)
     import step_fj_pics as PJ
     X = PJ.Env(); end = X.d.end["M5"].astype("datetime64[ns]"); a5 = X.d.X["atr"]["M5"]; c = 0
@@ -174,7 +180,7 @@ def counts():
 V3, TODO, TWO = "draft_count/OWNER_SHEET_v3.md", "draft_count/OWNER_SHEET_todo.md", "TWO_RULES_DECISIONS_BY_DESIGNER.csv"
 PRE = "draft_count/PREREG_clean.md"
 TOP = [
- ("してほしいこと:勝ち負けを1回だけ数えてよいか答えてください。直す所は番号だけで大丈夫です。", V3, "してほしいこと"),
+ ("してほしいこと:勝ち負けを1回だけ数えてよいか答えてください。直す所は番号で。", V3, "してほしいこと"),
  ("言葉:「場面」は入るチャンス1回。「普段の値幅」はろうそく1本の平均の幅。1 pip は0.01円。勝ち負けはまだ数えていません(同じ期間は、前の作りで何度も数えています)。", V3, "普段の値幅"),
 ]
 BIG = [
@@ -196,6 +202,8 @@ BIG = [
   "変えると:1倍にすると{C:a08n}場面のうち{C:a08s}場面、3倍にすると{C:a08w}場面で答えが変わる。", V3, "斜めの線が「近くにある」"),
  ("今の決め:線は何回目の抜けでも場面にする。",
   "変えると:1回目だけにすると大きく減る。線の{C:line}場面のうち{C:again}場面は、代表の線の2回目以降の抜け。", TODO, "足す(一番大事)"),
+ ("今の決め:急に上がった直後に買う・売るのは、不合格にせず印だけ(資料に決めが無い)。",
+  "変えると:不合格にすると、買い{C:surge_buy}・売り{C:surge_sell}の{C:surge}場面が変わる。", TODO, "足す(一番大事)"),
 ]
 G = [
  ("近い・触れたと見る幅", [
@@ -206,7 +214,7 @@ G = [
   ("線の「止まった」は、{P:touch_n}本以内に普段の値幅の{P:touch_out}はね返る事。", V3, "触れて止まった"),
   ("型の点が「合う」は、普段の値幅の{P:k39_near}以内で前後{P:k39_bars}本まで。点の4分の3以上が合えば合格。", V3, "波の点が「合う」"),
   ("抜けた後に戻ったと見る帯は、線の上下に普段の値幅の{P:gap_atr}か{P:gap_min}の大きい方。", V3, "抜けて戻った所の帯"),
-  ("反転の足を探す帯は、線の上下に普段の値幅の4分の1か3 pips。見るのは5分足と15分足の新しい1本。帯の端の許しは3 pipsで、帯に戻っていない時は直近の2本を見る。", V3, "帯の中の反転の足"),
+  ("反転の足を探す帯は、根拠の帯か線の上下(場面の線は普段の値幅の4分の1、役割が変わった線は3 pips)。見るのは、入る直前の戻りの中の5分足と15分足。", V3, "帯の中の反転の足"),
   ("抜けた後の戻りの反転の足の決め方は4通り。", V3, "反転の足の決め方は4通り"),
   ("「同じ値段」と見る幅は普段の値幅の4分の1。役割の線は4時間足の普段の値幅1本分まで見て、線の幅は上下3 pips。", V3, "「同じ値段」と見る幅"),
   ("利確の先で大きいと見る線は、1時間足の小さい山谷より大きい線、または利確の前後3 pipsにある大きい線(4時間足の線は、まだ抜かれていない物だけ)。利確の線と6 pips以内は同じ線と数える(記録の列)。", V3, "利確の先の「主な線」"),
@@ -233,7 +241,7 @@ G = [
   ("三尊の「はっきりした形」は、頭が肩より普段の値幅の{P:head_atr}以上出て、直前{P:side_bars}本の中で一番高い(安い)事。", V3, "三尊の「はっきりした形」"),
   ("ローソク足の形は、長いひげは実体の2倍、足の幅は普段の値幅の半分以上など(1倍と2倍の大きい足は資料)。二つの山は直近210本の中で探し、間の振れはひげでなく実体で測る(比べる列は普段の値幅の0.5倍)。", V3, "ローソク足の形:"),
   ("抜けを確かめる大きい足は、抜けてから入るまでのどの足でもよい。", V3, "確かめの大きい足は"),
-  ("反転の足は、ひげが実体の{P:wick}以上。逆向きの大きい足は、実体が普段の値幅の{P:opp_body}以上。", V3, "反転の足は、ひげが"),
+  ("反転の足は、ひげが実体の{P:wick}以上でよいのは、抜けた線の外で閉じた足の時。ほかに数えるのは、ピンバー・包み足・はらみ足(入る向きの色)・大きい陽線か陰線・ひげが実体より長い片ひげの足(ひげは普段の値幅の{P:wick}以上)。体が大きいだけの足は数えない。逆向きの大きい足は、実体が普段の値幅の{P:opp_body}以上。", V3, "反転の足は、ひげが"),
  ]),
  ("山と谷を数える本数", [
   ("週・日・4時間・1時間足は左右{P:wing_s}本、15分・5分足は左右{P:wing_m}本。15分足の左右2本の小さい山谷も線に使う(本数は私の決め)。", TODO, "15 分足の左右 2 本"),
@@ -251,7 +259,7 @@ G = [
  ("同じ言葉を1つの決まりにした時に、私が決めた事(資料に文が無い)", [
   ("戻りの帯は、終値で{P:k36_void}を超えて戻した時だけ無効(ひげだけでは無効にしない)。", TWO, "終値で 78.6%"),
   ("上の足の線は、4時間足600本の中の、まだ越えられていない山谷と、役割が変わった線を見る。", TWO, "600本の中の"),
-  ("上の足の線が「越えられた」は、4時間足・日足の終値が1 pip以上向こうへ出た時。", TWO, "線の足(4時間足)の終値"),
+  ("上の足の線が「越えられた」は、4時間足・日足の終値が1 pip以上向こうへ出た時。一度だけ越えられて、初めて戻って支えになった線は、主では数えず記録だけ。", TWO, "線の足(4時間足)の終値"),
   ("日足の線も4時間足と同じく、終値でまだ越えられていない山谷と、役割が変わった線(2度以上止まった後に強く抜け、反対側で支えた線)の2つを見る。", TWO, "日足も 4 時間足と同じ"),
   ("2本の線の型の抜けは、線が引けた時より前の抜けからも数える(入る時には線は引けているので、先の足は使わない)。", TWO, "収束の線(2 本の線・型)の抜け"),
   ("抜けが決まった足は、普段の値幅の0.3倍外で閉じた足の次の、さらに外で閉じた足。戻りはその次の足から数える。", TWO, "確かめた足は"),
@@ -292,7 +300,7 @@ DOC = [  # 資料か所有者の言葉で決まる物(答えは要らない)
 ]
 LAST = ("この数字で 1 回数えてよいですか。", V3, "この数字で 1 回数えて")
 TOK = re.compile(r"\{([PC]):(\w+)\}")
-LIST = H / "draft_count/OWNER_SHEET_v4_list.md"
+LIST = H / "draft_count/OWNER_SHEET_v5_list.md"
 LIST_HEAD = "# 残りの細かい決め"
 FREE = re.compile(r"[1-5]\d?分足|[14]時間足|\d(?=番)|1場面|1つ|1回|1 pip は0\.01円|1本分|4つ|三つ|2本|二つ")
 
@@ -399,7 +407,7 @@ FORMS = {"0.01": ["1 pip", "0.01"], "0.25": ["4分の1", "0.25"], "0.5": ["半�
 
 def assumptions():
     """仮の一覧(下書きの全行 + 漏れ M)。-> [(id, 項目, 数字, 引用, 引用の場所, プログラム)]"""
-    v2 = pd.read_csv(H / "draft_count/ASSUMPTIONS_v2.csv", comment="#", dtype=str, keep_default_na=False)
+    v2 = pd.read_csv(H / "draft_count/ASSUMPTIONS_v5.csv", comment="#", dtype=str, keep_default_na=False)
     A = pd.read_csv(TAB / "step_as_numbers.csv", comment="#", dtype=str, keep_default_na=False).set_index("id")
     new = {(r[2], r[3]) for r in SP.NEW}
     v2 = v2[[(a, b) not in new for a, b in zip(v2.item, v2.value)]]          # NEW を step_fn_docs が読み込んだ後も二重にしない
@@ -411,7 +419,7 @@ def assumptions():
         assert i in A.index and A.at[i, "数字"] == val, ("下書きと step_as_numbers の並びが違う。step_as_numbers.py を回し直す", i, val)
         out.append((i, item, val, A.at[i, "引用"], A.at[i, "ファイル:行"], A.at[i, "作るプログラム:行"]))
     for r in SP.NEW:
-        out.append((r[0], r[2], r[3], "", "", "draft_count/assump_add.csv(元の文の行は owner_sheet_v4_numbers.csv)"))
+        out.append((r[0], r[2], r[3], "", "", "draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv)"))
     return out
 
 
@@ -470,7 +478,7 @@ import step_os6_spec as SP
 
 for _r in SP.NEW:
     ASSUMP[_r[0]] = (_r[5] if len(_r) > 5 else "AI", [_r[4].split("{")[0][:24]])
-NUM, ADD = H / "draft_count/owner_sheet_v4_numbers.csv", H / "draft_count/assump_add.csv"
+NUM, ADD = H / "draft_count/owner_sheet_v5_numbers.csv", H / "draft_count/assump_add_v5.csv"
 ADD_COLS = ["item", "value", "basis", "quote", "where_used", "資料", "変えると変わる主の行", "比べた列", "所有者の答え", "出どころ"]
 
 
@@ -584,15 +592,15 @@ def build(C):
     groups = [(h, list(L)) for h, L in G]
     for key, head in SP.GROUPS:
         L = [(r[4].replace("{retail", "{C:retail"), "draft_count/PREREG_clean.md" if key != "同じ言葉の決め" else TWO, None) for r in SP.NEW if r[1] == key]
-        if key == "同じ言葉の決め": next(g for g in groups if g[0].startswith("同じ言葉を"))[1].extend(L)          # 同じ組は 1 つに
+        if key in SP.JOIN: next(g for g in groups if g[0].startswith(SP.JOIN[key]))[1].extend(L)          # 同じ組は 1 つに
         else: groups.append((head, L))
     C = dict(C, rest=(str(sum(len(L) for _, L in groups) + len(DOC)), "紙の ・ と 資 の行の数"))
     for t, d, w in TOP: line(t, d, w)
-    out += ["", "## 大きく変わる9個(1番と2番は、資料の文と今の決めが違う所)", ""]
+    out += ["", "## 大きく変わる10個(1番と2番は、資料の文と今の決めが違う所)", ""]
     for no, (a, b, d, w) in enumerate(BIG, 1):
         line(a, d, w, f"{no}. "); line(b, d, w, "   ")
     out.append("")
-    line("残りの細かい決めは OWNER_SHEET_v4_list.md に全部書きました({C:rest}個)。読まなくても答えられるように、数えて大きく変わった物は上に出しました(数えていない物も多いです)。", TODO, "足す(一番大事)")
+    line("残りの細かい決めは OWNER_SHEET_v5_list.md に全部書きました({C:rest}個)。読まなくても答えられます(数えて大きく変わった物は上に。数えていない物も多い)。", TODO, "足す(一番大事)")
     line(*LAST)
     out += [LIST_HEAD, ""]
     line("気になる所だけ見てください。下の決めの元になる仮は{C:n_all}個で、資料かあなたの言葉で決まる物は{C:n_doc}個、私(AI)が決めた物は{C:n_ai}個です。1 pip は0.01円。「味方」は入る向きを後押しする材料、「根拠」は入る理由、「帯」は線の上下の幅のある範囲です。", TODO, "足す(一番大事)")
@@ -621,7 +629,7 @@ def check(text, rows, numbers=None):
     now = number_rows(text, assump_rows(text))                 # 紙に無い数が 1 つでもあれば、ここで止まる
     if numbers is None:
         saved = list(csv.DictReader(NUM.open(encoding="utf-8")))
-        assert saved == [{k: str(v) for k, v in r.items()} for r in now], "数の表(owner_sheet_v4_numbers.csv)が今の文・紙と違う。作り直す"
+        assert saved == [{k: str(v) for k, v in r.items()} for r in now], "数の表(owner_sheet_v5_numbers.csv)が今の文・紙と違う。作り直す"
     L, W = text.splitlines(), want.splitlines()
     for r in rows:
         k = int(r["紙の行"]) - 1

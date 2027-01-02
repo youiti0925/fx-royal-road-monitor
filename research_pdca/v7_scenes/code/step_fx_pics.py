@@ -1,4 +1,4 @@
-"""実験・観測専用。手順FX の足りない絵 6 枚(1 枚 4 場面)。入る足の後は描かない。値段の決め(出る所・取る所)は描かない。python3 -B step_fx_pics.py k14|k31|k24|d70|k40|d70b(後の 2 枚は右の三角=入る足の始値まで)"""
+"""実験・観測専用。手順FX の足りない絵 6 枚(1 枚 4 場面)。入る足の後は描かない。値段の決め(出る所・取る所)は描かない。python3 -B step_fx_pics.py k14|k31|k24|d70|k40|d70b|d21|d48|d45(--draft は作業用フォルダへ。後の 2 枚は右の三角=入る足の始値まで)"""
 import re, sys, importlib.util
 from pathlib import Path
 sys.dont_write_bytecode = True
@@ -35,7 +35,8 @@ def level(ax, n, y, text, col, ls="--"):
 def pad(ax):
     lo, hi = ax.get_ylim(); ax.set_ylim(lo - .22 * (hi - lo), hi + .22 * (hi - lo))
 def save(fig, name, title):
-    OUT.mkdir(parents=True, exist_ok=True); p = OUT / name; assert not p.exists() or "--again" in sys.argv, p
+    O = Path("/tmp/claude-0/s/297670254253/scratchpad/fx3") if "--draft" in sys.argv else OUT
+    O.mkdir(parents=True, exist_ok=True); p = O / name; assert not p.exists() or "--draft" in sys.argv or "--again" in sys.argv, p
     fig.suptitle(f"実験・観測専用(入ってよいではない)  {title}\n右端が入る足。後の足は描いていない。時刻は日本時間", fontsize=11.5)
     fig.tight_layout(rect=(0, 0, 1, 1 - .75 / fig.get_size_inches()[1])); fig.savefig(p, dpi=82)
     if p.stat().st_size > 290_000: Image.open(p).convert("RGB").quantize(64).save(p, optimize=True)
@@ -110,7 +111,7 @@ def d70():
         ax.set_title(f"{i}  {M.at[i, '向き']}  {tf}  入る {jst(str(Tn))}  場面の型={typ}  K33 {X.at[i, 'K33_main']} K34 {X.at[i, 'K34_main']} K38 {X.at[i, 'K38_main']} K39 {X.at[i, 'K39_main']}\n" + why.split("。", 1)[1][:90], fontsize=9, loc="left")
     save(fig, "FX_06.png", "首の線の場面: その首を作った型。紫=首、点=型の山(谷)。上 2 つは × → ○、下 2 つは ×")
 
-def k40():
+def k40(name="FX_07.png"):
     d = load_d(); G = rd("step_fg_k40.csv.gz"); P = G.loc[POOL.index]; q = P[P.K40_side == "○"]; dist = q.先からの距離_pips.astype(float).sort_values(kind="stable")
     pick = spread(list(dist[dist == dist.iloc[0]].index), 2) + list(dist.index[-2:])
     fig, axs = plt.subplots(4, 1, figsize=(12, 14))
@@ -120,8 +121,8 @@ def k40():
         lo, hi = float(r.帯_下), float(r.帯_上); ax.axhspan(lo, hi, color="#ffd54f", alpha=.4); ax.text(0, hi, f"帯 {lo:.3f}〜{hi:.3f}", fontsize=8, va="bottom")
         px = float(M.at[i, "入る値段"]); ax.plot([n - a], [px], "k>", ms=7); ax.text((n - a) * 1.01, px, f"入る値段 {px:.3f}", fontsize=8, va="top")
         tip = d.arr[tf][2 if buy else 1][j]; mark(ax, j - a, tip, "反転の足", -22 if buy else 22, "#c0392b"); pad(ax)
-        ax.set_title(f"{M.at[i, '向き']}  {r.足の分足}  入る {jst(str(Tn))}  {r.帯の名前}  {r.足の種類}\n反転の足の先から帯まで {float(r.先からの距離_pips):.1f}pips(4 時間足の普段の値幅の {float(r.先からの距離_ATR4h):.2f} 本分)", fontsize=10, loc="left")
-    save(fig, "FX_07.png", "帯の中の反転の足 ○: 上 2 つは先が帯に近い、下 2 つは遠い。黄=帯。右の三角=入る足の始値")
+        ax.set_title(f"{M.at[i, '向き']}  {r.足の分足}  入る {jst(str(Tn))}  {r.帯の名前}  {r.足の種類}\n反転の足の先から{'帯の中心の線' if r.線の値段 else '帯'}まで {float(r.先からの距離_pips):.1f}pips(4 時間足の普段の値幅の {float(r.先からの距離_ATR4h):.2f} 本分)", fontsize=10, loc="left")
+    save(fig, name, "帯の中の反転の足 ○: 上 2 つは先が帯に近い、下 2 つは遠い。黄=帯。右の三角=入る足の始値")
 
 def d70b():
     d = load_d(); X = rd("step_fs_cols.csv.gz"); P = X.loc[POOL.index]; P = P[P.首の線の場面 == "○"]
@@ -141,5 +142,100 @@ def d70b():
         entry = float(M.at[i, "入る値段"]); ax.plot([n - a], [entry], "k>", ms=7); pad(ax); typ = re.search(r"場面の型=(\S+?)\(", why)[1]
         ax.set_title(f"{M.at[i, '向き']}  { {"M5": "5分足", "M15": "15分足", "H1": "1時間足", "H4": "4時間足"}.get(tf, tf)}  入る {jst(str(Tn))}  首を作った型={typ}\n下の足の反転の型 {X.at[i, 'K33_main']}  高さがそろう {X.at[i, 'K34_main']}  どの型か認識 {X.at[i, 'K38_main']}  形として認識 {X.at[i, 'K39_main']}", fontsize=10, loc="left")
     save(fig, "FX_08.png", "首の線の場面: その首を作った型で答える。紫=首、点=型の山(谷)。右の三角=入る足の始値")
+
+class Line:
+    """5 分足と場面の線。右端は入る時刻までに閉じた足、右の三角 = 入る値段。"""
+    def __init__(self):
+        self.FD = L("fxfd", "step_fd_cols.py"); self.J = self.FD.judge_new(); self.b = self.J.b5; self.X = rd("step_fd_cols.csv.gz"); self.G = rd("step_fg_k40.csv.gz")
+    def idx(self, t): return int(np.searchsorted(self.b["end"], ns(t[:16]), "left"))
+    def scene(self, i):
+        T_s = M.at[i, "入る時刻_utc"][:16]; o = self.J.one(i, T_s); n = int((self.b["end"] <= ns(T_s)).sum()); line, w = o["_line"], o["_w"]; sg = 1 if M.at[i, "向き"] == "買い" else -1
+        left = next((j for j in range(o["_brk"], n) if sg * (self.b["c"][j] - line(j)) > w + 1e-9), None)
+        return T_s, n, line, w, sg, o["_brk"], left
+    def draw(self, ax, i, a, n, line, w):
+        candles(ax, tuple(self.b[k] for k in "ohlc"), self.b["end"], a, n); xs = list(range(0, n - a)); ln = np.array([line(k + a) for k in xs])
+        ax.plot(xs, ln, color="#e67e22", lw=1.1); ax.fill_between(xs, ln - w, ln + w, color="#f5b041", alpha=.25); px = float(M.at[i, "入る値段"]); ax.plot([n - a], [px], "k>", ms=7)
+    def point(self, ax, j, a, up, text, col, off=20):
+        if j is not None and j >= a: mark(ax, j - a, self.b["h"][j] if up else self.b["l"][j], text, off if up else -off, col)
+def head(i, T_s): return f"{M.at[i, '向き']}  5分足  入る {jst(T_s)}"
+
+def d21():
+    S = Line(); X = S.X.loc[POOL.index]; D2 = rd("step_dl2_detail.csv.gz"); 
+    K = D2.reindex(POOL.index).fillna("")
+    yes = [i for i in X[(X.K24_main == "○") & (X.K24_dec_t != "")].index]; no = [i for i in X[(X.K24_main == "×") & (X.K24_start_t != "")].index]
+    back = list(K[(K.K43_入り方 == "retest") & (K.K43_回数 == "1") & (K.K43_深さが範囲内 == "○")].index); thru = list(K[(K.K43_入り方 == "retest") & (K.K43_回数 == "3")].index)
+    def runs(i):
+        """抜けて帯の外で終値が付いた後、5 分足が帯へ届いた回の始まり(連続は 1 回)。"""
+        T_s, n, line, w, sg, brk, left = S.scene(i)
+        if left is None: return []
+        t = np.array([(S.b["l"][j] if sg > 0 else S.b["h"][j]) * sg <= (line(j) + sg * w) * sg + 1e-9 for j in range(left + 1, n)])
+        return [left + 1 + int(k) for k in np.flatnonzero(t & ~np.r_[False, t[:-1]])] if len(t) else []
+    def match(ids):                                   # 表の回数と絵の数え方が同じ場面だけ描く(違う場面は描けない)
+        mid = len(ids) // 2
+        return next(i for i in ids[mid:] + ids[:mid] if len(runs(i)) == int(K.at[i, "K43_回数"]))
+    pick = [("k24", spread(yes, 1)[0]), ("k24", spread(no, 1)[0]), ("k43", match(back)), ("k43", match(thru))]
+    fig, axs = plt.subplots(4, 1, figsize=(12, 14.5))
+    for ax, (kind, i) in zip(axs, pick):
+        T_s, n, line, w, sg, brk, left = S.scene(i); buy = sg > 0; r = S.X.loc[i]; a = max(0, min(brk - 15, n - 60))
+        S.draw(ax, i, a, n, line, w); S.point(ax, brk, a, buy, "線を抜けた足", "#6a1b9a") if kind == "k24" else None
+        if kind == "k24":
+            S.point(ax, S.idx(r.K24_start_t), a, not buy, "戻りの始まり", "#1b5e20")
+            if r.K24_bar_t: S.point(ax, S.idx(r.K24_bar_t), a, not buy, "返した足", "#c0392b", 38)
+            ans = "線へ戻って反転の足で返した: ○" if r.K24_main == "○" else "線へは戻ったが、入るまでに反転の足が無い: ×"
+        else:
+            S.point(ax, left, a, buy, "帯の外で終値", "#444", 36)
+            for k, j in enumerate(runs(i)): S.point(ax, j, a, not buy, f"戻り {k + 1} 回目", "#1b5e20", 20 + 14 * (k % 2))
+            z = K.loc[i]; ok = z.K43_入り方 == "retest" and z.K43_回数が1か2 == "○" and z.K43_深さが範囲内 == "○"
+            ans = f"線まで戻ってから入る。戻りは {z.K43_回数} 回目(1・2 回目なら可)、深さは普段の値幅の {float(z.K43_深さ_ATR):.2f} 本分({'範囲内' if z.K43_深さが範囲内 == '○' else '範囲外'}) → {'○' if ok else '×'}"
+        pad(ax); ax.set_title(head(i, T_s) + "\n" + ans, fontsize=10.5, loc="left")
+        print(i, kind, ans)
+    save(fig, "FX_09.png", "抜けた線まで戻ったか(上 2 つ=返した足があるか、下 2 つ=戻りの回数と深さ)。橙=線と帯、右の三角=入る値段")
+
+def d48(name="FX_10.png"):
+    S = Line(); X = S.X.loc[POOL.index]; G = S.G.loc[POOL.index]; both = X[(X.K24_main == "○") & (G.K40_side == "○")]
+    t = lambda q: q.str[:16]; same = list(both[t(both.K24_bar_t) == t(G.loc[both.index].足の時刻)].index); diff = list(both[t(both.K24_bar_t) != t(G.loc[both.index].足の時刻)].index)
+    a1 = list(X[(X.K24_main == "○") & (G.K40_side == "×")].index); a2 = list(X[(X.K24_main == "×") & (X.K24_start_t != "") & (G.K40_side == "○")].index)
+    pick = [spread(same or diff, 1)[0], spread(diff, 1)[0], spread(a1, 1)[0], spread(a2, 1)[0]]
+    print("両方○ 同じ足", len(same), "違う足", len(diff), "戻りだけ○", len(a1), "帯の足だけ○", len(a2))
+    d = load_d(); fig, axs = plt.subplots(4, 1, figsize=(12, 14.5))
+    for ax, i in zip(axs, pick):
+        T_s, n, line, w, sg, brk, left = S.scene(i); buy = sg > 0; r = S.X.loc[i]; g = S.G.loc[i]; a = max(0, min(brk - 10, n - 60)); extra = ""
+        k40t = S.idx(g.足の時刻) if g.K40_side == "○" else None
+        if k40t is not None: a = max(0, min(a, k40t - 10))
+        S.draw(ax, i, a, n, line, w)
+        k24 = S.idx(r.K24_bar_t) if r.K24_main == "○" else None
+        if k24 is not None: S.point(ax, k24, a, not buy, "戻りの答えが見た足", "#c0392b")
+        else: S.point(ax, S.idx(r.K24_start_t), a, not buy, "戻りの答えはここから見た(反転の足なし)", "#c0392b")
+        if g.K40_side == "○":
+            lo, hi = float(g.帯_下), float(g.帯_上); ax.axhspan(lo, hi, color="#90caf9", alpha=.3); tf = {"5分足": "M5", "15分足": "M15"}[g.足の分足]
+            j = int(np.searchsorted(d.end[tf], ns(g.足の時刻[:16]), "left")); tip = d.arr[tf][2 if buy else 1][j]; got = 100 * float(abs(tip - float(g.線の値段)) if g.線の値段 else max(lo - tip, tip - hi, 0.0))
+            assert abs(got - float(g.先からの距離_pips)) < 0.15, (i, got, g.先からの距離_pips)
+            mark(ax, k40t - a, tip, f"帯の足の答えが見た足({g.足の分足})", 38 if not buy else -38, "#1565c0"); extra = f"  青の帯={g.帯の名前}"
+        else: S.point(ax, n - 1, a, buy, "帯の足の答えはこの足まで見た(理由は題)", "#1565c0", 34)
+        if g.K40_side != "○":                          # 理由は表の 理由_× から(「反転の足が無い」とは限らない)
+            cnt = int(g.反転の足の数 or 0); why = {"足が無い": "反転の足が無い", "足はあるが線に触れない": f"反転の足は {cnt} 本あるが、どれも上の足の帯に触れていない(帯が近くに無い)",
+                    "触れたが反対側": f"反転の足は帯に触れたが、終値が帯の反対側"}[g["理由_×"]]
+            extra = f"  理由: {why}"
+        pad(ax); same_ = "" if not (r.K24_main == "○" and g.K40_side == "○") else ("(同じ足)" if r.K24_bar_t[:16] == g.足の時刻[:16] else "(違う足)")
+        ax.set_title(head(i, T_s) + f"\n線へ戻って返した: {r.K24_main}   帯の中の反転の足: {g.K40_side}{same_}{extra}", fontsize=10.5, loc="left")
+        print(i, r.K24_main, g.K40_side, same_)
+    save(fig, name, "戻りの答えと帯の足の答えは、どの足を見たか。橙=線と帯、右の三角=入る値段")
+
+def d45():
+    S = Line(); X = S.X.loc[POOL.index]; q = X[(X.K24_main == "○") & (X.K24_start_t != "")]; away = pd.to_numeric(q.K24_away_pips).sort_values(kind="stable"); pick = spread(list(away.index), 6)
+    fig, axs = plt.subplots(6, 1, figsize=(12, 20))
+    for ax, i in zip(axs, pick):
+        T_s, n, line, w, sg, brk, left = S.scene(i); buy = sg > 0; r = S.X.loc[i]; st = S.idx(r.K24_start_t); c = S.b["c"]
+        far = max(range(left, st), key=lambda j: sg * (c[j] - line(j))); got = 100 * sg * (c[far] - line(far)); assert abs(got - float(r.K24_away_pips)) < 0.06, (i, got, r.K24_away_pips)
+        a = max(0, min(brk - 10, n - 50)); S.draw(ax, i, a, n, line, w)
+        ax.plot([far - a, far - a], [line(far), c[far]], color="#6a1b9a", lw=2); mark(ax, far - a, c[far], f"線から一番離れた終値 {got:.1f}pips", 30 if buy else -30, "#6a1b9a")
+        S.point(ax, st, a, not buy, "帯へ戻った", "#1b5e20"); S.point(ax, S.idx(r.K24_bar_t), a, not buy, "返した足", "#c0392b", 38)
+        pad(ax); pad(ax); ax.set_title(head(i, T_s) + f"   線から {got:.1f}pips 離れた(5分足の普段の値幅の {float(r.K24_away_atr):.2f} 本分)。帯の幅は線の上下 {100 * w:.1f}pips", fontsize=10, loc="left")
+        print(i, r.K24_away_pips, round(100 * w, 1))
+    save(fig, "FX_11.png", "一度線から離れて、帯へ戻って返した ○ の 6 場面(離れた幅の小さい順)。橙=線と帯、右の三角=入る値段")
+
+def k40_v2(): k40("FX_07_v2.png")
+
+def d48_v2(): d48("FX_10_v2.png")
 
 globals()[sys.argv[1]]()

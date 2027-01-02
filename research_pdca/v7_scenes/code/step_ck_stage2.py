@@ -16,7 +16,7 @@ def need(r, *keys):
 
 def eight(r):
     """K47 の中の8項目。r = 1行(つないだ項目の列と事実の列)。"""
-    need(r, "K01", "K08", "K33", "K36", "K40", "K42", "K45", "損切りの位置", "ダウ", "三角の線", "型の抜け", "逆の型", "逆向きの足",
+    need(r, "K01", "K08", "K33", "K36", "K40", "K42", "K45", "損切りの位置", "ダウ", "K15", "三角の線", "逆の型", "逆向きの足",
          "K47_上の逆", "K01_味方の数", "K01_逆の数")                 # 後の3列は step_k47_facts。無ければ止まる
     if r["K47_上の逆"] not in ("有", "無"): raise ValueError("K47_上の逆 が 有・無 でない: " + r["K47_上の逆"])
     friend, foe = int(r["K01_味方の数"]), int(r["K01_逆の数"])
@@ -32,11 +32,12 @@ def eight(r):
             sr = A(NG, "上の足の線に届いたが終値で抜けた") if w == NG else A(UNK, "戻りの先が無く、線に届いたか見られない" if "材料" in w else "どの支え・抵抗にも届いていない", C.NOMAT if "材料" in w else C.NEITHER)
     against = "" if r["逆向きの足"] in ("無し", UNK) else r["逆向きの足"]
     k42_why = "(実体より長い)" if against else ""
-    型 = C.item_pattern(r["K33"], "逆の型" if r["逆の型"] == OK else "", r["型の抜け"])
+    型 = C.item_pattern(r["K33"], "逆の型" if r["逆の型"] == OK else "", "")        # 型の味方は K33 だけ(TWO_RULES 23)。「型の抜け」の列は記録
+    型["why"] = 型["why"].replace("、型の抜け(M162)=", "")
     足 = C.item_candle(r["K40"], r["K42"], k42_why)
     if r["逆の型"] == UNK and 型["a"] == OK: 型 = A(UNK, "逆の型があるか計算できない: " + r.get("逆の材料の理由", r.get("逆の型_理由", "")), C.NOMAT)
     if r["逆向きの足"] == UNK: 足 = A(UNK, "逆向きの足があるか計算できない: " + r.get("逆の材料の理由", r.get("逆の型_理由", "")), C.NOMAT)
-    return {"上の足の向き": up, "ダウの形": A(r["ダウ"], f"場面の足の形={r['ダウ']}", C.NEITHER), "支え・抵抗": sr,
+    return {"上の足の向き": up, "ダウの形": A(r["K15"] if r["K15"] in (OK, NG) else UNK, f"ダウの向き(K15)={r['K15']}", C.NEITHER), "支え・抵抗": sr,
             "型": 型, "ローソク足": 足,
             "指標": A(r["K45"], "指標(K45)", C.NEITHER) if r["K45"] in (OK, NG, UNK) else A(UNK, "指標は待ち(スクイーズ)", C.PENDING), "ファンダ": A(OK if friend > foe else NG, f"金利差・中銀: 味方{friend}・逆{foe}") if friend != foe else A(UNK, f"金利差・中銀: 味方と逆が同じ数({friend})", C.NEITHER), "損切りの位置": A(r["損切りの位置"], "損切りと利確の位置", C.NOMAT)}
 
@@ -164,8 +165,8 @@ def k48(r):
 def axes(r):
     v = eight(r); need(r, "平均線", "オシレーター")
     m, o = r["平均線"], r["オシレーター"]
-    d, u = v["ダウの形"]["a"], v["上の足の向き"]["a"]
-    dow = A(NG, f"場面の足の形={d}、上の足の向き={u}") if NG in (d, u) else A(OK, "場面の足の形も上の足の向きも○") if d == u == OK else A(UNK, f"場面の足の形={d}、上の足の向き={u}", C.NEITHER)
+    d, u = v["ダウの形"]["a"], v["上の足の向き"]["a"]          # ダウの形 = K15 の答え
+    dow = A(NG, f"ダウの向き(K15)={d}、上の足の向き={u}") if NG in (d, u) else A(OK, "ダウの向き(K15)も上の足の向きも○") if d == u == OK else A(UNK, f"ダウの向き(K15)={d}、上の足の向き={u}", C.NEITHER)
     return {"ダウ": dow, "線": A(OK, "場面の線"), "平均線": A(m, "足が足りない" if m == UNK else "SMA20の側と傾き", C.NOMAT),
             "オシレーター": A(UNK, "相場の状態からは読めない", C.PENDING if "まだ" in o else C.NEITHER) if o.startswith(UNK) else A(o, "K45の読み"), "値動き": v["ローソク足"]}
 
@@ -191,7 +192,10 @@ def k48_no_against(r):
 
 def k49_dow_scene(r):
     """比べる列: 前の形のダウの軸(場面の足の形だけ)。"""
-    x = eight(r)["ダウの形"]; return x["a"] if x["a"] in (OK, NG) else UNK, x["why"]
+    need(r, "ダウ"); a = r["ダウ"] if r["ダウ"] in (OK, NG) else UNK; return a, f"場面の足の形={r['ダウ']}"
+
+
+k47_dow_before = k49_dow_scene          # K47_ダウ形_前: 前の「ダウの形」(場面の足の形だけ)
 
 
 def k49(r):
@@ -201,12 +205,23 @@ def k49(r):
     return x["a"], f"区分={kubun}(○の軸 {n}/5)。値段のそばの根拠 {r.get('axis_n', '')}/3。" + x["why"] + (("。分からない軸: " + "、".join(un)) if un else "") + facts_text(r)
 
 
+def q1(r):
+    """K50 の問1: 場面の足の流れと形が同じ向き(上か下)なら ○、ほかは ×(TWO_RULES 34)。材料の列が無ければ作らない。"""
+    need(r, "場面の足の流れ", "場面の足の形"); f, s = r["場面の足の流れ"], r["場面の足の形"]
+    return A(OK if f == s and f in ("上", "下") else NG, f"場面の足の流れ={f}・形={s}")
+
+
+def q1_before(r):
+    """K50_問1_前: 前の問1(形だけ)。"""
+    need(r, "問1"); return r["問1"], "場面の足の形だけ(前の決め)"
+
+
 def questions(r):
     v = eight(r); need(r, "問1", "K15", "K43", "問4", "K53"); sr, up, c = v["支え・抵抗"], v["上の足の向き"], v["ローソク足"]
     q3 = A(NG, "上の足か入る足が逆") if NG in (up["a"], r["K15"]) else A(OK, "上の足と入る足が同じ向き") if up["a"] == r["K15"] == OK else A(UNK, f"上の足={up['a']}({up['why']})、K15={r['K15']}", C.PENDING)
     q4 = A(r["問4"], "平均線とボリンジャーを計算した値(○×には入れない)", C.NOMAT if r["問4"] == UNK else "")  # step_fc_cols の 問4。k50 は 4 番を数えない
     q6 = A(r["K53"] if r["K53"] in (OK, NG) else UNK, "損切りの位置(K53 だけ。利確の倍率は混ぜない)", C.NOMAT)
-    q = [A(r["問1"], "場面の足の形"), C.q_line(sr, r["K43"], ""), q3, q4, A(OK, "K36かローソク足") if OK in (r["K36"], c["a"]) else A(NG, "転換の足が無い"), q6]
+    q = [q1(r), C.q_line(sr, r["K43"], ""), q3, q4, A(OK, "K36かローソク足") if OK in (r["K36"], c["a"]) else A(NG, "転換の足が無い"), q6]
     return dict(zip(C.QS, q))
 
 

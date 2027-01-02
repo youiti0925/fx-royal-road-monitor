@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 H = Path(__file__).resolve().parents[1]
-A = pd.read_csv(H / "draft_count/ASSUMPTIONS_v2.csv", comment="#", dtype=str, keep_default_na=False)
+A = pd.read_csv(H / "draft_count/ASSUMPTIONS_v5.csv", comment="#", dtype=str, keep_default_na=False)
 CORE = "research_pdca/materials/CORE.csv"; DOC = "docs/doctrine_v7.md"; MSG = "research_pdca/materials/owner_messages.txt"
 TECH = "research_pdca/materials/drive/masterclass_technical/READING.md"; ROAD = "research_pdca/materials/drive/masterclass_roadmap/READING.md"
 Q = {  # 引用(1文まで)と ファイル:行
@@ -53,7 +53,7 @@ for i, r in A.iterrows():
 V = "v7_scenes/code/"
 for m in [("M01", "K55・K53", "損切り=5分足の山谷の1pip外", "ウ", "sukoshi", "主 1,693 行を ATR(5分)の0.5倍外にすると 2倍以上 ○→× 273 行・×→○ 0", V + "step_bj_e2.py:102; " + V + "step_bl_table.py:45", G5, "所有者の選んだ答えは0.5倍(M428で「記憶にない」)。斜めの線の資料(0.5倍以上)とも違う(D27)"),
           ("M02", "全部の ATR", "期間14(ならし1/14)", "エ", "", "全部の ATR の答え(数えていない)", V + "step_ed_engine.py:58", G2, ""),
-          ("M03", "K24", "反転の足=ひげが実体の0.5倍以上", "エ", "", "数えていない", V + "step_fd_cols.py:55; " + V + "step_fp3.py:74", G3, ""),
+          ("M03", "K24", "抜けた線の外で閉じた足はひげが実体の0.5倍以上", "エ", "", "数えていない", V + "step_fd_cols.py:55; " + V + "step_fp3.py:74", G3, ""),
           ("M04", "ローソク足(逆向きの足)", "逆向きの大きい足=実体 ATR の1倍以上", "エ", "", "数えていない", V + "step_cx2_trirows5.py:102; " + V + "step_fc2.py:67", G3, "確かめの足の1倍は資料、逆の足の数字は無い"),
           ("M05", "K39", "点が合う=ATR の0.25倍・前後2本", "エ", "", "数えていない", V + "step_fb2.py:81", G1, ""),
           ("M06", "K38・K25 三角", "重なりが10本以上", "エ", "", "三角の行だけ(数えていない)", V + "step_cx2b.py:78", G2, ""),

@@ -28,7 +28,9 @@ e2_j1〜e2_j6(step_bj_e2.one が step_bj_table.signs を呼んで作る。6 つ�
  ★10 ○× の列の空の印は、入力の表が壊れているとして止まる。
  ★11 差が 0(ずれ 1e-12 以内)の年があれば、同じ向きにしない。
 """
+import importlib.util
 import sys
+from pathlib import Path
 sys.dont_write_bytecode = True
 import numpy as np
 import pandas as pd
@@ -39,6 +41,9 @@ FIRST, MID, END = (pd.Timestamp(x) for x in ("2022-02-11", "2023-02-01", "2024-0
 PERIODS = ("前の1年", "後の1年")
 REPS, SEED, MIN_N, ALPHA = 10000, 20270102, 30, .05
 
+
+_sp = importlib.util.spec_from_file_location("ej2_ft", Path(__file__).resolve().parent / "step_ft_judge.py")
+FT = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(FT)
 
 _GATED = False          # 本物の入口(この道具には無い)が門を通した後だけ True
 
@@ -112,15 +117,14 @@ def _diff(r, a, b):
     return np.nan if not a.any() or not b.any() else float(r[a].mean() - r[b].mean())
 
 
-def boot_p(day, r, a, b, W):
-    """W = (引き直しの回数, 日の数) の重み。差が 0 の両側のどちらに寄るかの確率(PREREG_ROYAL1 の項目の比べ)。"""
-    if not a.any() or not b.any(): return np.nan
+def boot_p(code, r, a, b, W):
+    """W = (引き直しの回数, まとまりの数) の重み。-> (確率, 幅下, 幅上)。確率は差が 0 の両側のどちらに寄るか、幅は 90%。"""
     D = W.shape[1]
-    S = [np.bincount(day[m], weights=w, minlength=D) for m, w in ((a, r[a]), (a, np.ones(a.sum())), (b, r[b]), (b, np.ones(b.sum())))]
+    S = [np.bincount(code[m], weights=w, minlength=D) for m, w in ((a, r[a]), (a, np.ones(a.sum())), (b, r[b]), (b, np.ones(b.sum())))]
     sa, na, sb, nb = (W @ s for s in S); ok = (na > 0) & (nb > 0)
     boot = sa[ok] / na[ok] - sb[ok] / nb[ok]; n = len(boot)
     low = (int((boot <= 1e-12).sum()) + 1) / (n + 1); high = (int((boot >= -1e-12).sum()) + 1) / (n + 1)
-    return float(min(1.0, 2 * min(low, high)))
+    return float(min(1.0, 2 * min(low, high))), float(np.quantile(boot, .05)), float(np.quantile(boot, .95))
 
 
 def holm(ps, m):
@@ -133,14 +137,19 @@ def holm(ps, m):
 def judge(T, reps=REPS, seed=SEED):
     x, raw = T.attrs["x"], T.attrs["raw"]
     has = x["R"].notna().to_numpy(); r = x["R"].to_numpy(float); per = x["期間"].to_numpy()
-    names, code = np.unique(x["日"].to_numpy(str)[has], return_inverse=True); D = len(names)      # 終わった回の日だけ
-    day = np.zeros(len(x), dtype=int); day[has] = code
-    W = np.random.RandomState(seed).multinomial(D, np.full(D, 1 / D), size=reps).astype(float) if D else np.zeros((reps, 0))
+    when = pd.to_datetime(x["日"].to_numpy(str)[has])                       # 終わった回の日だけ
+    names, code = np.unique(x["日"].to_numpy(str)[has], return_inverse=True)
+    four = FT.blocks(pd.DataFrame({"t_in": when})) if has.any() else code     # 4 週の分け方は主の判定と同じ物
+    n_weeks = len(np.unique(FT.weeks(pd.DataFrame({"t_in": when})))) if has.any() else 0
+    units = []
+    for unit, c_, s_ in (("p_日", code, seed), ("p_4週", four, seed + 2)):
+        D = int(c_.max()) + 1 if len(c_) else 0; full = np.zeros(len(x), dtype=int); full[has] = c_
+        units.append((unit, full, np.random.RandomState(s_).multinomial(D, np.full(D, 1 / D), size=reps).astype(float) if D else None))
     rows = []
     for col, (g, (hi, lo)) in raw.items():
         if col in NOT_TESTED: continue          # j1・j2 は表にだけ出す
         a, b = (g == hi) & has, (g == lo) & has
-        o = dict(列=col, 差=_diff(r, a, b), p=boot_p(day, r, a, b, W)); ns = []
+        o = dict(列=col, 差=_diff(r, a, b), p=np.nan, p_日=np.nan, p_4週=np.nan, 幅下=np.nan, 幅上=np.nan); ns = []
         for p_, k in zip(PERIODS, ("前", "後")):
             m = per == p_; o[f"差_{k}"] = _diff(r, a & m, b & m)
             o[f"n_{k}_{'高'}"], o[f"n_{k}_{'低'}"] = int((a & m).sum()), int((b & m).sum())
@@ -148,6 +157,9 @@ def judge(T, reps=REPS, seed=SEED):
         two = np.array([o["差_前"], o["差_後"]])
         o["同じ向き"] = bool(not np.isnan(two).any() and (two.min() > 1e-12 or two.max() < -1e-12))
         o["各組30以上"] = min(ns) >= MIN_N
+        if o["各組30以上"] and n_weeks >= FT.MIN_WEEKS and a.any() and b.any():      # 追記 27。足りなければ出さない
+            got = {unit: boot_p(c_, r, a, b, W) for unit, c_, W in units}
+            o.update(p_日=got["p_日"][0], p_4週=got["p_4週"][0], p=max(got["p_日"][0], got["p_4週"][0]), 幅下=min(g[1] for g in got.values()), 幅上=max(g[2] for g in got.values()))
         rows.append(o)
     J = pd.DataFrame(rows); J["ホルムp"] = holm(list(J["p"]), len(COLS) - len(NOT_TESTED))
     yes, no = "差があるように見える", "まだ決められない"

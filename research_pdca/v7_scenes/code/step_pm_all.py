@@ -30,7 +30,7 @@
   勢いが無い時の入る側                                        → 手順EJ は勝ちと負けを並べるだけ(降り方ではない)
   両側に仕掛ける TW                                           → 入り方の比べ。降り方は xA のまま(勢いで降りる話には当たらない)
 
-足りない所: 手順PM の「後の 1 年の差を 4 つでホルム」の p は、step_pm_prob にも step_pm2_check にも無い(差の 95% の幅だけ出る)。
+確率と幅は追記 27(step_boot2。日と 4 週のまとまりの大きい方)。手順PM の 4 つは ROYAL1_PM_RESULT.json の「後の1年の4つ(ホルム)」。
 """
 import gzip
 import importlib.util
@@ -91,7 +91,7 @@ def s_ej(D):
     bad = [(k, x) for k in b.index for x in ("回数", "勝ち", "勝率", "平均R", "pips") if not _close(a.loc[k, x], b.loc[k, x], .06 if x == "pips" else 1e-9)]
     for r in J.to_dict("records"):
         o = Jb.loc[r["列"]]
-        bad += [(r["列"], x) for x, y in (("差R", "差"), ("p", "p"), ("ホルム", "ホルムp")) if not _close(r[x], o[y])]
+        bad += [(r["列"], x) for x, y in (("差R", "差"), ("p", "p"), ("ホルム", "ホルムp"), ("p_日", "p_日"), ("p_4週", "p_4週"), ("幅下", "幅下"), ("幅上", "幅上")) if not _close(r[x], o[y])]
         if r["判断"] != o["判定"]: bad.append((r["列"], "判断"))
     stop_if(bad, f"EJ の 2 つの道具が違う {len(bad)} {bad[:5]}")
     return tab, J
@@ -128,6 +128,24 @@ def s_tw(D):
     return TW.mark_main(O, plans, D["royal"])
 
 
+MAIN_N = 1693      # 主の回の数(PREREG_clean.md の「主 1,693 回」)
+COLS = ["id", "向き", "入る時刻", "出た時刻", "理由", "入る値段", "出た値段", "損切り", "利確", "利確が窓で飛んだ", "始値との差_pips", "組", "三角だけの主"]
+WHEN = r"\d{4}-\d\d-\d\dT\d\d:\d\d"
+
+
+def check_royal(D, gated):
+    """王道の結果の表が、royal_count.py の書く形と場面の表どおりか。違えば何も動かさずに止まる。値は文に出さない。"""
+    R, M = D["royal"], D["scenes"]
+    stop_if(list(R.columns) != COLS, f"王道の結果の列が違う {sorted(set(R.columns) ^ set(COLS)) or '(並び)'}")
+    live = M[M["形"].isin(["e2", "c_cf"]) & M["組_合わせ"].isin(["主", "重ね"])]
+    stop_if(R["id"].duplicated().any() or len(R) != len(live) or set(R["id"]) != set(live["id"]), f"王道の結果の行が場面の表と違う(結果 {len(R)} 行・場面 {len(live)} 行)")
+    stop_if(set(R["id"][R["組"] == "主"]) != set(live["id"][live["組_合わせ"] == "主"]) or not set(R["組"]) <= {"主", "重ね"}, f"主の回が場面の表と違う(結果 {int((R['組'] == '主').sum())} 行)")
+    n = int((R["組"] == "主").sum()); stop_if(gated and n != MAIN_N, f"主の回の数が {MAIN_N} でない({n})")
+    stop_if(not R["理由"].isin(["損切り", "利確", "まだ"]).all(), "理由が 損切り・利確・まだ でない行がある")
+    open_ = R["理由"] == "まだ"
+    stop_if(not R["入る時刻"].str.fullmatch(WHEN).all() or not R["出た時刻"][~open_].str.fullmatch(WHEN).all() or (R["出た時刻"][open_] != "").any(), "時刻の書き方が違う(YYYY-MM-DDTHH:MM。まだ は空)")
+
+
 def all_synthetic(D):
     """作り物の時の入口の点検。どの表にも SYN で始まらない id があれば、何も動かす前に止まる。"""
     ids = [i for k in ("royal", "scenes", "e2", "j5", "plans") for i in D[k]["id"]]
@@ -139,6 +157,7 @@ def all_synthetic(D):
 def run(D, outdir, gated):
     """gated = 本物の入口(real)が門を全部通した後だけ True。False の時は作り物だけ。"""
     if not gated: all_synthetic(D)
+    check_royal(D, gated)
     stop_if([n for n in OUTS if (outdir / n).exists()], "降り方はもう 1 回出してある")
     for m in GUARDED: m._GATED = gated
     try:
@@ -157,6 +176,7 @@ def run(D, outdir, gated):
 def real_data():
     os.chdir(ROOT)
     m1 = _load("all_eng", "royal_engine_by_designer.py").load()[0]; m1 = m1[m1.t < "2024-02-01"].reset_index(drop=True)
+    m1 = m1[["t", *(p + k for p in ("Bid", "Ask") for k in ("Open", "High", "Low", "Close"))]]      # 元の時刻の文字の列は道具に渡さない(TW の 2 つ目が全部の列を数にする)
     plans, d = TW.plans_real()
     TW.check_slots(plans, m1, d)
     return dict(royal=read(TAB / "ROYAL1_TRADES.csv.gz"), scenes=read(TAB / "step_dw7_main.csv.gz"), e2=read(TAB / "step_bj_e2.csv.gz"),
@@ -192,7 +212,7 @@ def real():
 def fake_data(seed=7, n=150):
     m1, T = PM2.fake(seed, n); ex = PM2.exits_xA(T, m1); rng = np.random.default_rng(seed)
     ids = [f"SYN{k:04d}" + ("_cf" if k % 5 == 0 else "") for k in range(n)]
-    ts = lambda v: "" if pd.isna(v) else str(v)[:16]
+    ts = lambda v: "" if pd.isna(v) or v == "" else str(v)[:16].replace(" ", "T")
     px = lambda v: "" if pd.isna(v) else f"{v:.3f}"
     group = ["重ね" if k % 7 == 3 else "主" for k in range(n)]
     royal = pd.DataFrame(dict(id=ids, 向き=T["向き"], 入る時刻=[ts(v) for v in T["入る時刻"]], 出た時刻=[ts(v) for v in ex["出た時刻"]], 理由=ex["理由"],
@@ -262,6 +282,13 @@ def test():
             print("4 端から端まで: 通った。王道の回", len(D["royal"]), "主", int((D["royal"]["組"] == "主").sum()), "EJ の列", list(o["ej"]["列"]),
                   "PM の形", [k for k in o["pm"] if k not in ("条件の点検", "注")], "TW の行", len(tw), "主の三角と並ぶ行", int((tw["比べる_主の三角"] == "○").sum()))
             _stops(lambda: run(D, tmp, False), "もう 1 回出してある")
+            R, empty = D["royal"], tmp / "x"; empty.mkdir()
+            wrong = lambda x, word: _stops(lambda: run(dict(D, royal=x), empty, False), word)
+            wrong(R.rename(columns={"出た時刻": "出た時間"}), "列が違う"); wrong(R.iloc[1:], "行が場面の表と違う")
+            wrong(R.assign(組="重ね"), "主の回が"); wrong(R.assign(入る時刻=R["入る時刻"].str.replace("T", " ")), "時刻の書き方")
+            wrong(R.assign(理由="xB"), "理由が"); _stops(lambda: check_royal(D, True), "1693 でない")
+            assert not list(empty.iterdir())
+            print("5 列の名前・行の数・主の組・時刻の書き方・理由・主 1,693 が違う: 6 つとも止まった")
     finally:
         TAB = keep[0]; globals()["real_data"] = keep[3]
         for name, mod in (("study_gate", keep[1]), ("conditions_gate", keep[2])):

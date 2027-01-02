@@ -26,6 +26,8 @@ import pandas as pd
 FOLDER = Path(__file__).resolve().parents[1]
 ROOT = FOLDER.parents[1]
 EPS, PIP, SEED, NBOOT = 1e-9, 0.01, 20270101, 2000
+_sp2 = importlib.util.spec_from_file_location("pm2_boot2", Path(__file__).resolve().parent / "step_boot2.py")
+B2 = importlib.util.module_from_spec(_sp2); _sp2.loader.exec_module(B2)
 SIDE = {"買い": 1, "売り": -1}
 Y1 = (np.datetime64("2022-02-11"), np.datetime64("2023-02-01"))
 Y2 = (np.datetime64("2023-02-01"), np.datetime64("2024-02-01"))
@@ -284,11 +286,12 @@ def compare(a, b):
     A, B = scene(a), scene(b); ids = A.index.intersection(B.index); A, B = A.loc[ids], B.loc[ids]
     d = (B.R - A.R).values
     if not len(d): return dict(n=0)
-    q = _boot(d, A.t.values.astype("datetime64[D]"))
+    times = A.t.values.astype("datetime64[D]")          # 確率と幅は追記 27(日と 4 週のまとまり)
+    q = B2.two(d, np.ones(len(d), bool), None, times) if len(d) >= B2.MIN_N and B2.weeks(times) >= B2.MIN_WEEKS else dict(p=None, 幅下=None, 幅上=None)
     def one(g):
         w, l = g.pips[g.pips > EPS], g.pips[g.pips < -EPS]
         return dict(pips=float(g.pips.sum()), R=float(g.R.sum()), 勝率=float(len(w) / len(g)), 平均の勝ち=float(w.mean()) if len(w) else np.nan, 平均の損=float(l.mean()) if len(l) else np.nan)
-    return dict(n=int(len(d)), R差の平均=float(d.mean()), 下=float(np.percentile(q, 2.5)), 上=float(np.percentile(q, 97.5)), pips差=float((B.pips - A.pips).sum()), 主=one(A), 比べる形=one(B))
+    return dict(n=int(len(d)), R差の平均=float(d.mean()), 下=q["幅下"], 上=q["幅上"], p=q["p"], pips差=float((B.pips - A.pips).sum()), 主=one(A), 比べる形=one(B))
 
 
 def run_real():
