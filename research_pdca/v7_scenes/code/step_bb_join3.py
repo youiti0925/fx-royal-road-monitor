@@ -67,6 +67,9 @@ def _has(n): return (TAB / f"{n}.csv.gz").exists()
 _gs = importlib.util.spec_from_file_location("bb_gbname", HERE / "code/step_ck_gbname.py"); GN = importlib.util.module_from_spec(_gs); _gs.loader.exec_module(GN)
 if _has(GN.GB): NEW = {k: ((GN.GB, c) if t == "step_gb5_cols" else (t, c)) for k, (t, c) in NEW.items()}
 if _has(GN.GB) and "K08_新" in pd.read_csv(TAB / f"{GN.GB}.csv.gz", comment="#", nrows=0).columns: NEW["K08"] = (GN.GB, "K08_新")
+_ren = {"step_fr7_cols": GN.FR, "step_fr8_cols": GN.K43T, "step_wk2_cols": GN.WK}
+NEW = {k: (_ren.get(t, t), c) for k, (t, c) in NEW.items()}
+if GN.GB != "step_gb5_cols" and _has("step_ck_extra4"): NEW["K40_先からの距離"] = ("step_ck_extra4", "K40_先からの距離")
 if _has("step_bi39_cols"): NEW["K39"] = ("step_bi39_cols", "K39_main")
 if _has("step_bi57_cols"): NEW["K57"] = ("step_bi57_cols", "K57")
 if _has("step_bi27_cols"): NEW["K27"] = ("step_bi27_cols", "K27_main")

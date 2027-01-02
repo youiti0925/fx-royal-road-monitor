@@ -221,7 +221,7 @@ def verified(paths, book=None):
         stop_if(not len(q) or verified_tables.sha(Path(p).read_bytes()) != q["sha"].iloc[-1], f"照らした記録が無いか、照らした後に中身が替わった表 {name}")
 
 
-K23_TABLE = TAB / "step_sl_k23.csv.gz"   # 水平の線の 4 条件の数(0〜4)を読む表。step_ed_report.K23_TABLE と同じ名前でなければ試験が落ちる
+K23_TABLE = TAB / "step_sl_k23b.csv.gz"   # K36 の帯が替わって作り直した版があればそれ。水平の線の 4 条件の数(0〜4)を読む表。step_ed_report.K23_TABLE と同じ名前でなければ試験が落ちる
 
 
 def same_k23(T, K):

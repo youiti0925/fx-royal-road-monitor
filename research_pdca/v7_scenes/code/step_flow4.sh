@@ -3,6 +3,7 @@
 #   bash code/step_flow4.sh make   新しい表から、要る物を作る(K36 が替わらなければ K23 は飛ばす)→ 言葉の表 v10。終わったら止まる(指紋の登録は照らした人がする)
 #   bash code/step_flow4.sh words  言葉の表 v10(つなぎの点検を通してから作るので、make の表の登録が先)
 #   bash code/step_flow4.sh check  つなぎの点検(何も書かない)
+#   bash code/step_flow4.sh after  本番のつなぎと items3 の登録の後:印の表 ee_marks2 → cu_join2 → fx_d15 → 紙の下書き・証拠の表・出どころの一覧
 #   bash code/step_flow4.sh join   つないで、別の書き方で照らし、替わった行を出す。本番は「本番のつなぎ」と言われた時だけ
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,5 +36,15 @@ join)
   run code/step_ck_join4.py --join > "$L/join.log"; tr -d '\000' < "$L/join.log" | grep -a -m3 '^問題\|前の表(' || true
   run code/step_bb_join3.py tables/step_ck_items3.csv.gz > "$L/bb3.log"; grep -a '45項目 違いのある列' "$L/bb3.log"
   run code/step_ck_diff4.py "$L/prev.csv.gz" tables/step_ck_items3.csv.gz "$L/rows.csv";;
-*) echo "make | words | check | join"; exit 2;;
+after)   # 本番のつなぎをして、step_ck_items3 を照らして登録した後。items3 を読んで作る表を、この順で作り直す
+  (cd ../.. && python3 -B scripts/verified_tables.py check) | tee "$L/verified.log" | tail -1
+  grep -q "step_ck_items3.csv.gz,$(zcat tables/step_ck_items3.csv.gz | sha256sum | cut -c1-12)" ../../docs/research/VERIFIED_TABLES.csv || { echo "step_ck_items3 の今の中身が登録されていない"; exit 1; }
+  run code/step_ee2_marks.py > "$L/ee2.log"; echo "step_ee_marks2 作り直し(数える前に登録が要る)"
+  for _ in $(seq 1 30); do nice python3 -B code/step_cu_join2.py all > "$L/cu_join2.log" 2>&1 || true; grep -q '全部済み' "$L/cu_join2.log" && break; done
+  grep -q '全部済み' "$L/cu_join2.log"
+  run code/step_fx_d15.py --check > "$L/fx_d15.log"
+  bad=0
+  for s in step_fn_docs step_fp_defects step_fj_cover step_sd_sources; do run code/$s.py > "$L/$s.log" 2>&1 && echo "$s 済み" || { echo "$s 失敗(記録 $L/$s.log)"; bad=1; }; done
+  exit $bad;;
+*) echo "make | words | check | join | after"; exit 2;;
 esac

@@ -130,12 +130,15 @@ class P4:
             return m.K36All(N), d
         G6 = self.L("f20_gb6", "step_gb6.py")        # read.pivots を差し替える(下の印が False の間は元のまま)
         was = G6.NOW["on92"]; G6.NOW["on92"] = True
+        G7 = self.L("f20_gb7", "step_gb7.py") if self.F.SW.GB == "step_gb7_cols" else None      # 決め 98(帯のまとめ)・99 も入れて呼ぶ。下で表と照らす
+        if G7: G7.ON.update(on98=True, on99=True); G7.g.NOW["on92"] = True
         try:
             A, d = self.mod("k36", make)
             r = self.row("step_dw7_main", sc.i)
             o = A.one(d, r["入る時刻_utc"][:16], r["向き"], float(r["入る値段"]))
         finally:
             G6.NOW["on92"] = was
+            if G7: G7.ON.update(on98=False, on99=False); G7.g.NOW["on92"] = False
         x = self.row(self.F.SW.GB, sc.i)
         num = lambda v: "" if v in ("", None) else f"{float(v):.3f}"
         assert (num(o["band_lo"]), num(o["band_hi"]), str(o["n_stop"])) == (num(x["K36_帯の下"]), num(x["K36_帯の上"]), str(x["K36_数え直し後の止まり回数"])), \

@@ -111,7 +111,8 @@ def haba(i="X2429"):
     W_ = (.5, 1, 2); cnt = [sum(ax_w(r, k).count("○") >= 2 for r in rows) for k in W_]
     assert cnt[1] == (A.K30 == "○").sum(); print("2つ以上", cnt)
     r = A.set_index("id", drop=False).loc[i].to_dict()
-    role = pd.read_csv(TAB / "step_gb5_cols.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=["id", "K36_帯の下", "K36_帯の上"]).set_index("id").loc[i]
+    gs = importlib.util.spec_from_file_location("la_gbname", HERE / "code/step_ck_gbname.py"); GN = importlib.util.module_from_spec(gs); gs.loader.exec_module(GN)   # 役割の帯は今の版
+    role = pd.read_csv(TAB / f"{GN.GB}.csv.gz", comment="#", dtype=str, keep_default_na=False, usecols=["id", "K36_帯の下", "K36_帯の上"]).set_index("id").loc[i]
     GB, BH, I, d, M = L.env()
     T = np.datetime64(r["入る時刻_utc"][:16], "ns"); px = float(r["入る値段"]); atr = float(r["軸_ATRpips"])
     n = int((d.end["M15"] <= T).sum()); o, h, l, c = (v[n - 110:n] for v in d.arr["M15"]); N = len(o)

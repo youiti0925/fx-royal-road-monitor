@@ -185,3 +185,48 @@ def test_f838_mountains_are_the_mirror_and_plain_ones_do_not_move():
     assert P.side([-x for x in TIE_LEFT_LOWER], 3) == P.side([10 - x for x in TIE_LEFT_LOWER], 3) == {5}
     plain = [1, 2, 3, 9, 3, 2, 1, 2, 3, 8, 3, 2, 1]
     assert P.side(plain, 3) == P.old_side(plain, 3) == {3, 9}
+
+
+# ---------------- F846:帯のまとめが安い方から順だったので、裏返すと帯の切れ目が変わった ----------------
+def _bands(tips, look=100):
+    """谷だけの作り物(先端 = tips。番号が大きいほど新しい)を、本物の zones98 に通す。普段の値幅 1.0 → まとめる幅 0.5。"""
+    import ast
+    import types
+
+    src = (CODE / "step_gb7.py").read_text(encoding="utf-8")
+    f = next(x for x in ast.parse(src).body if isinstance(x, ast.FunctionDef) and x.name == "zones98")
+    g = {"ON": {"on98": True}, "TIES": [0]}
+    exec(compile(ast.Module([f], []), "zones98", "exec"), g)
+    n = len(tips) + 1
+    low = np.array([*tips, 0.0])
+    d = types.SimpleNamespace(n_at=lambda tf, T: n, arr={"H1": (low, low, low, low)}, X={"atr": {"H1": np.ones(n)}}, off={})
+    read = types.SimpleNamespace(pivots=lambda d, tf: ([], range(len(tips))), WING={"H1": 1})
+    m = types.SimpleNamespace(zones=None, np=np, read=read, EPS=1e-9, Z=0.001)
+    return [(round(lo, 3), round(hi, 3)) for lo, hi, _ in g["zones98"](m)(d, None, "H1", look)[0]]
+
+
+def test_f846_bands_are_the_same_when_prices_are_flipped():
+    # 手の答え: 0.40 と 0.50 が一番近い → 次は 0.85(差 0.45)の方が 0.00(差 0.50)より近い → {0.40 0.50 0.85} と {0.00}
+    tips = [0.00, 0.40, 0.50, 0.85]
+    a = _bands(tips)
+    assert [(round(x, 2), round(y, 2)) for x, y in a] == [(0.0, 0.0), (0.4, 0.85)]      # 安い方から順なら (0.0, 0.5) (0.85, 0.85)
+    flipped = _bands([10 - x for x in tips])
+    assert sorted((round(10 - y, 2), round(10 - x, 2)) for x, y in flipped) == [(0.0, 0.0), (0.4, 0.85)]
+
+
+def test_f846_a_band_is_never_wider_than_half():
+    assert all(y - x <= 0.5 + 1e-6 for x, y in _bands([0.0, 0.3, 0.6, 0.9, 1.2, 1.5]))
+
+
+# ---------------- F839 F847:4 時間足の向きが入る向きと同じなのに、戻りの帯が「波が無い」になっていた ----------------
+def test_f847_same_4h_direction_never_says_there_is_no_wave():
+    import pandas as pd
+
+    rd = lambda f: pd.read_csv(CODE.parent / "tables" / f, comment="#", dtype=str, keep_default_na=False).set_index("id")
+    it, g = rd("step_ck_items3.csv.gz"), rd("step_gb7_cols.csv.gz")
+    g = g.loc[it.index]
+    now = g["K08_理由"].str.extract(r"4時間足=(上|下|様子見)")[0]
+    assert now.notna().all()
+    same = now == g["向き"].map({"買い": "上", "売り": "下"})
+    assert same.sum() > 500
+    assert not (same & (it["K31"] == "対象外")).any()

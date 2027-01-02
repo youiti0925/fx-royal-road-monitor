@@ -74,3 +74,12 @@ research_pdca/v7_scenes/tables/step_bi39_cols.csv.gz,93a942639d54de8c,2027-01-02
 research_pdca/v7_scenes/tables/step_iz_e0e1.csv.gz,7c273f698bf178cd,2027-01-02T12:44:57,"早く入る形の入る時刻・値段・損切り・利確。AI 本人が別のプログラム(check_iz_e0e1_by_designer.py)で分足から照らし、値段 4,471 と水平の線の損切り 2,926 で違い 0。斜めの線の 1,089 行の損切りは照らしていない"
 research_pdca/v7_scenes/tables/step_gb7_cols.csv.gz,0f87f014b7fccdf2,2027-01-02T13:13:22,"決め98・99。AI 本人が 1 分足から帯を別に作り、K36 の帯 2,766 のうち 2,748 一致。残り 18 は 2022 年初めの足が AI の側に無い物 17 と、見る範囲の端の 1。K08 は見込みの 4 場面と同じ。K09 K40 K30 の答えそのものは作った人の裏返し 120 の照らしだけ"
 research_pdca/v7_scenes/tables/step_gb7_k31d.csv.gz,718ef6ee01478989,2027-01-02T13:13:22,K31 の内訳。答えが替わるのは X4982 X4988 X4999 X5018 X5019 の 5 行だけと照らした
+research_pdca/v7_scenes/tables/step_tr6_k23.csv.gz,2d1f87a9b449573c,2027-01-02T13:17:52,新しい帯で作り直し。帯のある 368 行は全部 K36○ で代表の帯と同じ、条件の数も一致
+research_pdca/v7_scenes/tables/step_sl_k23b.csv.gz,67eb3ab81619586d,2027-01-02T13:17:52,入る根拠の線と新しい帯の K23。今の表から替わるのは 8 行(主 X1105 X2414)で、全部 K36 が替わった行。帯 368 のうち 366 は AI 本人が 1 分足から作った帯と同じ(違う 2 は 2022 年初めと範囲の端)。帯が同じ 261 行は条件の違い 0
+research_pdca/v7_scenes/tables/step_ck_extra4.csv.gz,4330a4ea5b06cbd0,2027-01-02T13:17:52,"K40・K24 の横に書く距離 3 列。線の値の照らし 2,695 で 0.1 pips 超の違い 0。答えには使わない"
+research_pdca/v7_scenes/tables/step_fr7g7_cols.csv.gz,facb9649a2ad6733,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_fr8g7_cols.csv.gz,851431b1cdcc3e1a,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_wk2g7_cols.csv.gz,120d8bd048b3e92a,2027-01-02T13:41:20,"K40 が決め98で替わった 17 行だけ K41 の列が前の表と違い、ほかの列は 2,892 行とも前と同じ(AI 本人が列ごとに照らした)"
+research_pdca/v7_scenes/tables/step_wd_words_v10.csv.gz,86d32550b62c85b9,2027-01-02T13:42:18,"130,560 文。v9 と違う 18 項目から各 2 つ、36 文を AI 本人が読み、答えと合っていた。作れない文・空は 0"
+research_pdca/v7_scenes/tables/step_ck_items3.csv.gz,b3219b3fd8c2f6bd,2027-01-02T13:44:58,決め 92〜100 を入れてつないだ表。13 項目の答えは照らした元の表と AI 本人の突き合わせで違い 0。別の書き方でも 45 項目 違い 0。入る所・損切り・利確は不変。前の表との点検で出た 17 行は全部 決め 99(2023-08-31〜09-05)
+research_pdca/v7_scenes/tables/step_ee_marks2.csv.gz,01cb5f74ccd460f9,2027-01-02T13:46:21,つなぎ直しの後。替わったのは 根拠の数 の 74 行だけで、45 項目の表の axis_n が替わった 74 行と同じ数

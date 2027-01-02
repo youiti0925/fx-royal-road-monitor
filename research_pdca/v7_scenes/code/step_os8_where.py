@@ -9,7 +9,10 @@ H = Path(__file__).resolve().parents[1]; CODE = H / "code"; P = "research_pdca/v
 # 表の名前と違うプログラムが作る表
 MADE_BY = {"step_ck_made": "step_ck_join3", "step_ck_items": "step_ck_merge", "step_cx2b_cols": "step_cx2b", "step_dw6b_tri": "step_dw5b", "step_dw7_main": "step_ei",
            "step_fa4_k14": "step_fa2_cols", "step_fc2_cols": "step_fc2", "step_fs13_cols": "step_fs13", "step_gb5_cols": "step_gb5", "step_it4_k45": "step_fr8",
-           "step_tr4_k06k01": "step_tr4_reason", "step_wk2_cols": "step_wk2", "step_dw6_k03": "step_dw6_k03_by_designer"}
+           "step_tr4_k06k01": "step_tr4_reason", "step_wk2_cols": "step_wk2", "step_dw6_k03": "step_dw6_k03_by_designer",
+           # 決め 92〜100 の表(新しい名前)
+           "step_gb6_cols": "step_gb6", "step_gb7_cols": "step_gb7", "step_gb7_k31d": "step_gb7", "step_bi25_cols": "step_bi25", "step_bi27_cols": "step_bi27", "step_bi39_cols": "step_bi39",
+           "step_bi57_cols": "step_bi57", "step_fr7g7_cols": "step_k40chain_g7", "step_fr8g7_cols": "step_k40chain_g7", "step_wk2g7_cols": "step_k40chain_g7", "step_sl_k23b": "step_k23_gb6"}
 # 項目の番号が名前に無い行が、どの項目の作りか
 ROW_K = {"引ける線の条件(幅の中の山谷)": ["K20"], "抜けた後の戻りの回数と深さ": ["K43"], "戻りの帯の割合": ["K31"], "壁までの距離がちょうど3倍の時": ["K10"], "急な下げと上げが同じ大きさの時": ["K06"]}
 

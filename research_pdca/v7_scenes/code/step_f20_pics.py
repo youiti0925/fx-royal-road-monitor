@@ -59,7 +59,12 @@ def read(path, **kw):
     return t
 
 
-def table(name):
+# 戻りの帯・K41 の鎖・言葉の表は、つなぐ側(step_ck_swap4 → step_ck_gbname)と同じ版を読む。下の絵の部品は元の名前のまま呼ぶ
+ALIAS = {"step_gb5_cols": SW.GB, "step_gb_k31": SW.K31D, "step_fr7_cols": SW.FR, "step_fr8_cols": SW.K43T, "step_wk2_cols": SW.WK, "step_wd_words_v9": SW.WORDS}
+
+
+def table(name, alias=True):
+    if alias: name = ALIAS.get(name, name)
     f = TAB / f"{name}.csv.gz"
     return read(f if f.exists() else TAB / f"{name}.csv")
 
@@ -84,7 +89,7 @@ class Data:
         if name not in self.cache:
             want = set(self.src[self.src.source == path]["sha256"])
             if want: assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() in want, ("答えの元の表が TABLE_SOURCES の時から変わった", name)
-            self.cache[name] = table(name).drop_duplicates("id").set_index("id")
+            self.cache[name] = table(name, alias=False).drop_duplicates("id").set_index("id")      # 出どころの道の表そのもの
         return self.cache[name]
 
     def tab(self, name):
