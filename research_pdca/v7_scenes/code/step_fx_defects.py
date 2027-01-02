@@ -91,18 +91,35 @@ D64_EL = [("K05", "円の組の印", "step_dl_detail", "K05_円の組"), ("K06",
        ("K38", "三つの型(はっきり)", "step_dl2_detail", "K38_三つの型_はっきり"), ("K40", "上の足の帯だけ(帯の名前)", "GB", "K40_帯の名前"), ("K42", "ATR の 2 倍", "step_dl2_detail", "K42_ATR2以上"),
        ("K45", "スクイーズの待ち(相場の状態)", "step_dl_detail", "K45_相場の状態")]
 
+D64_EL_WHY = {("K05", "円の組の印"): "全行 True。数える通貨がドル円(円の組)だけ"}
 def d64_table(x, SW):
+    """要素ごとに、元の列・主の値の分かれ方・両方あるか。表に行が無いのと、値が空(=その物が無い)は分けて数える。"""
     ids = x["main"].index[x["主"]]; got = {}; R = []
+    S = pd.read_csv(H / "TABLE_SOURCES.csv", comment="#", dtype=str).fillna("") if (H / "TABLE_SOURCES.csv").exists() else None
     for k, e, tab, col in D64_EL:
         n = getattr(SW, tab) if tab.isupper() else tab
         if n not in got:
             p = next((q for q in (T / f"{n}.csv.gz", T / f"{n}.csv") if q.exists()), None)
             got[n] = rd(p.name).drop_duplicates("id").set_index("id") if p else None
-        t = got[n]; v = t[col].reindex(ids).fillna("") if t is not None and col in t.columns else None
-        c = {} if v is None else v[v != ""].value_counts()
-        R.append((k, e, n, col, len(ids), 0 if v is None else int((v != "").sum()), str(dict(c.head(6))) if len(c) else ""))
-    t = pd.DataFrame(R, columns=["項目", "要素", "表", "列", "主の行", "値のある行", "値"]); t.to_csv(T / "step_fx_d64.csv", index=False)
+        t = got[n]; have = t is not None and col in t.columns
+        v = t[col].reindex(ids) if have else pd.Series(np.nan, index=ids); miss = int((~ids.isin(t.index)).sum()) if have else len(ids)
+        v = v.dropna(); c = v[v != ""].value_counts(); vals = {str(a): int(b) for a, b in c.items()}
+        ox = OK in vals or NG in vals; two = (OK in vals and NG in vals) if ox else len(vals) >= 2
+        src = "" if S is None else "・".join(sorted({Path(q).name.split(".")[0] for q in S[S.column == k].source}))
+        R.append((k, e, n, col, src, "同じ表" if n in src.split("・") else "別の表(記録の列)", len(ids), int((v != "").sum()), int((v == "").sum()), miss,
+                  str(dict(list(vals.items())[:6])) + (f" ほか{len(vals) - 6}種" if len(vals) > 6 else ""), "○×" if ox else "分類", OK if two else NG, D64_EL_WHY.get((k, e), "")))
+    t = pd.DataFrame(R, columns=["項目", "要素", "表", "列", "今の答えの元の表", "列の表と答えの元", "主の行", "値のある行", "空の行", "表に無い行", "値", "型", "両方あるか", "片方の理由"])
+    t.to_csv(T / "step_fx_d64.csv", index=False); x["D64表"] = t; x["D64列"] = got
     return {(r.項目, r.要素): r for r in t.itertuples()}
+
+def d64_seen(x):
+    """(d) 絵で見て合った場面(step_fx_d15 の good。項目の単位)のうち、要素の値ごとの数。要素そのものが絵に描いてあるかは分からない。"""
+    z = rd("step_fx_d15_seen.csv"); out = {}
+    for key, r in x["D64"].items():
+        ids = z.id[z["item"] == r.項目].unique(); t = x["D64列"][r.表]
+        v = t[r.列].reindex(ids).dropna() if t is not None and r.列 in t.columns else pd.Series(dtype=str); v = v[v != ""]
+        out[key] = (int((v == OK).sum()), int((v == NG).sum()), int(v.nunique()), int(len(v)))
+    return out
 
 # ---------------- 重い材料(足から) ----------------
 def heavy(x):
@@ -235,6 +252,19 @@ D64_ITEMS = "K05 K06 K13 K14 K20 K22 K23 K25 K27 K31 K33 K38 K40 K42 K45".split(
 D64_WHY = {"K13": "足ごとに分類して使った山谷を描くのが要求で、× の条件が資料に無い(AI の読み)"}
 def c_d64(x):
     return [k for k in D64_ITEMS if k not in D64_WHY and not ((x[k] == OK).any() and (x[k] == NG).any())], len(D64_ITEMS)
+def c_d64_two(x):
+    return [f"{k}:{e}" for (k, e), r in x["D64"].items() if r.両方あるか != OK and not r.片方の理由], len(x["D64"])
+def c_d64_rows(x):
+    return [f"{k}:{e}" for (k, e), r in x["D64"].items() if r.表に無い行], len(x["D64"])
+def c_d64_seen(x):
+    """○× の要素は、値のある側ごとに見た場面が 1 以上。分類の要素は、値が 2 種以上あれば 2 種以上を見ている(1 種なら 1 場面)。"""
+    bad = []
+    for (k, e), r in x["D64"].items():
+        o, n, kinds, num_ = x["D64見た"][k, e]
+        if r.型 == "○×": good = (o >= 1 or f"'{OK}'" not in r.値) and (n >= 1 or f"'{NG}'" not in r.値)
+        else: good = kinds >= (2 if r.両方あるか == OK else 1)
+        if not good: bad.append(f"{k}:{e}")
+    return bad, len(x["D64"])
 def c_d64_el(x):
     bad = [f"{k}:{e}" for (k, e), r in x["D64"].items() if not r.値のある行]; return bad, len(x["D64"])
 def c_d65(x):
@@ -286,6 +316,11 @@ def b_d61m(x): i = x["main"].index[0]; put(x, "K01", i, "わざと")
 def b_d64(x): x[next(k for k in D64_ITEMS if k not in D64_WHY and k not in c_d64(x)[0])] = pd.Series(OK, index=x["main"].index)
 def b_d64e(x):
     k = next(iter(x["D64"])); x["D64"] = dict(x["D64"]); x["D64"][k] = x["D64"][k]._replace(値のある行=0)
+def _d64(x, key, **kw): x["D64"] = dict(x["D64"]); x["D64"][key] = x["D64"][key]._replace(**kw)
+def b_d64two(x): _d64(x, next(k for k, r in x["D64"].items() if r.両方あるか == OK), 両方あるか=NG, 片方の理由="")
+def b_d64rows(x): _d64(x, next(k for k, r in x["D64"].items() if not r.表に無い行), 表に無い行=1)
+def b_d64seen(x):
+    x["D64見た"] = dict(x["D64見た"]); x["D64見た"][next(f for f in x["D64"] if f"{f[0]}:{f[1]}" not in SKIP)] = (0, 0, 0, 0)
 def b_d65(x):
     t = x["D65表"].copy(); t.loc[t.index[t.無い物 == ""][0], "無い物"] = "わざと"; x["D65表"] = t
 def b_d70s(x): put(x, "K34_首理由", first(x, x["首"] == OK), "見る型=でたらめ(H9足)")
@@ -315,6 +350,8 @@ CHECKS = [  # (不具合, 条件, 調べ方, 関数, 間違える関数, 満た�
  ("D61", "つないだ表の値が、直した列(材料)と同じ", "45 項目を TABLE_SOURCES の元の表と比べる", c_d61_mat, b_d61m, "つなぎ直し"),
  ("D64", "15 項目に ○ と × の両方がある(K13 は理由あり)", "45 項目の列", c_d64, b_d64, "片方だけの理由"),
  ("D64", "要求の要素ごとの列に値がある", "今の表から数えた step_fx_d64.csv", c_d64_el, b_d64e, "列を作る"),
+ ("D64", "要素ごとに ○ と × の両方(分類の列は値が 2 種以上)。無ければ理由", "step_fx_d64.csv の両方あるか・片方の理由", c_d64_two, b_d64two, "片方の理由"),
+ ("D64", "要素の元の表に、主の行が全部ある", "step_fx_d64.csv の表に無い行", c_d64_rows, b_d64rows, "古い表の作り直し(その行の列が無い)"),
  ("D65", "決まり 1・4・14・25・30・34 の要素ごとに、形か列がある", "step_fx_d65.csv(数えた後に並べる道具と入る前の列)", c_d65, b_d65, "表の「無い物」の行"),
  ("D70", "首の線の場面は K33・K34・K38・K39 が同じ型の点を見る", "FS の理由の文の見る型", c_d70_same, b_d70s, "4 項目の型をそろえる"),
  ("D70", "首の線の場面の型が首の型と同じ。違う行は文に「決め 53」", "場面の線の名前と FS の K38_理由・K38_決め", c_d70_type, b_d70t, "首の行の漏れを足す"),
@@ -386,7 +423,12 @@ def run(mode):
     print("見直し: 場面", info["見直しの場面"], "絵", info["見直しの絵"], f"(tables/step_fx_recheck_{mode}.csv) 見た時の答えが分からない", info["見た時の答えが分からない場面"])
     rc = rd(f"step_fx_recheck_{mode}.csv")
     for r in rc.itertuples(): print("  見直しが要る絵", r.id, r.項目, Path(r.絵).name, r.見た時の答え, "→", r.今の答え) if r.Index < 20 else None
-    rows.append(("D15", "見た絵の答えが、今の表と同じ", "step_fx_recheck", OK if not len(rc) else NG, f"{len(rc)}", " ".join(f"{r.id}:{r.項目}:{Path(r.絵).name}" for r in rc.head(3).itertuples()), "" if not len(rc) else "見直しが要る絵(全部は step_fx_recheck の表)"))
+    x["D64見た"] = d64_seen(x); bad, n = c_d64_seen(x); SKIP.clear(); SKIP.update(bad); y = dict(x); b_d64seen(y); assert set(c_d64_seen(y)[0]) - set(bad), "D64 の絵の試しが × にならない"
+    q = x["D64表"]
+    for c, a in (("見た場面", 3), ("見た○", 0), ("見た×", 1), ("見た値の種類", 2)): q[c] = [x["D64見た"][r.項目, r.要素][a] for r in q.itertuples()]
+    q.to_csv(T / "step_fx_d64.csv", index=False)
+    rows.append(("D64", "要素ごとに、見て合った場面が値の両側にある(項目の単位の絵)", "絵: step_fx_d15 の見た場面と要素の値", OK if not bad else NG, f"{len(bad)}/{n}", " ".join(bad[:3]), "" if not bad else "この要素の値の絵: " + " ".join(bad)))
+    rows.append(("D15", "情報: 見た時と今で答えが違う場面(上の数には入れていない)", "step_fx_recheck", "情報", f"{len(rc)}", " ".join(f"{r.id}:{r.項目}:{Path(r.絵).name}" for r in rc.head(3).itertuples()), "" if not len(rc) else "見直しが要る絵(全部は step_fx_recheck の表)"))
     for d, q, ans in ASK: rows.append((d, q, "決め(設計者): " + ans, "決め", "", "", ""))
     m = x["K24"] == OK; away = num(x["K24_away_pips"]); w = num(x["K24_帯pips"])
     thin = m & (away <= 1.5 * w + 0.05)

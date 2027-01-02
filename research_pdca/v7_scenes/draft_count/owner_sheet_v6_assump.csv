@@ -2,12 +2,12 @@
 A00,K01,味方と逆が同じ数は×,32,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
 A01,K03,前後60分,19 31,AI の仮(資料の数字を一部使う),60分以内の高インパクト指標,research_pdca/materials/CORE.csv:4
 A02,K06,ATR の3倍・24時間,19,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
-A03,K09,線の幅=4時間足ATR の0.25倍,8,AI の仮,,v7_scenes/code/step_fa2_cols.py:1
-A04,K10,1円刻みのキリ番,4,AI の仮(資料の数字を一部使う),"1.10000, 160.00 等への近接",docs/doctrine_v7.md:164
+A03,K09,線の幅=4時間足ATR の0.25倍,9,AI の仮,,v7_scenes/code/step_fa2_cols.py:1
+A04,K10,1円刻みのキリ番,5,AI の仮(資料の数字を一部使う),"1.10000, 160.00 等への近接",docs/doctrine_v7.md:164
 A05,K10,場面の足(5分・15分)の ATR,19,AI の仮,,v7_scenes/code/step_dw6_k10.py:1
 A06,K17・K18,触れの幅0.25倍・間4本,13,AI の仮,,v7_scenes/code/step_fa_cols.py:45
 A07,K20,浅い=0.3倍・そば=2倍,13,AI の仮,,v7_scenes/code/step_dq2_k20.py:1; v7_scenes/code/step_dq2_k20_tri.py:1
-A08,K22,5分足ATR の2倍,9,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
+A08,K22,5分足ATR の2倍,10,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
 A09,K23,役割の線の近さ=1時間足ATR1本,13,AI の仮,,未確認(表の名前からはたどれない)
 A10,K27,10本ずつ,14,AI の仮,,v7_scenes/code/step_fo_cols.py:1
 A11,K29・K30,1時間足ATR1本以内で重なる,13,AI の仮,,v7_scenes/code/step_ck_stage2.py:113
@@ -19,7 +19,7 @@ A16,K38,ゆるい幅0.5倍・旗の戻り100%,14,AI の仮,,v7_scenes/code/step_
 A17,K39,4分の3・左右2本,13 16,AI の仮,,v7_scenes/code/step_fs9_cols.py(行は未確認)
 A18,K40,±3pips・入る直前の戻りの中の足だけ(決め4),13,AI の仮,,v7_scenes/code/step_fg_k40.py:1
 A19,K42,抜けてから入るまでのどの足でもよい,15,AI の仮(資料の数字を一部使う),ATR×1.0以上,research_pdca/materials/CORE.csv:43
-A20,K43,深さを抜けた後の端から測る,6 32,AI の仮(資料の数字を一部使う),深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44
+A20,K43,深さを抜けた後の端から測る,7 32,AI の仮(資料の数字を一部使う),深さ ATR×0.3〜1.0、戻り回数は1〜2回が理想。,research_pdca/materials/CORE.csv:44
 A21,K45,120本・20%・48本・0.2・10本,19,AI の仮,,v7_scenes/code/step_cx2_trirows5.py(行は未確認)
 A22,K57,主な=1時間足の小さい山谷以外、または利確の前後3pipsに大きい線(4時間足は抜かれていない物だけ),13,AI の仮,,v7_scenes/code/step_fr_cols.py:1
 A23,K41,片側のひげは実体より長い物だけ,資1,資料の文,片側のヒゲが実体より明確に長い足。,research_pdca/materials/CORE.csv:42
@@ -40,8 +40,8 @@ A37,返しを待つ長さ,48本(5分足),14,AI の仮,,v7_scenes/code/scenes.py:
 A38,戻って返したの帯,±0.25ATR,13,AI の仮,,v7_scenes/code/scenes.py:219
 A39,同じ抜けのまとめ,60分以内・10pips以内,20,AI の仮,,v7_scenes/code/scenes.py:237
 A40,K06 急落・急騰,24時間の1時間足・日足ATRの3倍、3日(72本)・5日(120本)は2倍/3倍,19,AI の仮(資料の数字を一部使う),ATR×3以上の急落/急騰検出,docs/doctrine_v7.md:76
-A41,K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,8,AI の仮,,v7_checks/code/checks.py:39
-A42,K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,14 4,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38
+A41,K09 届いた幅,戻りの先から場面までの5分足が線をまたぐか、4時間足ATR×0.25以内,9,AI の仮,,v7_checks/code/checks.py:39
+A42,K10/K57 キリ番・山谷,次の1円/日足800本・4h600本,14 5,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38
 A43,K14 押し安値を探す範囲,直近500本の5分足,14,AI の仮,,v7_reading/code/read.py:283
 A44,K23 抜けの数・キリ番,抜け3回未満/キリ番20pips,19,AI の仮(資料の数字を一部使う),3回以上ブレイクされた線は信頼度大幅低下,docs/doctrine_v7.md:165
 A45,K27 ためと損切りのたまる所,0.5ATR・直近100本・N=10/20で幅の比<1,14,AI の仮,,v7_items/code/items.py:376;v7_scenes/code/step_bi_table.py:250
@@ -77,7 +77,7 @@ A74,年の分け方,2022-02-11〜01-31 と 02-01〜01-31,20,AI の仮,,v7_scenes
 A75,数える期間(PREREG),2022-02-11〜2024-01-31,20,AI の仮,,v7_scenes/PREREG_ROYAL1.md:12
 A76,元手の計算,1回の損=元手の1%・1万通貨,20,AI の仮(資料の数字を一部使う),2じゃない？,research_pdca/materials/owner_messages.txt:1605
 A77,上位の勝ちを抜く数,上位5回,21,AI の仮,,v7_scenes/PREREG_ROYAL1.md:30
-A78,K22 斜めの線が近い幅,ATR×2,9,AI の仮,,v7_scenes/code/step_bm3_build.py:99
+A78,K22 斜めの線が近い幅,ATR×2,10,AI の仮,,v7_scenes/code/step_bm3_build.py:99
 A79,型の「平ら」,型の高さの10%以内,15,AI の仮,,v7_scenes/code/step_bu_neck.py:61
 A80,首の型の「はっきりした形」,頭が肩よりATR×0.5以上・型と直前20本で一番高い/安い,15,AI の仮,,v7_scenes/code/step_bu_neck.py:29
 A81,K29 戻りの帯が近い幅,1時間足ATR×1,13,AI の仮,,v7_scenes/code/step_bm3_k29.py:20
@@ -85,7 +85,7 @@ A82,K53 二つの山・底の損切り,直近の5分足の山谷の外なら○,
 A83,損切りが直前の値より内側の印,直前の5分足12本,21,AI の仮,,v7_scenes/code/step_bm3_build.py:79
 A84,K34 の主の列の幅,body05(0.5ATR),15,AI の仮(資料の数字を一部使う),2山の高値差はATRの0.5倍以内が目安。,research_pdca/materials/CORE.csv:35
 A85,線の記録で同じ値段とみなす傾き(似た場面),5分足72本・線でそろえる,21,AI の仮,,v7_scenes/CASEBOOK_PLAN.md
-M01,K55・K53,損切り=5分足の山谷の1pip外,7 資3,AI の仮(資料の数字を一部使う),「少し」は: ATRの0.5倍,research_pdca/materials/owner_messages.txt:727
+M01,K55・K53,損切り=5分足の山谷の1pip外,8 資3,AI の仮(資料の数字を一部使う),「少し」は: ATRの0.5倍,research_pdca/materials/owner_messages.txt:727
 M02,全部の ATR,期間14(ならし1/14),14,AI の仮,,v7_scenes/code/step_ed_engine.py:58
 M03,K24,抜けた線の外で閉じた足はひげが実体の0.5倍以上。加えて、ひげはその足の普段の値幅の0.5倍以上(決め69),15,AI の仮,,v7_scenes/code/step_fd_cols.py:55; v7_scenes/code/step_fp3.py:74
 M04,ローソク足(逆向きの足),逆向きの大きい足=実体 ATR の1倍以上,15,AI の仮,,v7_scenes/code/step_cx2_trirows5.py:102; v7_scenes/code/step_fc2.py:67
@@ -256,3 +256,6 @@ V61,抜けた時刻で区切る所の足,どの項目も抜けの始まりの足
 V62,もみ合いの帯がそばの役割の帯,外さない。重なりの割合は比べる列(決め84),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
 V63,向こう側で閉じた返しの足,線の帯の幅より外で、入る向きと逆の側に閉じた足は反転の足に数えない(決め85),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
 V64,8つの合図に全部賛成が無い,8つとも賛成の時だけ○、反対があれば×、反対は無く分からない物があれば分からない。○の数に入れない(決め86),28,AI の仮,,TWO_RULES_DECISIONS_BY_DESIGNER.csv
+V65,費用: 注文のずれ,1往復で0.5 pip・1.0 pip・2.0 pipを引いた成績を横に並べる(主は変えない),21,AI の仮,,draft_count/PREREG_clean.md 費用(追記30)
+V66,費用: 日をまたぐ金利の上乗せ,売りは政策金利の差に加えて0.3 pipを払う,21,AI の仮,,draft_count/PREREG_clean.md 費用(追記30)
+V67,費用: 買いの金利の受け取り,受け取りは0と見る,21,AI の仮,,draft_count/PREREG_clean.md 費用(追記30)

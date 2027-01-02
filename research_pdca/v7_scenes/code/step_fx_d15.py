@@ -17,6 +17,7 @@ def looked(answers):
     src = src.replace("L = pd.DataFrame(looks, columns=", extra + "\nL = pd.DataFrame(looks, columns=", 1).replace('.drop_duplicates(["item", "id"], keep="last")', "")
     src = src.replace("def git(*a): return subprocess.run", "def _git(*a): return subprocess.run")
     src = src.replace("kids = lambda s:", 'def git(*a):\n    if a[0] != "show": return _git(*a)\n    f = CACHE / hashlib.sha256(repr(a).encode()).hexdigest()[:24]\n    if not f.exists(): f.write_bytes(_git(*a))\n    return f.read_bytes()\nkids = lambda s:', 1)
+    has = 'if path("step_ck_items3") is not None:'; assert has in src; src = src.replace(has, "if False:")     # 今の答えは、渡した x の列(つないだ表を直に読まない)
     assert "got = J.build(T)[2]" in src; src = src.replace("got = J.build(T)[2]", "got = GOT")
     g = {"GOT": answers, "CACHE": CACHE, "hashlib": hashlib, "time": time, "csv": csv, "__name__": "fxd15", "__file__": str(H / "code/step_fj_cover.py")}
     exec(compile(src, "step_fj_cover(前半)", "exec"), g)
@@ -63,6 +64,7 @@ def run(x=None, mode="plan"):
         out.append(dict(項目=k, 絵=p, **{"○の場面の数": int((w.now == "○").sum()), "×の場面の数": int((w.now == "×").sum())},
                         いつの列の絵か=time.strftime("%m-%d %H:%M UTC", time.gmtime(int(q.t.max()))) + " の記録・" + src_, 今の主の答えと同じか=f"{int(q.drop_duplicates('id').same.sum())}/{q.id.nunique()}"))
     pd.DataFrame(out).to_csv(T / "step_fx_d15.csv", index=False)
+    D[D.good][["item", "id", "now"]].drop_duplicates(["item", "id"]).to_csv(T / "step_fx_d15_seen.csv", index=False)
     # 見直しが要る絵: yes と書いた絵の場面で、見た時の答えと今の答え(--check ではつないだ後の表)が違う物。場面ごとに一番新しい記録
     seen_rows = D[(D.v == "yes") & (D.why == "") & D.主].drop_duplicates(["item", "id", "pic"], keep="last")
     last = seen_rows.drop_duplicates(["item", "id"], keep="last"); ch = last[(last["then"] != "") & (last["then"] != last.now)]

@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1
 t() { python3 -B -m pytest -q "$@" || { echo "止めた: 試験が落ちた($*)"; return 1; }; }
 pids=()
-t tests/test_handoff_gate.py tests/test_defects_match_conditions.py tests/test_picture_gate.py tests/test_memory.py tests/test_unopened_pics.py tests/test_mistakes.py tests/test_known_mistakes.py tests/test_table_gate.py tests/test_past_item.py tests/test_ideas.py & pids+=($!)
+t tests/test_handoff_gate.py tests/test_defects_match_conditions.py tests/test_picture_gate.py tests/test_memory.py tests/test_unopened_pics.py tests/test_mistakes.py tests/test_known_mistakes.py tests/test_table_gate.py tests/test_past_item.py tests/test_ideas.py tests/test_last20.py & pids+=($!)
 t tests/test_report_gate.py & pids+=($!)
 t tests/test_alt_pic_first.py tests/test_route_gates.py tests/test_conditions_gate_comment.py tests/test_review_gate.py & pids+=($!)
 t tests/test_verified_tables.py & pids+=($!)

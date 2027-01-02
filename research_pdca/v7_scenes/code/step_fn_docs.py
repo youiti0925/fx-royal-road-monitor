@@ -5,6 +5,7 @@ python -B step_fn_docs.py <表の道>    試しの表から(書類の頭に「�
 所有者の言葉・OK は書かない。門(scripts/)は読むだけ。"""
 import csv
 import gzip
+import hashlib
 import io
 import re
 import sys
@@ -15,8 +16,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import conditions_gate  # noqa: E402  (項目の一覧を読むだけ)
 
 OK, NG = "○", "×"
-IDS = re.compile(r"(?<![A-Z])(?:BL\d{4}(?:_cf)?|[XR]\d{4})")
-VERDICT = ("program_matches_eye", "match", "matches_eye", "ok", "answer_matches_eye")
 
 
 def read(p):
@@ -30,22 +29,35 @@ def write(name, head, cols, rows):
     (OUT / name).write_text(head + b.getvalue(), encoding="utf-8")
 
 
-def pictures(new):
-    """LOOK の表で「合う=yes」の絵。-> {項目: {"○": [絵], "×": [絵]}}。項目は item の欄か絵の名前、場面は絵の名前と見えた事の id。今の答えで○×に分ける。"""
-    got = {}
-    for p in sorted(TAB.glob("LOOK_*.csv")):
-        for r in read(p):
-            col = next((c for c in VERDICT if c in r), None)
-            if not col or (r.get(col) or "").strip() != "yes": continue
-            pic = r.get("picture") or r.get("pic") or ""; name = Path(pic).name
-            items = set(re.findall(r"K\d\d", (r.get("item") or "") + " " + name))
-            ids = set(IDS.findall(" ".join(str(v) for k, v in r.items() if k and v)))
-            for k in items:
-                for i in ids:
-                    for j in (i, i + "_cf"):
-                        a = new.get(j, {}).get(k)
-                        if a in (OK, NG): got.setdefault(k, {}).setdefault(a, []).append(name)
-    return got
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def d15(new, main_ids, ids, table, trial):
+    """絵の数え方は step_fx_d15.py の 1 つだけ(見た後に描き替わっていない・見た時の答え=今の答え・後で half にした物は除く)。
+    -> (項目ごとの need の行, 項目ごとの合う絵の名前)。古い表で数えた物なら止まる。"""
+    N = {r["項目"]: r for r in read(TAB / "step_fx_d15_need.csv")}
+    assert set(ids) <= set(N), "step_fx_d15_need.csv に無い項目がある"
+    old = [k for k in ids for a in (OK, NG) if int(N[k]["主の" + a]) != sum(new[i].get(k) == a for i in main_ids)]
+    mark = sha(table)[:16]
+    if not trial and (old or any(N[k].get("表の指紋") != mark for k in ids)):
+        sys.exit("数えない: step_fx_d15 の表が今のつないだ表より古い。先に python3 -B code/step_fx_d15.py --check " + " ".join(old[:5]))
+    seen = {}
+    for r in read(ROOT / "docs/research/PIC_SEEN.csv"): seen.setdefault(r["picture"], set()).add(r["sha"])
+    pics = {}
+    for r in read(TAB / "step_fx_d15.csv"):
+        if int(r["○の場面の数"]) + int(r["×の場面の数"]) == 0: continue
+        p = ROOT / r["絵"]
+        if not p.is_file() or sha(p)[:16] not in seen.get(r["絵"], ()): sys.exit(f"数えない: 見た後に絵が替わった {r['絵']}。step_fx_d15.py を流し直す")
+        pics.setdefault(r["項目"], []).append(Path(r["絵"]).name)
+    return N, pics
+
+
+def zero_reason(k, a, sources):
+    """どこにも 1 行も無い答えの理由。ZERO か、その項目の全部の形に one_answer_reason がある時だけ(どちらも 20 字以上)。"""
+    if len(ZERO.get((k, a), "")) >= 20: return ZERO[k, a]
+    mine = [r["one_answer_reason"].strip() for r in sources if r["column"] == k]
+    return mine[0] if mine and all(len(x) >= 20 for x in mine) else ""
 
 
 def where(plan, k, item_refs):
@@ -117,6 +129,28 @@ ZERO = {("K02", NG): "期間の日は全部予定表が覆っていて、時刻�
         ("K56", NG): "利確が損切りの 2 倍に足りない場面は、主に入れない"}
 
 
+def checked_zero(new, main_ids, table):
+    """K18 × と K28 × の 0 の理由(決めたのは設計者)。数は表と K28_CHECK_v2.csv(step_os8_k28.py)から。合わなければ理由にしない。"""
+    out = {}
+    o = [r for r in new.values() if r.get("K18") == OK]
+    why = [r.get("K18_理由", "") for r in o]
+    steep = sum("ほかの線は無い" in x or "より急な線は無い" in x or "一番急=○" in x for x in why)
+    outer = sum("一番外から始まる=○" in x and "一番急=×" in x for x in why)
+    before = sum(r.get("K18_前") == NG for r in read(TAB / "step_it2_cols.csv.gz"))
+    # 理由の文の形: ほかに線が無い・より急な線は無い・一番急=○ は一番急。残りは「一番急=×・一番外=○」
+    if o and steep + outer == len(o):
+        out["K18", NG] = (f"線を引く時に、もう割れた線を外し(決め41・F730)、残りの中で一番急か一番外の線だけを選ぶので、×の線は場面にならない。○{len(o):,}行を1本ずつほかの線と比べ、"
+                          f"一番急{steep:,}・一番外だけ{outer:,}。前は{before:,}行が×だったが、割れた線を相手に入れていた間違いだった")
+    p = OUT / "K28_CHECK_v2.csv"
+    if p.exists():
+        c = read(p)[0]
+        if c["表の指紋"] == sha(table)[:16] and int(c["主"]) == len(main_ids) and c["満たさない行"] == "0":
+            out["K28", NG] = (f"場面は、実体の終値が線から普段の値幅の0.3本分以上外へ出て、次の足もさらに外で閉じた(資料K28)抜けからだけ作る。満たさない抜けは場面にならないので×の行は無い。"
+                              f"主{int(c['主']):,}行を1分足から5分足を作り直して数え(閉じた足だけ)、満たさない行は{c['満たさない行']}。その場面の中で0.3本分外で閉じたのに次の足が続かず見送った足は{int(c['見送った足']):,}回"
+                              f"(場面にならなかった抜けの数は今の表からは出ない)。確かめの足がまだ無い{c['まだ']}行は「まだ」で、主には{c['主のまだ']}行")
+    return out
+
+
 def main(path):
     trial = path != TAB / "step_ck_items3.csv.gz"
     assert path.exists(), f"表が無い {path}"
@@ -129,27 +163,39 @@ def main(path):
     for d in read(ROOT / "docs/research/DEFECTS.csv"):
         if d["status"] == "open":
             for k in set(re.findall(r"K\d\d", d["what"])): open_.setdefault(k, []).append(d["id"])
-    pics = pictures(new)
+    N15, pics = d15(new, main_ids, ids, path, trial); sources = read(HERE / "TABLE_SOURCES.csv")
+    ZERO.update(checked_zero(new, main_ids, path))
     head = (f"# 下書き(手順FN2)。{'試しの表(つなぐ前の元の列)' if trial else 'つないだ表'} {path.name} から step_fn_docs.py が作った。"
             f"主 {len(main_ids)} 行。勝ち負けは読んでいない。所有者の OK は無い。\n")
-    used, fid = [], []
+    used, fid, lacks, examples = [], [], [], []
     for k in ids:
         answered = any(p["項目"] == k and p["種類"] in ("答え", "二段") for p in plan)
         vals = [new[i].get(k, "") for i in main_ids]; blank = vals.count("")
-        have = pics.get(k, {})
         lack = []
         if not answered or blank == len(vals): lack.append("主の列が無い")
         elif blank: lack.append(f"主の{blank}行が空")
+        pic_lack, no_reason, why0 = [], [], []
         for a in (OK, NG):
-            if have.get(a): continue
-            if answered and blank < len(vals) and not vals.count(a):
-                ex = next((f"{i}({r.get('数える組', '')})" for i, r in new.items() if r.get(k) == a), "")
-                why = f"例は {ex}。この例の絵はまだ見ていない" if ex else ZERO.get((k, a), "この形で起きない理由はまだ書けていない")
-                lack.append(f"{a}は主に0行({why})")
-            else: lack.append(f"{a}の場面が合うと確かめた絵が無い")
+            if not answered or blank == len(vals): break
+            r = N15[k]
+            if vals.count(a):
+                if int(r["足りない" + a]): pic_lack.append(f"{a}の合うと確かめた絵の場面があと{r['足りない' + a]}つ")
+            elif int(r["主の外の" + a]):
+                if not int(r["外の見た" + a]):
+                    ex = [(i, x.get("数える組", "")) for i, x in new.items() if i not in set(main_ids) and x.get(k) == a][:3]
+                    examples += [dict(項目=k, 答え=a, id=i, 組=g) for i, g in ex]
+                    pic_lack.append(f"{a}は主に0行。主の外の例の絵をまだ見ていない(例 {' '.join(i for i, _g in ex)})")
+            elif k != "K59":
+                z = zero_reason(k, a, sources)
+                if not z: no_reason.append(f"{a}がどこにも0行で、理由が書けていない")
+                elif (k, a) in (("K18", NG), ("K28", NG)): why0.append(f"{a}が0行の理由: {z}")
+        lack += pic_lack + no_reason
         if k in open_: lack.append("直っていない不具合 " + " ".join(open_[k]))
         st = "no" if k == "K59" else "in" if not lack else "part"
+        rest = ["数えた後に書く(所有者 M703)"] if k == "K59" else [x for x in lack if x not in pic_lack and not x.startswith("直っていない")]
+        if lack or k == "K59": lacks.append(dict(id=k, 今足りない物="数えた後に書く" if k == "K59" else "。".join(lack), 不具合を閉じて絵がそろった後に残る物="。".join(rest)))
         note = "数えた後に書く(所有者 M703)" if k == "K59" else "。".join(lack) or f"主の列あり、○×の絵あり、直っていない不具合に名前なし"
+        if why0: note += "。" + "。".join(why0)
         note += f"。主 ○{vals.count(OK)} ×{vals.count(NG)}"
         used.append(dict(id=k, in_reading=st, note=note, requirement=core[k]["requirement"]))
     state = {r["id"]: r for r in used}
@@ -157,7 +203,7 @@ def main(path):
     for k, c in core.items():
         if k in state:
             refs = re.findall(r"[\w/]+\.py:[\d\-]+", sec.get(k, ""))
-            seen = sorted({n for v in pics.get(k, {}).values() for n in v})
+            seen = sorted(set(pics.get(k, [])))
             fid.append(dict(id=k, status="implemented" if state[k]["in_reading"] == "in" else "missing", where=where(plan, k, refs), note=state[k]["note"],
                             requirement=c["requirement"], quote=c["quote"], pictures=" ".join(seen)))
         else:
@@ -214,6 +260,10 @@ def main(path):
     for n, (a, b, _) in enumerate(said, 1): sheet += [f"{n}. {a}", f"   {b}", ""]
     (OUT / "OWNER_SHEET_v2.md").write_text("\n".join(sheet), encoding="utf-8")
 
+    write("LACK_v2.csv", head, ["id", "今足りない物", "不具合を閉じて絵がそろった後に残る物"], lacks)
+    write("PIC_EXAMPLES_v2.csv", head, ["項目", "答え", "id", "組"], examples)
+    left = [r["id"] for r in lacks if r["不具合を閉じて絵がそろった後に残る物"]]
+    print("不具合を全部閉じ、絵がそろったと仮に置いても残る項目", len(left), left, "| 主の外の例を描く場面", len(examples))
     write("CONDITIONS_USED_v2.csv", head, ["id", "in_reading", "note", "requirement"], used)
     write("FIDELITY_v2.csv", head, ["id", "status", "where", "note", "requirement", "quote", "pictures"], fid)
     write("ASSUMPTIONS_v2.csv", head, ["item", "value", "basis", "quote", "where_used", "資料", "変えると変わる主の行", "比べた列", "所有者の答え", "出どころ"], ass)

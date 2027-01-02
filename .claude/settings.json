@@ -49,7 +49,7 @@
         ]
       },
       {
-        "matcher": "Agent|SendMessage",
+        "matcher": "Agent|SendMessage|Workflow",
         "hooks": [
           {
             "type": "command",

@@ -2,6 +2,7 @@
 python3 -B code/step_os8_update.py [--write] [--dir 紙のフォルダ] [--items つないだ表]
 --write が無ければ照らすだけ(違えば exit 1)。本番の表 tables/step_ck_items3.csv.gz が出来たら、--write の 1 回で数と「稽古の表」の印が替わる。"""
 import csv
+import hashlib
 import importlib.util
 import re
 import sys
@@ -27,30 +28,62 @@ def source(items=None):
     return p, p != REHEARSAL
 
 
+def recount(m, t, src):
+    """「別の決め方にすると」を今の表で数え直す(決めた時の数の代わり)。作り直せない K09(8番)だけは step_as_numbers のまま。"""
+    o = {}
+    tie = t["K01_味方の数"].astype(int) == t["K01_逆の数"].astype(int)
+    assert ((t["K01_味方の数"].astype(int) > t["K01_逆の数"].astype(int)) == (t["K01"] == "○")).all(), "K01 の今の答えを作り直せない"
+    o["a00"] = (tie & (t["K01"] == "×")).sum()
+    # K10: 50 銭の値段も壁と見る(入る値段の先の一番近い 50 銭までが、場面の足の普段の値幅の 3 倍以内)
+    k = rd(TAB / "step_dw6_k10.csv.gz").reindex(m.index)
+    assert (k["K10"] == t["K10"]).all(), "K10 の表が今の答えと違う"
+    E, atr = k["入る値段"].astype(float), k["K10_ATR_pips"].astype(float) / 100
+    sg = (k["向き"] == "買い") * 2 - 1
+    half = ((E * 2 + 1e-9) // 1 / 2 + 0.5).where(sg > 0, -((-E * 2 + 1e-9) // 1) / 2 - 0.5)
+    o["a04"] = ((t["K10"] == "○") & (sg * (half - E) <= 3 * atr + 1e-9)).sum()
+    # K22: 斜めの線が近い(今は 2 倍)を 1 倍・3 倍に
+    g = t["K22_内訳"].str.extract(r"K22_形で足りる=(\S+) K22_距離_終値から=\S* K22_距離_入る値段から=(\S*)")
+    shape, dist = g[0] == "True", pd.to_numeric(g[1], errors="coerce")
+    assert ((shape | (dist <= 2)) == (t["K22"] == "○")).all(), "K22 の今の答えを作り直せない"
+    o["a08s"] = (~(shape | (dist <= 1)) & (t["K22"] == "○")).sum(); o["a08w"] = ((shape | (dist <= 3)) & (t["K22"] == "×")).sum()
+    x = pd.read_csv(Path(H / "draft_count/SENS_K43_v2.csv"), dtype=str).iloc[0]        # step_os8_sens.py
+    assert x["表の指紋"] == hashlib.sha256(Path(src).read_bytes()).hexdigest()[:16], "K43 の数え直しが古い。step_os8_sens.py を流す"
+    o["a20"] = int(x["変わる行"])
+    ev = pd.read_csv(TAB / "step_bn_events.csv.gz", dtype=str, comment="#").set_index("id")
+    nth = pd.to_numeric(ev.reindex(m.index[m["形"] == "e2"])["nth_same_line"]); assert nth.notna().all()
+    o["nth1"] = (nth == 1).sum()
+    L = (H / "draft_count/OWNER_SHEET_v6_list.md").read_text(encoding="utf-8").splitlines()
+    o["list"] = sum(1 for l in L if l.startswith("   ・") or re.match(r"資\d+\. ", l))
+    o.update(a00n=len(m), a04n=len(m), a20n=len(m), a08n=len(m))
+    return o
+
+
 def values(src):
     m = rd(TAB / "step_dw7_main.csv.gz"); m = m[m["組_合わせ"] == "主"]
     t = rd(src).reindex(m.index)
-    cols = "K08 K03 K05 K06 K10 K23 K25 K27 K30 K48".split()
+    cols = "K01 K08 K03 K05 K06 K10 K22 K23 K24 K25 K27 K30 K41 K43 K48".split()
     assert not t[cols].isna().any().any(), "つないだ表に無い行がある"
     ng = {c: t[c] == "×" for c in cols}
     line = m["形"] == "e2"
     four = ng["K08"] | ng["K03"] | ng["K05"] | ng["K06"]
-    w = rd(TAB / "step_wk1_cols.csv.gz").reindex(m.index); assert not w["K24"].isna().any()
     v = dict(n=len(m), left4=(~four).sum(), up=ng["K08"].sum(), news=ng["K03"].sum(), iv=ng["K05"].sum(), fall=ng["K06"].sum(),
              wall=ng["K10"].sum(), squeeze=ng["K25"].sum(), sign3=ng["K27"].sum(), reason1=ng["K30"].sum(),
              allleft=(~(four | ng["K10"] | ng["K25"] | ng["K27"] | ng["K30"])).sum(),
              k48n=(t["K48"] != "").sum(), k48=(t["K48"] == "○").sum(), line=line.sum(), four=(t["K23"] == "○").sum(),
              broke3=(t[line]["K23_内訳"].str.contains("場面の線_条件4=× ", regex=False)).sum())
     for key, col in (("k24", "K24"), ("k41", "K41"), ("ag", "逆向きの足")):
-        v[key] = (w[col] != w[col + "_下限なし"]).sum()
+        v[key] = (t[col] != t[col + "_下限なし"]).sum()          # ひげの下限が無い時の答えは、つないだ表の比べる列
     k6 = pd.read_csv(TAB / "step_tr4_k06k01.csv.gz", dtype=str, comment="#", keep_default_na=False).set_index("id").reindex(m.index)
     up = (k6["K06_印"] == "急騰") & (t["K06"] == "○")             # 急騰の印があって、今は合格の主(すでに×の行は数えない)
     v.update(surge=up.sum(), surge_buy=(up & (m["向き"] == "買い")).sum(), surge_sell=(up & (m["向き"] == "売り")).sum())
     if str(H / "code") not in sys.path: sys.path.insert(0, str(H / "code"))
     import step_os4_sheet as O                                    # 損切り・線の何回目・決めた時の比べ(step_as_numbers)の数
     c = O.counts()
-    for key in "stop again a04 a04n a00 a00n a20 a20n a03w a03s a03n a08s a08w a08n".split():
+    for key in "stop again a03w a03s a03n".split():
         v[key] = int(c[key][0].replace(",", ""))
+    v.update(recount(m, t, src))
+    with (H / "draft_count/owner_sheet_v6_assump.csv").open(encoding="utf-8") as f:
+        v["n_ai"] = sum(a["分け"].startswith("AI") for a in csv.DictReader(f))
     return {k: f"{int(x):,}" for k, x in v.items()}
 
 
@@ -64,10 +97,6 @@ SPOTS = [
     (S, N + r"場面のうち入れるのは", "k48n"), (S, r"のうち入れるのは" + N + r"場面", "k48"),
     (S, r"線の" + N + r"場面のうち[\d,]+場面だけ", "line"), (S, r"場面のうち" + N + r"場面だけ\(「抜かれた", "four"), (S, r"合わないのが" + N + r"\)", "broke3"),
     (S, r"出たかで" + N + r"場面", "k24"), (S, r"名前で" + N + r"場面", "k41"), (S, r"ひげで" + N + r"場面が「無し」", "ag"),
-    (P, N + r"場面のうち約[\d,]+場面が残ります", "n"), (P, r"約" + N + r"場面が残ります", "left4"), (P, r"残りは" + N + r"場面です。\n\n2\.", "allleft"),
-    (P, N + r"場面のうち残りは", "k48n"), (P, r"場面のうち残りは" + N + r"場面です", "k48"),
-    (P, N + r"場面のうち[\d,]+場面しか残りません", "line"), (P, r"場面のうち" + N + r"場面しか残りません", "four"),
-    (P, r"出たかは" + N + r"場面", "k24"), (P, r"名前は" + N + r"場面", "k41"), (P, r"逆向きのひげは" + N + r"場面", "ag"),
     (Q, r"守った場面だけにすると:" + N + r"場面", "n"), (Q, r"約" + N + r"場面が残ります", "left4"),
     (Q, r"上から順に" + N + r"・", "up"), (Q, r"上から順に[\d,]+・" + N, "news"), (Q, r"上から順に[\d,]+・[\d,]+・" + N, "iv"), (Q, r"上から順に[\d,]+・[\d,]+・[\d,]+・" + N, "fall"),
     (Q, r"切りのよい値段\)" + N + r"・", "wall"), (Q, r"狭まる途中" + N, "squeeze"), (Q, r"が無い" + N + r"・根拠", "sign3"), (Q, r"が1つ以下" + N + r"。", "reason1"),
@@ -87,9 +116,8 @@ for paper, tpl in (
     (S, "何割戻ったかで見ると、{a20n}場面のうち{a20}場面"), (S, "半分だけ外にすると、{n}場面のうち{stop}場面"),
     (S, "半分まで広げると{a03n}場面のうち{a03w}場面、0.15倍に狭めると{a03s}場面"), (S, "1倍にすると{a08n}場面のうち{a08s}場面、3倍にすると{a08w}場面"),
     (S, "線の{line}場面のうち{again}場面は"), (S, "買い{surge_buy}・売り{surge_sell}の{surge}場面"), (S, "{n}場面のうち、その形が出たかで"),
-    (P, "50 pipsごとにすると、{a04}場面"), (P, "「後押しあり」にすると、{a00}場面"), (P, "何割かで見ると、{a20}場面"),
-    (P, "半分だけ外にすると、{stop}場面"), (P, "半分まで広げると{a03w}場面、0.15倍に狭めると{a03s}場面"), (P, "1倍にすると{a08s}場面、3倍にすると{a08w}場面"),
-    (P, "横の線の{line}場面のうち{again}場面は2回目"), (P, "不合格にすると、{surge}場面"),
+    (P, "プログラムが {n} か所見つけました"), (P, "・{n} は、資料の条件で絞る前の数です"), (P, "守ると約 {left4} か所に減ります"),
+    (P, "全部そろう所は {k48} か所(1 つも無い)"), (P, "全部そろう所は {four} か所しか無い"), (P, "線の所 {line} か所が {nth1} か所に減る"), (P, "私が決めた細かい数字が {n_ai} 個あります"),
     (Q, "(150.50円も入れる)にすると:{a04n}場面のうち{a04}場面"), (Q, "「後押しあり」にすると:{a00n}場面のうち{a00}場面"),
     (Q, "何割戻ったかで見ると:{a20n}場面のうち{a20}場面"), (Q, "半分だけ外にすると:{n}場面のうち{stop}場面"),
     (Q, "半分までに広げると{a03n}場面のうち{a03w}場面、0.15倍に狭めると{a03s}場面"), (Q, "1倍にすると{a08n}場面のうち{a08s}場面、3倍にすると{a08w}場面"),
@@ -102,7 +130,6 @@ NOT_TABLE = ("AIが12場面",)       # 表の数でない物: AI が開いた絵
 # 稽古の表の印: (紙, 稽古の時の文, 本番の時の文, 何か所)
 MARKS = [
     (S, "稽古の表の×:", "当てはまる数:", 1), (S, "稽古の表の", "", 1), (S, "稽古の表で、", "", 1),
-    (P, "・稽古の表=本番の前に試しに作った表\n", "", 1), (P, "稽古の表では残りは", "残りは", 1), (P, "稽古の表で、", "", 2),
     (Q, "本番の前の稽古の表で数えると、", "数えると、", 1), (Q, "稽古の表で、", "", 2),
 ]
 
@@ -133,7 +160,7 @@ def run(folder, items=None, write=False):
     if real:
         bad += [("本番なのに「稽古」の字がある", n, "") for n in text if "稽古" in text[n]]
     if v["k48"] != "0":                                              # 「1つも無い」と書いた文は、数が 0 でなくなったら手で直す
-        bad += [("文が数と合わない(全部賛成の場面が出た)", n, v["k48"]) for n in (S, P, Q) if re.search(r"全部が?賛成の場面は(1つも)?(無い|ありません)", text[n])]
+        bad += [("文が数と合わない(全部賛成の場面が出た)", n, v["k48"]) for n in (S, P, Q) if re.search(r"全部が?賛成の場面は(1つも)?(無い|ありません)|か所\(1 つも無い\)", text[n])]
     mp = list(csv.DictReader((D / "owner_sheet_v6_map.csv").open(encoding="utf-8")))
     after = (text[S] + (D / "OWNER_SHEET_v6_list.md").read_text(encoding="utf-8")).splitlines()
     assert len(after) == len(before), "行の数が変わった"
@@ -165,6 +192,12 @@ def typed(folder):
             if any(t[:m.end()].endswith(x) for x in NOT_TABLE): continue
             if not any(a <= m.start(1) and m.end(1) <= b for a, b in done) and m[1] not in ("0",):
                 out.append((name, m[1], t[max(0, m.start() - 14):m.end()].replace("\n", " ")))
+        if name == P:                                                # 短い紙は「か所」で書くので、「N か所」と 3 桁以上の数を全部見る
+            for m in re.finditer(r"(?<![\d,.])\d[\d,]*", t):
+                n, after = int(m[0].replace(",", "")), t[m.end():].lstrip(" ")[:2]
+                if after.startswith("円") or n in (2022, 2024) or not (after == "か所" or n >= 100): continue
+                if not any(a <= m.start() and m.end() <= b for a, b in done):
+                    out.append((name, m[0], t[max(0, m.start() - 14):m.end() + 1].replace("\n", " ")))
     return out
 
 

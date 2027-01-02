@@ -200,15 +200,34 @@ def same_counts(broken=0):
     """3 つの紙(1 枚目・細かい一覧・平易な紙)の数が同じか。違えば返す(止まる)。数え元は細かい一覧の ・ と 資 の行と、仮の表の行。
     ASSUMPTIONS_v6 は行の分け方が仮の表と違うので行数は比べず、足した仮(V の行)が名前で入っているかを見る。"""
     rd_ = lambda n: (D / n).read_text(encoding="utf-8")
-    sheet, lst, plain = rd_("OWNER_SHEET_v6.md"), rd_("OWNER_SHEET_v6_list.md"), rd_("OWNER_SHEET_v6_plain.md")
+    sheet, lst = rd_("OWNER_SHEET_v6.md"), rd_("OWNER_SHEET_v6_list.md")      # 短い平易な紙には一覧の個数を書かない
     n = sum(1 for l in lst.splitlines() if l.startswith("   ・") or re.match(r"資\d+\. ", l)) + broken
-    bad = [("数が違う", name, got, n) for name, t in (("1枚目", sheet), ("平易な紙", plain)) for got in [int(re.search(r"全部書[^(]*\((\d+)個\)", t)[1])] if got != n]
+    bad = [("数が違う", name, got, n) for name, t in (("1枚目", sheet),) for got in [int(re.search(r"全部書[^(]*\((\d+)個\)", t)[1])] if got != n]
     asm = list(csv.DictReader((D / "owner_sheet_v6_assump.csv").open(encoding="utf-8")))
     m = re.search(r"仮は(\d+)個", lst)
     if int(m[1]) != len(asm): bad.append(("数が違う", "一覧の頭の仮の数", int(m[1]), len(asm)))
     items = {r["item"] for r in csv.DictReader(rd_("ASSUMPTIONS_v6.csv").splitlines()[1:])}
     start = next(i for i, a in enumerate(asm) if a["仮のid"] == "V10")
     bad += [("ASSUMPTIONS_v6 に無い", a["仮のid"], a["項目"], "") for a in asm[start:] if a["仮のid"].startswith("V") and int(a["仮のid"][1:]) > 34 and a["項目"] not in items]
+    return bad
+
+
+# 紙の 1〜12 の番号: 番号 -> その番号の文に必ずある言葉(3 つの紙で同じ並び)
+TOPIC = {1: "入るな", 2: "8つ|8 つ|合図", 3: "4条件|4つの条件|条件 4 つ", 4: "抜け", 5: "キリ番|切りの", 6: "材料", 7: "戻", 8: "損切り", 9: "届いた", 10: "斜め", 11: "急に|急騰", 12: "ひげ"}
+# 仮の表の行が指す紙の番号(12 個の中の物)
+ASM_NO = {"A03": 9, "A04": 5, "A08": 10, "A20": 7, "A41": 9, "A42": 5, "A78": 10, "M01": 8, "V57": 12}
+
+
+def numbering(d=D):
+    bad = []
+    for name in (U.S, U.P, U.Q):
+        t = (d / name).read_text(encoding="utf-8")
+        heads = re.findall(r"(?m)^(\d+)\. (.*)$", t)
+        if [int(n) for n, _ in heads] != list(range(1, 13)): bad.append(("番号の並び", name, [n for n, _ in heads])); continue
+        bad += [("番号と中身が違う", name, n, x[:30]) for n, x in heads if not re.search(TOPIC[int(n)], x)]
+    for a in csv.DictReader((d / "owner_sheet_v6_assump.csv").open(encoding="utf-8")):
+        got = [int(x) for x in a["紙の番号"].split() if x.isdigit() and int(x) <= 12]
+        if got != ([ASM_NO[a["仮のid"]]] if a["仮のid"] in ASM_NO else []): bad.append(("仮の表の紙の番号", a["仮のid"], got))
     return bad
 
 
@@ -244,6 +263,8 @@ def main():
     if "--break" in sys.argv: links = [(k, w, f, p, want + "9" if k == "A25" else want) for k, w, f, p, want in LINKS]
     rows, bad = check_links(links)
     bad += same_counts()
+    num = numbering(); bad += num
+    print("紙の番号の違い", len(num), num)
     wait, pbad = check_pending(); bad += pbad
     print("つないだ後に確かめる", len(wait)); [print("  ", w) for w in wait]
     detail = (D / "OWNER_SHEET_v6_plain_detail.md").read_text(encoding="utf-8")
@@ -286,15 +307,24 @@ def main():
                 if f.is_file(): shutil.copy(f, tmp)
             q = Path(tmp) / "OWNER_SHEET_v6_plain.md"; t = q.read_text(encoding="utf-8")
             # 数の種類ごとに 1 つ、前の数(または違う数)を戻して止まるのを見る
-            for kind, key, now, old in (("分母", "n", uv["n"] + "場面のうち約", "1,621場面のうち約"), ("今の表の列", "four", uv["four"] + "場面しか", "157場面しか"),
-                                        ("表から毎回作り直す数", "surge", "、" + uv["surge"] + "場面が変わ", "、218場面が変わ"), ("足から数える数", "stop", uv["stop"] + "場面で利確", "274場面で利確"),
-                                        ("決めた時の比べ", "a04", uv["a04"] + "場面で答え", "495場面で答え"), ("決めた時のひげ", "k24", "出たかは" + uv["k24"], "出たかは451")):
-                assert t.count(now) == 1, ("試す場所が無い", kind, now)
-                q.write_text(t.replace(now, old), encoding="utf-8")
-                hit = [x for x in U.run(tmp)[0] if x[:3] == ("数が違う", q.name, key)]
+            for kind, paper, key, before, after in (("分母", U.P, "n", "プログラムが ", "プログラムが 1,621"), ("今の表の列", U.P, "four", "所は {} か所しか", "所は 157 か所しか"),
+                                        ("表から毎回作り直す数", U.Q, "surge", "合わせて{}場面", "合わせて218場面"), ("足から数える数", U.Q, "stop", "うち{}場面で、もうけ", "うち9場面で、もうけ"),
+                                        ("今の表で数え直す比べ", U.Q, "a20", "うち{}場面で答え", "うち366場面で答え"), ("ひげの下限", U.Q, "k24", "答えが{}場面、", "答えが452場面、")):
+                now = before.format(uv[key]) if "{}" in before else before + uv[key]
+                qq = Path(tmp) / paper; tt = qq.read_text(encoding="utf-8")
+                assert tt.count(now) == 1, ("試す場所が無い", kind, now)
+                qq.write_text(tt.replace(now, after), encoding="utf-8")
+                hit = [x for x in U.run(tmp)[0] if x[:3] == ("数が違う", paper, key)]
                 assert hit, ("戻しても止まらない", kind)
                 print("止まった", kind, hit[0][3], "→ 正しくは", hit[0][4])
-            q.write_text(t + "\n試し:777場面\n", encoding="utf-8")
+                qq.write_text(tt, encoding="utf-8")
+            for paper in (U.S, U.P, U.Q):                          # 番号を 1 つ入れ替えたら止まるか
+                qq = Path(tmp) / paper; tt = qq.read_text(encoding="utf-8")
+                qq.write_text(re.sub(r"(?m)^4\. ", "9. ", tt, count=1), encoding="utf-8")
+                assert numbering(Path(tmp)), ("番号を変えても止まらない", paper)
+                qq.write_text(tt, encoding="utf-8")
+            print("止まった 紙の番号")
+            q.write_text(t + "\n試し:777 か所\n", encoding="utf-8")
             assert [x[1] for x in U.typed(tmp)] == ["777"], "手で打った数を足しても止まらない"
             print("止まった 手で打った数を足す")
             q.write_text(t, encoding="utf-8")

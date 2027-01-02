@@ -246,3 +246,6 @@ K24 戻りと数える前の離れ,抜けた後、帯の外(入る側)の終値�
 もみ合いの帯がそばの役割の帯,外さない。重なりの割合は比べる列(決め84),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号84(状態: 済(絵 GB5_07)),
 向こう側で閉じた返しの足,線の帯の幅より外で、入る向きと逆の側に閉じた足は反転の足に数えない(決め85),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号85(状態: 済),
 8つの合図に全部賛成が無い,8つとも賛成の時だけ○、反対があれば×、反対は無く分からない物があれば分からない。○の数に入れない(決め86),ai_assumption,,TWO_RULES_DECISIONS_BY_DESIGNER.csv,,数えていない,,,TWO_RULES_DECISIONS_BY_DESIGNER.csv 番号86(状態: 決めた・所有者に見せる),
+費用: 注文のずれ,1往復で0.5 pip・1.0 pip・2.0 pipを引いた成績を横に並べる(主は変えない),ai_assumption,,PREREG_ROYAL1.md 追記30,,数えていない,,,draft_count/PREREG_clean.md 費用(追記30),
+費用: 日をまたぐ金利の上乗せ,売りは政策金利の差に加えて0.3 pipを払う,ai_assumption,,PREREG_ROYAL1.md 追記30,,数えていない,,,draft_count/PREREG_clean.md 費用(追記30),
+費用: 買いの金利の受け取り,受け取りは0と見る,ai_assumption,,PREREG_ROYAL1.md 追記30,,数えていない,,,draft_count/PREREG_clean.md 費用(追記30),

@@ -1,4 +1,4 @@
-# 下書き(手順FN2)。試しの表(つなぐ前の元の列) trial_items3.csv から step_fn_docs.py が作った。主 1693 行。勝ち負けは読んでいない。所有者の OK は無い。
+# 下書き(手順FN2)。つないだ表 step_ck_items3.csv.gz から step_fn_docs.py が作った。主 1693 行。勝ち負けは読んでいない。所有者の OK は無い。
 item,value,basis,quote,where_used,資料,変えると変わる主の行,比べた列,所有者の答え,出どころ
 K01,味方と逆が同じ数は×,ai_assumption,,(表 step_ck_items:K01。作るプログラムの名前が表と違う=未確認); (表 step_ck_items:K01。作るプログラムの名前が表と違う=未確認); research_pdca/v7_scenes/code/step_cx2_trirows5.py(行は未確認),向きを記録して環境に使う(同数の扱いは無い),同じ数は○: 369行(×→○ 369、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表
 K03,前後60分,ai_assumption,,research_pdca/v7_scenes/code/step_dw6_k03_by_designer.py:1,60分と30分の両方(K04),前後30分: 18行(×→○ 18、○→× 0、比べた主 1693),,,ITEMS45_NOW の今の表
@@ -11,7 +11,7 @@ K20,浅い=0.3倍・そば=2倍,ai_assumption,,(表 step_dq2_k20+step_ck_k20_dro
 K22,5分足ATR の2倍,ai_assumption,,(表 step_ck_items:K22。作るプログラムの名前が表と違う=未確認); (表 step_ck_items:K22。作るプログラムの名前が表と違う=未確認); research_pdca/v7_scenes/code/step_cx2_trirows5.py(行は未確認),斜めの線も使う(数字は無い),1倍: 179行(×→○ 0、○→× 179、比べた主 1655) / 3倍: 149行(×→○ 149、○→× 0、比べた主 1655),,,ITEMS45_NOW の今の表
 K23,役割の線の近さ=1時間足ATR1本,ai_assumption,,(表 step_cz_k23+step_cz_k23_add:K23_entry。作るプログラムの名前が表と違う=未確認); (表 step_cz_k23+step_cz_k23_add:K23_entry。作るプログラムの名前が表と違う=未確認); (表 step_fb_cols:K23_fb。作るプログラムの名前が表と違う=未確認),4条件(近さは無い),0.5倍: 16行(×→○ 0、○→× 1、比べた主 1655) / 2倍: 20行(×→○ 5、○→× 0、比べた主 1655),,,ITEMS45_NOW の今の表
 K27,10本ずつ,ai_assumption,,research_pdca/v7_scenes/code/step_fo_cols.py:1; (表 step_ck_items:K27。作るプログラムの名前が表と違う=未確認),抜ける前のため(本数は無い。20本は前の指示の数字),山と谷の並びで見る: 60行(○が+21 -39、比べた主 1658),step_dn5_k27b:K27_line3→K27_line2,,ITEMS45_NOW の今の表
-K29・K30,1時間足ATR1本以内で重なる,ai_assumption,,research_pdca/v7_scenes/code/step_ck_stage2.py:113,重なりの幅は所有者が決める(K37),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表
+K29・K30,1時間足ATR1本以内で重なる,ai_assumption,,research_pdca/v7_scenes/code/step_ck_stage2.py:114,重なりの幅は所有者が決める(K37),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表
 K31,78.6%・帯まで0.5倍・24本・250本,ai_assumption,,research_pdca/v7_scenes/code/step_fa2_cols.py:1,50〜61.8%の帯だけ,数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表
 K33,山の差0.5倍・間4本・210本,ai_assumption,,research_pdca/v7_scenes/code/step_fs9_cols.py(行は未確認),首を実体で抜ける(差は K34 の約0.5倍),数えていない(表に比べる列が無い),,,ITEMS45_NOW の今の表
 K34,間の振れ1.5倍,ai_assumption,,research_pdca/v7_scenes/code/step_fs9_cols.py(行は未確認),はっきりした振れ(数字は無い),1.0倍: 39行(○が+39 -0、比べた主 301) / 2.0倍: 62行(○が+0 -62、比べた主 301),step_dn3_k34:K34_mid15→K34_mid10 / step_dn3_k34:K34_mid15→K34_mid20,,ITEMS45_NOW の今の表
@@ -177,3 +177,8 @@ K34 の主の列の幅,body05(0.5ATR),ai_assumption,,research_pdca/v7_scenes/cod
 損切りを比べる線の行,戻りが一番古い回,ai_assumption,,,,数えていない,,,手順OS6 N91
 避ける指標のPMI,ISMの製造業とサービス業,ai_assumption,,,,数えていない,,,手順OS6 N92
 時刻不明の介入と158円の順,介入がはっきり当たれば不合格、時刻不明の介入は分からないが先,ai_assumption,,,,数えていない,,,手順OS6 N93
+急な値動きのデータの穴,120時間より長い穴をまたぐ時は分からない,ai_assumption,,,,数えていない,,,手順OS6 N94
+平均線の軸と問い4の向き,平均線の並びが逆なら合格にしない,ai_assumption,,,,数えていない,,,手順OS6 N95
+三角の両側の計画の線の値段,閉じた足の本数の番号・丸める前で比べる・線ちょうどは入れない,ai_assumption,,,,数えていない,,,手順OS6 N96
+戻りが浅いかの印,高値は抜けた足まで・戻しは高値の後だけを主,ai_assumption,,,,数えていない,,,手順OS6 N97
+急に上がった直後の買い・売り,24時間で3倍以上の上げでも不合格にせず印だけ,ai_assumption,,,,数えていない,,,手順OS6 N98

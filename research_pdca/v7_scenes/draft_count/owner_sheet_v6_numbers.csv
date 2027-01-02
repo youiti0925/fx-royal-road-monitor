@@ -83,14 +83,14 @@ draft_count/PREREG_clean.md:49,3, 3. 線の値段は、三角の足の番号で�
 draft_count/PREREG_clean.md:49,1,の番号で延ばす。5 分足では、その 1 本前の 5 分足までに閉じた三角の足の本,AI の仮,,v7_scenes/code/step_bj_e2.py:23,A57,16
 draft_count/PREREG_clean.md:50,2,s6:入る時刻までに決まった(右の 2 本が閉じた)5 分足の左右 2 本の山谷,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N67),,,
 draft_count/PREREG_clean.md:50,1,ち、線より損切り側で一番新しい物の 1 pip 外。同じ値が並ぶ山谷も含む(左右,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N67),,,
-draft_count/PREREG_clean.md:51,1,目印の山谷を、入る時刻までに閉じた 1 分足が越えていたら、越えた先の一番端(買,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
-draft_count/PREREG_clean.md:53,1,- 主の 1 pip は AI の決めた幅(所有者の決まり 1「損切りは近く。下,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
+draft_count/PREREG_clean.md:51,1,目印の山谷を、入る時刻までに閉じた 1 分足が越えていたら、越えた先の一番端(買,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
+draft_count/PREREG_clean.md:53,1,- 主の 1 pip は AI の決めた幅(所有者の決まり 1「損切りは近く。下,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
 draft_count/PREREG_clean.md:54,0.05,確 t10:手前の壁。入る値段より 0.05 pips を超えて先にある、次の ,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N07,28
 draft_count/PREREG_clean.md:54,5,10:手前の壁。入る値段より 0.05 pips を超えて先にある、次の 5 種,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N07),,,
 draft_count/PREREG_clean.md:54,3,値段そのもの(手前に引かない。小数 3 桁)。全部 Bid、入る時刻までに閉じた,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N07),,,
 draft_count/PREREG_clean.md:55,1, 1. 1 時間足・4 時間足・日足の山(買い)か谷(売り)。左の 5 本より外,AI の仮(資料の数字を一部使う),,research_pdca/materials/CORE.csv:17,A24,16
 draft_count/PREREG_clean.md:55,5,日足の山(買い)か谷(売り)。左の 5 本より外(同じ値はだめ)、右の 5 本以,AI の仮(資料の数字を一部使う),,research_pdca/materials/CORE.csv:17,A24,16
-draft_count/PREREG_clean.md:55,600,いる全部、4 時間足は新しい方から 600 本。もう越えた物は外す。,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 4
+draft_count/PREREG_clean.md:55,600,いる全部、4 時間足は新しい方から 600 本。もう越えた物は外す。,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 5
 draft_count/PREREG_clean.md:56,2, 2. 1 時間足の小さい山(買い)か谷(売り)。左右 2 本(同じ値もよい)、,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/PREREG_clean.md:56,500, 本(同じ値もよい)、新しい方から 500 本。もう越えた物は外す。,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/PREREG_clean.md:57,3, 3. 日足の左右 5 本(新しい方から 800 本)と、週足の左右 2 本(2,ただの計算の書き方・記録の数(答えに効かない),箇条の番号,,,
@@ -102,14 +102,14 @@ draft_count/PREREG_clean.md:58,4, 4. 200 本より昔の週足の、左右 5 本
 draft_count/PREREG_clean.md:58,200, 4. 200 本より昔の週足の、左右 5 本の山(買い)か谷(売り)。もう越え,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/PREREG_clean.md:58,5,. 200 本より昔の週足の、左右 5 本の山(買い)か谷(売り)。もう越えた物,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/PREREG_clean.md:59,5, 5. 先にある最初の 1 円ちょうどの値段を 1 つ。何度も越えた物は下の決ま,ただの計算の書き方・記録の数(答えに効かない),箇条の番号,,,
-draft_count/PREREG_clean.md:59,1, 5. 先にある最初の 1 円ちょうどの値段を 1 つ。何度も越えた物は下の決ま,AI の仮(資料の数字を一部使う),,docs/doctrine_v7.md:164,A04,4
+draft_count/PREREG_clean.md:59,1, 5. 先にある最初の 1 円ちょうどの値段を 1 つ。何度も越えた物は下の決ま,AI の仮(資料の数字を一部使う),,docs/doctrine_v7.md:164,A04,5
 draft_count/PREREG_clean.md:60,1, 「もう越えた」=1 と 2 は、その山谷ができた後に、同じ足の終値が 1 pi,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N09,28
 draft_count/PREREG_clean.md:60,2, 「もう越えた」=1 と 2 は、その山谷ができた後に、同じ足の終値が 1 pi,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N09),,,
 draft_count/PREREG_clean.md:60,4,終値が 1 pip 以上先へ出た事。4 は、週足の終値と、今の週の 5 分足の終,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N09),,,
 draft_count/PREREG_clean.md:61,1,- 1 円ちょうどの値段は、入る前の 24 時間に、5 分足の終値が 3 回以上,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N10,28
 draft_count/PREREG_clean.md:61,24, 1 円ちょうどの値段は、入る前の 24 時間に、5 分足の終値が 3 回以上、,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N10,28
 draft_count/PREREG_clean.md:61,3,の 24 時間に、5 分足の終値が 3 回以上、反対側へ移っていたら壁から外す(,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N10,28
-draft_count/PREREG_clean.md:61,4,1 円ちょうどの値段は、入る前の 24 時間に、5 分足の終値が 3 回以上、反,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 4
+draft_count/PREREG_clean.md:61,4,1 円ちょうどの値段は、入る前の 24 時間に、5 分足の終値が 3 回以上、反,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 5
 draft_count/PREREG_clean.md:62,6,- この形を主にする理由:絵 6 枚が 6 枚とも目と合う。入る値段のすぐ先で今,ただの計算の書き方・記録の数(答えに効かない),出た数の記録(単位「枚」)。決めではない,,,
 draft_count/PREREG_clean.md:62,148,止められている値段(R0921 の 148 円)を壁として残せる。,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。行ごと決めではないと私が分けた,,,
 draft_count/PREREG_clean.md:65,3,切りも後から動かさない。該当の売り 3 回(R1243 X0262 R1746),AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N71,33
@@ -926,7 +926,7 @@ draft_count/items_text_levels.csv:17(K10),200,壁4: 200本より昔の週足の�
 draft_count/items_text_levels.csv:17(K10),5,小さい足。買いは山・売りは谷。左右 5 本(左は同じ値だめ、右はよい)。越えた ,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/items_text_levels.csv:17(K10),1,最後の週足の後の 5 分足の終値が 1 pip を超えて先。,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N08,28
 draft_count/items_text_levels.csv:18(K10),5,壁5: 1円ちょうどの値段 入る値段の先の最初の 1 円ちょうど(買いは 入る値,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(A04),,,
-draft_count/items_text_levels.csv:18(K10),1,壁5: 1円ちょうどの値段 入る値段の先の最初の 1 円ちょうど(買いは 入る値,AI の仮(資料の数字を一部使う),,docs/doctrine_v7.md:164,A04,4
+draft_count/items_text_levels.csv:18(K10),1,壁5: 1円ちょうどの値段 入る値段の先の最初の 1 円ちょうど(買いは 入る値,AI の仮(資料の数字を一部使う),,docs/doctrine_v7.md:164,A04,5
 draft_count/items_text_levels.csv:19(K17),4,対象外 場面の線が水平(種類 4)か首(種類 2・3)。三角の場面は、上昇三角の,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。行ごと決めではないと私が分けた,,,
 draft_count/items_text_levels.csv:19(K17),2,面の線が水平(種類 4)か首(種類 2・3)。三角の場面は、上昇三角の買い か ,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。行ごと決めではないと私が分けた,,,
 draft_count/items_text_levels.csv:19(K17),3,線が水平(種類 4)か首(種類 2・3)。三角の場面は、上昇三角の買い か 下降,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。行ごと決めではないと私が分けた,,,
@@ -947,9 +947,9 @@ draft_count/items_text_levels.csv:24(K18),1,(ア) 比べる線が場面の線の
 draft_count/items_text_levels.csv:24(K18),0.000000001,比べる線の中の一番大きい物以上(差 0.000000001 以内は同じ)。(ウ),未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N90),,,
 draft_count/items_text_levels.csv:24(K18),2,。K17 と違い、s が終わりの側(2 点目)の時は(ウ)に当たらない。今の表で,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N90),,,
 draft_count/items_text_levels.csv:25(K18),1,分からないは無い。比べる線がほかに 1 本も無い時は ○。,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。行ごと決めではないと私が分けた,,,
-draft_count/items_text_levels.csv:26(K52),(選び方),答え ○ = その場面に損切りの値段と利確の値段の両方がある。数える表の行は全部,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
-draft_count/items_text_levels.csv:27(K54),1,山谷の値段を元に置けている(山谷の 1 pip 外、またはそこを越えた 1 分足,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
-draft_count/items_text_levels.csv:28(K56),1,売りは逆)を pips にして小数 1 桁に丸める。得の側 = 利確−入る値段を,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
+draft_count/items_text_levels.csv:26(K52),(選び方),答え ○ = その場面に損切りの値段と利確の値段の両方がある。数える表の行は全部,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
+draft_count/items_text_levels.csv:27(K54),1,山谷の値段を元に置けている(山谷の 1 pip 外、またはそこを越えた 1 分足,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
+draft_count/items_text_levels.csv:28(K56),1,売りは逆)を pips にして小数 1 桁に丸める。得の側 = 利確−入る値段を,AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
 draft_count/items_text_levels.csv:28(K56),2,入る値段を同じく丸める。得÷損 が 2 以上(ちょうど 2.0 は ○。誤差の遊,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N47,28
 draft_count/items_text_levels.csv:28(K56),2.0,る。得÷損 が 2 以上(ちょうど 2.0 は ○。誤差の遊び 0.000000,所有者の言葉,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N47,28
 draft_count/items_text_levels.csv:28(K56),0.000000001,ょうど 2.0 は ○。誤差の遊び 0.000000001)= ○、2 未満 =,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N47 M01),,,
@@ -1027,7 +1027,7 @@ TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号1,1,間足) K09 と K40 は、K31 と�
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号2,(選び方),戻りの帯(日足) 4時間足と同じ決まりにそろえ、K40 の根拠の帯にも日足の帯を,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N37,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号3,78.6,失効(78.6%) 終値で 78.6% を超えて戻した時だけ失効。ひげだけでは失,AI の仮(資料の数字を一部使う),,docs/doctrine_v7.md:125,A12,14
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号4,(選び方),戻りの中の反転の足 K40 も、入る直前の戻りの中だけを見る(K24 と同じ),AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N37,18
-TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号5,600,4時間足の線 600本の中の、まだ越えられていない山谷(越えたの見方は利確の壁と,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 4
+TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号5,600,4時間足の線 600本の中の、まだ越えられていない山谷(越えたの見方は利確の壁と,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 5
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号5,60,4時間足の線 600本の中の、まだ越えられていない山谷(越えたの見方は利確の壁と,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N08 A42),,,
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号6,(選び方),越えた(4時間足の線) 4時間足の終値だけでなく、山谷の後の5分足の終値も見る(,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N38,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号7,311,抜けの始まり 全部の項目で FIX 311 の始まり(帯の幅より反対側で閉じた最,未確認(効かないと言い切れない),3人の係は漏れに挙げなかったが、私は1件ずつ確かめていない。同じ行の決めは紙にある(N38),,,
@@ -1038,13 +1038,13 @@ TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号10,(選び方),型が抜けた(首) �
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号11,2,の型にも、味方の型と同じ形の決まり(2本がそろった後に上下2点以上)を当てる,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N39,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号12,2,終わった三角 2本が交わって終わった三角は、形(K38・K39)でも使わない,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N39,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号13,(選び方),骨組みの対象外 型がある場面で K38 が × なら、K39 も ×。型が無い時,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N39,18
-TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号14,1,崩れた(首の型) 終値が 1 pip より外で崩れ(ほかの所と同じ),AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,7 資3
+TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号14,1,崩れた(首の型) 終値が 1 pip より外で崩れ(ほかの所と同じ),AI の仮(資料の数字を一部使う),,research_pdca/materials/owner_messages.txt:727,M01,8 資3
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号15,0.3,から抜けた 抜けは K28 と同じ(0.3ATR 以上の終値+次の足)。確かめ前,AI の仮(資料の数字を一部使う),,research_pdca/materials/CORE.csv:29,A26,13
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号16,1,収束の中(上の足) 三角の場面でも、1つ上の足の収束の中かを見る(線の場面と同じ,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N38,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号17,0,る値段から帯の端までで測る(中なら 0)。軸と同じ,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N40,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号18,(選び方),近い(斜めの線) 入る値段から測る(5分足の終値でなく),AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N40,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号19,5,4時間足の山谷の本数 左右 5 本(ほかの4時間足の山谷と同じ),AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N40,18
-TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号20,800,昔の日足の山谷 800本より昔は、まだ越えられていない物だけ(K10・利確と同じ,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 4
+TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号20,800,昔の日足の山谷 800本より昔は、まだ越えられていない物だけ(K10・利確と同じ,AI の仮,,v7_stops/code/stops.py:37;v7_scenes/code/step_ba_table.py:38,A42,14 5
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号21,24,24時間の急な動き 取引のある 24 本の1時間足で測る。入る時刻までの作りかけ,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N40,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号22,(選び方),使ってよい日 金利・通貨・株は NY の日付で前の日まで。中銀の姿勢は、入る時刻,AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N40,18
 TWO_RULES_DECISIONS_BY_DESIGNER.csv:番号23,(選び方),味方の型 型の味方は K33 だけ(『型の抜け』の列は使わない),AI の仮,,draft_count/assump_add_v5.csv(元の文の行は owner_sheet_v5_numbers.csv),N39,18

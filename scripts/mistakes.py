@@ -114,15 +114,26 @@ def line(r):
     return f"{r['id']} {r['date']}【{r['route']}】{r['kind']}: {r['what']} → {r['fix']}{g}({r['ref']})"
 
 
+def last20(said, root=ROOT):
+    """王道の仕事を渡す時、最後に 1 回だけ見る場面の番号を出す(F717 F808)。"""
+    p = Path(root) / "research_pdca/v7_scenes/FINAL20B.md"
+    if not p.exists() or not ("v7_scenes" in said or "王道" in said or "step_" in said): return ""
+    got = [x for x in p.read_text(encoding="utf-8").splitlines() if x.startswith("- 20 場面:")]
+    return "最後に 1 回だけ見る場面。絵・例・手の答えに使わせない(渡す文に書く):" + got[0].split(":", 1)[1] if got else ""
+
+
 def hook():
     try:
         d = json.load(sys.stdin).get("tool_input", {})
     except ValueError:
         return 0
-    got = near(str(d.get("message") or d.get("prompt") or ""), rows())
-    if got:
+    said = str(d.get("message") or d.get("prompt") or d.get("script") or "")
+    got = near(said, rows())
+    keep = last20(said)
+    if got or keep:
         kinds = list(dict.fromkeys(r["kind"] for r in got))
         text = "前にあった近い失敗(渡す文に、確かめ方が入っているか見る):\n" + "\n".join(line(r) for r in got) + "\n確かめ方: " + " / ".join(KINDS[k] for k in kinds if k in KINDS)
+        text += "\n" + keep if keep else ""
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": text}}, ensure_ascii=False))
     return 0
 
