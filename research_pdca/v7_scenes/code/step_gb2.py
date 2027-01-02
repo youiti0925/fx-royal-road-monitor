@@ -121,27 +121,58 @@ def k36_wrap(N):
     return calls
 
 
+class K36All:
+    """決め47: 候補の帯(1時間足 240 本・4時間足 600 本、入る値段から4時間足の値幅以内で入る向きの側)を 1 本ずつ別に判定する。帯ごとの決まりは今までと同じ(turned)。"""
+    def __init__(self, N):
+        self.N = N; self.K = N.K; self.orig = self.K.AU.read_all; self.c = {}
+        def ra(d_, T_, sg_):
+            if "res" not in self.c: self.c["res"] = self.orig(d_, T_, sg_)
+            res = self.c["res"]; now = float(d_.arr["M5"][3][d_.n_at("M5", T_) - 1]); C = self.K.AU.A.candidates(res[1], now, sg_); self.c["n"] = len(C)
+            if not C: return res
+            b_ = C[self.c["i"]]; new = dict(res[0], k36_v8=self.K.AU.split(b_["v6"]["ans"], b_, now))
+            return (new, res[1], b_) + tuple(res[3:])
+        self.K.AU.read_all = ra
+
+    def one(self, d, ts, side, px):
+        T = np.datetime64(ts, "ns"); sg = 1 if side == "買い" else -1; self.c.clear(); self.c["i"] = 0; got = []; e = d.end["H1"]; jst = lambda t: str(t)[:16].replace("T", " ")
+        while True:
+            o, V = self.N.N.turned(d, T, sg); rp = o["rp"]
+            if rp is None: break
+            g = o["again"]; v = rp["v6"]; word = self.K.table_word(o["kept"]); stops = g["stops"] if g else [x["at"] for x in V if x["ok"]]
+            brk = g["t"] if g else v["brk_t"]; kr = g["kr"] if g else v["kr"]
+            band_ = f"{rp['tf']}の帯 {rp['lo']:.3f}〜{rp['hi']:.3f}"; r = dict(tf=rp["tf"], lo=float(rp["lo"]), hi=float(rp["hi"]), word=word, bounce="", n_stop=len(stops))
+            if word == OK:
+                assert brk is not None and kr is not None and len(stops) >= 2, (ts, brk, kr, stops)
+                r["why"] = (f"{band_}(最初の山谷の足 {jst(d.end[rp['tf']][rp['a']])}): " + "・".join(jst(e[j]) for j in stops) + f" に {len(stops)} 回止まり、{jst(brk)} に抜け" + ("(一度抜け返された後のやり直し)" if g else "") + f"、{jst(e[kr])} の1時間足で反対側から支えた(UTC の足の終わり)")
+                bi = int(np.searchsorted(e, np.datetime64(brk, "ns"), "left")); c = d.arr["H1"][3][sorted(stops)[1] + 1:bi]
+                side_ = [1 if sg * (x - (r["hi"] if sg > 0 else r["lo"])) > EPS else -1 if sg * (x - (r["lo"] if sg > 0 else r["hi"])) < -EPS else 0 for x in c]
+                side_ = [x for x in side_ if x]; r["bounce"] = sum(1 for j in range(1, len(side_)) if side_[j - 1] == 1 and side_[j] == -1)
+                r["rank"] = 5
+            else:
+                far = o["kept"] == "○(離れた)"
+                verdict = "抜け返された" if o["reason"] == "抜け返された" else "帯が入る値段から遠い(1時間足の値幅より先)" if far else "" if word == WAIT else {"×": "順がそろわない", "割れた": "支えた後に割れた", "もみ合い": "もみ合い", "広い": "帯が広すぎる(4時間足の値幅より太い)"}.get(v["ans"], v["ans"])
+                r["why"] = f"{band_}: 止まり {len(stops)} 回、" + (f"{jst(brk)} に抜け" if brk is not None else "抜けは無い") + ("、反対側から支えた足はまだ無い" if word == WAIT else f" → {verdict}")
+                r["rank"] = 4 if word == WAIT else 3 if brk is not None and len(stops) >= 2 else 2 if len(stops) >= 2 else 1 if brk is not None else 0
+            got.append(r)
+            self.c["i"] += 1
+            if self.c["i"] >= self.c["n"]: break
+        key = lambda r: (-r["rank"], max(r["lo"] - px, px - r["hi"], 0.0), r["hi"] - r["lo"], r["lo"])
+        oks = sorted((r for r in got if r["word"] == OK), key=key)
+        if not got: return dict(K36_turn=NG, reason="", why="入る値段の近くに候補の帯が無い", band_tf="", band_lo="", band_hi="", ok=[], n_band=0, bounce="")
+        top = sorted(got, key=key)[0]
+        return dict(K36_turn=top["word"], reason="", why=top["why"], band_tf=top["tf"], band_lo=round(top["lo"], 3), band_hi=round(top["hi"], 3),
+                    ok=[(r["tf"], round(r["lo"], 3), round(r["hi"], 3)) for r in oks], n_band=len(got), bounce=top["bounce"])
+
+
 def k36(budget):
-    N = _load("gb2ea", "step_ea_k36.py"); K = N.K; m1, _c, d = N.M.A3.A.load(); assert str(m1.t.max()) < "2024-02-01"
-    calls = k36_wrap(N)
-    p, got = load_pkl("k36.pkl")
+    N = _load("gb2ea", "step_ea_k36.py"); m1, _c, d = N.M.A3.A.load(); assert str(m1.t.max()) < "2024-02-01"
+    calls = k36_wrap(N); A = K36All(N); p, got = load_pkl("k36b.pkl")
     for r in main_rows():
         if r["id"] in got: continue
         if time.time() - T0 > budget: break
-        o = N.one(d, r["入る時刻_utc"][:16], r["向き"]); got[r["id"]] = o
-    save(p, got)
-    wp, why = load_pkl("k36why.pkl"); jst = lambda t: str(t)[:16].replace("T", " ")
-    for r in main_rows():
-        i = r["id"]; k = got.get(i)
-        if not k or k["K36_turn"] != OK or i in why or time.time() - T0 > budget: continue
-        T = np.datetime64(r["入る時刻_utc"][:16], "ns"); sg = SG(r); o, V = N.N.turned(d, T, sg); rp = o["rp"]; g = o["again"]; v = rp["v6"]; e = d.end["H1"]
-        st = g["stops"] if g else [x["at"] for x in V if x["ok"]]; brk = g["t"] if g else v["brk_t"]; kr = g["kr"] if g else v["kr"]
-        assert brk is not None and kr is not None and len(st) >= 2, (i, brk, kr, st)
-        bars = d.n_at(rp["tf"], T); first = rp["a"]
-        why[i] = (f"{rp['tf']}の帯 {rp['lo']:.3f}〜{rp['hi']:.3f}(最初の山谷の足 {jst(d.end[rp['tf']][first])}): " + "・".join(jst(e[j]) for j in st) + f" に {len(st)} 回止まり、{jst(brk)} に抜け"
-                  + ("(一度抜け返された後のやり直し)" if g else "") + f"、{jst(e[kr])} の1時間足で反対側から支えた(UTC の足の終わり)")
-    save(wp, why); print("k36 の理由", len(why), "/", sum(k["K36_turn"] == OK for k in got.values()))
-    print("k36", len(got), "600本に替えた呼び出し", calls[0], f"{time.time() - T0:.0f}秒")
+        got[r["id"]] = A.one(d, r["入る時刻_utc"][:16], r["向き"], float(r["入る値段"]))
+        if len(got) % 100 == 0: save(p, got)
+    save(p, got); print("k36", len(got), "600本に替えた呼び出し", calls[0], f"{time.time() - T0:.0f}秒")
 
 
 # ---------------- 絵と文に要る列(答えは変えない) ----------------
@@ -352,13 +383,13 @@ def hits_role(o, sg, k):
 
 
 def out():
-    _p, R = load_pkl("row.pkl"); _p, K = load_pkl("k36.pkl"); _p, BR = load_pkl("bars.pkl"); assert len(R) == len(K) == len(BR) == 2892, (len(R), len(K), len(BR))
+    _p, R = load_pkl("row.pkl"); _p, K = load_pkl("k36b.pkl"); _p, BR = load_pkl("bars.pkl"); assert len(R) == len(K) == len(BR) == 2892, (len(R), len(K), len(BR))
     FG = _load("gb2fg", "step_fg_k40.py"); I = FG.I; d = G.data()
     X = rd("step_gb_k31.csv.gz").set_index("id"); D = rd("step_gb_dep.csv.gz").set_index("id"); K36 = rd("step_fw_k36why.csv.gz").set_index("id")
     S11 = rd(PAT_TAB).set_index("id"); S9 = rd(PAT_NOW).set_index("id"); assert len(S11) == len(S9) == 2892; EA = rd("step_ea_axes.csv.gz").set_index("id"); start, src = k24_starts(); f = lambda s: float(s) if s not in ("", None) else None
     WF = win_maker(d); _p, WIN = load_pkl("win.pkl")
     rows_ = []; chk = dict(h4w=[], k40base=[], hit4=[], hitd=[], names4=[], reach5=[], namesD=[], daily=[], pull=0, before=[], free36=[]); broke = dict(any=[], only=[])
-    V1 = rd("step_gb2_cols_v1.csv.gz").set_index("id"); _p, why36 = load_pkl("k36why.pkl")
+    V1 = rd("step_gb2_cols_v1.csv.gz").set_index("id"); why36 = None
     RD = _load("gb2rd", "step_gb2_roleD.py"); _p, ROLE = load_pkl("roled.pkl"); assert len(ROLE) == 2892
     for b_ in BR.values():
         if "start" not in b_: b_.pop("pull", None)              # 始まりの値を持たない控えは作り直す
@@ -379,14 +410,14 @@ def out():
             if br:
                 broke["any"].append(i)
                 if len(br) == len(vals) and len(had4) == len(names): broke["only"].append(i)
-        role = hits_role(o, sg, k)
+        roles4 = [x for x in (hits_role(o, sg, dict(K36_turn=OK, band_tf=t_, band_lo=l_, band_hi=h_)) for t_, l_, h_ in k["ok"]) if x]
         L = lines4(d, T); alive = sorted({round(v, 3) for v, s, q_ in L if not broken(d, T, "H4", v, s, q_)}); LDs = linesD(d, T)
         if sorted({v for v, br in o["sw"] if not br and reach(o, sg, v)}) != sorted({v for n, v in o["new_hit"] if n == L4}): chk["reach5"].append(i)
         if {round(v, 3) for v, _s, _q in LDs} != set(o["daily"]): chk["daily"].append(i)
         aliveD = {round(v, 3) for v, s, q_ in LDs if not broken(d, T, "D", v, s, q_)}
         hit4 = [v for v in alive if reach(o, sg, v)]; onc = [v for v in sorted({round(v, 3) for v, s, q_ in L if once(d, T, sg, v, s, q_)}) if reach(o, sg, v)]
         oncD = [v for v in sorted({round(v, 3) for v, s, q_ in LDs if once(d, T, sg, v, s, q_, "D")}) if reach(o, sg, v)]
-        new4 = [f"{L4} {v:.3f}" for v in hit4] + ([f"{L4}(役割が変わった {role[0]:.3f}〜{role[1]:.3f})"] if role else [])
+        new4 = [f"{L4} {v:.3f}" for v in hit4] + [f"{L4}(役割が変わった {x[0]:.3f}〜{x[1]:.3f})" for x in roles4]
         hadDl = [t for t in names if t.startswith(LD)]; hitDold = [v for n, v in o["old_hit"] if n == LD]
         if (p09 == OK) and bool(hadDl) != bool(hitDold): chk["namesD"].append(i)
         newD = [f"{LD} {v:.3f}" for v in hitDold if v in aliveD]
@@ -408,7 +439,7 @@ def out():
                  K09_一度だけ越えて戻った線_日足=OK if oncD else NG, K09_一度だけの線_日足=" ".join(f"{v:.3f}" for v in oncD), K09_日足の帯=o["d"]["ans"], K09_日足の帯_理由=o["d"]["why"] + ("(近さ=日足ATRの半分・触れ=15分足144本以内は AI の仮)"))
         # K36
         p36, n36 = K36.at[i, "K36_turn"], k["K36_turn"]
-        q.update(K36_新=n36, K36_前=p36, K36_理由=(why36[i] if n36 == OK else k["reason"] or {NG: "役割が変わった帯の順(2回止まる→抜ける→反対から支える)がそろわない", WAIT: "抜けたが、反対側から支えた足がまだ無い"}.get(n36, n36)), K36_決め="5" if p36 != n36 else "")
+        q.update(K36_新=n36, K36_前=p36, K36_理由=k["why"], K36_決め="5・47" if p36 != n36 else "", **{"K36_○の帯の本数": len(k["ok"]), "K36_候補の帯の本数": k["n_band"], "K36_抜け前の出入り回数": k["bounce"]})
         # K40
         form = r["形"]; lines_old = [(float(v["px"]) - Z_, float(v["px"]) + Z_, L4, float(v["px"])) for v in FG.K40.h4_px(d, T)]
         daily = [(v - Z_, v + Z_, "日足の山谷", v) for v in o["daily"]]; daily_new = [z for z in daily if z[3] in aliveD]
@@ -417,7 +448,7 @@ def out():
         b4s = b4 if o["h4"]["use"] else []
         bd = [(o["d"]["lo"], o["d"]["hi"], BDAY, None)] if o["d"]["use"] else []
         lines_new = [(v - Z_, v + Z_, L4, v) for v in alive]
-        if k["K36_turn"] == OK and k["band_tf"] == "H4": lines_new.append((float(k["band_lo"]) - Z_, float(k["band_hi"]) + Z_, "役割が変わった4時間足の線", None))
+        lines_new += [(l_ - Z_, h_ + Z_, "役割が変わった4時間足の線", None) for t_, l_, h_ in k["ok"] if t_ == "H4"]
         Zs = [b4 + lines_old + daily, b4s + lines_old + daily, b4s + bd + lines_old + daily, b4s + bd + lines_new + daily, b4s + bd + lines_new + daily_new]
         ev = []
         for zz in Zs:
@@ -428,6 +459,7 @@ def out():
         if ev[0]["ans"] != p40: chk["k40base"].append(i)
         if b.get("start") != start.get(i) or "pull" not in b or b["pull"] is None: b["start"] = start.get(i); b["pull"] = pull_bars(d, r, start.get(i), I); chk["pull"] += 1
         none = dict(ans=NG, why="入る時刻までに戻りが無い(K24 は まだ)", t="", tf="", kind="", name="", lo="", hi="")
+        if not start.get(i) and form in ("c", "c_cf"): none = dict(none, ans=WAIT, why="入る時刻までに戻りが無い(K24 は まだ)")   # 決め48
         def ret(kind36): return k40_eval(d, r, b["pull"], Zs[-1], I, kind36=kind36) if b["pull"] is not None else none
         zr = Zs[-1] + [(x["lo"], x["hi"], "日足の役割が変わった帯", None) for x in ROLE[i]]
         def ret37(kind36): return k40_eval(d, r, b["pull"], zr, I, kind36=kind36) if b["pull"] is not None else none
@@ -456,7 +488,7 @@ def out():
         fd_old = f(EA.at[i, "flip_dist_pips"]) if i in EA.index else None
         fd_new = None if k["K36_turn"] != OK or k["band_lo"] == "" else round(100 * max(float(k["band_lo"]) - px, px - float(k["band_hi"]), 0.0), 1)
         a0, a1 = axes(p31, p36, fd_old, pat_now), axes(n31["ans"], n36, fd_new, pat); yn = lambda c_: OK if c_ else NG
-        q.update(軸_戻り距離pips=dist31, 軸_役割の線距離pips_新="" if fd_new is None else fd_new)
+        q.update(軸_戻り距離pips="" if n31["ans"] == NA else dist31, 軸_役割の線距離pips_新="" if fd_new is None else fd_new)
         for nm, v0, v1, why in (("ax_fib", yn(a0[0]), yn(a1[0]), "K31 が ○ で帯まで1時間足ATR以内"), ("ax_flip", yn(a0[1]), yn(a1[1]), "K36 が ○ で帯まで1時間足ATR以内"),
                                 ("K30", yn(a0[2] >= 2), yn(a1[2] >= 2), f"根拠の軸 {a1[2]} 個(2個以上で○)"), ("K29", yn(a0[2] == 3), yn(a1[2] == 3), f"根拠の軸 {a1[2]} 個(3個で○)")):
             q.update({nm + "_新": v1, nm + "_前": v0, nm + "_理由": why, nm + "_決め": ("3" if n31["ans"] != p31 else "") + ("・5" if p36 != n36 else "") if v0 != v1 else ""})
@@ -478,16 +510,16 @@ def out():
         a_, n_ = WIN[i]; assert o["win"][0] is None or (abs(float(d.arr["M5"][2][a_:n_].min()) - o["win"][0]) < 1e-9 and abs(float(d.arr["M5"][1][a_:n_].max()) - o["win"][1]) < 1e-9), i
         its = []
         if n09 == OK:
-            its += [("4時間足の線", "H4", v, v) for v in hit4] + ([("4時間足の役割が変わった帯", "H4", role[0], role[1])] if role else [])
+            its += [("4時間足の線", "H4", v, v) for v in hit4] + [("4時間足の役割が変わった帯", "H4", x[0], x[1]) for x in roles4]
             its += [("日足の線", "D", float(x.split(" ")[1]), float(x.split(" ")[1])) for x in z["ld"]]
             its += ([("4時間足の戻りの帯", "H4", n31["lo"], n31["hi"])] if z["b4"] else []) + ([("日足の戻りの帯", "D", o["d"]["lo"], o["d"]["hi"])] if z["bd"] else [])
             its += [("日足の役割が変わった帯", "D", x["lo"], x["hi"]) for x in hitR]
             assert its and not other, (i, its, other)
         q.update(k09_details(d, r, WIN[i], its)); q.update(wave_cols(d, r, n31["ans"]))
         has36 = k["band_lo"] != ""
-        brk = re.findall(r"回止まり、(\d{4}-\d\d-\d\d \d\d:\d\d) に抜け", why36.get(i, "")) if n36 == OK else []
-        first = re.findall(r"最初の山谷の足 (\d{4}-\d\d-\d\d \d\d:\d\d)", why36.get(i, "")) if n36 == OK else []
-        assert n36 != OK or (brk and first), (i, why36.get(i))
+        brk = re.findall(r"回止まり、(\d{4}-\d\d-\d\d \d\d:\d\d) に抜け", k["why"]) if n36 == OK else []
+        first = re.findall(r"最初の山谷の足 (\d{4}-\d\d-\d\d \d\d:\d\d)", k["why"]) if n36 == OK else []
+        assert n36 != OK or (brk and first), (i, k["why"])
         q.update(K36_帯の足=k["band_tf"] if has36 else "", K36_帯の下端=f"{float(k['band_lo']):.3f}" if has36 else "", K36_帯の上端=f"{float(k['band_hi']):.3f}" if has36 else "",
                  K36_抜けた時刻=brk[0].replace(" ", "T") if brk else "", K36_帯の最初の足の時刻=first[0].replace(" ", "T") if first else "")
         def axis_text(flags, flipband):
@@ -511,7 +543,7 @@ def out():
         assert not bad_, (c_, bad_[:5])
     for it in ("K09", "K40", "K36"): assert not ((Y[it + "_新"] == OK) & (Y[it + "_理由"] == "")).any(), it + " が ○ なのに理由が空の行がある"
     assert len(Y) == 2892 and not Y.id.duplicated().any() and not any((Y[c] == "").any() for c in Y.columns if c.endswith("_新") and c.startswith(("K", "ax")) and c != "K09_届いた物_新")
-    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
+    (TAB / "step_gb2_cols.csv.gz").write_bytes(gzip.compress((_load("gb2marks", "step_marks.py").write_head(TAB, USED) + " / 実験・観測専用。勝ち負けは読んでいない。手順GB2。項目ごとに 新/前/理由/決め(TWO_RULES_DECISIONS の番号)。絵と文に要る列: 複数は「、」で同じ順。届いた値段・時刻は、線と役割の帯=見る範囲で最初に重なった5分足の先(重ならず近さで届いた時は範囲の一番先)、戻りの帯=帯に触れた一番新しい15分足の先(無ければ入る値段)。K36 の抜けた時刻は○の行だけ。K36=決め47(候補の帯を1本ずつ判定。代表は入る値段に一番近い帯、同じなら狭い方)、抜け前の出入り回数=代表の帯で2回目の止まりから抜けまでに1時間足の終値が反対側へ出て戻った回数。決め48=三角(c・c_cf)で戻りが無い行の K40 は まだ。「前」は今のつなぎ(型は step_fs9_cols)、「新」は型を step_fs11_cols から。K09・K40 は決め37(日足の役割が変わった帯)入り。K40_新=決め1・2・4・5・35・36・37(戻りの範囲は step_fr6_cols の戻りの始まりから入るまで)、K40_確認サイズも数える=決め36の前、K40_戻りの範囲を使わない=決め4だけ外した答え。時刻は UTC。作り方 code/step_gb2.py\n" + Y.to_csv(index=False)).encode(), mtime=0))
     print("届き方の書き直しと前の違い(5分足版)", len(chk["reach5"]), chk["reach5"][:5], "| 日足の山谷の値", len(chk["daily"]), "| K09 の日足の線の有無", len(chk["namesD"]), chk["namesD"][:5])
     v1 = V1.reindex(Y.id); m = Y.組.isin(["主", "重ね"]).values
     for it in ("K09", "K40"):
@@ -540,7 +572,7 @@ def out():
 # ---------------- 別の書き方(K40) ----------------
 def check(budget, part=0, parts=1):
     """帯・線・側の決まりを生の足の繰り返しで書き直す(step_fg_k40 の関数は呼ばない)。見る足の候補(bars.pkl)と K36 の帯(k36.pkl)、反転の足の型は同じ部品。"""
-    _p, K = load_pkl("k36.pkl"); _p, BR = load_pkl("bars.pkl"); Y = rd("step_gb2_cols.csv.gz").set_index("id"); d = G.data()
+    _p, K = load_pkl("k36b.pkl"); _p, BR = load_pkl("bars.pkl"); Y = rd("step_gb2_cols.csv.gz").set_index("id"); d = G.data()
     I = _load("gb2it", "../../v7_items/code/items.py"); p, got = load_pkl(f"check3_{int(part)}.pkl")
     e5 = d.end["M5"]; c5 = d.arr["M5"][3]; RC = {}
     for f_ in W.glob("rolec_*.pkl"): RC.update(pickle.loads(f_.read_bytes()))
@@ -598,8 +630,8 @@ def check(budget, part=0, parts=1):
             z = zone_band(T, sg, tf)
             if z: Z.append((z[0], z[1], z[0] if sg > 0 else z[1]))
         k = K[i]
-        if k["K36_turn"] == OK and k["band_tf"] == "H4":
-            lo, hi = float(k["band_lo"]), float(k["band_hi"]); Z.append((lo - .03, hi + .03, lo - .03 if sg > 0 else hi + .03))
+        for t_, lo, hi in k["ok"]:
+            if t_ == "H4": Z.append((lo - .03, hi + .03, lo - .03 if sg > 0 else hi + .03))
         for lo, hi, *_x in RC[i]: Z.append((lo, hi, lo if sg > 0 else hi))
         def run(bars_):
             best = None
@@ -653,14 +685,14 @@ def cut():
         T, sg, px = TS(r), SG(r), float(r["入る値段"])
         b = [(x["ans"], x["use"], None if x["lo"] is None else round(x["lo"], 3)) for x in (band(d_, "H4", T, sg, px), band(d_, "D", T, sg, px))]
         return b, sorted(round(v, 3) for v, s, q in lines4(d_, T) if not broken(d_, T, "H4", v, s, q)), sorted(round(v, 3) for v, s, q in linesD(d_, T) if not broken(d_, T, "D", v, s, q)), sorted(round(v, 3) for v, s, q in lines4(d_, T) if once(d_, T, sg, v, s, q)), [(round(x["lo"], 5), round(x["hi"], 5), x["stops"], x["brk"], x["ret"]) for x in RD.roles(d_, T, sg)]
-    N = _load("gb2cutea", "step_ea_k36.py"); k36_wrap(N); bad2 = []
+    N = _load("gb2cutea", "step_ea_k36.py"); k36_wrap(N); KA = K36All(N); bad2 = []
     for j in sel:
         r = rows[j]; Ts = pd.Timestamp(r["入る時刻_utc"][:16]); d2 = read.prep(read.v5.C(m1[m1.t < Ts].reset_index(drop=True), Ts))
         if parts(d, r) != parts(d2, r): bad.append(r["id"])
         i = r["id"]; t = Y.loc[i]; sp = lambda c: [x for x in t[c].split("、") if x]; w1, w2 = win_maker(d)(r), win_maker(d2)(r)
         its = list(zip(sp("K09_届いた物_種類"), sp("K09_届いた物_足"), map(float, sp("K09_届いた物_下端")), map(float, sp("K09_届いた物_上端"))))
         wc1, wc2 = wave_cols(d, r, t["K31_新"]), wave_cols(d2, r, t["K31_新"])
-        k1, k2 = (N.one(x, r["入る時刻_utc"][:16], r["向き"]) for x in (d, d2))
+        k1, k2 = (KA.one(x, r["入る時刻_utc"][:16], r["向き"], float(r["入る値段"])) for x in (d, d2))
         if w1 != w2 or k09_details(d, r, w1, its) != k09_details(d2, r, w2, its) or wc1 != wc2 or k1 != k2 or any(wc1[c] != t[c] for c in wc1): bad2.append(i)
     print("後の足を消す試し", len(sel), "行(日足の役割の帯に届く行", sum(j in has for j in sel), ")違い", len(bad), bad, "| 足した列(届いた値段・時刻、波、K36)の違い", len(bad2), bad2[:5])
 

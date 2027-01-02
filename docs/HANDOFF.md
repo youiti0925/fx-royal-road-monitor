@@ -31,17 +31,17 @@
 **所有者 M739「45項目を再開」で再開した。** 係は下の「残り」を並列でしている。新しい直しは足さず、1 つの表にまとめるのが先。残りの一覧は `step_dk3_cover.csv`(297)と、資料の文の照らしの決め `clause_audit_by_designer.csv`(300)。
 **数える表は `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693=線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106。304)。** 形は「戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。三角だけを別に数える時の主は 65。
 
-**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜346 にある。
+**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜347 にある。
 
 **つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(49 件。47・48 は作り直し中)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | GB2 をもう 1 度:K36 は帯を 1 本ずつ判定(決め 47)、三角の K40 は まだ(決め 48)、K36 の決まりの書き起こし | K09 K31 K40 K36 K29 K30 と軸 |
-| BI aa52207ea3626fa59 | FR6 の最後の版(K41・K20 の本数)。絵 FR5_01〜03・FR6_01 は AI が見た(合う 15・半分 1。346) | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
+| BD aefba7212e596130d | 帯の判定の最後の版は出来た(K36 の ○ が 3 倍)。**替わった場面の絵 6 枚を AI が見るまで使わない**(347) | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md` |
+| BI aa52207ea3626fa59 | FR6 の仕上げ:K28 の 53 行(F742)・三角の始まり 4 行・157 行の調べ・決まりの文 `draft_count/items_text_break.csv` | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 済み:型と収束の最後の版。次はつないだ後の別のつなぎの照らし(FL) | `step_fs11_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | 写しの試し。門で残る「全部同じ答え」の理由を足す。「全部そろった」を待つ | `code/step_ck_join3.py` |
-| HN a494ca654f33793aa | 抜け・戻りの表(FR5・FR6)を文だけから照らす(FRB) | `code/step_frb_blind.py` |
+| HN a494ca654f33793aa | 帯の判定を文だけから照らす(`code/step_gb2_blind_c.py`)。次に K24・K41 の照らし | — |
 | BA ae02d203cc1ed091d | 済み:所有者に見せる紙 v5(1 枚目 10 個・細かい 169 個。仮の数は全部で 193、うち AI 188)。数字はつないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で入れ直す | `draft_count/OWNER_SHEET_v5*.md` |
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
