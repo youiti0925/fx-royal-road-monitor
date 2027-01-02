@@ -116,3 +116,48 @@ def test_missing_entry_minute_stops():
     b = SECOND.Bars(bars({}, 1).drop(index=K0))
     with pytest.raises(ValueError):
         b.entry_index(T0 + pd.Timedelta(minutes=K0))
+
+
+def quoted(moves, n=400):
+    """買値(Bid)と売値(Ask)を別々に書ける足。moves = {足: {列: 値段}}。書かない所は Bid 150.00・Ask 150.01 で動かない。"""
+    d = pd.DataFrame({"t": T0 + pd.to_timedelta(np.arange(n), "min")})
+    for side, px in (("Bid", 150.0), ("Ask", 150.0 + SPREAD)):
+        for c in ("Open", "High", "Low", "Close"):
+            d[side + c] = px
+    for k, v in moves.items():
+        for c, px in v.items():
+            d.loc[k, c] = px
+    return d
+
+
+def raw(moves, side, stop, target):
+    d = quoted(moves)
+    five = d.set_index("t").resample("5min", label="right", closed="left").agg(
+        {"BidOpen": "first", "BidHigh": "max", "BidLow": "min", "BidClose": "last"}).dropna()
+    MINE.load = lambda: (d, five)
+    a = MINE.Engine().sim(side, K0, stop, target, "xA")
+    b = SECOND.Bars(d)
+    k, px, why, _ = SECOND.run(b, SECOND.five(b), side, "xA", K0, stop, target, None)
+    return (a[0], None if a[0] == "まだ" else a[1] - K0), (why, None if k is None else k - K0)
+
+
+WRONG_SIDE = [
+    # 売りは Ask で出る。損切りは Ask の高値、利確は Ask の安値で見る
+    ("売りの損切りは Ask の高値だけで届く", -1, 150.12, 149.74, {"BidHigh": 150.10, "AskHigh": 150.12}, ("損切り", 10)),
+    ("売りの損切りに Bid の高値だけ届いても届かない", -1, 150.12, 149.74, {"BidHigh": 150.12, "AskHigh": 150.11}, None),
+    ("売りの利確に Bid の安値だけ届いても届かない", -1, 150.12, 149.74, {"BidLow": 149.74, "AskLow": 149.76}, None),
+    ("売りの利確は Ask の安値で届く", -1, 150.12, 149.74, {"BidLow": 149.72, "AskLow": 149.74}, ("利確", 10)),
+    # 買いは Bid で出る。損切りは Bid の安値、利確は Bid の高値で見る
+    ("買いの利確に Ask の高値だけ届いても届かない", 1, 149.90, 150.30, {"BidHigh": 150.299, "AskHigh": 150.31}, None),
+    ("買いの利確は Bid の高値で届く", 1, 149.90, 150.30, {"BidHigh": 150.30, "AskHigh": 150.31}, ("利確", 10)),
+    ("買いの損切りは Bid の安値だけで届く", 1, 149.90, 150.30, {"BidLow": 149.90, "AskLow": 149.92}, ("損切り", 10)),
+    ("買いの損切りに Ask の安値だけ届いても届かない", 1, 149.90, 150.30, {"BidLow": 149.91, "AskLow": 149.90}, None),
+]
+
+
+@pytest.mark.parametrize("name,side,stop,target,bar,want", WRONG_SIDE, ids=[x[0] for x in WRONG_SIDE])
+def test_stop_and_target_look_at_the_price_you_can_exit_at(name, side, stop, target, bar, want):
+    """届いたかを、出られない側の値段(買いなのに売値、売りなのに買値)で見る間違い。2027-01-02 の点検で、前の試験ではこの間違いが 1 つも落ちないと分かった。"""
+    one, two = raw({K0 + 10: bar}, side, stop, target)
+    assert one == two
+    assert one == want if want else one[0] not in ("損切り", "利確")

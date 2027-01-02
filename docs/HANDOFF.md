@@ -33,7 +33,7 @@
 
 **列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 27 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜351 にある。
 
-**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(60 件。51〜60 を直し中)。全部そろえてから 1 回だけつなぐ。
+**つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(62 件。51〜62 を直し中)。全部そろえてから 1 回だけつなぐ。
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
@@ -47,11 +47,11 @@
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |
 | 済み:仕掛け wf_0f37219a-d19 | 変わらない条件 17 個を文だけで作り直した。14 個は違い 0、K44 は確かめにならず、K14・K15 は足の決め方の文が足りない(337) | `draft_count/items_text_*.csv` |
-| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(113 枚・659 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
-| FZ3 a06d8ca571626965f | 直した K23・K57・K20・K09・K40 を、文だけから作り直して照らしている | `step_tr4_k06k01`(理由の文)・`assumptions_add_350.csv` |
+| BN a97dc9adf7caf9d72 | 済み:全部の場面を見る紙 FH2(471 枚)は scratchpad の `fh2_out` に全部ある。**AI が 1 枚ずつ開いて `LOOKED.csv` に書く(143 枚・838 場面まで。1〜297 は必ず 1 枚書いてから次。決めは `LOOK_GUIDE_FH2.md`、道具は `code/fh2_look_by_designer.py`)** | `step_fh2_plan.csv`・`code/step_fh2_sheets.py` |
+| FZ3 a06d8ca571626965f | 済み:K57・K36・K20・K23 は文だけで作り直して ○× の違い 0。K09 と K40 の日足の帯は文が足りず、BD が文を足したら作り直す(決め 62) | `step_tr4_k06k01`(理由の文)・`assumptions_add_350.csv` |
 | BP a90f433ba9cb4f086 | 済み:45 項目の絵の型(K05 は v4 で合格)。「つないだ」を待つ | `step_fy_list_v2.csv` |
 | 済み:ワークフロー wf_b24394b4-884・wf_1fc426a6-3aa | 文だけから作り直して裁いた。表の間違いは決め 51〜58(350) | `draft_count/items_text_{pattern,line,big}.csv` |
-| ワークフロー wf_30c12675-b62 | 数えるプログラムの、数える前の点検(M601 の 2 つ目の区切り。Fable 2 人 → 作り物の足で確かめ)。本物の勝ち負けは開かせていない | 指摘を見て直してから封をする |
+| ワークフロー wf_30c12675-b62(済み)→ wf_c8bf1d49-c73(直し中) | 数えるプログラムの、数える前の点検(M601 の 2 つ目の区切り。Fable 2 人)。指摘 13 個の決めは PREREG 追記 25(353)。直した後、別の係が作り物で確かめる | 通ったら封をする |
 | ワークフロー wf_9eef9f4b-d98 | 値動きから確率で降りる形・両側・入る前の勢いの道具(作り物の足だけ。文は `MOMENTUM_EXIT_PLAN.md`) | 数えた後に比べる形 |
 K53・逆向きの足・K50 問 4 は `step_fc2_cols`。
 
