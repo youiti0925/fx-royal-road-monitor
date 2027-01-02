@@ -1,0 +1,17 @@
+picture,match,what_i_saw
+docs/research/v7_scenes/step_ha/HA_01.png,yes,買い。19:35 に半分へ届くまでに 10 分の足踏みがあり、最後の 1 本で跳ねた。2 つ目の時点は 19:46 の後の足踏み。灰色・丸・言葉が足と合う
+docs/research/v7_scenes/step_ha/HA_02.png,half,買い。入って 3 分で半分に届いたので「3 分のうち 2 分=足踏み」は足踏みに見えない。5 分に足りない時は「分からない」に替える。2 つ目の時点は合う
+docs/research/v7_scenes/wave_why/WAVE_01.png,yes,本物はア。4 つとも山と谷が同じように並び、形だけでは本物を当てられない
+docs/research/v7_scenes/wave_why/WAVE_02.png,half,ニューヨークの字が棒に重なる。描き直した
+docs/research/v7_scenes/wave_why/WAVE_02_v2.png,yes,9 時・16 時・23 時ごろに値幅が大きい。早朝が一番小さい。字の重なりは無い
+docs/research/v7_scenes/step_ha/HA_02_v2.png,yes,3 分で着いた時は足踏みを「分からない」にした。2 つ目の時点は 5 分の足踏みで合う
+docs/research/v7_scenes/step_ha/HA_03.png,yes,買い。入ってから 17 分横ばい、その後まっすぐ上げて 11:32 で止まる。灰色と丸が合う
+docs/research/v7_scenes/step_ha/HA_04.png,yes,売り。22:39 まで進んで 21 分戻り、また下げて半分に届く。止まった時の方が先に来る例
+docs/research/v7_scenes/step_ha/HA_05.png,yes,売り。4 分で半分に届く。10:13 の底の後 5 分戻したのが足踏み。合う
+docs/research/v7_scenes/step_ha/HA_06.png,yes,売り。損切りが 4.5 pips と近いので 2 分で半分に届く。その後 5 分止まる。合う
+docs/research/v7_scenes/step_ha/HA_07.png,yes,買い。入って 37 分もぐった後にじりじり上げる。一番長い足踏みが入った直後になるのは見た目どおり
+docs/research/v7_scenes/step_ha/HA_08.png,yes,買い。少しずつ上げて 17:23 の後に押される。足踏みと止まった時刻が合う
+docs/research/v7_scenes/step_ha/HA_09.png,yes,買い。14:21 の先っぽの後 33 分戻りもみ。「止まった」と出るのが遅いのは、更新の間隔が長い場面だから
+docs/research/v7_scenes/step_ha/HA_10.png,yes,売り。6 分まっすぐ下げて +1.00。戻す足が無いので大きさの比は「分からない」。合う
+docs/research/v7_scenes/step_ha/HA_11.png,yes,売り。入った直後に 11 分止まり、18:28 まで下げて止まる。合う
+docs/research/v7_scenes/step_ha/HA_12.png,yes,売り。12 分戻した後に 2 本だけ下げてすぐ戻す。まっすぐさが 0 より下なのは見た目どおり

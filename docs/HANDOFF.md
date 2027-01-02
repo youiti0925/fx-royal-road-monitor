@@ -31,7 +31,7 @@
 **所有者 M739「45項目を再開」で再開した。** 係は下の「残り」を並列でしている。新しい直しは足さず、1 つの表にまとめるのが先。残りの一覧は `step_dk3_cover.csv`(297)と、資料の文の照らしの決め `clause_audit_by_designer.csv`(300)。
 **数える表は `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693=線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106。304)。** 形は「戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。三角だけを別に数える時の主は 65。
 
-**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 11 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜347 にある。
+**列がそろったら BQ に「全部そろった」と言い、1 回だけつなぐ(3 回目)。** 言うまでつながない。その後 `table_gate`・`step_eg_check.py`(違いは `KNOWN_ACCEPT_BY_DESIGNER.csv` の 27 件だけ)・**直した不具合が戻っていないかの確かめ `code/check_fixed_defects_by_designer.py`(書いた。つなぐ前は `--plan` で試す。0 になるまで数えない。305)**。係の古い仕事は FIX_HISTORY 242〜347 にある。
 
 **つなぐ前の最後の直し(320):** 同じ言葉(抜けた・戻りの帯・近い・型 など)が項目ごとに別の決まりだった。決めは `research_pdca/v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(50 件。全部済み)。全部そろえてから 1 回だけつなぐ。
 
@@ -40,9 +40,9 @@
 | BD aefba7212e596130d | 済み:帯の判定(決め 50)。別の係と違った 42 行は全部、文の書き足りなさ。直した文で K36・K09・K40 をもう 1 度作り直して照らしている(ワークフロー royal-gb2-second-blind) | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
 | BI aa52207ea3626fa59 | 済み:抜け・戻りの表の最後の版と決まりの文(347) | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 済み:型と収束の最後の版。次はつないだ後の別のつなぎの照らし(FL) | `step_fs11_cols`:K25 K33 K34 K38 K39・逆の型 |
-| BQ a2dcf1cf54b5a9cea | 最後の版で、写しの上で最初から最後まで流す。問題 0 なら「全部そろった」を送って本番 | `code/step_ck_join3.py` |
+| BQ a2dcf1cf54b5a9cea | つなぐ練習で出た 25 の違いは全部説明が付いた(349)。今は、空だった K40 の距離を足す表 `step_ck_extra` と、絵の道具の古い表の直し、もう 1 度の練習。問題 0 で、ワークフロー 2 本にも表の間違いが無ければ「全部そろった」を送る | `code/step_ck_join3.py` |
 | HN a494ca654f33793aa | 抜け・戻りの 8 つを、新しい文だけから照らす。次に帯の判定を新しい文でもう 1 度 | `code/step_frb_blind.py`・`step_gb2_blind_c.py` |
-| HA a9896050afb68029e | ヒント探しの後ろ半分:入った後、勢いが無くなった時の印 5 つ × 2 つの時点の表(決め方は `HINT_PLAN.md` 直し 3)。勝ち負けは付けない。絵 2 枚 → AI が見る → 12 枚 → 固定 | `tables/step_ha_after.csv.gz` |
+| HA a9896050afb68029e | 済み:ヒント探しの後ろ半分(入った後、勢いが無くなった時の印 5 つ × 2 つの時点)。固定した(`HINT_PLAN.md` 直し 3)。勝ち負けは開いていない | `tables/step_ha_after.csv.gz` |
 | BA ae02d203cc1ed091d | 済み:所有者に見せる紙 v5(1 枚目 10 個・細かい 169 個。仮の数は全部で 193、うち AI 188)。数字はつないだ後に step_fn_docs → step_as_numbers → step_os4_sheet の順で入れ直す | `draft_count/OWNER_SHEET_v5*.md` |
 | BM a9c32a2cc233f4ef1 | 済み:理由の言葉の型。「表が固まった」で全部作り直す | `step_wd_words_v3` |
 | BC a26c4262641788e8f | 済み:両側の計画(決め 45)・戻りの浅さ(決め 46)・1 本の入口(本物はまだ読ませていない) | `step_tw4_plans`・`step_ej_j5c`・`code/step_pm_all.py` |

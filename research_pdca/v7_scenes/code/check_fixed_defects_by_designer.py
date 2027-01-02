@@ -69,7 +69,8 @@ def check(ids, what):
 num = lambda s: pd.to_numeric(s, errors="coerce")
 
 
-ONESIDED = {"K17": "型の線は、作る時に 20 本以上離れ・触れ 2 回以上の物だけを線にしている(満たさない線は型にならない)", "K02": "発表の時刻が表に無い日は × でなく「分からない」", "K13": "並びを読んだかの記録の列", "K28": "線を 0.3 本分以上外で閉じた足の後だけを場面に選んでいる", "K54": "損切りを線の外 10 pips までに置ける場面だけを数える形に残している"}
+ONESIDED = {"K17": "型の線は、作る時に 20 本以上離れ・触れ 2 回以上の物だけを線にしている(満たさない線は型にならない)", "K02": "発表の時刻が表に無い日は × でなく「分からない」", "K13": "並びを読んだかの記録の列", "K28": "線を 0.3 本分以上外で閉じた足の後だけを場面に選んでいる", "K54": "損切りを線の外 10 pips までに置ける場面だけを数える形に残している",
+            "K18": "決め 41:割れた線は比べる相手から外す(所有者 M039)。線を引く時に、割れていない中で一番急な線をもう選んでいるので、× が残らない。下の d40_k18 で、比べた相手の中に割れていない線が残っていない事を毎回見る"}
 
 
 def both(T, col):
@@ -107,9 +108,15 @@ def d69(T):
     return list(t.loc[t["id"].isin(T.ids) & (t[c] != "越えていない"), "id"])
 
 
+@check("D40", "K18 ○ の行は、割れていないほかの線が相手に残っていない(× が 0 なのは決め 41 のため)")
+def d40_k18(T):
+    t = T.src("step_it3_cols").loc[T.ids]; v = T("K18"); ok = t["K18_理由"].str.contains("まだ割れていないほかの線は無い|まだ割れていないほかの線の中で一番急|一番外", regex=True)
+    return list(T.ids[(v == OK) & ~ok]) + list(T.ids[v != t["K18_新"]])
+
+
 @check("D50 D31", "K31 ○ は、入る時の値段が戻りの帯の近く(4 時間足の波に戻っている)時だけ")
-def d50(T):
-    t = T.src("step_fa_cols").loc[T.ids]; lo, hi, c = num(t["K31_帯下"]), num(t["K31_帯上"]), num(t["終値"]); far = pd.concat([lo - c, c - hi], axis=1).max(axis=1).clip(lower=0) * 100
+def d50(T):                                       # 帯は今の表(step_gb2_cols)から。前は古い帯(step_fa_cols)を読んでいた(2027-01-02)
+    t = T.src("step_gb2_cols").loc[T.ids]; lo, hi, c = num(t["K31_帯の下端"]), num(t["K31_帯の上端"]), num(T.base("入る値段")); far = pd.concat([lo - c, c - hi], axis=1).max(axis=1).clip(lower=0) * 100
     a = num(T("倍率")) * 0 + far; return list(T.ids[(T("K31") == OK) & ~(a <= 60)])
 
 
@@ -154,9 +161,9 @@ def d40(T):
 
 
 @check("D45 D21", "K24 ○ の線の行は、抜けを確かめた足の後、帯の外で終値が付いて離れ(離れた幅>0)、その後に帯へ戻り、返した足が戻りの始まり以後で入る時刻まで")
-def d45(T):                                       # K24_cross は「ひげが実体より長いか」の列で、離れたかどうかではない(2027-01-01 に読み違えを直した)
-    t = T.src("step_fd_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna("")
-    good = (q["K24_start_t"] > q["K24_dec_t"]) & (q["K24_dec_t"] != "") & (q["K24_bar_t"] >= q["K24_start_t"]) & (q["K24_bar_t"] <= T.base("入る時刻_utc")[ii].str[:16]) & (num(q["K24_away_pips"]) > 0)
+def d45(T):                                       # 2027-01-02 今の表(step_fr6_cols)を読む。離れた幅は step_ck_extra(足から計算し直した別の表)
+    t = T.src("step_fr6_cols"); ii = T.ids[(T.base("形")[T.ids] == "e2") & (T("K24") == OK)]; q = t.reindex(ii).fillna(""); w = num(T.src("step_ck_extra")["K24_離れた幅pips"].reindex(ii))
+    good = (q["戻りの始まり"] > q["確かめた足"]) & (q["確かめた足"] != "") & (q["K24_時刻"] >= q["戻りの始まり"]) & (q["K24_時刻"].str[:16] <= T.base("入る時刻_utc")[ii].str[:16]) & (w > 0)
     return list(ii[~good.to_numpy()])
 
 
@@ -166,14 +173,17 @@ def d52(T):
     return list(ii[(T("K33")[ii] == OK) & (q["K33_main"] == OK) & (num(q["首"]).notna()) & (sg * (e - num(q["首"])) < -1e-6)])
 
 
-@check("D54", "K25 は、名前の無い 2 本の組(K25_fix)と形の線(K25_line)のどちらかが × なら ×(FIX_HISTORY 257)")
-def d54(T):
-    t = T.src("step_dn_cols"); ii = T.ids[T.ids.isin(t.index)]; q = t.loc[ii]
-    return list(ii[((q["K25_fix"] == NG) | (q["K25_line"] == NG)) & (T("K25")[ii] != NG) & (T.base("形")[ii] == "e2")])
+@check("D54", "K25 は、2 本の線の抜け・形の線・上の足の収束のどれかが × なら ×、× が無くて まだ があれば まだ(FIX_HISTORY 257、決め 15)")
+def d54(T):                                       # 2027-01-02 今の表(step_fs11_cols)の理由に書いてある部品の答えから、まとめ直して照らす
+    t = T.src("step_fs11_cols").loc[T.ids]; bad = []
+    for i, w, v in zip(T.ids, t["K25_理由"], T("K25")):
+        p = re.findall(r"=(○|×|まだ|対象外|分からない)", w); want = NG if NG in p else YET if YET in p else UNK if UNK in p else OK if OK in p else NA
+        if not p or v != want: bad.append(i)
+    return bad
 
 
 @check("D55", "急落の印が立つ行は K06 ○ にならない")
-def d55(T): return list(T.ids[(T("K06") == OK) & (T.src("step_fa_cols").loc[T.ids, "K06_印"] == "急落")])
+def d55(T): return list(T.ids[(T("K06") == OK) & (T.src("step_tr2_k06k01").loc[T.ids, "K06_印"] == "急落")])      # 2027-01-02 今の印(決め 21)を読む
 
 
 @check("D38", "資料が名前で挙げる指標(FOMC 日銀 ECB 英中銀 CPI PCE 雇用統計 GDP)が、どれも K03 の × の理由に出てくる")
