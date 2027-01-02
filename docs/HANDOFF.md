@@ -37,7 +37,7 @@
 
 | 係(Sonnet) | 今の仕事(出す表) | つなぐ時に使う列 |
 |---|---|---|
-| BD aefba7212e596130d | 帯の判定は決め 50 の版で固めた(347)。別の係の照らしで残る 42 行の原因と、決まりの文の直し | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
+| BD aefba7212e596130d | 済み:帯の判定(決め 50)。別の係と違った 42 行は全部、文の書き足りなさ。直した文で K36・K09・K40 をもう 1 度作り直して照らしている(ワークフロー royal-gb2-second-blind) | `step_gb2_cols`:K09 K31 K40 K36 K29 K30 と軸。決まりは `notes/step_k36_rule.md`・`step_k09_k40_rule.md` |
 | BI aa52207ea3626fa59 | 済み:抜け・戻りの表の最後の版と決まりの文(347) | K27 K42 = `step_fr5_brk`、K20 K24 K28 K41 K43 = `step_fr6_cols` |
 | BB a359b59f6e0e86037 | 済み:型と収束の最後の版。次はつないだ後の別のつなぎの照らし(FL) | `step_fs11_cols`:K25 K33 K34 K38 K39・逆の型 |
 | BQ a2dcf1cf54b5a9cea | 最後の版で、写しの上で最初から最後まで流す。問題 0 なら「全部そろった」を送って本番 | `code/step_ck_join3.py` |
