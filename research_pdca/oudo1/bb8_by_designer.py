@@ -1,6 +1,9 @@
-"""実験。観測専用 / READY通知不可 / 売買未使用。PREREG_ROYAL1 追記 38C・39:ボリンジャーの 8 列を 1 回だけ結果と照らす(AI 設計者)。"""
+"""実験。観測専用 / READY通知不可 / 売買未使用。PREREG_ROYAL1 追記 38C・39:ボリンジャーの 8 列を 1 回だけ結果と照らす(AI 設計者)。
+決まりと表は照らす前にコミット a954847 で固定。置き場所だけ、調査フォルダ oudo1 の中へ移した(登録に名前が無い物は門が止めるため。hint24 と同じ)。計算は変えていない。"""
 import sys, hashlib
 import numpy as np, pandas as pd
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v7_scenes/code"))
 import step_fq_hint_join as f
 SHA = "9ec942d4f31f49b1a8a55cde11cd93e596dcc80a86ab5e70c61859f43627b35b"; C = ["I323", "I324", "I326", "I327", "I329", "I330", "I331", "I332"]
 OUT = f.TAB / "ROYAL1_BB8.csv"
