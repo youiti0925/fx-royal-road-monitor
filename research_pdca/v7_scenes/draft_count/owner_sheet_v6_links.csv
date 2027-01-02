@@ -33,3 +33,14 @@ K23抜け回数,2時間,v7_scenes/code/step_bc3_table.py:36,2,2,合う
 旗の柱,170本,v7_scenes/code/step_ds_cols.py:94,150,150,合う
 旗の柱,170本,v7_scenes/code/step_dr_cols.py:108,20,20,合う
 K39骨組み,0.8倍,wave2/code/old_port.py:92,0.8,0.8,合う
+K39目立ち,0.3倍,wave2/code/old_port.py:56,0.3,0.3,合う
+K23止まり戻り,0.5倍,v7_scenes/code/step_bc2_table.py:29,.5,.5,合う
+K23ひげ,1.0倍,v7_scenes/code/step_bc5_table.py:24,1.0,1.0,合う
+K23抜け4本,4本,v7_scenes/code/step_as_table.py:46,4,4,合う
+同じ出来事,30分以内,v7_scenes/code/step_bn_events.py:20,30,30,合う
+同じ出来事,0.25倍,v7_scenes/code/step_bn_events.py:19,.25,.25,合う
+K38点,2点以上,v7_scenes/code/step_ds_cols.py:137,2,2,合う
+重なり,10本以上,v6/code/v6h.py:66,10,10,合う
+K20山谷,2個以上,v7_scenes/code/step_dq2_k20.py:46,2,2,合う
+K43,0.3〜1.0倍,v7_scenes/code/step_fr6_cols.py:132,0.3,0.3,合う
+戻り帯,50〜61.8%,v7_scenes/code/step_gb2.py:71,.618,.618,合う

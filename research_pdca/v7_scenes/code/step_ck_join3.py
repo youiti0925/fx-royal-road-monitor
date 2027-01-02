@@ -474,6 +474,72 @@ def verified():
     return M.load()
 
 
+OUTPUTS = ("step_ck_items3.csv.gz", "step_ck_diff3.csv", "step_ck_made.csv.gz", "TABLE_SOURCES.csv", "step_ck_sources3.csv", "step_ck_ripple.csv", f"{SW.PREV}.csv.gz")
+SOURCES3 = "step_ck_sources3.csv"      # つなぎが読んだ元のファイルの指紋(つないだ表と同じ時に書く)
+READ = set()                           # 読んだ表のファイル(record_reads の後)
+_HOOK = []
+
+
+def record_reads():
+    """この後このプロセスが読むために開いた research_pdca の表のファイルを READ にためる(読み方がどこでも漏れない)。"""
+    READ.clear()
+    if _HOOK: return
+    def hook(event, args):
+        if event != "open" or not isinstance(args[0], str) or any(c in str(args[1] or "r") for c in "wax+"): return
+        if args[0].endswith((".csv", ".csv.gz", ".json")): READ.add(args[0])
+    sys.addaudithook(hook); _HOOK.append(hook)
+
+
+def _vt():
+    V = importlib.util.spec_from_file_location("vt", ROOT / "scripts/verified_tables.py"); M = importlib.util.module_from_spec(V); V.loader.exec_module(M); return M
+
+
+def write_sources3(out, files, joined, record, root):
+    """out に、つないだ表と読んだ元の指紋を書く。照らした控えと同じ物だけ「照らした指紋」、ほかは「読んだ時の指紋」。"""
+    M = _vt(); rows = [dict(file=str(joined.resolve().relative_to(root.resolve())), 指紋=M.sha(joined.read_bytes()), 種類="つないだ表")]
+    for f in sorted({Path(x).resolve() for x in files}):
+        if f.name in OUTPUTS or not f.is_file() or not f.is_relative_to(root.resolve() / "research_pdca"): continue
+        key = str(f.relative_to(root.resolve())); h = M.sha(f.read_bytes())
+        rows.append(dict(file=key, 指紋=h, 種類="照らした指紋" if record.get(key, {}).get("sha") == h else "読んだ時の指紋"))
+    pd.DataFrame(rows).to_csv(out, index=False)
+    return rows
+
+
+def check_sources3(path, root, bad):
+    """つないだ後に、元のファイルかつないだ表が 1 つでも替わっていたら止まる。"""
+    if not path.exists(): bad.append(f"つないだ表があるのに、元の指紋の控え {path.name} が無い"); return
+    M = _vt()
+    for r in pd.read_csv(path, dtype=str, keep_default_na=False).to_dict("records"):
+        f = root / r["file"]
+        if not f.exists() or M.sha(f.read_bytes()) != r["指紋"]: bad.append(f"つないだ後に替わった: {r['file']}({r['種類']})")
+
+
+
+def ripple(old, new, later):
+    """later = 設定の「二段」の項目(後の段で計算する物)。前につないだ表と今の表を行ごとに比べる(理由の欄は比べない)。区分 = 元の表 / 波及 / どちらでもない。-> DataFrame(id, 区分, 替わった元の項目, 替わった列)
+    元の表 = SW.NEW の表が答える項目が替わった行。波及 = その後の段の項目だけが替わり、同じ行で SW.NEW の表の項目か値も替わった行。"""
+    items, values = set(), {"K40_先からの距離"}
+    for name in SW.NEW:
+        if name in NEXT:
+            items |= set(NEXT[name][0]); values |= {v.split("=")[0] for v in NEXT[name][2]}
+    base = lambda c: c if c in items else c.split("_")[0]
+    old, new = old.set_index("id"), new.set_index("id"); rows = []
+    cols = [c for c in sorted(set(old.columns) | set(new.columns)) if not c.endswith("理由")]
+    both = old.index.intersection(new.index)
+    a, b = (t.reindex(index=both, columns=cols, fill_value="") for t in (old, new))
+    D = (a != b)
+    for i in both[D.any(axis=1)]:
+        ch = [c for c in cols if D.at[i, c]]
+        src = [c for c in ch if c in items]
+        val = [c for c in ch if c not in items and (c in values or (base(c) in items and c not in later) or c.startswith(("軸_", "型の名前", "型の抜け", "逆の材料")))]
+        der = [c for c in ch if c not in src and c not in val and c in later]
+        other = [c for c in ch if c not in src and c not in val and c not in der]
+        kind = "どちらでもない" if other or not (src or val) else "元の表" if src else "波及"
+        rows.append(dict(id=i, 区分=kind, 替わった元の項目="|".join(src) or "|".join(sorted({base(c) for c in val})), 替わった列="|".join(ch)))
+    rows += [dict(id=i, 区分="どちらでもない", 替わった元の項目="", 替わった列="行が片方にしか無い") for i in sorted(set(old.index) ^ set(new.index))]
+    return pd.DataFrame(rows, columns="id,区分,替わった元の項目,替わった列".split(","))
+
+
 def check_marks(tab, P, bad):
     """元の表の 1 行目の「使った列の印」(code/step_marks.py)が今の表と違えば止まる。互いに読む表は印が無くても止まる。"""
     M = module(tab, "step_marks")
@@ -687,14 +753,26 @@ def diff(tab, P, ids, got):
     return pd.DataFrame(out)
 
 
-def run(tab, join):
+def run(tab, join, prev=None):
+    if join: record_reads()
     P, ids, got, moved, bad = build(tab)
     D = diff(tab, P, ids, got)
     if len(D) and D["それ以外"].sum(): bad.append(f"元を替えていないのに変わった行 {int(D['それ以外'].sum())}: " + str(D[D['それ以外'] > 0][["項目", "形", "それ以外", "例"]].values.tolist()[:5]))
-    if not join or bad: return bad
     rows = [dict(id=i, 形=s) for s in ("e2", "c", "c_cf") for i in ids.get(s, [])]
     for r in rows: r.update({k: v.get(r["id"], "") for k, v in got.items()})
     X = pd.DataFrame(rows); assert X.id.is_unique
+    if not join and tab == TAB:                                        # --check: つないだ後の替わりと、前の表との違い
+        if (tab / "step_ck_items3.csv.gz").exists(): check_sources3(tab / SOURCES3, ROOT, bad)
+        prev = Path(prev) if prev else tab / f"{SW.PREV}.csv.gz"
+        if not prev.exists(): bad.append(f"比べる前の表が無い {prev.name}")
+        else:
+            now = pd.read_csv(io.StringIO(X.to_csv(index=False)), dtype=str, keep_default_na=False)
+            R = ripple(pd.read_csv(prev, comment="#", dtype=str, keep_default_na=False), now, {x["項目"] for x in P if x["種類"] == "二段"})
+            R.to_csv(tab / "step_ck_ripple.csv", index=False)
+            n = R["区分"].value_counts().to_dict()
+            NOTES.append(f"前の表({prev.name})と違う行: 元の表で {n.get('元の表', 0)} / 波及だけ {n.get('波及', 0)} / どちらでもない {n.get('どちらでもない', 0)}")
+            if n.get("どちらでもない"): bad.append(f"前の表と違う行で、元の表でも波及でもない {n['どちらでもない']}行 {R[R['区分'] == 'どちらでもない'][['id', '替わった列']].head(3).values.tolist()}")
+    if not join or bad: return bad
     head = "# 実験。観測専用 / 売買未使用。手順CK 3回目。作り方 code/step_ck_join3.py と tables/step_ck_plan3.csv。勝ち負けは読んでいない。" + " / ".join(f"{n}={'使った' if f else 'まだ無い(元のまま)'}" for n, f in USED.items()) + "\n"
     text = head + X.to_csv(index=False)
     n = verify(tab, pd.read_csv(io.StringIO(text), comment="#", dtype=str, keep_default_na=False))
@@ -703,6 +781,8 @@ def run(tab, join):
     D.to_csv(tab / "step_ck_diff3.csv", index=False)
     print("書いた行", len(X))
     out = sources(tab, P, ids, got)
+    src3 = write_sources3(tab / SOURCES3, READ, tab / "step_ck_items3.csv.gz", verified(), ROOT)
+    print("元の指紋を控えた", len(src3) - 1, "ファイル(照らした指紋", sum(r["種類"] == "照らした指紋" for r in src3), "・読んだ時の指紋", sum(r["種類"] == "読んだ時の指紋" for r in src3), ")")
     code, said = gate(out.parent, tab / "step_ck_items3.csv.gz")
     print(said)
     eg = Path(__file__).resolve().parent / "step_eg_check.py"          # 前に絵で決まった答えに戻っていないか(つないだ後に必ず)
@@ -828,6 +908,16 @@ def selftest():
         bad = []; check_sha([f], ok, d, bad); assert bad == [], bad
         f.write_bytes(gzip.compress(b"id,x\n1,b\n", mtime=0)); check_sha([f], ok, d, bad); assert len(bad) == 1 and "古い" in bad[0], bad
         bad = []; check_sha([f], {}, d, bad); assert len(bad) == 1 and "無い" in bad[0], bad
+    with tempfile.TemporaryDirectory() as d:                          # つないだ後に、照らしていない側の元が 1 字替わったら止まる。波及の分け方
+        d = Path(d).resolve(); (d / "research_pdca").mkdir(); a, b, j = (d / "research_pdca" / n for n in ("a.csv", "b.csv", "step_ck_items3.csv.gz"))
+        a.write_text("id,x\n1,a\n"); b.write_text("id,y\n1,b\n"); j.write_bytes(gzip.compress(b"id\n1\n", mtime=0))
+        rows = write_sources3(d / "s.csv", [str(a), str(b)], j, {"research_pdca/a.csv": {"sha": hashlib.sha256(a.read_bytes()).hexdigest()[:16]}}, d)
+        assert [r["種類"] for r in rows] == ["つないだ表", "照らした指紋", "読んだ時の指紋"], rows
+        bad = []; check_sources3(d / "s.csv", d, bad); assert bad == [], bad
+        b.write_text("id,y\n1,c\n"); check_sources3(d / "s.csv", d, bad); assert len(bad) == 1 and "b.csv" in bad[0] and "読んだ時の指紋" in bad[0], bad
+        T = lambda **c: pd.DataFrame(dict(id=["1", "2", "3", "4"], **c))
+        R = ripple(T(K40=list("○○○○"), K49=list("○○○○"), K10=list("○○○○")), T(K40=list("×○○○"), K49=list("××○○"), K10=list("○○×○")), {"K49"})
+        assert dict(zip(R.id, R["区分"])) == {"1": "元の表", "2": "どちらでもない", "3": "どちらでもない"} and R["替わった元の項目"].iloc[0] == "K40", R
     print("selftest OK")
 
 
@@ -838,6 +928,6 @@ if __name__ == "__main__":
             r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/verified_tables.py"), "check"], capture_output=True, text=True, cwd=ROOT)
             if r.returncode: sys.exit("つながない(照らした表の指紋)\n" + r.stdout + r.stderr)
             print(r.stdout.strip())
-        bad = run(TAB, "--join" in sys.argv)
+        bad = run(TAB, "--join" in sys.argv, sys.argv[sys.argv.index("--prev") + 1] if "--prev" in sys.argv else None)
         print("問題", len(bad)); print("\n".join(bad + NOTES))
         sys.exit(1 if bad else 0)

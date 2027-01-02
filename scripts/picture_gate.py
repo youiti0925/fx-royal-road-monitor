@@ -25,3 +25,23 @@ def headline(sg, entry, stop, target):
 
 def entry_label(sg, entry, stop, target):
     return "入る" if check(sg, entry, stop, target)[0] else "見送り(抜けた後の値段)"
+
+
+# 所有者へ見せる絵の上の 2 行(M767)。線は機械が全部の場面に同じ決まりで引いた物で、「入れ」ではない。
+NOTICE = "機械が見つけた場面(ここで入れ、という意味ではない)"
+IF_WORDS = {"入る": "入るならここ", "損切り": "損切りならここ", "利確": "利確ならここ"}
+SKIP = "見送り"
+
+
+def ai_eye(looked, scene_id):
+    """looked = LOOKED.csv の {name: (enter, reason)}。-> (文, 見送りか)。理由は 1 字も変えない。行が無ければ「見ていない」。"""
+    enter, reason = looked.get(scene_id, ("", ""))
+    if enter not in ("yes", "no"):
+        return "AI の目:見ていない", False
+    return f"AI の目:{'入る' if enter == 'yes' else '入らない'}({reason})", enter == "no"
+
+
+def load_looked(path):
+    import csv
+    with open(path, encoding="utf-8", newline="") as f:
+        return {r["name"]: (r["enter"], r["reason"]) for r in csv.DictReader(f)}

@@ -31,3 +31,11 @@ def test_new_picture_scripts_use_the_gate():
             if str(f.relative_to(ROOT)) not in legacy:
                 bad.append(str(f.relative_to(ROOT)))
     assert not bad, f"picture_gate を使っていない絵のスクリプト: {bad}"
+
+
+def test_ai_eye_keeps_reason_as_written():
+    """M767:理由は LOOKED.csv と 1 字も変えない。行が無ければ「見ていない」。"""
+    looked = {"A": ("no", "近い、 下に線"), "B": ("yes", "底が 2 つ")}
+    assert g.ai_eye(looked, "A") == ("AI の目:入らない(近い、 下に線)", True)
+    assert g.ai_eye(looked, "B") == ("AI の目:入る(底が 2 つ)", False)
+    assert g.ai_eye(looked, "C") == ("AI の目:見ていない", False)

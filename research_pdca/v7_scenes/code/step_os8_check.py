@@ -10,6 +10,7 @@ H = Path(__file__).resolve().parents[1]; R = H.parent; D = H / "draft_count"
 sys.path.insert(0, str(H / "code"))
 import step_os4_sheet as O      # noqa: E402  v5 の照らしの部品(プログラムの数・表の数)
 import step_os8_v6 as V6        # noqa: E402
+import step_os8_pairs as PR     # noqa: E402  数+何の数かの組の照らし
 S = "v7_scenes/code/"
 
 # (番号, 紙や一覧に書いた数, プログラム, 正規表現(群1), プログラムの数がこうであるはず)
@@ -48,6 +49,17 @@ LINKS = [
     ("旗の柱", "170本", S + "step_ds_cols.py", r"DR\.skeleton\(d, tf, n, top - (\d+)\)", "150"),
     ("旗の柱", "170本", S + "step_dr_cols.py", r"s = max\(0, first - (\d+)\)", "20"),
     ("K39骨組み", "0.8倍", "wave2/code/old_port.py", r"def zigzag\(merged, atr, rev=(0\.8)", "0.8"),
+    ("K39目立ち", "0.3倍", "wave2/code/old_port.py", r"def swings\(pr, s, e, lb=3, min_prom=(0\.3)", "0.3"),
+    ("K23止まり戻り", "0.5倍", S + "step_bc2_table.py", r'^KS = \(\("k05", (\.5)\)', ".5"),
+    ("K23ひげ", "1.0倍", S + "step_bc5_table.py", r'^WS = \(\("1", (1\.0)\)', "1.0"),
+    ("K23抜け4本", "4本", S + "step_as_table.py", r'"1時間足(\d)本"\) for i in np\.flatnonzero', "4"),
+    ("同じ出来事", "30分以内", S + "step_bn_events.py", r"^WINDOWS = \(15, (30), 60\)", "30"),
+    ("同じ出来事", "0.25倍", S + "step_bn_events.py", r"^BAND = (\.25)", ".25"),
+    ("K38点", "2点以上", S + "step_ds_cols.py", r"ok = up_n >= (\d) and dn_n >= 2", "2"),
+    ("重なり", "10本以上", "v6/code/v6h.py", r"if span < (\d+): return", "10"),
+    ("K20山谷", "2個以上", S + "step_dq2_k20.py", r'q\["within"\] >= (\d)\): continue', "2"),
+    ("K43", "0.3〜1.0倍", S + "step_fr6_cols.py", r"if 1 <= k <= 2 and (0\.3) - EPS <= depth", "0.3"),
+    ("戻り帯", "50〜61.8%", S + "step_gb2.py", r"Fp - st \* \.5 \* size, Fp - st \* (\.618) \* size", ".618"),
 ]
 # 番号 -> 紙の本文の文(その一部)。無い番号は書かない
 WHERE = {
@@ -66,7 +78,9 @@ WHERE = {
     18: "斜めの線の近さは、今の足の終値でなく", 32: "帯の中か外かを見る「今の値段」", 34: "流れが明確かは、流れと山谷の形", 49: "帯の端ちょうどの終値は", 51: "日足の役割が変わった帯にも",
     58: "隣り合う2本の足の山谷は", 61: "0.001円ちょうどの差は", 62: "プログラムにだけあった細かい決め", 63: "帯の前の抜けは", 64: "線から離れたは、確かめた足か後の足", 65: "止まりは3本より近い触れ",
     66: "使う抜けも、見る本数の初めから", 67: "場面の足が2つある時は", "add4": "中央銀行は、米の利上げは円安", "add8": "隣り合う2本の足の山谷は", "add9": "抜けた後、帯の外で1本閉じれば", "A27": "比べる形も、日ごとと4週ごと",
-    "K23帯": "線の帯は4時間足60本", "K23抜け値段": "値段の差が0.0006円未満", "K23触れ": "線の触れは、6時間ぶん", "K23離れ": "離れた幅が普段の値幅の2倍に届かなければ", "K23抜け回数": "線の抜けは、2時間以内", "旗の柱": "旗の柱は、普段の値幅の0.8倍", "K39骨組み": "型の点を確かめる折れ線は",
+    "K23帯": "線の帯は4時間足60本", "K23抜け値段": "値段の差が0.0006円未満", "K23触れ": "線の触れは6時間ぶんで1まとまり(4時間足だけは2本=8時間)", "K23離れ": "離れた幅が普段の値幅の2倍に届かなければ", "K23抜け回数": "線の抜けは、2時間以内", "旗の柱": "旗の柱は、普段の値幅の0.8倍", "K39骨組み": "型の点を確かめる折れ線は",
+    "K39目立ち": "型の山谷は、5本の中の高安の差", "K23止まり戻り": "線で止まったと数えるのは", "K23ひげ": "一瞬のひげ1本が線を", "K23抜け4本": "1時間足4本の終値が続けて", "同じ出来事": "三角の抜けと線の場面は",
+    "K38点": "型の2本の線は、そろった後に", "重なり": "三角と旗は重なり10本以上", "K20山谷": "引ける線は、触れ2回以上か", "K43": "抜けた後の戻りは1〜2回", "戻り帯": "根拠の帯は、直近の大きい波の50〜61.8%",
 }
 # items_text の数のうち、仮の数でない物(理由つき)
 NOT_ASSUMP = [
@@ -175,7 +189,7 @@ def main():
     rows, bad = check_links(links)
     where = []
     new_id = {n: f"V{j:02d}" for j, (n, *_x) in enumerate(V6.NEW, 10)}
-    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回", "K23帯", "K23抜け値段", "K23触れ", "K23離れ", "K23抜け回数", "旗の柱", "K39骨組み"]:
+    for key in list(range(1, 68)) + [f"add{i}" for i in range(1, 10)] + ["A25", "A4週", "A20週", "A30回", "K23帯", "K23抜け値段", "K23触れ", "K23離れ", "K23抜け回数", "旗の柱", "K39骨組み", "K39目立ち", "K23止まり戻り", "K23ひげ", "K23抜け4本", "同じ出来事", "K38点", "重なり", "K20山谷", "K43", "戻り帯"]:
         a = WHERE.get(key)
         hit = [(i, s) for i, s in enumerate(T, 1) if a and a in s]
         assert not a or hit, ("紙にこの文が無い", key, a)
@@ -192,14 +206,18 @@ def main():
     miss = [x for x in items if x["分け"] == "一覧に無い"]
     print("items_text の表", nf, "一覧に無い数", len(miss), "(仮の数でないと分けた", len(items) - len(miss), ")")
     for x in miss: print("  ", x["表"], x["行"], x["項目"], x["数"])
+    lines = text.splitlines() + [" ".join((r["item"], r["value"], r["quote"])) for r in csv.DictReader((D / "ASSUMPTIONS_v6.csv").read_text(encoding="utf-8").splitlines()[1:])]
+    pairs, lost = PR.check(D, tok, lines)
+    print("数と何の数かの組", len(pairs), "抜け", len(lost))
+    for x in lost: print("  ", x["分け"], x["表"], x["行"], x["数"], x["文"][:60])
     print("紙に無い番号", [w["番号"] for w in where if w["紙の文"] == "無し"])
     if "--break" in sys.argv:
         print("わざと変えた数で止まった" if bad else "止まらなかった"); sys.exit(0 if bad else 1)
-    for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items)):
+    for f, data in (("owner_sheet_v6_links.csv", rows), ("owner_sheet_v6_where.csv", where), ("owner_sheet_v6_items.csv", items), ("owner_sheet_v6_pairs.csv", pairs)):
         with (D / f).open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0])); w.writeheader(); w.writerows(data)
     # gb4 は作り直し中なので、無い数があっても止めない
-    sys.exit(1 if bad or old_bad or any(x["表"] != "gb4" for x in miss) else 0)
+    sys.exit(1 if bad or old_bad or any(x["表"] != "gb4" for x in miss + lost) else 0)
 
 
 if __name__ == "__main__":

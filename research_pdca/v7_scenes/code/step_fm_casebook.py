@@ -329,7 +329,15 @@ def pics(path=None):
     import matplotlib.pyplot as plt
     plt.rcParams["font.family"] = "IPAGothic"; plt.rcParams["axes.unicode_minus"] = False
     sys.path.insert(0, str(ROOT / "scripts"))
-    from picture_gate import headline
+    from picture_gate import IF_WORDS, NOTICE, SKIP, ai_eye, headline, load_looked
+    looked = load_looked(HERE / "LOOKED.csv")             # 読むだけ
+
+    def banner(fig, sid):                              # 一番上の 2 行(M767)。理由は折り返すだけで切らない
+        h = fig.get_figheight(); y = lambda inch: 1 - inch / h
+        text, skip = ai_eye(looked, sid); n = 75 if fig.get_figwidth() >= 16 else 62
+        fig.text(.5, y(.2), NOTICE, fontsize=15, ha="center", va="center")
+        fig.text(.5, y(.4), "\n".join(text[i:i + n] for i in range(0, len(text), n)), fontsize=13, ha="center", va="top", color="#d32f2f" if skip else "#000")
+        if skip: fig.text(.008, y(.3), SKIP, fontsize=28, color="#d32f2f", va="center")
     path = path or fake_path(True); R = load_results(path); fk = is_fake(path); times = scene_times(); P = load_pairs(); w = Way(P, way_rows(R, MAIN_WAY))
     res = pd.Series(w.pips, index=P["ids"]); n_, k_, m_, v_ = w.partners(); isk = m_ == REPS.index("骨組み")
     tag = "にせの結果(形だけの見本)" if fk else "実験・観測専用"; nise = "(にせ)" if fk else ""
@@ -364,7 +372,8 @@ def pics(path=None):
             ax.text(.5, -.02, ("灰色 = 入った後(作り物の足・にせ)" if fk else "灰色 = 入った後") + "\n▶入った所 ×降りた所", transform=ax.transAxes, fontsize=7, ha="center", va="top")
         if lines:                                                      # 字は線と重ねず、右の余白へ
             for v, col, nm in ((x.入る値段, "#000", "入る"), (x.損切り, "#d32f2f", "損切り"), (x.利確, "#2e7d32", "利確")):
-                ax.axhline(v, color=col, lw=.8, ls="--" if nm != "入る" else "-")
+                ls = "--" if nm != "入る" else "-"; nm = IF_WORDS[nm]
+                ax.axhline(v, color=col, lw=.8, ls=ls)
                 ax.annotate(f"{nm} {v:.3f}", (1.008, v), xycoords=("axes fraction", "data"), fontsize=8, va="center", ha="left", color=col, annotation_clip=False)
         else: ax.axhline(E, color="#000", lw=.7)
         ax.set_xlim(-1, right); ax.set_xticks([]); ax.tick_params(labelsize=7); ax.grid(alpha=.15)
@@ -372,8 +381,8 @@ def pics(path=None):
 
     x = M.loc[i]; sg = 1 if x.向き == "買い" else -1
     head = f"場面の札(組: {group_label('主')})  {i}  {x.向き}  入る時刻 {str(times[i])[:16]} UTC  {headline(sg, x.入る値段, x.損切り, x.利確)}"
-    fig = plt.figure(figsize=(16, 11)); G = fig.add_gridspec(3, 5, height_ratios=[2.2, 1.7, 1.8], hspace=.42, wspace=.3)
-    fig.suptitle(f"{tag}\n{head}", fontsize=14)
+    fig = plt.figure(figsize=(16, 12.4)); G = fig.add_gridspec(3, 5, height_ratios=[2.2, 1.7, 1.8], hspace=.42, wspace=.3, top=.835, bottom=.1)
+    banner(fig, i); fig.suptitle(f"{tag}\n{head}", fontsize=14, y=1 - 1.05 / 12.4)
     ax = fig.add_subplot(G[0, :3]); draw(ax, i); ax.set_title("入る前の絵(5分足 72 本。入る時刻より後は描かない)", fontsize=10, loc="left")
     ax = fig.add_subplot(G[0, 3:]); ax.axis("off")
     marks = it.loc[i][[c_ for c_ in it.columns if len(c_) == 3 and c_[0] == "K" and c_[1:].isdigit()]].value_counts() if i in it.index else pd.Series(dtype=int)
@@ -401,10 +410,10 @@ def pics(path=None):
     fig.text(.01, .012, RULE, fontsize=9)
     save(plt, fig, "FM_CARD_01.png")
 
-    fig, ax = plt.subplots(figsize=(14, 6))                          # 札の場面自身の入った後は、別の絵(本物は数え終わった後だけ)
+    fig, ax = plt.subplots(figsize=(14, 7.4))                        # 札の場面自身の入った後は、別の絵(本物は数え終わった後だけ)
     draw(ax, i, after=True); v = res[i]
     ax.set_title(f"{tag}  2 枚目: 入った後\n{head}\n{'勝ち' if v > 0 else '負け'} {v:+.1f}pips{nise}  主のやり方(すぐ・今・持つ・入り直し無し)", fontsize=12)
-    fig.subplots_adjust(right=.9, top=.84)
+    banner(fig, i); fig.subplots_adjust(right=.88, top=.7)
     save(plt, fig, "FM_CARD_01_AFTER.png")
 
     T = band_table(w)

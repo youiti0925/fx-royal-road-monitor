@@ -235,3 +235,13 @@ V40,触れを分ける離れ,次の固まりまでの終値が線から普段の
 V41,線の抜けの回数のまとめ,側が替わった足は、前に数えた足から2時間ぶん(15分8本・1時間2本・4時間は毎回)より後なら別の1回,12,AI の仮,,research_pdca/v7_scenes/code/step_bc3_table.py:36; research_pdca/v7_scenes/code/step_af_table.py:27
 V42,旗の柱の探し方,旗の最初の点より前の一番新しい逆側の点(0.8ATRの折れ線・左右3本・最初の点の170本前の足から),13,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111
 V43,型の点を照らす骨組みの動きの幅,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,13,AI の仮,,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138
+V44,型の点を照らす骨組みの目立ち,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の一番古い足の20本前から,14,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72"
+V45,線で止まったと数える戻りの幅,固まりの前後で線から普段の値幅の0.5倍以上の戻り(need=0.5×ATR),11,AI の仮,,research_pdca/v7_scenes/code/step_bc2_table.py:29
+V46,一瞬のひげを止まりから除く幅,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る物は除く,11,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:24
+V47,役割の帯の抜けを1時間足で確かめる本数,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),12,AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46"
+V48,三角の抜けと線を同じ出来事とみなす幅,30分以内・線の値段差0.25×5分足ATR以内,11,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20"
+V49,型の2本の線に要る点の数,2本がそろった後の点が上2点以上かつ下2点以上,13,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71
+V50,三角・旗の線の重なりの本数,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,13,AI の仮,,research_pdca/v6/code/v6h.py:66
+V51,引ける線の条件(幅の中の山谷),触れ2回以上、または幅の中の山谷2個以上,11,AI の仮,,research_pdca/v7_scenes/code/step_dq2_k20.py:46
+V52,抜けた後の戻りの回数と深さ,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),資,資料,"depth ATR x0.3 to 1.0, one or two returns",research_pdca/v7_scenes/code/step_fr6_cols.py:133
+V53,戻りの帯の割合,日足・4時間足の波(足1本以上)の50〜61.8%の帯,資,資料,Fibonacci 50-61.8% zone,"research_pdca/v7_scenes/code/step_gb2.py:71,469"

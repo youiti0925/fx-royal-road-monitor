@@ -11,6 +11,7 @@ EXTRA = "step_ck_extra"       # K40_先からの距離・K24 の離れた幅(GB 
 # TR3 の _前 の列と照らす、前の段の表と列
 TR3_BEFORE = {"K23": ("step_tr_k23k22", "K23_新"), "K57": ("step_tr_k57", "K57"), "K20": ("step_fr6_cols", "K20")}
 NEW = (GB, FS, FR, TR3, TR4, EXTRA)        # つなぐ前に、AI 本人が照らした指紋(docs/research/VERIFIED_TABLES.csv)が要る表
+PREV = "step_ck_items2"    # --check が比べる「前につないだ表」(tables/。--prev 道 で替えられる)
 NEED_MARKS = {GB: (FR, FS), FR: (GB,), EXTRA: (GB, FR)}      # 1 行目の「使った列の印」に必ず入る元の表
 
 

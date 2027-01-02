@@ -1172,3 +1172,28 @@ research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/st
 research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111,170,旗の最初の点より前の一番新しい逆側の点(0.8ATRの折れ線・左右3本・最初の点,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:94; research_pdca/v7_scenes/code/step_dr_cols.py:107-111,V42,13
 research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138,2,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,AI の仮,,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138,V43,13
 research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138,0.8,型の点を照らす骨組み(左右2本)は、値段差が0.8ATR未満の逆向きの点を飛ばす,AI の仮,,research_pdca/v7_scenes/code/step_fs4.py:144; research_pdca/v7_scenes/code/../../wave2/code/old_port.py:138,V43,13
+"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",5,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",V44,14
+"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",0.3,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",V44,14
+"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",20,5本の中の最安(高)値との差(目立ち)が0.3ATR以上の山谷だけ。窓は型の点の,AI の仮,,"research_pdca/v7_scenes/code/step_fb5.py:36; research_pdca/wave2/code/old_port.py:56,72",V44,14
+research_pdca/v7_scenes/code/step_bc2_table.py:29,0.5,固まりの前後で線から普段の値幅の0.5倍以上の戻り(need=0.5×ATR),AI の仮,,research_pdca/v7_scenes/code/step_bc2_table.py:29,V45,11
+research_pdca/v7_scenes/code/step_bc5_table.py:24,1,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:24,V46,11
+research_pdca/v7_scenes/code/step_bc5_table.py:24,1.0,触れが1本だけのひげで、ひげが線を通り過ぎた幅が1.0×ATRを超え、終値が戻る,AI の仮,,research_pdca/v7_scenes/code/step_bc5_table.py:24,V46,11
+"research_pdca/v7_scenes/code/step_as_table.py:45,46",4,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46",V47,12
+"research_pdca/v7_scenes/code/step_as_table.py:45,46",3,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46",V47,12
+"research_pdca/v7_scenes/code/step_as_table.py:45,46",5,4本の終値が帯の端から3pipsを超えて向こう(5分足の強い抜けと並べて早い方),AI の仮,,"research_pdca/v7_scenes/code/step_as_table.py:45,46",V47,12
+"research_pdca/v7_scenes/code/step_bn_events.py:19,20",30,30分以内・線の値段差0.25×5分足ATR以内,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20",V48,11
+"research_pdca/v7_scenes/code/step_bn_events.py:19,20",0.25,30分以内・線の値段差0.25×5分足ATR以内,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20",V48,11
+"research_pdca/v7_scenes/code/step_bn_events.py:19,20",5,30分以内・線の値段差0.25×5分足ATR以内,AI の仮,,"research_pdca/v7_scenes/code/step_bn_events.py:19,20",V48,11
+research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71,2,2本がそろった後の点が上2点以上かつ下2点以上,AI の仮,,research_pdca/v7_scenes/code/step_ds_cols.py:137; research_pdca/v7_scenes/code/step_cl_build.py:71,V49,13
+research_pdca/v6/code/v6h.py:66,2,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,AI の仮,,research_pdca/v6/code/v6h.py:66,V50,13
+research_pdca/v6/code/v6h.py:66,10,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,AI の仮,,research_pdca/v6/code/v6h.py:66,V50,13
+research_pdca/v6/code/v6h.py:66,1,2本の線の始まりの遅い方から今まで10本以上。上下それぞれ1点以上の触れ,AI の仮,,research_pdca/v6/code/v6h.py:66,V50,13
+research_pdca/v7_scenes/code/step_dq2_k20.py:46,2,触れ2回以上、または幅の中の山谷2個以上,AI の仮,,research_pdca/v7_scenes/code/step_dq2_k20.py:46,V51,11
+research_pdca/v7_scenes/code/step_fr6_cols.py:133,1,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),AI の仮,,research_pdca/v7_scenes/code/step_fr6_cols.py:133,V52,資
+research_pdca/v7_scenes/code/step_fr6_cols.py:133,2,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),AI の仮,,research_pdca/v7_scenes/code/step_fr6_cols.py:133,V52,資
+research_pdca/v7_scenes/code/step_fr6_cols.py:133,0.3,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),AI の仮,,research_pdca/v7_scenes/code/step_fr6_cols.py:133,V52,資
+research_pdca/v7_scenes/code/step_fr6_cols.py:133,1.0,戻り1〜2回・深さ0.3〜1.0(場面の足の普段の値幅),AI の仮,,research_pdca/v7_scenes/code/step_fr6_cols.py:133,V52,資
+"research_pdca/v7_scenes/code/step_gb2.py:71,469",4,日足・4時間足の波(足1本以上)の50〜61.8%の帯,AI の仮,,"research_pdca/v7_scenes/code/step_gb2.py:71,469",V53,資
+"research_pdca/v7_scenes/code/step_gb2.py:71,469",1,日足・4時間足の波(足1本以上)の50〜61.8%の帯,AI の仮,,"research_pdca/v7_scenes/code/step_gb2.py:71,469",V53,資
+"research_pdca/v7_scenes/code/step_gb2.py:71,469",50,日足・4時間足の波(足1本以上)の50〜61.8%の帯,AI の仮,,"research_pdca/v7_scenes/code/step_gb2.py:71,469",V53,資
+"research_pdca/v7_scenes/code/step_gb2.py:71,469",61.8,日足・4時間足の波(足1本以上)の50〜61.8%の帯,AI の仮,,"research_pdca/v7_scenes/code/step_gb2.py:71,469",V53,資

@@ -16,6 +16,9 @@ import step_rv_lines as L  # noqa: E402
 OUT = ROOT / "docs/research/v7_scenes/step_rv"
 P = L.P
 WR, HC, HT, HEAD = 820, 760, 130, 90
+HB = 84                                   # 1 回ごとの上の 2 行(機械が見つけた場面・AI の目)
+LOOKED = R.FOLDER / "LOOKED.csv"           # 読むだけ
+L.P.IF_WORDS = True
 LIMIT = 90_000
 BLACK, RED, GREEN, BLUE, GREY = (0, 0, 0), (221, 0, 0), (0, 128, 0), (26, 79, 208), (110, 110, 110)
 
@@ -26,7 +29,7 @@ def after_panel(r, m, sc):
     s = sc["sg"]; E, st, tp = sc["E"], sc["stop"], sc["tp"]; side = "Bid" if s > 0 else "Ask"
     step = next(n for n in (1, 5, 15, 60, 240) if len(m) / n <= 300 or n == 240)
     b = m.groupby(m.t.dt.floor(f"{step}min")).agg(o=("BidOpen", "first"), h=("BidHigh", "max"), l=("BidLow", "min"), c=("BidClose", "last"))
-    px0, px1, py0, py1 = 8, WR - 130, 100, HC - 40
+    px0, px1, py0, py1 = 8, WR - 160, 100, HC - 40
     ln = sc["main_line"]; lv = [ln["at"](P.NS(t), P.NS(t)) for t in b.index]
     lo = min(b.l.min(), st, tp, E); hi = max(b.h.max(), st, tp, E); pad = .06 * (hi - lo); lo, hi = lo - pad, hi + pad
     X = lambda i: px0 + (i + .5) * (px1 - px0) / max(len(b), 30); Y = lambda v: py1 - (v - lo) / (hi - lo) * (py1 - py0)
@@ -37,7 +40,8 @@ def after_panel(r, m, sc):
     pts = [(X(i), Y(v)) for i, v in enumerate(lv) if lo <= v <= hi]
     if len(pts) > 1: g.line(pts, fill=ln["color"], width=2)
     right = []
-    for v, name, col, kind in ((st, "損切り", RED, "--"), (tp, "利確", GREEN, "--"), (E, "入る値段", BLUE, "-")):
+    W_ = picture_gate.IF_WORDS
+    for v, name, col, kind in ((st, W_["損切り"], RED, "--"), (tp, W_["利確"], GREEN, "--"), (E, W_["入る"], BLUE, "-")):
         P.dashed(g, px0, px1, Y(v), col, kind); right.append([Y(v), f"{name} {v:.3f}", col])
     if len(pts): right.append([Y(lv[-1]) if lo <= lv[-1] <= hi else py0, f"{ln['name']} {lv[-1]:.3f}", ln["color"]])
     for y, it in P.spread(right, py0, py1, 16): g.text((px1 + 6, y), it[1], font=F[13], fill=it[2], anchor="lm")
@@ -67,13 +71,25 @@ def wrap(g, text, font, width):
     return lines + [cur]
 
 
+def banner(g, y, W, k, scene_id, looked):
+    """1 回の一番上。AI の目が「入らない」の時は、赤の大きい「見送り」。理由は折り返すだけで切らない。"""
+    F = P.F; g.text((8, y + 6), f"{k}番  {picture_gate.NOTICE}", font=F[18], fill=BLACK)
+    text, skip = picture_gate.ai_eye(looked, scene_id); x = 8
+    if skip:
+        g.text((x, y + 40), picture_gate.SKIP, font=F[26], fill=RED); x += int(g.textlength(picture_gate.SKIP, font=F[26])) + 16
+    for n, s in enumerate(wrap(g, text, F[18], W - x - 12)[:2]): g.text((x, y + 34 + 24 * n), s, font=F[18], fill=RED if skip else BLACK)
+    assert len(wrap(g, text, F[18], W - x - 12)) <= 2, (scene_id, "AI の目の文が 2 行に入らない")
+
+
 def page(no, rows, paths, S, words, fake):
-    W = P.W + WR; im = Image.new("RGB", (W, HEAD + len(rows) * (HC + HT)), (255, 255, 255)); g = ImageDraw.Draw(im); F = P.F
+    W = P.W + WR; im = Image.new("RGB", (W, HEAD + len(rows) * (HB + HC + HT)), (255, 255, 255)); g = ImageDraw.Draw(im); F = P.F
+    looked = picture_gate.load_looked(LOOKED)
     title = "作り物の値動き(右側と勝ち負けは乱歩。本物ではない)" if fake else f"王道の振り返り {no}"
     g.text((W // 2, 35), title, font=F[40], fill=RED if fake else BLACK, anchor="mm")
     g.text((W // 2, 72), "左 = 本物の場面の、入る時刻より前まで。右 = 入った後。実験・観測専用・入ってよいではない", font=F[16], fill=BLACK, anchor="mm")
     for k, r in enumerate(rows):
-        y = HEAD + k * (HC + HT); sc = S.scene(r["id"])
+        top = HEAD + k * (HB + HC + HT); y = top + HB; sc = S.scene(r["id"])
+        banner(g, top, W, k + 1, r["id"], looked)
         im.paste(S.card(k + 1, r["id"]), (0, y)); im.paste(after_panel(r, paths[r["id"]], sc), (P.W, y))
         g.text((W - 8, y + HC + HT - 20), f"組: {r['数える組の名前']}", font=F[16], fill=BLACK, anchor="ra")
         yy = y + HC + 4
@@ -82,7 +98,7 @@ def page(no, rows, paths, S, words, fake):
             if len(ls) > 3: ls = ls[:3]; ls[-1] = ls[-1][:-12] + " …(表に全部)"
             for s in ls: g.text((8, yy), s, font=F[13], fill=BLACK if key == "aligned" else (150, 0, 0)); yy += 17
         g.text((8, yy), f"上の足: {words[r['id']]['against_higher_tf']}  ファンダ: {words[r['id']]['against_fundamentals']}", font=F[13], fill=BLACK)
-        g.rectangle([0, y, W - 1, y + HC + HT - 2], outline=BLACK, width=2)
+        g.rectangle([0, top, W - 1, y + HC + HT - 2], outline=BLACK, width=2)
     return im
 
 

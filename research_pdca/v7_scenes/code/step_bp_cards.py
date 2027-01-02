@@ -51,6 +51,7 @@ TFMIN = dict(H1=60, M15=15, M5=5, M1=1)
 PANELS = (("H1", "1時間足", 60, (4, 78, 996, 244)), ("M15", "15分足", 80, (4, 247, 996, 431)),
           ("M5", "5分足", 72, (4, 434, 666, 680)), ("M1", "1分足", 30, (669, 434, 996, 680)))
 AFTER = dict(H1=12, M15=24, M5=36, M1=10)          # --after の時に、入る足の後ろに足す本数
+IF_WORDS = False          # 所有者へ見せる絵(step_rv_pics)は True:線の名前を「入るならここ」などにする(M767)
 ENTER = E2.ENTER
 
 
@@ -218,7 +219,7 @@ def panel(g, D, sc, tf, ja, n, box, after):
     x0, y0, x1, y1 = box; sg, Te, E = sc["sg"], sc["Te"], sc["E"]
     o, h, l, c, st, en = bars(D, tf, n, Te, after)
     N = len(c); small = tf == "M1"
-    lab_w = 94 if not small else 88
+    lab_w = 136 if IF_WORDS else 94 if not small else 88
     px0, px1, py0, py1 = x0 + 3, x1 - lab_w, y0 + 17, y1 - 14
     g.rectangle(box, outline=(190, 190, 190))
     slot = (px1 - px0) / (n + 4 + (AFTER[tf] if after else 0))
@@ -283,9 +284,10 @@ def panel(g, D, sc, tf, ja, n, box, after):
             i = int(np.searchsorted(en, t, "left"))
             if i < N and st[0] < t and lo <= pv <= hi: g.ellipse([X(i) - 4, Y(pv) - 4, X(i) + 4, Y(pv) + 4], outline=ln["color"], width=2)
     # 損切り・利確・入る値段
-    levels = [] if sc["stop"] is None else [(sc["stop"], "損切", RED, "--")]
+    stop_w, tp_w = (picture_gate.IF_WORDS["損切り"], picture_gate.IF_WORDS["利確"]) if IF_WORDS else ("損切", "利確")
+    levels = [] if sc["stop"] is None else [(sc["stop"], stop_w, RED, "--")]
     if sc["stop2"] is not None: levels.append((sc["stop2"], "押外", RED, ":"))
-    if sc["tp"] is not None: levels.append((sc["tp"], "利確", GREEN, "--"))
+    if sc["tp"] is not None: levels.append((sc["tp"], tp_w, GREEN, "--"))
     if sc["t7"] is not None and (sc["tp"] is None or abs(sc["t7"] - sc["tp"]) > 5e-4):
         far = sc["tp"] is None or sg * (sc["t7"] - sc["tp"]) > 0
         levels.append((sc["t7"], "遠い利確 " if far else "別のt7 ", PALE, ":"))
@@ -306,6 +308,7 @@ def panel(g, D, sc, tf, ja, n, box, after):
     if sc["tp"] is not None and sg * (sc["tp"] - E) <= 1e-9: word = "見送り"
     elif sc["stop"] is not None and sc["tp"] is not None and sg * (E - sc["stop"]) > 1e-9:
         word = picture_gate.entry_label(sg, E, sc["stop"], sc["tp"]).split("(")[0]
+    if IF_WORDS: word = picture_gate.IF_WORDS.get(word, word)
     right.append([ye, f"{word}{E:.3f}", BLUE])
     for yy, it in spread(right, py0 + 1, py1 - 1, 13):
         g.rectangle([px1 + 2, yy - 6, x1 - 1, yy + 6], fill=(255, 255, 255))
