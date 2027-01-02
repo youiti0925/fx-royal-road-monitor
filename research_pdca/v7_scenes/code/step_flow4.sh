@@ -1,6 +1,7 @@
 #!/bin/bash
 # 実験。観測専用。決め 92〜97 のつなぎ直しの順番(1 本)。今いる v7_scenes(本物か稽古の写し)で流す。勝ち負けは読まない。
 #   bash code/step_flow4.sh make   新しい表から、要る物を作る(K36 が替わらなければ K23 は飛ばす)→ 言葉の表 v10。終わったら止まる(指紋の登録は照らした人がする)
+#   bash code/step_flow4.sh words  言葉の表 v10(つなぎの点検を通してから作るので、make の表の登録が先)
 #   bash code/step_flow4.sh check  つなぎの点検(何も書かない)
 #   bash code/step_flow4.sh join   つないで、別の書き方で照らし、替わった行を出す。本番は「本番のつなぎ」と言われた時だけ
 set -euo pipefail
@@ -22,13 +23,15 @@ make)
     fi
     run code/step_ck_extra4.py
   fi
+  echo "ここで止まる: できた表(step_tr6_k23・step_sl_k23b・step_ck_extra4)を照らして登録してから words";;
+words)
   run code/step_wd19_v10.py
-  echo "ここで止まる: 新しくできた表を照らして登録してから check / join";;
+  echo "ここで止まる: step_wd_words_v10 を照らして登録してから check / join";;
 check) run code/step_ck_join4.py;;
 join)
   cp tables/step_ck_items3.csv.gz "$L/prev.csv.gz"
   run code/step_ck_join4.py --join > "$L/join.log"; tr -d '\000' < "$L/join.log" | grep -a -m3 '^問題\|前の表(' || true
   run code/step_bb_join3.py tables/step_ck_items3.csv.gz > "$L/bb3.log"; grep -a '45項目 違いのある列' "$L/bb3.log"
   run code/step_ck_diff4.py "$L/prev.csv.gz" tables/step_ck_items3.csv.gz "$L/rows.csv";;
-*) echo "make | check | join"; exit 2;;
+*) echo "make | words | check | join"; exit 2;;
 esac

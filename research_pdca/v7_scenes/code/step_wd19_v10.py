@@ -11,7 +11,7 @@ H = Path(__file__).resolve().parents[1]; TAB = H / "tables"
 sys.path.insert(0, str(H / "code"))
 import pandas as pd
 
-ITEMS = ("K31", "K27", "K57", "K09", "K40", "K25", "K47", "K50")
+ITEMS = ("K31", "K27", "K57", "K09", "K40", "K25", "K47", "K50", "K29", "K30", "K36")
 OK, NG, WAIT = "○", "×", "まだ"
 TFS = ("5分足", "15分足", "1時間足", "4時間足")
 
@@ -86,16 +86,15 @@ def build():
         X[key] = {r["id"]: r for r in pd.read_csv(TAB / fn, comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     sp = importlib.util.spec_from_file_location("wd_fs9", H / "code/step_fs9_read.py"); sp.loader.exec_module(importlib.util.module_from_spec(sp))
     rows, off, cant = {}, collections.defaultdict(list), collections.Counter()
-    items, sl, W18 = ITEMS, {}, None
+    sl, W18 = {}, None
     if (TAB / "step_sl_k23b.csv.gz").exists():               # K36 が替わって K23 を作り直した時は K23 の文も(斜めの線の行は step_wd18_v9.slope)
-        items = ITEMS + ("K23",); sp = importlib.util.spec_from_file_location("wd19_w18", H / "code/step_wd18_v9.py"); W18 = importlib.util.module_from_spec(sp); sp.loader.exec_module(W18)
+        sp = importlib.util.spec_from_file_location("wd19_w18", H / "code/step_wd18_v9.py"); W18 = importlib.util.module_from_spec(sp); sp.loader.exec_module(W18)
         sl = {r["id"]: r for r in pd.read_csv(TAB / "step_sl_k23b.csv.gz", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
     for i in got["K01"]:
         c = W.C(i, got, X)
-        for k in items:
+        for k in ITEMS:
             if not got.get(k, {}).get(i): continue
             t = not_conv(newT["K25"][i]["K25_理由"]) if k == "K25" else None
-            if k == "K23" and (n := sl[i])["形"] == "e2" and n["場面の線の種類"] == "斜め": t = W18.slope(n)
             s, again = (t, got[k][i]) if t else W.F[k](c)
             s = W.plain(re.sub(r"\s+", " ", s).strip())
             if k == "K25": s = now_shape(s)
@@ -104,6 +103,13 @@ def build():
             rows[i, k] = (got[k][i], s)
             if again is None: cant[k] += 1
             elif again != got[k][i]: off[k].append(i)
+    if sl:                                                   # K23 は WD18 と同じ: 事実の列が前の作り(step_sl_k23)と違う行だけ、WD18 の部品で文を作る
+        old = {r["id"]: r for r in pd.read_csv(TAB / "step_sl_k23.csv.gz", comment="#", dtype=str, keep_default_na=False).to_dict("records")}
+        for i, n in sl.items():
+            if all(old[i][x] == n[x] for x in W18.FACT): continue
+            t = W18.slope(n) if n["形"] == "e2" and n["場面の線の種類"] == "斜め" else W18.k23(n)
+            assert t and got["K23"][i] == n["K23"], ("K23 の文が作れないか答えが違う", i, n["K23"], got["K23"].get(i))
+            rows[i, "K23"] = (n["K23"], t)
     return W, got, newT, rows, off, cant
 
 

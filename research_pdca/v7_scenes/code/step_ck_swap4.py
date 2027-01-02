@@ -30,6 +30,7 @@ WORDS = _use("step_wd_words_v10", "step_wd_words_v9")   # 理由の言葉の表(
 # 決め 72〜77 で名前が替わったら、上の GB・FS・WK・K23T の字を替えるだけ。PRIOR = 印が前の版を読んでいる表を通してよいかを、使った列の中身を数えて見る相手
 K31D = "step_gb6_k31d" if (_V7 / "tables/step_gb6_k31d.csv.gz").exists() else "step_gb_k31"   # K31 の内訳の列(端・始点・帯・深さ)。決め 92 で替わった物が出来ればそれ
 PRIOR = {"step_gb5_cols": "step_gb4_cols", "step_gb6_cols": "step_gb4_cols", "step_fs13_cols": "step_fs12_cols", "step_wk2_cols": "step_wk1_cols"}
+ALSO = {"step_gb6_cols": ("step_gb5_cols",)}   # 印が PRIOR でなくこちらの版を読んでいる表(step_fr7_cols は gb5)。使った列が同じかは同じ数え方で見る
 EXTRA = "step_ck_extra4" if GB == "step_gb6_cols" else "step_ck_extra"   # K40_先からの距離・K24 の離れた幅(GB と FR から作る: python3 -B code/step_ck_extra.py)
 # TR3 の _前 の列と照らす、前の段の表と列
 TR3_BEFORE = {"K23": ("step_tr_k23k22", "K23_新"), "K57": ("step_tr_k57", "K57"), "K20": ("step_fr6_cols", "K20")}

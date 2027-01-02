@@ -658,7 +658,7 @@ def check_marks(tab, P, bad):
         head = M.read_head(f); listed = {n for n, _, _ in head}
         for src in NEED_MARKS.get(name, ()):
             if src in listed: continue
-            old = SW.PRIOR.get(src); cols = [c for n, cs, _ in head if n == old for c in (cs.split(",") if isinstance(cs, str) else cs)]
+            old = next((o for o in (SW.PRIOR.get(src), *getattr(SW, "ALSO", {}).get(src, ())) if any(n == o for n, _, _ in head)), None); cols = [c for n, cs, _ in head if n == old for c in (cs.split(",") if isinstance(cs, str) else cs)]
             a, b = (load(tab, src), load(tab, old)) if cols else (None, None)
             if a is None or b is None or any(c not in a or c not in b for c in cols): bad.append(f"{name}: 印が無い({src} のどの列を使ったか)"); continue
             a, b = a.set_index("id"), b.set_index("id")
