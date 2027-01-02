@@ -100,7 +100,7 @@ def values(src):
     v["left5"] = (~(four | ng["K30"])).sum()                      # 1 番の 5 つを全部守った時に残る数
     assert (t["K30"] == "○").sum() == len(m) - ng["K30"].sum(), "K30 に ○ × 以外がある"
     v["small"] = (m["利確の種類"] == "1時間足の小さい山谷").sum()    # 壁が 1 時間足の小さい山谷だけの行
-    bh = rd(TAB / "step_bh_table.csv.gz").reindex(m.index)       # K11: 日足の並びがそろわず、流れは逆なのに K08 が ○
+    bh = rd(TAB / "step_bh2_table.csv.gz").reindex(m.index)       # K11: 日足の並びがそろわず、流れは逆なのに K08 が ○
     v["k11"] = ((~bh["k08_d_shape"].isin(["上", "下"])) & (bh["k08_d_flow"] == m["向き"].map({"買い": "下", "売り": "上"})) & (t["K08"] == "○")).sum()
     v.update(recount(m, t, src)); v.update(haba(t.loc[m.index]))
     with (H / "draft_count/owner_sheet_v6_assump.csv").open(encoding="utf-8") as f:

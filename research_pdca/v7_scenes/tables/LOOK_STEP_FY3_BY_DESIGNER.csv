@@ -487,3 +487,18 @@ docs/research/v7_scenes/step_fy/FY_L91.png,K23,X0515,対象外,yes,121.6 から 
 docs/research/v7_scenes/step_fy/FY_L91.png,K23,X3062,対象外,yes,131.87 から 132.67 へ上がる下の線。割った後の売りで、線から 0.26 円下
 docs/research/v7_scenes/step_fy/FY_L91.png,K23,X3407,対象外,yes,133.55 から 134.38 へ上がる下の線。割った所
 docs/research/v7_scenes/step_fy/FY_L91.png,K23,X4204,対象外,yes,144.08 から 143.98 へ下がる上の線。抜けた後の買いで、線から 0.23 円上
+docs/research/v7_scenes/step_fy/FY_L36_v3.png,K29,R2431,×,yes,133 円台からの上げの途中で、近くに戻りの帯・型の線・役割の帯が 1 本も無い
+docs/research/v7_scenes/step_fy/FY_L36_v3.png,K29,X0634,×,yes,上げの一番上の買い。戻りの帯に触れる所まで戻っていない
+docs/research/v7_scenes/step_fy/FY_L36_v3.png,K29,X1377,×,yes,上げの一番上の売り。根拠になる線も帯も引かれていない
+docs/research/v7_scenes/step_fy/FY_L36_v3.png,K29,X2429,○,half,帯と線の値は合うが、1 時間足の普段の幅が絵に無く近さを測れない版。_v5 を使う
+docs/research/v7_scenes/step_fy/FY_L36_v4.png,K29,R2431,×,yes,133 円台からの上げの途中で、近くに戻りの帯・型の線・役割の帯が 1 本も無い
+docs/research/v7_scenes/step_fy/FY_L36_v4.png,K29,X0634,×,yes,上げの一番上の買い。戻りの帯に触れる所まで戻っていない
+docs/research/v7_scenes/step_fy/FY_L36_v4.png,K29,X1377,×,yes,上げの一番上の売り。根拠になる線も帯も引かれていない
+docs/research/v7_scenes/step_fy/FY_L36_v4.png,K29,X2429,○,half,値は合うが、拡大の図が元の目盛りに重なって読みにくい版。_v5 を使う
+docs/research/v7_scenes/step_fy/FY_L36_v5.png,K29,R2431,×,yes,133 円台からの上げの途中で、近くに戻りの帯・型の線・役割の帯が 1 本も無い
+docs/research/v7_scenes/step_fy/FY_L36_v5.png,K29,X0634,×,yes,上げの一番上の買い。戻りの帯に触れる所まで戻っていない
+docs/research/v7_scenes/step_fy/FY_L36_v5.png,K29,X1377,×,yes,上げの一番上の売り。根拠になる線も帯も引かれていない
+docs/research/v7_scenes/step_fy/FY_L36_v5.png,K29,X2429,○,yes,入る 135.134 は半値の帯 134.889〜135.951 と役割の帯 135.021〜135.469 の中。型の線 135.269 は 13.5 上で、普段の 1 時間足 24.6 の内
+docs/research/v7_scenes/step_fy/FY_L92.png,K29,X2414,○,half,帯と線は合うが、1 時間足の普段の幅が絵に無い版。FY_L94 を使う
+docs/research/v7_scenes/step_fy/FY_L93.png,K29,X2414,○,half,拡大の図が元の目盛りに重なる版。FY_L94 を使う
+docs/research/v7_scenes/step_fy/FY_L94.png,K29,X2414,○,yes,入る 135.101 は半値の帯 134.889〜135.951 と役割の帯 135.021〜135.469 の両方の中。くさびの抜けた線 135.169 は 6.8 上で、普段の 1 時間足 21.6 の内。3 つそろう

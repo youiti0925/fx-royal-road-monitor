@@ -121,7 +121,7 @@ def main():
         with tempfile.TemporaryDirectory() as top:
             d = Path(top); why = "上の足に逆らわない決まり。買い。日足は流れ上・並び上、4時間足は流れ下・並び下→×"
             put(d / "step_dw7_main.csv.gz", pd.DataFrame(dict(id=["SYN1"], 形="e2", 組_合わせ="主"))); put(d / "step_ck_items3.csv.gz", pd.DataFrame(dict(id=["SYN1"], K08_理由=why)))
-            put(d / "step_bh_table.csv.gz", pd.DataFrame(dict(id=["SYN1"], k08_d_flow="上", k08_h4_flow="下")))
+            put(d / "step_bh2_table.csv.gz", pd.DataFrame(dict(id=["SYN1"], k08_d_flow="上", k08_h4_flow="下")))
             head = "".join(f"# 元 {n} sha256={hashlib.sha256((d / n).read_bytes()).hexdigest()}\n" for n in S.SOURCES)
             T = S.build(*(pd.read_csv(d / n, dtype=str) for n in S.SOURCES))[0]; out = d / "out.csv.gz"; out.write_bytes(gzip.compress((head + T.to_csv(index=False)).encode(), mtime=0))
             check("小さい表: 合っている", S.check(out, d) == [])

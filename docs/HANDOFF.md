@@ -32,21 +32,18 @@
 
 **数える表:**
 - 場面 `research_pdca/v7_scenes/tables/step_dw7_main.csv.gz`(2,892 行。主 1,693 = 線 1,658・確かめ後の三角 35、重ね 882、落ちた 211、比べる 106)。形は「線を抜けて戻って触れた後、1 分足の前の山を越えたら入る(e2)× 損切りは 5 分足の直近の山谷の外 1 pip(s6)× 利確は一番近い壁、損切りの 2 倍以上」。
-- 45 項目の ○× `tables/step_ck_items3.csv.gz`(指紋 b3219b3fd8c2f6bd。391)。列ごとの出どころは `v7_scenes/TABLE_SOURCES.csv`。理由の文は `step_wd_words_v10`。
+- 45 項目の ○× `tables/step_ck_items3.csv.gz`(指紋 b3219b3fd8c2f6bd。391)。4 時間足の向きの表は `step_bh2_table`(392)。列ごとの出どころは `v7_scenes/TABLE_SOURCES.csv`。理由の文は `step_wd_words_v10`。
 - 同じ言葉の決めは `v7_scenes/TWO_RULES_DECISIONS_BY_DESIGNER.csv`(100 件)。決める前に `python3 -B scripts/past_item.py 項目 言葉` で前の記録を探す。
 - 全部の場面の絵 471 枚・2,682 場面は AI が開いて `LOOKED.csv` に書いた(入る 572・入らない 2,110。357)。
 
-**数えるまでの残り(この順。379):**
-1. 2 組目の 20 場面(385)で見つけた違いは直し、表もつなぎ直した(391)。
-3. 書類の置き場 `research_pdca/oudo1/` を作る(`code/step_ok_pack.py`。通し稽古は済み。380)。
-4. **3 組目の 20 場面(`v7_scenes/FINAL20B.md`)を、直した表で見る(紙を見せる前)。** 違いが出たら直し、また別の 20。道具は `step_f20_pics.py`。
-5. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` を初めて読む係に読ませる(3 回目)。見せる絵:`step_bn_owner/OWN_01〜06_v3`・幅 `HABA_01_v2`・型 `step_sp/SHAPE_01_v3 SHAPE_02_v4`・山と谷 `step_sp/SWING_01_v5 SWING_02_v5`。目と合いにくい所は絵に書いてある。
-6. 封をする(`royal_freeze_by_designer.py`)→ コミット → 所有者の OK(時刻付きの見出しで記録)→ `OWNER_COUNT_NO.csv`(M497)・`OWNER_EXEMPT.csv`(K59。M703)→ `code/royal_count.py` で 1 回だけ数える → `step_ft_judge`・`step_go_money`・`step_cost_side.py`(追記 30)・比べる形 19・案の比べ(追記 28)。
-7. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29 を、結果の横に必ず書く。早く入る形(e0・e1・E の案)は先の足を知った選びになるので判定しない(369)。
+**数えるまでの残り(この順。392):**
+1. 3 組目の 20 場面(`v7_scenes/FINAL20B.md`)は見終わり、違い 0(`LOOK_F20C_BY_DESIGNER.csv`)。
+2. 決め 99(同じ 4 時間足の山と谷の順)が抜けている列を、BI aa52207ea3626fa59 が全部調べている(`tables/step_bi99_missing.csv`)。今分かっているのは K27 の主 2 行。○× だけで主の 17 行以下なら、確認の紙の【弱点】に書いて数える。損益が変わる行があれば直して別の 20(M782 M783)。
+3. 一覧の紙の古い数を HA a9896050afb68029e が数え直している。
+4. 確認の紙 `draft_count/OWNER_SHEET_v6_plain.md` を初めて読む係に読ませる。見せる絵 11 枚:`step_bn_owner/OWN_01〜06_v3`・`step_la/HABA_01_v3`・`step_sp/SHAPE_01_v3 SHAPE_02_v4 SWING_01_v5 SWING_02_v5`。
+5. `step_ok_pack.py build research_pdca/oudo1` → `royal_freeze_by_designer.py 2575` → コミット → 所有者の OK(秒までの時刻付きの見出しで記録)→ `step_ok_pack.py ok M番号 research_pdca/oudo1` → コミット → `scripts/study_gate.py` PASS → `royal_count.py` で 1 回だけ数える → `draft_count/RUN_AFTER_COUNT.md`。
+6. 弱い所 10 個(`docs/research/fable_review2/JUDGED.md`)と PREREG 追記 26・29・34〜36 を、結果の横に必ず書く。早く入る形は先の足を知った選びになるので判定しない(369)。
 
-**いま:** 45 項目の表は決め 92〜100 を入れてつなぎ直した(391)。BP a90f433ba9cb4f086 が 3 組目の 20 場面の絵(`docs/research/v7_scenes/step_f20c/`)、HA a9896050afb68029e が紙の数、BN a97dc9adf7caf9d72 が見本の絵、`step_flow4.sh after` が書類の作り直し。済んだら AI 本人が 20 場面 × 45 項目を見て `LOOK_F20C_BY_DESIGNER.csv` に書く(`FINAL20B.md` に「- 始めた:」の行を足してから)。
-終わりの線(M782 M783):損益が変わる違いは 1 場面でも直す。○× だけで主の 1%(17)以下なら弱点に書いて数える(`owner_decisions.md` の最後)。
-K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見せる絵の描き直しは `step_bn_redraw.py check → draw`。
 **案の比べに足した 659 場面**(`docs/research/v7_scenes/step_fh3/` 110 枚)は AI 本人が全部見て `LOOKED_FH3.csv` に書いた(入る 192・入らない 467。384)。
 案の一覧 `docs/research/IDEAS.csv`:332 個のうち、表か道具が出来た物 236。直し 3 の点検は違い 0。
 手の空いた係:HA a9896050afb68029e(確認の紙)・BQ a2dcf1cf54b5a9cea(表のつなぎ)・HN a494ca654f33793aa(案の絵)・門の係 ab9aa39d786475765(つないだ後に通し稽古)、不具合の点検 BA ae02d203cc1ed091d、見本の絵 BN a97dc9adf7caf9d72、費用と比べる形 BC a26c4262641788e8f、理由の文 BM a9c32a2cc233f4ef1、文だけの作り直し FZ3 a06d8ca571626965f。
@@ -55,7 +52,7 @@ K57 K27 K25 の新しい表(`step_bi57/27/25_cols`)は照らし済み(387)。見
 
 ## 5. 守る事
 - 所有者への結果・長い報告は、`docs/READER_CHECK.md` のとおり、中身を知らない係に読ませてから出す(M731)。
-- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。849 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
+- **失敗の一覧 `docs/research/MISTAKES.csv`(M746。851 件)。** 作る前に `python3 -B scripts/mistakes.py find 言葉`、見つけたら `add` で 1 行。プログラムを書く直前と、係に渡す直前に、近い失敗が自動で出る(290)。数える表は `scripts/table_gate.py`(列ごとの出どころ `TABLE_SOURCES.csv` が要る。BQ が作る)を通す。
 - 45 項目は外さない。全部 ○ でないと入れない、にもしない。○× を記録して比べる。止める条件を足す時は所有者に聞く。
 - 絵は AI 本人が全部開く。係の「合っています」で済ませない。開いた絵の指紋は `docs/research/PIC_SEEN.csv` に自動で残り、描き替わると「開いていない」に戻る(`scripts/pic_seen.py`)。係は絵を同じ名前で上書きしない。係には勝ち負けの合計を出させない。
 - 形を探してよいのは 2022-02-11〜2024-01-31 のドル円だけ。それより後は、決まりを先に書いてから 1 回だけ。
